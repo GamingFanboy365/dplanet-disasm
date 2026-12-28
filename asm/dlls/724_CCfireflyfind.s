@@ -19,15 +19,15 @@ dll_export CCfireflyfind_func_374  # 10
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import func_80030EF0, 0x18
-got_import func_80014670, 0x1C
+got_import objAddToGroup, 0x18
+got_import bitTableSet, 0x1C
 got_import func_8002394C, 0x20
 got_import gDLL_hud, 0x24
-got_import func_80025F40, 0x28
+got_import objGetHit, 0x28
 got_import gDLL_animseq, 0x2C
-got_import func_80031080, 0x30
+got_import objRemoveFromGroup, 0x30
 dll_gp_relocs
     .word CCfireflyfind_setup
     .word CCfireflyfind_control
@@ -59,7 +59,7 @@ glabel CCfireflyfind_setup
 /* 0034 */ sw     $a1, 0x2C($sp)
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ lw     $t6, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ addiu  $a0, $zero, 0x3D3
 /* 0048 */ lw     $t7, 0xB8($t6)
 /* 004C */ jalr   $t9
@@ -82,7 +82,7 @@ glabel CCfireflyfind_setup
 /* 008C */ lw     $gp, 0x18($sp)
 /* 0090 */ addiu  $a1, $zero, 0x30
 /* 0094 */ sw     $v0, 0x4($t2)
-/* 0098 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0098 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 009C */ lw     $a0, 0x28($sp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
@@ -102,7 +102,7 @@ glabel CCfireflyfind_control
 /* 00D0 */ sw     $gp, 0x18($sp)
 /* 00D4 */ sw     $a0, 0x38($sp)
 /* 00D8 */ lw     $t6, 0x38($sp)
-/* 00DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E0 */ addiu  $a0, $zero, 0x698
 /* 00E4 */ lw     $t7, 0xB8($t6)
 /* 00E8 */ jalr   $t9
@@ -110,14 +110,14 @@ glabel CCfireflyfind_control
 /* 00F0 */ sltu   $a2, $zero, $v0
 /* 00F4 */ beqz   $a2, .L114
 /* 00F8 */ lw     $gp, 0x18($sp)
-/* 00FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0100 */ addiu  $a0, $zero, 0x145
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x18($sp)
 /* 0110 */ sltu   $a2, $zero, $v0
 .L114:
-/* 0114 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0114 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0118 */ addiu  $a0, $zero, 0x46E
 /* 011C */ sw     $a2, 0x24($sp)
 /* 0120 */ jalr   $t9
@@ -132,7 +132,7 @@ glabel CCfireflyfind_control
 /* 0144 */ addiu  $at, $zero, 0xAF
 /* 0148 */ beql   $v0, $at, .L198
 /* 014C */ lw     $t8, 0x34($sp)
-/* 0150 */ lw     $t9, GOT_func_80014670($gp)
+/* 0150 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0154 */ addiu  $a0, $zero, 0x46E
 /* 0158 */ addiu  $a1, $zero, 0x64
 /* 015C */ jalr   $t9
@@ -143,7 +143,7 @@ glabel CCfireflyfind_control
 .L170:
 /* 0170 */ bnel   $v0, $at, .L198
 /* 0174 */ lw     $t8, 0x34($sp)
-/* 0178 */ lw     $t9, GOT_func_80014670($gp)
+/* 0178 */ lw     $t9, GOT_bitTableSet($gp)
 /* 017C */ addiu  $a0, $zero, 0x46E
 /* 0180 */ addiu  $a1, $zero, 0x63
 /* 0184 */ jalr   $t9
@@ -175,7 +175,7 @@ glabel CCfireflyfind_control
 /* 01E4 */ lw     $gp, 0x18($sp)
 /* 01E8 */ beqz   $v0, .L218
 /* 01EC */ lw     $a2, 0x30($sp)
-/* 01F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F4 */ addiu  $a0, $zero, 0x46E
 /* 01F8 */ addiu  $a1, $zero, 0xAF
 /* 01FC */ jalr   $t9
@@ -198,7 +198,7 @@ glabel CCfireflyfind_control
 .L23C:
 /* 023C */ bne    $v0, $at, .L298
 /* 0240 */ lw     $a0, 0x38($sp)
-/* 0244 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0244 */ lw     $t9, GOT_objGetHit($gp)
 /* 0248 */ or     $a1, $zero, $zero
 /* 024C */ or     $a2, $zero, $zero
 /* 0250 */ jalr   $t9
@@ -266,7 +266,7 @@ glabel CCfireflyfind_free
 /* 0308 */ sw     $ra, 0x1C($sp)
 /* 030C */ sw     $gp, 0x18($sp)
 /* 0310 */ sw     $a1, 0x24($sp)
-/* 0314 */ lw     $t9, GOT_func_80031080($gp)
+/* 0314 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0318 */ addiu  $a1, $zero, 0x30
 /* 031C */ jalr   $t9
 /* 0320 */ nop

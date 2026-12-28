@@ -15,21 +15,21 @@ dll_export InfoPoint_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8000CB00, 0x10
+got_import fontLoad, 0x10
 got_import gDLL_gametext, 0x14
-got_import func_8001125C, 0x18
+got_import joyMaskButtons, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
+got_import objDrawModel, 0x20
 got_import D_8008C950, 0x24
 got_import fontSetWindowCoords, 0x28
-got_import func_8000DB50, 0x2C
-got_import func_8000E7D8, 0x30
+got_import fontSetWindowFont, 0x2C
+got_import fontClearWindow, 0x30
 got_import fontSetWindowTextColour, 0x34
-got_import func_8000EF18, 0x38
-got_import func_8000E49C, 0x3C
+got_import fontDrawWindow, 0x38
+got_import fontAddText, 0x3C
 got_import fontUnload, 0x40
 got_import mmFree, 0x44
-got_import func_800348A0, 0x48
+got_import objFindTexture, 0x48
 got_import func_80060B20, 0x4C
 dll_gp_relocs
     .word InfoPoint_setup
@@ -65,14 +65,14 @@ glabel InfoPoint_setup
 /* 0038 */ sw     $s0, 0x18($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ sw     $a2, 0x30($sp)
-/* 0044 */ lw     $t9, GOT_func_8000CB00($gp)
+/* 0044 */ lw     $t9, GOT_fontLoad($gp)
 /* 0048 */ lw     $s0, 0xB8($s1)
 /* 004C */ addiu  $a0, $zero, 0x3
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x20($sp)
 /* 005C */ addiu  $a0, $zero, 0x1
-/* 0060 */ lw     $t9, GOT_func_8000CB00($gp)
+/* 0060 */ lw     $t9, GOT_fontLoad($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x20($sp)
@@ -141,7 +141,7 @@ glabel InfoPoint_control
 /* 0154 */ andi   $t7, $t6, 0x1
 /* 0158 */ beql   $t7, $zero, .L1A4
 /* 015C */ lw     $ra, 0x1C($sp)
-/* 0160 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0160 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0164 */ or     $a0, $zero, $zero
 /* 0168 */ ori    $a1, $zero, 0x8000
 /* 016C */ jalr   $t9
@@ -193,7 +193,7 @@ glabel InfoPoint_print
 /* 0208 */ lw     $a1, 0x3C($sp)
 /* 020C */ beqz   $t6, .L3EC
 /* 0210 */ lw     $s2, 0x8($s0)
-/* 0214 */ lw     $t9, GOT_func_80035000($gp)
+/* 0214 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0218 */ lui    $at, 0x3F80
 /* 021C */ mtc1   $at, $f4
 /* 0220 */ lw     $t7, 0x48($sp)
@@ -237,12 +237,12 @@ glabel InfoPoint_print
 /* 02B4 */ lw     $gp, 0x30($sp)
 /* 02B8 */ addiu  $a0, $zero, 0x6
 /* 02BC */ addiu  $a1, $zero, 0x1
-/* 02C0 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 02C0 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x30($sp)
 /* 02D0 */ addiu  $a0, $zero, 0x6
-/* 02D4 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 02D4 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x30($sp)
@@ -259,7 +259,7 @@ glabel InfoPoint_print
 /* 030C */ lw     $gp, 0x30($sp)
 /* 0310 */ lw     $a0, 0x3C($sp)
 /* 0314 */ lw     $a1, 0x40($sp)
-/* 0318 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0318 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 031C */ lw     $a2, 0x44($sp)
 /* 0320 */ addiu  $a3, $zero, 0x6
 /* 0324 */ jalr   $t9
@@ -276,7 +276,7 @@ glabel InfoPoint_print
 /* 034C */ addu   $t7, $t6, $s0
 /* 0350 */ lw     $a3, 0x0($t7)
 /* 0354 */ sw     $t9, 0x14($sp)
-/* 0358 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0358 */ lw     $t9, GOT_fontAddText($gp)
 /* 035C */ sw     $t8, 0x10($sp)
 /* 0360 */ addiu  $a0, $zero, 0x6
 /* 0364 */ addiu  $a1, $zero, -0x8000
@@ -285,7 +285,7 @@ glabel InfoPoint_print
 /* 0370 */ lw     $gp, 0x30($sp)
 /* 0374 */ addiu  $a0, $zero, 0x6
 /* 0378 */ addiu  $a1, $zero, 0x1
-/* 037C */ lw     $t9, GOT_func_8000DB50($gp)
+/* 037C */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ lw     $gp, 0x30($sp)
@@ -307,7 +307,7 @@ glabel InfoPoint_print
 /* 03C8 */ bnez   $at, .L340
 /* 03CC */ lw     $gp, 0x30($sp)
 .L3D0:
-/* 03D0 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 03D0 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 03D4 */ lw     $a0, 0x3C($sp)
 /* 03D8 */ lw     $a1, 0x40($sp)
 /* 03DC */ lw     $a2, 0x44($sp)
@@ -419,7 +419,7 @@ glabel InfoPoint_func_520
 /* 0534 */ sw     $gp, 0x18($sp)
 /* 0538 */ sw     $a1, 0x2C($sp)
 /* 053C */ or     $a3, $a2, $zero
-/* 0540 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0540 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0544 */ lw     $a1, 0x2C($sp)
 /* 0548 */ or     $a2, $zero, $zero
 /* 054C */ sw     $a3, 0x30($sp)

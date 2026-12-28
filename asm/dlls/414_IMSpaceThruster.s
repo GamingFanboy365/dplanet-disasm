@@ -15,14 +15,14 @@ dll_export IMSpaceThruster_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8001AF04, 0x10
-got_import func_8001AFCC, 0x14
+got_import modelSetMorph, 0x10
+got_import modelSetMorphAmount, 0x14
 got_import mmAlloc, 0x18
-got_import func_800126E0, 0x1C
+got_import queueReadFilePart, 0x1C
 got_import gDLL_newlfx, 0x20
 got_import D_8008C950, 0x24
-got_import func_800348A0, 0x28
-got_import func_80035000, 0x2C
+got_import objFindTexture, 0x28
+got_import objDrawModel, 0x2C
 got_import mmFree, 0x30
 dll_gp_relocs
     .word IMSpaceThruster_setup
@@ -98,7 +98,7 @@ glabel IMSpaceThruster_setup
 .LCC:
 /* 00CC */ lb     $t3, 0xAD($s0)
 /* 00D0 */ lw     $t2, 0x7C($s0)
-/* 00D4 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 00D4 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 00D8 */ sll    $t4, $t3, 2
 /* 00DC */ addu   $t5, $t2, $t4
 /* 00E0 */ lw     $a0, 0x0($t5)
@@ -112,7 +112,7 @@ glabel IMSpaceThruster_setup
 /* 0100 */ lw     $gp, 0x28($sp)
 /* 0104 */ lw     $a0, 0x38($sp)
 /* 0108 */ or     $a1, $zero, $zero
-/* 010C */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 010C */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 0110 */ lui    $a2, 0x3F80
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
@@ -141,7 +141,7 @@ glabel IMSpaceThruster_setup
 /* 0174 */ sll    $t9, $a2, 2
 /* 0178 */ addu   $t9, $t9, $a2
 /* 017C */ sll    $a2, $t9, 3
-/* 0180 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0180 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0184 */ addiu  $a1, $zero, 0xC
 /* 0188 */ addiu  $a3, $zero, 0x28
 /* 018C */ jalr   $t9
@@ -157,7 +157,7 @@ glabel IMSpaceThruster_setup
 /* 01B4 */ sw     $v0, 0x8($s1)
 /* 01B8 */ lw     $t0, 0x30($sp)
 /* 01BC */ lw     $t1, GOT_data($gp)
-/* 01C0 */ lw     $t9, GOT_func_800126E0($gp)
+/* 01C0 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 01C4 */ or     $a0, $v0, $zero
 /* 01C8 */ addiu  $t1, $t1, %lo(data_C)
 /* 01CC */ addu   $t3, $t0, $t1
@@ -221,7 +221,7 @@ glabel IMSpaceThruster_control
 /* 02A0 */ addiu  $a1, $zero, -0x1
 /* 02A4 */ lb     $t3, 0xAD($s1)
 /* 02A8 */ lw     $t2, 0x7C($s1)
-/* 02AC */ lw     $t9, GOT_func_8001AF04($gp)
+/* 02AC */ lw     $t9, GOT_modelSetMorph($gp)
 /* 02B0 */ sll    $t4, $t3, 2
 /* 02B4 */ addu   $t5, $t2, $t4
 /* 02B8 */ lw     $a0, 0x0($t5)
@@ -280,7 +280,7 @@ glabel IMSpaceThruster_control
 /* 037C */ lui    $a3, 0x3E4C
 /* 0380 */ sll    $t9, $t8, 2
 /* 0384 */ addu   $t1, $t7, $t9
-/* 0388 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 0388 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 038C */ lw     $a0, 0x0($t1)
 /* 0390 */ addiu  $t2, $zero, 0x10
 /* 0394 */ sw     $t2, 0x14($sp)
@@ -380,7 +380,7 @@ glabel IMSpaceThruster_control
 /* 04E8 */ nop
 /* 04EC */ lw     $gp, 0x28($sp)
 .L4F0:
-/* 04F0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 04F0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 04F4 */ or     $a0, $s1, $zero
 /* 04F8 */ or     $a1, $zero, $zero
 /* 04FC */ jalr   $t9
@@ -401,7 +401,7 @@ glabel IMSpaceThruster_control
 .L538:
 /* 0538 */ negu   $t8, $s0
 /* 053C */ sh     $t8, 0xA($v1)
-/* 0540 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0540 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0544 */ or     $a0, $s1, $zero
 /* 0548 */ addiu  $a1, $zero, 0x1
 /* 054C */ jalr   $t9
@@ -449,7 +449,7 @@ glabel IMSpaceThruster_print
 /* 05D4 */ lui    $at, 0x3F80
 /* 05D8 */ beql   $t6, $zero, .L5FC
 /* 05DC */ lw     $ra, 0x24($sp)
-/* 05E0 */ lw     $t9, GOT_func_80035000($gp)
+/* 05E0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05E4 */ mtc1   $at, $f18
 /* 05E8 */ sw     $t7, 0x10($sp)
 /* 05EC */ jalr   $t9

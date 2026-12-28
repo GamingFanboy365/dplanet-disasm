@@ -15,14 +15,14 @@ dll_export KT_RexFloorSwit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
 got_import D_8008C958, 0x18
 got_import gDLL_partfx, 0x1C
-got_import func_80014670, 0x20
+got_import bitTableSet, 0x20
 got_import gDLL_amsfx, 0x24
 got_import func_80036F6C, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import gDLL_curves, 0x30
 dll_gp_relocs
     .word KT_RexFloorSwit_setup
@@ -99,7 +99,7 @@ glabel KT_RexFloorSwit_control
 /* 00CC */ lw     $v0, 0x4C($s1)
 /* 00D0 */ lw     $s0, 0xB8($s1)
 /* 00D4 */ sw     $t6, 0xE0($s1)
-/* 00D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00DC */ lh     $a0, 0x1C($v0)
 /* 00E0 */ sw     $v0, 0x54($sp)
 /* 00E4 */ jalr   $t9
@@ -107,7 +107,7 @@ glabel KT_RexFloorSwit_control
 /* 00EC */ lw     $gp, 0x30($sp)
 /* 00F0 */ sw     $v0, 0xDC($s1)
 /* 00F4 */ or     $a0, $s1, $zero
-/* 00F8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00F8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00FC */ or     $a1, $zero, $zero
 /* 0100 */ or     $a2, $zero, $zero
 /* 0104 */ jalr   $t9
@@ -152,7 +152,7 @@ glabel KT_RexFloorSwit_control
 /* 0198 */ sub.s  $f16, $f4, $f8
 /* 019C */ addiu  $a0, $zero, 0x572
 /* 01A0 */ swc1   $f16, 0x10($s1)
-/* 01A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x30($sp)
@@ -198,7 +198,7 @@ glabel KT_RexFloorSwit_control
 /* 0240 */ sub.s  $f8, $f18, $f10
 /* 0244 */ addiu  $a0, $zero, 0x572
 /* 0248 */ swc1   $f8, 0x10($s1)
-/* 024C */ lw     $t9, GOT_func_800147EC($gp)
+/* 024C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x30($sp)
@@ -395,7 +395,7 @@ glabel KT_RexFloorSwit_control
 /* 0524 */ add.s  $f16, $f16, $f10
 .L528:
 /* 0528 */ swc1   $f16, 0xC($s0)
-/* 052C */ lw     $t9, GOT_func_800147EC($gp)
+/* 052C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0530 */ lh     $a0, 0x1A($v0)
 /* 0534 */ jalr   $t9
 /* 0538 */ nop
@@ -404,7 +404,7 @@ glabel KT_RexFloorSwit_control
 /* 0544 */ lw     $gp, 0x30($sp)
 /* 0548 */ beqz   $at, .L578
 /* 054C */ andi   $a1, $v0, 0xFF
-/* 0550 */ lw     $t9, GOT_func_80014670($gp)
+/* 0550 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0554 */ lw     $t7, 0x54($sp)
 /* 0558 */ addiu  $a1, $a1, 0x1
 /* 055C */ andi   $t8, $a1, 0xFF
@@ -454,13 +454,13 @@ glabel KT_RexFloorSwit_control
 .L5F4:
 /* 05F4 */ beql   $t3, $zero, .L6BC
 /* 05F8 */ lb     $t7, 0x8($s0)
-/* 05FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 05FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0600 */ addiu  $a0, $zero, 0x55A
 /* 0604 */ jalr   $t9
 /* 0608 */ nop
 /* 060C */ beqz   $v0, .L648
 /* 0610 */ lw     $gp, 0x30($sp)
-/* 0614 */ lw     $t9, GOT_func_80014670($gp)
+/* 0614 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0618 */ addiu  $a0, $zero, 0x55A
 /* 061C */ or     $a1, $zero, $zero
 /* 0620 */ jalr   $t9
@@ -468,13 +468,13 @@ glabel KT_RexFloorSwit_control
 /* 0628 */ lw     $gp, 0x30($sp)
 /* 062C */ addiu  $a0, $zero, 0x55B
 /* 0630 */ addiu  $a1, $zero, 0x1
-/* 0634 */ lw     $t9, GOT_func_80014670($gp)
+/* 0634 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ b      .L678
 /* 0644 */ lw     $gp, 0x30($sp)
 .L648:
-/* 0648 */ lw     $t9, GOT_func_80014670($gp)
+/* 0648 */ lw     $t9, GOT_bitTableSet($gp)
 /* 064C */ addiu  $a0, $zero, 0x55A
 /* 0650 */ addiu  $a1, $zero, 0x1
 /* 0654 */ jalr   $t9
@@ -482,12 +482,12 @@ glabel KT_RexFloorSwit_control
 /* 065C */ lw     $gp, 0x30($sp)
 /* 0660 */ addiu  $a0, $zero, 0x55B
 /* 0664 */ or     $a1, $zero, $zero
-/* 0668 */ lw     $t9, GOT_func_80014670($gp)
+/* 0668 */ lw     $t9, GOT_bitTableSet($gp)
 /* 066C */ jalr   $t9
 /* 0670 */ nop
 /* 0674 */ lw     $gp, 0x30($sp)
 .L678:
-/* 0678 */ lw     $t9, GOT_func_80014670($gp)
+/* 0678 */ lw     $t9, GOT_bitTableSet($gp)
 /* 067C */ addiu  $a0, $zero, 0x55C
 /* 0680 */ addiu  $a1, $zero, 0x1
 /* 0684 */ jalr   $t9
@@ -497,7 +497,7 @@ glabel KT_RexFloorSwit_control
 /* 0694 */ or     $a1, $zero, $zero
 /* 0698 */ andi   $t5, $t4, 0xFFF7
 /* 069C */ sb     $t5, 0x14($s0)
-/* 06A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 06A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06A4 */ lw     $t6, 0x54($sp)
 /* 06A8 */ jalr   $t9
 /* 06AC */ lh     $a0, 0x1A($t6)
@@ -508,7 +508,7 @@ glabel KT_RexFloorSwit_control
 /* 06BC */ lb     $t8, 0x9($s0)
 /* 06C0 */ beql   $t7, $t8, .L6E4
 /* 06C4 */ lb     $t9, 0x4B($sp)
-/* 06C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 06C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06CC */ lw     $t0, 0x54($sp)
 /* 06D0 */ or     $a1, $zero, $zero
 /* 06D4 */ jalr   $t9
@@ -725,7 +725,7 @@ glabel KT_RexFloorSwit_print
 /* 09B8 */ lw     $gp, 0x20($sp)
 /* 09BC */ lui    $at, 0x3F80
 /* 09C0 */ mtc1   $at, $f4
-/* 09C4 */ lw     $t9, GOT_func_80035000($gp)
+/* 09C4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 09C8 */ lw     $t8, 0x38($sp)
 /* 09CC */ lw     $a0, 0x28($sp)
 /* 09D0 */ lw     $a1, 0x2C($sp)

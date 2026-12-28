@@ -15,13 +15,13 @@ dll_export FireFlyLantern_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_800147EC, 0x14
-got_import func_80022338, 0x18
-got_import func_80031080, 0x1C
-got_import func_80014670, 0x20
-got_import func_800233F4, 0x24
-got_import func_800213EC, 0x28
+got_import objGetPlayer, 0x10
+got_import bitTableGet, 0x14
+got_import objDelete, 0x18
+got_import objRemoveFromGroup, 0x1C
+got_import bitTableSet, 0x20
+got_import objNewPlacement, 0x24
+got_import objCreate, 0x28
 dll_gp_relocs
     .word FireFlyLantern_setup
     .word FireFlyLantern_control
@@ -62,7 +62,7 @@ glabel FireFlyLantern_setup
 /* 0050 */ lw     $s2, 0xB8($s3)
 /* 0054 */ addiu  $t6, $t6, %lo(FireFlyLantern_func_238)
 /* 0058 */ sw     $t6, 0xBC($s3)
-/* 005C */ lw     $t9, GOT_func_80023914($gp)
+/* 005C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lh     $t7, 0x46($v0)
@@ -75,7 +75,7 @@ glabel FireFlyLantern_setup
 .L84:
 /* 0084 */ sh     $t9, 0x52($s2)
 .L88:
-/* 0088 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0088 */ lw     $t9, GOT_bitTableGet($gp)
 /* 008C */ lh     $a0, 0x52($s2)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
@@ -134,7 +134,7 @@ glabel FireFlyLantern_control
 /* 0154 */ blez   $t9, .L184
 /* 0158 */ nop
 .L15C:
-/* 015C */ lw     $t9, GOT_func_80022338($gp)
+/* 015C */ lw     $t9, GOT_objDelete($gp)
 /* 0160 */ lw     $a0, 0x0($s1)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
@@ -145,7 +145,7 @@ glabel FireFlyLantern_control
 /* 017C */ bnez   $at, .L15C
 /* 0180 */ lw     $gp, 0x20($sp)
 .L184:
-/* 0184 */ lw     $t9, GOT_func_80022338($gp)
+/* 0184 */ lw     $t9, GOT_objDelete($gp)
 /* 0188 */ lw     $a0, 0x28($sp)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
@@ -182,7 +182,7 @@ glabel FireFlyLantern_free
 /* 01E4 */ sw     $ra, 0x1C($sp)
 /* 01E8 */ sw     $gp, 0x18($sp)
 /* 01EC */ sw     $a1, 0x24($sp)
-/* 01F0 */ lw     $t9, GOT_func_80031080($gp)
+/* 01F0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 01F4 */ addiu  $a1, $zero, 0x11
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
@@ -251,7 +251,7 @@ glabel FireFlyLantern_func_238
 /* 02D4 */ addiu  $t1, $v0, -0x1
 .L2D8:
 /* 02D8 */ sb     $t1, 0x50($s1)
-/* 02DC */ lw     $t9, GOT_func_80014670($gp)
+/* 02DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02E0 */ andi   $a1, $t1, 0xFF
 /* 02E4 */ lh     $a0, 0x52($s1)
 /* 02E8 */ jalr   $t9
@@ -313,7 +313,7 @@ glabel FireFlyLantern_func_39C
 /* 03AC */ sw     $ra, 0x24($sp)
 /* 03B0 */ sw     $gp, 0x20($sp)
 /* 03B4 */ sw     $a0, 0x28($sp)
-/* 03B8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03B8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03BC */ addiu  $a0, $zero, 0x24
 /* 03C0 */ addiu  $a1, $zero, 0x43C
 /* 03C4 */ jalr   $t9
@@ -350,7 +350,7 @@ glabel FireFlyLantern_func_39C
 /* 0440 */ sh     $t4, 0x1C($v0)
 /* 0444 */ sb     $t5, 0x18($v0)
 /* 0448 */ swc1   $f16, 0x10($v0)
-/* 044C */ lw     $t9, GOT_func_800213EC($gp)
+/* 044C */ lw     $t9, GOT_objCreate($gp)
 /* 0450 */ lw     $t6, 0x30($v1)
 /* 0454 */ addiu  $a1, $zero, 0x5
 /* 0458 */ addiu  $a2, $zero, -0x1

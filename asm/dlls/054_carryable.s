@@ -1,60 +1,61 @@
-# DLL 54 (id 0x36): unk
+# DLL 54 (id 0x36): carryable (objects the player can pick up, carry and drop)
 # text 0x8D0, rodata 0x10, data 0x0, bss 0x0
 .include "dll.inc"
 
 dll_header 12, 1, 0
-dll_ctor   dll54_ctor
-dll_dtor   dll54_dtor
-dll_export dll54_func_18  # 0
-dll_export dll54_func_64  # 1
-dll_export dll54_func_5DC  # 2
-dll_export dll54_func_664  # 3
-dll_export dll54_func_6A0  # 4
-dll_export dll54_func_6AC  # 5
-dll_export dll54_func_6C0  # 6
-dll_export dll54_func_6CC  # 7
-dll_export dll54_func_704  # 8
-dll_export dll54_func_73C  # 9
-dll_export dll54_func_760  # 10
-dll_export dll54_func_798  # 11
+dll_ctor   carryable_ctor
+dll_dtor   carryable_dtor
+dll_export carryableInit  # 0
+dll_export carryableUpdate  # 1
+dll_export carryableIsDrawn  # 2
+dll_export carryableFree  # 3
+dll_export carryable_func_6A0  # 4
+dll_export carryable_func_6AC  # 5
+dll_export carryable_func_6C0  # 6
+dll_export carryableSetFalls  # 7
+dll_export carryable_func_704  # 8
+dll_export carryable_func_73C  # 9
+dll_export carryable_func_760  # 10
+dll_export carryableDrop  # 11
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80023914, 0x14
-got_import func_800267C4, 0x18
+got_import objAddToGroup, 0x10
+got_import objGetPlayer, 0x14
+got_import objHitsClearFlag40, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80057F1C, 0x20
+got_import hitTrackGetHeights, 0x20
 got_import func_8002681C, 0x24
-got_import func_80010D50, 0x28
-got_import func_8001125C, 0x2C
+got_import joyGetPressed, 0x28
+got_import joyMaskButtons, 0x2C
 got_import gDLL_amsfx, 0x30
-got_import func_8004B984, 0x34
-got_import func_8003168C, 0x38
-got_import func_80031080, 0x3C
+got_import mapSaveObjectPosition, 0x34
+got_import objSendMessage, 0x38
+got_import objRemoveFromGroup, 0x3C
 dll_gp_relocs
-    .word dll54_func_18
-    .word dll54_func_64
-    .word dll54_func_664
-    .word dll54_func_798
-    .word dll54_func_838
+    .word carryableInit
+    .word carryableUpdate
+    .word carryableFree
+    .word carryableDrop
+    .word carryableCheckPickup
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll54_ctor
+glabel carryable_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll54_dtor
+glabel carryable_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Adds the object to group 0x12 and sets a value.
 # export 0
-glabel dll54_func_18
+glabel carryableInit
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -63,7 +64,7 @@ glabel dll54_func_18
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 003C */ addiu  $a1, $zero, 0x12
 /* 0040 */ jalr   $t9
 /* 0044 */ nop
@@ -75,8 +76,9 @@ glabel dll54_func_18
 /* 005C */ jr     $ra
 /* 0060 */ addiu  $sp, $sp, 0x20
 
+# Pick up, fall to the ground, carry and drop with the A button.
 # export 1
-glabel dll54_func_64
+glabel carryableUpdate
 /* 0064 */ lui    $gp, 0x0
 /* 0068 */ ori    $gp, $gp, 0x0
 /* 006C */ nop
@@ -91,7 +93,7 @@ glabel dll54_func_64
 /* 0090 */ sb     $zero, 0x8($s0)
 /* 0094 */ andi   $t7, $t6, 0xFFFE
 /* 0098 */ sb     $t7, 0x7($s0)
-/* 009C */ lw     $t9, GOT_func_80023914($gp)
+/* 009C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lb     $t8, 0x5($s0)
@@ -102,7 +104,7 @@ glabel dll54_func_64
 /* 00BC */ lw     $t9, GOT_text($gp)
 /* 00C0 */ or     $a0, $s1, $zero
 /* 00C4 */ or     $a2, $s0, $zero
-/* 00C8 */ addiu  $t9, $t9, %lo(dll54_func_838)
+/* 00C8 */ addiu  $t9, $t9, %lo(carryableCheckPickup)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x30($sp)
@@ -119,7 +121,7 @@ glabel dll54_func_64
 .L100:
 /* 0100 */ bnel   $t6, $zero, .L5C8
 /* 0104 */ lb     $v0, 0x5($s0)
-/* 0108 */ lw     $t9, GOT_func_800267C4($gp)
+/* 0108 */ lw     $t9, GOT_objHitsClearFlag40($gp)
 /* 010C */ or     $a0, $s1, $zero
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
@@ -149,7 +151,7 @@ glabel dll54_func_64
 /* 0174 */ add.s  $f18, $f8, $f10
 /* 0178 */ swc1   $f18, 0x10($s1)
 .L17C:
-/* 017C */ lw     $t9, GOT_func_80057F1C($gp)
+/* 017C */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0180 */ lw     $a1, 0xC($s1)
 /* 0184 */ lw     $a2, 0x10($s1)
 /* 0188 */ lw     $a3, 0x14($s1)
@@ -356,13 +358,13 @@ glabel dll54_func_64
 /* 0464 */ or     $a0, $zero, $zero
 /* 0468 */ ori    $t3, $t9, 0x8
 /* 046C */ sb     $t3, 0xAF($s1)
-/* 0470 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0470 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0474 */ jalr   $t9
 /* 0478 */ nop
 /* 047C */ andi   $t4, $v0, 0x8000
 /* 0480 */ beqz   $t4, .L510
 /* 0484 */ lw     $gp, 0x30($sp)
-/* 0488 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0488 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 048C */ or     $a0, $zero, $zero
 /* 0490 */ ori    $a1, $zero, 0x8000
 /* 0494 */ jalr   $t9
@@ -421,7 +423,7 @@ glabel dll54_func_64
 /* 0558 */ lui    $at, 0x4120
 /* 055C */ lwc1   $f8, 0x10($s1)
 /* 0560 */ mtc1   $at, $f10
-/* 0564 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0564 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0568 */ lwc1   $f4, 0x14($s1)
 /* 056C */ add.s  $f18, $f8, $f10
 /* 0570 */ lw     $a0, 0x4C($s1)
@@ -440,7 +442,7 @@ glabel dll54_func_64
 /* 059C */ lw     $a0, 0x6C($sp)
 /* 05A0 */ lh     $t5, 0x2($s0)
 /* 05A4 */ lh     $t7, 0x0($s0)
-/* 05A8 */ lw     $t9, GOT_func_8003168C($gp)
+/* 05A8 */ lw     $t9, GOT_objSendMessage($gp)
 /* 05AC */ sll    $t6, $t5, 16
 /* 05B0 */ andi   $t8, $t7, 0xFFFF
 /* 05B4 */ or     $a3, $t6, $t8
@@ -456,8 +458,9 @@ glabel dll54_func_64
 /* 05D4 */ jr     $ra
 /* 05D8 */ addiu  $sp, $sp, 0x70
 
+# Is the object to be drawn while carried?
 # export 2
-glabel dll54_func_5DC
+glabel carryableIsDrawn
 /* 05DC */ lw     $t6, 0x50($a0)
 /* 05E0 */ addiu  $at, $zero, 0x2
 /* 05E4 */ lh     $t7, 0x48($t6)
@@ -498,15 +501,16 @@ glabel dll54_func_5DC
 /* 065C */ jr     $ra
 /* 0660 */ nop
 
+# Takes the object out of group 0x12.
 # export 3
-glabel dll54_func_664
+glabel carryableFree
 /* 0664 */ lui    $gp, 0x0
 /* 0668 */ ori    $gp, $gp, 0x0
 /* 066C */ nop
 /* 0670 */ addiu  $sp, $sp, -0x20
 /* 0674 */ sw     $ra, 0x1C($sp)
 /* 0678 */ sw     $gp, 0x18($sp)
-/* 067C */ lw     $t9, GOT_func_80031080($gp)
+/* 067C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0680 */ addiu  $a1, $zero, 0x12
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
@@ -517,13 +521,13 @@ glabel dll54_func_664
 /* 069C */ nop
 
 # export 4
-glabel dll54_func_6A0
+glabel carryable_func_6A0
 /* 06A0 */ lb     $v0, 0x5($a0)
 /* 06A4 */ jr     $ra
 /* 06A8 */ nop
 
 # export 5
-glabel dll54_func_6AC
+glabel carryable_func_6AC
 /* 06AC */ lbu    $v0, 0x7($a0)
 /* 06B0 */ andi   $t6, $v0, 0x1
 /* 06B4 */ or     $v0, $t6, $zero
@@ -531,13 +535,14 @@ glabel dll54_func_6AC
 /* 06BC */ nop
 
 # export 6
-glabel dll54_func_6C0
+glabel carryable_func_6C0
 /* 06C0 */ lbu    $v0, 0x8($a0)
 /* 06C4 */ jr     $ra
 /* 06C8 */ nop
 
+# Does it fall to the ground?
 # export 7
-glabel dll54_func_6CC
+glabel carryableSetFalls
 /* 06CC */ sw     $a1, 0x4($sp)
 /* 06D0 */ andi   $t6, $a1, 0xFF
 /* 06D4 */ or     $a1, $t6, $zero
@@ -555,7 +560,7 @@ glabel dll54_func_6CC
 /* 0700 */ nop
 
 # export 8
-glabel dll54_func_704
+glabel carryable_func_704
 /* 0704 */ sw     $a1, 0x4($sp)
 /* 0708 */ andi   $t6, $a1, 0xFF
 /* 070C */ or     $a1, $t6, $zero
@@ -573,7 +578,7 @@ glabel dll54_func_704
 /* 0738 */ nop
 
 # export 9
-glabel dll54_func_73C
+glabel carryable_func_73C
 /* 073C */ lbu    $t6, 0x7($a0)
 /* 0740 */ or     $v0, $zero, $zero
 /* 0744 */ andi   $t7, $t6, 0x4
@@ -586,7 +591,7 @@ glabel dll54_func_73C
 /* 075C */ nop
 
 # export 10
-glabel dll54_func_760
+glabel carryable_func_760
 /* 0760 */ sw     $a1, 0x4($sp)
 /* 0764 */ andi   $t6, $a1, 0xFF
 /* 0768 */ or     $a1, $t6, $zero
@@ -603,8 +608,9 @@ glabel dll54_func_760
 /* 0790 */ jr     $ra
 /* 0794 */ nop
 
+# Makes the player let go of the object.
 # export 11
-glabel dll54_func_798
+glabel carryableDrop
 /* 0798 */ lui    $gp, 0x0
 /* 079C */ ori    $gp, $gp, 0x0
 /* 07A0 */ nop
@@ -613,7 +619,7 @@ glabel dll54_func_798
 /* 07AC */ sw     $gp, 0x18($sp)
 /* 07B0 */ sw     $a0, 0x28($sp)
 /* 07B4 */ sw     $a1, 0x2C($sp)
-/* 07B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 07B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
 /* 07C4 */ lw     $t6, 0x2C($sp)
@@ -647,7 +653,8 @@ glabel dll54_func_798
 /* 0830 */ jr     $ra
 /* 0834 */ nop
 
-glabel dll54_func_838
+# Was the A button pressed next to the object?
+glabel carryableCheckPickup
 /* 0838 */ lui    $gp, 0x0
 /* 083C */ ori    $gp, $gp, 0x0
 /* 0840 */ nop
@@ -674,7 +681,7 @@ glabel dll54_func_838
 /* 0894 */ bnel   $t4, $zero, .L8C0
 /* 0898 */ or     $v0, $v1, $zero
 /* 089C */ sh     $zero, 0x0($a2)
-/* 08A0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 08A0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 08A4 */ or     $a0, $zero, $zero
 /* 08A8 */ ori    $a1, $zero, 0x8000
 /* 08AC */ jalr   $t9

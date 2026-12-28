@@ -5,82 +5,82 @@
 dll_header 23, 1, 1
 dll_ctor   objfsa_ctor
 dll_dtor   objfsa_dtor
-dll_export objfsa_func_18  # 0
-dll_export objfsa_func_90  # 1
-dll_export objfsa_func_5E0  # 2
+dll_export objfsaInit  # 0
+dll_export objfsaUpdate  # 1
+dll_export objfsaRerun  # 2
 dll_export objfsa_func_75C  # 3
-dll_export objfsa_func_778  # 4
-dll_export objfsa_func_1F64  # 5
-dll_export objfsa_func_20CC  # 6
-dll_export objfsa_func_C84  # 7
-dll_export objfsa_func_E60  # 8
-dll_export objfsa_func_ED4  # 9
-dll_export objfsa_func_F78  # 10
-dll_export objfsa_func_1008  # 11
-dll_export objfsa_func_1120  # 12
-dll_export objfsa_func_11BC  # 13
-dll_export objfsa_func_1280  # 14
-dll_export objfsa_func_12F4  # 15
-dll_export objfsa_func_13F4  # 16
-dll_export objfsa_func_15D0  # 17
+dll_export objfsaSetState  # 4
+dll_export objfsaStickToPoint  # 5
+dll_export objfsaStickToPointRange  # 6
+dll_export objfsaAnimate  # 7
+dll_export objfsaTurnByStick  # 8
+dll_export objfsaMoveToTarget  # 9
+dll_export objfsaTurnToTarget  # 10
+dll_export objfsaTurnToEnemy  # 11
+dll_export objfsaEventSound  # 12
+dll_export objfsaEventSoundEx  # 13
+dll_export objfsaFindCurve  # 14
+dll_export objfsaFollowCurve  # 15
+dll_export objfsaStickToSpeed  # 16
+dll_export objfsaClearSpeed  # 17
 dll_export objfsa_func_1600  # 18
-dll_export objfsa_func_162C  # 19
-dll_export objfsa_func_1824  # 20
-dll_export objfsa_func_1978  # 21
+dll_export objfsaWalkAnim  # 19
+dll_export objfsaPlayModgfx  # 20
+dll_export objfsaPlayPartfx  # 21
 dll_export objfsa_func_13E4  # 22
 dll_header_end
 
 dll_got
 got_import sqrtf, 0x10
 got_import gDLL_objcollide, 0x14
-got_import func_8003168C, 0x18
+got_import objSendMessage, 0x18
 got_import sinCosF_A, 0x1C
 got_import sinCosF_B, 0x20
 got_import D_8008C958, 0x24
-got_import func_80024108, 0x28
-got_import func_80025780, 0x2C
+got_import objAdvanceAnim, 0x28
+got_import objHandleAnimEvents, 0x2C
 got_import arctan2f, 0x30
 got_import gDLL_amsfx, 0x34
 got_import gDLL_curves, 0x38
-got_func   objfsa_func_1F64, 0x3C
+got_func   objfsaStickToPoint, 0x3C
 got_func   objfsa_func_13E4, 0x40
-got_import func_80023D30, 0x44
-got_import func_8002493C, 0x48
-got_import func_80025540, 0x4C
+got_import objSetAnim, 0x44
+got_import objCalcAnimSpeed, 0x48
+got_import objSetBlendAnim, 0x4C
 got_import dllLoad, 0x50
 got_import dllFree, 0x54
 got_import gDLL_partfx, 0x58
 got_import mtxfFromTransform, 0x5C
 got_import mtxfTransformPoint, 0x60
-got_import func_800239C0, 0x64
+got_import objMove, 0x64
 dll_gp_relocs
-    .word objfsa_func_18
-    .word objfsa_func_90
-    .word objfsa_func_5E0
+    .word objfsaInit
+    .word objfsaUpdate
+    .word objfsaRerun
     .word objfsa_func_75C
-    .word objfsa_func_778
-    .word objfsa_func_81C
-    .word objfsa_func_B34
-    .word objfsa_func_C84
-    .word objfsa_func_E60
-    .word objfsa_func_ED4
-    .word objfsa_func_F78
-    .word objfsa_func_1008
-    .word objfsa_func_1120
-    .word objfsa_func_11BC
-    .word objfsa_func_1280
-    .word objfsa_func_12F4
-    .word objfsa_func_13F4
-    .word objfsa_func_15D0
+    .word objfsaSetState
+    .word objfsaRunMoveStates
+    .word objfsaRunLogicStates
+    .word objfsaAnimate
+    .word objfsaTurnByStick
+    .word objfsaMoveToTarget
+    .word objfsaTurnToTarget
+    .word objfsaTurnToEnemy
+    .word objfsaEventSound
+    .word objfsaEventSoundEx
+    .word objfsaFindCurve
+    .word objfsaFollowCurve
+    .word objfsaStickToSpeed
+    .word objfsaClearSpeed
     .word objfsa_func_1600
-    .word objfsa_func_162C
-    .word objfsa_func_1824
-    .word objfsa_func_1978
-    .word objfsa_func_1AC4
-    .word objfsa_func_1C70
-    .word objfsa_func_1E30
-    .word objfsa_func_1F64
-    .word objfsa_func_20CC
+    .word objfsaWalkAnim
+    .word objfsaPlayModgfx
+    .word objfsaPlayPartfx
+    .word objfsaReadStick
+    .word objfsaMove
+    .word objfsaMakeAxes
+    .word objfsaStickToPoint
+    .word objfsaStickToPointRange
 dll_data_relocs
 dll_got_end
 
@@ -96,8 +96,9 @@ glabel objfsa_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Clears the state record and sets the number of states.
 # export 0
-glabel objfsa_func_18
+glabel objfsaInit
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -130,8 +131,9 @@ glabel objfsa_func_18
 /* 0088 */ jr     $ra
 /* 008C */ nop
 
+# Per frame: pad, both state machines, movement and collision.
 # export 1
-glabel objfsa_func_90
+glabel objfsaUpdate
 /* 0090 */ lui    $gp, 0x0
 /* 0094 */ ori    $gp, $gp, 0x0
 /* 0098 */ nop
@@ -181,7 +183,7 @@ glabel objfsa_func_90
 /* 0140 */ lw     $t9, GOT_text($gp)
 /* 0144 */ or     $a1, $s0, $zero
 /* 0148 */ lw     $a2, 0x58($sp)
-/* 014C */ addiu  $t9, $t9, %lo(objfsa_func_B34)
+/* 014C */ addiu  $t9, $t9, %lo(objfsaRunLogicStates)
 /* 0150 */ jalr   $t9
 /* 0154 */ lw     $a3, 0x64($sp)
 /* 0158 */ lh     $t9, 0x322($s0)
@@ -216,7 +218,7 @@ glabel objfsa_func_90
 /* 01C4 */ lw     $t9, GOT_text($gp)
 /* 01C8 */ or     $a0, $s1, $zero
 /* 01CC */ or     $a1, $s0, $zero
-/* 01D0 */ addiu  $t9, $t9, %lo(objfsa_func_1E30)
+/* 01D0 */ addiu  $t9, $t9, %lo(objfsaMakeAxes)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ lw     $gp, 0x20($sp)
@@ -224,7 +226,7 @@ glabel objfsa_func_90
 /* 01E0 */ lw     $t9, GOT_text($gp)
 /* 01E4 */ or     $a0, $s1, $zero
 /* 01E8 */ or     $a1, $s0, $zero
-/* 01EC */ addiu  $t9, $t9, %lo(objfsa_func_1AC4)
+/* 01EC */ addiu  $t9, $t9, %lo(objfsaReadStick)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $t7, 0x0($s0)
@@ -244,7 +246,7 @@ glabel objfsa_func_90
 /* 0230 */ lw     $at, GOT_bss($gp)
 /* 0234 */ sw     $t0, 0x0($s0)
 /* 0238 */ sb     $zero, 0x340($s0)
-/* 023C */ addiu  $t9, $t9, %lo(objfsa_func_81C)
+/* 023C */ addiu  $t9, $t9, %lo(objfsaRunMoveStates)
 /* 0240 */ lw     $a3, 0x60($sp)
 /* 0244 */ lw     $a2, 0x58($sp)
 /* 0248 */ or     $a0, $s1, $zero
@@ -287,7 +289,7 @@ glabel objfsa_func_90
 /* 02D8 */ lw     $t9, GOT_text($gp)
 /* 02DC */ or     $a0, $s1, $zero
 /* 02E0 */ or     $a1, $s0, $zero
-/* 02E4 */ addiu  $t9, $t9, %lo(objfsa_func_1C70)
+/* 02E4 */ addiu  $t9, $t9, %lo(objfsaMove)
 /* 02E8 */ jalr   $t9
 /* 02EC */ lw     $a2, 0x58($sp)
 /* 02F0 */ lw     $gp, 0x20($sp)
@@ -477,7 +479,7 @@ glabel objfsa_func_90
 /* 05A8 */ lb     $v0, 0x341($s0)
 /* 05AC */ beql   $t7, $v0, .L5D0
 /* 05B0 */ lw     $ra, 0x24($sp)
-/* 05B4 */ lw     $t9, GOT_func_8003168C($gp)
+/* 05B4 */ lw     $t9, GOT_objSendMessage($gp)
 /* 05B8 */ or     $a3, $v0, $zero
 /* 05BC */ addiu  $a1, $zero, 0xB
 /* 05C0 */ jalr   $t9
@@ -490,8 +492,9 @@ glabel objfsa_func_90
 /* 05D8 */ jr     $ra
 /* 05DC */ addiu  $sp, $sp, 0x50
 
+# Runs the movement state a second time with the speed after collision.
 # export 2
-glabel objfsa_func_5E0
+glabel objfsaRerun
 /* 05E0 */ lui    $gp, 0x0
 /* 05E4 */ ori    $gp, $gp, 0x0
 /* 05E8 */ nop
@@ -577,7 +580,7 @@ glabel objfsa_func_5E0
 /* 0720 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0724 */ sb     $zero, %lo(bss_1)($at)
 /* 0728 */ lw     $at, GOT_bss($gp)
-/* 072C */ addiu  $t9, $t9, %lo(objfsa_func_81C)
+/* 072C */ addiu  $t9, $t9, %lo(objfsaRunMoveStates)
 /* 0730 */ lw     $a3, 0x30($sp)
 /* 0734 */ or     $a0, $s0, $zero
 /* 0738 */ lw     $a2, 0x0($a2)
@@ -601,8 +604,9 @@ glabel objfsa_func_75C
 /* 0770 */ jr     $ra
 /* 0774 */ nop
 
+# Changes the movement state and calls the end function of the old one.
 # export 4
-glabel objfsa_func_778
+glabel objfsaSetState
 /* 0778 */ lui    $gp, 0x0
 /* 077C */ ori    $gp, $gp, 0x0
 /* 0780 */ nop
@@ -648,7 +652,8 @@ glabel objfsa_func_778
 /* 0814 */ jr     $ra
 /* 0818 */ nop
 
-glabel objfsa_func_81C
+# Calls the state functions of the movement; the result picks the next state.
+glabel objfsaRunMoveStates
 /* 081C */ lui    $gp, 0x0
 /* 0820 */ ori    $gp, $gp, 0x0
 /* 0824 */ nop
@@ -781,7 +786,7 @@ glabel objfsa_func_81C
 /* 09F4 */ andi   $t5, $t4, 0x1
 /* 09F8 */ bnez   $t5, .LA90
 /* 09FC */ or     $a0, $s4, $zero
-/* 0A00 */ lw     $t9, GOT_func_80024108($gp)
+/* 0A00 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0A04 */ sb     $zero, 0x6B($sp)
 /* 0A08 */ mfc1   $a2, $f20
 /* 0A0C */ jalr   $t9
@@ -808,7 +813,7 @@ glabel objfsa_func_81C
 /* 0A5C */ bnel   $at, $zero, .LA38
 /* 0A60 */ lb     $t8, 0x13($v0)
 .LA64:
-/* 0A64 */ lw     $t9, GOT_func_80025780($gp)
+/* 0A64 */ lw     $t9, GOT_objHandleAnimEvents($gp)
 /* 0A68 */ mfc1   $a1, $f20
 /* 0A6C */ or     $a2, $s1, $zero
 /* 0A70 */ jalr   $t9
@@ -864,7 +869,8 @@ glabel objfsa_func_81C
 /* 0B2C */ jr     $ra
 /* 0B30 */ addiu  $sp, $sp, 0x88
 
-glabel objfsa_func_B34
+# Calls the state functions of the second machine; the result picks the next state.
+glabel objfsaRunLogicStates
 /* 0B34 */ lui    $gp, 0x0
 /* 0B38 */ ori    $gp, $gp, 0x0
 /* 0B3C */ nop
@@ -958,8 +964,9 @@ glabel objfsa_func_B34
 /* 0C7C */ jr     $ra
 /* 0C80 */ addiu  $sp, $sp, 0x48
 
+# Advances the animation, collects its events and moves the object with it.
 # export 7
-glabel objfsa_func_C84
+glabel objfsaAnimate
 /* 0C84 */ lui    $gp, 0x0
 /* 0C88 */ ori    $gp, $gp, 0x0
 /* 0C8C */ nop
@@ -971,7 +978,7 @@ glabel objfsa_func_C84
 /* 0CA4 */ or     $s1, $a3, $zero
 /* 0CA8 */ sw     $ra, 0x24($sp)
 /* 0CAC */ sw     $gp, 0x20($sp)
-/* 0CB0 */ lw     $t9, GOT_func_80024108($gp)
+/* 0CB0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0CB4 */ sb     $zero, 0x46($sp)
 /* 0CB8 */ lw     $a1, 0x298($s0)
 /* 0CBC */ mfc1   $a2, $f12
@@ -1004,7 +1011,7 @@ glabel objfsa_func_C84
 /* 0D24 */ bnel   $at, $zero, .LD00
 /* 0D28 */ lb     $t8, 0x13($v0)
 .LD2C:
-/* 0D2C */ lw     $t9, GOT_func_80025780($gp)
+/* 0D2C */ lw     $t9, GOT_objHandleAnimEvents($gp)
 /* 0D30 */ or     $a3, $zero, $zero
 /* 0D34 */ sw     $a0, 0x50($sp)
 /* 0D38 */ jalr   $t9
@@ -1091,8 +1098,9 @@ glabel objfsa_func_C84
 /* 0E58 */ jr     $ra
 /* 0E5C */ addiu  $sp, $sp, 0x50
 
+# Turns the object while the stick is pushed.
 # export 8
-glabel objfsa_func_E60
+glabel objfsaTurnByStick
 /* 0E60 */ lui    $gp, 0x0
 /* 0E64 */ ori    $gp, $gp, 0x0
 /* 0E68 */ nop
@@ -1124,8 +1132,9 @@ glabel objfsa_func_E60
 /* 0ECC */ jr     $ra
 /* 0ED0 */ nop
 
+# Moves the object a part of the way to a target.
 # export 9
-glabel objfsa_func_ED4
+glabel objfsaMoveToTarget
 /* 0ED4 */ lui    $gp, 0x0
 /* 0ED8 */ ori    $gp, $gp, 0x0
 /* 0EDC */ nop
@@ -1170,8 +1179,9 @@ glabel objfsa_func_ED4
 /* 0F70 */ jr     $ra
 /* 0F74 */ nop
 
+# Turns the object a part of the way to a target angle.
 # export 10
-glabel objfsa_func_F78
+glabel objfsaTurnToTarget
 /* 0F78 */ lui    $gp, 0x0
 /* 0F7C */ ori    $gp, $gp, 0x0
 /* 0F80 */ nop
@@ -1211,8 +1221,9 @@ glabel objfsa_func_F78
 /* 1000 */ jr     $ra
 /* 1004 */ nop
 
+# Turns the object to its target object.
 # export 11
-glabel objfsa_func_1008
+glabel objfsaTurnToEnemy
 /* 1008 */ lui    $gp, 0x0
 /* 100C */ ori    $gp, $gp, 0x0
 /* 1010 */ nop
@@ -1289,8 +1300,9 @@ glabel objfsa_func_1008
 /* 1118 */ jr     $ra
 /* 111C */ nop
 
+# Plays a sound when an animation event has happened.
 # export 12
-glabel objfsa_func_1120
+glabel objfsaEventSound
 /* 1120 */ lui    $gp, 0x0
 /* 1124 */ ori    $gp, $gp, 0x0
 /* 1128 */ nop
@@ -1332,8 +1344,9 @@ glabel objfsa_func_1120
 /* 11B4 */ jr     $ra
 /* 11B8 */ nop
 
+# As objfsaEventSound with volume and pitch.
 # export 13
-glabel objfsa_func_11BC
+glabel objfsaEventSoundEx
 /* 11BC */ lui    $gp, 0x0
 /* 11C0 */ ori    $gp, $gp, 0x0
 /* 11C4 */ nop
@@ -1386,8 +1399,9 @@ glabel objfsa_func_11BC
 /* 1278 */ jr     $ra
 /* 127C */ nop
 
+# Finds the nearest curve point of a type.
 # export 14
-glabel objfsa_func_1280
+glabel objfsaFindCurve
 /* 1280 */ lui    $gp, 0x0
 /* 1284 */ ori    $gp, $gp, 0x0
 /* 1288 */ nop
@@ -1418,8 +1432,9 @@ glabel objfsa_func_1280
 /* 12EC */ jr     $ra
 /* 12F0 */ addiu  $sp, $sp, 0x28
 
+# Pushes the stick to the curve point; goes on to the next one when near.
 # export 15
-glabel objfsa_func_12F4
+glabel objfsaFollowCurve
 /* 12F4 */ lui    $gp, 0x0
 /* 12F8 */ ori    $gp, $gp, 0x0
 /* 12FC */ nop
@@ -1453,7 +1468,7 @@ glabel objfsa_func_12F4
 /* 1368 */ b      .L13D0
 /* 136C */ swc1   $f6, 0x2B4($s0)
 .L1370:
-/* 1370 */ lw     $t9, GOT_objfsa_func_1F64($gp)
+/* 1370 */ lw     $t9, GOT_objfsaStickToPoint($gp)
 /* 1374 */ lwc1   $f8, 0x30($sp)
 /* 1378 */ lw     $a2, 0x8($v1)
 /* 137C */ lw     $a3, 0x10($v1)
@@ -1492,8 +1507,9 @@ glabel objfsa_func_13E4
 /* 13EC */ jr     $ra
 /* 13F0 */ nop
 
+# Speed of the object from the direction and strength of the stick.
 # export 16
-glabel objfsa_func_13F4
+glabel objfsaStickToSpeed
 /* 13F4 */ lui    $gp, 0x0
 /* 13F8 */ ori    $gp, $gp, 0x0
 /* 13FC */ nop
@@ -1618,8 +1634,9 @@ glabel objfsa_func_13F4
 /* 15C8 */ jr     $ra
 /* 15CC */ addiu  $sp, $sp, 0x38
 
+# Sets speeds of object and state record to 0.
 # export 17
-glabel objfsa_func_15D0
+glabel objfsaClearSpeed
 /* 15D0 */ lui    $gp, 0x0
 /* 15D4 */ ori    $gp, $gp, 0x0
 /* 15D8 */ nop
@@ -1647,8 +1664,9 @@ glabel objfsa_func_1600
 /* 1624 */ jr     $ra
 /* 1628 */ nop
 
+# Forward or backward animation by the speed, blended with a side one.
 # export 19
-glabel objfsa_func_162C
+glabel objfsaWalkAnim
 /* 162C */ lui    $gp, 0x0
 /* 1630 */ ori    $gp, $gp, 0x0
 /* 1634 */ nop
@@ -1675,7 +1693,7 @@ glabel objfsa_func_162C
 /* 1688 */ lw     $a1, %lo(bss_14)($a1)
 /* 168C */ beql   $a1, $t7, .L16C0
 /* 1690 */ mtc1   $zero, $f6
-/* 1694 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1694 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1698 */ lw     $a2, 0x98($a0)
 /* 169C */ sw     $a0, 0x38($sp)
 /* 16A0 */ jalr   $t9
@@ -1697,7 +1715,7 @@ glabel objfsa_func_162C
 /* 16DC */ lw     $a1, %lo(bss_18)($a1)
 /* 16E0 */ beq    $a1, $t8, .L170C
 /* 16E4 */ nop
-/* 16E8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 16E8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 16EC */ lw     $a2, 0x98($a0)
 /* 16F0 */ sw     $a0, 0x38($sp)
 /* 16F4 */ jalr   $t9
@@ -1717,7 +1735,7 @@ glabel objfsa_func_162C
 /* 1728 */ lw     $gp, 0x18($sp)
 /* 172C */ mfc1   $a1, $f0
 /* 1730 */ lw     $a0, 0x38($sp)
-/* 1734 */ lw     $t9, GOT_func_8002493C($gp)
+/* 1734 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 1738 */ addiu  $a2, $sp, 0x34
 /* 173C */ swc1   $f0, 0x30($sp)
 /* 1740 */ jalr   $t9
@@ -1766,14 +1784,14 @@ glabel objfsa_func_162C
 /* 17D8 */ nop
 /* 17DC */ bc1f   .L17FC
 /* 17E0 */ nop
-/* 17E4 */ lw     $t9, GOT_func_80025540($gp)
+/* 17E4 */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 17E8 */ lw     $a1, 0x44($sp)
 /* 17EC */ jalr   $t9
 /* 17F0 */ nop
 /* 17F4 */ b      .L1810
 /* 17F8 */ lw     $gp, 0x18($sp)
 .L17FC:
-/* 17FC */ lw     $t9, GOT_func_80025540($gp)
+/* 17FC */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 1800 */ lw     $a1, 0x40($sp)
 /* 1804 */ jalr   $t9
 /* 1808 */ nop
@@ -1786,8 +1804,9 @@ glabel objfsa_func_162C
 /* 181C */ jr     $ra
 /* 1820 */ nop
 
+# Plays an effect of a DLL several times.
 # export 20
-glabel objfsa_func_1824
+glabel objfsaPlayModgfx
 /* 1824 */ lui    $gp, 0x0
 /* 1828 */ ori    $gp, $gp, 0x0
 /* 182C */ nop
@@ -1879,8 +1898,9 @@ glabel objfsa_func_1824
 /* 1970 */ jr     $ra
 /* 1974 */ addiu  $sp, $sp, 0x40
 
+# Starts a particle effect several times.
 # export 21
-glabel objfsa_func_1978
+glabel objfsaPlayPartfx
 /* 1978 */ lui    $gp, 0x0
 /* 197C */ ori    $gp, $gp, 0x0
 /* 1980 */ nop
@@ -1971,7 +1991,8 @@ glabel objfsa_func_1978
 /* 1ABC */ jr     $ra
 /* 1AC0 */ addiu  $sp, $sp, 0x40
 
-glabel objfsa_func_1AC4
+# Strength and angle of the stick, and the angle to the object.
+glabel objfsaReadStick
 /* 1AC4 */ lui    $gp, 0x0
 /* 1AC8 */ ori    $gp, $gp, 0x0
 /* 1ACC */ nop
@@ -2090,7 +2111,8 @@ glabel objfsa_func_1AC4
 /* 1C68 */ jr     $ra
 /* 1C6C */ nop
 
-glabel objfsa_func_1C70
+# Pull to the ground, speed from the local axes, then moves the object.
+glabel objfsaMove
 /* 1C70 */ lui    $gp, 0x0
 /* 1C74 */ ori    $gp, $gp, 0x0
 /* 1C78 */ nop
@@ -2192,7 +2214,7 @@ glabel objfsa_func_1C70
 /* 1DE4 */ lwc1   $f10, 0x28($s0)
 /* 1DE8 */ lwc1   $f4, 0x2C($s0)
 /* 1DEC */ mul.s  $f16, $f8, $f12
-/* 1DF0 */ lw     $t9, GOT_func_800239C0($gp)
+/* 1DF0 */ lw     $t9, GOT_objMove($gp)
 /* 1DF4 */ or     $a0, $s0, $zero
 /* 1DF8 */ mul.s  $f18, $f10, $f12
 /* 1DFC */ nop
@@ -2210,7 +2232,8 @@ glabel objfsa_func_1C70
 /* 1E28 */ jr     $ra
 /* 1E2C */ addiu  $sp, $sp, 0xA0
 
-glabel objfsa_func_1E30
+# Three axes of the object in the world.
+glabel objfsaMakeAxes
 /* 1E30 */ lui    $gp, 0x0
 /* 1E34 */ ori    $gp, $gp, 0x0
 /* 1E38 */ nop
@@ -2289,8 +2312,9 @@ glabel objfsa_func_1E30
 /* 1F5C */ jr     $ra
 /* 1F60 */ nop
 
+# Stick values that lead to a point.
 # export 5
-glabel objfsa_func_1F64
+glabel objfsaStickToPoint
 /* 1F64 */ lui    $gp, 0x0
 /* 1F68 */ ori    $gp, $gp, 0x0
 /* 1F6C */ nop
@@ -2388,8 +2412,9 @@ glabel objfsa_func_1F64
 /* 20C4 */ jr     $ra
 /* 20C8 */ nop
 
+# As objfsaStickToPoint, but stops within a range.
 # export 6
-glabel objfsa_func_20CC
+glabel objfsaStickToPointRange
 /* 20CC */ lui    $gp, 0x0
 /* 20D0 */ ori    $gp, $gp, 0x0
 /* 20D4 */ nop

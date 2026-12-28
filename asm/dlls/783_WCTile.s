@@ -15,12 +15,12 @@ dll_export WCTile_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031238, 0x10
+got_import objFindNearestInGroup, 0x10
 got_import D_8008C958, 0x14
 got_import gDLL_newday, 0x18
-got_import func_800147EC, 0x1C
+got_import bitTableGet, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word WCTile_setup
     .word WCTile_control
@@ -90,7 +90,7 @@ glabel WCTile_control
 /* 00BC */ lw     $t6, 0x0($s0)
 /* 00C0 */ bnez   $t6, .LEC
 /* 00C4 */ nop
-/* 00C8 */ lw     $t9, GOT_func_80031238($gp)
+/* 00C8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 00CC */ addiu  $a0, $zero, 0xA
 /* 00D0 */ or     $a1, $s1, $zero
 /* 00D4 */ jalr   $t9
@@ -130,7 +130,7 @@ glabel WCTile_control
 /* 0158 */ lw     $gp, 0x28($sp)
 /* 015C */ bne    $t6, $at, .L1A0
 /* 0160 */ nop
-/* 0164 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0164 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0168 */ addiu  $a0, $zero, 0x812
 /* 016C */ jalr   $t9
 /* 0170 */ nop
@@ -147,7 +147,7 @@ glabel WCTile_control
 /* 0198 */ b      .L1D8
 /* 019C */ sh     $t1, 0xE($s0)
 .L1A0:
-/* 01A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A4 */ addiu  $a0, $zero, 0x813
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
@@ -405,7 +405,7 @@ glabel WCTile_print
 /* 053C */ lui    $at, 0x3F80
 /* 0540 */ beql   $t6, $zero, .L564
 /* 0544 */ lw     $ra, 0x24($sp)
-/* 0548 */ lw     $t9, GOT_func_80035000($gp)
+/* 0548 */ lw     $t9, GOT_objDrawModel($gp)
 /* 054C */ mtc1   $at, $f18
 /* 0550 */ sw     $t7, 0x10($sp)
 /* 0554 */ jalr   $t9

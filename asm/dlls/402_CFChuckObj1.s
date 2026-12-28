@@ -15,22 +15,22 @@ dll_export CFChuckObj1_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80031620, 0x14
+got_import objAddToGroup, 0x10
+got_import objAllocMessages, 0x14
 got_import dllLoad, 0x18
 got_import menuSet, 0x1C
-got_import func_80031980, 0x20
+got_import objPopMessage, 0x20
 got_import D_8008CA24, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80031080, 0x2C
-got_import func_80026128, 0x30
+got_import objRemoveFromGroup, 0x2C
+got_import objSetAttack, 0x30
 got_import sinCosF_B, 0x34
 got_import sinCosF_A, 0x38
 got_import D_8008C950, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80059C40, 0x44
-got_import func_80025F40, 0x48
-got_import func_80035000, 0x4C
+got_import hitLinesMove, 0x44
+got_import objGetHit, 0x48
+got_import objDrawModel, 0x4C
 got_import func_80014A80, 0x50
 got_import gDLL_expgfx, 0x54
 dll_gp_relocs
@@ -69,7 +69,7 @@ glabel CFChuckObj1_setup
 /* 003C */ sw     $gp, 0x20($sp)
 /* 0040 */ sw     $s0, 0x18($sp)
 /* 0044 */ sw     $a0, 0x28($sp)
-/* 0048 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 004C */ lw     $s0, 0xB8($a2)
 /* 0050 */ sw     $a2, 0x28($sp)
 /* 0054 */ or     $a0, $a2, $zero
@@ -78,7 +78,7 @@ glabel CFChuckObj1_setup
 /* 0060 */ lw     $gp, 0x20($sp)
 /* 0064 */ lw     $a0, 0x28($sp)
 /* 0068 */ addiu  $a1, $zero, 0x5
-/* 006C */ lw     $t9, GOT_func_80031620($gp)
+/* 006C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $gp, 0x20($sp)
@@ -173,7 +173,7 @@ glabel CFChuckObj1_control
 /* 01C4 */ b      .L7F0
 /* 01C8 */ lw     $ra, 0x4C($sp)
 .L1CC:
-/* 01CC */ lw     $t9, GOT_func_80031980($gp)
+/* 01CC */ lw     $t9, GOT_objPopMessage($gp)
 /* 01D0 */ addiu  $a1, $sp, 0x74
 /* 01D4 */ addiu  $a2, $sp, 0x84
 /* 01D8 */ jalr   $t9
@@ -254,7 +254,7 @@ glabel CFChuckObj1_control
 /* 02F0 */ lw     $gp, 0x48($sp)
 /* 02F4 */ or     $a0, $s0, $zero
 /* 02F8 */ addiu  $a1, $zero, 0x24
-/* 02FC */ lw     $t9, GOT_func_80031080($gp)
+/* 02FC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
 /* 0308 */ lw     $gp, 0x48($sp)
@@ -268,7 +268,7 @@ glabel CFChuckObj1_control
 /* 0328 */ addiu  $a3, $zero, 0x10
 /* 032C */ ori    $t6, $t5, 0x40
 /* 0330 */ sh     $t6, 0x58($v0)
-/* 0334 */ lw     $t9, GOT_func_80026128($gp)
+/* 0334 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lh     $t7, 0x2($s0)
@@ -276,7 +276,7 @@ glabel CFChuckObj1_control
 /* 0348 */ sh     $t7, 0x14($s2)
 /* 034C */ sh     $zero, 0x2($s0)
 .L350:
-/* 0350 */ lw     $t9, GOT_func_80031980($gp)
+/* 0350 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0354 */ or     $a0, $s0, $zero
 /* 0358 */ addiu  $a1, $sp, 0x74
 /* 035C */ addiu  $a2, $sp, 0x84
@@ -447,7 +447,7 @@ glabel CFChuckObj1_control
 /* 05D0 */ addu   $t1, $t0, $t8
 /* 05D4 */ sh     $t1, 0x2($s0)
 /* 05D8 */ sw     $t9, 0x20($sp)
-/* 05DC */ lw     $t9, GOT_func_80059C40($gp)
+/* 05DC */ lw     $t9, GOT_hitLinesMove($gp)
 /* 05E0 */ sw     $zero, 0x24($sp)
 /* 05E4 */ sw     $t3, 0x1C($sp)
 /* 05E8 */ sw     $t2, 0x18($sp)
@@ -608,7 +608,7 @@ glabel CFChuckObj1_update
 /* 0818 */ addiu  $sp, $sp, -0x30
 /* 081C */ sw     $ra, 0x1C($sp)
 /* 0820 */ sw     $gp, 0x18($sp)
-/* 0824 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0824 */ lw     $t9, GOT_objGetHit($gp)
 /* 0828 */ lw     $t6, 0xB8($a0)
 /* 082C */ sw     $a0, 0x30($sp)
 /* 0830 */ addiu  $a1, $sp, 0x2C
@@ -658,7 +658,7 @@ glabel CFChuckObj1_print
 /* 08C8 */ lw     $t8, 0x38($sp)
 /* 08CC */ beql   $t7, $at, .L8F4
 /* 08D0 */ lw     $ra, 0x24($sp)
-/* 08D4 */ lw     $t9, GOT_func_80035000($gp)
+/* 08D4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 08D8 */ lui    $at, 0x3F80
 /* 08DC */ mtc1   $at, $f18
 /* 08E0 */ sw     $t8, 0x10($sp)
@@ -688,7 +688,7 @@ glabel CFChuckObj1_free
 /* 0930 */ lw     $gp, 0x18($sp)
 /* 0934 */ lw     $a0, 0x20($sp)
 /* 0938 */ addiu  $a1, $zero, 0x24
-/* 093C */ lw     $t9, GOT_func_80031080($gp)
+/* 093C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x18($sp)
@@ -743,7 +743,7 @@ glabel CFChuckObj1_func_9A0
 /* 09EC */ lbu    $t9, 0xAF($s0)
 /* 09F0 */ ori    $t1, $t9, 0x8
 /* 09F4 */ sb     $t1, 0xAF($s0)
-/* 09F8 */ lw     $t9, GOT_func_80031080($gp)
+/* 09F8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 09FC */ jalr   $t9
 /* 0A00 */ nop
 /* 0A04 */ lw     $gp, 0x28($sp)

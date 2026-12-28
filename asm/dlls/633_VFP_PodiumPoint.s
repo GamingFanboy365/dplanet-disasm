@@ -16,13 +16,13 @@ dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
-got_import func_80036438, 0x14
-got_import func_80023914, 0x18
-got_import func_800147EC, 0x1C
+got_import objUpdateDefPoints, 0x14
+got_import objGetPlayer, 0x18
+got_import bitTableGet, 0x1C
 got_import gDLL_hud, 0x20
-got_import func_8001621C, 0x24
+got_import vec3fDistance, 0x24
 got_import gDLL_animseq, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 dll_gp_relocs
     .word VFP_PodiumPoint_setup
     .word VFP_PodiumPoint_control
@@ -133,7 +133,7 @@ glabel VFP_PodiumPoint_update
 /* 0140 */ lw     $t6, 0x74($a0)
 /* 0144 */ beql   $t6, $zero, .L160
 /* 0148 */ lw     $ra, 0x1C($sp)
-/* 014C */ lw     $t9, GOT_func_80036438($gp)
+/* 014C */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x18($sp)
@@ -184,7 +184,7 @@ glabel VFP_PodiumPoint_func_1B8
 /* 01D0 */ sw     $ra, 0x24($sp)
 /* 01D4 */ sw     $gp, 0x20($sp)
 /* 01D8 */ sw     $s1, 0x1C($sp)
-/* 01DC */ lw     $t9, GOT_func_80023914($gp)
+/* 01DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01E0 */ lw     $s1, 0xB8($s0)
 /* 01E4 */ addiu  $t6, $zero, 0x1
 /* 01E8 */ jalr   $t9
@@ -196,13 +196,13 @@ glabel VFP_PodiumPoint_func_1B8
 /* 0200 */ addiu  $at, $zero, -0x1
 /* 0204 */ beq    $a0, $at, .L220
 /* 0208 */ nop
-/* 020C */ lw     $t9, GOT_func_800147EC($gp)
+/* 020C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ lw     $gp, 0x20($sp)
 /* 021C */ sh     $v0, 0x32($sp)
 .L220:
-/* 0220 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0220 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0224 */ lh     $a0, 0x0($s1)
 /* 0228 */ jalr   $t9
 /* 022C */ nop
@@ -229,7 +229,7 @@ glabel VFP_PodiumPoint_func_1B8
 /* 0280 */ nop
 /* 0284 */ beqz   $v0, .L310
 /* 0288 */ lw     $gp, 0x20($sp)
-/* 028C */ lw     $t9, GOT_func_8001621C($gp)
+/* 028C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0290 */ lw     $a1, 0x2C($sp)
 /* 0294 */ addiu  $a0, $s0, 0x18
 /* 0298 */ jalr   $t9
@@ -253,7 +253,7 @@ glabel VFP_PodiumPoint_func_1B8
 /* 02E0 */ lw     $gp, 0x20($sp)
 /* 02E4 */ lh     $a0, 0x0($s1)
 /* 02E8 */ addiu  $a1, $zero, 0x1
-/* 02EC */ lw     $t9, GOT_func_80014670($gp)
+/* 02EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x20($sp)
@@ -316,7 +316,7 @@ glabel VFP_PodiumPoint_func_324
 /* 03C8 */ b      .L424
 /* 03CC */ sb     $zero, 0x8E($s0)
 .L3D0:
-/* 03D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 03D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03D4 */ addiu  $a0, $zero, 0x514
 /* 03D8 */ addiu  $a1, $zero, 0x1
 /* 03DC */ jalr   $t9
@@ -324,7 +324,7 @@ glabel VFP_PodiumPoint_func_324
 /* 03E4 */ b      .L420
 /* 03E8 */ lw     $gp, 0x38($sp)
 .L3EC:
-/* 03EC */ lw     $t9, GOT_func_80014670($gp)
+/* 03EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 03F0 */ addiu  $a0, $zero, 0x515
 /* 03F4 */ addiu  $a1, $zero, 0x1
 /* 03F8 */ jalr   $t9
@@ -332,7 +332,7 @@ glabel VFP_PodiumPoint_func_324
 /* 0400 */ b      .L420
 /* 0404 */ lw     $gp, 0x38($sp)
 .L408:
-/* 0408 */ lw     $t9, GOT_func_80014670($gp)
+/* 0408 */ lw     $t9, GOT_bitTableSet($gp)
 /* 040C */ addiu  $a0, $zero, 0x516
 /* 0410 */ addiu  $a1, $zero, 0x1
 /* 0414 */ jalr   $t9

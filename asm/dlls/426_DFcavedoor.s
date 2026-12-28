@@ -15,8 +15,8 @@ dll_export DFcavedoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80035000, 0x14
+got_import bitTableGet, 0x10
+got_import objDrawModel, 0x14
 dll_gp_relocs
     .word DFcavedoor_control
     .word DFcavedoor_print
@@ -63,7 +63,7 @@ glabel DFcavedoor_control
 /* 0068 */ andi   $t7, $t6, 0x4000
 /* 006C */ bnel   $t7, $zero, .LA4
 /* 0070 */ lw     $ra, 0x1C($sp)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ addiu  $a0, $zero, 0x293
 /* 007C */ sw     $a1, 0x20($sp)
 /* 0080 */ jalr   $t9
@@ -100,7 +100,7 @@ glabel DFcavedoor_print
 /* 00DC */ lui    $at, 0x3F80
 /* 00E0 */ beql   $t6, $zero, .L104
 /* 00E4 */ lw     $ra, 0x24($sp)
-/* 00E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 00E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00EC */ mtc1   $at, $f18
 /* 00F0 */ sw     $t7, 0x10($sp)
 /* 00F4 */ jalr   $t9

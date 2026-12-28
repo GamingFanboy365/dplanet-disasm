@@ -15,15 +15,15 @@ dll_export CFPowerBase_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023A18, 0x10
-got_import func_80031620, 0x14
-got_import func_800147EC, 0x18
+got_import objSetModelNo, 0x10
+got_import objAllocMessages, 0x14
+got_import bitTableGet, 0x18
 got_import gDLL_animseq, 0x1C
 got_import gDLL_hud, 0x20
-got_import func_80014670, 0x24
-got_import func_80035000, 0x28
-got_import func_80031980, 0x2C
-got_import func_8003168C, 0x30
+got_import bitTableSet, 0x24
+got_import objDrawModel, 0x28
+got_import objPopMessage, 0x2C
+got_import objSendMessage, 0x30
 dll_gp_relocs
     .word CFPowerBase_setup
     .word CFPowerBase_control
@@ -78,7 +78,7 @@ glabel CFPowerBase_setup
 /* 0088 */ sb     $zero, 0x6($s1)
 .L8C:
 /* 008C */ sb     $t9, 0x6($s1)
-/* 0090 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0090 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0094 */ or     $a0, $s0, $zero
 /* 0098 */ addiu  $a1, $zero, 0x2
 /* 009C */ jalr   $t9
@@ -87,7 +87,7 @@ glabel CFPowerBase_setup
 /* 00A8 */ lw     $gp, 0x20($sp)
 .LAC:
 /* 00AC */ sb     $t0, 0x6($s1)
-/* 00B0 */ lw     $t9, GOT_func_80023A18($gp)
+/* 00B0 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 00B4 */ or     $a0, $s0, $zero
 /* 00B8 */ addiu  $a1, $zero, 0x1
 /* 00BC */ jalr   $t9
@@ -99,12 +99,12 @@ glabel CFPowerBase_setup
 /* 00D0 */ addiu  $a1, $zero, 0x2
 /* 00D4 */ addiu  $t1, $t1, %lo(CFPowerBase_func_380)
 /* 00D8 */ sw     $t1, 0xBC($s0)
-/* 00DC */ lw     $t9, GOT_func_80031620($gp)
+/* 00DC */ lw     $t9, GOT_objAllocMessages($gp)
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
 /* 00E8 */ lw     $gp, 0x20($sp)
 /* 00EC */ lh     $a0, 0x4($s1)
-/* 00F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
 /* 00FC */ beqz   $v0, .L114
@@ -157,7 +157,7 @@ glabel CFPowerBase_control
 .L19C:
 /* 019C */ sh     $t8, 0x4($s0)
 .L1A0:
-/* 01A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A4 */ lh     $a0, 0x4($s0)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
@@ -175,7 +175,7 @@ glabel CFPowerBase_control
 /* 01D4 */ lh     $t3, 0x2($s0)
 /* 01D8 */ bnel   $t3, $zero, .L25C
 /* 01DC */ lbu    $t2, 0xAF($s1)
-/* 01E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E4 */ lh     $a0, 0x0($s0)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
@@ -224,7 +224,7 @@ glabel CFPowerBase_control
 /* 0290 */ or     $a1, $zero, $zero
 /* 0294 */ ori    $t7, $t6, 0x8
 /* 0298 */ sb     $t7, 0xAF($s1)
-/* 029C */ lw     $t9, GOT_func_80014670($gp)
+/* 029C */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A0 */ lh     $a0, 0x4($s0)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
@@ -266,7 +266,7 @@ glabel CFPowerBase_print
 /* 0318 */ lui    $at, 0x3F80
 /* 031C */ beql   $t6, $zero, .L340
 /* 0320 */ lw     $ra, 0x24($sp)
-/* 0324 */ lw     $t9, GOT_func_80035000($gp)
+/* 0324 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0328 */ mtc1   $at, $f18
 /* 032C */ sw     $t7, 0x10($sp)
 /* 0330 */ jalr   $t9
@@ -320,7 +320,7 @@ glabel CFPowerBase_func_380
 /* 03C0 */ sw     $s0, 0x14($sp)
 /* 03C4 */ sw     $a1, 0x5C($sp)
 /* 03C8 */ sw     $a3, 0x64($sp)
-/* 03CC */ lw     $t9, GOT_func_80031980($gp)
+/* 03CC */ lw     $t9, GOT_objPopMessage($gp)
 /* 03D0 */ lw     $s0, 0xB8($s1)
 /* 03D4 */ sw     $zero, 0x48($sp)
 /* 03D8 */ or     $a0, $s1, $zero
@@ -362,7 +362,7 @@ glabel CFPowerBase_func_380
 /* 0460 */ slti   $at, $t7, 0x1CD
 /* 0464 */ bnez   $at, .L518
 /* 0468 */ nop
-/* 046C */ lw     $t9, GOT_func_8003168C($gp)
+/* 046C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0470 */ or     $a1, $s3, $zero
 /* 0474 */ or     $a2, $s1, $zero
 /* 0478 */ jalr   $t9
@@ -378,7 +378,7 @@ glabel CFPowerBase_func_380
 /* 049C */ slti   $at, $t9, 0x1CD
 /* 04A0 */ bnez   $at, .L518
 /* 04A4 */ nop
-/* 04A8 */ lw     $t9, GOT_func_8003168C($gp)
+/* 04A8 */ lw     $t9, GOT_objSendMessage($gp)
 /* 04AC */ or     $a1, $s4, $zero
 /* 04B0 */ or     $a2, $s1, $zero
 /* 04B4 */ jalr   $t9
@@ -394,7 +394,7 @@ glabel CFPowerBase_func_380
 /* 04D8 */ slti   $at, $t1, 0x1CD
 /* 04DC */ bnez   $at, .L518
 /* 04E0 */ nop
-/* 04E4 */ lw     $t9, GOT_func_8003168C($gp)
+/* 04E4 */ lw     $t9, GOT_objSendMessage($gp)
 /* 04E8 */ or     $a1, $s5, $zero
 /* 04EC */ or     $a2, $s1, $zero
 /* 04F0 */ jalr   $t9
@@ -402,14 +402,14 @@ glabel CFPowerBase_func_380
 /* 04F8 */ b      .L518
 /* 04FC */ lw     $gp, 0x34($sp)
 .L500:
-/* 0500 */ lw     $t9, GOT_func_80014670($gp)
+/* 0500 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0504 */ lh     $a0, 0x0($s0)
 /* 0508 */ addiu  $a1, $zero, 0x1
 /* 050C */ jalr   $t9
 /* 0510 */ nop
 /* 0514 */ lw     $gp, 0x34($sp)
 .L518:
-/* 0518 */ lw     $t9, GOT_func_80031980($gp)
+/* 0518 */ lw     $t9, GOT_objPopMessage($gp)
 /* 051C */ or     $a0, $s1, $zero
 /* 0520 */ addiu  $a1, $sp, 0x4C
 /* 0524 */ addiu  $a2, $sp, 0x50

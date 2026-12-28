@@ -15,12 +15,12 @@ dll_export DR_CollapseCont_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import mathRnd, 0x14
-got_import func_80058680, 0x18
+got_import hitTrackHeightNearest, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80014670, 0x24
+got_import bitTableSet, 0x24
 got_import func_80060B20, 0x28
 dll_gp_relocs
     .word DR_CollapseCont_control
@@ -69,7 +69,7 @@ glabel DR_CollapseCont_control
 /* 006C */ sw     $ra, 0x2C($sp)
 /* 0070 */ sw     $gp, 0x28($sp)
 /* 0074 */ sw     $s1, 0x24($sp)
-/* 0078 */ lw     $t9, GOT_func_80023914($gp)
+/* 0078 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 007C */ lw     $t6, 0x4C($s0)
 /* 0080 */ lw     $s1, 0xB8($s0)
 /* 0084 */ jalr   $t9
@@ -95,7 +95,7 @@ glabel DR_CollapseCont_control
 /* 00D4 */ lwc1   $f8, 0x14($v0)
 /* 00D8 */ lw     $a2, 0x10($s0)
 /* 00DC */ swc1   $f8, 0x14($s0)
-/* 00E0 */ lw     $t9, GOT_func_80058680($gp)
+/* 00E0 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 00E4 */ lw     $a3, 0x14($s0)
 /* 00E8 */ sw     $zero, 0x14($sp)
 /* 00EC */ jalr   $t9
@@ -181,7 +181,7 @@ glabel DR_CollapseCont_control
 /* 021C */ lh     $t2, 0x0($s1)
 /* 0220 */ bgez   $t2, .L2AC
 /* 0224 */ nop
-/* 0228 */ lw     $t9, GOT_func_80014670($gp)
+/* 0228 */ lw     $t9, GOT_bitTableSet($gp)
 /* 022C */ lw     $t3, 0x58($sp)
 /* 0230 */ addiu  $a1, $zero, 0x1
 /* 0234 */ jalr   $t9
@@ -191,26 +191,26 @@ glabel DR_CollapseCont_control
 /* 0244 */ addiu  $a0, $zero, 0x692
 /* 0248 */ ori    $t9, $t5, 0x80
 /* 024C */ sb     $t9, 0x2($s1)
-/* 0250 */ lw     $t9, GOT_func_80014670($gp)
+/* 0250 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0254 */ addiu  $a1, $zero, 0x1
 /* 0258 */ jalr   $t9
 /* 025C */ nop
 /* 0260 */ lw     $gp, 0x28($sp)
 /* 0264 */ addiu  $a0, $zero, 0x694
 /* 0268 */ addiu  $a1, $zero, 0x1
-/* 026C */ lw     $t9, GOT_func_80014670($gp)
+/* 026C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ lw     $gp, 0x28($sp)
 /* 027C */ addiu  $a0, $zero, 0x695
 /* 0280 */ addiu  $a1, $zero, 0x1
-/* 0284 */ lw     $t9, GOT_func_80014670($gp)
+/* 0284 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x28($sp)
 /* 0294 */ addiu  $a0, $zero, 0x696
 /* 0298 */ addiu  $a1, $zero, 0x1
-/* 029C */ lw     $t9, GOT_func_80014670($gp)
+/* 029C */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x28($sp)

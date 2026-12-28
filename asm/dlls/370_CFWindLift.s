@@ -15,17 +15,17 @@ dll_export CFWindLift_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80023A18, 0x20
-got_import func_80023914, 0x24
+got_import objSetModelNo, 0x20
+got_import objGetPlayer, 0x24
 got_import gDLL_amseq2, 0x28
-got_import func_800311E4, 0x2C
-got_import func_80035000, 0x30
-got_import func_80016298, 0x34
-got_import func_8003168C, 0x38
+got_import objGetGroup, 0x2C
+got_import objDrawModel, 0x30
+got_import vec3fDistanceXZ, 0x34
+got_import objSendMessage, 0x38
 got_import D_8008C958, 0x3C
 dll_gp_relocs
     .word CFWindLift_setup
@@ -75,7 +75,7 @@ glabel CFWindLift_setup
 /* 006C */ sw     $zero, 0x18($s2)
 /* 0070 */ swc1   $f4, 0x14($s2)
 /* 0074 */ sw     $t9, 0x8($s2)
-/* 0078 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0078 */ lw     $t9, GOT_bitTableGet($gp)
 /* 007C */ addiu  $a0, $zero, 0x57
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
@@ -127,7 +127,7 @@ glabel CFWindLift_control
 /* 0124 */ sw     $s1, 0x28($sp)
 /* 0128 */ sw     $s0, 0x24($sp)
 /* 012C */ or     $a1, $a0, $zero
-/* 0130 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0130 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0134 */ lw     $s3, 0xB8($a1)
 /* 0138 */ lw     $s1, 0x4C($a1)
 /* 013C */ sw     $a1, 0x80($sp)
@@ -144,19 +144,19 @@ glabel CFWindLift_control
 /* 0164 */ addiu  $at, $zero, 0x2
 /* 0168 */ bnel   $t7, $at, .L1C0
 /* 016C */ lw     $v0, 0x18($s3)
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ addiu  $a0, $zero, 0x476
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ bnez   $v0, .L1BC
 /* 0184 */ lw     $gp, 0x40($sp)
-/* 0188 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0188 */ lw     $t9, GOT_bitTableGet($gp)
 /* 018C */ addiu  $a0, $zero, 0x5D
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ beqz   $v0, .L778
 /* 019C */ lw     $gp, 0x40($sp)
-/* 01A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01A4 */ addiu  $a0, $zero, 0x476
 /* 01A8 */ addiu  $a1, $zero, 0x1
 /* 01AC */ jalr   $t9
@@ -170,7 +170,7 @@ glabel CFWindLift_control
 /* 01C4 */ addiu  $t8, $v0, 0x1
 /* 01C8 */ beqz   $v1, .L2EC
 /* 01CC */ sw     $t8, 0x18($s3)
-/* 01D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01D4 */ lw     $a0, 0x4($s3)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
@@ -236,7 +236,7 @@ glabel CFWindLift_control
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x40($sp)
 .L2D0:
-/* 02D0 */ lw     $t9, GOT_func_80023A18($gp)
+/* 02D0 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 02D4 */ lw     $a0, 0x80($sp)
 /* 02D8 */ or     $a1, $zero, $zero
 /* 02DC */ jalr   $t9
@@ -244,14 +244,14 @@ glabel CFWindLift_control
 /* 02E4 */ b      .L778
 /* 02E8 */ lw     $gp, 0x40($sp)
 .L2EC:
-/* 02EC */ lw     $t9, GOT_func_80023A18($gp)
+/* 02EC */ lw     $t9, GOT_objSetModelNo($gp)
 /* 02F0 */ lw     $a0, 0x80($sp)
 /* 02F4 */ addiu  $a1, $zero, 0x1
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x40($sp)
 /* 0304 */ lw     $a0, 0x8($s3)
-/* 0308 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0308 */ lw     $t9, GOT_bitTableGet($gp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x40($sp)
@@ -334,7 +334,7 @@ glabel CFWindLift_control
 /* 0434 */ lw     $gp, 0x40($sp)
 .L438:
 /* 0438 */ lh     $t8, 0x1A($s1)
-/* 043C */ lw     $t9, GOT_func_80023914($gp)
+/* 043C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0440 */ mtc1   $t8, $f16
 /* 0444 */ nop
 /* 0448 */ cvt.s.w $f18, $f16
@@ -343,7 +343,7 @@ glabel CFWindLift_control
 /* 0454 */ lw     $gp, 0x40($sp)
 /* 0458 */ or     $s0, $v0, $zero
 /* 045C */ lw     $a0, 0x4($s3)
-/* 0460 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0460 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ beqz   $v0, .L500
@@ -430,7 +430,7 @@ glabel CFWindLift_control
 /* 05A0 */ sb     $zero, 0x2D($s3)
 /* 05A4 */ sb     $t3, 0x2C($s3)
 .L5A8:
-/* 05A8 */ lw     $t9, GOT_func_800311E4($gp)
+/* 05A8 */ lw     $t9, GOT_objGetGroup($gp)
 /* 05AC */ addiu  $a0, $zero, 0x18
 /* 05B0 */ addiu  $a1, $sp, 0x64
 /* 05B4 */ jalr   $t9
@@ -594,7 +594,7 @@ glabel CFWindLift_print
 /* 07CC */ lui    $at, 0x3F80
 /* 07D0 */ beql   $t6, $zero, .L7F4
 /* 07D4 */ lw     $ra, 0x24($sp)
-/* 07D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 07D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 07DC */ mtc1   $at, $f18
 /* 07E0 */ sw     $t7, 0x10($sp)
 /* 07E4 */ jalr   $t9
@@ -660,7 +660,7 @@ glabel CFWindLift_func_880
 /* 08A0 */ sw     $gp, 0x18($sp)
 /* 08A4 */ sw     $a0, 0x38($sp)
 /* 08A8 */ sw     $a1, 0x3C($sp)
-/* 08AC */ lw     $t9, GOT_func_80023914($gp)
+/* 08AC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 08B0 */ swc1   $f14, 0x44($sp)
 /* 08B4 */ jalr   $t9
 /* 08B8 */ nop
@@ -678,7 +678,7 @@ glabel CFWindLift_func_880
 /* 08E8 */ nop
 /* 08EC */ bc1tl  .LEFC
 /* 08F0 */ lw     $ra, 0x1C($sp)
-/* 08F4 */ lw     $t9, GOT_func_80016298($gp)
+/* 08F4 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 08F8 */ addiu  $a1, $a2, 0x18
 /* 08FC */ swc1   $f14, 0x44($sp)
 /* 0900 */ jalr   $t9
@@ -768,7 +768,7 @@ glabel CFWindLift_func_880
 /* 0A30 */ sra    $t7, $t6, 4
 /* 0A34 */ sll    $t8, $t7, 8
 /* 0A38 */ or     $a3, $t8, $t9
-/* 0A3C */ lw     $t9, GOT_func_8003168C($gp)
+/* 0A3C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0A40 */ swc1   $f16, 0x30($sp)
 /* 0A44 */ swc1   $f14, 0x44($sp)
 /* 0A48 */ lw     $a2, 0x38($sp)
@@ -1009,7 +1009,7 @@ glabel CFWindLift_func_880
 /* 0D90 */ lbu    $t3, 0x10($s0)
 /* 0D94 */ sb     $zero, 0x11($s0)
 /* 0D98 */ swc1   $f8, 0xC($s0)
-/* 0D9C */ lw     $t9, GOT_func_8003168C($gp)
+/* 0D9C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0DA0 */ andi   $t4, $t3, 0xE0
 /* 0DA4 */ lw     $t7, 0x50($sp)
 /* 0DA8 */ sra    $t5, $t4, 4
@@ -1082,7 +1082,7 @@ glabel CFWindLift_func_880
 /* 0EA0 */ bc1fl  .LEFC
 /* 0EA4 */ lw     $ra, 0x1C($sp)
 /* 0EA8 */ lbu    $t3, 0x10($s0)
-/* 0EAC */ lw     $t9, GOT_func_8003168C($gp)
+/* 0EAC */ lw     $t9, GOT_objSendMessage($gp)
 /* 0EB0 */ lw     $a2, 0x38($sp)
 /* 0EB4 */ andi   $t4, $t3, 0xE0
 /* 0EB8 */ sra    $t5, $t4, 4

@@ -15,29 +15,29 @@ dll_export CFPrisonUncle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
-got_import func_80031980, 0x1C
-got_import func_80021150, 0x20
-got_import func_80023914, 0x24
-got_import func_80023D30, 0x28
-got_import func_80034804, 0x2C
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
+got_import objPopMessage, 0x1C
+got_import objGetList, 0x20
+got_import objGetPlayer, 0x24
+got_import objSetAnim, 0x28
+got_import objFindJoint, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_amsfx, 0x34
-got_import func_80034B94, 0x38
+got_import objStartDefaultJawSound, 0x38
 got_import gDLL_animseq, 0x3C
-got_import func_80034BC0, 0x40
-got_import func_8001621C, 0x44
+got_import objUpdateJawSound, 0x40
+got_import vec3fDistance, 0x44
 got_import D_8008C950, 0x48
-got_import func_80024108, 0x4C
-got_import func_800456AC, 0x50
-got_import func_80035000, 0x54
+got_import objAdvanceAnim, 0x4C
+got_import objCalcOpacity, 0x50
+got_import objDrawModel, 0x54
 got_import D_80092A70, 0x58
 got_import D_80092A74, 0x5C
-got_import func_800233F4, 0x60
-got_import func_800213EC, 0x64
-got_import func_80032CF8, 0x68
+got_import objNewPlacement, 0x60
+got_import objCreate, 0x64
+got_import objTurnHeadTo3d, 0x68
 dll_gp_relocs
     .word CFPrisonUncle_setup
     .word CFPrisonUncle_control
@@ -72,7 +72,7 @@ glabel CFPrisonUncle_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x20($sp)
 /* 003C */ sw     $a1, 0x24($sp)
-/* 0040 */ lw     $t9, GOT_func_80031620($gp)
+/* 0040 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0044 */ or     $a0, $a2, $zero
 /* 0048 */ addiu  $a1, $zero, 0x1
 /* 004C */ jalr   $t9
@@ -89,13 +89,13 @@ glabel CFPrisonUncle_setup
 /* 0078 */ sw     $t8, 0x50($v0)
 /* 007C */ sh     $zero, 0x5C($v0)
 /* 0080 */ sb     $zero, 0x60($v0)
-/* 0084 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0084 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0088 */ addiu  $a0, $zero, 0x4D
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ beqz   $v0, .LB4
 /* 0098 */ lw     $gp, 0x18($sp)
-/* 009C */ lw     $t9, GOT_func_80014670($gp)
+/* 009C */ lw     $t9, GOT_bitTableSet($gp)
 /* 00A0 */ addiu  $a0, $zero, 0x50
 /* 00A4 */ addiu  $a1, $zero, 0x1
 /* 00A8 */ jalr   $t9
@@ -121,13 +121,13 @@ glabel CFPrisonUncle_control
 /* 00E8 */ lw     $s0, 0xB8($s1)
 /* 00EC */ beql   $s0, $zero, .L580
 /* 00F0 */ lw     $ra, 0x34($sp)
-/* 00F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F8 */ addiu  $a0, $zero, 0x50
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ bnez   $v0, .L57C
 /* 0108 */ lw     $gp, 0x30($sp)
-/* 010C */ lw     $t9, GOT_func_80031980($gp)
+/* 010C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0110 */ or     $a0, $s1, $zero
 /* 0114 */ addiu  $a1, $sp, 0x48
 /* 0118 */ addiu  $a2, $sp, 0x5C
@@ -140,7 +140,7 @@ glabel CFPrisonUncle_control
 /* 0130 */ lw     $t6, 0x0($s0)
 /* 0134 */ bnez   $t6, .L19C
 /* 0138 */ nop
-/* 013C */ lw     $t9, GOT_func_80021150($gp)
+/* 013C */ lw     $t9, GOT_objGetList($gp)
 /* 0140 */ addiu  $a0, $sp, 0x54
 /* 0144 */ addiu  $a1, $sp, 0x50
 /* 0148 */ jalr   $t9
@@ -167,7 +167,7 @@ glabel CFPrisonUncle_control
 /* 0194 */ bnel   $at, $zero, .L16C
 /* 0198 */ sll    $t8, $v1, 2
 .L19C:
-/* 019C */ lw     $t9, GOT_func_800147EC($gp)
+/* 019C */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A0 */ addiu  $a0, $zero, 0x4D
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
@@ -176,7 +176,7 @@ glabel CFPrisonUncle_control
 /* 01B4 */ lb     $t2, 0x5F($s0)
 /* 01B8 */ bnel   $t2, $zero, .L540
 /* 01BC */ lbu    $t0, 0xAF($s1)
-/* 01C0 */ lw     $t9, GOT_func_80023914($gp)
+/* 01C0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ sw     $v0, 0x58($sp)
@@ -185,7 +185,7 @@ glabel CFPrisonUncle_control
 /* 01D8 */ or     $a0, $s1, $zero
 /* 01DC */ beqz   $t3, .L2BC
 /* 01E0 */ or     $a1, $zero, $zero
-/* 01E4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 01E4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 01E8 */ lui    $a2, 0x3DD7
 /* 01EC */ ori    $a2, $a2, 0xA3D
 /* 01F0 */ jalr   $t9
@@ -200,7 +200,7 @@ glabel CFPrisonUncle_control
 /* 0214 */ lw     $gp, 0x30($sp)
 /* 0218 */ or     $a0, $s1, $zero
 /* 021C */ addiu  $a1, $zero, 0x1
-/* 0220 */ lw     $t9, GOT_func_80034804($gp)
+/* 0220 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x30($sp)
@@ -264,7 +264,7 @@ glabel CFPrisonUncle_control
 /* 0308 */ sll    $t3, $v0, 1
 /* 030C */ or     $a0, $s1, $zero
 /* 0310 */ lw     $t4, GOT_data($gp)
-/* 0314 */ lw     $t9, GOT_func_80034B94($gp)
+/* 0314 */ lw     $t9, GOT_objStartDefaultJawSound($gp)
 /* 0318 */ addiu  $a1, $s0, 0x28
 /* 031C */ addiu  $t4, $t4, %lo(data_0)
 /* 0320 */ addu   $t5, $t3, $t4
@@ -285,7 +285,7 @@ glabel CFPrisonUncle_control
 /* 0358 */ lw     $gp, 0x30($sp)
 /* 035C */ or     $a0, $s1, $zero
 /* 0360 */ addiu  $a1, $zero, 0x1
-/* 0364 */ lw     $t9, GOT_func_80034804($gp)
+/* 0364 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ lw     $gp, 0x30($sp)
@@ -303,7 +303,7 @@ glabel CFPrisonUncle_control
 /* 03A0 */ b      .L57C
 /* 03A4 */ lw     $gp, 0x30($sp)
 .L3A8:
-/* 03A8 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 03A8 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 03AC */ or     $a0, $s1, $zero
 /* 03B0 */ addiu  $a1, $s0, 0x28
 /* 03B4 */ jalr   $t9
@@ -318,7 +318,7 @@ glabel CFPrisonUncle_control
 /* 03D8 */ lh     $v0, 0x5C($s0)
 /* 03DC */ beql   $t4, $zero, .L4D8
 /* 03E0 */ lh     $v0, 0x5C($s0)
-/* 03E4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 03E4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 03E8 */ addiu  $a0, $s1, 0x18
 /* 03EC */ addiu  $a1, $t4, 0x18
 /* 03F0 */ jalr   $t9
@@ -404,7 +404,7 @@ glabel CFPrisonUncle_control
 /* 0518 */ nop
 /* 051C */ add.s  $f6, $f6, $f8
 .L520:
-/* 0520 */ lw     $t9, GOT_func_80024108($gp)
+/* 0520 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0524 */ mfc1   $a2, $f6
 /* 0528 */ or     $a3, $zero, $zero
 /* 052C */ jalr   $t9
@@ -455,7 +455,7 @@ glabel CFPrisonUncle_print
 /* 05BC */ sw     $a1, 0x44($sp)
 /* 05C0 */ sw     $a2, 0x48($sp)
 /* 05C4 */ sw     $a3, 0x4C($sp)
-/* 05C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05CC */ lw     $v1, 0xB8($s0)
 /* 05D0 */ addiu  $a0, $zero, 0x50
 /* 05D4 */ jalr   $t9
@@ -466,14 +466,14 @@ glabel CFPrisonUncle_print
 /* 05E8 */ lw     $a0, 0x0($v1)
 /* 05EC */ beql   $a0, $zero, .L8B0
 /* 05F0 */ lw     $ra, 0x24($sp)
-/* 05F4 */ lw     $t9, GOT_func_800456AC($gp)
+/* 05F4 */ lw     $t9, GOT_objCalcOpacity($gp)
 /* 05F8 */ sw     $v1, 0x2C($sp)
 /* 05FC */ jalr   $t9
 /* 0600 */ nop
 /* 0604 */ lw     $gp, 0x20($sp)
 /* 0608 */ beqz   $v0, .L8AC
 /* 060C */ lw     $v1, 0x2C($sp)
-/* 0610 */ lw     $t9, GOT_func_80035000($gp)
+/* 0610 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0614 */ lui    $at, 0x3F80
 /* 0618 */ mtc1   $at, $f4
 /* 061C */ lw     $t6, 0x50($sp)
@@ -487,7 +487,7 @@ glabel CFPrisonUncle_print
 /* 063C */ b      .L8AC
 /* 0640 */ lw     $gp, 0x20($sp)
 .L644:
-/* 0644 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0644 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0648 */ addiu  $a0, $zero, 0x4D
 /* 064C */ sw     $v1, 0x2C($sp)
 /* 0650 */ jalr   $t9
@@ -500,7 +500,7 @@ glabel CFPrisonUncle_print
 /* 066C */ lw     $a1, 0x44($sp)
 /* 0670 */ beqz   $t7, .L700
 /* 0674 */ lw     $a2, 0x48($sp)
-/* 0678 */ lw     $t9, GOT_func_80035000($gp)
+/* 0678 */ lw     $t9, GOT_objDrawModel($gp)
 /* 067C */ lui    $at, 0x3F80
 /* 0680 */ mtc1   $at, $f6
 /* 0684 */ lw     $t8, 0x50($sp)
@@ -514,7 +514,7 @@ glabel CFPrisonUncle_print
 /* 06A4 */ lw     $a0, 0x0($v1)
 /* 06A8 */ beql   $a0, $zero, .L8B0
 /* 06AC */ lw     $ra, 0x24($sp)
-/* 06B0 */ lw     $t9, GOT_func_800456AC($gp)
+/* 06B0 */ lw     $t9, GOT_objCalcOpacity($gp)
 /* 06B4 */ sw     $v1, 0x2C($sp)
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
@@ -525,7 +525,7 @@ glabel CFPrisonUncle_print
 /* 06D0 */ lw     $a0, 0x0($v1)
 /* 06D4 */ lui    $at, 0x3F80
 /* 06D8 */ sw     $t9, 0x10($sp)
-/* 06DC */ lw     $t9, GOT_func_80035000($gp)
+/* 06DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 06E0 */ mtc1   $at, $f8
 /* 06E4 */ lw     $a1, 0x44($sp)
 /* 06E8 */ lw     $a2, 0x48($sp)
@@ -546,7 +546,7 @@ glabel CFPrisonUncle_print
 /* 0720 */ nop
 /* 0724 */ beqz   $t1, .L8AC
 /* 0728 */ lw     $a1, 0x44($sp)
-/* 072C */ lw     $t9, GOT_func_80035000($gp)
+/* 072C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0730 */ lui    $at, 0x3F80
 /* 0734 */ mtc1   $at, $f10
 /* 0738 */ lw     $t2, 0x50($sp)
@@ -597,7 +597,7 @@ glabel CFPrisonUncle_print
 /* 07EC */ swc1   $f0, 0x20($s0)
 /* 07F0 */ swc1   $f0, 0x14($s0)
 .L7F4:
-/* 07F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 07F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 07F8 */ lui    $at, 0x3F80
 /* 07FC */ mtc1   $at, $f8
 /* 0800 */ lw     $t8, 0x50($sp)
@@ -611,7 +611,7 @@ glabel CFPrisonUncle_print
 /* 0820 */ b      .L8AC
 /* 0824 */ lw     $gp, 0x20($sp)
 .L828:
-/* 0828 */ lw     $t9, GOT_func_800456AC($gp)
+/* 0828 */ lw     $t9, GOT_objCalcOpacity($gp)
 /* 082C */ sw     $v1, 0x2C($sp)
 /* 0830 */ jalr   $t9
 /* 0834 */ nop
@@ -622,7 +622,7 @@ glabel CFPrisonUncle_print
 /* 0848 */ lw     $a0, 0x0($v1)
 /* 084C */ lui    $at, 0x3F80
 /* 0850 */ sw     $t9, 0x10($sp)
-/* 0854 */ lw     $t9, GOT_func_80035000($gp)
+/* 0854 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0858 */ mtc1   $at, $f10
 /* 085C */ lw     $a1, 0x44($sp)
 /* 0860 */ lw     $a2, 0x48($sp)
@@ -636,7 +636,7 @@ glabel CFPrisonUncle_print
 /* 087C */ lw     $a1, 0x44($sp)
 /* 0880 */ beqz   $t0, .L8AC
 /* 0884 */ lw     $a2, 0x48($sp)
-/* 0888 */ lw     $t9, GOT_func_80035000($gp)
+/* 0888 */ lw     $t9, GOT_objDrawModel($gp)
 /* 088C */ lui    $at, 0x3F80
 /* 0890 */ mtc1   $at, $f16
 /* 0894 */ lw     $t1, 0x50($sp)
@@ -699,7 +699,7 @@ glabel CFPrisonUncle_func_8F4
 /* 0940 */ bnel   $t7, $at, .L9E4
 /* 0944 */ or     $v0, $zero, $zero
 /* 0948 */ sb     $t8, 0x60($v0)
-/* 094C */ lw     $t9, GOT_func_800233F4($gp)
+/* 094C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0950 */ addiu  $a0, $zero, 0x30
 /* 0954 */ addiu  $a1, $zero, 0x49
 /* 0958 */ jalr   $t9
@@ -730,7 +730,7 @@ glabel CFPrisonUncle_func_8F4
 /* 09BC */ sb     $t2, 0x7($v0)
 /* 09C0 */ sb     $zero, 0x27($v0)
 /* 09C4 */ swc1   $f16, 0x10($v0)
-/* 09C8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 09C8 */ lw     $t9, GOT_objCreate($gp)
 /* 09CC */ lb     $a2, 0xAC($s0)
 /* 09D0 */ sw     $zero, 0x10($sp)
 /* 09D4 */ jalr   $t9
@@ -751,7 +751,7 @@ glabel CFPrisonUncle_func_9F8
 /* 0A04 */ addiu  $sp, $sp, -0x20
 /* 0A08 */ sw     $ra, 0x1C($sp)
 /* 0A0C */ sw     $gp, 0x18($sp)
-/* 0A10 */ lw     $t9, GOT_func_80034804($gp)
+/* 0A10 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0A14 */ or     $a1, $zero, $zero
 /* 0A18 */ jalr   $t9
 /* 0A1C */ nop
@@ -770,7 +770,7 @@ glabel CFPrisonUncle_func_A3C
 /* 0A48 */ addiu  $sp, $sp, -0x20
 /* 0A4C */ sw     $ra, 0x1C($sp)
 /* 0A50 */ sw     $gp, 0x18($sp)
-/* 0A54 */ lw     $t9, GOT_func_80032CF8($gp)
+/* 0A54 */ lw     $t9, GOT_objTurnHeadTo3d($gp)
 /* 0A58 */ lw     $v0, 0xB8($a0)
 /* 0A5C */ addiu  $a3, $zero, 0x23
 /* 0A60 */ jalr   $t9

@@ -15,8 +15,8 @@ dll_export VFP_coreplathol_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80035000, 0x14
+got_import bitTableGet, 0x10
+got_import objDrawModel, 0x14
 got_import gDLL_expgfx, 0x18
 dll_gp_relocs
     .word VFP_coreplathol_setup
@@ -61,7 +61,7 @@ glabel VFP_coreplathol_setup
 /* 0064 */ sw     $t9, 0xBC($a2)
 /* 0068 */ bnel   $t0, $at, .LE4
 /* 006C */ lhu    $t3, 0xB0($a2)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ addiu  $a0, $zero, 0x4E9
 /* 0078 */ sw     $a2, 0x20($sp)
 /* 007C */ jalr   $t9
@@ -76,7 +76,7 @@ glabel VFP_coreplathol_setup
 /* 00A0 */ mul.s  $f8, $f4, $f6
 /* 00A4 */ swc1   $f8, 0x8($a2)
 .LA8:
-/* 00A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00AC */ addiu  $a0, $zero, 0x63C
 /* 00B0 */ sw     $a2, 0x20($sp)
 /* 00B4 */ jalr   $t9
@@ -119,7 +119,7 @@ glabel VFP_coreplathol_print
 /* 011C */ addiu  $sp, $sp, -0x28
 /* 0120 */ sw     $ra, 0x24($sp)
 /* 0124 */ sw     $gp, 0x20($sp)
-/* 0128 */ lw     $t9, GOT_func_80035000($gp)
+/* 0128 */ lw     $t9, GOT_objDrawModel($gp)
 /* 012C */ lw     $t6, 0x38($sp)
 /* 0130 */ lui    $at, 0x3F80
 /* 0134 */ mtc1   $at, $f18

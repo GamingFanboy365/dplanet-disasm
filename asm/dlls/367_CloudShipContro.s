@@ -15,13 +15,13 @@ dll_export CloudShipContro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
+got_import objAllocMessages, 0x10
 got_import gDLL_curves, 0x14
-got_import func_80031980, 0x18
-got_import func_8003168C, 0x1C
-got_import func_80031700, 0x20
-got_import func_80035000, 0x24
-got_import func_80004500, 0x28
+got_import objPopMessage, 0x18
+got_import objSendMessage, 0x1C
+got_import objSendMessageToAll, 0x20
+got_import objDrawModel, 0x24
+got_import carrierToWorld, 0x28
 got_import mathRnd, 0x2C
 dll_gp_relocs
     .word CloudShipContro_ctor
@@ -65,7 +65,7 @@ glabel CloudShipContro_setup
 /* 0044 */ sw     $gp, 0x18($sp)
 /* 0048 */ sw     $a1, 0x24($sp)
 /* 004C */ sw     $a2, 0x28($sp)
-/* 0050 */ lw     $t9, GOT_func_80031620($gp)
+/* 0050 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0054 */ addiu  $a1, $zero, 0xA
 /* 0058 */ jalr   $t9
 /* 005C */ nop
@@ -143,7 +143,7 @@ glabel CloudShipContro_control
 /* 016C */ lw     $gp, 0x3C($sp)
 /* 0170 */ sb     $zero, 0x0($s1)
 .L174:
-/* 0174 */ lw     $t9, GOT_func_80031980($gp)
+/* 0174 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0178 */ lw     $at, GOT_data($gp)
 /* 017C */ or     $a0, $s3, $zero
 /* 0180 */ addiu  $a1, $sp, 0x74
@@ -217,7 +217,7 @@ glabel CloudShipContro_control
 /* 027C */ sb     $t4, 0x0($fp)
 /* 0280 */ sh     $t3, 0x4($v0)
 .L284:
-/* 0284 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0284 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0288 */ or     $a0, $s2, $zero
 /* 028C */ or     $a2, $s3, $zero
 /* 0290 */ jalr   $t9
@@ -238,7 +238,7 @@ glabel CloudShipContro_control
 /* 02C4 */ bnel   $t5, $t7, .L2F0
 /* 02C8 */ addiu  $s1, $s1, 0x1
 /* 02CC */ sb     $zero, 0x6($s0)
-/* 02D0 */ lw     $t9, GOT_func_8003168C($gp)
+/* 02D0 */ lw     $t9, GOT_objSendMessage($gp)
 /* 02D4 */ lw     $a0, 0x0($s0)
 /* 02D8 */ or     $a2, $s3, $zero
 /* 02DC */ jalr   $t9
@@ -266,7 +266,7 @@ glabel CloudShipContro_control
 /* 0328 */ bnel   $t0, $t8, .L354
 /* 032C */ addiu  $s1, $s1, 0x1
 /* 0330 */ sb     $zero, 0x6($s0)
-/* 0334 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0334 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0338 */ lw     $a0, 0x0($s0)
 /* 033C */ or     $a2, $s3, $zero
 /* 0340 */ jalr   $t9
@@ -323,7 +323,7 @@ glabel CloudShipContro_control
 /* 03F0 */ bnel   $t5, $t7, .L41C
 /* 03F4 */ addiu  $s1, $s1, 0x1
 /* 03F8 */ sb     $zero, 0x6($s0)
-/* 03FC */ lw     $t9, GOT_func_8003168C($gp)
+/* 03FC */ lw     $t9, GOT_objSendMessage($gp)
 /* 0400 */ lw     $a0, 0x0($s0)
 /* 0404 */ or     $a2, $s3, $zero
 /* 0408 */ jalr   $t9
@@ -403,7 +403,7 @@ glabel CloudShipContro_control
 /* 050C */ sb     $s6, 0xC($v0)
 /* 0510 */ sw     $a0, 0x0($v0)
 /* 0514 */ sw     $t7, 0x4($v0)
-/* 0518 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0518 */ lw     $t9, GOT_objSendMessage($gp)
 /* 051C */ lui    $a1, 0xF
 /* 0520 */ ori    $a1, $a1, 0x3
 /* 0524 */ or     $a2, $s3, $zero
@@ -429,7 +429,7 @@ glabel CloudShipContro_control
 /* 0570 */ sw     $s2, 0x4($v0)
 /* 0574 */ sw     $t6, 0x8($v0)
 .L578:
-/* 0578 */ lw     $t9, GOT_func_80031980($gp)
+/* 0578 */ lw     $t9, GOT_objPopMessage($gp)
 /* 057C */ or     $a0, $s3, $zero
 /* 0580 */ addiu  $a1, $sp, 0x74
 /* 0584 */ addiu  $a2, $sp, 0x70
@@ -469,7 +469,7 @@ glabel CloudShipContro_control
 /* 0600 */ or     $a2, $s3, $zero
 /* 0604 */ bnel   $t4, $zero, .L628
 /* 0608 */ lw     $ra, 0x44($sp)
-/* 060C */ lw     $t9, GOT_func_80031700($gp)
+/* 060C */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0610 */ lui    $a3, 0xF
 /* 0614 */ ori    $a3, $a3, 0x9
 /* 0618 */ jalr   $t9
@@ -508,7 +508,7 @@ glabel CloudShipContro_print
 /* 0680 */ lui    $at, 0x3F80
 /* 0684 */ beql   $t6, $zero, .L6A8
 /* 0688 */ lw     $ra, 0x24($sp)
-/* 068C */ lw     $t9, GOT_func_80035000($gp)
+/* 068C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0690 */ mtc1   $at, $f18
 /* 0694 */ sw     $t7, 0x10($sp)
 /* 0698 */ jalr   $t9
@@ -530,7 +530,7 @@ glabel CloudShipContro_free
 /* 06C8 */ sw     $gp, 0x18($sp)
 /* 06CC */ sw     $a1, 0x24($sp)
 /* 06D0 */ or     $a2, $a0, $zero
-/* 06D4 */ lw     $t9, GOT_func_8003168C($gp)
+/* 06D4 */ lw     $t9, GOT_objSendMessage($gp)
 /* 06D8 */ lw     $a0, GOT_data($gp)
 /* 06DC */ lui    $a1, 0xF
 /* 06E0 */ ori    $a1, $a1, 0x8
@@ -676,7 +676,7 @@ glabel CloudShipContro_func_7F0
 /* 08D0 */ or     $a1, $s4, $zero
 /* 08D4 */ or     $a2, $s3, $zero
 /* 08D8 */ sw     $a0, 0x0($s0)
-/* 08DC */ lw     $t9, GOT_func_8003168C($gp)
+/* 08DC */ lw     $t9, GOT_objSendMessage($gp)
 /* 08E0 */ or     $a3, $zero, $zero
 /* 08E4 */ jalr   $t9
 /* 08E8 */ nop
@@ -689,7 +689,7 @@ glabel CloudShipContro_func_7F0
 /* 0900 */ or     $a1, $s4, $zero
 /* 0904 */ or     $a2, $s3, $zero
 /* 0908 */ sw     $a0, 0x0($s0)
-/* 090C */ lw     $t9, GOT_func_8003168C($gp)
+/* 090C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0910 */ or     $a3, $zero, $zero
 /* 0914 */ jalr   $t9
 /* 0918 */ nop
@@ -707,7 +707,7 @@ glabel CloudShipContro_func_7F0
 /* 0944 */ lw     $gp, 0x34($sp)
 /* 0948 */ lui    $a1, 0xF
 /* 094C */ ori    $a1, $a1, 0x2
-/* 0950 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0950 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0954 */ lw     $a0, 0x0($s0)
 /* 0958 */ or     $a2, $s3, $zero
 /* 095C */ jalr   $t9
@@ -840,7 +840,7 @@ glabel CloudShipContro_func_A3C
 /* 0B24 */ or     $a1, $s7, $zero
 /* 0B28 */ or     $a2, $s2, $zero
 /* 0B2C */ sw     $a0, 0x0($s0)
-/* 0B30 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0B30 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0B34 */ or     $a3, $zero, $zero
 /* 0B38 */ jalr   $t9
 /* 0B3C */ nop
@@ -853,7 +853,7 @@ glabel CloudShipContro_func_A3C
 /* 0B54 */ or     $a1, $s7, $zero
 /* 0B58 */ or     $a2, $s2, $zero
 /* 0B5C */ sw     $a0, 0x0($s0)
-/* 0B60 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0B60 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0B64 */ or     $a3, $zero, $zero
 /* 0B68 */ jalr   $t9
 /* 0B6C */ nop
@@ -886,7 +886,7 @@ glabel CloudShipContro_func_A3C
 /* 0BD4 */ addiu  $t8, $sp, 0x68
 /* 0BD8 */ beql   $v0, $zero, .LC0C
 /* 0BDC */ lwc1   $f4, 0xC($s1)
-/* 0BE0 */ lw     $t9, GOT_func_80004500($gp)
+/* 0BE0 */ lw     $t9, GOT_carrierToWorld($gp)
 /* 0BE4 */ lwc1   $f12, 0xC($s1)
 /* 0BE8 */ lwc1   $f14, 0x10($s1)
 /* 0BEC */ lw     $a2, 0x14($s1)
@@ -916,7 +916,7 @@ glabel CloudShipContro_func_A3C
 /* 0C44 */ lw     $gp, 0x44($sp)
 /* 0C48 */ sw     $v0, 0x4($s0)
 /* 0C4C */ lw     $a0, 0x0($s0)
-/* 0C50 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0C50 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0C54 */ or     $a1, $s6, $zero
 /* 0C58 */ or     $a2, $s2, $zero
 /* 0C5C */ jalr   $t9
@@ -924,7 +924,7 @@ glabel CloudShipContro_func_A3C
 /* 0C64 */ lw     $gp, 0x44($sp)
 /* 0C68 */ lui    $a1, 0xF
 /* 0C6C */ ori    $a1, $a1, 0xA
-/* 0C70 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0C70 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0C74 */ lw     $a0, GOT_data($gp)
 /* 0C78 */ lw     $a2, 0x0($s0)
 /* 0C7C */ lw     $a3, 0x4($s0)
@@ -943,7 +943,7 @@ glabel CloudShipContro_func_A3C
 /* 0CAC */ lw     $gp, 0x44($sp)
 /* 0CB0 */ lw     $a0, 0x0($s0)
 /* 0CB4 */ or     $a1, $s6, $zero
-/* 0CB8 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0CB8 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0CBC */ or     $a2, $s2, $zero
 /* 0CC0 */ lw     $a3, 0x4($s0)
 /* 0CC4 */ jalr   $t9

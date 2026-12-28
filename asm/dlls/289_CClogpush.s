@@ -15,13 +15,13 @@ dll_export CClogpush_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031238, 0x10
-got_import func_800147EC, 0x14
+got_import objFindNearestInGroup, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_animseq, 0x18
 got_import gDLL_hud, 0x1C
-got_import func_80014670, 0x20
-got_import func_80036438, 0x24
-got_import func_80035000, 0x28
+got_import bitTableSet, 0x20
+got_import objUpdateDefPoints, 0x24
+got_import objDrawModel, 0x28
 dll_gp_relocs
     .word CClogpush_control
     .word CClogpush_update
@@ -74,7 +74,7 @@ glabel CClogpush_control
 /* 007C */ lw     $v0, 0x4($s0)
 /* 0080 */ bnel   $v0, $zero, .L128
 /* 0084 */ lwc1   $f6, 0xC($v0)
-/* 0088 */ lw     $t9, GOT_func_80031238($gp)
+/* 0088 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 008C */ lbu    $a0, 0x21($t0)
 /* 0090 */ sw     $t0, 0x30($sp)
 /* 0094 */ jalr   $t9
@@ -91,7 +91,7 @@ glabel CClogpush_control
 /* 00C0 */ b      .LEC
 /* 00C4 */ sb     $zero, 0x1($s0)
 .LC8:
-/* 00C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00CC */ sw     $a3, 0x38($sp)
 /* 00D0 */ sw     $t0, 0x30($sp)
 /* 00D4 */ jalr   $t9
@@ -203,7 +203,7 @@ glabel CClogpush_control
 /* 0260 */ addiu  $at, $zero, -0x1
 /* 0264 */ beql   $a0, $at, .L2BC
 /* 0268 */ lbu    $t2, 0xAF($a3)
-/* 026C */ lw     $t9, GOT_func_800147EC($gp)
+/* 026C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0270 */ sw     $a3, 0x38($sp)
 /* 0274 */ sw     $t0, 0x30($sp)
 /* 0278 */ jalr   $t9
@@ -250,7 +250,7 @@ glabel CClogpush_control
 /* 0310 */ andi   $t6, $t5, 0x2
 /* 0314 */ beql   $t6, $zero, .L340
 /* 0318 */ lh     $a0, 0x1A($t0)
-/* 031C */ lw     $t9, GOT_func_80014670($gp)
+/* 031C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0320 */ lh     $a0, 0x18($t0)
 /* 0324 */ sw     $t0, 0x30($sp)
 /* 0328 */ jalr   $t9
@@ -263,7 +263,7 @@ glabel CClogpush_control
 /* 0340 */ addiu  $at, $zero, -0x1
 /* 0344 */ beql   $a0, $at, .L370
 /* 0348 */ lbu    $t7, 0xAF($a3)
-/* 034C */ lw     $t9, GOT_func_80014670($gp)
+/* 034C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0350 */ addiu  $a1, $zero, 0x1
 /* 0354 */ sw     $a3, 0x38($sp)
 /* 0358 */ jalr   $t9
@@ -299,7 +299,7 @@ glabel CClogpush_control
 /* 03C4 */ b      .L3EC
 /* 03C8 */ sb     $t7, 0xAF($a3)
 .L3CC:
-/* 03CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 03D0 */ lh     $a0, 0x18($t0)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
@@ -331,7 +331,7 @@ glabel CClogpush_update
 /* 042C */ lw     $t9, 0x74($a0)
 /* 0430 */ beql   $t9, $zero, .L44C
 /* 0434 */ lw     $ra, 0x1C($sp)
-/* 0438 */ lw     $t9, GOT_func_80036438($gp)
+/* 0438 */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 043C */ jalr   $t9
 /* 0440 */ nop
 /* 0444 */ lw     $gp, 0x18($sp)
@@ -354,7 +354,7 @@ glabel CClogpush_print
 /* 0478 */ lui    $at, 0x3F80
 /* 047C */ beql   $t6, $zero, .L4A0
 /* 0480 */ lw     $ra, 0x24($sp)
-/* 0484 */ lw     $t9, GOT_func_80035000($gp)
+/* 0484 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0488 */ mtc1   $at, $f18
 /* 048C */ sw     $t7, 0x10($sp)
 /* 0490 */ jalr   $t9

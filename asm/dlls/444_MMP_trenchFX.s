@@ -15,7 +15,7 @@ dll_export MMP_trenchFX_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C958, 0x14
 got_import mathRnd, 0x18
 got_import vec3fRotate, 0x1C
@@ -92,7 +92,7 @@ glabel MMP_trenchFX_control
 /* 00C8 */ lh     $a1, 0x0($s0)
 /* 00CC */ beq    $a1, $at, .LEC
 /* 00D0 */ nop
-/* 00D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D8 */ or     $a0, $a1, $zero
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop

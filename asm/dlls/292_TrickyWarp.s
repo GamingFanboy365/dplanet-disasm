@@ -15,13 +15,13 @@ dll_export TrickyWarp_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023914, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import objGetPlayer, 0x18
 got_import func_8002394C, 0x1C
-got_import func_8001625C, 0x20
-got_import func_80035000, 0x24
-got_import func_80031080, 0x28
+got_import vec3fDistanceSquared, 0x20
+got_import objDrawModel, 0x24
+got_import objRemoveFromGroup, 0x28
 dll_gp_relocs
     .word TrickyWarp_setup
     .word TrickyWarp_control
@@ -57,7 +57,7 @@ glabel TrickyWarp_setup
 /* 0040 */ addiu  $a1, $zero, 0x33
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a0)
-/* 004C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 004C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -82,14 +82,14 @@ glabel TrickyWarp_control
 /* 0098 */ lh     $a1, 0x20($t7)
 /* 009C */ beq    $a1, $at, .LBC
 /* 00A0 */ nop
-/* 00A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A8 */ or     $a0, $a1, $zero
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ beqz   $v0, .L154
 /* 00B8 */ lw     $gp, 0x18($sp)
 .LBC:
-/* 00BC */ lw     $t9, GOT_func_80023914($gp)
+/* 00BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -99,7 +99,7 @@ glabel TrickyWarp_control
 /* 00D8 */ nop
 /* 00DC */ beqz   $v0, .L154
 /* 00E0 */ lw     $gp, 0x18($sp)
-/* 00E4 */ lw     $t9, GOT_func_8001625C($gp)
+/* 00E4 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 00E8 */ lw     $a0, 0x30($sp)
 /* 00EC */ lw     $a1, 0x28($sp)
 /* 00F0 */ sw     $v0, 0x24($sp)
@@ -153,7 +153,7 @@ glabel TrickyWarp_print
 /* 0190 */ lui    $at, 0x3F80
 /* 0194 */ beql   $t6, $zero, .L1B8
 /* 0198 */ lw     $ra, 0x24($sp)
-/* 019C */ lw     $t9, GOT_func_80035000($gp)
+/* 019C */ lw     $t9, GOT_objDrawModel($gp)
 /* 01A0 */ mtc1   $at, $f18
 /* 01A4 */ sw     $t7, 0x10($sp)
 /* 01A8 */ jalr   $t9
@@ -174,7 +174,7 @@ glabel TrickyWarp_free
 /* 01D4 */ sw     $ra, 0x1C($sp)
 /* 01D8 */ sw     $gp, 0x18($sp)
 /* 01DC */ sw     $a1, 0x24($sp)
-/* 01E0 */ lw     $t9, GOT_func_80031080($gp)
+/* 01E0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 01E4 */ addiu  $a1, $zero, 0x33
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop

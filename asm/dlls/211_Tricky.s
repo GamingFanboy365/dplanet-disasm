@@ -35,76 +35,76 @@ dll_export Tricky_func_1230  # 26
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
-got_import func_800147EC, 0x14
-got_import func_80030EF0, 0x18
+got_import bitTableSet, 0x10
+got_import bitTableGet, 0x14
+got_import objAddToGroup, 0x18
 got_import func_80039590, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import func_80045D58, 0x28
 got_import gDLL_objcollide, 0x2C
 got_import gDLL_walkgroups, 0x30
-got_import func_80044810, 0x34
+got_import trackGetMapAt, 0x34
 got_page   1, 0x38
 got_import gDLL_hud, 0x3C
 got_import mathRnd, 0x40
 got_import gDLL_amsfx, 0x44
-got_import func_80031238, 0x48
-got_import func_800233F4, 0x4C
-got_import func_800213EC, 0x50
+got_import objFindNearestInGroup, 0x48
+got_import objNewPlacement, 0x4C
+got_import objCreate, 0x50
 got_import D_8008C958, 0x54
-got_import func_80024108, 0x58
-got_import func_800328F0, 0x5C
-got_import func_80032A08, 0x60
-got_import func_80034BC0, 0x64
-got_import func_80035000, 0x68
+got_import objAdvanceAnim, 0x58
+got_import objLookUpdate, 0x5C
+got_import objBlinkEyes, 0x60
+got_import objUpdateJawSound, 0x64
+got_import objDrawModel, 0x68
 got_import func_800395D8, 0x6C
-got_import func_80031080, 0x70
+got_import objRemoveFromGroup, 0x70
 got_import gDLL_expgfx, 0x74
 got_import gDLL_modgfx, 0x78
 got_import gDLL_animseq, 0x7C
-got_import func_80023D30, 0x80
-got_import func_800162C8, 0x84
+got_import objSetAnim, 0x80
+got_import vec3fDistanceSquaredXZ, 0x84
 got_import gDLL_subtitles, 0x88
 got_import gDLL_curves, 0x8C
-got_import func_80016298, 0x90
-got_import func_800053B0, 0x94
-got_import func_80044448, 0x98
-got_import func_800311E4, 0x9C
+got_import vec3fDistanceXZ, 0x90
+got_import curveMoveAdvance, 0x94
+got_import trackFindRecord, 0x98
+got_import objGetGroup, 0x9C
 got_import sinCosF_A, 0xA0
 got_import sinCosF_B, 0xA4
-got_import func_80016348, 0xA8
-got_import func_800162F8, 0xAC
+got_import arctan2Table, 0xA8
+got_import sinTable, 0xAC
 got_import func_800162F4, 0xB0
 got_import arctan2f, 0xB4
 got_import vec3fRotate, 0xB8
-got_import func_80039610, 0xBC
-got_import func_800396B0, 0xC0
-got_import func_8002493C, 0xC4
+got_import routeInit, 0xBC
+got_import routeSearch, 0xC0
+got_import objCalcAnimSpeed, 0xC4
 got_import sqrtf, 0xC8
-got_import func_800240BC, 0xCC
-got_import func_80031F6C, 0xD0
+got_import objSetAnimProgress, 0xCC
+got_import objGetAttachPoint, 0xD0
 got_import gDLL_partfx, 0xD4
-got_import func_80041328, 0xD8
-got_import func_80041210, 0xDC
-got_import func_80041040, 0xE0
-got_import func_80041118, 0xE4
-got_import func_800032C4, 0xE8
-got_import func_800418E8, 0xEC
+got_import dlSetPrimColour, 0xD8
+got_import dlSetGeometryMode, 0xDC
+got_import dlSetCombine, 0xE0
+got_import dlSetOtherMode, 0xE4
+got_import camPushTransform, 0xE8
+got_import dlTriangles, 0xEC
 got_import func_80039870, 0xF0
-got_import func_80039798, 0xF4
-got_import func_8004454C, 0xF8
-got_import func_80058680, 0xFC
-got_import func_8002674C, 0x100
+got_import routeBuild, 0xF4
+got_import trackFindBlock, 0xF8
+got_import hitTrackHeightNearest, 0xFC
+got_import objHitsOn, 0x100
 got_import func_800267A4, 0x104
-got_import func_80025F40, 0x108
+got_import objGetHit, 0x108
 got_import dllLoad, 0x10C
 got_import dllFree, 0x110
-got_import func_80022338, 0x114
+got_import objDelete, 0x114
 got_import gDLL_baddiecontrol, 0x118
-got_import func_8003159C, 0x11C
-got_import func_8001625C, 0x120
-got_import func_800349C0, 0x124
+got_import objIsInGroup, 0x11C
+got_import vec3fDistanceSquared, 0x120
+got_import objStartJawSound, 0x124
 got_import func_80034B54, 0x128
 dll_gp_relocs
     .word Tricky_ctor
@@ -263,7 +263,7 @@ glabel Tricky_setup
 /* 0134 */ sw     $a2, 0x78($sp)
 /* 0138 */ lw     $t7, GOT_data($gp)
 /* 013C */ lw     $t6, 0x70($sp)
-/* 0140 */ lw     $t9, GOT_func_80014670($gp)
+/* 0140 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0144 */ lhu    $t7, %lo(data_164)($t7)
 /* 0148 */ lw     $s0, 0xB8($t6)
 /* 014C */ addiu  $a0, $zero, 0x4E3
@@ -272,12 +272,12 @@ glabel Tricky_setup
 /* 0158 */ sh     $t7, 0x50($sp)
 /* 015C */ lw     $gp, 0x38($sp)
 /* 0160 */ addiu  $a0, $zero, 0x25
-/* 0164 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0164 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0168 */ jalr   $t9
 /* 016C */ nop
 /* 0170 */ beqz   $v0, .L190
 /* 0174 */ lw     $gp, 0x38($sp)
-/* 0178 */ lw     $t9, GOT_func_80014670($gp)
+/* 0178 */ lw     $t9, GOT_bitTableSet($gp)
 /* 017C */ addiu  $a0, $zero, 0x3F8
 /* 0180 */ addiu  $a1, $zero, 0x1
 /* 0184 */ jalr   $t9
@@ -289,7 +289,7 @@ glabel Tricky_setup
 /* 0198 */ addiu  $a1, $zero, 0x1
 /* 019C */ addiu  $t8, $t8, %lo(Tricky_func_1624)
 /* 01A0 */ sw     $t8, 0xBC($a0)
-/* 01A4 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 01A4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x38($sp)
@@ -326,7 +326,7 @@ glabel Tricky_setup
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x38($sp)
 /* 0234 */ sw     $v0, 0x4($s0)
-/* 0238 */ lw     $t9, GOT_func_80023914($gp)
+/* 0238 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 023C */ jalr   $t9
 /* 0240 */ nop
 /* 0244 */ lw     $gp, 0x38($sp)
@@ -477,7 +477,7 @@ glabel Tricky_control
 /* 046C */ lw     $gp, 0x30($sp)
 /* 0470 */ lw     $v1, 0x8($s0)
 /* 0474 */ lw     $t1, GOT_data($gp)
-/* 0478 */ lw     $t9, GOT_func_80044810($gp)
+/* 0478 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 047C */ lwc1   $f12, 0x18($v1)
 /* 0480 */ addiu  $t1, $t1, %lo(data_EC)
 /* 0484 */ addu   $t2, $v0, $t1
@@ -711,7 +711,7 @@ glabel Tricky_control
 /* 07C0 */ lw     $at, GOT_ro($gp)
 /* 07C4 */ addiu  $t9, $zero, 0x2
 /* 07C8 */ sb     $t9, 0x1D($s0)
-/* 07CC */ lw     $t9, GOT_func_80031238($gp)
+/* 07CC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 07D0 */ lwc1   $f8, %lo(ro_948)($at)
 /* 07D4 */ addiu  $a0, $zero, 0x4
 /* 07D8 */ or     $a1, $s1, $zero
@@ -721,7 +721,7 @@ glabel Tricky_control
 /* 07E8 */ lw     $gp, 0x30($sp)
 /* 07EC */ sw     $v0, 0x4C($sp)
 /* 07F0 */ addiu  $a0, $zero, 0x28
-/* 07F4 */ lw     $t9, GOT_func_80031238($gp)
+/* 07F4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 07F8 */ or     $a1, $s1, $zero
 /* 07FC */ addiu  $a2, $sp, 0x84
 /* 0800 */ jalr   $t9
@@ -839,7 +839,7 @@ glabel Tricky_control
 .L990:
 /* 0990 */ addiu  $t9, $zero, 0x5
 /* 0994 */ sb     $t9, 0x1D($s0)
-/* 0998 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0998 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 099C */ addiu  $a0, $zero, 0x18
 /* 09A0 */ addiu  $a1, $zero, 0x112
 /* 09A4 */ jalr   $t9
@@ -859,7 +859,7 @@ glabel Tricky_control
 /* 09DC */ swc1   $f16, 0xC($v0)
 /* 09E0 */ lwc1   $f18, 0x20($s1)
 /* 09E4 */ swc1   $f18, 0x10($v0)
-/* 09E8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 09E8 */ lw     $t9, GOT_objCreate($gp)
 /* 09EC */ lw     $t2, 0x30($s1)
 /* 09F0 */ jalr   $t9
 /* 09F4 */ sw     $t2, 0x10($sp)
@@ -941,7 +941,7 @@ glabel Tricky_control
 /* 0B14 */ lw     $gp, 0x30($sp)
 /* 0B18 */ or     $a0, $s1, $zero
 /* 0B1C */ lw     $a1, 0x38($s0)
-/* 0B20 */ lw     $t9, GOT_func_80024108($gp)
+/* 0B20 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0B24 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0B28 */ addiu  $a3, $sp, 0x68
 /* 0B2C */ jalr   $t9
@@ -1038,7 +1038,7 @@ glabel Tricky_control
 /* 0C88 */ swc1   $f10, 0x348($s0)
 /* 0C8C */ sb     $zero, 0x33C($s0)
 .LC90:
-/* 0C90 */ lw     $t9, GOT_func_800328F0($gp)
+/* 0C90 */ lw     $t9, GOT_objLookUpdate($gp)
 /* 0C94 */ or     $a0, $s1, $zero
 /* 0C98 */ addiu  $a2, $zero, 0x0
 /* 0C9C */ jalr   $t9
@@ -1046,13 +1046,13 @@ glabel Tricky_control
 /* 0CA4 */ lw     $gp, 0x30($sp)
 /* 0CA8 */ lw     $a1, 0x3C($sp)
 /* 0CAC */ or     $a0, $s1, $zero
-/* 0CB0 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0CB0 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0CB4 */ jalr   $t9
 /* 0CB8 */ nop
 /* 0CBC */ lw     $gp, 0x30($sp)
 /* 0CC0 */ or     $a0, $s1, $zero
 /* 0CC4 */ addiu  $a1, $s0, 0x360
-/* 0CC8 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 0CC8 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 0CCC */ jalr   $t9
 /* 0CD0 */ nop
 /* 0CD4 */ lw     $gp, 0x30($sp)
@@ -1097,7 +1097,7 @@ glabel Tricky_print
 /* 0D58 */ lw     $a2, 0x30($sp)
 /* 0D5C */ beqz   $t6, .LF0C
 /* 0D60 */ lw     $a3, 0x34($sp)
-/* 0D64 */ lw     $t9, GOT_func_80035000($gp)
+/* 0D64 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0D68 */ lui    $at, 0x3F80
 /* 0D6C */ mtc1   $at, $f4
 /* 0D70 */ lw     $t7, 0x38($sp)
@@ -1192,7 +1192,7 @@ glabel Tricky_print
 /* 0EB8 */ lwc1   $f10, 0x3BC($s0)
 /* 0EBC */ swc1   $f10, 0x14($t4)
 .LEC0:
-/* 0EC0 */ lw     $t9, GOT_func_80035000($gp)
+/* 0EC0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0EC4 */ lui    $at, 0x3F80
 /* 0EC8 */ mtc1   $at, $f16
 /* 0ECC */ lw     $t5, 0x38($sp)
@@ -1258,7 +1258,7 @@ glabel Tricky_free
 /* 0FA8 */ lw     $gp, 0x20($sp)
 /* 0FAC */ or     $a0, $s1, $zero
 /* 0FB0 */ addiu  $a1, $zero, 0x1
-/* 0FB4 */ lw     $t9, GOT_func_80031080($gp)
+/* 0FB4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0FB8 */ jalr   $t9
 /* 0FBC */ nop
 /* 0FC0 */ lw     $gp, 0x20($sp)
@@ -1365,7 +1365,7 @@ glabel Tricky_func_10D4
 /* 10E4 */ sw     $ra, 0x1C($sp)
 /* 10E8 */ sw     $gp, 0x18($sp)
 /* 10EC */ or     $a1, $a0, $zero
-/* 10F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 10F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 10F4 */ lw     $t6, 0xB8($a1)
 /* 10F8 */ addiu  $a0, $zero, 0x4E4
 /* 10FC */ jalr   $t9
@@ -1396,7 +1396,7 @@ glabel Tricky_func_10D4
 /* 1158 */ ori    $t0, $v1, 0x10
 /* 115C */ or     $v1, $t0, $zero
 .L1160:
-/* 1160 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1160 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1164 */ addiu  $a0, $zero, 0x3F8
 /* 1168 */ sw     $v1, 0x20($sp)
 /* 116C */ jalr   $t9
@@ -1407,7 +1407,7 @@ glabel Tricky_func_10D4
 /* 1180 */ ori    $t1, $v1, 0x20
 /* 1184 */ or     $v1, $t1, $zero
 .L1188:
-/* 1188 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1188 */ lw     $t9, GOT_bitTableGet($gp)
 /* 118C */ addiu  $a0, $zero, 0xDD
 /* 1190 */ sw     $v1, 0x20($sp)
 /* 1194 */ jalr   $t9
@@ -1419,7 +1419,7 @@ glabel Tricky_func_10D4
 /* 11AC */ and    $t2, $v1, $at
 /* 11B0 */ or     $v1, $t2, $zero
 .L11B4:
-/* 11B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 11B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 11B8 */ addiu  $a0, $zero, 0x9E
 /* 11BC */ sw     $v1, 0x20($sp)
 /* 11C0 */ jalr   $t9
@@ -1431,7 +1431,7 @@ glabel Tricky_func_10D4
 /* 11D8 */ and    $t3, $v1, $at
 /* 11DC */ or     $v1, $t3, $zero
 .L11E0:
-/* 11E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 11E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 11E4 */ addiu  $a0, $zero, 0x245
 /* 11E8 */ sw     $v1, 0x20($sp)
 /* 11EC */ jalr   $t9
@@ -1748,7 +1748,7 @@ glabel Tricky_func_1578
 /* 15E0 */ slti   $at, $v0, 0x8
 /* 15E4 */ beql   $at, $zero, .L1618
 /* 15E8 */ lw     $ra, 0x1C($sp)
-/* 15EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 15EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 15F0 */ addiu  $a0, $zero, 0x4E4
 /* 15F4 */ sw     $a1, 0x24($sp)
 /* 15F8 */ jalr   $t9
@@ -1934,7 +1934,7 @@ glabel Tricky_func_183C
 /* 187C */ lw     $gp, 0x18($sp)
 /* 1880 */ beqz   $v0, .L18B4
 /* 1884 */ or     $a1, $v0, $zero
-/* 1888 */ lw     $t9, GOT_func_80014670($gp)
+/* 1888 */ lw     $t9, GOT_bitTableSet($gp)
 /* 188C */ addiu  $a0, $zero, 0x4E2
 /* 1890 */ jalr   $t9
 /* 1894 */ nop
@@ -2055,7 +2055,7 @@ glabel Tricky_func_18C4
 /* 1A48 */ ori    $t4, $t3, 0x10
 /* 1A4C */ sb     $t2, 0x1A($s0)
 /* 1A50 */ sw     $t4, 0x4C($s0)
-/* 1A54 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1A54 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1A58 */ or     $a0, $s1, $zero
 /* 1A5C */ addiu  $a1, $zero, 0x106
 /* 1A60 */ addiu  $a2, $zero, 0x0
@@ -2126,7 +2126,7 @@ glabel Tricky_func_18C4
 /* 1B54 */ addiu  $a0, $zero, 0xC1
 /* 1B58 */ addiu  $v1, $zero, 0x3
 .L1B5C:
-/* 1B5C */ lw     $t9, GOT_func_800147EC($gp)
+/* 1B5C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1B60 */ sh     $v1, 0x28($sp)
 /* 1B64 */ sh     $a0, 0x2A($sp)
 /* 1B68 */ jalr   $t9
@@ -2162,7 +2162,7 @@ glabel Tricky_func_18C4
 /* 1BE0 */ nop
 /* 1BE4 */ beqz   $v0, .L1F28
 /* 1BE8 */ lw     $gp, 0x20($sp)
-/* 1BEC */ lw     $t9, GOT_func_80014670($gp)
+/* 1BEC */ lw     $t9, GOT_bitTableSet($gp)
 /* 1BF0 */ lbu    $a1, 0x2E($sp)
 /* 1BF4 */ addiu  $a0, $zero, 0xC1
 /* 1BF8 */ jalr   $t9
@@ -2186,7 +2186,7 @@ glabel Tricky_func_18C4
 /* 1C3C */ b      .L1F28
 /* 1C40 */ sb     $t4, 0xAF($s1)
 .L1C44:
-/* 1C44 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1C44 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1C48 */ addiu  $a0, $zero, 0x4E3
 /* 1C4C */ jalr   $t9
 /* 1C50 */ nop
@@ -2199,7 +2199,7 @@ glabel Tricky_func_18C4
 /* 1C6C */ andi   $t6, $v0, 0x1
 /* 1C70 */ beqz   $t6, .L1CB0
 /* 1C74 */ andi   $t7, $v0, 0xFFF7
-/* 1C78 */ lw     $t9, GOT_func_80014670($gp)
+/* 1C78 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1C7C */ addiu  $a0, $zero, 0x4E3
 /* 1C80 */ addiu  $a1, $zero, 0xFF
 /* 1C84 */ jalr   $t9
@@ -2298,7 +2298,7 @@ glabel Tricky_func_18C4
 /* 1DE4 */ bc1fl  .L1F2C
 /* 1DE8 */ lw     $ra, 0x24($sp)
 /* 1DEC */ sb     $t5, 0x1A($s0)
-/* 1DF0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1DF0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1DF4 */ addiu  $a1, $zero, 0x1A
 /* 1DF8 */ addiu  $a2, $zero, 0x0
 /* 1DFC */ jalr   $t9
@@ -2371,7 +2371,7 @@ glabel Tricky_func_18C4
 /* 1F00 */ ori    $t2, $t1, 0x10
 /* 1F04 */ sb     $t0, 0x1A($s0)
 /* 1F08 */ sw     $t2, 0x4C($s0)
-/* 1F0C */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F0C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F10 */ or     $a0, $s1, $zero
 /* 1F14 */ addiu  $a1, $zero, 0x106
 /* 1F18 */ addiu  $a2, $zero, 0x0
@@ -2425,7 +2425,7 @@ glabel Tricky_func_1F3C
 /* 1FC4 */ sw     $v0, 0x5F4($s0)
 /* 1FC8 */ beqz   $v0, .L2010
 /* 1FCC */ swc1   $f4, 0x600($s0)
-/* 1FD0 */ lw     $t9, GOT_func_800162C8($gp)
+/* 1FD0 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 1FD4 */ lw     $a0, 0x28($s0)
 /* 1FD8 */ addiu  $a1, $v0, 0x8
 /* 1FDC */ jalr   $t9
@@ -2488,7 +2488,7 @@ glabel Tricky_func_1F3C
 /* 20B0 */ lw     $gp, 0x28($sp)
 /* 20B4 */ sw     $v0, 0x5E8($s0)
 /* 20B8 */ lw     $a0, 0x40($sp)
-/* 20BC */ lw     $t9, GOT_func_80023D30($gp)
+/* 20BC */ lw     $t9, GOT_objSetAnim($gp)
 /* 20C0 */ addiu  $a1, $zero, 0xE
 /* 20C4 */ addiu  $a2, $zero, 0x0
 /* 20C8 */ jalr   $t9
@@ -2797,7 +2797,7 @@ glabel Tricky_func_23B8
 /* 2554 */ addiu  $a3, $a3, 0x8
 /* 2558 */ bnez   $v0, .L25C0
 /* 255C */ lw     $gp, 0x28($sp)
-/* 2560 */ lw     $t9, GOT_func_80016298($gp)
+/* 2560 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 2564 */ lw     $a0, 0x40($sp)
 /* 2568 */ lw     $a1, 0x5E4($s0)
 /* 256C */ addiu  $a0, $a0, 0x18
@@ -2838,7 +2838,7 @@ glabel Tricky_func_23B8
 /* 25F4 */ b      .L2914
 /* 25F8 */ sw     $t6, 0x4C($s0)
 .L25FC:
-/* 25FC */ lw     $t9, GOT_func_80023D30($gp)
+/* 25FC */ lw     $t9, GOT_objSetAnim($gp)
 /* 2600 */ lw     $a0, 0x40($sp)
 /* 2604 */ addiu  $a1, $zero, 0xE
 /* 2608 */ addiu  $a2, $zero, 0x0
@@ -3518,7 +3518,7 @@ glabel Tricky_func_2C64
 /* 2FF4 */ lw     $gp, 0x18($sp)
 /* 2FF8 */ lw     $a0, 0x48($sp)
 /* 2FFC */ lw     $a1, 0x38($sp)
-/* 3000 */ lw     $t9, GOT_func_800162C8($gp)
+/* 3000 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 3004 */ addiu  $a0, $a0, 0x18
 /* 3008 */ sw     $v0, 0x34($sp)
 /* 300C */ sw     $a0, 0x24($sp)
@@ -3527,7 +3527,7 @@ glabel Tricky_func_2C64
 /* 3018 */ lw     $gp, 0x18($sp)
 /* 301C */ lw     $a1, 0x34($sp)
 /* 3020 */ lw     $a0, 0x24($sp)
-/* 3024 */ lw     $t9, GOT_func_800162C8($gp)
+/* 3024 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 3028 */ swc1   $f0, 0x28($sp)
 /* 302C */ addiu  $a1, $a1, 0x8
 /* 3030 */ jalr   $t9
@@ -3597,7 +3597,7 @@ glabel Tricky_func_2C64
 /* 3128 */ lw     $a3, 0x24($sp)
 /* 312C */ beqz   $t1, .L3150
 /* 3130 */ nop
-/* 3134 */ lw     $t9, GOT_func_800053B0($gp)
+/* 3134 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 3138 */ or     $a0, $a3, $zero
 /* 313C */ lui    $a1, 0xC120
 /* 3140 */ jalr   $t9
@@ -3605,7 +3605,7 @@ glabel Tricky_func_2C64
 /* 3148 */ b      .L3168
 /* 314C */ lw     $gp, 0x18($sp)
 .L3150:
-/* 3150 */ lw     $t9, GOT_func_800053B0($gp)
+/* 3150 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 3154 */ or     $a0, $a3, $zero
 /* 3158 */ lui    $a1, 0xC120
 /* 315C */ jalr   $t9
@@ -3785,7 +3785,7 @@ glabel Tricky_func_3188
 /* 33F0 */ lw     $v0, 0x38($sp)
 /* 33F4 */ bnez   $t1, .L34EC
 /* 33F8 */ addiu  $a0, $s1, 0x18
-/* 33FC */ lw     $t9, GOT_func_800162C8($gp)
+/* 33FC */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 3400 */ lw     $a1, 0x28($s0)
 /* 3404 */ sw     $v0, 0x38($sp)
 /* 3408 */ jalr   $t9
@@ -3800,7 +3800,7 @@ glabel Tricky_func_3188
 /* 342C */ or     $a2, $zero, $zero
 /* 3430 */ bc1f   .L347C
 /* 3434 */ nop
-/* 3438 */ lw     $t9, GOT_func_80044448($gp)
+/* 3438 */ lw     $t9, GOT_trackFindRecord($gp)
 /* 343C */ lw     $a0, 0x1C($v0)
 /* 3440 */ sw     $zero, 0x10($sp)
 /* 3444 */ or     $a1, $zero, $zero
@@ -3818,7 +3818,7 @@ glabel Tricky_func_3188
 /* 3474 */ b      .L3540
 /* 3478 */ sb     $t2, 0x1A($s0)
 .L347C:
-/* 347C */ lw     $t9, GOT_func_80044448($gp)
+/* 347C */ lw     $t9, GOT_trackFindRecord($gp)
 /* 3480 */ lw     $a0, 0x1C($v0)
 /* 3484 */ sw     $zero, 0x10($sp)
 /* 3488 */ jalr   $t9
@@ -4092,7 +4092,7 @@ glabel Tricky_func_3664
 /* 386C */ addiu  $a3, $a3, 0x8
 /* 3870 */ bnez   $v0, .L3A64
 /* 3874 */ lw     $gp, 0x20($sp)
-/* 3878 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3878 */ lw     $t9, GOT_objSetAnim($gp)
 /* 387C */ or     $a0, $s1, $zero
 /* 3880 */ addiu  $a1, $zero, 0x1A
 /* 3884 */ addiu  $a2, $zero, 0x0
@@ -4135,7 +4135,7 @@ glabel Tricky_func_3664
 /* 3910 */ or     $a2, $s0, $zero
 /* 3914 */ bnez   $v0, .L3A64
 /* 3918 */ lw     $gp, 0x20($sp)
-/* 391C */ lw     $t9, GOT_func_80023D30($gp)
+/* 391C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3920 */ or     $a0, $s1, $zero
 /* 3924 */ addiu  $a1, $zero, 0x1A
 /* 3928 */ addiu  $a2, $zero, 0x0
@@ -4244,7 +4244,7 @@ glabel Tricky_func_3A78
 /* 3AAC */ sw     $s0, 0x24($sp)
 /* 3AB0 */ sdc1   $f22, 0x18($sp)
 /* 3AB4 */ sdc1   $f20, 0x10($sp)
-/* 3AB8 */ lw     $t9, GOT_func_800311E4($gp)
+/* 3AB8 */ lw     $t9, GOT_objGetGroup($gp)
 /* 3ABC */ or     $s2, $zero, $zero
 /* 3AC0 */ addiu  $a0, $zero, 0x4
 /* 3AC4 */ jalr   $t9
@@ -4259,7 +4259,7 @@ glabel Tricky_func_3A78
 /* 3AE8 */ lw     $s3, GOT_gDLL_walkgroups($gp)
 /* 3AEC */ sll    $t7, $s1, 2
 .L3AF0:
-/* 3AF0 */ lw     $t9, GOT_func_800162C8($gp)
+/* 3AF0 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 3AF4 */ addu   $s0, $s5, $t7
 /* 3AF8 */ lw     $a0, 0x0($s0)
 /* 3AFC */ or     $a1, $s6, $zero
@@ -4348,7 +4348,7 @@ glabel Tricky_func_3C1C
 /* 3C2C */ sw     $ra, 0x1C($sp)
 /* 3C30 */ sw     $gp, 0x18($sp)
 /* 3C34 */ or     $a2, $a0, $zero
-/* 3C38 */ lw     $t9, GOT_func_800311E4($gp)
+/* 3C38 */ lw     $t9, GOT_objGetGroup($gp)
 /* 3C3C */ addiu  $a0, $zero, 0x4
 /* 3C40 */ addiu  $a1, $sp, 0x2C
 /* 3C44 */ jalr   $t9
@@ -4554,7 +4554,7 @@ glabel Tricky_func_3CAC
 /* 3F30 */ or     $a3, $zero, $zero
 /* 3F34 */ addiu  $t9, $t4, -0x1
 /* 3F38 */ sb     $t9, 0x1($v0)
-/* 3F3C */ lw     $t9, GOT_func_80023D30($gp)
+/* 3F3C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3F40 */ lw     $a0, 0x20($sp)
 /* 3F44 */ jalr   $t9
 /* 3F48 */ nop
@@ -4566,7 +4566,7 @@ glabel Tricky_func_3CAC
 /* 3F60 */ b      .L3FF0
 /* 3F64 */ swc1   $f10, 0x38($s0)
 .L3F68:
-/* 3F68 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3F68 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3F6C */ addiu  $a1, $zero, 0x105
 /* 3F70 */ addiu  $a2, $zero, 0x0
 /* 3F74 */ jalr   $t9
@@ -4662,7 +4662,7 @@ glabel Tricky_func_3CAC
 /* 40CC */ nop
 /* 40D0 */ bc1f   .L4158
 /* 40D4 */ nop
-/* 40D8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 40D8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 40DC */ addiu  $a1, $zero, 0x106
 /* 40E0 */ addiu  $a2, $zero, 0x0
 /* 40E4 */ jalr   $t9
@@ -4748,7 +4748,7 @@ glabel Tricky_func_3CAC
 /* 4218 */ nop
 /* 421C */ bc1f   .L4254
 /* 4220 */ nop
-/* 4224 */ lw     $t9, GOT_func_800162C8($gp)
+/* 4224 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 4228 */ lw     $a1, 0x20($sp)
 /* 422C */ lw     $a0, 0x2C($s0)
 /* 4230 */ jalr   $t9
@@ -4769,7 +4769,7 @@ glabel Tricky_func_3CAC
 /* 4268 */ bnez   $v0, .L42A4
 /* 426C */ lw     $gp, 0x18($sp)
 .L4270:
-/* 4270 */ lw     $t9, GOT_func_80023D30($gp)
+/* 4270 */ lw     $t9, GOT_objSetAnim($gp)
 /* 4274 */ lw     $a0, 0x20($sp)
 /* 4278 */ addiu  $a1, $zero, 0x105
 /* 427C */ lui    $a2, 0x3F80
@@ -4935,7 +4935,7 @@ glabel Tricky_func_4418
 /* 44C4 */ or     $a2, $s1, $zero
 /* 44C8 */ bnez   $v0, .L47D0
 /* 44CC */ lw     $gp, 0x28($sp)
-/* 44D0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 44D0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 44D4 */ or     $a0, $s2, $zero
 /* 44D8 */ addiu  $a1, $zero, 0x11
 /* 44DC */ addiu  $a2, $zero, 0x0
@@ -5122,7 +5122,7 @@ glabel Tricky_func_4418
 /* 4794 */ or     $a2, $s1, $zero
 /* 4798 */ bnez   $v0, .L47D0
 /* 479C */ lw     $gp, 0x28($sp)
-/* 47A0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 47A0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 47A4 */ or     $a0, $s2, $zero
 /* 47A8 */ addiu  $a1, $zero, 0x13
 /* 47AC */ addiu  $a2, $zero, 0x0
@@ -5153,7 +5153,7 @@ glabel Tricky_func_47E8
 /* 4800 */ sw     $ra, 0x1C($sp)
 /* 4804 */ sw     $gp, 0x18($sp)
 /* 4808 */ lw     $v0, 0x28($s0)
-/* 480C */ lw     $t9, GOT_func_80016348($gp)
+/* 480C */ lw     $t9, GOT_arctan2Table($gp)
 /* 4810 */ lwc1   $f18, 0xC($a0)
 /* 4814 */ lwc1   $f16, 0xC($v0)
 /* 4818 */ lwc1   $f10, 0x14($v0)
@@ -5212,7 +5212,7 @@ glabel Tricky_func_47E8
 /* 48D8 */ sw     $t2, 0x5E8($s0)
 /* 48DC */ or     $a0, $t2, $zero
 .L48E0:
-/* 48E0 */ lw     $t9, GOT_func_800162F8($gp)
+/* 48E0 */ lw     $t9, GOT_sinTable($gp)
 /* 48E4 */ jalr   $t9
 /* 48E8 */ nop
 /* 48EC */ lui    $at, 0x4248
@@ -5332,7 +5332,7 @@ glabel Tricky_func_4974
 /* 4A98 */ lw     $gp, 0x18($sp)
 /* 4A9C */ lw     $a0, 0x20($sp)
 /* 4AA0 */ lw     $a1, 0x2C($s0)
-/* 4AA4 */ lw     $t9, GOT_func_800162C8($gp)
+/* 4AA4 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 4AA8 */ addiu  $a0, $a0, 0xC
 /* 4AAC */ jalr   $t9
 /* 4AB0 */ nop
@@ -5412,7 +5412,7 @@ glabel Tricky_func_4974
 /* 4BCC */ or     $a3, $zero, $zero
 /* 4BD0 */ addiu  $t4, $t3, -0x1
 /* 4BD4 */ sb     $t4, 0x1($v0)
-/* 4BD8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 4BD8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 4BDC */ lw     $a0, 0x20($sp)
 /* 4BE0 */ jalr   $t9
 /* 4BE4 */ nop
@@ -5516,7 +5516,7 @@ glabel Tricky_func_4C94
 /* 4D50 */ lw     $gp, 0x20($sp)
 /* 4D54 */ addiu  $t8, $zero, 0x1
 /* 4D58 */ sb     $t8, 0x1A($s0)
-/* 4D5C */ lw     $t9, GOT_func_80023D30($gp)
+/* 4D5C */ lw     $t9, GOT_objSetAnim($gp)
 /* 4D60 */ or     $a0, $s1, $zero
 /* 4D64 */ addiu  $a1, $zero, 0x106
 /* 4D68 */ addiu  $a2, $zero, 0x0
@@ -5592,7 +5592,7 @@ glabel Tricky_func_4C94
 /* 4E74 */ addiu  $a2, $zero, 0x0
 /* 4E78 */ addiu  $t6, $t5, -0x1
 /* 4E7C */ sb     $t6, 0x1($v0)
-/* 4E80 */ lw     $t9, GOT_func_80023D30($gp)
+/* 4E80 */ lw     $t9, GOT_objSetAnim($gp)
 /* 4E84 */ or     $a3, $zero, $zero
 /* 4E88 */ jalr   $t9
 /* 4E8C */ nop
@@ -5751,7 +5751,7 @@ glabel Tricky_func_507C
 /* 50C4 */ lw     $gp, 0x18($sp)
 /* 50C8 */ addiu  $a1, $zero, 0x15
 /* 50CC */ swc1   $f4, 0x20($s0)
-/* 50D0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 50D0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 50D4 */ lw     $a0, 0x20($sp)
 /* 50D8 */ addiu  $a2, $zero, 0x0
 /* 50DC */ jalr   $t9
@@ -5824,7 +5824,7 @@ glabel Tricky_func_514C
 /* 51E0 */ nop
 /* 51E4 */ bc1f   .L5214
 /* 51E8 */ swc1   $f16, 0x44($s0)
-/* 51EC */ lw     $t9, GOT_func_80023D30($gp)
+/* 51EC */ lw     $t9, GOT_objSetAnim($gp)
 /* 51F0 */ or     $a0, $s1, $zero
 /* 51F4 */ addiu  $a2, $zero, 0x0
 /* 51F8 */ jalr   $t9
@@ -5835,7 +5835,7 @@ glabel Tricky_func_514C
 /* 520C */ b      .L5238
 /* 5210 */ swc1   $f8, 0x38($s0)
 .L5214:
-/* 5214 */ lw     $t9, GOT_func_80023D30($gp)
+/* 5214 */ lw     $t9, GOT_objSetAnim($gp)
 /* 5218 */ addiu  $a1, $zero, 0x18
 /* 521C */ addiu  $a2, $zero, 0x0
 /* 5220 */ jalr   $t9
@@ -5915,7 +5915,7 @@ glabel Tricky_func_52B8
 /* 533C */ addiu  $a2, $zero, 0x0
 /* 5340 */ or     $a3, $zero, $zero
 /* 5344 */ swc1   $f16, 0x44($s0)
-/* 5348 */ lw     $t9, GOT_func_80023D30($gp)
+/* 5348 */ lw     $t9, GOT_objSetAnim($gp)
 /* 534C */ jalr   $t9
 /* 5350 */ nop
 /* 5354 */ lw     $gp, 0x20($sp)
@@ -6005,7 +6005,7 @@ glabel Tricky_func_53E4
 /* 5498 */ lw     $gp, 0x28($sp)
 /* 549C */ sw     $v0, 0xBC($sp)
 /* 54A0 */ addiu  $a0, $zero, 0x4E2
-/* 54A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 54A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 54A8 */ jalr   $t9
 /* 54AC */ nop
 /* 54B0 */ lw     $a2, 0xBC($sp)
@@ -6015,7 +6015,7 @@ glabel Tricky_func_53E4
 /* 54C0 */ nop
 /* 54C4 */ beq    $a2, $v0, .L54E4
 /* 54C8 */ nop
-/* 54CC */ lw     $t9, GOT_func_80014670($gp)
+/* 54CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 54D0 */ sw     $a2, 0xB8($sp)
 /* 54D4 */ addiu  $a0, $zero, 0x4E2
 /* 54D8 */ jalr   $t9
@@ -6039,7 +6039,7 @@ glabel Tricky_func_53E4
 /* 551C */ nop
 /* 5520 */ swc1   $f2, 0x20($s0)
 .L5524:
-/* 5524 */ lw     $t9, GOT_func_800162C8($gp)
+/* 5524 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 5528 */ or     $a0, $s1, $zero
 /* 552C */ lw     $a1, 0x3C($sp)
 /* 5530 */ jalr   $t9
@@ -6761,7 +6761,7 @@ glabel Tricky_func_53E4
 /* 5F5C */ slti   $at, $t4, 0x342F
 /* 5F60 */ bnez   $at, .L5FBC
 /* 5F64 */ or     $a0, $s2, $zero
-/* 5F68 */ lw     $t9, GOT_func_80023D30($gp)
+/* 5F68 */ lw     $t9, GOT_objSetAnim($gp)
 /* 5F6C */ or     $a0, $s2, $zero
 /* 5F70 */ addiu  $a1, $zero, 0xC
 /* 5F74 */ addiu  $a2, $zero, 0x0
@@ -6785,7 +6785,7 @@ glabel Tricky_func_53E4
 /* 5FB4 */ b      .L60B8
 /* 5FB8 */ swc1   $f6, 0x38($s0)
 .L5FBC:
-/* 5FBC */ lw     $t9, GOT_func_80023D30($gp)
+/* 5FBC */ lw     $t9, GOT_objSetAnim($gp)
 /* 5FC0 */ addiu  $a1, $zero, 0xA
 /* 5FC4 */ addiu  $a2, $zero, 0x0
 /* 5FC8 */ jalr   $t9
@@ -6811,7 +6811,7 @@ glabel Tricky_func_53E4
 /* 600C */ slti   $at, $s1, 0x342F
 /* 6010 */ bnez   $at, .L606C
 /* 6014 */ or     $a0, $s2, $zero
-/* 6018 */ lw     $t9, GOT_func_80023D30($gp)
+/* 6018 */ lw     $t9, GOT_objSetAnim($gp)
 /* 601C */ or     $a0, $s2, $zero
 /* 6020 */ addiu  $a1, $zero, 0xB
 /* 6024 */ addiu  $a2, $zero, 0x0
@@ -6835,7 +6835,7 @@ glabel Tricky_func_53E4
 /* 6064 */ b      .L60B8
 /* 6068 */ swc1   $f6, 0x38($s0)
 .L606C:
-/* 606C */ lw     $t9, GOT_func_80023D30($gp)
+/* 606C */ lw     $t9, GOT_objSetAnim($gp)
 /* 6070 */ addiu  $a1, $zero, 0x9
 /* 6074 */ addiu  $a2, $zero, 0x0
 /* 6078 */ jalr   $t9
@@ -6878,7 +6878,7 @@ glabel Tricky_func_53E4
 /* 60FC */ b      .L70D0
 /* 6100 */ lbu    $v0, 0x19($s0)
 .L6104:
-/* 6104 */ lw     $t9, GOT_func_800162C8($gp)
+/* 6104 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 6108 */ lw     $a0, 0x3C0($s0)
 /* 610C */ lw     $a1, 0x3C($sp)
 /* 6110 */ jalr   $t9
@@ -6886,7 +6886,7 @@ glabel Tricky_func_53E4
 /* 6118 */ lw     $gp, 0x28($sp)
 /* 611C */ lw     $a0, 0x3C0($s0)
 /* 6120 */ lw     $a1, 0x3C($sp)
-/* 6124 */ lw     $t9, GOT_func_800162C8($gp)
+/* 6124 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 6128 */ addiu  $a0, $a0, 0x8
 /* 612C */ jalr   $t9
 /* 6130 */ nop
@@ -6930,7 +6930,7 @@ glabel Tricky_func_53E4
 /* 61C8 */ lw     $gp, 0x28($sp)
 /* 61CC */ lui    $a1, 0x3DCC
 /* 61D0 */ ori    $a1, $a1, 0xCCCD
-/* 61D4 */ lw     $t9, GOT_func_800053B0($gp)
+/* 61D4 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 61D8 */ lw     $a0, 0x34($sp)
 /* 61DC */ jalr   $t9
 /* 61E0 */ nop
@@ -7120,7 +7120,7 @@ glabel Tricky_func_53E4
 /* 648C */ sh     $t9, 0x64($s0)
 /* 6490 */ sw     $a2, 0x68($s0)
 /* 6494 */ sh     $v0, 0x66($s0)
-/* 6498 */ lw     $t9, GOT_func_80039610($gp)
+/* 6498 */ lw     $t9, GOT_routeInit($gp)
 /* 649C */ lw     $a1, 0x468($s0)
 /* 64A0 */ xori   $t5, $v0, 0x1
 /* 64A4 */ sw     $t5, 0x10($sp)
@@ -7129,7 +7129,7 @@ glabel Tricky_func_53E4
 /* 64B0 */ lw     $gp, 0x28($sp)
 /* 64B4 */ lw     $t6, 0x448($s0)
 /* 64B8 */ lw     $a1, 0x468($s0)
-/* 64BC */ lw     $t9, GOT_func_80039610($gp)
+/* 64BC */ lw     $t9, GOT_routeInit($gp)
 /* 64C0 */ lw     $a2, 0x2C($s0)
 /* 64C4 */ addiu  $a0, $s0, 0x50C
 /* 64C8 */ lw     $a3, 0xB8($sp)
@@ -7141,7 +7141,7 @@ glabel Tricky_func_53E4
 /* 64DC */ andi   $t7, $v1, 0x4
 /* 64E0 */ bnez   $t7, .L6590
 /* 64E4 */ nop
-/* 64E8 */ lw     $t9, GOT_func_800396B0($gp)
+/* 64E8 */ lw     $t9, GOT_routeSearch($gp)
 /* 64EC */ addiu  $a0, $s0, 0x50C
 /* 64F0 */ addiu  $a1, $zero, 0xA
 /* 64F4 */ jalr   $t9
@@ -7167,7 +7167,7 @@ glabel Tricky_func_53E4
 /* 653C */ b      .L6590
 /* 6540 */ sw     $t9, 0x4C($s0)
 .L6544:
-/* 6544 */ lw     $t9, GOT_func_800396B0($gp)
+/* 6544 */ lw     $t9, GOT_routeSearch($gp)
 /* 6548 */ addiu  $a1, $zero, 0xA
 /* 654C */ jalr   $t9
 /* 6550 */ nop
@@ -7210,7 +7210,7 @@ glabel Tricky_func_53E4
 /* 65DC */ andi   $s1, $t9, 0xFF
 /* 65E0 */ bnez   $s1, .L6604
 /* 65E4 */ swc1   $f4, 0x50($s0)
-/* 65E8 */ lw     $t9, GOT_func_800053B0($gp)
+/* 65E8 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 65EC */ addiu  $a0, $s0, 0x3C8
 /* 65F0 */ sw     $a0, 0x34($sp)
 /* 65F4 */ jalr   $t9
@@ -7218,7 +7218,7 @@ glabel Tricky_func_53E4
 /* 65FC */ b      .L661C
 /* 6600 */ lw     $gp, 0x28($sp)
 .L6604:
-/* 6604 */ lw     $t9, GOT_func_800053B0($gp)
+/* 6604 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 6608 */ addiu  $a0, $s0, 0x3C8
 /* 660C */ sw     $a0, 0x34($sp)
 /* 6610 */ jalr   $t9
@@ -7301,7 +7301,7 @@ glabel Tricky_func_53E4
 /* 6720 */ lw     $t7, 0x448($s0)
 /* 6724 */ beqz   $t7, .L6748
 /* 6728 */ nop
-/* 672C */ lw     $t9, GOT_func_800053B0($gp)
+/* 672C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 6730 */ lw     $a0, 0x34($sp)
 /* 6734 */ lui    $a1, 0x4000
 /* 6738 */ jalr   $t9
@@ -7309,7 +7309,7 @@ glabel Tricky_func_53E4
 /* 6740 */ b      .L6760
 /* 6744 */ lw     $gp, 0x28($sp)
 .L6748:
-/* 6748 */ lw     $t9, GOT_func_800053B0($gp)
+/* 6748 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 674C */ lw     $a0, 0x34($sp)
 /* 6750 */ lui    $a1, 0xC000
 /* 6754 */ jalr   $t9
@@ -7471,7 +7471,7 @@ glabel Tricky_func_53E4
 /* 6994 */ nop
 /* 6998 */ bc1fl  .L6A04
 /* 699C */ lui    $at, 0x3E80
-/* 69A0 */ lw     $t9, GOT_func_8002493C($gp)
+/* 69A0 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 69A4 */ or     $a0, $s2, $zero
 /* 69A8 */ lw     $a1, 0x20($s0)
 /* 69AC */ jalr   $t9
@@ -7499,7 +7499,7 @@ glabel Tricky_func_53E4
 .L6A04:
 /* 6A04 */ mtc1   $at, $f10
 /* 6A08 */ lwc1   $f18, 0x20($s0)
-/* 6A0C */ lw     $t9, GOT_func_8002493C($gp)
+/* 6A0C */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 6A10 */ or     $a0, $s2, $zero
 /* 6A14 */ mul.s  $f6, $f18, $f10
 /* 6A18 */ addiu  $a2, $sp, 0x54
@@ -7532,7 +7532,7 @@ glabel Tricky_func_53E4
 /* 6A84 */ add.s  $f4, $f10, $f6
 /* 6A88 */ swc1   $f4, 0x14($s2)
 .L6A8C:
-/* 6A8C */ lw     $t9, GOT_func_80024108($gp)
+/* 6A8C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 6A90 */ or     $a0, $s2, $zero
 /* 6A94 */ lw     $a1, 0x54($sp)
 /* 6A98 */ lw     $a2, 0x0($v1)
@@ -7576,7 +7576,7 @@ glabel Tricky_func_53E4
 /* 6B30 */ sub.s  $f4, $f8, $f6
 /* 6B34 */ div.s  $f18, $f4, $f2
 /* 6B38 */ swc1   $f18, 0x5C($s0)
-/* 6B3C */ lw     $t9, GOT_func_80023D30($gp)
+/* 6B3C */ lw     $t9, GOT_objSetAnim($gp)
 /* 6B40 */ jalr   $t9
 /* 6B44 */ nop
 /* 6B48 */ lwc1   $f10, 0x58($s0)
@@ -7584,7 +7584,7 @@ glabel Tricky_func_53E4
 /* 6B50 */ lw     $gp, 0x28($sp)
 /* 6B54 */ or     $a0, $s2, $zero
 /* 6B58 */ div.s  $f6, $f10, $f8
-/* 6B5C */ lw     $t9, GOT_func_800240BC($gp)
+/* 6B5C */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 6B60 */ mfc1   $a1, $f6
 /* 6B64 */ jalr   $t9
 /* 6B68 */ nop
@@ -7625,7 +7625,7 @@ glabel Tricky_func_53E4
 /* 6BEC */ or     $a0, $s2, $zero
 /* 6BF0 */ mfc1   $a1, $f16
 /* 6BF4 */ swc1   $f18, 0x10($s2)
-/* 6BF8 */ lw     $t9, GOT_func_800240BC($gp)
+/* 6BF8 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 6BFC */ jalr   $t9
 /* 6C00 */ nop
 /* 6C04 */ mtc1   $zero, $f10
@@ -7653,7 +7653,7 @@ glabel Tricky_func_53E4
 /* 6C58 */ bc1fl  .L6C88
 /* 6C5C */ mtc1   $at, $f14
 /* 6C60 */ lwc1   $f10, 0x58($s0)
-/* 6C64 */ lw     $t9, GOT_func_800240BC($gp)
+/* 6C64 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 6C68 */ or     $a0, $s2, $zero
 /* 6C6C */ div.s  $f6, $f10, $f2
 /* 6C70 */ mfc1   $a1, $f6
@@ -7673,7 +7673,7 @@ glabel Tricky_func_53E4
 /* 6CA4 */ bc1fl  .L6CD0
 /* 6CA8 */ sub.s  $f8, $f2, $f14
 /* 6CAC */ div.s  $f18, $f0, $f12
-/* 6CB0 */ lw     $t9, GOT_func_800240BC($gp)
+/* 6CB0 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 6CB4 */ or     $a0, $s2, $zero
 /* 6CB8 */ mfc1   $a1, $f18
 /* 6CBC */ jalr   $t9
@@ -7688,7 +7688,7 @@ glabel Tricky_func_53E4
 /* 6CDC */ bc1fl  .L6D44
 /* 6CE0 */ mtc1   $at, $f6
 /* 6CE4 */ sub.s  $f4, $f12, $f2
-/* 6CE8 */ lw     $t9, GOT_func_800240BC($gp)
+/* 6CE8 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 6CEC */ or     $a0, $s2, $zero
 /* 6CF0 */ add.s  $f10, $f4, $f0
 /* 6CF4 */ div.s  $f6, $f10, $f12
@@ -7717,7 +7717,7 @@ glabel Tricky_func_53E4
 /* 6D4C */ mtc1   $at, $f4
 /* 6D50 */ sub.s  $f18, $f2, $f6
 /* 6D54 */ lui    $at, 0x3E80
-/* 6D58 */ lw     $t9, GOT_func_800240BC($gp)
+/* 6D58 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 6D5C */ or     $a0, $s2, $zero
 /* 6D60 */ div.s  $f8, $f10, $f18
 /* 6D64 */ mtc1   $at, $f10
@@ -8028,7 +8028,7 @@ glabel Tricky_func_7188
 /* 71D4 */ addiu  $s2, $s7, 0x388
 /* 71D8 */ addiu  $s3, $s7, 0x38C
 .L71DC:
-/* 71DC */ lw     $t9, GOT_func_80031F6C($gp)
+/* 71DC */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 71E0 */ addiu  $s4, $s0, 0x1
 /* 71E4 */ or     $a1, $s4, $zero
 /* 71E8 */ or     $a0, $s5, $zero
@@ -8043,7 +8043,7 @@ glabel Tricky_func_7188
 /* 720C */ addiu  $s3, $s3, 0xC
 /* 7210 */ bne    $s4, $s6, .L71DC
 /* 7214 */ lw     $gp, 0x40($sp)
-/* 7218 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 7218 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 721C */ addiu  $t6, $s7, 0x3BC
 /* 7220 */ sw     $t6, 0x10($sp)
 /* 7224 */ or     $a0, $s5, $zero
@@ -8279,7 +8279,7 @@ glabel Tricky_func_74C4
 /* 7590 */ lw     $gp, 0x28($sp)
 /* 7594 */ addiu  $t1, $zero, 0x80
 /* 7598 */ sw     $t1, 0x10($sp)
-/* 759C */ lw     $t9, GOT_func_80041328($gp)
+/* 759C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 75A0 */ or     $a0, $s1, $zero
 /* 75A4 */ addiu  $a1, $zero, 0xFF
 /* 75A8 */ addiu  $a2, $zero, 0xFF
@@ -8292,7 +8292,7 @@ glabel Tricky_func_74C4
 /* 75C4 */ lui    $t2, 0xD900
 /* 75C8 */ sw     $t2, 0x0($v0)
 /* 75CC */ sw     $t3, 0x4($v0)
-/* 75D0 */ lw     $t9, GOT_func_80041210($gp)
+/* 75D0 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 75D4 */ or     $a0, $s1, $zero
 /* 75D8 */ jalr   $t9
 /* 75DC */ nop
@@ -8303,7 +8303,7 @@ glabel Tricky_func_74C4
 /* 75F0 */ addiu  $t5, $zero, -0x8
 /* 75F4 */ sw     $t5, 0x4($v0)
 /* 75F8 */ sw     $t4, 0x0($v0)
-/* 75FC */ lw     $t9, GOT_func_80041040($gp)
+/* 75FC */ lw     $t9, GOT_dlSetCombine($gp)
 /* 7600 */ or     $a0, $s1, $zero
 /* 7604 */ jalr   $t9
 /* 7608 */ nop
@@ -8355,7 +8355,7 @@ glabel Tricky_func_74C4
 /* 76B4 */ ori    $t2, $t2, 0x2C00
 /* 76B8 */ sw     $t2, 0x0($v0)
 /* 76BC */ sw     $t3, 0x4($v0)
-/* 76C0 */ lw     $t9, GOT_func_80041118($gp)
+/* 76C0 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 76C4 */ or     $a0, $s1, $zero
 /* 76C8 */ jalr   $t9
 /* 76CC */ nop
@@ -8365,7 +8365,7 @@ glabel Tricky_func_74C4
 /* 76DC */ swc1   $f16, 0x54($sp)
 /* 76E0 */ lwc1   $f18, 0x10($s2)
 /* 76E4 */ lw     $at, GOT_ro($gp)
-/* 76E8 */ lw     $t9, GOT_func_800032C4($gp)
+/* 76E8 */ lw     $t9, GOT_camPushTransform($gp)
 /* 76EC */ swc1   $f18, 0x58($sp)
 /* 76F0 */ lwc1   $f4, 0x14($s2)
 /* 76F4 */ lwc1   $f6, %lo(ro_B28)($at)
@@ -8394,7 +8394,7 @@ glabel Tricky_func_74C4
 /* 7750 */ or     $a0, $s1, $zero
 /* 7754 */ addu   $t8, $t7, $at
 /* 7758 */ sw     $t8, 0x4($v0)
-/* 775C */ lw     $t9, GOT_func_800418E8($gp)
+/* 775C */ lw     $t9, GOT_dlTriangles($gp)
 /* 7760 */ lw     $a1, GOT_ro($gp)
 /* 7764 */ addiu  $a2, $zero, 0xC
 /* 7768 */ jalr   $t9
@@ -8475,7 +8475,7 @@ glabel Tricky_func_7794
 /* 7884 */ lh     $a0, 0x30($s1)
 /* 7888 */ beql   $s7, $a0, .L78A8
 /* 788C */ lh     $a0, 0x32($s1)
-/* 7890 */ lw     $t9, GOT_func_800147EC($gp)
+/* 7890 */ lw     $t9, GOT_bitTableGet($gp)
 /* 7894 */ jalr   $t9
 /* 7898 */ nop
 /* 789C */ beqz   $v0, .L7A30
@@ -8484,7 +8484,7 @@ glabel Tricky_func_7794
 .L78A8:
 /* 78A8 */ beql   $s7, $a0, .L78C8
 /* 78AC */ lw     $t6, 0x64($sp)
-/* 78B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 78B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 78B4 */ jalr   $t9
 /* 78B8 */ nop
 /* 78BC */ bnez   $v0, .L7A30
@@ -8723,7 +8723,7 @@ glabel Tricky_func_7BAC
 /* 7C14 */ multu  $v0, $s5
 /* 7C18 */ addu   $t9, $v0, $s1
 /* 7C1C */ lbu    $t0, 0x0($t9)
-/* 7C20 */ lw     $t9, GOT_func_80039610($gp)
+/* 7C20 */ lw     $t9, GOT_routeInit($gp)
 /* 7C24 */ lw     $a2, 0x2C($s6)
 /* 7C28 */ sb     $v0, 0x5B($sp)
 /* 7C2C */ or     $a3, $s0, $zero
@@ -8756,7 +8756,7 @@ glabel Tricky_func_7BAC
 /* 7C8C */ beql   $t4, $zero, .L7CC4
 /* 7C90 */ sb     $s4, 0x0($v1)
 /* 7C94 */ multu  $s0, $s5
-/* 7C98 */ lw     $t9, GOT_func_800396B0($gp)
+/* 7C98 */ lw     $t9, GOT_routeSearch($gp)
 /* 7C9C */ addiu  $a1, $zero, 0x5
 /* 7CA0 */ mflo   $t5
 /* 7CA4 */ addu   $a0, $s6, $t5
@@ -8799,7 +8799,7 @@ glabel Tricky_func_7BAC
 /* 7D28 */ lw     $t0, 0x0($fp)
 /* 7D2C */ beql   $t0, $zero, .L7D54
 /* 7D30 */ lb     $t1, 0x5C($sp)
-/* 7D34 */ lw     $t9, GOT_func_800396B0($gp)
+/* 7D34 */ lw     $t9, GOT_routeSearch($gp)
 /* 7D38 */ addiu  $a0, $s6, 0x4DC
 /* 7D3C */ addiu  $a1, $zero, 0x1F4
 /* 7D40 */ jalr   $t9
@@ -8885,7 +8885,7 @@ glabel Tricky_func_7DB8
 /* 7E5C */ b      .L7EEC
 /* 7E60 */ lw     $ra, 0x2C($sp)
 .L7E64:
-/* 7E64 */ lw     $t9, GOT_func_80039610($gp)
+/* 7E64 */ lw     $t9, GOT_routeInit($gp)
 /* 7E68 */ lw     $t1, 0x448($s1)
 /* 7E6C */ addiu  $s0, $s1, 0x59C
 /* 7E70 */ lw     $a2, 0x2C($s1)
@@ -8897,7 +8897,7 @@ glabel Tricky_func_7DB8
 /* 7E88 */ lw     $gp, 0x28($sp)
 /* 7E8C */ or     $a0, $s0, $zero
 /* 7E90 */ addiu  $a1, $zero, 0x1F4
-/* 7E94 */ lw     $t9, GOT_func_800396B0($gp)
+/* 7E94 */ lw     $t9, GOT_routeSearch($gp)
 /* 7E98 */ jalr   $t9
 /* 7E9C */ nop
 /* 7EA0 */ addiu  $at, $zero, 0x1
@@ -8906,7 +8906,7 @@ glabel Tricky_func_7DB8
 /* 7EAC */ b      .L7EE8
 /* 7EB0 */ or     $v0, $zero, $zero
 .L7EB4:
-/* 7EB4 */ lw     $t9, GOT_func_80039798($gp)
+/* 7EB4 */ lw     $t9, GOT_routeBuild($gp)
 /* 7EB8 */ or     $a0, $s0, $zero
 /* 7EBC */ jalr   $t9
 /* 7EC0 */ nop
@@ -8983,7 +8983,7 @@ glabel Tricky_func_7EFC
 /* 7FC4 */ lh     $a0, 0x30($v0)
 /* 7FC8 */ beql   $s7, $a0, .L7FEC
 /* 7FCC */ lh     $a0, 0x32($v0)
-/* 7FD0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 7FD0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 7FD4 */ jalr   $t9
 /* 7FD8 */ nop
 /* 7FDC */ beqz   $v0, .L8014
@@ -8993,7 +8993,7 @@ glabel Tricky_func_7EFC
 .L7FEC:
 /* 7FEC */ beql   $s7, $a0, .L800C
 /* 7FF0 */ addiu  $s2, $s2, 0x1
-/* 7FF4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 7FF4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 7FF8 */ jalr   $t9
 /* 7FFC */ nop
 /* 8000 */ bnez   $v0, .L8014
@@ -9015,7 +9015,7 @@ glabel Tricky_func_7EFC
 /* 8034 */ or     $s0, $t8, $zero
 /* 8038 */ beqz   $s2, .L80DC
 /* 803C */ lw     $t3, 0x78($sp)
-/* 8040 */ lw     $t9, GOT_func_800162C8($gp)
+/* 8040 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 8044 */ lw     $a0, 0x8($t3)
 /* 8048 */ lw     $a1, 0x68($sp)
 /* 804C */ addiu  $a0, $a0, 0x18
@@ -9033,7 +9033,7 @@ glabel Tricky_func_7EFC
 /* 8078 */ lw     $t4, 0x78($sp)
 /* 807C */ sll    $t9, $s0, 2
 /* 8080 */ addu   $t5, $s2, $t9
-/* 8084 */ lw     $t9, GOT_func_800162C8($gp)
+/* 8084 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 8088 */ lw     $a1, 0x0($t5)
 /* 808C */ lw     $a0, 0x8($t4)
 /* 8090 */ addiu  $a1, $a1, 0x8
@@ -9086,7 +9086,7 @@ glabel Tricky_func_8114
 /* 8134 */ addiu  $at, $zero, -0x1
 /* 8138 */ beql   $a1, $at, .L8164
 /* 813C */ lh     $a0, 0x32($a2)
-/* 8140 */ lw     $t9, GOT_func_800147EC($gp)
+/* 8140 */ lw     $t9, GOT_bitTableGet($gp)
 /* 8144 */ or     $a0, $a1, $zero
 /* 8148 */ sw     $a2, 0x20($sp)
 /* 814C */ jalr   $t9
@@ -9099,7 +9099,7 @@ glabel Tricky_func_8114
 /* 8164 */ addiu  $at, $zero, -0x1
 /* 8168 */ beq    $a0, $at, .L818C
 /* 816C */ nop
-/* 8170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 8170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 8174 */ sw     $a2, 0x20($sp)
 /* 8178 */ jalr   $t9
 /* 817C */ nop
@@ -9242,7 +9242,7 @@ glabel Tricky_func_8308
 /* 8368 */ mtc1   $zero, $f8
 /* 836C */ or     $a3, $zero, $zero
 /* 8370 */ swc1   $f8, 0x24($v1)
-/* 8374 */ lw     $t9, GOT_func_80023D30($gp)
+/* 8374 */ lw     $t9, GOT_objSetAnim($gp)
 /* 8378 */ lw     $a2, 0x98($a0)
 /* 837C */ jalr   $t9
 /* 8380 */ nop
@@ -9253,7 +9253,7 @@ glabel Tricky_func_8308
 .L8390:
 /* 8390 */ or     $a3, $zero, $zero
 /* 8394 */ swc1   $f10, 0x24($v1)
-/* 8398 */ lw     $t9, GOT_func_80023D30($gp)
+/* 8398 */ lw     $t9, GOT_objSetAnim($gp)
 /* 839C */ lw     $a2, 0x98($a0)
 /* 83A0 */ jalr   $t9
 /* 83A4 */ nop
@@ -9451,7 +9451,7 @@ glabel Tricky_func_8470
 /* 866C */ mul.s  $f18, $f8, $f10
 /* 8670 */ add.s  $f4, $f16, $f18
 /* 8674 */ swc1   $f4, 0x14($s0)
-/* 8678 */ lw     $t9, GOT_func_8002493C($gp)
+/* 8678 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 867C */ lw     $a2, 0x30($sp)
 /* 8680 */ jalr   $t9
 /* 8684 */ addiu  $a2, $a2, 0x38
@@ -9682,7 +9682,7 @@ glabel Tricky_func_8974
 /* 89B0 */ sdc1   $f20, 0x10($sp)
 /* 89B4 */ sw     $a0, 0x40($sp)
 /* 89B8 */ lw     $at, GOT_D_8008C958($gp)
-/* 89BC */ lw     $t9, GOT_func_800162C8($gp)
+/* 89BC */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 89C0 */ addiu  $s3, $s2, 0x68
 /* 89C4 */ lwc1   $f4, 0x0($at)
 /* 89C8 */ lui    $at, 0x3FC0
@@ -9714,7 +9714,7 @@ glabel Tricky_func_8974
 /* 8A28 */ nop
 /* 8A2C */ bc1tl  .L8A70
 /* 8A30 */ lw     $ra, 0x3C($sp)
-/* 8A34 */ lw     $t9, GOT_func_800053B0($gp)
+/* 8A34 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 8A38 */ mfc1   $a1, $f20
 /* 8A3C */ or     $a0, $s2, $zero
 /* 8A40 */ jalr   $t9
@@ -9722,7 +9722,7 @@ glabel Tricky_func_8974
 /* 8A48 */ lw     $gp, 0x38($sp)
 /* 8A4C */ or     $a0, $s3, $zero
 /* 8A50 */ or     $a1, $s4, $zero
-/* 8A54 */ lw     $t9, GOT_func_800162C8($gp)
+/* 8A54 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 8A58 */ jalr   $t9
 /* 8A5C */ nop
 /* 8A60 */ addiu  $s0, $s0, 0x1
@@ -9761,7 +9761,7 @@ glabel Tricky_func_8A94
 /* 8AD8 */ mtc1   $at, $f20
 /* 8ADC */ nop
 .L8AE0:
-/* 8AE0 */ lw     $t9, GOT_func_800053B0($gp)
+/* 8AE0 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 8AE4 */ mfc1   $a1, $f20
 /* 8AE8 */ or     $a0, $s0, $zero
 /* 8AEC */ jalr   $t9
@@ -9780,7 +9780,7 @@ glabel Tricky_func_8A94
 /* 8B1C */ mtc1   $at, $f20
 /* 8B20 */ nop
 .L8B24:
-/* 8B24 */ lw     $t9, GOT_func_800053B0($gp)
+/* 8B24 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 8B28 */ mfc1   $a1, $f20
 /* 8B2C */ or     $a0, $s0, $zero
 /* 8B30 */ jalr   $t9
@@ -9844,7 +9844,7 @@ glabel Tricky_func_8BEC
 /* 8C04 */ sw     $ra, 0x2C($sp)
 /* 8C08 */ sw     $gp, 0x28($sp)
 /* 8C0C */ sw     $s0, 0x20($sp)
-/* 8C10 */ lw     $t9, GOT_func_8004454C($gp)
+/* 8C10 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 8C14 */ lw     $s0, 0xB8($s1)
 /* 8C18 */ lwc1   $f12, 0xC($s1)
 /* 8C1C */ lwc1   $f14, 0x10($s1)
@@ -9867,7 +9867,7 @@ glabel Tricky_func_8BEC
 /* 8C58 */ andi   $t7, $t6, 0x2000
 /* 8C5C */ beql   $t7, $zero, .L8C9C
 /* 8C60 */ lb     $t9, 0x323($s0)
-/* 8C64 */ lw     $t9, GOT_func_80058680($gp)
+/* 8C64 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 8C68 */ lw     $a1, 0xC($s1)
 /* 8C6C */ lw     $a2, 0x10($s1)
 /* 8C70 */ lw     $a3, 0x14($s1)
@@ -9933,7 +9933,7 @@ glabel Tricky_func_8BEC
 /* 8D50 */ sub.s  $f18, $f0, $f2
 /* 8D54 */ or     $a0, $s1, $zero
 /* 8D58 */ swc1   $f18, 0x330($s0)
-/* 8D5C */ lw     $t9, GOT_func_8002674C($gp)
+/* 8D5C */ lw     $t9, GOT_objHitsOn($gp)
 /* 8D60 */ sw     $v1, 0x34($sp)
 /* 8D64 */ jalr   $t9
 /* 8D68 */ nop
@@ -9982,7 +9982,7 @@ glabel Tricky_func_8BEC
 .L8E08:
 /* 8E08 */ sw     $v1, 0x32C($s0)
 .L8E0C:
-/* 8E0C */ lw     $t9, GOT_func_80025F40($gp)
+/* 8E0C */ lw     $t9, GOT_objGetHit($gp)
 /* 8E10 */ or     $a0, $s1, $zero
 /* 8E14 */ addiu  $a1, $s0, 0x338
 /* 8E18 */ or     $a2, $zero, $zero
@@ -10061,7 +10061,7 @@ glabel Tricky_func_8F18
 /* 8F28 */ sw     $ra, 0x1C($sp)
 /* 8F2C */ sw     $gp, 0x18($sp)
 /* 8F30 */ sw     $a0, 0x20($sp)
-/* 8F34 */ lw     $t9, GOT_func_80031238($gp)
+/* 8F34 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 8F38 */ lw     $t6, 0x20($sp)
 /* 8F3C */ addiu  $a0, $zero, 0x33
 /* 8F40 */ or     $a2, $zero, $zero
@@ -10171,7 +10171,7 @@ glabel Tricky_func_9050
 /* 90C0 */ addiu  $s4, $zero, 0x1
 /* 90C4 */ addiu  $s3, $zero, 0x1E
 .L90C8:
-/* 90C8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 90C8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 90CC */ addiu  $a0, $zero, 0x24
 /* 90D0 */ addiu  $a1, $zero, 0x4F0
 /* 90D4 */ jalr   $t9
@@ -10189,7 +10189,7 @@ glabel Tricky_func_9050
 /* 9104 */ sb     $s4, 0x5($v0)
 /* 9108 */ sh     $s0, 0x1A($v0)
 /* 910C */ swc1   $f8, 0x10($v0)
-/* 9110 */ lw     $t9, GOT_func_800213EC($gp)
+/* 9110 */ lw     $t9, GOT_objCreate($gp)
 /* 9114 */ lw     $t8, 0x30($s1)
 /* 9118 */ lb     $a2, 0xAC($s1)
 /* 911C */ jalr   $t9
@@ -10199,7 +10199,7 @@ glabel Tricky_func_9050
 /* 912C */ addiu  $s2, $s2, 0x4
 /* 9130 */ bne    $s0, $s3, .L90C8
 /* 9134 */ sw     $v0, 0x5E0($s2)
-/* 9138 */ lw     $t9, GOT_func_800233F4($gp)
+/* 9138 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 913C */ addiu  $a0, $zero, 0x2C
 /* 9140 */ addiu  $a1, $zero, 0xD4
 /* 9144 */ jalr   $t9
@@ -10230,7 +10230,7 @@ glabel Tricky_func_9050
 /* 91A8 */ sh     $t0, 0x1A($v0)
 /* 91AC */ sh     $t1, 0x1C($v0)
 /* 91B0 */ swc1   $f18, 0x10($v0)
-/* 91B4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 91B4 */ lw     $t9, GOT_objCreate($gp)
 /* 91B8 */ lw     $t2, 0x30($s1)
 /* 91BC */ lb     $a2, 0xAC($s1)
 /* 91C0 */ or     $a0, $v0, $zero
@@ -10412,7 +10412,7 @@ glabel Tricky_func_940C
 /* 945C */ nop
 /* 9460 */ lw     $gp, 0x20($sp)
 /* 9464 */ lw     $a0, 0x5F0($s2)
-/* 9468 */ lw     $t9, GOT_func_80022338($gp)
+/* 9468 */ lw     $t9, GOT_objDelete($gp)
 /* 946C */ jalr   $t9
 /* 9470 */ nop
 /* 9474 */ or     $s1, $s2, $zero
@@ -10420,7 +10420,7 @@ glabel Tricky_func_940C
 /* 947C */ addiu  $s2, $zero, 0xC
 /* 9480 */ or     $s0, $zero, $zero
 .L9484:
-/* 9484 */ lw     $t9, GOT_func_80022338($gp)
+/* 9484 */ lw     $t9, GOT_objDelete($gp)
 /* 9488 */ lw     $a0, 0x5E4($s1)
 /* 948C */ jalr   $t9
 /* 9490 */ nop
@@ -10451,7 +10451,7 @@ glabel Tricky_func_94BC
 /* 94EC */ sw     $s1, 0x28($sp)
 /* 94F0 */ sw     $s0, 0x24($sp)
 /* 94F4 */ sdc1   $f22, 0x18($sp)
-/* 94F8 */ lw     $t9, GOT_func_800311E4($gp)
+/* 94F8 */ lw     $t9, GOT_objGetGroup($gp)
 /* 94FC */ or     $s3, $zero, $zero
 /* 9500 */ addiu  $a0, $zero, 0x4
 /* 9504 */ jalr   $t9
@@ -10465,7 +10465,7 @@ glabel Tricky_func_94BC
 /* 9524 */ or     $s0, $v0, $zero
 /* 9528 */ lw     $s2, GOT_gDLL_baddiecontrol($gp)
 .L952C:
-/* 952C */ lw     $t9, GOT_func_8003159C($gp)
+/* 952C */ lw     $t9, GOT_objIsInGroup($gp)
 /* 9530 */ lw     $a0, 0x0($s0)
 /* 9534 */ addiu  $a1, $zero, 0x33
 /* 9538 */ jalr   $t9
@@ -10482,7 +10482,7 @@ glabel Tricky_func_94BC
 /* 9564 */ lw     $gp, 0x38($sp)
 /* 9568 */ bc1fl  .L95A0
 /* 956C */ lw     $t0, 0x48($sp)
-/* 9570 */ lw     $t9, GOT_func_8001625C($gp)
+/* 9570 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 9574 */ lw     $a1, 0x0($s0)
 /* 9578 */ addiu  $a0, $s4, 0x18
 /* 957C */ jalr   $t9
@@ -10529,7 +10529,7 @@ glabel Tricky_func_95E0
 /* 960C */ lh     $v0, 0x4($t6)
 /* 9610 */ beqz   $v0, .L9640
 /* 9614 */ nop
-/* 9618 */ lw     $t9, GOT_func_800349C0($gp)
+/* 9618 */ lw     $t9, GOT_objStartJawSound($gp)
 /* 961C */ lw     $a1, 0x2C($sp)
 /* 9620 */ lh     $a2, 0x0($t6)
 /* 9624 */ lh     $a3, 0x2($t6)

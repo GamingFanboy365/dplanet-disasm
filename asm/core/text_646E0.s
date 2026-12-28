@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80063AE0
+/* Mono, headphone or surround output of the sound options. */
+glabel amSetSpeakers
     /* 646E0 80063AE0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 646E4 80063AE4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 646E8 80063AE8 AFA40028 */  sw         $a0, 0x28($sp)
@@ -51,7 +52,7 @@ glabel func_80063AE0
     /* 64774 80063B74 AFA00024 */  sw         $zero, 0x24($sp)
   .L80063B78:
     /* 64778 80063B78 8FA40024 */  lw         $a0, 0x24($sp)
-    /* 6477C 80063B7C 0C018EED */  jal        func_80063BB4
+    /* 6477C 80063B7C 0C018EED */  jal        amSetBusMode
     /* 64780 80063B80 00002825 */   or        $a1, $zero, $zero
     /* 64784 80063B84 8FB90024 */  lw         $t9, 0x24($sp)
     /* 64788 80063B88 27280001 */  addiu      $t0, $t9, 0x1
@@ -66,9 +67,10 @@ glabel func_80063AE0
     /* 647A8 80063BA8 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 647AC 80063BAC 03E00008 */  jr         $ra
     /* 647B0 80063BB0 00000000 */   nop
-endlabel func_80063AE0
+endlabel amSetSpeakers
 
-glabel func_80063BB4
+/* Output mode of one of the two mixing buses. */
+glabel amSetBusMode
     /* 647B4 80063BB4 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 647B8 80063BB8 14A00004 */  bnez       $a1, .L80063BCC
     /* 647BC 80063BBC 00000000 */   nop
@@ -158,5 +160,5 @@ glabel func_80063BB4
   .L80063CE4:
     /* 648E4 80063CE4 03E00008 */  jr         $ra
     /* 648E8 80063CE8 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80063BB4
+endlabel amSetBusMode
     /* 648EC 80063CEC 00000000 */  nop

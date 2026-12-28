@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 dll_gp_relocs
     .word GPSH_Colrise_setup
     .word GPSH_Colrise_control
@@ -230,7 +230,7 @@ glabel GPSH_Colrise_print
 /* 02B0 */ lui    $at, 0x3F80
 /* 02B4 */ beql   $t6, $zero, .L2D8
 /* 02B8 */ lw     $ra, 0x24($sp)
-/* 02BC */ lw     $t9, GOT_func_80035000($gp)
+/* 02BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 02C0 */ mtc1   $at, $f18
 /* 02C4 */ sw     $t7, 0x10($sp)
 /* 02C8 */ jalr   $t9

@@ -16,18 +16,18 @@ dll_export KrazoaText_func_438  # 7
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
+got_import objAllocMessages, 0x10
 got_import gDLL_gametext, 0x14
 got_import strlen, 0x18
 got_import bcopy, 0x1C
 got_import mmFree, 0x20
-got_import func_80031980, 0x24
-got_import func_80010D50, 0x28
+got_import objPopMessage, 0x24
+got_import joyGetPressed, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_80035000, 0x30
-got_import func_80037F9C, 0x34
+got_import objDrawModel, 0x30
+got_import texDrawRects, 0x34
 got_import func_8003CD7C, 0x38
-got_import func_8003DA40, 0x3C
+got_import texFree, 0x3C
 dll_gp_relocs
     .word KrazoaText_setup
     .word KrazoaText_control
@@ -61,7 +61,7 @@ glabel KrazoaText_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_func_80031620($gp)
+/* 0038 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 003C */ addiu  $a1, $zero, 0x2
 /* 0040 */ sw     $a0, 0x20($sp)
 /* 0044 */ jalr   $t9
@@ -152,7 +152,7 @@ glabel KrazoaText_control
 /* 0188 */ addiu  $t7, $zero, 0x1
 /* 018C */ sb     $t7, 0x1($s1)
 .L190:
-/* 0190 */ lw     $t9, GOT_func_80031980($gp)
+/* 0190 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0194 */ or     $a0, $s0, $zero
 /* 0198 */ addiu  $a1, $sp, 0x44
 /* 019C */ or     $a2, $zero, $zero
@@ -161,7 +161,7 @@ glabel KrazoaText_control
 /* 01A8 */ beqz   $v0, .L1D0
 /* 01AC */ lw     $gp, 0x30($sp)
 .L1B0:
-/* 01B0 */ lw     $t9, GOT_func_80031980($gp)
+/* 01B0 */ lw     $t9, GOT_objPopMessage($gp)
 /* 01B4 */ or     $a0, $s0, $zero
 /* 01B8 */ addiu  $a1, $sp, 0x44
 /* 01BC */ or     $a2, $zero, $zero
@@ -177,7 +177,7 @@ glabel KrazoaText_control
 /* 01E0 */ andi   $t1, $t2, 0x4
 /* 01E4 */ beqz   $t1, .L208
 /* 01E8 */ nop
-/* 01EC */ lw     $t9, GOT_func_80010D50($gp)
+/* 01EC */ lw     $t9, GOT_joyGetPressed($gp)
 /* 01F0 */ or     $a0, $zero, $zero
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
@@ -286,7 +286,7 @@ glabel KrazoaText_print
 /* 035C */ lui    $at, 0x3F80
 /* 0360 */ mtc1   $at, $f6
 /* 0364 */ swc1   $f4, 0x8($a0)
-/* 0368 */ lw     $t9, GOT_func_80035000($gp)
+/* 0368 */ lw     $t9, GOT_objDrawModel($gp)
 /* 036C */ lw     $t7, 0x38($sp)
 /* 0370 */ sw     $a0, 0x28($sp)
 /* 0374 */ swc1   $f6, 0x14($sp)
@@ -405,7 +405,7 @@ glabel KrazoaText_func_438
 /* 04F4 */ sh     $zero, 0x8($s1)
 /* 04F8 */ sh     $zero, 0xA($s1)
 /* 04FC */ sw     $zero, 0x4($s1)
-/* 0500 */ lw     $t9, GOT_func_80037F9C($gp)
+/* 0500 */ lw     $t9, GOT_texDrawRects($gp)
 /* 0504 */ addiu  $t3, $zero, 0xFF
 /* 0508 */ addiu  $t4, $zero, 0xFF
 /* 050C */ addiu  $t5, $zero, 0xFF
@@ -510,7 +510,7 @@ glabel KrazoaText_func_61C
 /* 0664 */ lw     $a0, 0x44($s0)
 /* 0668 */ beql   $a0, $zero, .L684
 /* 066C */ addiu  $s1, $s1, 0x1
-/* 0670 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0670 */ lw     $t9, GOT_texFree($gp)
 /* 0674 */ jalr   $t9
 /* 0678 */ nop
 /* 067C */ lw     $gp, 0x20($sp)

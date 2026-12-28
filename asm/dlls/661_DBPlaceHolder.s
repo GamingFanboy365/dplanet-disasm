@@ -15,14 +15,14 @@ dll_export DBPlaceHolder_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80014670, 0x18
-got_import func_80023914, 0x1C
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import bitTableSet, 0x18
+got_import objGetPlayer, 0x1C
 got_import atan2s, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_80035000, 0x28
-got_import func_80031080, 0x2C
+got_import objDrawModel, 0x28
+got_import objRemoveFromGroup, 0x2C
 dll_gp_relocs
     .word DBPlaceHolder_setup
     .word DBPlaceHolder_control
@@ -62,7 +62,7 @@ glabel DBPlaceHolder_setup
 /* 004C */ sh     $t7, 0x0($a3)
 /* 0050 */ sw     $t8, 0xBC($a3)
 /* 0054 */ sb     $zero, 0x0($v1)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ lh     $a0, 0x18($a1)
 /* 0060 */ sw     $a3, 0x28($sp)
 /* 0064 */ sw     $a1, 0x2C($sp)
@@ -120,13 +120,13 @@ glabel DBPlaceHolder_control
 /* 011C */ andi   $t8, $t7, 0x4
 /* 0120 */ bnel   $t8, $zero, .L168
 /* 0124 */ lbu    $v0, 0x0($s1)
-/* 0128 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0128 */ lw     $t9, GOT_bitTableGet($gp)
 /* 012C */ lh     $a0, 0x1A($s2)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ beqz   $v0, .L164
 /* 013C */ lw     $gp, 0x20($sp)
-/* 0140 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0140 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0144 */ or     $a0, $s0, $zero
 /* 0148 */ addiu  $a1, $zero, 0x27
 /* 014C */ jalr   $t9
@@ -141,7 +141,7 @@ glabel DBPlaceHolder_control
 /* 0168 */ andi   $t1, $v0, 0x2
 /* 016C */ beql   $t1, $zero, .L1B4
 /* 0170 */ andi   $t8, $v0, 0x1
-/* 0174 */ lw     $t9, GOT_func_80014670($gp)
+/* 0174 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0178 */ lh     $a0, 0x18($s2)
 /* 017C */ addiu  $a1, $zero, 0x1
 /* 0180 */ jalr   $t9
@@ -164,13 +164,13 @@ glabel DBPlaceHolder_control
 /* 01C0 */ andi   $t0, $t9, 0x1
 /* 01C4 */ beql   $t0, $zero, .L274
 /* 01C8 */ lbu    $v0, 0x0($s1)
-/* 01CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 01D0 */ lh     $a0, 0x1A($s2)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ beqz   $v0, .L270
 /* 01E0 */ lw     $gp, 0x20($sp)
-/* 01E4 */ lw     $t9, GOT_func_80023914($gp)
+/* 01E4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ lwc1   $f4, 0xC($v0)
@@ -296,7 +296,7 @@ glabel DBPlaceHolder_print
 /* 039C */ lui    $at, 0x3F80
 /* 03A0 */ mtc1   $at, $f8
 /* 03A4 */ sw     $t9, 0x10($sp)
-/* 03A8 */ lw     $t9, GOT_func_80035000($gp)
+/* 03A8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03AC */ swc1   $f8, 0x14($sp)
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
@@ -316,7 +316,7 @@ glabel DBPlaceHolder_free
 /* 03DC */ sw     $ra, 0x1C($sp)
 /* 03E0 */ sw     $gp, 0x18($sp)
 /* 03E4 */ sw     $a1, 0x24($sp)
-/* 03E8 */ lw     $t9, GOT_func_80031080($gp)
+/* 03E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03EC */ addiu  $a1, $zero, 0x27
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
@@ -355,7 +355,7 @@ glabel DBPlaceHolder_func_430
 /* 0458 */ lw     $v0, 0x4C($a0)
 /* 045C */ bnel   $t6, $at, .L480
 /* 0460 */ or     $v0, $zero, $zero
-/* 0464 */ lw     $t9, GOT_func_80014670($gp)
+/* 0464 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0468 */ lh     $a0, 0x18($v0)
 /* 046C */ addiu  $a1, $zero, 0x1
 /* 0470 */ jalr   $t9

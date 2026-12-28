@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8007C2F0
+/* Reads the arc cosine table in three ranges of accuracy. */
+glabel acosTableRead
     /* 7CEF0 8007C2F0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 7CEF4 8007C2F4 28817FE0 */  slti       $at, $a0, 0x7FE0
     /* 7CEF8 8007C2F8 1420000A */  bnez       $at, .L8007C324
@@ -75,9 +76,10 @@ glabel func_8007C2F0
   .L8007C3E8:
     /* 7CFE8 8007C3E8 03E00008 */  jr         $ra
     /* 7CFEC 8007C3EC 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8007C2F0
+endlabel acosTableRead
 
-glabel func_8007C3F0
+/* Arc cosine with integers. */
+glabel acoss
     /* 7CFF0 8007C3F0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7CFF4 8007C3F4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7CFF8 8007C3F8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -92,7 +94,7 @@ glabel func_8007C3F0
     /* 7D018 8007C418 0018C823 */  negu       $t9, $t8
     /* 7D01C 8007C41C AFB9001C */  sw         $t9, 0x1C($sp)
   .L8007C420:
-    /* 7D020 8007C420 0C01F0BC */  jal        func_8007C2F0
+    /* 7D020 8007C420 0C01F0BC */  jal        acosTableRead
     /* 7D024 8007C424 8FA4001C */   lw        $a0, 0x1C($sp)
     /* 7D028 8007C428 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 7D02C 8007C42C 87A80022 */  lh         $t0, 0x22($sp)
@@ -112,9 +114,10 @@ glabel func_8007C3F0
     /* 7D05C 8007C45C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7D060 8007C460 03E00008 */  jr         $ra
     /* 7D064 8007C464 00000000 */   nop
-endlabel func_8007C3F0
+endlabel acoss
 
-glabel func_8007C468
+/* Arc sine with integers. */
+glabel asins
     /* 7D068 8007C468 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7D06C 8007C46C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7D070 8007C470 AFA40020 */  sw         $a0, 0x20($sp)
@@ -129,7 +132,7 @@ glabel func_8007C468
     /* 7D090 8007C490 0018C823 */  negu       $t9, $t8
     /* 7D094 8007C494 AFB9001C */  sw         $t9, 0x1C($sp)
   .L8007C498:
-    /* 7D098 8007C498 0C01F0BC */  jal        func_8007C2F0
+    /* 7D098 8007C498 0C01F0BC */  jal        acosTableRead
     /* 7D09C 8007C49C 8FA4001C */   lw        $a0, 0x1C($sp)
     /* 7D0A0 8007C4A0 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 7D0A4 8007C4A4 87A80022 */  lh         $t0, 0x22($sp)
@@ -155,7 +158,7 @@ glabel func_8007C468
     /* 7D0E8 8007C4E8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7D0EC 8007C4EC 03E00008 */  jr         $ra
     /* 7D0F0 8007C4F0 00000000 */   nop
-endlabel func_8007C468
+endlabel asins
     /* 7D0F4 8007C4F4 00000000 */  nop
     /* 7D0F8 8007C4F8 00000000 */  nop
     /* 7D0FC 8007C4FC 00000000 */  nop

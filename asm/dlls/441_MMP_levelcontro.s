@@ -15,12 +15,12 @@ dll_export MMP_levelcontro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_80000860, 0x18
-got_import func_80000450, 0x1C
+got_import envFxActionStart, 0x18
+got_import envLightFxStart, 0x1C
 got_import gDLL_amseq2, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 got_func   MMP_levelcontro_control, 0x28
 dll_gp_relocs
     .word MMP_levelcontro_setup
@@ -75,7 +75,7 @@ glabel MMP_levelcontro_control
 /* 0078 */ lw     $t6, 0xDC($s1)
 /* 007C */ beqz   $t6, .L170
 /* 0080 */ nop
-/* 0084 */ lw     $t9, GOT_func_80023914($gp)
+/* 0084 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x28($sp)
@@ -90,7 +90,7 @@ glabel MMP_levelcontro_control
 /* 00B4 */ lw     $gp, 0x28($sp)
 /* 00B8 */ or     $a0, $s1, $zero
 /* 00BC */ or     $a1, $s0, $zero
-/* 00C0 */ lw     $t9, GOT_func_80000860($gp)
+/* 00C0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 00C4 */ addiu  $a2, $zero, 0x13A
 /* 00C8 */ or     $a3, $zero, $zero
 /* 00CC */ jalr   $t9
@@ -98,7 +98,7 @@ glabel MMP_levelcontro_control
 /* 00D4 */ lw     $gp, 0x28($sp)
 /* 00D8 */ or     $a0, $s1, $zero
 /* 00DC */ or     $a1, $s0, $zero
-/* 00E0 */ lw     $t9, GOT_func_80000860($gp)
+/* 00E0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 00E4 */ addiu  $a2, $zero, 0x138
 /* 00E8 */ or     $a3, $zero, $zero
 /* 00EC */ jalr   $t9
@@ -106,7 +106,7 @@ glabel MMP_levelcontro_control
 /* 00F4 */ lw     $gp, 0x28($sp)
 /* 00F8 */ or     $a0, $s1, $zero
 /* 00FC */ or     $a1, $s0, $zero
-/* 0100 */ lw     $t9, GOT_func_80000860($gp)
+/* 0100 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0104 */ addiu  $a2, $zero, 0x139
 /* 0108 */ or     $a3, $zero, $zero
 /* 010C */ jalr   $t9
@@ -114,7 +114,7 @@ glabel MMP_levelcontro_control
 /* 0114 */ lw     $gp, 0x28($sp)
 /* 0118 */ or     $a0, $s1, $zero
 /* 011C */ or     $a1, $s0, $zero
-/* 0120 */ lw     $t9, GOT_func_80000450($gp)
+/* 0120 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0124 */ addiu  $a2, $zero, 0x1DC
 /* 0128 */ or     $a3, $zero, $zero
 /* 012C */ sw     $zero, 0x10($sp)
@@ -167,7 +167,7 @@ glabel MMP_levelcontro_print
 /* 01CC */ lui    $at, 0x3F80
 /* 01D0 */ beql   $t6, $zero, .L1F4
 /* 01D4 */ lw     $ra, 0x24($sp)
-/* 01D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 01D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01DC */ mtc1   $at, $f18
 /* 01E0 */ sw     $t7, 0x10($sp)
 /* 01E4 */ jalr   $t9
@@ -250,7 +250,7 @@ glabel MMP_levelcontro_func_2B4
 /* 02E8 */ sw     $s0, 0x20($sp)
 /* 02EC */ sw     $a1, 0x44($sp)
 /* 02F0 */ sw     $a3, 0x4C($sp)
-/* 02F4 */ lw     $t9, GOT_func_80023914($gp)
+/* 02F4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
 /* 0300 */ lbu    $a0, 0x98($s1)
@@ -271,7 +271,7 @@ glabel MMP_levelcontro_func_2B4
 /* 0338 */ b      .L3F0
 /* 033C */ addu   $v1, $a0, $s1
 .L340:
-/* 0340 */ lw     $t9, GOT_func_80000860($gp)
+/* 0340 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0344 */ or     $a0, $s3, $zero
 /* 0348 */ addiu  $a2, $zero, 0x13B
 /* 034C */ jalr   $t9
@@ -279,7 +279,7 @@ glabel MMP_levelcontro_func_2B4
 /* 0354 */ lw     $gp, 0x38($sp)
 /* 0358 */ or     $a0, $s3, $zero
 /* 035C */ or     $a1, $s0, $zero
-/* 0360 */ lw     $t9, GOT_func_80000450($gp)
+/* 0360 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0364 */ addiu  $a2, $zero, 0x263
 /* 0368 */ or     $a3, $zero, $zero
 /* 036C */ sw     $zero, 0x10($sp)
@@ -288,7 +288,7 @@ glabel MMP_levelcontro_func_2B4
 /* 0378 */ lw     $gp, 0x38($sp)
 /* 037C */ or     $a0, $s3, $zero
 /* 0380 */ or     $a1, $s0, $zero
-/* 0384 */ lw     $t9, GOT_func_80000450($gp)
+/* 0384 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0388 */ addiu  $a2, $zero, 0x264
 /* 038C */ or     $a3, $zero, $zero
 /* 0390 */ sw     $zero, 0x10($sp)
@@ -299,7 +299,7 @@ glabel MMP_levelcontro_func_2B4
 /* 03A4 */ b      .L3F0
 /* 03A8 */ addu   $v1, $a0, $s1
 .L3AC:
-/* 03AC */ lw     $t9, GOT_func_80000860($gp)
+/* 03AC */ lw     $t9, GOT_envFxActionStart($gp)
 /* 03B0 */ or     $a0, $s3, $zero
 /* 03B4 */ addiu  $a2, $zero, 0x138
 /* 03B8 */ jalr   $t9
@@ -307,7 +307,7 @@ glabel MMP_levelcontro_func_2B4
 /* 03C0 */ lw     $gp, 0x38($sp)
 /* 03C4 */ or     $a0, $s3, $zero
 /* 03C8 */ or     $a1, $s0, $zero
-/* 03CC */ lw     $t9, GOT_func_80000450($gp)
+/* 03CC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 03D0 */ addiu  $a2, $zero, 0x1DC
 /* 03D4 */ or     $a3, $zero, $zero
 /* 03D8 */ sw     $zero, 0x10($sp)

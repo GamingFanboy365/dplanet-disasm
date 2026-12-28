@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80077900
+/* Power function: whole exponents by multiplication, others by log and exp. */
+glabel pow
     /* 78500 80077900 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 78504 80077904 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 78508 80077908 E7AC0038 */  swc1       $f12, 0x38($sp)
@@ -93,12 +94,12 @@ glabel func_80077900
     /* 78638 80077A38 00000000 */  nop
     /* 7863C 80077A3C 4501000A */  bc1t       .L80077A68
     /* 78640 80077A40 00000000 */   nop
-    /* 78644 80077A44 0C01F020 */  jal        func_8007C080
+    /* 78644 80077A44 0C01F020 */  jal        log
     /* 78648 80077A48 C7AC0038 */   lwc1      $f12, 0x38($sp)
     /* 7864C 80077A4C C7A8003C */  lwc1       $f8, 0x3C($sp)
     /* 78650 80077A50 46000506 */  mov.s      $f20, $f0
     /* 78654 80077A54 4608A302 */  mul.s      $f12, $f20, $f8
-    /* 78658 80077A58 0C01EFAC */  jal        func_8007BEB0
+    /* 78658 80077A58 0C01EFAC */  jal        exp
     /* 7865C 80077A5C 00000000 */   nop
     /* 78660 80077A60 10000057 */  b          .L80077BC0
     /* 78664 80077A64 E7A00038 */   swc1      $f0, 0x38($sp)
@@ -209,7 +210,7 @@ glabel func_80077900
     /* 787D8 80077BD8 8FB00020 */  lw         $s0, 0x20($sp)
     /* 787DC 80077BDC 03E00008 */  jr         $ra
     /* 787E0 80077BE0 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80077900
+endlabel pow
     /* 787E4 80077BE4 00000000 */  nop
     /* 787E8 80077BE8 00000000 */  nop
     /* 787EC 80077BEC 00000000 */  nop

@@ -20,34 +20,34 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
 got_import mathRnd, 0x18
-got_import func_80023D30, 0x1C
+got_import objSetAnim, 0x1C
 got_import func_800267A4, 0x20
 got_import gDLL_animseq, 0x24
 got_import gDLL_newday, 0x28
-got_import func_80035000, 0x2C
-got_import func_80031F6C, 0x30
-got_import func_80031080, 0x34
-got_import func_80022338, 0x38
-got_import func_80023914, 0x3C
+got_import objDrawModel, 0x2C
+got_import objGetAttachPoint, 0x30
+got_import objRemoveFromGroup, 0x34
+got_import objDelete, 0x38
+got_import objGetPlayer, 0x3C
 got_import sqrtf, 0x40
 got_import gDLL_partfx, 0x44
 got_import arctan2f, 0x48
 got_import D_8008C958, 0x4C
 got_import gDLL_objfsa, 0x50
-got_import func_800233F4, 0x54
-got_import func_800213EC, 0x58
+got_import objNewPlacement, 0x54
+got_import objCreate, 0x58
 got_import func_800162F4, 0x5C
-got_import func_800162F8, 0x60
-got_import func_80021150, 0x64
-got_import func_8002674C, 0x68
-got_import func_80026128, 0x6C
-got_import func_80028D2C, 0x70
+got_import sinTable, 0x60
+got_import objGetList, 0x64
+got_import objHitsOn, 0x68
+got_import objSetAttack, 0x6C
+got_import hitAddExtraObject, 0x70
 got_import D_8008C950, 0x74
-got_import func_80007EE0, 0x78
-got_import func_80008048, 0x7C
+got_import voxWorldToCell, 0x78
+got_import voxLineOfSight, 0x7C
 got_import gDLL_amsfx, 0x80
-got_import func_80014670, 0x84
-got_import func_80031700, 0x88
+got_import bitTableSet, 0x84
+got_import objSendMessageToAll, 0x88
 dll_gp_relocs
     .word Caictua_func_0
     .word Caictua_ctor
@@ -213,7 +213,7 @@ glabel Caictua_setup
 /* 01F0 */ addiu  $a2, $zero, 0x0
 /* 01F4 */ or     $a3, $zero, $zero
 /* 01F8 */ swc1   $f4, 0x8($s0)
-/* 01FC */ lw     $t9, GOT_func_80023D30($gp)
+/* 01FC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lw     $gp, 0x30($sp)
@@ -394,7 +394,7 @@ glabel Caictua_print
 /* 0478 */ lui    $at, 0x3F80
 /* 047C */ bnel   $t7, $zero, .L500
 /* 0480 */ lw     $ra, 0x24($sp)
-/* 0484 */ lw     $t9, GOT_func_80035000($gp)
+/* 0484 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0488 */ mtc1   $at, $f4
 /* 048C */ sw     $t8, 0x10($sp)
 /* 0490 */ sw     $v0, 0x28($sp)
@@ -406,7 +406,7 @@ glabel Caictua_print
 /* 04A8 */ lw     $a0, 0x30($sp)
 /* 04AC */ addiu  $t9, $v0, 0x28
 /* 04B0 */ sw     $t9, 0x10($sp)
-/* 04B4 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 04B4 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 04B8 */ or     $a1, $zero, $zero
 /* 04BC */ sw     $zero, 0x14($sp)
 /* 04C0 */ addiu  $a2, $v0, 0x20
@@ -415,7 +415,7 @@ glabel Caictua_print
 /* 04CC */ lw     $gp, 0x20($sp)
 /* 04D0 */ lw     $v0, 0x28($sp)
 /* 04D4 */ lw     $a0, 0x30($sp)
-/* 04D8 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 04D8 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 04DC */ addiu  $t0, $v0, 0x40
 /* 04E0 */ sw     $t0, 0x10($sp)
 /* 04E4 */ addiu  $a1, $zero, 0x1
@@ -441,7 +441,7 @@ glabel Caictua_free
 /* 0520 */ sw     $gp, 0x18($sp)
 /* 0524 */ sw     $a1, 0x2C($sp)
 /* 0528 */ or     $a3, $a0, $zero
-/* 052C */ lw     $t9, GOT_func_80031080($gp)
+/* 052C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0530 */ lw     $t6, 0xB8($a3)
 /* 0534 */ sw     $a3, 0x28($sp)
 /* 0538 */ or     $a0, $a3, $zero
@@ -453,7 +453,7 @@ glabel Caictua_free
 /* 0550 */ lw     $a0, 0xC8($a3)
 /* 0554 */ beqz   $a0, .L578
 /* 0558 */ nop
-/* 055C */ lw     $t9, GOT_func_80022338($gp)
+/* 055C */ lw     $t9, GOT_objDelete($gp)
 /* 0560 */ sw     $a3, 0x28($sp)
 /* 0564 */ jalr   $t9
 /* 0568 */ nop
@@ -529,7 +529,7 @@ glabel Caictua_func_618
 /* 0640 */ sw     $ra, 0x44($sp)
 /* 0644 */ sw     $gp, 0x40($sp)
 /* 0648 */ sw     $s2, 0x38($sp)
-/* 064C */ lw     $t9, GOT_func_80023914($gp)
+/* 064C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0650 */ jalr   $t9
 /* 0654 */ nop
 /* 0658 */ lw     $gp, 0x40($sp)
@@ -1003,7 +1003,7 @@ glabel Caictua_func_D08
 /* 0D24 */ sw     $gp, 0x20($sp)
 /* 0D28 */ sw     $a1, 0x34($sp)
 /* 0D2C */ sw     $a2, 0x38($sp)
-/* 0D30 */ lw     $t9, GOT_func_80023914($gp)
+/* 0D30 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0D34 */ jalr   $t9
 /* 0D38 */ nop
 /* 0D3C */ lw     $gp, 0x20($sp)
@@ -1273,7 +1273,7 @@ glabel Caictua_func_10BC
 /* 1128 */ addiu  $s5, $zero, 0x1
 /* 112C */ addiu  $s2, $v0, 0x18
 .L1130:
-/* 1130 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1130 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1134 */ addiu  $a0, $zero, 0x24
 /* 1138 */ addiu  $a1, $zero, 0x372
 /* 113C */ jalr   $t9
@@ -1293,7 +1293,7 @@ glabel Caictua_func_10BC
 /* 1174 */ swc1   $f26, 0x8($v0)
 /* 1178 */ swc1   $f14, 0xC($v0)
 /* 117C */ swc1   $f28, 0x10($v0)
-/* 1180 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1180 */ lw     $t9, GOT_objCreate($gp)
 /* 1184 */ lui    $at, 0x41C8
 /* 1188 */ mtc1   $at, $f6
 /* 118C */ sw     $zero, 0x10($sp)
@@ -1377,7 +1377,7 @@ glabel Caictua_func_10BC
 /* 12BC */ lw     $gp, 0x7C($sp)
 /* 12C0 */ mov.s  $f22, $f0
 /* 12C4 */ lh     $a0, 0x0($s0)
-/* 12C8 */ lw     $t9, GOT_func_800162F8($gp)
+/* 12C8 */ lw     $t9, GOT_sinTable($gp)
 /* 12CC */ jalr   $t9
 /* 12D0 */ nop
 /* 12D4 */ mul.s  $f8, $f22, $f20
@@ -1385,7 +1385,7 @@ glabel Caictua_func_10BC
 /* 12DC */ or     $a0, $s1, $zero
 /* 12E0 */ mul.s  $f10, $f0, $f8
 /* 12E4 */ swc1   $f10, 0x24($s0)
-/* 12E8 */ lw     $t9, GOT_func_800162F8($gp)
+/* 12E8 */ lw     $t9, GOT_sinTable($gp)
 /* 12EC */ jalr   $t9
 /* 12F0 */ nop
 /* 12F4 */ mul.s  $f16, $f0, $f20
@@ -1441,7 +1441,7 @@ glabel Caictua_func_1394
 /* 13B0 */ sw     $gp, 0x20($sp)
 /* 13B4 */ sw     $s1, 0x18($sp)
 /* 13B8 */ sw     $s0, 0x14($sp)
-/* 13BC */ lw     $t9, GOT_func_80021150($gp)
+/* 13BC */ lw     $t9, GOT_objGetList($gp)
 /* 13C0 */ addiu  $a0, $sp, 0x34
 /* 13C4 */ addiu  $a1, $sp, 0x30
 /* 13C8 */ jalr   $t9
@@ -1504,13 +1504,13 @@ glabel Caictua_func_1460
 /* 1498 */ sb     $t7, 0x341($a1)
 /* 149C */ beqz   $t8, .L14B8
 /* 14A0 */ nop
-/* 14A4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 14A4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 14A8 */ or     $a0, $s0, $zero
 /* 14AC */ jalr   $t9
 /* 14B0 */ nop
 /* 14B4 */ lw     $gp, 0x20($sp)
 .L14B8:
-/* 14B8 */ lw     $t9, GOT_func_80026128($gp)
+/* 14B8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 14BC */ or     $a0, $s0, $zero
 /* 14C0 */ addiu  $a1, $zero, 0xA
 /* 14C4 */ addiu  $a2, $zero, 0x1
@@ -1524,7 +1524,7 @@ glabel Caictua_func_1460
 /* 14E4 */ addiu  $t1, $zero, 0x1
 /* 14E8 */ or     $a0, $s0, $zero
 /* 14EC */ sb     $t1, 0x5E($t2)
-/* 14F0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 14F0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 14F4 */ jalr   $t9
 /* 14F8 */ nop
 /* 14FC */ lw     $gp, 0x20($sp)
@@ -1538,7 +1538,7 @@ glabel Caictua_func_1460
 /* 151C */ b      .L1698
 /* 1520 */ sh     $t3, 0x12($a0)
 .L1524:
-/* 1524 */ lw     $t9, GOT_func_80023914($gp)
+/* 1524 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1528 */ jalr   $t9
 /* 152C */ nop
 /* 1530 */ lw     $gp, 0x20($sp)
@@ -1584,7 +1584,7 @@ glabel Caictua_func_1460
 /* 15C8 */ mtc1   $at, $f4
 /* 15CC */ swc1   $f16, 0x48($sp)
 /* 15D0 */ lwc1   $f18, 0x10($s0)
-/* 15D4 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 15D4 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 15D8 */ addiu  $a0, $sp, 0x48
 /* 15DC */ add.s  $f6, $f18, $f4
 /* 15E0 */ addiu  $a1, $sp, 0x40
@@ -1601,7 +1601,7 @@ glabel Caictua_func_1460
 /* 160C */ addiu  $s0, $sp, 0x38
 /* 1610 */ swc1   $f10, 0x48($sp)
 /* 1614 */ lwc1   $f16, 0x10($a2)
-/* 1618 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 1618 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 161C */ or     $a1, $s0, $zero
 /* 1620 */ add.s  $f4, $f16, $f18
 /* 1624 */ addiu  $a0, $sp, 0x48
@@ -1612,7 +1612,7 @@ glabel Caictua_func_1460
 /* 1638 */ lw     $gp, 0x20($sp)
 /* 163C */ or     $a0, $s0, $zero
 /* 1640 */ addiu  $a1, $sp, 0x40
-/* 1644 */ lw     $t9, GOT_func_80008048($gp)
+/* 1644 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 1648 */ or     $a2, $zero, $zero
 /* 164C */ addiu  $a3, $sp, 0x37
 /* 1650 */ jalr   $t9
@@ -1663,7 +1663,7 @@ glabel Caictua_func_16B0
 /* 16F0 */ lw     $a0, 0x38($sp)
 /* 16F4 */ beqz   $t9, .L1718
 /* 16F8 */ nop
-/* 16FC */ lw     $t9, GOT_func_80023D30($gp)
+/* 16FC */ lw     $t9, GOT_objSetAnim($gp)
 /* 1700 */ or     $a1, $zero, $zero
 /* 1704 */ addiu  $a2, $zero, 0x0
 /* 1708 */ jalr   $t9
@@ -1729,7 +1729,7 @@ glabel Caictua_func_17B4
 /* 17E4 */ sb     $t6, 0x341($s0)
 /* 17E8 */ beqz   $v0, .L1810
 /* 17EC */ lw     $a0, 0x30($sp)
-/* 17F0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 17F0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 17F4 */ or     $a1, $zero, $zero
 /* 17F8 */ addiu  $a2, $zero, 0x0
 /* 17FC */ jalr   $t9
@@ -1832,7 +1832,7 @@ glabel Caictua_func_1888
 .L1970:
 /* 1970 */ beqz   $v0, .L1994
 /* 1974 */ or     $a0, $s0, $zero
-/* 1978 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1978 */ lw     $t9, GOT_objSetAnim($gp)
 /* 197C */ or     $a1, $zero, $zero
 /* 1980 */ addiu  $a2, $zero, 0x0
 /* 1984 */ jalr   $t9
@@ -1870,20 +1870,20 @@ glabel Caictua_func_1888
 /* 19F8 */ mtc1   $at, $f6
 /* 19FC */ or     $a1, $zero, $zero
 /* 1A00 */ swc1   $f6, 0x0($t8)
-/* 1A04 */ lw     $t9, GOT_func_80014670($gp)
+/* 1A04 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1A08 */ lh     $a0, 0x39E($s2)
 /* 1A0C */ jalr   $t9
 /* 1A10 */ nop
 /* 1A14 */ lw     $gp, 0x30($sp)
 /* 1A18 */ lh     $a0, 0x39C($s2)
 /* 1A1C */ addiu  $a1, $zero, 0x1
-/* 1A20 */ lw     $t9, GOT_func_80014670($gp)
+/* 1A20 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1A24 */ jalr   $t9
 /* 1A28 */ nop
 /* 1A2C */ lw     $gp, 0x30($sp)
 /* 1A30 */ or     $a0, $s0, $zero
 /* 1A34 */ or     $a1, $zero, $zero
-/* 1A38 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1A38 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1A3C */ addiu  $a2, $zero, 0x0
 /* 1A40 */ or     $a3, $zero, $zero
 /* 1A44 */ jalr   $t9
@@ -1965,7 +1965,7 @@ glabel Caictua_func_1AF0
 /* 1B48 */ or     $a0, $zero, $zero
 /* 1B4C */ beql   $t8, $zero, .L1B9C
 /* 1B50 */ or     $v0, $zero, $zero
-/* 1B54 */ lw     $t9, GOT_func_80031700($gp)
+/* 1B54 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 1B58 */ lui    $a3, 0xE
 /* 1B5C */ sw     $a2, 0x10($sp)
 /* 1B60 */ jalr   $t9
@@ -1975,7 +1975,7 @@ glabel Caictua_func_1AF0
 /* 1B70 */ lw     $t9, 0x4C($a2)
 /* 1B74 */ bnez   $t9, .L1B90
 /* 1B78 */ nop
-/* 1B7C */ lw     $t9, GOT_func_80022338($gp)
+/* 1B7C */ lw     $t9, GOT_objDelete($gp)
 /* 1B80 */ or     $a0, $a2, $zero
 /* 1B84 */ jalr   $t9
 /* 1B88 */ nop

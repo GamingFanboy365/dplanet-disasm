@@ -15,16 +15,16 @@ dll_export SHroot_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
 got_import mathRnd, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80057F1C, 0x20
+got_import hitTrackGetHeights, 0x20
 got_import D_8008C950, 0x24
 got_import D_8008C958, 0x28
 got_import gDLL_waterfx, 0x2C
-got_import func_80014670, 0x30
-got_import func_80035000, 0x34
+got_import bitTableSet, 0x30
+got_import objDrawModel, 0x34
 dll_gp_relocs
     .word SHroot_setup
     .word SHroot_control
@@ -76,7 +76,7 @@ glabel SHroot_setup
 /* 0084 */ swc1   $f10, 0x28($a2)
 /* 0088 */ sll    $t9, $t8, 8
 /* 008C */ sh     $t9, 0x0($a2)
-/* 0090 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0090 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0094 */ lh     $a0, 0x1E($a1)
 /* 0098 */ sw     $v1, 0x24($sp)
 /* 009C */ jalr   $t9
@@ -117,7 +117,7 @@ glabel SHroot_control
 /* 0118 */ jr     $t7
 /* 011C */ nop
 .L120:
-/* 0120 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0120 */ lw     $t9, GOT_objGetHit($gp)
 /* 0124 */ or     $a0, $s0, $zero
 /* 0128 */ or     $a1, $zero, $zero
 /* 012C */ or     $a2, $zero, $zero
@@ -184,7 +184,7 @@ glabel SHroot_control
 /* 0218 */ andi   $t9, $t1, 0x2
 /* 021C */ bnel   $t9, $zero, .L2F0
 /* 0220 */ lh     $v0, 0x14($t0)
-/* 0224 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0224 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0228 */ lw     $a1, 0xC($s0)
 /* 022C */ lw     $a2, 0x10($s0)
 /* 0230 */ lw     $a3, 0x14($s0)
@@ -363,7 +363,7 @@ glabel SHroot_control
 /* 04C0 */ nop
 /* 04C4 */ bc1fl  .L5D0
 /* 04C8 */ lw     $ra, 0x2C($sp)
-/* 04CC */ lw     $t9, GOT_func_80014670($gp)
+/* 04CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 04D0 */ lh     $a0, 0x1E($t4)
 /* 04D4 */ sw     $t0, 0x58($sp)
 /* 04D8 */ jalr   $t9
@@ -380,7 +380,7 @@ glabel SHroot_control
 /* 0500 */ andi   $t7, $t6, 0x2
 /* 0504 */ bnel   $t7, $zero, .L5A4
 /* 0508 */ lbu    $t5, 0x13($t0)
-/* 050C */ lw     $t9, GOT_func_80057F1C($gp)
+/* 050C */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0510 */ lw     $a1, 0xC($s0)
 /* 0514 */ lw     $a2, 0x10($s0)
 /* 0518 */ lw     $a3, 0x14($s0)
@@ -459,7 +459,7 @@ glabel SHroot_print
 /* 060C */ lui    $at, 0x3F80
 /* 0610 */ beql   $t6, $zero, .L634
 /* 0614 */ lw     $ra, 0x24($sp)
-/* 0618 */ lw     $t9, GOT_func_80035000($gp)
+/* 0618 */ lw     $t9, GOT_objDrawModel($gp)
 /* 061C */ mtc1   $at, $f18
 /* 0620 */ sw     $t7, 0x10($sp)
 /* 0624 */ jalr   $t9

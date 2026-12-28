@@ -15,9 +15,9 @@ dll_export DFP_Statue1_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80014670, 0x18
+got_import bitTableSet, 0x18
 dll_gp_relocs
     .word DFP_Statue1_setup
     .word DFP_Statue1_control
@@ -63,7 +63,7 @@ glabel DFP_Statue1_setup
 /* 0064 */ sh     $t0, 0x0($v1)
 /* 0068 */ lh     $t1, 0x20($a1)
 /* 006C */ sh     $t1, 0x2($v1)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ lh     $a0, 0x2($v1)
 /* 0078 */ sw     $a2, 0x28($sp)
 /* 007C */ jalr   $t9
@@ -158,7 +158,7 @@ glabel DFP_Statue1_func_170
 /* 0188 */ sw     $s0, 0x14($sp)
 /* 018C */ sw     $a0, 0x20($sp)
 /* 0190 */ lw     $t6, 0x20($sp)
-/* 0194 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0194 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0198 */ lw     $s0, 0xB8($t6)
 /* 019C */ jalr   $t9
 /* 01A0 */ lh     $a0, 0x2($s0)
@@ -170,7 +170,7 @@ glabel DFP_Statue1_func_170
 /* 01B8 */ sra    $t9, $t8, 16
 /* 01BC */ beqz   $t9, .L20C
 /* 01C0 */ nop
-/* 01C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C8 */ addiu  $a0, $zero, 0x671
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
@@ -196,13 +196,13 @@ glabel DFP_Statue1_func_170
 /* 021C */ lbu    $t4, 0x4($s0)
 /* 0220 */ beql   $t4, $zero, .L2B0
 /* 0224 */ lw     $ra, 0x1C($sp)
-/* 0228 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0228 */ lw     $t9, GOT_bitTableGet($gp)
 /* 022C */ addiu  $a0, $zero, 0x671
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ beqz   $v0, .L2AC
 /* 023C */ lw     $gp, 0x18($sp)
-/* 0240 */ lw     $t9, GOT_func_80014670($gp)
+/* 0240 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0244 */ lh     $a0, 0x2($s0)
 /* 0248 */ or     $a1, $zero, $zero
 /* 024C */ jalr   $t9
@@ -280,7 +280,7 @@ glabel DFP_Statue1_func_2C0
 /* 0358 */ b      .L3B8
 /* 035C */ sb     $zero, 0x8E($s0)
 .L360:
-/* 0360 */ lw     $t9, GOT_func_80014670($gp)
+/* 0360 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0364 */ lh     $a0, 0x2($s3)
 /* 0368 */ addiu  $a1, $zero, 0x1
 /* 036C */ jalr   $t9
@@ -288,7 +288,7 @@ glabel DFP_Statue1_func_2C0
 /* 0374 */ b      .L3B4
 /* 0378 */ lw     $gp, 0x34($sp)
 .L37C:
-/* 037C */ lw     $t9, GOT_func_80014670($gp)
+/* 037C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0380 */ lh     $a0, 0x2($s3)
 /* 0384 */ or     $a1, $zero, $zero
 /* 0388 */ jalr   $t9

@@ -19,31 +19,31 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import mathRnd, 0x14
-got_import func_80023D30, 0x18
+got_import objSetAnim, 0x18
 got_import gDLL_objfsa, 0x1C
 got_import func_800267A4, 0x20
 got_import gDLL_gameplay, 0x24
 got_import gDLL_amsfx, 0x28
 got_import gDLL_animseq, 0x2C
 got_import gDLL_newday, 0x30
-got_import func_80036FBC, 0x34
-got_import func_80035000, 0x38
-got_import gDLL_scaledump, 0x3C
-got_import func_80031080, 0x40
-got_import func_80022338, 0x44
-got_import func_80023914, 0x48
+got_import objSetNextColour, 0x34
+got_import objDrawModel, 0x38
+got_import gDLL_partpoints, 0x3C
+got_import objRemoveFromGroup, 0x40
+got_import objDelete, 0x44
+got_import objGetPlayer, 0x48
 got_import sqrtf, 0x4C
 got_import gDLL_partfx, 0x50
 got_import D_8008C958, 0x54
-got_import func_800233F4, 0x58
-got_import func_800213EC, 0x5C
+got_import objNewPlacement, 0x58
+got_import objCreate, 0x5C
 got_import osTvType, 0x60
-got_import func_80021150, 0x64
-got_import func_80014670, 0x68
-got_import func_8002674C, 0x6C
-got_import func_80026128, 0x70
-got_import func_80028D2C, 0x74
-got_import func_80031700, 0x78
+got_import objGetList, 0x64
+got_import bitTableSet, 0x68
+got_import objHitsOn, 0x6C
+got_import objSetAttack, 0x70
+got_import hitAddExtraObject, 0x74
+got_import objSendMessageToAll, 0x78
 dll_gp_relocs
     .word SnowWormSmall_func_0
     .word SnowWormSmall_ctor
@@ -205,7 +205,7 @@ glabel SnowWormSmall_setup
 /* 01D0 */ addiu  $a2, $zero, 0x0
 /* 01D4 */ or     $a3, $zero, $zero
 /* 01D8 */ swc1   $f8, 0x0($t5)
-/* 01DC */ lw     $t9, GOT_func_80023D30($gp)
+/* 01DC */ lw     $t9, GOT_objSetAnim($gp)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x30($sp)
@@ -307,7 +307,7 @@ glabel SnowWormSmall_control
 /* 0358 */ lw     $gp, 0x30($sp)
 /* 035C */ or     $a0, $s0, $zero
 /* 0360 */ addiu  $a1, $zero, 0x8
-/* 0364 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0364 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0368 */ addiu  $a2, $zero, 0x0
 /* 036C */ addiu  $a3, $zero, 0x10
 /* 0370 */ jalr   $t9
@@ -489,14 +489,14 @@ glabel SnowWormSmall_print
 /* 05F0 */ nop
 .L5F4:
 /* 05F4 */ ctc1   $t9, $31
-/* 05F8 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 05F8 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 05FC */ andi   $t0, $a3, 0xFF
 /* 0600 */ or     $a3, $t0, $zero
 /* 0604 */ jalr   $t9
 /* 0608 */ nop
 /* 060C */ lw     $gp, 0x28($sp)
 .L610:
-/* 0610 */ lw     $t9, GOT_func_80035000($gp)
+/* 0610 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0614 */ lui    $at, 0x3F80
 /* 0618 */ mtc1   $at, $f8
 /* 061C */ lw     $t1, 0x48($sp)
@@ -514,35 +514,35 @@ glabel SnowWormSmall_print
 /* 064C */ andi   $t3, $v0, 0x20
 /* 0650 */ beqz   $t3, .L6AC
 /* 0654 */ nop
-/* 0658 */ lw     $t4, GOT_gDLL_scaledump($gp)
+/* 0658 */ lw     $t4, GOT_gDLL_partpoints($gp)
 /* 065C */ addiu  $a2, $s0, 0x3E8
 /* 0660 */ sw     $a2, 0x30($sp)
 /* 0664 */ lw     $t4, 0x0($t4)
 /* 0668 */ or     $a0, $s1, $zero
 /* 066C */ addiu  $a1, $zero, 0x330
 /* 0670 */ lw     $t5, 0x0($t4)
-/* 0674 */ lw     $t9, 0xC($t5)  # gDLL_scaledump[2]
+/* 0674 */ lw     $t9, 0xC($t5)  # gDLL_partpoints[2]
 /* 0678 */ jalr   $t9
 /* 067C */ nop
 /* 0680 */ lw     $gp, 0x28($sp)
 /* 0684 */ lw     $a2, 0x30($sp)
 /* 0688 */ or     $a0, $s1, $zero
-/* 068C */ lw     $t6, GOT_gDLL_scaledump($gp)
+/* 068C */ lw     $t6, GOT_gDLL_partpoints($gp)
 /* 0690 */ addiu  $a1, $zero, 0x330
 /* 0694 */ lw     $t6, 0x0($t6)
 /* 0698 */ lw     $t7, 0x0($t6)
-/* 069C */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
+/* 069C */ lw     $t9, 0xC($t7)  # gDLL_partpoints[2]
 /* 06A0 */ jalr   $t9
 /* 06A4 */ nop
 /* 06A8 */ lw     $gp, 0x28($sp)
 .L6AC:
-/* 06AC */ lw     $t8, GOT_gDLL_scaledump($gp)
+/* 06AC */ lw     $t8, GOT_gDLL_partpoints($gp)
 /* 06B0 */ or     $a0, $s1, $zero
 /* 06B4 */ addiu  $a1, $zero, 0x32F
 /* 06B8 */ lw     $t8, 0x0($t8)
 /* 06BC */ addiu  $a2, $s0, 0x3E8
 /* 06C0 */ lw     $t0, 0x0($t8)
-/* 06C4 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
+/* 06C4 */ lw     $t9, 0xC($t0)  # gDLL_partpoints[2]
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $gp, 0x28($sp)
@@ -564,7 +564,7 @@ glabel SnowWormSmall_free
 /* 06FC */ sw     $gp, 0x18($sp)
 /* 0700 */ sw     $a1, 0x2C($sp)
 /* 0704 */ or     $a3, $a0, $zero
-/* 0708 */ lw     $t9, GOT_func_80031080($gp)
+/* 0708 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 070C */ lw     $t6, 0xB8($a3)
 /* 0710 */ sw     $a3, 0x28($sp)
 /* 0714 */ or     $a0, $a3, $zero
@@ -576,7 +576,7 @@ glabel SnowWormSmall_free
 /* 072C */ lw     $a0, 0xC8($a3)
 /* 0730 */ beqz   $a0, .L754
 /* 0734 */ nop
-/* 0738 */ lw     $t9, GOT_func_80022338($gp)
+/* 0738 */ lw     $t9, GOT_objDelete($gp)
 /* 073C */ sw     $a3, 0x28($sp)
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
@@ -719,7 +719,7 @@ glabel SnowWormSmall_func_8B8
 /* 091C */ addiu  $t1, $sp, 0x54
 /* 0920 */ sw     $t5, 0x4($t1)
 /* 0924 */ sw     $at, 0x0($t1)
-/* 0928 */ lw     $t9, GOT_func_80023914($gp)
+/* 0928 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 092C */ jalr   $t9
 /* 0930 */ nop
 /* 0934 */ sw     $v0, 0x50($sp)
@@ -1042,7 +1042,7 @@ glabel SnowWormSmall_func_D0C
 /* 0E00 */ b      .LF38
 /* 0E04 */ sh     $t7, 0x3B6($s0)
 .LE08:
-/* 0E08 */ lw     $t9, GOT_func_80023914($gp)
+/* 0E08 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0E0C */ jalr   $t9
 /* 0E10 */ nop
 /* 0E14 */ beqz   $v0, .LE80
@@ -1217,7 +1217,7 @@ glabel SnowWormSmall_func_106C
 /* 1088 */ or     $s1, $a1, $zero
 /* 108C */ sw     $ra, 0x2C($sp)
 /* 1090 */ sw     $gp, 0x28($sp)
-/* 1094 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1094 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1098 */ addiu  $a0, $zero, 0x24
 /* 109C */ addiu  $a1, $zero, 0x30A
 /* 10A0 */ jalr   $t9
@@ -1241,7 +1241,7 @@ glabel SnowWormSmall_func_106C
 /* 10E8 */ sb     $t0, 0x6($v0)
 /* 10EC */ sb     $t0, 0x7($v0)
 /* 10F0 */ swc1   $f16, 0x10($v0)
-/* 10F4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 10F4 */ lw     $t9, GOT_objCreate($gp)
 /* 10F8 */ sw     $zero, 0x10($sp)
 /* 10FC */ addiu  $a3, $zero, -0x1
 /* 1100 */ jalr   $t9
@@ -1327,7 +1327,7 @@ glabel SnowWormSmall_func_11E4
 /* 1228 */ sw     $zero, 0x0($s0)
 /* 122C */ sw     $zero, 0x0($s1)
 /* 1230 */ sw     $zero, 0x0($s2)
-/* 1234 */ lw     $t9, GOT_func_80021150($gp)
+/* 1234 */ lw     $t9, GOT_objGetList($gp)
 /* 1238 */ addiu  $a0, $sp, 0x4C
 /* 123C */ addiu  $a1, $sp, 0x48
 /* 1240 */ jalr   $t9
@@ -1405,7 +1405,7 @@ glabel SnowWormSmall_func_132C
 /* 1348 */ sw     $gp, 0x20($sp)
 /* 134C */ sw     $s1, 0x18($sp)
 /* 1350 */ sw     $s0, 0x14($sp)
-/* 1354 */ lw     $t9, GOT_func_80021150($gp)
+/* 1354 */ lw     $t9, GOT_objGetList($gp)
 /* 1358 */ addiu  $a0, $sp, 0x34
 /* 135C */ addiu  $a1, $sp, 0x30
 /* 1360 */ jalr   $t9
@@ -1470,7 +1470,7 @@ glabel SnowWormSmall_func_13F8
 /* 1438 */ lb     $v1, 0x272($s1)
 /* 143C */ beqz   $v1, .L1464
 /* 1440 */ nop
-/* 1444 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1444 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1448 */ addiu  $a1, $zero, 0xB
 /* 144C */ addiu  $a2, $zero, 0x0
 /* 1450 */ jalr   $t9
@@ -1483,7 +1483,7 @@ glabel SnowWormSmall_func_13F8
 /* 1468 */ or     $a0, $s0, $zero
 /* 146C */ addiu  $t9, $zero, 0x1
 /* 1470 */ sb     $t9, 0x25B($s1)
-/* 1474 */ lw     $t9, GOT_func_80014670($gp)
+/* 1474 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1478 */ lw     $t0, 0x38($sp)
 /* 147C */ addiu  $a1, $zero, 0x1
 /* 1480 */ jalr   $t9
@@ -1514,13 +1514,13 @@ glabel SnowWormSmall_func_13F8
 /* 14E0 */ lwc1   $f18, %lo(ro_30)($at)
 /* 14E4 */ add.s  $f4, $f16, $f18
 /* 14E8 */ swc1   $f4, 0x298($s1)
-/* 14EC */ lw     $t9, GOT_func_8002674C($gp)
+/* 14EC */ lw     $t9, GOT_objHitsOn($gp)
 /* 14F0 */ jalr   $t9
 /* 14F4 */ nop
 /* 14F8 */ b      .L1544
 /* 14FC */ lw     $gp, 0x28($sp)
 .L1500:
-/* 1500 */ lw     $t9, GOT_func_80026128($gp)
+/* 1500 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1504 */ addiu  $a1, $zero, 0xA
 /* 1508 */ addiu  $a2, $zero, 0x1
 /* 150C */ jalr   $t9
@@ -1533,7 +1533,7 @@ glabel SnowWormSmall_func_13F8
 /* 1528 */ addiu  $t9, $zero, 0x1
 /* 152C */ or     $a0, $s0, $zero
 /* 1530 */ sb     $t9, 0x5E($t0)
-/* 1534 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1534 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1538 */ jalr   $t9
 /* 153C */ nop
 /* 1540 */ lw     $gp, 0x28($sp)
@@ -1626,7 +1626,7 @@ glabel SnowWormSmall_func_164C
 /* 1684 */ lb     $t7, 0x272($s0)
 /* 1688 */ beql   $t7, $zero, .L16B0
 /* 168C */ lui    $at, 0x3E80
-/* 1690 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1690 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1694 */ addiu  $a1, $zero, 0xE
 /* 1698 */ addiu  $a2, $zero, 0x0
 /* 169C */ jalr   $t9
@@ -1665,7 +1665,7 @@ glabel SnowWormSmall_func_164C
 .L1718:
 /* 1718 */ beqz   $t3, .L178C
 /* 171C */ nop
-/* 1720 */ lw     $t9, GOT_func_80014670($gp)
+/* 1720 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1724 */ lw     $t4, 0x34($sp)
 /* 1728 */ or     $a1, $zero, $zero
 /* 172C */ jalr   $t9
@@ -1673,7 +1673,7 @@ glabel SnowWormSmall_func_164C
 /* 1734 */ lw     $gp, 0x28($sp)
 /* 1738 */ or     $a0, $s1, $zero
 /* 173C */ addiu  $a1, $zero, 0x8
-/* 1740 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1740 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1744 */ addiu  $a2, $zero, 0x0
 /* 1748 */ or     $a3, $zero, $zero
 /* 174C */ jalr   $t9
@@ -1731,13 +1731,13 @@ glabel SnowWormSmall_func_17DC
 /* 1810 */ lb     $t7, 0x272($s1)
 /* 1814 */ beqz   $t7, .L1830
 /* 1818 */ nop
-/* 181C */ lw     $t9, GOT_func_8002674C($gp)
+/* 181C */ lw     $t9, GOT_objHitsOn($gp)
 /* 1820 */ or     $a0, $s0, $zero
 /* 1824 */ jalr   $t9
 /* 1828 */ nop
 /* 182C */ lw     $gp, 0x28($sp)
 .L1830:
-/* 1830 */ lw     $t9, GOT_func_80026128($gp)
+/* 1830 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1834 */ or     $a0, $s0, $zero
 /* 1838 */ addiu  $a1, $zero, 0xA
 /* 183C */ addiu  $a2, $zero, 0x1
@@ -1751,7 +1751,7 @@ glabel SnowWormSmall_func_17DC
 /* 185C */ addiu  $t0, $zero, 0x1
 /* 1860 */ or     $a0, $s0, $zero
 /* 1864 */ sb     $t0, 0x5E($t1)
-/* 1868 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1868 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 186C */ jalr   $t9
 /* 1870 */ nop
 /* 1874 */ lb     $t2, 0x272($s1)
@@ -1775,7 +1775,7 @@ glabel SnowWormSmall_func_17DC
 /* 18BC */ or     $a0, $s0, $zero
 /* 18C0 */ beql   $t3, $zero, .L1918
 /* 18C4 */ addiu  $t5, $zero, 0x1
-/* 18C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 18C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 18CC */ addiu  $a1, $zero, 0x6
 /* 18D0 */ addiu  $a2, $zero, 0x0
 /* 18D4 */ jalr   $t9
@@ -1788,7 +1788,7 @@ glabel SnowWormSmall_func_17DC
 /* 18EC */ or     $a0, $s0, $zero
 /* 18F0 */ beql   $t4, $zero, .L1918
 /* 18F4 */ addiu  $t5, $zero, 0x1
-/* 18F8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 18F8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 18FC */ addiu  $a1, $zero, 0x7
 /* 1900 */ addiu  $a2, $zero, 0x0
 /* 1904 */ jalr   $t9
@@ -1881,13 +1881,13 @@ glabel SnowWormSmall_func_1A1C
 /* 1A48 */ lb     $t6, 0x272($s1)
 /* 1A4C */ beqz   $t6, .L1A68
 /* 1A50 */ nop
-/* 1A54 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1A54 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1A58 */ or     $a0, $s0, $zero
 /* 1A5C */ jalr   $t9
 /* 1A60 */ nop
 /* 1A64 */ lw     $gp, 0x20($sp)
 .L1A68:
-/* 1A68 */ lw     $t9, GOT_func_80026128($gp)
+/* 1A68 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1A6C */ or     $a0, $s0, $zero
 /* 1A70 */ addiu  $a1, $zero, 0xA
 /* 1A74 */ addiu  $a2, $zero, 0x1
@@ -1901,7 +1901,7 @@ glabel SnowWormSmall_func_1A1C
 /* 1A94 */ addiu  $t9, $zero, 0x1
 /* 1A98 */ or     $a0, $s0, $zero
 /* 1A9C */ sb     $t9, 0x5E($t0)
-/* 1AA0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1AA0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1AA4 */ jalr   $t9
 /* 1AA8 */ nop
 /* 1AAC */ lw     $gp, 0x20($sp)
@@ -1911,7 +1911,7 @@ glabel SnowWormSmall_func_1A1C
 /* 1ABC */ lwc1   $f4, %lo(ro_44)($at)
 /* 1AC0 */ beqz   $t1, .L1AE4
 /* 1AC4 */ swc1   $f4, 0x298($s1)
-/* 1AC8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1AC8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1ACC */ addiu  $a1, $zero, 0x5
 /* 1AD0 */ addiu  $a2, $zero, 0x0
 /* 1AD4 */ jalr   $t9
@@ -1945,13 +1945,13 @@ glabel SnowWormSmall_func_1B04
 /* 1B38 */ lb     $t7, 0x272($s1)
 /* 1B3C */ beqz   $t7, .L1B58
 /* 1B40 */ nop
-/* 1B44 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1B44 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1B48 */ or     $a0, $s0, $zero
 /* 1B4C */ jalr   $t9
 /* 1B50 */ nop
 /* 1B54 */ lw     $gp, 0x30($sp)
 .L1B58:
-/* 1B58 */ lw     $t9, GOT_func_80026128($gp)
+/* 1B58 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1B5C */ or     $a0, $s0, $zero
 /* 1B60 */ addiu  $a1, $zero, 0xA
 /* 1B64 */ addiu  $a2, $zero, 0x1
@@ -1965,7 +1965,7 @@ glabel SnowWormSmall_func_1B04
 /* 1B84 */ addiu  $t0, $zero, 0x1
 /* 1B88 */ or     $a0, $s0, $zero
 /* 1B8C */ sb     $t0, 0x5E($t1)
-/* 1B90 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1B90 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1B94 */ jalr   $t9
 /* 1B98 */ nop
 /* 1B9C */ lb     $v0, 0x272($s1)
@@ -1985,7 +1985,7 @@ glabel SnowWormSmall_func_1B04
 /* 1BD0 */ lwc1   $f4, %lo(ro_48)($at)
 /* 1BD4 */ beqz   $v0, .L1BF8
 /* 1BD8 */ swc1   $f4, 0x298($s1)
-/* 1BDC */ lw     $t9, GOT_func_80023D30($gp)
+/* 1BDC */ lw     $t9, GOT_objSetAnim($gp)
 /* 1BE0 */ addiu  $a1, $zero, 0xA
 /* 1BE4 */ addiu  $a2, $zero, 0x0
 /* 1BE8 */ jalr   $t9
@@ -2044,7 +2044,7 @@ glabel SnowWormSmall_func_1C80
 /* 1CAC */ lw     $a0, 0x30($sp)
 /* 1CB0 */ beqz   $v1, .L1CD8
 /* 1CB4 */ nop
-/* 1CB8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1CB8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1CBC */ or     $a1, $zero, $zero
 /* 1CC0 */ addiu  $a2, $zero, 0x0
 /* 1CC4 */ jalr   $t9
@@ -2061,7 +2061,7 @@ glabel SnowWormSmall_func_1C80
 /* 1CEC */ jalr   $t9
 /* 1CF0 */ nop
 /* 1CF4 */ lw     $gp, 0x28($sp)
-/* 1CF8 */ lw     $t9, GOT_func_80023914($gp)
+/* 1CF8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1CFC */ jalr   $t9
 /* 1D00 */ nop
 /* 1D04 */ lw     $a0, 0xC8($v0)
@@ -2187,7 +2187,7 @@ glabel SnowWormSmall_func_1E80
 /* 1ED0 */ swc1   $f0, 0x27C($s0)
 /* 1ED4 */ beqz   $t8, .L1EFC
 /* 1ED8 */ swc1   $f4, 0x298($s0)
-/* 1EDC */ lw     $t9, GOT_func_80023D30($gp)
+/* 1EDC */ lw     $t9, GOT_objSetAnim($gp)
 /* 1EE0 */ mfc1   $a2, $f0
 /* 1EE4 */ or     $a0, $s1, $zero
 /* 1EE8 */ addiu  $a1, $zero, 0x1
@@ -2411,7 +2411,7 @@ glabel SnowWormSmall_func_2170
 /* 2218 */ or     $a0, $zero, $zero
 /* 221C */ beql   $t2, $zero, .L2268
 /* 2220 */ or     $v0, $zero, $zero
-/* 2224 */ lw     $t9, GOT_func_80031700($gp)
+/* 2224 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 2228 */ or     $a2, $s0, $zero
 /* 222C */ lui    $a3, 0xE
 /* 2230 */ jalr   $t9
@@ -2420,7 +2420,7 @@ glabel SnowWormSmall_func_2170
 /* 223C */ lw     $gp, 0x20($sp)
 /* 2240 */ bnez   $t3, .L225C
 /* 2244 */ nop
-/* 2248 */ lw     $t9, GOT_func_80022338($gp)
+/* 2248 */ lw     $t9, GOT_objDelete($gp)
 /* 224C */ or     $a0, $s0, $zero
 /* 2250 */ jalr   $t9
 /* 2254 */ nop
@@ -2456,7 +2456,7 @@ glabel SnowWormSmall_func_227C
 /* 22B8 */ sb     $zero, 0x3B4($v0)
 /* 22BC */ beql   $a0, $at, .L22E4
 /* 22C0 */ lh     $a0, 0x39C($v0)
-/* 22C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 22C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 22C8 */ or     $a1, $zero, $zero
 /* 22CC */ sw     $v0, 0x24($sp)
 /* 22D0 */ jalr   $t9
@@ -2468,7 +2468,7 @@ glabel SnowWormSmall_func_227C
 /* 22E4 */ addiu  $at, $zero, -0x1
 /* 22E8 */ beql   $a0, $at, .L2308
 /* 22EC */ or     $v0, $zero, $zero
-/* 22F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 22F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 22F4 */ addiu  $a1, $zero, 0x1
 /* 22F8 */ jalr   $t9
 /* 22FC */ nop

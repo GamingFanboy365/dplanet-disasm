@@ -15,7 +15,7 @@ dll_export NWSH_Fire_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import func_80060B20, 0x14
 got_import sqrtf, 0x18
 got_import gDLL_partfx, 0x1C
@@ -90,7 +90,7 @@ glabel NWSH_Fire_control
 /* 00B4 */ sw     $s2, 0x28($sp)
 /* 00B8 */ sw     $s1, 0x24($sp)
 /* 00BC */ sw     $s0, 0x20($sp)
-/* 00C0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00C0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00C4 */ lw     $s1, 0xB8($s3)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop

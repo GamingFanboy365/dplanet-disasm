@@ -17,14 +17,14 @@ dll_header_end
 dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
-got_import func_80030EF0, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001621C, 0x20
+got_import objAddToGroup, 0x18
+got_import objGetPlayer, 0x1C
+got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80035000, 0x28
-got_import func_80031080, 0x2C
-got_import func_800311E4, 0x30
-got_import func_80022338, 0x34
+got_import objDrawModel, 0x28
+got_import objRemoveFromGroup, 0x2C
+got_import objGetGroup, 0x30
+got_import objDelete, 0x34
 got_import gDLL_modgfx, 0x38
 got_import gDLL_expgfx, 0x3C
 dll_gp_relocs
@@ -119,7 +119,7 @@ glabel CF_WallTorch_setup
 /* 011C */ lw     $gp, 0x20($sp)
 /* 0120 */ or     $a0, $s0, $zero
 /* 0124 */ sh     $zero, 0x8($v1)
-/* 0128 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0128 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 012C */ addiu  $a1, $zero, 0x2F
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
@@ -153,13 +153,13 @@ glabel CF_WallTorch_control
 /* 0198 */ lw     $at, 0x8($t7)
 /* 019C */ sw     $t0, 0xC($t6)
 /* 01A0 */ sw     $at, 0x8($t6)
-/* 01A4 */ lw     $t9, GOT_func_80023914($gp)
+/* 01A4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x30($sp)
 /* 01B4 */ addiu  $a0, $v0, 0x18
 /* 01B8 */ addiu  $a1, $s1, 0x18
-/* 01BC */ lw     $t9, GOT_func_8001621C($gp)
+/* 01BC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ swc1   $f0, 0x50($sp)
@@ -260,7 +260,7 @@ glabel CF_WallTorch_print
 /* 031C */ lui    $at, 0x3F80
 /* 0320 */ beql   $t6, $zero, .L344
 /* 0324 */ lw     $ra, 0x24($sp)
-/* 0328 */ lw     $t9, GOT_func_80035000($gp)
+/* 0328 */ lw     $t9, GOT_objDrawModel($gp)
 /* 032C */ mtc1   $at, $f18
 /* 0330 */ sw     $t7, 0x10($sp)
 /* 0334 */ jalr   $t9
@@ -282,7 +282,7 @@ glabel CF_WallTorch_free
 /* 0364 */ sw     $gp, 0x18($sp)
 /* 0368 */ sw     $s0, 0x14($sp)
 /* 036C */ sw     $a1, 0x34($sp)
-/* 0370 */ lw     $t9, GOT_func_80031080($gp)
+/* 0370 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0374 */ lw     $s0, 0xB8($a0)
 /* 0378 */ sw     $a0, 0x30($sp)
 /* 037C */ jalr   $t9
@@ -306,7 +306,7 @@ glabel CF_WallTorch_free
 /* 03C0 */ lw     $t0, 0x0($s0)
 /* 03C4 */ beqz   $t0, .L410
 /* 03C8 */ nop
-/* 03CC */ lw     $t9, GOT_func_800311E4($gp)
+/* 03CC */ lw     $t9, GOT_objGetGroup($gp)
 /* 03D0 */ addiu  $a0, $zero, 0x2F
 /* 03D4 */ addiu  $a1, $sp, 0x28
 /* 03D8 */ jalr   $t9
@@ -315,7 +315,7 @@ glabel CF_WallTorch_free
 /* 03E4 */ lw     $gp, 0x18($sp)
 /* 03E8 */ bnel   $t1, $zero, .L410
 /* 03EC */ sw     $zero, 0x0($s0)
-/* 03F0 */ lw     $t9, GOT_func_80022338($gp)
+/* 03F0 */ lw     $t9, GOT_objDelete($gp)
 /* 03F4 */ lw     $a0, 0x0($s0)
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop

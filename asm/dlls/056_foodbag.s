@@ -1,62 +1,63 @@
-# DLL 56 (id 0x38): unk
+# DLL 56 (id 0x38): foodbag (what is in the food bag: creates, finds and ages food)
 # text 0xB20, rodata 0x30, data 0x60, bss 0x0
 .include "dll.inc"
 
 dll_header 10, 1, 1
-dll_ctor   dll56_ctor
-dll_dtor   dll56_dtor
-dll_export dll56_func_18  # 0
-dll_export dll56_func_1B4  # 1
-dll_export dll56_func_3F0  # 2
-dll_export dll56_func_47C  # 3
-dll_export dll56_func_5E8  # 4
-dll_export dll56_func_730  # 5
-dll_export dll56_func_80C  # 6
-dll_export dll56_func_900  # 7
-dll_export dll56_func_9E0  # 8
-dll_export dll56_func_AFC  # 9
+dll_ctor   foodbag_ctor
+dll_dtor   foodbag_dtor
+dll_export foodbagThrow  # 0
+dll_export foodbagFindNearest  # 1
+dll_export foodbagRemoveThrown  # 2
+dll_export foodbagUpdate  # 3
+dll_export foodbagAdd  # 4
+dll_export foodbagTake  # 5
+dll_export foodbagRemoveAt  # 6
+dll_export foodbagGetSize  # 7
+dll_export foodbagUpdateBits  # 8
+dll_export foodbagKindIndex  # 9
 dll_header_end
 
 dll_got
-got_func   dll56_func_AFC, 0x10
-got_import func_80023914, 0x14
-got_import func_80022338, 0x18
-got_import func_800233F4, 0x1C
-got_import func_800213EC, 0x20
-got_import func_80059C40, 0x24
-got_import func_8001625C, 0x28
+got_func   foodbagKindIndex, 0x10
+got_import objGetPlayer, 0x14
+got_import objDelete, 0x18
+got_import objNewPlacement, 0x1C
+got_import objCreate, 0x20
+got_import hitLinesMove, 0x24
+got_import vec3fDistanceSquared, 0x28
 got_import D_8008C958, 0x2C
-got_func   dll56_func_80C, 0x30
-got_func   dll56_func_9E0, 0x34
-got_import func_800147EC, 0x38
-got_import func_80014670, 0x3C
+got_func   foodbagRemoveAt, 0x30
+got_func   foodbagUpdateBits, 0x34
+got_import bitTableGet, 0x38
+got_import bitTableSet, 0x3C
 dll_gp_relocs
-    .word dll56_func_18
-    .word dll56_func_1B4
-    .word dll56_func_3F0
-    .word dll56_func_47C
-    .word dll56_func_5E8
-    .word dll56_func_730
-    .word dll56_func_80C
-    .word dll56_func_900
-    .word dll56_func_9E0
+    .word foodbagThrow
+    .word foodbagFindNearest
+    .word foodbagRemoveThrown
+    .word foodbagUpdate
+    .word foodbagAdd
+    .word foodbagTake
+    .word foodbagRemoveAt
+    .word foodbagGetSize
+    .word foodbagUpdateBits
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll56_ctor
+glabel foodbag_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll56_dtor
+glabel foodbag_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Creates a food object at the player, up to 20.
 # export 0
-glabel dll56_func_18
+glabel foodbagThrow
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -68,7 +69,7 @@ glabel dll56_func_18
 /* 0038 */ sw     $a0, 0x38($sp)
 /* 003C */ sw     $a1, 0x3C($sp)
 /* 0040 */ sw     $a3, 0x44($sp)
-/* 0044 */ lw     $t9, GOT_dll56_func_AFC($gp)
+/* 0044 */ lw     $t9, GOT_foodbagKindIndex($gp)
 /* 0048 */ lw     $a0, 0x3C($sp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
@@ -83,7 +84,7 @@ glabel dll56_func_18
 /* 0074 */ lw     $gp, 0x20($sp)
 /* 0078 */ beq    $t9, $at, .L1A0
 /* 007C */ or     $v0, $zero, $zero
-/* 0080 */ lw     $t9, GOT_func_80023914($gp)
+/* 0080 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ lbu    $t0, 0x0($s0)
@@ -100,7 +101,7 @@ glabel dll56_func_18
 /* 00B8 */ or     $v1, $v0, $zero
 /* 00BC */ beql   $a0, $zero, .LE0
 /* 00C0 */ lw     $t7, 0x28($sp)
-/* 00C4 */ lw     $t9, GOT_func_80022338($gp)
+/* 00C4 */ lw     $t9, GOT_objDelete($gp)
 /* 00C8 */ sw     $v0, 0x2C($sp)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
@@ -115,7 +116,7 @@ glabel dll56_func_18
 /* 00F0 */ sll    $t8, $t8, 1
 /* 00F4 */ addu   $t9, $t6, $t8
 /* 00F8 */ lh     $a1, 0x8($t9)
-/* 00FC */ lw     $t9, GOT_func_800233F4($gp)
+/* 00FC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0100 */ sw     $v1, 0x2C($sp)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
@@ -140,7 +141,7 @@ glabel dll56_func_18
 /* 0154 */ sb     $zero, 0x18($v0)
 /* 0158 */ sb     $t2, 0x1A($v0)
 /* 015C */ lw     $t3, 0x38($sp)
-/* 0160 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0160 */ lw     $t9, GOT_objCreate($gp)
 /* 0164 */ lw     $t4, 0x30($t3)
 /* 0168 */ jalr   $t9
 /* 016C */ sw     $t4, 0x10($sp)
@@ -163,8 +164,9 @@ glabel dll56_func_18
 /* 01AC */ jr     $ra
 /* 01B0 */ nop
 
+# Nearest food object of some kinds that is free and visible.
 # export 1
-glabel dll56_func_1B4
+glabel foodbagFindNearest
 /* 01B4 */ lui    $gp, 0x0
 /* 01B8 */ ori    $gp, $gp, 0x0
 /* 01BC */ nop
@@ -233,7 +235,7 @@ glabel dll56_func_1B4
 /* 02B0 */ lw     $t7, 0x4($s0)
 /* 02B4 */ lwc1   $f8, 0x14($t7)
 /* 02B8 */ sw     $t9, 0x18($sp)
-/* 02BC */ lw     $t9, GOT_func_80059C40($gp)
+/* 02BC */ lw     $t9, GOT_hitLinesMove($gp)
 /* 02C0 */ sw     $zero, 0x24($sp)
 /* 02C4 */ sw     $t0, 0x20($sp)
 /* 02C8 */ sw     $t6, 0x1C($sp)
@@ -273,7 +275,7 @@ glabel dll56_func_1B4
 /* 0344 */ lw     $v0, 0x0($t6)
 /* 0348 */ beql   $v0, $zero, .L390
 /* 034C */ addiu  $s1, $s1, 0x1
-/* 0350 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0350 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0354 */ addiu  $a0, $s4, 0x18
 /* 0358 */ addiu  $a1, $v0, 0x18
 /* 035C */ jalr   $t9
@@ -318,8 +320,9 @@ glabel dll56_func_1B4
 /* 03E8 */ jr     $ra
 /* 03EC */ addiu  $sp, $sp, 0xD0
 
+# Deletes a food object and its place in the list.
 # export 2
-glabel dll56_func_3F0
+glabel foodbagRemoveThrown
 /* 03F0 */ lui    $gp, 0x0
 /* 03F4 */ ori    $gp, $gp, 0x0
 /* 03F8 */ nop
@@ -333,7 +336,7 @@ glabel dll56_func_3F0
 /* 0414 */ lw     $t6, 0x4($a2)
 /* 0418 */ bnel   $a0, $t6, .L460
 /* 041C */ addiu  $v1, $v1, 0x1
-/* 0420 */ lw     $t9, GOT_func_80022338($gp)
+/* 0420 */ lw     $t9, GOT_objDelete($gp)
 /* 0424 */ sw     $v1, 0x24($sp)
 /* 0428 */ sw     $a1, 0x2C($sp)
 /* 042C */ jalr   $t9
@@ -359,8 +362,9 @@ glabel dll56_func_3F0
 /* 0474 */ jr     $ra
 /* 0478 */ nop
 
+# Per frame: ages the contents; what is too old turns into something else.
 # export 3
-glabel dll56_func_47C
+glabel foodbagUpdate
 /* 047C */ lui    $gp, 0x0
 /* 0480 */ ori    $gp, $gp, 0x0
 /* 0484 */ nop
@@ -396,7 +400,7 @@ glabel dll56_func_47C
 /* 04F4 */ lhu    $v0, 0x78($s1)
 /* 04F8 */ beql   $v0, $zero, .L5B4
 /* 04FC */ addiu  $s0, $s0, 0x1
-/* 0500 */ lw     $t9, GOT_dll56_func_AFC($gp)
+/* 0500 */ lw     $t9, GOT_foodbagKindIndex($gp)
 /* 0504 */ or     $a0, $v0, $zero
 /* 0508 */ jalr   $t9
 /* 050C */ nop
@@ -421,7 +425,7 @@ glabel dll56_func_47C
 /* 0554 */ nop
 /* 0558 */ bc1fl  .L5B4
 /* 055C */ addiu  $s0, $s0, 0x1
-/* 0560 */ lw     $t9, GOT_dll56_func_AFC($gp)
+/* 0560 */ lw     $t9, GOT_foodbagKindIndex($gp)
 /* 0564 */ lhu    $a0, 0x78($s1)
 /* 0568 */ jalr   $t9
 /* 056C */ nop
@@ -430,7 +434,7 @@ glabel dll56_func_47C
 /* 0578 */ lw     $gp, 0x28($sp)
 /* 057C */ andi   $a0, $s0, 0xFF
 /* 0580 */ or     $a2, $s2, $zero
-/* 0584 */ lw     $t9, GOT_dll56_func_80C($gp)
+/* 0584 */ lw     $t9, GOT_foodbagRemoveAt($gp)
 /* 0588 */ or     $a3, $s4, $zero
 /* 058C */ mflo   $t6
 /* 0590 */ addu   $t7, $s4, $t6
@@ -458,8 +462,9 @@ glabel dll56_func_47C
 /* 05E0 */ jr     $ra
 /* 05E4 */ addiu  $sp, $sp, 0x38
 
+# Puts food in, if there is room.
 # export 4
-glabel dll56_func_5E8
+glabel foodbagAdd
 /* 05E8 */ lui    $gp, 0x0
 /* 05EC */ ori    $gp, $gp, 0x0
 /* 05F0 */ nop
@@ -468,7 +473,7 @@ glabel dll56_func_5E8
 /* 05FC */ or     $s0, $a0, $zero
 /* 0600 */ sw     $ra, 0x1C($sp)
 /* 0604 */ sw     $gp, 0x18($sp)
-/* 0608 */ lw     $t9, GOT_dll56_func_AFC($gp)
+/* 0608 */ lw     $t9, GOT_foodbagKindIndex($gp)
 /* 060C */ or     $a0, $s0, $zero
 /* 0610 */ sw     $a1, 0x2C($sp)
 /* 0614 */ sw     $a2, 0x30($sp)
@@ -536,7 +541,7 @@ glabel dll56_func_5E8
 /* 06F4 */ sll    $t8, $t0, 2
 /* 06F8 */ addu   $t9, $a2, $t8
 /* 06FC */ swc1   $f4, 0x0($t9)
-/* 0700 */ lw     $t9, GOT_dll56_func_9E0($gp)
+/* 0700 */ lw     $t9, GOT_foodbagUpdateBits($gp)
 /* 0704 */ or     $a0, $a2, $zero
 /* 0708 */ or     $a1, $a3, $zero
 /* 070C */ jalr   $t9
@@ -550,8 +555,9 @@ glabel dll56_func_5E8
 /* 0728 */ jr     $ra
 /* 072C */ nop
 
+# Takes out the food that belongs to a game bit.
 # export 5
-glabel dll56_func_730
+glabel foodbagTake
 /* 0730 */ lui    $gp, 0x0
 /* 0734 */ ori    $gp, $gp, 0x0
 /* 0738 */ nop
@@ -574,7 +580,7 @@ glabel dll56_func_730
 /* 077C */ addiu  $s3, $zero, 0xA
 .L780:
 /* 0780 */ sll    $t7, $s0, 1
-/* 0784 */ lw     $t9, GOT_dll56_func_AFC($gp)
+/* 0784 */ lw     $t9, GOT_foodbagKindIndex($gp)
 /* 0788 */ addu   $t8, $s4, $t7
 /* 078C */ lhu    $s1, 0x78($t8)
 /* 0790 */ jalr   $t9
@@ -593,7 +599,7 @@ glabel dll56_func_730
 /* 07C4 */ bnez   $at, .L780
 /* 07C8 */ or     $s0, $t3, $zero
 .L7CC:
-/* 07CC */ lw     $t9, GOT_dll56_func_80C($gp)
+/* 07CC */ lw     $t9, GOT_foodbagRemoveAt($gp)
 /* 07D0 */ andi   $a0, $s0, 0xFF
 /* 07D4 */ andi   $a1, $s1, 0xFFFF
 /* 07D8 */ or     $a2, $s4, $zero
@@ -610,8 +616,9 @@ glabel dll56_func_730
 /* 0804 */ jr     $ra
 /* 0808 */ addiu  $sp, $sp, 0x38
 
+# Takes out what is at a place and moves the rest up.
 # export 6
-glabel dll56_func_80C
+glabel foodbagRemoveAt
 /* 080C */ lui    $gp, 0x0
 /* 0810 */ ori    $gp, $gp, 0x0
 /* 0814 */ nop
@@ -623,7 +630,7 @@ glabel dll56_func_80C
 /* 082C */ sw     $gp, 0x18($sp)
 /* 0830 */ sw     $a0, 0x20($sp)
 /* 0834 */ sw     $a3, 0x2C($sp)
-/* 0838 */ lw     $t9, GOT_dll56_func_AFC($gp)
+/* 0838 */ lw     $t9, GOT_foodbagKindIndex($gp)
 /* 083C */ or     $a0, $a1, $zero
 /* 0840 */ sw     $a2, 0x28($sp)
 /* 0844 */ jalr   $t9
@@ -665,7 +672,7 @@ glabel dll56_func_80C
 /* 08D0 */ bnez   $at, .L888
 /* 08D4 */ sh     $t7, 0x78($t9)
 .L8D8:
-/* 08D8 */ lw     $t9, GOT_dll56_func_9E0($gp)
+/* 08D8 */ lw     $t9, GOT_foodbagUpdateBits($gp)
 /* 08DC */ or     $a0, $a2, $zero
 /* 08E0 */ or     $a1, $a3, $zero
 /* 08E4 */ jalr   $t9
@@ -676,8 +683,9 @@ glabel dll56_func_80C
 /* 08F8 */ jr     $ra
 /* 08FC */ nop
 
+# 10, 20 or 30 places by the bags found.
 # export 7
-glabel dll56_func_900
+glabel foodbagGetSize
 /* 0900 */ lui    $gp, 0x0
 /* 0904 */ ori    $gp, $gp, 0x0
 /* 0908 */ nop
@@ -686,13 +694,13 @@ glabel dll56_func_900
 /* 0914 */ or     $s0, $a0, $zero
 /* 0918 */ sw     $ra, 0x1C($sp)
 /* 091C */ sw     $gp, 0x18($sp)
-/* 0920 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0920 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0924 */ lhu    $a0, 0x4($s0)
 /* 0928 */ jalr   $t9
 /* 092C */ nop
 /* 0930 */ beqz   $v0, .L970
 /* 0934 */ lw     $gp, 0x18($sp)
-/* 0938 */ lw     $t9, GOT_func_80014670($gp)
+/* 0938 */ lw     $t9, GOT_bitTableSet($gp)
 /* 093C */ lhu    $a0, 0x2($s0)
 /* 0940 */ addiu  $a1, $zero, 0x1
 /* 0944 */ jalr   $t9
@@ -700,20 +708,20 @@ glabel dll56_func_900
 /* 094C */ lw     $gp, 0x18($sp)
 /* 0950 */ lhu    $a0, 0x0($s0)
 /* 0954 */ addiu  $a1, $zero, 0x1
-/* 0958 */ lw     $t9, GOT_func_80014670($gp)
+/* 0958 */ lw     $t9, GOT_bitTableSet($gp)
 /* 095C */ jalr   $t9
 /* 0960 */ nop
 /* 0964 */ lw     $gp, 0x18($sp)
 /* 0968 */ b      .L9CC
 /* 096C */ addiu  $v0, $zero, 0x1E
 .L970:
-/* 0970 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0970 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0974 */ lhu    $a0, 0x2($s0)
 /* 0978 */ jalr   $t9
 /* 097C */ nop
 /* 0980 */ beqz   $v0, .L9A8
 /* 0984 */ lw     $gp, 0x18($sp)
-/* 0988 */ lw     $t9, GOT_func_80014670($gp)
+/* 0988 */ lw     $t9, GOT_bitTableSet($gp)
 /* 098C */ lhu    $a0, 0x0($s0)
 /* 0990 */ addiu  $a1, $zero, 0x1
 /* 0994 */ jalr   $t9
@@ -722,7 +730,7 @@ glabel dll56_func_900
 /* 09A0 */ b      .L9CC
 /* 09A4 */ addiu  $v0, $zero, 0x14
 .L9A8:
-/* 09A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09AC */ lhu    $a0, 0x0($s0)
 /* 09B0 */ jalr   $t9
 /* 09B4 */ nop
@@ -739,8 +747,9 @@ glabel dll56_func_900
 /* 09D8 */ jr     $ra
 /* 09DC */ nop
 
+# Counts each food and writes the numbers to game bits.
 # export 8
-glabel dll56_func_9E0
+glabel foodbagUpdateBits
 /* 09E0 */ lui    $gp, 0x0
 /* 09E4 */ ori    $gp, $gp, 0x0
 /* 09E8 */ nop
@@ -769,7 +778,7 @@ glabel dll56_func_9E0
 /* 0A44 */ addiu  $s0, $zero, 0x1
 /* 0A48 */ lhu    $s1, 0x78($s2)
 .LA4C:
-/* 0A4C */ lw     $t9, GOT_dll56_func_AFC($gp)
+/* 0A4C */ lw     $t9, GOT_foodbagKindIndex($gp)
 /* 0A50 */ or     $a0, $s1, $zero
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
@@ -796,7 +805,7 @@ glabel dll56_func_9E0
 /* 0AA4 */ lh     $a0, 0x6($t7)
 /* 0AA8 */ blezl  $a0, .LACC
 /* 0AAC */ addiu  $s0, $s0, 0x1
-/* 0AB0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AB0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AB4 */ addu   $t6, $s3, $s0
 /* 0AB8 */ lbu    $a1, 0x0($t6)
 /* 0ABC */ jalr   $t9
@@ -817,8 +826,9 @@ glabel dll56_func_9E0
 /* 0AF4 */ jr     $ra
 /* 0AF8 */ addiu  $sp, $sp, 0x48
 
+# Number of the highest bit: place of a kind in the table.
 # export 9
-glabel dll56_func_AFC
+glabel foodbagKindIndex
 /* 0AFC */ beqz   $a0, .LB14
 /* 0B00 */ or     $v1, $zero, $zero
 .LB04:

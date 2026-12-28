@@ -16,20 +16,20 @@ dll_export Chuka_func_704  # 7
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
 got_import mathRnd, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import sqrtf, 0x24
 got_import arctan2f, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_80025F40, 0x30
+got_import objGetHit, 0x30
 got_import gDLL_baddiecontrol, 0x34
-got_import func_80014670, 0x38
-got_import func_80035000, 0x3C
-got_import func_800233F4, 0x40
-got_import func_800213EC, 0x44
+got_import bitTableSet, 0x38
+got_import objDrawModel, 0x3C
+got_import objNewPlacement, 0x40
+got_import objCreate, 0x44
 got_import func_800267A4, 0x48
 dll_gp_relocs
     .word Chuka_setup
@@ -74,7 +74,7 @@ glabel Chuka_setup
 /* 0058 */ beq    $t9, $at, .LAC
 /* 005C */ sw     $t9, 0x20($sp)
 /* 0060 */ or     $a0, $t9, $zero
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ sw     $a1, 0x2C($sp)
 /* 006C */ sw     $a2, 0x24($sp)
 /* 0070 */ jalr   $t9
@@ -138,7 +138,7 @@ glabel Chuka_control
 /* 0144 */ andi   $t7, $t6, 0x2
 /* 0148 */ bnel   $t7, $zero, .L660
 /* 014C */ lw     $ra, 0x34($sp)
-/* 0150 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0150 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0154 */ or     $a0, $s1, $zero
 /* 0158 */ or     $a1, $zero, $zero
 /* 015C */ jalr   $t9
@@ -212,7 +212,7 @@ glabel Chuka_control
 .L260:
 /* 0260 */ sw     $zero, 0x0($v0)
 .L264:
-/* 0264 */ lw     $t9, GOT_func_80023914($gp)
+/* 0264 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ lwc1   $f6, 0xC($v0)
@@ -424,7 +424,7 @@ glabel Chuka_control
 /* 0574 */ or     $a0, $s1, $zero
 /* 0578 */ addiu  $a1, $sp, 0x5C
 /* 057C */ sh     $t1, 0x12($s0)
-/* 0580 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0580 */ lw     $t9, GOT_objGetHit($gp)
 /* 0584 */ addiu  $a2, $sp, 0x54
 /* 0588 */ addiu  $a3, $sp, 0x50
 /* 058C */ jalr   $t9
@@ -472,7 +472,7 @@ glabel Chuka_control
 /* 0634 */ lw     $gp, 0x30($sp)
 /* 0638 */ lh     $a0, 0x10($s0)
 /* 063C */ addiu  $a1, $zero, 0x1
-/* 0640 */ lw     $t9, GOT_func_80014670($gp)
+/* 0640 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ lw     $gp, 0x30($sp)
@@ -506,7 +506,7 @@ glabel Chuka_print
 /* 069C */ lui    $at, 0x3F80
 /* 06A0 */ beql   $t6, $zero, .L6C4
 /* 06A4 */ lw     $ra, 0x24($sp)
-/* 06A8 */ lw     $t9, GOT_func_80035000($gp)
+/* 06A8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 06AC */ mtc1   $at, $f18
 /* 06B0 */ sw     $t7, 0x10($sp)
 /* 06B4 */ jalr   $t9
@@ -582,7 +582,7 @@ glabel Chuka_func_778
 /* 078C */ or     $s0, $a0, $zero
 /* 0790 */ sw     $ra, 0x24($sp)
 /* 0794 */ sw     $gp, 0x20($sp)
-/* 0798 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0798 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 079C */ lw     $t6, 0xB8($s0)
 /* 07A0 */ addiu  $a0, $zero, 0x24
 /* 07A4 */ addiu  $a1, $zero, 0x2CB
@@ -601,7 +601,7 @@ glabel Chuka_func_778
 /* 07D8 */ sb     $t8, 0x5($v0)
 /* 07DC */ sb     $t9, 0x7($v0)
 /* 07E0 */ swc1   $f8, 0x10($v0)
-/* 07E4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 07E4 */ lw     $t9, GOT_objCreate($gp)
 /* 07E8 */ sw     $zero, 0x10($sp)
 /* 07EC */ or     $a0, $v0, $zero
 /* 07F0 */ addiu  $a1, $zero, 0x5
@@ -610,7 +610,7 @@ glabel Chuka_func_778
 /* 07FC */ addiu  $a3, $zero, -0x1
 /* 0800 */ beqz   $v0, .L890
 /* 0804 */ lw     $gp, 0x20($sp)
-/* 0808 */ lw     $t9, GOT_func_80023914($gp)
+/* 0808 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 080C */ sw     $v0, 0x2C($sp)
 /* 0810 */ jalr   $t9
 /* 0814 */ nop

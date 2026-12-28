@@ -15,13 +15,13 @@ dll_export CFColumnKnocker_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80025F40, 0x1C
+got_import objGetHit, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_80014670, 0x24
-got_import func_80035000, 0x28
+got_import bitTableSet, 0x24
+got_import objDrawModel, 0x28
 got_import gDLL_expgfx, 0x2C
 got_import mathRnd, 0x30
 dll_gp_relocs
@@ -64,7 +64,7 @@ glabel CFColumnKnocker_setup
 /* 004C */ sw     $t6, 0x24($sp)
 /* 0050 */ addiu  $t7, $t7, %lo(CFColumnKnocker_func_484)
 /* 0054 */ sw     $t7, 0xBC($a2)
-/* 0058 */ lw     $t9, GOT_func_80031620($gp)
+/* 0058 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 005C */ sw     $a2, 0x28($sp)
 /* 0060 */ addiu  $a1, $zero, 0x2
 /* 0064 */ jalr   $t9
@@ -74,7 +74,7 @@ glabel CFColumnKnocker_setup
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ lh     $t8, 0x1E($v0)
 /* 007C */ sh     $t8, 0x0($t9)
-/* 0080 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0080 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0084 */ lh     $a0, 0x1E($v0)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
@@ -185,7 +185,7 @@ glabel CFColumnKnocker_update
 /* 0204 */ sw     $ra, 0x2C($sp)
 /* 0208 */ sw     $gp, 0x28($sp)
 /* 020C */ sw     $s1, 0x24($sp)
-/* 0210 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0210 */ lw     $t9, GOT_objGetHit($gp)
 /* 0214 */ lw     $s1, 0xB8($s0)
 /* 0218 */ or     $a0, $s0, $zero
 /* 021C */ or     $a1, $zero, $zero
@@ -260,7 +260,7 @@ glabel CFColumnKnocker_update
 /* 032C */ addiu  $at, $zero, 0x5
 /* 0330 */ bnel   $t8, $at, .L3B4
 /* 0334 */ lw     $ra, 0x2C($sp)
-/* 0338 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0338 */ lw     $t9, GOT_bitTableGet($gp)
 /* 033C */ lw     $t0, 0x34($sp)
 /* 0340 */ jalr   $t9
 /* 0344 */ lh     $a0, 0x1E($t0)
@@ -284,7 +284,7 @@ glabel CFColumnKnocker_update
 /* 038C */ lw     $gp, 0x28($sp)
 /* 0390 */ addiu  $t5, $zero, 0x2
 /* 0394 */ sh     $t5, 0x2($s1)
-/* 0398 */ lw     $t9, GOT_func_80014670($gp)
+/* 0398 */ lw     $t9, GOT_bitTableSet($gp)
 /* 039C */ lw     $t6, 0x34($sp)
 /* 03A0 */ addiu  $a1, $zero, 0x1
 /* 03A4 */ jalr   $t9
@@ -311,7 +311,7 @@ glabel CFColumnKnocker_print
 /* 03E4 */ lui    $at, 0x3F80
 /* 03E8 */ beql   $t6, $zero, .L40C
 /* 03EC */ lw     $ra, 0x24($sp)
-/* 03F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03F4 */ mtc1   $at, $f18
 /* 03F8 */ sw     $t7, 0x10($sp)
 /* 03FC */ jalr   $t9

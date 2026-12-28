@@ -15,35 +15,35 @@ dll_export DB_egg_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_80023914, 0x14
-got_import func_8004454C, 0x18
-got_import func_800239C0, 0x1C
-got_import func_800147EC, 0x20
+got_import objAllocMessages, 0x10
+got_import objGetPlayer, 0x14
+got_import trackFindBlock, 0x18
+got_import objMove, 0x1C
+got_import bitTableGet, 0x20
 got_import D_8008C958, 0x24
 got_import D_8008C960, 0x28
 got_import mathRnd, 0x2C
 got_import gDLL_waterfx, 0x30
-got_import func_80014670, 0x34
-got_import func_80016298, 0x38
-got_import func_80010D50, 0x3C
-got_import func_8003168C, 0x40
+got_import bitTableSet, 0x34
+got_import vec3fDistanceXZ, 0x38
+got_import joyGetPressed, 0x3C
+got_import objSendMessage, 0x40
 got_import func_80060B20, 0x44
 got_import gDLL_partfx, 0x48
 got_import gDLL_curves, 0x4C
-got_import func_800053B0, 0x50
+got_import curveMoveAdvance, 0x50
 got_import sqrtf, 0x54
-got_import func_80016708, 0x58
-got_import func_80025F40, 0x5C
-got_import func_80059C40, 0x60
-got_import func_80035000, 0x64
-got_import func_80031080, 0x68
-got_import func_800311E4, 0x6C
+got_import vec3fNormalise, 0x58
+got_import objGetHit, 0x5C
+got_import hitLinesMove, 0x60
+got_import objDrawModel, 0x64
+got_import objRemoveFromGroup, 0x68
+got_import objGetGroup, 0x6C
 got_import sinCosF_A, 0x70
 got_import sinCosF_B, 0x74
-got_import func_80057F1C, 0x78
-got_import func_80030EF0, 0x7C
-got_import func_80031980, 0x80
+got_import hitTrackGetHeights, 0x78
+got_import objAddToGroup, 0x7C
+got_import objPopMessage, 0x80
 dll_gp_relocs
     .word DB_egg_setup
     .word DB_egg_control
@@ -89,7 +89,7 @@ glabel DB_egg_setup
 /* 0050 */ lw     $gp, 0x18($sp)
 /* 0054 */ lw     $a0, 0x20($sp)
 /* 0058 */ addiu  $a1, $zero, 0x4
-/* 005C */ lw     $t9, GOT_func_80031620($gp)
+/* 005C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x18($sp)
@@ -108,7 +108,7 @@ glabel DB_egg_control
 /* 0090 */ or     $s0, $a0, $zero
 /* 0094 */ sw     $ra, 0x24($sp)
 /* 0098 */ sw     $gp, 0x20($sp)
-/* 009C */ lw     $t9, GOT_func_80023914($gp)
+/* 009C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00A0 */ lw     $v1, 0x4C($s0)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ sw     $v1, 0x6C($sp)
@@ -123,7 +123,7 @@ glabel DB_egg_control
 /* 00CC */ lw     $t3, 0x4($t8)
 /* 00D0 */ sw     $at, 0x0($t7)
 /* 00D4 */ sw     $t3, 0x4($t7)
-/* 00D8 */ lw     $t9, GOT_func_8004454C($gp)
+/* 00D8 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 00DC */ lw     $a2, 0x14($s0)
 /* 00E0 */ lwc1   $f14, 0x10($s0)
 /* 00E4 */ jalr   $t9
@@ -225,7 +225,7 @@ glabel DB_egg_control
 /* 0250 */ mul.s  $f16, $f8, $f10
 /* 0254 */ swc1   $f16, 0x28($s0)
 .L258:
-/* 0258 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0258 */ lw     $t9, GOT_objMove($gp)
 /* 025C */ lw     $a1, 0x24($s0)
 /* 0260 */ lw     $a2, 0x28($s0)
 /* 0264 */ jalr   $t9
@@ -273,7 +273,7 @@ glabel DB_egg_control
 /* 0304 */ div.s  $f8, $f6, $f0
 /* 0308 */ add.s  $f16, $f10, $f8
 /* 030C */ swc1   $f16, 0x2C($s0)
-/* 0310 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0310 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ beqz   $v0, .L330
@@ -419,7 +419,7 @@ glabel DB_egg_control
 /* 0538 */ sra    $t9, $t2, 8
 /* 053C */ addu   $t7, $t0, $t9
 /* 0540 */ sh     $t7, 0x4($s0)
-/* 0544 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0544 */ lw     $t9, GOT_objMove($gp)
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ lw     $gp, 0x20($sp)
@@ -473,7 +473,7 @@ glabel DB_egg_control
 /* 0608 */ nop
 /* 060C */ lw     $gp, 0x20($sp)
 .L610:
-/* 0610 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0610 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0614 */ addiu  $a0, $zero, 0x426
 /* 0618 */ jalr   $t9
 /* 061C */ nop
@@ -496,14 +496,14 @@ glabel DB_egg_control
 /* 0660 */ swc1   $f18, 0x0($t7)
 /* 0664 */ bc1f   .L6E4
 /* 0668 */ nop
-/* 066C */ lw     $t9, GOT_func_800147EC($gp)
+/* 066C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0670 */ addiu  $a0, $zero, 0x428
 /* 0674 */ jalr   $t9
 /* 0678 */ nop
 /* 067C */ lw     $gp, 0x20($sp)
 /* 0680 */ addiu  $a0, $zero, 0x428
 /* 0684 */ addiu  $a1, $v0, 0x1
-/* 0688 */ lw     $t9, GOT_func_80014670($gp)
+/* 0688 */ lw     $t9, GOT_bitTableSet($gp)
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ lw     $t3, 0x60($sp)
@@ -565,7 +565,7 @@ glabel DB_egg_control
 /* 0764 */ b      .LC28
 /* 0768 */ lbu    $t4, 0xAF($s0)
 .L76C:
-/* 076C */ lw     $t9, GOT_func_80016298($gp)
+/* 076C */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0770 */ addiu  $a0, $s0, 0x18
 /* 0774 */ addiu  $a1, $v1, 0x8
 /* 0778 */ jalr   $t9
@@ -591,7 +591,7 @@ glabel DB_egg_control
 /* 07C8 */ b      .LC24
 /* 07CC */ sw     $zero, 0xE0($s0)
 .L7D0:
-/* 07D0 */ lw     $t9, GOT_func_80010D50($gp)
+/* 07D0 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 07D4 */ or     $a0, $zero, $zero
 /* 07D8 */ jalr   $t9
 /* 07DC */ nop
@@ -614,7 +614,7 @@ glabel DB_egg_control
 /* 081C */ ori    $a1, $a1, 0x8
 /* 0820 */ andi   $t2, $t6, 0xFFFE
 /* 0824 */ sh     $t2, 0x58($v0)
-/* 0828 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0828 */ lw     $t9, GOT_objSendMessage($gp)
 /* 082C */ lw     $a0, 0x68($sp)
 /* 0830 */ or     $a2, $s0, $zero
 /* 0834 */ jalr   $t9
@@ -687,7 +687,7 @@ glabel DB_egg_control
 /* 0930 */ mul.s  $f4, $f10, $f18
 /* 0934 */ swc1   $f4, 0x28($s0)
 .L938:
-/* 0938 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0938 */ lw     $t9, GOT_objMove($gp)
 /* 093C */ lw     $a1, 0x24($s0)
 /* 0940 */ lw     $a2, 0x28($s0)
 /* 0944 */ jalr   $t9
@@ -695,7 +695,7 @@ glabel DB_egg_control
 /* 094C */ b      .LC24
 /* 0950 */ lw     $gp, 0x20($sp)
 .L954:
-/* 0954 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0954 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0958 */ addiu  $a0, $zero, 0x42A
 /* 095C */ jalr   $t9
 /* 0960 */ nop
@@ -769,7 +769,7 @@ glabel DB_egg_control
 /* 0A5C */ b      .LC28
 /* 0A60 */ lbu    $t4, 0xAF($s0)
 .LA64:
-/* 0A64 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0A64 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0A68 */ addiu  $a0, $t0, 0x4
 /* 0A6C */ lui    $a1, 0x3F19
 /* 0A70 */ ori    $a1, $a1, 0x999A
@@ -830,7 +830,7 @@ glabel DB_egg_control
 /* 0B40 */ nop
 /* 0B44 */ bc1fl  .LBD0
 /* 0B48 */ lwc1   $f18, 0x24($s0)
-/* 0B4C */ lw     $t9, GOT_func_80016708($gp)
+/* 0B4C */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 0B50 */ addiu  $a0, $s0, 0x24
 /* 0B54 */ jalr   $t9
 /* 0B58 */ nop
@@ -877,7 +877,7 @@ glabel DB_egg_control
 /* 0BF8 */ b      .LC24
 /* 0BFC */ swc1   $f4, 0x14($s0)
 .LC00:
-/* 0C00 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C00 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C04 */ lh     $a0, 0x24($v1)
 /* 0C08 */ jalr   $t9
 /* 0C0C */ nop
@@ -892,13 +892,13 @@ glabel DB_egg_control
 /* 0C28 */ andi   $t5, $t4, 0x1
 /* 0C2C */ beql   $t5, $zero, .LD18
 /* 0C30 */ lw     $ra, 0x24($sp)
-/* 0C34 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C34 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C38 */ addiu  $a0, $zero, 0x3C4
 /* 0C3C */ jalr   $t9
 /* 0C40 */ nop
 /* 0C44 */ bnez   $v0, .LD14
 /* 0C48 */ lw     $gp, 0x20($sp)
-/* 0C4C */ lw     $t9, GOT_func_80016298($gp)
+/* 0C4C */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0C50 */ lw     $a1, 0x68($sp)
 /* 0C54 */ addiu  $a0, $s0, 0x18
 /* 0C58 */ jalr   $t9
@@ -969,7 +969,7 @@ glabel DB_egg_update
 /* 0D3C */ or     $s0, $a0, $zero
 /* 0D40 */ sw     $ra, 0x34($sp)
 /* 0D44 */ sw     $gp, 0x30($sp)
-/* 0D48 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0D48 */ lw     $t9, GOT_objGetHit($gp)
 /* 0D4C */ or     $a0, $s0, $zero
 /* 0D50 */ or     $a1, $zero, $zero
 /* 0D54 */ or     $a2, $zero, $zero
@@ -984,7 +984,7 @@ glabel DB_egg_update
 /* 0D78 */ addiu  $at, $zero, 0x4
 /* 0D7C */ beql   $t8, $at, .LE28
 /* 0D80 */ lw     $t0, 0x40($sp)
-/* 0D84 */ lw     $t9, GOT_func_80023914($gp)
+/* 0D84 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0D88 */ jalr   $t9
 /* 0D8C */ nop
 /* 0D90 */ lw     $t9, 0x68($v0)
@@ -1034,7 +1034,7 @@ glabel DB_egg_update
 /* 0E38 */ lui    $a2, 0x4100
 /* 0E3C */ beq    $t1, $at, .LEA4
 /* 0E40 */ addiu  $a3, $zero, 0x1
-/* 0E44 */ lw     $t9, GOT_func_80059C40($gp)
+/* 0E44 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0E48 */ addiu  $t2, $zero, 0x8
 /* 0E4C */ addiu  $t3, $zero, -0x1
 /* 0E50 */ addiu  $t4, $zero, 0xFF
@@ -1091,7 +1091,7 @@ glabel DB_egg_print
 /* 0F0C */ addiu  $at, $zero, 0xB
 /* 0F10 */ beq    $v0, $at, .LF34
 /* 0F14 */ lw     $t7, 0x38($sp)
-/* 0F18 */ lw     $t9, GOT_func_80035000($gp)
+/* 0F18 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0F1C */ lui    $at, 0x3F80
 /* 0F20 */ mtc1   $at, $f18
 /* 0F24 */ sw     $t7, 0x10($sp)
@@ -1114,7 +1114,7 @@ glabel DB_egg_free
 /* 0F54 */ sw     $ra, 0x1C($sp)
 /* 0F58 */ sw     $gp, 0x18($sp)
 /* 0F5C */ sw     $a1, 0x24($sp)
-/* 0F60 */ lw     $t9, GOT_func_80031080($gp)
+/* 0F60 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0F64 */ addiu  $a1, $zero, 0x26
 /* 0F68 */ jalr   $t9
 /* 0F6C */ nop
@@ -1160,7 +1160,7 @@ glabel DB_egg_func_FA8
 /* 0FEC */ sdc1   $f24, 0x20($sp)
 /* 0FF0 */ sdc1   $f22, 0x18($sp)
 /* 0FF4 */ sdc1   $f20, 0x10($sp)
-/* 0FF8 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0FF8 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0FFC */ mov.s  $f22, $f0
 /* 1000 */ mov.s  $f24, $f0
 /* 1004 */ addiu  $a0, $zero, 0x16
@@ -1330,7 +1330,7 @@ glabel DB_egg_func_1240
 /* 1278 */ swc1   $f4, 0x0($t6)
 /* 127C */ lwc1   $f10, 0x14($a0)
 /* 1280 */ lwc1   $f6, 0xC($a0)
-/* 1284 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 1284 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 1288 */ add.s  $f4, $f10, $f14
 /* 128C */ lw     $a2, 0x10($a0)
 /* 1290 */ sw     $a0, 0x78($sp)
@@ -1625,14 +1625,14 @@ glabel DB_egg_func_1670
 /* 1684 */ or     $s0, $a0, $zero
 /* 1688 */ sw     $ra, 0x1C($sp)
 /* 168C */ sw     $gp, 0x18($sp)
-/* 1690 */ lw     $t9, GOT_func_80023914($gp)
+/* 1690 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1694 */ jalr   $t9
 /* 1698 */ nop
 /* 169C */ sw     $v0, 0x2C($sp)
 /* 16A0 */ lw     $gp, 0x18($sp)
 /* 16A4 */ lw     $t6, 0xB8($s0)
 /* 16A8 */ or     $a0, $s0, $zero
-/* 16AC */ lw     $t9, GOT_func_80031080($gp)
+/* 16AC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 16B0 */ sw     $t6, 0x28($sp)
 /* 16B4 */ lw     $t7, 0x4C($s0)
 /* 16B8 */ addiu  $a1, $zero, 0x26
@@ -1642,7 +1642,7 @@ glabel DB_egg_func_1670
 /* 16C8 */ lw     $gp, 0x18($sp)
 /* 16CC */ addiu  $t8, $zero, 0x3
 /* 16D0 */ sb     $t8, 0x10C($t9)
-/* 16D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 16D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 16D8 */ addiu  $a0, $zero, 0x3C4
 /* 16DC */ addiu  $a1, $zero, 0x1
 /* 16E0 */ jalr   $t9
@@ -1652,14 +1652,14 @@ glabel DB_egg_func_1670
 /* 16F0 */ addiu  $a1, $zero, 0x1
 /* 16F4 */ ori    $t1, $t0, 0x8
 /* 16F8 */ sb     $t1, 0xAF($s0)
-/* 16FC */ lw     $t9, GOT_func_80014670($gp)
+/* 16FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 1700 */ lw     $t2, 0x24($sp)
 /* 1704 */ jalr   $t9
 /* 1708 */ lh     $a0, 0x1C($t2)
 /* 170C */ lw     $gp, 0x18($sp)
 /* 1710 */ lui    $a1, 0x7
 /* 1714 */ ori    $a1, $a1, 0xA
-/* 1718 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1718 */ lw     $t9, GOT_objSendMessage($gp)
 /* 171C */ lw     $a0, 0x2C($sp)
 /* 1720 */ or     $a2, $s0, $zero
 /* 1724 */ jalr   $t9
@@ -1717,7 +1717,7 @@ glabel DB_egg_func_1744
 /* 17E8 */ lwc1   $f10, 0x4($t3)
 /* 17EC */ mul.s  $f18, $f8, $f10
 /* 17F0 */ swc1   $f18, 0x8($s0)
-/* 17F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 17F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 17F8 */ lh     $a0, 0x1C($v1)
 /* 17FC */ sw     $v1, 0x38($sp)
 /* 1800 */ jalr   $t9
@@ -1782,14 +1782,14 @@ glabel DB_egg_func_1744
 /* 18D8 */ andi   $t8, $t7, 0xFFFE
 /* 18DC */ sb     $t8, 0x10D($s1)
 .L18E0:
-/* 18E0 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 18E0 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 18E4 */ or     $a0, $s0, $zero
 /* 18E8 */ addiu  $a1, $zero, 0x26
 /* 18EC */ jalr   $t9
 /* 18F0 */ sw     $v1, 0x38($sp)
 /* 18F4 */ lw     $gp, 0x28($sp)
 /* 18F8 */ lw     $v1, 0x38($sp)
-/* 18FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 18FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 1900 */ lh     $a0, 0x24($v1)
 /* 1904 */ jalr   $t9
 /* 1908 */ nop
@@ -1834,7 +1834,7 @@ glabel DB_egg_func_1954
 /* 1994 */ sw     $s1, 0x28($sp)
 /* 1998 */ sdc1   $f22, 0x18($sp)
 /* 199C */ sdc1   $f20, 0x10($sp)
-/* 19A0 */ lw     $t9, GOT_func_80031980($gp)
+/* 19A0 */ lw     $t9, GOT_objPopMessage($gp)
 /* 19A4 */ sw     $zero, 0x64($sp)
 /* 19A8 */ sw     $zero, 0x60($sp)
 /* 19AC */ lw     $s2, 0xB8($s0)
@@ -1921,7 +1921,7 @@ glabel DB_egg_func_1954
 /* 1AE4 */ and    $t0, $t9, $s7
 /* 1AE8 */ sb     $t0, 0xAF($s0)
 .L1AEC:
-/* 1AEC */ lw     $t9, GOT_func_80031980($gp)
+/* 1AEC */ lw     $t9, GOT_objPopMessage($gp)
 /* 1AF0 */ or     $a0, $s0, $zero
 /* 1AF4 */ or     $a1, $fp, $zero
 /* 1AF8 */ addiu  $a2, $sp, 0x58

@@ -15,15 +15,15 @@ dll_export WGbouncyVine_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023D30, 0x14
-got_import func_80023914, 0x18
-got_import func_8002635C, 0x1C
+got_import bitTableGet, 0x10
+got_import objSetAnim, 0x14
+got_import objGetPlayer, 0x18
+got_import objAddHit, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import D_8008C958, 0x24
-got_import func_80024108, 0x28
-got_import func_80014670, 0x2C
-got_import func_80035000, 0x30
+got_import objAdvanceAnim, 0x28
+got_import bitTableSet, 0x2C
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word WGbouncyVine_setup
     .word WGbouncyVine_control
@@ -65,7 +65,7 @@ glabel WGbouncyVine_setup
 /* 005C */ lh     $a2, 0x1A($a1)
 /* 0060 */ beql   $a2, $at, .L98
 /* 0064 */ lh     $t1, 0x1C($a1)
-/* 0068 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0068 */ lw     $t9, GOT_bitTableGet($gp)
 /* 006C */ or     $a0, $a2, $zero
 /* 0070 */ sw     $a1, 0x2C($sp)
 /* 0074 */ jalr   $t9
@@ -81,7 +81,7 @@ glabel WGbouncyVine_setup
 /* 0098 */ addiu  $at, $zero, -0x1
 /* 009C */ beq    $t1, $at, .LCC
 /* 00A0 */ nop
-/* 00A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A8 */ lh     $a0, 0x1A($a1)
 /* 00AC */ sb     $v1, 0x23($sp)
 /* 00B0 */ jalr   $t9
@@ -147,13 +147,13 @@ glabel WGbouncyVine_control
 /* 0188 */ b      .L3E4
 /* 018C */ lw     $ra, 0x2C($sp)
 .L190:
-/* 0190 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0190 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0194 */ lw     $t1, 0x64($sp)
 /* 0198 */ jalr   $t9
 /* 019C */ lh     $a0, 0x1E($t1)
 /* 01A0 */ beqz   $v0, .L200
 /* 01A4 */ lw     $gp, 0x28($sp)
-/* 01A8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 01A8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 01AC */ lw     $a0, 0x68($sp)
 /* 01B0 */ addiu  $a1, $zero, 0x2
 /* 01B4 */ addiu  $a2, $zero, 0x0
@@ -163,13 +163,13 @@ glabel WGbouncyVine_control
 /* 01C4 */ lw     $gp, 0x28($sp)
 /* 01C8 */ addiu  $t2, $zero, 0x1
 /* 01CC */ sb     $t2, 0x0($t3)
-/* 01D0 */ lw     $t9, GOT_func_80023914($gp)
+/* 01D0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ lw     $gp, 0x28($sp)
 /* 01E0 */ or     $a0, $v0, $zero
 /* 01E4 */ or     $a1, $zero, $zero
-/* 01E8 */ lw     $t9, GOT_func_8002635C($gp)
+/* 01E8 */ lw     $t9, GOT_objAddHit($gp)
 /* 01EC */ addiu  $a2, $zero, 0x8
 /* 01F0 */ addiu  $a3, $zero, 0x1
 /* 01F4 */ jalr   $t9
@@ -181,7 +181,7 @@ glabel WGbouncyVine_control
 /* 0208 */ lh     $a0, 0x1A($t4)
 /* 020C */ beql   $a0, $at, .L22C
 /* 0210 */ lw     $t5, 0x64($sp)
-/* 0214 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0214 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0218 */ jalr   $t9
 /* 021C */ nop
 /* 0220 */ lw     $gp, 0x28($sp)
@@ -192,7 +192,7 @@ glabel WGbouncyVine_control
 /* 0230 */ lh     $t7, 0x1C($t5)
 /* 0234 */ beql   $t7, $at, .L258
 /* 0238 */ lb     $v1, 0x3E($sp)
-/* 023C */ lw     $t9, GOT_func_800147EC($gp)
+/* 023C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0240 */ lh     $a0, 0x1A($t5)
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
@@ -228,7 +228,7 @@ glabel WGbouncyVine_control
 /* 02BC */ lw     $gp, 0x28($sp)
 /* 02C0 */ lw     $a0, 0x68($sp)
 /* 02C4 */ addiu  $a1, $zero, 0x1
-/* 02C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 02C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 02CC */ addiu  $a2, $zero, 0x0
 /* 02D0 */ or     $a3, $zero, $zero
 /* 02D4 */ jalr   $t9
@@ -268,7 +268,7 @@ glabel WGbouncyVine_control
 /* 0358 */ addiu  $t4, $zero, 0x1
 /* 035C */ sb     $t4, 0x1($t7)
 .L360:
-/* 0360 */ lw     $t9, GOT_func_80024108($gp)
+/* 0360 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0364 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0368 */ lui    $a1, 0x3CA3
 /* 036C */ ori    $a1, $a1, 0xD70A
@@ -278,7 +278,7 @@ glabel WGbouncyVine_control
 /* 037C */ lw     $a2, 0x0($a2)
 /* 0380 */ beqz   $v0, .L3E0
 /* 0384 */ lw     $gp, 0x28($sp)
-/* 0388 */ lw     $t9, GOT_func_80014670($gp)
+/* 0388 */ lw     $t9, GOT_bitTableSet($gp)
 /* 038C */ lw     $t5, 0x64($sp)
 /* 0390 */ or     $a1, $zero, $zero
 /* 0394 */ jalr   $t9
@@ -289,7 +289,7 @@ glabel WGbouncyVine_control
 /* 03A8 */ b      .L3E0
 /* 03AC */ sb     $zero, 0x1($v0)
 .L3B0:
-/* 03B0 */ lw     $t9, GOT_func_80024108($gp)
+/* 03B0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 03B4 */ lw     $a2, GOT_D_8008C958($gp)
 /* 03B8 */ lui    $a1, 0x3C23
 /* 03BC */ ori    $a1, $a1, 0xD70A
@@ -330,7 +330,7 @@ glabel WGbouncyVine_print
 /* 0428 */ lw     $ra, 0x24($sp)
 /* 042C */ beqz   $t7, .L450
 /* 0430 */ lw     $t8, 0x38($sp)
-/* 0434 */ lw     $t9, GOT_func_80035000($gp)
+/* 0434 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0438 */ lui    $at, 0x3F80
 /* 043C */ mtc1   $at, $f18
 /* 0440 */ sw     $t8, 0x10($sp)

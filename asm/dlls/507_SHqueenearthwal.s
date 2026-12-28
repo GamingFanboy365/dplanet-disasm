@@ -15,18 +15,18 @@ dll_export SHqueenearthwal_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023D30, 0x14
+got_import bitTableGet, 0x10
+got_import objSetAnim, 0x14
 got_import D_8008C950, 0x18
-got_import func_80024108, 0x1C
-got_import func_8001125C, 0x20
+got_import objAdvanceAnim, 0x1C
+got_import joyMaskButtons, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_80014670, 0x28
+got_import bitTableSet, 0x28
 got_import gDLL_hud, 0x2C
 got_import gDLL_tasktext, 0x30
-got_import func_80035000, 0x34
+got_import objDrawModel, 0x34
 got_import gDLL_gameplay, 0x38
-got_import func_8004D1D4, 0x3C
+got_import mapWarp, 0x3C
 dll_gp_relocs
     .word SHqueenearthwal_setup
     .word SHqueenearthwal_control
@@ -67,14 +67,14 @@ glabel SHqueenearthwal_setup
 /* 0054 */ sw     $t9, 0xBC($a2)
 /* 0058 */ sll    $t8, $t7, 8
 /* 005C */ sh     $t8, 0x0($a2)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $t0, 0x24($sp)
 /* 0070 */ lw     $gp, 0x18($sp)
 /* 0074 */ addiu  $a0, $zero, 0xB0
 /* 0078 */ sb     $v0, 0x1($t0)
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $t1, 0x24($sp)
@@ -105,7 +105,7 @@ glabel SHqueenearthwal_control
 /* 00E0 */ andi   $t8, $t7, 0xFFF7
 /* 00E4 */ beq    $t9, $at, .L104
 /* 00E8 */ sb     $t8, 0xAF($s0)
-/* 00EC */ lw     $t9, GOT_func_80023D30($gp)
+/* 00EC */ lw     $t9, GOT_objSetAnim($gp)
 /* 00F0 */ addiu  $a1, $zero, 0x1
 /* 00F4 */ addiu  $a2, $zero, 0x0
 /* 00F8 */ jalr   $t9
@@ -125,7 +125,7 @@ glabel SHqueenearthwal_control
 /* 012C */ nop
 /* 0130 */ add.s  $f4, $f4, $f6
 .L134:
-/* 0134 */ lw     $t9, GOT_func_80024108($gp)
+/* 0134 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0138 */ mfc1   $a2, $f4
 /* 013C */ or     $a3, $zero, $zero
 /* 0140 */ jalr   $t9
@@ -155,7 +155,7 @@ glabel SHqueenearthwal_control
 /* 0198 */ andi   $t4, $t3, 0x1
 /* 019C */ beql   $t4, $zero, .L434
 /* 01A0 */ lw     $t5, 0x28($sp)
-/* 01A4 */ lw     $t9, GOT_func_8001125C($gp)
+/* 01A4 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 01A8 */ or     $a0, $zero, $zero
 /* 01AC */ ori    $a1, $zero, 0x8000
 /* 01B0 */ jalr   $t9
@@ -173,7 +173,7 @@ glabel SHqueenearthwal_control
 /* 01E0 */ lw     $gp, 0x20($sp)
 /* 01E4 */ addiu  $a0, $zero, 0xBF
 /* 01E8 */ addiu  $a1, $zero, 0x1
-/* 01EC */ lw     $t9, GOT_func_80014670($gp)
+/* 01EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ addiu  $t7, $zero, 0x3
@@ -196,14 +196,14 @@ glabel SHqueenearthwal_control
 /* 0238 */ nop
 /* 023C */ beqz   $v0, .L324
 /* 0240 */ lw     $gp, 0x20($sp)
-/* 0244 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0244 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0248 */ or     $a0, $zero, $zero
 /* 024C */ ori    $a1, $zero, 0x8000
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x20($sp)
 /* 025C */ addiu  $a0, $zero, 0x66D
-/* 0260 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0260 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lbu    $t3, 0x1($s1)
@@ -236,12 +236,12 @@ glabel SHqueenearthwal_control
 /* 02D4 */ lw     $gp, 0x20($sp)
 /* 02D8 */ addiu  $a0, $zero, 0x8D4
 /* 02DC */ addiu  $a1, $zero, 0x1
-/* 02E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
 /* 02EC */ lw     $gp, 0x20($sp)
 .L2F0:
-/* 02F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02F4 */ addiu  $a0, $zero, 0x66D
 /* 02F8 */ or     $a1, $zero, $zero
 /* 02FC */ jalr   $t9
@@ -249,7 +249,7 @@ glabel SHqueenearthwal_control
 /* 0304 */ lw     $gp, 0x20($sp)
 /* 0308 */ addiu  $a0, $zero, 0xC2
 /* 030C */ lbu    $a1, 0x1($s1)
-/* 0310 */ lw     $t9, GOT_func_80014670($gp)
+/* 0310 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ b      .L374
@@ -259,7 +259,7 @@ glabel SHqueenearthwal_control
 /* 0328 */ andi   $t3, $t2, 0x1
 /* 032C */ beql   $t3, $zero, .L378
 /* 0330 */ lbu    $a1, 0x0($s1)
-/* 0334 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0334 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0338 */ or     $a0, $zero, $zero
 /* 033C */ ori    $a1, $zero, 0x8000
 /* 0340 */ jalr   $t9
@@ -333,7 +333,7 @@ glabel SHqueenearthwal_control
 .L434:
 /* 0434 */ beql   $t5, $v1, .L454
 /* 0438 */ lw     $ra, 0x24($sp)
-/* 043C */ lw     $t9, GOT_func_80014670($gp)
+/* 043C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0440 */ addiu  $a0, $zero, 0xB0
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
@@ -364,7 +364,7 @@ glabel SHqueenearthwal_print
 /* 0490 */ lui    $at, 0x3F80
 /* 0494 */ beql   $t6, $zero, .L4B8
 /* 0498 */ lw     $ra, 0x24($sp)
-/* 049C */ lw     $t9, GOT_func_80035000($gp)
+/* 049C */ lw     $t9, GOT_objDrawModel($gp)
 /* 04A0 */ mtc1   $at, $f18
 /* 04A4 */ sw     $t7, 0x10($sp)
 /* 04A8 */ jalr   $t9
@@ -452,13 +452,13 @@ glabel SHqueenearthwal_func_4F8
 /* 05B8 */ lw     $gp, 0x38($sp)
 /* 05BC */ addiu  $a0, $zero, 0x486
 /* 05C0 */ addiu  $a1, $zero, 0x1
-/* 05C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 05C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
 /* 05D0 */ lw     $gp, 0x38($sp)
 /* 05D4 */ addiu  $a0, $zero, 0x51
 /* 05D8 */ or     $a1, $zero, $zero
-/* 05DC */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 05DC */ lw     $t9, GOT_mapWarp($gp)
 /* 05E0 */ jalr   $t9
 /* 05E4 */ nop
 /* 05E8 */ lbu    $v1, 0x98($s0)
@@ -477,13 +477,13 @@ glabel SHqueenearthwal_func_4F8
 /* 0618 */ lw     $gp, 0x38($sp)
 /* 061C */ addiu  $a0, $zero, 0x487
 /* 0620 */ addiu  $a1, $zero, 0x1
-/* 0624 */ lw     $t9, GOT_func_80014670($gp)
+/* 0624 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0628 */ jalr   $t9
 /* 062C */ nop
 /* 0630 */ lw     $gp, 0x38($sp)
 /* 0634 */ addiu  $a0, $zero, 0x51
 /* 0638 */ or     $a1, $zero, $zero
-/* 063C */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 063C */ lw     $t9, GOT_mapWarp($gp)
 /* 0640 */ jalr   $t9
 /* 0644 */ nop
 /* 0648 */ lbu    $v1, 0x98($s0)
@@ -499,7 +499,7 @@ glabel SHqueenearthwal_func_4F8
 /* 0668 */ lw     $t3, 0x40($sp)
 /* 066C */ beql   $t3, $a1, .L68C
 /* 0670 */ or     $v0, $zero, $zero
-/* 0674 */ lw     $t9, GOT_func_80014670($gp)
+/* 0674 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0678 */ addiu  $a0, $zero, 0xB0
 /* 067C */ jalr   $t9
 /* 0680 */ nop

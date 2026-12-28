@@ -20,21 +20,21 @@ got_import sqrtf, 0x14
 got_import arctan2f, 0x18
 got_import dllLoad, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_800239C0, 0x24
-got_import func_80059C40, 0x28
+got_import objMove, 0x24
+got_import hitLinesMove, 0x28
 got_import D_8008C950, 0x2C
-got_import func_80022338, 0x30
-got_import func_80035000, 0x34
+got_import objDelete, 0x30
+got_import objDrawModel, 0x34
 got_import gDLL_modgfx, 0x38
 got_import gDLL_expgfx, 0x3C
 got_import dllFree, 0x40
 got_import D_80092A70, 0x44
 got_import D_80092A74, 0x48
 got_import guMtxIdent, 0x4C
-got_import func_80041328, 0x50
-got_import func_8003E18C, 0x54
-got_import func_800418E8, 0x58
-got_import func_8001F848, 0x5C
+got_import dlSetPrimColour, 0x50
+got_import texSetup, 0x54
+got_import dlTriangles, 0x58
+got_import lightSetPrimColour, 0x5C
 dll_gp_relocs
     .word DBFireBall_setup
     .word DBFireBall_control
@@ -285,7 +285,7 @@ glabel DBFireBall_control
 /* 036C */ lw     $a3, 0x2C($s0)
 /* 0370 */ add.s  $f6, $f18, $f4
 /* 0374 */ swc1   $f6, 0x28($s0)
-/* 0378 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0378 */ lw     $t9, GOT_objMove($gp)
 /* 037C */ lw     $a2, 0x28($s0)
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
@@ -315,7 +315,7 @@ glabel DBFireBall_control
 /* 03E4 */ negu   $t4, $v0
 /* 03E8 */ sh     $t4, 0x2($s0)
 /* 03EC */ sh     $zero, 0x4($s0)
-/* 03F0 */ lw     $t9, GOT_func_80059C40($gp)
+/* 03F0 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 03F4 */ addiu  $t5, $zero, 0x8
 /* 03F8 */ addiu  $t8, $zero, -0x1
 /* 03FC */ addiu  $t6, $zero, 0xFF
@@ -396,7 +396,7 @@ glabel DBFireBall_control
 /* 051C */ subu   $t7, $v1, $t6
 /* 0520 */ bgez   $t7, .L53C
 /* 0524 */ sw     $t7, 0x1B4($s1)
-/* 0528 */ lw     $t9, GOT_func_80022338($gp)
+/* 0528 */ lw     $t9, GOT_objDelete($gp)
 /* 052C */ or     $a0, $s0, $zero
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
@@ -436,7 +436,7 @@ glabel DBFireBall_print
 /* 05A0 */ lw     $a1, 0x34($sp)
 /* 05A4 */ beqz   $t7, .L5D0
 /* 05A8 */ sw     $t6, 0x2C($sp)
-/* 05AC */ lw     $t9, GOT_func_80035000($gp)
+/* 05AC */ lw     $t9, GOT_objDrawModel($gp)
 /* 05B0 */ lui    $at, 0x3F80
 /* 05B4 */ mtc1   $at, $f4
 /* 05B8 */ lw     $t8, 0x40($sp)
@@ -1224,7 +1224,7 @@ glabel DBFireBall_func_10B4
 /* 114C */ addiu  $a2, $zero, 0xFF
 /* 1150 */ addiu  $t6, $t5, 0x40
 /* 1154 */ sw     $t6, 0x0($t0)
-/* 1158 */ lw     $t9, GOT_func_80041328($gp)
+/* 1158 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 115C */ addiu  $t7, $zero, 0xFF
 /* 1160 */ sw     $t7, 0x10($sp)
 /* 1164 */ jalr   $t9
@@ -1232,7 +1232,7 @@ glabel DBFireBall_func_10B4
 /* 116C */ lw     $gp, 0x28($sp)
 /* 1170 */ lui    $a3, 0x8000
 /* 1174 */ addiu  $t8, $zero, 0x1
-/* 1178 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 1178 */ lw     $t9, GOT_texSetup($gp)
 /* 117C */ sw     $t8, 0x18($sp)
 /* 1180 */ ori    $a3, $a3, 0x12
 /* 1184 */ or     $a0, $s0, $zero
@@ -1261,14 +1261,14 @@ glabel DBFireBall_func_10B4
 /* 11E0 */ or     $a2, $t1, $zero
 /* 11E4 */ addu   $t9, $t8, $at
 /* 11E8 */ sw     $t9, 0x4($v1)
-/* 11EC */ lw     $t9, GOT_func_800418E8($gp)
+/* 11EC */ lw     $t9, GOT_dlTriangles($gp)
 /* 11F0 */ or     $a0, $s0, $zero
 /* 11F4 */ lw     $a1, 0x3C($sp)
 /* 11F8 */ jalr   $t9
 /* 11FC */ nop
 /* 1200 */ lw     $gp, 0x28($sp)
 /* 1204 */ or     $a0, $s0, $zero
-/* 1208 */ lw     $t9, GOT_func_8001F848($gp)
+/* 1208 */ lw     $t9, GOT_lightSetPrimColour($gp)
 /* 120C */ jalr   $t9
 /* 1210 */ nop
 /* 1214 */ lw     $gp, 0x28($sp)

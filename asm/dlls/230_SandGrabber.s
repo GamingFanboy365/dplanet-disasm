@@ -17,29 +17,29 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
+got_import objSetAnim, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80030EF0, 0x20
-got_import func_8003168C, 0x24
+got_import objAddToGroup, 0x20
+got_import objSendMessage, 0x24
 got_import gDLL_amsfx, 0x28
 got_import gDLL_animseq, 0x2C
-got_import func_80023914, 0x30
-got_import func_800325C0, 0x34
+got_import objGetPlayer, 0x30
+got_import objAddContactCallback, 0x34
 got_import D_8008C958, 0x38
-got_import func_80024108, 0x3C
+got_import objAdvanceAnim, 0x3C
 got_import gDLL_partfx, 0x40
 got_import func_8002394C, 0x44
-got_import func_8001625C, 0x48
+got_import vec3fDistanceSquared, 0x48
 got_import gDLL_objfsa, 0x4C
-got_import func_80031080, 0x50
-got_import func_80035000, 0x54
-got_import func_80022338, 0x58
-got_import func_80026128, 0x5C
-got_import func_80028D2C, 0x60
-got_import func_800323C4, 0x64
+got_import objRemoveFromGroup, 0x50
+got_import objDrawModel, 0x54
+got_import objDelete, 0x58
+got_import objSetAttack, 0x5C
+got_import hitAddExtraObject, 0x60
+got_import objFindNearestById, 0x64
 got_import arctan2f, 0x68
-got_import func_8002674C, 0x6C
-got_import func_80031700, 0x70
+got_import objHitsOn, 0x6C
+got_import objSendMessageToAll, 0x70
 got_import D_8008C950, 0x74
 dll_gp_relocs
     .word SandGrabber_ctor
@@ -141,7 +141,7 @@ glabel SandGrabber_setup
 /* 0124 */ ori    $t5, $t4, 0x80
 /* 0128 */ sb     $t5, 0x6($s1)
 /* 012C */ swc1   $f0, 0x0($s1)
-/* 0130 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0130 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0134 */ mfc1   $a2, $f0
 /* 0138 */ or     $a0, $s2, $zero
 /* 013C */ or     $a1, $zero, $zero
@@ -166,7 +166,7 @@ glabel SandGrabber_setup
 /* 0188 */ lw     $gp, 0x30($sp)
 /* 018C */ or     $a0, $s2, $zero
 /* 0190 */ addiu  $a1, $zero, 0x33
-/* 0194 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0194 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ lw     $gp, 0x30($sp)
@@ -186,7 +186,7 @@ glabel SandGrabber_func_1BC
 /* 01D0 */ sw     $gp, 0x28($sp)
 /* 01D4 */ sw     $a1, 0x3C($sp)
 /* 01D8 */ or     $a2, $a0, $zero
-/* 01DC */ lw     $t9, GOT_func_8003168C($gp)
+/* 01DC */ lw     $t9, GOT_objSendMessage($gp)
 /* 01E0 */ lw     $t6, 0xB8($a2)
 /* 01E4 */ lui    $a1, 0x6
 /* 01E8 */ ori    $a1, $a1, 0x4
@@ -283,13 +283,13 @@ glabel SandGrabber_control
 /* 0344 */ sll    $t4, $t2, 18
 /* 0348 */ bltz   $t4, .L390
 /* 034C */ nop
-/* 0350 */ lw     $t9, GOT_func_80023914($gp)
+/* 0350 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $gp, 0x40($sp)
 /* 0360 */ or     $a0, $s2, $zero
 /* 0364 */ or     $a1, $v0, $zero
-/* 0368 */ lw     $t9, GOT_func_800325C0($gp)
+/* 0368 */ lw     $t9, GOT_objAddContactCallback($gp)
 /* 036C */ lw     $a2, GOT_text($gp)
 /* 0370 */ jalr   $t9
 /* 0374 */ addiu  $a2, $a2, %lo(SandGrabber_func_1BC)
@@ -300,7 +300,7 @@ glabel SandGrabber_control
 /* 0388 */ ori    $t6, $t8, 0x20
 /* 038C */ sb     $t6, 0x6($v0)
 .L390:
-/* 0390 */ lw     $t9, GOT_func_80024108($gp)
+/* 0390 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0394 */ lw     $t7, 0xA0($sp)
 /* 0398 */ lw     $a2, GOT_D_8008C958($gp)
 /* 039C */ or     $a0, $s2, $zero
@@ -447,7 +447,7 @@ glabel SandGrabber_control
 /* 05B4 */ lw     $gp, 0x40($sp)
 /* 05B8 */ blezl  $t3, .L7B0
 /* 05BC */ lh     $v0, 0x26C($s4)
-/* 05C0 */ lw     $t9, GOT_func_80023914($gp)
+/* 05C0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 05C4 */ jalr   $t9
 /* 05C8 */ nop
 /* 05CC */ lw     $gp, 0x40($sp)
@@ -551,7 +551,7 @@ glabel SandGrabber_control
 /* 0748 */ lw     $gp, 0x40($sp)
 /* 074C */ beqz   $v0, .L82C
 /* 0750 */ or     $s0, $v0, $zero
-/* 0754 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0754 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0758 */ lw     $a1, 0x54($sp)
 /* 075C */ addiu  $a0, $s2, 0x18
 /* 0760 */ jalr   $t9
@@ -595,7 +595,7 @@ glabel SandGrabber_control
 /* 07F4 */ ori    $t6, $t3, 0x80
 /* 07F8 */ sb     $t6, 0x6($t5)
 .L7FC:
-/* 07FC */ lw     $t9, GOT_func_80031080($gp)
+/* 07FC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0800 */ or     $a0, $s2, $zero
 /* 0804 */ addiu  $a1, $zero, 0x33
 /* 0808 */ jalr   $t9
@@ -603,7 +603,7 @@ glabel SandGrabber_control
 /* 0810 */ lw     $gp, 0x40($sp)
 /* 0814 */ or     $a0, $s2, $zero
 /* 0818 */ addiu  $a1, $zero, 0x4
-/* 081C */ lw     $t9, GOT_func_80031080($gp)
+/* 081C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
 /* 0828 */ lw     $gp, 0x40($sp)
@@ -676,7 +676,7 @@ glabel SandGrabber_print
 /* 0910 */ lui    $at, 0x3F80
 /* 0914 */ bnel   $t7, $zero, .L938
 /* 0918 */ lw     $ra, 0x24($sp)
-/* 091C */ lw     $t9, GOT_func_80035000($gp)
+/* 091C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0920 */ mtc1   $at, $f18
 /* 0924 */ sw     $t8, 0x10($sp)
 /* 0928 */ jalr   $t9
@@ -699,7 +699,7 @@ glabel SandGrabber_free
 /* 095C */ sw     $ra, 0x1C($sp)
 /* 0960 */ sw     $gp, 0x18($sp)
 /* 0964 */ sw     $a1, 0x2C($sp)
-/* 0968 */ lw     $t9, GOT_func_80031080($gp)
+/* 0968 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 096C */ lw     $t6, 0xB8($s0)
 /* 0970 */ or     $a0, $s0, $zero
 /* 0974 */ addiu  $a1, $zero, 0x4
@@ -708,14 +708,14 @@ glabel SandGrabber_free
 /* 0980 */ lw     $gp, 0x18($sp)
 /* 0984 */ or     $a0, $s0, $zero
 /* 0988 */ addiu  $a1, $zero, 0x33
-/* 098C */ lw     $t9, GOT_func_80031080($gp)
+/* 098C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0990 */ jalr   $t9
 /* 0994 */ nop
 /* 0998 */ lw     $a0, 0xC8($s0)
 /* 099C */ lw     $gp, 0x18($sp)
 /* 09A0 */ beqz   $a0, .L9BC
 /* 09A4 */ nop
-/* 09A8 */ lw     $t9, GOT_func_80022338($gp)
+/* 09A8 */ lw     $t9, GOT_objDelete($gp)
 /* 09AC */ jalr   $t9
 /* 09B0 */ nop
 /* 09B4 */ lw     $gp, 0x18($sp)
@@ -778,7 +778,7 @@ glabel SandGrabber_func_A1C
 /* 0A74 */ andi   $t1, $t0, 0xFF7F
 /* 0A78 */ sb     $t1, 0x6($s1)
 /* 0A7C */ swc1   $f0, 0x0($s1)
-/* 0A80 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A80 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A84 */ mfc1   $a2, $f0
 /* 0A88 */ or     $a1, $zero, $zero
 /* 0A8C */ jalr   $t9
@@ -793,7 +793,7 @@ glabel SandGrabber_func_A1C
 /* 0AB0 */ ori    $t3, $t2, 0x4000
 /* 0AB4 */ sh     $t3, 0x6($s0)
 .LAB8:
-/* 0AB8 */ lw     $t9, GOT_func_80026128($gp)
+/* 0AB8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0ABC */ or     $a0, $s0, $zero
 /* 0AC0 */ addiu  $a1, $zero, 0xA
 /* 0AC4 */ addiu  $a2, $zero, 0x1
@@ -807,7 +807,7 @@ glabel SandGrabber_func_A1C
 /* 0AE4 */ addiu  $t6, $zero, 0x1
 /* 0AE8 */ or     $a0, $s0, $zero
 /* 0AEC */ sb     $t6, 0x5E($t7)
-/* 0AF0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0AF0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0AF4 */ jalr   $t9
 /* 0AF8 */ nop
 /* 0AFC */ mtc1   $zero, $f4
@@ -825,7 +825,7 @@ glabel SandGrabber_func_A1C
 /* 0B2C */ nop
 /* 0B30 */ add.s  $f8, $f8, $f10
 .LB34:
-/* 0B34 */ lw     $t9, GOT_func_800323C4($gp)
+/* 0B34 */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0B38 */ swc1   $f8, 0x28($sp)
 /* 0B3C */ addiu  $a1, $zero, -0x1
 /* 0B40 */ jalr   $t9
@@ -899,7 +899,7 @@ glabel SandGrabber_func_BFC
 /* 0C3C */ lh     $t8, 0x6($s1)
 /* 0C40 */ bgezl  $t8, .LD28
 /* 0C44 */ lw     $v0, 0x2C8($s2)
-/* 0C48 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0C48 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0C4C */ or     $a0, $s0, $zero
 /* 0C50 */ sw     $v0, 0x3C($sp)
 /* 0C54 */ jalr   $t9
@@ -925,7 +925,7 @@ glabel SandGrabber_func_BFC
 /* 0CA0 */ div.s  $f18, $f6, $f10
 /* 0CA4 */ lui    $at, 0x4000
 /* 0CA8 */ mtc1   $at, $f4
-/* 0CAC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0CAC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0CB0 */ or     $a0, $s0, $zero
 /* 0CB4 */ addiu  $a2, $zero, 0x0
 /* 0CB8 */ or     $a3, $zero, $zero
@@ -936,7 +936,7 @@ glabel SandGrabber_func_BFC
 /* 0CCC */ addiu  $a1, $a1, 0x2
 /* 0CD0 */ lw     $gp, 0x30($sp)
 /* 0CD4 */ or     $a0, $s0, $zero
-/* 0CD8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0CD8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0CDC */ jalr   $t9
 /* 0CE0 */ nop
 /* 0CE4 */ lw     $gp, 0x30($sp)
@@ -970,7 +970,7 @@ glabel SandGrabber_func_BFC
 /* 0D50 */ lw     $gp, 0x30($sp)
 /* 0D54 */ sh     $v0, 0x0($s0)
 .LD58:
-/* 0D58 */ lw     $t9, GOT_func_80026128($gp)
+/* 0D58 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0D5C */ or     $a0, $s0, $zero
 /* 0D60 */ addiu  $a1, $zero, 0xA
 /* 0D64 */ addiu  $a2, $zero, 0x1
@@ -984,7 +984,7 @@ glabel SandGrabber_func_BFC
 /* 0D84 */ addiu  $t8, $zero, 0x1
 /* 0D88 */ or     $a0, $s0, $zero
 /* 0D8C */ sb     $t8, 0x5E($t0)
-/* 0D90 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0D90 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0D94 */ jalr   $t9
 /* 0D98 */ nop
 /* 0D9C */ lui    $at, 0x3F00
@@ -1071,7 +1071,7 @@ glabel SandGrabber_func_E70
 /* 0ED0 */ addiu  $a1, $zero, 0x1
 /* 0ED4 */ addiu  $a2, $zero, 0x0
 /* 0ED8 */ swc1   $f4, 0x0($s0)
-/* 0EDC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0EDC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0EE0 */ or     $a3, $zero, $zero
 /* 0EE4 */ jalr   $t9
 /* 0EE8 */ nop
@@ -1151,7 +1151,7 @@ glabel SandGrabber_func_FB0
 /* 1000 */ or     $a2, $s0, $zero
 /* 1004 */ andi   $t0, $t9, 0xFF7F
 /* 1008 */ sb     $t0, 0x6($v0)
-/* 100C */ lw     $t9, GOT_func_80031700($gp)
+/* 100C */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 1010 */ sw     $v1, 0x2C($sp)
 /* 1014 */ sw     $s0, 0x10($sp)
 /* 1018 */ jalr   $t9
@@ -1201,7 +1201,7 @@ glabel SandGrabber_func_FB0
 /* 10BC */ lbu    $t1, 0x36($s0)
 /* 10C0 */ bnel   $t1, $zero, .L10E0
 /* 10C4 */ or     $v0, $zero, $zero
-/* 10C8 */ lw     $t9, GOT_func_80022338($gp)
+/* 10C8 */ lw     $t9, GOT_objDelete($gp)
 /* 10CC */ or     $a0, $s0, $zero
 /* 10D0 */ jalr   $t9
 /* 10D4 */ nop

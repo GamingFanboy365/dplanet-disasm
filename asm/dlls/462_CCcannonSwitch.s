@@ -15,12 +15,12 @@ dll_export CCcannonSwitch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableSet, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80032538, 0x1C
+got_import objIsActivated, 0x1C
 got_import gDLL_animseq, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word CCcannonSwitch_setup
     .word CCcannonSwitch_control
@@ -59,19 +59,19 @@ glabel CCcannonSwitch_setup
 /* 0050 */ lbu    $t7, 0x1A($a3)
 /* 0054 */ sll    $t8, $t7, 8
 /* 0058 */ sh     $t8, 0x0($a2)
-/* 005C */ lw     $t9, GOT_func_80014670($gp)
+/* 005C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0060 */ sw     $a2, 0x28($sp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
 /* 0070 */ addiu  $a0, $zero, 0x621
 /* 0074 */ or     $a1, $zero, $zero
-/* 0078 */ lw     $t9, GOT_func_80014670($gp)
+/* 0078 */ lw     $t9, GOT_bitTableSet($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x18($sp)
 /* 0088 */ addiu  $a0, $zero, 0x61F
-/* 008C */ lw     $t9, GOT_func_800147EC($gp)
+/* 008C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ beqz   $v0, .LAC
@@ -112,7 +112,7 @@ glabel CCcannonSwitch_control
 /* 0114 */ jr     $t8
 /* 0118 */ nop
 .L11C:
-/* 011C */ lw     $t9, GOT_func_800147EC($gp)
+/* 011C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0120 */ addiu  $a0, $zero, 0x22
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
@@ -133,13 +133,13 @@ glabel CCcannonSwitch_control
 /* 0164 */ b      .L2C0
 /* 0168 */ sb     $t1, 0x0($t2)
 .L16C:
-/* 016C */ lw     $t9, GOT_func_800147EC($gp)
+/* 016C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0170 */ addiu  $a0, $zero, 0x621
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ beqz   $v0, .L2C0
 /* 0180 */ lw     $gp, 0x18($sp)
-/* 0184 */ lw     $t9, GOT_func_80014670($gp)
+/* 0184 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0188 */ addiu  $a0, $zero, 0x61E
 /* 018C */ addiu  $a1, $zero, 0x1
 /* 0190 */ jalr   $t9
@@ -147,13 +147,13 @@ glabel CCcannonSwitch_control
 /* 0198 */ lw     $gp, 0x18($sp)
 /* 019C */ addiu  $a0, $zero, 0x622
 /* 01A0 */ or     $a1, $zero, $zero
-/* 01A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lw     $gp, 0x18($sp)
 /* 01B4 */ addiu  $a0, $zero, 0x623
 /* 01B8 */ or     $a1, $zero, $zero
-/* 01BC */ lw     $t9, GOT_func_80014670($gp)
+/* 01BC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ lw     $gp, 0x18($sp)
@@ -172,13 +172,13 @@ glabel CCcannonSwitch_control
 /* 01FC */ b      .L2C0
 /* 0200 */ sb     $t5, 0x0($t6)
 .L204:
-/* 0204 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0204 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0208 */ addiu  $a0, $zero, 0x622
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ beqz   $v0, .L2C0
 /* 0218 */ lw     $gp, 0x18($sp)
-/* 021C */ lw     $t9, GOT_func_800147EC($gp)
+/* 021C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0220 */ addiu  $a0, $zero, 0x623
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
@@ -192,7 +192,7 @@ glabel CCcannonSwitch_control
 /* 0248 */ b      .L2C0
 /* 024C */ sb     $t0, 0x0($t1)
 .L250:
-/* 0250 */ lw     $t9, GOT_func_80032538($gp)
+/* 0250 */ lw     $t9, GOT_objIsActivated($gp)
 /* 0254 */ or     $a0, $s0, $zero
 /* 0258 */ jalr   $t9
 /* 025C */ nop
@@ -216,7 +216,7 @@ glabel CCcannonSwitch_control
 /* 02A4 */ addiu  $a0, $zero, 0x61F
 /* 02A8 */ addiu  $a1, $zero, 0x1
 /* 02AC */ sb     $t6, 0x0($t7)
-/* 02B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $gp, 0x18($sp)
@@ -247,7 +247,7 @@ glabel CCcannonSwitch_print
 /* 0300 */ lui    $at, 0x3F80
 /* 0304 */ beql   $t6, $zero, .L328
 /* 0308 */ lw     $ra, 0x24($sp)
-/* 030C */ lw     $t9, GOT_func_80035000($gp)
+/* 030C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0310 */ mtc1   $at, $f18
 /* 0314 */ sw     $t7, 0x10($sp)
 /* 0318 */ jalr   $t9

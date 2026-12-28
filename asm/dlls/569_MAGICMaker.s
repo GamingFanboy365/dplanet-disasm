@@ -15,14 +15,14 @@ dll_export MAGICMaker_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
-got_import func_80023914, 0x18
-got_import func_800311E4, 0x1C
-got_import func_800233F4, 0x20
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
+got_import objGetPlayer, 0x18
+got_import objGetGroup, 0x1C
+got_import objNewPlacement, 0x20
 got_import mathRnd, 0x24
-got_import func_800213EC, 0x28
-got_import func_80035000, 0x2C
+got_import objCreate, 0x28
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word MAGICMaker_control
     .word MAGICMaker_print
@@ -58,19 +58,19 @@ glabel MAGICMaker_control
 /* 003C */ sw     $ra, 0x24($sp)
 /* 0040 */ sw     $gp, 0x20($sp)
 /* 0044 */ sw     $a0, 0x58($sp)
-/* 0048 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0048 */ lw     $t9, GOT_bitTableGet($gp)
 /* 004C */ addiu  $a0, $zero, 0x26B
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ beqz   $v0, .L290
 /* 005C */ lw     $gp, 0x20($sp)
-/* 0060 */ lw     $t9, GOT_func_80014670($gp)
+/* 0060 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0064 */ addiu  $a0, $zero, 0x26B
 /* 0068 */ or     $a1, $zero, $zero
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x20($sp)
-/* 0078 */ lw     $t9, GOT_func_80023914($gp)
+/* 0078 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $t6, 0x68($v0)
@@ -83,7 +83,7 @@ glabel MAGICMaker_control
 /* 00A0 */ slti   $at, $v0, 0xA
 /* 00A4 */ beqz   $at, .L290
 /* 00A8 */ lw     $gp, 0x20($sp)
-/* 00AC */ lw     $t9, GOT_func_800311E4($gp)
+/* 00AC */ lw     $t9, GOT_objGetGroup($gp)
 /* 00B0 */ addiu  $a0, $zero, 0x5
 /* 00B4 */ addiu  $a1, $sp, 0x44
 /* 00B8 */ jalr   $t9
@@ -152,7 +152,7 @@ glabel MAGICMaker_control
 .L190:
 /* 0190 */ beql   $at, $zero, .L294
 /* 0194 */ lw     $ra, 0x24($sp)
-/* 0198 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0198 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 019C */ addiu  $a0, $zero, 0x30
 /* 01A0 */ addiu  $a1, $zero, 0x49
 /* 01A4 */ jalr   $t9
@@ -196,7 +196,7 @@ glabel MAGICMaker_control
 /* 023C */ add.s  $f8, $f4, $f6
 /* 0240 */ addiu  $a3, $zero, -0x1
 /* 0244 */ swc1   $f8, 0x10($a0)
-/* 0248 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0248 */ lw     $t9, GOT_objCreate($gp)
 /* 024C */ lw     $t4, 0x30($v1)
 /* 0250 */ lb     $a2, 0xAC($v1)
 /* 0254 */ jalr   $t9
@@ -240,7 +240,7 @@ glabel MAGICMaker_print
 /* 02CC */ lui    $at, 0x3F80
 /* 02D0 */ beql   $t6, $zero, .L2F4
 /* 02D4 */ lw     $ra, 0x24($sp)
-/* 02D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 02D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02DC */ mtc1   $at, $f18
 /* 02E0 */ sw     $t7, 0x10($sp)
 /* 02E4 */ jalr   $t9

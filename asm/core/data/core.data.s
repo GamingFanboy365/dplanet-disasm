@@ -711,14 +711,14 @@ dlabel gDLL_newlfx
 enddlabel gDLL_newlfx
 
 /* DLL 57 */
-dlabel gDLL_dll57
+dlabel gDLL_flicker
     /* 8D5AC 8008C9AC 00000000 */ .word 0x00000000
-enddlabel gDLL_dll57
+enddlabel gDLL_flicker
 
 /* DLL 58 */
-dlabel gDLL_dll58
+dlabel gDLL_lightramp
     /* 8D5B0 8008C9B0 00000000 */ .word 0x00000000
-enddlabel gDLL_dll58
+enddlabel gDLL_lightramp
 
 /* DLL 13 */
 dlabel gDLL_expgfx
@@ -806,9 +806,9 @@ dlabel gDLL_gameplay
 enddlabel gDLL_gameplay
 
 /* DLL 56 */
-dlabel gDLL_dll56
+dlabel gDLL_foodbag
     /* 8D5F8 8008C9F8 00000000 */ .word 0x00000000
-enddlabel gDLL_dll56
+enddlabel gDLL_foodbag
 
 /* DLL 30 */
 dlabel gDLL_tasktext
@@ -821,14 +821,14 @@ dlabel gDLL_savegame
 enddlabel gDLL_savegame
 
 /* DLL 76 */
-dlabel gDLL_dll76
+dlabel gDLL_wavepic
     /* 8D604 8008CA04 00000000 */ .word 0x00000000
-enddlabel gDLL_dll76
+enddlabel gDLL_wavepic
 
 /* DLL 32 */
-dlabel gDLL_scaledump
+dlabel gDLL_partpoints
     /* 8D608 8008CA08 00000000 */ .word 0x00000000
-enddlabel gDLL_scaledump
+enddlabel gDLL_partpoints
 
 /* DLL 33 */
 dlabel gDLL_baddiecontrol
@@ -836,14 +836,14 @@ dlabel gDLL_baddiecontrol
 enddlabel gDLL_baddiecontrol
 
 /* DLL 59 */
-dlabel gDLL_dll59
+dlabel gDLL_minimap
     /* 8D610 8008CA10 00000000 */ .word 0x00000000
-enddlabel gDLL_dll59
+enddlabel gDLL_minimap
 
 /* DLL 54 */
-dlabel gDLL_dll54
+dlabel gDLL_carryable
     /* 8D614 8008CA14 00000000 */ .word 0x00000000
-enddlabel gDLL_dll54
+enddlabel gDLL_carryable
 
 dlabel D_8008CA18
     /* 8D618 8008CA18 FFFFFFFF */ .word 0xFFFFFFFF
@@ -16541,59 +16541,59 @@ enddlabel D_800980B4
 
 dlabel D_800980E0
     /* 98CE0 800980E0 80086978 */ .word func_80086978
-    /* 98CE4 800980E4 800868F8 */ .word func_800868F8
-    /* 98CE8 800980E8 80086984 */ .word func_80086984
-    /* 98CEC 800980EC 80086E84 */ .word func_80086E84
-    /* 98CF0 800980F0 800872AC */ .word func_800872AC
-    /* 98CF4 800980F4 800849F0 */ .word func_800849F0
-    /* 98CF8 800980F8 80087314 */ .word func_80087314
-    /* 98CFC 800980FC 8008745C */ .word func_8008745C
-    /* 98D00 80098100 800849F0 */ .word func_800849F0
-    /* 98D04 80098104 800849F0 */ .word func_800849F0
-    /* 98D08 80098108 800876F0 */ .word func_800876F0
-    /* 98D0C 8009810C 800849F0 */ .word func_800849F0
-    /* 98D10 80098110 80086A2C */ .word func_80086A2C
-    /* 98D14 80098114 80086A9C */ .word func_80086A9C
-    /* 98D18 80098118 80087AE8 */ .word func_80087AE8
-    /* 98D1C 8009811C 80087C44 */ .word func_80087C44
-    /* 98D20 80098120 80087D94 */ .word func_80087D94
-    /* 98D24 80098124 80087E4C */ .word func_80087E4C
-    /* 98D28 80098128 800864B0 */ .word func_800864B0
-    /* 98D2C 8009812C 800866AC */ .word func_800866AC
-    /* 98D30 80098130 80088614 */ .word func_80088614
-    /* 98D34 80098134 800887E0 */ .word func_800887E0
+    /* 98CE4 800980E4 800868F8 */ .word __rmonListProcesses
+    /* 98CE8 800980E8 80086984 */ .word __rmonGetExeName
+    /* 98CEC 800980EC 80086E84 */ .word __rmonListThreads
+    /* 98CF0 800980F0 800872AC */ .word __rmonThreadStatus
+    /* 98CF4 800980F4 800849F0 */ .word __rmonPanic
+    /* 98CF8 800980F8 80087314 */ .word __rmonStopThread
+    /* 98CFC 800980FC 8008745C */ .word __rmonRunThread
+    /* 98D00 80098100 800849F0 */ .word __rmonPanic
+    /* 98D04 80098104 800849F0 */ .word __rmonPanic
+    /* 98D08 80098108 800876F0 */ .word __rmonAckThread
+    /* 98D0C 8009810C 800849F0 */ .word __rmonPanic
+    /* 98D10 80098110 80086A2C */ .word __rmonGetRegionCount
+    /* 98D14 80098114 80086A9C */ .word __rmonGetRegions
+    /* 98D18 80098118 80087AE8 */ .word __rmonGetGRegisters
+    /* 98D1C 8009811C 80087C44 */ .word __rmonSetGRegisters
+    /* 98D20 80098120 80087D94 */ .word __rmonGetFRegisters
+    /* 98D24 80098124 80087E4C */ .word __rmonSetFRegisters
+    /* 98D28 80098128 800864B0 */ .word __rmonReadMem
+    /* 98D2C 8009812C 800866AC */ .word __rmonWriteMem
+    /* 98D30 80098130 80088614 */ .word __rmonSetBreak
+    /* 98D34 80098134 800887E0 */ .word __rmonClearBreak
     /* 98D38 80098138 800887D4 */ .word func_800887D4
-    /* 98D3C 8009813C 800849F0 */ .word func_800849F0
-    /* 98D40 80098140 800849F0 */ .word func_800849F0
-    /* 98D44 80098144 800849F0 */ .word func_800849F0
-    /* 98D48 80098148 800849F0 */ .word func_800849F0
-    /* 98D4C 8009814C 800849F0 */ .word func_800849F0
-    /* 98D50 80098150 800849F0 */ .word func_800849F0
-    /* 98D54 80098154 800849F0 */ .word func_800849F0
-    /* 98D58 80098158 80087838 */ .word func_80087838
-    /* 98D5C 8009815C 800849F0 */ .word func_800849F0
-    /* 98D60 80098160 800849F0 */ .word func_800849F0
-    /* 98D64 80098164 800849F0 */ .word func_800849F0
-    /* 98D68 80098168 800849F0 */ .word func_800849F0
-    /* 98D6C 8009816C 800849F0 */ .word func_800849F0
-    /* 98D70 80098170 800849F0 */ .word func_800849F0
-    /* 98D74 80098174 800849F0 */ .word func_800849F0
-    /* 98D78 80098178 800849F0 */ .word func_800849F0
-    /* 98D7C 8009817C 800849F0 */ .word func_800849F0
-    /* 98D80 80098180 800849F0 */ .word func_800849F0
-    /* 98D84 80098184 800849F0 */ .word func_800849F0
-    /* 98D88 80098188 800849F0 */ .word func_800849F0
-    /* 98D8C 8009818C 800849F0 */ .word func_800849F0
-    /* 98D90 80098190 800849F0 */ .word func_800849F0
-    /* 98D94 80098194 800849F0 */ .word func_800849F0
-    /* 98D98 80098198 800849F0 */ .word func_800849F0
-    /* 98D9C 8009819C 800849F0 */ .word func_800849F0
-    /* 98DA0 800981A0 800849F0 */ .word func_800849F0
-    /* 98DA4 800981A4 80087F64 */ .word func_80087F64
-    /* 98DA8 800981A8 800880C4 */ .word func_800880C4
-    /* 98DAC 800981AC 800881D4 */ .word func_800881D4
-    /* 98DB0 800981B0 800882EC */ .word func_800882EC
-    /* 98DB4 800981B4 800849F0 */ .word func_800849F0
+    /* 98D3C 8009813C 800849F0 */ .word __rmonPanic
+    /* 98D40 80098140 800849F0 */ .word __rmonPanic
+    /* 98D44 80098144 800849F0 */ .word __rmonPanic
+    /* 98D48 80098148 800849F0 */ .word __rmonPanic
+    /* 98D4C 8009814C 800849F0 */ .word __rmonPanic
+    /* 98D50 80098150 800849F0 */ .word __rmonPanic
+    /* 98D54 80098154 800849F0 */ .word __rmonPanic
+    /* 98D58 80098158 80087838 */ .word __rmonAck
+    /* 98D5C 8009815C 800849F0 */ .word __rmonPanic
+    /* 98D60 80098160 800849F0 */ .word __rmonPanic
+    /* 98D64 80098164 800849F0 */ .word __rmonPanic
+    /* 98D68 80098168 800849F0 */ .word __rmonPanic
+    /* 98D6C 8009816C 800849F0 */ .word __rmonPanic
+    /* 98D70 80098170 800849F0 */ .word __rmonPanic
+    /* 98D74 80098174 800849F0 */ .word __rmonPanic
+    /* 98D78 80098178 800849F0 */ .word __rmonPanic
+    /* 98D7C 8009817C 800849F0 */ .word __rmonPanic
+    /* 98D80 80098180 800849F0 */ .word __rmonPanic
+    /* 98D84 80098184 800849F0 */ .word __rmonPanic
+    /* 98D88 80098188 800849F0 */ .word __rmonPanic
+    /* 98D8C 8009818C 800849F0 */ .word __rmonPanic
+    /* 98D90 80098190 800849F0 */ .word __rmonPanic
+    /* 98D94 80098194 800849F0 */ .word __rmonPanic
+    /* 98D98 80098198 800849F0 */ .word __rmonPanic
+    /* 98D9C 8009819C 800849F0 */ .word __rmonPanic
+    /* 98DA0 800981A0 800849F0 */ .word __rmonPanic
+    /* 98DA4 800981A4 80087F64 */ .word __rmonGetSRegs
+    /* 98DA8 800981A8 800880C4 */ .word __rmonSetSRegs
+    /* 98DAC 800981AC 800881D4 */ .word __rmonGetVRegs
+    /* 98DB0 800981B0 800882EC */ .word __rmonSetVRegs
+    /* 98DB4 800981B4 800849F0 */ .word __rmonPanic
     /* 98DB8 800981B8 00000000 */ .word 0x00000000
     /* 98DBC 800981BC 00000000 */ .word 0x00000000
 enddlabel D_800980E0

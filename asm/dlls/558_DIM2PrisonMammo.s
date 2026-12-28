@@ -16,17 +16,17 @@ dll_header_end
 
 dll_got
 got_import gDLL_objfsa, 0x10
-got_import func_80032A08, 0x14
+got_import objBlinkEyes, 0x14
 got_import D_8008C958, 0x18
-got_import func_8004B984, 0x1C
+got_import mapSaveObjectPosition, 0x1C
 got_import mtxfFromTransform, 0x20
 got_import mtxfTransformPoint, 0x24
-got_import func_80035000, 0x28
-got_import func_800147EC, 0x2C
-got_import func_80023D30, 0x30
+got_import objDrawModel, 0x28
+got_import bitTableGet, 0x2C
+got_import objSetAnim, 0x30
 got_import mathRnd, 0x34
-got_import func_80014670, 0x38
-got_import func_8001125C, 0x3C
+got_import bitTableSet, 0x38
+got_import joyMaskButtons, 0x3C
 dll_gp_relocs
     .word DIM2PrisonMammo_func_0
     .word DIM2PrisonMammo_ctor
@@ -164,7 +164,7 @@ glabel DIM2PrisonMammo_control
 /* 01A0 */ or     $a0, $s1, $zero
 /* 01A4 */ andi   $t7, $t6, 0xFFF7
 /* 01A8 */ sb     $t7, 0xAF($s1)
-/* 01AC */ lw     $t9, GOT_func_80032A08($gp)
+/* 01AC */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 01B0 */ addiu  $a1, $s0, 0x34C
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
@@ -210,7 +210,7 @@ glabel DIM2PrisonMammo_control
 /* 0258 */ lw     $gp, 0x28($sp)
 /* 025C */ lwc1   $f4, 0x14($s1)
 /* 0260 */ lw     $a0, 0x4C($s1)
-/* 0264 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0264 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0268 */ lb     $a1, 0xAC($s1)
 /* 026C */ lw     $a2, 0xC($s1)
 /* 0270 */ lw     $a3, 0x10($s1)
@@ -291,7 +291,7 @@ glabel DIM2PrisonMammo_print
 /* 037C */ lui    $at, 0x3F80
 /* 0380 */ beql   $t6, $zero, .L3A4
 /* 0384 */ lw     $ra, 0x24($sp)
-/* 0388 */ lw     $t9, GOT_func_80035000($gp)
+/* 0388 */ lw     $t9, GOT_objDrawModel($gp)
 /* 038C */ mtc1   $at, $f18
 /* 0390 */ sw     $t7, 0x10($sp)
 /* 0394 */ jalr   $t9
@@ -395,7 +395,7 @@ glabel DIM2PrisonMammo_func_4A0
 /* 04DC */ b      .L534
 /* 04E0 */ nop
 .L4E4:
-/* 04E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04E8 */ addiu  $a0, $zero, 0x224
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
@@ -407,7 +407,7 @@ glabel DIM2PrisonMammo_func_4A0
 /* 0504 */ b      .L534
 /* 0508 */ addiu  $v0, $zero, 0x2
 .L50C:
-/* 050C */ lw     $t9, GOT_func_800147EC($gp)
+/* 050C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0510 */ addiu  $a0, $zero, 0x2C3
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
@@ -457,7 +457,7 @@ glabel DIM2PrisonMammo_func_544
 /* 05B8 */ lh     $t0, 0xA0($s0)
 /* 05BC */ beq    $t0, $at, .L5DC
 /* 05C0 */ nop
-/* 05C4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 05C4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 05C8 */ addiu  $a1, $zero, 0x5
 /* 05CC */ addiu  $a2, $zero, 0x0
 /* 05D0 */ jalr   $t9
@@ -477,7 +477,7 @@ glabel DIM2PrisonMammo_func_544
 /* 0600 */ andi   $t3, $t2, 0x1
 /* 0604 */ beql   $t3, $zero, .L640
 /* 0608 */ or     $v0, $zero, $zero
-/* 060C */ lw     $t9, GOT_func_80014670($gp)
+/* 060C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0610 */ addiu  $a0, $zero, 0x223
 /* 0614 */ addiu  $a1, $zero, 0x1
 /* 0618 */ jalr   $t9
@@ -485,7 +485,7 @@ glabel DIM2PrisonMammo_func_544
 /* 0620 */ lw     $gp, 0x18($sp)
 /* 0624 */ or     $a0, $zero, $zero
 /* 0628 */ ori    $a1, $zero, 0x8000
-/* 062C */ lw     $t9, GOT_func_8001125C($gp)
+/* 062C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0630 */ jalr   $t9
 /* 0634 */ nop
 /* 0638 */ lw     $gp, 0x18($sp)
@@ -529,7 +529,7 @@ glabel DIM2PrisonMammo_func_654
 /* 06C4 */ lh     $t0, 0xA0($s0)
 /* 06C8 */ beqz   $t0, .L6E8
 /* 06CC */ nop
-/* 06D0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 06D0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 06D4 */ or     $a1, $zero, $zero
 /* 06D8 */ addiu  $a2, $zero, 0x0
 /* 06DC */ jalr   $t9
@@ -595,7 +595,7 @@ glabel DIM2PrisonMammo_func_728
 /* 07BC */ addiu  $t3, $t3, %lo(data_0)
 /* 07C0 */ addu   $t4, $t2, $t3
 /* 07C4 */ swc1   $f4, 0x298($s0)
-/* 07C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 07C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 07CC */ lh     $a1, 0x0($t4)
 /* 07D0 */ lw     $a0, 0x20($sp)
 /* 07D4 */ jalr   $t9

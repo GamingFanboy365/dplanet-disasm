@@ -15,10 +15,10 @@ dll_export SHredflower_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_8001621C, 0x14
+got_import objGetPlayer, 0x10
+got_import vec3fDistance, 0x14
 got_import gDLL_partfx, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word SHredflower_setup
     .word SHredflower_print
@@ -90,13 +90,13 @@ glabel SHredflower_print
 /* 00B4 */ lb     $t6, 0x5F($sp)
 /* 00B8 */ beql   $t6, $zero, .L180
 /* 00BC */ lw     $ra, 0x24($sp)
-/* 00C0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00C0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ lw     $gp, 0x20($sp)
 /* 00D0 */ lw     $a0, 0x48($sp)
 /* 00D4 */ addiu  $a1, $v0, 0x18
-/* 00D8 */ lw     $t9, GOT_func_8001621C($gp)
+/* 00D8 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00DC */ addiu  $a0, $a0, 0x18
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
@@ -126,7 +126,7 @@ glabel SHredflower_print
 /* 0144 */ nop
 /* 0148 */ lw     $gp, 0x20($sp)
 .L14C:
-/* 014C */ lw     $t9, GOT_func_80035000($gp)
+/* 014C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0150 */ lui    $at, 0x3F80
 /* 0154 */ mtc1   $at, $f16
 /* 0158 */ lw     $t0, 0x58($sp)

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80011370
+/* Controller query that tells type 0x0900 (GameCube) from 0x0500 (Nintendo 64). */
+glabel gcJoyDetect
     /* 11F70 80011370 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 11F74 80011374 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 11F78 80011378 AFA40038 */  sw         $a0, 0x38($sp)
@@ -86,9 +87,10 @@ glabel func_80011370
     /* 12084 80011484 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 12088 80011488 03E00008 */  jr         $ra
     /* 1208C 8001148C 00000000 */   nop
-endlabel func_80011370
+endlabel gcJoyDetect
 
-glabel func_80011490
+/* Builds the GameCube poll (send 3, receive 8, command 0x40) for four ports. */
+glabel gcJoySend
     /* 12090 80011490 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 12094 80011494 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 12098 80011498 AFA40028 */  sw         $a0, 0x28($sp)
@@ -138,7 +140,7 @@ glabel func_80011490
     /* 12148 80011548 A149003F */  sb         $t1, 0x3F($t2)
     /* 1214C 8001154C 8C450000 */  lw         $a1, 0x0($v0)
     /* 12150 80011550 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 12154 80011554 0C0044BC */  jal        func_800112F0
+    /* 12154 80011554 0C0044BC */  jal        gcJoyTransfer
     /* 12158 80011558 24C600A8 */   addiu     $a2, $a2, 0xA8
     /* 1215C 8001155C 3C07800B */  lui        $a3, %hi(D_800A8640)
     /* 12160 80011560 AFA20020 */  sw         $v0, 0x20($sp)
@@ -151,15 +153,16 @@ glabel func_80011490
     /* 1217C 8001157C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 12180 80011580 03E00008 */  jr         $ra
     /* 12184 80011584 00000000 */   nop
-endlabel func_80011490
+endlabel gcJoySend
 
-glabel func_80011588
+/* Turns the replies into sticks, buttons, pressed bits and auto repeat. */
+glabel gcJoyRead
     /* 12188 80011588 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1218C 8001158C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 12190 80011590 00A03025 */  or         $a2, $a1, $zero
     /* 12194 80011594 3C05800B */  lui        $a1, %hi(D_800A8648)
     /* 12198 80011598 24A58648 */  addiu      $a1, $a1, %lo(D_800A8648)
-    /* 1219C 8001159C 0C004524 */  jal        func_80011490
+    /* 1219C 8001159C 0C004524 */  jal        gcJoySend
     /* 121A0 800115A0 AFA6001C */   sw        $a2, 0x1C($sp)
     /* 121A4 800115A4 3C05800B */  lui        $a1, %hi(D_800A8648)
     /* 121A8 800115A8 3C07800B */  lui        $a3, %hi(D_800A867C)
@@ -245,7 +248,7 @@ glabel func_80011588
     /* 122C8 800116C8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 122CC 800116CC 03E00008 */  jr         $ra
     /* 122D0 800116D0 00000000 */   nop
-endlabel func_80011588
+endlabel gcJoyRead
 
 glabel func_800116D4
     /* 122D4 800116D4 000570C0 */  sll        $t6, $a1, 3

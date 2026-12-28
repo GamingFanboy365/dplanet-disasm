@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   menu_gameselect_ctor
 dll_dtor   menu_gameselect_dtor
-dll_export menu_gameselect_func_220  # 0
+dll_export menuGameselectUpdate  # 0
 dll_export menu_gameselect_func_5A0  # 1
-dll_export menu_gameselect_func_5A8  # 2
+dll_export menuGameselectDraw  # 2
 dll_header_end
 
 dll_got
@@ -20,59 +20,59 @@ got_import D_8008C950, 0x24
 got_import gDLL_picmenu, 0x28
 got_import func_80014604, 0x2C
 got_import viInit, 0x30
-got_import func_80041D20, 0x34
-got_import func_80041C6C, 0x38
+got_import trackSetDepthBuffer, 0x34
+got_import trackSetSky, 0x38
 got_import gDLL_gameplay, 0x3C
 got_import func_80014BBC, 0x40
-got_import func_800142F0, 0x44
-got_import func_8000F404, 0x48
-got_import func_8005D6C8, 0x4C
+got_import mainStartNewGame, 0x44
+got_import menuRequest, 0x48
+got_import viGetSize, 0x4C
 got_import fontSetWindowCoords, 0x50
-got_import func_8000E7D8, 0x54
+got_import fontClearWindow, 0x54
 got_import func_8003825C, 0x58
 got_import gDLL_tasktext, 0x5C
 got_import func_8000EA04, 0x60
-got_import func_8000DB50, 0x64
+got_import fontSetWindowFont, 0x64
 got_import fontSetWindowTextColour, 0x68
 got_import func_8005F6DC, 0x6C
-got_import func_8000E49C, 0x70
-got_import func_8000EF18, 0x74
-got_import func_80010158, 0x78
-got_import func_800382AC, 0x7C
+got_import fontAddText, 0x70
+got_import fontDrawWindow, 0x74
+got_import menuGetBounds, 0x78
+got_import texDrawRectRows, 0x7C
 got_import mmFree, 0x80
-got_import func_8003DA40, 0x84
+got_import texFree, 0x84
 got_import fontUnload, 0x88
-got_import func_80014B6C, 0x8C
+got_import freeMenuDlls, 0x8C
 got_import bzero, 0x90
-got_import func_800147EC, 0x94
+got_import bitTableGet, 0x94
 got_import gDLL_newday, 0x98
 got_import bcopy, 0x9C
 got_import func_80010068, 0xA0
 got_import gDLL_amseq, 0xA4
 dll_gp_relocs
     .word menu_gameselect_ctor
-    .word menu_gameselect_func_220
-    .word menu_gameselect_func_5A8
-    .word menu_gameselect_func_E28
-    .word menu_gameselect_func_FD4
-    .word menu_gameselect_func_10F4
-    .word menu_gameselect_func_12C4
-    .word menu_gameselect_func_13C0
-    .word menu_gameselect_func_1528
-    .word menu_gameselect_func_16D8
-    .word menu_gameselect_func_17D4
-    .word menu_gameselect_func_1938
-    .word menu_gameselect_func_1A34
-    .word menu_gameselect_func_1B34
-    .word menu_gameselect_func_1C9C
-    .word menu_gameselect_func_1DC0
-    .word menu_gameselect_func_1F4C
-    .word menu_gameselect_func_2074
-    .word menu_gameselect_func_20F0
-    .word menu_gameselect_func_2160
-    .word menu_gameselect_func_21F4
-    .word menu_gameselect_func_2270
-    .word menu_gameselect_func_22FC
+    .word menuGameselectUpdate
+    .word menuGameselectDraw
+    .word menuGameselectFree
+    .word menuGameselectOpenSlots
+    .word menuGameselectReadSlots
+    .word menuGameselectOpenPlay
+    .word menuGameselectOpenCopyFrom
+    .word menuGameselectOpenCopyTo
+    .word menuGameselectOpenCopyConfirm
+    .word menuGameselectOpenErase
+    .word menuGameselectOpenEraseConfirm
+    .word menuGameselectOpenTasks
+    .word menuGameselectSetTexts
+    .word menuGameselectSlotsChosen
+    .word menuGameselectPlayChosen
+    .word menuGameselectTasksChosen
+    .word menuGameselectCopyFromChosen
+    .word menuGameselectCopyToChosen
+    .word menuGameselectCopyConfirmed
+    .word menuGameselectEraseChosen
+    .word menuGameselectEraseConfirmed
+    .word menuGameselectDrawSlot
 dll_data_relocs
     .word data_4D4
     .word data_4D8
@@ -189,7 +189,7 @@ glabel menu_gameselect_ctor
 /* 0160 */ lw     $gp, 0x20($sp)
 /* 0164 */ addiu  $a0, $zero, 0x1
 /* 0168 */ lw     $t9, GOT_text($gp)
-/* 016C */ addiu  $t9, $t9, %lo(menu_gameselect_func_FD4)
+/* 016C */ addiu  $t9, $t9, %lo(menuGameselectOpenSlots)
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ b      .L1D4
@@ -205,14 +205,14 @@ glabel menu_gameselect_ctor
 /* 019C */ lw     $t9, GOT_text($gp)
 /* 01A0 */ sb     $v0, %lo(data_548)($at)
 /* 01A4 */ lw     $at, GOT_bss($gp)
-/* 01A8 */ addiu  $t9, $t9, %lo(menu_gameselect_func_10F4)
+/* 01A8 */ addiu  $t9, $t9, %lo(menuGameselectReadSlots)
 /* 01AC */ sh     $t2, %lo(bss_3A)($at)
 /* 01B0 */ lw     $at, GOT_bss($gp)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ sh     $t3, %lo(bss_3C)($at)
 /* 01BC */ lw     $gp, 0x20($sp)
 /* 01C0 */ lw     $t9, GOT_text($gp)
-/* 01C4 */ addiu  $t9, $t9, %lo(menu_gameselect_func_12C4)
+/* 01C4 */ addiu  $t9, $t9, %lo(menuGameselectOpenPlay)
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ lw     $gp, 0x20($sp)
@@ -239,8 +239,9 @@ glabel menu_gameselect_dtor
 /* 0218 */ jr     $ra
 /* 021C */ nop
 
+# Per frame: reads the list and calls the function of the open page.
 # export 0
-glabel menu_gameselect_func_220
+glabel menuGameselectUpdate
 /* 0220 */ lui    $gp, 0x0
 /* 0224 */ ori    $gp, $gp, 0x0
 /* 0228 */ nop
@@ -319,7 +320,7 @@ glabel menu_gameselect_func_220
 /* 033C */ nop
 /* 0340 */ lw     $t9, GOT_text($gp)
 /* 0344 */ addiu  $a0, $zero, 0x1
-/* 0348 */ addiu  $t9, $t9, %lo(menu_gameselect_func_E28)
+/* 0348 */ addiu  $t9, $t9, %lo(menuGameselectFree)
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ b      .L374
@@ -327,18 +328,18 @@ glabel menu_gameselect_func_220
 .L35C:
 /* 035C */ lw     $t9, GOT_text($gp)
 /* 0360 */ or     $a0, $zero, $zero
-/* 0364 */ addiu  $t9, $t9, %lo(menu_gameselect_func_E28)
+/* 0364 */ addiu  $t9, $t9, %lo(menuGameselectFree)
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ lw     $gp, 0x18($sp)
 .L374:
-/* 0374 */ lw     $t9, GOT_func_80041D20($gp)
+/* 0374 */ lw     $t9, GOT_trackSetDepthBuffer($gp)
 /* 0378 */ addiu  $a0, $zero, 0x1
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lw     $gp, 0x18($sp)
 /* 0388 */ addiu  $a0, $zero, 0x1
-/* 038C */ lw     $t9, GOT_func_80041C6C($gp)
+/* 038C */ lw     $t9, GOT_trackSetSky($gp)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x18($sp)
@@ -369,7 +370,7 @@ glabel menu_gameselect_func_220
 /* 03F4 */ lui    $a2, 0xC5D1
 /* 03F8 */ ori    $a2, $a2, 0x132F
 /* 03FC */ lw     $at, GOT_ro($gp)
-/* 0400 */ lw     $t9, GOT_func_800142F0($gp)
+/* 0400 */ lw     $t9, GOT_mainStartNewGame($gp)
 /* 0404 */ addiu  $a3, $zero, 0x1
 /* 0408 */ lwc1   $f12, %lo(ro_28)($at)
 /* 040C */ lw     $at, GOT_ro($gp)
@@ -377,7 +378,7 @@ glabel menu_gameselect_func_220
 /* 0414 */ lwc1   $f14, %lo(ro_2C)($at)
 /* 0418 */ lw     $gp, 0x18($sp)
 /* 041C */ addiu  $a0, $zero, 0x4
-/* 0420 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0420 */ lw     $t9, GOT_menuRequest($gp)
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $gp, 0x18($sp)
@@ -427,56 +428,56 @@ glabel menu_gameselect_func_220
 /* 04CC */ nop
 .L4D0:
 /* 04D0 */ lw     $t9, GOT_text($gp)
-/* 04D4 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1C9C)
+/* 04D4 */ addiu  $t9, $t9, %lo(menuGameselectSlotsChosen)
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ b      .L58C
 /* 04E4 */ lw     $gp, 0x18($sp)
 .L4E8:
 /* 04E8 */ lw     $t9, GOT_text($gp)
-/* 04EC */ addiu  $t9, $t9, %lo(menu_gameselect_func_1DC0)
+/* 04EC */ addiu  $t9, $t9, %lo(menuGameselectPlayChosen)
 /* 04F0 */ jalr   $t9
 /* 04F4 */ nop
 /* 04F8 */ b      .L58C
 /* 04FC */ lw     $gp, 0x18($sp)
 .L500:
 /* 0500 */ lw     $t9, GOT_text($gp)
-/* 0504 */ addiu  $t9, $t9, %lo(menu_gameselect_func_2074)
+/* 0504 */ addiu  $t9, $t9, %lo(menuGameselectCopyFromChosen)
 /* 0508 */ jalr   $t9
 /* 050C */ nop
 /* 0510 */ b      .L58C
 /* 0514 */ lw     $gp, 0x18($sp)
 .L518:
 /* 0518 */ lw     $t9, GOT_text($gp)
-/* 051C */ addiu  $t9, $t9, %lo(menu_gameselect_func_20F0)
+/* 051C */ addiu  $t9, $t9, %lo(menuGameselectCopyToChosen)
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ b      .L58C
 /* 052C */ lw     $gp, 0x18($sp)
 .L530:
 /* 0530 */ lw     $t9, GOT_text($gp)
-/* 0534 */ addiu  $t9, $t9, %lo(menu_gameselect_func_2160)
+/* 0534 */ addiu  $t9, $t9, %lo(menuGameselectCopyConfirmed)
 /* 0538 */ jalr   $t9
 /* 053C */ nop
 /* 0540 */ b      .L58C
 /* 0544 */ lw     $gp, 0x18($sp)
 .L548:
 /* 0548 */ lw     $t9, GOT_text($gp)
-/* 054C */ addiu  $t9, $t9, %lo(menu_gameselect_func_21F4)
+/* 054C */ addiu  $t9, $t9, %lo(menuGameselectEraseChosen)
 /* 0550 */ jalr   $t9
 /* 0554 */ nop
 /* 0558 */ b      .L58C
 /* 055C */ lw     $gp, 0x18($sp)
 .L560:
 /* 0560 */ lw     $t9, GOT_text($gp)
-/* 0564 */ addiu  $t9, $t9, %lo(menu_gameselect_func_2270)
+/* 0564 */ addiu  $t9, $t9, %lo(menuGameselectEraseConfirmed)
 /* 0568 */ jalr   $t9
 /* 056C */ nop
 /* 0570 */ b      .L58C
 /* 0574 */ lw     $gp, 0x18($sp)
 .L578:
 /* 0578 */ lw     $t9, GOT_text($gp)
-/* 057C */ addiu  $t9, $t9, %lo(menu_gameselect_func_1F4C)
+/* 057C */ addiu  $t9, $t9, %lo(menuGameselectTasksChosen)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lw     $gp, 0x18($sp)
@@ -493,8 +494,9 @@ glabel menu_gameselect_func_5A0
 /* 05A0 */ jr     $ra
 /* 05A4 */ nop
 
+# Draws the open page.
 # export 2
-glabel menu_gameselect_func_5A8
+glabel menuGameselectDraw
 /* 05A8 */ lui    $gp, 0x0
 /* 05AC */ ori    $gp, $gp, 0x0
 /* 05B0 */ nop
@@ -535,12 +537,12 @@ glabel menu_gameselect_func_5A8
 /* 0638 */ bnel   $at, $zero, .LE04
 /* 063C */ lw     $ra, 0x44($sp)
 .L640:
-/* 0640 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0640 */ lw     $t9, GOT_viGetSize($gp)
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ lw     $gp, 0x40($sp)
 /* 0650 */ or     $s0, $v0, $zero
-/* 0654 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0654 */ lw     $t9, GOT_viGetSize($gp)
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ lw     $gp, 0x40($sp)
@@ -555,16 +557,16 @@ glabel menu_gameselect_func_5A8
 /* 0684 */ or     $a2, $zero, $zero
 /* 0688 */ lw     $gp, 0x40($sp)
 /* 068C */ addiu  $a0, $zero, 0x1
-/* 0690 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0690 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 0694 */ jalr   $t9
 /* 0698 */ nop
 /* 069C */ lw     $gp, 0x40($sp)
-/* 06A0 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 06A0 */ lw     $t9, GOT_viGetSize($gp)
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x40($sp)
 /* 06B0 */ or     $s0, $v0, $zero
-/* 06B4 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 06B4 */ lw     $t9, GOT_viGetSize($gp)
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
 /* 06C0 */ lw     $gp, 0x40($sp)
@@ -579,7 +581,7 @@ glabel menu_gameselect_func_5A8
 /* 06E4 */ or     $a2, $zero, $zero
 /* 06E8 */ lw     $gp, 0x40($sp)
 /* 06EC */ addiu  $a0, $zero, 0x3
-/* 06F0 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 06F0 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 06F4 */ jalr   $t9
 /* 06F8 */ nop
 /* 06FC */ lw     $gp, 0x40($sp)
@@ -650,13 +652,13 @@ glabel menu_gameselect_func_5A8
 /* 07FC */ lw     $gp, 0x40($sp)
 /* 0800 */ addiu  $a0, $zero, 0x1
 /* 0804 */ or     $a1, $zero, $zero
-/* 0808 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0808 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ lw     $gp, 0x40($sp)
 /* 0818 */ addiu  $a0, $zero, 0x3
 /* 081C */ or     $a1, $zero, $zero
-/* 0820 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0820 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0824 */ jalr   $t9
 /* 0828 */ nop
 /* 082C */ lw     $gp, 0x40($sp)
@@ -699,7 +701,7 @@ glabel menu_gameselect_func_5A8
 /* 08BC */ lw     $gp, 0x40($sp)
 /* 08C0 */ addiu  $t7, $zero, 0x1
 /* 08C4 */ sw     $t7, 0x10($sp)
-/* 08C8 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 08C8 */ lw     $t9, GOT_fontAddText($gp)
 /* 08CC */ addiu  $a0, $zero, 0x1
 /* 08D0 */ addiu  $a1, $zero, 0x4B
 /* 08D4 */ or     $a2, $s4, $zero
@@ -716,7 +718,7 @@ glabel menu_gameselect_func_5A8
 /* 0900 */ lw     $gp, 0x40($sp)
 /* 0904 */ addiu  $t1, $zero, 0x1
 /* 0908 */ sw     $t1, 0x10($sp)
-/* 090C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 090C */ lw     $t9, GOT_fontAddText($gp)
 /* 0910 */ addiu  $a0, $zero, 0x3
 /* 0914 */ addiu  $a1, $zero, 0x2
 /* 0918 */ or     $a2, $s4, $zero
@@ -767,7 +769,7 @@ glabel menu_gameselect_func_5A8
 /* 09C4 */ lw     $gp, 0x40($sp)
 /* 09C8 */ addiu  $s3, $s4, -0x2
 /* 09CC */ addiu  $t6, $zero, 0x1
-/* 09D0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 09D0 */ lw     $t9, GOT_fontAddText($gp)
 /* 09D4 */ sw     $t6, 0x10($sp)
 /* 09D8 */ or     $a2, $s3, $zero
 /* 09DC */ addiu  $a0, $zero, 0x1
@@ -785,7 +787,7 @@ glabel menu_gameselect_func_5A8
 /* 0A0C */ lw     $gp, 0x40($sp)
 /* 0A10 */ addiu  $t0, $zero, 0x1
 /* 0A14 */ sw     $t0, 0x10($sp)
-/* 0A18 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0A18 */ lw     $t9, GOT_fontAddText($gp)
 /* 0A1C */ addiu  $a0, $zero, 0x3
 /* 0A20 */ or     $a1, $zero, $zero
 /* 0A24 */ or     $a2, $s3, $zero
@@ -815,14 +817,14 @@ glabel menu_gameselect_func_5A8
 /* 0A7C */ addu   $t1, $t1, $v0
 /* 0A80 */ sll    $t1, $t1, 1
 /* 0A84 */ addiu  $t2, $t2, %lo(bss_0)
-/* 0A88 */ addiu  $t9, $t9, %lo(menu_gameselect_func_22FC)
+/* 0A88 */ addiu  $t9, $t9, %lo(menuGameselectDrawSlot)
 /* 0A8C */ addu   $a3, $t1, $t2
 /* 0A90 */ lh     $a1, %lo(bss_3A)($a1)
 /* 0A94 */ jalr   $t9
 /* 0A98 */ lh     $a2, %lo(bss_3C)($a2)
 /* 0A9C */ lw     $gp, 0x40($sp)
 .LAA0:
-/* 0AA0 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0AA0 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0AA4 */ addiu  $a0, $zero, 0x1
 /* 0AA8 */ or     $a1, $zero, $zero
 /* 0AAC */ jalr   $t9
@@ -852,7 +854,7 @@ glabel menu_gameselect_func_5A8
 /* 0B0C */ addiu  $a1, $zero, 0x140
 /* 0B10 */ addiu  $a2, $zero, 0x195
 /* 0B14 */ addu   $t0, $t6, $t9
-/* 0B18 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0B18 */ lw     $t9, GOT_fontAddText($gp)
 /* 0B1C */ lw     $a3, 0x0($t0)
 /* 0B20 */ sw     $t2, 0x14($sp)
 /* 0B24 */ jalr   $t9
@@ -876,7 +878,7 @@ glabel menu_gameselect_func_5A8
 /* 0B6C */ addiu  $t1, $zero, 0x2
 /* 0B70 */ sll    $t9, $t6, 2
 /* 0B74 */ addu   $t0, $t7, $t9
-/* 0B78 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0B78 */ lw     $t9, GOT_fontAddText($gp)
 /* 0B7C */ lw     $a3, 0x0($t0)
 /* 0B80 */ addiu  $t2, $zero, 0x4
 /* 0B84 */ sw     $t2, 0x14($sp)
@@ -887,12 +889,12 @@ glabel menu_gameselect_func_5A8
 /* 0B98 */ addiu  $a2, $zero, 0x193
 /* 0B9C */ lw     $gp, 0x40($sp)
 .LBA0:
-/* 0BA0 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0BA0 */ lw     $t9, GOT_viGetSize($gp)
 /* 0BA4 */ jalr   $t9
 /* 0BA8 */ nop
 /* 0BAC */ lw     $gp, 0x40($sp)
 /* 0BB0 */ or     $s0, $v0, $zero
-/* 0BB4 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0BB4 */ lw     $t9, GOT_viGetSize($gp)
 /* 0BB8 */ jalr   $t9
 /* 0BBC */ nop
 /* 0BC0 */ lw     $gp, 0x40($sp)
@@ -907,13 +909,13 @@ glabel menu_gameselect_func_5A8
 /* 0BE4 */ or     $a2, $zero, $zero
 /* 0BE8 */ lw     $gp, 0x40($sp)
 /* 0BEC */ addiu  $a0, $zero, 0x2
-/* 0BF0 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0BF0 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 0BF4 */ jalr   $t9
 /* 0BF8 */ nop
 /* 0BFC */ lw     $gp, 0x40($sp)
 /* 0C00 */ addiu  $a0, $zero, 0x2
 /* 0C04 */ addiu  $a1, $zero, 0x4
-/* 0C08 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0C08 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0C0C */ jalr   $t9
 /* 0C10 */ nop
 /* 0C14 */ lw     $gp, 0x40($sp)
@@ -939,7 +941,7 @@ glabel menu_gameselect_func_5A8
 /* 0C64 */ addiu  $t1, $zero, 0x1
 /* 0C68 */ sll    $t9, $t7, 2
 /* 0C6C */ addu   $t0, $t8, $t9
-/* 0C70 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0C70 */ lw     $t9, GOT_fontAddText($gp)
 /* 0C74 */ lw     $a3, 0x0($t0)
 /* 0C78 */ sw     $zero, 0x14($sp)
 /* 0C7C */ sw     $t1, 0x10($sp)
@@ -967,7 +969,7 @@ glabel menu_gameselect_func_5A8
 /* 0CD4 */ sll    $t8, $t7, 2
 /* 0CD8 */ addu   $t9, $t5, $t8
 /* 0CDC */ lw     $a3, 0x0($t9)
-/* 0CE0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0CE0 */ lw     $t9, GOT_fontAddText($gp)
 /* 0CE4 */ sw     $zero, 0x14($sp)
 /* 0CE8 */ sw     $t0, 0x10($sp)
 /* 0CEC */ addiu  $a0, $zero, 0x2
@@ -977,7 +979,7 @@ glabel menu_gameselect_func_5A8
 /* 0CFC */ lw     $gp, 0x40($sp)
 /* 0D00 */ lw     $a0, 0x80($sp)
 /* 0D04 */ or     $a1, $zero, $zero
-/* 0D08 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0D08 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0D0C */ or     $a2, $zero, $zero
 /* 0D10 */ addiu  $a3, $zero, 0x2
 /* 0D14 */ jalr   $t9
@@ -985,7 +987,7 @@ glabel menu_gameselect_func_5A8
 /* 0D1C */ b      .LD7C
 /* 0D20 */ lw     $gp, 0x40($sp)
 .LD24:
-/* 0D24 */ lw     $t9, GOT_func_80010158($gp)
+/* 0D24 */ lw     $t9, GOT_menuGetBounds($gp)
 /* 0D28 */ addiu  $a1, $sp, 0x6C
 /* 0D2C */ addiu  $a2, $sp, 0x78
 /* 0D30 */ jalr   $t9
@@ -993,7 +995,7 @@ glabel menu_gameselect_func_5A8
 /* 0D38 */ lw     $gp, 0x40($sp)
 /* 0D3C */ lw     $t1, 0x78($sp)
 /* 0D40 */ lw     $t2, 0x74($sp)
-/* 0D44 */ lw     $t9, GOT_func_800382AC($gp)
+/* 0D44 */ lw     $t9, GOT_texDrawRectRows($gp)
 /* 0D48 */ lw     $a1, GOT_bss($gp)
 /* 0D4C */ addiu  $t3, $zero, 0xFF
 /* 0D50 */ addiu  $t4, $zero, 0x2
@@ -1018,7 +1020,7 @@ glabel menu_gameselect_func_5A8
 /* 0D98 */ lw     $gp, 0x40($sp)
 /* 0D9C */ lw     $a0, 0x80($sp)
 /* 0DA0 */ or     $a1, $zero, $zero
-/* 0DA4 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0DA4 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0DA8 */ or     $a2, $zero, $zero
 /* 0DAC */ addiu  $a3, $zero, 0x1
 /* 0DB0 */ jalr   $t9
@@ -1026,7 +1028,7 @@ glabel menu_gameselect_func_5A8
 /* 0DB8 */ lw     $gp, 0x40($sp)
 /* 0DBC */ lw     $a0, 0x80($sp)
 /* 0DC0 */ or     $a1, $zero, $zero
-/* 0DC4 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0DC4 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0DC8 */ or     $a2, $zero, $zero
 /* 0DCC */ addiu  $a3, $zero, 0x3
 /* 0DD0 */ jalr   $t9
@@ -1053,7 +1055,8 @@ glabel menu_gameselect_func_5A8
 /* 0E20 */ jr     $ra
 /* 0E24 */ addiu  $sp, $sp, 0x80
 
-glabel menu_gameselect_func_E28
+# Frees text, list and textures.
+glabel menuGameselectFree
 /* 0E28 */ lui    $gp, 0x0
 /* 0E2C */ ori    $gp, $gp, 0x0
 /* 0E30 */ nop
@@ -1098,7 +1101,7 @@ glabel menu_gameselect_func_E28
 .LEC4:
 /* 0EC4 */ beql   $a0, $zero, .LEE4
 /* 0EC8 */ addiu  $s0, $s0, 0x4
-/* 0ECC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0ECC */ lw     $t9, GOT_texFree($gp)
 /* 0ED0 */ jalr   $t9
 /* 0ED4 */ nop
 /* 0ED8 */ lw     $gp, 0x20($sp)
@@ -1116,7 +1119,7 @@ glabel menu_gameselect_func_E28
 .LF04:
 /* 0F04 */ beql   $a0, $zero, .LF24
 /* 0F08 */ addiu  $s0, $s0, 0x4
-/* 0F0C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0F0C */ lw     $t9, GOT_texFree($gp)
 /* 0F10 */ jalr   $t9
 /* 0F14 */ nop
 /* 0F18 */ lw     $gp, 0x20($sp)
@@ -1125,17 +1128,17 @@ glabel menu_gameselect_func_E28
 .LF24:
 /* 0F24 */ bnel   $s0, $s1, .LF04
 /* 0F28 */ lw     $a0, 0x0($s0)
-/* 0F2C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0F2C */ lw     $t9, GOT_texFree($gp)
 /* 0F30 */ lw     $a0, GOT_bss($gp)
 /* 0F34 */ jalr   $t9
 /* 0F38 */ lw     $a0, %lo(bss_50)($a0)
 /* 0F3C */ lw     $gp, 0x20($sp)
-/* 0F40 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0F40 */ lw     $t9, GOT_texFree($gp)
 /* 0F44 */ lw     $a0, GOT_bss($gp)
 /* 0F48 */ jalr   $t9
 /* 0F4C */ lw     $a0, %lo(bss_54)($a0)
 /* 0F50 */ lw     $gp, 0x20($sp)
-/* 0F54 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0F54 */ lw     $t9, GOT_texFree($gp)
 /* 0F58 */ lw     $a0, GOT_bss($gp)
 /* 0F5C */ jalr   $t9
 /* 0F60 */ lw     $a0, %lo(bss_58)($a0)
@@ -1158,7 +1161,7 @@ glabel menu_gameselect_func_E28
 /* 0FA4 */ jalr   $t9
 /* 0FA8 */ nop
 /* 0FAC */ lw     $gp, 0x20($sp)
-/* 0FB0 */ lw     $t9, GOT_func_80014B6C($gp)
+/* 0FB0 */ lw     $t9, GOT_freeMenuDlls($gp)
 /* 0FB4 */ jalr   $t9
 /* 0FB8 */ nop
 /* 0FBC */ lw     $gp, 0x20($sp)
@@ -1169,7 +1172,8 @@ glabel menu_gameselect_func_E28
 /* 0FCC */ jr     $ra
 /* 0FD0 */ addiu  $sp, $sp, 0x28
 
-glabel menu_gameselect_func_FD4
+# Page 0: the three slots, copy and erase.
+glabel menuGameselectOpenSlots
 /* 0FD4 */ lui    $gp, 0x0
 /* 0FD8 */ ori    $gp, $gp, 0x0
 /* 0FDC */ nop
@@ -1205,13 +1209,13 @@ glabel menu_gameselect_func_FD4
 /* 1050 */ sll    $t2, $t2, 2
 /* 1054 */ addiu  $t3, $t3, %lo(data_4D4)
 /* 1058 */ addu   $t4, $t2, $t3
-/* 105C */ addiu  $t9, $t9, %lo(menu_gameselect_func_10F4)
+/* 105C */ addiu  $t9, $t9, %lo(menuGameselectReadSlots)
 /* 1060 */ jalr   $t9
 /* 1064 */ sw     $t4, 0x44($sp)
 /* 1068 */ lw     $gp, 0x38($sp)
 /* 106C */ lw     $a0, 0x44($sp)
 /* 1070 */ lw     $t9, GOT_text($gp)
-/* 1074 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 1074 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 1078 */ jalr   $t9
 /* 107C */ nop
 /* 1080 */ lw     $v0, 0x44($sp)
@@ -1244,7 +1248,8 @@ glabel menu_gameselect_func_FD4
 /* 10EC */ jr     $ra
 /* 10F0 */ addiu  $sp, $sp, 0x48
 
-glabel menu_gameselect_func_10F4
+# Loads each slot and keeps player, name and play time.
+glabel menuGameselectReadSlots
 /* 10F4 */ lui    $gp, 0x0
 /* 10F8 */ ori    $gp, $gp, 0x0
 /* 10FC */ nop
@@ -1312,7 +1317,7 @@ glabel menu_gameselect_func_10F4
 /* 11EC */ addiu  $a0, $zero, 0x489
 /* 11F0 */ addiu  $s2, $s0, 0xC
 /* 11F4 */ sb     $t7, 0x1($s0)
-/* 11F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 11F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 11FC */ addiu  $s3, $s0, 0x4
 /* 1200 */ addiu  $s4, $s0, 0x6
 /* 1204 */ jalr   $t9
@@ -1366,7 +1371,8 @@ glabel menu_gameselect_func_10F4
 /* 12BC */ jr     $ra
 /* 12C0 */ addiu  $sp, $sp, 0x40
 
-glabel menu_gameselect_func_12C4
+# Page 1: PLAY THIS GAME?
+glabel menuGameselectOpenPlay
 /* 12C4 */ lui    $gp, 0x0
 /* 12C8 */ ori    $gp, $gp, 0x0
 /* 12CC */ nop
@@ -1399,7 +1405,7 @@ glabel menu_gameselect_func_12C4
 /* 1334 */ sll    $t2, $t2, 2
 /* 1338 */ addiu  $t3, $t3, %lo(data_4D4)
 /* 133C */ addu   $a0, $t2, $t3
-/* 1340 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 1340 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 1344 */ jalr   $t9
 /* 1348 */ sw     $a0, 0x44($sp)
 /* 134C */ lw     $v0, 0x44($sp)
@@ -1432,7 +1438,8 @@ glabel menu_gameselect_func_12C4
 /* 13B8 */ jr     $ra
 /* 13BC */ addiu  $sp, $sp, 0x48
 
-glabel menu_gameselect_func_13C0
+# Page 2: which slot to copy.
+glabel menuGameselectOpenCopyFrom
 /* 13C0 */ lui    $gp, 0x0
 /* 13C4 */ ori    $gp, $gp, 0x0
 /* 13C8 */ nop
@@ -1495,7 +1502,7 @@ glabel menu_gameselect_func_13C0
 /* 149C */ addiu  $a0, $a0, 0x12
 /* 14A0 */ lw     $t9, GOT_text($gp)
 /* 14A4 */ or     $a0, $s0, $zero
-/* 14A8 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 14A8 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 14AC */ jalr   $t9
 /* 14B0 */ nop
 /* 14B4 */ lw     $gp, 0x38($sp)
@@ -1528,7 +1535,8 @@ glabel menu_gameselect_func_13C0
 /* 1520 */ jr     $ra
 /* 1524 */ addiu  $sp, $sp, 0x40
 
-glabel menu_gameselect_func_1528
+# Page 3: where to copy it; leaves out the source.
+glabel menuGameselectOpenCopyTo
 /* 1528 */ lui    $gp, 0x0
 /* 152C */ ori    $gp, $gp, 0x0
 /* 1530 */ nop
@@ -1610,7 +1618,7 @@ glabel menu_gameselect_func_1528
 /* 164C */ lb     $t7, 0x0($t0)
 /* 1650 */ lw     $t9, GOT_text($gp)
 /* 1654 */ or     $a0, $s0, $zero
-/* 1658 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 1658 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 165C */ jalr   $t9
 /* 1660 */ nop
 /* 1664 */ lw     $gp, 0x38($sp)
@@ -1643,7 +1651,8 @@ glabel menu_gameselect_func_1528
 /* 16D0 */ jr     $ra
 /* 16D4 */ addiu  $sp, $sp, 0x40
 
-glabel menu_gameselect_func_16D8
+# Page 4: copy, yes or no.
+glabel menuGameselectOpenCopyConfirm
 /* 16D8 */ lui    $gp, 0x0
 /* 16DC */ ori    $gp, $gp, 0x0
 /* 16E0 */ nop
@@ -1676,7 +1685,7 @@ glabel menu_gameselect_func_16D8
 /* 1748 */ sll    $t2, $t2, 2
 /* 174C */ addiu  $t3, $t3, %lo(data_4D4)
 /* 1750 */ addu   $a0, $t2, $t3
-/* 1754 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 1754 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 1758 */ jalr   $t9
 /* 175C */ sw     $a0, 0x44($sp)
 /* 1760 */ lw     $v0, 0x44($sp)
@@ -1709,7 +1718,8 @@ glabel menu_gameselect_func_16D8
 /* 17CC */ jr     $ra
 /* 17D0 */ addiu  $sp, $sp, 0x48
 
-glabel menu_gameselect_func_17D4
+# Page 5: which slot to erase.
+glabel menuGameselectOpenErase
 /* 17D4 */ lui    $gp, 0x0
 /* 17D8 */ ori    $gp, $gp, 0x0
 /* 17DC */ nop
@@ -1746,7 +1756,7 @@ glabel menu_gameselect_func_17D4
 /* 1854 */ sll    $t3, $t3, 2
 /* 1858 */ addiu  $t4, $t4, %lo(data_4D4)
 /* 185C */ addu   $s0, $t3, $t4
-/* 1860 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 1860 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 1864 */ jalr   $t9
 /* 1868 */ or     $a0, $s0, $zero
 /* 186C */ lw     $gp, 0x38($sp)
@@ -1804,7 +1814,8 @@ glabel menu_gameselect_func_17D4
 /* 1930 */ jr     $ra
 /* 1934 */ addiu  $sp, $sp, 0x40
 
-glabel menu_gameselect_func_1938
+# Page 6: erase, yes or no.
+glabel menuGameselectOpenEraseConfirm
 /* 1938 */ lui    $gp, 0x0
 /* 193C */ ori    $gp, $gp, 0x0
 /* 1940 */ nop
@@ -1837,7 +1848,7 @@ glabel menu_gameselect_func_1938
 /* 19A8 */ sll    $t2, $t2, 2
 /* 19AC */ addiu  $t3, $t3, %lo(data_4D4)
 /* 19B0 */ addu   $a0, $t2, $t3
-/* 19B4 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 19B4 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 19B8 */ jalr   $t9
 /* 19BC */ sw     $a0, 0x44($sp)
 /* 19C0 */ lw     $v0, 0x44($sp)
@@ -1870,7 +1881,8 @@ glabel menu_gameselect_func_1938
 /* 1A2C */ jr     $ra
 /* 1A30 */ addiu  $sp, $sp, 0x48
 
-glabel menu_gameselect_func_1A34
+# Page 7: the last tasks, before the game goes on.
+glabel menuGameselectOpenTasks
 /* 1A34 */ lui    $gp, 0x0
 /* 1A38 */ ori    $gp, $gp, 0x0
 /* 1A3C */ nop
@@ -1903,7 +1915,7 @@ glabel menu_gameselect_func_1A34
 /* 1AA4 */ sll    $t2, $t2, 2
 /* 1AA8 */ addiu  $t3, $t3, %lo(data_4D4)
 /* 1AAC */ addu   $a0, $t2, $t3
-/* 1AB0 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1B34)
+/* 1AB0 */ addiu  $t9, $t9, %lo(menuGameselectSetTexts)
 /* 1AB4 */ jalr   $t9
 /* 1AB8 */ sw     $a0, 0x44($sp)
 /* 1ABC */ lw     $v0, 0x44($sp)
@@ -1937,7 +1949,8 @@ glabel menu_gameselect_func_1A34
 /* 1B2C */ jr     $ra
 /* 1B30 */ addiu  $sp, $sp, 0x48
 
-glabel menu_gameselect_func_1B34
+# Texts and slot names of a page.
+glabel menuGameselectSetTexts
 /* 1B34 */ lui    $gp, 0x0
 /* 1B38 */ ori    $gp, $gp, 0x0
 /* 1B3C */ nop
@@ -2034,7 +2047,8 @@ glabel menu_gameselect_func_1B34
 /* 1C94 */ jr     $ra
 /* 1C98 */ addiu  $sp, $sp, 0x8
 
-glabel menu_gameselect_func_1C9C
+# Answer on page 0.
+glabel menuGameselectSlotsChosen
 /* 1C9C */ lui    $gp, 0x0
 /* 1CA0 */ ori    $gp, $gp, 0x0
 /* 1CA4 */ nop
@@ -2049,7 +2063,7 @@ glabel menu_gameselect_func_1C9C
 /* 1CC8 */ bnel   $a0, $at, .L1DB4
 /* 1CCC */ lw     $ra, 0x1C($sp)
 /* 1CD0 */ lw     $t9, GOT_text($gp)
-/* 1CD4 */ addiu  $t9, $t9, %lo(menu_gameselect_func_17D4)
+/* 1CD4 */ addiu  $t9, $t9, %lo(menuGameselectOpenErase)
 /* 1CD8 */ jalr   $t9
 /* 1CDC */ nop
 /* 1CE0 */ b      .L1DB0
@@ -2059,7 +2073,7 @@ glabel menu_gameselect_func_1C9C
 /* 1CEC */ bnel   $a0, $at, .L1DB4
 /* 1CF0 */ lw     $ra, 0x1C($sp)
 /* 1CF4 */ lw     $t9, GOT_text($gp)
-/* 1CF8 */ addiu  $t9, $t9, %lo(menu_gameselect_func_13C0)
+/* 1CF8 */ addiu  $t9, $t9, %lo(menuGameselectOpenCopyFrom)
 /* 1CFC */ jalr   $t9
 /* 1D00 */ nop
 /* 1D04 */ b      .L1DB0
@@ -2079,7 +2093,7 @@ glabel menu_gameselect_func_1C9C
 /* 1D38 */ lw     $t9, GOT_text($gp)
 /* 1D3C */ or     $a0, $zero, $zero
 /* 1D40 */ sw     $a1, 0x24($sp)
-/* 1D44 */ addiu  $t9, $t9, %lo(menu_gameselect_func_E28)
+/* 1D44 */ addiu  $t9, $t9, %lo(menuGameselectFree)
 /* 1D48 */ jalr   $t9
 /* 1D4C */ nop
 /* 1D50 */ lw     $gp, 0x18($sp)
@@ -2089,7 +2103,7 @@ glabel menu_gameselect_func_1C9C
 /* 1D60 */ nop
 /* 1D64 */ lw     $gp, 0x18($sp)
 /* 1D68 */ addiu  $a0, $zero, 0x6
-/* 1D6C */ lw     $t9, GOT_func_8000F404($gp)
+/* 1D6C */ lw     $t9, GOT_menuRequest($gp)
 /* 1D70 */ jalr   $t9
 /* 1D74 */ nop
 /* 1D78 */ b      .L1DB0
@@ -2101,7 +2115,7 @@ glabel menu_gameselect_func_1C9C
 /* 1D8C */ sb     $a1, %lo(data_548)($at)
 /* 1D90 */ lw     $at, GOT_bss($gp)
 /* 1D94 */ addiu  $t1, $zero, 0xB3
-/* 1D98 */ addiu  $t9, $t9, %lo(menu_gameselect_func_12C4)
+/* 1D98 */ addiu  $t9, $t9, %lo(menuGameselectOpenPlay)
 /* 1D9C */ sh     $t0, %lo(bss_3A)($at)
 /* 1DA0 */ lw     $at, GOT_bss($gp)
 /* 1DA4 */ jalr   $t9
@@ -2114,7 +2128,8 @@ glabel menu_gameselect_func_1C9C
 /* 1DB8 */ jr     $ra
 /* 1DBC */ nop
 
-glabel menu_gameselect_func_1DC0
+# Answer on page 1: loads the slot.
+glabel menuGameselectPlayChosen
 /* 1DC0 */ lui    $gp, 0x0
 /* 1DC4 */ ori    $gp, $gp, 0x0
 /* 1DC8 */ nop
@@ -2128,7 +2143,7 @@ glabel menu_gameselect_func_1DC0
 .L1DE8:
 /* 1DE8 */ lw     $t9, GOT_text($gp)
 /* 1DEC */ or     $a0, $zero, $zero
-/* 1DF0 */ addiu  $t9, $t9, %lo(menu_gameselect_func_FD4)
+/* 1DF0 */ addiu  $t9, $t9, %lo(menuGameselectOpenSlots)
 /* 1DF4 */ jalr   $t9
 /* 1DF8 */ nop
 /* 1DFC */ b      .L1F3C
@@ -2160,7 +2175,7 @@ glabel menu_gameselect_func_1DC0
 /* 1E60 */ beqz   $v0, .L1E80
 /* 1E64 */ lw     $gp, 0x18($sp)
 /* 1E68 */ lw     $t9, GOT_text($gp)
-/* 1E6C */ addiu  $t9, $t9, %lo(menu_gameselect_func_1A34)
+/* 1E6C */ addiu  $t9, $t9, %lo(menuGameselectOpenTasks)
 /* 1E70 */ jalr   $t9
 /* 1E74 */ nop
 /* 1E78 */ b      .L1F3C
@@ -2219,7 +2234,8 @@ glabel menu_gameselect_func_1DC0
 /* 1F44 */ jr     $ra
 /* 1F48 */ nop
 
-glabel menu_gameselect_func_1F4C
+# Answer on page 7: fades out and starts.
+glabel menuGameselectTasksChosen
 /* 1F4C */ lui    $gp, 0x0
 /* 1F50 */ ori    $gp, $gp, 0x0
 /* 1F54 */ nop
@@ -2234,7 +2250,7 @@ glabel menu_gameselect_func_1F4C
 /* 1F78 */ sb     $a1, %lo(data_548)($at)
 /* 1F7C */ lw     $at, GOT_bss($gp)
 /* 1F80 */ addiu  $t7, $zero, 0xB3
-/* 1F84 */ addiu  $t9, $t9, %lo(menu_gameselect_func_12C4)
+/* 1F84 */ addiu  $t9, $t9, %lo(menuGameselectOpenPlay)
 /* 1F88 */ sh     $t6, %lo(bss_3A)($at)
 /* 1F8C */ lw     $at, GOT_bss($gp)
 /* 1F90 */ jalr   $t9
@@ -2298,7 +2314,8 @@ glabel menu_gameselect_func_1F4C
 /* 206C */ jr     $ra
 /* 2070 */ nop
 
-glabel menu_gameselect_func_2074
+# Answer on page 2.
+glabel menuGameselectCopyFromChosen
 /* 2074 */ lui    $gp, 0x0
 /* 2078 */ ori    $gp, $gp, 0x0
 /* 207C */ nop
@@ -2309,7 +2326,7 @@ glabel menu_gameselect_func_2074
 /* 2090 */ nop
 /* 2094 */ lw     $t9, GOT_text($gp)
 /* 2098 */ or     $a0, $zero, $zero
-/* 209C */ addiu  $t9, $t9, %lo(menu_gameselect_func_FD4)
+/* 209C */ addiu  $t9, $t9, %lo(menuGameselectOpenSlots)
 /* 20A0 */ jalr   $t9
 /* 20A4 */ nop
 /* 20A8 */ b      .L20E0
@@ -2321,7 +2338,7 @@ glabel menu_gameselect_func_2074
 /* 20BC */ sb     $a1, %lo(data_548)($at)
 /* 20C0 */ lw     $at, GOT_bss($gp)
 /* 20C4 */ addiu  $t7, $zero, 0x92
-/* 20C8 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1528)
+/* 20C8 */ addiu  $t9, $t9, %lo(menuGameselectOpenCopyTo)
 /* 20CC */ sh     $t6, %lo(bss_3A)($at)
 /* 20D0 */ lw     $at, GOT_bss($gp)
 /* 20D4 */ jalr   $t9
@@ -2333,7 +2350,8 @@ glabel menu_gameselect_func_2074
 /* 20E8 */ jr     $ra
 /* 20EC */ nop
 
-glabel menu_gameselect_func_20F0
+# Answer on page 3.
+glabel menuGameselectCopyToChosen
 /* 20F0 */ lui    $gp, 0x0
 /* 20F4 */ ori    $gp, $gp, 0x0
 /* 20F8 */ nop
@@ -2343,7 +2361,7 @@ glabel menu_gameselect_func_20F0
 /* 2108 */ bnez   $a0, .L2128
 /* 210C */ nop
 /* 2110 */ lw     $t9, GOT_text($gp)
-/* 2114 */ addiu  $t9, $t9, %lo(menu_gameselect_func_13C0)
+/* 2114 */ addiu  $t9, $t9, %lo(menuGameselectOpenCopyFrom)
 /* 2118 */ jalr   $t9
 /* 211C */ nop
 /* 2120 */ b      .L2150
@@ -2355,7 +2373,7 @@ glabel menu_gameselect_func_20F0
 /* 2134 */ addiu  $t6, $t6, %lo(bss_36)
 /* 2138 */ addu   $t7, $a1, $t6
 /* 213C */ lb     $t8, 0x0($t7)
-/* 2140 */ addiu  $t9, $t9, %lo(menu_gameselect_func_16D8)
+/* 2140 */ addiu  $t9, $t9, %lo(menuGameselectOpenCopyConfirm)
 /* 2144 */ jalr   $t9
 /* 2148 */ sb     $t8, %lo(data_54C)($at)
 /* 214C */ lw     $gp, 0x18($sp)
@@ -2365,7 +2383,8 @@ glabel menu_gameselect_func_20F0
 /* 2158 */ jr     $ra
 /* 215C */ nop
 
-glabel menu_gameselect_func_2160
+# Answer on page 4: copies the slot.
+glabel menuGameselectCopyConfirmed
 /* 2160 */ lui    $gp, 0x0
 /* 2164 */ ori    $gp, $gp, 0x0
 /* 2168 */ nop
@@ -2378,7 +2397,7 @@ glabel menu_gameselect_func_2160
 /* 2184 */ nop
 .L2188:
 /* 2188 */ lw     $t9, GOT_text($gp)
-/* 218C */ addiu  $t9, $t9, %lo(menu_gameselect_func_1528)
+/* 218C */ addiu  $t9, $t9, %lo(menuGameselectOpenCopyTo)
 /* 2190 */ jalr   $t9
 /* 2194 */ nop
 /* 2198 */ b      .L21E4
@@ -2397,7 +2416,7 @@ glabel menu_gameselect_func_2160
 /* 21C8 */ lw     $gp, 0x18($sp)
 /* 21CC */ or     $a0, $zero, $zero
 /* 21D0 */ lw     $t9, GOT_text($gp)
-/* 21D4 */ addiu  $t9, $t9, %lo(menu_gameselect_func_FD4)
+/* 21D4 */ addiu  $t9, $t9, %lo(menuGameselectOpenSlots)
 /* 21D8 */ jalr   $t9
 /* 21DC */ nop
 /* 21E0 */ lw     $gp, 0x18($sp)
@@ -2407,7 +2426,8 @@ glabel menu_gameselect_func_2160
 /* 21EC */ jr     $ra
 /* 21F0 */ nop
 
-glabel menu_gameselect_func_21F4
+# Answer on page 5.
+glabel menuGameselectEraseChosen
 /* 21F4 */ lui    $gp, 0x0
 /* 21F8 */ ori    $gp, $gp, 0x0
 /* 21FC */ nop
@@ -2418,7 +2438,7 @@ glabel menu_gameselect_func_21F4
 /* 2210 */ nop
 /* 2214 */ lw     $t9, GOT_text($gp)
 /* 2218 */ or     $a0, $zero, $zero
-/* 221C */ addiu  $t9, $t9, %lo(menu_gameselect_func_FD4)
+/* 221C */ addiu  $t9, $t9, %lo(menuGameselectOpenSlots)
 /* 2220 */ jalr   $t9
 /* 2224 */ nop
 /* 2228 */ b      .L2260
@@ -2430,7 +2450,7 @@ glabel menu_gameselect_func_21F4
 /* 223C */ sb     $a1, %lo(data_548)($at)
 /* 2240 */ lw     $at, GOT_bss($gp)
 /* 2244 */ addiu  $t7, $zero, 0xB3
-/* 2248 */ addiu  $t9, $t9, %lo(menu_gameselect_func_1938)
+/* 2248 */ addiu  $t9, $t9, %lo(menuGameselectOpenEraseConfirm)
 /* 224C */ sh     $t6, %lo(bss_3A)($at)
 /* 2250 */ lw     $at, GOT_bss($gp)
 /* 2254 */ jalr   $t9
@@ -2442,7 +2462,8 @@ glabel menu_gameselect_func_21F4
 /* 2268 */ jr     $ra
 /* 226C */ nop
 
-glabel menu_gameselect_func_2270
+# Answer on page 6: erases the slot.
+glabel menuGameselectEraseConfirmed
 /* 2270 */ lui    $gp, 0x0
 /* 2274 */ ori    $gp, $gp, 0x0
 /* 2278 */ nop
@@ -2455,7 +2476,7 @@ glabel menu_gameselect_func_2270
 /* 2294 */ nop
 .L2298:
 /* 2298 */ lw     $t9, GOT_text($gp)
-/* 229C */ addiu  $t9, $t9, %lo(menu_gameselect_func_17D4)
+/* 229C */ addiu  $t9, $t9, %lo(menuGameselectOpenErase)
 /* 22A0 */ jalr   $t9
 /* 22A4 */ nop
 /* 22A8 */ b      .L22EC
@@ -2472,7 +2493,7 @@ glabel menu_gameselect_func_2270
 /* 22D0 */ lw     $gp, 0x18($sp)
 /* 22D4 */ or     $a0, $zero, $zero
 /* 22D8 */ lw     $t9, GOT_text($gp)
-/* 22DC */ addiu  $t9, $t9, %lo(menu_gameselect_func_FD4)
+/* 22DC */ addiu  $t9, $t9, %lo(menuGameselectOpenSlots)
 /* 22E0 */ jalr   $t9
 /* 22E4 */ nop
 /* 22E8 */ lw     $gp, 0x18($sp)
@@ -2482,7 +2503,8 @@ glabel menu_gameselect_func_2270
 /* 22F4 */ jr     $ra
 /* 22F8 */ nop
 
-glabel menu_gameselect_func_22FC
+# Draws the panel of a slot with name and play time.
+glabel menuGameselectDrawSlot
 /* 22FC */ lui    $gp, 0x0
 /* 2300 */ ori    $gp, $gp, 0x0
 /* 2304 */ nop
@@ -2584,7 +2606,7 @@ glabel menu_gameselect_func_22FC
 /* 2478 */ lw     $gp, 0x44($sp)
 /* 247C */ addiu  $a0, $zero, 0x1
 /* 2480 */ addiu  $a1, $zero, 0x4
-/* 2484 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 2484 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 2488 */ jalr   $t9
 /* 248C */ nop
 /* 2490 */ lw     $gp, 0x44($sp)
@@ -2600,7 +2622,7 @@ glabel menu_gameselect_func_22FC
 /* 24B8 */ lw     $gp, 0x44($sp)
 /* 24BC */ lw     $a2, 0x58($sp)
 /* 24C0 */ lw     $a3, 0x5C($sp)
-/* 24C4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 24C4 */ lw     $t9, GOT_fontAddText($gp)
 /* 24C8 */ addiu  $t8, $zero, 0x1
 /* 24CC */ sw     $t8, 0x10($sp)
 /* 24D0 */ addiu  $a0, $zero, 0x1
@@ -2625,7 +2647,7 @@ glabel menu_gameselect_func_22FC
 /* 251C */ lw     $gp, 0x44($sp)
 /* 2520 */ lw     $a2, 0x58($sp)
 /* 2524 */ addiu  $t1, $zero, 0x1
-/* 2528 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 2528 */ lw     $t9, GOT_fontAddText($gp)
 /* 252C */ addiu  $t2, $zero, 0x4
 /* 2530 */ sw     $t2, 0x14($sp)
 /* 2534 */ sw     $t1, 0x10($sp)
@@ -2646,7 +2668,7 @@ glabel menu_gameselect_func_22FC
 /* 2570 */ lw     $gp, 0x44($sp)
 /* 2574 */ lw     $s0, 0x58($sp)
 /* 2578 */ addiu  $t3, $zero, 0x1
-/* 257C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 257C */ lw     $t9, GOT_fontAddText($gp)
 /* 2580 */ addiu  $t4, $zero, 0x4
 /* 2584 */ addiu  $s0, $s0, 0x51
 /* 2588 */ or     $a2, $s0, $zero
@@ -2668,7 +2690,7 @@ glabel menu_gameselect_func_22FC
 /* 25C8 */ lw     $gp, 0x44($sp)
 /* 25CC */ addiu  $t5, $zero, 0x1
 /* 25D0 */ addiu  $t6, $zero, 0x4
-/* 25D4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 25D4 */ lw     $t9, GOT_fontAddText($gp)
 /* 25D8 */ sw     $t6, 0x14($sp)
 /* 25DC */ sw     $t5, 0x10($sp)
 /* 25E0 */ addiu  $a0, $zero, 0x1

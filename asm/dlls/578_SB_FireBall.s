@@ -18,10 +18,10 @@ dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
 got_import D_8008C950, 0x18
-got_import func_80022338, 0x1C
+got_import objDelete, 0x1C
 got_import D_8008C958, 0x20
 got_import func_8003E9B4, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import func_8003E9D0, 0x2C
 got_import gDLL_modgfx, 0x30
 got_import gDLL_expgfx, 0x34
@@ -143,7 +143,7 @@ glabel SB_FireBall_control
 /* 0174 */ subu   $t5, $t3, $t4
 /* 0178 */ bgez   $t5, .L194
 /* 017C */ sw     $t5, 0xDC($s0)
-/* 0180 */ lw     $t9, GOT_func_80022338($gp)
+/* 0180 */ lw     $t9, GOT_objDelete($gp)
 /* 0184 */ or     $a0, $s0, $zero
 /* 0188 */ jalr   $t9
 /* 018C */ nop
@@ -260,7 +260,7 @@ glabel SB_FireBall_print
 /* 031C */ lw     $gp, 0x20($sp)
 /* 0320 */ lui    $at, 0x3F80
 /* 0324 */ mtc1   $at, $f4
-/* 0328 */ lw     $t9, GOT_func_80035000($gp)
+/* 0328 */ lw     $t9, GOT_objDrawModel($gp)
 /* 032C */ lw     $t7, 0x38($sp)
 /* 0330 */ lw     $a0, 0x28($sp)
 /* 0334 */ lw     $a1, 0x2C($sp)

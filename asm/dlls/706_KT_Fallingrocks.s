@@ -15,11 +15,11 @@ dll_export KT_Fallingrocks_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
 got_import gDLL_partfx, 0x18
 got_import mathRnd, 0x1C
-got_import func_80014670, 0x20
+got_import bitTableSet, 0x20
 got_import gDLL_expgfx, 0x24
 dll_gp_relocs
     .word KT_Fallingrocks_control
@@ -63,13 +63,13 @@ glabel KT_Fallingrocks_control
 /* 0058 */ sw     $s3, 0x28($sp)
 /* 005C */ sw     $s2, 0x24($sp)
 /* 0060 */ sw     $s0, 0x1C($sp)
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ lw     $s6, 0x4C($s1)
 /* 006C */ jalr   $t9
 /* 0070 */ lh     $a0, 0x24($s6)
 /* 0074 */ beqz   $v0, .L168
 /* 0078 */ lw     $gp, 0x38($sp)
-/* 007C */ lw     $t9, GOT_func_80023914($gp)
+/* 007C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ beqz   $v0, .L168
@@ -123,7 +123,7 @@ glabel KT_Fallingrocks_control
 /* 0144 */ addiu  $s0, $s0, 0x1
 /* 0148 */ bne    $s0, $s5, .LB8
 /* 014C */ lw     $gp, 0x38($sp)
-/* 0150 */ lw     $t9, GOT_func_80014670($gp)
+/* 0150 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0154 */ lh     $a0, 0x24($s6)
 /* 0158 */ or     $a1, $zero, $zero
 /* 015C */ jalr   $t9

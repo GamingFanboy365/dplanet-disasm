@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800794B0
+/* Sets all channels to on with full fade values. */
+glabel n_alCSPClearMasks
     /* 7A0B0 800794B0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 7A0B4 800794B4 340EFFFF */  ori        $t6, $zero, 0xFFFF
     /* 7A0B8 800794B8 A48E0030 */  sh         $t6, 0x30($a0)
@@ -44,7 +45,7 @@ glabel func_800794B0
   .L80079530:
     /* 7A130 80079530 03E00008 */  jr         $ra
     /* 7A134 80079534 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800794B0
+endlabel n_alCSPClearMasks
 
 glabel func_80079538
     /* 7A138 80079538 27BDFFE0 */  addiu      $sp, $sp, -0x20
@@ -56,7 +57,7 @@ glabel func_80079538
     /* 7A150 80079550 00002825 */  or         $a1, $zero, $zero
     /* 7A154 80079554 240700FC */  addiu      $a3, $zero, 0xFC
     /* 7A158 80079558 AFA00010 */  sw         $zero, 0x10($sp)
-    /* 7A15C 8007955C 0C01F094 */  jal        func_8007C250
+    /* 7A15C 8007955C 0C01F094 */  jal        n_alCSPSendController
     /* 7A160 80079560 34C600B0 */   ori       $a2, $a2, 0xB0
     /* 7A164 80079564 10000001 */  b          .L8007956C
     /* 7A168 80079568 00000000 */   nop
@@ -67,7 +68,8 @@ glabel func_80079538
     /* 7A178 80079578 00000000 */   nop
 endlabel func_80079538
 
-glabel func_8007957C
+/* Sets a channel's bit in the mask and posts controller 0xFC. */
+glabel n_alCSPChlOn
     /* 7A17C 8007957C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7A180 80079580 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7A184 80079584 AFA40020 */  sw         $a0, 0x20($sp)
@@ -85,7 +87,7 @@ glabel func_8007957C
     /* 7A1B4 800795B4 8FA40020 */  lw         $a0, 0x20($sp)
     /* 7A1B8 800795B8 00002825 */  or         $a1, $zero, $zero
     /* 7A1BC 800795BC 240700FC */  addiu      $a3, $zero, 0xFC
-    /* 7A1C0 800795C0 0C01F094 */  jal        func_8007C250
+    /* 7A1C0 800795C0 0C01F094 */  jal        n_alCSPSendController
     /* 7A1C4 800795C4 34C600B0 */   ori       $a2, $a2, 0xB0
     /* 7A1C8 800795C8 10000001 */  b          .L800795D0
     /* 7A1CC 800795CC 00000000 */   nop
@@ -94,7 +96,7 @@ glabel func_8007957C
     /* 7A1D4 800795D4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7A1D8 800795D8 03E00008 */  jr         $ra
     /* 7A1DC 800795DC 00000000 */   nop
-endlabel func_8007957C
+endlabel n_alCSPChlOn
 
 glabel func_800795E0
     /* 7A1E0 800795E0 27BDFFE0 */  addiu      $sp, $sp, -0x20
@@ -109,7 +111,7 @@ glabel func_800795E0
     /* 7A204 80079604 00002825 */  or         $a1, $zero, $zero
     /* 7A208 80079608 240700FD */  addiu      $a3, $zero, 0xFD
     /* 7A20C 8007960C 34C600B0 */  ori        $a2, $a2, 0xB0
-    /* 7A210 80079610 0C01F094 */  jal        func_8007C250
+    /* 7A210 80079610 0C01F094 */  jal        n_alCSPSendController
     /* 7A214 80079614 AFAE0010 */   sw        $t6, 0x10($sp)
     /* 7A218 80079618 8FA60024 */  lw         $a2, 0x24($sp)
     /* 7A21C 8007961C 93AF002B */  lbu        $t7, 0x2B($sp)
@@ -117,7 +119,7 @@ glabel func_800795E0
     /* 7A224 80079624 00002825 */  or         $a1, $zero, $zero
     /* 7A228 80079628 240700FF */  addiu      $a3, $zero, 0xFF
     /* 7A22C 8007962C 34C600B0 */  ori        $a2, $a2, 0xB0
-    /* 7A230 80079630 0C01F094 */  jal        func_8007C250
+    /* 7A230 80079630 0C01F094 */  jal        n_alCSPSendController
     /* 7A234 80079634 AFAF0010 */   sw        $t7, 0x10($sp)
     /* 7A238 80079638 10000001 */  b          .L80079640
     /* 7A23C 8007963C 00000000 */   nop
@@ -140,7 +142,7 @@ glabel func_80079650
     /* 7A270 80079670 00002825 */  or         $a1, $zero, $zero
     /* 7A274 80079674 24070041 */  addiu      $a3, $zero, 0x41
     /* 7A278 80079678 34C600B0 */  ori        $a2, $a2, 0xB0
-    /* 7A27C 8007967C 0C01F094 */  jal        func_8007C250
+    /* 7A27C 8007967C 0C01F094 */  jal        n_alCSPSendController
     /* 7A280 80079680 AFAE0010 */   sw        $t6, 0x10($sp)
     /* 7A284 80079684 10000001 */  b          .L8007968C
     /* 7A288 80079688 00000000 */   nop
@@ -163,7 +165,7 @@ glabel func_8007969C
     /* 7A2BC 800796BC 00002825 */  or         $a1, $zero, $zero
     /* 7A2C0 800796C0 240700FC */  addiu      $a3, $zero, 0xFC
     /* 7A2C4 800796C4 34C600B0 */  ori        $a2, $a2, 0xB0
-    /* 7A2C8 800796C8 0C01F094 */  jal        func_8007C250
+    /* 7A2C8 800796C8 0C01F094 */  jal        n_alCSPSendController
     /* 7A2CC 800796CC AFAE0010 */   sw        $t6, 0x10($sp)
     /* 7A2D0 800796D0 10000001 */  b          .L800796D8
     /* 7A2D4 800796D4 00000000 */   nop

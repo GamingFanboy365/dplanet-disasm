@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_80023914, 0x14
-got_import func_800147EC, 0x18
+got_import objGetPlayer, 0x14
+got_import bitTableGet, 0x18
 got_import arctan2f, 0x1C
-got_import func_8001621C, 0x20
+got_import vec3fDistance, 0x20
 got_import func_80060B20, 0x24
-got_import func_800233F4, 0x28
-got_import func_800213EC, 0x2C
-got_import func_80035000, 0x30
+got_import objNewPlacement, 0x28
+got_import objCreate, 0x2C
+got_import objDrawModel, 0x30
 got_import dllFree, 0x34
 dll_gp_relocs
     .word DBSH_Force_setup
@@ -97,7 +97,7 @@ glabel DBSH_Force_control
 /* 00C4 */ sw     $gp, 0x28($sp)
 /* 00C8 */ sw     $s2, 0x24($sp)
 /* 00CC */ sw     $s1, 0x20($sp)
-/* 00D0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00D4 */ lw     $s1, 0xB8($s0)
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
@@ -106,7 +106,7 @@ glabel DBSH_Force_control
 /* 00E8 */ lw     $gp, 0x28($sp)
 /* 00EC */ beq    $a0, $at, .L108
 /* 00F0 */ or     $s2, $v0, $zero
-/* 00F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ beqz   $v0, .L2B8
@@ -129,7 +129,7 @@ glabel DBSH_Force_control
 /* 0140 */ lw     $gp, 0x28($sp)
 /* 0144 */ addiu  $t9, $v0, -0x7FA4
 /* 0148 */ sh     $t9, 0x0($s0)
-/* 014C */ lw     $t9, GOT_func_8001621C($gp)
+/* 014C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0150 */ addiu  $a0, $s0, 0x18
 /* 0154 */ addiu  $a1, $s2, 0x18
 /* 0158 */ jalr   $t9
@@ -189,7 +189,7 @@ glabel DBSH_Force_control
 /* 0228 */ lw     $gp, 0x28($sp)
 /* 022C */ addiu  $a0, $zero, 0x20
 /* 0230 */ addiu  $a1, $zero, 0x66
-/* 0234 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0234 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x28($sp)
@@ -216,7 +216,7 @@ glabel DBSH_Force_control
 /* 0294 */ lwc1   $f16, 0x14($s0)
 /* 0298 */ add.s  $f18, $f16, $f12
 /* 029C */ swc1   $f18, 0x10($v0)
-/* 02A0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 02A0 */ lw     $t9, GOT_objCreate($gp)
 /* 02A4 */ sw     $zero, 0x10($sp)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
@@ -245,7 +245,7 @@ glabel DBSH_Force_print
 /* 02E8 */ addiu  $sp, $sp, -0x28
 /* 02EC */ sw     $ra, 0x24($sp)
 /* 02F0 */ sw     $gp, 0x20($sp)
-/* 02F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02F8 */ lw     $t6, 0x38($sp)
 /* 02FC */ lui    $at, 0x3F80
 /* 0300 */ mtc1   $at, $f18

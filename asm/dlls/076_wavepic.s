@@ -1,54 +1,54 @@
-# DLL 76 (id 0x4C): unk
+# DLL 76 (id 0x4C): wavepic (pictures cut into waving pieces)
 # text 0x2840, rodata 0x10, data 0x2D0, bss 0x30
 .include "dll.inc"
 
 dll_header 3, 1, 1
-dll_ctor   dll76_ctor
-dll_dtor   dll76_dtor
-dll_export dll76_func_148  # 0
-dll_export dll76_func_DA4  # 1
-dll_export dll76_func_18A8  # 2
+dll_ctor   wavepic_ctor
+dll_dtor   wavepic_dtor
+dll_export wavepicCreate  # 0
+dll_export wavepicUpdate  # 1
+dll_export wavepicDraw  # 2
 dll_header_end
 
 dll_got
-got_import func_8003DA40, 0x10
+got_import texFree, 0x10
 got_import mmFree, 0x14
 got_import mmAlloc, 0x18
 got_import func_8003CD7C, 0x1C
 got_import mathRnd, 0x20
 got_import D_8008C950, 0x24
 got_import sinCosF_A, 0x28
-got_import func_80003800, 0x2C
+got_import camGetView, 0x2C
 got_import camSetActive, 0x30
 got_import func_800013F0, 0x34
-got_import func_80001400, 0x38
-got_import func_80001520, 0x3C
-got_import func_800014C0, 0x40
-got_import func_80037F9C, 0x44
+got_import camSetFov, 0x38
+got_import camSetAspect, 0x3C
+got_import camSetOrtho, 0x40
+got_import texDrawRects, 0x44
 got_import vec3fRotate, 0x48
-got_import func_800032C4, 0x4C
-got_import func_80041328, 0x50
-got_import func_80041480, 0x54
-got_import func_800412E4, 0x58
-got_import func_80041210, 0x5C
-got_import func_80041040, 0x60
-got_import func_80041118, 0x64
-got_import func_800418E8, 0x68
-got_import func_8003E18C, 0x6C
+got_import camPushTransform, 0x4C
+got_import dlSetPrimColour, 0x50
+got_import dlSetEnvColour, 0x54
+got_import dlClearGeometryFlags, 0x58
+got_import dlSetGeometryMode, 0x5C
+got_import dlSetCombine, 0x60
+got_import dlSetOtherMode, 0x64
+got_import dlTriangles, 0x68
+got_import texSetup, 0x6C
 got_import D_800BCE30, 0x70
-got_import func_800021A0, 0x74
+got_import camApply, 0x74
 dll_gp_relocs
-    .word dll76_ctor
-    .word dll76_dtor
-    .word dll76_func_148
-    .word dll76_func_DA4
-    .word dll76_func_18A8
+    .word wavepic_ctor
+    .word wavepic_dtor
+    .word wavepicCreate
+    .word wavepicUpdate
+    .word wavepicDraw
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll76_ctor
+glabel wavepic_ctor
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -69,7 +69,7 @@ glabel dll76_ctor
 /* 0040 */ jr     $ra
 /* 0044 */ nop
 
-glabel dll76_dtor
+glabel wavepic_dtor
 /* 0048 */ lui    $gp, 0x0
 /* 004C */ ori    $gp, $gp, 0x0
 /* 0050 */ nop
@@ -102,7 +102,7 @@ glabel dll76_dtor
 /* 00B8 */ blez   $t8, .LF4
 /* 00BC */ nop
 .LC0:
-/* 00C0 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00C0 */ lw     $t9, GOT_texFree($gp)
 /* 00C4 */ lw     $a0, 0x0($s0)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -140,8 +140,9 @@ glabel dll76_dtor
 /* 0140 */ jr     $ra
 /* 0144 */ addiu  $sp, $sp, 0x30
 
+# Creates an effect of pictures cut into waving pieces, in one of 8 places.
 # export 0
-glabel dll76_func_148
+glabel wavepicCreate
 /* 0148 */ lui    $gp, 0x0
 /* 014C */ ori    $gp, $gp, 0x0
 /* 0150 */ nop
@@ -977,8 +978,9 @@ glabel dll76_func_148
 /* 0D9C */ jr     $ra
 /* 0DA0 */ addiu  $sp, $sp, 0xB8
 
+# Per frame: colours and opacity of all points; frees effects that have ended.
 # export 1
-glabel dll76_func_DA4
+glabel wavepicUpdate
 /* 0DA4 */ lui    $gp, 0x0
 /* 0DA8 */ ori    $gp, $gp, 0x0
 /* 0DAC */ nop
@@ -1042,7 +1044,7 @@ glabel dll76_func_DA4
 /* 0E90 */ blez   $t7, .LECC
 /* 0E94 */ nop
 .LE98:
-/* 0E98 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0E98 */ lw     $t9, GOT_texFree($gp)
 /* 0E9C */ lw     $a0, 0x0($s0)
 /* 0EA0 */ jalr   $t9
 /* 0EA4 */ nop
@@ -1080,7 +1082,7 @@ glabel dll76_func_DA4
 /* 0F18 */ blez   $t8, .LF50
 /* 0F1C */ nop
 .LF20:
-/* 0F20 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0F20 */ lw     $t9, GOT_texFree($gp)
 /* 0F24 */ lw     $a0, 0x0($s0)
 /* 0F28 */ jalr   $t9
 /* 0F2C */ nop
@@ -1734,8 +1736,9 @@ glabel dll76_func_DA4
 /* 18A0 */ jr     $ra
 /* 18A4 */ addiu  $sp, $sp, 0xC0
 
+# Draws all effects with a view of their own.
 # export 2
-glabel dll76_func_18A8
+glabel wavepicDraw
 /* 18A8 */ lui    $gp, 0x0
 /* 18AC */ ori    $gp, $gp, 0x0
 /* 18B0 */ nop
@@ -1755,7 +1758,7 @@ glabel dll76_func_18A8
 /* 18E8 */ sdc1   $f22, 0x28($sp)
 /* 18EC */ sdc1   $f20, 0x20($sp)
 /* 18F0 */ sw     $a1, 0x194($sp)
-/* 18F4 */ lw     $t9, GOT_func_80003800($gp)
+/* 18F4 */ lw     $t9, GOT_camGetView($gp)
 /* 18F8 */ jalr   $t9
 /* 18FC */ nop
 /* 1900 */ lw     $gp, 0x54($sp)
@@ -1775,7 +1778,7 @@ glabel dll76_func_18A8
 /* 1934 */ jalr   $t9
 /* 1938 */ nop
 /* 193C */ lw     $gp, 0x54($sp)
-/* 1940 */ lw     $t9, GOT_func_80003800($gp)
+/* 1940 */ lw     $t9, GOT_camGetView($gp)
 /* 1944 */ jalr   $t9
 /* 1948 */ nop
 /* 194C */ lw     $gp, 0x54($sp)
@@ -1786,14 +1789,14 @@ glabel dll76_func_18A8
 /* 1960 */ lw     $gp, 0x54($sp)
 /* 1964 */ lui    $at, 0x428C
 /* 1968 */ mtc1   $at, $f12
-/* 196C */ lw     $t9, GOT_func_80001400($gp)
+/* 196C */ lw     $t9, GOT_camSetFov($gp)
 /* 1970 */ swc1   $f0, 0x110($sp)
 /* 1974 */ jalr   $t9
 /* 1978 */ nop
 /* 197C */ lw     $gp, 0x54($sp)
 /* 1980 */ lui    $at, 0x3F80
 /* 1984 */ mtc1   $at, $f20
-/* 1988 */ lw     $t9, GOT_func_80001520($gp)
+/* 1988 */ lw     $t9, GOT_camSetAspect($gp)
 /* 198C */ mov.s  $f12, $f20
 /* 1990 */ jalr   $t9
 /* 1994 */ nop
@@ -1809,7 +1812,7 @@ glabel dll76_func_18A8
 /* 19BC */ sw     $t8, 0x11C($sp)
 /* 19C0 */ lh     $t9, 0x0($s0)
 /* 19C4 */ sw     $t9, 0x118($sp)
-/* 19C8 */ lw     $t9, GOT_func_80003800($gp)
+/* 19C8 */ lw     $t9, GOT_camGetView($gp)
 /* 19CC */ lh     $t5, 0x4($s0)
 /* 19D0 */ jalr   $t9
 /* 19D4 */ sw     $t5, 0x114($sp)
@@ -1832,7 +1835,7 @@ glabel dll76_func_18A8
 /* 1A18 */ lui    $a2, 0xC2F0
 /* 1A1C */ lui    $a3, 0x42F0
 /* 1A20 */ lw     $at, GOT_ro($gp)
-/* 1A24 */ lw     $t9, GOT_func_800014C0($gp)
+/* 1A24 */ lw     $t9, GOT_camSetOrtho($gp)
 /* 1A28 */ lwc1   $f12, %lo(ro_0)($at)
 /* 1A2C */ lw     $at, GOT_ro($gp)
 /* 1A30 */ jalr   $t9
@@ -2115,7 +2118,7 @@ glabel dll76_func_18A8
 /* 1E04 */ lh     $a3, 0x2E($v0)
 /* 1E08 */ sw     $t9, 0x10($sp)
 /* 1E0C */ lh     $t5, 0x26($v0)
-/* 1E10 */ lw     $t9, GOT_func_80037F9C($gp)
+/* 1E10 */ lw     $t9, GOT_texDrawRects($gp)
 /* 1E14 */ or     $a0, $s3, $zero
 /* 1E18 */ sw     $t5, 0x14($sp)
 /* 1E1C */ lh     $t6, 0x28($v0)
@@ -2135,7 +2138,7 @@ glabel dll76_func_18A8
 /* 1E50 */ lh     $t9, 0x28($v0)
 /* 1E54 */ sw     $s0, 0x1C($sp)
 /* 1E58 */ sw     $t9, 0x18($sp)
-/* 1E5C */ lw     $t9, GOT_func_80037F9C($gp)
+/* 1E5C */ lw     $t9, GOT_texDrawRects($gp)
 /* 1E60 */ jalr   $t9
 /* 1E64 */ nop
 /* 1E68 */ lw     $gp, 0x54($sp)
@@ -2238,7 +2241,7 @@ glabel dll76_func_18A8
 /* 1FE4 */ sw     $zero, 0x14($sp)
 /* 1FE8 */ swc1   $f16, 0x10($sp)
 /* 1FEC */ subu   $t5, $t9, $t7
-/* 1FF0 */ lw     $t9, GOT_func_800032C4($gp)
+/* 1FF0 */ lw     $t9, GOT_camPushTransform($gp)
 /* 1FF4 */ sh     $t5, 0x144($sp)
 /* 1FF8 */ jalr   $t9
 /* 1FFC */ nop
@@ -2246,7 +2249,7 @@ glabel dll76_func_18A8
 /* 2004 */ lw     $gp, 0x54($sp)
 /* 2008 */ or     $a0, $s3, $zero
 /* 200C */ lw     $v0, 0x0($t6)
-/* 2010 */ lw     $t9, GOT_func_80041328($gp)
+/* 2010 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 2014 */ lbu    $a1, 0x25($v0)
 /* 2018 */ lbu    $a2, 0x27($v0)
 /* 201C */ lbu    $a3, 0x29($v0)
@@ -2255,7 +2258,7 @@ glabel dll76_func_18A8
 /* 2028 */ lw     $gp, 0x54($sp)
 /* 202C */ addiu  $t8, $zero, 0xFF
 /* 2030 */ sw     $t8, 0x10($sp)
-/* 2034 */ lw     $t9, GOT_func_80041480($gp)
+/* 2034 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 2038 */ or     $a0, $s3, $zero
 /* 203C */ addiu  $a1, $zero, 0xFF
 /* 2040 */ addiu  $a2, $zero, 0xFF
@@ -2264,7 +2267,7 @@ glabel dll76_func_18A8
 /* 204C */ lw     $gp, 0x54($sp)
 /* 2050 */ or     $a0, $s3, $zero
 /* 2054 */ addiu  $a1, $zero, 0x400
-/* 2058 */ lw     $t9, GOT_func_800412E4($gp)
+/* 2058 */ lw     $t9, GOT_dlClearGeometryFlags($gp)
 /* 205C */ jalr   $t9
 /* 2060 */ nop
 /* 2064 */ lw     $gp, 0x54($sp)
@@ -2274,7 +2277,7 @@ glabel dll76_func_18A8
 /* 2074 */ lui    $t9, 0xD900
 /* 2078 */ sw     $t9, 0x0($v0)
 /* 207C */ sw     $t7, 0x4($v0)
-/* 2080 */ lw     $t9, GOT_func_80041210($gp)
+/* 2080 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 2084 */ or     $a0, $s3, $zero
 /* 2088 */ jalr   $t9
 /* 208C */ nop
@@ -2292,7 +2295,7 @@ glabel dll76_func_18A8
 /* 20BC */ ori    $t7, $t7, 0xFFFF
 /* 20C0 */ sw     $t7, 0x4($v0)
 /* 20C4 */ sw     $t9, 0x0($v0)
-/* 20C8 */ lw     $t9, GOT_func_80041040($gp)
+/* 20C8 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 20CC */ or     $a0, $s3, $zero
 /* 20D0 */ jalr   $t9
 /* 20D4 */ nop
@@ -2304,7 +2307,7 @@ glabel dll76_func_18A8
 /* 20EC */ ori    $t5, $t5, 0x2C00
 /* 20F0 */ sw     $t5, 0x0($v0)
 /* 20F4 */ sw     $t6, 0x4($v0)
-/* 20F8 */ lw     $t9, GOT_func_80041118($gp)
+/* 20F8 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 20FC */ or     $a0, $s3, $zero
 /* 2100 */ jalr   $t9
 /* 2104 */ nop
@@ -2321,7 +2324,7 @@ glabel dll76_func_18A8
 /* 212C */ ori    $t9, $t9, 0x1803
 /* 2130 */ sw     $t9, 0x0($v0)
 /* 2134 */ sw     $t7, 0x4($v0)
-/* 2138 */ lw     $t9, GOT_func_80041040($gp)
+/* 2138 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 213C */ or     $a0, $s3, $zero
 /* 2140 */ jalr   $t9
 /* 2144 */ nop
@@ -2333,7 +2336,7 @@ glabel dll76_func_18A8
 /* 215C */ ori    $t5, $t5, 0x2C00
 /* 2160 */ sw     $t5, 0x0($v0)
 /* 2164 */ sw     $t6, 0x4($v0)
-/* 2168 */ lw     $t9, GOT_func_80041118($gp)
+/* 2168 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 216C */ or     $a0, $s3, $zero
 /* 2170 */ jalr   $t9
 /* 2174 */ nop
@@ -2346,7 +2349,7 @@ glabel dll76_func_18A8
 /* 218C */ ori    $t9, $t9, 0xFFFF
 /* 2190 */ sw     $t9, 0x4($v0)
 /* 2194 */ sw     $t8, 0x0($v0)
-/* 2198 */ lw     $t9, GOT_func_80041040($gp)
+/* 2198 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 219C */ or     $a0, $s3, $zero
 /* 21A0 */ jalr   $t9
 /* 21A4 */ nop
@@ -2358,7 +2361,7 @@ glabel dll76_func_18A8
 /* 21BC */ ori    $t7, $t7, 0x2C00
 /* 21C0 */ sw     $t7, 0x0($v0)
 /* 21C4 */ sw     $t5, 0x4($v0)
-/* 21C8 */ lw     $t9, GOT_func_80041118($gp)
+/* 21C8 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 21CC */ or     $a0, $s3, $zero
 /* 21D0 */ jalr   $t9
 /* 21D4 */ nop
@@ -2643,7 +2646,7 @@ glabel dll76_func_18A8
 /* 261C */ sw     $t6, 0x0($s3)
 /* 2620 */ sw     $t8, 0x4($v0)
 /* 2624 */ sw     $s6, 0x0($v0)
-/* 2628 */ lw     $t9, GOT_func_800418E8($gp)
+/* 2628 */ lw     $t9, GOT_dlTriangles($gp)
 /* 262C */ or     $a0, $s3, $zero
 /* 2630 */ or     $a1, $s2, $zero
 /* 2634 */ jalr   $t9
@@ -2679,7 +2682,7 @@ glabel dll76_func_18A8
 /* 26A4 */ lbu    $t7, 0x35($v0)
 /* 26A8 */ lw     $t8, 0x178($sp)
 .L26AC:
-/* 26AC */ lw     $t9, GOT_func_8003E18C($gp)
+/* 26AC */ lw     $t9, GOT_texSetup($gp)
 /* 26B0 */ or     $a0, $s3, $zero
 /* 26B4 */ lw     $a1, 0x0($t8)
 /* 26B8 */ sw     $zero, 0x18($sp)
@@ -2700,7 +2703,7 @@ glabel dll76_func_18A8
 /* 26F0 */ sw     $t5, 0x0($s3)
 /* 26F4 */ sw     $t6, 0x4($v0)
 /* 26F8 */ sw     $s6, 0x0($v0)
-/* 26FC */ lw     $t9, GOT_func_800418E8($gp)
+/* 26FC */ lw     $t9, GOT_dlTriangles($gp)
 /* 2700 */ or     $a0, $s3, $zero
 /* 2704 */ or     $a1, $s2, $zero
 /* 2708 */ jalr   $t9
@@ -2752,18 +2755,18 @@ glabel dll76_func_18A8
 /* 27B4 */ nop
 /* 27B8 */ lw     $gp, 0x54($sp)
 /* 27BC */ lwc1   $f12, 0x110($sp)
-/* 27C0 */ lw     $t9, GOT_func_80001400($gp)
+/* 27C0 */ lw     $t9, GOT_camSetFov($gp)
 /* 27C4 */ jalr   $t9
 /* 27C8 */ nop
 /* 27CC */ lw     $gp, 0x54($sp)
-/* 27D0 */ lw     $t9, GOT_func_80001520($gp)
+/* 27D0 */ lw     $t9, GOT_camSetAspect($gp)
 /* 27D4 */ lw     $at, GOT_D_800BCE30($gp)
 /* 27D8 */ jalr   $t9
 /* 27DC */ lwc1   $f12, 0x0($at)
 /* 27E0 */ lw     $gp, 0x54($sp)
 /* 27E4 */ or     $a0, $s3, $zero
 /* 27E8 */ lw     $a1, 0x194($sp)
-/* 27EC */ lw     $t9, GOT_func_800021A0($gp)
+/* 27EC */ lw     $t9, GOT_camApply($gp)
 /* 27F0 */ jalr   $t9
 /* 27F4 */ nop
 /* 27F8 */ lw     $gp, 0x54($sp)

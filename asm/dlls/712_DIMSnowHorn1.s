@@ -29,55 +29,55 @@ dll_export DIMSnowHorn1_func_3448  # 20
 dll_header_end
 
 dll_got
-got_import func_8003CDA8, 0x10
-got_import func_8003DA40, 0x14
-got_import func_80030EF0, 0x18
+got_import texLoadActual, 0x10
+got_import texFree, 0x14
+got_import objAddToGroup, 0x18
 got_import gDLL_objfsa, 0x1C
 got_import gDLL_objcollide, 0x20
 got_import menuSet, 0x24
 got_import D_8008CA24, 0x28
-got_import func_80023914, 0x2C
+got_import objGetPlayer, 0x2C
 got_import D_8008C950, 0x30
 got_import gDLL_newclouds, 0x34
-got_import func_800328F0, 0x38
-got_import func_80010D50, 0x3C
-got_import func_8001125C, 0x40
-got_import func_80014670, 0x44
-got_import func_80031238, 0x48
-got_import func_80032A08, 0x4C
+got_import objLookUpdate, 0x38
+got_import joyGetPressed, 0x3C
+got_import joyMaskButtons, 0x40
+got_import bitTableSet, 0x44
+got_import objFindNearestInGroup, 0x48
+got_import objBlinkEyes, 0x4C
 got_import mtxfFromTransform, 0x50
 got_import mtxfTransformPoint, 0x54
-got_import func_800037D8, 0x58
-got_import func_800147EC, 0x5C
-got_import func_80010FC8, 0x60
-got_import func_800110CC, 0x64
-got_import func_80010DCC, 0x68
-got_import func_80010C98, 0x6C
+got_import camGetActive, 0x58
+got_import bitTableGet, 0x5C
+got_import joyGetStickXAt, 0x60
+got_import joyGetStickYAt, 0x64
+got_import joyGetPressedAt, 0x68
+got_import joyGetButtonsAt, 0x6C
 got_import D_8008C958, 0x70
-got_import func_80041040, 0x74
-got_import func_80041118, 0x78
-got_import func_80041210, 0x7C
-got_import func_80041328, 0x80
+got_import dlSetCombine, 0x74
+got_import dlSetOtherMode, 0x78
+got_import dlSetGeometryMode, 0x7C
+got_import dlSetPrimColour, 0x80
 got_import D_80092A90, 0x84
-got_import func_80035000, 0x88
-got_import func_80031F6C, 0x8C
-got_import func_80032238, 0x90
-got_import func_80031080, 0x94
+got_import objDrawModel, 0x88
+got_import objGetAttachPoint, 0x8C
+got_import objGetAttachPoints, 0x90
+got_import objRemoveFromGroup, 0x94
 got_import func_8003DB5C, 0x98
 got_import gDLL_partfx, 0x9C
 got_import mathRnd, 0xA0
-got_import func_80032170, 0xA4
-got_import func_800321E4, 0xA8
-got_import func_800150E4, 0xAC
+got_import objGetAttachMatrix, 0xA4
+got_import objGetDefPoint, 0xA8
+got_import mtxfMulAffine, 0xAC
 got_import func_80034FF0, 0xB0
 got_import sqrtf, 0xB4
 got_import sinCosF_A, 0xB8
 got_import sinCosF_B, 0xBC
-got_import func_8001621C, 0xC0
-got_import func_80023D30, 0xC4
+got_import vec3fDistance, 0xC0
+got_import objSetAnim, 0xC4
 got_import gDLL_animseq, 0xC8
 got_import gDLL_hud, 0xCC
-got_import func_8002493C, 0xD0
+got_import objCalcAnimSpeed, 0xD0
 dll_gp_relocs
     .word DIMSnowHorn1_func_0
     .word DIMSnowHorn1_ctor
@@ -193,7 +193,7 @@ glabel DIMSnowHorn1_ctor
 /* 0114 */ addiu  $s0, $s0, %lo(bss_38)
 /* 0118 */ addiu  $s2, $s2, %lo(bss_3C)
 .L11C:
-/* 011C */ lw     $t9, GOT_func_8003CDA8($gp)
+/* 011C */ lw     $t9, GOT_texLoadActual($gp)
 /* 0120 */ lh     $a0, 0x0($s1)
 /* 0124 */ or     $a1, $zero, $zero
 /* 0128 */ jalr   $t9
@@ -228,7 +228,7 @@ glabel DIMSnowHorn1_dtor
 .L194:
 /* 0194 */ beql   $a0, $zero, .L1B0
 /* 0198 */ addiu  $s0, $s0, 0x4
-/* 019C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 019C */ lw     $t9, GOT_texFree($gp)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x20($sp)
@@ -267,7 +267,7 @@ glabel DIMSnowHorn1_setup
 /* 021C */ sw     $t9, 0xBC($s2)
 /* 0220 */ sll    $t8, $t7, 8
 /* 0224 */ sh     $t8, 0x0($s2)
-/* 0228 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0228 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $s0, 0xB8($s2)
@@ -416,7 +416,7 @@ glabel DIMSnowHorn1_control
 /* 0454 */ sw     $ra, 0x24($sp)
 /* 0458 */ sw     $gp, 0x20($sp)
 /* 045C */ sw     $s0, 0x18($sp)
-/* 0460 */ lw     $t9, GOT_func_80023914($gp)
+/* 0460 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ sw     $v0, 0x34($sp)
@@ -523,7 +523,7 @@ glabel DIMSnowHorn1_control
 /* 05E8 */ lw     $gp, 0x20($sp)
 /* 05EC */ lw     $s0, 0x44($sp)
 /* 05F0 */ or     $a0, $s1, $zero
-/* 05F4 */ lw     $t9, GOT_func_800328F0($gp)
+/* 05F4 */ lw     $t9, GOT_objLookUpdate($gp)
 /* 05F8 */ addiu  $s0, $s0, 0x804
 /* 05FC */ or     $a1, $s0, $zero
 /* 0600 */ jalr   $t9
@@ -556,14 +556,14 @@ glabel DIMSnowHorn1_control
 /* 0664 */ addiu  $at, $zero, 0x1E
 /* 0668 */ bne    $v0, $at, .L77C
 /* 066C */ lw     $gp, 0x20($sp)
-/* 0670 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0670 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0674 */ or     $a0, $zero, $zero
 /* 0678 */ jalr   $t9
 /* 067C */ nop
 /* 0680 */ andi   $t5, $v0, 0x8000
 /* 0684 */ beqz   $t5, .L77C
 /* 0688 */ lw     $gp, 0x20($sp)
-/* 068C */ lw     $t9, GOT_func_8001125C($gp)
+/* 068C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0690 */ or     $a0, $zero, $zero
 /* 0694 */ ori    $a1, $zero, 0x8000
 /* 0698 */ jalr   $t9
@@ -571,13 +571,13 @@ glabel DIMSnowHorn1_control
 /* 06A0 */ lw     $gp, 0x20($sp)
 /* 06A4 */ addiu  $a0, $zero, 0x3E3
 /* 06A8 */ addiu  $a1, $zero, 0x1
-/* 06AC */ lw     $t9, GOT_func_80014670($gp)
+/* 06AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 06B0 */ jalr   $t9
 /* 06B4 */ nop
 /* 06B8 */ lw     $gp, 0x20($sp)
 /* 06BC */ addiu  $a0, $zero, 0x5BA
 /* 06C0 */ addiu  $a1, $zero, 0x1
-/* 06C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 06C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $t7, 0x44($sp)
@@ -589,14 +589,14 @@ glabel DIMSnowHorn1_control
 .L6E8:
 /* 06E8 */ bne    $v0, $at, .L77C
 /* 06EC */ nop
-/* 06F0 */ lw     $t9, GOT_func_80010D50($gp)
+/* 06F0 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 06F4 */ or     $a0, $zero, $zero
 /* 06F8 */ jalr   $t9
 /* 06FC */ nop
 /* 0700 */ andi   $t8, $v0, 0x8000
 /* 0704 */ beqz   $t8, .L77C
 /* 0708 */ lw     $gp, 0x20($sp)
-/* 070C */ lw     $t9, GOT_func_80031238($gp)
+/* 070C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0710 */ lui    $at, 0x42C8
 /* 0714 */ mtc1   $at, $f4
 /* 0718 */ addiu  $a0, $zero, 0x15
@@ -606,7 +606,7 @@ glabel DIMSnowHorn1_control
 /* 0728 */ swc1   $f4, 0x38($sp)
 /* 072C */ beqz   $v0, .L77C
 /* 0730 */ lw     $gp, 0x20($sp)
-/* 0734 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0734 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0738 */ or     $a0, $zero, $zero
 /* 073C */ ori    $a1, $zero, 0x8000
 /* 0740 */ jalr   $t9
@@ -614,18 +614,18 @@ glabel DIMSnowHorn1_control
 /* 0748 */ lw     $gp, 0x20($sp)
 /* 074C */ addiu  $a0, $zero, 0x3E3
 /* 0750 */ or     $a1, $zero, $zero
-/* 0754 */ lw     $t9, GOT_func_80014670($gp)
+/* 0754 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0758 */ jalr   $t9
 /* 075C */ nop
 /* 0760 */ lw     $gp, 0x20($sp)
 /* 0764 */ addiu  $a0, $zero, 0x5BB
 /* 0768 */ addiu  $a1, $zero, 0x1
-/* 076C */ lw     $t9, GOT_func_80014670($gp)
+/* 076C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0770 */ jalr   $t9
 /* 0774 */ nop
 /* 0778 */ lw     $gp, 0x20($sp)
 .L77C:
-/* 077C */ lw     $t9, GOT_func_80032A08($gp)
+/* 077C */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0780 */ or     $a0, $s1, $zero
 /* 0784 */ or     $a1, $s0, $zero
 /* 0788 */ jalr   $t9
@@ -715,7 +715,7 @@ glabel DIMSnowHorn1_func_87C
 .L8C8:
 /* 08C8 */ sw     $t9, 0x28($sp)
 .L8CC:
-/* 08CC */ lw     $t9, GOT_func_800037D8($gp)
+/* 08CC */ lw     $t9, GOT_camGetActive($gp)
 /* 08D0 */ sw     $a2, 0x40($sp)
 /* 08D4 */ jalr   $t9
 /* 08D8 */ nop
@@ -732,7 +732,7 @@ glabel DIMSnowHorn1_func_87C
 /* 0904 */ addiu  $at, $zero, 0x2
 /* 0908 */ bne    $t3, $at, .LA10
 /* 090C */ sw     $t2, 0x0($s0)
-/* 0910 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0910 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0914 */ addiu  $a0, $zero, 0x3E2
 /* 0918 */ jalr   $t9
 /* 091C */ nop
@@ -743,13 +743,13 @@ glabel DIMSnowHorn1_func_87C
 /* 0930 */ subu   $t6, $t4, $t5
 /* 0934 */ sh     $t6, 0x900($s0)
 .L938:
-/* 0938 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0938 */ lw     $t9, GOT_bitTableGet($gp)
 /* 093C */ addiu  $a0, $zero, 0x3E9
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ beqz   $v0, .L970
 /* 094C */ lw     $gp, 0x20($sp)
-/* 0950 */ lw     $t9, GOT_func_80014670($gp)
+/* 0950 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0954 */ addiu  $a0, $zero, 0x3E9
 /* 0958 */ or     $a1, $zero, $zero
 /* 095C */ jalr   $t9
@@ -763,7 +763,7 @@ glabel DIMSnowHorn1_func_87C
 /* 0978 */ nop
 /* 097C */ sh     $zero, 0x900($s0)
 .L980:
-/* 0980 */ lw     $t9, GOT_func_80010FC8($gp)
+/* 0980 */ lw     $t9, GOT_joyGetStickXAt($gp)
 /* 0984 */ or     $a0, $zero, $zero
 /* 0988 */ lw     $a1, 0x40($sp)
 /* 098C */ jalr   $t9
@@ -773,7 +773,7 @@ glabel DIMSnowHorn1_func_87C
 /* 099C */ or     $a0, $zero, $zero
 /* 09A0 */ cvt.s.w $f6, $f4
 /* 09A4 */ swc1   $f6, 0x288($s0)
-/* 09A8 */ lw     $t9, GOT_func_800110CC($gp)
+/* 09A8 */ lw     $t9, GOT_joyGetStickYAt($gp)
 /* 09AC */ lw     $a1, 0x40($sp)
 /* 09B0 */ jalr   $t9
 /* 09B4 */ nop
@@ -782,14 +782,14 @@ glabel DIMSnowHorn1_func_87C
 /* 09C0 */ or     $a0, $zero, $zero
 /* 09C4 */ cvt.s.w $f10, $f8
 /* 09C8 */ swc1   $f10, 0x284($s0)
-/* 09CC */ lw     $t9, GOT_func_80010DCC($gp)
+/* 09CC */ lw     $t9, GOT_joyGetPressedAt($gp)
 /* 09D0 */ lw     $a1, 0x40($sp)
 /* 09D4 */ jalr   $t9
 /* 09D8 */ nop
 /* 09DC */ lw     $gp, 0x20($sp)
 /* 09E0 */ sw     $v0, 0x310($s0)
 /* 09E4 */ lw     $a1, 0x40($sp)
-/* 09E8 */ lw     $t9, GOT_func_80010C98($gp)
+/* 09E8 */ lw     $t9, GOT_joyGetButtonsAt($gp)
 /* 09EC */ or     $a0, $zero, $zero
 /* 09F0 */ jalr   $t9
 /* 09F4 */ nop
@@ -893,7 +893,7 @@ glabel DIMSnowHorn1_print
 /* 0B58 */ ori    $t3, $t3, 0xFFFF
 /* 0B5C */ sw     $t3, 0x4($t1)
 /* 0B60 */ sw     $t2, 0x0($t1)
-/* 0B64 */ lw     $t9, GOT_func_80041040($gp)
+/* 0B64 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0B68 */ addiu  $a0, $sp, 0x5C
 /* 0B6C */ jalr   $t9
 /* 0B70 */ nop
@@ -905,7 +905,7 @@ glabel DIMSnowHorn1_print
 /* 0B88 */ ori    $t5, $t5, 0xC00
 /* 0B8C */ sw     $t5, 0x0($t4)
 /* 0B90 */ sw     $t6, 0x4($t4)
-/* 0B94 */ lw     $t9, GOT_func_80041118($gp)
+/* 0B94 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 0B98 */ addiu  $a0, $sp, 0x5C
 /* 0B9C */ jalr   $t9
 /* 0BA0 */ nop
@@ -916,14 +916,14 @@ glabel DIMSnowHorn1_print
 /* 0BB4 */ lui    $t8, 0xD900
 /* 0BB8 */ sw     $t8, 0x0($t7)
 /* 0BBC */ sw     $t9, 0x4($t7)
-/* 0BC0 */ lw     $t9, GOT_func_80041210($gp)
+/* 0BC0 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 0BC4 */ addiu  $a0, $sp, 0x5C
 /* 0BC8 */ jalr   $t9
 /* 0BCC */ nop
 /* 0BD0 */ lw     $gp, 0x28($sp)
 /* 0BD4 */ addiu  $t0, $zero, 0xFF
 /* 0BD8 */ sw     $t0, 0x10($sp)
-/* 0BDC */ lw     $t9, GOT_func_80041328($gp)
+/* 0BDC */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0BE0 */ addiu  $a0, $sp, 0x5C
 /* 0BE4 */ addiu  $a1, $zero, 0xFF
 /* 0BE8 */ addiu  $a2, $zero, 0xFF
@@ -984,7 +984,7 @@ glabel DIMSnowHorn1_print
 /* 0CBC */ or     $a0, $s1, $zero
 /* 0CC0 */ bne    $t3, $at, .LD38
 /* 0CC4 */ lw     $a1, 0x6C($sp)
-/* 0CC8 */ lw     $t9, GOT_func_80035000($gp)
+/* 0CC8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0CCC */ lui    $at, 0x3F80
 /* 0CD0 */ mtc1   $at, $f4
 /* 0CD4 */ lw     $t5, 0x78($sp)
@@ -996,7 +996,7 @@ glabel DIMSnowHorn1_print
 /* 0CEC */ lw     $gp, 0x28($sp)
 /* 0CF0 */ addiu  $t4, $s0, 0x868
 /* 0CF4 */ sw     $t4, 0x10($sp)
-/* 0CF8 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0CF8 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0CFC */ or     $a0, $s1, $zero
 /* 0D00 */ addiu  $a1, $zero, 0x1
 /* 0D04 */ addiu  $a2, $s0, 0x860
@@ -1006,7 +1006,7 @@ glabel DIMSnowHorn1_print
 /* 0D14 */ lw     $gp, 0x28($sp)
 /* 0D18 */ or     $a0, $s1, $zero
 /* 0D1C */ addiu  $a1, $zero, 0x2
-/* 0D20 */ lw     $t9, GOT_func_80032238($gp)
+/* 0D20 */ lw     $t9, GOT_objGetAttachPoints($gp)
 /* 0D24 */ addiu  $a2, $zero, 0x4
 /* 0D28 */ addiu  $a3, $s0, 0x828
 /* 0D2C */ jalr   $t9
@@ -1022,7 +1022,7 @@ glabel DIMSnowHorn1_print
 /* 0D50 */ or     $a0, $s1, $zero
 /* 0D54 */ addiu  $t9, $s0, 0x860
 /* 0D58 */ sw     $t9, 0x3C($sp)
-/* 0D5C */ lw     $t9, GOT_func_80035000($gp)
+/* 0D5C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0D60 */ lui    $at, 0x3F80
 /* 0D64 */ mtc1   $at, $f6
 /* 0D68 */ lw     $t7, 0x78($sp)
@@ -1041,7 +1041,7 @@ glabel DIMSnowHorn1_print
 /* 0D9C */ lw     $gp, 0x28($sp)
 /* 0DA0 */ lw     $t3, 0x34($sp)
 /* 0DA4 */ or     $a0, $s1, $zero
-/* 0DA8 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0DA8 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0DAC */ addiu  $a1, $zero, 0x1
 /* 0DB0 */ lw     $a2, 0x3C($sp)
 /* 0DB4 */ lw     $a3, 0x38($sp)
@@ -1051,7 +1051,7 @@ glabel DIMSnowHorn1_print
 /* 0DC4 */ lw     $gp, 0x28($sp)
 /* 0DC8 */ or     $a0, $s1, $zero
 /* 0DCC */ addiu  $a1, $zero, 0x2
-/* 0DD0 */ lw     $t9, GOT_func_80032238($gp)
+/* 0DD0 */ lw     $t9, GOT_objGetAttachPoints($gp)
 /* 0DD4 */ addiu  $a2, $zero, 0x4
 /* 0DD8 */ lw     $a3, 0x30($sp)
 /* 0DDC */ jalr   $t9
@@ -1084,7 +1084,7 @@ glabel DIMSnowHorn1_free
 /* 0E34 */ sw     $ra, 0x1C($sp)
 /* 0E38 */ sw     $gp, 0x18($sp)
 /* 0E3C */ sw     $a1, 0x24($sp)
-/* 0E40 */ lw     $t9, GOT_func_80031080($gp)
+/* 0E40 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0E44 */ addiu  $a1, $zero, 0xB
 /* 0E48 */ jalr   $t9
 /* 0E4C */ nop
@@ -1351,7 +1351,7 @@ glabel DIMSnowHorn1_func_1150
 /* 11D8 */ lw     $gp, 0x18($sp)
 /* 11DC */ bne    $v0, $at, .L1238
 /* 11E0 */ lw     $a2, 0x20($sp)
-/* 11E4 */ lw     $t9, GOT_func_80010D50($gp)
+/* 11E4 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 11E8 */ or     $a0, $zero, $zero
 /* 11EC */ sw     $a2, 0x20($sp)
 /* 11F0 */ jalr   $t9
@@ -1360,7 +1360,7 @@ glabel DIMSnowHorn1_func_1150
 /* 11FC */ lw     $gp, 0x18($sp)
 /* 1200 */ beqz   $t2, .L1238
 /* 1204 */ lw     $a2, 0x20($sp)
-/* 1208 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1208 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 120C */ or     $a0, $zero, $zero
 /* 1210 */ ori    $a1, $zero, 0x8000
 /* 1214 */ jalr   $t9
@@ -1421,7 +1421,7 @@ glabel DIMSnowHorn1_func_1298
 /* 12C0 */ andi   $t7, $t6, 0x2
 /* 12C4 */ beqz   $t7, .L1300
 /* 12C8 */ nop
-/* 12CC */ lw     $t9, GOT_func_80014670($gp)
+/* 12CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 12D0 */ addiu  $a0, $zero, 0x3E3
 /* 12D4 */ or     $a1, $zero, $zero
 /* 12D8 */ jalr   $t9
@@ -1579,7 +1579,7 @@ glabel DIMSnowHorn1_func_14A8
 /* 14BC */ sw     $gp, 0x20($sp)
 /* 14C0 */ sw     $a0, 0x50($sp)
 /* 14C4 */ sw     $a1, 0x54($sp)
-/* 14C8 */ lw     $t9, GOT_func_80032170($gp)
+/* 14C8 */ lw     $t9, GOT_objGetAttachMatrix($gp)
 /* 14CC */ lw     $a0, 0x50($sp)
 /* 14D0 */ addiu  $a1, $zero, 0x1
 /* 14D4 */ jalr   $t9
@@ -1587,7 +1587,7 @@ glabel DIMSnowHorn1_func_14A8
 /* 14DC */ lw     $gp, 0x20($sp)
 /* 14E0 */ addiu  $t6, $sp, 0x40
 /* 14E4 */ sw     $v0, 0x4C($sp)
-/* 14E8 */ lw     $t9, GOT_func_800321E4($gp)
+/* 14E8 */ lw     $t9, GOT_objGetDefPoint($gp)
 /* 14EC */ sw     $t6, 0x10($sp)
 /* 14F0 */ lw     $a0, 0x50($sp)
 /* 14F4 */ addiu  $a1, $zero, 0x1
@@ -1618,7 +1618,7 @@ glabel DIMSnowHorn1_func_14A8
 /* 1558 */ lw     $gp, 0x20($sp)
 /* 155C */ lw     $a1, 0x4C($sp)
 /* 1560 */ lw     $a0, GOT_bss($gp)
-/* 1564 */ lw     $t9, GOT_func_800150E4($gp)
+/* 1564 */ lw     $t9, GOT_mtxfMulAffine($gp)
 /* 1568 */ addiu  $a0, $a0, %lo(bss_40)
 /* 156C */ jalr   $t9
 /* 1570 */ or     $a2, $a0, $zero
@@ -1675,7 +1675,7 @@ glabel DIMSnowHorn1_func_159C
 /* 1630 */ blez   $t2, .L1668
 /* 1634 */ nop
 .L1638:
-/* 1638 */ lw     $t9, GOT_func_80014670($gp)
+/* 1638 */ lw     $t9, GOT_bitTableSet($gp)
 /* 163C */ addiu  $a0, $zero, 0x17B
 /* 1640 */ addiu  $a1, $zero, 0x1
 /* 1644 */ jalr   $t9
@@ -1779,7 +1779,7 @@ glabel DIMSnowHorn1_func_159C
 /* 17A4 */ lw     $gp, 0x18($sp)
 /* 17A8 */ sb     $zero, 0x905($t0)
 .L17AC:
-/* 17AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 17AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 17B0 */ addiu  $a0, $zero, 0x3D8
 /* 17B4 */ sw     $t0, 0x28($sp)
 /* 17B8 */ jalr   $t9
@@ -1789,7 +1789,7 @@ glabel DIMSnowHorn1_func_159C
 /* 17C8 */ lw     $t0, 0x28($sp)
 /* 17CC */ addiu  $t2, $zero, 0x5
 /* 17D0 */ sb     $t2, 0x905($t0)
-/* 17D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 17D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 17D8 */ sw     $t0, 0x28($sp)
 /* 17DC */ addiu  $a0, $zero, 0x3D8
 /* 17E0 */ jalr   $t9
@@ -2116,14 +2116,14 @@ glabel DIMSnowHorn1_func_1C78
 /* 1C8C */ sw     $gp, 0x18($sp)
 /* 1C90 */ sw     $a0, 0x28($sp)
 /* 1C94 */ lw     $t6, 0x28($sp)
-/* 1C98 */ lw     $t9, GOT_func_80023914($gp)
+/* 1C98 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1C9C */ lw     $a2, 0xB8($t6)
 /* 1CA0 */ jalr   $t9
 /* 1CA4 */ sw     $a2, 0x24($sp)
 /* 1CA8 */ lw     $gp, 0x18($sp)
 /* 1CAC */ beqz   $v0, .L1D20
 /* 1CB0 */ lw     $a2, 0x24($sp)
-/* 1CB4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 1CB4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 1CB8 */ lw     $a1, 0x28($sp)
 /* 1CBC */ addiu  $a0, $v0, 0x18
 /* 1CC0 */ sw     $v0, 0x20($sp)
@@ -2196,7 +2196,7 @@ glabel DIMSnowHorn1_func_1D68
 /* 1DB4 */ b      .L1EA0
 /* 1DB8 */ addiu  $v0, $zero, 0x9
 .L1DBC:
-/* 1DBC */ lw     $t9, GOT_func_800147EC($gp)
+/* 1DBC */ lw     $t9, GOT_bitTableGet($gp)
 /* 1DC0 */ addiu  $a0, $zero, 0xF3
 /* 1DC4 */ sw     $v1, 0x24($sp)
 /* 1DC8 */ jalr   $t9
@@ -2211,7 +2211,7 @@ glabel DIMSnowHorn1_func_1D68
 /* 1DE8 */ b      .L1EA0
 /* 1DEC */ addiu  $v0, $zero, 0x2
 .L1DF0:
-/* 1DF0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1DF0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1DF4 */ addiu  $a0, $zero, 0x16F
 /* 1DF8 */ jalr   $t9
 /* 1DFC */ nop
@@ -2220,7 +2220,7 @@ glabel DIMSnowHorn1_func_1D68
 /* 1E08 */ b      .L1EA0
 /* 1E0C */ addiu  $v0, $zero, 0x9
 .L1E10:
-/* 1E10 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1E10 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1E14 */ addiu  $a0, $zero, 0x28
 /* 1E18 */ jalr   $t9
 /* 1E1C */ nop
@@ -2229,7 +2229,7 @@ glabel DIMSnowHorn1_func_1D68
 /* 1E28 */ b      .L1EA0
 /* 1E2C */ addiu  $v0, $zero, 0x8
 .L1E30:
-/* 1E30 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1E30 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1E34 */ addiu  $a0, $zero, 0x27
 /* 1E38 */ jalr   $t9
 /* 1E3C */ nop
@@ -2241,7 +2241,7 @@ glabel DIMSnowHorn1_func_1D68
 /* 1E50 */ b      .L1EA0
 /* 1E54 */ addiu  $v0, $zero, 0x6
 .L1E58:
-/* 1E58 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1E58 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1E5C */ addiu  $a0, $zero, 0x1EE
 /* 1E60 */ sw     $v1, 0x24($sp)
 /* 1E64 */ jalr   $t9
@@ -2304,7 +2304,7 @@ glabel DIMSnowHorn1_func_1EB0
 /* 1F34 */ or     $a1, $t9, $zero
 /* 1F38 */ beq    $t0, $t9, .L1F5C
 /* 1F3C */ nop
-/* 1F40 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F40 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F44 */ addiu  $a2, $zero, 0x0
 /* 1F48 */ or     $a3, $zero, $zero
 /* 1F4C */ jalr   $t9
@@ -2354,7 +2354,7 @@ glabel DIMSnowHorn1_func_1EB0
 /* 1FF0 */ lw     $gp, 0x18($sp)
 /* 1FF4 */ or     $a0, $zero, $zero
 /* 1FF8 */ ori    $a1, $zero, 0x8000
-/* 1FFC */ lw     $t9, GOT_func_8001125C($gp)
+/* 1FFC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 2000 */ jalr   $t9
 /* 2004 */ nop
 /* 2008 */ lw     $gp, 0x18($sp)
@@ -2409,7 +2409,7 @@ glabel DIMSnowHorn1_func_2024
 /* 20C0 */ addiu  $t4, $t4, %lo(data_74)
 /* 20C4 */ addu   $t5, $t3, $t4
 /* 20C8 */ swc1   $f4, 0x298($s0)
-/* 20CC */ lw     $t9, GOT_func_80023D30($gp)
+/* 20CC */ lw     $t9, GOT_objSetAnim($gp)
 /* 20D0 */ lh     $a1, 0x0($t5)
 /* 20D4 */ addiu  $a2, $zero, 0x0
 /* 20D8 */ jalr   $t9
@@ -2443,7 +2443,7 @@ glabel DIMSnowHorn1_func_2024
 /* 2140 */ lw     $gp, 0x20($sp)
 /* 2144 */ or     $a0, $zero, $zero
 /* 2148 */ ori    $a1, $zero, 0x8000
-/* 214C */ lw     $t9, GOT_func_8001125C($gp)
+/* 214C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 2150 */ jalr   $t9
 /* 2154 */ nop
 /* 2158 */ lw     $gp, 0x20($sp)
@@ -2490,7 +2490,7 @@ glabel DIMSnowHorn1_func_2174
 /* 21F0 */ or     $a1, $t9, $zero
 /* 21F4 */ beq    $t0, $t9, .L2214
 /* 21F8 */ nop
-/* 21FC */ lw     $t9, GOT_func_80023D30($gp)
+/* 21FC */ lw     $t9, GOT_objSetAnim($gp)
 /* 2200 */ or     $a0, $s1, $zero
 /* 2204 */ addiu  $a2, $zero, 0x0
 /* 2208 */ jalr   $t9
@@ -2522,7 +2522,7 @@ glabel DIMSnowHorn1_func_2174
 /* 2264 */ andi   $t7, $t6, 0x1
 /* 2268 */ beql   $t7, $zero, .L22E8
 /* 226C */ or     $v0, $zero, $zero
-/* 2270 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2270 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2274 */ addiu  $a0, $zero, 0x1EE
 /* 2278 */ jalr   $t9
 /* 227C */ nop
@@ -2547,7 +2547,7 @@ glabel DIMSnowHorn1_func_2174
 /* 22C4 */ addiu  $t2, $v1, 0x1
 /* 22C8 */ sb     $t2, 0x905($s0)
 .L22CC:
-/* 22CC */ lw     $t9, GOT_func_8001125C($gp)
+/* 22CC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 22D0 */ or     $a0, $zero, $zero
 /* 22D4 */ ori    $a1, $zero, 0x8000
 /* 22D8 */ jalr   $t9
@@ -2604,7 +2604,7 @@ glabel DIMSnowHorn1_func_22FC
 /* 2398 */ addiu  $t3, $t3, %lo(data_74)
 /* 239C */ addu   $t4, $t2, $t3
 /* 23A0 */ swc1   $f4, 0x298($s0)
-/* 23A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 23A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 23A8 */ lh     $a1, 0x0($t4)
 /* 23AC */ addiu  $a2, $zero, 0x0
 /* 23B0 */ jalr   $t9
@@ -2621,7 +2621,7 @@ glabel DIMSnowHorn1_func_22FC
 /* 23D4 */ andi   $t7, $t6, 0x1
 /* 23D8 */ beql   $t7, $zero, .L2458
 /* 23DC */ or     $v0, $zero, $zero
-/* 23E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 23E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 23E4 */ addiu  $a0, $zero, 0x1EE
 /* 23E8 */ jalr   $t9
 /* 23EC */ nop
@@ -2646,7 +2646,7 @@ glabel DIMSnowHorn1_func_22FC
 /* 2434 */ addiu  $t1, $v1, 0x1
 /* 2438 */ sb     $t1, 0x905($s1)
 .L243C:
-/* 243C */ lw     $t9, GOT_func_8001125C($gp)
+/* 243C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 2440 */ or     $a0, $zero, $zero
 /* 2444 */ ori    $a1, $zero, 0x8000
 /* 2448 */ jalr   $t9
@@ -2696,14 +2696,14 @@ glabel DIMSnowHorn1_func_2470
 /* 24EC */ lh     $t0, 0xA0($s0)
 /* 24F0 */ beq    $t0, $at, .L2510
 /* 24F4 */ nop
-/* 24F8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 24F8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 24FC */ addiu  $a1, $zero, 0x13
 /* 2500 */ addiu  $a2, $zero, 0x0
 /* 2504 */ jalr   $t9
 /* 2508 */ or     $a3, $zero, $zero
 /* 250C */ lw     $gp, 0x18($sp)
 .L2510:
-/* 2510 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2510 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2514 */ addiu  $a0, $zero, 0x172
 /* 2518 */ jalr   $t9
 /* 251C */ nop
@@ -2736,19 +2736,19 @@ glabel DIMSnowHorn1_func_2470
 /* 2580 */ lw     $gp, 0x18($sp)
 /* 2584 */ addiu  $a0, $zero, 0x245
 /* 2588 */ addiu  $a1, $zero, 0x1
-/* 258C */ lw     $t9, GOT_func_80014670($gp)
+/* 258C */ lw     $t9, GOT_bitTableSet($gp)
 /* 2590 */ jalr   $t9
 /* 2594 */ nop
 /* 2598 */ lw     $gp, 0x18($sp)
 /* 259C */ addiu  $a0, $zero, 0x27
 /* 25A0 */ addiu  $a1, $zero, 0x1
-/* 25A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 25A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 25A8 */ jalr   $t9
 /* 25AC */ nop
 /* 25B0 */ lw     $gp, 0x18($sp)
 /* 25B4 */ or     $a0, $zero, $zero
 /* 25B8 */ ori    $a1, $zero, 0x8000
-/* 25BC */ lw     $t9, GOT_func_8001125C($gp)
+/* 25BC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 25C0 */ jalr   $t9
 /* 25C4 */ nop
 /* 25C8 */ lw     $gp, 0x18($sp)
@@ -2799,7 +2799,7 @@ glabel DIMSnowHorn1_func_25E4
 /* 2670 */ addiu  $a1, $zero, 0x13
 /* 2674 */ beql   $t1, $at, .L269C
 /* 2678 */ lbu    $t2, 0xAF($s0)
-/* 267C */ lw     $t9, GOT_func_80023D30($gp)
+/* 267C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2680 */ addiu  $a2, $zero, 0x0
 /* 2684 */ or     $a3, $zero, $zero
 /* 2688 */ jalr   $t9
@@ -2836,24 +2836,24 @@ glabel DIMSnowHorn1_func_25E4
 /* 2700 */ lw     $gp, 0x18($sp)
 /* 2704 */ addiu  $a0, $zero, 0x28
 /* 2708 */ addiu  $a1, $zero, 0x1
-/* 270C */ lw     $t9, GOT_func_80014670($gp)
+/* 270C */ lw     $t9, GOT_bitTableSet($gp)
 /* 2710 */ jalr   $t9
 /* 2714 */ nop
 /* 2718 */ lw     $gp, 0x18($sp)
 /* 271C */ addiu  $a0, $zero, 0x170
-/* 2720 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2720 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2724 */ jalr   $t9
 /* 2728 */ nop
 /* 272C */ lw     $gp, 0x18($sp)
 /* 2730 */ addiu  $a0, $zero, 0x170
 /* 2734 */ addiu  $a1, $v0, -0x1
-/* 2738 */ lw     $t9, GOT_func_80014670($gp)
+/* 2738 */ lw     $t9, GOT_bitTableSet($gp)
 /* 273C */ jalr   $t9
 /* 2740 */ nop
 /* 2744 */ lw     $gp, 0x18($sp)
 /* 2748 */ or     $a0, $zero, $zero
 /* 274C */ ori    $a1, $zero, 0x8000
-/* 2750 */ lw     $t9, GOT_func_8001125C($gp)
+/* 2750 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 2754 */ jalr   $t9
 /* 2758 */ nop
 /* 275C */ b      .L27BC
@@ -2877,7 +2877,7 @@ glabel DIMSnowHorn1_func_25E4
 /* 27A0 */ lw     $gp, 0x18($sp)
 /* 27A4 */ or     $a0, $zero, $zero
 /* 27A8 */ ori    $a1, $zero, 0x8000
-/* 27AC */ lw     $t9, GOT_func_8001125C($gp)
+/* 27AC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 27B0 */ jalr   $t9
 /* 27B4 */ nop
 /* 27B8 */ lw     $gp, 0x18($sp)
@@ -2924,7 +2924,7 @@ glabel DIMSnowHorn1_func_27D4
 /* 284C */ addiu  $a1, $zero, 0x13
 /* 2850 */ beql   $t9, $at, .L2878
 /* 2854 */ lbu    $t0, 0xAF($s0)
-/* 2858 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2858 */ lw     $t9, GOT_objSetAnim($gp)
 /* 285C */ addiu  $a2, $zero, 0x0
 /* 2860 */ or     $a3, $zero, $zero
 /* 2864 */ jalr   $t9
@@ -2962,12 +2962,12 @@ glabel DIMSnowHorn1_func_27D4
 /* 28DC */ lw     $gp, 0x18($sp)
 /* 28E0 */ addiu  $a0, $zero, 0x16F
 /* 28E4 */ addiu  $a1, $zero, 0x1
-/* 28E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 28E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 28EC */ jalr   $t9
 /* 28F0 */ nop
 /* 28F4 */ lw     $gp, 0x18($sp)
 /* 28F8 */ addiu  $a0, $zero, 0x170
-/* 28FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 28FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 2900 */ jalr   $t9
 /* 2904 */ nop
 /* 2908 */ addiu  $v1, $v0, -0x1
@@ -2980,7 +2980,7 @@ glabel DIMSnowHorn1_func_27D4
 /* 2924 */ or     $a2, $t8, $zero
 /* 2928 */ or     $a2, $zero, $zero
 .L292C:
-/* 292C */ lw     $t9, GOT_func_80014670($gp)
+/* 292C */ lw     $t9, GOT_bitTableSet($gp)
 /* 2930 */ addiu  $a0, $zero, 0x170
 /* 2934 */ or     $a1, $a2, $zero
 /* 2938 */ jalr   $t9
@@ -3006,7 +3006,7 @@ glabel DIMSnowHorn1_func_27D4
 /* 2984 */ lw     $gp, 0x18($sp)
 /* 2988 */ or     $a0, $zero, $zero
 /* 298C */ ori    $a1, $zero, 0x8000
-/* 2990 */ lw     $t9, GOT_func_8001125C($gp)
+/* 2990 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 2994 */ jalr   $t9
 /* 2998 */ nop
 /* 299C */ lw     $gp, 0x18($sp)
@@ -3056,7 +3056,7 @@ glabel DIMSnowHorn1_func_29B8
 /* 2A3C */ lh     $a1, %lo(data_80)($a1)
 /* 2A40 */ beql   $t0, $a1, .L2A68
 /* 2A44 */ lh     $v0, 0xA0($a0)
-/* 2A48 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2A48 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2A4C */ addiu  $a2, $zero, 0x0
 /* 2A50 */ or     $a3, $zero, $zero
 /* 2A54 */ jalr   $t9
@@ -3076,7 +3076,7 @@ glabel DIMSnowHorn1_func_29B8
 /* 2A80 */ addiu  $a2, $zero, 0x0
 /* 2A84 */ beqz   $t1, .L2AB0
 /* 2A88 */ nop
-/* 2A8C */ lw     $t9, GOT_func_80023D30($gp)
+/* 2A8C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2A90 */ lw     $a1, GOT_data($gp)
 /* 2A94 */ or     $a3, $zero, $zero
 /* 2A98 */ jalr   $t9
@@ -3190,7 +3190,7 @@ glabel DIMSnowHorn1_func_2BA0
 /* 2C28 */ nop
 /* 2C2C */ bc1f   .L2C60
 /* 2C30 */ nop
-/* 2C34 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2C34 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2C38 */ mfc1   $a2, $f2
 /* 2C3C */ or     $a3, $zero, $zero
 /* 2C40 */ jalr   $t9
@@ -3252,7 +3252,7 @@ glabel DIMSnowHorn1_func_2BA0
 /* 2D0C */ or     $v0, $zero, $zero
 /* 2D10 */ mtc1   $zero, $f2
 .L2D14:
-/* 2D14 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D14 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D18 */ addiu  $a1, $zero, 0x207
 /* 2D1C */ mfc1   $a2, $f2
 /* 2D20 */ jalr   $t9
@@ -3270,7 +3270,7 @@ glabel DIMSnowHorn1_func_2BA0
 /* 2D4C */ addiu  $v0, $zero, 0x9
 /* 2D50 */ mtc1   $zero, $f2
 .L2D54:
-/* 2D54 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D54 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D58 */ addiu  $a1, $zero, 0x206
 /* 2D5C */ mfc1   $a2, $f2
 /* 2D60 */ jalr   $t9
@@ -3332,7 +3332,7 @@ glabel DIMSnowHorn1_func_2D90
 /* 2E24 */ addiu  $a1, $zero, 0x201
 /* 2E28 */ beq    $t1, $at, .L2E50
 /* 2E2C */ nop
-/* 2E30 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2E30 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2E34 */ mfc1   $a2, $f0
 /* 2E38 */ or     $a3, $zero, $zero
 /* 2E3C */ jalr   $t9
@@ -3348,7 +3348,7 @@ glabel DIMSnowHorn1_func_2D90
 /* 2E60 */ addiu  $a1, $zero, 0x200
 /* 2E64 */ beq    $t2, $at, .L2E88
 /* 2E68 */ nop
-/* 2E6C */ lw     $t9, GOT_func_80023D30($gp)
+/* 2E6C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2E70 */ mfc1   $a2, $f0
 /* 2E74 */ or     $a3, $zero, $zero
 /* 2E78 */ jalr   $t9
@@ -3617,7 +3617,7 @@ glabel DIMSnowHorn1_func_2EEC
 /* 3230 */ lw     $a0, 0x38($sp)
 /* 3234 */ beqz   $v0, .L3258
 /* 3238 */ addiu  $a1, $zero, 0x208
-/* 323C */ lw     $t9, GOT_func_80023D30($gp)
+/* 323C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3240 */ mfc1   $a2, $f12
 /* 3244 */ lw     $a0, 0x38($sp)
 /* 3248 */ jalr   $t9
@@ -3625,7 +3625,7 @@ glabel DIMSnowHorn1_func_2EEC
 /* 3250 */ b      .L3278
 /* 3254 */ lw     $gp, 0x18($sp)
 .L3258:
-/* 3258 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3258 */ lw     $t9, GOT_objSetAnim($gp)
 /* 325C */ sll    $t8, $v1, 1
 /* 3260 */ addu   $t1, $t0, $t8
 /* 3264 */ mfc1   $a2, $f12
@@ -3634,7 +3634,7 @@ glabel DIMSnowHorn1_func_2EEC
 /* 3270 */ or     $a3, $zero, $zero
 /* 3274 */ lw     $gp, 0x18($sp)
 .L3278:
-/* 3278 */ lw     $t9, GOT_func_8002493C($gp)
+/* 3278 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 327C */ lw     $a0, 0x38($sp)
 /* 3280 */ lw     $a1, 0x278($s0)
 /* 3284 */ jalr   $t9
@@ -3694,7 +3694,7 @@ glabel DIMSnowHorn1_func_32C0
 /* 3350 */ or     $a3, $zero, $zero
 /* 3354 */ ori    $t2, $t1, 0x200
 /* 3358 */ sh     $t2, 0x58($v0)
-/* 335C */ lw     $t9, GOT_func_80023D30($gp)
+/* 335C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3360 */ sw     $v1, 0x28($sp)
 /* 3364 */ sw     $v0, 0x2C($sp)
 /* 3368 */ jalr   $t9

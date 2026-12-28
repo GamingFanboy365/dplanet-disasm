@@ -15,13 +15,13 @@ dll_export VFP_Block1_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_80023914, 0x24
-got_import func_8001621C, 0x28
+got_import objGetPlayer, 0x24
+got_import vec3fDistance, 0x28
 got_import gDLL_expgfx, 0x2C
 dll_gp_relocs
     .word VFP_Block1_control
@@ -68,14 +68,14 @@ glabel VFP_Block1_control
 /* 0064 */ sw     $gp, 0x30($sp)
 /* 0068 */ sw     $s1, 0x2C($sp)
 /* 006C */ lw     $s1, 0xB8($s0)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ sw     $zero, 0x5C($sp)
 /* 0078 */ lh     $a0, 0x0($s1)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ bnez   $v0, .L11C
 /* 0088 */ lw     $gp, 0x30($sp)
-/* 008C */ lw     $t9, GOT_func_80025F40($gp)
+/* 008C */ lw     $t9, GOT_objGetHit($gp)
 /* 0090 */ or     $a0, $s0, $zero
 /* 0094 */ addiu  $a1, $sp, 0x5C
 /* 0098 */ or     $a2, $zero, $zero
@@ -90,7 +90,7 @@ glabel VFP_Block1_control
 /* 00BC */ addiu  $at, $zero, 0x14B
 /* 00C0 */ bnel   $t7, $at, .L290
 /* 00C4 */ lw     $ra, 0x34($sp)
-/* 00C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00CC */ lh     $a0, 0x0($s1)
 /* 00D0 */ addiu  $a1, $zero, 0x1
 /* 00D4 */ jalr   $t9
@@ -154,13 +154,13 @@ glabel VFP_Block1_control
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x30($sp)
-/* 01C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 01C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ lw     $gp, 0x30($sp)
 /* 01D4 */ addiu  $a0, $v0, 0x18
 /* 01D8 */ addiu  $a1, $s0, 0x18
-/* 01DC */ lw     $t9, GOT_func_8001621C($gp)
+/* 01DC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $a0, 0x4($s1)

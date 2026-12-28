@@ -17,7 +17,7 @@ glabel assetThreadInit
     /* 130F8 800124F8 24A5CBD0 */  addiu      $a1, $a1, %lo(D_800ACBD0)
     /* 130FC 800124FC 2484CBB8 */  addiu      $a0, $a0, %lo(D_800ACBB8)
     /* 13100 80012500 24060064 */  addiu      $a2, $zero, 0x64
-    /* 13104 80012504 0C002B7C */  jal        func_8000ADF0
+    /* 13104 80012504 0C002B7C */  jal        queueInit
     /* 13108 80012508 2407001C */   addiu     $a3, $zero, 0x1C
     /* 1310C 8001250C 3C01800B */  lui        $at, %hi(D_800ACBC8)
     /* 13110 80012510 3C04800B */  lui        $a0, %hi(D_800AE1C0)
@@ -26,7 +26,7 @@ glabel assetThreadInit
     /* 1311C 8001251C 24A5E1D8 */  addiu      $a1, $a1, %lo(D_800AE1D8)
     /* 13120 80012520 2484E1C0 */  addiu      $a0, $a0, %lo(D_800AE1C0)
     /* 13124 80012524 24060005 */  addiu      $a2, $zero, 0x5
-    /* 13128 80012528 0C002C04 */  jal        func_8000B010
+    /* 13128 80012528 0C002C04 */  jal        stackInit
     /* 1312C 8001252C 24070014 */   addiu     $a3, $zero, 0x14
     /* 13130 80012530 3C0E800B */  lui        $t6, %hi(D_800AC910)
     /* 13134 80012534 3C01800B */  lui        $at, %hi(D_800AE1D0)
@@ -51,7 +51,8 @@ glabel assetThreadInit
     /* 13180 80012580 00000000 */   nop
 endlabel assetThreadInit
 
-glabel func_80012584
+/* Puts a load on the queue of the asset thread without waiting for it. */
+glabel assetQueueAsync
     /* 13184 80012584 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 13188 80012588 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1318C 8001258C AFA40038 */  sw         $a0, 0x38($sp)
@@ -81,7 +82,7 @@ glabel func_80012584
     /* 131EC 800125EC AFB90028 */  sw         $t9, 0x28($sp)
     /* 131F0 800125F0 AFA8002C */  sw         $t0, 0x2C($sp)
     /* 131F4 800125F4 AFA90030 */  sw         $t1, 0x30($sp)
-    /* 131F8 800125F8 0C002BA6 */  jal        func_8000AE98
+    /* 131F8 800125F8 0C002BA6 */  jal        queuePush
     /* 131FC 800125FC AFAA0034 */   sw        $t2, 0x34($sp)
   .L80012600:
     /* 13200 80012600 0C0053A7 */  jal        interruptsEnable
@@ -90,7 +91,7 @@ glabel func_80012584
     /* 1320C 8001260C 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 13210 80012610 03E00008 */  jr         $ra
     /* 13214 80012614 00000000 */   nop
-endlabel func_80012584
+endlabel assetQueueAsync
 
 /* queueLoadFile(void **out, file id): load a whole ROM file through the asset thread. */
 glabel queueLoadFile
@@ -121,7 +122,8 @@ glabel queueLoadFile
     /* 13278 80012678 00000000 */   nop
 endlabel queueLoadFile
 
-glabel func_8001267C
+/* Loads a whole file to a given address through the asset thread. */
+glabel queueLoadFileTo
     /* 1327C 8001267C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 13280 80012680 00A03825 */  or         $a3, $a1, $zero
     /* 13284 80012684 3C05800B */  lui        $a1, %hi(D_800AE270)
@@ -147,9 +149,10 @@ glabel func_8001267C
     /* 132D4 800126D4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 132D8 800126D8 03E00008 */  jr         $ra
     /* 132DC 800126DC 00000000 */   nop
-endlabel func_8001267C
+endlabel queueLoadFileTo
 
-glabel func_800126E0
+/* Reads part of a file through the asset thread. */
+glabel queueReadFilePart
     /* 132E0 800126E0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 132E4 800126E4 AFA5001C */  sw         $a1, 0x1C($sp)
     /* 132E8 800126E8 3C05800B */  lui        $a1, %hi(D_800AE270)
@@ -181,9 +184,10 @@ glabel func_800126E0
     /* 13350 80012750 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 13354 80012754 03E00008 */  jr         $ra
     /* 13358 80012758 00000000 */   nop
-endlabel func_800126E0
+endlabel queueReadFilePart
 
-glabel func_8001275C
+/* Creates an object on the asset thread. */
+glabel queueSetupObject
     /* 1335C 8001275C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 13360 80012760 AFA5001C */  sw         $a1, 0x1C($sp)
     /* 13364 80012764 3C05800B */  lui        $a1, %hi(D_800AE270)
@@ -221,9 +225,10 @@ glabel func_8001275C
     /* 133E4 800127E4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 133E8 800127E8 03E00008 */  jr         $ra
     /* 133EC 800127EC 00000000 */   nop
-endlabel func_8001275C
+endlabel queueSetupObject
 
-glabel func_800127F0
+/* Loads a texture on the asset thread. */
+glabel queueLoadTexture
     /* 133F0 800127F0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 133F4 800127F4 00A03825 */  or         $a3, $a1, $zero
     /* 133F8 800127F8 3C05800B */  lui        $a1, %hi(D_800AE270)
@@ -250,9 +255,10 @@ glabel func_800127F0
     /* 1344C 8001284C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 13450 80012850 03E00008 */  jr         $ra
     /* 13454 80012854 00000000 */   nop
-endlabel func_800127F0
+endlabel queueLoadTexture
 
-glabel func_80012858
+/* Loads a DLL on the asset thread. */
+glabel queueLoadDll
     /* 13458 80012858 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1345C 8001285C 00A03825 */  or         $a3, $a1, $zero
     /* 13460 80012860 3C05800B */  lui        $a1, %hi(D_800AE270)
@@ -282,9 +288,10 @@ glabel func_80012858
     /* 134C0 800128C0 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 134C4 800128C4 03E00008 */  jr         $ra
     /* 134C8 800128C8 00000000 */   nop
-endlabel func_80012858
+endlabel queueLoadDll
 
-glabel func_800128CC
+/* Loads a model on the asset thread. */
+glabel queueLoadModel
     /* 134CC 800128CC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 134D0 800128D0 00A03825 */  or         $a3, $a1, $zero
     /* 134D4 800128D4 3C05800B */  lui        $a1, %hi(D_800AE270)
@@ -314,9 +321,10 @@ glabel func_800128CC
     /* 13534 80012934 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 13538 80012938 03E00008 */  jr         $ra
     /* 1353C 8001293C 00000000 */   nop
-endlabel func_800128CC
+endlabel queueLoadModel
 
-glabel func_80012940
+/* Loads an animation on the asset thread. */
+glabel queueLoadAnim
     /* 13540 80012940 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 13544 80012944 AFA5001C */  sw         $a1, 0x1C($sp)
     /* 13548 80012948 3C05800B */  lui        $a1, %hi(D_800AE270)
@@ -350,7 +358,7 @@ glabel func_80012940
     /* 135B8 800129B8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 135BC 800129BC 03E00008 */  jr         $ra
     /* 135C0 800129C0 00000000 */   nop
-endlabel func_80012940
+endlabel queueLoadAnim
 
 glabel func_800129C4
     /* 135C4 800129C4 3C02800B */  lui        $v0, %hi(D_800AE29C)
@@ -366,12 +374,13 @@ glabel func_800129D4
     /* 135E0 800129E0 00000000 */   nop
 endlabel func_800129D4
 
-glabel func_800129E4
+/* Collects finished loads and wakes the asset thread if work is waiting. */
+glabel assetTick
     /* 135E4 800129E4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 135E8 800129E8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 135EC 800129EC 0C00539C */  jal        interruptsDisable
     /* 135F0 800129F0 00000000 */   nop
-    /* 135F4 800129F4 0C004A93 */  jal        func_80012A4C
+    /* 135F4 800129F4 0C004A93 */  jal        assetCollectFinished
     /* 135F8 800129F8 AFA20018 */   sw        $v0, 0x18($sp)
     /* 135FC 800129FC 3C0E800B */  lui        $t6, %hi(D_800ACBC8)
     /* 13600 80012A00 8DCECBC8 */  lw         $t6, %lo(D_800ACBC8)($t6)
@@ -394,9 +403,10 @@ glabel func_800129E4
     /* 13640 80012A40 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 13644 80012A44 03E00008 */  jr         $ra
     /* 13648 80012A48 00000000 */   nop
-endlabel func_800129E4
+endlabel assetTick
 
-glabel func_80012A4C
+/* Hands the results of finished loads to whoever asked for them. */
+glabel assetCollectFinished
     /* 1364C 80012A4C 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 13650 80012A50 AFB00014 */  sw         $s0, 0x14($sp)
     /* 13654 80012A54 3C10800B */  lui        $s0, %hi(D_800ACB68)
@@ -425,7 +435,7 @@ glabel func_80012A4C
     /* 136A8 80012AA8 51C00026 */  beql       $t6, $zero, .L80012B44
     /* 136AC 80012AAC 8FBF001C */   lw        $ra, 0x1C($sp)
   .L80012AB0:
-    /* 136B0 80012AB0 0C002C49 */  jal        func_8000B124
+    /* 136B0 80012AB0 0C002C49 */  jal        stackPop
     /* 136B4 80012AB4 02002825 */   or        $a1, $s0, $zero
     /* 136B8 80012AB8 93AF0024 */  lbu        $t7, 0x24($sp)
     /* 136BC 80012ABC 2DE10007 */  sltiu      $at, $t7, 0x7
@@ -438,7 +448,7 @@ glabel func_80012A4C
     /* 136D8 80012AD8 00000000 */   nop
   jlabel .L80012ADC
     /* 136DC 80012ADC 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 136E0 80012AE0 0C0086A1 */  jal        func_80021A84
+    /* 136E0 80012AE0 0C0086A1 */  jal        objFinishCreate
     /* 136E4 80012AE4 8FA5002C */   lw        $a1, 0x2C($sp)
     /* 136E8 80012AE8 10000012 */  b          .L80012B34
     /* 136EC 80012AEC 8E240000 */   lw        $a0, 0x0($s1)
@@ -453,7 +463,7 @@ glabel func_80012A4C
     /* 13708 80012B08 8FA40028 */  lw         $a0, 0x28($sp)
     /* 1370C 80012B0C 8FA5002C */  lw         $a1, 0x2C($sp)
     /* 13710 80012B10 8FA60030 */  lw         $a2, 0x30($sp)
-    /* 13714 80012B14 0C012409 */  jal        func_80049024
+    /* 13714 80012B14 0C012409 */  jal        blockAdd
     /* 13718 80012B18 8FA70034 */   lw        $a3, 0x34($sp)
     /* 1371C 80012B1C 10000005 */  b          .L80012B34
     /* 13720 80012B20 8E240000 */   lw        $a0, 0x0($s1)
@@ -473,9 +483,10 @@ glabel func_80012A4C
     /* 13748 80012B48 8FB10018 */  lw         $s1, 0x18($sp)
     /* 1374C 80012B4C 03E00008 */  jr         $ra
     /* 13750 80012B50 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80012A4C
+endlabel assetCollectFinished
 
-glabel func_80012B54
+/* Removes waiting loads of one type from the queue. */
+glabel assetCancelQueued
     /* 13754 80012B54 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 13758 80012B58 AFB50028 */  sw         $s5, 0x28($sp)
     /* 1375C 80012B5C AFB30020 */  sw         $s3, 0x20($sp)
@@ -488,7 +499,7 @@ glabel func_80012B54
     /* 13778 80012B78 AFB00014 */  sw         $s0, 0x14($sp)
     /* 1377C 80012B7C 0C00539C */  jal        interruptsDisable
     /* 13780 80012B80 00000000 */   nop
-    /* 13784 80012B84 0C004A93 */  jal        func_80012A4C
+    /* 13784 80012B84 0C004A93 */  jal        assetCollectFinished
     /* 13788 80012B88 AFA20038 */   sw        $v0, 0x38($sp)
     /* 1378C 80012B8C 3C12800B */  lui        $s2, %hi(D_800AD6C0)
     /* 13790 80012B90 2652D6C0 */  addiu      $s2, $s2, %lo(D_800AD6C0)
@@ -496,7 +507,7 @@ glabel func_80012B54
     /* 13798 80012B98 24A5D6D0 */  addiu      $a1, $a1, %lo(D_800AD6D0)
     /* 1379C 80012B9C 02402025 */  or         $a0, $s2, $zero
     /* 137A0 80012BA0 24060064 */  addiu      $a2, $zero, 0x64
-    /* 137A4 80012BA4 0C002B7C */  jal        func_8000ADF0
+    /* 137A4 80012BA4 0C002B7C */  jal        queueInit
     /* 137A8 80012BA8 2407001C */   addiu     $a3, $zero, 0x1C
     /* 137AC 80012BAC 3C11800B */  lui        $s1, %hi(D_800ACBC8)
     /* 137B0 80012BB0 2631CBC8 */  addiu      $s1, $s1, %lo(D_800ACBC8)
@@ -507,13 +518,13 @@ glabel func_80012B54
     /* 137C4 80012BC4 27B0003C */  addiu      $s0, $sp, 0x3C
     /* 137C8 80012BC8 8E240000 */  lw         $a0, 0x0($s1)
   .L80012BCC:
-    /* 137CC 80012BCC 0C002BC3 */  jal        func_8000AF0C
+    /* 137CC 80012BCC 0C002BC3 */  jal        queuePop
     /* 137D0 80012BD0 02002825 */   or        $a1, $s0, $zero
     /* 137D4 80012BD4 93AE003C */  lbu        $t6, 0x3C($sp)
     /* 137D8 80012BD8 02402025 */  or         $a0, $s2, $zero
     /* 137DC 80012BDC 126E0005 */  beq        $s3, $t6, .L80012BF4
     /* 137E0 80012BE0 00000000 */   nop
-    /* 137E4 80012BE4 0C002BA6 */  jal        func_8000AE98
+    /* 137E4 80012BE4 0C002BA6 */  jal        queuePush
     /* 137E8 80012BE8 02002825 */   or        $a1, $s0, $zero
     /* 137EC 80012BEC 10000009 */  b          .L80012C14
     /* 137F0 80012BF0 00000000 */   nop
@@ -524,7 +535,7 @@ glabel func_80012B54
     /* 13800 80012C00 02402025 */  or         $a0, $s2, $zero
     /* 13804 80012C04 12AF0003 */  beq        $s5, $t7, .L80012C14
     /* 13808 80012C08 00000000 */   nop
-    /* 1380C 80012C0C 0C002BA6 */  jal        func_8000AE98
+    /* 1380C 80012C0C 0C002BA6 */  jal        queuePush
     /* 13810 80012C10 02002825 */   or        $a1, $s0, $zero
   .L80012C14:
     /* 13814 80012C14 0C002BFE */  jal        func_8000AFF8
@@ -575,7 +586,7 @@ glabel func_80012B54
     /* 138C4 80012CC4 24060001 */   addiu     $a2, $zero, 0x1
     /* 138C8 80012CC8 0C00539C */  jal        interruptsDisable
     /* 138CC 80012CCC 00000000 */   nop
-    /* 138D0 80012CD0 0C004A93 */  jal        func_80012A4C
+    /* 138D0 80012CD0 0C004A93 */  jal        assetCollectFinished
     /* 138D4 80012CD4 AFA20038 */   sw        $v0, 0x38($sp)
   .L80012CD8:
     /* 138D8 80012CD8 0C0053A7 */  jal        interruptsEnable
@@ -589,9 +600,10 @@ glabel func_80012B54
     /* 138F8 80012CF8 8FB50028 */  lw         $s5, 0x28($sp)
     /* 138FC 80012CFC 03E00008 */  jr         $ra
     /* 13900 80012D00 27BD0058 */   addiu     $sp, $sp, 0x58
-endlabel func_80012B54
+endlabel assetCancelQueued
 
-glabel func_80012D04
+/* Puts a finished load on the result stack. */
+glabel assetPushFinished
     /* 13904 80012D04 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 13908 80012D08 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1390C 80012D0C AFA40038 */  sw         $a0, 0x38($sp)
@@ -619,7 +631,7 @@ glabel func_80012D04
     /* 13964 80012D64 AFA80024 */  sw         $t0, 0x24($sp)
     /* 13968 80012D68 AFA90028 */  sw         $t1, 0x28($sp)
     /* 1396C 80012D6C AFAA002C */  sw         $t2, 0x2C($sp)
-    /* 13970 80012D70 0C002C2C */  jal        func_8000B0B0
+    /* 13970 80012D70 0C002C2C */  jal        stackPush
     /* 13974 80012D74 AFAB0030 */   sw        $t3, 0x30($sp)
     /* 13978 80012D78 8FA60034 */  lw         $a2, 0x34($sp)
   .L80012D7C:
@@ -629,7 +641,7 @@ glabel func_80012D04
     /* 13988 80012D88 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 1398C 80012D8C 03E00008 */  jr         $ra
     /* 13990 80012D90 00000000 */   nop
-endlabel func_80012D04
+endlabel assetPushFinished
 
 glabel assetThreadMain
     /* 13994 80012D94 27BDFFC8 */  addiu      $sp, $sp, -0x38
@@ -679,12 +691,12 @@ glabel assetThreadMain
     /* 13A40 80012E40 10000005 */  b          .L80012E58
     /* 13A44 80012E44 00000000 */   nop
   .L80012E48:
-    /* 13A48 80012E48 0C004BA7 */  jal        func_80012E9C
+    /* 13A48 80012E48 0C004BA7 */  jal        assetRunAsync
     /* 13A4C 80012E4C 00000000 */   nop
     /* 13A50 80012E50 10000003 */  b          .L80012E60
     /* 13A54 80012E54 00000000 */   nop
   .L80012E58:
-    /* 13A58 80012E58 0C004C0C */  jal        func_80013030
+    /* 13A58 80012E58 0C004C0C */  jal        assetRunSync
     /* 13A5C 80012E5C 00000000 */   nop
   .L80012E60:
     /* 13A60 80012E60 0C00539C */  jal        interruptsDisable
@@ -704,7 +716,8 @@ glabel assetThreadMain
     /* 13A98 80012E98 27BD0038 */   addiu     $sp, $sp, 0x38
 endlabel assetThreadMain
 
-glabel func_80012E9C
+/* Asset thread: does the next queued load. */
+glabel assetRunAsync
     /* 13A9C 80012E9C 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 13AA0 80012EA0 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 13AA4 80012EA4 0C00539C */  jal        interruptsDisable
@@ -716,7 +729,7 @@ glabel func_80012E9C
     /* 13ABC 80012EBC 14400056 */  bnez       $v0, .L80013018
     /* 13AC0 80012EC0 3C04800B */   lui       $a0, %hi(D_800ACBC8)
     /* 13AC4 80012EC4 8C84CBC8 */  lw         $a0, %lo(D_800ACBC8)($a0)
-    /* 13AC8 80012EC8 0C002BC3 */  jal        func_8000AF0C
+    /* 13AC8 80012EC8 0C002BC3 */  jal        queuePop
     /* 13ACC 80012ECC 27A5002C */   addiu     $a1, $sp, 0x2C
     /* 13AD0 80012ED0 240E0001 */  addiu      $t6, $zero, 0x1
     /* 13AD4 80012ED4 3C01800B */  lui        $at, %hi(D_800AE29D)
@@ -743,26 +756,26 @@ glabel func_80012E9C
     /* 13B24 80012F24 8FA60038 */  lw         $a2, 0x38($sp)
     /* 13B28 80012F28 8FA7003C */  lw         $a3, 0x3C($sp)
     /* 13B2C 80012F2C AFB90010 */  sw         $t9, 0x10($sp)
-    /* 13B30 80012F30 0C008514 */  jal        func_80021450
+    /* 13B30 80012F30 0C008514 */  jal        objCreateActual
     /* 13B34 80012F34 AFA80014 */   sw        $t0, 0x14($sp)
     /* 13B38 80012F38 24040005 */  addiu      $a0, $zero, 0x5
     /* 13B3C 80012F3C 00402825 */  or         $a1, $v0, $zero
     /* 13B40 80012F40 24060001 */  addiu      $a2, $zero, 0x1
     /* 13B44 80012F44 00003825 */  or         $a3, $zero, $zero
-    /* 13B48 80012F48 0C004B41 */  jal        func_80012D04
+    /* 13B48 80012F48 0C004B41 */  jal        assetPushFinished
     /* 13B4C 80012F4C AFA00010 */   sw        $zero, 0x10($sp)
     /* 13B50 80012F50 1000002A */  b          .L80012FFC
     /* 13B54 80012F54 00000000 */   nop
   jlabel .L80012F58
     /* 13B58 80012F58 8FA40034 */  lw         $a0, 0x34($sp)
-    /* 13B5C 80012F5C 0C00F36A */  jal        func_8003CDA8
+    /* 13B5C 80012F5C 0C00F36A */  jal        texLoadActual
     /* 13B60 80012F60 00002825 */   or        $a1, $zero, $zero
     /* 13B64 80012F64 8FA50030 */  lw         $a1, 0x30($sp)
     /* 13B68 80012F68 00403025 */  or         $a2, $v0, $zero
     /* 13B6C 80012F6C 24040003 */  addiu      $a0, $zero, 0x3
     /* 13B70 80012F70 10A00022 */  beqz       $a1, .L80012FFC
     /* 13B74 80012F74 00003825 */   or        $a3, $zero, $zero
-    /* 13B78 80012F78 0C004B41 */  jal        func_80012D04
+    /* 13B78 80012F78 0C004B41 */  jal        assetPushFinished
     /* 13B7C 80012F7C AFA00010 */   sw        $zero, 0x10($sp)
     /* 13B80 80012F80 1000001E */  b          .L80012FFC
     /* 13B84 80012F84 00000000 */   nop
@@ -770,7 +783,7 @@ glabel func_80012E9C
     /* 13B88 80012F88 8FA40034 */  lw         $a0, 0x34($sp)
     /* 13B8C 80012F8C 8FA50038 */  lw         $a1, 0x38($sp)
     /* 13B90 80012F90 8FA6003C */  lw         $a2, 0x3C($sp)
-    /* 13B94 80012F94 0C0121C9 */  jal        func_80048724
+    /* 13B94 80012F94 0C0121C9 */  jal        blockLoad
     /* 13B98 80012F98 24070001 */   addiu     $a3, $zero, 0x1
     /* 13B9C 80012F9C 10000017 */  b          .L80012FFC
     /* 13BA0 80012FA0 00000000 */   nop
@@ -778,25 +791,25 @@ glabel func_80012E9C
     /* 13BA4 80012FA4 8FA40034 */  lw         $a0, 0x34($sp)
     /* 13BA8 80012FA8 8FA50038 */  lw         $a1, 0x38($sp)
     /* 13BAC 80012FAC 8FA6003C */  lw         $a2, 0x3C($sp)
-    /* 13BB0 80012FB0 0C001D1A */  jal        func_80007468
+    /* 13BB0 80012FB0 0C001D1A */  jal        voxLoadMap
     /* 13BB4 80012FB4 8FA70040 */   lw        $a3, 0x40($sp)
     /* 13BB8 80012FB8 8FA50030 */  lw         $a1, 0x30($sp)
     /* 13BBC 80012FBC 00002025 */  or         $a0, $zero, $zero
     /* 13BC0 80012FC0 00403025 */  or         $a2, $v0, $zero
     /* 13BC4 80012FC4 00003825 */  or         $a3, $zero, $zero
-    /* 13BC8 80012FC8 0C004B41 */  jal        func_80012D04
+    /* 13BC8 80012FC8 0C004B41 */  jal        assetPushFinished
     /* 13BCC 80012FCC AFA00010 */   sw        $zero, 0x10($sp)
     /* 13BD0 80012FD0 1000000A */  b          .L80012FFC
     /* 13BD4 80012FD4 00000000 */   nop
   jlabel .L80012FD8
     /* 13BD8 80012FD8 8FA40034 */  lw         $a0, 0x34($sp)
-    /* 13BDC 80012FDC 0C001D88 */  jal        func_80007620
+    /* 13BDC 80012FDC 0C001D88 */  jal        voxLoadObjectMap
     /* 13BE0 80012FE0 8FA50038 */   lw        $a1, 0x38($sp)
     /* 13BE4 80012FE4 8FA50030 */  lw         $a1, 0x30($sp)
     /* 13BE8 80012FE8 24040006 */  addiu      $a0, $zero, 0x6
     /* 13BEC 80012FEC 00403025 */  or         $a2, $v0, $zero
     /* 13BF0 80012FF0 00003825 */  or         $a3, $zero, $zero
-    /* 13BF4 80012FF4 0C004B41 */  jal        func_80012D04
+    /* 13BF4 80012FF4 0C004B41 */  jal        assetPushFinished
     /* 13BF8 80012FF8 AFA00010 */   sw        $zero, 0x10($sp)
   jlabel .L80012FFC
     /* 13BFC 80012FFC 3C04800B */  lui        $a0, %hi(D_800ACB68)
@@ -814,9 +827,10 @@ glabel func_80012E9C
     /* 13C24 80013024 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 13C28 80013028 03E00008 */  jr         $ra
     /* 13C2C 8001302C 00000000 */   nop
-endlabel func_80012E9C
+endlabel assetRunAsync
 
-glabel func_80013030
+/* Asset thread: does the load another thread is waiting for (file, part, texture, object, DLL, model, animation). */
+glabel assetRunSync
     /* 13C30 80013030 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 13C34 80013034 AFB00020 */  sw         $s0, 0x20($sp)
     /* 13C38 80013038 00808025 */  or         $s0, $a0, $zero
@@ -832,14 +846,14 @@ glabel func_80013030
     /* 13C60 80013060 00000000 */   nop
   jlabel .L80013064
     /* 13C64 80013064 8E040004 */  lw         $a0, 0x4($s0)
-    /* 13C68 80013068 0C00DC50 */  jal        func_80037140
+    /* 13C68 80013068 0C00DC50 */  jal        romLoadFile
     /* 13C6C 8001306C 00002825 */   or        $a1, $zero, $zero
     /* 13C70 80013070 8E0F0008 */  lw         $t7, 0x8($s0)
     /* 13C74 80013074 10000033 */  b          .L80013144
     /* 13C78 80013078 ADE20000 */   sw        $v0, 0x0($t7)
   jlabel .L8001307C
     /* 13C7C 8001307C 8E040004 */  lw         $a0, 0x4($s0)
-    /* 13C80 80013080 0C00DC77 */  jal        func_800371DC
+    /* 13C80 80013080 0C00DC77 */  jal        romLoadFileTo
     /* 13C84 80013084 8E050008 */   lw        $a1, 0x8($s0)
     /* 13C88 80013088 1000002E */  b          .L80013144
     /* 13C8C 8001308C 00000000 */   nop
@@ -859,14 +873,14 @@ glabel func_80013030
     /* 13CBC 800130BC 8E070020 */  lw         $a3, 0x20($s0)
     /* 13CC0 800130C0 AFB80010 */  sw         $t8, 0x10($sp)
     /* 13CC4 800130C4 8E190028 */  lw         $t9, 0x28($s0)
-    /* 13CC8 800130C8 0C008514 */  jal        func_80021450
+    /* 13CC8 800130C8 0C008514 */  jal        objCreateActual
     /* 13CCC 800130CC AFB90014 */   sw        $t9, 0x14($sp)
     /* 13CD0 800130D0 8E080008 */  lw         $t0, 0x8($s0)
     /* 13CD4 800130D4 1000001B */  b          .L80013144
     /* 13CD8 800130D8 AD020000 */   sw        $v0, 0x0($t0)
   jlabel .L800130DC
     /* 13CDC 800130DC 8E040004 */  lw         $a0, 0x4($s0)
-    /* 13CE0 800130E0 0C00F36A */  jal        func_8003CDA8
+    /* 13CE0 800130E0 0C00F36A */  jal        texLoadActual
     /* 13CE4 800130E4 00002825 */   or        $a1, $zero, $zero
     /* 13CE8 800130E8 8E090008 */  lw         $t1, 0x8($s0)
     /* 13CEC 800130EC 10000015 */  b          .L80013144
@@ -881,7 +895,7 @@ glabel func_80013030
     /* 13D0C 8001310C AD420000 */   sw        $v0, 0x0($t2)
   jlabel .L80013110
     /* 13D10 80013110 8E040004 */  lw         $a0, 0x4($s0)
-    /* 13D14 80013114 0C005F57 */  jal        func_80017D5C
+    /* 13D14 80013114 0C005F57 */  jal        modelLoadActual
     /* 13D18 80013118 8E05000C */   lw        $a1, 0xC($s0)
     /* 13D1C 8001311C 8E0B0008 */  lw         $t3, 0x8($s0)
     /* 13D20 80013120 10000008 */  b          .L80013144
@@ -890,7 +904,7 @@ glabel func_80013030
     /* 13D28 80013128 86040006 */  lh         $a0, 0x6($s0)
     /* 13D2C 8001312C 8605000E */  lh         $a1, 0xE($s0)
     /* 13D30 80013130 8E060020 */  lw         $a2, 0x20($s0)
-    /* 13D34 80013134 0C006459 */  jal        func_80019164
+    /* 13D34 80013134 0C006459 */  jal        animLoadActual
     /* 13D38 80013138 8E070024 */   lw        $a3, 0x24($s0)
     /* 13D3C 8001313C 8E0C0008 */  lw         $t4, 0x8($s0)
     /* 13D40 80013140 AD820000 */  sw         $v0, 0x0($t4)
@@ -905,5 +919,5 @@ glabel func_80013030
     /* 13D60 80013160 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 13D64 80013164 03E00008 */  jr         $ra
     /* 13D68 80013168 00000000 */   nop
-endlabel func_80013030
+endlabel assetRunSync
     /* 13D6C 8001316C 00000000 */  nop

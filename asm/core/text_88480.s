@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80087880
+/* libultra: puts an instruction to move a register of the RSP into its memory. */
+glabel __rmonRspMoveWord
     /* 88480 80087880 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 88484 80087884 AFA40020 */  sw         $a0, 0x20($sp)
     /* 88488 80087888 8FAE0020 */  lw         $t6, 0x20($sp)
@@ -31,18 +32,19 @@ glabel func_80087880
     /* 884D4 800878D4 A3A9001D */  sb         $t1, 0x1D($sp)
     /* 884D8 800878D8 3C040400 */  lui        $a0, (0x4001000 >> 16)
     /* 884DC 800878DC 34841000 */  ori        $a0, $a0, (0x4001000 & 0xFFFF)
-    /* 884E0 800878E0 0C0218DC */  jal        func_80086370
+    /* 884E0 800878E0 0C0218DC */  jal        __rmonWriteWordTo
     /* 884E4 800878E4 8FA5001C */   lw        $a1, 0x1C($sp)
     /* 884E8 800878E8 3C040408 */  lui        $a0, (0x4080000 >> 16)
-    /* 884EC 800878EC 0C0218DC */  jal        func_80086370
+    /* 884EC 800878EC 0C0218DC */  jal        __rmonWriteWordTo
     /* 884F0 800878F0 00002825 */   or        $a1, $zero, $zero
     /* 884F4 800878F4 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 884F8 800878F8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 884FC 800878FC 03E00008 */  jr         $ra
     /* 88500 80087900 00000000 */   nop
-endlabel func_80087880
+endlabel __rmonRspMoveWord
 
-glabel func_80087904
+/* libultra: puts an instruction to move a vector register of the RSP into its memory. */
+glabel __rmonRspMoveQuad
     /* 88504 80087904 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 88508 80087908 AFA40020 */  sw         $a0, 0x20($sp)
     /* 8850C 8008790C 8FAE0020 */  lw         $t6, 0x20($sp)
@@ -71,31 +73,32 @@ glabel func_80087904
     /* 88568 80087968 A3AB001E */  sb         $t3, 0x1E($sp)
     /* 8856C 8008796C 3C040400 */  lui        $a0, (0x4001000 >> 16)
     /* 88570 80087970 34841000 */  ori        $a0, $a0, (0x4001000 & 0xFFFF)
-    /* 88574 80087974 0C0218DC */  jal        func_80086370
+    /* 88574 80087974 0C0218DC */  jal        __rmonWriteWordTo
     /* 88578 80087978 8FA5001C */   lw        $a1, 0x1C($sp)
     /* 8857C 8008797C 3C040408 */  lui        $a0, (0x4080000 >> 16)
-    /* 88580 80087980 0C0218DC */  jal        func_80086370
+    /* 88580 80087980 0C0218DC */  jal        __rmonWriteWordTo
     /* 88584 80087984 00002825 */   or        $a1, $zero, $zero
     /* 88588 80087988 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 8858C 8008798C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 88590 80087990 03E00008 */  jr         $ra
     /* 88594 80087994 00000000 */   nop
-endlabel func_80087904
+endlabel __rmonRspMoveQuad
 
-glabel func_80087998
+/* libultra: saves the RSP memory words and program counter that the register access uses. */
+glabel __rmonSaveRspState
     /* 88598 80087998 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 8859C 8008799C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 885A0 800879A0 AFA40018 */  sw         $a0, 0x18($sp)
-    /* 885A4 800879A4 0C0218EE */  jal        func_800863B8
+    /* 885A4 800879A4 0C0218EE */  jal        __rmonReadWordAt
     /* 885A8 800879A8 3C040408 */   lui       $a0, (0x4080000 >> 16)
     /* 885AC 800879AC 3C01800D */  lui        $at, %hi(D_800D3DC0)
     /* 885B0 800879B0 3C040400 */  lui        $a0, (0x4001000 >> 16)
     /* 885B4 800879B4 AC223DC0 */  sw         $v0, %lo(D_800D3DC0)($at)
-    /* 885B8 800879B8 0C0218EE */  jal        func_800863B8
+    /* 885B8 800879B8 0C0218EE */  jal        __rmonReadWordAt
     /* 885BC 800879BC 34841000 */   ori       $a0, $a0, (0x4001000 & 0xFFFF)
     /* 885C0 800879C0 3C01800D */  lui        $at, %hi(D_800D3DC4)
     /* 885C4 800879C4 AC223DC4 */  sw         $v0, %lo(D_800D3DC4)($at)
-    /* 885C8 800879C8 0C0218EE */  jal        func_800863B8
+    /* 885C8 800879C8 0C0218EE */  jal        __rmonReadWordAt
     /* 885CC 800879CC 3C040400 */   lui       $a0, (0x4000000 >> 16)
     /* 885D0 800879D0 3C0E800D */  lui        $t6, %hi(D_800D3DC8)
     /* 885D4 800879D4 25CE3DC8 */  addiu      $t6, $t6, %lo(D_800D3DC8)
@@ -104,19 +107,19 @@ glabel func_80087998
     /* 885E0 800879E0 11E00013 */  beqz       $t7, .L80087A30
     /* 885E4 800879E4 00000000 */   nop
     /* 885E8 800879E8 3C040400 */  lui        $a0, (0x4000004 >> 16)
-    /* 885EC 800879EC 0C0218EE */  jal        func_800863B8
+    /* 885EC 800879EC 0C0218EE */  jal        __rmonReadWordAt
     /* 885F0 800879F0 34840004 */   ori       $a0, $a0, (0x4000004 & 0xFFFF)
     /* 885F4 800879F4 3C18800D */  lui        $t8, %hi(D_800D3DC8)
     /* 885F8 800879F8 27183DC8 */  addiu      $t8, $t8, %lo(D_800D3DC8)
     /* 885FC 800879FC 3C040400 */  lui        $a0, (0x4000008 >> 16)
     /* 88600 80087A00 AF020004 */  sw         $v0, 0x4($t8)
-    /* 88604 80087A04 0C0218EE */  jal        func_800863B8
+    /* 88604 80087A04 0C0218EE */  jal        __rmonReadWordAt
     /* 88608 80087A08 34840008 */   ori       $a0, $a0, (0x4000008 & 0xFFFF)
     /* 8860C 80087A0C 3C19800D */  lui        $t9, %hi(D_800D3DC8)
     /* 88610 80087A10 27393DC8 */  addiu      $t9, $t9, %lo(D_800D3DC8)
     /* 88614 80087A14 3C040400 */  lui        $a0, (0x400000C >> 16)
     /* 88618 80087A18 AF220008 */  sw         $v0, 0x8($t9)
-    /* 8861C 80087A1C 0C0218EE */  jal        func_800863B8
+    /* 8861C 80087A1C 0C0218EE */  jal        __rmonReadWordAt
     /* 88620 80087A20 3484000C */   ori       $a0, $a0, (0x400000C & 0xFFFF)
     /* 88624 80087A24 3C08800D */  lui        $t0, %hi(D_800D3DC8)
     /* 88628 80087A28 25083DC8 */  addiu      $t0, $t0, %lo(D_800D3DC8)
@@ -126,16 +129,17 @@ glabel func_80087998
     /* 88634 80087A34 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 88638 80087A38 03E00008 */  jr         $ra
     /* 8863C 80087A3C 00000000 */   nop
-endlabel func_80087998
+endlabel __rmonSaveRspState
 
-glabel func_80087A40
+/* libultra: puts the saved RSP words and program counter back. */
+glabel __rmonRestoreRspState
     /* 88640 80087A40 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 88644 80087A44 3C0E800D */  lui        $t6, %hi(D_800D3DC8)
     /* 88648 80087A48 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 8864C 80087A4C AFA40018 */  sw         $a0, 0x18($sp)
     /* 88650 80087A50 25CE3DC8 */  addiu      $t6, $t6, %lo(D_800D3DC8)
     /* 88654 80087A54 8DC50000 */  lw         $a1, 0x0($t6)
-    /* 88658 80087A58 0C0218DC */  jal        func_80086370
+    /* 88658 80087A58 0C0218DC */  jal        __rmonWriteWordTo
     /* 8865C 80087A5C 3C040400 */   lui       $a0, (0x4000000 >> 16)
     /* 88660 80087A60 8FAF0018 */  lw         $t7, 0x18($sp)
     /* 88664 80087A64 11E00013 */  beqz       $t7, .L80087AB4
@@ -144,37 +148,38 @@ glabel func_80087A40
     /* 88670 80087A70 27183DC8 */  addiu      $t8, $t8, %lo(D_800D3DC8)
     /* 88674 80087A74 3C040400 */  lui        $a0, (0x4000004 >> 16)
     /* 88678 80087A78 34840004 */  ori        $a0, $a0, (0x4000004 & 0xFFFF)
-    /* 8867C 80087A7C 0C0218DC */  jal        func_80086370
+    /* 8867C 80087A7C 0C0218DC */  jal        __rmonWriteWordTo
     /* 88680 80087A80 8F050004 */   lw        $a1, 0x4($t8)
     /* 88684 80087A84 3C19800D */  lui        $t9, %hi(D_800D3DC8)
     /* 88688 80087A88 27393DC8 */  addiu      $t9, $t9, %lo(D_800D3DC8)
     /* 8868C 80087A8C 3C040400 */  lui        $a0, (0x4000008 >> 16)
     /* 88690 80087A90 34840008 */  ori        $a0, $a0, (0x4000008 & 0xFFFF)
-    /* 88694 80087A94 0C0218DC */  jal        func_80086370
+    /* 88694 80087A94 0C0218DC */  jal        __rmonWriteWordTo
     /* 88698 80087A98 8F250008 */   lw        $a1, 0x8($t9)
     /* 8869C 80087A9C 3C08800D */  lui        $t0, %hi(D_800D3DC8)
     /* 886A0 80087AA0 25083DC8 */  addiu      $t0, $t0, %lo(D_800D3DC8)
     /* 886A4 80087AA4 3C040400 */  lui        $a0, (0x400000C >> 16)
     /* 886A8 80087AA8 3484000C */  ori        $a0, $a0, (0x400000C & 0xFFFF)
-    /* 886AC 80087AAC 0C0218DC */  jal        func_80086370
+    /* 886AC 80087AAC 0C0218DC */  jal        __rmonWriteWordTo
     /* 886B0 80087AB0 8D050008 */   lw        $a1, 0x8($t0)
   .L80087AB4:
     /* 886B4 80087AB4 3C040400 */  lui        $a0, (0x4001000 >> 16)
     /* 886B8 80087AB8 3C05800D */  lui        $a1, %hi(D_800D3DC4)
     /* 886BC 80087ABC 8CA53DC4 */  lw         $a1, %lo(D_800D3DC4)($a1)
-    /* 886C0 80087AC0 0C0218DC */  jal        func_80086370
+    /* 886C0 80087AC0 0C0218DC */  jal        __rmonWriteWordTo
     /* 886C4 80087AC4 34841000 */   ori       $a0, $a0, (0x4001000 & 0xFFFF)
     /* 886C8 80087AC8 3C05800D */  lui        $a1, %hi(D_800D3DC0)
     /* 886CC 80087ACC 8CA53DC0 */  lw         $a1, %lo(D_800D3DC0)($a1)
-    /* 886D0 80087AD0 0C0218DC */  jal        func_80086370
+    /* 886D0 80087AD0 0C0218DC */  jal        __rmonWriteWordTo
     /* 886D4 80087AD4 3C040408 */   lui       $a0, (0x4080000 >> 16)
     /* 886D8 80087AD8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 886DC 80087ADC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 886E0 80087AE0 03E00008 */  jr         $ra
     /* 886E4 80087AE4 00000000 */   nop
-endlabel func_80087A40
+endlabel __rmonRestoreRspState
 
-glabel func_80087AE8
+/* libultra: debugger request, read the main registers. */
+glabel __rmonGetGRegisters
     /* 886E8 80087AE8 27BDFF28 */  addiu      $sp, $sp, -0xD8
     /* 886EC 80087AEC AFA400D8 */  sw         $a0, 0xD8($sp)
     /* 886F0 80087AF0 AFB00014 */  sw         $s0, 0x14($sp)
@@ -189,7 +194,7 @@ glabel func_80087AE8
     /* 88714 80087B14 92180009 */  lbu        $t8, 0x9($s0)
     /* 88718 80087B18 1700003E */  bnez       $t8, .L80087C14
     /* 8871C 80087B1C 00000000 */   nop
-    /* 88720 80087B20 0C021B3F */  jal        func_80086CFC
+    /* 88720 80087B20 0C021B3F */  jal        __rmonGetTCB
     /* 88724 80087B24 8E04000C */   lw        $a0, 0xC($s0)
     /* 88728 80087B28 AFA2002C */  sw         $v0, 0x2C($sp)
     /* 8872C 80087B2C 8FB9002C */  lw         $t9, 0x2C($sp)
@@ -261,7 +266,7 @@ glabel func_80087AE8
   .L80087C1C:
     /* 8881C 80087C1C 27A40030 */  addiu      $a0, $sp, 0x30
     /* 88820 80087C20 240500A4 */  addiu      $a1, $zero, 0xA4
-    /* 88824 80087C24 0C0223FE */  jal        func_80088FF8
+    /* 88824 80087C24 0C0223FE */  jal        __rmonSendReply
     /* 88828 80087C28 24060001 */   addiu     $a2, $zero, 0x1
     /* 8882C 80087C2C 00001025 */  or         $v0, $zero, $zero
   .L80087C30:
@@ -270,9 +275,10 @@ glabel func_80087AE8
     /* 88838 80087C38 8FB10018 */  lw         $s1, 0x18($sp)
     /* 8883C 80087C3C 03E00008 */  jr         $ra
     /* 88840 80087C40 27BD00D8 */   addiu     $sp, $sp, 0xD8
-endlabel func_80087AE8
+endlabel __rmonGetGRegisters
 
-glabel func_80087C44
+/* libultra: debugger request, write the main registers. */
+glabel __rmonSetGRegisters
     /* 88844 80087C44 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 88848 80087C48 AFA40040 */  sw         $a0, 0x40($sp)
     /* 8884C 80087C4C AFB00014 */  sw         $s0, 0x14($sp)
@@ -282,7 +288,7 @@ glabel func_80087C44
     /* 8885C 80087C5C 920E0009 */  lbu        $t6, 0x9($s0)
     /* 88860 80087C60 15C0003B */  bnez       $t6, .L80087D50
     /* 88864 80087C64 00000000 */   nop
-    /* 88868 80087C68 0C021B3F */  jal        func_80086CFC
+    /* 88868 80087C68 0C021B3F */  jal        __rmonGetTCB
     /* 8886C 80087C6C 8E04000C */   lw        $a0, 0xC($s0)
     /* 88870 80087C70 AFA20028 */  sw         $v0, 0x28($sp)
     /* 88874 80087C74 8FAF0028 */  lw         $t7, 0x28($sp)
@@ -356,7 +362,7 @@ glabel func_80087C44
     /* 88968 80087D68 920B0004 */  lbu        $t3, 0x4($s0)
     /* 8896C 80087D6C A7A00032 */  sh         $zero, 0x32($sp)
     /* 88970 80087D70 24060001 */  addiu      $a2, $zero, 0x1
-    /* 88974 80087D74 0C0223FE */  jal        func_80088FF8
+    /* 88974 80087D74 0C0223FE */  jal        __rmonSendReply
     /* 88978 80087D78 A3AB0030 */   sb        $t3, 0x30($sp)
     /* 8897C 80087D7C 00001025 */  or         $v0, $zero, $zero
   .L80087D80:
@@ -365,9 +371,10 @@ glabel func_80087C44
     /* 88988 80087D88 8FB10018 */  lw         $s1, 0x18($sp)
     /* 8898C 80087D8C 03E00008 */  jr         $ra
     /* 88990 80087D90 27BD0040 */   addiu     $sp, $sp, 0x40
-endlabel func_80087C44
+endlabel __rmonSetGRegisters
 
-glabel func_80087D94
+/* libultra: debugger request, read the float registers. */
+glabel __rmonGetFRegisters
     /* 88994 80087D94 27BDFF38 */  addiu      $sp, $sp, -0xC8
     /* 88998 80087D98 AFA400C8 */  sw         $a0, 0xC8($sp)
     /* 8899C 80087D9C 8FAE00C8 */  lw         $t6, 0xC8($sp)
@@ -383,7 +390,7 @@ glabel func_80087D94
     /* 889C0 80087DC0 44802000 */  mtc1       $zero, $f4
     /* 889C4 80087DC4 00000000 */  nop
     /* 889C8 80087DC8 E7A40020 */  swc1       $f4, 0x20($sp)
-    /* 889CC 80087DCC 0C021B3F */  jal        func_80086CFC
+    /* 889CC 80087DCC 0C021B3F */  jal        __rmonGetTCB
     /* 889D0 80087DD0 8E04000C */   lw        $a0, 0xC($s0)
     /* 889D4 80087DD4 AFA20024 */  sw         $v0, 0x24($sp)
     /* 889D8 80087DD8 8FB80024 */  lw         $t8, 0x24($sp)
@@ -396,7 +403,7 @@ glabel func_80087D94
     /* 889F0 80087DF0 27A40028 */  addiu      $a0, $sp, 0x28
     /* 889F4 80087DF4 24840010 */  addiu      $a0, $a0, 0x10
     /* 889F8 80087DF8 24060020 */  addiu      $a2, $zero, 0x20
-    /* 889FC 80087DFC 0C021910 */  jal        func_80086440
+    /* 889FC 80087DFC 0C021910 */  jal        __rmonMemcpy
     /* 88A00 80087E00 24A50130 */   addiu     $a1, $a1, 0x130
     /* 88A04 80087E04 8FB90024 */  lw         $t9, 0x24($sp)
     /* 88A08 80087E08 27A40028 */  addiu      $a0, $sp, 0x28
@@ -408,7 +415,7 @@ glabel func_80087D94
     /* 88A20 80087E20 A7A0002E */  sh         $zero, 0x2E($sp)
     /* 88A24 80087E24 A3A9002C */  sb         $t1, 0x2C($sp)
     /* 88A28 80087E28 8E0A000C */  lw         $t2, 0xC($s0)
-    /* 88A2C 80087E2C 0C0223FE */  jal        func_80088FF8
+    /* 88A2C 80087E2C 0C0223FE */  jal        __rmonSendReply
     /* 88A30 80087E30 AFAA0034 */   sw        $t2, 0x34($sp)
     /* 88A34 80087E34 00001025 */  or         $v0, $zero, $zero
   .L80087E38:
@@ -417,9 +424,10 @@ glabel func_80087D94
     /* 88A40 80087E40 27BD00C8 */  addiu      $sp, $sp, 0xC8
     /* 88A44 80087E44 03E00008 */  jr         $ra
     /* 88A48 80087E48 00000000 */   nop
-endlabel func_80087D94
+endlabel __rmonGetFRegisters
 
-glabel func_80087E4C
+/* libultra: debugger request, write the float registers. */
+glabel __rmonSetFRegisters
     /* 88A4C 80087E4C 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 88A50 80087E50 AFA40040 */  sw         $a0, 0x40($sp)
     /* 88A54 80087E54 8FAE0040 */  lw         $t6, 0x40($sp)
@@ -435,7 +443,7 @@ glabel func_80087E4C
     /* 88A78 80087E78 44802000 */  mtc1       $zero, $f4
     /* 88A7C 80087E7C 00000000 */  nop
     /* 88A80 80087E80 E7A40024 */  swc1       $f4, 0x24($sp)
-    /* 88A84 80087E84 0C021B3F */  jal        func_80086CFC
+    /* 88A84 80087E84 0C021B3F */  jal        __rmonGetTCB
     /* 88A88 80087E88 8E04000C */   lw        $a0, 0xC($s0)
     /* 88A8C 80087E8C AFA20028 */  sw         $v0, 0x28($sp)
     /* 88A90 80087E90 8FB80028 */  lw         $t8, 0x28($sp)
@@ -447,7 +455,7 @@ glabel func_80087E4C
     /* 88AA4 80087EA4 8FA40028 */  lw         $a0, 0x28($sp)
     /* 88AA8 80087EA8 26050010 */  addiu      $a1, $s0, 0x10
     /* 88AAC 80087EAC 24060020 */  addiu      $a2, $zero, 0x20
-    /* 88AB0 80087EB0 0C021910 */  jal        func_80086440
+    /* 88AB0 80087EB0 0C021910 */  jal        __rmonMemcpy
     /* 88AB4 80087EB4 24840130 */   addiu     $a0, $a0, 0x130
     /* 88AB8 80087EB8 8E190090 */  lw         $t9, 0x90($s0)
     /* 88ABC 80087EBC 8FA80028 */  lw         $t0, 0x28($sp)
@@ -459,7 +467,7 @@ glabel func_80087E4C
     /* 88AD4 80087ED4 AFA90038 */  sw         $t1, 0x38($sp)
     /* 88AD8 80087ED8 920A0004 */  lbu        $t2, 0x4($s0)
     /* 88ADC 80087EDC A7A00032 */  sh         $zero, 0x32($sp)
-    /* 88AE0 80087EE0 0C0223FE */  jal        func_80088FF8
+    /* 88AE0 80087EE0 0C0223FE */  jal        __rmonSendReply
     /* 88AE4 80087EE4 A3AA0030 */   sb        $t2, 0x30($sp)
     /* 88AE8 80087EE8 00001025 */  or         $v0, $zero, $zero
   .L80087EEC:
@@ -468,9 +476,10 @@ glabel func_80087E4C
     /* 88AF4 80087EF4 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 88AF8 80087EF8 03E00008 */  jr         $ra
     /* 88AFC 80087EFC 00000000 */   nop
-endlabel func_80087E4C
+endlabel __rmonSetFRegisters
 
-glabel func_80087F00
+/* libultra: reads one register of the RSP. */
+glabel __rmonGetRspRegister
     /* 88B00 80087F00 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 88B04 80087F04 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 88B08 80087F08 0C0225AC */  jal        __rmonRCPrunning
@@ -480,17 +489,17 @@ glabel func_80087F00
     /* 88B18 80087F18 1000000E */  b          .L80087F54
     /* 88B1C 80087F1C 00001025 */   or        $v0, $zero, $zero
   .L80087F20:
-    /* 88B20 80087F20 0C021E66 */  jal        func_80087998
+    /* 88B20 80087F20 0C021E66 */  jal        __rmonSaveRspState
     /* 88B24 80087F24 00002025 */   or        $a0, $zero, $zero
     /* 88B28 80087F28 2404002B */  addiu      $a0, $zero, 0x2B
-    /* 88B2C 80087F2C 0C021E20 */  jal        func_80087880
+    /* 88B2C 80087F2C 0C021E20 */  jal        __rmonRspMoveWord
     /* 88B30 80087F30 8FA50020 */   lw        $a1, 0x20($sp)
     /* 88B34 80087F34 0C0225C6 */  jal        __rmonStepRCP
     /* 88B38 80087F38 00000000 */   nop
-    /* 88B3C 80087F3C 0C0218EE */  jal        func_800863B8
+    /* 88B3C 80087F3C 0C0218EE */  jal        __rmonReadWordAt
     /* 88B40 80087F40 3C040400 */   lui       $a0, (0x4000000 >> 16)
     /* 88B44 80087F44 AFA2001C */  sw         $v0, 0x1C($sp)
-    /* 88B48 80087F48 0C021E90 */  jal        func_80087A40
+    /* 88B48 80087F48 0C021E90 */  jal        __rmonRestoreRspState
     /* 88B4C 80087F4C 00002025 */   or        $a0, $zero, $zero
     /* 88B50 80087F50 8FA2001C */  lw         $v0, 0x1C($sp)
   .L80087F54:
@@ -498,9 +507,10 @@ glabel func_80087F00
     /* 88B58 80087F58 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 88B5C 80087F5C 03E00008 */  jr         $ra
     /* 88B60 80087F60 00000000 */   nop
-endlabel func_80087F00
+endlabel __rmonGetRspRegister
 
-glabel func_80087F64
+/* libultra: debugger request, read the RSP registers. */
+glabel __rmonGetSRegs
     /* 88B64 80087F64 27BDFF28 */  addiu      $sp, $sp, -0xD8
     /* 88B68 80087F68 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 88B6C 80087F6C AFA400D8 */  sw         $a0, 0xD8($sp)
@@ -518,7 +528,7 @@ glabel func_80087F64
     /* 88B98 80087F98 AFAE0030 */  sw         $t6, 0x30($sp)
     /* 88B9C 80087F9C 920F0004 */  lbu        $t7, 0x4($s0)
     /* 88BA0 80087FA0 A7A0002A */  sh         $zero, 0x2A($sp)
-    /* 88BA4 80087FA4 0C021E66 */  jal        func_80087998
+    /* 88BA4 80087FA4 0C021E66 */  jal        __rmonSaveRspState
     /* 88BA8 80087FA8 A3AF0028 */   sb        $t7, 0x28($sp)
     /* 88BAC 80087FAC 00008825 */  or         $s1, $zero, $zero
     /* 88BB0 80087FB0 2A210020 */  slti       $at, $s1, 0x20
@@ -526,11 +536,11 @@ glabel func_80087F64
     /* 88BB8 80087FB8 00000000 */   nop
   .L80087FBC:
     /* 88BBC 80087FBC 2404002B */  addiu      $a0, $zero, 0x2B
-    /* 88BC0 80087FC0 0C021E20 */  jal        func_80087880
+    /* 88BC0 80087FC0 0C021E20 */  jal        __rmonRspMoveWord
     /* 88BC4 80087FC4 02202825 */   or        $a1, $s1, $zero
     /* 88BC8 80087FC8 0C0225C6 */  jal        __rmonStepRCP
     /* 88BCC 80087FCC 00000000 */   nop
-    /* 88BD0 80087FD0 0C0218EE */  jal        func_800863B8
+    /* 88BD0 80087FD0 0C0218EE */  jal        __rmonReadWordAt
     /* 88BD4 80087FD4 3C040400 */   lui       $a0, (0x4000000 >> 16)
     /* 88BD8 80087FD8 0011C080 */  sll        $t8, $s1, 2
     /* 88BDC 80087FDC 26310001 */  addiu      $s1, $s1, 0x1
@@ -539,23 +549,23 @@ glabel func_80087F64
     /* 88BE8 80087FE8 1420FFF4 */  bnez       $at, .L80087FBC
     /* 88BEC 80087FEC AF220034 */   sw        $v0, 0x34($t9)
   .L80087FF0:
-    /* 88BF0 80087FF0 0C021E90 */  jal        func_80087A40
+    /* 88BF0 80087FF0 0C021E90 */  jal        __rmonRestoreRspState
     /* 88BF4 80087FF4 00002025 */   or        $a0, $zero, $zero
     /* 88BF8 80087FF8 3C040404 */  lui        $a0, (0x4040004 >> 16)
-    /* 88BFC 80087FFC 0C0218EE */  jal        func_800863B8
+    /* 88BFC 80087FFC 0C0218EE */  jal        __rmonReadWordAt
     /* 88C00 80088000 34840004 */   ori       $a0, $a0, (0x4040004 & 0xFFFF)
     /* 88C04 80088004 27A80024 */  addiu      $t0, $sp, 0x24
     /* 88C08 80088008 AD020090 */  sw         $v0, 0x90($t0)
-    /* 88C0C 8008800C 0C0218EE */  jal        func_800863B8
+    /* 88C0C 8008800C 0C0218EE */  jal        __rmonReadWordAt
     /* 88C10 80088010 3C040404 */   lui       $a0, (0x4040000 >> 16)
     /* 88C14 80088014 27A90024 */  addiu      $t1, $sp, 0x24
     /* 88C18 80088018 3C040404 */  lui        $a0, (0x4040008 >> 16)
     /* 88C1C 8008801C AD220094 */  sw         $v0, 0x94($t1)
-    /* 88C20 80088020 0C0218EE */  jal        func_800863B8
+    /* 88C20 80088020 0C0218EE */  jal        __rmonReadWordAt
     /* 88C24 80088024 34840008 */   ori       $a0, $a0, (0x4040008 & 0xFFFF)
     /* 88C28 80088028 27AA0024 */  addiu      $t2, $sp, 0x24
     /* 88C2C 8008802C AD420098 */  sw         $v0, 0x98($t2)
-    /* 88C30 80088030 0C0218EE */  jal        func_800863B8
+    /* 88C30 80088030 0C0218EE */  jal        __rmonReadWordAt
     /* 88C34 80088034 3C040408 */   lui       $a0, (0x4080000 >> 16)
     /* 88C38 80088038 3C010400 */  lui        $at, (0x4001000 >> 16)
     /* 88C3C 8008803C 34211000 */  ori        $at, $at, (0x4001000 & 0xFFFF)
@@ -563,28 +573,28 @@ glabel func_80087F64
     /* 88C44 80088044 27AC0024 */  addiu      $t4, $sp, 0x24
     /* 88C48 80088048 3C040404 */  lui        $a0, (0x404000C >> 16)
     /* 88C4C 8008804C AD8B009C */  sw         $t3, 0x9C($t4)
-    /* 88C50 80088050 0C0218EE */  jal        func_800863B8
+    /* 88C50 80088050 0C0218EE */  jal        __rmonReadWordAt
     /* 88C54 80088054 3484000C */   ori       $a0, $a0, (0x404000C & 0xFFFF)
     /* 88C58 80088058 27AD0024 */  addiu      $t5, $sp, 0x24
     /* 88C5C 8008805C 3C040404 */  lui        $a0, (0x4040010 >> 16)
     /* 88C60 80088060 ADA200A0 */  sw         $v0, 0xA0($t5)
-    /* 88C64 80088064 0C0218EE */  jal        func_800863B8
+    /* 88C64 80088064 0C0218EE */  jal        __rmonReadWordAt
     /* 88C68 80088068 34840010 */   ori       $a0, $a0, (0x4040010 & 0xFFFF)
     /* 88C6C 8008806C 27AE0024 */  addiu      $t6, $sp, 0x24
     /* 88C70 80088070 3C040404 */  lui        $a0, (0x4040014 >> 16)
     /* 88C74 80088074 ADC200A4 */  sw         $v0, 0xA4($t6)
-    /* 88C78 80088078 0C0218EE */  jal        func_800863B8
+    /* 88C78 80088078 0C0218EE */  jal        __rmonReadWordAt
     /* 88C7C 8008807C 34840014 */   ori       $a0, $a0, (0x4040014 & 0xFFFF)
     /* 88C80 80088080 27AF0024 */  addiu      $t7, $sp, 0x24
     /* 88C84 80088084 3C040404 */  lui        $a0, (0x4040018 >> 16)
     /* 88C88 80088088 ADE200A8 */  sw         $v0, 0xA8($t7)
-    /* 88C8C 8008808C 0C0218EE */  jal        func_800863B8
+    /* 88C8C 8008808C 0C0218EE */  jal        __rmonReadWordAt
     /* 88C90 80088090 34840018 */   ori       $a0, $a0, (0x4040018 & 0xFFFF)
     /* 88C94 80088094 27B80024 */  addiu      $t8, $sp, 0x24
     /* 88C98 80088098 AF0200AC */  sw         $v0, 0xAC($t8)
     /* 88C9C 8008809C 27A40024 */  addiu      $a0, $sp, 0x24
     /* 88CA0 800880A0 240500B0 */  addiu      $a1, $zero, 0xB0
-    /* 88CA4 800880A4 0C0223FE */  jal        func_80088FF8
+    /* 88CA4 800880A4 0C0223FE */  jal        __rmonSendReply
     /* 88CA8 800880A8 24060001 */   addiu     $a2, $zero, 0x1
     /* 88CAC 800880AC 00001025 */  or         $v0, $zero, $zero
   .L800880B0:
@@ -593,9 +603,10 @@ glabel func_80087F64
     /* 88CB8 800880B8 8FB10018 */  lw         $s1, 0x18($sp)
     /* 88CBC 800880BC 03E00008 */  jr         $ra
     /* 88CC0 800880C0 27BD00D8 */   addiu     $sp, $sp, 0xD8
-endlabel func_80087F64
+endlabel __rmonGetSRegs
 
-glabel func_800880C4
+/* libultra: debugger request, write the RSP registers. */
+glabel __rmonSetSRegs
     /* 88CC4 800880C4 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 88CC8 800880C8 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 88CCC 800880CC AFA40038 */  sw         $a0, 0x38($sp)
@@ -608,7 +619,7 @@ glabel func_800880C4
     /* 88CE8 800880E8 10000035 */  b          .L800881C0
     /* 88CEC 800880EC 2402FFFC */   addiu     $v0, $zero, -0x4
   .L800880F0:
-    /* 88CF0 800880F0 0C021E66 */  jal        func_80087998
+    /* 88CF0 800880F0 0C021E66 */  jal        __rmonSaveRspState
     /* 88CF4 800880F4 00002025 */   or        $a0, $zero, $zero
     /* 88CF8 800880F8 00008825 */  or         $s1, $zero, $zero
     /* 88CFC 800880FC 2A210020 */  slti       $at, $s1, 0x20
@@ -618,10 +629,10 @@ glabel func_800880C4
     /* 88D08 80088108 00117080 */  sll        $t6, $s1, 2
     /* 88D0C 8008810C 020E7821 */  addu       $t7, $s0, $t6
     /* 88D10 80088110 8DE50010 */  lw         $a1, 0x10($t7)
-    /* 88D14 80088114 0C0218DC */  jal        func_80086370
+    /* 88D14 80088114 0C0218DC */  jal        __rmonWriteWordTo
     /* 88D18 80088118 3C040400 */   lui       $a0, (0x4000000 >> 16)
     /* 88D1C 8008811C 24040023 */  addiu      $a0, $zero, 0x23
-    /* 88D20 80088120 0C021E20 */  jal        func_80087880
+    /* 88D20 80088120 0C021E20 */  jal        __rmonRspMoveWord
     /* 88D24 80088124 02202825 */   or        $a1, $s1, $zero
     /* 88D28 80088128 0C0225C6 */  jal        __rmonStepRCP
     /* 88D2C 8008812C 00000000 */   nop
@@ -630,27 +641,27 @@ glabel func_800880C4
     /* 88D38 80088138 1420FFF3 */  bnez       $at, .L80088108
     /* 88D3C 8008813C 00000000 */   nop
   .L80088140:
-    /* 88D40 80088140 0C021E90 */  jal        func_80087A40
+    /* 88D40 80088140 0C021E90 */  jal        __rmonRestoreRspState
     /* 88D44 80088144 00002025 */   or        $a0, $zero, $zero
     /* 88D48 80088148 3C040404 */  lui        $a0, (0x4040004 >> 16)
     /* 88D4C 8008814C 34840004 */  ori        $a0, $a0, (0x4040004 & 0xFFFF)
-    /* 88D50 80088150 0C0218DC */  jal        func_80086370
+    /* 88D50 80088150 0C0218DC */  jal        __rmonWriteWordTo
     /* 88D54 80088154 8E050090 */   lw        $a1, 0x90($s0)
     /* 88D58 80088158 3C040404 */  lui        $a0, (0x4040000 >> 16)
-    /* 88D5C 8008815C 0C0218DC */  jal        func_80086370
+    /* 88D5C 8008815C 0C0218DC */  jal        __rmonWriteWordTo
     /* 88D60 80088160 8E050094 */   lw        $a1, 0x94($s0)
     /* 88D64 80088164 8E05009C */  lw         $a1, 0x9C($s0)
     /* 88D68 80088168 3C040408 */  lui        $a0, (0x4080000 >> 16)
     /* 88D6C 8008816C 30B80FFF */  andi       $t8, $a1, 0xFFF
-    /* 88D70 80088170 0C0218DC */  jal        func_80086370
+    /* 88D70 80088170 0C0218DC */  jal        __rmonWriteWordTo
     /* 88D74 80088174 03002825 */   or        $a1, $t8, $zero
     /* 88D78 80088178 3C040404 */  lui        $a0, (0x404000C >> 16)
     /* 88D7C 8008817C 3484000C */  ori        $a0, $a0, (0x404000C & 0xFFFF)
-    /* 88D80 80088180 0C0218DC */  jal        func_80086370
+    /* 88D80 80088180 0C0218DC */  jal        __rmonWriteWordTo
     /* 88D84 80088184 8E0500A0 */   lw        $a1, 0xA0($s0)
     /* 88D88 80088188 3C040404 */  lui        $a0, (0x4040010 >> 16)
     /* 88D8C 8008818C 34840010 */  ori        $a0, $a0, (0x4040010 & 0xFFFF)
-    /* 88D90 80088190 0C0218DC */  jal        func_80086370
+    /* 88D90 80088190 0C0218DC */  jal        __rmonWriteWordTo
     /* 88D94 80088194 8E0500A4 */   lw        $a1, 0xA4($s0)
     /* 88D98 80088198 8E19000C */  lw         $t9, 0xC($s0)
     /* 88D9C 8008819C 27A40024 */  addiu      $a0, $sp, 0x24
@@ -659,7 +670,7 @@ glabel func_800880C4
     /* 88DA8 800881A8 92080004 */  lbu        $t0, 0x4($s0)
     /* 88DAC 800881AC A7A0002A */  sh         $zero, 0x2A($sp)
     /* 88DB0 800881B0 24060001 */  addiu      $a2, $zero, 0x1
-    /* 88DB4 800881B4 0C0223FE */  jal        func_80088FF8
+    /* 88DB4 800881B4 0C0223FE */  jal        __rmonSendReply
     /* 88DB8 800881B8 A3A80028 */   sb        $t0, 0x28($sp)
     /* 88DBC 800881BC 00001025 */  or         $v0, $zero, $zero
   .L800881C0:
@@ -668,9 +679,10 @@ glabel func_800880C4
     /* 88DC8 800881C8 8FB10018 */  lw         $s1, 0x18($sp)
     /* 88DCC 800881CC 03E00008 */  jr         $ra
     /* 88DD0 800881D0 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_800880C4
+endlabel __rmonSetSRegs
 
-glabel func_800881D4
+/* libultra: debugger request, read the RSP vector registers. */
+glabel __rmonGetVRegs
     /* 88DD4 800881D4 27BDFDB0 */  addiu      $sp, $sp, -0x250
     /* 88DD8 800881D8 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 88DDC 800881DC AFA40250 */  sw         $a0, 0x250($sp)
@@ -714,9 +726,9 @@ glabel func_800881D4
     /* 88E6C 8008826C 00000000 */   nop
     /* 88E70 80088270 27A40030 */  addiu      $a0, $sp, 0x30
     /* 88E74 80088274 24050010 */  addiu      $a1, $zero, 0x10
-    /* 88E78 80088278 0C0223D8 */  jal        func_80088F60
+    /* 88E78 80088278 0C0223D8 */  jal        __rmonSendHeaderData
     /* 88E7C 8008827C 24060001 */   addiu     $a2, $zero, 0x1
-    /* 88E80 80088280 0C021E66 */  jal        func_80087998
+    /* 88E80 80088280 0C021E66 */  jal        __rmonSaveRspState
     /* 88E84 80088284 24040001 */   addiu     $a0, $zero, 0x1
     /* 88E88 80088288 00008825 */  or         $s1, $zero, $zero
     /* 88E8C 8008828C 2A210020 */  slti       $at, $s1, 0x20
@@ -724,19 +736,19 @@ glabel func_800881D4
     /* 88E94 80088294 00000000 */   nop
   .L80088298:
     /* 88E98 80088298 2404003A */  addiu      $a0, $zero, 0x3A
-    /* 88E9C 8008829C 0C021E41 */  jal        func_80087904
+    /* 88E9C 8008829C 0C021E41 */  jal        __rmonRspMoveQuad
     /* 88EA0 800882A0 02202825 */   or        $a1, $s1, $zero
     /* 88EA4 800882A4 0C0225C6 */  jal        __rmonStepRCP
     /* 88EA8 800882A8 00000000 */   nop
     /* 88EAC 800882AC 3C040400 */  lui        $a0, (0x4000000 >> 16)
-    /* 88EB0 800882B0 0C022428 */  jal        func_800890A0
+    /* 88EB0 800882B0 0C022428 */  jal        __rmonSendData
     /* 88EB4 800882B4 24050010 */   addiu     $a1, $zero, 0x10
     /* 88EB8 800882B8 26310001 */  addiu      $s1, $s1, 0x1
     /* 88EBC 800882BC 2A210020 */  slti       $at, $s1, 0x20
     /* 88EC0 800882C0 1420FFF5 */  bnez       $at, .L80088298
     /* 88EC4 800882C4 00000000 */   nop
   .L800882C8:
-    /* 88EC8 800882C8 0C021E90 */  jal        func_80087A40
+    /* 88EC8 800882C8 0C021E90 */  jal        __rmonRestoreRspState
     /* 88ECC 800882CC 24040001 */   addiu     $a0, $zero, 0x1
     /* 88ED0 800882D0 00001025 */  or         $v0, $zero, $zero
   .L800882D4:
@@ -746,9 +758,10 @@ glabel func_800881D4
     /* 88EE0 800882E0 8FB20020 */  lw         $s2, 0x20($sp)
     /* 88EE4 800882E4 03E00008 */  jr         $ra
     /* 88EE8 800882E8 27BD0250 */   addiu     $sp, $sp, 0x250
-endlabel func_800881D4
+endlabel __rmonGetVRegs
 
-glabel func_800882EC
+/* libultra: debugger request, write the RSP vector registers. */
+glabel __rmonSetVRegs
     /* 88EEC 800882EC 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 88EF0 800882F0 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 88EF4 800882F4 AFA40038 */  sw         $a0, 0x38($sp)
@@ -761,7 +774,7 @@ glabel func_800882EC
     /* 88F10 80088310 10000022 */  b          .L8008839C
     /* 88F14 80088314 2402FFFC */   addiu     $v0, $zero, -0x4
   .L80088318:
-    /* 88F18 80088318 0C021E66 */  jal        func_80087998
+    /* 88F18 80088318 0C021E66 */  jal        __rmonSaveRspState
     /* 88F1C 8008831C 24040001 */   addiu     $a0, $zero, 0x1
     /* 88F20 80088320 00008825 */  or         $s1, $zero, $zero
     /* 88F24 80088324 2A210020 */  slti       $at, $s1, 0x20
@@ -772,10 +785,10 @@ glabel func_800882EC
     /* 88F34 80088334 020E2821 */  addu       $a1, $s0, $t6
     /* 88F38 80088338 24A50010 */  addiu      $a1, $a1, 0x10
     /* 88F3C 8008833C 3C040400 */  lui        $a0, (0x4000000 >> 16)
-    /* 88F40 80088340 0C021910 */  jal        func_80086440
+    /* 88F40 80088340 0C021910 */  jal        __rmonMemcpy
     /* 88F44 80088344 24060004 */   addiu     $a2, $zero, 0x4
     /* 88F48 80088348 24040032 */  addiu      $a0, $zero, 0x32
-    /* 88F4C 8008834C 0C021E41 */  jal        func_80087904
+    /* 88F4C 8008834C 0C021E41 */  jal        __rmonRspMoveQuad
     /* 88F50 80088350 02202825 */   or        $a1, $s1, $zero
     /* 88F54 80088354 0C0225C6 */  jal        __rmonStepRCP
     /* 88F58 80088358 00000000 */   nop
@@ -784,7 +797,7 @@ glabel func_800882EC
     /* 88F64 80088364 1420FFF2 */  bnez       $at, .L80088330
     /* 88F68 80088368 00000000 */   nop
   .L8008836C:
-    /* 88F6C 8008836C 0C021E90 */  jal        func_80087A40
+    /* 88F6C 8008836C 0C021E90 */  jal        __rmonRestoreRspState
     /* 88F70 80088370 24040001 */   addiu     $a0, $zero, 0x1
     /* 88F74 80088374 8E0F000C */  lw         $t7, 0xC($s0)
     /* 88F78 80088378 27A40024 */  addiu      $a0, $sp, 0x24
@@ -793,7 +806,7 @@ glabel func_800882EC
     /* 88F84 80088384 92180004 */  lbu        $t8, 0x4($s0)
     /* 88F88 80088388 A7A0002A */  sh         $zero, 0x2A($sp)
     /* 88F8C 8008838C 24060001 */  addiu      $a2, $zero, 0x1
-    /* 88F90 80088390 0C0223FE */  jal        func_80088FF8
+    /* 88F90 80088390 0C0223FE */  jal        __rmonSendReply
     /* 88F94 80088394 A3B80028 */   sb        $t8, 0x28($sp)
     /* 88F98 80088398 00001025 */  or         $v0, $zero, $zero
   .L8008839C:
@@ -802,9 +815,10 @@ glabel func_800882EC
     /* 88FA4 800883A4 8FB10018 */  lw         $s1, 0x18($sp)
     /* 88FA8 800883A8 03E00008 */  jr         $ra
     /* 88FAC 800883AC 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_800882EC
+endlabel __rmonSetVRegs
 
-glabel func_800883B0
+/* libultra: value of a register of a thread or of the RSP. */
+glabel __rmonGetRegisterValue
     /* 88FB0 800883B0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 88FB4 800883B4 AFA40020 */  sw         $a0, 0x20($sp)
     /* 88FB8 800883B8 8FAE0020 */  lw         $t6, 0x20($sp)
@@ -834,7 +848,7 @@ glabel func_800883B0
     /* 89010 80088410 10000014 */  b          .L80088464
     /* 89014 80088414 00001025 */   or        $v0, $zero, $zero
   .L80088418:
-    /* 89018 80088418 0C021B3F */  jal        func_80086CFC
+    /* 89018 80088418 0C021B3F */  jal        __rmonGetTCB
     /* 8901C 8008841C 8FA40024 */   lw        $a0, 0x24($sp)
     /* 89020 80088420 AFA20018 */  sw         $v0, 0x18($sp)
     /* 89024 80088424 8FA90018 */  lw         $t1, 0x18($sp)
@@ -853,14 +867,14 @@ glabel func_800883B0
     /* 89054 80088454 10000003 */  b          .L80088464
     /* 89058 80088458 8DC20000 */   lw        $v0, 0x0($t6)
   .L8008845C:
-    /* 8905C 8008845C 0C021FC0 */  jal        func_80087F00
+    /* 8905C 8008845C 0C021FC0 */  jal        __rmonGetRspRegister
     /* 89060 80088460 8FA40028 */   lw        $a0, 0x28($sp)
   .L80088464:
     /* 89064 80088464 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 89068 80088468 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 8906C 8008846C 03E00008 */  jr         $ra
     /* 89070 80088470 00000000 */   nop
-endlabel func_800883B0
+endlabel __rmonGetRegisterValue
     /* 89074 80088474 00000000 */  nop
     /* 89078 80088478 00000000 */  nop
     /* 8907C 8008847C 00000000 */  nop

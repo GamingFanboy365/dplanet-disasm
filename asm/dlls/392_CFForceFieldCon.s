@@ -15,18 +15,18 @@ dll_export CFForceFieldCon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8002674C, 0x10
-got_import func_80026128, 0x14
-got_import func_80026724, 0x18
-got_import func_80014670, 0x1C
-got_import func_800147EC, 0x20
-got_import func_80022274, 0x24
+got_import objHitsOn, 0x10
+got_import objSetAttack, 0x14
+got_import objHitsAreOn, 0x18
+got_import bitTableSet, 0x1C
+got_import bitTableGet, 0x20
+got_import objListRemove, 0x24
 got_import gDLL_amsfx, 0x28
 got_import func_8002394C, 0x2C
 got_import gDLL_expgfx, 0x30
-got_import func_800233F4, 0x34
-got_import func_800213EC, 0x38
-got_import func_8007F220, 0x3C
+got_import objNewPlacement, 0x34
+got_import objCreate, 0x38
+got_import guNormalize, 0x3C
 got_import mathRnd, 0x40
 got_import gDLL_partfx, 0x44
 got_import D_8008C958, 0x48
@@ -74,7 +74,7 @@ glabel CFForceFieldCon_setup
 /* 0038 */ sw     $s1, 0x1C($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ sw     $a2, 0x30($sp)
-/* 0044 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0044 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ jalr   $t9
@@ -82,14 +82,14 @@ glabel CFForceFieldCon_setup
 /* 0058 */ lw     $gp, 0x20($sp)
 /* 005C */ or     $a0, $s0, $zero
 /* 0060 */ addiu  $a1, $zero, 0x7
-/* 0064 */ lw     $t9, GOT_func_80026128($gp)
+/* 0064 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0068 */ or     $a2, $zero, $zero
 /* 006C */ addiu  $a3, $zero, -0x1
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $gp, 0x20($sp)
 /* 007C */ or     $a0, $s0, $zero
-/* 0080 */ lw     $t9, GOT_func_80026724($gp)
+/* 0080 */ lw     $t9, GOT_objHitsAreOn($gp)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ lw     $v0, 0x2C($sp)
@@ -133,7 +133,7 @@ glabel CFForceFieldCon_setup
 /* 011C */ sw     $t1, 0x30($s1)
 /* 0120 */ swc1   $f16, 0x4C($s1)
 /* 0124 */ sw     $t9, 0x38($s1)
-/* 0128 */ lw     $t9, GOT_func_80014670($gp)
+/* 0128 */ lw     $t9, GOT_bitTableSet($gp)
 /* 012C */ addiu  $a0, $zero, 0x30B
 /* 0130 */ addiu  $a1, $zero, 0x1
 /* 0134 */ jalr   $t9
@@ -162,21 +162,21 @@ glabel CFForceFieldCon_control
 /* 0184 */ sw     $ra, 0x34($sp)
 /* 0188 */ sw     $gp, 0x30($sp)
 /* 018C */ sw     $s0, 0x28($sp)
-/* 0190 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0190 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0194 */ lw     $s0, 0xB8($s1)
 /* 0198 */ addiu  $a0, $zero, 0x2E1
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ beqz   $v0, .L23C
 /* 01A8 */ lw     $gp, 0x30($sp)
-/* 01AC */ lw     $t9, GOT_func_80014670($gp)
+/* 01AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01B0 */ addiu  $a0, $zero, 0x30B
 /* 01B4 */ or     $a1, $zero, $zero
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x30($sp)
 /* 01C4 */ or     $a0, $s1, $zero
-/* 01C8 */ lw     $t9, GOT_func_80022274($gp)
+/* 01C8 */ lw     $t9, GOT_objListRemove($gp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x30($sp)
@@ -249,7 +249,7 @@ glabel CFForceFieldCon_control
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x30($sp)
 .L2D8:
-/* 02D8 */ lw     $t9, GOT_func_80026128($gp)
+/* 02D8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 02DC */ or     $a0, $s1, $zero
 /* 02E0 */ addiu  $a1, $zero, 0x8
 /* 02E4 */ addiu  $a2, $zero, 0x1
@@ -434,7 +434,7 @@ glabel CFForceFieldCon_func_544
 /* 0558 */ or     $s0, $a0, $zero
 /* 055C */ sw     $ra, 0x24($sp)
 /* 0560 */ sw     $gp, 0x20($sp)
-/* 0564 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0564 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0568 */ lw     $v1, 0x4C($s0)
 /* 056C */ lw     $t6, 0xB8($s0)
 /* 0570 */ addiu  $a0, $zero, 0x20
@@ -472,7 +472,7 @@ glabel CFForceFieldCon_func_544
 /* 05F0 */ mfc1   $t5, $f18
 /* 05F4 */ nop
 /* 05F8 */ sb     $t5, 0x18($v0)
-/* 05FC */ lw     $t9, GOT_func_800213EC($gp)
+/* 05FC */ lw     $t9, GOT_objCreate($gp)
 /* 0600 */ lb     $a2, 0xAC($s0)
 /* 0604 */ sw     $zero, 0x10($sp)
 /* 0608 */ jalr   $t9
@@ -518,7 +518,7 @@ glabel CFForceFieldCon_func_638
 /* 0698 */ bc1tl  .L6BC
 /* 069C */ lh     $t6, 0x4($s0)
 .L6A0:
-/* 06A0 */ lw     $t9, GOT_func_8007F220($gp)
+/* 06A0 */ lw     $t9, GOT_guNormalize($gp)
 /* 06A4 */ addiu  $a0, $sp, 0x50
 /* 06A8 */ addiu  $a1, $sp, 0x54
 /* 06AC */ jalr   $t9
@@ -957,7 +957,7 @@ glabel CFForceFieldCon_func_CF0
 /* 0D14 */ sw     $a1, 0x34($sp)
 /* 0D18 */ sw     $a2, 0x38($sp)
 /* 0D1C */ sw     $a3, 0x3C($sp)
-/* 0D20 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0D20 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0D24 */ addiu  $a0, $zero, 0x28
 /* 0D28 */ addiu  $a1, $zero, 0x263
 /* 0D2C */ jalr   $t9
@@ -1010,7 +1010,7 @@ glabel CFForceFieldCon_func_CF0
 /* 0DE8 */ lb     $a2, 0xAC($s1)
 /* 0DEC */ or     $a0, $s0, $zero
 /* 0DF0 */ sw     $t9, 0x10($sp)
-/* 0DF4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0DF4 */ lw     $t9, GOT_objCreate($gp)
 /* 0DF8 */ addiu  $a1, $zero, 0x1
 /* 0DFC */ addiu  $a3, $zero, -0x1
 /* 0E00 */ jalr   $t9

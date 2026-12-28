@@ -18,13 +18,13 @@ dll_got
 got_import func_800267A4, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
-got_import func_80022338, 0x1C
-got_import func_800239C0, 0x20
+got_import objDelete, 0x1C
+got_import objMove, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
-got_import func_80026128, 0x2C
-got_import func_8002674C, 0x30
-got_import func_80023914, 0x34
+got_import objSetAttack, 0x2C
+got_import objHitsOn, 0x30
+got_import objGetPlayer, 0x34
 got_import func_8002394C, 0x38
 got_import gDLL_partfx, 0x3C
 dll_gp_relocs
@@ -125,7 +125,7 @@ glabel LunaimarSpit_control
 /* 012C */ nop
 /* 0130 */ bgez   $v0, .L150
 /* 0134 */ sw     $v0, 0xDC($s0)
-/* 0138 */ lw     $t9, GOT_func_80022338($gp)
+/* 0138 */ lw     $t9, GOT_objDelete($gp)
 /* 013C */ or     $a0, $s0, $zero
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
@@ -239,7 +239,7 @@ glabel LunaimarSpit_control
 /* 02D0 */ lwc1   $f18, 0x28($s0)
 /* 02D4 */ lwc1   $f4, 0x2C($s0)
 /* 02D8 */ mul.s  $f2, $f16, $f0
-/* 02DC */ lw     $t9, GOT_func_800239C0($gp)
+/* 02DC */ lw     $t9, GOT_objMove($gp)
 /* 02E0 */ or     $a0, $s0, $zero
 /* 02E4 */ mul.s  $f12, $f18, $f0
 /* 02E8 */ nop
@@ -278,7 +278,7 @@ glabel LunaimarSpit_control
 /* 036C */ addiu  $t1, $zero, 0x4000
 /* 0370 */ subu   $t2, $t1, $v0
 /* 0374 */ sh     $t2, 0x2($s0)
-/* 0378 */ lw     $t9, GOT_func_80026128($gp)
+/* 0378 */ lw     $t9, GOT_objSetAttack($gp)
 /* 037C */ or     $a0, $s0, $zero
 /* 0380 */ addiu  $a1, $zero, 0xA
 /* 0384 */ addiu  $a2, $zero, 0x1
@@ -286,7 +286,7 @@ glabel LunaimarSpit_control
 /* 038C */ or     $a3, $zero, $zero
 /* 0390 */ lw     $gp, 0x20($sp)
 /* 0394 */ or     $a0, $s0, $zero
-/* 0398 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0398 */ lw     $t9, GOT_objHitsOn($gp)
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
 /* 03A4 */ lw     $v1, 0x54($s0)
@@ -294,7 +294,7 @@ glabel LunaimarSpit_control
 /* 03AC */ lw     $t3, 0x48($v1)
 /* 03B0 */ beql   $t3, $zero, .L418
 /* 03B4 */ lb     $t7, 0x9D($v1)
-/* 03B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 03B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
 /* 03C4 */ lw     $t4, 0x54($s0)
@@ -362,7 +362,7 @@ glabel LunaimarSpit_control
 /* 04B0 */ lw     $gp, 0x20($sp)
 /* 04B4 */ beql   $t6, $zero, .L4FC
 /* 04B8 */ lw     $ra, 0x24($sp)
-/* 04BC */ lw     $t9, GOT_func_80023914($gp)
+/* 04BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lw     $gp, 0x20($sp)

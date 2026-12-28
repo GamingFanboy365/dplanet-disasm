@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800639A0
+/* libultra audio: keeps the globals and calls n_alSynNew. */
+glabel n_alInit
     /* 645A0 800639A0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 645A4 800639A4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 645A8 800639A8 AFA40018 */  sw         $a0, 0x18($sp)
@@ -26,7 +27,7 @@ glabel func_800639A0
     /* 645E0 800639E0 8F3938B0 */  lw         $t9, %lo(D_800938B0)($t9)
     /* 645E4 800639E4 3C018009 */  lui        $at, %hi(D_800938B4)
     /* 645E8 800639E8 AC3938B4 */  sw         $t9, %lo(D_800938B4)($at)
-    /* 645EC 800639EC 0C018F3C */  jal        func_80063CF0
+    /* 645EC 800639EC 0C018F3C */  jal        n_alSynNew
     /* 645F0 800639F0 8FA4001C */   lw        $a0, 0x1C($sp)
   .L800639F4:
     /* 645F4 800639F4 10000001 */  b          .L800639FC
@@ -36,9 +37,10 @@ glabel func_800639A0
     /* 64600 80063A00 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 64604 80063A04 03E00008 */  jr         $ra
     /* 64608 80063A08 00000000 */   nop
-endlabel func_800639A0
+endlabel n_alInit
 
-glabel func_80063A0C
+/* libultra audio: closes the synthesizer and clears the globals. */
+glabel n_alClose
     /* 6460C 80063A0C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 64610 80063A10 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 64614 80063A14 AFA40018 */  sw         $a0, 0x18($sp)
@@ -60,6 +62,6 @@ glabel func_80063A0C
     /* 6464C 80063A4C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 64650 80063A50 03E00008 */  jr         $ra
     /* 64654 80063A54 00000000 */   nop
-endlabel func_80063A0C
+endlabel n_alClose
     /* 64658 80063A58 00000000 */  nop
     /* 6465C 80063A5C 00000000 */  nop

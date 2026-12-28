@@ -18,25 +18,25 @@ dll_export DBDustGeezer_func_870  # 9
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80023D30, 0x18
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import objSetAnim, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80014670, 0x24
+got_import bitTableSet, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_80023914, 0x2C
+got_import objGetPlayer, 0x2C
 got_import func_8002394C, 0x30
-got_import func_8001625C, 0x34
+got_import vec3fDistanceSquared, 0x34
 got_import D_8008C950, 0x38
 got_import D_8008C958, 0x3C
-got_import func_80024108, 0x40
-got_import func_80035000, 0x44
-got_import func_80031080, 0x48
-got_import func_80022338, 0x4C
-got_import func_800233F4, 0x50
-got_import func_800213EC, 0x54
-got_import func_800348A0, 0x58
+got_import objAdvanceAnim, 0x40
+got_import objDrawModel, 0x44
+got_import objRemoveFromGroup, 0x48
+got_import objDelete, 0x4C
+got_import objNewPlacement, 0x50
+got_import objCreate, 0x54
+got_import objFindTexture, 0x58
 dll_gp_relocs
     .word DBDustGeezer_setup
     .word DBDustGeezer_control
@@ -77,7 +77,7 @@ glabel DBDustGeezer_setup
 /* 0044 */ sw     $s2, 0x1C($sp)
 /* 0048 */ sw     $s1, 0x18($sp)
 /* 004C */ sw     $a1, 0x34($sp)
-/* 0050 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0050 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0054 */ lw     $t6, 0x34($sp)
 /* 0058 */ lw     $s4, 0xB8($s3)
 /* 005C */ jalr   $t9
@@ -107,7 +107,7 @@ glabel DBDustGeezer_setup
 /* 00B0 */ bne    $s0, $s2, .L8C
 /* 00B4 */ sw     $v0, -0x4($s1)
 .LB8:
-/* 00B8 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00B8 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00BC */ or     $a0, $s3, $zero
 /* 00C0 */ addiu  $a1, $zero, 0x2C
 /* 00C4 */ jalr   $t9
@@ -115,7 +115,7 @@ glabel DBDustGeezer_setup
 /* 00CC */ lw     $gp, 0x28($sp)
 /* 00D0 */ or     $a0, $s3, $zero
 /* 00D4 */ addiu  $a1, $zero, 0x33
-/* 00D8 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00D8 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x28($sp)
@@ -134,7 +134,7 @@ glabel DBDustGeezer_setup
 /* 0118 */ lwc1   $f4, 0x4($t0)
 /* 011C */ mul.s  $f8, $f4, $f6
 /* 0120 */ swc1   $f8, 0x8($s3)
-/* 0124 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0124 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lw     $gp, 0x28($sp)
@@ -238,7 +238,7 @@ glabel DBDustGeezer_control
 /* 02A4 */ andi   $t8, $t7, 0xFFFE
 /* 02A8 */ sb     $t8, 0x35($v1)
 /* 02AC */ lw     $t0, 0x64($sp)
-/* 02B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02B4 */ lh     $a0, 0x20($t0)
 /* 02B8 */ jalr   $t9
 /* 02BC */ sw     $v1, 0x60($sp)
@@ -300,7 +300,7 @@ glabel DBDustGeezer_control
 /* 0398 */ b      .L4D4
 /* 039C */ lw     $gp, 0x28($sp)
 .L3A0:
-/* 03A0 */ lw     $t9, GOT_func_80023914($gp)
+/* 03A0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03A4 */ jalr   $t9
 /* 03A8 */ nop
 /* 03AC */ lw     $gp, 0x28($sp)
@@ -310,7 +310,7 @@ glabel DBDustGeezer_control
 /* 03BC */ nop
 /* 03C0 */ beqz   $v0, .L4D4
 /* 03C4 */ lw     $gp, 0x28($sp)
-/* 03C8 */ lw     $t9, GOT_func_8001625C($gp)
+/* 03C8 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 03CC */ lw     $a1, 0x3C($sp)
 /* 03D0 */ addiu  $a0, $s0, 0x18
 /* 03D4 */ sw     $v0, 0x38($sp)
@@ -340,7 +340,7 @@ glabel DBDustGeezer_control
 /* 0430 */ subu   $t1, $t8, $t0
 /* 0434 */ bgez   $t1, .L45C
 /* 0438 */ sw     $t1, 0x28($v1)
-/* 043C */ lw     $t9, GOT_func_80014670($gp)
+/* 043C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0440 */ lh     $a0, 0x20($a2)
 /* 0444 */ sw     $v1, 0x60($sp)
 /* 0448 */ jalr   $t9
@@ -381,7 +381,7 @@ glabel DBDustGeezer_control
 /* 04CC */ mul.s  $f4, $f2, $f16
 /* 04D0 */ swc1   $f4, 0x8($s0)
 .L4D4:
-/* 04D4 */ lw     $t9, GOT_func_80024108($gp)
+/* 04D4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 04D8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 04DC */ lui    $a1, 0x3C44
 /* 04E0 */ ori    $a1, $a1, 0x9BA6
@@ -401,7 +401,7 @@ glabel DBDustGeezer_control
 /* 0518 */ addiu  $a2, $zero, 0x0
 /* 051C */ or     $a3, $zero, $zero
 /* 0520 */ swc1   $f8, 0x8($s0)
-/* 0524 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0524 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0528 */ jalr   $t9
 /* 052C */ nop
 /* 0530 */ lw     $gp, 0x28($sp)
@@ -477,7 +477,7 @@ glabel DBDustGeezer_print
 /* 0628 */ lw     $t8, 0x38($sp)
 /* 062C */ beql   $t7, $at, .L654
 /* 0630 */ lw     $ra, 0x24($sp)
-/* 0634 */ lw     $t9, GOT_func_80035000($gp)
+/* 0634 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0638 */ lui    $at, 0x3F80
 /* 063C */ mtc1   $at, $f18
 /* 0640 */ sw     $t8, 0x10($sp)
@@ -502,7 +502,7 @@ glabel DBDustGeezer_free
 /* 067C */ sw     $gp, 0x20($sp)
 /* 0680 */ sw     $s2, 0x1C($sp)
 /* 0684 */ sw     $s1, 0x18($sp)
-/* 0688 */ lw     $t9, GOT_func_80031080($gp)
+/* 0688 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 068C */ lw     $s2, 0xB8($a0)
 /* 0690 */ sw     $a0, 0x28($sp)
 /* 0694 */ jalr   $t9
@@ -535,7 +535,7 @@ glabel DBDustGeezer_free
 /* 06F8 */ or     $s0, $zero, $zero
 /* 06FC */ addiu  $s2, $zero, 0x20
 .L700:
-/* 0700 */ lw     $t9, GOT_func_80022338($gp)
+/* 0700 */ lw     $t9, GOT_objDelete($gp)
 /* 0704 */ lw     $a0, 0x0($s1)
 /* 0708 */ jalr   $t9
 /* 070C */ nop
@@ -544,7 +544,7 @@ glabel DBDustGeezer_free
 /* 0718 */ bne    $s0, $s2, .L700
 /* 071C */ lw     $gp, 0x20($sp)
 .L720:
-/* 0720 */ lw     $t9, GOT_func_80031080($gp)
+/* 0720 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0724 */ lw     $a0, 0x28($sp)
 /* 0728 */ addiu  $a1, $zero, 0x33
 /* 072C */ jalr   $t9
@@ -596,7 +596,7 @@ glabel DBDustGeezer_func_774
 /* 07C0 */ addiu  $a2, $zero, 0x0
 /* 07C4 */ ori    $t0, $t9, 0x1
 /* 07C8 */ sb     $t0, 0x35($v0)
-/* 07CC */ lw     $t9, GOT_func_80023D30($gp)
+/* 07CC */ lw     $t9, GOT_objSetAnim($gp)
 /* 07D0 */ sw     $a0, 0x38($sp)
 /* 07D4 */ sw     $v0, 0x34($sp)
 /* 07D8 */ jalr   $t9
@@ -859,7 +859,7 @@ glabel DBDustGeezer_func_B8C
 /* 0BA0 */ or     $s0, $a0, $zero
 /* 0BA4 */ sw     $ra, 0x24($sp)
 /* 0BA8 */ sw     $gp, 0x20($sp)
-/* 0BAC */ lw     $t9, GOT_func_800233F4($gp)
+/* 0BAC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0BB0 */ addiu  $a0, $zero, 0x24
 /* 0BB4 */ jalr   $t9
 /* 0BB8 */ nop
@@ -885,7 +885,7 @@ glabel DBDustGeezer_func_B8C
 /* 0C08 */ sb     $t0, 0x6($v0)
 /* 0C0C */ sb     $t0, 0x7($v0)
 /* 0C10 */ swc1   $f16, 0x10($v0)
-/* 0C14 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0C14 */ lw     $t9, GOT_objCreate($gp)
 /* 0C18 */ lw     $t8, 0x30($s0)
 /* 0C1C */ lb     $a2, 0xAC($s0)
 /* 0C20 */ jalr   $t9
@@ -904,7 +904,7 @@ glabel DBDustGeezer_func_C40
 /* 0C4C */ addiu  $sp, $sp, -0x20
 /* 0C50 */ sw     $ra, 0x1C($sp)
 /* 0C54 */ sw     $gp, 0x18($sp)
-/* 0C58 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0C58 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0C5C */ or     $a1, $zero, $zero
 /* 0C60 */ or     $a2, $zero, $zero
 /* 0C64 */ jalr   $t9

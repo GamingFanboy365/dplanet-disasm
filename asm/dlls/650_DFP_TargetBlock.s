@@ -15,17 +15,17 @@ dll_export DFP_TargetBlock_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import gDLL_objcollide, 0x20
-got_import func_80025F40, 0x24
+got_import objGetHit, 0x24
 got_import gDLL_gameplay, 0x28
 got_import sqrtf, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_80035000, 0x34
-got_import func_80059C40, 0x38
+got_import objDrawModel, 0x34
+got_import hitLinesMove, 0x38
 dll_gp_relocs
     .word DFP_TargetBlock_setup
     .word DFP_TargetBlock_control
@@ -206,14 +206,14 @@ glabel DFP_TargetBlock_setup
 /* 0254 */ lh     $a0, 0x6E($t1)
 /* 0258 */ lh     $t6, 0x20($t7)
 /* 025C */ sh     $t6, 0x6C($t1)
-/* 0260 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0260 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0264 */ sw     $t1, 0x24($sp)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ lw     $t1, 0x24($sp)
 /* 0274 */ lw     $gp, 0x18($sp)
 /* 0278 */ sb     $v0, 0x73($t1)
-/* 027C */ lw     $t9, GOT_func_800147EC($gp)
+/* 027C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0280 */ lh     $a0, 0x6C($t1)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
@@ -258,7 +258,7 @@ glabel DFP_TargetBlock_control
 /* 0314 */ lbu    $t7, 0x73($s0)
 /* 0318 */ bnel   $t7, $zero, .L344
 /* 031C */ lbu    $t8, 0x72($s0)
-/* 0320 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0320 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0324 */ lh     $a0, 0x6E($s0)
 /* 0328 */ sw     $v1, 0x38($sp)
 /* 032C */ jalr   $t9
@@ -270,7 +270,7 @@ glabel DFP_TargetBlock_control
 .L344:
 /* 0344 */ bnel   $t8, $zero, .L370
 /* 0348 */ lbu    $t9, 0x73($s0)
-/* 034C */ lw     $t9, GOT_func_800147EC($gp)
+/* 034C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0350 */ lh     $a0, 0x6C($s0)
 /* 0354 */ sw     $v1, 0x38($sp)
 /* 0358 */ jalr   $t9
@@ -423,7 +423,7 @@ glabel DFP_TargetBlock_control
 .L58C:
 /* 058C */ addiu  $t3, $zero, 0x4
 /* 0590 */ sb     $t3, 0x71($s0)
-/* 0594 */ lw     $t9, GOT_func_80014670($gp)
+/* 0594 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0598 */ lh     $a0, 0x6E($s0)
 /* 059C */ addiu  $a1, $zero, 0x1
 /* 05A0 */ jalr   $t9
@@ -515,7 +515,7 @@ glabel DFP_TargetBlock_update
 /* 06DC */ swc1   $f8, 0x80($s0)
 /* 06E0 */ swc1   $f10, 0x84($s0)
 /* 06E4 */ swc1   $f16, 0x88($s0)
-/* 06E8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 06E8 */ lw     $t9, GOT_objGetHit($gp)
 /* 06EC */ sw     $zero, 0x6C($sp)
 /* 06F0 */ sw     $t0, 0x54($sp)
 /* 06F4 */ sw     $v1, 0x58($sp)
@@ -979,7 +979,7 @@ glabel DFP_TargetBlock_print
 /* 0DBC */ lui    $at, 0x3F80
 /* 0DC0 */ mtc1   $at, $f4
 /* 0DC4 */ sw     $t9, 0x10($sp)
-/* 0DC8 */ lw     $t9, GOT_func_80035000($gp)
+/* 0DC8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0DCC */ swc1   $f4, 0x14($sp)
 /* 0DD0 */ jalr   $t9
 /* 0DD4 */ nop
@@ -1079,7 +1079,7 @@ glabel DFP_TargetBlock_func_EAC
 /* 0F14 */ lwc1   $f4, 0x4($s0)
 .LF18:
 /* 0F18 */ lwc1   $f6, 0xC($s2)
-/* 0F1C */ lw     $t9, GOT_func_80059C40($gp)
+/* 0F1C */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0F20 */ mfc1   $a2, $f20
 /* 0F24 */ add.s  $f0, $f4, $f6
 /* 0F28 */ addiu  $t7, $zero, 0x8

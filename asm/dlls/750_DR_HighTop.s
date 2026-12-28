@@ -21,41 +21,41 @@ got_import gDLL_objcollide, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
 got_import sqrtf, 0x20
-got_import func_800053B0, 0x24
+got_import curveMoveAdvance, 0x24
 got_import gDLL_curves, 0x28
 got_import arctan2f, 0x2C
 got_import sinCosF_A, 0x30
 got_import sinCosF_B, 0x34
 got_import D_8008C950, 0x38
 got_import D_8008C958, 0x3C
-got_import func_80028D2C, 0x40
-got_import func_80032A08, 0x44
-got_import func_80034BC0, 0x48
-got_import func_8001125C, 0x4C
+got_import hitAddExtraObject, 0x40
+got_import objBlinkEyes, 0x44
+got_import objUpdateJawSound, 0x48
+got_import joyMaskButtons, 0x4C
 got_import gDLL_animseq, 0x50
-got_import func_80014670, 0x54
+got_import bitTableSet, 0x54
 got_import mathRnd, 0x58
 got_import func_80034B54, 0x5C
-got_import func_80025F40, 0x60
-got_import func_80035000, 0x64
-got_import func_80031F6C, 0x68
-got_import func_80032238, 0x6C
-got_import func_800311E4, 0x70
-got_import func_80034804, 0x74
+got_import objGetHit, 0x60
+got_import objDrawModel, 0x64
+got_import objGetAttachPoint, 0x68
+got_import objGetAttachPoints, 0x6C
+got_import objGetGroup, 0x70
+got_import objFindJoint, 0x74
 got_import func_80014A80, 0x78
 got_import gDLL_amsfx, 0x7C
 got_import gDLL_partfx, 0x80
 got_import func_800349B0, 0x84
-got_import func_80023D30, 0x88
-got_import func_80024D74, 0x8C
-got_import func_8002493C, 0x90
-got_import func_80000450, 0x94
-got_import func_800147EC, 0x98
-got_import func_80023914, 0x9C
-got_import func_800162F8, 0xA0
+got_import objSetAnim, 0x88
+got_import objSetBlendTime, 0x8C
+got_import objCalcAnimSpeed, 0x90
+got_import envLightFxStart, 0x94
+got_import bitTableGet, 0x98
+got_import objGetPlayer, 0x9C
+got_import sinTable, 0xA0
 got_import func_800162F4, 0xA4
-got_import func_800233F4, 0xA8
-got_import func_800213EC, 0xAC
+got_import objNewPlacement, 0xA8
+got_import objCreate, 0xAC
 dll_gp_relocs
     .word DR_HighTop_func_0
     .word DR_HighTop_ctor
@@ -390,7 +390,7 @@ glabel DR_HighTop_control
 /* 0494 */ or     $a0, $a2, $zero
 /* 0498 */ bc1fl  .L540
 /* 049C */ c.lt.s $f0, $f2
-/* 04A0 */ lw     $t9, GOT_func_800053B0($gp)
+/* 04A0 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 04A4 */ lui    $a1, 0x3FF3
 /* 04A8 */ ori    $a1, $a1, 0x3333
 /* 04AC */ jalr   $t9
@@ -531,19 +531,19 @@ glabel DR_HighTop_control
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x28($sp)
 /* 06B0 */ or     $a0, $s1, $zero
-/* 06B4 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 06B4 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
 /* 06C0 */ lw     $gp, 0x28($sp)
 /* 06C4 */ or     $a0, $s1, $zero
 /* 06C8 */ addiu  $a1, $s0, 0x370
-/* 06CC */ lw     $t9, GOT_func_80032A08($gp)
+/* 06CC */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 06D0 */ jalr   $t9
 /* 06D4 */ nop
 /* 06D8 */ lw     $gp, 0x28($sp)
 /* 06DC */ addiu  $a1, $s0, 0x394
 /* 06E0 */ sw     $a1, 0x38($sp)
-/* 06E4 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 06E4 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 06E8 */ or     $a0, $s1, $zero
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
@@ -561,7 +561,7 @@ glabel DR_HighTop_control
 /* 0720 */ andi   $t8, $t7, 0x1
 /* 0724 */ beqz   $t8, .L7A8
 /* 0728 */ nop
-/* 072C */ lw     $t9, GOT_func_8001125C($gp)
+/* 072C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0730 */ or     $a0, $zero, $zero
 /* 0734 */ ori    $a1, $zero, 0x8000
 /* 0738 */ jalr   $t9
@@ -586,7 +586,7 @@ glabel DR_HighTop_control
 /* 0784 */ lw     $gp, 0x28($sp)
 .L788:
 /* 0788 */ lw     $t3, GOT_data($gp)
-/* 078C */ lw     $t9, GOT_func_80014670($gp)
+/* 078C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0790 */ addiu  $a1, $zero, 0x1
 /* 0794 */ addiu  $t3, $t3, %lo(data_34)
 /* 0798 */ addu   $t4, $t2, $t3
@@ -618,7 +618,7 @@ glabel DR_HighTop_control
 /* 07FC */ or     $a3, $zero, $zero
 /* 0800 */ lw     $gp, 0x28($sp)
 .L804:
-/* 0804 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0804 */ lw     $t9, GOT_objGetHit($gp)
 /* 0808 */ or     $a0, $s1, $zero
 /* 080C */ addiu  $a1, $sp, 0x40
 /* 0810 */ or     $a2, $zero, $zero
@@ -697,7 +697,7 @@ glabel DR_HighTop_print
 /* 0914 */ or     $a0, $s4, $zero
 /* 0918 */ beqz   $t6, .LBA0
 /* 091C */ lw     $a1, 0x74($sp)
-/* 0920 */ lw     $t9, GOT_func_80035000($gp)
+/* 0920 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0924 */ lui    $at, 0x3F80
 /* 0928 */ mtc1   $at, $f4
 /* 092C */ lw     $t7, 0x80($sp)
@@ -709,7 +709,7 @@ glabel DR_HighTop_print
 /* 0944 */ lw     $gp, 0x44($sp)
 /* 0948 */ addiu  $t8, $s0, 0x9BC
 /* 094C */ sw     $t8, 0x10($sp)
-/* 0950 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0950 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0954 */ or     $a0, $s4, $zero
 /* 0958 */ addiu  $a1, $zero, 0x2
 /* 095C */ addiu  $a2, $s0, 0x9B4
@@ -719,7 +719,7 @@ glabel DR_HighTop_print
 /* 096C */ lw     $gp, 0x44($sp)
 /* 0970 */ or     $a0, $s4, $zero
 /* 0974 */ addiu  $a1, $zero, 0x3
-/* 0978 */ lw     $t9, GOT_func_80032238($gp)
+/* 0978 */ lw     $t9, GOT_objGetAttachPoints($gp)
 /* 097C */ addiu  $a2, $zero, 0x4
 /* 0980 */ addiu  $a3, $s0, 0x978
 /* 0984 */ jalr   $t9
@@ -727,7 +727,7 @@ glabel DR_HighTop_print
 /* 098C */ lw     $gp, 0x44($sp)
 /* 0990 */ addiu  $t9, $s0, 0x9C8
 /* 0994 */ sw     $t9, 0x10($sp)
-/* 0998 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0998 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 099C */ or     $a0, $s4, $zero
 /* 09A0 */ or     $a1, $zero, $zero
 /* 09A4 */ addiu  $a2, $s0, 0x9C0
@@ -752,7 +752,7 @@ glabel DR_HighTop_print
 /* 09F0 */ sll    $t7, $t5, 1
 /* 09F4 */ bgez   $t7, .LAB0
 /* 09F8 */ nop
-/* 09FC */ lw     $t9, GOT_func_800311E4($gp)
+/* 09FC */ lw     $t9, GOT_objGetGroup($gp)
 /* 0A00 */ addiu  $a0, $zero, 0x39
 /* 0A04 */ addiu  $a1, $sp, 0x68
 /* 0A08 */ jalr   $t9
@@ -799,7 +799,7 @@ glabel DR_HighTop_print
 /* 0AA8 */ bnez   $at, .LA30
 /* 0AAC */ lw     $gp, 0x44($sp)
 .LAB0:
-/* 0AB0 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0AB0 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0AB4 */ addiu  $a0, $zero, 0x3A
 /* 0AB8 */ addiu  $a1, $sp, 0x68
 /* 0ABC */ jalr   $t9
@@ -844,7 +844,7 @@ glabel DR_HighTop_print
 /* 0B54 */ nop
 /* 0B58 */ bne    $s2, $s7, .LB80
 /* 0B5C */ lw     $gp, 0x44($sp)
-/* 0B60 */ lw     $t9, GOT_func_80034804($gp)
+/* 0B60 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0B64 */ or     $a0, $s4, $zero
 /* 0B68 */ addiu  $a1, $zero, 0x1
 /* 0B6C */ jalr   $t9
@@ -1101,7 +1101,7 @@ glabel DR_HighTop_func_EA4
 /* 0EEC */ lw     $gp, 0x28($sp)
 /* 0EF0 */ lw     $t6, 0xB8($s4)
 /* 0EF4 */ or     $s3, $v0, $zero
-/* 0EF8 */ lw     $t9, GOT_func_80034804($gp)
+/* 0EF8 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0EFC */ or     $a0, $s4, $zero
 /* 0F00 */ or     $a1, $zero, $zero
 /* 0F04 */ jalr   $t9
@@ -1113,7 +1113,7 @@ glabel DR_HighTop_func_EA4
 /* 0F1C */ addiu  $s3, $zero, 0x1C
 /* 0F20 */ addiu  $s1, $zero, 0x4
 .LF24:
-/* 0F24 */ lw     $t9, GOT_func_80034804($gp)
+/* 0F24 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0F28 */ or     $a0, $s4, $zero
 /* 0F2C */ lw     $a1, 0x0($s2)
 /* 0F30 */ jalr   $t9
@@ -1202,7 +1202,7 @@ glabel DR_HighTop_func_FE0
 /* 1060 */ lh     $a1, %lo(data_D4)($a1)
 /* 1064 */ beq    $t9, $a1, .L1084
 /* 1068 */ nop
-/* 106C */ lw     $t9, GOT_func_80023D30($gp)
+/* 106C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1070 */ addiu  $a2, $zero, 0x0
 /* 1074 */ or     $a3, $zero, $zero
 /* 1078 */ jalr   $t9
@@ -1479,7 +1479,7 @@ glabel DR_HighTop_func_10F4
 /* 145C */ lwc1   $f8, 0x0($v0)
 /* 1460 */ beqz   $a2, .L14A0
 /* 1464 */ lw     $a0, 0x48($sp)
-/* 1468 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1468 */ lw     $t9, GOT_objSetAnim($gp)
 /* 146C */ sll    $t2, $v1, 1
 /* 1470 */ addu   $t3, $t0, $t2
 /* 1474 */ mfc1   $a2, $f2
@@ -1489,12 +1489,12 @@ glabel DR_HighTop_func_10F4
 /* 1484 */ lw     $gp, 0x18($sp)
 /* 1488 */ lw     $a0, 0x48($sp)
 /* 148C */ addiu  $a1, $zero, 0xA
-/* 1490 */ lw     $t9, GOT_func_80024D74($gp)
+/* 1490 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 1494 */ jalr   $t9
 /* 1498 */ nop
 /* 149C */ lw     $gp, 0x18($sp)
 .L14A0:
-/* 14A0 */ lw     $t9, GOT_func_8002493C($gp)
+/* 14A0 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 14A4 */ lw     $a0, 0x48($sp)
 /* 14A8 */ lw     $a1, 0x278($s0)
 /* 14AC */ jalr   $t9
@@ -1531,7 +1531,7 @@ glabel DR_HighTop_func_14D0
 /* 151C */ lw     $gp, 0x20($sp)
 /* 1520 */ beqz   $t6, .L1590
 /* 1524 */ nop
-/* 1528 */ lw     $t9, GOT_func_80024D74($gp)
+/* 1528 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 152C */ or     $a0, $s0, $zero
 /* 1530 */ addiu  $a1, $zero, 0x1E
 /* 1534 */ jalr   $t9
@@ -1539,7 +1539,7 @@ glabel DR_HighTop_func_14D0
 /* 153C */ lw     $gp, 0x20($sp)
 /* 1540 */ or     $a0, $s0, $zero
 /* 1544 */ addiu  $a1, $zero, 0x4
-/* 1548 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1548 */ lw     $t9, GOT_objSetAnim($gp)
 /* 154C */ addiu  $a2, $zero, 0x0
 /* 1550 */ or     $a3, $zero, $zero
 /* 1554 */ jalr   $t9
@@ -1587,7 +1587,7 @@ glabel DR_HighTop_func_14D0
 .L15F4:
 /* 15F4 */ bgtzl  $v0, .L1684
 /* 15F8 */ lw     $v0, 0xA68($s1)
-/* 15FC */ lw     $t9, GOT_func_80014670($gp)
+/* 15FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 1600 */ addiu  $a0, $zero, 0x634
 /* 1604 */ or     $a1, $zero, $zero
 /* 1608 */ jalr   $t9
@@ -1649,7 +1649,7 @@ glabel DR_HighTop_func_16BC
 /* 16D0 */ sw     $gp, 0x18($sp)
 /* 16D4 */ sw     $a1, 0x24($sp)
 /* 16D8 */ sw     $a2, 0x28($sp)
-/* 16DC */ lw     $t9, GOT_func_80034804($gp)
+/* 16DC */ lw     $t9, GOT_objFindJoint($gp)
 /* 16E0 */ addiu  $a1, $zero, 0x9
 /* 16E4 */ jalr   $t9
 /* 16E8 */ nop
@@ -1727,7 +1727,7 @@ glabel DR_HighTop_func_1798
 /* 17E8 */ jr     $t7
 /* 17EC */ nop
 .L17F0:
-/* 17F0 */ lw     $t9, GOT_func_80000450($gp)
+/* 17F0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 17F4 */ or     $a0, $s0, $zero
 /* 17F8 */ or     $a1, $s0, $zero
 /* 17FC */ addiu  $a2, $zero, 0x22C
@@ -1738,7 +1738,7 @@ glabel DR_HighTop_func_1798
 /* 1810 */ b      .L196C
 /* 1814 */ lw     $gp, 0x20($sp)
 .L1818:
-/* 1818 */ lw     $t9, GOT_func_80000450($gp)
+/* 1818 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 181C */ or     $a0, $s0, $zero
 /* 1820 */ or     $a1, $s0, $zero
 /* 1824 */ addiu  $a2, $zero, 0x22E
@@ -1761,7 +1761,7 @@ glabel DR_HighTop_func_1798
 /* 1864 */ b      .L196C
 /* 1868 */ lw     $gp, 0x20($sp)
 .L186C:
-/* 186C */ lw     $t9, GOT_func_80014670($gp)
+/* 186C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1870 */ addiu  $a0, $zero, 0x634
 /* 1874 */ addiu  $a1, $zero, 0x1
 /* 1878 */ jalr   $t9
@@ -1779,7 +1779,7 @@ glabel DR_HighTop_func_1798
 /* 18A8 */ b      .L196C
 /* 18AC */ lw     $gp, 0x20($sp)
 .L18B0:
-/* 18B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 18B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 18B4 */ addiu  $a0, $zero, 0x634
 /* 18B8 */ or     $a1, $zero, $zero
 /* 18BC */ jalr   $t9
@@ -1787,7 +1787,7 @@ glabel DR_HighTop_func_1798
 /* 18C4 */ lw     $gp, 0x20($sp)
 /* 18C8 */ addiu  $a0, $zero, 0x631
 /* 18CC */ addiu  $a1, $zero, 0x1
-/* 18D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 18D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 18D4 */ jalr   $t9
 /* 18D8 */ nop
 /* 18DC */ lw     $v0, 0x50($s0)
@@ -1869,7 +1869,7 @@ glabel DR_HighTop_func_1984
 /* 19F8 */ or     $a0, $s1, $zero
 /* 19FC */ beq    $t1, $at, .L1A2C
 /* 1A00 */ nop
-/* 1A04 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1A04 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1A08 */ addiu  $a1, $zero, 0x2
 /* 1A0C */ addiu  $a2, $zero, 0x0
 /* 1A10 */ jalr   $t9
@@ -1880,7 +1880,7 @@ glabel DR_HighTop_func_1984
 /* 1A24 */ lwc1   $f4, %lo(ro_54)($at)
 /* 1A28 */ swc1   $f4, 0x298($t2)
 .L1A2C:
-/* 1A2C */ lw     $t9, GOT_func_800147EC($gp)
+/* 1A2C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1A30 */ addiu  $a0, $zero, 0x62B
 /* 1A34 */ jalr   $t9
 /* 1A38 */ nop
@@ -1946,7 +1946,7 @@ glabel DR_HighTop_func_1984
 /* 1B18 */ subu   $t2, $t0, $t1
 /* 1B1C */ bgez   $t2, .L1B68
 /* 1B20 */ sw     $t2, 0xA64($s0)
-/* 1B24 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1B24 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B28 */ addiu  $a1, $zero, 0x9
 /* 1B2C */ addiu  $a2, $zero, 0x0
 /* 1B30 */ jalr   $t9
@@ -1973,7 +1973,7 @@ glabel DR_HighTop_func_1984
 /* 1B80 */ or     $a0, $s1, $zero
 /* 1B84 */ beq    $t7, $at, .L1BB4
 /* 1B88 */ nop
-/* 1B8C */ lw     $t9, GOT_func_80023D30($gp)
+/* 1B8C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B90 */ addiu  $a1, $zero, 0x2
 /* 1B94 */ addiu  $a2, $zero, 0x0
 /* 1B98 */ jalr   $t9
@@ -1984,7 +1984,7 @@ glabel DR_HighTop_func_1984
 /* 1BAC */ lwc1   $f8, %lo(ro_5C)($at)
 /* 1BB0 */ swc1   $f8, 0x298($t8)
 .L1BB4:
-/* 1BB4 */ lw     $t9, GOT_func_80023914($gp)
+/* 1BB4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1BB8 */ jalr   $t9
 /* 1BBC */ nop
 /* 1BC0 */ lw     $gp, 0x30($sp)
@@ -2088,7 +2088,7 @@ glabel DR_HighTop_func_1CCC
 /* 1D24 */ b      .L1D7C
 /* 1D28 */ or     $v0, $zero, $zero
 .L1D2C:
-/* 1D2C */ lw     $t9, GOT_func_800147EC($gp)
+/* 1D2C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1D30 */ addiu  $a0, $zero, 0x62C
 /* 1D34 */ sw     $v1, 0x24($sp)
 /* 1D38 */ jalr   $t9
@@ -2100,7 +2100,7 @@ glabel DR_HighTop_func_1CCC
 /* 1D50 */ b      .L1D78
 /* 1D54 */ sb     $t0, 0xA75($v1)
 .L1D58:
-/* 1D58 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1D58 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1D5C */ addiu  $a0, $zero, 0x630
 /* 1D60 */ jalr   $t9
 /* 1D64 */ nop
@@ -2158,7 +2158,7 @@ glabel DR_HighTop_func_1D8C
 /* 1E24 */ nop
 /* 1E28 */ lw     $gp, 0x18($sp)
 .L1E2C:
-/* 1E2C */ lw     $t9, GOT_func_800147EC($gp)
+/* 1E2C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1E30 */ addiu  $a0, $zero, 0x632
 /* 1E34 */ jalr   $t9
 /* 1E38 */ nop
@@ -2233,7 +2233,7 @@ glabel DR_HighTop_func_1E94
 /* 1F2C */ nop
 /* 1F30 */ bc1f   .L1F54
 /* 1F34 */ nop
-/* 1F38 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F38 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F3C */ addiu  $a1, $zero, 0x5
 /* 1F40 */ addiu  $a2, $zero, 0x0
 /* 1F44 */ jalr   $t9
@@ -2248,7 +2248,7 @@ glabel DR_HighTop_func_1E94
 /* 1F60 */ or     $a0, $s0, $zero
 /* 1F64 */ bgezl  $t2, .L1FBC
 /* 1F68 */ lh     $t3, 0xA0($s0)
-/* 1F6C */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F6C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F70 */ addiu  $a1, $zero, 0xA
 /* 1F74 */ lui    $a2, 0x3F80
 /* 1F78 */ jalr   $t9
@@ -2259,7 +2259,7 @@ glabel DR_HighTop_func_1E94
 /* 1F8C */ b      .L1FB8
 /* 1F90 */ swc1   $f8, 0x298($s1)
 .L1F94:
-/* 1F94 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F94 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F98 */ addiu  $a1, $zero, 0xA
 /* 1F9C */ addiu  $a2, $zero, 0x0
 /* 1FA0 */ jalr   $t9
@@ -2326,7 +2326,7 @@ glabel DR_HighTop_func_2064
 /* 2078 */ sw     $gp, 0x18($sp)
 /* 207C */ sw     $a1, 0x24($sp)
 /* 2080 */ or     $a2, $a0, $zero
-/* 2084 */ lw     $t9, GOT_func_800162F8($gp)
+/* 2084 */ lw     $t9, GOT_sinTable($gp)
 /* 2088 */ lh     $a0, 0x0($a2)
 /* 208C */ ori    $at, $zero, 0x8000
 /* 2090 */ sw     $a2, 0x20($sp)
@@ -2376,7 +2376,7 @@ glabel DR_HighTop_func_2120
 /* 2138 */ sw     $ra, 0x24($sp)
 /* 213C */ sw     $gp, 0x20($sp)
 /* 2140 */ sw     $a1, 0x2C($sp)
-/* 2144 */ lw     $t9, GOT_func_800233F4($gp)
+/* 2144 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 2148 */ addiu  $a0, $zero, 0x2C
 /* 214C */ addiu  $a1, $zero, 0xD4
 /* 2150 */ jalr   $t9
@@ -2401,7 +2401,7 @@ glabel DR_HighTop_func_2120
 /* 219C */ lw     $t9, 0x30($s0)
 /* 21A0 */ lb     $a2, 0xAC($s0)
 /* 21A4 */ sw     $t9, 0x10($sp)
-/* 21A8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 21A8 */ lw     $t9, GOT_objCreate($gp)
 /* 21AC */ jalr   $t9
 /* 21B0 */ nop
 /* 21B4 */ lw     $gp, 0x20($sp)

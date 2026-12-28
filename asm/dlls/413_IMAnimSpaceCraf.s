@@ -18,8 +18,8 @@ dll_export IMAnimSpaceCraf_func_4BC  # 9
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
-got_import func_80035000, 0x14
+got_import objFindTexture, 0x10
+got_import objDrawModel, 0x14
 got_import gDLL_expgfx, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_partfx, 0x20
@@ -73,7 +73,7 @@ glabel IMAnimSpaceCraf_setup
 /* 0074 */ swc1   $f0, 0x14($v0)
 /* 0078 */ addiu  $s1, $zero, 0x1
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800348A0($gp)
+/* 007C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0080 */ or     $a0, $s2, $zero
 /* 0084 */ or     $a1, $s0, $zero
 /* 0088 */ jalr   $t9
@@ -122,7 +122,7 @@ glabel IMAnimSpaceCraf_print
 /* 010C */ lui    $at, 0x3F80
 /* 0110 */ beql   $t6, $zero, .L134
 /* 0114 */ lw     $ra, 0x24($sp)
-/* 0118 */ lw     $t9, GOT_func_80035000($gp)
+/* 0118 */ lw     $t9, GOT_objDrawModel($gp)
 /* 011C */ mtc1   $at, $f18
 /* 0120 */ sw     $t7, 0x10($sp)
 /* 0124 */ jalr   $t9
@@ -186,7 +186,7 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 01DC */ sw     $s1, 0x28($sp)
 /* 01E0 */ sw     $a1, 0x44($sp)
 /* 01E4 */ sw     $a3, 0x4C($sp)
-/* 01E8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 01E8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 01EC */ lw     $s1, 0xB8($s4)
 /* 01F0 */ or     $a0, $s4, $zero
 /* 01F4 */ addiu  $a1, $zero, 0x1
@@ -272,7 +272,7 @@ glabel IMAnimSpaceCraf_func_1AC
 /* 0328 */ addiu  $a3, $zero, 0x4
 /* 032C */ lw     $gp, 0x38($sp)
 .L330:
-/* 0330 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0330 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0334 */ or     $a0, $s4, $zero
 /* 0338 */ or     $a1, $zero, $zero
 /* 033C */ jalr   $t9
@@ -408,7 +408,7 @@ glabel IMAnimSpaceCraf_func_4BC
 /* 0500 */ nop
 /* 0504 */ mov.s  $f12, $f0
 .L508:
-/* 0508 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0508 */ lw     $t9, GOT_objFindTexture($gp)
 /* 050C */ addiu  $a1, $a3, 0x2
 /* 0510 */ or     $a2, $zero, $zero
 /* 0514 */ jalr   $t9

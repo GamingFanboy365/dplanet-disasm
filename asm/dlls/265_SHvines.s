@@ -15,22 +15,22 @@ dll_export SHvines_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80022274, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import objListRemove, 0x18
 got_import func_800267A4, 0x1C
 got_import menuSet, 0x20
 got_import func_8002394C, 0x24
-got_import func_80023914, 0x28
-got_import func_8001625C, 0x2C
+got_import objGetPlayer, 0x28
+got_import vec3fDistanceSquared, 0x2C
 got_import D_8008C950, 0x30
-got_import func_80025F40, 0x34
-got_import func_80014670, 0x38
-got_import func_80035000, 0x3C
+got_import objGetHit, 0x34
+got_import bitTableSet, 0x38
+got_import objDrawModel, 0x3C
 got_import D_8008CA24, 0x40
 got_import gDLL_partfx, 0x44
 got_import mathRnd, 0x48
-got_import func_80031080, 0x4C
+got_import objRemoveFromGroup, 0x4C
 got_import func_80014A80, 0x50
 dll_gp_relocs
     .word SHvines_setup
@@ -65,7 +65,7 @@ glabel SHvines_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ lw     $t6, 0xB8($s0)
 /* 0048 */ or     $a0, $s0, $zero
 /* 004C */ addiu  $a1, $zero, 0x33
@@ -73,7 +73,7 @@ glabel SHvines_setup
 /* 0054 */ sw     $t6, 0x24($sp)
 /* 0058 */ lw     $gp, 0x18($sp)
 /* 005C */ lw     $t7, 0x2C($sp)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ lh     $a0, 0x1E($t7)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
@@ -83,7 +83,7 @@ glabel SHvines_setup
 /* 007C */ or     $a0, $s0, $zero
 /* 0080 */ ori    $t9, $t8, 0x4000
 /* 0084 */ sh     $t9, 0x6($s0)
-/* 0088 */ lw     $t9, GOT_func_80022274($gp)
+/* 0088 */ lw     $t9, GOT_objListRemove($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
@@ -132,14 +132,14 @@ glabel SHvines_control
 /* 0130 */ sw     $t6, 0x24($sp)
 /* 0134 */ beqz   $v0, .L1B8
 /* 0138 */ lw     $gp, 0x18($sp)
-/* 013C */ lw     $t9, GOT_func_80023914($gp)
+/* 013C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0140 */ sw     $v0, 0x20($sp)
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x18($sp)
 /* 0150 */ addiu  $a0, $s0, 0x18
 /* 0154 */ addiu  $a1, $v0, 0x18
-/* 0158 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0158 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $t7, 0x24($sp)
@@ -174,7 +174,7 @@ glabel SHvines_control
 /* 01D0 */ slt    $at, $v0, $v1
 /* 01D4 */ beqz   $at, .L214
 /* 01D8 */ subu   $t3, $v0, $v1
-/* 01DC */ lw     $t9, GOT_func_80022274($gp)
+/* 01DC */ lw     $t9, GOT_objListRemove($gp)
 /* 01E0 */ or     $a0, $s0, $zero
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
@@ -206,7 +206,7 @@ glabel SHvines_update
 /* 0238 */ addiu  $sp, $sp, -0x30
 /* 023C */ sw     $ra, 0x1C($sp)
 /* 0240 */ sw     $gp, 0x18($sp)
-/* 0244 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0244 */ lw     $t9, GOT_objGetHit($gp)
 /* 0248 */ lw     $t6, 0x4C($a0)
 /* 024C */ sw     $a0, 0x30($sp)
 /* 0250 */ or     $a1, $zero, $zero
@@ -217,7 +217,7 @@ glabel SHvines_update
 /* 0264 */ addiu  $at, $zero, 0x1A
 /* 0268 */ bne    $v0, $at, .L294
 /* 026C */ lw     $gp, 0x18($sp)
-/* 0270 */ lw     $t9, GOT_func_80014670($gp)
+/* 0270 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0274 */ lw     $t7, 0x24($sp)
 /* 0278 */ addiu  $a1, $zero, 0x1
 /* 027C */ jalr   $t9
@@ -255,7 +255,7 @@ glabel SHvines_print
 /* 02EC */ lw     $t7, 0x80($sp)
 /* 02F0 */ beqz   $t6, .L440
 /* 02F4 */ lui    $at, 0x3F80
-/* 02F8 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02FC */ mtc1   $at, $f4
 /* 0300 */ or     $a0, $s0, $zero
 /* 0304 */ sw     $t7, 0x10($sp)
@@ -362,7 +362,7 @@ glabel SHvines_free
 /* 0480 */ sw     $ra, 0x1C($sp)
 /* 0484 */ sw     $gp, 0x18($sp)
 /* 0488 */ sw     $a1, 0x24($sp)
-/* 048C */ lw     $t9, GOT_func_80031080($gp)
+/* 048C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0490 */ addiu  $a1, $zero, 0x33
 /* 0494 */ jalr   $t9
 /* 0498 */ nop

@@ -15,16 +15,16 @@ dll_export WM_GeneralScale_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 got_import gDLL_partfx, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80041480, 0x1C
-got_import func_80041328, 0x20
-got_import func_80041210, 0x24
-got_import func_80041040, 0x28
-got_import func_80041118, 0x2C
-got_import func_800032C4, 0x30
-got_import func_800418E8, 0x34
+got_import dlSetEnvColour, 0x1C
+got_import dlSetPrimColour, 0x20
+got_import dlSetGeometryMode, 0x24
+got_import dlSetCombine, 0x28
+got_import dlSetOtherMode, 0x2C
+got_import camPushTransform, 0x30
+got_import dlTriangles, 0x34
 got_import D_8008C958, 0x38
 dll_gp_relocs
     .word WM_GeneralScale_setup
@@ -114,7 +114,7 @@ glabel WM_GeneralScale_print
 /* 00E8 */ lw     $a2, 0x30($sp)
 /* 00EC */ beqz   $t7, .L114
 /* 00F0 */ lw     $t8, 0x38($sp)
-/* 00F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 00F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00F8 */ lui    $at, 0x3F80
 /* 00FC */ mtc1   $at, $f4
 /* 0100 */ lw     $a3, 0x34($sp)
@@ -329,7 +329,7 @@ glabel WM_GeneralScale_func_3B4
 /* 03EC */ sw     $a2, 0x90($sp)
 /* 03F0 */ sw     $a3, 0x94($sp)
 /* 03F4 */ lw     $t6, 0x94($sp)
-/* 03F8 */ lw     $t9, GOT_func_80041480($gp)
+/* 03F8 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 03FC */ lw     $s5, 0xB8($s4)
 /* 0400 */ lw     $s1, 0x0($t6)
 /* 0404 */ addiu  $t7, $zero, 0xFF
@@ -343,7 +343,7 @@ glabel WM_GeneralScale_func_3B4
 /* 0424 */ lw     $gp, 0x38($sp)
 /* 0428 */ addiu  $t8, $zero, 0x80
 /* 042C */ sw     $t8, 0x10($sp)
-/* 0430 */ lw     $t9, GOT_func_80041328($gp)
+/* 0430 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0434 */ or     $a0, $s2, $zero
 /* 0438 */ addiu  $a1, $zero, 0xFF
 /* 043C */ addiu  $a2, $zero, 0xFF
@@ -356,7 +356,7 @@ glabel WM_GeneralScale_func_3B4
 /* 0458 */ lui    $t9, 0xD900
 /* 045C */ sw     $t9, 0x0($v0)
 /* 0460 */ sw     $t1, 0x4($v0)
-/* 0464 */ lw     $t9, GOT_func_80041210($gp)
+/* 0464 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 0468 */ or     $a0, $s2, $zero
 /* 046C */ jalr   $t9
 /* 0470 */ nop
@@ -367,7 +367,7 @@ glabel WM_GeneralScale_func_3B4
 /* 0484 */ addiu  $t3, $zero, -0x8
 /* 0488 */ sw     $t3, 0x4($v0)
 /* 048C */ sw     $t2, 0x0($v0)
-/* 0490 */ lw     $t9, GOT_func_80041040($gp)
+/* 0490 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0494 */ or     $a0, $s2, $zero
 /* 0498 */ jalr   $t9
 /* 049C */ nop
@@ -439,7 +439,7 @@ glabel WM_GeneralScale_func_3B4
 /* 0594 */ ori    $t6, $t6, 0x2C00
 /* 0598 */ sw     $t6, 0x0($v0)
 /* 059C */ sw     $t7, 0x4($v0)
-/* 05A0 */ lw     $t9, GOT_func_80041118($gp)
+/* 05A0 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 05A4 */ or     $a0, $s2, $zero
 /* 05A8 */ jalr   $t9
 /* 05AC */ nop
@@ -452,7 +452,7 @@ glabel WM_GeneralScale_func_3B4
 /* 05C8 */ mtc1   $zero, $f8
 /* 05CC */ add.s  $f18, $f10, $f16
 /* 05D0 */ lw     $at, GOT_ro($gp)
-/* 05D4 */ lw     $t9, GOT_func_800032C4($gp)
+/* 05D4 */ lw     $t9, GOT_camPushTransform($gp)
 /* 05D8 */ addiu  $s3, $sp, 0x64
 /* 05DC */ swc1   $f18, 0x74($sp)
 /* 05E0 */ lwc1   $f4, 0x20($s4)
@@ -482,7 +482,7 @@ glabel WM_GeneralScale_func_3B4
 /* 0640 */ or     $a0, $s2, $zero
 /* 0644 */ addu   $s0, $s0, $at
 /* 0648 */ sw     $s0, 0x4($v0)
-/* 064C */ lw     $t9, GOT_func_800418E8($gp)
+/* 064C */ lw     $t9, GOT_dlTriangles($gp)
 /* 0650 */ lw     $a1, GOT_ro($gp)
 /* 0654 */ addiu  $a2, $zero, 0xC
 /* 0658 */ jalr   $t9
@@ -496,7 +496,7 @@ glabel WM_GeneralScale_func_3B4
 /* 0678 */ mtc1   $zero, $f10
 /* 067C */ add.s  $f4, $f16, $f18
 /* 0680 */ lw     $at, GOT_ro($gp)
-/* 0684 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0684 */ lw     $t9, GOT_camPushTransform($gp)
 /* 0688 */ addiu  $t3, $zero, 0x7FFF
 /* 068C */ swc1   $f4, 0x74($sp)
 /* 0690 */ lwc1   $f6, 0x20($s4)
@@ -522,7 +522,7 @@ glabel WM_GeneralScale_func_3B4
 /* 06E0 */ sw     $t4, 0x0($s2)
 /* 06E4 */ sw     $s0, 0x4($v0)
 /* 06E8 */ sw     $t5, 0x0($v0)
-/* 06EC */ lw     $t9, GOT_func_800418E8($gp)
+/* 06EC */ lw     $t9, GOT_dlTriangles($gp)
 /* 06F0 */ lw     $a1, GOT_ro($gp)
 /* 06F4 */ or     $a0, $s2, $zero
 /* 06F8 */ addiu  $a2, $zero, 0xC

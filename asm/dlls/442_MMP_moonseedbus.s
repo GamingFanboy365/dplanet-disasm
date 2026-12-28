@@ -15,11 +15,11 @@ dll_export MMP_moonseedbus_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 got_import gDLL_partfx, 0x1C
-got_import func_80014670, 0x20
+got_import bitTableSet, 0x20
 dll_gp_relocs
     .word MMP_moonseedbus_setup
     .word MMP_moonseedbus_control
@@ -94,7 +94,7 @@ glabel MMP_moonseedbus_setup
 /* 00D4 */ lh     $a2, 0x1A($a1)
 /* 00D8 */ beql   $a2, $at, .L108
 /* 00DC */ sb     $zero, 0x0($v1)
-/* 00E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E4 */ or     $a0, $a2, $zero
 /* 00E8 */ sw     $v1, 0x24($sp)
 /* 00EC */ jalr   $t9
@@ -194,7 +194,7 @@ glabel MMP_moonseedbus_print
 /* 0230 */ lui    $at, 0x3F80
 /* 0234 */ beql   $t6, $zero, .L258
 /* 0238 */ lw     $ra, 0x24($sp)
-/* 023C */ lw     $t9, GOT_func_80035000($gp)
+/* 023C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0240 */ mtc1   $at, $f18
 /* 0244 */ sw     $t7, 0x10($sp)
 /* 0248 */ jalr   $t9
@@ -253,7 +253,7 @@ glabel MMP_moonseedbus_func_298
 /* 02EC */ lbu    $t6, 0x0($s6)
 /* 02F0 */ bnel   $t6, $zero, .L31C
 /* 02F4 */ lbu    $v1, 0x98($s4)
-/* 02F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02FC */ lh     $a0, 0x18($s7)
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
@@ -285,7 +285,7 @@ glabel MMP_moonseedbus_func_298
 /* 035C */ addiu  $at, $zero, -0x1
 /* 0360 */ beql   $a0, $at, .L380
 /* 0364 */ lbu    $v1, 0x98($s4)
-/* 0368 */ lw     $t9, GOT_func_80014670($gp)
+/* 0368 */ lw     $t9, GOT_bitTableSet($gp)
 /* 036C */ addiu  $a1, $zero, 0x1
 /* 0370 */ jalr   $t9
 /* 0374 */ nop

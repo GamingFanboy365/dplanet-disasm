@@ -15,10 +15,10 @@ dll_export SB_ShipMast_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023D30, 0x10
+got_import objSetAnim, 0x10
 got_import D_8008C950, 0x14
-got_import func_80024108, 0x18
-got_import func_80035000, 0x1C
+got_import objAdvanceAnim, 0x18
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word SB_ShipMast_control
     .word SB_ShipMast_print
@@ -70,7 +70,7 @@ glabel SB_ShipMast_control
 /* 007C */ addiu  $a2, $zero, 0x0
 /* 0080 */ beql   $t7, $zero, .LAC
 /* 0084 */ slti   $at, $v1, 0xC
-/* 0088 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0088 */ lw     $t9, GOT_objSetAnim($gp)
 /* 008C */ or     $a3, $zero, $zero
 /* 0090 */ sw     $v1, 0x24($sp)
 /* 0094 */ jalr   $t9
@@ -96,7 +96,7 @@ glabel SB_ShipMast_control
 /* 00D4 */ addiu  $a1, $zero, 0x1
 /* 00D8 */ beq    $t8, $at, .LFC
 /* 00DC */ nop
-/* 00E0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 00E0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 00E4 */ addiu  $a2, $zero, 0x0
 /* 00E8 */ or     $a3, $zero, $zero
 /* 00EC */ jalr   $t9
@@ -113,7 +113,7 @@ glabel SB_ShipMast_control
 /* 0110 */ addiu  $a1, $zero, 0x1
 /* 0114 */ beq    $t9, $at, .L138
 /* 0118 */ nop
-/* 011C */ lw     $t9, GOT_func_80023D30($gp)
+/* 011C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0120 */ addiu  $a2, $zero, 0x0
 /* 0124 */ or     $a3, $zero, $zero
 /* 0128 */ jalr   $t9
@@ -135,7 +135,7 @@ glabel SB_ShipMast_control
 /* 0160 */ nop
 /* 0164 */ add.s  $f4, $f4, $f6
 .L168:
-/* 0168 */ lw     $t9, GOT_func_80024108($gp)
+/* 0168 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 016C */ mfc1   $a2, $f4
 /* 0170 */ or     $a3, $zero, $zero
 /* 0174 */ jalr   $t9
@@ -166,7 +166,7 @@ glabel SB_ShipMast_print
 /* 01BC */ lui    $at, 0x3F80
 /* 01C0 */ beql   $t6, $zero, .L1E4
 /* 01C4 */ lw     $ra, 0x24($sp)
-/* 01C8 */ lw     $t9, GOT_func_80035000($gp)
+/* 01C8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01CC */ mtc1   $at, $f18
 /* 01D0 */ sw     $t7, 0x10($sp)
 /* 01D4 */ jalr   $t9

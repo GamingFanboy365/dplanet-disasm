@@ -15,19 +15,19 @@ dll_export SC_totemstrengt_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
+got_import bitTableSet, 0x10
 got_import gDLL_gameplay, 0x14
 got_import gDLL_animseq, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_camcontrol, 0x20
-got_import func_80035000, 0x24
-got_import func_80023914, 0x28
-got_import func_80021150, 0x2C
-got_import func_80023D30, 0x30
+got_import objDrawModel, 0x24
+got_import objGetPlayer, 0x28
+got_import objGetList, 0x2C
+got_import objSetAnim, 0x30
 got_import D_8008C950, 0x34
 got_import D_8008C958, 0x38
-got_import func_80010EC8, 0x3C
-got_import func_80024108, 0x40
+got_import joyGetReleasedAt, 0x3C
+got_import objAdvanceAnim, 0x40
 got_import mathRnd, 0x44
 dll_gp_relocs
     .word SC_totemstrengt_setup
@@ -83,7 +83,7 @@ glabel SC_totemstrengt_setup
 /* 0084 */ swc1   $f6, 0x28($v0)
 /* 0088 */ lwc1   $f8, 0x14($a2)
 /* 008C */ swc1   $f8, 0x2C($v0)
-/* 0090 */ lw     $t9, GOT_func_80014670($gp)
+/* 0090 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x18($sp)
@@ -132,7 +132,7 @@ glabel SC_totemstrengt_control
 /* 013C */ swc1   $f8, 0x14($s1)
 /* 0140 */ sw     $zero, 0x0($s0)
 /* 0144 */ sw     $t2, 0xC($s0)
-/* 0148 */ lw     $t9, GOT_func_80014670($gp)
+/* 0148 */ lw     $t9, GOT_bitTableSet($gp)
 /* 014C */ addiu  $a1, $zero, 0x1
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
@@ -207,7 +207,7 @@ glabel SC_totemstrengt_control
 /* 025C */ lw     $gp, 0x30($sp)
 /* 0260 */ addiu  $a0, $zero, 0x784
 /* 0264 */ addiu  $a1, $zero, 0x1
-/* 0268 */ lw     $t9, GOT_func_80014670($gp)
+/* 0268 */ lw     $t9, GOT_bitTableSet($gp)
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x30($sp)
@@ -263,7 +263,7 @@ glabel SC_totemstrengt_control
 /* 0338 */ lw     $gp, 0x30($sp)
 /* 033C */ addiu  $a0, $zero, 0x786
 /* 0340 */ addiu  $a1, $zero, 0x1
-/* 0344 */ lw     $t9, GOT_func_80014670($gp)
+/* 0344 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0348 */ jalr   $t9
 /* 034C */ nop
 /* 0350 */ lw     $gp, 0x30($sp)
@@ -298,7 +298,7 @@ glabel SC_totemstrengt_print
 /* 03A4 */ addiu  $sp, $sp, -0x28
 /* 03A8 */ sw     $ra, 0x24($sp)
 /* 03AC */ sw     $gp, 0x20($sp)
-/* 03B0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03B0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03B4 */ lw     $t6, 0x38($sp)
 /* 03B8 */ lui    $at, 0x3F80
 /* 03BC */ mtc1   $at, $f18
@@ -376,7 +376,7 @@ glabel SC_totemstrengt_func_46C
 /* 04AC */ sw     $a0, 0x98($sp)
 /* 04B0 */ sw     $a1, 0x9C($sp)
 /* 04B4 */ sw     $a3, 0xA4($sp)
-/* 04B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 04B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04BC */ lw     $t6, 0x98($sp)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ lw     $s1, 0xB8($t6)
@@ -385,7 +385,7 @@ glabel SC_totemstrengt_func_46C
 /* 04D0 */ or     $s4, $v0, $zero
 /* 04D4 */ ori    $t8, $t7, 0x4
 /* 04D8 */ sb     $t8, 0x20($s1)
-/* 04DC */ lw     $t9, GOT_func_80014670($gp)
+/* 04DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 04E0 */ addiu  $a0, $zero, 0x780
 /* 04E4 */ or     $a1, $zero, $zero
 /* 04E8 */ jalr   $t9
@@ -424,7 +424,7 @@ glabel SC_totemstrengt_func_46C
 /* 0560 */ addiu  $a0, $sp, 0x84
 /* 0564 */ ori    $t4, $t3, 0x2
 /* 0568 */ sb     $t4, 0x20($s1)
-/* 056C */ lw     $t9, GOT_func_80021150($gp)
+/* 056C */ lw     $t9, GOT_objGetList($gp)
 /* 0570 */ addiu  $a1, $sp, 0x80
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
@@ -457,7 +457,7 @@ glabel SC_totemstrengt_func_46C
 /* 05DC */ bnel   $at, $zero, .L59C
 /* 05E0 */ lw     $t7, 0x84($sp)
 .L5E4:
-/* 05E4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 05E4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 05E8 */ mfc1   $a2, $f24
 /* 05EC */ addiu  $a1, $zero, 0x401
 /* 05F0 */ jalr   $t9
@@ -465,7 +465,7 @@ glabel SC_totemstrengt_func_46C
 /* 05F8 */ lw     $gp, 0x58($sp)
 /* 05FC */ mfc1   $a2, $f26
 /* 0600 */ lw     $a0, 0x0($s1)
-/* 0604 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0604 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0608 */ or     $a1, $zero, $zero
 /* 060C */ or     $a3, $zero, $zero
 /* 0610 */ jalr   $t9
@@ -545,7 +545,7 @@ glabel SC_totemstrengt_func_46C
 /* 0720 */ addiu  $t6, $zero, -0x1
 /* 0724 */ sh     $t6, 0x7A($s0)
 /* 0728 */ sb     $zero, 0x62($s0)
-/* 072C */ lw     $t9, GOT_func_80021150($gp)
+/* 072C */ lw     $t9, GOT_objGetList($gp)
 /* 0730 */ addiu  $a0, $sp, 0x84
 /* 0734 */ addiu  $a1, $sp, 0x80
 /* 0738 */ jalr   $t9
@@ -642,7 +642,7 @@ glabel SC_totemstrengt_func_46C
 /* 088C */ mov.s  $f2, $f0
 .L890:
 /* 0890 */ lw     $at, GOT_ro($gp)
-/* 0894 */ lw     $t9, GOT_func_80010EC8($gp)
+/* 0894 */ lw     $t9, GOT_joyGetReleasedAt($gp)
 /* 0898 */ or     $a0, $zero, $zero
 /* 089C */ lwc1   $f4, %lo(ro_34)($at)
 /* 08A0 */ lw     $at, GOT_ro($gp)
@@ -704,7 +704,7 @@ glabel SC_totemstrengt_func_46C
 /* 0974 */ addiu  $t9, $zero, 0x2
 /* 0978 */ sw     $t5, %lo(bss_0)($at)
 /* 097C */ sh     $t9, 0x16($s1)
-/* 0980 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0980 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0984 */ mfc1   $a2, $f24
 /* 0988 */ or     $a0, $s4, $zero
 /* 098C */ or     $a1, $zero, $zero
@@ -740,7 +740,7 @@ glabel SC_totemstrengt_func_46C
 /* 0A00 */ addiu  $t2, $zero, 0x3
 /* 0A04 */ sw     $t1, %lo(bss_0)($at)
 /* 0A08 */ sh     $t2, 0x16($s1)
-/* 0A0C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A0C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A10 */ mfc1   $a2, $f24
 /* 0A14 */ or     $a0, $s4, $zero
 /* 0A18 */ or     $a1, $zero, $zero
@@ -774,7 +774,7 @@ glabel SC_totemstrengt_func_46C
 .LA84:
 /* 0A84 */ lw     $t5, GOT_bss($gp)
 /* 0A88 */ mtc1   $s0, $f16
-/* 0A8C */ lw     $t9, GOT_func_80024108($gp)
+/* 0A8C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0A90 */ lw     $t5, %lo(bss_0)($t5)
 /* 0A94 */ cvt.s.w $f10, $f16
 /* 0A98 */ or     $a0, $s4, $zero
@@ -804,7 +804,7 @@ glabel SC_totemstrengt_func_46C
 /* 0AF8 */ nop
 /* 0AFC */ bc1f   .LB20
 /* 0B00 */ nop
-/* 0B04 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B04 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B08 */ mfc1   $a2, $f26
 /* 0B0C */ or     $a0, $s4, $zero
 /* 0B10 */ jalr   $t9
@@ -812,7 +812,7 @@ glabel SC_totemstrengt_func_46C
 /* 0B18 */ b      .LB38
 /* 0B1C */ lw     $gp, 0x58($sp)
 .LB20:
-/* 0B20 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B20 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B24 */ mfc1   $a2, $f24
 /* 0B28 */ addiu  $a1, $zero, 0x401
 /* 0B2C */ jalr   $t9
@@ -821,7 +821,7 @@ glabel SC_totemstrengt_func_46C
 .LB38:
 /* 0B38 */ lw     $t8, GOT_bss($gp)
 /* 0B3C */ lw     $t0, 0xC($s1)
-/* 0B40 */ lw     $t9, GOT_func_80024108($gp)
+/* 0B40 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0B44 */ lw     $t8, %lo(bss_0)($t8)
 /* 0B48 */ mtc1   $t0, $f16
 /* 0B4C */ lw     $a0, 0x0($s1)
@@ -854,7 +854,7 @@ glabel SC_totemstrengt_func_46C
 /* 0BB8 */ nop
 /* 0BBC */ bc1f   .LBE0
 /* 0BC0 */ nop
-/* 0BC4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0BC4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0BC8 */ mfc1   $a2, $f26
 /* 0BCC */ lw     $a0, 0x0($s1)
 /* 0BD0 */ jalr   $t9
@@ -862,7 +862,7 @@ glabel SC_totemstrengt_func_46C
 /* 0BD8 */ b      .LBF8
 /* 0BDC */ lw     $gp, 0x58($sp)
 .LBE0:
-/* 0BE0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0BE0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0BE4 */ mfc1   $a2, $f24
 /* 0BE8 */ lw     $a0, 0x0($s1)
 /* 0BEC */ jalr   $t9
@@ -1102,7 +1102,7 @@ glabel SC_totemstrengt_func_F44
 /* 0F58 */ sw     $gp, 0x18($sp)
 /* 0F5C */ sw     $a1, 0x3C($sp)
 /* 0F60 */ or     $a3, $a0, $zero
-/* 0F64 */ lw     $t9, GOT_func_80021150($gp)
+/* 0F64 */ lw     $t9, GOT_objGetList($gp)
 /* 0F68 */ addiu  $a0, $sp, 0x30
 /* 0F6C */ addiu  $a1, $sp, 0x2C
 /* 0F70 */ jalr   $t9

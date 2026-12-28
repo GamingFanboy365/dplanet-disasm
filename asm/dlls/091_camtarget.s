@@ -1,22 +1,22 @@
-# DLL 91 (id 0x5B): unk
+# DLL 91 (id 0x5B): camtarget (camera mode: keeps player and target in view until Z)
 # text 0xF10, rodata 0x40, data 0x0, bss 0x10
 .include "dll.inc"
 
 dll_header 4, 1, 0
-dll_ctor   dll91_ctor
-dll_dtor   dll91_dtor
-dll_export dll91_func_18  # 0
-dll_export dll91_func_1B8  # 1
-dll_export dll91_func_B64  # 2
-dll_export dll91_func_BB0  # 3
+dll_ctor   camtarget_ctor
+dll_dtor   camtarget_dtor
+dll_export camTargetStart  # 0
+dll_export camTargetUpdate  # 1
+dll_export camTargetEnd  # 2
+dll_export camtarget_func_BB0  # 3
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
 got_import sqrtf, 0x14
-got_import func_80010D50, 0x18
-got_import func_80010C44, 0x1C
-got_import func_80010E7C, 0x20
+got_import joyGetPressed, 0x18
+got_import joyGetButtons, 0x1C
+got_import joyGetReleased, 0x20
 got_import D_8008C950, 0x24
 got_import gDLL_baddiecontrol, 0x28
 got_import arctan2f, 0x2C
@@ -25,33 +25,34 @@ got_import sinCosF_A, 0x34
 got_import sinCosF_B, 0x38
 got_import mmFree, 0x3C
 got_import gDLL_camcontrol, 0x40
-got_import func_80053438, 0x44
-got_import func_80053750, 0x48
-got_import func_8005509C, 0x4C
+got_import geomBoxOfSpheres, 0x44
+got_import hitTrackCollect, 0x48
+got_import hitTrackMoveSpheres, 0x4C
 dll_gp_relocs
-    .word dll91_func_18
-    .word dll91_func_1B8
-    .word dll91_func_B64
-    .word dll91_func_BC0
-    .word dll91_func_C58
-    .word dll91_func_D34
+    .word camTargetStart
+    .word camTargetUpdate
+    .word camTargetEnd
+    .word camTargetRelease
+    .word camTargetCollide
+    .word camTargetGetOffset
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll91_ctor
+glabel camtarget_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll91_dtor
+glabel camtarget_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Takes the target and measures the distance.
 # export 0
-glabel dll91_func_18
+glabel camTargetStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -164,8 +165,9 @@ glabel dll91_func_18
 /* 01B0 */ jr     $ra
 /* 01B4 */ nop
 
+# Per frame: keeps player and target in view; the Z button ends it.
 # export 1
-glabel dll91_func_1B8
+glabel camTargetUpdate
 /* 01B8 */ lui    $gp, 0x0
 /* 01BC */ ori    $gp, $gp, 0x0
 /* 01C0 */ nop
@@ -181,7 +183,7 @@ glabel dll91_func_1B8
 /* 01E8 */ lw     $t8, 0xA0($s0)
 /* 01EC */ lw     $t9, GOT_text($gp)
 /* 01F0 */ or     $a0, $s0, $zero
-/* 01F4 */ addiu  $t9, $t9, %lo(dll91_func_BC0)
+/* 01F4 */ addiu  $t9, $t9, %lo(camTargetRelease)
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ b      .LB50
@@ -204,7 +206,7 @@ glabel dll91_func_1B8
 /* 0240 */ lw     $gp, 0x20($sp)
 /* 0244 */ lw     $t9, GOT_text($gp)
 /* 0248 */ or     $a0, $s0, $zero
-/* 024C */ addiu  $t9, $t9, %lo(dll91_func_BC0)
+/* 024C */ addiu  $t9, $t9, %lo(camTargetRelease)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ b      .LB50
@@ -225,7 +227,7 @@ glabel dll91_func_1B8
 .L28C:
 /* 028C */ lw     $t9, GOT_text($gp)
 /* 0290 */ or     $a0, $s0, $zero
-/* 0294 */ addiu  $t9, $t9, %lo(dll91_func_BC0)
+/* 0294 */ addiu  $t9, $t9, %lo(camTargetRelease)
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ b      .LB50
@@ -249,7 +251,7 @@ glabel dll91_func_1B8
 /* 02E4 */ andi   $a0, $t2, 0xFFFF
 /* 02E8 */ bnel   $a0, $at, .L31C
 /* 02EC */ addiu  $at, $zero, 0x2
-/* 02F0 */ lw     $t9, GOT_func_80010D50($gp)
+/* 02F0 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 02F4 */ or     $a0, $zero, $zero
 /* 02F8 */ sw     $a1, 0x94($sp)
 /* 02FC */ jalr   $t9
@@ -263,7 +265,7 @@ glabel dll91_func_1B8
 .L31C:
 /* 031C */ bne    $a0, $at, .L34C
 /* 0320 */ nop
-/* 0324 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0324 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 0328 */ or     $a0, $zero, $zero
 /* 032C */ sw     $a1, 0x94($sp)
 /* 0330 */ jalr   $t9
@@ -280,7 +282,7 @@ glabel dll91_func_1B8
 /* 0358 */ slti   $at, $a0, 0xD
 /* 035C */ bnez   $at, .L38C
 /* 0360 */ nop
-/* 0364 */ lw     $t9, GOT_func_80010E7C($gp)
+/* 0364 */ lw     $t9, GOT_joyGetReleased($gp)
 /* 0368 */ or     $a0, $zero, $zero
 /* 036C */ sw     $a1, 0x94($sp)
 /* 0370 */ jalr   $t9
@@ -303,7 +305,7 @@ glabel dll91_func_1B8
 /* 03AC */ lw     $t9, GOT_text($gp)
 /* 03B0 */ or     $a0, $s0, $zero
 /* 03B4 */ sw     $a1, 0x94($sp)
-/* 03B8 */ addiu  $t9, $t9, %lo(dll91_func_BC0)
+/* 03B8 */ addiu  $t9, $t9, %lo(camTargetRelease)
 /* 03BC */ jalr   $t9
 /* 03C0 */ sw     $a2, 0x44($sp)
 /* 03C4 */ lbu    $t6, 0x11B($s0)
@@ -358,7 +360,7 @@ glabel dll91_func_1B8
 /* 047C */ lw     $t9, GOT_text($gp)
 /* 0480 */ addiu  $a1, $sp, 0x58
 /* 0484 */ addiu  $a2, $sp, 0x80
-/* 0488 */ addiu  $t9, $t9, %lo(dll91_func_D34)
+/* 0488 */ addiu  $t9, $t9, %lo(camTargetGetOffset)
 /* 048C */ jalr   $t9
 /* 0490 */ sw     $t5, 0x10($sp)
 /* 0494 */ b      .L574
@@ -441,7 +443,7 @@ glabel dll91_func_1B8
 /* 05BC */ nop
 /* 05C0 */ lw     $t9, GOT_text($gp)
 /* 05C4 */ or     $a0, $s0, $zero
-/* 05C8 */ addiu  $t9, $t9, %lo(dll91_func_BC0)
+/* 05C8 */ addiu  $t9, $t9, %lo(camTargetRelease)
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ b      .LB50
@@ -664,7 +666,7 @@ glabel dll91_func_1B8
 /* 08FC */ lw     $t9, GOT_text($gp)
 /* 0900 */ mfc1   $a1, $f18
 /* 0904 */ lwc1   $f12, 0x0($t7)
-/* 0908 */ addiu  $t9, $t9, %lo(dll91_func_C58)
+/* 0908 */ addiu  $t9, $t9, %lo(camTargetCollide)
 /* 090C */ or     $a0, $s0, $zero
 /* 0910 */ mul.s  $f14, $f12, $f8
 /* 0914 */ add.s  $f6, $f18, $f14
@@ -825,8 +827,9 @@ glabel dll91_func_1B8
 /* 0B5C */ jr     $ra
 /* 0B60 */ nop
 
+# Lets the target go and frees the record.
 # export 2
-glabel dll91_func_B64
+glabel camTargetEnd
 /* 0B64 */ lui    $gp, 0x0
 /* 0B68 */ ori    $gp, $gp, 0x0
 /* 0B6C */ nop
@@ -849,13 +852,14 @@ glabel dll91_func_B64
 /* 0BAC */ nop
 
 # export 3
-glabel dll91_func_BB0
+glabel camtarget_func_BB0
 /* 0BB0 */ sw     $a0, 0x0($sp)
 /* 0BB4 */ sw     $a1, 0x4($sp)
 /* 0BB8 */ jr     $ra
 /* 0BBC */ nop
 
-glabel dll91_func_BC0
+# Lets the target go and goes back to the normal mode.
+glabel camTargetRelease
 /* 0BC0 */ lui    $gp, 0x0
 /* 0BC4 */ ori    $gp, $gp, 0x0
 /* 0BC8 */ nop
@@ -897,7 +901,8 @@ glabel dll91_func_BC0
 /* 0C50 */ jr     $ra
 /* 0C54 */ nop
 
-glabel dll91_func_C58
+# Moves the camera to its place with a test against the track.
+glabel camTargetCollide
 /* 0C58 */ lui    $gp, 0x0
 /* 0C5C */ ori    $gp, $gp, 0x0
 /* 0C60 */ nop
@@ -909,7 +914,7 @@ glabel dll91_func_C58
 /* 0C78 */ sw     $a0, 0xC0($sp)
 /* 0C7C */ sw     $a3, 0xCC($sp)
 /* 0C80 */ lw     $a2, 0xC0($sp)
-/* 0C84 */ lw     $t9, GOT_func_80053438($gp)
+/* 0C84 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 0C88 */ lui    $at, 0x4090
 /* 0C8C */ lwc1   $f4, 0xCC($sp)
 /* 0C90 */ mtc1   $at, $f6
@@ -933,14 +938,14 @@ glabel dll91_func_C58
 /* 0CD8 */ lw     $gp, 0x20($sp)
 /* 0CDC */ addiu  $a1, $sp, 0x3C
 /* 0CE0 */ lw     $a0, 0xA0($t9)
-/* 0CE4 */ lw     $t9, GOT_func_80053750($gp)
+/* 0CE4 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 0CE8 */ or     $a2, $zero, $zero
 /* 0CEC */ jalr   $t9
 /* 0CF0 */ nop
 /* 0CF4 */ lw     $gp, 0x20($sp)
 /* 0CF8 */ lw     $t0, 0xC0($sp)
 /* 0CFC */ addiu  $t1, $sp, 0x54
-/* 0D00 */ lw     $t9, GOT_func_8005509C($gp)
+/* 0D00 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 0D04 */ lw     $a0, 0xA0($t0)
 /* 0D08 */ sw     $zero, 0x14($sp)
 /* 0D0C */ sw     $t1, 0x10($sp)
@@ -954,7 +959,8 @@ glabel dll91_func_C58
 /* 0D2C */ jr     $ra
 /* 0D30 */ nop
 
-glabel dll91_func_D34
+# From player to target; blends when another part of it is aimed at.
+glabel camTargetGetOffset
 /* 0D34 */ lui    $gp, 0x0
 /* 0D38 */ ori    $gp, $gp, 0x0
 /* 0D3C */ nop

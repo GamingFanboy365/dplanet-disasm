@@ -7,29 +7,29 @@ dll_ctor   dll77_ctor
 dll_dtor   dll77_dtor
 dll_export dll77_func_84  # 0
 dll_export dll77_func_90  # 1
-dll_export dll77_func_98  # 2
+dll_export menu77Draw  # 2
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
-got_import func_8003DA40, 0x14
+got_import texFree, 0x14
 got_import D_800A7D94, 0x18
 got_import fontFormatNumber, 0x1C
-got_import func_80023914, 0x20
-got_import func_80031238, 0x24
+got_import objGetPlayer, 0x20
+got_import objFindNearestInGroup, 0x24
 got_import func_8003825C, 0x28
 got_import func_8005F6DC, 0x2C
-got_import func_8005D6C8, 0x30
+got_import viGetSize, 0x30
 got_import fontSetWindowCoords, 0x34
-got_import func_8000E7D8, 0x38
-got_import func_8000DB50, 0x3C
+got_import fontClearWindow, 0x38
+got_import fontSetWindowFont, 0x3C
 got_import fontSetWindowTextColour, 0x40
-got_import func_8000E49C, 0x44
-got_import func_8000EF18, 0x48
+got_import fontAddText, 0x44
+got_import fontDrawWindow, 0x48
 dll_gp_relocs
     .word dll77_ctor
     .word dll77_dtor
-    .word dll77_func_98
+    .word menu77Draw
 dll_data_relocs
 dll_got_end
 
@@ -62,7 +62,7 @@ glabel dll77_dtor
 /* 0054 */ sw     $ra, 0x1C($sp)
 /* 0058 */ sw     $gp, 0x18($sp)
 /* 005C */ sw     $a0, 0x20($sp)
-/* 0060 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0060 */ lw     $t9, GOT_texFree($gp)
 /* 0064 */ lw     $a0, GOT_bss($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ lw     $a0, %lo(bss_0)($a0)
@@ -83,8 +83,9 @@ glabel dll77_func_90
 /* 0090 */ jr     $ra
 /* 0094 */ nop
 
+# Draws a number that it gets from the nearest object of group 0xA.
 # export 2
-glabel dll77_func_98
+glabel menu77Draw
 /* 0098 */ lui    $gp, 0x0
 /* 009C */ ori    $gp, $gp, 0x0
 /* 00A0 */ nop
@@ -109,13 +110,13 @@ glabel dll77_func_98
 /* 00EC */ nop
 /* 00F0 */ lw     $gp, 0x28($sp)
 .LF4:
-/* 00F4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00F4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x28($sp)
 /* 0104 */ addiu  $a0, $zero, 0xA
 /* 0108 */ or     $a1, $v0, $zero
-/* 010C */ lw     $t9, GOT_func_80031238($gp)
+/* 010C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0110 */ addiu  $a2, $sp, 0x48
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
@@ -161,12 +162,12 @@ glabel dll77_func_98
 /* 01B0 */ jalr   $t9
 /* 01B4 */ addiu  $a1, $a1, %lo(ro_0)
 /* 01B8 */ lw     $gp, 0x28($sp)
-/* 01BC */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 01BC */ lw     $t9, GOT_viGetSize($gp)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ lw     $gp, 0x28($sp)
 /* 01CC */ sw     $v0, 0x30($sp)
-/* 01D0 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 01D0 */ lw     $t9, GOT_viGetSize($gp)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ lw     $gp, 0x28($sp)
@@ -182,13 +183,13 @@ glabel dll77_func_98
 /* 0204 */ or     $a2, $zero, $zero
 /* 0208 */ lw     $gp, 0x28($sp)
 /* 020C */ addiu  $a0, $zero, 0x1
-/* 0210 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0210 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x28($sp)
 /* 0220 */ addiu  $a0, $zero, 0x1
 /* 0224 */ addiu  $a1, $zero, 0x1
-/* 0228 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0228 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x28($sp)
@@ -205,7 +206,7 @@ glabel dll77_func_98
 /* 0260 */ lw     $gp, 0x28($sp)
 /* 0264 */ addiu  $t8, $zero, 0x1
 /* 0268 */ sw     $t8, 0x10($sp)
-/* 026C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 026C */ lw     $t9, GOT_fontAddText($gp)
 /* 0270 */ addiu  $a0, $zero, 0x1
 /* 0274 */ addiu  $a1, $zero, 0x10E
 /* 0278 */ addiu  $a2, $zero, 0xCA
@@ -215,7 +216,7 @@ glabel dll77_func_98
 /* 0288 */ lw     $gp, 0x28($sp)
 /* 028C */ lw     $a0, 0x50($sp)
 /* 0290 */ lw     $a1, 0x54($sp)
-/* 0294 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0294 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0298 */ lw     $a2, 0x58($sp)
 /* 029C */ addiu  $a3, $zero, 0x1
 /* 02A0 */ jalr   $t9

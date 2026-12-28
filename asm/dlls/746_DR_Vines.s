@@ -15,29 +15,29 @@ dll_export DR_Vines_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_8002674C, 0x14
-got_import func_800147EC, 0x18
-got_import func_80022274, 0x1C
+got_import objAddToGroup, 0x10
+got_import objHitsOn, 0x14
+got_import bitTableGet, 0x18
+got_import objListRemove, 0x1C
 got_import func_800267A4, 0x20
 got_import menuSet, 0x24
 got_import func_8002394C, 0x28
-got_import func_80023914, 0x2C
-got_import func_8001625C, 0x30
+got_import objGetPlayer, 0x2C
+got_import vec3fDistanceSquared, 0x30
 got_import D_8008C950, 0x34
 got_import gDLL_amsfx, 0x38
-got_import func_80022338, 0x3C
-got_import func_80025F40, 0x40
-got_import func_80014670, 0x44
-got_import func_80026128, 0x48
-got_import func_80035000, 0x4C
+got_import objDelete, 0x3C
+got_import objGetHit, 0x40
+got_import bitTableSet, 0x44
+got_import objSetAttack, 0x48
+got_import objDrawModel, 0x4C
 got_import D_8008CA24, 0x50
 got_import gDLL_partfx, 0x54
 got_import mathRnd, 0x58
-got_import func_80031080, 0x5C
+got_import objRemoveFromGroup, 0x5C
 got_import func_80014A80, 0x60
-got_import func_800233F4, 0x64
-got_import func_800213EC, 0x68
+got_import objNewPlacement, 0x64
+got_import objCreate, 0x68
 dll_gp_relocs
     .word DR_Vines_setup
     .word DR_Vines_control
@@ -72,7 +72,7 @@ glabel DR_Vines_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ lw     $t6, 0xB8($s0)
 /* 0048 */ or     $a0, $s0, $zero
 /* 004C */ addiu  $a1, $zero, 0x33
@@ -80,12 +80,12 @@ glabel DR_Vines_setup
 /* 0054 */ sw     $t6, 0x24($sp)
 /* 0058 */ lw     $gp, 0x18($sp)
 /* 005C */ or     $a0, $s0, $zero
-/* 0060 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0060 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
 /* 0070 */ lw     $t7, 0x2C($sp)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ lh     $a0, 0x1E($t7)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
@@ -95,7 +95,7 @@ glabel DR_Vines_setup
 /* 0090 */ or     $a0, $s0, $zero
 /* 0094 */ ori    $t9, $t8, 0x4000
 /* 0098 */ sh     $t9, 0x6($s0)
-/* 009C */ lw     $t9, GOT_func_80022274($gp)
+/* 009C */ lw     $t9, GOT_objListRemove($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x18($sp)
@@ -146,14 +146,14 @@ glabel DR_Vines_control
 /* 014C */ sw     $t7, 0x24($sp)
 /* 0150 */ beqz   $v0, .L1D4
 /* 0154 */ lw     $gp, 0x18($sp)
-/* 0158 */ lw     $t9, GOT_func_80023914($gp)
+/* 0158 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 015C */ sw     $v0, 0x28($sp)
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ lw     $gp, 0x18($sp)
 /* 016C */ addiu  $a0, $s0, 0x18
 /* 0170 */ addiu  $a1, $v0, 0x18
-/* 0174 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0174 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lw     $t8, 0x2C($sp)
@@ -198,7 +198,7 @@ glabel DR_Vines_control
 /* 0214 */ nop
 /* 0218 */ lw     $gp, 0x18($sp)
 /* 021C */ or     $a0, $s0, $zero
-/* 0220 */ lw     $t9, GOT_func_80022274($gp)
+/* 0220 */ lw     $t9, GOT_objListRemove($gp)
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x18($sp)
@@ -215,7 +215,7 @@ glabel DR_Vines_control
 /* 0258 */ lw     $a0, 0x0($t7)
 /* 025C */ beql   $a0, $zero, .L280
 /* 0260 */ lw     $ra, 0x1C($sp)
-/* 0264 */ lw     $t9, GOT_func_80022338($gp)
+/* 0264 */ lw     $t9, GOT_objDelete($gp)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ b      .L27C
@@ -241,7 +241,7 @@ glabel DR_Vines_update
 /* 02A8 */ sw     $ra, 0x2C($sp)
 /* 02AC */ sw     $gp, 0x28($sp)
 /* 02B0 */ lw     $t6, 0x4C($s0)
-/* 02B4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 02B4 */ lw     $t9, GOT_objGetHit($gp)
 /* 02B8 */ or     $a0, $s0, $zero
 /* 02BC */ sw     $t6, 0x34($sp)
 /* 02C0 */ lw     $t7, 0xB8($s0)
@@ -260,7 +260,7 @@ glabel DR_Vines_update
 /* 02F4 */ lw     $t9, 0x34($sp)
 /* 02F8 */ addiu  $a1, $zero, 0x1
 /* 02FC */ lh     $a0, 0x1E($t9)
-/* 0300 */ lw     $t9, GOT_func_80014670($gp)
+/* 0300 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ lw     $gp, 0x28($sp)
@@ -281,7 +281,7 @@ glabel DR_Vines_update
 /* 0348 */ lw     $gp, 0x28($sp)
 /* 034C */ addiu  $t2, $zero, 0xFD
 /* 0350 */ sb     $t2, 0x36($s0)
-/* 0354 */ lw     $t9, GOT_func_80026128($gp)
+/* 0354 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0358 */ or     $a0, $s0, $zero
 /* 035C */ addiu  $a1, $zero, 0xB
 /* 0360 */ addiu  $a2, $zero, 0x1
@@ -328,7 +328,7 @@ glabel DR_Vines_print
 /* 03F0 */ lw     $t7, 0x80($sp)
 /* 03F4 */ beqz   $t6, .L544
 /* 03F8 */ lui    $at, 0x3F80
-/* 03FC */ lw     $t9, GOT_func_80035000($gp)
+/* 03FC */ lw     $t9, GOT_objDrawModel($gp)
 /* 0400 */ mtc1   $at, $f4
 /* 0404 */ or     $a0, $s0, $zero
 /* 0408 */ sw     $t7, 0x10($sp)
@@ -458,7 +458,7 @@ glabel DR_Vines_free
 /* 05E0 */ nop
 /* 05E4 */ lw     $gp, 0x18($sp)
 .L5E8:
-/* 05E8 */ lw     $t9, GOT_func_80031080($gp)
+/* 05E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 05EC */ lw     $a0, 0x28($sp)
 /* 05F0 */ addiu  $a1, $zero, 0x33
 /* 05F4 */ jalr   $t9
@@ -499,7 +499,7 @@ glabel DR_Vines_func_648
 /* 0660 */ sw     $ra, 0x24($sp)
 /* 0664 */ sw     $gp, 0x20($sp)
 /* 0668 */ sw     $a1, 0x2C($sp)
-/* 066C */ lw     $t9, GOT_func_800233F4($gp)
+/* 066C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0670 */ addiu  $a0, $zero, 0x28
 /* 0674 */ addiu  $a1, $zero, 0x263
 /* 0678 */ jalr   $t9
@@ -523,7 +523,7 @@ glabel DR_Vines_func_648
 /* 06C0 */ lw     $t9, 0x30($s0)
 /* 06C4 */ lb     $a2, 0xAC($s0)
 /* 06C8 */ sw     $t9, 0x10($sp)
-/* 06CC */ lw     $t9, GOT_func_800213EC($gp)
+/* 06CC */ lw     $t9, GOT_objCreate($gp)
 /* 06D0 */ jalr   $t9
 /* 06D4 */ nop
 /* 06D8 */ lw     $gp, 0x20($sp)

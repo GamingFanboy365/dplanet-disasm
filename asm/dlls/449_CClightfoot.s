@@ -15,17 +15,17 @@ dll_export CClightfoot_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80023914, 0x18
-got_import func_800328F0, 0x1C
-got_import func_80032A08, 0x20
-got_import func_80023D30, 0x24
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import objGetPlayer, 0x18
+got_import objLookUpdate, 0x1C
+got_import objBlinkEyes, 0x20
+got_import objSetAnim, 0x24
 got_import D_8008C958, 0x28
-got_import func_80024108, 0x2C
-got_import func_80014670, 0x30
-got_import func_80035000, 0x34
-got_import func_80031080, 0x38
+got_import objAdvanceAnim, 0x2C
+got_import bitTableSet, 0x30
+got_import objDrawModel, 0x34
+got_import objRemoveFromGroup, 0x38
 got_import gDLL_animseq, 0x3C
 dll_gp_relocs
     .word CClightfoot_setup
@@ -66,7 +66,7 @@ glabel CClightfoot_setup
 /* 004C */ sw     $t6, 0x24($sp)
 /* 0050 */ addiu  $t7, $t7, %lo(CClightfoot_func_2B8)
 /* 0054 */ sw     $t7, 0xBC($a2)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ sw     $a2, 0x28($sp)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
@@ -79,7 +79,7 @@ glabel CClightfoot_setup
 /* 0080 */ lbu    $t0, 0x1A($t9)
 /* 0084 */ sll    $t1, $t0, 8
 /* 0088 */ sh     $t1, 0x0($a0)
-/* 008C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 008C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $gp, 0x18($sp)
@@ -99,7 +99,7 @@ glabel CClightfoot_control
 /* 00C4 */ sw     $ra, 0x24($sp)
 /* 00C8 */ sw     $gp, 0x20($sp)
 /* 00CC */ sw     $s1, 0x1C($sp)
-/* 00D0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00D4 */ lw     $s1, 0xB8($s0)
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
@@ -118,14 +118,14 @@ glabel CClightfoot_control
 /* 0110 */ lwc1   $f8, 0x14($v0)
 /* 0114 */ sb     $t7, 0x4($s1)
 /* 0118 */ swc1   $f8, 0x10($s1)
-/* 011C */ lw     $t9, GOT_func_800328F0($gp)
+/* 011C */ lw     $t9, GOT_objLookUpdate($gp)
 /* 0120 */ sw     $a1, 0x2C($sp)
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
 /* 012C */ lw     $gp, 0x20($sp)
 /* 0130 */ lw     $a1, 0x2C($sp)
 /* 0134 */ or     $a0, $s0, $zero
-/* 0138 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0138 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lh     $t8, 0xA0($s0)
@@ -133,14 +133,14 @@ glabel CClightfoot_control
 /* 014C */ lw     $gp, 0x20($sp)
 /* 0150 */ beq    $t8, $at, .L170
 /* 0154 */ or     $a0, $s0, $zero
-/* 0158 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0158 */ lw     $t9, GOT_objSetAnim($gp)
 /* 015C */ addiu  $a1, $zero, 0xA
 /* 0160 */ addiu  $a2, $zero, 0x0
 /* 0164 */ jalr   $t9
 /* 0168 */ or     $a3, $zero, $zero
 /* 016C */ lw     $gp, 0x20($sp)
 .L170:
-/* 0170 */ lw     $t9, GOT_func_80024108($gp)
+/* 0170 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0174 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0178 */ lui    $a1, 0x3BA3
 /* 017C */ ori    $a1, $a1, 0xD70A
@@ -150,7 +150,7 @@ glabel CClightfoot_control
 /* 018C */ lw     $a2, 0x0($a2)
 /* 0190 */ lw     $gp, 0x20($sp)
 /* 0194 */ addiu  $a0, $zero, 0x3C3
-/* 0198 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0198 */ lw     $t9, GOT_bitTableGet($gp)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ beqz   $v0, .L1E0
@@ -160,7 +160,7 @@ glabel CClightfoot_control
 /* 01B4 */ andi   $t2, $t1, 0x1
 /* 01B8 */ beqz   $t2, .L1E0
 /* 01BC */ sb     $t1, 0xAF($s0)
-/* 01C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C4 */ addiu  $a0, $zero, 0x3B0
 /* 01C8 */ addiu  $a1, $zero, 0x1
 /* 01CC */ jalr   $t9
@@ -195,7 +195,7 @@ glabel CClightfoot_print
 /* 0220 */ lui    $at, 0x3F80
 /* 0224 */ beql   $t6, $zero, .L248
 /* 0228 */ lw     $ra, 0x24($sp)
-/* 022C */ lw     $t9, GOT_func_80035000($gp)
+/* 022C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0230 */ mtc1   $at, $f18
 /* 0234 */ sw     $t7, 0x10($sp)
 /* 0238 */ jalr   $t9
@@ -216,7 +216,7 @@ glabel CClightfoot_free
 /* 0264 */ sw     $ra, 0x1C($sp)
 /* 0268 */ sw     $gp, 0x18($sp)
 /* 026C */ sw     $a1, 0x24($sp)
-/* 0270 */ lw     $t9, GOT_func_80031080($gp)
+/* 0270 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0274 */ addiu  $a1, $zero, 0x28
 /* 0278 */ jalr   $t9
 /* 027C */ nop
@@ -265,13 +265,13 @@ glabel CClightfoot_func_2B8
 /* 0308 */ lw     $gp, 0x18($sp)
 /* 030C */ addiu  $a0, $zero, 0x3B0
 /* 0310 */ addiu  $a1, $zero, 0x1
-/* 0314 */ lw     $t9, GOT_func_80014670($gp)
+/* 0314 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x18($sp)
 /* 0324 */ addiu  $a0, $zero, 0x1D7
 /* 0328 */ addiu  $a1, $zero, 0x1
-/* 032C */ lw     $t9, GOT_func_80014670($gp)
+/* 032C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $t1, 0x24($sp)

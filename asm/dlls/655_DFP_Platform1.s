@@ -15,9 +15,9 @@ dll_export DFP_Platform1_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C958, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 got_import gDLL_expgfx, 0x1C
 dll_gp_relocs
     .word DFP_Platform1_setup
@@ -63,7 +63,7 @@ glabel DFP_Platform1_setup
 /* 0064 */ sh     $t0, 0x2($v1)
 /* 0068 */ lb     $t1, 0x19($a1)
 /* 006C */ sb     $t1, 0x4($v1)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ sw     $a2, 0x28($sp)
 /* 0078 */ sw     $v1, 0x24($sp)
 /* 007C */ jalr   $t9
@@ -78,7 +78,7 @@ glabel DFP_Platform1_setup
 /* 00A0 */ add.s  $f8, $f4, $f6
 /* 00A4 */ swc1   $f8, 0x14($a2)
 .LA8:
-/* 00A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00AC */ lh     $a0, 0x2($v1)
 /* 00B0 */ sw     $a2, 0x28($sp)
 /* 00B4 */ jalr   $t9
@@ -109,7 +109,7 @@ glabel DFP_Platform1_control
 /* 0108 */ sw     $gp, 0x18($sp)
 /* 010C */ or     $a1, $a0, $zero
 /* 0110 */ lw     $a2, 0xB8($a1)
-/* 0114 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0114 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0118 */ lw     $v1, 0x4C($a1)
 /* 011C */ lh     $a0, 0x0($a2)
 /* 0120 */ sw     $a1, 0x28($sp)
@@ -140,7 +140,7 @@ glabel DFP_Platform1_control
 /* 0184 */ nop
 /* 0188 */ swc1   $f2, 0x14($a1)
 .L18C:
-/* 018C */ lw     $t9, GOT_func_800147EC($gp)
+/* 018C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0190 */ lh     $a0, 0x2($a2)
 /* 0194 */ sw     $a1, 0x28($sp)
 /* 0198 */ jalr   $t9
@@ -193,7 +193,7 @@ glabel DFP_Platform1_print
 /* 0234 */ lui    $at, 0x3F80
 /* 0238 */ beql   $t6, $zero, .L25C
 /* 023C */ lw     $ra, 0x24($sp)
-/* 0240 */ lw     $t9, GOT_func_80035000($gp)
+/* 0240 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0244 */ mtc1   $at, $f18
 /* 0248 */ sw     $t7, 0x10($sp)
 /* 024C */ jalr   $t9

@@ -31,7 +31,7 @@
  29 0x001D gameplay  # game state, options, cheats, cinema flags: "gameplay.c"
  30 0x001E tasktext  # names and clues of the current tasks: texts 245 and up
  31 0x001F savegame  # flash saves: "flashLoadGame", "flashSaveGame"
- 32 0x0020 scaledump  # particle effects around enemies; also holds unused strings that would dump float arrays as C source
+ 32 0x0020 partpoints  # particle effects around enemies; also holds unused strings that would dump float arrays as C source
  33 0x0021 baddiecontrol  # shared enemy behaviour, on top of objfsa
  34 0x0022 partfx_1500  # particle effects 1500-1600
  35 0x0023 partfx_600  # particle effects 600-699
@@ -53,12 +53,12 @@
  51 0x0033 partfx_1800  # particle effects 1800-1849
  52 0x0034 partfx_1900  # particle effects 1900-1949
  53 0x0035 movelib  # "MOVELIB LOADED"
- 54 0x0036 unk
+ 54 0x0036 carryable  # objects the player can pick up, carry and drop
  55 0x0037 projlib  # "PROJLIB LOADED"
- 56 0x0038 unk
- 57 0x0039 unk
- 58 0x003A unk
- 59 0x003B unk
+ 56 0x0038 foodbag  # what is in the food bag: creates, finds and ages food
+ 57 0x0039 flicker  # flickering pair of colours started by an effect record
+ 58 0x003A lightramp  # blends four light ramps between colours
+ 59 0x003B minimap  # draws the map piece at the player; item 0x57D switches it
  60 0x003C menu_startup  # first screen: Expansion Pak check, credits of the sound system: texts 242, 243
  61 0x003D unk
  62 0x003E menu_startpage  # language list and PRESS START: text 238
@@ -72,10 +72,10 @@
  70 0x0046 menu_levelselect  # level select: "LEVEL NOT AVAILABLE", list of 40+ places
  71 0x0047 menu_71  # "CONTINUE" / "TO WARLOCK"
  72 0x0048 unk
- 73 0x0049 unk
+ 73 0x0049 textlist  # menu helper: a list of lines, the chosen one pulses
  74 0x004A picmenu  # menu widget: "PICMENU: maxitems exceeded"
  75 0x004B cmdmenu  # in-game C button command menu; loaded with DLL 76 by loadMenuDlls
- 76 0x004C unk
+ 76 0x004C wavepic  # pictures cut into waving pieces
  77 0x004D unk
  78 0x004E menu_credits  # developer credits: text 509
  79 0x004F menu_warp  # WARP / SWAP / SHOP: text 511
@@ -85,22 +85,22 @@
  83 0x0053 unk
  84 0x0054 cam_normal  # " CUT CAM "
  85 0x0055 cam_attention  # "Attention cam given NULL data"
- 86 0x0056 unk
+ 86 0x0056 camlook  # camera mode: look around through the eyes of the player
  87 0x0057 unk
- 88 0x0058 unk
+ 88 0x0058 camorbit  # camera mode: circles the player with the C buttons and the D-pad; looks like a debug camera
  89 0x0059 cam_path  # "PATHCAM error"
- 90 0x005A unk
- 91 0x005B unk
+ 90 0x005A camstatic  # camera mode: stands at a camera object
+ 91 0x005B camtarget  # camera mode: keeps player and target in view until Z
  92 0x005C unk
  93 0x005D unk
- 94 0x005E unk
- 95 0x005F unk
+ 94 0x005E camcopy  # camera mode: takes position and angles from a record
+ 95 0x005F camtalk  # camera mode: side view of the player and a second object
  96 0x0060 unk
  97 0x0061 unk
  98 0x0062 unk
  99 0x0063 unk
 100 0x0064 unk
-101 0x0065 unk
+101 0x0065 camfront  # camera mode: stands in front of the player
 102 0x0066 unk
 103 0x0067 unk
 104 0x1000 modgfx00  # effect script for modgfx (DLL 14)

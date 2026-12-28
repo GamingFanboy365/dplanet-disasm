@@ -391,7 +391,8 @@ glabel func_8003BAC4
     /* 3C6CC 8003BACC 00000000 */   nop
 endlabel func_8003BAC4
 
-glabel func_8003BAD0
+/* Runs the graphics task again, cut off at different places, to find the command that hangs. */
+glabel diTraceGfxTask
     /* 3C6D0 8003BAD0 27BDFF10 */  addiu      $sp, $sp, -0xF0
     /* 3C6D4 8003BAD4 AFBF0054 */  sw         $ra, 0x54($sp)
     /* 3C6D8 8003BAD8 AFBE0050 */  sw         $fp, 0x50($sp)
@@ -571,7 +572,7 @@ glabel func_8003BAD0
     /* 3C95C 8003BD5C 02E02025 */  or         $a0, $s7, $zero
     /* 3C960 8003BD60 27A50068 */  addiu      $a1, $sp, 0x68
     /* 3C964 8003BD64 27A60088 */  addiu      $a2, $sp, 0x88
-    /* 3C968 8003BD68 0C018D6D */  jal        func_800635B4
+    /* 3C968 8003BD68 0C018D6D */  jal        dlFindMark
     /* 3C96C 8003BD6C 27A70070 */   addiu     $a3, $sp, 0x70
     /* 3C970 8003BD70 8FAE008C */  lw         $t6, 0x8C($sp)
     /* 3C974 8003BD74 8FAF0088 */  lw         $t7, 0x88($sp)
@@ -616,7 +617,7 @@ glabel func_8003BAD0
     /* 3CA00 8003BE00 8FBE0050 */  lw         $fp, 0x50($sp)
     /* 3CA04 8003BE04 03E00008 */  jr         $ra
     /* 3CA08 8003BE08 27BD00F0 */   addiu     $sp, $sp, 0xF0
-endlabel func_8003BAD0
+endlabel diTraceGfxTask
 
 /* Also detects a hung RSP/RDP and prints "SP CRASHED" / "DP CRASHED" with the last traced source line. */
 glabel __scHandleRetrace
@@ -676,7 +677,7 @@ glabel __scHandleRetrace
     /* 3CAD8 8003BED8 27B800B0 */  addiu      $t8, $sp, 0xB0
     /* 3CADC 8003BEDC AFB80018 */  sw         $t8, 0x18($sp)
     /* 3CAE0 8003BEE0 AFAF0014 */  sw         $t7, 0x14($sp)
-    /* 3CAE4 8003BEE4 0C00EEB4 */  jal        func_8003BAD0
+    /* 3CAE4 8003BEE4 0C00EEB4 */  jal        diTraceGfxTask
     /* 3CAE8 8003BEE8 AFAE0010 */   sw        $t6, 0x10($sp)
     /* 3CAEC 8003BEEC AFA200BC */  sw         $v0, 0xBC($sp)
   .L8003BEF0:
@@ -736,7 +737,7 @@ glabel __scHandleRetrace
     /* 3CBB4 8003BFB4 27B800A8 */  addiu      $t8, $sp, 0xA8
     /* 3CBB8 8003BFB8 AFB80018 */  sw         $t8, 0x18($sp)
     /* 3CBBC 8003BFBC AFAF0014 */  sw         $t7, 0x14($sp)
-    /* 3CBC0 8003BFC0 0C00EEB4 */  jal        func_8003BAD0
+    /* 3CBC0 8003BFC0 0C00EEB4 */  jal        diTraceGfxTask
     /* 3CBC4 8003BFC4 AFAE0010 */   sw        $t6, 0x10($sp)
     /* 3CBC8 8003BFC8 AFA200B8 */  sw         $v0, 0xB8($sp)
   .L8003BFCC:
@@ -931,7 +932,7 @@ glabel __scHandleRetrace
     /* 3CE80 8003C280 24A5C8FC */  addiu      $a1, $a1, %lo(D_8008C8FC)
     /* 3CE84 8003C284 0C0182C8 */  jal        func_80060B20
     /* 3CE88 8003C288 2484A334 */   addiu     $a0, $a0, %lo(D_8009A334)
-    /* 3CE8C 8003C28C 0C0182E5 */  jal        func_80060B94
+    /* 3CE8C 8003C28C 0C0182E5 */  jal        diPrintfFlush
     /* 3CE90 8003C290 02202025 */   or        $a0, $s1, $zero
     /* 3CE94 8003C294 3C0400AA */  lui        $a0, (0xAAAA82 >> 16)
     /* 3CE98 8003C298 0C01FA78 */  jal        __osSpSetStatus

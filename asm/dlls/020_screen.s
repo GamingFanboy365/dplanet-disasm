@@ -5,24 +5,24 @@
 dll_header 3, 1, 0
 dll_ctor   screen_ctor
 dll_dtor   screen_dtor
-dll_export screen_func_48  # 0
-dll_export screen_func_1B0  # 1
-dll_export screen_func_21C  # 2
+dll_export screenLoad  # 0
+dll_export screenFree  # 1
+dll_export screenDraw  # 2
 dll_header_end
 
 dll_got
 got_import queueLoadFile, 0x10
 got_import mmFree, 0x14
 got_import mmAlloc, 0x18
-got_import func_800126E0, 0x1C
-got_import func_80041040, 0x20
-got_import func_80041118, 0x24
+got_import queueReadFilePart, 0x1C
+got_import dlSetCombine, 0x20
+got_import dlSetOtherMode, 0x24
 got_import D_80092A90, 0x28
 dll_gp_relocs
     .word screen_ctor
-    .word screen_func_48
-    .word screen_func_1B0
-    .word screen_func_21C
+    .word screenLoad
+    .word screenFree
+    .word screenDraw
 dll_data_relocs
 dll_got_end
 
@@ -50,8 +50,9 @@ glabel screen_dtor
 /* 0040 */ jr     $ra
 /* 0044 */ nop
 
+# Loads and unpacks a full-screen picture from SCREENS.bin.
 # export 0
-glabel screen_func_48
+glabel screenLoad
 /* 0048 */ lui    $gp, 0x0
 /* 004C */ ori    $gp, $gp, 0x0
 /* 0050 */ nop
@@ -125,7 +126,7 @@ glabel screen_func_48
 /* 014C */ lw     $at, GOT_bss($gp)
 /* 0150 */ sw     $v0, %lo(bss_C)($at)
 .L154:
-/* 0154 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0154 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0158 */ lw     $at, GOT_bss($gp)
 /* 015C */ lw     $a0, GOT_bss($gp)
 /* 0160 */ addiu  $a1, $zero, 0x18
@@ -150,8 +151,9 @@ glabel screen_func_48
 /* 01A8 */ jr     $ra
 /* 01AC */ addiu  $sp, $sp, 0x38
 
+# Frees the picture.
 # export 1
-glabel screen_func_1B0
+glabel screenFree
 /* 01B0 */ lui    $gp, 0x0
 /* 01B4 */ ori    $gp, $gp, 0x0
 /* 01B8 */ nop
@@ -181,8 +183,9 @@ glabel screen_func_1B0
 /* 0214 */ jr     $ra
 /* 0218 */ nop
 
+# Draws the picture in strips.
 # export 2
-glabel screen_func_21C
+glabel screenDraw
 /* 021C */ lui    $gp, 0x0
 /* 0220 */ ori    $gp, $gp, 0x0
 /* 0224 */ nop
@@ -237,7 +240,7 @@ glabel screen_func_21C
 /* 02E4 */ ori    $t9, $t9, 0x7E26
 /* 02E8 */ sw     $t9, 0x0($v0)
 /* 02EC */ sw     $t6, 0x4($v0)
-/* 02F0 */ lw     $t9, GOT_func_80041040($gp)
+/* 02F0 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 02F4 */ sw     $a0, 0x58($sp)
 /* 02F8 */ sw     $t2, 0x44($sp)
 /* 02FC */ jalr   $t9
@@ -249,7 +252,7 @@ glabel screen_func_21C
 /* 0314 */ ori    $t7, $t7, 0xCC0
 /* 0318 */ sw     $t7, 0x0($v0)
 /* 031C */ sw     $zero, 0x4($v0)
-/* 0320 */ lw     $t9, GOT_func_80041118($gp)
+/* 0320 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ sll    $v0, $s1, 1

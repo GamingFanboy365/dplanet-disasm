@@ -99,7 +99,9 @@ Text 501 names the functions for the layout screen: action, select, attack, canc
 
 == Cheats and cinema ==
 
-Text 502 has seven cheat names. Two are real: BIG HEAD and GIANT HEAD. The others are BLANK 1 to BLANK 5. Text 503 has CINEMA 1 to CINEMA 5. The game state DLL (29) keeps a flag for each cheat and cinema and prints "CHEAT OUT OF RANGE" for a wrong number. How they were to be unlocked is not known. The replay disks of the [[Swap Store]] sound like a way to unlock scenes, but this is a guess.
+Text 502 has seven cheat names. Two are real: BIG HEAD and GIANT HEAD. The others are BLANK 1 to BLANK 5. Text 503 has CINEMA 1 to CINEMA 5. The game state DLL (29) keeps a flag for each cheat and cinema and prints "CHEAT OUT OF RANGE" for a wrong number. How players were to unlock them is not known. The replay disks of the [[Swap Store]] sound like a way to unlock scenes, but this is a guess.
+
+BIG HEAD is unlocked from the start. On a blank line of the cheats page the right C button unlocks the cheat, which appears when the page is opened again. The game does not say so. CINEMA is in the list of the options menu, but choosing it does nothing: the page is missing.
 
 == Level select ==
 

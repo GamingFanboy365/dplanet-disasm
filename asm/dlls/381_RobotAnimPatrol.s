@@ -15,33 +15,33 @@ dll_export RobotAnimPatrol_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8003DA40, 0x10
-got_import func_800147EC, 0x14
-got_import func_80031620, 0x18
+got_import texFree, 0x10
+got_import bitTableGet, 0x14
+got_import objAllocMessages, 0x18
 got_import func_8003CD7C, 0x1C
-got_import func_800233F4, 0x20
-got_import func_800213EC, 0x24
-got_import func_80004464, 0x28
+got_import objNewPlacement, 0x20
+got_import objCreate, 0x24
+got_import objGetWorldPosition, 0x28
 got_import mathRnd, 0x2C
-got_import func_80023D30, 0x30
+got_import objSetAnim, 0x30
 got_import gDLL_objcollide, 0x34
-got_import func_80030EF0, 0x38
-got_import func_8002674C, 0x3C
+got_import objAddToGroup, 0x38
+got_import objHitsOn, 0x3C
 got_import func_80060B20, 0x40
 got_import D_8008C950, 0x44
-got_import func_80025F40, 0x48
+got_import objGetHit, 0x48
 got_import gDLL_amsfx, 0x4C
-got_import func_80023914, 0x50
-got_import func_80035000, 0x54
-got_import func_8001943C, 0x58
-got_import func_80019730, 0x5C
+got_import objGetPlayer, 0x50
+got_import objDrawModel, 0x54
+got_import objGetMatrix, 0x58
+got_import modelAnimate, 0x5C
 got_import D_80092A70, 0x60
 got_import D_80092A74, 0x64
-got_import func_800456AC, 0x68
+got_import objCalcOpacity, 0x68
 got_import vec3fRotate, 0x6C
-got_import func_80022338, 0x70
-got_import func_80031080, 0x74
-got_import func_800323C4, 0x78
+got_import objDelete, 0x70
+got_import objRemoveFromGroup, 0x74
+got_import objFindNearestById, 0x78
 got_import arctan2f, 0x7C
 got_import sinCosF_A, 0x80
 got_import D_8008C958, 0x84
@@ -50,23 +50,23 @@ got_import vec3fRotateYpr, 0x8C
 got_import dllLoad, 0x90
 got_import gDLL_partfx, 0x94
 got_import dllFree, 0x98
-got_import func_80024108, 0x9C
-got_import func_80034804, 0xA0
-got_import func_80007EE0, 0xA4
-got_import func_80008048, 0xA8
-got_import func_80007E2C, 0xAC
-got_import func_800348A0, 0xB0
-got_import func_8003E18C, 0xB4
-got_import func_80041328, 0xB8
-got_import func_800032C4, 0xBC
+got_import objAdvanceAnim, 0x9C
+got_import objFindJoint, 0xA0
+got_import voxWorldToCell, 0xA4
+got_import voxLineOfSight, 0xA8
+got_import voxCellToWorld, 0xAC
+got_import objFindTexture, 0xB0
+got_import texSetup, 0xB4
+got_import dlSetPrimColour, 0xB8
+got_import camPushTransform, 0xBC
 got_import bcopy, 0xC0
-got_import func_800418E8, 0xC4
+got_import dlTriangles, 0xC4
 got_import sinCosF_B, 0xC8
-got_import func_8002AD3C, 0xCC
-got_import func_80031980, 0xD0
-got_import func_80014670, 0xD4
-got_import func_80022274, 0xD8
-got_import func_8007F220, 0xDC
+got_import hitCheckLine, 0xCC
+got_import objPopMessage, 0xD0
+got_import bitTableSet, 0xD4
+got_import objListRemove, 0xD8
+got_import guNormalize, 0xDC
 dll_gp_relocs
     .word RobotAnimPatrol_dtor
     .word RobotAnimPatrol_setup
@@ -111,7 +111,7 @@ glabel RobotAnimPatrol_dtor
 /* 002C */ lw     $a0, %lo(bss_0)($a0)
 /* 0030 */ beqz   $a0, .L50
 /* 0034 */ nop
-/* 0038 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0038 */ lw     $t9, GOT_texFree($gp)
 /* 003C */ jalr   $t9
 /* 0040 */ nop
 /* 0044 */ lw     $gp, 0x18($sp)
@@ -122,7 +122,7 @@ glabel RobotAnimPatrol_dtor
 /* 0054 */ lw     $a0, %lo(bss_4)($a0)
 /* 0058 */ beqz   $a0, .L78
 /* 005C */ nop
-/* 0060 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0060 */ lw     $t9, GOT_texFree($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
@@ -133,7 +133,7 @@ glabel RobotAnimPatrol_dtor
 /* 007C */ lw     $a0, %lo(bss_8)($a0)
 /* 0080 */ beql   $a0, $zero, .LA4
 /* 0084 */ lw     $ra, 0x1C($sp)
-/* 0088 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0088 */ lw     $t9, GOT_texFree($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
@@ -167,7 +167,7 @@ glabel RobotAnimPatrol_setup
 /* 00F4 */ lh     $a2, 0x1E($t7)
 /* 00F8 */ beql   $a2, $at, .L12C
 /* 00FC */ lbu    $t0, 0x358($s0)
-/* 0100 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0100 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0104 */ or     $a0, $a2, $zero
 /* 0108 */ jalr   $t9
 /* 010C */ nop
@@ -184,7 +184,7 @@ glabel RobotAnimPatrol_setup
 /* 0130 */ addiu  $a1, $zero, 0x4
 /* 0134 */ andi   $t1, $t0, 0xFFFE
 /* 0138 */ sb     $t1, 0x358($s0)
-/* 013C */ lw     $t9, GOT_func_80031620($gp)
+/* 013C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ lw     $gp, 0x28($sp)
@@ -230,7 +230,7 @@ glabel RobotAnimPatrol_setup
 .L1E0:
 /* 01E0 */ bnez   $a0, .L270
 /* 01E4 */ nop
-/* 01E8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 01E8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 01EC */ addiu  $a0, $zero, 0x18
 /* 01F0 */ addiu  $a1, $zero, 0xE5
 /* 01F4 */ jalr   $t9
@@ -250,7 +250,7 @@ glabel RobotAnimPatrol_setup
 /* 022C */ sb     $t8, 0x5($v0)
 /* 0230 */ sb     $t9, 0x7($v0)
 /* 0234 */ swc1   $f8, 0x10($v0)
-/* 0238 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0238 */ lw     $t9, GOT_objCreate($gp)
 /* 023C */ lw     $t0, 0x30($s1)
 /* 0240 */ or     $a0, $v0, $zero
 /* 0244 */ or     $a1, $zero, $zero
@@ -265,7 +265,7 @@ glabel RobotAnimPatrol_setup
 /* 0268 */ swc1   $f10, 0x8($v0)
 /* 026C */ lw     $a0, 0x0($s0)
 .L270:
-/* 0270 */ lw     $t9, GOT_func_80004464($gp)
+/* 0270 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 0274 */ addiu  $a1, $a0, 0x18
 /* 0278 */ addiu  $a2, $a0, 0x1C
 /* 027C */ jalr   $t9
@@ -336,7 +336,7 @@ glabel RobotAnimPatrol_setup
 /* 037C */ swc1   $f0, 0xB4($s0)
 /* 0380 */ swc1   $f0, 0xB8($s0)
 /* 0384 */ swc1   $f10, 0x2C($s0)
-/* 0388 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0388 */ lw     $t9, GOT_objSetAnim($gp)
 /* 038C */ or     $a0, $s1, $zero
 /* 0390 */ or     $a1, $zero, $zero
 /* 0394 */ lui    $a2, 0x3F80
@@ -373,13 +373,13 @@ glabel RobotAnimPatrol_setup
 /* 0410 */ lw     $gp, 0x28($sp)
 /* 0414 */ or     $a0, $s1, $zero
 /* 0418 */ addiu  $a1, $zero, 0x18
-/* 041C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 041C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ lw     $gp, 0x28($sp)
 /* 042C */ or     $a0, $s1, $zero
 /* 0430 */ addiu  $a1, $zero, 0x4
-/* 0434 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0434 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0438 */ jalr   $t9
 /* 043C */ nop
 /* 0440 */ lw     $gp, 0x28($sp)
@@ -390,7 +390,7 @@ glabel RobotAnimPatrol_setup
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x28($sp)
 /* 045C */ or     $a0, $s1, $zero
-/* 0460 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0460 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lw     $gp, 0x28($sp)
@@ -477,7 +477,7 @@ glabel RobotAnimPatrol_update
 /* 0584 */ sw     $ra, 0x34($sp)
 /* 0588 */ sw     $gp, 0x30($sp)
 /* 058C */ sw     $s0, 0x28($sp)
-/* 0590 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0590 */ lw     $t9, GOT_objGetHit($gp)
 /* 0594 */ lw     $s0, 0xB8($s1)
 /* 0598 */ or     $a0, $s1, $zero
 /* 059C */ addiu  $a1, $sp, 0x44
@@ -543,7 +543,7 @@ glabel RobotAnimPatrol_update
 /* 0684 */ nop
 /* 0688 */ lw     $gp, 0x30($sp)
 .L68C:
-/* 068C */ lw     $t9, GOT_func_80023914($gp)
+/* 068C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ beqz   $v0, .L72C
@@ -620,7 +620,7 @@ glabel RobotAnimPatrol_print
 /* 0798 */ addu   $t1, $t8, $t0
 /* 079C */ beqz   $t2, .L7D8
 /* 07A0 */ lw     $s2, 0x0($t1)
-/* 07A4 */ lw     $t9, GOT_func_80035000($gp)
+/* 07A4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 07A8 */ lui    $at, 0x3F80
 /* 07AC */ mtc1   $at, $f4
 /* 07B0 */ lw     $t3, 0xA8($sp)
@@ -639,7 +639,7 @@ glabel RobotAnimPatrol_print
 /* 07E0 */ andi   $t5, $t4, 0x8
 /* 07E4 */ bnel   $t5, $zero, .L828
 /* 07E8 */ lw     $a0, 0x0($s1)
-/* 07EC */ lw     $t9, GOT_func_8001943C($gp)
+/* 07EC */ lw     $t9, GOT_objGetMatrix($gp)
 /* 07F0 */ addiu  $a1, $sp, 0x48
 /* 07F4 */ lui    $a2, 0x3F80
 /* 07F8 */ jalr   $t9
@@ -647,7 +647,7 @@ glabel RobotAnimPatrol_print
 /* 0800 */ lw     $gp, 0x28($sp)
 /* 0804 */ or     $a0, $s2, $zero
 /* 0808 */ lw     $a1, 0x0($s2)
-/* 080C */ lw     $t9, GOT_func_80019730($gp)
+/* 080C */ lw     $t9, GOT_modelAnimate($gp)
 /* 0810 */ or     $a2, $s0, $zero
 /* 0814 */ addiu  $a3, $sp, 0x48
 /* 0818 */ jalr   $t9
@@ -692,13 +692,13 @@ glabel RobotAnimPatrol_print
 /* 08A8 */ lwc1   $f4, 0x0($at)
 /* 08AC */ add.s  $f6, $f18, $f4
 /* 08B0 */ swc1   $f6, 0x14($a0)
-/* 08B4 */ lw     $t9, GOT_func_80004464($gp)
+/* 08B4 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 08B8 */ sw     $a0, 0x40($sp)
 /* 08BC */ jalr   $t9
 /* 08C0 */ nop
 /* 08C4 */ lw     $gp, 0x28($sp)
 /* 08C8 */ lw     $a0, 0x40($sp)
-/* 08CC */ lw     $t9, GOT_func_800456AC($gp)
+/* 08CC */ lw     $t9, GOT_objCalcOpacity($gp)
 /* 08D0 */ jalr   $t9
 /* 08D4 */ nop
 /* 08D8 */ lw     $gp, 0x28($sp)
@@ -772,7 +772,7 @@ glabel RobotAnimPatrol_print
 /* 09E4 */ mul.s  $f18, $f10, $f0
 /* 09E8 */ sub.s  $f16, $f8, $f18
 /* 09EC */ swc1   $f16, 0x28($v0)
-/* 09F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 09F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 09F4 */ lw     $t5, 0xA8($sp)
 /* 09F8 */ lw     $a3, 0xA4($sp)
 /* 09FC */ lw     $a2, 0xA0($sp)
@@ -824,7 +824,7 @@ glabel RobotAnimPatrol_free
 /* 0A9C */ lw     $a0, 0x0($v0)
 /* 0AA0 */ beql   $a0, $zero, .LAC4
 /* 0AA4 */ lw     $a0, 0x8($v0)
-/* 0AA8 */ lw     $t9, GOT_func_80022338($gp)
+/* 0AA8 */ lw     $t9, GOT_objDelete($gp)
 /* 0AAC */ sw     $v0, 0x24($sp)
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ nop
@@ -834,7 +834,7 @@ glabel RobotAnimPatrol_free
 .LAC4:
 /* 0AC4 */ beql   $a0, $zero, .LAE8
 /* 0AC8 */ lw     $a0, 0xC($v0)
-/* 0ACC */ lw     $t9, GOT_func_80022338($gp)
+/* 0ACC */ lw     $t9, GOT_objDelete($gp)
 /* 0AD0 */ sw     $v0, 0x24($sp)
 /* 0AD4 */ jalr   $t9
 /* 0AD8 */ nop
@@ -844,7 +844,7 @@ glabel RobotAnimPatrol_free
 .LAE8:
 /* 0AE8 */ beql   $a0, $zero, .LB0C
 /* 0AEC */ lw     $a0, 0x48($v0)
-/* 0AF0 */ lw     $t9, GOT_func_80022338($gp)
+/* 0AF0 */ lw     $t9, GOT_objDelete($gp)
 /* 0AF4 */ sw     $v0, 0x24($sp)
 /* 0AF8 */ jalr   $t9
 /* 0AFC */ nop
@@ -876,7 +876,7 @@ glabel RobotAnimPatrol_free
 /* 0B58 */ nop
 /* 0B5C */ lw     $gp, 0x18($sp)
 .LB60:
-/* 0B60 */ lw     $t9, GOT_func_80031080($gp)
+/* 0B60 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0B64 */ lw     $a0, 0x28($sp)
 /* 0B68 */ addiu  $a1, $zero, 0x18
 /* 0B6C */ jalr   $t9
@@ -884,7 +884,7 @@ glabel RobotAnimPatrol_free
 /* 0B74 */ lw     $gp, 0x18($sp)
 /* 0B78 */ lw     $a0, 0x28($sp)
 /* 0B7C */ addiu  $a1, $zero, 0x4
-/* 0B80 */ lw     $t9, GOT_func_80031080($gp)
+/* 0B80 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0B84 */ jalr   $t9
 /* 0B88 */ nop
 /* 0B8C */ lw     $gp, 0x18($sp)
@@ -1063,7 +1063,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 0E08 */ jr     $t6
 /* 0E0C */ nop
 .LE10:
-/* 0E10 */ lw     $t9, GOT_func_80031080($gp)
+/* 0E10 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0E14 */ or     $a0, $s3, $zero
 /* 0E18 */ addiu  $a1, $zero, 0x18
 /* 0E1C */ jalr   $t9
@@ -1075,7 +1075,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 0E34 */ b      .LED4
 /* 0E38 */ lbu    $v1, 0x98($s4)
 .LE3C:
-/* 0E3C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0E3C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0E40 */ or     $a0, $s3, $zero
 /* 0E44 */ addiu  $a1, $zero, 0x18
 /* 0E48 */ jalr   $t9
@@ -1094,7 +1094,7 @@ glabel RobotAnimPatrol_func_BC4
 .LE78:
 /* 0E78 */ addiu  $t2, $zero, 0x1
 /* 0E7C */ sb     $t2, 0xA9($s2)
-/* 0E80 */ lw     $t9, GOT_func_80023914($gp)
+/* 0E80 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0E84 */ jalr   $t9
 /* 0E88 */ nop
 /* 0E8C */ lbu    $t3, 0x358($s2)
@@ -1105,7 +1105,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 0EA0 */ b      .LED4
 /* 0EA4 */ lbu    $v1, 0x98($s4)
 .LEA8:
-/* 0EA8 */ lw     $t9, GOT_func_800323C4($gp)
+/* 0EA8 */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0EAC */ or     $a0, $s3, $zero
 /* 0EB0 */ addiu  $a1, $zero, 0xBC
 /* 0EB4 */ jalr   $t9
@@ -1124,7 +1124,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 0EDC */ bnez   $at, .LDE0
 /* 0EE0 */ addiu  $s0, $s0, 0x1
 .LEE4:
-/* 0EE4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0EE4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0EE8 */ lw     $t6, 0x50($sp)
 /* 0EEC */ jalr   $t9
 /* 0EF0 */ lh     $a0, 0x20($t6)
@@ -1260,7 +1260,7 @@ glabel RobotAnimPatrol_func_BC4
 /* 10CC */ beql   $t2, $zero, .L1394
 /* 10D0 */ lwc1   $f0, 0x58($s4)
 /* 10D4 */ sh     $zero, 0x7A($s4)
-/* 10D8 */ lw     $t9, GOT_func_80023914($gp)
+/* 10D8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 10DC */ jalr   $t9
 /* 10E0 */ nop
 /* 10E4 */ lw     $gp, 0x38($sp)
@@ -1684,7 +1684,7 @@ glabel RobotAnimPatrol_func_16FC
 /* 1708 */ addiu  $sp, $sp, -0x78
 /* 170C */ sw     $ra, 0x1C($sp)
 /* 1710 */ sw     $gp, 0x18($sp)
-/* 1714 */ lw     $t9, GOT_func_80023914($gp)
+/* 1714 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1718 */ sw     $a0, 0x78($sp)
 /* 171C */ jalr   $t9
 /* 1720 */ nop
@@ -1901,7 +1901,7 @@ glabel RobotAnimPatrol_func_1928
 /* 1A50 */ swc1   $f4, 0x68($sp)
 /* 1A54 */ lw     $gp, 0x28($sp)
 /* 1A58 */ or     $s0, $v0, $zero
-/* 1A5C */ lw     $t9, GOT_func_80023914($gp)
+/* 1A5C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1A60 */ jalr   $t9
 /* 1A64 */ nop
 /* 1A68 */ addiu  $t2, $zero, -0x1
@@ -1991,7 +1991,7 @@ glabel RobotAnimPatrol_func_1B08
 /* 1BA4 */ nop
 /* 1BA8 */ add.s  $f8, $f8, $f10
 .L1BAC:
-/* 1BAC */ lw     $t9, GOT_func_80024108($gp)
+/* 1BAC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1BB0 */ mfc1   $a2, $f8
 /* 1BB4 */ or     $a3, $zero, $zero
 /* 1BB8 */ jalr   $t9
@@ -2019,7 +2019,7 @@ glabel RobotAnimPatrol_func_1BD4
 /* 1C08 */ lw     $t8, 0x4($a2)
 /* 1C0C */ beql   $t8, $zero, .L1CF0
 /* 1C10 */ addiu  $t7, $zero, 0x1
-/* 1C14 */ lw     $t9, GOT_func_80034804($gp)
+/* 1C14 */ lw     $t9, GOT_objFindJoint($gp)
 /* 1C18 */ addiu  $a1, $zero, 0x1
 /* 1C1C */ sw     $a2, 0x44($sp)
 /* 1C20 */ jalr   $t9
@@ -2094,7 +2094,7 @@ glabel RobotAnimPatrol_func_1D04
 /* 1D24 */ sw     $ra, 0x2C($sp)
 /* 1D28 */ sw     $gp, 0x28($sp)
 /* 1D2C */ sw     $s1, 0x20($sp)
-/* 1D30 */ lw     $t9, GOT_func_80004464($gp)
+/* 1D30 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 1D34 */ lw     $s1, 0x64($s0)
 /* 1D38 */ or     $a0, $s0, $zero
 /* 1D3C */ addiu  $a1, $s0, 0x18
@@ -2109,7 +2109,7 @@ glabel RobotAnimPatrol_func_1D04
 /* 1D60 */ swc1   $f6, 0x3C($sp)
 /* 1D64 */ lwc1   $f8, 0x18($s1)
 /* 1D68 */ lwc1   $f4, 0x3C($sp)
-/* 1D6C */ lw     $t9, GOT_func_80007EE0($gp)
+/* 1D6C */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 1D70 */ neg.s  $f10, $f8
 /* 1D74 */ mul.s  $f6, $f4, $f0
 /* 1D78 */ swc1   $f10, 0x40($sp)
@@ -2138,20 +2138,20 @@ glabel RobotAnimPatrol_func_1D04
 /* 1DD4 */ lw     $gp, 0x28($sp)
 /* 1DD8 */ addiu  $a0, $sp, 0x48
 /* 1DDC */ addiu  $a1, $sp, 0x5C
-/* 1DE0 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 1DE0 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 1DE4 */ jalr   $t9
 /* 1DE8 */ nop
 /* 1DEC */ lw     $gp, 0x28($sp)
 /* 1DF0 */ addiu  $a0, $sp, 0x64
 /* 1DF4 */ addiu  $a1, $sp, 0x5C
-/* 1DF8 */ lw     $t9, GOT_func_80008048($gp)
+/* 1DF8 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 1DFC */ addiu  $a2, $sp, 0x54
 /* 1E00 */ or     $a3, $zero, $zero
 /* 1E04 */ jalr   $t9
 /* 1E08 */ sw     $zero, 0x10($sp)
 /* 1E0C */ bnez   $v0, .L1EE4
 /* 1E10 */ lw     $gp, 0x28($sp)
-/* 1E14 */ lw     $t9, GOT_func_80007E2C($gp)
+/* 1E14 */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 1E18 */ addiu  $a0, $sp, 0x48
 /* 1E1C */ addiu  $a1, $sp, 0x54
 /* 1E20 */ jalr   $t9
@@ -2223,7 +2223,7 @@ glabel RobotAnimPatrol_func_1D04
 /* 1F20 */ nop
 /* 1F24 */ sh     $zero, 0x3A($s2)
 .L1F28:
-/* 1F28 */ lw     $t9, GOT_func_800348A0($gp)
+/* 1F28 */ lw     $t9, GOT_objFindTexture($gp)
 /* 1F2C */ or     $a0, $s0, $zero
 /* 1F30 */ or     $a1, $zero, $zero
 /* 1F34 */ jalr   $t9
@@ -2376,7 +2376,7 @@ glabel RobotAnimPatrol_func_1F60
 /* 2174 */ lw     $gp, 0x30($sp)
 /* 2178 */ addiu  $t9, $zero, 0x1
 /* 217C */ sw     $t9, 0x18($sp)
-/* 2180 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 2180 */ lw     $t9, GOT_texSetup($gp)
 /* 2184 */ lw     $a1, GOT_bss($gp)
 /* 2188 */ or     $a0, $s2, $zero
 /* 218C */ or     $a2, $zero, $zero
@@ -2388,7 +2388,7 @@ glabel RobotAnimPatrol_func_1F60
 /* 21A4 */ lw     $gp, 0x30($sp)
 /* 21A8 */ addiu  $t2, $zero, 0xFF
 /* 21AC */ sw     $t2, 0x10($sp)
-/* 21B0 */ lw     $t9, GOT_func_80041328($gp)
+/* 21B0 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 21B4 */ or     $a0, $s2, $zero
 /* 21B8 */ addiu  $a1, $zero, 0xFF
 /* 21BC */ addiu  $a2, $zero, 0xFF
@@ -2425,7 +2425,7 @@ glabel RobotAnimPatrol_func_1F60
 /* 2238 */ swc1   $f8, 0x90($sp)
 /* 223C */ lwc1   $f18, 0x64($s0)
 /* 2240 */ lw     $at, GOT_ro($gp)
-/* 2244 */ lw     $t9, GOT_func_800032C4($gp)
+/* 2244 */ lw     $t9, GOT_camPushTransform($gp)
 /* 2248 */ swc1   $f18, 0x94($sp)
 /* 224C */ lwc1   $f4, 0x68($s0)
 /* 2250 */ lwc1   $f6, %lo(ro_A8)($at)
@@ -2459,7 +2459,7 @@ glabel RobotAnimPatrol_func_1F60
 /* 22C0 */ lw     $t7, 0x0($t4)
 /* 22C4 */ addu   $t9, $t7, $at
 /* 22C8 */ sw     $t9, 0x4($v1)
-/* 22CC */ lw     $t9, GOT_func_800418E8($gp)
+/* 22CC */ lw     $t9, GOT_dlTriangles($gp)
 /* 22D0 */ lw     $t2, 0xBC($sp)
 /* 22D4 */ addiu  $a2, $zero, 0x2
 /* 22D8 */ jalr   $t9
@@ -2539,7 +2539,7 @@ glabel RobotAnimPatrol_func_1F60
 /* 2400 */ sh     $v0, -0x10($s1)
 /* 2404 */ sh     $t7, -0x1C($s1)
 /* 2408 */ sh     $t2, -0xC($s1)
-/* 240C */ lw     $t9, GOT_func_800032C4($gp)
+/* 240C */ lw     $t9, GOT_camPushTransform($gp)
 /* 2410 */ sh     $t8, 0x88($sp)
 /* 2414 */ sw     $zero, 0x14($sp)
 /* 2418 */ lw     $a1, 0xB4($sp)
@@ -2561,7 +2561,7 @@ glabel RobotAnimPatrol_func_1F60
 /* 2458 */ sw     $t7, 0x4($v1)
 /* 245C */ lw     $t9, 0xBC($sp)
 /* 2460 */ lw     $a1, 0x0($t9)
-/* 2464 */ lw     $t9, GOT_func_800418E8($gp)
+/* 2464 */ lw     $t9, GOT_dlTriangles($gp)
 /* 2468 */ or     $a0, $s2, $zero
 /* 246C */ addiu  $a2, $zero, 0x2
 /* 2470 */ jalr   $t9
@@ -2647,7 +2647,7 @@ glabel RobotAnimPatrol_func_24E8
 .L25A0:
 /* 25A0 */ mul.s  $f12, $f12, $f2
 /* 25A4 */ lwc1   $f16, 0x4C($sp)
-/* 25A8 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 25A8 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 25AC */ mul.s  $f14, $f14, $f2
 /* 25B0 */ lw     $a0, 0x98($sp)
 /* 25B4 */ addiu  $a1, $sp, 0x90
@@ -2659,7 +2659,7 @@ glabel RobotAnimPatrol_func_24E8
 /* 25CC */ lw     $gp, 0x28($sp)
 /* 25D0 */ or     $a0, $s0, $zero
 /* 25D4 */ addiu  $a1, $sp, 0x88
-/* 25D8 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 25D8 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 25DC */ jalr   $t9
 /* 25E0 */ nop
 /* 25E4 */ lwc1   $f8, 0x0($s0)
@@ -2674,7 +2674,7 @@ glabel RobotAnimPatrol_func_24E8
 /* 2608 */ swc1   $f10, 0x38($sp)
 /* 260C */ beqz   $a0, .L2644
 /* 2610 */ swc1   $f4, 0x64($sp)
-/* 2614 */ lw     $t9, GOT_func_8002AD3C($gp)
+/* 2614 */ lw     $t9, GOT_hitCheckLine($gp)
 /* 2618 */ addiu  $t6, $sp, 0x38
 /* 261C */ sw     $t6, 0x10($sp)
 /* 2620 */ lw     $a1, 0x98($sp)
@@ -2689,7 +2689,7 @@ glabel RobotAnimPatrol_func_24E8
 .L2644:
 /* 2644 */ or     $v1, $zero, $zero
 .L2648:
-/* 2648 */ lw     $t9, GOT_func_80008048($gp)
+/* 2648 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 264C */ addiu  $a0, $sp, 0x90
 /* 2650 */ addiu  $a1, $sp, 0x88
 /* 2654 */ addiu  $a2, $sp, 0x80
@@ -2700,7 +2700,7 @@ glabel RobotAnimPatrol_func_24E8
 /* 2668 */ lw     $gp, 0x28($sp)
 /* 266C */ bnez   $v0, .L26F8
 /* 2670 */ lb     $v1, 0x42($sp)
-/* 2674 */ lw     $t9, GOT_func_80007E2C($gp)
+/* 2674 */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 2678 */ addiu  $a0, $sp, 0x68
 /* 267C */ addiu  $a1, $sp, 0x80
 /* 2680 */ jalr   $t9
@@ -2792,7 +2792,7 @@ glabel RobotAnimPatrol_func_2784
 /* 27C0 */ sw     $s3, 0x20($sp)
 /* 27C4 */ sw     $s2, 0x1C($sp)
 /* 27C8 */ sw     $s0, 0x14($sp)
-/* 27CC */ lw     $t9, GOT_func_80031980($gp)
+/* 27CC */ lw     $t9, GOT_objPopMessage($gp)
 /* 27D0 */ sw     $zero, 0x4C($sp)
 /* 27D4 */ sw     $zero, 0x48($sp)
 /* 27D8 */ lw     $s0, 0xB8($s7)
@@ -2825,7 +2825,7 @@ glabel RobotAnimPatrol_func_2784
 /* 283C */ sh     $t7, 0x7A($s1)
 /* 2840 */ sb     $s4, 0xAB($s0)
 .L2844:
-/* 2844 */ lw     $t9, GOT_func_80031980($gp)
+/* 2844 */ lw     $t9, GOT_objPopMessage($gp)
 /* 2848 */ or     $a1, $fp, $zero
 /* 284C */ or     $a2, $zero, $zero
 /* 2850 */ jalr   $t9
@@ -2919,7 +2919,7 @@ glabel RobotAnimPatrol_func_2890
 /* 29A4 */ lwc1   $f6, 0x14($s1)
 /* 29A8 */ add.s  $f8, $f0, $f6
 /* 29AC */ swc1   $f8, 0xB0($s0)
-/* 29B0 */ lw     $t9, GOT_func_80031080($gp)
+/* 29B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 29B4 */ jalr   $t9
 /* 29B8 */ nop
 /* 29BC */ b      .L2E88
@@ -2964,13 +2964,13 @@ glabel RobotAnimPatrol_func_2890
 /* 2A54 */ lh     $a0, 0x1E($v1)
 /* 2A58 */ beq    $a0, $at, .L2A74
 /* 2A5C */ nop
-/* 2A60 */ lw     $t9, GOT_func_80014670($gp)
+/* 2A60 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2A64 */ addiu  $a1, $zero, 0x1
 /* 2A68 */ jalr   $t9
 /* 2A6C */ nop
 /* 2A70 */ lw     $gp, 0x30($sp)
 .L2A74:
-/* 2A74 */ lw     $t9, GOT_func_80022274($gp)
+/* 2A74 */ lw     $t9, GOT_objListRemove($gp)
 /* 2A78 */ or     $a0, $s1, $zero
 /* 2A7C */ jalr   $t9
 /* 2A80 */ nop
@@ -3280,7 +3280,7 @@ glabel RobotAnimPatrol_func_2EAC
 /* 2F0C */ bc1t   .L2F2C
 /* 2F10 */ nop
 .L2F14:
-/* 2F14 */ lw     $t9, GOT_func_8007F220($gp)
+/* 2F14 */ lw     $t9, GOT_guNormalize($gp)
 /* 2F18 */ addiu  $a0, $sp, 0x50
 /* 2F1C */ addiu  $a1, $sp, 0x54
 /* 2F20 */ jalr   $t9
@@ -3684,7 +3684,7 @@ glabel RobotAnimPatrol_func_34D4
 /* 34F4 */ sw     $a1, 0x2C($sp)
 /* 34F8 */ sw     $a2, 0x30($sp)
 /* 34FC */ sw     $a3, 0x34($sp)
-/* 3500 */ lw     $t9, GOT_func_800233F4($gp)
+/* 3500 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 3504 */ addiu  $a0, $zero, 0x28
 /* 3508 */ addiu  $a1, $zero, 0x263
 /* 350C */ jalr   $t9
@@ -3711,7 +3711,7 @@ glabel RobotAnimPatrol_func_34D4
 /* 3560 */ sh     $t0, 0x22($v0)
 /* 3564 */ addiu  $a1, $zero, 0x1
 /* 3568 */ sh     $t9, 0x1E($v0)
-/* 356C */ lw     $t9, GOT_func_800213EC($gp)
+/* 356C */ lw     $t9, GOT_objCreate($gp)
 /* 3570 */ lw     $t1, 0x30($s0)
 /* 3574 */ lb     $a2, 0xAC($s0)
 /* 3578 */ addiu  $a3, $zero, -0x1

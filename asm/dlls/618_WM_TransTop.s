@@ -15,15 +15,15 @@ dll_export WM_TransTop_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80035000, 0x14
+got_import bitTableGet, 0x10
+got_import objDrawModel, 0x14
 got_import gDLL_expgfx, 0x18
-got_import func_80041328, 0x1C
-got_import func_80041210, 0x20
-got_import func_80041040, 0x24
-got_import func_80041118, 0x28
-got_import func_800032C4, 0x2C
-got_import func_800418E8, 0x30
+got_import dlSetPrimColour, 0x1C
+got_import dlSetGeometryMode, 0x20
+got_import dlSetCombine, 0x24
+got_import dlSetOtherMode, 0x28
+got_import camPushTransform, 0x2C
+got_import dlTriangles, 0x30
 got_import D_8008C958, 0x34
 dll_gp_relocs
     .word WM_TransTop_setup
@@ -57,7 +57,7 @@ glabel WM_TransTop_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ lw     $v1, 0xB8($a1)
 /* 0048 */ addiu  $a0, $zero, 0x899
 /* 004C */ jalr   $t9
@@ -105,7 +105,7 @@ glabel WM_TransTop_print
 /* 00C8 */ sw     $a2, 0x38($sp)
 /* 00CC */ sw     $a3, 0x3C($sp)
 /* 00D0 */ lw     $t6, 0x30($sp)
-/* 00D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D8 */ addiu  $a0, $zero, 0x899
 /* 00DC */ lw     $t7, 0xB8($t6)
 /* 00E0 */ jalr   $t9
@@ -137,7 +137,7 @@ glabel WM_TransTop_print
 /* 0144 */ lw     $a1, 0x34($sp)
 /* 0148 */ beqz   $t0, .L174
 /* 014C */ lw     $a2, 0x38($sp)
-/* 0150 */ lw     $t9, GOT_func_80035000($gp)
+/* 0150 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0154 */ lui    $at, 0x3F80
 /* 0158 */ mtc1   $at, $f8
 /* 015C */ lw     $t1, 0x40($sp)
@@ -204,7 +204,7 @@ glabel WM_TransTop_func_1F0
 /* 0220 */ sw     $a3, 0x7C($sp)
 /* 0224 */ lw     $t7, 0x7C($sp)
 /* 0228 */ lw     $t6, 0x70($sp)
-/* 022C */ lw     $t9, GOT_func_80041328($gp)
+/* 022C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0230 */ lw     $s0, 0x0($t7)
 /* 0234 */ addiu  $t8, $zero, 0x80
 /* 0238 */ lw     $s1, 0xB8($t6)
@@ -222,7 +222,7 @@ glabel WM_TransTop_func_1F0
 /* 0268 */ lui    $t9, 0xD900
 /* 026C */ sw     $t9, 0x0($v0)
 /* 0270 */ sw     $t1, 0x4($v0)
-/* 0274 */ lw     $t9, GOT_func_80041210($gp)
+/* 0274 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 0278 */ or     $a0, $s2, $zero
 /* 027C */ jalr   $t9
 /* 0280 */ nop
@@ -233,7 +233,7 @@ glabel WM_TransTop_func_1F0
 /* 0294 */ addiu  $t3, $zero, -0x8
 /* 0298 */ sw     $t3, 0x4($v0)
 /* 029C */ sw     $t2, 0x0($v0)
-/* 02A0 */ lw     $t9, GOT_func_80041040($gp)
+/* 02A0 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 02A4 */ or     $a0, $s2, $zero
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
@@ -306,7 +306,7 @@ glabel WM_TransTop_func_1F0
 /* 03A8 */ ori    $t6, $t6, 0x2C00
 /* 03AC */ sw     $t6, 0x0($v0)
 /* 03B0 */ sw     $t7, 0x4($v0)
-/* 03B4 */ lw     $t9, GOT_func_80041118($gp)
+/* 03B4 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 03B8 */ or     $a0, $s2, $zero
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
@@ -315,7 +315,7 @@ glabel WM_TransTop_func_1F0
 /* 03CC */ mtc1   $zero, $f6
 /* 03D0 */ lwc1   $f10, 0xC($v0)
 /* 03D4 */ lw     $at, GOT_ro($gp)
-/* 03D8 */ lw     $t9, GOT_func_800032C4($gp)
+/* 03D8 */ lw     $t9, GOT_camPushTransform($gp)
 /* 03DC */ swc1   $f10, 0x58($sp)
 /* 03E0 */ lwc1   $f16, 0x10($v0)
 /* 03E4 */ lwc1   $f4, %lo(ro_120)($at)
@@ -346,7 +346,7 @@ glabel WM_TransTop_func_1F0
 /* 0448 */ or     $a0, $s2, $zero
 /* 044C */ addu   $t3, $t2, $at
 /* 0450 */ sw     $t3, 0x4($v0)
-/* 0454 */ lw     $t9, GOT_func_800418E8($gp)
+/* 0454 */ lw     $t9, GOT_dlTriangles($gp)
 /* 0458 */ lw     $a1, GOT_ro($gp)
 /* 045C */ addiu  $a2, $zero, 0xC
 /* 0460 */ jalr   $t9

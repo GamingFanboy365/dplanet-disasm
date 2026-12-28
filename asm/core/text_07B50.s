@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80006F50
+/* Loads VOXMAP.tab and VOXOBJ.tab (files 0x1C and 0x39) and clears the cache of six voxel maps. */
+glabel voxInit
     /* 7B50 80006F50 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 7B54 80006F54 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7B58 80006F58 3C04800A */  lui        $a0, %hi(D_800A7C70)
@@ -116,9 +117,10 @@ glabel func_80006F50
     /* 7CF0 800070F0 AC207D08 */  sw         $zero, %lo(D_800A7D08)($at)
     /* 7CF4 800070F4 03E00008 */  jr         $ra
     /* 7CF8 800070F8 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_80006F50
+endlabel voxInit
 
-glabel func_800070FC
+/* Frees the voxel maps, both tables and the scratch buffer. */
+glabel voxFree
     /* 7CFC 800070FC 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7D00 80007100 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7D04 80007104 AFB10018 */  sw         $s1, 0x18($sp)
@@ -152,9 +154,10 @@ glabel func_800070FC
     /* 7D6C 8000716C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 7D70 80007170 03E00008 */  jr         $ra
     /* 7D74 80007174 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_800070FC
+endlabel voxFree
 
-glabel func_80007178
+/* Once per frame: adds one to the age of each of the six cached voxel maps. */
+glabel voxAgeCache
     /* 7D78 80007178 3C02800A */  lui        $v0, %hi(D_800A7CD0)
     /* 7D7C 8000717C 8C427CD0 */  lw         $v0, %lo(D_800A7CD0)($v0)
     /* 7D80 80007180 3C053FFF */  lui        $a1, (0x3FFFFFFF >> 16)
@@ -204,9 +207,10 @@ glabel func_80007178
   .L8000721C:
     /* 7E1C 8000721C 03E00008 */  jr         $ra
     /* 7E20 80007220 00000000 */   nop
-endlabel func_80007178
+endlabel voxAgeCache
 
-glabel func_80007224
+/* Locks the oldest cached voxel map and returns its buffer. */
+glabel voxBorrowSlot
     /* 7E24 80007224 3C0E800A */  lui        $t6, %hi(D_800A7CE8)
     /* 7E28 80007228 91CE7CE8 */  lbu        $t6, %lo(D_800A7CE8)($t6)
     /* 7E2C 8000722C 2402FFFF */  addiu      $v0, $zero, -0x1
@@ -305,9 +309,10 @@ glabel func_80007224
     /* 7F74 80007374 00001025 */  or         $v0, $zero, $zero
     /* 7F78 80007378 03E00008 */  jr         $ra
     /* 7F7C 8000737C 00000000 */   nop
-endlabel func_80007224
+endlabel voxBorrowSlot
 
-glabel func_80007380
+/* Unlocks the buffer that voxBorrowSlot returned. */
+glabel voxReturnSlot
     /* 7F80 80007380 3C05800A */  lui        $a1, %hi(D_800A7CE8)
     /* 7F84 80007384 3C03800A */  lui        $v1, %hi(D_800A7C80)
     /* 7F88 80007388 24637C80 */  addiu      $v1, $v1, %lo(D_800A7C80)
@@ -329,9 +334,10 @@ glabel func_80007380
     /* 7FC0 800073C0 00027080 */   sll       $t6, $v0, 2
     /* 7FC4 800073C4 03E00008 */  jr         $ra
     /* 7FC8 800073C8 00000000 */   nop
-endlabel func_80007380
+endlabel voxReturnSlot
 
-glabel func_800073CC
+/* Frees a cache slot and loads another voxel map into it. */
+glabel voxLoadIntoSlot
     /* 7FCC 800073CC 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7FD0 800073D0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7FD4 800073D4 AFA40020 */  sw         $a0, 0x20($sp)
@@ -364,7 +370,7 @@ glabel func_800073CC
   .L8000743C:
     /* 803C 8000743C 8FA60028 */  lw         $a2, 0x28($sp)
     /* 8040 80007440 8FA7002C */  lw         $a3, 0x2C($sp)
-    /* 8044 80007444 0C001D1A */  jal        func_80007468
+    /* 8044 80007444 0C001D1A */  jal        voxLoadMap
     /* 8048 80007448 AFA3001C */   sw        $v1, 0x1C($sp)
     /* 804C 8000744C 8FA3001C */  lw         $v1, 0x1C($sp)
     /* 8050 80007450 AC620000 */  sw         $v0, 0x0($v1)
@@ -374,9 +380,10 @@ glabel func_800073CC
     /* 805C 8000745C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 8060 80007460 03E00008 */  jr         $ra
     /* 8064 80007464 00000000 */   nop
-endlabel func_800073CC
+endlabel voxLoadIntoSlot
 
-glabel func_80007468
+/* Loads and unpacks one map from VOXMAP.bin (file 0x1D) and makes its offsets into pointers. */
+glabel voxLoadMap
     /* 8068 80007468 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 806C 8000746C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 8070 80007470 AFB00018 */  sw         $s0, 0x18($sp)
@@ -399,7 +406,7 @@ glabel func_80007468
     /* 80B4 800074B4 00001025 */   or        $v0, $zero, $zero
     /* 80B8 800074B8 AFA30034 */  sw         $v1, 0x34($sp)
   .L800074BC:
-    /* 80BC 800074BC 0C00E913 */  jal        func_8003A44C
+    /* 80BC 800074BC 0C00E913 */  jal        rzipReadFileSize
     /* 80C0 800074C0 AFA7003C */   sw        $a3, 0x3C($sp)
     /* 80C4 800074C4 28415001 */  slti       $at, $v0, 0x5001
     /* 80C8 800074C8 8FA7003C */  lw         $a3, 0x3C($sp)
@@ -434,11 +441,11 @@ glabel func_80007468
     /* 8134 80007534 8FA60034 */   lw        $a2, 0x34($sp)
     /* 8138 80007538 8FA4002C */  lw         $a0, 0x2C($sp)
     /* 813C 8000753C 02002825 */  or         $a1, $s0, $zero
-    /* 8140 80007540 0C00E92D */  jal        func_8003A4B4
+    /* 8140 80007540 0C00E92D */  jal        rzipUnpack
     /* 8144 80007544 8FA60024 */   lw        $a2, 0x24($sp)
     /* 8148 80007548 02002025 */  or         $a0, $s0, $zero
     /* 814C 8000754C 8FA50038 */  lw         $a1, 0x38($sp)
-    /* 8150 80007550 0C005AED */  jal        func_80016BB4
+    /* 8150 80007550 0C005AED */  jal        mmRealloc
     /* 8154 80007554 00003025 */   or        $a2, $zero, $zero
     /* 8158 80007558 00408025 */  or         $s0, $v0, $zero
     /* 815C 8000755C 00002025 */  or         $a0, $zero, $zero
@@ -464,9 +471,10 @@ glabel func_80007468
     /* 81A4 800075A4 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 81A8 800075A8 03E00008 */  jr         $ra
     /* 81AC 800075AC 00000000 */   nop
-endlabel func_80007468
+endlabel voxLoadMap
 
-glabel func_800075B0
+/* Queues an asynchronous load (type 6) of a VOXOBJ map into a cache slot. */
+glabel voxQueueObjectMap
     /* 81B0 800075B0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 81B4 800075B4 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 81B8 800075B8 AFA5002C */  sw         $a1, 0x2C($sp)
@@ -490,7 +498,7 @@ glabel func_800075B0
     /* 81F8 800075F8 AFA00010 */  sw         $zero, 0x10($sp)
     /* 81FC 800075FC AFA00014 */  sw         $zero, 0x14($sp)
     /* 8200 80007600 AFA00018 */  sw         $zero, 0x18($sp)
-    /* 8204 80007604 0C004961 */  jal        func_80012584
+    /* 8204 80007604 0C004961 */  jal        assetQueueAsync
     /* 8208 80007608 AFA0001C */   sw        $zero, 0x1C($sp)
     /* 820C 8000760C 24020001 */  addiu      $v0, $zero, 0x1
   .L80007610:
@@ -498,9 +506,10 @@ glabel func_800075B0
     /* 8214 80007614 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 8218 80007618 03E00008 */  jr         $ra
     /* 821C 8000761C 00000000 */   nop
-endlabel func_800075B0
+endlabel voxQueueObjectMap
 
-glabel func_80007620
+/* Same as voxLoadMap for VOXOBJ.bin (file 0x3A). */
+glabel voxLoadObjectMap
     /* 8220 80007620 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 8224 80007624 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 8228 80007628 AFB10018 */  sw         $s1, 0x18($sp)
@@ -532,7 +541,7 @@ glabel func_80007620
     /* 8288 80007688 00001025 */   or        $v0, $zero, $zero
     /* 828C 8000768C AFA3002C */  sw         $v1, 0x2C($sp)
   .L80007690:
-    /* 8290 80007690 0C00E913 */  jal        func_8003A44C
+    /* 8290 80007690 0C00E913 */  jal        rzipReadFileSize
     /* 8294 80007694 AFA70034 */   sw        $a3, 0x34($sp)
     /* 8298 80007698 28415001 */  slti       $at, $v0, 0x5001
     /* 829C 8000769C 8FA70034 */  lw         $a3, 0x34($sp)
@@ -564,11 +573,11 @@ glabel func_80007620
     /* 82FC 800076FC 8FA6002C */   lw        $a2, 0x2C($sp)
     /* 8300 80007700 8FA40024 */  lw         $a0, 0x24($sp)
     /* 8304 80007704 02202825 */  or         $a1, $s1, $zero
-    /* 8308 80007708 0C00E92D */  jal        func_8003A4B4
+    /* 8308 80007708 0C00E92D */  jal        rzipUnpack
     /* 830C 8000770C 02003025 */   or        $a2, $s0, $zero
     /* 8310 80007710 02202025 */  or         $a0, $s1, $zero
     /* 8314 80007714 02002825 */  or         $a1, $s0, $zero
-    /* 8318 80007718 0C005AED */  jal        func_80016BB4
+    /* 8318 80007718 0C005AED */  jal        mmRealloc
     /* 831C 8000771C 00003025 */   or        $a2, $zero, $zero
     /* 8320 80007720 00408825 */  or         $s1, $v0, $zero
     /* 8324 80007724 00002025 */  or         $a0, $zero, $zero
@@ -594,9 +603,10 @@ glabel func_80007620
     /* 836C 8000776C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 8370 80007770 03E00008 */  jr         $ra
     /* 8374 80007774 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80007620
+endlabel voxLoadObjectMap
 
-glabel func_80007778
+/* Finds or loads the voxel map around a position; the result is a small record with its origin and pointer. */
+glabel voxFindMap
     /* 8378 80007778 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 837C 8000777C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 8380 80007780 AFB10018 */  sw         $s1, 0x18($sp)
@@ -605,7 +615,7 @@ glabel func_80007778
     /* 838C 8000778C 8DCE7D08 */  lw         $t6, %lo(D_800A7D08)($t6)
     /* 8390 80007790 51C00006 */  beql       $t6, $zero, .L800077AC
     /* 8394 80007794 848F0000 */   lh        $t7, 0x0($a0)
-    /* 8398 80007798 0C001E96 */  jal        func_80007A58
+    /* 8398 80007798 0C001E96 */  jal        voxFindObjectMap
     /* 839C 8000779C 00000000 */   nop
     /* 83A0 800077A0 100000A9 */  b          .L80007A48
     /* 83A4 800077A4 8FBF001C */   lw        $ra, 0x1C($sp)
@@ -690,13 +700,13 @@ glabel func_80007778
     /* 84D0 800078D0 00000000 */   nop
     /* 84D4 800078D4 0006000D */  break      6
   .L800078D8:
-    /* 84D8 800078D8 0C0112C6 */  jal        func_80044B18
+    /* 84D8 800078D8 0C0112C6 */  jal        trackGetBlock
     /* 84DC 800078DC 00000000 */   nop
     /* 84E0 800078E0 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 84E4 800078E4 10400008 */  beqz       $v0, .L80007908
     /* 84E8 800078E8 254A7CA0 */   addiu     $t2, $t2, %lo(D_800A7CA0)
     /* 84EC 800078EC 02002025 */  or         $a0, $s0, $zero
-    /* 84F0 800078F0 0C0119A6 */  jal        func_80046698
+    /* 84F0 800078F0 0C0119A6 */  jal        trackGetCell
     /* 84F4 800078F4 8FA50040 */   lw        $a1, 0x40($sp)
     /* 84F8 800078F8 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 84FC 800078FC 84510006 */  lh         $s1, 0x6($v0)
@@ -762,7 +772,7 @@ glabel func_80007778
     /* 85D4 800079D4 02202025 */  or         $a0, $s1, $zero
     /* 85D8 800079D8 02002825 */  or         $a1, $s0, $zero
     /* 85DC 800079DC 81660009 */  lb         $a2, 0x9($t3)
-    /* 85E0 800079E0 0C001CF3 */  jal        func_800073CC
+    /* 85E0 800079E0 0C001CF3 */  jal        voxLoadIntoSlot
     /* 85E4 800079E4 81670008 */   lb        $a3, 0x8($t3)
     /* 85E8 800079E8 3C08800A */  lui        $t0, %hi(D_800A7CD0)
     /* 85EC 800079EC 3C09800A */  lui        $t1, %hi(D_800A7CB8)
@@ -796,9 +806,10 @@ glabel func_80007778
     /* 864C 80007A4C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 8650 80007A50 03E00008 */  jr         $ra
     /* 8654 80007A54 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_80007778
+endlabel voxFindMap
 
-glabel func_80007A58
+/* voxFindMap for the case that a carrying object is set: uses the VOXOBJ maps. */
+glabel voxFindObjectMap
     /* 8658 80007A58 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 865C 80007A5C 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 8660 80007A60 254A7CA0 */  addiu      $t2, $t2, %lo(D_800A7CA0)
@@ -937,7 +948,7 @@ glabel func_80007A58
     /* 8844 80007C44 02002025 */  or         $a0, $s0, $zero
     /* 8848 80007C48 00C02825 */  or         $a1, $a2, $zero
     /* 884C 80007C4C AFA60024 */  sw         $a2, 0x24($sp)
-    /* 8850 80007C50 0C001D6C */  jal        func_800075B0
+    /* 8850 80007C50 0C001D6C */  jal        voxQueueObjectMap
     /* 8854 80007C54 AFA90020 */   sw        $t1, 0x20($sp)
     /* 8858 80007C58 3C08800A */  lui        $t0, %hi(D_800A7CB8)
     /* 885C 80007C5C 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
@@ -967,7 +978,7 @@ glabel func_80007A58
     /* 88B0 80007CB0 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 88B4 80007CB4 03E00008 */  jr         $ra
     /* 88B8 80007CB8 00000000 */   nop
-endlabel func_80007A58
+endlabel voxFindObjectMap
 
 glabel func_80007CBC
     /* 88BC 80007CBC 3C02800A */  lui        $v0, %hi(D_800A7CA0)
@@ -976,7 +987,8 @@ glabel func_80007CBC
     /* 88C8 80007CC8 00000000 */   nop
 endlabel func_80007CBC
 
-glabel func_80007CCC
+/* Unpacked size of an animation of file 0x1D by its table offset. */
+glabel animGetFileSize
     /* 88CC 80007CCC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 88D0 80007CD0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 88D4 80007CD4 00803825 */  or         $a3, $a0, $zero
@@ -986,15 +998,16 @@ glabel func_80007CCC
     /* 88E4 80007CE4 2404001D */  addiu      $a0, $zero, 0x1D
     /* 88E8 80007CE8 01CFC021 */  addu       $t8, $t6, $t7
     /* 88EC 80007CEC 8F050000 */  lw         $a1, 0x0($t8)
-    /* 88F0 80007CF0 0C00E913 */  jal        func_8003A44C
+    /* 88F0 80007CF0 0C00E913 */  jal        rzipReadFileSize
     /* 88F4 80007CF4 24060001 */   addiu     $a2, $zero, 0x1
     /* 88F8 80007CF8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 88FC 80007CFC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 8900 80007D00 03E00008 */  jr         $ra
     /* 8904 80007D04 00000000 */   nop
-endlabel func_80007CCC
+endlabel animGetFileSize
 
-glabel func_80007D08
+/* Finds the data of one cell by counting the set bits before it. */
+glabel voxGetCellData
     /* 8908 80007D08 AFA50004 */  sw         $a1, 0x4($sp)
     /* 890C 80007D0C AFA60008 */  sw         $a2, 0x8($sp)
     /* 8910 80007D10 8FAE0014 */  lw         $t6, 0x14($sp)
@@ -1076,9 +1089,10 @@ glabel func_80007D08
     /* 8A20 80007E20 016A1021 */  addu       $v0, $t3, $t2
     /* 8A24 80007E24 03E00008 */  jr         $ra
     /* 8A28 80007E28 00000000 */   nop
-endlabel func_80007D08
+endlabel voxGetCellData
 
-glabel func_80007E2C
+/* Voxel cell to world position: times 10 plus 5. */
+glabel voxCellToWorld
     /* 8A2C 80007E2C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 8A30 80007E30 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 8A34 80007E34 2402000A */  addiu      $v0, $zero, 0xA
@@ -1118,16 +1132,17 @@ glabel func_80007E2C
     /* 8ABC 80007EBC 8C860008 */  lw         $a2, 0x8($a0)
     /* 8AC0 80007EC0 AFA30018 */  sw         $v1, 0x18($sp)
     /* 8AC4 80007EC4 AFAE0014 */  sw         $t6, 0x14($sp)
-    /* 8AC8 80007EC8 0C001140 */  jal        func_80004500
+    /* 8AC8 80007EC8 0C001140 */  jal        carrierToWorld
     /* 8ACC 80007ECC AFAD0010 */   sw        $t5, 0x10($sp)
     /* 8AD0 80007ED0 8FBF0024 */  lw         $ra, 0x24($sp)
   .L80007ED4:
     /* 8AD4 80007ED4 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 8AD8 80007ED8 03E00008 */  jr         $ra
     /* 8ADC 80007EDC 00000000 */   nop
-endlabel func_80007E2C
+endlabel voxCellToWorld
 
-glabel func_80007EE0
+/* World position to voxel cell: divided by 10, rounded down. */
+glabel voxWorldToCell
     /* 8AE0 80007EE0 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 8AE4 80007EE4 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 8AE8 80007EE8 AFA50054 */  sw         $a1, 0x54($sp)
@@ -1149,7 +1164,7 @@ glabel func_80007EE0
     /* 8B28 80007F28 44061000 */  mfc1       $a2, $f2
     /* 8B2C 80007F2C AFAF0014 */  sw         $t7, 0x14($sp)
     /* 8B30 80007F30 AFAE0010 */  sw         $t6, 0x10($sp)
-    /* 8B34 80007F34 0C001162 */  jal        func_80004588
+    /* 8B34 80007F34 0C001162 */  jal        carrierFromWorld
     /* 8B38 80007F38 AFA20018 */   sw        $v0, 0x18($sp)
   .L80007F3C:
     /* 8B3C 80007F3C C7A20044 */  lwc1       $f2, 0x44($sp)
@@ -1228,9 +1243,10 @@ glabel func_80007EE0
     /* 8C3C 8000803C 27BD0050 */  addiu      $sp, $sp, 0x50
     /* 8C40 80008040 03E00008 */  jr         $ra
     /* 8C44 80008044 00000000 */   nop
-endlabel func_80007EE0
+endlabel voxWorldToCell
 
-glabel func_80008048
+/* Steps through the cells between two points and stops at the first solid one. */
+glabel voxLineOfSight
     /* 8C48 80008048 27BDFF28 */  addiu      $sp, $sp, -0xD8
     /* 8C4C 8000804C AFB10024 */  sw         $s1, 0x24($sp)
     /* 8C50 80008050 AFB00020 */  sw         $s0, 0x20($sp)
@@ -1288,7 +1304,7 @@ glabel func_80008048
     /* 8D14 80008114 AFA600CC */  sw         $a2, 0xCC($sp)
     /* 8D18 80008118 AFA800B0 */  sw         $t0, 0xB0($sp)
     /* 8D1C 8000811C AFA900D4 */  sw         $t1, 0xD4($sp)
-    /* 8D20 80008120 0C001DDE */  jal        func_80007778
+    /* 8D20 80008120 0C001DDE */  jal        voxFindMap
     /* 8D24 80008124 AFB100DC */   sw        $s1, 0xDC($sp)
     /* 8D28 80008128 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 8D2C 8000812C 254A7CA0 */  addiu      $t2, $t2, %lo(D_800A7CA0)
@@ -1387,7 +1403,7 @@ glabel func_80008048
     /* 8E84 80008284 AFAC004C */  sw         $t4, 0x4C($sp)
     /* 8E88 80008288 AFA90014 */  sw         $t1, 0x14($sp)
     /* 8E8C 8000828C AFBE0010 */  sw         $fp, 0x10($sp)
-    /* 8E90 80008290 0C001F42 */  jal        func_80007D08
+    /* 8E90 80008290 0C001F42 */  jal        voxGetCellData
     /* 8E94 80008294 0000B025 */   or        $s6, $zero, $zero
     /* 8E98 80008298 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 8E9C 8000829C 254A7CA0 */  addiu      $t2, $t2, %lo(D_800A7CA0)
@@ -1443,7 +1459,7 @@ glabel func_80008048
     /* 8F54 80008354 11600009 */  beqz       $t3, .L8000837C
     /* 8F58 80008358 00158083 */   sra       $s0, $s5, 2
     /* 8F5C 8000835C 27A40080 */  addiu      $a0, $sp, 0x80
-    /* 8F60 80008360 0C001DDE */  jal        func_80007778
+    /* 8F60 80008360 0C001DDE */  jal        voxFindMap
     /* 8F64 80008364 0000A025 */   or        $s4, $zero, $zero
     /* 8F68 80008368 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 8F6C 8000836C 254A7CA0 */  addiu      $t2, $t2, %lo(D_800A7CA0)
@@ -1474,7 +1490,7 @@ glabel func_80008048
     /* 8FC8 800083C8 11E00009 */  beqz       $t7, .L800083F0
     /* 8FCC 800083CC 02629821 */   addu      $s3, $s3, $v0
     /* 8FD0 800083D0 27A40080 */  addiu      $a0, $sp, 0x80
-    /* 8FD4 800083D4 0C001DDE */  jal        func_80007778
+    /* 8FD4 800083D4 0C001DDE */  jal        voxFindMap
     /* 8FD8 800083D8 0000A025 */   or        $s4, $zero, $zero
     /* 8FDC 800083DC 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 8FE0 800083E0 254A7CA0 */  addiu      $t2, $t2, %lo(D_800A7CA0)
@@ -1509,7 +1525,7 @@ glabel func_80008048
     /* 904C 8000844C 11C00009 */  beqz       $t6, .L80008474
     /* 9050 80008450 00118083 */   sra       $s0, $s1, 2
     /* 9054 80008454 27A40080 */  addiu      $a0, $sp, 0x80
-    /* 9058 80008458 0C001DDE */  jal        func_80007778
+    /* 9058 80008458 0C001DDE */  jal        voxFindMap
     /* 905C 8000845C 0000A025 */   or        $s4, $zero, $zero
     /* 9060 80008460 3C0A800A */  lui        $t2, %hi(D_800A7CA0)
     /* 9064 80008464 254A7CA0 */  addiu      $t2, $t2, %lo(D_800A7CA0)
@@ -1566,9 +1582,10 @@ glabel func_80008048
     /* 9118 80008518 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 911C 8000851C 03E00008 */  jr         $ra
     /* 9120 80008520 27BD00D8 */   addiu     $sp, $sp, 0xD8
-endlabel func_80008048
+endlabel voxLineOfSight
 
-glabel func_80008524
+/* Bresenham circle around a point; finds where another point lies on it. */
+glabel voxMakeCircle
     /* 9124 80008524 27BDFEA0 */  addiu      $sp, $sp, -0x160
     /* 9128 80008528 AFBF003C */  sw         $ra, 0x3C($sp)
     /* 912C 8000852C AFBE0038 */  sw         $fp, 0x38($sp)
@@ -1862,9 +1879,10 @@ glabel func_80008524
     /* 9560 80008960 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 9564 80008964 03E00008 */  jr         $ra
     /* 9568 80008968 27BD0160 */   addiu     $sp, $sp, 0x160
-endlabel func_80008524
+endlabel voxMakeCircle
 
-glabel func_8000896C
+/* Walks round that circle both ways until a cell sees the target; returns the direction. */
+glabel voxCircleSearch
     /* 956C 8000896C 27BDFF78 */  addiu      $sp, $sp, -0x88
     /* 9570 80008970 AFBE0040 */  sw         $fp, 0x40($sp)
     /* 9574 80008974 AFB60038 */  sw         $s6, 0x38($sp)
@@ -1884,7 +1902,7 @@ glabel func_8000896C
     /* 95AC 800089AC 02C02025 */  or         $a0, $s6, $zero
     /* 95B0 800089B0 02202825 */  or         $a1, $s1, $zero
     /* 95B4 800089B4 27A6006C */  addiu      $a2, $sp, 0x6C
-    /* 95B8 800089B8 0C002149 */  jal        func_80008524
+    /* 95B8 800089B8 0C002149 */  jal        voxMakeCircle
     /* 95BC 800089BC 27A70080 */   addiu     $a3, $sp, 0x80
     /* 95C0 800089C0 14400003 */  bnez       $v0, .L800089D0
     /* 95C4 800089C4 0040B825 */   or        $s7, $v0, $zero
@@ -1929,7 +1947,7 @@ glabel func_8000896C
     /* 9654 80008A54 00085403 */  sra        $t2, $t0, 16
     /* 9658 80008A58 1640000D */  bnez       $s2, .L80008A90
     /* 965C 80008A5C A7AA0060 */   sh        $t2, 0x60($sp)
-    /* 9660 80008A60 0C002012 */  jal        func_80008048
+    /* 9660 80008A60 0C002012 */  jal        voxLineOfSight
     /* 9664 80008A64 AFA00010 */   sw        $zero, 0x10($sp)
     /* 9668 80008A68 5040000A */  beql       $v0, $zero, .L80008A94
     /* 966C 80008A6C 8FAC007C */   lw        $t4, 0x7C($sp)
@@ -1986,7 +2004,7 @@ glabel func_8000896C
     /* 9720 80008B20 00085403 */  sra        $t2, $t0, 16
     /* 9724 80008B24 1660000D */  bnez       $s3, .L80008B5C
     /* 9728 80008B28 A7AA0060 */   sh        $t2, 0x60($sp)
-    /* 972C 80008B2C 0C002012 */  jal        func_80008048
+    /* 972C 80008B2C 0C002012 */  jal        voxLineOfSight
     /* 9730 80008B30 AFA00010 */   sw        $zero, 0x10($sp)
     /* 9734 80008B34 5040000A */  beql       $v0, $zero, .L80008B60
     /* 9738 80008B38 8FAD0080 */   lw        $t5, 0x80($sp)
@@ -2037,9 +2055,10 @@ glabel func_8000896C
     /* 97D8 80008BD8 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 97DC 80008BDC 03E00008 */  jr         $ra
     /* 97E0 80008BE0 27BD0088 */   addiu     $sp, $sp, 0x88
-endlabel func_8000896C
+endlabel voxCircleSearch
 
-glabel func_80008BE4
+/* Samples a curve and tests every piece with voxLineOfSight. */
+glabel voxCurveBlocked
     /* 97E4 80008BE4 27BDFE80 */  addiu      $sp, $sp, -0x180
     /* 97E8 80008BE8 AFBE0048 */  sw         $fp, 0x48($sp)
     /* 97EC 80008BEC AFB70044 */  sw         $s7, 0x44($sp)
@@ -2054,12 +2073,12 @@ glabel func_80008BE4
     /* 9810 80008C10 AFB1002C */  sw         $s1, 0x2C($sp)
     /* 9814 80008C14 AFB00028 */  sw         $s0, 0x28($sp)
     /* 9818 80008C18 8FC20094 */  lw         $v0, 0x94($fp)
-    /* 981C 80008C1C 3C0E8000 */  lui        $t6, %hi(func_80004C5C)
-    /* 9820 80008C20 25CE4C5C */  addiu      $t6, $t6, %lo(func_80004C5C)
+    /* 981C 80008C1C 3C0E8000 */  lui        $t6, %hi(curveEvalHermite)
+    /* 9820 80008C20 25CE4C5C */  addiu      $t6, $t6, %lo(curveEvalHermite)
     /* 9824 80008C24 11C20005 */  beq        $t6, $v0, .L80008C3C
     /* 9828 80008C28 24080001 */   addiu     $t0, $zero, 0x1
-    /* 982C 80008C2C 3C0F8000 */  lui        $t7, %hi(func_80004D70)
-    /* 9830 80008C30 25EF4D70 */  addiu      $t7, $t7, %lo(func_80004D70)
+    /* 982C 80008C2C 3C0F8000 */  lui        $t7, %hi(curveEvalBezier)
+    /* 9830 80008C30 25EF4D70 */  addiu      $t7, $t7, %lo(curveEvalBezier)
     /* 9834 80008C34 55E20003 */  bnel       $t7, $v0, .L80008C44
     /* 9838 80008C38 8FD80090 */   lw        $t8, 0x90($fp)
   .L80008C3C:
@@ -2090,7 +2109,7 @@ glabel func_80008BE4
     /* 9894 80008C94 01222021 */  addu       $a0, $t1, $v0
     /* 9898 80008C98 01422821 */  addu       $a1, $t2, $v0
     /* 989C 80008C9C 01623021 */  addu       $a2, $t3, $v0
-    /* 98A0 80008CA0 0C001663 */  jal        func_8000598C
+    /* 98A0 80008CA0 0C001663 */  jal        curveSample3
     /* 98A4 80008CA4 AFAE001C */   sw        $t6, 0x1C($sp)
     /* 98A8 80008CA8 1AE00023 */  blez       $s7, .L80008D38
     /* 98AC 80008CAC 27B00120 */   addiu     $s0, $sp, 0x120
@@ -2104,7 +2123,7 @@ glabel func_80008BE4
     /* 98C8 80008CC8 C6260000 */  lwc1       $f6, 0x0($s1)
     /* 98CC 80008CCC E7A60060 */  swc1       $f6, 0x60($sp)
     /* 98D0 80008CD0 C6480000 */  lwc1       $f8, 0x0($s2)
-    /* 98D4 80008CD4 0C001FB8 */  jal        func_80007EE0
+    /* 98D4 80008CD4 0C001FB8 */  jal        voxWorldToCell
     /* 98D8 80008CD8 E7A80064 */   swc1      $f8, 0x64($sp)
     /* 98DC 80008CDC C60A0004 */  lwc1       $f10, 0x4($s0)
     /* 98E0 80008CE0 02802025 */  or         $a0, $s4, $zero
@@ -2113,13 +2132,13 @@ glabel func_80008BE4
     /* 98EC 80008CEC C6300004 */  lwc1       $f16, 0x4($s1)
     /* 98F0 80008CF0 E7B00060 */  swc1       $f16, 0x60($sp)
     /* 98F4 80008CF4 C6520004 */  lwc1       $f18, 0x4($s2)
-    /* 98F8 80008CF8 0C001FB8 */  jal        func_80007EE0
+    /* 98F8 80008CF8 0C001FB8 */  jal        voxWorldToCell
     /* 98FC 80008CFC E7B20064 */   swc1      $f18, 0x64($sp)
     /* 9900 80008D00 02A02025 */  or         $a0, $s5, $zero
     /* 9904 80008D04 02C02825 */  or         $a1, $s6, $zero
     /* 9908 80008D08 00003025 */  or         $a2, $zero, $zero
     /* 990C 80008D0C 00003825 */  or         $a3, $zero, $zero
-    /* 9910 80008D10 0C002012 */  jal        func_80008048
+    /* 9910 80008D10 0C002012 */  jal        voxLineOfSight
     /* 9914 80008D14 AFA00010 */   sw        $zero, 0x10($sp)
     /* 9918 80008D18 14400003 */  bnez       $v0, .L80008D28
     /* 991C 80008D1C 26730001 */   addiu     $s3, $s3, 0x1
@@ -2155,7 +2174,7 @@ glabel func_80008BE4
     /* 9984 80008D84 8FBE0048 */  lw         $fp, 0x48($sp)
     /* 9988 80008D88 03E00008 */  jr         $ra
     /* 998C 80008D8C 27BD0180 */   addiu     $sp, $sp, 0x180
-endlabel func_80008BE4
+endlabel voxCurveBlocked
 
 glabel func_80008D90
     /* 9990 80008D90 3C02800A */  lui        $v0, %hi(D_800A7D08)
@@ -2173,7 +2192,8 @@ glabel func_80008D90
     /* 99BC 80008DBC 00000000 */   nop
 endlabel func_80008D90
 
-glabel func_80008DC0
+/* Allocates the node list, priority queue and way points of a path search. */
+glabel voxPathAlloc
     /* 99C0 80008DC0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 99C4 80008DC4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 99C8 80008DC8 00803825 */  or         $a3, $a0, $zero
@@ -2192,7 +2212,7 @@ glabel func_80008DC0
     /* 99FC 80008DFC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 9A00 80008E00 03E00008 */  jr         $ra
     /* 9A04 80008E04 00000000 */   nop
-endlabel func_80008DC0
+endlabel voxPathAlloc
 
 glabel func_80008E08
     /* 9A08 80008E08 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -2212,22 +2232,23 @@ glabel func_80008E08
     /* 9A3C 80008E3C 00000000 */   nop
 endlabel func_80008E08
 
-glabel func_80008E40
+/* Starts an A* search between two positions; returns 1 if the straight line is free. */
+glabel voxPathStart
     /* 9A40 80008E40 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 9A44 80008E44 AFB00018 */  sw         $s0, 0x18($sp)
     /* 9A48 80008E48 00808025 */  or         $s0, $a0, $zero
     /* 9A4C 80008E4C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 9A50 80008E50 AFA5003C */  sw         $a1, 0x3C($sp)
     /* 9A54 80008E54 AFA60040 */  sw         $a2, 0x40($sp)
-    /* 9A58 80008E58 0C002994 */  jal        func_8000A650
+    /* 9A58 80008E58 0C002994 */  jal        voxPathClear
     /* 9A5C 80008E5C 02002025 */   or        $a0, $s0, $zero
     /* 9A60 80008E60 26050012 */  addiu      $a1, $s0, 0x12
     /* 9A64 80008E64 AFA50028 */  sw         $a1, 0x28($sp)
-    /* 9A68 80008E68 0C001FB8 */  jal        func_80007EE0
+    /* 9A68 80008E68 0C001FB8 */  jal        voxWorldToCell
     /* 9A6C 80008E6C 8FA4003C */   lw        $a0, 0x3C($sp)
     /* 9A70 80008E70 2605000C */  addiu      $a1, $s0, 0xC
     /* 9A74 80008E74 AFA50024 */  sw         $a1, 0x24($sp)
-    /* 9A78 80008E78 0C001FB8 */  jal        func_80007EE0
+    /* 9A78 80008E78 0C001FB8 */  jal        voxWorldToCell
     /* 9A7C 80008E7C 8FA40040 */   lw        $a0, 0x40($sp)
     /* 9A80 80008E80 860E0012 */  lh         $t6, 0x12($s0)
     /* 9A84 80008E84 86180016 */  lh         $t8, 0x16($s0)
@@ -2243,7 +2264,7 @@ glabel func_80008E40
     /* 9AAC 80008EAC A609000C */  sh         $t1, 0xC($s0)
     /* 9AB0 80008EB0 A60B0010 */  sh         $t3, 0x10($s0)
     /* 9AB4 80008EB4 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 9AB8 80008EB8 0C002674 */  jal        func_800099D0
+    /* 9AB8 80008EB8 0C002674 */  jal        voxWalkLine
     /* 9ABC 80008EBC 27A6002C */   addiu     $a2, $sp, 0x2C
     /* 9AC0 80008EC0 10400003 */  beqz       $v0, .L80008ED0
     /* 9AC4 80008EC4 240C2710 */   addiu     $t4, $zero, 0x2710
@@ -2254,7 +2275,7 @@ glabel func_80008E40
     /* 9AD4 80008ED4 02002025 */  or         $a0, $s0, $zero
     /* 9AD8 80008ED8 27A5002C */  addiu      $a1, $sp, 0x2C
     /* 9ADC 80008EDC 00003025 */  or         $a2, $zero, $zero
-    /* 9AE0 80008EE0 0C002A6B */  jal        func_8000A9AC
+    /* 9AE0 80008EE0 0C002A6B */  jal        voxPathAddNode
     /* 9AE4 80008EE4 240700FF */   addiu     $a3, $zero, 0xFF
     /* 9AE8 80008EE8 8606001C */  lh         $a2, 0x1C($s0)
     /* 9AEC 80008EEC 944E0006 */  lhu        $t6, 0x6($v0)
@@ -2266,7 +2287,7 @@ glabel func_80008E40
     /* 9B04 80008F04 03003825 */  or         $a3, $t8, $zero
     /* 9B08 80008F08 01A03025 */  or         $a2, $t5, $zero
     /* 9B0C 80008F0C 8E040004 */  lw         $a0, 0x4($s0)
-    /* 9B10 80008F10 0C002A03 */  jal        func_8000A80C
+    /* 9B10 80008F10 0C002A03 */  jal        voxQueueInsert
     /* 9B14 80008F14 2605001E */   addiu     $a1, $s0, 0x1E
     /* 9B18 80008F18 A6000020 */  sh         $zero, 0x20($s0)
     /* 9B1C 80008F1C 00001025 */  or         $v0, $zero, $zero
@@ -2276,9 +2297,10 @@ glabel func_80008E40
     /* 9B28 80008F28 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 9B2C 80008F2C 03E00008 */  jr         $ra
     /* 9B30 80008F30 00000000 */   nop
-endlabel func_80008E40
+endlabel voxPathStart
 
-glabel func_80008F34
+/* Expands up to n nodes; 1 = goal reached, -1 = no way. */
+glabel voxPathStep
     /* 9B34 80008F34 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 9B38 80008F38 AFB20020 */  sw         $s2, 0x20($sp)
     /* 9B3C 80008F3C AFB00018 */  sw         $s0, 0x18($sp)
@@ -2298,7 +2320,7 @@ glabel func_80008F34
     /* 9B74 80008F74 2415000E */  addiu      $s5, $zero, 0xE
     /* 9B78 80008F78 8E040004 */  lw         $a0, 0x4($s0)
   .L80008F7C:
-    /* 9B7C 80008F7C 0C002A4D */  jal        func_8000A934
+    /* 9B7C 80008F7C 0C002A4D */  jal        voxQueuePop
     /* 9B80 80008F80 02802825 */   or        $a1, $s4, $zero
     /* 9B84 80008F84 04400016 */  bltz       $v0, .L80008FE0
     /* 9B88 80008F88 00403025 */   or        $a2, $v0, $zero
@@ -2320,7 +2342,7 @@ glabel func_80008F34
     /* 9BC8 80008FC8 10000007 */  b          .L80008FE8
     /* 9BCC 80008FCC 24130001 */   addiu     $s3, $zero, 0x1
   .L80008FD0:
-    /* 9BD0 80008FD0 0C0027D7 */  jal        func_80009F5C
+    /* 9BD0 80008FD0 0C0027D7 */  jal        voxPathExpandNode
     /* 9BD4 80008FD4 A0B6000C */   sb        $s6, 0xC($a1)
     /* 9BD8 80008FD8 10000003 */  b          .L80008FE8
     /* 9BDC 80008FDC 00000000 */   nop
@@ -2344,9 +2366,10 @@ glabel func_80008F34
     /* 9C18 80009018 8FB60030 */  lw         $s6, 0x30($sp)
     /* 9C1C 8000901C 03E00008 */  jr         $ra
     /* 9C20 80009020 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80008F34
+endlabel voxPathStep
 
-glabel func_80009024
+/* Runs a search over several frames and hands out the next target position. */
+glabel voxPathUpdate
     /* 9C24 80009024 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 9C28 80009028 AFB00018 */  sw         $s0, 0x18($sp)
     /* 9C2C 8000902C 00A08025 */  or         $s0, $a1, $zero
@@ -2361,7 +2384,7 @@ glabel func_80009024
     /* 9C50 80009050 24E6000C */  addiu      $a2, $a3, 0xC
     /* 9C54 80009054 AFA3002C */  sw         $v1, 0x2C($sp)
     /* 9C58 80009058 AFA70030 */  sw         $a3, 0x30($sp)
-    /* 9C5C 8000905C 0C002390 */  jal        func_80008E40
+    /* 9C5C 8000905C 0C002390 */  jal        voxPathStart
     /* 9C60 80009060 AFA00024 */   sw        $zero, 0x24($sp)
     /* 9C64 80009064 8FA3002C */  lw         $v1, 0x2C($sp)
     /* 9C68 80009068 8FA70030 */  lw         $a3, 0x30($sp)
@@ -2387,7 +2410,7 @@ glabel func_80009024
     /* 9CB0 800090B0 AFA80024 */  sw         $t0, 0x24($sp)
     /* 9CB4 800090B4 AFA70030 */  sw         $a3, 0x30($sp)
     /* 9CB8 800090B8 AFA3002C */  sw         $v1, 0x2C($sp)
-    /* 9CBC 800090BC 0C0023CD */  jal        func_80008F34
+    /* 9CBC 800090BC 0C0023CD */  jal        voxPathStep
     /* 9CC0 800090C0 02002025 */   or        $a0, $s0, $zero
     /* 9CC4 800090C4 2401FFFF */  addiu      $at, $zero, -0x1
     /* 9CC8 800090C8 8FA3002C */  lw         $v1, 0x2C($sp)
@@ -2409,7 +2432,7 @@ glabel func_80009024
     /* 9D04 80009104 24630001 */   addiu     $v1, $v1, 0x1
     /* 9D08 80009108 AFA0002C */  sw         $zero, 0x2C($sp)
     /* 9D0C 8000910C AFA70030 */  sw         $a3, 0x30($sp)
-    /* 9D10 80009110 0C002487 */  jal        func_8000921C
+    /* 9D10 80009110 0C002487 */  jal        voxPathBuild
     /* 9D14 80009114 AFA80024 */   sw        $t0, 0x24($sp)
     /* 9D18 80009118 8FA3002C */  lw         $v1, 0x2C($sp)
     /* 9D1C 8000911C 8FA70030 */  lw         $a3, 0x30($sp)
@@ -2438,7 +2461,7 @@ glabel func_80009024
     /* 9D70 80009170 24050001 */  addiu      $a1, $zero, 0x1
     /* 9D74 80009174 AFA0002C */  sw         $zero, 0x2C($sp)
     /* 9D78 80009178 AFA70030 */  sw         $a3, 0x30($sp)
-    /* 9D7C 8000917C 0C002487 */  jal        func_8000921C
+    /* 9D7C 8000917C 0C002487 */  jal        voxPathBuild
     /* 9D80 80009180 AFA80024 */   sw        $t0, 0x24($sp)
     /* 9D84 80009184 8FA3002C */  lw         $v1, 0x2C($sp)
     /* 9D88 80009188 8FA70030 */  lw         $a3, 0x30($sp)
@@ -2482,9 +2505,10 @@ glabel func_80009024
     /* 9E10 80009210 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 9E14 80009214 03E00008 */  jr         $ra
     /* 9E18 80009218 00000000 */   nop
-endlabel func_80009024
+endlabel voxPathUpdate
 
-glabel func_8000921C
+/* Follows the parent links back and stores the way points, leaving out those with a free line between them. */
+glabel voxPathBuild
     /* 9E1C 8000921C 27BDFF80 */  addiu      $sp, $sp, -0x80
     /* 9E20 80009220 AFB40028 */  sw         $s4, 0x28($sp)
     /* 9E24 80009224 0080A025 */  or         $s4, $a0, $zero
@@ -2567,14 +2591,14 @@ glabel func_8000921C
     /* 9F40 80009340 512A002D */  beql       $t1, $t2, .L800093F8
     /* 9F44 80009344 9222000B */   lbu       $v0, 0xB($s1)
   .L80009348:
-    /* 9F48 80009348 0C002674 */  jal        func_800099D0
+    /* 9F48 80009348 0C002674 */  jal        voxWalkLine
     /* 9F4C 8000934C 00003025 */   or        $a2, $zero, $zero
     /* 9F50 80009350 14400028 */  bnez       $v0, .L800093F4
     /* 9F54 80009354 03C02025 */   or        $a0, $fp, $zero
     /* 9F58 80009358 00138080 */  sll        $s0, $s3, 2
     /* 9F5C 8000935C 02138023 */  subu       $s0, $s0, $s3
     /* 9F60 80009360 00108080 */  sll        $s0, $s0, 2
-    /* 9F64 80009364 0C001F8B */  jal        func_80007E2C
+    /* 9F64 80009364 0C001F8B */  jal        voxCellToWorld
     /* 9F68 80009368 02A02825 */   or        $a1, $s5, $zero
     /* 9F6C 8000936C C7A40068 */  lwc1       $f4, 0x68($sp)
     /* 9F70 80009370 8E8E0008 */  lw         $t6, 0x8($s4)
@@ -2640,7 +2664,7 @@ glabel func_8000921C
     /* A048 80009448 02A02825 */   or        $a1, $s5, $zero
     /* A04C 8000944C 00138080 */  sll        $s0, $s3, 2
     /* A050 80009450 02138023 */  subu       $s0, $s0, $s3
-    /* A054 80009454 0C001F8B */  jal        func_80007E2C
+    /* A054 80009454 0C001F8B */  jal        voxCellToWorld
     /* A058 80009458 00108080 */   sll       $s0, $s0, 2
     /* A05C 8000945C C7A40068 */  lwc1       $f4, 0x68($sp)
     /* A060 80009460 8E8C0008 */  lw         $t4, 0x8($s4)
@@ -2694,9 +2718,10 @@ glabel func_8000921C
     /* A11C 8000951C 8FBE0038 */  lw         $fp, 0x38($sp)
     /* A120 80009520 03E00008 */  jr         $ra
     /* A124 80009524 27BD0080 */   addiu     $sp, $sp, 0x80
-endlabel func_8000921C
+endlabel voxPathBuild
 
-glabel func_80009528
+/* Copies the next way point into the target position. */
+glabel voxPathNextPoint
     /* A128 80009528 84830022 */  lh         $v1, 0x22($a0)
     /* A12C 8000952C 848E0020 */  lh         $t6, 0x20($a0)
     /* A130 80009530 2406000C */  addiu      $a2, $zero, 0xC
@@ -2732,9 +2757,10 @@ glabel func_80009528
   .L800095A8:
     /* A1A8 800095A8 03E00008 */  jr         $ra
     /* A1AC 800095AC 00000000 */   nop
-endlabel func_80009528
+endlabel voxPathNextPoint
 
-glabel func_800095B0
+/* Draws the way points as red translucent quads. */
+glabel voxPathDraw
     /* A1B0 800095B0 27BDFF80 */  addiu      $sp, $sp, -0x80
     /* A1B4 800095B4 AFB10034 */  sw         $s1, 0x34($sp)
     /* A1B8 800095B8 00E08825 */  or         $s1, $a3, $zero
@@ -2765,14 +2791,14 @@ glabel func_800095B0
     /* A21C 8000961C 00002825 */  or         $a1, $zero, $zero
     /* A220 80009620 00003025 */  or         $a2, $zero, $zero
     /* A224 80009624 24070003 */  addiu      $a3, $zero, 0x3
-    /* A228 80009628 0C00F863 */  jal        func_8003E18C
+    /* A228 80009628 0C00F863 */  jal        texSetup
     /* A22C 8000962C AFB9006C */   sw        $t9, 0x6C($sp)
     /* A230 80009630 240900FF */  addiu      $t1, $zero, 0xFF
     /* A234 80009634 AFA90010 */  sw         $t1, 0x10($sp)
     /* A238 80009638 27A4006C */  addiu      $a0, $sp, 0x6C
     /* A23C 8000963C 240500FF */  addiu      $a1, $zero, 0xFF
     /* A240 80009640 240600FF */  addiu      $a2, $zero, 0xFF
-    /* A244 80009644 0C0104CA */  jal        func_80041328
+    /* A244 80009644 0C0104CA */  jal        dlSetPrimColour
     /* A248 80009648 240700FF */   addiu     $a3, $zero, 0xFF
     /* A24C 8000964C 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* A250 80009650 44812000 */  mtc1       $at, $f4
@@ -2781,7 +2807,7 @@ glabel func_800095B0
     /* A25C 8000965C 00003025 */  or         $a2, $zero, $zero
     /* A260 80009660 00003825 */  or         $a3, $zero, $zero
     /* A264 80009664 AFA00010 */  sw         $zero, 0x10($sp)
-    /* A268 80009668 0C000C5A */  jal        func_80003168
+    /* A268 80009668 0C000C5A */  jal        camPushBlockMatrix
     /* A26C 8000966C E7A40014 */   swc1      $f4, 0x14($sp)
     /* A270 80009670 8FB10090 */  lw         $s1, 0x90($sp)
     /* A274 80009674 241E0001 */  addiu      $fp, $zero, 0x1
@@ -2809,7 +2835,7 @@ glabel func_800095B0
     /* A2C8 800096C8 AD8F0004 */  sw         $t7, 0x4($t4)
     /* A2CC 800096CC 27A4006C */  addiu      $a0, $sp, 0x6C
     /* A2D0 800096D0 02602825 */  or         $a1, $s3, $zero
-    /* A2D4 800096D4 0C01063A */  jal        func_800418E8
+    /* A2D4 800096D4 0C01063A */  jal        dlTriangles
     /* A2D8 800096D8 24060002 */   addiu     $a2, $zero, 0x2
     /* A2DC 800096DC 8EC80000 */  lw         $t0, 0x0($s6)
     /* A2E0 800096E0 8E380008 */  lw         $t8, 0x8($s1)
@@ -3001,9 +3027,10 @@ glabel func_800095B0
     /* A5C4 800099C4 8FBE0050 */  lw         $fp, 0x50($sp)
     /* A5C8 800099C8 03E00008 */  jr         $ra
     /* A5CC 800099CC 27BD0080 */   addiu     $sp, $sp, 0x80
-endlabel func_800095B0
+endlabel voxPathDraw
 
-glabel func_800099D0
+/* Steps along a line of cells and tests that it can be walked, with height changes. */
+glabel voxWalkLine
     /* A5D0 800099D0 27BDFEF8 */  addiu      $sp, $sp, -0x108
     /* A5D4 800099D4 AFB10024 */  sw         $s1, 0x24($sp)
     /* A5D8 800099D8 AFB00020 */  sw         $s0, 0x20($sp)
@@ -3050,7 +3077,7 @@ glabel func_800099D0
     /* A674 80009A74 AFAC00DC */  sw         $t4, 0xDC($sp)
     /* A678 80009A78 AFA50100 */  sw         $a1, 0x100($sp)
     /* A67C 80009A7C AFA70104 */  sw         $a3, 0x104($sp)
-    /* A680 80009A80 0C001DDE */  jal        func_80007778
+    /* A680 80009A80 0C001DDE */  jal        voxFindMap
     /* A684 80009A84 AFB1010C */   sw        $s1, 0x10C($sp)
     /* A688 80009A88 3C06800A */  lui        $a2, %hi(D_800A7CA0)
     /* A68C 80009A8C 24C67CA0 */  addiu      $a2, $a2, %lo(D_800A7CA0)
@@ -3137,7 +3164,7 @@ glabel func_800099D0
     /* A7BC 80009BBC 8E44001C */  lw         $a0, 0x1C($s2)
     /* A7C0 80009BC0 8E450014 */  lw         $a1, 0x14($s2)
     /* A7C4 80009BC4 AFB40014 */  sw         $s4, 0x14($sp)
-    /* A7C8 80009BC8 0C001F42 */  jal        func_80007D08
+    /* A7C8 80009BC8 0C001F42 */  jal        voxGetCellData
     /* A7CC 80009BCC AFA20010 */   sw        $v0, 0x10($sp)
     /* A7D0 80009BD0 8FAE00C4 */  lw         $t6, 0xC4($sp)
     /* A7D4 80009BD4 8FB900CC */  lw         $t9, 0xCC($sp)
@@ -3314,7 +3341,7 @@ glabel func_800099D0
     /* AA44 80009E44 AFB800E0 */  sw         $t8, 0xE0($sp)
     /* AA48 80009E48 11400005 */  beqz       $t2, .L80009E60
     /* AA4C 80009E4C A7AF009C */   sh        $t7, 0x9C($sp)
-    /* AA50 80009E50 0C001DDE */  jal        func_80007778
+    /* AA50 80009E50 0C001DDE */  jal        voxFindMap
     /* AA54 80009E54 27A4009C */   addiu     $a0, $sp, 0x9C
     /* AA58 80009E58 3C06800A */  lui        $a2, %hi(D_800A7CA0)
     /* AA5C 80009E5C 24C67CA0 */  addiu      $a2, $a2, %lo(D_800A7CA0)
@@ -3346,7 +3373,7 @@ glabel func_800099D0
     /* AABC 80009EBC AFAF00E0 */  sw         $t7, 0xE0($sp)
     /* AAC0 80009EC0 11600009 */  beqz       $t3, .L80009EE8
     /* AAC4 80009EC4 A7AA00A0 */   sh        $t2, 0xA0($sp)
-    /* AAC8 80009EC8 0C001DDE */  jal        func_80007778
+    /* AAC8 80009EC8 0C001DDE */  jal        voxFindMap
     /* AACC 80009ECC 27A4009C */   addiu     $a0, $sp, 0x9C
     /* AAD0 80009ED0 3C0D800A */  lui        $t5, %hi(D_800A7CAC)
     /* AAD4 80009ED4 8DAD7CAC */  lw         $t5, %lo(D_800A7CAC)($t5)
@@ -3387,9 +3414,10 @@ glabel func_800099D0
     /* AB50 80009F50 8FBE0040 */  lw         $fp, 0x40($sp)
     /* AB54 80009F54 03E00008 */  jr         $ra
     /* AB58 80009F58 27BD0108 */   addiu     $sp, $sp, 0x108
-endlabel func_800099D0
+endlabel voxWalkLine
 
-glabel func_80009F5C
+/* Tries the four neighbours of a node. */
+glabel voxPathExpandNode
     /* AB5C 80009F5C 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* AB60 80009F60 AFB0001C */  sw         $s0, 0x1C($sp)
     /* AB64 80009F64 00A08025 */  or         $s0, $a1, $zero
@@ -3415,7 +3443,7 @@ glabel func_80009F5C
     /* ABB4 80009FB4 8FA40038 */  lw         $a0, 0x38($sp)
     /* ABB8 80009FB8 02002825 */  or         $a1, $s0, $zero
     /* ABBC 80009FBC 8FA60040 */  lw         $a2, 0x40($sp)
-    /* ABC0 80009FC0 0C00281E */  jal        func_8000A078
+    /* ABC0 80009FC0 0C00281E */  jal        voxPathTryNeighbour
     /* ABC4 80009FC4 A7B90034 */   sh        $t9, 0x34($sp)
     /* ABC8 80009FC8 87AB0030 */  lh         $t3, 0x30($sp)
     /* ABCC 80009FCC 27AE0030 */  addiu      $t6, $sp, 0x30
@@ -3427,7 +3455,7 @@ glabel func_80009F5C
     /* ABE4 80009FE4 02002825 */  or         $a1, $s0, $zero
     /* ABE8 80009FE8 8FA60040 */  lw         $a2, 0x40($sp)
     /* ABEC 80009FEC 3227FFFF */  andi       $a3, $s1, 0xFFFF
-    /* ABF0 80009FF0 0C00281E */  jal        func_8000A078
+    /* ABF0 80009FF0 0C00281E */  jal        voxPathTryNeighbour
     /* ABF4 80009FF4 A7AD0032 */   sh        $t5, 0x32($sp)
     /* ABF8 80009FF8 87AF0030 */  lh         $t7, 0x30($sp)
     /* ABFC 80009FFC 87B90034 */  lh         $t9, 0x34($sp)
@@ -3442,7 +3470,7 @@ glabel func_80009F5C
     /* AC20 8000A020 02002825 */  or         $a1, $s0, $zero
     /* AC24 8000A024 8FA60040 */  lw         $a2, 0x40($sp)
     /* AC28 8000A028 3227FFFF */  andi       $a3, $s1, 0xFFFF
-    /* AC2C 8000A02C 0C00281E */  jal        func_8000A078
+    /* AC2C 8000A02C 0C00281E */  jal        voxPathTryNeighbour
     /* AC30 8000A030 A7A90032 */   sh        $t1, 0x32($sp)
     /* AC34 8000A034 87AB0034 */  lh         $t3, 0x34($sp)
     /* AC38 8000A038 27AE0030 */  addiu      $t6, $sp, 0x30
@@ -3454,16 +3482,17 @@ glabel func_80009F5C
     /* AC50 8000A050 02002825 */  or         $a1, $s0, $zero
     /* AC54 8000A054 8FA60040 */  lw         $a2, 0x40($sp)
     /* AC58 8000A058 3227FFFF */  andi       $a3, $s1, 0xFFFF
-    /* AC5C 8000A05C 0C00281E */  jal        func_8000A078
+    /* AC5C 8000A05C 0C00281E */  jal        voxPathTryNeighbour
     /* AC60 8000A060 A7AD0032 */   sh        $t5, 0x32($sp)
     /* AC64 8000A064 8FBF0024 */  lw         $ra, 0x24($sp)
     /* AC68 8000A068 8FB0001C */  lw         $s0, 0x1C($sp)
     /* AC6C 8000A06C 8FB10020 */  lw         $s1, 0x20($sp)
     /* AC70 8000A070 03E00008 */  jr         $ra
     /* AC74 8000A074 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80009F5C
+endlabel voxPathExpandNode
 
-glabel func_8000A078
+/* Tests one neighbour cell, then adds it to the search or lowers its cost. */
+glabel voxPathTryNeighbour
     /* AC78 8000A078 27BDFF58 */  addiu      $sp, $sp, -0xA8
     /* AC7C 8000A07C AFBF001C */  sw         $ra, 0x1C($sp)
     /* AC80 8000A080 AFA400A8 */  sw         $a0, 0xA8($sp)
@@ -3485,13 +3514,13 @@ glabel func_8000A078
     /* ACC0 8000A0C0 85F9001C */  lh         $t9, 0x1C($t7)
     /* ACC4 8000A0C4 97A600B6 */  lhu        $a2, 0xB6($sp)
     /* ACC8 8000A0C8 97A700B2 */  lhu        $a3, 0xB2($sp)
-    /* ACCC 8000A0CC 0C002A6B */  jal        func_8000A9AC
+    /* ACCC 8000A0CC 0C002A6B */  jal        voxPathAddNode
     /* ACD0 8000A0D0 AFB90078 */   sw        $t9, 0x78($sp)
     /* ACD4 8000A0D4 8FA300A8 */  lw         $v1, 0xA8($sp)
     /* ACD8 8000A0D8 97A6007A */  lhu        $a2, 0x7A($sp)
     /* ACDC 8000A0DC 24070001 */  addiu      $a3, $zero, 0x1
     /* ACE0 8000A0E0 8C640004 */  lw         $a0, 0x4($v1)
-    /* ACE4 8000A0E4 0C002A03 */  jal        func_8000A80C
+    /* ACE4 8000A0E4 0C002A03 */  jal        voxQueueInsert
     /* ACE8 8000A0E8 2465001E */   addiu     $a1, $v1, 0x1E
     /* ACEC 8000A0EC 8FB800B8 */  lw         $t8, 0xB8($sp)
     /* ACF0 8000A0F0 87020000 */  lh         $v0, 0x0($t8)
@@ -3510,7 +3539,7 @@ glabel func_8000A078
     /* AD20 8000A120 51E0000D */  beql       $t7, $zero, .L8000A158
     /* AD24 8000A124 8CAA0010 */   lw        $t2, 0x10($a1)
   .L8000A128:
-    /* AD28 8000A128 0C001DDE */  jal        func_80007778
+    /* AD28 8000A128 0C001DDE */  jal        voxFindMap
     /* AD2C 8000A12C 8FA400B8 */   lw        $a0, 0xB8($sp)
     /* AD30 8000A130 8FAE00B8 */  lw         $t6, 0xB8($sp)
     /* AD34 8000A134 3C05800A */  lui        $a1, %hi(D_800A7CA0)
@@ -3587,7 +3616,7 @@ glabel func_8000A078
     /* AE40 8000A240 AFA9006C */  sw         $t1, 0x6C($sp)
     /* AE44 8000A244 AFA80024 */  sw         $t0, 0x24($sp)
     /* AE48 8000A248 AFA20010 */  sw         $v0, 0x10($sp)
-    /* AE4C 8000A24C 0C001F42 */  jal        func_80007D08
+    /* AE4C 8000A24C 0C001F42 */  jal        voxGetCellData
     /* AE50 8000A250 AFB80014 */   sw        $t8, 0x14($sp)
     /* AE54 8000A254 8FAE007C */  lw         $t6, 0x7C($sp)
     /* AE58 8000A258 8FAF0084 */  lw         $t7, 0x84($sp)
@@ -3768,7 +3797,7 @@ glabel func_8000A078
     /* B0D0 8000A4D0 85C60004 */  lh         $a2, 0x4($t6)
     /* B0D4 8000A4D4 032B7821 */  addu       $t7, $t9, $t3
     /* B0D8 8000A4D8 A5CF0002 */  sh         $t7, 0x2($t6)
-    /* B0DC 8000A4DC 0C002AC6 */  jal        func_8000AB18
+    /* B0DC 8000A4DC 0C002AC6 */  jal        voxPathFindNode
     /* B0E0 8000A4E0 8FA400A8 */   lw        $a0, 0xA8($sp)
     /* B0E4 8000A4E4 0440001D */  bltz       $v0, .L8000A55C
     /* B0E8 8000A4E8 00404025 */   or        $t0, $v0, $zero
@@ -3796,7 +3825,7 @@ glabel func_8000A078
     /* B140 8000A540 30EEFFFF */  andi       $t6, $a3, 0xFFFF
     /* B144 8000A544 01C03825 */  or         $a3, $t6, $zero
     /* B148 8000A548 8F040004 */  lw         $a0, 0x4($t8)
-    /* B14C 8000A54C 0C002A21 */  jal        func_8000A884
+    /* B14C 8000A54C 0C002A21 */  jal        voxQueueChange
     /* B150 8000A550 8705001E */   lh        $a1, 0x1E($t8)
     /* B154 8000A554 10000037 */  b          .L8000A634
     /* B158 8000A558 8FBF001C */   lw        $ra, 0x1C($sp)
@@ -3807,7 +3836,7 @@ glabel func_8000A078
     /* B168 8000A568 8FA500B8 */  lw         $a1, 0xB8($sp)
     /* B16C 8000A56C 97A600B6 */  lhu        $a2, 0xB6($sp)
     /* B170 8000A570 97A700B2 */  lhu        $a3, 0xB2($sp)
-    /* B174 8000A574 0C002A6B */  jal        func_8000A9AC
+    /* B174 8000A574 0C002A6B */  jal        voxPathAddNode
     /* B178 8000A578 AFB90078 */   sw        $t9, 0x78($sp)
     /* B17C 8000A57C 1040002C */  beqz       $v0, .L8000A630
     /* B180 8000A580 00401825 */   or        $v1, $v0, $zero
@@ -3837,7 +3866,7 @@ glabel func_8000A078
     /* B1DC 8000A5DC 30EEFFFF */  andi       $t6, $a3, 0xFFFF
     /* B1E0 8000A5E0 01C03825 */  or         $a3, $t6, $zero
     /* B1E4 8000A5E4 8DE40004 */  lw         $a0, 0x4($t7)
-    /* B1E8 8000A5E8 0C002A03 */  jal        func_8000A80C
+    /* B1E8 8000A5E8 0C002A03 */  jal        voxQueueInsert
     /* B1EC 8000A5EC 25E5001E */   addiu     $a1, $t7, 0x1E
     /* B1F0 8000A5F0 10000010 */  b          .L8000A634
     /* B1F4 8000A5F4 8FBF001C */   lw        $ra, 0x1C($sp)
@@ -3855,7 +3884,7 @@ glabel func_8000A078
     /* B21C 8000A61C 30EFFFFF */  andi       $t7, $a3, 0xFFFF
     /* B220 8000A620 01E03825 */  or         $a3, $t7, $zero
     /* B224 8000A624 97A6007A */  lhu        $a2, 0x7A($sp)
-    /* B228 8000A628 0C002A03 */  jal        func_8000A80C
+    /* B228 8000A628 0C002A03 */  jal        voxQueueInsert
     /* B22C 8000A62C 8F040004 */   lw        $a0, 0x4($t8)
   .L8000A630:
     /* B230 8000A630 8FBF001C */  lw         $ra, 0x1C($sp)
@@ -3863,7 +3892,7 @@ glabel func_8000A078
     /* B234 8000A634 27BD00A8 */  addiu      $sp, $sp, 0xA8
     /* B238 8000A638 03E00008 */  jr         $ra
     /* B23C 8000A63C 00000000 */   nop
-endlabel func_8000A078
+endlabel voxPathTryNeighbour
 
 glabel func_8000A640
     /* B240 8000A640 AFA40000 */  sw         $a0, 0x0($sp)
@@ -3872,7 +3901,8 @@ glabel func_8000A640
     /* B24C 8000A64C 00000000 */   nop
 endlabel func_8000A640
 
-glabel func_8000A650
+/* Empties the node list and the queue. */
+glabel voxPathClear
     /* B250 8000A650 A480001E */  sh         $zero, 0x1E($a0)
     /* B254 8000A654 A480001C */  sh         $zero, 0x1C($a0)
     /* B258 8000A658 00001825 */  or         $v1, $zero, $zero
@@ -3908,9 +3938,10 @@ glabel func_8000A650
     /* B2CC 8000A6CC A1200036 */   sb        $zero, 0x36($t1)
     /* B2D0 8000A6D0 03E00008 */  jr         $ra
     /* B2D4 8000A6D4 00000000 */   nop
-endlabel func_8000A650
+endlabel voxPathClear
 
-glabel func_8000A6D8
+/* Moves an entry of the priority queue up. */
+glabel voxQueueSiftUp
     /* B2D8 8000A6D8 00057080 */  sll        $t6, $a1, 2
     /* B2DC 8000A6DC 008E1821 */  addu       $v1, $a0, $t6
     /* B2E0 8000A6E0 00054043 */  sra        $t0, $a1, 1
@@ -3950,9 +3981,10 @@ glabel func_8000A6D8
     /* B360 8000A760 A4660002 */  sh         $a2, 0x2($v1)
     /* B364 8000A764 03E00008 */  jr         $ra
     /* B368 8000A768 00000000 */   nop
-endlabel func_8000A6D8
+endlabel voxQueueSiftUp
 
-glabel func_8000A76C
+/* Moves an entry of the priority queue down. */
+glabel voxQueueSiftDown
     /* B36C 8000A76C 00067080 */  sll        $t6, $a2, 2
     /* B370 8000A770 00054043 */  sra        $t0, $a1, 1
     /* B374 8000A774 008E1821 */  addu       $v1, $a0, $t6
@@ -3998,9 +4030,10 @@ glabel func_8000A76C
     /* B400 8000A800 A4670002 */  sh         $a3, 0x2($v1)
     /* B404 8000A804 03E00008 */  jr         $ra
     /* B408 8000A808 00000000 */   nop
-endlabel func_8000A76C
+endlabel voxQueueSiftDown
 
-glabel func_8000A80C
+/* Adds a node with its cost to the priority queue. */
+glabel voxQueueInsert
     /* B40C 8000A80C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* B410 8000A810 AFB00018 */  sw         $s0, 0x18($sp)
     /* B414 8000A814 AFA60028 */  sw         $a2, 0x28($sp)
@@ -4024,16 +4057,17 @@ glabel func_8000A80C
     /* B45C 8000A85C 000D7080 */  sll        $t6, $t5, 2
     /* B460 8000A860 008E7821 */  addu       $t7, $a0, $t6
     /* B464 8000A864 A5EC0000 */  sh         $t4, 0x0($t7)
-    /* B468 8000A868 0C0029B6 */  jal        func_8000A6D8
+    /* B468 8000A868 0C0029B6 */  jal        voxQueueSiftUp
     /* B46C 8000A86C 86050000 */   lh        $a1, 0x0($s0)
     /* B470 8000A870 8FBF001C */  lw         $ra, 0x1C($sp)
     /* B474 8000A874 8FB00018 */  lw         $s0, 0x18($sp)
     /* B478 8000A878 27BD0020 */  addiu      $sp, $sp, 0x20
     /* B47C 8000A87C 03E00008 */  jr         $ra
     /* B480 8000A880 00000000 */   nop
-endlabel func_8000A80C
+endlabel voxQueueInsert
 
-glabel func_8000A884
+/* Changes the cost of a node that is already queued. */
+glabel voxQueueChange
     /* B484 8000A884 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* B488 8000A888 AFA60028 */  sw         $a2, 0x28($sp)
     /* B48C 8000A88C AFA7002C */  sw         $a3, 0x2C($sp)
@@ -4068,7 +4102,7 @@ glabel func_8000A884
     /* B4F4 8000A8F4 00E3082A */  slt        $at, $a3, $v1
     /* B4F8 8000A8F8 50200006 */  beql       $at, $zero, .L8000A914
     /* B4FC 8000A8FC 0066082A */   slt       $at, $v1, $a2
-    /* B500 8000A900 0C0029DB */  jal        func_8000A76C
+    /* B500 8000A900 0C0029DB */  jal        voxQueueSiftDown
     /* B504 8000A904 8FA6001C */   lw        $a2, 0x1C($sp)
     /* B508 8000A908 10000007 */  b          .L8000A928
     /* B50C 8000A90C 8FBF0014 */   lw        $ra, 0x14($sp)
@@ -4076,16 +4110,17 @@ glabel func_8000A884
   .L8000A914:
     /* B514 8000A914 50200004 */  beql       $at, $zero, .L8000A928
     /* B518 8000A918 8FBF0014 */   lw        $ra, 0x14($sp)
-    /* B51C 8000A91C 0C0029B6 */  jal        func_8000A6D8
+    /* B51C 8000A91C 0C0029B6 */  jal        voxQueueSiftUp
     /* B520 8000A920 8FA5001C */   lw        $a1, 0x1C($sp)
     /* B524 8000A924 8FBF0014 */  lw         $ra, 0x14($sp)
   .L8000A928:
     /* B528 8000A928 27BD0020 */  addiu      $sp, $sp, 0x20
     /* B52C 8000A92C 03E00008 */  jr         $ra
     /* B530 8000A930 00000000 */   nop
-endlabel func_8000A884
+endlabel voxQueueChange
 
-glabel func_8000A934
+/* Takes the cheapest node off the queue; -1 if empty. */
+glabel voxQueuePop
     /* B534 8000A934 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* B538 8000A938 AFBF0014 */  sw         $ra, 0x14($sp)
     /* B53C 8000A93C 00A03825 */  or         $a3, $a1, $zero
@@ -4110,7 +4145,7 @@ glabel func_8000A934
     /* B584 8000A984 84EC0000 */  lh         $t4, 0x0($a3)
     /* B588 8000A988 258DFFFF */  addiu      $t5, $t4, -0x1
     /* B58C 8000A98C A4ED0000 */  sh         $t5, 0x0($a3)
-    /* B590 8000A990 0C0029DB */  jal        func_8000A76C
+    /* B590 8000A990 0C0029DB */  jal        voxQueueSiftDown
     /* B594 8000A994 84E50000 */   lh        $a1, 0x0($a3)
     /* B598 8000A998 97A2001E */  lhu        $v0, 0x1E($sp)
   .L8000A99C:
@@ -4118,9 +4153,10 @@ glabel func_8000A934
     /* B5A0 8000A9A0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* B5A4 8000A9A4 03E00008 */  jr         $ra
     /* B5A8 8000A9A8 00000000 */   nop
-endlabel func_8000A934
+endlabel voxQueuePop
 
-glabel func_8000A9AC
+/* Appends a node (at most 200) and works out its distance to the goal. */
+glabel voxPathAddNode
     /* B5AC 8000A9AC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* B5B0 8000A9B0 AFB00018 */  sw         $s0, 0x18($sp)
     /* B5B4 8000A9B4 AFA60030 */  sw         $a2, 0x30($sp)
@@ -4217,9 +4253,10 @@ glabel func_8000A9AC
     /* B70C 8000AB0C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* B710 8000AB10 03E00008 */  jr         $ra
     /* B714 8000AB14 00000000 */   nop
-endlabel func_8000A9AC
+endlabel voxPathAddNode
 
-glabel func_8000AB18
+/* Finds the node at a cell; -1 if there is none. */
+glabel voxPathFindNode
     /* B718 8000AB18 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* B71C 8000AB1C AFB00004 */  sw         $s0, 0x4($sp)
     /* B720 8000AB20 00A08025 */  or         $s0, $a1, $zero
@@ -4250,9 +4287,10 @@ glabel func_8000AB18
     /* B778 8000AB78 8FB00004 */  lw         $s0, 0x4($sp)
     /* B77C 8000AB7C 03E00008 */  jr         $ra
     /* B780 8000AB80 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8000AB18
+endlabel voxPathFindNode
 
-glabel func_8000AB84
+/* Is an object within an angle of another's heading and in its line of sight? Also gives the squared distance. */
+glabel voxSeeInAngle
     /* B784 8000AB84 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* B788 8000AB88 AFB00020 */  sw         $s0, 0x20($sp)
     /* B78C 8000AB8C 00808025 */  or         $s0, $a0, $zero
@@ -4302,12 +4340,12 @@ glabel func_8000AB84
     /* B834 8000AC34 13200016 */  beqz       $t9, .L8000AC90
     /* B838 8000AC38 24080001 */   addiu     $t0, $zero, 0x1
     /* B83C 8000AC3C 2604000C */  addiu      $a0, $s0, 0xC
-    /* B840 8000AC40 0C001FB8 */  jal        func_80007EE0
+    /* B840 8000AC40 0C001FB8 */  jal        voxWorldToCell
     /* B844 8000AC44 27A50048 */   addiu     $a1, $sp, 0x48
     /* B848 8000AC48 8FA40054 */  lw         $a0, 0x54($sp)
     /* B84C 8000AC4C 27B00040 */  addiu      $s0, $sp, 0x40
     /* B850 8000AC50 02002825 */  or         $a1, $s0, $zero
-    /* B854 8000AC54 0C001FB8 */  jal        func_80007EE0
+    /* B854 8000AC54 0C001FB8 */  jal        voxWorldToCell
     /* B858 8000AC58 2484000C */   addiu     $a0, $a0, 0xC
     /* B85C 8000AC5C 87A9004A */  lh         $t1, 0x4A($sp)
     /* B860 8000AC60 87AB0042 */  lh         $t3, 0x42($sp)
@@ -4319,7 +4357,7 @@ glabel func_8000AB84
     /* B878 8000AC78 02002825 */  or         $a1, $s0, $zero
     /* B87C 8000AC7C 00003025 */  or         $a2, $zero, $zero
     /* B880 8000AC80 00003825 */  or         $a3, $zero, $zero
-    /* B884 8000AC84 0C002012 */  jal        func_80008048
+    /* B884 8000AC84 0C002012 */  jal        voxLineOfSight
     /* B888 8000AC88 AFA00010 */   sw        $zero, 0x10($sp)
     /* B88C 8000AC8C 00404025 */  or         $t0, $v0, $zero
   .L8000AC90:
@@ -4341,9 +4379,10 @@ glabel func_8000AB84
     /* B8C8 8000ACC8 27BD0050 */  addiu      $sp, $sp, 0x50
     /* B8CC 8000ACCC 03E00008 */  jr         $ra
     /* B8D0 8000ACD0 00000000 */   nop
-endlabel func_8000AB84
+endlabel voxSeeInAngle
 
-glabel func_8000ACD4
+/* Is an object within a distance and in the line of sight of another? */
+glabel voxSeeInRange
     /* B8D4 8000ACD4 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* B8D8 8000ACD8 AFB00020 */  sw         $s0, 0x20($sp)
     /* B8DC 8000ACDC AFA70064 */  sw         $a3, 0x64($sp)
@@ -4377,7 +4416,7 @@ glabel func_8000ACD4
     /* B94C 8000AD4C 00601025 */   or        $v0, $v1, $zero
     /* B950 8000AD50 AFA00030 */  sw         $zero, 0x30($sp)
     /* B954 8000AD54 AFA70058 */  sw         $a3, 0x58($sp)
-    /* B958 8000AD58 0C0115AB */  jal        func_800456AC
+    /* B958 8000AD58 0C0115AB */  jal        objCalcOpacity
     /* B95C 8000AD5C E7B2002C */   swc1      $f18, 0x2C($sp)
     /* B960 8000AD60 8FA30030 */  lw         $v1, 0x30($sp)
     /* B964 8000AD64 1040001C */  beqz       $v0, .L8000ADD8
@@ -4387,10 +4426,10 @@ glabel func_8000ACD4
     /* B974 8000AD74 24E4000C */  addiu      $a0, $a3, 0xC
     /* B978 8000AD78 11E00013 */  beqz       $t7, .L8000ADC8
     /* B97C 8000AD7C 00000000 */   nop
-    /* B980 8000AD80 0C001FB8 */  jal        func_80007EE0
+    /* B980 8000AD80 0C001FB8 */  jal        voxWorldToCell
     /* B984 8000AD84 27A50050 */   addiu     $a1, $sp, 0x50
     /* B988 8000AD88 2604000C */  addiu      $a0, $s0, 0xC
-    /* B98C 8000AD8C 0C001FB8 */  jal        func_80007EE0
+    /* B98C 8000AD8C 0C001FB8 */  jal        voxWorldToCell
     /* B990 8000AD90 27A50048 */   addiu     $a1, $sp, 0x48
     /* B994 8000AD94 87B80052 */  lh         $t8, 0x52($sp)
     /* B998 8000AD98 87A8004A */  lh         $t0, 0x4A($sp)
@@ -4402,7 +4441,7 @@ glabel func_8000ACD4
     /* B9B0 8000ADB0 27A50048 */  addiu      $a1, $sp, 0x48
     /* B9B4 8000ADB4 00003025 */  or         $a2, $zero, $zero
     /* B9B8 8000ADB8 00003825 */  or         $a3, $zero, $zero
-    /* B9BC 8000ADBC 0C002012 */  jal        func_80008048
+    /* B9BC 8000ADBC 0C002012 */  jal        voxLineOfSight
     /* B9C0 8000ADC0 AFA00010 */   sw        $zero, 0x10($sp)
     /* B9C4 8000ADC4 00401825 */  or         $v1, $v0, $zero
   .L8000ADC8:
@@ -4418,9 +4457,10 @@ glabel func_8000ACD4
     /* B9E4 8000ADE4 27BD0058 */  addiu      $sp, $sp, 0x58
     /* B9E8 8000ADE8 03E00008 */  jr         $ra
     /* B9EC 8000ADEC 00000000 */   nop
-endlabel func_8000ACD4
+endlabel voxSeeInRange
 
-glabel func_8000ADF0
+/* Sets up a queue in a given buffer. */
+glabel queueInit
     /* B9F0 8000ADF0 AC85000C */  sw         $a1, 0xC($a0)
     /* B9F4 8000ADF4 A4800000 */  sh         $zero, 0x0($a0)
     /* B9F8 8000ADF8 A4860002 */  sh         $a2, 0x2($a0)
@@ -4430,9 +4470,10 @@ glabel func_8000ADF0
     /* BA08 8000AE08 00801025 */  or         $v0, $a0, $zero
     /* BA0C 8000AE0C 03E00008 */  jr         $ra
     /* BA10 8000AE10 00000000 */   nop
-endlabel func_8000ADF0
+endlabel queueInit
 
-glabel func_8000AE14
+/* Allocates a first in, first out queue. */
+glabel queueAlloc
     /* BA14 8000AE14 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BA18 8000AE18 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BA1C 8000AE1C AFA40018 */  sw         $a0, 0x18($sp)
@@ -4458,7 +4499,7 @@ glabel func_8000AE14
     /* BA6C 8000AE6C 8FBF0014 */  lw         $ra, 0x14($sp)
     /* BA70 8000AE70 03E00008 */  jr         $ra
     /* BA74 8000AE74 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8000AE14
+endlabel queueAlloc
 
 glabel func_8000AE78
     /* BA78 8000AE78 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -4471,7 +4512,8 @@ glabel func_8000AE78
     /* BA94 8000AE94 00000000 */   nop
 endlabel func_8000AE78
 
-glabel func_8000AE98
+/* Copies an item to the end of a queue. */
+glabel queuePush
     /* BA98 8000AE98 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BA9C 8000AE9C AFBF0014 */  sw         $ra, 0x14($sp)
     /* BAA0 8000AEA0 AFA5001C */  sw         $a1, 0x1C($sp)
@@ -4502,9 +4544,10 @@ glabel func_8000AE98
     /* BB00 8000AF00 8FBF0014 */  lw         $ra, 0x14($sp)
     /* BB04 8000AF04 03E00008 */  jr         $ra
     /* BB08 8000AF08 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8000AE98
+endlabel queuePush
 
-glabel func_8000AF0C
+/* Copies out and removes the first item of a queue. */
+glabel queuePop
     /* BB0C 8000AF0C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BB10 8000AF10 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BB14 8000AF14 00803825 */  or         $a3, $a0, $zero
@@ -4533,7 +4576,7 @@ glabel func_8000AF0C
     /* BB6C 8000AF6C 8FBF0014 */  lw         $ra, 0x14($sp)
     /* BB70 8000AF70 03E00008 */  jr         $ra
     /* BB74 8000AF74 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8000AF0C
+endlabel queuePop
 
 glabel func_8000AF78
     /* BB78 8000AF78 848E000A */  lh         $t6, 0xA($a0)
@@ -4551,7 +4594,8 @@ glabel func_8000AF88
     /* BB9C 8000AF9C 00000000 */   nop
 endlabel func_8000AF88
 
-glabel func_8000AFA0
+/* Next entry of a ring buffer. */
+glabel poolTakeNext
     /* BBA0 8000AFA0 84820006 */  lh         $v0, 0x6($a0)
     /* BBA4 8000AFA4 848F0004 */  lh         $t7, 0x4($a0)
     /* BBA8 8000AFA8 8C8E000C */  lw         $t6, 0xC($a0)
@@ -4568,7 +4612,7 @@ glabel func_8000AFA0
   .L8000AFD4:
     /* BBD4 8000AFD4 03E00008 */  jr         $ra
     /* BBD8 8000AFD8 00000000 */   nop
-endlabel func_8000AFA0
+endlabel poolTakeNext
 
 glabel func_8000AFDC
     /* BBDC 8000AFDC 848F0000 */  lh         $t7, 0x0($a0)

@@ -17,27 +17,27 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
+got_import objSetAnim, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
-got_import func_80024108, 0x2C
+got_import objAdvanceAnim, 0x2C
 got_import sqrtf, 0x30
 got_import gDLL_partfx, 0x34
 got_import gDLL_objfsa, 0x38
-got_import func_80035000, 0x3C
-got_import func_80031080, 0x40
-got_import func_80022338, 0x44
-got_import func_800233F4, 0x48
-got_import func_800162F8, 0x4C
+got_import objDrawModel, 0x3C
+got_import objRemoveFromGroup, 0x40
+got_import objDelete, 0x44
+got_import objNewPlacement, 0x48
+got_import sinTable, 0x4C
 got_import func_800162F4, 0x50
-got_import func_800213EC, 0x54
+got_import objCreate, 0x54
 got_import mathRnd, 0x58
-got_import func_8002674C, 0x5C
-got_import func_80026128, 0x60
-got_import func_80028D2C, 0x64
-got_import func_80031700, 0x68
+got_import objHitsOn, 0x5C
+got_import objSetAttack, 0x60
+got_import hitAddExtraObject, 0x64
+got_import objSendMessageToAll, 0x68
 got_import D_8008C950, 0x6C
 dll_gp_relocs
     .word WG_PollenPod_func_0
@@ -157,7 +157,7 @@ glabel WG_PollenPod_setup
 /* 0160 */ addiu  $t4, $zero, 0x1
 /* 0164 */ sb     $t4, 0x5($v0)
 /* 0168 */ swc1   $f6, 0x0($v0)
-/* 016C */ lw     $t9, GOT_func_80023D30($gp)
+/* 016C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0170 */ or     $a0, $s1, $zero
 /* 0174 */ or     $a1, $zero, $zero
 /* 0178 */ lui    $a2, 0x3F00
@@ -211,7 +211,7 @@ glabel WG_PollenPod_control
 /* 022C */ lw     $t1, 0x4($t7)
 /* 0230 */ sw     $at, 0x0($t6)
 /* 0234 */ sw     $t1, 0x4($t6)
-/* 0238 */ lw     $t9, GOT_func_80023914($gp)
+/* 0238 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 023C */ lw     $s4, 0xB8($s2)
 /* 0240 */ lw     $s0, 0x4C($s2)
 /* 0244 */ jalr   $t9
@@ -255,7 +255,7 @@ glabel WG_PollenPod_control
 /* 02D8 */ nop
 /* 02DC */ beqz   $v0, .L6A4
 /* 02E0 */ lw     $gp, 0x40($sp)
-/* 02E4 */ lw     $t9, GOT_func_80024108($gp)
+/* 02E4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 02E8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 02EC */ or     $a0, $s2, $zero
 /* 02F0 */ lw     $a1, 0x0($s3)
@@ -536,7 +536,7 @@ glabel WG_PollenPod_print
 /* 06FC */ lui    $at, 0x3F80
 /* 0700 */ bnel   $t7, $zero, .L724
 /* 0704 */ lw     $ra, 0x24($sp)
-/* 0708 */ lw     $t9, GOT_func_80035000($gp)
+/* 0708 */ lw     $t9, GOT_objDrawModel($gp)
 /* 070C */ mtc1   $at, $f18
 /* 0710 */ sw     $t8, 0x10($sp)
 /* 0714 */ jalr   $t9
@@ -558,7 +558,7 @@ glabel WG_PollenPod_free
 /* 0744 */ sw     $gp, 0x18($sp)
 /* 0748 */ sw     $a1, 0x2C($sp)
 /* 074C */ or     $a3, $a0, $zero
-/* 0750 */ lw     $t9, GOT_func_80031080($gp)
+/* 0750 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0754 */ lw     $t6, 0xB8($a3)
 /* 0758 */ sw     $a3, 0x28($sp)
 /* 075C */ or     $a0, $a3, $zero
@@ -570,7 +570,7 @@ glabel WG_PollenPod_free
 /* 0774 */ lw     $a0, 0xC8($a3)
 /* 0778 */ beqz   $a0, .L79C
 /* 077C */ nop
-/* 0780 */ lw     $t9, GOT_func_80022338($gp)
+/* 0780 */ lw     $t9, GOT_objDelete($gp)
 /* 0784 */ sw     $a3, 0x28($sp)
 /* 0788 */ jalr   $t9
 /* 078C */ nop
@@ -635,7 +635,7 @@ glabel WG_PollenPod_func_7F8
 /* 0854 */ addiu  $s6, $zero, 0xFF
 /* 0858 */ addiu  $s5, $zero, 0x1
 .L85C:
-/* 085C */ lw     $t9, GOT_func_800233F4($gp)
+/* 085C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0860 */ addiu  $a0, $zero, 0x24
 /* 0864 */ addiu  $a1, $zero, 0x47B
 /* 0868 */ jalr   $t9
@@ -643,7 +643,7 @@ glabel WG_PollenPod_func_7F8
 /* 0870 */ lw     $gp, 0x50($sp)
 /* 0874 */ or     $s0, $v0, $zero
 /* 0878 */ lh     $a0, 0x0($s2)
-/* 087C */ lw     $t9, GOT_func_800162F8($gp)
+/* 087C */ lw     $t9, GOT_sinTable($gp)
 /* 0880 */ jalr   $t9
 /* 0884 */ nop
 /* 0888 */ mul.s  $f4, $f0, $f24
@@ -669,7 +669,7 @@ glabel WG_PollenPod_func_7F8
 /* 08D8 */ addiu  $a1, $zero, 0x5
 /* 08DC */ addiu  $a2, $zero, -0x1
 /* 08E0 */ swc1   $f4, 0x10($s0)
-/* 08E4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 08E4 */ lw     $t9, GOT_objCreate($gp)
 /* 08E8 */ sw     $zero, 0x10($sp)
 /* 08EC */ addiu  $a3, $zero, -0x1
 /* 08F0 */ jalr   $t9
@@ -703,7 +703,7 @@ glabel WG_PollenPod_func_7F8
 /* 0960 */ lw     $gp, 0x50($sp)
 /* 0964 */ mov.s  $f20, $f0
 /* 0968 */ or     $a0, $s3, $zero
-/* 096C */ lw     $t9, GOT_func_800162F8($gp)
+/* 096C */ lw     $t9, GOT_sinTable($gp)
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
 /* 0978 */ mul.s  $f6, $f0, $f20
@@ -711,7 +711,7 @@ glabel WG_PollenPod_func_7F8
 /* 0980 */ or     $a0, $s1, $zero
 /* 0984 */ mul.s  $f8, $f6, $f22
 /* 0988 */ swc1   $f8, 0x24($s0)
-/* 098C */ lw     $t9, GOT_func_800162F8($gp)
+/* 098C */ lw     $t9, GOT_sinTable($gp)
 /* 0990 */ jalr   $t9
 /* 0994 */ nop
 /* 0998 */ mul.s  $f10, $f0, $f22
@@ -773,19 +773,19 @@ glabel WG_PollenPod_func_A20
 /* 0A6C */ sb     $zero, 0x5($s1)
 /* 0A70 */ or     $a0, $s0, $zero
 /* 0A74 */ swc1   $f4, 0x0($s1)
-/* 0A78 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A78 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A7C */ or     $a1, $zero, $zero
 /* 0A80 */ lui    $a2, 0x3F00
 /* 0A84 */ jalr   $t9
 /* 0A88 */ or     $a3, $zero, $zero
 /* 0A8C */ lw     $gp, 0x20($sp)
 /* 0A90 */ or     $a0, $s0, $zero
-/* 0A94 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0A94 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0A98 */ jalr   $t9
 /* 0A9C */ nop
 /* 0AA0 */ lw     $gp, 0x20($sp)
 .LAA4:
-/* 0AA4 */ lw     $t9, GOT_func_80026128($gp)
+/* 0AA4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0AA8 */ or     $a0, $s0, $zero
 /* 0AAC */ addiu  $a1, $zero, 0xA
 /* 0AB0 */ addiu  $a2, $zero, 0x1
@@ -799,7 +799,7 @@ glabel WG_PollenPod_func_A20
 /* 0AD0 */ addiu  $t0, $zero, 0x1
 /* 0AD4 */ or     $a0, $s0, $zero
 /* 0AD8 */ sb     $t0, 0x5E($t1)
-/* 0ADC */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0ADC */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0AE0 */ jalr   $t9
 /* 0AE4 */ nop
 /* 0AE8 */ lw     $t2, 0x2C($sp)
@@ -853,19 +853,19 @@ glabel WG_PollenPod_func_B44
 /* 0B9C */ or     $a0, $s0, $zero
 /* 0BA0 */ or     $a1, $zero, $zero
 /* 0BA4 */ swc1   $f4, 0x0($s1)
-/* 0BA8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0BA8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0BAC */ lui    $a2, 0x3F00
 /* 0BB0 */ or     $a3, $zero, $zero
 /* 0BB4 */ jalr   $t9
 /* 0BB8 */ nop
 /* 0BBC */ lw     $gp, 0x20($sp)
 /* 0BC0 */ or     $a0, $s0, $zero
-/* 0BC4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0BC4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0BC8 */ jalr   $t9
 /* 0BCC */ nop
 /* 0BD0 */ lw     $gp, 0x20($sp)
 .LBD4:
-/* 0BD4 */ lw     $t9, GOT_func_80026128($gp)
+/* 0BD4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0BD8 */ or     $a0, $s0, $zero
 /* 0BDC */ addiu  $a1, $zero, 0xA
 /* 0BE0 */ addiu  $a2, $zero, 0x1
@@ -879,7 +879,7 @@ glabel WG_PollenPod_func_B44
 /* 0C00 */ addiu  $t2, $zero, 0x1
 /* 0C04 */ or     $a0, $s0, $zero
 /* 0C08 */ sb     $t2, 0x5E($t3)
-/* 0C0C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0C0C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0C10 */ jalr   $t9
 /* 0C14 */ nop
 /* 0C18 */ lbu    $t4, 0x6($s1)
@@ -925,7 +925,7 @@ glabel WG_PollenPod_func_C60
 /* 0CAC */ lui    $a2, 0x3F00
 /* 0CB0 */ or     $a3, $zero, $zero
 /* 0CB4 */ swc1   $f4, 0x0($v1)
-/* 0CB8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0CB8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0CBC */ sw     $a0, 0x28($sp)
 /* 0CC0 */ sw     $v1, 0x20($sp)
 /* 0CC4 */ jalr   $t9
@@ -993,7 +993,7 @@ glabel WG_PollenPod_func_D64
 /* 0DAC */ beql   $t7, $zero, .LE3C
 /* 0DB0 */ lw     $t4, 0x54($s0)
 /* 0DB4 */ sb     $zero, 0x5($v0)
-/* 0DB8 */ lw     $t9, GOT_func_80031700($gp)
+/* 0DB8 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0DBC */ sw     $v1, 0x2C($sp)
 /* 0DC0 */ sw     $s0, 0x10($sp)
 /* 0DC4 */ jalr   $t9
@@ -1043,7 +1043,7 @@ glabel WG_PollenPod_func_D64
 /* 0E68 */ lbu    $t7, 0x36($s0)
 /* 0E6C */ bnel   $t7, $zero, .LE8C
 /* 0E70 */ or     $v0, $zero, $zero
-/* 0E74 */ lw     $t9, GOT_func_80022338($gp)
+/* 0E74 */ lw     $t9, GOT_objDelete($gp)
 /* 0E78 */ or     $a0, $s0, $zero
 /* 0E7C */ jalr   $t9
 /* 0E80 */ nop

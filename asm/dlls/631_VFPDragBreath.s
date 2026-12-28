@@ -15,22 +15,22 @@ dll_export VFPDragBreath_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026128, 0x10
+got_import objSetAttack, 0x10
 got_import dllLoad, 0x14
 got_import gDLL_expgfx, 0x18
 got_import gDLL_modgfx, 0x1C
 got_import dllFree, 0x20
 got_import D_8008C958, 0x24
-got_import func_800147EC, 0x28
+got_import bitTableGet, 0x28
 got_import mathRnd, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_800233F4, 0x34
+got_import objNewPlacement, 0x34
 got_import gDLL_amsfx, 0x38
-got_import func_800213EC, 0x3C
+got_import objCreate, 0x3C
 got_import vec3fRotate, 0x40
-got_import func_80025F40, 0x44
-got_import func_80014670, 0x48
-got_import func_80022338, 0x4C
+got_import objGetHit, 0x44
+got_import bitTableSet, 0x48
+got_import objDelete, 0x4C
 dll_gp_relocs
     .word VFPDragBreath_setup
     .word VFPDragBreath_control
@@ -83,7 +83,7 @@ glabel VFPDragBreath_setup
 /* 0078 */ addiu  $a2, $zero, 0x1
 /* 007C */ or     $a3, $zero, $zero
 /* 0080 */ swc1   $f8, 0x8($s0)
-/* 0084 */ lw     $t9, GOT_func_80026128($gp)
+/* 0084 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0088 */ sw     $v0, 0x2C($sp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
@@ -286,7 +286,7 @@ glabel VFPDragBreath_func_2C4
 /* 0330 */ nop
 /* 0334 */ subu   $t0, $t2, $t6
 /* 0338 */ sh     $t0, 0x0($v0)
-/* 033C */ lw     $t9, GOT_func_800147EC($gp)
+/* 033C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ bnez   $v0, .L3D0
@@ -324,7 +324,7 @@ glabel VFPDragBreath_func_2C4
 /* 03C8 */ nop
 /* 03CC */ lw     $gp, 0x28($sp)
 .L3D0:
-/* 03D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03D4 */ addiu  $a0, $zero, 0x522
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
@@ -340,7 +340,7 @@ glabel VFPDragBreath_func_2C4
 /* 0404 */ lbu    $t6, %lo(data_8)($t6)
 /* 0408 */ bnel   $t6, $t8, .L5D4
 /* 040C */ lw     $ra, 0x2C($sp)
-/* 0410 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0410 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0414 */ addiu  $a0, $zero, 0x24
 /* 0418 */ addiu  $a1, $zero, 0x3C5
 /* 041C */ jalr   $t9
@@ -375,7 +375,7 @@ glabel VFPDragBreath_func_2C4
 /* 0490 */ lw     $gp, 0x28($sp)
 /* 0494 */ lw     $t3, 0x30($s0)
 /* 0498 */ lb     $a2, 0xAC($s0)
-/* 049C */ lw     $t9, GOT_func_800213EC($gp)
+/* 049C */ lw     $t9, GOT_objCreate($gp)
 /* 04A0 */ lw     $a0, 0x58($sp)
 /* 04A4 */ addiu  $a1, $zero, 0x5
 /* 04A8 */ addiu  $a3, $zero, -0x1
@@ -471,7 +471,7 @@ glabel VFPDragBreath_func_5E4
 /* 05FC */ sw     $ra, 0x24($sp)
 /* 0600 */ sw     $gp, 0x20($sp)
 /* 0604 */ lw     $v0, 0xB8($s0)
-/* 0608 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0608 */ lw     $t9, GOT_bitTableGet($gp)
 /* 060C */ lh     $a0, 0x0($v0)
 /* 0610 */ jalr   $t9
 /* 0614 */ sw     $v0, 0x28($sp)
@@ -527,7 +527,7 @@ glabel VFPDragBreath_func_5E4
 /* 06DC */ nop
 /* 06E0 */ lw     $gp, 0x20($sp)
 .L6E4:
-/* 06E4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 06E4 */ lw     $t9, GOT_objGetHit($gp)
 /* 06E8 */ or     $a0, $s0, $zero
 /* 06EC */ or     $a1, $zero, $zero
 /* 06F0 */ or     $a2, $zero, $zero
@@ -537,14 +537,14 @@ glabel VFPDragBreath_func_5E4
 /* 0700 */ sra    $t7, $t6, 16
 /* 0704 */ beqz   $t7, .L740
 /* 0708 */ lw     $gp, 0x20($sp)
-/* 070C */ lw     $t9, GOT_func_800147EC($gp)
+/* 070C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0710 */ lw     $t8, 0x28($sp)
 /* 0714 */ jalr   $t9
 /* 0718 */ lh     $a0, 0x0($t8)
 /* 071C */ lw     $gp, 0x20($sp)
 /* 0720 */ lw     $t0, 0x28($sp)
 /* 0724 */ addiu  $t1, $zero, 0x1
-/* 0728 */ lw     $t9, GOT_func_80014670($gp)
+/* 0728 */ lw     $t9, GOT_bitTableSet($gp)
 /* 072C */ subu   $a1, $t1, $v0
 /* 0730 */ lh     $a0, 0x0($t0)
 /* 0734 */ jalr   $t9
@@ -596,7 +596,7 @@ glabel VFPDragBreath_func_754
 /* 07E0 */ lh     $t2, 0x6($v0)
 /* 07E4 */ bgtzl  $t2, .L800
 /* 07E8 */ lw     $ra, 0x1C($sp)
-/* 07EC */ lw     $t9, GOT_func_80022338($gp)
+/* 07EC */ lw     $t9, GOT_objDelete($gp)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ nop
 /* 07F8 */ lw     $gp, 0x18($sp)
@@ -635,7 +635,7 @@ glabel VFPDragBreath_func_80C
 /* 0870 */ nop
 /* 0874 */ subu   $t9, $t1, $t5
 /* 0878 */ sh     $t9, 0x0($v1)
-/* 087C */ lw     $t9, GOT_func_800147EC($gp)
+/* 087C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0880 */ lh     $a0, 0x2($v0)
 /* 0884 */ sw     $v0, 0x64($sp)
 /* 0888 */ jalr   $t9
@@ -675,7 +675,7 @@ glabel VFPDragBreath_func_80C
 /* 0910 */ nop
 /* 0914 */ lw     $gp, 0x28($sp)
 .L918:
-/* 0918 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0918 */ lw     $t9, GOT_bitTableGet($gp)
 /* 091C */ lw     $t1, 0x64($sp)
 /* 0920 */ jalr   $t9
 /* 0924 */ lh     $a0, 0x2($t1)
@@ -691,7 +691,7 @@ glabel VFPDragBreath_func_80C
 /* 094C */ lbu    $t8, %lo(data_8)($t8)
 /* 0950 */ bnel   $t8, $t6, .LB58
 /* 0954 */ lw     $ra, 0x2C($sp)
-/* 0958 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0958 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 095C */ addiu  $a0, $zero, 0x24
 /* 0960 */ addiu  $a1, $zero, 0x3C5
 /* 0964 */ jalr   $t9
@@ -726,7 +726,7 @@ glabel VFPDragBreath_func_80C
 /* 09D8 */ lw     $gp, 0x28($sp)
 /* 09DC */ lw     $t3, 0x30($s0)
 /* 09E0 */ lb     $a2, 0xAC($s0)
-/* 09E4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 09E4 */ lw     $t9, GOT_objCreate($gp)
 /* 09E8 */ lw     $a0, 0x60($sp)
 /* 09EC */ addiu  $a1, $zero, 0x5
 /* 09F0 */ addiu  $a3, $zero, -0x1

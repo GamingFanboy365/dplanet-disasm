@@ -5,22 +5,22 @@
 dll_header 10, 1, 1
 dll_ctor   minic_ctor
 dll_dtor   minic_dtor
-dll_export minic_func_34  # 0
-dll_export minic_func_DA4  # 1
-dll_export minic_func_1824  # 2
-dll_export minic_func_1F70  # 3
-dll_export minic_func_33C8  # 4
-dll_export minic_func_36D4  # 5
-dll_export minic_func_3658  # 6
+dll_export minicStart  # 0
+dll_export minicReset  # 1
+dll_export minicUpdate  # 2
+dll_export minicDraw  # 3
+dll_export minicFree  # 4
+dll_export minicSetSun  # 5
+dll_export minicSetActive  # 6
 dll_export minic_func_3710  # 7
 dll_export minic_func_3744  # 8
-dll_export minic_func_3778  # 9
+dll_export minicSetWind  # 9
 dll_header_end
 
 dll_got
 got_import D_80092A84, 0x10
 got_import gDLL_gameplay, 0x14
-got_import func_8003DA40, 0x18
+got_import texFree, 0x18
 got_import func_8003CD7C, 0x1C
 got_import mmAlloc, 0x20
 got_import mathRnd, 0x24
@@ -28,34 +28,34 @@ got_import sinCosF_A, 0x28
 got_import sinCosF_B, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_newday, 0x34
-got_import func_8001F81C, 0x38
+got_import lightGetAmbient, 0x38
 got_import gDLL_newfog, 0x3C
-got_import func_80003800, 0x40
-got_import func_8003E18C, 0x44
-got_import func_80041328, 0x48
-got_import func_80041118, 0x4C
-got_import func_800032C4, 0x50
-got_import func_800418E8, 0x54
-got_import func_80041480, 0x58
+got_import camGetView, 0x40
+got_import texSetup, 0x44
+got_import dlSetPrimColour, 0x48
+got_import dlSetOtherMode, 0x4C
+got_import camPushTransform, 0x50
+got_import dlTriangles, 0x54
+got_import dlSetEnvColour, 0x58
 got_import D_8008C950, 0x5C
 got_import mmFree, 0x60
 got_import sqrtf, 0x64
 dll_gp_relocs
     .word minic_ctor
-    .word minic_func_34
-    .word minic_func_DA4
-    .word minic_func_1824
-    .word minic_func_1F70
-    .word minic_func_33C8
-    .word minic_func_3658
-    .word minic_func_36D4
+    .word minicStart
+    .word minicReset
+    .word minicUpdate
+    .word minicDraw
+    .word minicFree
+    .word minicSetActive
+    .word minicSetSun
     .word minic_func_3710
     .word minic_func_3744
-    .word minic_func_3778
-    .word minic_func_3844
-    .word minic_func_3930
-    .word minic_func_3A1C
-    .word minic_func_3C38
+    .word minicSetWind
+    .word minicLoadSet1
+    .word minicLoadSet2
+    .word minicFreeTextures
+    .word minicAngle
 dll_data_relocs
 dll_got_end
 
@@ -78,8 +78,9 @@ glabel minic_dtor
 /* 002C */ jr     $ra
 /* 0030 */ nop
 
+# Starts, changes or ends a rain or snow record of ENVFXACT.
 # export 0
-glabel minic_func_34
+glabel minicStart
 /* 0034 */ lui    $gp, 0x0
 /* 0038 */ ori    $gp, $gp, 0x0
 /* 003C */ nop
@@ -292,7 +293,7 @@ glabel minic_func_34
 /* 035C */ lw     $a0, 0x90($v1)
 /* 0360 */ beql   $a0, $zero, .L380
 /* 0364 */ sw     $zero, 0x90($v1)
-/* 0368 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0368 */ lw     $t9, GOT_texFree($gp)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
 /* 0374 */ lw     $gp, 0x38($sp)
@@ -325,7 +326,7 @@ glabel minic_func_34
 /* 03D8 */ sb     $s1, 0x147($v1)
 /* 03DC */ lw     $t9, GOT_text($gp)
 /* 03E0 */ or     $a0, $s1, $zero
-/* 03E4 */ addiu  $t9, $t9, %lo(minic_func_3844)
+/* 03E4 */ addiu  $t9, $t9, %lo(minicLoadSet1)
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ lw     $gp, 0x38($sp)
@@ -343,7 +344,7 @@ glabel minic_func_34
 /* 0418 */ sb     $s1, 0x148($v1)
 /* 041C */ lw     $t9, GOT_text($gp)
 /* 0420 */ or     $a0, $s1, $zero
-/* 0424 */ addiu  $t9, $t9, %lo(minic_func_3930)
+/* 0424 */ addiu  $t9, $t9, %lo(minicLoadSet2)
 /* 0428 */ jalr   $t9
 /* 042C */ nop
 /* 0430 */ lw     $gp, 0x38($sp)
@@ -487,7 +488,7 @@ glabel minic_func_34
 /* 0634 */ sb     $s1, 0x147($v1)
 /* 0638 */ lw     $t9, GOT_text($gp)
 /* 063C */ or     $a0, $s1, $zero
-/* 0640 */ addiu  $t9, $t9, %lo(minic_func_3844)
+/* 0640 */ addiu  $t9, $t9, %lo(minicLoadSet1)
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ lw     $gp, 0x38($sp)
@@ -505,7 +506,7 @@ glabel minic_func_34
 /* 0674 */ sb     $s1, 0x148($v1)
 /* 0678 */ lw     $t9, GOT_text($gp)
 /* 067C */ or     $a0, $s1, $zero
-/* 0680 */ addiu  $t9, $t9, %lo(minic_func_3930)
+/* 0680 */ addiu  $t9, $t9, %lo(minicLoadSet2)
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
 /* 068C */ lw     $gp, 0x38($sp)
@@ -976,8 +977,9 @@ glabel minic_func_34
 /* 0D9C */ jr     $ra
 /* 0DA0 */ addiu  $sp, $sp, 0x90
 
+# Allocates and clears the data of the two layers.
 # export 1
-glabel minic_func_DA4
+glabel minicReset
 /* 0DA4 */ lui    $gp, 0x0
 /* 0DA8 */ ori    $gp, $gp, 0x0
 /* 0DAC */ nop
@@ -1671,8 +1673,9 @@ glabel minic_func_DA4
 /* 181C */ jr     $ra
 /* 1820 */ addiu  $sp, $sp, 0x108
 
+# Per frame: fades both layers in and out.
 # export 2
-glabel minic_func_1824
+glabel minicUpdate
 /* 1824 */ lui    $gp, 0x0
 /* 1828 */ ori    $gp, $gp, 0x0
 /* 182C */ nop
@@ -1739,7 +1742,7 @@ glabel minic_func_1824
 /* 1914 */ lw     $t9, GOT_text($gp)
 /* 1918 */ sb     $zero, 0x142($a0)
 /* 191C */ sw     $zero, 0x0($v1)
-/* 1920 */ addiu  $t9, $t9, %lo(minic_func_3A1C)
+/* 1920 */ addiu  $t9, $t9, %lo(minicFreeTextures)
 /* 1924 */ jalr   $t9
 /* 1928 */ nop
 /* 192C */ lw     $gp, 0x18($sp)
@@ -2178,8 +2181,9 @@ glabel minic_func_1824
 /* 1F68 */ jr     $ra
 /* 1F6C */ nop
 
+# Draws both layers with the light of sky and fog.
 # export 3
-glabel minic_func_1F70
+glabel minicDraw
 /* 1F70 */ lui    $gp, 0x0
 /* 1F74 */ ori    $gp, $gp, 0x0
 /* 1F78 */ nop
@@ -2256,7 +2260,7 @@ glabel minic_func_1F70
 /* 2090 */ lw     $gp, 0x44($sp)
 /* 2094 */ addiu  $a0, $sp, 0x8A
 /* 2098 */ addiu  $a1, $sp, 0x89
-/* 209C */ lw     $t9, GOT_func_8001F81C($gp)
+/* 209C */ lw     $t9, GOT_lightGetAmbient($gp)
 /* 20A0 */ addiu  $a2, $sp, 0x88
 /* 20A4 */ jalr   $t9
 /* 20A8 */ nop
@@ -2269,7 +2273,7 @@ glabel minic_func_1F70
 /* 20C4 */ jalr   $t9
 /* 20C8 */ nop
 /* 20CC */ lw     $gp, 0x44($sp)
-/* 20D0 */ lw     $t9, GOT_func_80003800($gp)
+/* 20D0 */ lw     $t9, GOT_camGetView($gp)
 /* 20D4 */ jalr   $t9
 /* 20D8 */ nop
 /* 20DC */ lw     $t2, 0x0($s5)
@@ -2552,7 +2556,7 @@ glabel minic_func_1F70
 /* 24E0 */ bne    $v1, $at, .L2550
 /* 24E4 */ or     $a0, $s7, $zero
 /* 24E8 */ lw     $t4, 0x0($s3)
-/* 24EC */ lw     $t9, GOT_func_8003E18C($gp)
+/* 24EC */ lw     $t9, GOT_texSetup($gp)
 /* 24F0 */ lui    $a3, 0x8000
 /* 24F4 */ lw     $a1, 0x90($t4)
 /* 24F8 */ sh     $v1, 0x8E($sp)
@@ -2567,7 +2571,7 @@ glabel minic_func_1F70
 /* 251C */ lw     $gp, 0x44($sp)
 /* 2520 */ or     $a0, $s7, $zero
 /* 2524 */ lwc1   $f8, 0xC4($t3)
-/* 2528 */ lw     $t9, GOT_func_80041328($gp)
+/* 2528 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 252C */ lbu    $a1, 0x8A($sp)
 /* 2530 */ trunc.w.s $f10, $f8
 /* 2534 */ lbu    $a2, 0x89($sp)
@@ -2579,7 +2583,7 @@ glabel minic_func_1F70
 /* 254C */ lw     $gp, 0x44($sp)
 .L2550:
 /* 2550 */ lw     $t5, 0x0($s3)
-/* 2554 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 2554 */ lw     $t9, GOT_texSetup($gp)
 /* 2558 */ lui    $a3, 0x8000
 /* 255C */ lw     $a1, 0x90($t5)
 /* 2560 */ sh     $v1, 0x8E($sp)
@@ -2593,7 +2597,7 @@ glabel minic_func_1F70
 /* 2580 */ lw     $gp, 0x44($sp)
 /* 2584 */ or     $a0, $s7, $zero
 /* 2588 */ lwc1   $f4, 0xC4($t2)
-/* 258C */ lw     $t9, GOT_func_80041328($gp)
+/* 258C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 2590 */ lbu    $a1, 0x8D($sp)
 /* 2594 */ trunc.w.s $f6, $f4
 /* 2598 */ lbu    $a2, 0x8C($sp)
@@ -2616,7 +2620,7 @@ glabel minic_func_1F70
 /* 25D8 */ ori    $t8, $t8, 0x4340
 /* 25DC */ sw     $t8, 0x4($v0)
 /* 25E0 */ sw     $t6, 0x0($v0)
-/* 25E4 */ lw     $t9, GOT_func_80041118($gp)
+/* 25E4 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 25E8 */ or     $a0, $s7, $zero
 /* 25EC */ jalr   $t9
 /* 25F0 */ nop
@@ -2629,7 +2633,7 @@ glabel minic_func_1F70
 /* 2608 */ ori    $t2, $t2, 0x4340
 /* 260C */ sw     $t2, 0x4($v0)
 /* 2610 */ sw     $t5, 0x0($v0)
-/* 2614 */ lw     $t9, GOT_func_80041118($gp)
+/* 2614 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 2618 */ or     $a0, $s7, $zero
 /* 261C */ jalr   $t9
 /* 2620 */ nop
@@ -2648,7 +2652,7 @@ glabel minic_func_1F70
 /* 2650 */ lw     $s0, 0x78($t4)
 /* 2654 */ bc1f   .L26C0
 /* 2658 */ addiu  $a2, $sp, 0xC4
-/* 265C */ lw     $t9, GOT_func_800032C4($gp)
+/* 265C */ lw     $t9, GOT_camPushTransform($gp)
 /* 2660 */ mtc1   $zero, $f10
 /* 2664 */ lui    $a3, 0x3F80
 /* 2668 */ sw     $zero, 0x14($sp)
@@ -2664,7 +2668,7 @@ glabel minic_func_1F70
 /* 2690 */ sw     $t3, 0x0($s7)
 /* 2694 */ sw     $t6, 0x4($v0)
 /* 2698 */ sw     $s5, 0x0($v0)
-/* 269C */ lw     $t9, GOT_func_800418E8($gp)
+/* 269C */ lw     $t9, GOT_dlTriangles($gp)
 /* 26A0 */ or     $a0, $s7, $zero
 /* 26A4 */ lw     $a1, 0xEC($sp)
 /* 26A8 */ jalr   $t9
@@ -2692,7 +2696,7 @@ glabel minic_func_1F70
 /* 26FC */ swc1   $f6, 0xD0($sp)
 /* 2700 */ lwc1   $f8, 0x48($v0)
 /* 2704 */ mtc1   $at, $f10
-/* 2708 */ lw     $t9, GOT_func_800032C4($gp)
+/* 2708 */ lw     $t9, GOT_camPushTransform($gp)
 /* 270C */ lui    $at, 0x8000
 /* 2710 */ add.s  $f4, $f8, $f10
 /* 2714 */ mtc1   $zero, $f8
@@ -2717,7 +2721,7 @@ glabel minic_func_1F70
 /* 2760 */ sw     $t2, 0x0($s7)
 /* 2764 */ sw     $s1, 0x4($v0)
 /* 2768 */ sw     $s5, 0x0($v0)
-/* 276C */ lw     $t9, GOT_func_800418E8($gp)
+/* 276C */ lw     $t9, GOT_dlTriangles($gp)
 /* 2770 */ or     $a0, $s7, $zero
 /* 2774 */ lw     $a1, 0xEC($sp)
 /* 2778 */ jalr   $t9
@@ -2744,7 +2748,7 @@ glabel minic_func_1F70
 /* 27C4 */ lui    $at, 0x3F80
 /* 27C8 */ swc1   $f4, 0xD0($sp)
 /* 27CC */ lwc1   $f6, 0x48($t7)
-/* 27D0 */ lw     $t9, GOT_func_800032C4($gp)
+/* 27D0 */ lw     $t9, GOT_camPushTransform($gp)
 /* 27D4 */ lw     $a1, 0x10C($sp)
 /* 27D8 */ add.s  $f10, $f6, $f8
 /* 27DC */ mtc1   $at, $f6
@@ -2770,7 +2774,7 @@ glabel minic_func_1F70
 /* 282C */ sw     $t3, 0x0($s7)
 /* 2830 */ sw     $s1, 0x4($v0)
 /* 2834 */ sw     $s5, 0x0($v0)
-/* 2838 */ lw     $t9, GOT_func_800418E8($gp)
+/* 2838 */ lw     $t9, GOT_dlTriangles($gp)
 /* 283C */ or     $a0, $s7, $zero
 /* 2840 */ lw     $a1, 0xEC($sp)
 /* 2844 */ jalr   $t9
@@ -2803,7 +2807,7 @@ glabel minic_func_1F70
 /* 28A4 */ sw     $v0, 0xBC($sp)
 .L28A8:
 /* 28A8 */ sw     $t9, 0x10($sp)
-/* 28AC */ lw     $t9, GOT_func_80041328($gp)
+/* 28AC */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 28B0 */ addiu  $v1, $v1, 0x3FD2
 /* 28B4 */ subu   $v1, $t2, $v1
 /* 28B8 */ lbu    $a3, 0x88($sp)
@@ -2814,7 +2818,7 @@ glabel minic_func_1F70
 /* 28CC */ lw     $gp, 0x44($sp)
 /* 28D0 */ addiu  $t7, $zero, 0xFF
 /* 28D4 */ sw     $t7, 0x10($sp)
-/* 28D8 */ lw     $t9, GOT_func_80041480($gp)
+/* 28D8 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 28DC */ or     $a0, $s7, $zero
 /* 28E0 */ addiu  $a1, $zero, 0xFF
 /* 28E4 */ addiu  $a2, $zero, 0xFF
@@ -2833,7 +2837,7 @@ glabel minic_func_1F70
 /* 2918 */ lwc1   $f4, %lo(data_1D4)($at)
 /* 291C */ lw     $at, GOT_data($gp)
 /* 2920 */ lw     $s0, 0x78($t6)
-/* 2924 */ addiu  $t9, $t9, %lo(minic_func_3C38)
+/* 2924 */ addiu  $t9, $t9, %lo(minicAngle)
 /* 2928 */ lwc1   $f6, %lo(data_1D8)($at)
 /* 292C */ lui    $at, 0x3F80
 /* 2930 */ mtc1   $at, $f8
@@ -2951,7 +2955,7 @@ glabel minic_func_1F70
 /* 2AD8 */ nop
 /* 2ADC */ lw     $v0, 0xE0($sp)
 /* 2AE0 */ mtc1   $at, $f0
-/* 2AE4 */ lw     $t9, GOT_func_800032C4($gp)
+/* 2AE4 */ lw     $t9, GOT_camPushTransform($gp)
 /* 2AE8 */ lwc1   $f4, 0xC($v0)
 /* 2AEC */ mtc1   $zero, $f8
 /* 2AF0 */ mfc1   $a3, $f0
@@ -3057,7 +3061,7 @@ glabel minic_func_1F70
 /* 2C6C */ lwc1   $f10, %lo(data_1D8)($at)
 /* 2C70 */ lui    $at, 0x447A
 /* 2C74 */ mtc1   $at, $f6
-/* 2C78 */ addiu  $t9, $t9, %lo(minic_func_3C38)
+/* 2C78 */ addiu  $t9, $t9, %lo(minicAngle)
 /* 2C7C */ or     $s5, $zero, $zero
 /* 2C80 */ or     $s6, $zero, $zero
 /* 2C84 */ swc1   $f14, 0xAC($sp)
@@ -3092,7 +3096,7 @@ glabel minic_func_1F70
 /* 2CF8 */ sra    $t9, $t2, 16
 /* 2CFC */ sw     $t9, 0x10($sp)
 /* 2D00 */ sh     $t9, 0x8E($sp)
-/* 2D04 */ lw     $t9, GOT_func_80041328($gp)
+/* 2D04 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 2D08 */ jalr   $t9
 /* 2D0C */ nop
 /* 2D10 */ lw     $gp, 0x44($sp)
@@ -3137,7 +3141,7 @@ glabel minic_func_1F70
 /* 2DA0 */ addiu  $a3, $zero, 0x10
 /* 2DA4 */ beql   $a1, $zero, .L2DE0
 /* 2DA8 */ lw     $v0, 0x0($s7)
-/* 2DAC */ lw     $t9, GOT_func_8003E18C($gp)
+/* 2DAC */ lw     $t9, GOT_texSetup($gp)
 /* 2DB0 */ sw     $zero, 0x10($sp)
 /* 2DB4 */ sw     $zero, 0x14($sp)
 /* 2DB8 */ sw     $zero, 0x18($sp)
@@ -3165,7 +3169,7 @@ glabel minic_func_1F70
 /* 2E0C */ sll    $t9, $s6, 4
 /* 2E10 */ or     $a0, $s7, $zero
 /* 2E14 */ addu   $a1, $t2, $t9
-/* 2E18 */ lw     $t9, GOT_func_800418E8($gp)
+/* 2E18 */ lw     $t9, GOT_dlTriangles($gp)
 /* 2E1C */ addiu  $a1, $a1, 0x80
 /* 2E20 */ addiu  $a2, $zero, 0x2
 /* 2E24 */ swc1   $f2, 0xB4($sp)
@@ -3232,7 +3236,7 @@ glabel minic_func_1F70
 /* 2F08 */ mtc1   $zero, $f4
 /* 2F0C */ swc1   $f14, 0xAC($sp)
 /* 2F10 */ addu   $t7, $t2, $t9
-/* 2F14 */ lw     $t9, GOT_func_800032C4($gp)
+/* 2F14 */ lw     $t9, GOT_camPushTransform($gp)
 /* 2F18 */ sh     $t7, 0xC4($sp)
 /* 2F1C */ swc1   $f12, 0xB0($sp)
 /* 2F20 */ swc1   $f2, 0xB4($sp)
@@ -3329,14 +3333,14 @@ glabel minic_func_1F70
 /* 307C */ bne    $fp, $t2, .L30A0
 /* 3080 */ addiu  $s0, $s0, 0x890
 /* 3084 */ sw     $t9, 0x10($sp)
-/* 3088 */ lw     $t9, GOT_func_80041328($gp)
+/* 3088 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 308C */ or     $a0, $s7, $zero
 /* 3090 */ addiu  $a1, $zero, 0xFF
 /* 3094 */ jalr   $t9
 /* 3098 */ addiu  $a3, $zero, 0x7F
 /* 309C */ lw     $gp, 0x44($sp)
 .L30A0:
-/* 30A0 */ lw     $t9, GOT_func_80041328($gp)
+/* 30A0 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 30A4 */ lw     $t7, 0x54($sp)
 /* 30A8 */ or     $a0, $s7, $zero
 /* 30AC */ addiu  $a1, $zero, 0xFF
@@ -3384,7 +3388,7 @@ glabel minic_func_1F70
 /* 3148 */ addiu  $a3, $zero, 0x4
 /* 314C */ beql   $a1, $zero, .L3170
 /* 3150 */ lw     $v0, 0x0($s7)
-/* 3154 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 3154 */ lw     $t9, GOT_texSetup($gp)
 /* 3158 */ sw     $zero, 0x10($sp)
 /* 315C */ sw     $zero, 0x14($sp)
 /* 3160 */ jalr   $t9
@@ -3403,7 +3407,7 @@ glabel minic_func_1F70
 /* 3190 */ sw     $t5, 0x0($v0)
 /* 3194 */ sw     $t7, 0x4($v0)
 /* 3198 */ lw     $t4, 0xEC($sp)
-/* 319C */ lw     $t9, GOT_func_800418E8($gp)
+/* 319C */ lw     $t9, GOT_dlTriangles($gp)
 /* 31A0 */ sll    $t3, $s6, 4
 /* 31A4 */ addu   $a1, $t4, $t3
 /* 31A8 */ addiu  $a1, $a1, 0x80
@@ -3431,7 +3435,7 @@ glabel minic_func_1F70
 /* 31F8 */ lui    $a3, 0x3F80
 /* 31FC */ lwc1   $f4, 0xC($t8)
 /* 3200 */ mtc1   $at, $f8
-/* 3204 */ lw     $t9, GOT_func_800032C4($gp)
+/* 3204 */ lw     $t9, GOT_camPushTransform($gp)
 /* 3208 */ swc1   $f4, 0xD0($sp)
 /* 320C */ lwc1   $f10, 0x10($t8)
 /* 3210 */ mtc1   $zero, $f4
@@ -3451,7 +3455,7 @@ glabel minic_func_1F70
 /* 3248 */ lw     $gp, 0x44($sp)
 /* 324C */ lw     $t2, 0x0($s3)
 /* 3250 */ addiu  $t1, $zero, 0x1
-/* 3254 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 3254 */ lw     $t9, GOT_texSetup($gp)
 /* 3258 */ lw     $a1, 0x8C($t2)
 /* 325C */ lui    $a3, 0x8000
 /* 3260 */ ori    $a3, $a3, 0x10
@@ -3465,7 +3469,7 @@ glabel minic_func_1F70
 /* 3280 */ lw     $gp, 0x44($sp)
 /* 3284 */ or     $a0, $s7, $zero
 /* 3288 */ lwc1   $f10, 0xC8($t9)
-/* 328C */ lw     $t9, GOT_func_80041328($gp)
+/* 328C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 3290 */ lbu    $a1, 0x8A($sp)
 /* 3294 */ trunc.w.s $f6, $f10
 /* 3298 */ lbu    $a2, 0x89($sp)
@@ -3496,7 +3500,7 @@ glabel minic_func_1F70
 /* 32F8 */ sw     $t5, 0x0($s7)
 /* 32FC */ sw     $t9, 0x4($v0)
 /* 3300 */ sw     $t2, 0x0($v0)
-/* 3304 */ lw     $t9, GOT_func_800418E8($gp)
+/* 3304 */ lw     $t9, GOT_dlTriangles($gp)
 /* 3308 */ lw     $a1, 0xE4($sp)
 /* 330C */ addiu  $a2, $zero, 0x2
 /* 3310 */ jalr   $t9
@@ -3551,8 +3555,9 @@ glabel minic_func_1F70
 /* 33C0 */ jr     $ra
 /* 33C4 */ addiu  $sp, $sp, 0x108
 
+# Frees textures and data.
 # export 4
-glabel minic_func_33C8
+glabel minicFree
 /* 33C8 */ lui    $gp, 0x0
 /* 33CC */ ori    $gp, $gp, 0x0
 /* 33D0 */ nop
@@ -3569,7 +3574,7 @@ glabel minic_func_33C8
 /* 33FC */ lw     $a0, 0x8C($a1)
 /* 3400 */ beql   $a0, $zero, .L3428
 /* 3404 */ or     $s0, $zero, $zero
-/* 3408 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3408 */ lw     $t9, GOT_texFree($gp)
 /* 340C */ jalr   $t9
 /* 3410 */ nop
 /* 3414 */ lw     $t6, 0x0($s1)
@@ -3583,7 +3588,7 @@ glabel minic_func_33C8
 /* 342C */ lw     $a0, 0x10($t7)
 /* 3430 */ beql   $a0, $zero, .L345C
 /* 3434 */ addiu  $s0, $s0, 0x4
-/* 3438 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3438 */ lw     $t9, GOT_texFree($gp)
 /* 343C */ jalr   $t9
 /* 3440 */ nop
 /* 3444 */ lw     $t8, 0x0($s1)
@@ -3602,7 +3607,7 @@ glabel minic_func_33C8
 /* 3470 */ lw     $a0, 0x50($t0)
 /* 3474 */ beql   $a0, $zero, .L34A0
 /* 3478 */ addiu  $s0, $s0, 0x4
-/* 347C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 347C */ lw     $t9, GOT_texFree($gp)
 /* 3480 */ jalr   $t9
 /* 3484 */ nop
 /* 3488 */ lw     $t1, 0x0($s1)
@@ -3673,7 +3678,7 @@ glabel minic_func_33C8
 .L3578:
 /* 3578 */ beql   $a0, $zero, .L35A0
 /* 357C */ lw     $a0, 0x90($a1)
-/* 3580 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3580 */ lw     $t9, GOT_texFree($gp)
 /* 3584 */ jalr   $t9
 /* 3588 */ nop
 /* 358C */ lw     $t8, 0x0($s1)
@@ -3684,7 +3689,7 @@ glabel minic_func_33C8
 .L35A0:
 /* 35A0 */ beql   $a0, $zero, .L35C8
 /* 35A4 */ lw     $a0, 0x14C($a1)
-/* 35A8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 35A8 */ lw     $t9, GOT_texFree($gp)
 /* 35AC */ jalr   $t9
 /* 35B0 */ nop
 /* 35B4 */ lw     $t9, 0x0($s1)
@@ -3733,8 +3738,9 @@ glabel minic_func_33C8
 /* 3650 */ jr     $ra
 /* 3654 */ addiu  $sp, $sp, 0x28
 
+# Switches a flag here and in the saved environment.
 # export 6
-glabel minic_func_3658
+glabel minicSetActive
 /* 3658 */ lui    $gp, 0x0
 /* 365C */ ori    $gp, $gp, 0x0
 /* 3660 */ nop
@@ -3769,8 +3775,9 @@ glabel minic_func_3658
 /* 36CC */ jr     $ra
 /* 36D0 */ nop
 
+# Direction and strength of the sun, from newdayUpdateLight.
 # export 5
-glabel minic_func_36D4
+glabel minicSetSun
 /* 36D4 */ lui    $gp, 0x0
 /* 36D8 */ ori    $gp, $gp, 0x0
 /* 36DC */ nop
@@ -3821,8 +3828,9 @@ glabel minic_func_3744
 /* 3770 */ jr     $ra
 /* 3774 */ nop
 
+# Two speeds from -50 to 50.
 # export 9
-glabel minic_func_3778
+glabel minicSetWind
 /* 3778 */ lui    $gp, 0x0
 /* 377C */ ori    $gp, $gp, 0x0
 /* 3780 */ nop
@@ -3881,7 +3889,8 @@ glabel minic_func_3778
 /* 383C */ jr     $ra
 /* 3840 */ nop
 
-glabel minic_func_3844
+# Loads one of 5 sets of 16 textures.
+glabel minicLoadSet1
 /* 3844 */ lui    $gp, 0x0
 /* 3848 */ ori    $gp, $gp, 0x0
 /* 384C */ nop
@@ -3917,7 +3926,7 @@ glabel minic_func_3844
 /* 38BC */ lw     $a0, 0x10($v0)
 /* 38C0 */ beql   $a0, $zero, .L38E4
 /* 38C4 */ sw     $zero, 0x10($v0)
-/* 38C8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 38C8 */ lw     $t9, GOT_texFree($gp)
 /* 38CC */ jalr   $t9
 /* 38D0 */ nop
 /* 38D4 */ lw     $t0, 0x0($s2)
@@ -3947,7 +3956,8 @@ glabel minic_func_3844
 /* 3928 */ jr     $ra
 /* 392C */ addiu  $sp, $sp, 0x30
 
-glabel minic_func_3930
+# Loads one of 4 sets of 8 textures.
+glabel minicLoadSet2
 /* 3930 */ lui    $gp, 0x0
 /* 3934 */ ori    $gp, $gp, 0x0
 /* 3938 */ nop
@@ -3983,7 +3993,7 @@ glabel minic_func_3930
 /* 39A8 */ lw     $a0, 0x50($v0)
 /* 39AC */ beql   $a0, $zero, .L39D0
 /* 39B0 */ sw     $zero, 0x50($v0)
-/* 39B4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 39B4 */ lw     $t9, GOT_texFree($gp)
 /* 39B8 */ jalr   $t9
 /* 39BC */ nop
 /* 39C0 */ lw     $t0, 0x0($s2)
@@ -4013,7 +4023,8 @@ glabel minic_func_3930
 /* 3A14 */ jr     $ra
 /* 3A18 */ addiu  $sp, $sp, 0x30
 
-glabel minic_func_3A1C
+# Frees the textures at the end of the effect.
+glabel minicFreeTextures
 /* 3A1C */ lui    $gp, 0x0
 /* 3A20 */ ori    $gp, $gp, 0x0
 /* 3A24 */ nop
@@ -4031,7 +4042,7 @@ glabel minic_func_3A1C
 /* 3A54 */ lw     $a0, 0x8C($v0)
 /* 3A58 */ beql   $a0, $zero, .L3A80
 /* 3A5C */ or     $s0, $zero, $zero
-/* 3A60 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3A60 */ lw     $t9, GOT_texFree($gp)
 /* 3A64 */ jalr   $t9
 /* 3A68 */ nop
 /* 3A6C */ lw     $t6, 0x0($s2)
@@ -4045,7 +4056,7 @@ glabel minic_func_3A1C
 /* 3A84 */ lw     $a0, 0x10($t7)
 /* 3A88 */ beql   $a0, $zero, .L3AB4
 /* 3A8C */ addiu  $s0, $s0, 0x4
-/* 3A90 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3A90 */ lw     $t9, GOT_texFree($gp)
 /* 3A94 */ jalr   $t9
 /* 3A98 */ nop
 /* 3A9C */ lw     $t8, 0x0($s2)
@@ -4065,7 +4076,7 @@ glabel minic_func_3A1C
 /* 3ACC */ lw     $a0, 0x50($t0)
 /* 3AD0 */ beql   $a0, $zero, .L3AFC
 /* 3AD4 */ addiu  $s0, $s0, 0x4
-/* 3AD8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3AD8 */ lw     $t9, GOT_texFree($gp)
 /* 3ADC */ jalr   $t9
 /* 3AE0 */ nop
 /* 3AE4 */ lw     $t1, 0x0($s2)
@@ -4162,7 +4173,8 @@ glabel minic_func_3A1C
 /* 3C30 */ jr     $ra
 /* 3C34 */ addiu  $sp, $sp, 0x28
 
-glabel minic_func_3C38
+# Cosine of the angle between two vectors, and its sign.
+glabel minicAngle
 /* 3C38 */ lui    $gp, 0x0
 /* 3C3C */ ori    $gp, $gp, 0x0
 /* 3C40 */ nop

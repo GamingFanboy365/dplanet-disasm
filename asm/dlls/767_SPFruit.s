@@ -15,14 +15,14 @@ dll_export SPFruit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80031238, 0x14
+got_import objGetPlayer, 0x10
+got_import objFindNearestInGroup, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_8001125C, 0x1C
+got_import joyMaskButtons, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80024108, 0x24
+got_import objAdvanceAnim, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word SPFruit_setup
     .word SPFruit_control
@@ -86,7 +86,7 @@ glabel SPFruit_control
 /* 009C */ sw     $ra, 0x24($sp)
 /* 00A0 */ sw     $gp, 0x20($sp)
 /* 00A4 */ sw     $s0, 0x18($sp)
-/* 00A8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00A8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00AC */ lw     $t6, 0x4C($s1)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ sw     $t6, 0x34($sp)
@@ -99,7 +99,7 @@ glabel SPFruit_control
 /* 00D0 */ lw     $t7, 0x0($s0)
 /* 00D4 */ bnel   $t7, $zero, .L1A0
 /* 00D8 */ lbu    $t4, 0xAF($s1)
-/* 00DC */ lw     $t9, GOT_func_80031238($gp)
+/* 00DC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 00E0 */ addiu  $a0, $zero, 0xA
 /* 00E4 */ or     $a1, $s1, $zero
 /* 00E8 */ jalr   $t9
@@ -243,14 +243,14 @@ glabel SPFruit_control
 /* 02F8 */ nop
 /* 02FC */ lw     $gp, 0x20($sp)
 .L300:
-/* 0300 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0300 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0304 */ or     $a0, $zero, $zero
 /* 0308 */ ori    $a1, $zero, 0x8000
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x20($sp)
 .L318:
-/* 0318 */ lw     $t9, GOT_func_80024108($gp)
+/* 0318 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 031C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0320 */ lui    $a1, 0x3BA3
 /* 0324 */ ori    $a1, $a1, 0xD70A
@@ -318,7 +318,7 @@ glabel SPFruit_print
 /* 03FC */ lw     $gp, 0x20($sp)
 /* 0400 */ lw     $a0, 0x40($sp)
 .L404:
-/* 0404 */ lw     $t9, GOT_func_80035000($gp)
+/* 0404 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0408 */ lui    $at, 0x3F80
 /* 040C */ mtc1   $at, $f4
 /* 0410 */ lw     $t6, 0x50($sp)

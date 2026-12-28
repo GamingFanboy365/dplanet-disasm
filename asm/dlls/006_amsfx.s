@@ -5,62 +5,62 @@
 dll_header 21, 1, 1
 dll_ctor   amsfx_ctor
 dll_dtor   amsfx_dtor
-dll_export amsfx_func_338  # 0
+dll_export amSfxUpdate  # 0
 dll_export amsfx_func_480  # 1
-dll_export amsfx_func_48C  # 2
-dll_export amsfx_func_7E4  # 3
-dll_export amsfx_func_860  # 4
-dll_export amsfx_func_954  # 5
-dll_export amsfx_func_A1C  # 6
-dll_export amsfx_func_A6C  # 7
-dll_export amsfx_func_B48  # 8
-dll_export amsfx_func_BBC  # 9
+dll_export amSfxPlay  # 2
+dll_export amSfxSetGroupVolume  # 3
+dll_export amSfxSetVolume  # 4
+dll_export amSfxSetSpeed  # 5
+dll_export amSfxStop  # 6
+dll_export amSfxStopObject  # 7
+dll_export amSfxIsPlaying  # 8
+dll_export amSfxFindObjects  # 9
 dll_export amsfx_func_DCC  # 10
-dll_export amsfx_func_DE8  # 11
-dll_export amsfx_func_EE4  # 12
-dll_export amsfx_func_F2C  # 13
-dll_export amsfx_func_10D0  # 14
+dll_export amSfxGetDef  # 11
+dll_export amSfxFlushCache  # 12
+dll_export amSfxPlayRaw  # 13
+dll_export amSfxPlayFromTrigger  # 14
 dll_export amSfxControl  # 15
-dll_export amsfx_func_1218  # 16
-dll_export amsfx_func_1504  # 17
-dll_export amsfx_func_16E0  # 18
-dll_export amsfx_func_1C10  # 19
+dll_export amSfxFreeObject  # 16
+dll_export amSfxDoppler  # 17
+dll_export amSfxUpdateWater  # 18
+dll_export amSfxSetWaterMute  # 19
 dll_export amSfxSetPitch  # 20
 dll_header_end
 
 dll_got
-got_import func_80064780, 0x10
+got_import sndpInit, 0x10
 got_import queueLoadFile, 0x14
 got_import mmAlloc, 0x18
-got_import func_800126E0, 0x1C
-got_import func_800372C8, 0x20
-got_import func_80066AC4, 0x24
+got_import queueReadFilePart, 0x1C
+got_import romFileAddress, 0x20
+got_import alBnkfNew, 0x24
 got_import mmFree, 0x28
-got_import func_80000B40, 0x2C
+got_import acacheInit, 0x2C
 got_import bzero, 0x30
-got_import func_800675EC, 0x34
-got_import func_800663E0, 0x38
-got_func   amsfx_func_DE8, 0x3C
-got_import func_80012464, 0x40
+got_import mpegGetState, 0x34
+got_import sndpGetState, 0x38
+got_func   amSfxGetDef, 0x3C
+got_import mpegPlayTrack, 0x40
 got_import func_80067650, 0x44
 got_import sndpAllocate, 0x48
 got_import bcopy, 0x4C
-got_import func_80066978, 0x50
+got_import sndpSetGroupVolume, 0x50
 got_import sndpSetParam, 0x54
-got_import func_80004464, 0x58
-got_import func_80000DA4, 0x5C
-got_import func_80000D50, 0x60
-got_func   amsfx_func_48C, 0x64
-got_import func_80003860, 0x68
-got_import func_800048D4, 0x6C
+got_import objGetWorldPosition, 0x58
+got_import acacheFetch, 0x5C
+got_import acacheFlush, 0x60
+got_func   amSfxPlay, 0x64
+got_import camGetForSound, 0x68
+got_import camCalcWorldPlace, 0x6C
 got_import sqrtf, 0x70
-got_func   amsfx_func_954, 0x74
-got_func   amsfx_func_A1C, 0x78
-got_func   amsfx_func_860, 0x7C
-got_import func_80023914, 0x80
-got_import func_80044810, 0x84
-got_import func_80003800, 0x88
-got_import func_8001621C, 0x8C
+got_func   amSfxSetSpeed, 0x74
+got_func   amSfxStop, 0x78
+got_func   amSfxSetVolume, 0x7C
+got_import objGetPlayer, 0x80
+got_import trackGetMapAt, 0x84
+got_import camGetView, 0x88
+got_import vec3fDistance, 0x8C
 got_import func_80044A20, 0x90
 got_import func_8006758C, 0x94
 got_import sndpStop, 0x98
@@ -73,32 +73,32 @@ got_import coss2, 0xB0
 dll_gp_relocs
     .word amsfx_ctor
     .word amsfx_dtor
-    .word amsfx_func_338
-    .word amsfx_func_48C
-    .word amsfx_func_7E4
-    .word amsfx_func_860
-    .word amsfx_func_954
-    .word amsfx_func_A1C
-    .word amsfx_func_A6C
-    .word amsfx_func_B48
-    .word amsfx_func_BBC
-    .word amsfx_func_DE8
-    .word amsfx_func_EE4
-    .word amsfx_func_F2C
-    .word amsfx_func_10D0
+    .word amSfxUpdate
+    .word amSfxPlay
+    .word amSfxSetGroupVolume
+    .word amSfxSetVolume
+    .word amSfxSetSpeed
+    .word amSfxStop
+    .word amSfxStopObject
+    .word amSfxIsPlaying
+    .word amSfxFindObjects
+    .word amSfxGetDef
+    .word amSfxFlushCache
+    .word amSfxPlayRaw
+    .word amSfxPlayFromTrigger
     .word amSfxControl
-    .word amsfx_func_1218
+    .word amSfxFreeObject
     .word amSfxSetPitch
-    .word amsfx_func_1504
-    .word amsfx_func_16E0
-    .word amsfx_func_1C10
-    .word amsfx_func_1C38
-    .word amsfx_func_1D58
-    .word amsfx_func_1E64
-    .word amsfx_func_1F78
-    .word amsfx_func_2240
-    .word amsfx_func_22FC
-    .word amsfx_func_2438
+    .word amSfxDoppler
+    .word amSfxUpdateWater
+    .word amSfxSetWaterMute
+    .word amSfxFindWater
+    .word amSfxNewHandle
+    .word amSfxFreeHandle
+    .word amSfxUpdate3d
+    .word amSfxGetOffset
+    .word amSfxCalcVolume
+    .word amSfxCalcPan
 dll_data_relocs
 dll_got_end
 
@@ -117,7 +117,7 @@ glabel amsfx_ctor
 /* 0024 */ sh     $t9, 0x40($sp)
 /* 0028 */ sw     $zero, %lo(bss_14)($at)
 /* 002C */ lw     $at, GOT_bss($gp)
-/* 0030 */ lw     $t9, GOT_func_80064780($gp)
+/* 0030 */ lw     $t9, GOT_sndpInit($gp)
 /* 0034 */ addiu  $t6, $zero, 0x96
 /* 0038 */ sw     $zero, %lo(bss_18)($at)
 /* 003C */ lw     $at, GOT_bss($gp)
@@ -161,19 +161,19 @@ glabel amsfx_ctor
 /* 00D4 */ lw     $a2, 0x48($sp)
 /* 00D8 */ addiu  $v1, $v1, %lo(bss_0)
 /* 00DC */ sw     $v0, 0x0($v1)
-/* 00E0 */ lw     $t9, GOT_func_800126E0($gp)
+/* 00E0 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x20($sp)
 /* 00F0 */ lw     $t2, 0x4C($sp)
 /* 00F4 */ addiu  $a0, $zero, 0x3
-/* 00F8 */ lw     $t9, GOT_func_800372C8($gp)
+/* 00F8 */ lw     $t9, GOT_romFileAddress($gp)
 /* 00FC */ lw     $a1, 0x4($t2)
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
 /* 0108 */ lw     $gp, 0x20($sp)
 /* 010C */ or     $a1, $v0, $zero
-/* 0110 */ lw     $t9, GOT_func_80066AC4($gp)
+/* 0110 */ lw     $t9, GOT_alBnkfNew($gp)
 /* 0114 */ lw     $a0, GOT_bss($gp)
 /* 0118 */ jalr   $t9
 /* 011C */ lw     $a0, %lo(bss_0)($a0)
@@ -186,7 +186,7 @@ glabel amsfx_ctor
 /* 0134 */ lw     $gp, 0x20($sp)
 /* 0138 */ addiu  $a0, $zero, 0x1
 /* 013C */ addiu  $a1, $zero, 0x40
-/* 0140 */ lw     $t9, GOT_func_80000B40($gp)
+/* 0140 */ lw     $t9, GOT_acacheInit($gp)
 /* 0144 */ addiu  $a2, $zero, 0xE
 /* 0148 */ addiu  $a3, $zero, 0x40
 /* 014C */ jalr   $t9
@@ -285,7 +285,7 @@ glabel amsfx_dtor
 /* 02B4 */ addiu  $s1, $s1, 0x1
 /* 02B8 */ lw     $t9, GOT_text($gp)
 /* 02BC */ or     $a0, $s1, $zero
-/* 02C0 */ addiu  $t9, $t9, %lo(amsfx_func_1E64)
+/* 02C0 */ addiu  $t9, $t9, %lo(amSfxFreeHandle)
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x20($sp)
@@ -318,8 +318,9 @@ glabel amsfx_dtor
 /* 0330 */ jr     $ra
 /* 0334 */ addiu  $sp, $sp, 0x28
 
+# Per frame: distance and panning, frees finished sounds.
 # export 0
-glabel amsfx_func_338
+glabel amSfxUpdate
 /* 0338 */ lui    $gp, 0x0
 /* 033C */ ori    $gp, $gp, 0x0
 /* 0340 */ nop
@@ -333,7 +334,7 @@ glabel amsfx_func_338
 /* 0360 */ sw     $s1, 0x1C($sp)
 /* 0364 */ sw     $s0, 0x18($sp)
 /* 0368 */ lw     $t9, GOT_text($gp)
-/* 036C */ addiu  $t9, $t9, %lo(amsfx_func_1F78)
+/* 036C */ addiu  $t9, $t9, %lo(amSfxUpdate3d)
 /* 0370 */ jalr   $t9
 /* 0374 */ nop
 /* 0378 */ lw     $gp, 0x30($sp)
@@ -364,7 +365,7 @@ glabel amsfx_func_338
 /* 03D8 */ lw     $t5, 0x0($s5)
 /* 03DC */ lw     $t9, GOT_text($gp)
 /* 03E0 */ or     $a0, $s1, $zero
-/* 03E4 */ addiu  $t9, $t9, %lo(amsfx_func_1E64)
+/* 03E4 */ addiu  $t9, $t9, %lo(amSfxFreeHandle)
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ b      .L444
@@ -372,7 +373,7 @@ glabel amsfx_func_338
 .L3F8:
 /* 03F8 */ bne    $a0, $s4, .L424
 /* 03FC */ nop
-/* 0400 */ lw     $t9, GOT_func_800675EC($gp)
+/* 0400 */ lw     $t9, GOT_mpegGetState($gp)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ bnez   $v0, .L444
@@ -382,7 +383,7 @@ glabel amsfx_func_338
 /* 041C */ b      .L444
 /* 0420 */ sw     $s3, 0x1C($t2)
 .L424:
-/* 0424 */ lw     $t9, GOT_func_800663E0($gp)
+/* 0424 */ lw     $t9, GOT_sndpGetState($gp)
 /* 0428 */ jalr   $t9
 /* 042C */ nop
 /* 0430 */ bnez   $v0, .L444
@@ -415,8 +416,9 @@ glabel amsfx_func_480
 /* 0484 */ jr     $ra
 /* 0488 */ nop
 
+# Plays a sound of the table for an object with a volume; returns or stores a handle.
 # export 2
-glabel amsfx_func_48C
+glabel amSfxPlay
 /* 048C */ lui    $gp, 0x0
 /* 0490 */ ori    $gp, $gp, 0x0
 /* 0494 */ nop
@@ -440,7 +442,7 @@ glabel amsfx_func_48C
 /* 04DC */ b      .L7D0
 /* 04E0 */ or     $v0, $zero, $zero
 .L4E4:
-/* 04E4 */ lw     $t9, GOT_amsfx_func_DE8($gp)
+/* 04E4 */ lw     $t9, GOT_amSfxGetDef($gp)
 /* 04E8 */ andi   $a0, $s1, 0xFFFF
 /* 04EC */ addiu  $a1, $sp, 0x58
 /* 04F0 */ jalr   $t9
@@ -462,7 +464,7 @@ glabel amsfx_func_48C
 /* 0528 */ lw     $t9, GOT_text($gp)
 /* 052C */ or     $a0, $s1, $zero
 /* 0530 */ lw     $a1, 0x78($sp)
-/* 0534 */ addiu  $t9, $t9, %lo(amsfx_func_1D58)
+/* 0534 */ addiu  $t9, $t9, %lo(amSfxNewHandle)
 /* 0538 */ jalr   $t9
 /* 053C */ lw     $a2, 0x7C($sp)
 /* 0540 */ lw     $t3, 0x0($s0)
@@ -490,7 +492,7 @@ glabel amsfx_func_48C
 /* 0598 */ lw     $t9, GOT_text($gp)
 /* 059C */ addiu  $t4, $sp, 0x46
 /* 05A0 */ sw     $t4, 0x10($sp)
-/* 05A4 */ addiu  $t9, $t9, %lo(amsfx_func_2240)
+/* 05A4 */ addiu  $t9, $t9, %lo(amSfxGetOffset)
 /* 05A8 */ jalr   $t9
 /* 05AC */ addiu  $a3, $sp, 0x4C
 /* 05B0 */ lw     $gp, 0x30($sp)
@@ -499,7 +501,7 @@ glabel amsfx_func_48C
 /* 05BC */ lw     $t9, GOT_text($gp)
 /* 05C0 */ lwc1   $f12, 0x54($sp)
 /* 05C4 */ lwc1   $f14, 0x50($sp)
-/* 05C8 */ addiu  $t9, $t9, %lo(amsfx_func_22FC)
+/* 05C8 */ addiu  $t9, $t9, %lo(amSfxCalcVolume)
 /* 05CC */ lw     $a2, 0x4C($sp)
 /* 05D0 */ jalr   $t9
 /* 05D4 */ addiu  $a3, $sp, 0x58
@@ -542,7 +544,7 @@ glabel amsfx_func_48C
 /* 0660 */ addu   $t3, $t9, $t1
 /* 0664 */ sw     $t6, 0x1C($t3)
 /* 0668 */ lhu    $a0, 0x58($sp)
-/* 066C */ lw     $t9, GOT_func_80012464($gp)
+/* 066C */ lw     $t9, GOT_mpegPlayTrack($gp)
 /* 0670 */ sw     $t1, 0x3C($sp)
 /* 0674 */ andi   $t2, $a0, 0x7FFF
 /* 0678 */ jalr   $t9
@@ -644,8 +646,9 @@ glabel amsfx_func_48C
 /* 07DC */ jr     $ra
 /* 07E0 */ addiu  $sp, $sp, 0x68
 
+# Volume of the sound group from the options.
 # export 3
-glabel amsfx_func_7E4
+glabel amSfxSetGroupVolume
 /* 07E4 */ lui    $gp, 0x0
 /* 07E8 */ ori    $gp, $gp, 0x0
 /* 07EC */ nop
@@ -664,7 +667,7 @@ glabel amsfx_func_7E4
 /* 0820 */ or     $s0, $zero, $zero
 /* 0824 */ addiu  $s2, $zero, 0x1
 .L828:
-/* 0828 */ lw     $t9, GOT_func_80066978($gp)
+/* 0828 */ lw     $t9, GOT_sndpSetGroupVolume($gp)
 /* 082C */ andi   $a0, $s0, 0xFF
 /* 0830 */ andi   $a1, $s1, 0xFFFF
 /* 0834 */ jalr   $t9
@@ -679,8 +682,9 @@ glabel amsfx_func_7E4
 /* 0858 */ jr     $ra
 /* 085C */ addiu  $sp, $sp, 0x28
 
+# Volume of a playing sound.
 # export 4
-glabel amsfx_func_860
+glabel amSfxSetVolume
 /* 0860 */ lui    $gp, 0x0
 /* 0864 */ ori    $gp, $gp, 0x0
 /* 0868 */ nop
@@ -746,8 +750,9 @@ glabel amsfx_func_860
 /* 094C */ jr     $ra
 /* 0950 */ nop
 
+# Pitch of a playing sound times the pitch of the table.
 # export 5
-glabel amsfx_func_954
+glabel amSfxSetSpeed
 /* 0954 */ lui    $gp, 0x0
 /* 0958 */ ori    $gp, $gp, 0x0
 /* 095C */ nop
@@ -802,8 +807,9 @@ glabel amsfx_func_954
 /* 0A14 */ jr     $ra
 /* 0A18 */ nop
 
+# Stops a sound by its handle.
 # export 6
-glabel amsfx_func_A1C
+glabel amSfxStop
 /* 0A1C */ lui    $gp, 0x0
 /* 0A20 */ ori    $gp, $gp, 0x0
 /* 0A24 */ nop
@@ -816,7 +822,7 @@ glabel amsfx_func_A1C
 /* 0A40 */ bnel   $at, $zero, .LA60
 /* 0A44 */ lw     $ra, 0x1C($sp)
 /* 0A48 */ lw     $t9, GOT_text($gp)
-/* 0A4C */ addiu  $t9, $t9, %lo(amsfx_func_1E64)
+/* 0A4C */ addiu  $t9, $t9, %lo(amSfxFreeHandle)
 /* 0A50 */ jalr   $t9
 /* 0A54 */ nop
 /* 0A58 */ lw     $gp, 0x18($sp)
@@ -826,8 +832,9 @@ glabel amsfx_func_A1C
 /* 0A64 */ jr     $ra
 /* 0A68 */ nop
 
+# Stops all sounds of an object.
 # export 7
-glabel amsfx_func_A6C
+glabel amSfxStopObject
 /* 0A6C */ lui    $gp, 0x0
 /* 0A70 */ ori    $gp, $gp, 0x0
 /* 0A74 */ nop
@@ -866,7 +873,7 @@ glabel amsfx_func_A6C
 /* 0AF4 */ addiu  $s0, $s0, 0x1
 /* 0AF8 */ lw     $t9, GOT_text($gp)
 /* 0AFC */ or     $a0, $s0, $zero
-/* 0B00 */ addiu  $t9, $t9, %lo(amsfx_func_1E64)
+/* 0B00 */ addiu  $t9, $t9, %lo(amSfxFreeHandle)
 /* 0B04 */ jalr   $t9
 /* 0B08 */ nop
 /* 0B0C */ lw     $gp, 0x28($sp)
@@ -887,8 +894,9 @@ glabel amsfx_func_A6C
 /* 0B40 */ jr     $ra
 /* 0B44 */ addiu  $sp, $sp, 0x30
 
+# Is this handle a sound that still plays?
 # export 8
-glabel amsfx_func_B48
+glabel amSfxIsPlaying
 /* 0B48 */ lui    $gp, 0x0
 /* 0B4C */ ori    $gp, $gp, 0x0
 /* 0B50 */ nop
@@ -923,8 +931,9 @@ glabel amsfx_func_B48
 /* 0BB4 */ jr     $ra
 /* 0BB8 */ nop
 
+# Lists objects with sounds of at least a given volume within a distance.
 # export 9
-glabel amsfx_func_BBC
+glabel amSfxFindObjects
 /* 0BBC */ lui    $gp, 0x0
 /* 0BC0 */ ori    $gp, $gp, 0x0
 /* 0BC4 */ nop
@@ -993,7 +1002,7 @@ glabel amsfx_func_BBC
 .LCAC:
 /* 0CAC */ beq    $s3, $s6, .LD50
 /* 0CB0 */ lw     $a0, 0x88($sp)
-/* 0CB4 */ lw     $t9, GOT_func_80004464($gp)
+/* 0CB4 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 0CB8 */ mtc1   $s3, $f4
 /* 0CBC */ addiu  $a1, $sp, 0x74
 /* 0CC0 */ addiu  $a2, $sp, 0x70
@@ -1003,7 +1012,7 @@ glabel amsfx_func_BBC
 /* 0CD0 */ lw     $gp, 0x3C($sp)
 /* 0CD4 */ or     $a0, $s0, $zero
 /* 0CD8 */ addiu  $a1, $sp, 0x68
-/* 0CDC */ lw     $t9, GOT_func_80004464($gp)
+/* 0CDC */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 0CE0 */ addiu  $a2, $sp, 0x64
 /* 0CE4 */ addiu  $a3, $sp, 0x60
 /* 0CE8 */ jalr   $t9
@@ -1079,8 +1088,9 @@ glabel amsfx_func_DCC
 /* 0DE0 */ jr     $ra
 /* 0DE4 */ nop
 
+# Reads the 14 byte record of a sound through a cache, with default values.
 # export 11
-glabel amsfx_func_DE8
+glabel amSfxGetDef
 /* 0DE8 */ lui    $gp, 0x0
 /* 0DEC */ ori    $gp, $gp, 0x0
 /* 0DF0 */ nop
@@ -1107,7 +1117,7 @@ glabel amsfx_func_DE8
 /* 0E40 */ b      .LED4
 /* 0E44 */ or     $v0, $zero, $zero
 .LE48:
-/* 0E48 */ lw     $t9, GOT_func_80000DA4($gp)
+/* 0E48 */ lw     $t9, GOT_acacheFetch($gp)
 /* 0E4C */ lw     $a0, GOT_bss($gp)
 /* 0E50 */ andi   $a1, $a2, 0xFFFF
 /* 0E54 */ sw     $a3, 0x24($sp)
@@ -1152,8 +1162,9 @@ glabel amsfx_func_DE8
 /* 0EDC */ jr     $ra
 /* 0EE0 */ nop
 
+# Empties the cache of the sound table.
 # export 12
-glabel amsfx_func_EE4
+glabel amSfxFlushCache
 /* 0EE4 */ lui    $gp, 0x0
 /* 0EE8 */ ori    $gp, $gp, 0x0
 /* 0EEC */ nop
@@ -1162,7 +1173,7 @@ glabel amsfx_func_EE4
 /* 0EF8 */ sw     $gp, 0x18($sp)
 /* 0EFC */ sw     $a0, 0x20($sp)
 /* 0F00 */ sw     $a1, 0x24($sp)
-/* 0F04 */ lw     $t9, GOT_func_80000D50($gp)
+/* 0F04 */ lw     $t9, GOT_acacheFlush($gp)
 /* 0F08 */ lw     $a0, GOT_bss($gp)
 /* 0F0C */ jalr   $t9
 /* 0F10 */ lw     $a0, %lo(bss_128)($a0)
@@ -1173,8 +1184,9 @@ glabel amsfx_func_EE4
 /* 0F24 */ jr     $ra
 /* 0F28 */ nop
 
+# Plays a sound of the bank by its own number, past the table.
 # export 13
-glabel amsfx_func_F2C
+glabel amSfxPlayRaw
 /* 0F2C */ lui    $gp, 0x0
 /* 0F30 */ ori    $gp, $gp, 0x0
 /* 0F34 */ nop
@@ -1215,7 +1227,7 @@ glabel amsfx_func_F2C
 /* 0FB8 */ lw     $t9, GOT_text($gp)
 /* 0FBC */ or     $a0, $s0, $zero
 /* 0FC0 */ lw     $a2, 0x50($sp)
-/* 0FC4 */ addiu  $t9, $t9, %lo(amsfx_func_1D58)
+/* 0FC4 */ addiu  $t9, $t9, %lo(amSfxNewHandle)
 /* 0FC8 */ jalr   $t9
 /* 0FCC */ sw     $t0, 0x38($sp)
 /* 0FD0 */ lw     $gp, 0x28($sp)
@@ -1286,8 +1298,9 @@ glabel amsfx_func_F2C
 /* 10C8 */ jr     $ra
 /* 10CC */ nop
 
+# amSfxPlay with volume 0x7F, at an object or not.
 # export 14
-glabel amsfx_func_10D0
+glabel amSfxPlayFromTrigger
 /* 10D0 */ lui    $gp, 0x0
 /* 10D4 */ ori    $gp, $gp, 0x0
 /* 10D8 */ nop
@@ -1305,7 +1318,7 @@ glabel amsfx_func_10D0
 /* 1108 */ addiu  $t8, $zero, 0x2BD
 /* 110C */ addiu  $t9, $t9, %lo(ro_234)
 /* 1110 */ sw     $t9, 0x18($sp)
-/* 1114 */ lw     $t9, GOT_amsfx_func_48C($gp)
+/* 1114 */ lw     $t9, GOT_amSfxPlay($gp)
 /* 1118 */ addiu  $t7, $t7, %lo(ro_224)
 /* 111C */ sw     $t7, 0x10($sp)
 /* 1120 */ sw     $t8, 0x14($sp)
@@ -1316,7 +1329,7 @@ glabel amsfx_func_10D0
 .L1134:
 /* 1134 */ lw     $t0, GOT_ro($gp)
 /* 1138 */ lw     $t2, GOT_ro($gp)
-/* 113C */ lw     $t9, GOT_amsfx_func_48C($gp)
+/* 113C */ lw     $t9, GOT_amSfxPlay($gp)
 /* 1140 */ addiu  $t1, $zero, 0x2BE
 /* 1144 */ addiu  $t0, $t0, %lo(ro_238)
 /* 1148 */ addiu  $t2, $t2, %lo(ro_248)
@@ -1353,7 +1366,7 @@ glabel amSfxControl
 /* 11B0 */ lw     $t8, GOT_ro($gp)
 /* 11B4 */ lw     $t0, GOT_ro($gp)
 /* 11B8 */ sw     $t9, 0x14($sp)
-/* 11BC */ lw     $t9, GOT_amsfx_func_48C($gp)
+/* 11BC */ lw     $t9, GOT_amSfxPlay($gp)
 /* 11C0 */ addiu  $t8, $t8, %lo(ro_24C)
 /* 11C4 */ addiu  $t0, $t0, %lo(ro_25C)
 /* 11C8 */ sw     $t0, 0x18($sp)
@@ -1364,7 +1377,7 @@ glabel amSfxControl
 .L11DC:
 /* 11DC */ lw     $t1, GOT_ro($gp)
 /* 11E0 */ lw     $t3, GOT_ro($gp)
-/* 11E4 */ lw     $t9, GOT_amsfx_func_48C($gp)
+/* 11E4 */ lw     $t9, GOT_amSfxPlay($gp)
 /* 11E8 */ addiu  $t1, $t1, %lo(ro_260)
 /* 11EC */ addiu  $t3, $t3, %lo(ro_270)
 /* 11F0 */ sw     $t3, 0x18($sp)
@@ -1379,8 +1392,9 @@ glabel amSfxControl
 /* 1210 */ jr     $ra
 /* 1214 */ nop
 
+# Frees all sound places of an object, also those kept for reuse.
 # export 16
-glabel amsfx_func_1218
+glabel amSfxFreeObject
 /* 1218 */ lui    $gp, 0x0
 /* 121C */ ori    $gp, $gp, 0x0
 /* 1220 */ nop
@@ -1423,14 +1437,14 @@ glabel amsfx_func_1218
 /* 12B0 */ nop
 /* 12B4 */ lw     $t9, GOT_text($gp)
 /* 12B8 */ or     $a0, $s0, $zero
-/* 12BC */ addiu  $t9, $t9, %lo(amsfx_func_1E64)
+/* 12BC */ addiu  $t9, $t9, %lo(amSfxFreeHandle)
 /* 12C0 */ jalr   $t9
 /* 12C4 */ nop
 /* 12C8 */ lw     $gp, 0x28($sp)
 .L12CC:
 /* 12CC */ lw     $t9, GOT_text($gp)
 /* 12D0 */ or     $a0, $s0, $zero
-/* 12D4 */ addiu  $t9, $t9, %lo(amsfx_func_1E64)
+/* 12D4 */ addiu  $t9, $t9, %lo(amSfxFreeHandle)
 /* 12D8 */ jalr   $t9
 /* 12DC */ nop
 /* 12E0 */ lw     $gp, 0x28($sp)
@@ -1465,13 +1479,13 @@ glabel amSfxSetPitch
 /* 133C */ sw     $a1, 0x54($sp)
 /* 1340 */ sw     $a2, 0x58($sp)
 /* 1344 */ sw     $a3, 0x5C($sp)
-/* 1348 */ lw     $t9, GOT_func_80003860($gp)
+/* 1348 */ lw     $t9, GOT_camGetForSound($gp)
 /* 134C */ jalr   $t9
 /* 1350 */ nop
 /* 1354 */ lw     $gp, 0x28($sp)
 /* 1358 */ or     $a0, $v0, $zero
 /* 135C */ sw     $v0, 0x30($sp)
-/* 1360 */ lw     $t9, GOT_func_800048D4($gp)
+/* 1360 */ lw     $t9, GOT_camCalcWorldPlace($gp)
 /* 1364 */ jalr   $t9
 /* 1368 */ nop
 /* 136C */ lw     $v1, 0x30($sp)
@@ -1542,7 +1556,7 @@ glabel amSfxSetPitch
 /* 1460 */ lw     $t8, GOT_ro($gp)
 /* 1464 */ lw     $t0, GOT_ro($gp)
 /* 1468 */ sw     $t9, 0x14($sp)
-/* 146C */ lw     $t9, GOT_amsfx_func_48C($gp)
+/* 146C */ lw     $t9, GOT_amSfxPlay($gp)
 /* 1470 */ addiu  $t8, $t8, %lo(ro_33C)
 /* 1474 */ addiu  $t0, $t0, %lo(ro_34C)
 /* 1478 */ sw     $t0, 0x18($sp)
@@ -1552,7 +1566,7 @@ glabel amSfxSetPitch
 /* 1488 */ lw     $gp, 0x28($sp)
 /* 148C */ lw     $t1, 0x64($sp)
 /* 1490 */ lw     $a1, 0x58($sp)
-/* 1494 */ lw     $t9, GOT_amsfx_func_954($gp)
+/* 1494 */ lw     $t9, GOT_amSfxSetSpeed($gp)
 /* 1498 */ lw     $a0, 0x0($t1)
 /* 149C */ jalr   $t9
 /* 14A0 */ nop
@@ -1566,7 +1580,7 @@ glabel amSfxSetPitch
 /* 14B8 */ lw     $ra, 0x2C($sp)
 /* 14BC */ bnez   $v1, .L14E0
 /* 14C0 */ nop
-/* 14C4 */ lw     $t9, GOT_amsfx_func_A1C($gp)
+/* 14C4 */ lw     $t9, GOT_amSfxStop($gp)
 /* 14C8 */ jalr   $t9
 /* 14CC */ nop
 /* 14D0 */ lw     $t2, 0x64($sp)
@@ -1574,7 +1588,7 @@ glabel amSfxSetPitch
 /* 14D8 */ b      .L14F4
 /* 14DC */ sw     $zero, 0x0($t2)
 .L14E0:
-/* 14E0 */ lw     $t9, GOT_amsfx_func_860($gp)
+/* 14E0 */ lw     $t9, GOT_amSfxSetVolume($gp)
 /* 14E4 */ andi   $a1, $v1, 0xFF
 /* 14E8 */ jalr   $t9
 /* 14EC */ nop
@@ -1586,8 +1600,9 @@ glabel amSfxSetPitch
 /* 14FC */ jr     $ra
 /* 1500 */ nop
 
+# Pitch from the change of the distance between two objects.
 # export 17
-glabel amsfx_func_1504
+glabel amSfxDoppler
 /* 1504 */ lui    $gp, 0x0
 /* 1508 */ ori    $gp, $gp, 0x0
 /* 150C */ nop
@@ -1713,8 +1728,9 @@ glabel amsfx_func_1504
 /* 16D8 */ jr     $ra
 /* 16DC */ nop
 
+# Volume of two endless sounds from a list of sources of the current map.
 # export 18
-glabel amsfx_func_16E0
+glabel amSfxUpdateWater
 /* 16E0 */ lui    $gp, 0x0
 /* 16E4 */ ori    $gp, $gp, 0x0
 /* 16E8 */ nop
@@ -1724,13 +1740,13 @@ glabel amsfx_func_16E0
 /* 16F8 */ sw     $s1, 0x34($sp)
 /* 16FC */ sw     $s0, 0x30($sp)
 /* 1700 */ sdc1   $f20, 0x28($sp)
-/* 1704 */ lw     $t9, GOT_func_80023914($gp)
+/* 1704 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1708 */ jalr   $t9
 /* 170C */ nop
 /* 1710 */ lw     $gp, 0x38($sp)
 /* 1714 */ lwc1   $f12, 0xC($v0)
 /* 1718 */ lwc1   $f14, 0x14($v0)
-/* 171C */ lw     $t9, GOT_func_80044810($gp)
+/* 171C */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 1720 */ jalr   $t9
 /* 1724 */ nop
 /* 1728 */ lw     $gp, 0x38($sp)
@@ -1748,7 +1764,7 @@ glabel amsfx_func_16E0
 /* 1758 */ nop
 .L175C:
 /* 175C */ lw     $t9, GOT_text($gp)
-/* 1760 */ addiu  $t9, $t9, %lo(amsfx_func_1C38)
+/* 1760 */ addiu  $t9, $t9, %lo(amSfxFindWater)
 /* 1764 */ jalr   $t9
 /* 1768 */ nop
 /* 176C */ lw     $gp, 0x38($sp)
@@ -1763,7 +1779,7 @@ glabel amsfx_func_16E0
 /* 178C */ lbu    $t4, %lo(bss_1D)($t4)
 /* 1790 */ beql   $t4, $zero, .L1BFC
 /* 1794 */ lw     $ra, 0x3C($sp)
-/* 1798 */ lw     $t9, GOT_func_80003800($gp)
+/* 1798 */ lw     $t9, GOT_camGetView($gp)
 /* 179C */ jalr   $t9
 /* 17A0 */ nop
 /* 17A4 */ lw     $gp, 0x38($sp)
@@ -1782,7 +1798,7 @@ glabel amsfx_func_16E0
 /* 17D8 */ sw     $a0, 0x40($sp)
 /* 17DC */ addiu  $s0, $s0, %lo(bss_28)
 .L17E0:
-/* 17E0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 17E0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 17E4 */ lw     $a0, 0x40($sp)
 /* 17E8 */ or     $a1, $s0, $zero
 /* 17EC */ sw     $v1, 0x58($sp)
@@ -1950,7 +1966,7 @@ glabel amsfx_func_16E0
 /* 1A30 */ lw     $a0, 0x0($s1)
 /* 1A34 */ beqz   $a0, .L1A5C
 /* 1A38 */ nop
-/* 1A3C */ lw     $t9, GOT_amsfx_func_A1C($gp)
+/* 1A3C */ lw     $t9, GOT_amSfxStop($gp)
 /* 1A40 */ sw     $t1, 0x4C($sp)
 /* 1A44 */ jalr   $t9
 /* 1A48 */ nop
@@ -1972,7 +1988,7 @@ glabel amsfx_func_16E0
 /* 1A84 */ lw     $t4, GOT_ro($gp)
 /* 1A88 */ addiu  $s0, $s0, %lo(bss_1F)
 /* 1A8C */ sb     $t9, 0x0($s0)
-/* 1A90 */ lw     $t9, GOT_amsfx_func_48C($gp)
+/* 1A90 */ lw     $t9, GOT_amSfxPlay($gp)
 /* 1A94 */ addiu  $t3, $zero, 0x3F8
 /* 1A98 */ addiu  $t2, $t2, %lo(ro_3B8)
 /* 1A9C */ addiu  $t4, $t4, %lo(ro_3C8)
@@ -2002,7 +2018,7 @@ glabel amsfx_func_16E0
 .L1AF8:
 /* 1AF8 */ sb     $t6, 0x0($s0)
 .L1AFC:
-/* 1AFC */ lw     $t9, GOT_amsfx_func_860($gp)
+/* 1AFC */ lw     $t9, GOT_amSfxSetVolume($gp)
 /* 1B00 */ lbu    $a1, 0x0($s0)
 /* 1B04 */ sw     $t1, 0x4C($sp)
 /* 1B08 */ jalr   $t9
@@ -2017,7 +2033,7 @@ glabel amsfx_func_16E0
 /* 1B28 */ lw     $a0, 0x0($s1)
 /* 1B2C */ beqz   $a0, .L1B4C
 /* 1B30 */ nop
-/* 1B34 */ lw     $t9, GOT_amsfx_func_A1C($gp)
+/* 1B34 */ lw     $t9, GOT_amSfxStop($gp)
 /* 1B38 */ jalr   $t9
 /* 1B3C */ nop
 /* 1B40 */ lw     $gp, 0x38($sp)
@@ -2039,7 +2055,7 @@ glabel amsfx_func_16E0
 /* 1B7C */ lw     $t2, GOT_ro($gp)
 /* 1B80 */ sb     $t7, 0x0($s0)
 /* 1B84 */ sw     $t9, 0x14($sp)
-/* 1B88 */ lw     $t9, GOT_amsfx_func_48C($gp)
+/* 1B88 */ lw     $t9, GOT_amSfxPlay($gp)
 /* 1B8C */ addiu  $t8, $t8, %lo(ro_3CC)
 /* 1B90 */ addiu  $t2, $t2, %lo(ro_3DC)
 /* 1B94 */ sw     $t2, 0x18($sp)
@@ -2065,7 +2081,7 @@ glabel amsfx_func_16E0
 .L1BE0:
 /* 1BE0 */ sb     $t4, 0x0($s0)
 .L1BE4:
-/* 1BE4 */ lw     $t9, GOT_amsfx_func_860($gp)
+/* 1BE4 */ lw     $t9, GOT_amSfxSetVolume($gp)
 /* 1BE8 */ lbu    $a1, 0x0($s0)
 /* 1BEC */ jalr   $t9
 /* 1BF0 */ nop
@@ -2079,8 +2095,9 @@ glabel amsfx_func_16E0
 /* 1C08 */ jr     $ra
 /* 1C0C */ addiu  $sp, $sp, 0x60
 
+# Four bits that halve the volumes of these two sounds.
 # export 19
-glabel amsfx_func_1C10
+glabel amSfxSetWaterMute
 /* 1C10 */ lui    $gp, 0x0
 /* 1C14 */ ori    $gp, $gp, 0x0
 /* 1C18 */ nop
@@ -2092,14 +2109,15 @@ glabel amsfx_func_1C10
 /* 1C30 */ jr     $ra
 /* 1C34 */ nop
 
-glabel amsfx_func_1C38
+# Lists up to 16 sources of the endless sounds in the map files.
+glabel amSfxFindWater
 /* 1C38 */ lui    $gp, 0x0
 /* 1C3C */ ori    $gp, $gp, 0x0
 /* 1C40 */ nop
 /* 1C44 */ addiu  $sp, $sp, -0x38
 /* 1C48 */ sw     $ra, 0x1C($sp)
 /* 1C4C */ sw     $gp, 0x18($sp)
-/* 1C50 */ lw     $t9, GOT_func_80023914($gp)
+/* 1C50 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1C54 */ jalr   $t9
 /* 1C58 */ nop
 /* 1C5C */ lw     $gp, 0x18($sp)
@@ -2172,7 +2190,8 @@ glabel amsfx_func_1C38
 /* 1D50 */ jr     $ra
 /* 1D54 */ nop
 
-glabel amsfx_func_1D58
+# Finds a free sound place, or frees the one that is reused.
+glabel amSfxNewHandle
 /* 1D58 */ lui    $gp, 0x0
 /* 1D5C */ ori    $gp, $gp, 0x0
 /* 1D60 */ nop
@@ -2246,7 +2265,8 @@ glabel amsfx_func_1D58
 /* 1E5C */ jr     $ra
 /* 1E60 */ addiu  $sp, $sp, 0x20
 
-glabel amsfx_func_1E64
+# Stops a sound and frees its place.
+glabel amSfxFreeHandle
 /* 1E64 */ lui    $gp, 0x0
 /* 1E68 */ ori    $gp, $gp, 0x0
 /* 1E6C */ nop
@@ -2324,7 +2344,8 @@ glabel amsfx_func_1E64
 /* 1F70 */ jr     $ra
 /* 1F74 */ nop
 
-glabel amsfx_func_1F78
+# Volume, panning and reverb of all sounds that belong to an object.
+glabel amSfxUpdate3d
 /* 1F78 */ lui    $gp, 0x0
 /* 1F7C */ ori    $gp, $gp, 0x0
 /* 1F80 */ nop
@@ -2373,7 +2394,7 @@ glabel amsfx_func_1F78
 /* 2028 */ lw     $t9, GOT_text($gp)
 /* 202C */ addiu  $a2, $sp, 0x68
 /* 2030 */ addiu  $a3, $sp, 0x64
-/* 2034 */ addiu  $t9, $t9, %lo(amsfx_func_2240)
+/* 2034 */ addiu  $t9, $t9, %lo(amSfxGetOffset)
 /* 2038 */ jalr   $t9
 /* 203C */ sw     $s6, 0x10($sp)
 /* 2040 */ lw     $t0, 0x0($s3)
@@ -2383,7 +2404,7 @@ glabel amsfx_func_1F78
 /* 2050 */ lw     $t9, GOT_text($gp)
 /* 2054 */ lwc1   $f12, 0x6C($sp)
 /* 2058 */ lwc1   $f14, 0x68($sp)
-/* 205C */ addiu  $t9, $t9, %lo(amsfx_func_22FC)
+/* 205C */ addiu  $t9, $t9, %lo(amSfxCalcVolume)
 /* 2060 */ lw     $a2, 0x64($sp)
 /* 2064 */ jalr   $t9
 /* 2068 */ sw     $s7, 0x10($sp)
@@ -2393,7 +2414,7 @@ glabel amsfx_func_1F78
 /* 2078 */ lw     $t9, GOT_text($gp)
 /* 207C */ lhu    $a2, 0x5A($sp)
 /* 2080 */ addiu  $a3, $sp, 0x5E
-/* 2084 */ addiu  $t9, $t9, %lo(amsfx_func_2438)
+/* 2084 */ addiu  $t9, $t9, %lo(amSfxCalcPan)
 /* 2088 */ jalr   $t9
 /* 208C */ sw     $fp, 0x10($sp)
 /* 2090 */ lw     $t2, 0x0($s3)
@@ -2516,7 +2537,8 @@ glabel amsfx_func_1F78
 /* 2238 */ jr     $ra
 /* 223C */ addiu  $sp, $sp, 0x78
 
-glabel amsfx_func_2240
+# Distance from the object to the camera on each axis, and the camera angle.
+glabel amSfxGetOffset
 /* 2240 */ lui    $gp, 0x0
 /* 2244 */ ori    $gp, $gp, 0x0
 /* 2248 */ nop
@@ -2526,19 +2548,19 @@ glabel amsfx_func_2240
 /* 2258 */ sw     $a1, 0x34($sp)
 /* 225C */ sw     $a2, 0x38($sp)
 /* 2260 */ sw     $a3, 0x3C($sp)
-/* 2264 */ lw     $t9, GOT_func_80004464($gp)
+/* 2264 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 2268 */ addiu  $a1, $sp, 0x28
 /* 226C */ addiu  $a2, $sp, 0x24
 /* 2270 */ jalr   $t9
 /* 2274 */ addiu  $a3, $sp, 0x20
 /* 2278 */ lw     $gp, 0x18($sp)
-/* 227C */ lw     $t9, GOT_func_80003860($gp)
+/* 227C */ lw     $t9, GOT_camGetForSound($gp)
 /* 2280 */ jalr   $t9
 /* 2284 */ nop
 /* 2288 */ lw     $gp, 0x18($sp)
 /* 228C */ or     $a0, $v0, $zero
 /* 2290 */ sw     $v0, 0x2C($sp)
-/* 2294 */ lw     $t9, GOT_func_800048D4($gp)
+/* 2294 */ lw     $t9, GOT_camCalcWorldPlace($gp)
 /* 2298 */ jalr   $t9
 /* 229C */ nop
 /* 22A0 */ lw     $v1, 0x2C($sp)
@@ -2565,7 +2587,8 @@ glabel amsfx_func_2240
 /* 22F4 */ jr     $ra
 /* 22F8 */ addiu  $sp, $sp, 0x30
 
-glabel amsfx_func_22FC
+# Volume from the distance and the near and far limit.
+glabel amSfxCalcVolume
 /* 22FC */ lui    $gp, 0x0
 /* 2300 */ ori    $gp, $gp, 0x0
 /* 2304 */ nop
@@ -2652,7 +2675,8 @@ glabel amsfx_func_22FC
 /* 2430 */ jr     $ra
 /* 2434 */ nop
 
-glabel amsfx_func_2438
+# Left-right and front-back position from the angle to the camera.
+glabel amSfxCalcPan
 /* 2438 */ lui    $gp, 0x0
 /* 243C */ ori    $gp, $gp, 0x0
 /* 2440 */ nop

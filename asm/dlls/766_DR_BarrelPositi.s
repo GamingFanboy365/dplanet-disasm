@@ -15,15 +15,15 @@ dll_export DR_BarrelPositi_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80023914, 0x18
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import objGetPlayer, 0x18
 got_import gDLL_hud, 0x1C
 got_import gDLL_animseq, 0x20
-got_import func_80014670, 0x24
-got_import func_80036438, 0x28
-got_import func_80035000, 0x2C
-got_import func_80031080, 0x30
+got_import bitTableSet, 0x24
+got_import objUpdateDefPoints, 0x28
+got_import objDrawModel, 0x2C
+got_import objRemoveFromGroup, 0x30
 dll_gp_relocs
     .word DR_BarrelPositi_setup
     .word DR_BarrelPositi_control
@@ -64,7 +64,7 @@ glabel DR_BarrelPositi_setup
 /* 004C */ addiu  $t8, $t8, %lo(DR_BarrelPositi_func_42C)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ lh     $a0, 0x1C($a1)
 /* 0060 */ sw     $a2, 0x28($sp)
 /* 0064 */ sw     $a1, 0x2C($sp)
@@ -84,7 +84,7 @@ glabel DR_BarrelPositi_setup
 /* 009C */ nop
 /* 00A0 */ sb     $zero, 0x36($a2)
 .LA4:
-/* 00A4 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00A4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00A8 */ or     $a0, $a2, $zero
 /* 00AC */ addiu  $a1, $zero, 0x3C
 /* 00B0 */ jalr   $t9
@@ -107,7 +107,7 @@ glabel DR_BarrelPositi_control
 /* 00E8 */ sw     $gp, 0x20($sp)
 /* 00EC */ sw     $s1, 0x1C($sp)
 /* 00F0 */ lw     $t6, 0xB8($s0)
-/* 00F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F8 */ sw     $t6, 0x3C($sp)
 /* 00FC */ lw     $s1, 0x4C($s0)
 /* 0100 */ jalr   $t9
@@ -115,7 +115,7 @@ glabel DR_BarrelPositi_control
 /* 0108 */ lw     $t7, 0x3C($sp)
 /* 010C */ lw     $gp, 0x20($sp)
 /* 0110 */ sb     $v0, 0x0($t7)
-/* 0114 */ lw     $t9, GOT_func_80023914($gp)
+/* 0114 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ sw     $v0, 0x34($sp)
@@ -142,7 +142,7 @@ glabel DR_BarrelPositi_control
 /* 0174 */ lh     $a0, 0x22($s1)
 /* 0178 */ beql   $a0, $at, .L1D0
 /* 017C */ lbu    $t3, 0xAF($s0)
-/* 0180 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0180 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ beqz   $v0, .L1A4
@@ -221,7 +221,7 @@ glabel DR_BarrelPositi_control
 /* 0298 */ andi   $t7, $v0, 0x4
 /* 029C */ bnel   $t7, $zero, .L2C4
 /* 02A0 */ andi   $t8, $v0, 0x8
-/* 02A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 02A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A8 */ lh     $a0, 0x1C($s1)
 /* 02AC */ addiu  $a1, $zero, 0x1
 /* 02B0 */ jalr   $t9
@@ -232,7 +232,7 @@ glabel DR_BarrelPositi_control
 .L2C4:
 /* 02C4 */ beqz   $t8, .L2E8
 /* 02C8 */ lw     $t1, 0x3C($sp)
-/* 02CC */ lw     $t9, GOT_func_80014670($gp)
+/* 02CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02D0 */ lh     $a0, 0x22($s1)
 /* 02D4 */ or     $a1, $zero, $zero
 /* 02D8 */ jalr   $t9
@@ -273,7 +273,7 @@ glabel DR_BarrelPositi_update
 /* 0348 */ lw     $t9, 0x74($a0)
 /* 034C */ beql   $t9, $zero, .L368
 /* 0350 */ lw     $ra, 0x1C($sp)
-/* 0354 */ lw     $t9, GOT_func_80036438($gp)
+/* 0354 */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x18($sp)
@@ -296,7 +296,7 @@ glabel DR_BarrelPositi_print
 /* 0394 */ lui    $at, 0x3F80
 /* 0398 */ beql   $t6, $zero, .L3BC
 /* 039C */ lw     $ra, 0x24($sp)
-/* 03A0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03A0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03A4 */ mtc1   $at, $f18
 /* 03A8 */ sw     $t7, 0x10($sp)
 /* 03AC */ jalr   $t9
@@ -317,7 +317,7 @@ glabel DR_BarrelPositi_free
 /* 03D8 */ sw     $ra, 0x1C($sp)
 /* 03DC */ sw     $gp, 0x18($sp)
 /* 03E0 */ sw     $a1, 0x24($sp)
-/* 03E4 */ lw     $t9, GOT_func_80031080($gp)
+/* 03E4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03E8 */ addiu  $a1, $zero, 0x3C
 /* 03EC */ jalr   $t9
 /* 03F0 */ nop
@@ -365,7 +365,7 @@ glabel DR_BarrelPositi_func_42C
 /* 0478 */ addiu  $at, $zero, 0x2
 /* 047C */ bne    $v0, $at, .L4A8
 /* 0480 */ addiu  $a1, $zero, 0x1
-/* 0484 */ lw     $t9, GOT_func_80014670($gp)
+/* 0484 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0488 */ lh     $a0, 0x1C($v1)
 /* 048C */ sw     $a2, 0x30($sp)
 /* 0490 */ jalr   $t9

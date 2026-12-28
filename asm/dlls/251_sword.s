@@ -28,29 +28,29 @@ dll_export sword_func_E74  # 19
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_8003CDA8, 0x14
+got_import objGetPlayer, 0x10
+got_import texLoadActual, 0x14
 got_import dllLoadActual, 0x18
-got_import func_8003DA40, 0x1C
+got_import texFree, 0x1C
 got_import dllFree, 0x20
 got_import mmAlloc, 0x24
 got_import gDLL_amsfx, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80024108, 0x30
-got_import func_80000450, 0x34
+got_import objAdvanceAnim, 0x30
+got_import envLightFxStart, 0x34
 got_import D_8008C950, 0x38
 got_import mmFree, 0x3C
 got_import gDLL_expgfx, 0x40
 got_import sinCosF_A, 0x44
 got_import sinCosF_B, 0x48
 got_import sqrtf, 0x4C
-got_import func_80004A60, 0x50
-got_import func_80041328, 0x54
-got_import func_8003E18C, 0x58
-got_import func_80041480, 0x5C
-got_import func_800032C4, 0x60
-got_import func_800418E8, 0x64
-got_import func_8001F848, 0x68
+got_import curveEvalBSpline, 0x50
+got_import dlSetPrimColour, 0x54
+got_import texSetup, 0x58
+got_import dlSetEnvColour, 0x5C
+got_import camPushTransform, 0x60
+got_import dlTriangles, 0x64
+got_import lightSetPrimColour, 0x68
 dll_gp_relocs
     .word sword_ctor
     .word sword_dtor
@@ -80,7 +80,7 @@ glabel sword_ctor
 /* 0020 */ sw     $s1, 0x1C($sp)
 /* 0024 */ sw     $s0, 0x18($sp)
 /* 0028 */ sw     $a0, 0x30($sp)
-/* 002C */ lw     $t9, GOT_func_80023914($gp)
+/* 002C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0030 */ jalr   $t9
 /* 0034 */ nop
 /* 0038 */ lh     $t6, 0x46($v0)
@@ -111,7 +111,7 @@ glabel sword_ctor
 /* 0094 */ addiu  $s2, $s2, %lo(bss_8)
 .L98:
 /* 0098 */ lw     $t0, 0x0($s3)
-/* 009C */ lw     $t9, GOT_func_8003CDA8($gp)
+/* 009C */ lw     $t9, GOT_texLoadActual($gp)
 /* 00A0 */ or     $a1, $zero, $zero
 /* 00A4 */ addu   $t1, $t0, $s1
 /* 00A8 */ jalr   $t9
@@ -175,7 +175,7 @@ glabel sword_dtor
 /* 017C */ addiu  $s0, $s0, %lo(bss_0)
 /* 0180 */ addiu  $s1, $s1, %lo(bss_8)
 .L184:
-/* 0184 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0184 */ lw     $t9, GOT_texFree($gp)
 /* 0188 */ lw     $a0, 0x0($s0)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
@@ -426,7 +426,7 @@ glabel sword_control
 /* 04F0 */ sw     $ra, 0x2C($sp)
 /* 04F4 */ sw     $gp, 0x28($sp)
 /* 04F8 */ sw     $a0, 0x40($sp)
-/* 04FC */ lw     $t9, GOT_func_80023914($gp)
+/* 04FC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lw     $t6, 0x40($sp)
@@ -502,7 +502,7 @@ glabel sword_control
 /* 0618 */ lw     $gp, 0x28($sp)
 /* 061C */ lwc1   $f0, 0x14($t0)
 .L620:
-/* 0620 */ lw     $t9, GOT_func_80024108($gp)
+/* 0620 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0624 */ lw     $t1, GOT_D_8008C958($gp)
 /* 0628 */ mfc1   $a1, $f0
 /* 062C */ lw     $a0, 0x40($sp)
@@ -662,7 +662,7 @@ glabel sword_control
 /* 0860 */ addiu  $a2, $zero, 0x2
 /* 0864 */ beq    $t3, $t9, .L8E4
 /* 0868 */ or     $a3, $zero, $zero
-/* 086C */ lw     $t9, GOT_func_80000450($gp)
+/* 086C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0870 */ sw     $zero, 0x10($sp)
 /* 0874 */ sw     $zero, 0x14($sp)
 /* 0878 */ jalr   $t9
@@ -672,7 +672,7 @@ glabel sword_control
 /* 0888 */ lw     $a0, 0x40($sp)
 /* 088C */ lw     $t4, GOT_data($gp)
 /* 0890 */ lh     $t8, 0x72($t0)
-/* 0894 */ lw     $t9, GOT_func_80000450($gp)
+/* 0894 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0898 */ addiu  $t4, $t4, %lo(data_70)
 /* 089C */ sll    $t2, $t8, 1
 /* 08A0 */ addu   $t5, $t2, $t4
@@ -747,7 +747,7 @@ glabel sword_control
 /* 09A4 */ addiu  $a2, $zero, 0x2
 /* 09A8 */ beqz   $t3, .L9D0
 /* 09AC */ or     $a3, $zero, $zero
-/* 09B0 */ lw     $t9, GOT_func_80000450($gp)
+/* 09B0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 09B4 */ sw     $zero, 0x10($sp)
 /* 09B8 */ sw     $zero, 0x14($sp)
 /* 09BC */ jalr   $t9
@@ -819,7 +819,7 @@ glabel sword_free
 /* 0A90 */ addiu  $a2, $zero, 0x1
 /* 0A94 */ beqz   $t0, .LAB4
 /* 0A98 */ or     $a0, $a1, $zero
-/* 0A9C */ lw     $t9, GOT_func_80000450($gp)
+/* 0A9C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0AA0 */ or     $a3, $zero, $zero
 /* 0AA4 */ sw     $zero, 0x10($sp)
 /* 0AA8 */ jalr   $t9
@@ -1578,7 +1578,7 @@ glabel sword_func_EC0
 /* 151C */ swc1   $f14, -0x4($v1)
 .L1520:
 /* 1520 */ lh     $t4, 0x78($s1)
-/* 1524 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1524 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1528 */ lw     $t5, 0x10($s1)
 /* 152C */ sll    $t6, $t4, 3
 /* 1530 */ addu   $t6, $t6, $t4
@@ -1591,7 +1591,7 @@ glabel sword_func_EC0
 /* 154C */ lw     $gp, 0x5C($sp)
 /* 1550 */ swc1   $f0, 0x0($s0)
 /* 1554 */ mfc1   $a1, $f28
-/* 1558 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1558 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 155C */ addiu  $a0, $sp, 0x100
 /* 1560 */ or     $a2, $zero, $zero
 /* 1564 */ jalr   $t9
@@ -1599,7 +1599,7 @@ glabel sword_func_EC0
 /* 156C */ lw     $gp, 0x5C($sp)
 /* 1570 */ swc1   $f0, 0x4($s0)
 /* 1574 */ mfc1   $a1, $f28
-/* 1578 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1578 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 157C */ addiu  $a0, $sp, 0xF0
 /* 1580 */ or     $a2, $zero, $zero
 /* 1584 */ jalr   $t9
@@ -1683,7 +1683,7 @@ glabel sword_func_EC0
 /* 16B4 */ sb     $zero, -0x4($s0)
 /* 16B8 */ swc1   $f8, -0xC($s0)
 /* 16BC */ sh     $t7, -0x6($s0)
-/* 16C0 */ lw     $t9, GOT_func_80004A60($gp)
+/* 16C0 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 16C4 */ addiu  $a0, $sp, 0x140
 /* 16C8 */ or     $a2, $zero, $zero
 /* 16CC */ jalr   $t9
@@ -1691,7 +1691,7 @@ glabel sword_func_EC0
 /* 16D4 */ lw     $gp, 0x5C($sp)
 /* 16D8 */ swc1   $f0, 0x0($s0)
 /* 16DC */ mfc1   $a1, $f28
-/* 16E0 */ lw     $t9, GOT_func_80004A60($gp)
+/* 16E0 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 16E4 */ addiu  $a0, $sp, 0x130
 /* 16E8 */ or     $a2, $zero, $zero
 /* 16EC */ jalr   $t9
@@ -1699,7 +1699,7 @@ glabel sword_func_EC0
 /* 16F4 */ lw     $gp, 0x5C($sp)
 /* 16F8 */ swc1   $f0, 0x4($s0)
 /* 16FC */ mfc1   $a1, $f28
-/* 1700 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1700 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1704 */ addiu  $a0, $sp, 0x120
 /* 1708 */ or     $a2, $zero, $zero
 /* 170C */ jalr   $t9
@@ -2073,7 +2073,7 @@ glabel sword_func_EC0
 /* 1C80 */ lwc1   $f6, 0xE0($sp)
 /* 1C84 */ lh     $t6, 0x78($s1)
 /* 1C88 */ cvt.s.w $f10, $f4
-/* 1C8C */ lw     $t9, GOT_func_80004A60($gp)
+/* 1C8C */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1C90 */ sll    $t7, $t6, 3
 /* 1C94 */ lw     $t5, 0x10($s1)
 /* 1C98 */ addu   $t7, $t7, $t6
@@ -2088,7 +2088,7 @@ glabel sword_func_EC0
 /* 1CBC */ lw     $gp, 0x5C($sp)
 /* 1CC0 */ swc1   $f0, 0x0($s0)
 /* 1CC4 */ mfc1   $a1, $f20
-/* 1CC8 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1CC8 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1CCC */ addiu  $a0, $sp, 0x100
 /* 1CD0 */ or     $a2, $zero, $zero
 /* 1CD4 */ jalr   $t9
@@ -2096,7 +2096,7 @@ glabel sword_func_EC0
 /* 1CDC */ lw     $gp, 0x5C($sp)
 /* 1CE0 */ swc1   $f0, 0x4($s0)
 /* 1CE4 */ mfc1   $a1, $f20
-/* 1CE8 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1CE8 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1CEC */ addiu  $a0, $sp, 0xF0
 /* 1CF0 */ or     $a2, $zero, $zero
 /* 1CF4 */ jalr   $t9
@@ -2139,7 +2139,7 @@ glabel sword_func_EC0
 /* 1D84 */ sb     $zero, -0x4($s0)
 /* 1D88 */ swc1   $f8, -0xC($s0)
 /* 1D8C */ sh     $t7, -0x6($s0)
-/* 1D90 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1D90 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1D94 */ addiu  $a0, $sp, 0x140
 /* 1D98 */ or     $a2, $zero, $zero
 /* 1D9C */ jalr   $t9
@@ -2147,7 +2147,7 @@ glabel sword_func_EC0
 /* 1DA4 */ lw     $gp, 0x5C($sp)
 /* 1DA8 */ swc1   $f0, 0x0($s0)
 /* 1DAC */ mfc1   $a1, $f20
-/* 1DB0 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1DB0 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1DB4 */ addiu  $a0, $sp, 0x130
 /* 1DB8 */ or     $a2, $zero, $zero
 /* 1DBC */ jalr   $t9
@@ -2155,7 +2155,7 @@ glabel sword_func_EC0
 /* 1DC4 */ lw     $gp, 0x5C($sp)
 /* 1DC8 */ swc1   $f0, 0x4($s0)
 /* 1DCC */ mfc1   $a1, $f20
-/* 1DD0 */ lw     $t9, GOT_func_80004A60($gp)
+/* 1DD0 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 1DD4 */ addiu  $a0, $sp, 0x120
 /* 1DD8 */ or     $a2, $zero, $zero
 /* 1DDC */ jalr   $t9
@@ -2492,7 +2492,7 @@ glabel sword_func_1FC4
 .L22C4:
 /* 22C4 */ addiu  $t9, $zero, 0xFF
 /* 22C8 */ sw     $t9, 0x10($sp)
-/* 22CC */ lw     $t9, GOT_func_80041328($gp)
+/* 22CC */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 22D0 */ addiu  $t8, $zero, 0x1
 /* 22D4 */ sh     $t8, 0x88($sp)
 /* 22D8 */ addiu  $a0, $sp, 0x308
@@ -2506,7 +2506,7 @@ glabel sword_func_1FC4
 /* 22F8 */ sw     $t2, 0x68($s0)
 /* 22FC */ sll    $t4, $t3, 2
 /* 2300 */ addiu  $t5, $t5, %lo(bss_0)
-/* 2304 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 2304 */ lw     $t9, GOT_texSetup($gp)
 /* 2308 */ addu   $t6, $t4, $t5
 /* 230C */ lw     $a1, 0x0($t6)
 /* 2310 */ lui    $a3, 0x8000
@@ -2521,7 +2521,7 @@ glabel sword_func_1FC4
 /* 2334 */ lw     $gp, 0x48($sp)
 /* 2338 */ addiu  $a0, $sp, 0x308
 /* 233C */ or     $a1, $zero, $zero
-/* 2340 */ lw     $t9, GOT_func_80041480($gp)
+/* 2340 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 2344 */ or     $a2, $zero, $zero
 /* 2348 */ or     $a3, $zero, $zero
 /* 234C */ jalr   $t9
@@ -2530,7 +2530,7 @@ glabel sword_func_1FC4
 /* 2358 */ swc1   $f20, 0x2F0($sp)
 /* 235C */ lwc1   $f4, 0x1C($s4)
 /* 2360 */ lw     $at, GOT_ro($gp)
-/* 2364 */ lw     $t9, GOT_func_800032C4($gp)
+/* 2364 */ lw     $t9, GOT_camPushTransform($gp)
 /* 2368 */ mtc1   $zero, $f8
 /* 236C */ lwc1   $f6, %lo(ro_4)($at)
 /* 2370 */ swc1   $f22, 0x2F8($sp)
@@ -2606,7 +2606,7 @@ glabel sword_func_1FC4
 /* 2478 */ or     $a1, $s3, $zero
 /* 247C */ bnel   $t5, $t8, .L24AC
 /* 2480 */ slt    $at, $t0, $v1
-/* 2484 */ lw     $t9, GOT_func_800418E8($gp)
+/* 2484 */ lw     $t9, GOT_dlTriangles($gp)
 /* 2488 */ addiu  $a2, $zero, 0x2
 /* 248C */ sw     $t0, 0x60($sp)
 /* 2490 */ jalr   $t9
@@ -2668,7 +2668,7 @@ glabel sword_func_1FC4
 .L2558:
 /* 2558 */ beql   $t9, $zero, .L2578
 /* 255C */ lw     $t2, 0x308($sp)
-/* 2560 */ lw     $t9, GOT_func_8001F848($gp)
+/* 2560 */ lw     $t9, GOT_lightSetPrimColour($gp)
 /* 2564 */ addiu  $a0, $sp, 0x308
 /* 2568 */ jalr   $t9
 /* 256C */ nop

@@ -19,7 +19,7 @@ got_import mathRnd, 0x10
 got_import D_8008C950, 0x14
 got_import dllLoad, 0x18
 got_import dllFree, 0x1C
-got_import func_800147EC, 0x20
+got_import bitTableGet, 0x20
 got_import gDLL_modgfx, 0x24
 got_import gDLL_partfx, 0x28
 got_import gDLL_expgfx, 0x2C
@@ -199,7 +199,7 @@ glabel DBFire_control
 /* 0254 */ nop
 /* 0258 */ sh     $t3, 0x2($s0)
 .L25C:
-/* 025C */ lw     $t9, GOT_func_800147EC($gp)
+/* 025C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0260 */ addiu  $a0, $zero, 0x432
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
@@ -327,7 +327,7 @@ glabel DBFire_control
 /* 0440 */ lh     $t2, 0x2($s0)
 /* 0444 */ bgezl  $t2, .L48C
 /* 0448 */ lw     $ra, 0x24($sp)
-/* 044C */ lw     $t9, GOT_func_800147EC($gp)
+/* 044C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0450 */ addiu  $a0, $zero, 0x437
 /* 0454 */ jalr   $t9
 /* 0458 */ nop

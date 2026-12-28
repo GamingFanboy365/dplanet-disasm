@@ -5,21 +5,21 @@
 dll_header 4, 1, 0
 dll_ctor   dll92_ctor
 dll_dtor   dll92_dtor
-dll_export dll92_func_18  # 0
-dll_export dll92_func_F4  # 1
-dll_export dll92_func_4CC  # 2
+dll_export cam92Start  # 0
+dll_export cam92Update  # 1
+dll_export cam92End  # 2
 dll_export dll92_func_50C  # 3
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_80000860, 0x14
+got_import envFxActionStart, 0x14
 got_import D_8008C958, 0x18
 got_import mmFree, 0x1C
 dll_gp_relocs
-    .word dll92_func_18
-    .word dll92_func_F4
-    .word dll92_func_4CC
+    .word cam92Start
+    .word cam92Update
+    .word cam92End
 dll_data_relocs
 dll_got_end
 
@@ -35,8 +35,9 @@ glabel dll92_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Allocates the record and starts environment effect 0x84.
 # export 0
-glabel dll92_func_18
+glabel cam92Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -83,7 +84,7 @@ glabel dll92_func_18
 /* 00C4 */ lw     $t3, 0x0($v1)
 /* 00C8 */ swc1   $f16, 0x1C($t3)
 /* 00CC */ lw     $t4, 0x20($sp)
-/* 00D0 */ lw     $t9, GOT_func_80000860($gp)
+/* 00D0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 00D4 */ lw     $a0, 0xA0($t4)
 /* 00D8 */ jalr   $t9
 /* 00DC */ or     $a1, $a0, $zero
@@ -93,8 +94,9 @@ glabel dll92_func_18
 /* 00EC */ jr     $ra
 /* 00F0 */ nop
 
+# Per frame: view from a fixed side with a view angle of 40.
 # export 1
-glabel dll92_func_F4
+glabel cam92Update
 /* 00F4 */ lui    $gp, 0x0
 /* 00F8 */ ori    $gp, $gp, 0x0
 /* 00FC */ nop
@@ -356,8 +358,9 @@ glabel dll92_func_F4
 /* 04C4 */ jr     $ra
 /* 04C8 */ addiu  $sp, $sp, 0x28
 
+# Frees the record.
 # export 2
-glabel dll92_func_4CC
+glabel cam92End
 /* 04CC */ lui    $gp, 0x0
 /* 04D0 */ ori    $gp, $gp, 0x0
 /* 04D4 */ nop

@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
-got_import func_800147EC, 0x14
-got_import func_800348A0, 0x18
+got_import bitTableGet, 0x14
+got_import objFindTexture, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word WCTrexStatue_setup
     .word WCTrexStatue_update
@@ -86,13 +86,13 @@ glabel WCTrexStatue_setup
 /* 00B4 */ add.s  $f8, $f4, $f6
 /* 00B8 */ swc1   $f8, 0x10($s0)
 .LBC:
-/* 00BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C0 */ lh     $a0, 0x1E($a1)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ beqz   $v0, .L100
 /* 00D0 */ lw     $gp, 0x18($sp)
-/* 00D4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00D4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00D8 */ or     $a0, $s0, $zero
 /* 00DC */ or     $a1, $zero, $zero
 /* 00E0 */ jalr   $t9
@@ -189,7 +189,7 @@ glabel WCTrexStatue_print
 /* 0214 */ lui    $at, 0x3F80
 /* 0218 */ beql   $t6, $zero, .L23C
 /* 021C */ lw     $ra, 0x24($sp)
-/* 0220 */ lw     $t9, GOT_func_80035000($gp)
+/* 0220 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0224 */ mtc1   $at, $f18
 /* 0228 */ sw     $t7, 0x10($sp)
 /* 022C */ jalr   $t9
@@ -260,7 +260,7 @@ glabel WCTrexStatue_func_2A0
 /* 02F8 */ lbu    $t6, 0x8E($s1)
 /* 02FC */ bnel   $s3, $t6, .L330
 /* 0300 */ addiu  $s0, $s0, 0x1
-/* 0304 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0304 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0308 */ or     $a0, $s2, $zero
 /* 030C */ or     $a1, $zero, $zero
 /* 0310 */ jalr   $t9

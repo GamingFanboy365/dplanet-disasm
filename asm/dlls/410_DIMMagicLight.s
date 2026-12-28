@@ -17,21 +17,21 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 got_import D_80092A70, 0x1C
 got_import D_80092A74, 0x20
-got_import func_80002D14, 0x24
-got_import func_80002E94, 0x28
-got_import func_8005DD4C, 0x2C
-got_import func_800036A4, 0x30
+got_import camProject, 0x24
+got_import camToScreen, 0x28
+got_import viReadDepth, 0x2C
+got_import camGetDirectionFrom, 0x30
 got_import D_8008C950, 0x34
-got_import func_8005DE94, 0x38
-got_import func_80031F6C, 0x3C
+got_import viIsOnScreen, 0x38
+got_import objGetAttachPoint, 0x3C
 got_import gDLL_partfx, 0x40
-got_import func_80000450, 0x44
+got_import envLightFxStart, 0x44
 got_import gDLL_expgfx, 0x48
-got_import func_80023914, 0x4C
-got_import func_8001621C, 0x50
+got_import objGetPlayer, 0x4C
+got_import vec3fDistance, 0x50
 dll_gp_relocs
     .word DIMMagicLight_setup
     .word DIMMagicLight_control
@@ -221,7 +221,7 @@ glabel DIMMagicLight_print
 /* 025C */ lw     $a1, 0x84($sp)
 /* 0260 */ beqz   $t7, .L508
 /* 0264 */ lw     $a2, 0x88($sp)
-/* 0268 */ lw     $t9, GOT_func_80035000($gp)
+/* 0268 */ lw     $t9, GOT_objDrawModel($gp)
 /* 026C */ lui    $at, 0x3F80
 /* 0270 */ mtc1   $at, $f4
 /* 0274 */ lw     $t8, 0x90($sp)
@@ -243,7 +243,7 @@ glabel DIMMagicLight_print
 /* 02B0 */ lwc1   $f6, 0xC($s0)
 /* 02B4 */ lwc1   $f14, 0x10($s0)
 /* 02B8 */ sub.s  $f0, $f10, $f16
-/* 02BC */ lw     $t9, GOT_func_80002D14($gp)
+/* 02BC */ lw     $t9, GOT_camProject($gp)
 /* 02C0 */ sw     $t1, 0x14($sp)
 /* 02C4 */ sub.s  $f12, $f6, $f8
 /* 02C8 */ mfc1   $a2, $f0
@@ -255,7 +255,7 @@ glabel DIMMagicLight_print
 /* 02E0 */ lw     $gp, 0x20($sp)
 /* 02E4 */ addiu  $t2, $sp, 0x54
 /* 02E8 */ sw     $t2, 0x10($sp)
-/* 02EC */ lw     $t9, GOT_func_80002E94($gp)
+/* 02EC */ lw     $t9, GOT_camToScreen($gp)
 /* 02F0 */ lwc1   $f12, 0x7C($sp)
 /* 02F4 */ lwc1   $f14, 0x78($sp)
 /* 02F8 */ lw     $a2, 0x74($sp)
@@ -265,14 +265,14 @@ glabel DIMMagicLight_print
 /* 0308 */ lw     $gp, 0x20($sp)
 /* 030C */ lw     $a0, 0x58($sp)
 /* 0310 */ lw     $a1, 0x54($sp)
-/* 0314 */ lw     $t9, GOT_func_8005DD4C($gp)
+/* 0314 */ lw     $t9, GOT_viReadDepth($gp)
 /* 0318 */ or     $a2, $s0, $zero
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x20($sp)
 /* 0328 */ sw     $v0, 0x4C($sp)
 /* 032C */ lw     $a2, 0x14($s0)
-/* 0330 */ lw     $t9, GOT_func_800036A4($gp)
+/* 0330 */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 0334 */ lwc1   $f14, 0x10($s0)
 /* 0338 */ lwc1   $f12, 0xC($s0)
 /* 033C */ addiu  $t3, $sp, 0x60
@@ -291,7 +291,7 @@ glabel DIMMagicLight_print
 /* 0370 */ lw     $gp, 0x20($sp)
 /* 0374 */ mul.s  $f8, $f6, $f0
 /* 0378 */ lwc1   $f12, 0x70($sp)
-/* 037C */ lw     $t9, GOT_func_80002D14($gp)
+/* 037C */ lw     $t9, GOT_camProject($gp)
 /* 0380 */ mul.s  $f16, $f10, $f0
 /* 0384 */ lwc1   $f14, 0x6C($sp)
 /* 0388 */ addiu  $t5, $sp, 0x78
@@ -307,7 +307,7 @@ glabel DIMMagicLight_print
 /* 03B0 */ lw     $gp, 0x20($sp)
 /* 03B4 */ addiu  $t7, $sp, 0x50
 /* 03B8 */ sw     $t7, 0x14($sp)
-/* 03BC */ lw     $t9, GOT_func_80002E94($gp)
+/* 03BC */ lw     $t9, GOT_camToScreen($gp)
 /* 03C0 */ lwc1   $f12, 0x7C($sp)
 /* 03C4 */ lwc1   $f14, 0x78($sp)
 /* 03C8 */ lw     $a2, 0x74($sp)
@@ -323,7 +323,7 @@ glabel DIMMagicLight_print
 /* 03F0 */ lui    $at, 0x3F80
 /* 03F4 */ mtc1   $at, $f18
 /* 03F8 */ sw     $t9, 0x10($sp)
-/* 03FC */ lw     $t9, GOT_func_80035000($gp)
+/* 03FC */ lw     $t9, GOT_objDrawModel($gp)
 /* 0400 */ lw     $a2, 0x88($sp)
 /* 0404 */ lw     $a3, 0x8C($sp)
 /* 0408 */ jalr   $t9
@@ -339,7 +339,7 @@ glabel DIMMagicLight_print
 /* 0430 */ b      .L508
 /* 0434 */ sh     $t1, 0xE($v1)
 .L438:
-/* 0438 */ lw     $t9, GOT_func_8005DE94($gp)
+/* 0438 */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 043C */ lw     $a0, 0x58($sp)
 /* 0440 */ lw     $a1, 0x54($sp)
 /* 0444 */ jalr   $t9
@@ -352,7 +352,7 @@ glabel DIMMagicLight_print
 /* 0460 */ slt    $at, $v0, $t2
 /* 0464 */ beqz   $at, .L4FC
 /* 0468 */ or     $a0, $s0, $zero
-/* 046C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 046C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0470 */ addiu  $t3, $sp, 0x44
 /* 0474 */ sw     $t3, 0x10($sp)
 /* 0478 */ or     $a1, $zero, $zero
@@ -420,7 +420,7 @@ glabel DIMMagicLight_free
 /* 0554 */ or     $a3, $zero, $zero
 /* 0558 */ beqz   $t7, .L580
 /* 055C */ nop
-/* 0560 */ lw     $t9, GOT_func_80000450($gp)
+/* 0560 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0564 */ lhu    $a2, 0x8($v0)
 /* 0568 */ sw     $a0, 0x28($sp)
 /* 056C */ sw     $zero, 0x14($sp)
@@ -482,14 +482,14 @@ glabel DIMMagicLight_func_5E4
 /* 0620 */ b      .L6F8
 /* 0624 */ or     $v0, $zero, $zero
 .L628:
-/* 0628 */ lw     $t9, GOT_func_80023914($gp)
+/* 0628 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 062C */ lw     $v1, 0xB8($s0)
 /* 0630 */ jalr   $t9
 /* 0634 */ sw     $v1, 0x2C($sp)
 /* 0638 */ lw     $gp, 0x20($sp)
 /* 063C */ addiu  $a0, $v0, 0x18
 /* 0640 */ addiu  $a1, $s0, 0x18
-/* 0644 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0644 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ lw     $v1, 0x2C($sp)
@@ -506,7 +506,7 @@ glabel DIMMagicLight_func_5E4
 /* 067C */ bnez   $t7, .L6A8
 /* 0680 */ or     $a1, $s0, $zero
 /* 0684 */ sb     $t8, 0xB($v1)
-/* 0688 */ lw     $t9, GOT_func_80000450($gp)
+/* 0688 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 068C */ lhu    $a2, 0x6($v1)
 /* 0690 */ sw     $zero, 0x14($sp)
 /* 0694 */ sw     $zero, 0x10($sp)
@@ -529,7 +529,7 @@ glabel DIMMagicLight_func_5E4
 /* 06D0 */ beqz   $t9, .L6F4
 /* 06D4 */ or     $a3, $zero, $zero
 /* 06D8 */ sb     $zero, 0xB($v1)
-/* 06DC */ lw     $t9, GOT_func_80000450($gp)
+/* 06DC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 06E0 */ lhu    $a2, 0x8($v1)
 /* 06E4 */ sw     $zero, 0x14($sp)
 /* 06E8 */ jalr   $t9

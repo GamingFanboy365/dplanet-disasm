@@ -15,15 +15,15 @@ dll_export DBwaterplant_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023D30, 0x18
+got_import objFindTexture, 0x10
+got_import bitTableGet, 0x14
+got_import objSetAnim, 0x18
 got_import D_8008C950, 0x1C
 got_import sinCosF_A, 0x20
-got_import func_80024108, 0x24
-got_import func_80025F40, 0x28
-got_import func_80014670, 0x2C
-got_import func_80035000, 0x30
+got_import objAdvanceAnim, 0x24
+got_import objGetHit, 0x28
+got_import bitTableSet, 0x2C
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word DBwaterplant_setup
     .word DBwaterplant_control
@@ -56,7 +56,7 @@ glabel DBwaterplant_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0040 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0044 */ lw     $t6, 0xB8($s0)
 /* 0048 */ or     $a0, $s0, $zero
 /* 004C */ or     $a1, $zero, $zero
@@ -67,7 +67,7 @@ glabel DBwaterplant_setup
 /* 0060 */ lw     $gp, 0x18($sp)
 /* 0064 */ sw     $zero, 0x0($v0)
 .L68:
-/* 0068 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0068 */ lw     $t9, GOT_bitTableGet($gp)
 /* 006C */ lw     $t7, 0x2C($sp)
 /* 0070 */ jalr   $t9
 /* 0074 */ lh     $a0, 0x1E($t7)
@@ -77,7 +77,7 @@ glabel DBwaterplant_setup
 /* 0084 */ addiu  $t8, $zero, 0x3
 /* 0088 */ or     $a0, $s0, $zero
 /* 008C */ sb     $t8, 0x0($t9)
-/* 0090 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0090 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0094 */ or     $a1, $zero, $zero
 /* 0098 */ addiu  $a2, $zero, 0x0
 /* 009C */ jalr   $t9
@@ -89,7 +89,7 @@ glabel DBwaterplant_setup
 /* 00B0 */ or     $a0, $s0, $zero
 /* 00B4 */ or     $a1, $zero, $zero
 /* 00B8 */ sb     $zero, 0x0($t0)
-/* 00BC */ lw     $t9, GOT_func_80023D30($gp)
+/* 00BC */ lw     $t9, GOT_objSetAnim($gp)
 /* 00C0 */ lui    $a2, 0x3F80
 /* 00C4 */ or     $a3, $zero, $zero
 /* 00C8 */ jalr   $t9
@@ -124,7 +124,7 @@ glabel DBwaterplant_control
 /* 012C */ addiu  $sp, $sp, -0x30
 /* 0130 */ sw     $ra, 0x1C($sp)
 /* 0134 */ sw     $gp, 0x18($sp)
-/* 0138 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0138 */ lw     $t9, GOT_objFindTexture($gp)
 /* 013C */ lw     $v1, 0xB8($a0)
 /* 0140 */ lw     $t6, 0x4C($a0)
 /* 0144 */ sw     $a0, 0x30($sp)
@@ -240,7 +240,7 @@ glabel DBwaterplant_control
 /* 02E0 */ nop
 /* 02E4 */ add.s  $f18, $f18, $f4
 .L2E8:
-/* 02E8 */ lw     $t9, GOT_func_80024108($gp)
+/* 02E8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 02EC */ mfc1   $a2, $f18
 /* 02F0 */ or     $a3, $zero, $zero
 /* 02F4 */ jalr   $t9
@@ -260,7 +260,7 @@ glabel DBwaterplant_update
 /* 0320 */ sw     $ra, 0x1C($sp)
 /* 0324 */ sw     $gp, 0x18($sp)
 /* 0328 */ lw     $t6, 0x4C($a0)
-/* 032C */ lw     $t9, GOT_func_80025F40($gp)
+/* 032C */ lw     $t9, GOT_objGetHit($gp)
 /* 0330 */ or     $a1, $zero, $zero
 /* 0334 */ sw     $t6, 0x28($sp)
 /* 0338 */ lw     $t7, 0xB8($a0)
@@ -275,7 +275,7 @@ glabel DBwaterplant_update
 /* 035C */ slti   $at, $t9, 0x2
 /* 0360 */ beql   $at, $zero, .L3B0
 /* 0364 */ lw     $ra, 0x1C($sp)
-/* 0368 */ lw     $t9, GOT_func_80014670($gp)
+/* 0368 */ lw     $t9, GOT_bitTableSet($gp)
 /* 036C */ lw     $t0, 0x28($sp)
 /* 0370 */ addiu  $a1, $zero, 0x1
 /* 0374 */ jalr   $t9
@@ -283,7 +283,7 @@ glabel DBwaterplant_update
 /* 037C */ lw     $gp, 0x18($sp)
 /* 0380 */ lw     $t1, 0x28($sp)
 /* 0384 */ addiu  $a1, $zero, 0x1
-/* 0388 */ lw     $t9, GOT_func_80014670($gp)
+/* 0388 */ lw     $t9, GOT_bitTableSet($gp)
 /* 038C */ lh     $a0, 0x20($t1)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
@@ -312,7 +312,7 @@ glabel DBwaterplant_print
 /* 03DC */ lui    $at, 0x3F80
 /* 03E0 */ beql   $t6, $zero, .L404
 /* 03E4 */ lw     $ra, 0x24($sp)
-/* 03E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 03E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03EC */ mtc1   $at, $f18
 /* 03F0 */ sw     $t7, 0x10($sp)
 /* 03F4 */ jalr   $t9

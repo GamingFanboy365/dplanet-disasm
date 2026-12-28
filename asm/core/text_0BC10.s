@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8000B010
+/* Sets up a stack in a given buffer. */
+glabel stackInit
     /* BC10 8000B010 AC85000C */  sw         $a1, 0xC($a0)
     /* BC14 8000B014 A4800000 */  sh         $zero, 0x0($a0)
     /* BC18 8000B018 A4860002 */  sh         $a2, 0x2($a0)
@@ -15,9 +16,10 @@ glabel func_8000B010
     /* BC24 8000B024 00801025 */  or         $v0, $a0, $zero
     /* BC28 8000B028 03E00008 */  jr         $ra
     /* BC2C 8000B02C 00000000 */   nop
-endlabel func_8000B010
+endlabel stackInit
 
-glabel func_8000B030
+/* Allocates a last in, first out stack. */
+glabel stackAlloc
     /* BC30 8000B030 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BC34 8000B034 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BC38 8000B038 AFA40018 */  sw         $a0, 0x18($sp)
@@ -42,7 +44,7 @@ glabel func_8000B030
     /* BC84 8000B084 8FBF0014 */  lw         $ra, 0x14($sp)
     /* BC88 8000B088 03E00008 */  jr         $ra
     /* BC8C 8000B08C 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8000B030
+endlabel stackAlloc
 
 glabel func_8000B090
     /* BC90 8000B090 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -55,7 +57,8 @@ glabel func_8000B090
     /* BCAC 8000B0AC 00000000 */   nop
 endlabel func_8000B090
 
-glabel func_8000B0B0
+/* Copies an item to the top of a stack. */
+glabel stackPush
     /* BCB0 8000B0B0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BCB4 8000B0B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BCB8 8000B0B8 AFA5001C */  sw         $a1, 0x1C($sp)
@@ -86,9 +89,10 @@ glabel func_8000B0B0
     /* BD18 8000B118 8FBF0014 */  lw         $ra, 0x14($sp)
     /* BD1C 8000B11C 03E00008 */  jr         $ra
     /* BD20 8000B120 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8000B0B0
+endlabel stackPush
 
-glabel func_8000B124
+/* Copies out and removes the top item of a stack. */
+glabel stackPop
     /* BD24 8000B124 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* BD28 8000B128 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BD2C 8000B12C 00803825 */  or         $a3, $a0, $zero
@@ -118,9 +122,10 @@ glabel func_8000B124
     /* BD88 8000B188 8FBF0014 */  lw         $ra, 0x14($sp)
     /* BD8C 8000B18C 03E00008 */  jr         $ra
     /* BD90 8000B190 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8000B124
+endlabel stackPop
 
-glabel func_8000B194
+/* Removes an item from the middle and closes the gap. */
+glabel stackRemoveAt
     /* BD94 8000B194 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* BD98 8000B198 AFB40028 */  sw         $s4, 0x28($sp)
     /* BD9C 8000B19C 0080A025 */  or         $s4, $a0, $zero
@@ -165,7 +170,7 @@ glabel func_8000B194
     /* BE30 8000B230 8FB40028 */  lw         $s4, 0x28($sp)
     /* BE34 8000B234 03E00008 */  jr         $ra
     /* BE38 8000B238 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_8000B194
+endlabel stackRemoveAt
 
 glabel func_8000B23C
     /* BE3C 8000B23C A4800006 */  sh         $zero, 0x6($a0)

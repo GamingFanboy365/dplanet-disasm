@@ -15,9 +15,9 @@ dll_export VisAnimator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_8004454C, 0x14
-got_import func_80044BB0, 0x18
+got_import bitTableGet, 0x10
+got_import trackFindBlock, 0x14
+got_import trackGetBlockByIndex, 0x18
 dll_gp_relocs
     .word VisAnimator_setup
     .word VisAnimator_control
@@ -60,7 +60,7 @@ glabel VisAnimator_setup
 /* 0064 */ lbu    $t9, 0x1C($s2)
 /* 0068 */ sllv   $t1, $t0, $t9
 /* 006C */ sb     $t1, 0x4($s0)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ lh     $a0, 0x18($s2)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
@@ -73,14 +73,14 @@ glabel VisAnimator_setup
 /* 0098 */ xori   $t5, $t4, 0x1
 /* 009C */ sb     $t5, 0x1($s0)
 .LA0:
-/* 00A0 */ lw     $t9, GOT_func_8004454C($gp)
+/* 00A0 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 00A4 */ lwc1   $f12, 0xC($s1)
 /* 00A8 */ lwc1   $f14, 0x10($s1)
 /* 00AC */ jalr   $t9
 /* 00B0 */ lw     $a2, 0x14($s1)
 /* 00B4 */ lw     $gp, 0x20($sp)
 /* 00B8 */ or     $a0, $v0, $zero
-/* 00BC */ lw     $t9, GOT_func_80044BB0($gp)
+/* 00BC */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x20($sp)
@@ -94,7 +94,7 @@ glabel VisAnimator_setup
 /* 00E8 */ or     $a3, $s2, $zero
 /* 00EC */ lw     $gp, 0x20($sp)
 .LF0:
-/* 00F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F4 */ lh     $a0, 0x18($s2)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
@@ -124,7 +124,7 @@ glabel VisAnimator_control
 /* 0150 */ sw     $s0, 0x14($sp)
 /* 0154 */ or     $a1, $a0, $zero
 /* 0158 */ lw     $t6, 0x4C($a1)
-/* 015C */ lw     $t9, GOT_func_8004454C($gp)
+/* 015C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0160 */ sw     $t6, 0x2C($sp)
 /* 0164 */ lw     $s0, 0xB8($a1)
 /* 0168 */ lw     $a2, 0x14($a1)
@@ -134,7 +134,7 @@ glabel VisAnimator_control
 /* 0178 */ sw     $a1, 0x30($sp)
 /* 017C */ lw     $gp, 0x18($sp)
 /* 0180 */ or     $a0, $v0, $zero
-/* 0184 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0184 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ lw     $gp, 0x18($sp)
@@ -148,7 +148,7 @@ glabel VisAnimator_control
 .L1B0:
 /* 01B0 */ lw     $t9, 0x2C($sp)
 /* 01B4 */ lh     $a0, 0x18($t9)
-/* 01B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01BC */ sw     $a1, 0x30($sp)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop

@@ -15,16 +15,16 @@ dll_export SB_KyteCage_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80000450, 0x14
-got_import func_80021150, 0x18
-got_import func_80034804, 0x1C
-got_import func_80023D30, 0x20
+got_import bitTableGet, 0x10
+got_import envLightFxStart, 0x14
+got_import objGetList, 0x18
+got_import objFindJoint, 0x1C
+got_import objSetAnim, 0x20
 got_import D_8008C950, 0x24
-got_import func_80024108, 0x28
-got_import func_80035000, 0x2C
+got_import objAdvanceAnim, 0x28
+got_import objDrawModel, 0x2C
 got_import mtxfFromTransform, 0x30
-got_import func_800150E4, 0x34
+got_import mtxfMulAffine, 0x34
 got_import func_80034FF0, 0x38
 got_import mtxfTransformPoint, 0x3C
 got_import vec3fRotate, 0x40
@@ -71,12 +71,12 @@ glabel SB_KyteCage_setup
 /* 0054 */ sll    $t8, $t7, 8
 /* 0058 */ sh     $t8, 0x0($s0)
 /* 005C */ sb     $zero, 0x4($v0)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ bnez   $v0, .LBC
 /* 0070 */ lw     $gp, 0x20($sp)
-/* 0074 */ lw     $t9, GOT_func_80000450($gp)
+/* 0074 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0078 */ or     $a0, $s0, $zero
 /* 007C */ or     $a1, $s0, $zero
 /* 0080 */ addiu  $a2, $zero, 0x58
@@ -87,7 +87,7 @@ glabel SB_KyteCage_setup
 /* 0094 */ lw     $gp, 0x20($sp)
 /* 0098 */ or     $a0, $s0, $zero
 /* 009C */ or     $a1, $s0, $zero
-/* 00A0 */ lw     $t9, GOT_func_80000450($gp)
+/* 00A0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 00A4 */ addiu  $a2, $zero, 0x6D
 /* 00A8 */ or     $a3, $zero, $zero
 /* 00AC */ sw     $zero, 0x10($sp)
@@ -115,7 +115,7 @@ glabel SB_KyteCage_control
 /* 00F4 */ lw     $t6, 0x0($a2)
 /* 00F8 */ bnel   $t6, $zero, .L174
 /* 00FC */ lw     $t5, 0xDC($s0)
-/* 0100 */ lw     $t9, GOT_func_80021150($gp)
+/* 0100 */ lw     $t9, GOT_objGetList($gp)
 /* 0104 */ addiu  $a0, $sp, 0x30
 /* 0108 */ addiu  $a1, $sp, 0x34
 /* 010C */ jalr   $t9
@@ -157,7 +157,7 @@ glabel SB_KyteCage_control
 .L18C:
 /* 018C */ beqz   $v0, .L23C
 /* 0190 */ nop
-/* 0194 */ lw     $t9, GOT_func_80034804($gp)
+/* 0194 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0198 */ lw     $v1, 0xDC($v0)
 /* 019C */ or     $a1, $zero, $zero
 /* 01A0 */ jalr   $t9
@@ -179,7 +179,7 @@ glabel SB_KyteCage_control
 /* 01E0 */ addiu  $a2, $zero, 0x0
 /* 01E4 */ or     $a3, $zero, $zero
 /* 01E8 */ sh     $t9, 0x4($v0)
-/* 01EC */ lw     $t9, GOT_func_80023D30($gp)
+/* 01EC */ lw     $t9, GOT_objSetAnim($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ b      .L23C
@@ -194,7 +194,7 @@ glabel SB_KyteCage_control
 /* 0218 */ beq    $t1, $at, .L23C
 /* 021C */ nop
 /* 0220 */ sh     $zero, 0x4($t0)
-/* 0224 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0224 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0228 */ addiu  $a1, $zero, 0x9
 /* 022C */ addiu  $a2, $zero, 0x0
 /* 0230 */ jalr   $t9
@@ -214,7 +214,7 @@ glabel SB_KyteCage_control
 /* 0264 */ nop
 /* 0268 */ add.s  $f4, $f4, $f6
 .L26C:
-/* 026C */ lw     $t9, GOT_func_80024108($gp)
+/* 026C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0270 */ mfc1   $a2, $f4
 /* 0274 */ or     $a3, $zero, $zero
 /* 0278 */ jalr   $t9
@@ -248,13 +248,13 @@ glabel SB_KyteCage_print
 /* 02D0 */ lb     $t6, 0xDF($sp)
 /* 02D4 */ beql   $t6, $zero, .L838
 /* 02D8 */ lw     $ra, 0x2C($sp)
-/* 02DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02E0 */ addiu  $a0, $zero, 0xD0
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
 /* 02EC */ bnez   $v0, .L834
 /* 02F0 */ lw     $gp, 0x28($sp)
-/* 02F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02F8 */ lui    $at, 0x3F80
 /* 02FC */ mtc1   $at, $f4
 /* 0300 */ lw     $t7, 0xD8($sp)
@@ -327,7 +327,7 @@ glabel SB_KyteCage_print
 /* 0408 */ lw     $gp, 0x28($sp)
 /* 040C */ addiu  $a0, $sp, 0x70
 /* 0410 */ or     $a2, $a0, $zero
-/* 0414 */ lw     $t9, GOT_func_800150E4($gp)
+/* 0414 */ lw     $t9, GOT_mtxfMulAffine($gp)
 /* 0418 */ lw     $a1, 0xB0($sp)
 /* 041C */ jalr   $t9
 /* 0420 */ nop
@@ -339,7 +339,7 @@ glabel SB_KyteCage_print
 /* 0438 */ lw     $gp, 0x28($sp)
 /* 043C */ lui    $at, 0x3F80
 /* 0440 */ mtc1   $at, $f18
-/* 0444 */ lw     $t9, GOT_func_80035000($gp)
+/* 0444 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0448 */ lw     $t5, 0xD8($sp)
 /* 044C */ lw     $a0, 0xC0($sp)
 /* 0450 */ lw     $a1, 0xCC($sp)

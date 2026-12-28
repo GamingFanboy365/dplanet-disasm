@@ -16,16 +16,16 @@ dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
-got_import func_80023914, 0x14
-got_import func_8001621C, 0x18
-got_import func_800147EC, 0x1C
-got_import func_80014670, 0x20
+got_import objGetPlayer, 0x14
+got_import vec3fDistance, 0x18
+got_import bitTableGet, 0x1C
+got_import bitTableSet, 0x20
 got_import func_8005DA00, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import gDLL_minic, 0x2C
-got_import func_80000860, 0x30
-got_import func_80000450, 0x34
-got_import func_8004D1D4, 0x38
+got_import envFxActionStart, 0x30
+got_import envLightFxStart, 0x34
+got_import mapWarp, 0x38
 got_import gDLL_hud, 0x3C
 dll_gp_relocs
     .word IMIceMountain_setup
@@ -96,12 +96,12 @@ glabel IMIceMountain_setup
 /* 00C0 */ b      .L320
 /* 00C4 */ lw     $ra, 0x1C($sp)
 .LC8:
-/* 00C8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00C8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ beqz   $v0, .L118
 /* 00D8 */ lw     $gp, 0x18($sp)
-/* 00DC */ lw     $t9, GOT_func_8001621C($gp)
+/* 00DC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00E0 */ addiu  $a0, $v0, 0x18
 /* 00E4 */ addiu  $a1, $s0, 0x18
 /* 00E8 */ jalr   $t9
@@ -117,13 +117,13 @@ glabel IMIceMountain_setup
 /* 0110 */ b      .L31C
 /* 0114 */ sb     $zero, 0x0($t2)
 .L118:
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ addiu  $a0, $zero, 0x72
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ beqz   $v0, .L1E0
 /* 012C */ lw     $gp, 0x18($sp)
-/* 0130 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0130 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0134 */ addiu  $a0, $zero, 0x379
 /* 0138 */ jalr   $t9
 /* 013C */ nop
@@ -134,7 +134,7 @@ glabel IMIceMountain_setup
 /* 0150 */ b      .L2A4
 /* 0154 */ sb     $t3, 0x0($t4)
 .L158:
-/* 0158 */ lw     $t9, GOT_func_80014670($gp)
+/* 0158 */ lw     $t9, GOT_bitTableSet($gp)
 /* 015C */ addiu  $a0, $zero, 0x72
 /* 0160 */ or     $a1, $zero, $zero
 /* 0164 */ jalr   $t9
@@ -142,25 +142,25 @@ glabel IMIceMountain_setup
 /* 016C */ lw     $gp, 0x18($sp)
 /* 0170 */ addiu  $a0, $zero, 0x3A3
 /* 0174 */ or     $a1, $zero, $zero
-/* 0178 */ lw     $t9, GOT_func_80014670($gp)
+/* 0178 */ lw     $t9, GOT_bitTableSet($gp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x18($sp)
 /* 0188 */ addiu  $a0, $zero, 0x3A2
 /* 018C */ or     $a1, $zero, $zero
-/* 0190 */ lw     $t9, GOT_func_80014670($gp)
+/* 0190 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $gp, 0x18($sp)
 /* 01A0 */ addiu  $a0, $zero, 0xCB
 /* 01A4 */ or     $a1, $zero, $zero
-/* 01A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ lw     $gp, 0x18($sp)
 /* 01B8 */ addiu  $a0, $zero, 0x379
 /* 01BC */ or     $a1, $zero, $zero
-/* 01C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $t6, 0x24($sp)
@@ -190,7 +190,7 @@ glabel IMIceMountain_setup
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x18($sp)
 /* 0230 */ addiu  $a0, $zero, 0x6E
-/* 0234 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0234 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ beqz   $v0, .L258
@@ -213,7 +213,7 @@ glabel IMIceMountain_setup
 /* 0280 */ lw     $gp, 0x18($sp)
 /* 0284 */ addiu  $t6, $zero, 0x6
 /* 0288 */ sb     $t6, 0x0($t7)
-/* 028C */ lw     $t9, GOT_func_80014670($gp)
+/* 028C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0290 */ addiu  $a0, $zero, 0x6D
 /* 0294 */ addiu  $a1, $zero, 0x1
 /* 0298 */ jalr   $t9
@@ -355,7 +355,7 @@ glabel IMIceMountain_print
 /* 0470 */ lui    $at, 0x3F80
 /* 0474 */ beql   $t6, $zero, .L498
 /* 0478 */ lw     $ra, 0x24($sp)
-/* 047C */ lw     $t9, GOT_func_80035000($gp)
+/* 047C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0480 */ mtc1   $at, $f18
 /* 0484 */ sw     $t7, 0x10($sp)
 /* 0488 */ jalr   $t9
@@ -422,7 +422,7 @@ glabel IMIceMountain_func_4D8
 /* 0548 */ or     $a0, $s0, $zero
 /* 054C */ bnel   $s4, $t8, .L660
 /* 0550 */ addiu  $s1, $s1, 0x1
-/* 0554 */ lw     $t9, GOT_func_80000860($gp)
+/* 0554 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0558 */ or     $a1, $s0, $zero
 /* 055C */ addiu  $a2, $zero, 0xA3
 /* 0560 */ jalr   $t9
@@ -430,7 +430,7 @@ glabel IMIceMountain_func_4D8
 /* 0568 */ lw     $gp, 0x38($sp)
 /* 056C */ or     $a0, $s0, $zero
 /* 0570 */ or     $a1, $s0, $zero
-/* 0574 */ lw     $t9, GOT_func_80000860($gp)
+/* 0574 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0578 */ addiu  $a2, $zero, 0x9E
 /* 057C */ or     $a3, $zero, $zero
 /* 0580 */ jalr   $t9
@@ -438,7 +438,7 @@ glabel IMIceMountain_func_4D8
 /* 0588 */ lw     $gp, 0x38($sp)
 /* 058C */ or     $a0, $s0, $zero
 /* 0590 */ or     $a1, $s0, $zero
-/* 0594 */ lw     $t9, GOT_func_80000860($gp)
+/* 0594 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0598 */ addiu  $a2, $zero, 0x104
 /* 059C */ or     $a3, $zero, $zero
 /* 05A0 */ jalr   $t9
@@ -446,7 +446,7 @@ glabel IMIceMountain_func_4D8
 /* 05A8 */ lw     $gp, 0x38($sp)
 /* 05AC */ or     $a0, $s0, $zero
 /* 05B0 */ or     $a1, $s0, $zero
-/* 05B4 */ lw     $t9, GOT_func_80000450($gp)
+/* 05B4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 05B8 */ addiu  $a2, $zero, 0x15B
 /* 05BC */ or     $a3, $zero, $zero
 /* 05C0 */ sw     $zero, 0x10($sp)
@@ -455,7 +455,7 @@ glabel IMIceMountain_func_4D8
 /* 05CC */ lw     $gp, 0x38($sp)
 /* 05D0 */ or     $a0, $s0, $zero
 /* 05D4 */ or     $a1, $s0, $zero
-/* 05D8 */ lw     $t9, GOT_func_80000450($gp)
+/* 05D8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 05DC */ addiu  $a2, $zero, 0x15A
 /* 05E0 */ or     $a3, $zero, $zero
 /* 05E4 */ sw     $zero, 0x10($sp)
@@ -464,7 +464,7 @@ glabel IMIceMountain_func_4D8
 /* 05F0 */ lw     $gp, 0x38($sp)
 /* 05F4 */ or     $a0, $s0, $zero
 /* 05F8 */ or     $a1, $s0, $zero
-/* 05FC */ lw     $t9, GOT_func_80000450($gp)
+/* 05FC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0600 */ addiu  $a2, $zero, 0x17C
 /* 0604 */ or     $a3, $zero, $zero
 /* 0608 */ sw     $zero, 0x10($sp)
@@ -473,7 +473,7 @@ glabel IMIceMountain_func_4D8
 /* 0614 */ lw     $gp, 0x38($sp)
 /* 0618 */ or     $a0, $s0, $zero
 /* 061C */ or     $a1, $s0, $zero
-/* 0620 */ lw     $t9, GOT_func_80000450($gp)
+/* 0620 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0624 */ addiu  $a2, $zero, 0x17B
 /* 0628 */ or     $a3, $zero, $zero
 /* 062C */ sw     $zero, 0x10($sp)
@@ -527,7 +527,7 @@ glabel IMIceMountain_func_694
 /* 06DC */ jr     $t6
 /* 06E0 */ nop
 .L6E4:
-/* 06E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06E8 */ addiu  $a0, $zero, 0x6E
 /* 06EC */ sw     $a3, 0x2C($sp)
 /* 06F0 */ jalr   $t9
@@ -549,7 +549,7 @@ glabel IMIceMountain_func_694
 /* 0730 */ b      .LAA0
 /* 0734 */ lw     $gp, 0x20($sp)
 .L738:
-/* 0738 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0738 */ lw     $t9, GOT_bitTableGet($gp)
 /* 073C */ addiu  $a0, $zero, 0x70
 /* 0740 */ sw     $a3, 0x2C($sp)
 /* 0744 */ jalr   $t9
@@ -571,7 +571,7 @@ glabel IMIceMountain_func_694
 /* 0784 */ b      .LAA0
 /* 0788 */ lw     $gp, 0x20($sp)
 .L78C:
-/* 078C */ lw     $t9, GOT_func_800147EC($gp)
+/* 078C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0790 */ addiu  $a0, $zero, 0x72
 /* 0794 */ sw     $a3, 0x2C($sp)
 /* 0798 */ jalr   $t9
@@ -602,7 +602,7 @@ glabel IMIceMountain_func_694
 /* 07FC */ lw     $gp, 0x20($sp)
 /* 0800 */ lw     $a3, 0x2C($sp)
 .L804:
-/* 0804 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0804 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0808 */ addiu  $a0, $zero, 0x3A2
 /* 080C */ sw     $a3, 0x2C($sp)
 /* 0810 */ jalr   $t9
@@ -617,7 +617,7 @@ glabel IMIceMountain_func_694
 /* 0830 */ or     $a0, $s0, $zero
 /* 0834 */ bnel   $t8, $zero, .LAA4
 /* 0838 */ lw     $ra, 0x24($sp)
-/* 083C */ lw     $t9, GOT_func_80000860($gp)
+/* 083C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0840 */ or     $a1, $s0, $zero
 /* 0844 */ addiu  $a2, $zero, 0xA3
 /* 0848 */ jalr   $t9
@@ -625,7 +625,7 @@ glabel IMIceMountain_func_694
 /* 0850 */ lw     $gp, 0x20($sp)
 /* 0854 */ or     $a0, $s0, $zero
 /* 0858 */ or     $a1, $s0, $zero
-/* 085C */ lw     $t9, GOT_func_80000860($gp)
+/* 085C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0860 */ addiu  $a2, $zero, 0x9E
 /* 0864 */ or     $a3, $zero, $zero
 /* 0868 */ jalr   $t9
@@ -633,7 +633,7 @@ glabel IMIceMountain_func_694
 /* 0870 */ lw     $gp, 0x20($sp)
 /* 0874 */ or     $a0, $s0, $zero
 /* 0878 */ or     $a1, $s0, $zero
-/* 087C */ lw     $t9, GOT_func_80000860($gp)
+/* 087C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0880 */ addiu  $a2, $zero, 0x119
 /* 0884 */ or     $a3, $zero, $zero
 /* 0888 */ jalr   $t9
@@ -641,7 +641,7 @@ glabel IMIceMountain_func_694
 /* 0890 */ lw     $gp, 0x20($sp)
 /* 0894 */ or     $a0, $s0, $zero
 /* 0898 */ or     $a1, $s0, $zero
-/* 089C */ lw     $t9, GOT_func_80000450($gp)
+/* 089C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 08A0 */ addiu  $a2, $zero, 0x15B
 /* 08A4 */ or     $a3, $zero, $zero
 /* 08A8 */ sw     $zero, 0x10($sp)
@@ -650,7 +650,7 @@ glabel IMIceMountain_func_694
 /* 08B4 */ lw     $gp, 0x20($sp)
 /* 08B8 */ or     $a0, $s0, $zero
 /* 08BC */ or     $a1, $s0, $zero
-/* 08C0 */ lw     $t9, GOT_func_80000450($gp)
+/* 08C0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 08C4 */ addiu  $a2, $zero, 0x15C
 /* 08C8 */ or     $a3, $zero, $zero
 /* 08CC */ sw     $zero, 0x10($sp)
@@ -659,7 +659,7 @@ glabel IMIceMountain_func_694
 /* 08D8 */ lw     $gp, 0x20($sp)
 /* 08DC */ or     $a0, $s0, $zero
 /* 08E0 */ or     $a1, $s0, $zero
-/* 08E4 */ lw     $t9, GOT_func_80000450($gp)
+/* 08E4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 08E8 */ addiu  $a2, $zero, 0x17C
 /* 08EC */ or     $a3, $zero, $zero
 /* 08F0 */ sw     $zero, 0x10($sp)
@@ -668,7 +668,7 @@ glabel IMIceMountain_func_694
 /* 08FC */ lw     $gp, 0x20($sp)
 /* 0900 */ or     $a0, $s0, $zero
 /* 0904 */ or     $a1, $s0, $zero
-/* 0908 */ lw     $t9, GOT_func_80000450($gp)
+/* 0908 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 090C */ addiu  $a2, $zero, 0x17B
 /* 0910 */ or     $a3, $zero, $zero
 /* 0914 */ sw     $zero, 0x10($sp)
@@ -768,7 +768,7 @@ glabel IMIceMountain_func_694
 /* 0A7C */ lb     $t1, 0x2($a3)
 /* 0A80 */ bnel   $t1, $zero, .LAA4
 /* 0A84 */ lw     $ra, 0x24($sp)
-/* 0A88 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0A88 */ lw     $t9, GOT_mapWarp($gp)
 /* 0A8C */ addiu  $a0, $zero, 0x1A
 /* 0A90 */ or     $a1, $zero, $zero
 /* 0A94 */ jalr   $t9
@@ -805,12 +805,12 @@ glabel IMIceMountain_func_AB4
 /* 0B00 */ nop
 /* 0B04 */ lw     $gp, 0x18($sp)
 /* 0B08 */ addiu  $a0, $zero, 0x3A3
-/* 0B0C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B0C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B10 */ jalr   $t9
 /* 0B14 */ nop
 /* 0B18 */ beqz   $v0, .LC50
 /* 0B1C */ lw     $gp, 0x18($sp)
-/* 0B20 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B20 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B24 */ addiu  $a0, $zero, 0x3A3
 /* 0B28 */ or     $a1, $zero, $zero
 /* 0B2C */ jalr   $t9
@@ -818,11 +818,11 @@ glabel IMIceMountain_func_AB4
 /* 0B34 */ lw     $gp, 0x18($sp)
 /* 0B38 */ addiu  $a0, $zero, 0x3A2
 /* 0B3C */ or     $a1, $zero, $zero
-/* 0B40 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B40 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B44 */ jalr   $t9
 /* 0B48 */ nop
 /* 0B4C */ lw     $gp, 0x18($sp)
-/* 0B50 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B50 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B54 */ jalr   $t9
 /* 0B58 */ nop
 /* 0B5C */ lw     $t8, 0x68($v0)
@@ -873,7 +873,7 @@ glabel IMIceMountain_func_AB4
 /* 0C08 */ lw     $gp, 0x18($sp)
 /* 0C0C */ addiu  $t8, $zero, 0x4
 /* 0C10 */ sb     $t8, 0x0($t0)
-/* 0C14 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C14 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C18 */ addiu  $a0, $zero, 0x379
 /* 0C1C */ addiu  $a1, $zero, 0x1
 /* 0C20 */ jalr   $t9
@@ -883,7 +883,7 @@ glabel IMIceMountain_func_AB4
 .LC30:
 /* 0C30 */ addiu  $t1, $zero, 0x5
 /* 0C34 */ sb     $t1, 0x0($t2)
-/* 0C38 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C38 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C3C */ addiu  $a0, $zero, 0xCB
 /* 0C40 */ addiu  $a1, $zero, 0x1
 /* 0C44 */ jalr   $t9

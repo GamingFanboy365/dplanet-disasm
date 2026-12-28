@@ -19,40 +19,40 @@ dll_export DIMPushBlock_func_1834  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import func_80023A00, 0x14
-got_import func_80023D30, 0x18
-got_import func_80031620, 0x1C
+got_import objSetAnim, 0x18
+got_import objAllocMessages, 0x1C
 got_import mtxfTransformPoint, 0x20
-got_import func_800147EC, 0x24
+got_import bitTableGet, 0x24
 got_import gDLL_animseq, 0x28
-got_import func_80014670, 0x2C
-got_import func_80025F40, 0x30
-got_import func_8004B984, 0x34
+got_import bitTableSet, 0x2C
+got_import objGetHit, 0x30
+got_import mapSaveObjectPosition, 0x34
 got_import D_8008C958, 0x38
-got_import func_800042A8, 0x3C
-got_import func_80004500, 0x40
-got_import func_80053438, 0x44
-got_import func_80053750, 0x48
-got_import func_80057F1C, 0x4C
+got_import objUpdateCarrierMatrix, 0x3C
+got_import carrierToWorld, 0x40
+got_import geomBoxOfSpheres, 0x44
+got_import hitTrackCollect, 0x48
+got_import hitTrackGetHeights, 0x4C
 got_import arctan2f, 0x50
-got_import func_80036FBC, 0x54
-got_import func_80035000, 0x58
+got_import objSetNextColour, 0x54
+got_import objDrawModel, 0x58
 got_import gDLL_amsfx, 0x5C
-got_import func_80031080, 0x60
-got_import func_80023914, 0x64
+got_import objRemoveFromGroup, 0x60
+got_import objGetPlayer, 0x64
 got_import mathRnd, 0x68
 got_import mtxfFromTransform, 0x6C
-got_import func_800239C0, 0x70
-got_import func_80024108, 0x74
-got_import func_8003168C, 0x78
+got_import objMove, 0x70
+got_import objAdvanceAnim, 0x74
+got_import objSendMessage, 0x78
 got_import sqrtf, 0x7C
-got_import func_80031980, 0x80
-got_import func_80022338, 0x84
-got_import func_80059C40, 0x88
+got_import objPopMessage, 0x80
+got_import objDelete, 0x84
+got_import hitLinesMove, 0x88
 got_import bcopy, 0x8C
-got_import func_800348A0, 0x90
-got_import func_80031238, 0x94
+got_import objFindTexture, 0x90
+got_import objFindNearestInGroup, 0x94
 got_import dllLoad, 0x98
 got_import dllFree, 0x9C
 got_import vec3fRotate, 0xA0
@@ -111,7 +111,7 @@ glabel DIMPushBlock_setup
 /* 0060 */ lbu    $t7, 0x22($t6)
 /* 0064 */ sll    $t8, $t7, 8
 /* 0068 */ sh     $t8, 0x0($s5)
-/* 006C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $gp, 0x40($sp)
@@ -171,13 +171,13 @@ glabel DIMPushBlock_setup
 /* 014C */ swc1   $f8, 0xC($s1)
 /* 0150 */ lh     $t9, 0x18($v1)
 /* 0154 */ sh     $t9, 0x80($s1)
-/* 0158 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0158 */ lw     $t9, GOT_objSetAnim($gp)
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x40($sp)
 /* 0168 */ or     $a0, $s5, $zero
 /* 016C */ addiu  $a1, $zero, 0x4
-/* 0170 */ lw     $t9, GOT_func_80031620($gp)
+/* 0170 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lh     $t4, 0x62($s0)
@@ -448,7 +448,7 @@ glabel DIMPushBlock_setup
 .L548:
 /* 0548 */ bltzl  $a0, .L574
 /* 054C */ lw     $v0, 0x64($s5)
-/* 0550 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0550 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0554 */ jalr   $t9
 /* 0558 */ nop
 /* 055C */ beqz   $v0, .L570
@@ -478,7 +478,7 @@ glabel DIMPushBlock_setup
 /* 05B0 */ lh     $t9, 0x46($s5)
 /* 05B4 */ bnel   $t9, $at, .L618
 /* 05B8 */ lw     $ra, 0x44($sp)
-/* 05BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 05BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 05C0 */ lh     $a0, 0x80($s1)
 /* 05C4 */ jalr   $t9
 /* 05C8 */ nop
@@ -541,7 +541,7 @@ glabel DIMPushBlock_control
 /* 0694 */ andi   $t1, $t0, 0x4
 /* 0698 */ beql   $t1, $zero, .L700
 /* 069C */ lh     $v0, 0x46($s0)
-/* 06A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06A4 */ addiu  $a0, $zero, 0x913
 /* 06A8 */ jalr   $t9
 /* 06AC */ nop
@@ -559,7 +559,7 @@ glabel DIMPushBlock_control
 /* 06DC */ lw     $gp, 0x28($sp)
 /* 06E0 */ addiu  $a0, $zero, 0x913
 /* 06E4 */ addiu  $a1, $zero, 0x1
-/* 06E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 06E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
 /* 06F4 */ b      .L868
@@ -601,7 +601,7 @@ glabel DIMPushBlock_control
 /* 0774 */ b      .L86C
 /* 0778 */ lw     $ra, 0x2C($sp)
 .L77C:
-/* 077C */ lw     $t9, GOT_func_80025F40($gp)
+/* 077C */ lw     $t9, GOT_objGetHit($gp)
 /* 0780 */ addiu  $a1, $sp, 0x34
 /* 0784 */ or     $a2, $zero, $zero
 /* 0788 */ jalr   $t9
@@ -632,7 +632,7 @@ glabel DIMPushBlock_control
 /* 07E4 */ addiu  $at, $zero, 0x14B
 /* 07E8 */ bne    $t0, $at, .L808
 /* 07EC */ nop
-/* 07F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 07F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07F4 */ addiu  $a0, $zero, 0x4FA
 /* 07F8 */ addiu  $a1, $zero, 0x1
 /* 07FC */ jalr   $t9
@@ -656,7 +656,7 @@ glabel DIMPushBlock_control
 /* 083C */ nop
 /* 0840 */ lw     $gp, 0x28($sp)
 .L844:
-/* 0844 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0844 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0848 */ lwc1   $f10, 0x14($s0)
 /* 084C */ lw     $a0, 0x4C($s0)
 /* 0850 */ lb     $a1, 0xAC($s0)
@@ -710,7 +710,7 @@ glabel DIMPushBlock_update
 /* 08FC */ b      .L940
 /* 0900 */ lhu    $t5, 0xD4($s4)
 .L904:
-/* 0904 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0904 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0908 */ lh     $a0, 0x80($s4)
 /* 090C */ jalr   $t9
 /* 0910 */ nop
@@ -719,7 +719,7 @@ glabel DIMPushBlock_update
 /* 091C */ b      .LEC8
 /* 0920 */ lw     $ra, 0x3C($sp)
 .L924:
-/* 0924 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0924 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0928 */ lh     $a0, 0x80($s4)
 /* 092C */ jalr   $t9
 /* 0930 */ nop
@@ -746,7 +746,7 @@ glabel DIMPushBlock_update
 /* 097C */ add.s  $f6, $f4, $f8
 /* 0980 */ swc1   $f6, 0x10($s2)
 .L984:
-/* 0984 */ lw     $t9, GOT_func_800042A8($gp)
+/* 0984 */ lw     $t9, GOT_objUpdateCarrierMatrix($gp)
 /* 0988 */ or     $a0, $s2, $zero
 /* 098C */ jalr   $t9
 /* 0990 */ nop
@@ -762,7 +762,7 @@ glabel DIMPushBlock_update
 /* 09B4 */ lwc1   $f12, 0x18($s0)
 /* 09B8 */ lwc1   $f14, 0x1C($s0)
 /* 09BC */ lw     $a2, 0x20($s0)
-/* 09C0 */ lw     $t9, GOT_func_80004500($gp)
+/* 09C0 */ lw     $t9, GOT_carrierToWorld($gp)
 /* 09C4 */ sw     $v1, 0x4C($sp)
 /* 09C8 */ sw     $v0, 0x50($sp)
 /* 09CC */ sw     $s2, 0x18($sp)
@@ -789,7 +789,7 @@ glabel DIMPushBlock_update
 /* 0A1C */ andi   $t4, $t7, 0x2
 /* 0A20 */ beqz   $t4, .LE40
 /* 0A24 */ addiu  $a1, $s4, 0x48
-/* 0A28 */ lw     $t9, GOT_func_80053438($gp)
+/* 0A28 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 0A2C */ addiu  $t5, $zero, 0x4
 /* 0A30 */ sw     $t5, 0x10($sp)
 /* 0A34 */ addiu  $a2, $sp, 0x8C
@@ -798,7 +798,7 @@ glabel DIMPushBlock_update
 /* 0A40 */ lw     $gp, 0x38($sp)
 /* 0A44 */ or     $a0, $s2, $zero
 /* 0A48 */ or     $a1, $s0, $zero
-/* 0A4C */ lw     $t9, GOT_func_80053750($gp)
+/* 0A4C */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 0A50 */ or     $a2, $zero, $zero
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
@@ -816,7 +816,7 @@ glabel DIMPushBlock_update
 /* 0A84 */ lw     $a1, 0x0($s1)
 /* 0A88 */ lw     $a3, 0x8($s1)
 /* 0A8C */ swc1   $f0, 0x0($s0)
-/* 0A90 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0A90 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0A94 */ addiu  $t8, $sp, 0x10C
 /* 0A98 */ addiu  $t6, $zero, -0x1
 /* 0A9C */ mfc1   $a2, $f0
@@ -1070,7 +1070,7 @@ glabel DIMPushBlock_update
 /* 0E38 */ ori    $t4, $t7, 0xC
 /* 0E3C */ sh     $t4, 0xD4($s4)
 .LE40:
-/* 0E40 */ lw     $t9, GOT_func_800042A8($gp)
+/* 0E40 */ lw     $t9, GOT_objUpdateCarrierMatrix($gp)
 /* 0E44 */ or     $a0, $s2, $zero
 /* 0E48 */ jalr   $t9
 /* 0E4C */ nop
@@ -1085,7 +1085,7 @@ glabel DIMPushBlock_update
 /* 0E6C */ lwc1   $f12, 0x18($s0)
 /* 0E70 */ lwc1   $f14, 0x1C($s0)
 /* 0E74 */ lw     $a2, 0x20($s0)
-/* 0E78 */ lw     $t9, GOT_func_80004500($gp)
+/* 0E78 */ lw     $t9, GOT_carrierToWorld($gp)
 /* 0E7C */ sw     $v1, 0x4C($sp)
 /* 0E80 */ sw     $v0, 0x50($sp)
 /* 0E84 */ sw     $s2, 0x18($sp)
@@ -1143,7 +1143,7 @@ glabel DIMPushBlock_print
 /* 0F40 */ b      .LFF4
 /* 0F44 */ lw     $t8, 0x28($sp)
 .LF48:
-/* 0F48 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F48 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F4C */ lh     $a0, 0x80($v0)
 /* 0F50 */ jalr   $t9
 /* 0F54 */ nop
@@ -1152,7 +1152,7 @@ glabel DIMPushBlock_print
 /* 0F60 */ b      .L104C
 /* 0F64 */ lw     $ra, 0x24($sp)
 .LF68:
-/* 0F68 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F68 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F6C */ lh     $a0, 0x80($v0)
 /* 0F70 */ jalr   $t9
 /* 0F74 */ nop
@@ -1182,7 +1182,7 @@ glabel DIMPushBlock_print
 /* 0FD0 */ b      .LFF0
 /* 0FD4 */ swc1   $f2, 0x14($v0)
 .LFD8:
-/* 0FD8 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 0FD8 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 0FDC */ or     $a1, $zero, $zero
 /* 0FE0 */ or     $a2, $zero, $zero
 /* 0FE4 */ jalr   $t9
@@ -1202,7 +1202,7 @@ glabel DIMPushBlock_print
 /* 1014 */ lbu    $t3, 0x71($v0)
 /* 1018 */ ori    $t4, $t3, 0x2
 /* 101C */ sb     $t4, 0x71($v0)
-/* 1020 */ lw     $t9, GOT_func_80035000($gp)
+/* 1020 */ lw     $t9, GOT_objDrawModel($gp)
 /* 1024 */ lw     $t5, 0x38($sp)
 /* 1028 */ lw     $a3, 0x34($sp)
 /* 102C */ lw     $a2, 0x30($sp)
@@ -1242,7 +1242,7 @@ glabel DIMPushBlock_free
 /* 10A4 */ b      .L10E4
 /* 10A8 */ or     $a0, $s0, $zero
 .L10AC:
-/* 10AC */ lw     $t9, GOT_func_80014670($gp)
+/* 10AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 10B0 */ lh     $a0, 0x80($s2)
 /* 10B4 */ or     $a1, $zero, $zero
 /* 10B8 */ jalr   $t9
@@ -1250,7 +1250,7 @@ glabel DIMPushBlock_free
 /* 10C0 */ b      .L1110
 /* 10C4 */ lw     $gp, 0x28($sp)
 .L10C8:
-/* 10C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 10C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 10CC */ lh     $a0, 0x80($s2)
 /* 10D0 */ or     $a1, $zero, $zero
 /* 10D4 */ jalr   $t9
@@ -1261,7 +1261,7 @@ glabel DIMPushBlock_free
 /* 10E4 */ lh     $t6, 0x18($s0)
 /* 10E8 */ bltzl  $t6, .L1114
 /* 10EC */ lw     $a0, 0x78($s2)
-/* 10F0 */ lw     $t9, GOT_func_8004B984($gp)
+/* 10F0 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 10F4 */ lwc1   $f4, 0x10($s0)
 /* 10F8 */ lb     $a1, 0xAC($s1)
 /* 10FC */ lw     $a2, 0x8($s0)
@@ -1283,7 +1283,7 @@ glabel DIMPushBlock_free
 /* 1134 */ lw     $gp, 0x28($sp)
 /* 1138 */ sw     $zero, 0x78($s2)
 .L113C:
-/* 113C */ lw     $t9, GOT_func_80031080($gp)
+/* 113C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 1140 */ or     $a0, $s1, $zero
 /* 1144 */ addiu  $a1, $zero, 0x6
 /* 1148 */ jalr   $t9
@@ -1330,7 +1330,7 @@ glabel DIMPushBlock_func_1190
 /* 11C8 */ sw     $s6, 0x3C($sp)
 /* 11CC */ sw     $s4, 0x34($sp)
 /* 11D0 */ sw     $s2, 0x2C($sp)
-/* 11D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 11D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 11D8 */ lw     $t6, 0x4C($s5)
 /* 11DC */ jalr   $t9
 /* 11E0 */ sw     $t6, 0x13C($sp)
@@ -1367,7 +1367,7 @@ glabel DIMPushBlock_func_1190
 /* 1250 */ lw     $a1, 0x0($t3)
 /* 1254 */ beql   $t4, $a1, .L1290
 /* 1258 */ lwc1   $f0, 0x98($s1)
-/* 125C */ lw     $t9, GOT_func_80023D30($gp)
+/* 125C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1260 */ or     $a0, $s5, $zero
 /* 1264 */ addiu  $a2, $zero, 0x0
 /* 1268 */ jalr   $t9
@@ -1502,7 +1502,7 @@ glabel DIMPushBlock_func_1190
 /* 1454 */ lw     $gp, 0x40($sp)
 /* 1458 */ or     $a0, $s5, $zero
 /* 145C */ lw     $a1, 0x24($s5)
-/* 1460 */ lw     $t9, GOT_func_800239C0($gp)
+/* 1460 */ lw     $t9, GOT_objMove($gp)
 /* 1464 */ addiu  $a2, $zero, 0x0
 /* 1468 */ lw     $a3, 0x2C($s5)
 /* 146C */ jalr   $t9
@@ -1518,7 +1518,7 @@ glabel DIMPushBlock_func_1190
 /* 1494 */ lw     $t9, 0x150($sp)
 /* 1498 */ sub.s  $f8, $f4, $f6
 /* 149C */ swc1   $f8, 0x0($t9)
-/* 14A0 */ lw     $t9, GOT_func_800042A8($gp)
+/* 14A0 */ lw     $t9, GOT_objUpdateCarrierMatrix($gp)
 /* 14A4 */ jalr   $t9
 /* 14A8 */ nop
 /* 14AC */ lb     $t3, 0x88($s6)
@@ -1531,7 +1531,7 @@ glabel DIMPushBlock_func_1190
 /* 14C8 */ addiu  $s4, $sp, 0xA4
 /* 14CC */ addiu  $v0, $sp, 0x6C
 .L14D0:
-/* 14D0 */ lw     $t9, GOT_func_80004500($gp)
+/* 14D0 */ lw     $t9, GOT_carrierToWorld($gp)
 /* 14D4 */ lwc1   $f12, 0x18($s0)
 /* 14D8 */ lwc1   $f14, 0x1C($s0)
 /* 14DC */ lw     $a2, 0x20($s0)
@@ -1574,7 +1574,7 @@ glabel DIMPushBlock_func_1190
 /* 156C */ nop
 /* 1570 */ lw     $gp, 0x40($sp)
 /* 1574 */ or     $a0, $s5, $zero
-/* 1578 */ lw     $t9, GOT_func_800042A8($gp)
+/* 1578 */ lw     $t9, GOT_objUpdateCarrierMatrix($gp)
 /* 157C */ jalr   $t9
 /* 1580 */ nop
 /* 1584 */ lw     $gp, 0x40($sp)
@@ -1598,7 +1598,7 @@ glabel DIMPushBlock_func_1190
 /* 15CC */ addiu  $at, $zero, 0x411
 /* 15D0 */ beq    $v0, $at, .L15EC
 /* 15D4 */ nop
-/* 15D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 15D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 15DC */ or     $a1, $zero, $zero
 /* 15E0 */ jalr   $t9
 /* 15E4 */ nop
@@ -1641,7 +1641,7 @@ glabel DIMPushBlock_func_1190
 /* 1668 */ bnez   $at, .L1628
 /* 166C */ lw     $gp, 0x40($sp)
 .L1670:
-/* 1670 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1670 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1674 */ or     $a0, $s5, $zero
 /* 1678 */ or     $a1, $zero, $zero
 /* 167C */ addiu  $a2, $zero, 0x0
@@ -1650,7 +1650,7 @@ glabel DIMPushBlock_func_1190
 /* 1688 */ lw     $gp, 0x40($sp)
 /* 168C */ or     $a0, $s5, $zero
 /* 1690 */ addiu  $a1, $zero, 0x0
-/* 1694 */ lw     $t9, GOT_func_80024108($gp)
+/* 1694 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1698 */ lui    $a2, 0x3F80
 /* 169C */ or     $a3, $zero, $zero
 /* 16A0 */ jalr   $t9
@@ -1676,13 +1676,13 @@ glabel DIMPushBlock_func_1190
 /* 16EC */ addiu  $at, $zero, 0x1D7
 /* 16F0 */ beq    $v0, $at, .L1728
 /* 16F4 */ lw     $gp, 0x40($sp)
-/* 16F8 */ lw     $t9, GOT_func_80023914($gp)
+/* 16F8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 16FC */ jalr   $t9
 /* 1700 */ nop
 /* 1704 */ lw     $gp, 0x40($sp)
 /* 1708 */ lui    $a1, 0x6
 /* 170C */ ori    $a1, $a1, 0x4
-/* 1710 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1710 */ lw     $t9, GOT_objSendMessage($gp)
 /* 1714 */ or     $a0, $v0, $zero
 /* 1718 */ or     $a2, $s5, $zero
 /* 171C */ jalr   $t9
@@ -1785,7 +1785,7 @@ glabel DIMPushBlock_func_184C
 /* 1864 */ sw     $gp, 0x18($sp)
 /* 1868 */ sw     $a1, 0x44($sp)
 /* 186C */ sw     $a3, 0x4C($sp)
-/* 1870 */ lw     $t9, GOT_func_80024108($gp)
+/* 1870 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1874 */ mfc1   $a1, $f12
 /* 1878 */ sb     $zero, 0x36($sp)
 /* 187C */ lui    $a2, 0x3F80
@@ -1830,7 +1830,7 @@ glabel DIMPushBlock_func_18C8
 /* 1908 */ sw     $s2, 0x1C($sp)
 /* 190C */ sw     $s1, 0x18($sp)
 /* 1910 */ sw     $a1, 0x5C($sp)
-/* 1914 */ lw     $t9, GOT_func_80031980($gp)
+/* 1914 */ lw     $t9, GOT_objPopMessage($gp)
 /* 1918 */ lw     $s1, 0xB8($s0)
 /* 191C */ sw     $zero, 0x48($sp)
 /* 1920 */ or     $a0, $s0, $zero
@@ -1863,7 +1863,7 @@ glabel DIMPushBlock_func_18C8
 /* 1984 */ nop
 /* 1988 */ beq    $s3, $v0, .L19D4
 /* 198C */ nop
-/* 1990 */ lw     $t9, GOT_func_80022338($gp)
+/* 1990 */ lw     $t9, GOT_objDelete($gp)
 /* 1994 */ or     $a0, $s0, $zero
 /* 1998 */ jalr   $t9
 /* 199C */ nop
@@ -1883,7 +1883,7 @@ glabel DIMPushBlock_func_18C8
 /* 19CC */ lwc1   $f6, 0x0($t8)
 /* 19D0 */ swc1   $f6, 0xC4($s1)
 .L19D4:
-/* 19D4 */ lw     $t9, GOT_func_80031980($gp)
+/* 19D4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 19D8 */ or     $a0, $s0, $zero
 /* 19DC */ or     $a1, $s7, $zero
 /* 19E0 */ or     $a2, $fp, $zero
@@ -2045,7 +2045,7 @@ glabel DIMPushBlock_func_1A24
 /* 1C18 */ lh     $t2, 0x44($v0)
 /* 1C1C */ bnel   $t2, $at, .L1D08
 /* 1C20 */ or     $v0, $zero, $zero
-/* 1C24 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1C24 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1C28 */ addiu  $a0, $zero, 0x103
 /* 1C2C */ sw     $a3, 0x38($sp)
 /* 1C30 */ jalr   $t9
@@ -2053,7 +2053,7 @@ glabel DIMPushBlock_func_1A24
 /* 1C38 */ lw     $gp, 0x18($sp)
 /* 1C3C */ bnez   $v0, .L1D04
 /* 1C40 */ lw     $a3, 0x38($sp)
-/* 1C44 */ lw     $t9, GOT_func_80014670($gp)
+/* 1C44 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1C48 */ addiu  $a0, $zero, 0x103
 /* 1C4C */ addiu  $a1, $zero, 0x1
 /* 1C50 */ jalr   $t9
@@ -2063,7 +2063,7 @@ glabel DIMPushBlock_func_1A24
 /* 1C60 */ lbu    $t3, 0xAF($a3)
 /* 1C64 */ andi   $t4, $t3, 0xFFF7
 /* 1C68 */ sb     $t4, 0xAF($a3)
-/* 1C6C */ lw     $t9, GOT_func_80023914($gp)
+/* 1C6C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1C70 */ jalr   $t9
 /* 1C74 */ nop
 /* 1C78 */ lw     $a3, 0x38($sp)
@@ -2177,7 +2177,7 @@ glabel DIMPushBlock_func_1D18
 /* 1E0C */ lw     $gp, 0x54($sp)
 /* 1E10 */ addiu  $t9, $zero, 0x8
 /* 1E14 */ sw     $t9, 0x18($sp)
-/* 1E18 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1E18 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1E1C */ mfc1   $a2, $f20
 /* 1E20 */ addiu  $t0, $sp, 0x90
 /* 1E24 */ addiu  $t1, $zero, 0xD
@@ -2225,7 +2225,7 @@ glabel DIMPushBlock_func_1D18
 /* 1EC8 */ addiu  $at, $zero, 0x411
 /* 1ECC */ beq    $v0, $at, .L1F20
 /* 1ED0 */ nop
-/* 1ED4 */ lw     $t9, GOT_func_80014670($gp)
+/* 1ED4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1ED8 */ addiu  $a1, $zero, 0x1
 /* 1EDC */ jalr   $t9
 /* 1EE0 */ nop
@@ -2400,14 +2400,14 @@ glabel DIMPushBlock_func_20A0
 /* 2164 */ sw     $zero, 0x90($s0)
 /* 2168 */ swc1   $f0, 0xC4($s0)
 /* 216C */ sh     $t9, 0x82($s0)
-/* 2170 */ lw     $t9, GOT_func_80014670($gp)
+/* 2170 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2174 */ lh     $a0, 0x80($s0)
 /* 2178 */ jalr   $t9
 /* 217C */ nop
 /* 2180 */ lw     $gp, 0x18($sp)
 /* 2184 */ lw     $a0, 0x28($sp)
 /* 2188 */ or     $a1, $zero, $zero
-/* 218C */ lw     $t9, GOT_func_800348A0($gp)
+/* 218C */ lw     $t9, GOT_objFindTexture($gp)
 /* 2190 */ or     $a2, $zero, $zero
 /* 2194 */ jalr   $t9
 /* 2198 */ nop
@@ -2488,7 +2488,7 @@ glabel DIMPushBlock_func_225C
 /* 22A4 */ swc1   $f4, 0x48($sp)
 /* 22A8 */ lw     $gp, 0x28($sp)
 /* 22AC */ lw     $a3, 0x64($sp)
-/* 22B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 22B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 22B4 */ lh     $a0, 0x80($a3)
 /* 22B8 */ jalr   $t9
 /* 22BC */ nop
@@ -2532,7 +2532,7 @@ glabel DIMPushBlock_func_225C
 /* 234C */ addiu  $a0, $zero, 0x13
 /* 2350 */ bnez   $v1, .L237C
 /* 2354 */ nop
-/* 2358 */ lw     $t9, GOT_func_80031238($gp)
+/* 2358 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 235C */ or     $a1, $s0, $zero
 /* 2360 */ addiu  $a2, $sp, 0x48
 /* 2364 */ jalr   $t9
@@ -2616,7 +2616,7 @@ glabel DIMPushBlock_func_225C
 /* 2480 */ nop
 /* 2484 */ bc1f   .L24A8
 /* 2488 */ nop
-/* 248C */ lw     $t9, GOT_func_80014670($gp)
+/* 248C */ lw     $t9, GOT_bitTableSet($gp)
 /* 2490 */ sb     $t8, 0x57($sp)
 /* 2494 */ addiu  $a1, $zero, 0x1
 /* 2498 */ jalr   $t9
@@ -2624,7 +2624,7 @@ glabel DIMPushBlock_func_225C
 /* 24A0 */ lw     $gp, 0x28($sp)
 /* 24A4 */ lw     $a3, 0x64($sp)
 .L24A8:
-/* 24A8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 24A8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 24AC */ or     $a0, $s0, $zero
 /* 24B0 */ or     $a1, $zero, $zero
 /* 24B4 */ or     $a2, $zero, $zero
@@ -2700,7 +2700,7 @@ glabel DIMPushBlock_func_225C
 /* 25C4 */ nop
 /* 25C8 */ bc1fl  .L26D8
 /* 25CC */ lwc1   $f6, 0xB0($a3)
-/* 25D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 25D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 25D4 */ lh     $a0, 0x80($a3)
 /* 25D8 */ addiu  $a1, $zero, 0x1
 /* 25DC */ jalr   $t9
@@ -2709,7 +2709,7 @@ glabel DIMPushBlock_func_225C
 /* 25E8 */ lw     $gp, 0x28($sp)
 /* 25EC */ beqz   $t9, .L260C
 /* 25F0 */ nop
-/* 25F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 25F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 25F8 */ addiu  $a0, $zero, 0x1C9
 /* 25FC */ or     $a1, $zero, $zero
 /* 2600 */ jalr   $t9
@@ -2857,7 +2857,7 @@ glabel DIMPushBlock_func_27C8
 /* 2808 */ lw     $at, 0x8($t7)
 /* 280C */ sw     $t0, 0x4($t6)
 /* 2810 */ sw     $at, 0x8($t6)
-/* 2814 */ lw     $t9, GOT_func_80023914($gp)
+/* 2814 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 2818 */ jalr   $t9
 /* 281C */ nop
 /* 2820 */ lhu    $t1, 0xD4($s0)
@@ -2953,7 +2953,7 @@ glabel DIMPushBlock_func_27C8
 /* 2974 */ lw     $a1, 0x94($s0)
 /* 2978 */ mul.s  $f4, $f16, $f18
 /* 297C */ swc1   $f4, 0x9C($s0)
-/* 2980 */ lw     $t9, GOT_func_800239C0($gp)
+/* 2980 */ lw     $t9, GOT_objMove($gp)
 /* 2984 */ lw     $a3, 0x9C($s0)
 /* 2988 */ jalr   $t9
 /* 298C */ nop
@@ -2990,7 +2990,7 @@ glabel DIMPushBlock_func_27C8
 /* 2A08 */ sh     $t7, 0xD4($s0)
 /* 2A0C */ ori    $t0, $t7, 0x80
 /* 2A10 */ sh     $t0, 0xD4($s0)
-/* 2A14 */ lw     $t9, GOT_func_80014670($gp)
+/* 2A14 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2A18 */ jalr   $t9
 /* 2A1C */ nop
 /* 2A20 */ lw     $gp, 0x30($sp)
@@ -3049,7 +3049,7 @@ glabel DIMPushBlock_func_2A74
 /* 2AE8 */ lw     $gp, 0x28($sp)
 /* 2AEC */ addiu  $a0, $zero, 0x272
 /* 2AF0 */ addiu  $a1, $zero, 0x1
-/* 2AF4 */ lw     $t9, GOT_func_80014670($gp)
+/* 2AF4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2AF8 */ jalr   $t9
 /* 2AFC */ nop
 /* 2B00 */ lw     $gp, 0x28($sp)

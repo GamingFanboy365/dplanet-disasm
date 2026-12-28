@@ -8,7 +8,8 @@
 
 /* Handwritten function */
 
-glabel func_8001F890
+/* Inner loop of modelLight. */
+glabel modelLightVertices
     /* 20490 8001F890 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 20494 8001F894 3C01800B */  lui        $at, %hi(D_800B1834)
     /* 20498 8001F898 C4301834 */  lwc1       $f16, %lo(D_800B1834)($at)
@@ -719,11 +720,12 @@ glabel func_8001F890
     /* 20EDC 800202DC 8FBE0024 */  lw         $fp, 0x24($sp)
     /* 20EE0 800202E0 03E00008 */  jr         $ra
     /* 20EE4 800202E4 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8001F890
+endlabel modelLightVertices
 
 /* Handwritten function */
 
-glabel func_800202E8
+/* Unpacks two sets of vertex offsets and writes a mix of them to the vertices. */
+glabel modelBlendVertices
     /* 20EE8 800202E8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 20EEC 800202EC AFB2000C */  sw         $s2, 0xC($sp)
     /* 20EF0 800202F0 AFB30010 */  sw         $s3, 0x10($sp)
@@ -863,7 +865,7 @@ glabel func_800202E8
     /* 210F0 800204F0 8FBE0024 */  lw         $fp, 0x24($sp)
     /* 210F4 800204F4 03E00008 */  jr         $ra
     /* 210F8 800204F8 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_800202E8
+endlabel modelBlendVertices
 
 glabel func_800204FC
     /* 210FC 800204FC 68880006 */  ldl        $t0, 0x6($a0)

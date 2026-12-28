@@ -10,7 +10,7 @@
 glabel fontLoadAll
     /* D280 8000C680 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* D284 8000C684 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* D288 8000C688 0C0175B2 */  jal        func_8005D6C8
+    /* D288 8000C688 0C0175B2 */  jal        viGetSize
     /* D28C 8000C68C 00000000 */   nop
     /* D290 8000C690 3C04800A */  lui        $a0, %hi(D_800A7D34)
     /* D294 8000C694 3049FFFF */  andi       $t1, $v0, 0xFFFF
@@ -307,7 +307,8 @@ glabel func_8000CAF0
     /* D6FC 8000CAFC 00000000 */   nop
 endlabel func_8000CAF0
 
-glabel func_8000CB00
+/* Adds a reference to a font; the first one loads its textures. The partner of fontUnload. */
+glabel fontLoad
     /* D700 8000CB00 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* D704 8000CB04 AFBF0024 */  sw         $ra, 0x24($sp)
     /* D708 8000CB08 AFB30020 */  sw         $s3, 0x20($sp)
@@ -360,7 +361,7 @@ glabel func_8000CB00
     /* D7BC 8000CBBC 8FB30020 */  lw         $s3, 0x20($sp)
     /* D7C0 8000CBC0 03E00008 */  jr         $ra
     /* D7C4 8000CBC4 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8000CB00
+endlabel fontLoad
 
 /* DKR 68%. */
 glabel fontUnload
@@ -395,7 +396,7 @@ glabel fontUnload
     /* D838 8000CC38 00005080 */   sll       $t2, $zero, 2
     /* D83C 8000CC3C 024A8021 */  addu       $s0, $s2, $t2
   .L8000CC40:
-    /* D840 8000CC40 0C00F690 */  jal        func_8003DA40
+    /* D840 8000CC40 0C00F690 */  jal        texFree
     /* D844 8000CC44 8E0400C0 */   lw        $a0, 0xC0($s0)
     /* D848 8000CC48 26310001 */  addiu      $s1, $s1, 0x1
     /* D84C 8000CC4C 2A210040 */  slti       $at, $s1, 0x40
@@ -417,7 +418,8 @@ glabel fontUnload
     /* D888 8000CC88 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel fontUnload
 
-glabel func_8000CC8C
+/* Sets the cursor of a text window; -0x8000 means the middle. */
+glabel fontSetWindowCursor
     /* D88C 8000CC8C AFA7000C */  sw         $a3, 0xC($sp)
     /* D890 8000CC90 04800018 */  bltz       $a0, .L8000CCF4
     /* D894 8000CC94 28810008 */   slti      $at, $a0, 0x8
@@ -449,7 +451,7 @@ glabel func_8000CC8C
   .L8000CCF4:
     /* D8F4 8000CCF4 03E00008 */  jr         $ra
     /* D8F8 8000CCF8 00000000 */   nop
-endlabel func_8000CC8C
+endlabel fontSetWindowCursor
 
 /* DKR 63%. */
 glabel fontDrawText
@@ -470,7 +472,7 @@ glabel fontDrawText
     /* D934 8000CD34 01EE7823 */  subu       $t7, $t7, $t6
     /* D938 8000CD38 000F7880 */  sll        $t7, $t7, 2
     /* D93C 8000CD3C 01F82821 */  addu       $a1, $t7, $t8
-    /* D940 8000CD40 0C003383 */  jal        func_8000CE0C
+    /* D940 8000CD40 0C003383 */  jal        fontDrawString
     /* D944 8000CD44 E7A40010 */   swc1      $f4, 0x10($sp)
   .L8000CD48:
     /* D948 8000CD48 8FBF001C */  lw         $ra, 0x1C($sp)
@@ -520,12 +522,12 @@ glabel fontDrawTextAt
     /* D9D8 8000CDD8 00000000 */   nop
     /* D9DC 8000CDDC 44812000 */  mtc1       $at, $f4
     /* D9E0 8000CDE0 8FA60030 */  lw         $a2, 0x30($sp)
-    /* D9E4 8000CDE4 0C003383 */  jal        func_8000CE0C
+    /* D9E4 8000CDE4 0C003383 */  jal        fontDrawString
     /* D9E8 8000CDE8 E7A40010 */   swc1      $f4, 0x10($sp)
     /* D9EC 8000CDEC 10000004 */  b          .L8000CE00
     /* D9F0 8000CDF0 8FBF001C */   lw        $ra, 0x1C($sp)
   .L8000CDF4:
-    /* D9F4 8000CDF4 0C00375D */  jal        func_8000DD74
+    /* D9F4 8000CDF4 0C00375D */  jal        fontDrawStringWrapped
     /* D9F8 8000CDF8 3C073F80 */   lui       $a3, (0x3F800000 >> 16)
   .L8000CDFC:
     /* D9FC 8000CDFC 8FBF001C */  lw         $ra, 0x1C($sp)
@@ -535,7 +537,8 @@ glabel fontDrawTextAt
     /* DA08 8000CE08 00000000 */   nop
 endlabel fontDrawTextAt
 
-glabel func_8000CE0C
+/* Draws a string with clipping, alignment flags and background box. */
+glabel fontDrawString
     /* DA0C 8000CE0C 27BDFF20 */  addiu      $sp, $sp, -0xE0
     /* DA10 8000CE10 AFB70040 */  sw         $s7, 0x40($sp)
     /* DA14 8000CE14 AFB30030 */  sw         $s3, 0x30($sp)
@@ -573,7 +576,7 @@ glabel func_8000CE0C
     /* DA94 8000CE94 3C19D900 */  lui        $t9, (0xD9000000 >> 16)
     /* DA98 8000CE98 AC590000 */  sw         $t9, 0x0($v0)
     /* DA9C 8000CE9C AC4E0004 */  sw         $t6, 0x4($v0)
-    /* DAA0 8000CEA0 0C010484 */  jal        func_80041210
+    /* DAA0 8000CEA0 0C010484 */  jal        dlSetGeometryMode
     /* DAA4 8000CEA4 02602025 */   or        $a0, $s3, $zero
     /* DAA8 8000CEA8 8E620000 */  lw         $v0, 0x0($s3)
     /* DAAC 8000CEAC 3C0FEF00 */  lui        $t7, (0xEF000C00 >> 16)
@@ -582,7 +585,7 @@ glabel func_8000CE0C
     /* DAB8 8000CEB8 35EF0C00 */  ori        $t7, $t7, (0xEF000C00 & 0xFFFF)
     /* DABC 8000CEBC AC4F0000 */  sw         $t7, 0x0($v0)
     /* DAC0 8000CEC0 AC580004 */  sw         $t8, 0x4($v0)
-    /* DAC4 8000CEC4 0C010446 */  jal        func_80041118
+    /* DAC4 8000CEC4 0C010446 */  jal        dlSetOtherMode
     /* DAC8 8000CEC8 02602025 */   or        $a0, $s3, $zero
     /* DACC 8000CECC 3C19800A */  lui        $t9, %hi(D_800A7D38)
     /* DAD0 8000CED0 8F397D38 */  lw         $t9, %lo(D_800A7D38)($t9)
@@ -658,7 +661,7 @@ glabel func_8000CE0C
     /* DBE4 8000CFE4 02402025 */   or        $a0, $s2, $zero
     /* DBE8 8000CFE8 8FA500E8 */  lw         $a1, 0xE8($sp)
     /* DBEC 8000CFEC 02003025 */  or         $a2, $s0, $zero
-    /* DBF0 8000CFF0 0C003648 */  jal        func_8000D920
+    /* DBF0 8000CFF0 0C003648 */  jal        fontMeasureText
     /* DBF4 8000CFF4 9247001D */   lbu       $a3, 0x1D($s2)
     /* DBF8 8000CFF8 0002C043 */  sra        $t8, $v0, 1
     /* DBFC 8000CFFC 0040B025 */  or         $s6, $v0, $zero
@@ -685,14 +688,14 @@ glabel func_8000CE0C
     /* DC44 8000D044 92450018 */  lbu        $a1, 0x18($s2)
     /* DC48 8000D048 92460019 */  lbu        $a2, 0x19($s2)
     /* DC4C 8000D04C 9247001A */  lbu        $a3, 0x1A($s2)
-    /* DC50 8000D050 0C010520 */  jal        func_80041480
+    /* DC50 8000D050 0C010520 */  jal        dlSetEnvColour
     /* DC54 8000D054 AFA20010 */   sw        $v0, 0x10($sp)
     /* DC58 8000D058 2401FFFF */  addiu      $at, $zero, -0x1
     /* DC5C 8000D05C 16C10006 */  bne        $s6, $at, .L8000D078
     /* DC60 8000D060 02402025 */   or        $a0, $s2, $zero
     /* DC64 8000D064 8FA500E8 */  lw         $a1, 0xE8($sp)
     /* DC68 8000D068 02003025 */  or         $a2, $s0, $zero
-    /* DC6C 8000D06C 0C003648 */  jal        func_8000D920
+    /* DC6C 8000D06C 0C003648 */  jal        fontMeasureText
     /* DC70 8000D070 9247001D */   lbu       $a3, 0x1D($s2)
     /* DC74 8000D074 0040B025 */  or         $s6, $v0, $zero
   .L8000D078:
@@ -707,7 +710,7 @@ glabel func_8000CE0C
     /* DC98 8000D098 AC4E0004 */  sw         $t6, 0x4($v0)
     /* DC9C 8000D09C AC590000 */  sw         $t9, 0x0($v0)
     /* DCA0 8000D0A0 02602025 */  or         $a0, $s3, $zero
-    /* DCA4 8000D0A4 0C010410 */  jal        func_80041040
+    /* DCA4 8000D0A4 0C010410 */  jal        dlSetCombine
     /* DCA8 8000D0A8 AFA800C4 */   sw        $t0, 0xC4($sp)
     /* DCAC 8000D0AC 8E620000 */  lw         $v0, 0x0($s3)
     /* DCB0 8000D0B0 3C0FEF00 */  lui        $t7, (0xEF000C00 >> 16)
@@ -716,7 +719,7 @@ glabel func_8000CE0C
     /* DCBC 8000D0BC 35EF0C00 */  ori        $t7, $t7, (0xEF000C00 & 0xFFFF)
     /* DCC0 8000D0C0 AC4F0000 */  sw         $t7, 0x0($v0)
     /* DCC4 8000D0C4 AC580004 */  sw         $t8, 0x4($v0)
-    /* DCC8 8000D0C8 0C010446 */  jal        func_80041118
+    /* DCC8 8000D0C8 0C010446 */  jal        dlSetOtherMode
     /* DCCC 8000D0CC 02602025 */   or        $a0, $s3, $zero
     /* DCD0 8000D0D0 8FA800C4 */  lw         $t0, 0xC4($sp)
     /* DCD4 8000D0D4 8E620000 */  lw         $v0, 0x0($s3)
@@ -756,14 +759,14 @@ glabel func_8000CE0C
     /* DD58 8000D158 240500FF */  addiu      $a1, $zero, 0xFF
     /* DD5C 8000D15C 240600FF */  addiu      $a2, $zero, 0xFF
     /* DD60 8000D160 240700FF */  addiu      $a3, $zero, 0xFF
-    /* DD64 8000D164 0C0104CA */  jal        func_80041328
+    /* DD64 8000D164 0C0104CA */  jal        dlSetPrimColour
     /* DD68 8000D168 AFAF0010 */   sw        $t7, 0x10($sp)
     /* DD6C 8000D16C 92580017 */  lbu        $t8, 0x17($s2)
     /* DD70 8000D170 92450014 */  lbu        $a1, 0x14($s2)
     /* DD74 8000D174 92460015 */  lbu        $a2, 0x15($s2)
     /* DD78 8000D178 92470016 */  lbu        $a3, 0x16($s2)
     /* DD7C 8000D17C 02602025 */  or         $a0, $s3, $zero
-    /* DD80 8000D180 0C010520 */  jal        func_80041480
+    /* DD80 8000D180 0C010520 */  jal        dlSetEnvColour
     /* DD84 8000D184 AFB80010 */   sw        $t8, 0x10($sp)
     /* DD88 8000D188 8E620000 */  lw         $v0, 0x0($s3)
     /* DD8C 8000D18C 3C19FC56 */  lui        $t9, (0xFC5616AC >> 16)
@@ -772,7 +775,7 @@ glabel func_8000CE0C
     /* DD98 8000D198 373916AC */  ori        $t9, $t9, (0xFC5616AC & 0xFFFF)
     /* DD9C 8000D19C AC590000 */  sw         $t9, 0x0($v0)
     /* DDA0 8000D1A0 AC4E0004 */  sw         $t6, 0x4($v0)
-    /* DDA4 8000D1A4 0C010410 */  jal        func_80041040
+    /* DDA4 8000D1A4 0C010410 */  jal        dlSetCombine
     /* DDA8 8000D1A8 02602025 */   or        $a0, $s3, $zero
     /* DDAC 8000D1AC 8E620000 */  lw         $v0, 0x0($s3)
     /* DDB0 8000D1B0 3C0FEF00 */  lui        $t7, (0xEF000C00 >> 16)
@@ -781,7 +784,7 @@ glabel func_8000CE0C
     /* DDBC 8000D1BC 35EF0C00 */  ori        $t7, $t7, (0xEF000C00 & 0xFFFF)
     /* DDC0 8000D1C0 AC4F0000 */  sw         $t7, 0x0($v0)
     /* DDC4 8000D1C4 AC580004 */  sw         $t8, 0x4($v0)
-    /* DDC8 8000D1C8 0C010446 */  jal        func_80041118
+    /* DDC8 8000D1C8 0C010446 */  jal        dlSetOtherMode
     /* DDCC 8000D1CC 02602025 */   or        $a0, $s3, $zero
     /* DDD0 8000D1D0 86590024 */  lh         $t9, 0x24($s2)
     /* DDD4 8000D1D4 8FB800EC */  lw         $t8, 0xEC($sp)
@@ -906,7 +909,7 @@ glabel func_8000CE0C
     /* DF7C 8000D37C AFA00010 */  sw         $zero, 0x10($sp)
     /* DF80 8000D380 02602025 */  or         $a0, $s3, $zero
     /* DF84 8000D384 00003025 */  or         $a2, $zero, $zero
-    /* DF88 8000D388 0C00F863 */  jal        func_8003E18C
+    /* DF88 8000D388 0C00F863 */  jal        texSetup
     /* DF8C 8000D38C 00003825 */   or        $a3, $zero, $zero
     /* DF90 8000D390 8FA20050 */  lw         $v0, 0x50($sp)
     /* DF94 8000D394 8FAD004C */  lw         $t5, 0x4C($sp)
@@ -1117,7 +1120,7 @@ glabel func_8000CE0C
     /* E284 8000D684 AFA00010 */  sw         $zero, 0x10($sp)
     /* E288 8000D688 02602025 */  or         $a0, $s3, $zero
     /* E28C 8000D68C 00003025 */  or         $a2, $zero, $zero
-    /* E290 8000D690 0C00F863 */  jal        func_8003E18C
+    /* E290 8000D690 0C00F863 */  jal        texSetup
     /* E294 8000D694 00003825 */   or        $a3, $zero, $zero
     /* E298 8000D698 8FA20050 */  lw         $v0, 0x50($sp)
     /* E29C 8000D69C 8FAD004C */  lw         $t5, 0x4C($sp)
@@ -1254,7 +1257,7 @@ glabel func_8000CE0C
     /* E488 8000D888 8DCE7D38 */  lw         $t6, %lo(D_800A7D38)($t6)
     /* E48C 8000D88C 524E0004 */  beql       $s2, $t6, .L8000D8A0
     /* E490 8000D890 8FBF0044 */   lw        $ra, 0x44($sp)
-    /* E494 8000D894 0C000924 */  jal        func_80002490
+    /* E494 8000D894 0C000924 */  jal        camSetScissor
     /* E498 8000D898 02602025 */   or        $a0, $s3, $zero
   .L8000D89C:
     /* E49C 8000D89C 8FBF0044 */  lw         $ra, 0x44($sp)
@@ -1269,9 +1272,10 @@ glabel func_8000CE0C
     /* E4BC 8000D8BC 8FB70040 */  lw         $s7, 0x40($sp)
     /* E4C0 8000D8C0 03E00008 */  jr         $ra
     /* E4C4 8000D8C4 27BD00E0 */   addiu     $sp, $sp, 0xE0
-endlabel func_8000CE0C
+endlabel fontDrawString
 
-glabel func_8000D8C8
+/* Width of a string in a window's font. */
+glabel fontGetTextWidth
     /* E4C8 8000D8C8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* E4CC 8000D8CC 3C03800A */  lui        $v1, %hi(D_800A7D38)
     /* E4D0 8000D8D0 24637D38 */  addiu      $v1, $v1, %lo(D_800A7D38)
@@ -1288,15 +1292,16 @@ glabel func_8000D8C8
     /* E4FC 8000D8FC 01EEC021 */  addu       $t8, $t7, $t6
     /* E500 8000D900 E7040020 */  swc1       $f4, 0x20($t8)
     /* E504 8000D904 8C790000 */  lw         $t9, 0x0($v1)
-    /* E508 8000D908 0C003648 */  jal        func_8000D920
+    /* E508 8000D908 0C003648 */  jal        fontMeasureText
     /* E50C 8000D90C 01D92021 */   addu      $a0, $t6, $t9
     /* E510 8000D910 8FBF0014 */  lw         $ra, 0x14($sp)
     /* E514 8000D914 27BD0018 */  addiu      $sp, $sp, 0x18
     /* E518 8000D918 03E00008 */  jr         $ra
     /* E51C 8000D91C 00000000 */   nop
-endlabel func_8000D8C8
+endlabel fontGetTextWidth
 
-glabel func_8000D920
+/* Adds up the character widths of a string. */
+glabel fontMeasureText
     /* E520 8000D920 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* E524 8000D924 AFB00004 */  sw         $s0, 0x4($sp)
     /* E528 8000D928 14A00003 */  bnez       $a1, .L8000D938
@@ -1405,7 +1410,7 @@ glabel func_8000D920
     /* E698 8000DA98 8FB00004 */  lw         $s0, 0x4($sp)
     /* E69C 8000DA9C 03E00008 */  jr         $ra
     /* E6A0 8000DAA0 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8000D920
+endlabel fontMeasureText
 
 /* DKR 77% (set_current_dialogue_box_coords). */
 glabel fontSetWindowCoords
@@ -1459,7 +1464,8 @@ glabel fontSetWindowCoords
     /* E74C 8000DB4C 00000000 */   nop
 endlabel fontSetWindowCoords
 
-glabel func_8000DB50
+/* Sets the font of a text window. */
+glabel fontSetWindowFont
     /* E750 8000DB50 0480001C */  bltz       $a0, .L8000DBC4
     /* E754 8000DB54 28810008 */   slti      $at, $a0, 0x8
     /* E758 8000DB58 1020001A */  beqz       $at, .L8000DBC4
@@ -1492,7 +1498,7 @@ glabel func_8000DB50
   .L8000DBC4:
     /* E7C4 8000DBC4 03E00008 */  jr         $ra
     /* E7C8 8000DBC8 00000000 */   nop
-endlabel func_8000DB50
+endlabel fontSetWindowFont
 
 glabel func_8000DBCC
     /* E7CC 8000DBCC 44856000 */  mtc1       $a1, $f12
@@ -1514,7 +1520,8 @@ glabel func_8000DBCC
     /* E808 8000DC08 00000000 */   nop
 endlabel func_8000DBCC
 
-glabel func_8000DC0C
+/* Colour of the box behind a text window. */
+glabel fontSetWindowBoxColour
     /* E80C 8000DC0C 1880000F */  blez       $a0, .L8000DC4C
     /* E810 8000DC10 28810008 */   slti      $at, $a0, 0x8
     /* E814 8000DC14 1020000D */  beqz       $at, .L8000DC4C
@@ -1534,7 +1541,7 @@ glabel func_8000DC0C
   .L8000DC4C:
     /* E84C 8000DC4C 03E00008 */  jr         $ra
     /* E850 8000DC50 00000000 */   nop
-endlabel func_8000DC0C
+endlabel fontSetWindowBoxColour
 
 /* DKR 79%. */
 glabel fontSetWindowTextColour
@@ -1561,7 +1568,8 @@ glabel fontSetWindowTextColour
     /* E8A0 8000DCA0 00000000 */   nop
 endlabel fontSetWindowTextColour
 
-glabel func_8000DCA4
+/* Colour of the bar drawn behind each line of text. */
+glabel fontSetWindowLineColour
     /* E8A4 8000DCA4 1880000F */  blez       $a0, .L8000DCE4
     /* E8A8 8000DCA8 28810008 */   slti      $at, $a0, 0x8
     /* E8AC 8000DCAC 1020000D */  beqz       $at, .L8000DCE4
@@ -1581,9 +1589,10 @@ glabel func_8000DCA4
   .L8000DCE4:
     /* E8E4 8000DCE4 03E00008 */  jr         $ra
     /* E8E8 8000DCE8 00000000 */   nop
-endlabel func_8000DCA4
+endlabel fontSetWindowLineColour
 
-glabel func_8000DCEC
+/* Adds to the scroll offset of a window. */
+glabel fontScrollWindow
     /* E8EC 8000DCEC 18800010 */  blez       $a0, .L8000DD30
     /* E8F0 8000DCF0 28810008 */   slti      $at, $a0, 0x8
     /* E8F4 8000DCF4 1020000E */  beqz       $at, .L8000DD30
@@ -1604,9 +1613,10 @@ glabel func_8000DCEC
   .L8000DD30:
     /* E930 8000DD30 03E00008 */  jr         $ra
     /* E934 8000DD34 00000000 */   nop
-endlabel func_8000DCEC
+endlabel fontScrollWindow
 
-glabel func_8000DD38
+/* Sets the scroll offset of a window to 0. */
+glabel fontResetWindowScroll
     /* E938 8000DD38 1880000C */  blez       $a0, .L8000DD6C
     /* E93C 8000DD3C 28810008 */   slti      $at, $a0, 0x8
     /* E940 8000DD40 1020000A */  beqz       $at, .L8000DD6C
@@ -1623,9 +1633,10 @@ glabel func_8000DD38
   .L8000DD6C:
     /* E96C 8000DD6C 03E00008 */  jr         $ra
     /* E970 8000DD70 00000000 */   nop
-endlabel func_8000DD38
+endlabel fontResetWindowScroll
 
-glabel func_8000DD74
+/* Draws a string and starts a new line at the edge of the window. */
+glabel fontDrawStringWrapped
     /* E974 8000DD74 27BDFEB0 */  addiu      $sp, $sp, -0x150
     /* E978 8000DD78 AFBF004C */  sw         $ra, 0x4C($sp)
     /* E97C 8000DD7C AFBE0048 */  sw         $fp, 0x48($sp)
@@ -1664,7 +1675,7 @@ glabel func_8000DD74
     /* EA00 8000DE00 AC4E0000 */  sw         $t6, 0x0($v0)
     /* EA04 8000DE04 AC4F0004 */  sw         $t7, 0x4($v0)
     /* EA08 8000DE08 AFA40150 */  sw         $a0, 0x150($sp)
-    /* EA0C 8000DE0C 0C010484 */  jal        func_80041210
+    /* EA0C 8000DE0C 0C010484 */  jal        dlSetGeometryMode
     /* EA10 8000DE10 AFA50154 */   sw        $a1, 0x154($sp)
     /* EA14 8000DE14 3C18800A */  lui        $t8, %hi(D_800A7D38)
     /* EA18 8000DE18 8FAD0154 */  lw         $t5, 0x154($sp)
@@ -1744,7 +1755,7 @@ glabel func_8000DD74
     /* EB3C 8000DF3C 240500FF */  addiu      $a1, $zero, 0xFF
     /* EB40 8000DF40 240600FF */  addiu      $a2, $zero, 0xFF
     /* EB44 8000DF44 AFB90010 */  sw         $t9, 0x10($sp)
-    /* EB48 8000DF48 0C0104CA */  jal        func_80041328
+    /* EB48 8000DF48 0C0104CA */  jal        dlSetPrimColour
     /* EB4C 8000DF4C 02002025 */   or        $a0, $s0, $zero
     /* EB50 8000DF50 8FAD0154 */  lw         $t5, 0x154($sp)
     /* EB54 8000DF54 8FA40150 */  lw         $a0, 0x150($sp)
@@ -1752,7 +1763,7 @@ glabel func_8000DD74
     /* EB5C 8000DF5C 91A50014 */  lbu        $a1, 0x14($t5)
     /* EB60 8000DF60 91A60015 */  lbu        $a2, 0x15($t5)
     /* EB64 8000DF64 91A70016 */  lbu        $a3, 0x16($t5)
-    /* EB68 8000DF68 0C010520 */  jal        func_80041480
+    /* EB68 8000DF68 0C010520 */  jal        dlSetEnvColour
     /* EB6C 8000DF6C AFAE0010 */   sw        $t6, 0x10($sp)
     /* EB70 8000DF70 8FA40150 */  lw         $a0, 0x150($sp)
     /* EB74 8000DF74 8C820000 */  lw         $v0, 0x0($a0)
@@ -1762,7 +1773,7 @@ glabel func_8000DD74
     /* EB84 8000DF84 35EF16AC */  ori        $t7, $t7, (0xFC5616AC & 0xFFFF)
     /* EB88 8000DF88 AC4F0000 */  sw         $t7, 0x0($v0)
     /* EB8C 8000DF8C AC580004 */  sw         $t8, 0x4($v0)
-    /* EB90 8000DF90 0C010410 */  jal        func_80041040
+    /* EB90 8000DF90 0C010410 */  jal        dlSetCombine
     /* EB94 8000DF94 00000000 */   nop
     /* EB98 8000DF98 8FA40150 */  lw         $a0, 0x150($sp)
     /* EB9C 8000DF9C 8C820000 */  lw         $v0, 0x0($a0)
@@ -1772,7 +1783,7 @@ glabel func_8000DD74
     /* EBAC 8000DFAC 37390C00 */  ori        $t9, $t9, (0xEF000C00 & 0xFFFF)
     /* EBB0 8000DFB0 AC590000 */  sw         $t9, 0x0($v0)
     /* EBB4 8000DFB4 AC4E0004 */  sw         $t6, 0x4($v0)
-    /* EBB8 8000DFB8 0C010446 */  jal        func_80041118
+    /* EBB8 8000DFB8 0C010446 */  jal        dlSetOtherMode
     /* EBBC 8000DFBC 00000000 */   nop
     /* EBC0 8000DFC0 8FAD0154 */  lw         $t5, 0x154($sp)
     /* EBC4 8000DFC4 8FBF0158 */  lw         $ra, 0x158($sp)
@@ -1977,7 +1988,7 @@ glabel func_8000DD74
     /* EE6C 8000E26C AFA00010 */  sw         $zero, 0x10($sp)
     /* EE70 8000E270 8FA40150 */  lw         $a0, 0x150($sp)
     /* EE74 8000E274 00003025 */  or         $a2, $zero, $zero
-    /* EE78 8000E278 0C00F863 */  jal        func_8003E18C
+    /* EE78 8000E278 0C00F863 */  jal        texSetup
     /* EE7C 8000E27C 00003825 */   or        $a3, $zero, $zero
     /* EE80 8000E280 8FAD0154 */  lw         $t5, 0x154($sp)
     /* EE84 8000E284 8FBF0158 */  lw         $ra, 0x158($sp)
@@ -2076,7 +2087,7 @@ glabel func_8000DD74
     /* EFE0 8000E3E0 8F187D38 */  lw         $t8, %lo(D_800A7D38)($t8)
     /* EFE4 8000E3E4 51B80004 */  beql       $t5, $t8, .L8000E3F8
     /* EFE8 8000E3E8 8FBF004C */   lw        $ra, 0x4C($sp)
-    /* EFEC 8000E3EC 0C000924 */  jal        func_80002490
+    /* EFEC 8000E3EC 0C000924 */  jal        camSetScissor
     /* EFF0 8000E3F0 8FA40150 */   lw        $a0, 0x150($sp)
   .L8000E3F4:
     /* EFF4 8000E3F4 8FBF004C */  lw         $ra, 0x4C($sp)
@@ -2092,9 +2103,10 @@ glabel func_8000DD74
     /* F018 8000E418 8FBE0048 */  lw         $fp, 0x48($sp)
     /* F01C 8000E41C 03E00008 */  jr         $ra
     /* F020 8000E420 27BD0150 */   addiu     $sp, $sp, 0x150
-endlabel func_8000DD74
+endlabel fontDrawStringWrapped
 
-glabel func_8000E424
+/* fontAddText at the window's cursor. */
+glabel fontAddTextAtCursor
     /* F024 8000E424 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* F028 8000E428 AFBF001C */  sw         $ra, 0x1C($sp)
     /* F02C 8000E42C AFA50024 */  sw         $a1, 0x24($sp)
@@ -2121,16 +2133,17 @@ glabel func_8000E424
     /* F078 8000E478 84460002 */  lh         $a2, 0x2($v0)
     /* F07C 8000E47C 8FA70024 */  lw         $a3, 0x24($sp)
     /* F080 8000E480 AFB80010 */  sw         $t8, 0x10($sp)
-    /* F084 8000E484 0C003927 */  jal        func_8000E49C
+    /* F084 8000E484 0C003927 */  jal        fontAddText
     /* F088 8000E488 AFB90014 */   sw        $t9, 0x14($sp)
   .L8000E48C:
     /* F08C 8000E48C 8FBF001C */  lw         $ra, 0x1C($sp)
     /* F090 8000E490 27BD0020 */  addiu      $sp, $sp, 0x20
     /* F094 8000E494 03E00008 */  jr         $ra
     /* F098 8000E498 00000000 */   nop
-endlabel func_8000E424
+endlabel fontAddTextAtCursor
 
-glabel func_8000E49C
+/* Adds a string to the list of texts a window draws. */
+glabel fontAddText
     /* F09C 8000E49C 27BDFEB8 */  addiu      $sp, $sp, -0x148
     /* F0A0 8000E4A0 AFBF001C */  sw         $ra, 0x1C($sp)
     /* F0A4 8000E4A4 AFB10018 */  sw         $s1, 0x18($sp)
@@ -2223,12 +2236,12 @@ glabel func_8000E49C
     /* F1D8 8000E5D8 27A50040 */  addiu      $a1, $sp, 0x40
     /* F1DC 8000E5DC 02203025 */  or         $a2, $s1, $zero
     /* F1E0 8000E5E0 AFA3002C */  sw         $v1, 0x2C($sp)
-    /* F1E4 8000E5E4 0C003CBA */  jal        func_8000F2E8
+    /* F1E4 8000E5E4 0C003CBA */  jal        fontInsertNumber
     /* F1E8 8000E5E8 AFA8003C */   sw        $t0, 0x3C($sp)
     /* F1EC 8000E5EC 02002025 */  or         $a0, $s0, $zero
     /* F1F0 8000E5F0 27A50040 */  addiu      $a1, $sp, 0x40
     /* F1F4 8000E5F4 8FA6014C */  lw         $a2, 0x14C($sp)
-    /* F1F8 8000E5F8 0C003648 */  jal        func_8000D920
+    /* F1F8 8000E5F8 0C003648 */  jal        fontMeasureText
     /* F1FC 8000E5FC 9207001D */   lbu       $a3, 0x1D($s0)
     /* F200 8000E600 8FAB014C */  lw         $t3, 0x14C($sp)
     /* F204 8000E604 00026043 */  sra        $t4, $v0, 1
@@ -2327,9 +2340,10 @@ glabel func_8000E49C
     /* F34C 8000E74C 8FB10018 */  lw         $s1, 0x18($sp)
     /* F350 8000E750 03E00008 */  jr         $ra
     /* F354 8000E754 27BD0148 */   addiu     $sp, $sp, 0x148
-endlabel func_8000E49C
+endlabel fontAddText
 
-glabel func_8000E758
+/* Takes one string out of a window. */
+glabel fontRemoveText
     /* F358 8000E758 00A03025 */  or         $a2, $a1, $zero
     /* F35C 8000E75C 0480001C */  bltz       $a0, .L8000E7D0
     /* F360 8000E760 28810008 */   slti      $at, $a0, 0x8
@@ -2365,9 +2379,10 @@ glabel func_8000E758
   .L8000E7D0:
     /* F3D0 8000E7D0 03E00008 */  jr         $ra
     /* F3D4 8000E7D4 00000000 */   nop
-endlabel func_8000E758
+endlabel fontRemoveText
 
-glabel func_8000E7D8
+/* Takes all strings out of a window. */
+glabel fontClearWindow
     /* F3D8 8000E7D8 04800015 */  bltz       $a0, .L8000E830
     /* F3DC 8000E7DC 28810008 */   slti      $at, $a0, 0x8
     /* F3E0 8000E7E0 10200013 */  beqz       $at, .L8000E830
@@ -2395,7 +2410,7 @@ glabel func_8000E7D8
   .L8000E830:
     /* F430 8000E830 03E00008 */  jr         $ra
     /* F434 8000E834 00000000 */   nop
-endlabel func_8000E7D8
+endlabel fontClearWindow
 
 /* DKR 70%. */
 glabel fontAlignText
@@ -2480,7 +2495,8 @@ glabel fontAlignText
     /* F554 8000E954 00000000 */   nop
 endlabel fontAlignText
 
-glabel func_8000E958
+/* Sets the visible flag, which fontDrawAllWindows tests. */
+glabel fontShowWindow
     /* F558 8000E958 0480000D */  bltz       $a0, .L8000E990
     /* F55C 8000E95C 28810008 */   slti      $at, $a0, 0x8
     /* F560 8000E960 1020000B */  beqz       $at, .L8000E990
@@ -2498,9 +2514,10 @@ glabel func_8000E958
   .L8000E990:
     /* F590 8000E990 03E00008 */  jr         $ra
     /* F594 8000E994 00000000 */   nop
-endlabel func_8000E958
+endlabel fontShowWindow
 
-glabel func_8000E998
+/* Clears the visible flag. */
+glabel fontHideWindow
     /* F598 8000E998 0480000D */  bltz       $a0, .L8000E9D0
     /* F59C 8000E99C 28810008 */   slti      $at, $a0, 0x8
     /* F5A0 8000E9A0 1020000B */  beqz       $at, .L8000E9D0
@@ -2518,7 +2535,7 @@ glabel func_8000E998
   .L8000E9D0:
     /* F5D0 8000E9D0 03E00008 */  jr         $ra
     /* F5D4 8000E9D4 00000000 */   nop
-endlabel func_8000E998
+endlabel fontHideWindow
 
 glabel func_8000E9D8
     /* F5D8 8000E9D8 000478C0 */  sll        $t7, $a0, 3
@@ -2614,7 +2631,8 @@ glabel func_8000EAC4
     /* F700 8000EB00 00000000 */   nop
 endlabel func_8000EAC4
 
-glabel func_8000EB04
+/* Draws every visible text window. */
+glabel fontDrawAllWindows
     /* F704 8000EB04 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* F708 8000EB08 AFB40028 */  sw         $s4, 0x28($sp)
     /* F70C 8000EB0C AFB30024 */  sw         $s3, 0x24($sp)
@@ -2644,14 +2662,14 @@ glabel func_8000EB04
     /* F768 8000EB68 02402025 */  or         $a0, $s2, $zero
     /* F76C 8000EB6C 02602825 */  or         $a1, $s3, $zero
     /* F770 8000EB70 02803025 */  or         $a2, $s4, $zero
-    /* F774 8000EB74 0C003BC6 */  jal        func_8000EF18
+    /* F774 8000EB74 0C003BC6 */  jal        fontDrawWindow
     /* F778 8000EB78 02003825 */   or        $a3, $s0, $zero
     /* F77C 8000EB7C 10000006 */  b          .L8000EB98
     /* F780 8000EB80 26100001 */   addiu     $s0, $s0, 0x1
   .L8000EB84:
     /* F784 8000EB84 00002825 */  or         $a1, $zero, $zero
     /* F788 8000EB88 00003025 */  or         $a2, $zero, $zero
-    /* F78C 8000EB8C 0C003BC6 */  jal        func_8000EF18
+    /* F78C 8000EB8C 0C003BC6 */  jal        fontDrawWindow
     /* F790 8000EB90 02003825 */   or        $a3, $s0, $zero
   .L8000EB94:
     /* F794 8000EB94 26100001 */  addiu      $s0, $s0, 0x1
@@ -2668,7 +2686,7 @@ glabel func_8000EB04
     /* F7BC 8000EBBC 8FB60030 */  lw         $s6, 0x30($sp)
     /* F7C0 8000EBC0 03E00008 */  jr         $ra
     /* F7C4 8000EBC4 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_8000EB04
+endlabel fontDrawAllWindows
 
 /* DKR 69% (s32_to_string). */
 glabel fontIntToString
@@ -2866,7 +2884,7 @@ glabel fontFillRect
     /* FA5C 8000EE5C AFA40018 */  sw         $a0, 0x18($sp)
     /* FA60 8000EE60 AFA70024 */  sw         $a3, 0x24($sp)
     /* FA64 8000EE64 AFA5001C */  sw         $a1, 0x1C($sp)
-    /* FA68 8000EE68 0C0175B2 */  jal        func_8005D6C8
+    /* FA68 8000EE68 0C0175B2 */  jal        viGetSize
     /* FA6C 8000EE6C AFA60020 */   sw        $a2, 0x20($sp)
     /* FA70 8000EE70 8FA70024 */  lw         $a3, 0x24($sp)
     /* FA74 8000EE74 8FA5001C */  lw         $a1, 0x1C($sp)
@@ -2915,7 +2933,8 @@ glabel fontFillRect
     /* FB14 8000EF14 00000000 */   nop
 endlabel fontFillRect
 
-glabel func_8000EF18
+/* Draws the frame, background and texts of one window. */
+glabel fontDrawWindow
     /* FB18 8000EF18 27BDFE88 */  addiu      $sp, $sp, -0x178
     /* FB1C 8000EF1C AFB30030 */  sw         $s3, 0x30($sp)
     /* FB20 8000EF20 00809825 */  or         $s3, $a0, $zero
@@ -2946,7 +2965,7 @@ glabel func_8000EF18
     /* FB84 8000EF84 35290004 */  ori        $t1, $t1, (0x200004 & 0xFFFF)
     /* FB88 8000EF88 AC490004 */  sw         $t1, 0x4($v0)
     /* FB8C 8000EF8C AC590000 */  sw         $t9, 0x0($v0)
-    /* FB90 8000EF90 0C010484 */  jal        func_80041210
+    /* FB90 8000EF90 0C010484 */  jal        dlSetGeometryMode
     /* FB94 8000EF94 02602025 */   or        $a0, $s3, $zero
     /* FB98 8000EF98 8E620000 */  lw         $v0, 0x0($s3)
     /* FB9C 8000EF9C 3C0AFCFF */  lui        $t2, (0xFCFFFFFF >> 16)
@@ -2955,7 +2974,7 @@ glabel func_8000EF18
     /* FBA8 8000EFA8 354AFFFF */  ori        $t2, $t2, (0xFCFFFFFF & 0xFFFF)
     /* FBAC 8000EFAC AC4A0000 */  sw         $t2, 0x0($v0)
     /* FBB0 8000EFB0 AC4B0004 */  sw         $t3, 0x4($v0)
-    /* FBB4 8000EFB4 0C010410 */  jal        func_80041040
+    /* FBB4 8000EFB4 0C010410 */  jal        dlSetCombine
     /* FBB8 8000EFB8 02602025 */   or        $a0, $s3, $zero
     /* FBBC 8000EFBC 8E620000 */  lw         $v0, 0x0($s3)
     /* FBC0 8000EFC0 3C0CEF00 */  lui        $t4, (0xEF000C00 >> 16)
@@ -2964,13 +2983,13 @@ glabel func_8000EF18
     /* FBCC 8000EFCC 358C0C00 */  ori        $t4, $t4, (0xEF000C00 & 0xFFFF)
     /* FBD0 8000EFD0 AC4C0000 */  sw         $t4, 0x0($v0)
     /* FBD4 8000EFD4 AC4D0004 */  sw         $t5, 0x4($v0)
-    /* FBD8 8000EFD8 0C010446 */  jal        func_80041118
+    /* FBD8 8000EFD8 0C010446 */  jal        dlSetOtherMode
     /* FBDC 8000EFDC 02602025 */   or        $a0, $s3, $zero
     /* FBE0 8000EFE0 02602025 */  or         $a0, $s3, $zero
     /* FBE4 8000EFE4 00002825 */  or         $a1, $zero, $zero
     /* FBE8 8000EFE8 00003025 */  or         $a2, $zero, $zero
     /* FBEC 8000EFEC 00003825 */  or         $a3, $zero, $zero
-    /* FBF0 8000EFF0 0C010520 */  jal        func_80041480
+    /* FBF0 8000EFF0 0C010520 */  jal        dlSetEnvColour
     /* FBF4 8000EFF4 AFA00010 */   sw        $zero, 0x10($sp)
     /* FBF8 8000EFF8 86220008 */  lh         $v0, 0x8($s1)
     /* FBFC 8000EFFC 86280004 */  lh         $t0, 0x4($s1)
@@ -3038,7 +3057,7 @@ glabel func_8000EF18
     /* FCE8 8000F0E8 92260011 */  lbu        $a2, 0x11($s1)
     /* FCEC 8000F0EC 92270012 */  lbu        $a3, 0x12($s1)
     /* FCF0 8000F0F0 02602025 */  or         $a0, $s3, $zero
-    /* FCF4 8000F0F4 0C010520 */  jal        func_80041480
+    /* FCF4 8000F0F4 0C010520 */  jal        dlSetEnvColour
     /* FCF8 8000F0F8 AFAE0010 */   sw        $t6, 0x10($sp)
     /* FCFC 8000F0FC 862F000A */  lh         $t7, 0xA($s1)
     /* FD00 8000F100 86380006 */  lh         $t8, 0x6($s1)
@@ -3141,7 +3160,7 @@ glabel func_8000EF18
     /* FE60 8000F260 C6040020 */  lwc1       $f4, 0x20($s0)
     /* FE64 8000F264 E6240020 */  swc1       $f4, 0x20($s1)
     /* FE68 8000F268 92060001 */  lbu        $a2, 0x1($s0)
-    /* FE6C 8000F26C 0C003CBA */  jal        func_8000F2E8
+    /* FE6C 8000F26C 0C003CBA */  jal        fontInsertNumber
     /* FE70 8000F270 8E040004 */   lw        $a0, 0x4($s0)
     /* FE74 8000F274 9618001A */  lhu        $t8, 0x1A($s0)
     /* FE78 8000F278 02403025 */  or         $a2, $s2, $zero
@@ -3151,7 +3170,7 @@ glabel func_8000EF18
     /* FE88 8000F288 02202825 */   or        $a1, $s1, $zero
     /* FE8C 8000F28C 4407A000 */  mfc1       $a3, $f20
     /* FE90 8000F290 02602025 */  or         $a0, $s3, $zero
-    /* FE94 8000F294 0C00375D */  jal        func_8000DD74
+    /* FE94 8000F294 0C00375D */  jal        fontDrawStringWrapped
     /* FE98 8000F298 02202825 */   or        $a1, $s1, $zero
     /* FE9C 8000F29C 10000008 */  b          .L8000F2C0
     /* FEA0 8000F2A0 8E100024 */   lw        $s0, 0x24($s0)
@@ -3160,7 +3179,7 @@ glabel func_8000EF18
     /* FEA8 8000F2A8 E7B40010 */  swc1       $f20, 0x10($sp)
     /* FEAC 8000F2AC 02403025 */  or         $a2, $s2, $zero
     /* FEB0 8000F2B0 30E90001 */  andi       $t1, $a3, 0x1
-    /* FEB4 8000F2B4 0C003383 */  jal        func_8000CE0C
+    /* FEB4 8000F2B4 0C003383 */  jal        fontDrawString
     /* FEB8 8000F2B8 01203825 */   or        $a3, $t1, $zero
     /* FEBC 8000F2BC 8E100024 */  lw         $s0, 0x24($s0)
   .L8000F2C0:
@@ -3176,9 +3195,10 @@ glabel func_8000EF18
     /* FEDC 8000F2DC 8FB30030 */  lw         $s3, 0x30($sp)
     /* FEE0 8000F2E0 03E00008 */  jr         $ra
     /* FEE4 8000F2E4 27BD0178 */   addiu     $sp, $sp, 0x178
-endlabel func_8000EF18
+endlabel fontDrawWindow
 
-glabel func_8000F2E8
+/* Copies a string and replaces each "~" with a number. */
+glabel fontInsertNumber
     /* FEE8 8000F2E8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* FEEC 8000F2EC AFB30020 */  sw         $s3, 0x20($sp)
     /* FEF0 8000F2F0 AFB00014 */  sw         $s0, 0x14($sp)
@@ -3221,9 +3241,10 @@ glabel func_8000F2E8
     /* FF74 8000F374 8FB30020 */  lw         $s3, 0x20($sp)
     /* FF78 8000F378 03E00008 */  jr         $ra
     /* FF7C 8000F37C 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8000F2E8
+endlabel fontInsertNumber
 
-glabel func_8000F380
+/* Clears the menu variables; called by gameInit. */
+glabel menuInit
     /* FF80 8000F380 44800000 */  mtc1       $zero, $f0
     /* FF84 8000F384 3C01800A */  lui        $at, %hi(D_800A7D54)
     /* FF88 8000F388 AC207D54 */  sw         $zero, %lo(D_800A7D54)($at)
@@ -3257,9 +3278,10 @@ glabel func_8000F380
     /* FFF8 8000F3F8 AC207D7C */  sw         $zero, %lo(D_800A7D7C)($at)
     /* FFFC 8000F3FC 03E00008 */  jr         $ra
     /* 10000 8000F400 00000000 */   nop
-endlabel func_8000F380
+endlabel menuInit
 
-glabel func_8000F404
+/* Remembers the number of the next menu, and changes at once if none is open. */
+glabel menuRequest
     /* 10004 8000F404 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 10008 8000F408 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1000C 8000F40C 3C0E800A */  lui        $t6, %hi(D_800A7D84)
@@ -3272,7 +3294,7 @@ glabel func_8000F404
     /* 10028 8000F428 3C01800A */  lui        $at, %hi(D_800A7D80)
     /* 1002C 8000F42C 17000003 */  bnez       $t8, .L8000F43C
     /* 10030 8000F430 AC2F7D80 */   sw        $t7, %lo(D_800A7D80)($at)
-    /* 10034 8000F434 0C003D1F */  jal        func_8000F47C
+    /* 10034 8000F434 0C003D1F */  jal        menuChange
     /* 10038 8000F438 00000000 */   nop
   .L8000F43C:
     /* 1003C 8000F43C 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -3280,7 +3302,7 @@ glabel func_8000F404
     /* 10040 8000F440 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10044 8000F444 03E00008 */  jr         $ra
     /* 10048 8000F448 00000000 */   nop
-endlabel func_8000F404
+endlabel menuRequest
 
 glabel func_8000F44C
     /* 1004C 8000F44C 3C02800A */  lui        $v0, %hi(D_800A7D84)
@@ -3303,7 +3325,8 @@ glabel func_8000F46C
     /* 10078 8000F478 00000000 */   nop
 endlabel func_8000F46C
 
-glabel func_8000F47C
+/* Frees the current menu DLL and loads the requested one. */
+glabel menuChange
     /* 1007C 8000F47C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 10080 8000F480 3C03800A */  lui        $v1, %hi(D_800A7D80)
     /* 10084 8000F484 24637D80 */  addiu      $v1, $v1, %lo(D_800A7D80)
@@ -3321,7 +3344,7 @@ glabel func_8000F47C
     /* 100B0 8000F4B0 8C427D84 */  lw         $v0, %lo(D_800A7D84)($v0)
     /* 100B4 8000F4B4 14400007 */  bnez       $v0, .L8000F4D4
     /* 100B8 8000F4B8 00000000 */   nop
-    /* 100BC 8000F4BC 0C0039F6 */  jal        func_8000E7D8
+    /* 100BC 8000F4BC 0C0039F6 */  jal        fontClearWindow
     /* 100C0 8000F4C0 24040001 */   addiu     $a0, $zero, 0x1
     /* 100C4 8000F4C4 3C03800A */  lui        $v1, %hi(D_800A7D80)
     /* 100C8 8000F4C8 3C02800A */  lui        $v0, %hi(D_800A7D84)
@@ -3372,12 +3395,13 @@ glabel func_8000F47C
     /* 10168 8000F568 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 1016C 8000F56C 03E00008 */  jr         $ra
     /* 10170 8000F570 00000000 */   nop
-endlabel func_8000F47C
+endlabel menuChange
 
-glabel func_8000F574
+/* Runs export 0 of the current menu DLL, then changes menus if asked. */
+glabel menuControl
     /* 10174 8000F574 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 10178 8000F578 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 1017C 8000F57C 0C004022 */  jal        func_80010088
+    /* 1017C 8000F57C 0C004022 */  jal        menuClearBounds
     /* 10180 8000F580 AFA0001C */   sw        $zero, 0x1C($sp)
     /* 10184 8000F584 3C02800A */  lui        $v0, %hi(D_800A7D54)
     /* 10188 8000F588 8C427D54 */  lw         $v0, %lo(D_800A7D54)($v0)
@@ -3389,16 +3413,17 @@ glabel func_8000F574
     /* 101A0 8000F5A0 00000000 */   nop
     /* 101A4 8000F5A4 AFA2001C */  sw         $v0, 0x1C($sp)
   .L8000F5A8:
-    /* 101A8 8000F5A8 0C003D1F */  jal        func_8000F47C
+    /* 101A8 8000F5A8 0C003D1F */  jal        menuChange
     /* 101AC 8000F5AC 00000000 */   nop
     /* 101B0 8000F5B0 8FA2001C */  lw         $v0, 0x1C($sp)
     /* 101B4 8000F5B4 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 101B8 8000F5B8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 101BC 8000F5BC 03E00008 */  jr         $ra
     /* 101C0 8000F5C0 00000000 */   nop
-endlabel func_8000F574
+endlabel menuControl
 
-glabel func_8000F5C4
+/* Runs export 1 of the current menu DLL. */
+glabel menuUpdate
     /* 101C4 8000F5C4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 101C8 8000F5C8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 101CC 8000F5CC 3C02800A */  lui        $v0, %hi(D_800A7D54)
@@ -3410,15 +3435,16 @@ glabel func_8000F5C4
     /* 101E4 8000F5E4 0320F809 */  jalr       $t9
     /* 101E8 8000F5E8 00000000 */   nop
   .L8000F5EC:
-    /* 101EC 8000F5EC 0C003D1F */  jal        func_8000F47C
+    /* 101EC 8000F5EC 0C003D1F */  jal        menuChange
     /* 101F0 8000F5F0 00000000 */   nop
     /* 101F4 8000F5F4 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 101F8 8000F5F8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 101FC 8000F5FC 03E00008 */  jr         $ra
     /* 10200 8000F600 00000000 */   nop
-endlabel func_8000F5C4
+endlabel menuUpdate
 
-glabel func_8000F604
+/* Runs export 2 of the current menu DLL. */
+glabel menuDraw
     /* 10204 8000F604 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 10208 8000F608 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1020C 8000F60C AFA70024 */  sw         $a3, 0x24($sp)
@@ -3435,7 +3461,7 @@ glabel func_8000F604
     /* 10234 8000F634 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10238 8000F638 03E00008 */  jr         $ra
     /* 1023C 8000F63C 00000000 */   nop
-endlabel func_8000F604
+endlabel menuDraw
 
 glabel func_8000F640
     /* 10240 8000F640 AFA40000 */  sw         $a0, 0x0($sp)
@@ -3443,7 +3469,8 @@ glabel func_8000F640
     /* 10248 8000F648 00000000 */   nop
 endlabel func_8000F640
 
-glabel func_8000F64C
+/* Starts the clock on the screen: flags (1 = counts down) and seconds. */
+glabel timerStart
     /* 1024C 8000F64C AFA40000 */  sw         $a0, 0x0($sp)
     /* 10250 8000F650 00047600 */  sll        $t6, $a0, 24
     /* 10254 8000F654 000E2603 */  sra        $a0, $t6, 24
@@ -3478,9 +3505,10 @@ glabel func_8000F64C
     /* 102C0 8000F6C0 A0297D94 */  sb         $t1, %lo(D_800A7D94)($at)
     /* 102C4 8000F6C4 03E00008 */  jr         $ra
     /* 102C8 8000F6C8 00000000 */   nop
-endlabel func_8000F64C
+endlabel timerStart
 
-glabel func_8000F6CC
+/* Ticking sound of the clock; pitch and volume follow the time left. */
+glabel timerPlaySound
     /* 102CC 8000F6CC 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 102D0 8000F6D0 3C02800A */  lui        $v0, %hi(D_800A7D6C)
     /* 102D4 8000F6D4 24427D6C */  addiu      $v0, $v0, %lo(D_800A7D6C)
@@ -3687,9 +3715,10 @@ glabel func_8000F6CC
     /* 105D0 8000F9D0 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 105D4 8000F9D4 03E00008 */  jr         $ra
     /* 105D8 8000F9D8 00000000 */   nop
-endlabel func_8000F6CC
+endlabel timerPlaySound
 
-glabel func_8000F9DC
+/* Stops the ticking sound of the clock. */
+glabel timerStopSound
     /* 105DC 8000F9DC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 105E0 8000F9E0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 105E4 8000F9E4 3C04800A */  lui        $a0, %hi(D_800A7D7C)
@@ -3711,9 +3740,10 @@ glabel func_8000F9DC
     /* 10620 8000FA20 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10624 8000FA24 03E00008 */  jr         $ra
     /* 10628 8000FA28 00000000 */   nop
-endlabel func_8000F9DC
+endlabel timerStopSound
 
-glabel func_8000FA2C
+/* Ends the clock and plays an end sound if asked. */
+glabel timerStop
     /* 1062C 8000FA2C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 10630 8000FA30 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 10634 8000FA34 3C0E800A */  lui        $t6, %hi(D_800A7D79)
@@ -3755,9 +3785,10 @@ glabel func_8000FA2C
     /* 106BC 8000FABC 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 106C0 8000FAC0 03E00008 */  jr         $ra
     /* 106C4 8000FAC4 00000000 */   nop
-endlabel func_8000FA2C
+endlabel timerStop
 
-glabel func_8000FAC8
+/* Ends the clock without the end sound. */
+glabel timerCancel
     /* 106C8 8000FAC8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 106CC 8000FACC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 106D0 8000FAD0 3C04800A */  lui        $a0, %hi(D_800A7D7C)
@@ -3780,14 +3811,15 @@ glabel func_8000FAC8
     /* 10710 8000FB10 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10714 8000FB14 03E00008 */  jr         $ra
     /* 10718 8000FB18 00000000 */   nop
-endlabel func_8000FAC8
+endlabel timerCancel
 
-glabel func_8000FB1C
+/* The flag that the clock sets at its end. */
+glabel timerIsFinished
     /* 1071C 8000FB1C 3C02800A */  lui        $v0, %hi(D_800A7D78)
     /* 10720 8000FB20 80427D78 */  lb         $v0, %lo(D_800A7D78)($v0)
     /* 10724 8000FB24 03E00008 */  jr         $ra
     /* 10728 8000FB28 00000000 */   nop
-endlabel func_8000FB1C
+endlabel timerIsFinished
 
 /* Uses "%d" and ".%02d". */
 glabel fontFormatNumber
@@ -4049,16 +4081,16 @@ glabel fontFormatNumber
     /* 10AEC 8000FEEC 0C0036A9 */  jal        fontSetWindowCoords
     /* 10AF0 8000FEF0 240700BE */   addiu     $a3, $zero, 0xBE
     /* 10AF4 8000FEF4 24040002 */  addiu      $a0, $zero, 0x2
-    /* 10AF8 8000FEF8 0C0036D4 */  jal        func_8000DB50
+    /* 10AF8 8000FEF8 0C0036D4 */  jal        fontSetWindowFont
     /* 10AFC 8000FEFC 24050001 */   addiu     $a1, $zero, 0x1
     /* 10B00 8000FF00 24180080 */  addiu      $t8, $zero, 0x80
     /* 10B04 8000FF04 AFB80010 */  sw         $t8, 0x10($sp)
     /* 10B08 8000FF08 24040002 */  addiu      $a0, $zero, 0x2
     /* 10B0C 8000FF0C 00002825 */  or         $a1, $zero, $zero
     /* 10B10 8000FF10 00003025 */  or         $a2, $zero, $zero
-    /* 10B14 8000FF14 0C003703 */  jal        func_8000DC0C
+    /* 10B14 8000FF14 0C003703 */  jal        fontSetWindowBoxColour
     /* 10B18 8000FF18 00003825 */   or        $a3, $zero, $zero
-    /* 10B1C 8000FF1C 0C0039F6 */  jal        func_8000E7D8
+    /* 10B1C 8000FF1C 0C0039F6 */  jal        fontClearWindow
     /* 10B20 8000FF20 24040002 */   addiu     $a0, $zero, 0x2
     /* 10B24 8000FF24 3C01800A */  lui        $at, %hi(D_800A7D70)
     /* 10B28 8000FF28 C4287D70 */  lwc1       $f8, %lo(D_800A7D70)($at)
@@ -4082,7 +4114,7 @@ glabel fontFormatNumber
     /* 10B70 8000FF70 24E77D98 */  addiu      $a3, $a3, %lo(D_800A7D98)
     /* 10B74 8000FF74 24040002 */  addiu      $a0, $zero, 0x2
     /* 10B78 8000FF78 24050014 */  addiu      $a1, $zero, 0x14
-    /* 10B7C 8000FF7C 0C003927 */  jal        func_8000E49C
+    /* 10B7C 8000FF7C 0C003927 */  jal        fontAddText
     /* 10B80 8000FF80 2406000A */   addiu     $a2, $zero, 0xA
     /* 10B84 8000FF84 3C01800A */  lui        $at, %hi(D_800A7D70)
     /* 10B88 8000FF88 C4307D70 */  lwc1       $f16, %lo(D_800A7D70)($at)
@@ -4106,12 +4138,12 @@ glabel fontFormatNumber
     /* 10BD0 8000FFD0 24E77DA0 */  addiu      $a3, $a3, %lo(D_800A7DA0)
     /* 10BD4 8000FFD4 24040002 */  addiu      $a0, $zero, 0x2
     /* 10BD8 8000FFD8 2405002D */  addiu      $a1, $zero, 0x2D
-    /* 10BDC 8000FFDC 0C003927 */  jal        func_8000E49C
+    /* 10BDC 8000FFDC 0C003927 */  jal        fontAddText
     /* 10BE0 8000FFE0 2406000A */   addiu     $a2, $zero, 0xA
     /* 10BE4 8000FFE4 8FA40038 */  lw         $a0, 0x38($sp)
     /* 10BE8 8000FFE8 00002825 */  or         $a1, $zero, $zero
     /* 10BEC 8000FFEC 00003025 */  or         $a2, $zero, $zero
-    /* 10BF0 8000FFF0 0C003BC6 */  jal        func_8000EF18
+    /* 10BF0 8000FFF0 0C003BC6 */  jal        fontDrawWindow
     /* 10BF4 8000FFF4 24070002 */   addiu     $a3, $zero, 0x2
   .L8000FFF8:
     /* 10BF8 8000FFF8 8FBF0024 */  lw         $ra, 0x24($sp)
@@ -4176,10 +4208,11 @@ glabel func_80010078
     /* 10C84 80010084 00000000 */   nop
 endlabel func_80010078
 
-glabel func_80010088
+/* Resets the rectangle that menus draw into. */
+glabel menuClearBounds
     /* 10C88 80010088 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 10C8C 8001008C AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 10C90 80010090 0C0175B2 */  jal        func_8005D6C8
+    /* 10C90 80010090 0C0175B2 */  jal        viGetSize
     /* 10C94 80010094 00000000 */   nop
     /* 10C98 80010098 3C01800A */  lui        $at, %hi(D_800A7D8C)
     /* 10C9C 8001009C A4227D8C */  sh         $v0, %lo(D_800A7D8C)($at)
@@ -4196,9 +4229,10 @@ glabel func_80010088
     /* 10CC8 800100C8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10CCC 800100CC 03E00008 */  jr         $ra
     /* 10CD0 800100D0 00000000 */   nop
-endlabel func_80010088
+endlabel menuClearBounds
 
-glabel func_800100D4
+/* Enlarges that rectangle. */
+glabel menuGrowBounds
     /* 10CD4 800100D4 3C02800A */  lui        $v0, %hi(D_800A7D8C)
     /* 10CD8 800100D8 24427D8C */  addiu      $v0, $v0, %lo(D_800A7D8C)
     /* 10CDC 800100DC 844E0000 */  lh         $t6, 0x0($v0)
@@ -4236,9 +4270,10 @@ glabel func_800100D4
     /* 10D4C 8001014C A0287D69 */  sb         $t0, %lo(D_800A7D69)($at)
     /* 10D50 80010150 03E00008 */  jr         $ra
     /* 10D54 80010154 00000000 */   nop
-endlabel func_800100D4
+endlabel menuGrowBounds
 
-glabel func_80010158
+/* Returns that rectangle, or the full screen if none is set. */
+glabel menuGetBounds
     /* 10D58 80010158 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 10D5C 8001015C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 10D60 80010160 3C0E800A */  lui        $t6, %hi(D_800A7D69)
@@ -4262,7 +4297,7 @@ glabel func_80010158
   .L800101A8:
     /* 10DA8 800101A8 AFA5001C */  sw         $a1, 0x1C($sp)
     /* 10DAC 800101AC AFA60020 */  sw         $a2, 0x20($sp)
-    /* 10DB0 800101B0 0C0175B2 */  jal        func_8005D6C8
+    /* 10DB0 800101B0 0C0175B2 */  jal        viGetSize
     /* 10DB4 800101B4 AFA70024 */   sw        $a3, 0x24($sp)
     /* 10DB8 800101B8 8FA40018 */  lw         $a0, 0x18($sp)
     /* 10DBC 800101BC 8FA5001C */  lw         $a1, 0x1C($sp)
@@ -4279,7 +4314,7 @@ glabel func_80010158
     /* 10DE4 800101E4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10DE8 800101E8 03E00008 */  jr         $ra
     /* 10DEC 800101EC 00000000 */   nop
-endlabel func_80010158
+endlabel menuGetBounds
 
 glabel func_800101F0
     /* 10DF0 800101F0 3C02800A */  lui        $v0, %hi(D_800A7F00)
@@ -4305,7 +4340,8 @@ glabel func_80010200
     /* 10E34 80010234 00000000 */   nop
 endlabel func_80010200
 
-glabel func_80010238
+/* Sends the quit message to the controller thread and waits for the reply. */
+glabel joyStopThread
     /* 10E38 80010238 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 10E3C 8001023C 3C05800B */  lui        $a1, %hi(D_800A8618)
     /* 10E40 80010240 24A58618 */  addiu      $a1, $a1, %lo(D_800A8618)
@@ -4325,9 +4361,10 @@ glabel func_80010238
     /* 10E78 80010278 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 10E7C 8001027C 03E00008 */  jr         $ra
     /* 10E80 80010280 00000000 */   nop
-endlabel func_80010238
+endlabel joyStopThread
 
-glabel func_80010284
+/* osContInit and first read; finds the connected controllers. */
+glabel joyInitPads
     /* 10E84 80010284 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 10E88 80010288 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 10E8C 8001028C AFB00018 */  sw         $s0, 0x18($sp)
@@ -4456,7 +4493,7 @@ glabel func_80010284
     /* 11060 80010460 27BD0058 */  addiu      $sp, $sp, 0x58
     /* 11064 80010464 03E00008 */  jr         $ra
     /* 11068 80010468 00000000 */   nop
-endlabel func_80010284
+endlabel joyInitPads
 
 /* DKR 79% (the thread set-up of bgload_init). */
 glabel joyInit
@@ -4485,10 +4522,10 @@ glabel joyInit
     /* 110C4 800104C4 3C0E800B */  lui        $t6, %hi(D_800A8600)
     /* 110C8 800104C8 25CE8600 */  addiu      $t6, $t6, %lo(D_800A8600)
     /* 110CC 800104CC 3C04800A */  lui        $a0, %hi(D_800A7FD0)
-    /* 110D0 800104D0 3C068001 */  lui        $a2, %hi(func_80010510)
+    /* 110D0 800104D0 3C068001 */  lui        $a2, %hi(joyThreadMain)
     /* 110D4 800104D4 240F000C */  addiu      $t7, $zero, 0xC
     /* 110D8 800104D8 AFAF0014 */  sw         $t7, 0x14($sp)
-    /* 110DC 800104DC 24C60510 */  addiu      $a2, $a2, %lo(func_80010510)
+    /* 110DC 800104DC 24C60510 */  addiu      $a2, $a2, %lo(joyThreadMain)
     /* 110E0 800104E0 24847FD0 */  addiu      $a0, $a0, %lo(D_800A7FD0)
     /* 110E4 800104E4 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 110E8 800104E8 24050062 */  addiu      $a1, $zero, 0x62
@@ -4503,7 +4540,8 @@ glabel joyInit
     /* 1110C 8001050C 00000000 */   nop
 endlabel joyInit
 
-glabel func_80010510
+/* Controller thread: reads the pads into a double buffer and works out pressed and released buttons. */
+glabel joyThreadMain
     /* 11110 80010510 27BDFF70 */  addiu      $sp, $sp, -0x90
     /* 11114 80010514 AFBF003C */  sw         $ra, 0x3C($sp)
     /* 11118 80010518 AFBE0038 */  sw         $fp, 0x38($sp)
@@ -4933,7 +4971,7 @@ glabel func_80010510
     /* 11734 80010B34 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 11738 80010B38 03E00008 */  jr         $ra
     /* 1173C 80010B3C 27BD0090 */   addiu     $sp, $sp, 0x90
-endlabel func_80010510
+endlabel joyThreadMain
 
 glabel func_80010B40
     /* 11740 80010B40 3C01800A */  lui        $at, %hi(D_800A7FB3)
@@ -5020,7 +5058,8 @@ glabel func_80010C24
     /* 11840 80010C40 00000000 */   nop
 endlabel func_80010C24
 
-glabel func_80010C44
+/* Buttons held down on a player's controller. */
+glabel joyGetButtons
     /* 11844 80010C44 18800003 */  blez       $a0, .L80010C54
     /* 11848 80010C48 00047040 */   sll       $t6, $a0, 1
     /* 1184C 80010C4C 03E00008 */  jr         $ra
@@ -5043,9 +5082,10 @@ glabel func_80010C44
     /* 1188C 80010C8C 01201025 */  or         $v0, $t1, $zero
     /* 11890 80010C90 03E00008 */  jr         $ra
     /* 11894 80010C94 00000000 */   nop
-endlabel func_80010C44
+endlabel joyGetButtons
 
-glabel func_80010C98
+/* joyGetButtons for one sample of the double buffer. */
+glabel joyGetButtonsAt
     /* 11898 80010C98 18800003 */  blez       $a0, .L80010CA8
     /* 1189C 80010C9C 3C06800A */   lui       $a2, %hi(D_800A7DB8)
     /* 118A0 80010CA0 03E00008 */  jr         $ra
@@ -5095,9 +5135,10 @@ glabel func_80010C98
     /* 11944 80010D44 01C01025 */  or         $v0, $t6, $zero
     /* 11948 80010D48 03E00008 */  jr         $ra
     /* 1194C 80010D4C 00000000 */   nop
-endlabel func_80010C98
+endlabel joyGetButtonsAt
 
-glabel func_80010D50
+/* Buttons that went down this frame. */
+glabel joyGetPressed
     /* 11950 80010D50 18800003 */  blez       $a0, .L80010D60
     /* 11954 80010D54 00047040 */   sll       $t6, $a0, 1
     /* 11958 80010D58 03E00008 */  jr         $ra
@@ -5118,7 +5159,7 @@ glabel func_80010D50
     /* 11990 80010D90 01201025 */  or         $v0, $t1, $zero
     /* 11994 80010D94 03E00008 */  jr         $ra
     /* 11998 80010D98 00000000 */   nop
-endlabel func_80010D50
+endlabel joyGetPressed
 
 glabel func_80010D9C
     /* 1199C 80010D9C 18800003 */  blez       $a0, .L80010DAC
@@ -5136,7 +5177,8 @@ glabel func_80010D9C
     /* 119C8 80010DC8 00000000 */   nop
 endlabel func_80010D9C
 
-glabel func_80010DCC
+/* joyGetPressed for one sample of the double buffer. */
+glabel joyGetPressedAt
     /* 119CC 80010DCC 18800003 */  blez       $a0, .L80010DDC
     /* 119D0 80010DD0 3C06800A */   lui       $a2, %hi(D_800A7DB8)
     /* 119D4 80010DD4 03E00008 */  jr         $ra
@@ -5185,9 +5227,10 @@ glabel func_80010DCC
     /* 11A70 80010E70 01C01025 */  or         $v0, $t6, $zero
     /* 11A74 80010E74 03E00008 */  jr         $ra
     /* 11A78 80010E78 00000000 */   nop
-endlabel func_80010DCC
+endlabel joyGetPressedAt
 
-glabel func_80010E7C
+/* Buttons that were let go this frame. */
+glabel joyGetReleased
     /* 11A7C 80010E7C 18800003 */  blez       $a0, .L80010E8C
     /* 11A80 80010E80 00047040 */   sll       $t6, $a0, 1
     /* 11A84 80010E84 03E00008 */  jr         $ra
@@ -5208,9 +5251,10 @@ glabel func_80010E7C
     /* 11ABC 80010EBC 01201025 */  or         $v0, $t1, $zero
     /* 11AC0 80010EC0 03E00008 */  jr         $ra
     /* 11AC4 80010EC4 00000000 */   nop
-endlabel func_80010E7C
+endlabel joyGetReleased
 
-glabel func_80010EC8
+/* joyGetReleased for one sample of the double buffer. */
+glabel joyGetReleasedAt
     /* 11AC8 80010EC8 18800003 */  blez       $a0, .L80010ED8
     /* 11ACC 80010ECC 3C06800A */   lui       $a2, %hi(D_800A7DB8)
     /* 11AD0 80010ED0 03E00008 */  jr         $ra
@@ -5259,7 +5303,7 @@ glabel func_80010EC8
     /* 11B6C 80010F6C 01C01025 */  or         $v0, $t6, $zero
     /* 11B70 80010F70 03E00008 */  jr         $ra
     /* 11B74 80010F74 00000000 */   nop
-endlabel func_80010EC8
+endlabel joyGetReleasedAt
 
 /* DKR 63%. */
 glabel joyClampStickX
@@ -5278,7 +5322,7 @@ glabel joyClampStickX
     /* 11BA4 80010FA4 01EE7823 */  subu       $t7, $t7, $t6
     /* 11BA8 80010FA8 000F7840 */  sll        $t7, $t7, 1
     /* 11BAC 80010FAC 008F2021 */  addu       $a0, $a0, $t7
-    /* 11BB0 80010FB0 0C00446F */  jal        func_800111BC
+    /* 11BB0 80010FB0 0C00446F */  jal        joyDeadZone
     /* 11BB4 80010FB4 80847F8A */   lb        $a0, %lo(D_800A7F8A)($a0)
   .L80010FB8:
     /* 11BB8 80010FB8 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -5287,7 +5331,8 @@ glabel joyClampStickX
     /* 11BC4 80010FC4 00000000 */   nop
 endlabel joyClampStickX
 
-glabel func_80010FC8
+/* Stick X of one sample of the double buffer. */
+glabel joyGetStickXAt
     /* 11BC8 80010FC8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 11BCC 80010FCC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 11BD0 80010FD0 00803025 */  or         $a2, $a0, $zero
@@ -5330,14 +5375,14 @@ glabel func_80010FC8
     /* 11C58 80011058 00094840 */  sll        $t1, $t1, 1
     /* 11C5C 8001105C 03221021 */  addu       $v0, $t9, $v0
     /* 11C60 80011060 00495021 */  addu       $t2, $v0, $t1
-    /* 11C64 80011064 0C00446F */  jal        func_800111BC
+    /* 11C64 80011064 0C00446F */  jal        joyDeadZone
     /* 11C68 80011068 81440002 */   lb        $a0, 0x2($t2)
   .L8001106C:
     /* 11C6C 8001106C 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 11C70 80011070 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 11C74 80011074 03E00008 */  jr         $ra
     /* 11C78 80011078 00000000 */   nop
-endlabel func_80010FC8
+endlabel joyGetStickXAt
 
 /* DKR 63%. */
 glabel joyClampStickY
@@ -5356,7 +5401,7 @@ glabel joyClampStickY
     /* 11CA8 800110A8 01EE7823 */  subu       $t7, $t7, $t6
     /* 11CAC 800110AC 000F7840 */  sll        $t7, $t7, 1
     /* 11CB0 800110B0 008F2021 */  addu       $a0, $a0, $t7
-    /* 11CB4 800110B4 0C00446F */  jal        func_800111BC
+    /* 11CB4 800110B4 0C00446F */  jal        joyDeadZone
     /* 11CB8 800110B8 80847F8B */   lb        $a0, %lo(D_800A7F8B)($a0)
   .L800110BC:
     /* 11CBC 800110BC 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -5365,7 +5410,8 @@ glabel joyClampStickY
     /* 11CC8 800110C8 00000000 */   nop
 endlabel joyClampStickY
 
-glabel func_800110CC
+/* Stick Y of one sample of the double buffer. */
+glabel joyGetStickYAt
     /* 11CCC 800110CC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 11CD0 800110D0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 11CD4 800110D4 00803025 */  or         $a2, $a0, $zero
@@ -5408,16 +5454,17 @@ glabel func_800110CC
     /* 11D5C 8001115C 00094840 */  sll        $t1, $t1, 1
     /* 11D60 80011160 03221021 */  addu       $v0, $t9, $v0
     /* 11D64 80011164 00495021 */  addu       $t2, $v0, $t1
-    /* 11D68 80011168 0C00446F */  jal        func_800111BC
+    /* 11D68 80011168 0C00446F */  jal        joyDeadZone
     /* 11D6C 8001116C 81440003 */   lb        $a0, 0x3($t2)
   .L80011170:
     /* 11D70 80011170 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 11D74 80011174 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 11D78 80011178 03E00008 */  jr         $ra
     /* 11D7C 8001117C 00000000 */   nop
-endlabel func_800110CC
+endlabel joyGetStickYAt
 
-glabel func_80011180
+/* Stick as menu steps (-1, 0, 1). */
+glabel joyGetStickSteps
     /* 11D80 80011180 3C0E800A */  lui        $t6, %hi(D_800A7FB0)
     /* 11D84 80011184 25CE7FB0 */  addiu      $t6, $t6, %lo(D_800A7FB0)
     /* 11D88 80011188 008E1021 */  addu       $v0, $a0, $t6
@@ -5433,9 +5480,10 @@ glabel func_80011180
     /* 11DB0 800111B0 A0C80000 */  sb         $t0, 0x0($a2)
     /* 11DB4 800111B4 03E00008 */  jr         $ra
     /* 11DB8 800111B8 00000000 */   nop
-endlabel func_80011180
+endlabel joyGetStickSteps
 
-glabel func_800111BC
+/* Takes 8 off the stick value and limits it to 70. */
+glabel joyDeadZone
     /* 11DBC 800111BC AFA40000 */  sw         $a0, 0x0($sp)
     /* 11DC0 800111C0 00047600 */  sll        $t6, $a0, 24
     /* 11DC4 800111C4 000E2603 */  sra        $a0, $t6, 24
@@ -5477,7 +5525,7 @@ glabel func_800111BC
   .L80011244:
     /* 11E44 80011244 03E00008 */  jr         $ra
     /* 11E48 80011248 00000000 */   nop
-endlabel func_800111BC
+endlabel joyDeadZone
 
 glabel func_8001124C
     /* 11E4C 8001124C 3C018009 */  lui        $at, %hi(D_8008C8A4)
@@ -5486,7 +5534,8 @@ glabel func_8001124C
     /* 11E58 80011258 00000000 */   nop
 endlabel func_8001124C
 
-glabel func_8001125C
+/* Buttons in the mask no longer count as pressed for this frame. */
+glabel joyMaskButtons
     /* 11E5C 8001125C AFA50004 */  sw         $a1, 0x4($sp)
     /* 11E60 80011260 30AEFFFF */  andi       $t6, $a1, 0xFFFF
     /* 11E64 80011264 01C02825 */  or         $a1, $t6, $zero
@@ -5500,7 +5549,7 @@ glabel func_8001125C
     /* 11E84 80011284 A4490000 */  sh         $t1, 0x0($v0)
     /* 11E88 80011288 03E00008 */  jr         $ra
     /* 11E8C 8001128C 00000000 */   nop
-endlabel func_8001125C
+endlabel joyMaskButtons
 
 glabel func_80011290
     /* 11E90 80011290 AFA40000 */  sw         $a0, 0x0($sp)

@@ -5,8 +5,8 @@
 dll_header 4, 1, 1
 dll_ctor   dll100_ctor
 dll_dtor   dll100_dtor
-dll_export dll100_func_18  # 0
-dll_export dll100_func_64  # 1
+dll_export cam100Start  # 0
+dll_export cam100Update  # 1
 dll_export dll100_func_2C8  # 2
 dll_export dll100_func_2D4  # 3
 dll_header_end
@@ -15,14 +15,14 @@ dll_got
 got_import D_8008C950, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
-got_import func_80053438, 0x1C
-got_import func_80053750, 0x20
-got_import func_8005509C, 0x24
+got_import geomBoxOfSpheres, 0x1C
+got_import hitTrackCollect, 0x20
+got_import hitTrackMoveSpheres, 0x24
 got_import sqrtf, 0x28
 dll_gp_relocs
-    .word dll100_func_18
-    .word dll100_func_64
-    .word dll100_func_2E4
+    .word cam100Start
+    .word cam100Update
+    .word cam100MeasureDistance
 dll_data_relocs
 dll_got_end
 
@@ -38,8 +38,9 @@ glabel dll100_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Measures the free distance.
 # export 0
-glabel dll100_func_18
+glabel cam100Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -51,7 +52,7 @@ glabel dll100_func_18
 /* 0038 */ lw     $t9, GOT_text($gp)
 /* 003C */ lw     $a2, GOT_bss($gp)
 /* 0040 */ lw     $a1, 0xA0($a0)
-/* 0044 */ addiu  $t9, $t9, %lo(dll100_func_2E4)
+/* 0044 */ addiu  $t9, $t9, %lo(cam100MeasureDistance)
 /* 0048 */ jalr   $t9
 /* 004C */ addiu  $a2, $a2, %lo(bss_0)
 /* 0050 */ lw     $gp, 0x18($sp)
@@ -60,8 +61,9 @@ glabel dll100_func_18
 /* 005C */ jr     $ra
 /* 0060 */ nop
 
+# Per frame: turns with the aim angles of the player.
 # export 1
-glabel dll100_func_64
+glabel cam100Update
 /* 0064 */ lui    $gp, 0x0
 /* 0068 */ ori    $gp, $gp, 0x0
 /* 006C */ nop
@@ -233,7 +235,8 @@ glabel dll100_func_2D4
 /* 02DC */ jr     $ra
 /* 02E0 */ nop
 
-glabel dll100_func_2E4
+# Free distance from the player, up to 60.
+glabel cam100MeasureDistance
 /* 02E4 */ lui    $gp, 0x0
 /* 02E8 */ ori    $gp, $gp, 0x0
 /* 02EC */ nop
@@ -264,7 +267,7 @@ glabel dll100_func_2E4
 /* 0350 */ lw     $gp, 0x20($sp)
 /* 0354 */ lui    $at, 0x4090
 /* 0358 */ addiu  $t6, $zero, -0x1
-/* 035C */ lw     $t9, GOT_func_80053438($gp)
+/* 035C */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 0360 */ addiu  $t7, $zero, 0x4
 /* 0364 */ add.s  $f10, $f4, $f8
 /* 0368 */ mul.s  $f8, $f0, $f2
@@ -295,14 +298,14 @@ glabel dll100_func_2E4
 /* 03CC */ lw     $gp, 0x20($sp)
 /* 03D0 */ or     $a0, $s0, $zero
 /* 03D4 */ addiu  $a1, $sp, 0x98
-/* 03D8 */ lw     $t9, GOT_func_80053750($gp)
+/* 03D8 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 03DC */ addiu  $a2, $zero, 0x1
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x20($sp)
 /* 03EC */ addiu  $t9, $sp, 0x2C
 /* 03F0 */ sw     $t9, 0x10($sp)
-/* 03F4 */ lw     $t9, GOT_func_8005509C($gp)
+/* 03F4 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 03F8 */ or     $a0, $s0, $zero
 /* 03FC */ addiu  $a1, $sp, 0xBC
 /* 0400 */ addiu  $a2, $sp, 0xB0

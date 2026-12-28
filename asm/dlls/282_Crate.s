@@ -15,24 +15,24 @@ dll_export Crate_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import dllLoadActual, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_8002601C, 0x1C
+got_import objGetHitAt, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80023A18, 0x24
+got_import objSetModelNo, 0x24
 got_import D_80092A70, 0x28
 got_import D_80092A74, 0x2C
-got_import func_80014670, 0x30
-got_import func_800233F4, 0x34
-got_import func_800213EC, 0x38
-got_import func_80031238, 0x3C
+got_import bitTableSet, 0x30
+got_import objNewPlacement, 0x34
+got_import objCreate, 0x38
+got_import objFindNearestInGroup, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80036FBC, 0x44
-got_import func_80035000, 0x48
+got_import objSetNextColour, 0x44
+got_import objDrawModel, 0x48
 got_import gDLL_modgfx, 0x4C
 got_import dllFree, 0x50
-got_import func_80031080, 0x54
+got_import objRemoveFromGroup, 0x54
 dll_gp_relocs
     .word Crate_setup
     .word Crate_control
@@ -66,7 +66,7 @@ glabel Crate_setup
 /* 0038 */ sw     $s1, 0x1C($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ sw     $a2, 0x30($sp)
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ jalr   $t9
@@ -203,7 +203,7 @@ glabel Crate_control
 /* 023C */ b      .L5C4
 /* 0240 */ sb     $t9, 0xAF($s0)
 .L244:
-/* 0244 */ lw     $t9, GOT_func_8002601C($gp)
+/* 0244 */ lw     $t9, GOT_objGetHitAt($gp)
 /* 0248 */ addiu  $t6, $sp, 0x54
 /* 024C */ addiu  $t7, $sp, 0x58
 /* 0250 */ sw     $t7, 0x18($sp)
@@ -235,7 +235,7 @@ glabel Crate_control
 /* 02B8 */ lw     $gp, 0x30($sp)
 /* 02BC */ lb     $t6, 0xA($s1)
 /* 02C0 */ addiu  $t7, $zero, 0x2
-/* 02C4 */ lw     $t9, GOT_func_80023A18($gp)
+/* 02C4 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 02C8 */ or     $a0, $s0, $zero
 /* 02CC */ subu   $a1, $t7, $t6
 /* 02D0 */ jalr   $t9
@@ -324,7 +324,7 @@ glabel Crate_control
 /* 0410 */ lh     $a0, 0x1E($t0)
 /* 0414 */ beql   $t1, $a0, .L434
 /* 0418 */ lb     $t6, 0xB($s1)
-/* 041C */ lw     $t9, GOT_func_80014670($gp)
+/* 041C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0420 */ addiu  $a1, $zero, 0x1
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
@@ -335,7 +335,7 @@ glabel Crate_control
 /* 0438 */ addiu  $a0, $zero, 0x5
 /* 043C */ bnez   $t6, .L4BC
 /* 0440 */ or     $a1, $s0, $zero
-/* 0444 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0444 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0448 */ addiu  $a0, $zero, 0x30
 /* 044C */ addiu  $a1, $zero, 0xB
 /* 0450 */ jalr   $t9
@@ -358,7 +358,7 @@ glabel Crate_control
 /* 0494 */ sh     $a3, 0x2C($v0)
 /* 0498 */ sh     $a3, 0x24($v0)
 /* 049C */ swc1   $f18, 0x10($v0)
-/* 04A0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 04A0 */ lw     $t9, GOT_objCreate($gp)
 /* 04A4 */ lw     $t3, 0x30($s0)
 /* 04A8 */ lb     $a2, 0xAC($s0)
 /* 04AC */ jalr   $t9
@@ -366,7 +366,7 @@ glabel Crate_control
 /* 04B4 */ b      .L510
 /* 04B8 */ lw     $gp, 0x30($sp)
 .L4BC:
-/* 04BC */ lw     $t9, GOT_func_80031238($gp)
+/* 04BC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 04C0 */ mtc1   $at, $f4
 /* 04C4 */ addiu  $a2, $sp, 0x70
 /* 04C8 */ jalr   $t9
@@ -513,14 +513,14 @@ glabel Crate_print
 /* 06C8 */ nop
 .L6CC:
 /* 06CC */ ctc1   $t9, $31
-/* 06D0 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 06D0 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 06D4 */ andi   $t0, $a3, 0xFF
 /* 06D8 */ or     $a3, $t0, $zero
 /* 06DC */ jalr   $t9
 /* 06E0 */ nop
 /* 06E4 */ lw     $gp, 0x20($sp)
 .L6E8:
-/* 06E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 06E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 06EC */ lui    $at, 0x3F80
 /* 06F0 */ mtc1   $at, $f8
 /* 06F4 */ lw     $t1, 0x38($sp)
@@ -568,7 +568,7 @@ glabel Crate_free
 /* 078C */ lw     $gp, 0x18($sp)
 /* 0790 */ lw     $a0, 0x20($sp)
 /* 0794 */ addiu  $a1, $zero, 0x3F
-/* 0798 */ lw     $t9, GOT_func_80031080($gp)
+/* 0798 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 079C */ jalr   $t9
 /* 07A0 */ nop
 /* 07A4 */ lw     $gp, 0x18($sp)

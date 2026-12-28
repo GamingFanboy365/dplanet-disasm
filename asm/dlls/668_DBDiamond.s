@@ -15,15 +15,15 @@ dll_export DBDiamond_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80023914, 0x18
-got_import func_80016298, 0x1C
-got_import func_80031080, 0x20
-got_import func_80014670, 0x24
-got_import func_8003168C, 0x28
-got_import func_80034804, 0x2C
-got_import func_80035000, 0x30
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceXZ, 0x1C
+got_import objRemoveFromGroup, 0x20
+got_import bitTableSet, 0x24
+got_import objSendMessage, 0x28
+got_import objFindJoint, 0x2C
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word DBDiamond_setup
     .word DBDiamond_control
@@ -57,7 +57,7 @@ glabel DBDiamond_setup
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ lw     $t6, 0x28($sp)
 /* 0040 */ lw     $t7, 0x2C($sp)
-/* 0044 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0044 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0048 */ lw     $v1, 0xB8($t6)
 /* 004C */ lh     $a0, 0x1C($t7)
 /* 0050 */ jalr   $t9
@@ -71,7 +71,7 @@ glabel DBDiamond_setup
 .L70:
 /* 0070 */ lw     $t9, 0x2C($sp)
 /* 0074 */ lh     $a0, 0x24($t9)
-/* 0078 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0078 */ lw     $t9, GOT_bitTableGet($gp)
 /* 007C */ sw     $v1, 0x24($sp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
@@ -80,7 +80,7 @@ glabel DBDiamond_setup
 /* 0090 */ lw     $v1, 0x24($sp)
 /* 0094 */ addiu  $t0, $zero, 0x2
 /* 0098 */ sb     $t0, 0x0($v1)
-/* 009C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 009C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00A0 */ lw     $a0, 0x28($sp)
 /* 00A4 */ addiu  $a1, $zero, 0x27
 /* 00A8 */ jalr   $t9
@@ -106,7 +106,7 @@ glabel DBDiamond_control
 /* 00E4 */ or     $s0, $a0, $zero
 /* 00E8 */ sw     $ra, 0x1C($sp)
 /* 00EC */ sw     $gp, 0x18($sp)
-/* 00F0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00F0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
 /* 00FC */ lw     $t6, 0x4C($s0)
@@ -124,7 +124,7 @@ glabel DBDiamond_control
 /* 012C */ andi   $t8, $t7, 0x1
 /* 0130 */ beqz   $t8, .L1D0
 /* 0134 */ nop
-/* 0138 */ lw     $t9, GOT_func_80016298($gp)
+/* 0138 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 013C */ addiu  $a1, $v0, 0x18
 /* 0140 */ sw     $v0, 0x2C($sp)
 /* 0144 */ jalr   $t9
@@ -136,7 +136,7 @@ glabel DBDiamond_control
 /* 015C */ nop
 /* 0160 */ bc1f   .L1D0
 /* 0164 */ nop
-/* 0168 */ lw     $t9, GOT_func_80031080($gp)
+/* 0168 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 016C */ or     $a0, $s0, $zero
 /* 0170 */ addiu  $a1, $zero, 0x27
 /* 0174 */ jalr   $t9
@@ -146,14 +146,14 @@ glabel DBDiamond_control
 /* 0184 */ addiu  $a1, $zero, 0x1
 /* 0188 */ ori    $t0, $t9, 0x8
 /* 018C */ sb     $t0, 0xAF($s0)
-/* 0190 */ lw     $t9, GOT_func_80014670($gp)
+/* 0190 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0194 */ lw     $t1, 0x28($sp)
 /* 0198 */ jalr   $t9
 /* 019C */ lh     $a0, 0x1C($t1)
 /* 01A0 */ lw     $gp, 0x18($sp)
 /* 01A4 */ lui    $a1, 0x7
 /* 01A8 */ ori    $a1, $a1, 0xA
-/* 01AC */ lw     $t9, GOT_func_8003168C($gp)
+/* 01AC */ lw     $t9, GOT_objSendMessage($gp)
 /* 01B0 */ lw     $a0, 0x2C($sp)
 /* 01B4 */ or     $a2, $s0, $zero
 /* 01B8 */ jalr   $t9
@@ -163,7 +163,7 @@ glabel DBDiamond_control
 /* 01C8 */ addiu  $t2, $zero, 0x1
 /* 01CC */ sb     $t2, 0x0($t3)
 .L1D0:
-/* 01D0 */ lw     $t9, GOT_func_80034804($gp)
+/* 01D0 */ lw     $t9, GOT_objFindJoint($gp)
 /* 01D4 */ or     $a0, $s0, $zero
 /* 01D8 */ or     $a1, $zero, $zero
 /* 01DC */ jalr   $t9
@@ -203,7 +203,7 @@ glabel DBDiamond_print
 /* 024C */ lui    $at, 0x3F80
 /* 0250 */ mtc1   $at, $f4
 /* 0254 */ sw     $t9, 0x10($sp)
-/* 0258 */ lw     $t9, GOT_func_80035000($gp)
+/* 0258 */ lw     $t9, GOT_objDrawModel($gp)
 /* 025C */ swc1   $f4, 0x14($sp)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
@@ -223,7 +223,7 @@ glabel DBDiamond_free
 /* 028C */ sw     $ra, 0x1C($sp)
 /* 0290 */ sw     $gp, 0x18($sp)
 /* 0294 */ sw     $a1, 0x24($sp)
-/* 0298 */ lw     $t9, GOT_func_80031080($gp)
+/* 0298 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 029C */ addiu  $a1, $zero, 0x27
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop

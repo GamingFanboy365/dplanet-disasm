@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8007BEB0
+/* Exponential function by its series. */
+glabel exp
     /* 7CAB0 8007BEB0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7CAB4 8007BEB4 46006005 */  abs.s      $f0, $f12
     /* 7CAB8 8007BEB8 E7A0000C */  swc1       $f0, 0xC($sp)
@@ -132,9 +133,10 @@ glabel func_8007BEB0
   .L8007C078:
     /* 7CC78 8007C078 03E00008 */  jr         $ra
     /* 7CC7C 8007C07C 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8007BEB0
+endlabel exp
 
-glabel func_8007C080
+/* Natural logarithm by halving and a series. */
+glabel log
     /* 7CC80 8007C080 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 7CC84 8007C084 44802000 */  mtc1       $zero, $f4
     /* 7CC88 8007C088 00000000 */  nop
@@ -259,9 +261,10 @@ glabel func_8007C080
   .L8007C248:
     /* 7CE48 8007C248 03E00008 */  jr         $ra
     /* 7CE4C 8007C24C 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8007C080
+endlabel log
 
-glabel func_8007C250
+/* Posts a controller event for a channel. */
+glabel n_alCSPSendController
     /* 7CE50 8007C250 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 7CE54 8007C254 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7CE58 8007C258 AFA40030 */  sw         $a0, 0x30($sp)
@@ -284,7 +287,7 @@ glabel func_8007C250
     /* 7CE9C 8007C29C 27A50020 */  addiu      $a1, $sp, 0x20
     /* 7CEA0 8007C2A0 8FA6001C */  lw         $a2, 0x1C($sp)
     /* 7CEA4 8007C2A4 00003825 */  or         $a3, $zero, $zero
-    /* 7CEA8 8007C2A8 0C01AE9C */  jal        func_8006BA70
+    /* 7CEA8 8007C2A8 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 7CEAC 8007C2AC 24840048 */   addiu     $a0, $a0, 0x48
     /* 7CEB0 8007C2B0 10000001 */  b          .L8007C2B8
     /* 7CEB4 8007C2B4 00000000 */   nop
@@ -293,6 +296,6 @@ glabel func_8007C250
     /* 7CEBC 8007C2BC 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 7CEC0 8007C2C0 03E00008 */  jr         $ra
     /* 7CEC4 8007C2C4 00000000 */   nop
-endlabel func_8007C250
+endlabel n_alCSPSendController
     /* 7CEC8 8007C2C8 00000000 */  nop
     /* 7CECC 8007C2CC 00000000 */  nop

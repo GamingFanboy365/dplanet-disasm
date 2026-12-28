@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
 got_import D_8008C958, 0x1C
 got_import gDLL_partfx, 0x20
 got_import mathRnd, 0x24
@@ -95,7 +95,7 @@ glabel KT_Lazerwall_control
 /* 00C8 */ andi   $t6, $v0, 0xFFFC
 /* 00CC */ sb     $t6, 0x0($s2)
 /* 00D0 */ sb     $v0, 0x1($s2)
-/* 00D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D8 */ lh     $a0, 0x1A($v1)
 /* 00DC */ sw     $v1, 0x54($sp)
 /* 00E0 */ jalr   $t9
@@ -118,7 +118,7 @@ glabel KT_Lazerwall_control
 /* 0120 */ lbu    $t4, 0x0($s2)
 /* 0124 */ andi   $t5, $t4, 0xFFFB
 /* 0128 */ sb     $t5, 0x0($s2)
-/* 012C */ lw     $t9, GOT_func_800147EC($gp)
+/* 012C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0130 */ lw     $t6, 0x54($sp)
 /* 0134 */ jalr   $t9
 /* 0138 */ lh     $a0, 0x1E($t6)
@@ -136,7 +136,7 @@ glabel KT_Lazerwall_control
 /* 0164 */ nop
 /* 0168 */ bc1fl  .L198
 /* 016C */ lui    $at, 0x42F0
-/* 0170 */ lw     $t9, GOT_func_80014670($gp)
+/* 0170 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0174 */ lw     $t0, 0x54($sp)
 /* 0178 */ addiu  $a1, $zero, 0x1
 /* 017C */ jalr   $t9
@@ -168,7 +168,7 @@ glabel KT_Lazerwall_control
 /* 01DC */ nop
 /* 01E0 */ bc1fl  .L210
 /* 01E4 */ lbu    $v1, 0x0($s2)
-/* 01E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01EC */ lw     $t2, 0x54($sp)
 /* 01F0 */ or     $a1, $zero, $zero
 /* 01F4 */ jalr   $t9

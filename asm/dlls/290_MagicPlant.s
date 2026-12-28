@@ -15,35 +15,35 @@ dll_export MagicPlant_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_gameplay, 0x14
-got_import func_800240BC, 0x18
-got_import func_800147EC, 0x1C
+got_import objSetAnimProgress, 0x18
+got_import bitTableGet, 0x1C
 got_import gDLL_animseq, 0x20
-got_import func_80014670, 0x24
+got_import bitTableSet, 0x24
 got_import D_8008C958, 0x28
-got_import func_80024108, 0x2C
-got_import func_80035000, 0x30
-got_import func_80032170, 0x34
-got_import func_800321E4, 0x38
+got_import objAdvanceAnim, 0x2C
+got_import objDrawModel, 0x30
+got_import objGetAttachMatrix, 0x34
+got_import objGetDefPoint, 0x38
 got_import mtxfFromTransform, 0x3C
-got_import func_800150E4, 0x40
+got_import mtxfMulAffine, 0x40
 got_import D_80092A70, 0x44
 got_import D_80092A74, 0x48
 got_import func_80034FF0, 0x4C
 got_import gDLL_amsfx, 0x50
-got_import func_80031080, 0x54
-got_import func_800233F4, 0x58
-got_import func_800213EC, 0x5C
+got_import objRemoveFromGroup, 0x54
+got_import objNewPlacement, 0x58
+got_import objCreate, 0x5C
 got_import mathRnd, 0x60
-got_import func_80023D30, 0x64
-got_import func_80023914, 0x68
-got_import func_8002601C, 0x6C
+got_import objSetAnim, 0x64
+got_import objGetPlayer, 0x68
+got_import objGetHitAt, 0x6C
 got_import gDLL_partfx, 0x70
 got_import dllLoadActual, 0x74
 got_import dllFree, 0x78
 got_import D_8008C950, 0x7C
-got_import func_8001621C, 0x80
+got_import vec3fDistance, 0x80
 got_import arctan2f, 0x84
 got_import sinCosF_A, 0x88
 got_import sinCosF_B, 0x8C
@@ -87,7 +87,7 @@ glabel MagicPlant_setup
 /* 0038 */ sw     $s1, 0x1C($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ sw     $a2, 0x30($sp)
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ jalr   $t9
@@ -95,7 +95,7 @@ glabel MagicPlant_setup
 /* 0058 */ lw     $gp, 0x20($sp)
 /* 005C */ or     $a0, $s0, $zero
 /* 0060 */ addiu  $a1, $zero, 0x3F
-/* 0064 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0064 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x20($sp)
@@ -127,7 +127,7 @@ glabel MagicPlant_setup
 /* 00D0 */ sb     $zero, 0x13($s1)
 /* 00D4 */ or     $a0, $s0, $zero
 /* 00D8 */ swc1   $f6, 0x8($s1)
-/* 00DC */ lw     $t9, GOT_func_800240BC($gp)
+/* 00DC */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 00E0 */ lw     $a1, 0x4($s1)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
@@ -181,7 +181,7 @@ glabel MagicPlant_control
 /* 0194 */ andi   $t9, $t8, 0x4
 /* 0198 */ beqz   $t9, .L204
 /* 019C */ sb     $t8, 0xAF($s0)
-/* 01A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A4 */ addiu  $a0, $zero, 0x914
 /* 01A8 */ sw     $a1, 0x2C($sp)
 /* 01AC */ jalr   $t9
@@ -201,7 +201,7 @@ glabel MagicPlant_control
 /* 01E4 */ lw     $gp, 0x20($sp)
 /* 01E8 */ addiu  $a0, $zero, 0x914
 /* 01EC */ addiu  $a1, $zero, 0x1
-/* 01F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ b      .L2EC
@@ -263,7 +263,7 @@ glabel MagicPlant_control
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x20($sp)
 .L2CC:
-/* 02CC */ lw     $t9, GOT_func_80024108($gp)
+/* 02CC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 02D0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 02D4 */ or     $a0, $s0, $zero
 /* 02D8 */ lw     $a1, 0x8($s1)
@@ -303,7 +303,7 @@ glabel MagicPlant_print
 /* 0344 */ lw     $s1, 0xB8($s0)
 /* 0348 */ beqz   $t7, .L518
 /* 034C */ sw     $t6, 0x40($sp)
-/* 0350 */ lw     $t9, GOT_func_80035000($gp)
+/* 0350 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0354 */ lui    $at, 0x3F80
 /* 0358 */ mtc1   $at, $f4
 /* 035C */ lw     $t8, 0xC0($sp)
@@ -329,7 +329,7 @@ glabel MagicPlant_print
 /* 03AC */ lw     $t5, 0xC4($v0)
 /* 03B0 */ beql   $t5, $zero, .L51C
 /* 03B4 */ lw     $ra, 0x2C($sp)
-/* 03B8 */ lw     $t9, GOT_func_80032170($gp)
+/* 03B8 */ lw     $t9, GOT_objGetAttachMatrix($gp)
 /* 03BC */ or     $a0, $s0, $zero
 /* 03C0 */ addiu  $a1, $zero, 0x5
 /* 03C4 */ jalr   $t9
@@ -337,7 +337,7 @@ glabel MagicPlant_print
 /* 03CC */ lw     $gp, 0x28($sp)
 /* 03D0 */ beqz   $v0, .L518
 /* 03D4 */ sw     $v0, 0xAC($sp)
-/* 03D8 */ lw     $t9, GOT_func_800321E4($gp)
+/* 03D8 */ lw     $t9, GOT_objGetDefPoint($gp)
 /* 03DC */ addiu  $t6, $sp, 0xA0
 /* 03E0 */ sw     $t6, 0x10($sp)
 /* 03E4 */ or     $a0, $s0, $zero
@@ -374,7 +374,7 @@ glabel MagicPlant_print
 /* 0460 */ lw     $gp, 0x28($sp)
 /* 0464 */ addiu  $s0, $sp, 0x60
 /* 0468 */ or     $a0, $s0, $zero
-/* 046C */ lw     $t9, GOT_func_800150E4($gp)
+/* 046C */ lw     $t9, GOT_mtxfMulAffine($gp)
 /* 0470 */ or     $a2, $s0, $zero
 /* 0474 */ lw     $a1, 0xAC($sp)
 /* 0478 */ jalr   $t9
@@ -402,7 +402,7 @@ glabel MagicPlant_print
 /* 04D0 */ lw     $gp, 0x28($sp)
 /* 04D4 */ lui    $at, 0x3F80
 /* 04D8 */ mtc1   $at, $f8
-/* 04DC */ lw     $t9, GOT_func_80035000($gp)
+/* 04DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 04E0 */ lw     $t6, 0xC0($sp)
 /* 04E4 */ lw     $a0, 0x0($s1)
 /* 04E8 */ lw     $a1, 0xB4($sp)
@@ -452,7 +452,7 @@ glabel MagicPlant_free
 /* 0584 */ lw     $gp, 0x18($sp)
 /* 0588 */ sw     $zero, 0xC($v0)
 .L58C:
-/* 058C */ lw     $t9, GOT_func_80031080($gp)
+/* 058C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0590 */ lw     $a0, 0x28($sp)
 /* 0594 */ addiu  $a1, $zero, 0x36
 /* 0598 */ jalr   $t9
@@ -460,7 +460,7 @@ glabel MagicPlant_free
 /* 05A0 */ lw     $gp, 0x18($sp)
 /* 05A4 */ lw     $a0, 0x28($sp)
 /* 05A8 */ addiu  $a1, $zero, 0x3F
-/* 05AC */ lw     $t9, GOT_func_80031080($gp)
+/* 05AC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
 /* 05B8 */ lw     $gp, 0x18($sp)
@@ -495,7 +495,7 @@ glabel MagicPlant_func_5F8
 /* 060C */ or     $s0, $a0, $zero
 /* 0610 */ sw     $ra, 0x24($sp)
 /* 0614 */ sw     $gp, 0x20($sp)
-/* 0618 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0618 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 061C */ lw     $v1, 0x4C($s0)
 /* 0620 */ lw     $t6, 0xB8($s0)
 /* 0624 */ addiu  $a0, $zero, 0x30
@@ -527,7 +527,7 @@ glabel MagicPlant_func_5F8
 /* 068C */ lbu    $t2, 0x7($v1)
 /* 0690 */ addiu  $t3, $t2, -0xF
 /* 0694 */ sb     $t3, 0x7($v0)
-/* 0698 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0698 */ lw     $t9, GOT_objCreate($gp)
 /* 069C */ lw     $t4, 0x30($s0)
 /* 06A0 */ lb     $a2, 0xAC($s0)
 /* 06A4 */ jalr   $t9
@@ -598,7 +598,7 @@ glabel MagicPlant_func_6CC
 /* 0798 */ lh     $t5, 0xA0($a0)
 /* 079C */ beqz   $t5, .L7C0
 /* 07A0 */ nop
-/* 07A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 07A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 07A8 */ or     $a1, $zero, $zero
 /* 07AC */ lw     $a2, 0x4($s0)
 /* 07B0 */ jalr   $t9
@@ -606,7 +606,7 @@ glabel MagicPlant_func_6CC
 /* 07B8 */ lw     $gp, 0x18($sp)
 /* 07BC */ lw     $a0, 0x20($sp)
 .L7C0:
-/* 07C0 */ lw     $t9, GOT_func_800240BC($gp)
+/* 07C0 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 07C4 */ lw     $a1, 0x4($s0)
 /* 07C8 */ jalr   $t9
 /* 07CC */ nop
@@ -629,7 +629,7 @@ glabel MagicPlant_func_7E8
 /* 0808 */ sw     $ra, 0x34($sp)
 /* 080C */ sw     $gp, 0x30($sp)
 /* 0810 */ sw     $a1, 0x8C($sp)
-/* 0814 */ lw     $t9, GOT_func_80023914($gp)
+/* 0814 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0818 */ jalr   $t9
 /* 081C */ nop
 /* 0820 */ lw     $gp, 0x30($sp)
@@ -654,7 +654,7 @@ glabel MagicPlant_func_7E8
 /* 086C */ addiu  $a2, $sp, 0x78
 /* 0870 */ andi   $t2, $t1, 0xFFF7
 /* 0874 */ sb     $t2, 0xAF($s0)
-/* 0878 */ lw     $t9, GOT_func_8002601C($gp)
+/* 0878 */ lw     $t9, GOT_objGetHitAt($gp)
 /* 087C */ sw     $t5, 0x18($sp)
 /* 0880 */ sw     $t4, 0x14($sp)
 /* 0884 */ sw     $t3, 0x10($sp)
@@ -690,7 +690,7 @@ glabel MagicPlant_func_7E8
 /* 08FC */ addiu  $a2, $zero, 0x0
 /* 0900 */ or     $a3, $zero, $zero
 /* 0904 */ swc1   $f4, 0x8($s1)
-/* 0908 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0908 */ lw     $t9, GOT_objSetAnim($gp)
 /* 090C */ jalr   $t9
 /* 0910 */ nop
 /* 0914 */ lw     $gp, 0x30($sp)
@@ -781,7 +781,7 @@ glabel MagicPlant_func_7E8
 /* 0A5C */ addiu  $a2, $zero, 0x0
 /* 0A60 */ or     $a3, $zero, $zero
 /* 0A64 */ swc1   $f16, 0x8($s1)
-/* 0A68 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A68 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A6C */ jalr   $t9
 /* 0A70 */ nop
 /* 0A74 */ b      .LB34
@@ -826,7 +826,7 @@ glabel MagicPlant_func_7E8
 /* 0B04 */ or     $a0, $s0, $zero
 /* 0B08 */ lw     $at, GOT_ro($gp)
 /* 0B0C */ cvt.s.w $f8, $f6
-/* 0B10 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B10 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B14 */ lwc1   $f10, %lo(ro_40)($at)
 /* 0B18 */ addiu  $a1, $zero, 0x4
 /* 0B1C */ or     $a3, $zero, $zero
@@ -836,7 +836,7 @@ glabel MagicPlant_func_7E8
 /* 0B2C */ nop
 /* 0B30 */ lw     $gp, 0x30($sp)
 .LB34:
-/* 0B34 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0B34 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0B38 */ lw     $a1, 0x68($sp)
 /* 0B3C */ addiu  $a0, $s0, 0x18
 /* 0B40 */ jalr   $t9
@@ -904,7 +904,7 @@ glabel MagicPlant_func_C00
 /* 0C24 */ sw     $gp, 0x30($sp)
 /* 0C28 */ sw     $s0, 0x24($sp)
 /* 0C2C */ sw     $a1, 0x4C($sp)
-/* 0C30 */ lw     $t9, GOT_func_80023914($gp)
+/* 0C30 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C34 */ jalr   $t9
 /* 0C38 */ nop
 /* 0C3C */ lw     $a0, 0xC($s2)
@@ -1011,7 +1011,7 @@ glabel MagicPlant_func_C00
 /* 0DC8 */ or     $a0, $s1, $zero
 /* 0DCC */ addiu  $a1, $zero, 0x2
 /* 0DD0 */ swc1   $f16, 0x8($s2)
-/* 0DD4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0DD4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0DD8 */ addiu  $a2, $zero, 0x0
 /* 0DDC */ or     $a3, $zero, $zero
 /* 0DE0 */ jalr   $t9
@@ -1056,7 +1056,7 @@ glabel MagicPlant_func_E04
 /* 0E70 */ sb     $t8, 0x13($t9)
 /* 0E74 */ swc1   $f0, 0x4($t9)
 /* 0E78 */ swc1   $f0, 0x8($t9)
-/* 0E7C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E7C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E80 */ mfc1   $a2, $f0
 /* 0E84 */ sw     $a0, 0x28($sp)
 /* 0E88 */ jalr   $t9
@@ -1064,7 +1064,7 @@ glabel MagicPlant_func_E04
 /* 0E90 */ lw     $gp, 0x18($sp)
 /* 0E94 */ mtc1   $zero, $f0
 /* 0E98 */ lw     $a0, 0x28($sp)
-/* 0E9C */ lw     $t9, GOT_func_800240BC($gp)
+/* 0E9C */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 0EA0 */ mfc1   $a1, $f0
 /* 0EA4 */ jalr   $t9
 /* 0EA8 */ nop

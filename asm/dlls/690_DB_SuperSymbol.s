@@ -15,23 +15,23 @@ dll_export DB_SuperSymbol_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80036438, 0x1C
-got_import func_80035000, 0x20
+got_import objUpdateDefPoints, 0x1C
+got_import objDrawModel, 0x20
 got_import mtxfFromTransform, 0x24
 got_import mtxfTransformPoint, 0x28
-got_import func_80022338, 0x2C
-got_import func_80031080, 0x30
+got_import objDelete, 0x2C
+got_import objRemoveFromGroup, 0x30
 got_import gDLL_hud, 0x34
-got_import func_8001125C, 0x38
-got_import func_80014930, 0x3C
-got_import func_80034804, 0x40
-got_import func_800348A0, 0x44
+got_import joyMaskButtons, 0x38
+got_import bitTableIncrement, 0x3C
+got_import objFindJoint, 0x40
+got_import objFindTexture, 0x44
 got_import D_8008C950, 0x48
-got_import func_800233F4, 0x4C
-got_import func_800213EC, 0x50
+got_import objNewPlacement, 0x4C
+got_import objCreate, 0x50
 dll_gp_relocs
     .word DB_SuperSymbol_setup
     .word DB_SuperSymbol_control
@@ -94,7 +94,7 @@ glabel DB_SuperSymbol_setup
 /* 009C */ nop
 /* 00A0 */ sb     $zero, 0xAD($s2)
 .LA4:
-/* 00A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A8 */ lw     $s3, 0xB8($s2)
 /* 00AC */ lh     $a0, 0x1C($s4)
 /* 00B0 */ jalr   $t9
@@ -105,7 +105,7 @@ glabel DB_SuperSymbol_setup
 /* 00C4 */ andi   $t1, $t0, 0xFF7F
 /* 00C8 */ or     $t2, $t9, $t1
 /* 00CC */ sb     $t2, 0xD($s3)
-/* 00D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D4 */ addiu  $a0, $zero, 0x83F
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
@@ -135,7 +135,7 @@ glabel DB_SuperSymbol_setup
 /* 0138 */ nop
 .L13C:
 /* 013C */ sw     $zero, 0xDC($s2)
-/* 0140 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0140 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0144 */ or     $a0, $s2, $zero
 /* 0148 */ addiu  $a1, $zero, 0x11
 /* 014C */ jalr   $t9
@@ -172,7 +172,7 @@ glabel DB_SuperSymbol_control
 /* 01B8 */ sw     $gp, 0x20($sp)
 /* 01BC */ sw     $s0, 0x18($sp)
 /* 01C0 */ lw     $s0, 0x4C($s1)
-/* 01C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C8 */ lw     $v1, 0xB8($s1)
 /* 01CC */ lh     $a0, 0x1C($s0)
 /* 01D0 */ jalr   $t9
@@ -267,7 +267,7 @@ glabel DB_SuperSymbol_update
 /* 0314 */ lw     $t9, 0x74($a0)
 /* 0318 */ beql   $t9, $zero, .L334
 /* 031C */ lw     $ra, 0x1C($sp)
-/* 0320 */ lw     $t9, GOT_func_80036438($gp)
+/* 0320 */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x18($sp)
@@ -302,7 +302,7 @@ glabel DB_SuperSymbol_print
 /* 0390 */ lw     $s6, 0xB0($sp)
 /* 0394 */ beqz   $t6, .L510
 /* 0398 */ lui    $at, 0x3F80
-/* 039C */ lw     $t9, GOT_func_80035000($gp)
+/* 039C */ lw     $t9, GOT_objDrawModel($gp)
 /* 03A0 */ mtc1   $at, $f20
 /* 03A4 */ or     $a0, $s1, $zero
 /* 03A8 */ or     $a1, $s3, $zero
@@ -370,7 +370,7 @@ glabel DB_SuperSymbol_print
 /* 049C */ or     $a2, $s4, $zero
 /* 04A0 */ beqz   $s0, .L4C0
 /* 04A4 */ or     $a0, $s0, $zero
-/* 04A8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04A8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04AC */ or     $a3, $s5, $zero
 /* 04B0 */ sw     $s6, 0x10($sp)
 /* 04B4 */ jalr   $t9
@@ -386,7 +386,7 @@ glabel DB_SuperSymbol_print
 .L4D4:
 /* 04D4 */ beqz   $s0, .L500
 /* 04D8 */ or     $a1, $s3, $zero
-/* 04DC */ lw     $t9, GOT_func_80035000($gp)
+/* 04DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 04E0 */ lw     $a0, 0x0($s0)
 /* 04E4 */ swc1   $f20, 0x14($sp)
 /* 04E8 */ sw     $s6, 0x10($sp)
@@ -438,7 +438,7 @@ glabel DB_SuperSymbol_free
 /* 0584 */ lw     $a0, 0x0($s0)
 /* 0588 */ beql   $a0, $zero, .L5AC
 /* 058C */ addiu  $s1, $s1, 0x1
-/* 0590 */ lw     $t9, GOT_func_80022338($gp)
+/* 0590 */ lw     $t9, GOT_objDelete($gp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
 /* 059C */ lw     $gp, 0x20($sp)
@@ -453,12 +453,12 @@ glabel DB_SuperSymbol_free
 .L5BC:
 /* 05BC */ beqz   $a0, .L5D4
 /* 05C0 */ nop
-/* 05C4 */ lw     $t9, GOT_func_80022338($gp)
+/* 05C4 */ lw     $t9, GOT_objDelete($gp)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
 /* 05D0 */ lw     $gp, 0x20($sp)
 .L5D4:
-/* 05D4 */ lw     $t9, GOT_func_80031080($gp)
+/* 05D4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 05D8 */ lw     $a0, 0x28($sp)
 /* 05DC */ addiu  $a1, $zero, 0x11
 /* 05E0 */ jalr   $t9
@@ -533,7 +533,7 @@ glabel DB_SuperSymbol_func_628
 /* 06D4 */ beqz   $v0, .L714
 /* 06D8 */ lw     $gp, 0x48($sp)
 .L6DC:
-/* 06DC */ lw     $t9, GOT_func_8001125C($gp)
+/* 06DC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 06E0 */ or     $a0, $zero, $zero
 /* 06E4 */ ori    $a1, $zero, 0x8000
 /* 06E8 */ jalr   $t9
@@ -543,7 +543,7 @@ glabel DB_SuperSymbol_func_628
 /* 06F8 */ addiu  $a0, $zero, 0x83F
 /* 06FC */ andi   $t4, $t3, 0xFFBF
 /* 0700 */ sb     $t4, 0xD($s6)
-/* 0704 */ lw     $t9, GOT_func_80014930($gp)
+/* 0704 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lw     $gp, 0x48($sp)
@@ -614,7 +614,7 @@ glabel DB_SuperSymbol_func_628
 /* 0800 */ lh     $t0, 0x0($s4)
 /* 0804 */ or     $a1, $zero, $zero
 /* 0808 */ sh     $t0, 0x0($t1)
-/* 080C */ lw     $t9, GOT_func_80034804($gp)
+/* 080C */ lw     $t9, GOT_objFindJoint($gp)
 /* 0810 */ lw     $a0, 0x0($s0)
 /* 0814 */ jalr   $t9
 /* 0818 */ nop
@@ -654,7 +654,7 @@ glabel DB_SuperSymbol_func_884
 /* 0890 */ addiu  $sp, $sp, -0x20
 /* 0894 */ sw     $ra, 0x1C($sp)
 /* 0898 */ sw     $gp, 0x18($sp)
-/* 089C */ lw     $t9, GOT_func_800348A0($gp)
+/* 089C */ lw     $t9, GOT_objFindTexture($gp)
 /* 08A0 */ or     $a1, $zero, $zero
 /* 08A4 */ or     $a2, $zero, $zero
 /* 08A8 */ jalr   $t9
@@ -706,7 +706,7 @@ glabel DB_SuperSymbol_func_934
 /* 0948 */ or     $s0, $a0, $zero
 /* 094C */ sw     $ra, 0x24($sp)
 /* 0950 */ sw     $gp, 0x20($sp)
-/* 0954 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0954 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0958 */ addiu  $a0, $zero, 0x20
 /* 095C */ addiu  $a1, $zero, 0x545
 /* 0960 */ jalr   $t9
@@ -723,7 +723,7 @@ glabel DB_SuperSymbol_func_934
 /* 098C */ sb     $t6, 0x4($v0)
 /* 0990 */ sb     $t7, 0x5($v0)
 /* 0994 */ swc1   $f8, 0x10($v0)
-/* 0998 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0998 */ lw     $t9, GOT_objCreate($gp)
 /* 099C */ lw     $t8, 0x30($s0)
 /* 09A0 */ lb     $a2, 0xAC($s0)
 /* 09A4 */ addiu  $a1, $zero, 0x5

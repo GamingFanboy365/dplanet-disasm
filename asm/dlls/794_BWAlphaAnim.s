@@ -15,10 +15,10 @@ dll_export BWAlphaAnim_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8004454C, 0x10
-got_import func_80044BB0, 0x14
-got_import func_8004A528, 0x18
-got_import func_8004478C, 0x1C
+got_import trackFindBlock, 0x10
+got_import trackGetBlockByIndex, 0x14
+got_import blockCountVertices, 0x18
+got_import trackGetBlockCorner, 0x1C
 got_import D_8008C950, 0x20
 got_import mathRnd, 0x24
 dll_gp_relocs
@@ -59,7 +59,7 @@ glabel BWAlphaAnim_control
 /* 0048 */ sw     $gp, 0x28($sp)
 /* 004C */ sw     $s0, 0x20($sp)
 /* 0050 */ lw     $t6, 0x4C($s1)
-/* 0054 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0054 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0058 */ sw     $t6, 0x3C($sp)
 /* 005C */ lw     $s0, 0xB8($s1)
 /* 0060 */ lw     $a2, 0x14($s1)
@@ -68,7 +68,7 @@ glabel BWAlphaAnim_control
 /* 006C */ lwc1   $f12, 0xC($s1)
 /* 0070 */ lw     $gp, 0x28($sp)
 /* 0074 */ or     $a0, $v0, $zero
-/* 0078 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0078 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x28($sp)
@@ -90,7 +90,7 @@ glabel BWAlphaAnim_control
 /* 00C0 */ or     $a0, $s1, $zero
 /* 00C4 */ lb     $t2, 0x1E($t1)
 /* 00C8 */ sb     $t2, 0x20($s0)
-/* 00CC */ lw     $t9, GOT_func_8004A528($gp)
+/* 00CC */ lw     $t9, GOT_blockCountVertices($gp)
 /* 00D0 */ andi   $a1, $t2, 0xFF
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
@@ -110,7 +110,7 @@ glabel BWAlphaAnim_control
 .L10C:
 /* 010C */ beql   $t4, $zero, .L168
 /* 0110 */ lw     $ra, 0x2C($sp)
-/* 0114 */ lw     $t9, GOT_func_8004478C($gp)
+/* 0114 */ lw     $t9, GOT_trackGetBlockCorner($gp)
 /* 0118 */ lwc1   $f12, 0xC($s1)
 /* 011C */ lwc1   $f14, 0x10($s1)
 /* 0120 */ lw     $a2, 0x14($s1)

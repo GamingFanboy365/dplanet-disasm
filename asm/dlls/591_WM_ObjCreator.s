@@ -15,15 +15,15 @@ dll_export WM_ObjCreator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800311E4, 0x14
-got_import func_800233F4, 0x18
-got_import func_800213EC, 0x1C
+got_import bitTableGet, 0x10
+got_import objGetGroup, 0x14
+got_import objNewPlacement, 0x18
+got_import objCreate, 0x1C
 got_import D_8008C950, 0x20
 got_import mathRnd, 0x24
-got_import func_80014670, 0x28
+got_import bitTableSet, 0x28
 got_import gDLL_partfx, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word WM_ObjCreator_control
     .word WM_ObjCreator_print
@@ -91,7 +91,7 @@ glabel WM_ObjCreator_control
 /* 00B8 */ or     $s0, $zero, $zero
 /* 00BC */ bnez   $t9, .L14C
 /* 00C0 */ nop
-/* 00C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C8 */ addiu  $s0, $zero, 0x1
 /* 00CC */ addiu  $a0, $zero, 0x78
 /* 00D0 */ jalr   $t9
@@ -100,7 +100,7 @@ glabel WM_ObjCreator_control
 /* 00DC */ lw     $gp, 0x28($sp)
 /* 00E0 */ or     $s0, $zero, $zero
 .LE4:
-/* 00E4 */ lw     $t9, GOT_func_800311E4($gp)
+/* 00E4 */ lw     $t9, GOT_objGetGroup($gp)
 /* 00E8 */ addiu  $a0, $zero, 0x4
 /* 00EC */ addiu  $a1, $sp, 0x60
 /* 00F0 */ jalr   $t9
@@ -131,7 +131,7 @@ glabel WM_ObjCreator_control
 .L14C:
 /* 014C */ beql   $s0, $zero, .LD3C
 /* 0150 */ lw     $ra, 0x2C($sp)
-/* 0154 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0154 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0158 */ addiu  $a0, $zero, 0x24
 /* 015C */ addiu  $a1, $zero, 0x139
 /* 0160 */ jalr   $t9
@@ -161,7 +161,7 @@ glabel WM_ObjCreator_control
 /* 01C0 */ sb     $t8, 0x7($v0)
 /* 01C4 */ lb     $t2, 0x1E($t0)
 /* 01C8 */ sb     $t2, 0x18($v0)
-/* 01CC */ lw     $t9, GOT_func_800213EC($gp)
+/* 01CC */ lw     $t9, GOT_objCreate($gp)
 /* 01D0 */ lw     $t3, 0x30($s1)
 /* 01D4 */ lb     $a2, 0xAC($s1)
 /* 01D8 */ jalr   $t9
@@ -175,7 +175,7 @@ glabel WM_ObjCreator_control
 /* 01F4 */ b      .LD38
 /* 01F8 */ sw     $t5, 0xE0($s1)
 .L1FC:
-/* 01FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0200 */ lh     $a0, 0x0($s2)
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
@@ -194,7 +194,7 @@ glabel WM_ObjCreator_control
 /* 0238 */ lh     $t1, 0x4($s2)
 /* 023C */ bgtzl  $t1, .LD3C
 /* 0240 */ lw     $ra, 0x2C($sp)
-/* 0244 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0244 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0248 */ addiu  $a0, $zero, 0x28
 /* 024C */ addiu  $a1, $zero, 0x263
 /* 0250 */ jalr   $t9
@@ -236,7 +236,7 @@ glabel WM_ObjCreator_control
 /* 02E0 */ lw     $gp, 0x28($sp)
 /* 02E4 */ addiu  $t9, $v0, 0x5DC
 /* 02E8 */ sh     $t9, 0x1C($s0)
-/* 02EC */ lw     $t9, GOT_func_800213EC($gp)
+/* 02EC */ lw     $t9, GOT_objCreate($gp)
 /* 02F0 */ lw     $t1, 0x30($s1)
 /* 02F4 */ lb     $a2, 0xAC($s1)
 /* 02F8 */ or     $a0, $s0, $zero
@@ -271,7 +271,7 @@ glabel WM_ObjCreator_control
 /* 0368 */ b      .LD38
 /* 036C */ sh     $t3, 0x4($s2)
 .L370:
-/* 0370 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0370 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0374 */ lh     $a0, 0x0($s2)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
@@ -290,7 +290,7 @@ glabel WM_ObjCreator_control
 /* 03AC */ lh     $t8, 0x4($s2)
 /* 03B0 */ bgtzl  $t8, .LD3C
 /* 03B4 */ lw     $ra, 0x2C($sp)
-/* 03B8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03B8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03BC */ addiu  $a0, $zero, 0x24
 /* 03C0 */ addiu  $a1, $zero, 0x275
 /* 03C4 */ jalr   $t9
@@ -335,7 +335,7 @@ glabel WM_ObjCreator_control
 /* 0460 */ addiu  $a1, $zero, 0x5
 /* 0464 */ addiu  $a3, $zero, -0x1
 /* 0468 */ swc1   $f4, 0x10($s0)
-/* 046C */ lw     $t9, GOT_func_800213EC($gp)
+/* 046C */ lw     $t9, GOT_objCreate($gp)
 /* 0470 */ lw     $t2, 0x30($s1)
 /* 0474 */ lb     $a2, 0xAC($s1)
 /* 0478 */ jalr   $t9
@@ -359,7 +359,7 @@ glabel WM_ObjCreator_control
 /* 04BC */ b      .LD38
 /* 04C0 */ sh     $t6, 0x4($s2)
 .L4C4:
-/* 04C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04C8 */ lh     $a0, 0x0($s2)
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
@@ -378,7 +378,7 @@ glabel WM_ObjCreator_control
 /* 0500 */ lh     $t2, 0x4($s2)
 /* 0504 */ bgtzl  $t2, .LD3C
 /* 0508 */ lw     $ra, 0x2C($sp)
-/* 050C */ lw     $t9, GOT_func_800233F4($gp)
+/* 050C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0510 */ addiu  $a0, $zero, 0x38
 /* 0514 */ addiu  $a1, $zero, 0x4AC
 /* 0518 */ jalr   $t9
@@ -386,7 +386,7 @@ glabel WM_ObjCreator_control
 /* 0520 */ lw     $gp, 0x28($sp)
 /* 0524 */ or     $s0, $v0, $zero
 /* 0528 */ lh     $a0, 0x0($s2)
-/* 052C */ lw     $t9, GOT_func_80014670($gp)
+/* 052C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0530 */ or     $a1, $zero, $zero
 /* 0534 */ jalr   $t9
 /* 0538 */ nop
@@ -411,7 +411,7 @@ glabel WM_ObjCreator_control
 /* 0584 */ lh     $t3, 0x0($s2)
 /* 0588 */ sh     $t4, 0x22($s0)
 /* 058C */ sh     $t3, 0x18($s0)
-/* 0590 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0590 */ lw     $t9, GOT_objCreate($gp)
 /* 0594 */ lw     $t5, 0x30($s1)
 /* 0598 */ lb     $a2, 0xAC($s1)
 /* 059C */ jalr   $t9
@@ -444,7 +444,7 @@ glabel WM_ObjCreator_control
 /* 0604 */ b      .LD38
 /* 0608 */ sh     $t2, 0x4($s2)
 .L60C:
-/* 060C */ lw     $t9, GOT_func_800147EC($gp)
+/* 060C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0610 */ lh     $a0, 0x0($s2)
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
@@ -463,7 +463,7 @@ glabel WM_ObjCreator_control
 /* 0648 */ lh     $t7, 0x4($s2)
 /* 064C */ bgtzl  $t7, .LD3C
 /* 0650 */ lw     $ra, 0x2C($sp)
-/* 0654 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0654 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0658 */ addiu  $a0, $zero, 0x28
 /* 065C */ addiu  $a1, $zero, 0x263
 /* 0660 */ jalr   $t9
@@ -523,7 +523,7 @@ glabel WM_ObjCreator_control
 /* 0738 */ lw     $gp, 0x28($sp)
 /* 073C */ addiu  $t6, $v0, 0x5DC
 /* 0740 */ sh     $t6, 0x1C($s0)
-/* 0744 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0744 */ lw     $t9, GOT_objCreate($gp)
 /* 0748 */ lw     $t7, 0x30($s1)
 /* 074C */ lb     $a2, 0xAC($s1)
 /* 0750 */ or     $a0, $s0, $zero
@@ -558,7 +558,7 @@ glabel WM_ObjCreator_control
 /* 07C0 */ b      .LD38
 /* 07C4 */ sh     $t9, 0x4($s2)
 .L7C8:
-/* 07C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 07C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 07CC */ lh     $a0, 0x0($s2)
 /* 07D0 */ jalr   $t9
 /* 07D4 */ nop
@@ -572,7 +572,7 @@ glabel WM_ObjCreator_control
 /* 07F0 */ sw     $v0, 0x64($sp)
 /* 07F4 */ lw     $v0, 0x64($sp)
 .L7F8:
-/* 07F8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 07F8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 07FC */ addiu  $a0, $zero, 0x28
 /* 0800 */ addiu  $v0, $v0, -0x1
 /* 0804 */ sw     $v0, 0x64($sp)
@@ -602,7 +602,7 @@ glabel WM_ObjCreator_control
 /* 0864 */ sh     $zero, 0x1C($v0)
 /* 0868 */ sb     $zero, 0x24($v0)
 /* 086C */ swc1   $f8, 0x10($v0)
-/* 0870 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0870 */ lw     $t9, GOT_objCreate($gp)
 /* 0874 */ lw     $t8, 0x30($s1)
 /* 0878 */ lb     $a2, 0xAC($s1)
 /* 087C */ addiu  $a1, $zero, 0x5
@@ -671,7 +671,7 @@ glabel WM_ObjCreator_control
 /* 0974 */ lw     $t5, 0x64($sp)
 /* 0978 */ bnel   $t5, $zero, .L7F8
 /* 097C */ lw     $v0, 0x64($sp)
-/* 0980 */ lw     $t9, GOT_func_80014670($gp)
+/* 0980 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0984 */ lh     $a0, 0x0($s2)
 /* 0988 */ or     $a1, $zero, $zero
 /* 098C */ jalr   $t9
@@ -679,7 +679,7 @@ glabel WM_ObjCreator_control
 /* 0994 */ b      .LD38
 /* 0998 */ lw     $gp, 0x28($sp)
 .L99C:
-/* 099C */ lw     $t9, GOT_func_800147EC($gp)
+/* 099C */ lw     $t9, GOT_bitTableGet($gp)
 /* 09A0 */ lh     $a0, 0x0($s2)
 /* 09A4 */ jalr   $t9
 /* 09A8 */ nop
@@ -698,7 +698,7 @@ glabel WM_ObjCreator_control
 /* 09D8 */ lh     $t2, 0x4($s2)
 /* 09DC */ bgtzl  $t2, .LD3C
 /* 09E0 */ lw     $ra, 0x2C($sp)
-/* 09E4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 09E4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 09E8 */ addiu  $a0, $zero, 0x28
 /* 09EC */ addiu  $a1, $zero, 0x263
 /* 09F0 */ jalr   $t9
@@ -772,7 +772,7 @@ glabel WM_ObjCreator_control
 /* 0B00 */ lw     $gp, 0x28($sp)
 /* 0B04 */ addiu  $t3, $v0, 0x5DC
 /* 0B08 */ sh     $t3, 0x1C($s0)
-/* 0B0C */ lw     $t9, GOT_func_800213EC($gp)
+/* 0B0C */ lw     $t9, GOT_objCreate($gp)
 /* 0B10 */ lw     $t4, 0x30($s1)
 /* 0B14 */ lb     $a2, 0xAC($s1)
 /* 0B18 */ or     $a0, $s0, $zero
@@ -792,7 +792,7 @@ glabel WM_ObjCreator_control
 /* 0B50 */ b      .LD38
 /* 0B54 */ sh     $t5, 0x4($s2)
 .LB58:
-/* 0B58 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B58 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B5C */ lh     $a0, 0x0($s2)
 /* 0B60 */ jalr   $t9
 /* 0B64 */ nop
@@ -803,7 +803,7 @@ glabel WM_ObjCreator_control
 /* 0B78 */ bnel   $t6, $at, .LD3C
 /* 0B7C */ lw     $ra, 0x2C($sp)
 .LB80:
-/* 0B80 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0B80 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0B84 */ addiu  $a0, $zero, 0x24
 /* 0B88 */ addiu  $a1, $zero, 0x2BC
 /* 0B8C */ jalr   $t9
@@ -854,7 +854,7 @@ glabel WM_ObjCreator_control
 /* 0C40 */ lb     $a2, 0xAC($s1)
 /* 0C44 */ addiu  $a3, $zero, -0x1
 /* 0C48 */ sw     $t9, 0x10($sp)
-/* 0C4C */ lw     $t9, GOT_func_800213EC($gp)
+/* 0C4C */ lw     $t9, GOT_objCreate($gp)
 /* 0C50 */ jalr   $t9
 /* 0C54 */ nop
 /* 0C58 */ lw     $gp, 0x28($sp)
@@ -909,7 +909,7 @@ glabel WM_ObjCreator_control
 /* 0D18 */ bnez   $s0, .LC7C
 /* 0D1C */ lw     $gp, 0x28($sp)
 .LD20:
-/* 0D20 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D20 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D24 */ lh     $a0, 0x0($s2)
 /* 0D28 */ or     $a1, $zero, $zero
 /* 0D2C */ jalr   $t9
@@ -943,7 +943,7 @@ glabel WM_ObjCreator_print
 /* 0D7C */ lui    $at, 0x3F80
 /* 0D80 */ beql   $t6, $zero, .LDA4
 /* 0D84 */ lw     $ra, 0x24($sp)
-/* 0D88 */ lw     $t9, GOT_func_80035000($gp)
+/* 0D88 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0D8C */ mtc1   $at, $f18
 /* 0D90 */ sw     $t7, 0x10($sp)
 /* 0D94 */ jalr   $t9

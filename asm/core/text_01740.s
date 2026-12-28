@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80000B40
+/* Block cache over a ROM file; its (removed) debug print is "acacheInit %d,%d,%d %dbytes". */
+glabel acacheInit
     /* 1740 80000B40 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 1744 80000B44 AFB00018 */  sw         $s0, 0x18($sp)
     /* 1748 80000B48 30D000FF */  andi       $s0, $a2, 0xFF
@@ -135,9 +136,10 @@ glabel func_80000B40
     /* 1924 80000D24 27BD0050 */  addiu      $sp, $sp, 0x50
     /* 1928 80000D28 03E00008 */  jr         $ra
     /* 192C 80000D2C 00000000 */   nop
-endlabel func_80000B40
+endlabel acacheInit
 
-glabel func_80000D30
+/* Frees the cache made by acacheInit. */
+glabel acacheFree
     /* 1930 80000D30 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1934 80000D34 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1938 80000D38 0C005CBA */  jal        mmFree
@@ -146,9 +148,10 @@ glabel func_80000D30
     /* 1944 80000D44 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 1948 80000D48 03E00008 */  jr         $ra
     /* 194C 80000D4C 00000000 */   nop
-endlabel func_80000D30
+endlabel acacheFree
 
-glabel func_80000D50
+/* Marks every slot of the cache empty; string "flush". */
+glabel acacheFlush
     /* 1950 80000D50 908E0002 */  lbu        $t6, 0x2($a0)
     /* 1954 80000D54 90990003 */  lbu        $t9, 0x3($a0)
     /* 1958 80000D58 240FFFFF */  addiu      $t7, $zero, -0x1
@@ -172,9 +175,10 @@ glabel func_80000D50
   .L80000D9C:
     /* 199C 80000D9C 03E00008 */  jr         $ra
     /* 19A0 80000DA0 00000000 */   nop
-endlabel func_80000D50
+endlabel acacheFlush
 
-glabel func_80000DA4
+/* Looks up a record in the cache, else loads a window of the file; strings "fetch %d", "in cache %d", "in load %d". */
+glabel acacheFetch
     /* 19A4 80000DA4 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 19A8 80000DA8 AFB50028 */  sw         $s5, 0x28($sp)
     /* 19AC 80000DAC AFB40024 */  sw         $s4, 0x24($sp)
@@ -322,7 +326,7 @@ glabel func_80000DA4
     /* 1BAC 80000FAC 00000000 */  nop
     /* 1BB0 80000FB0 01510019 */  multu      $t2, $s1
     /* 1BB4 80000FB4 00003812 */  mflo       $a3
-    /* 1BB8 80000FB8 0C0049B8 */  jal        func_800126E0
+    /* 1BB8 80000FB8 0C0049B8 */  jal        queueReadFilePart
     /* 1BBC 80000FBC 00000000 */   nop
     /* 1BC0 80000FC0 868B0006 */  lh         $t3, 0x6($s4)
   .L80000FC4:
@@ -359,7 +363,7 @@ glabel func_80000DA4
     /* 1C34 80001034 8FB50028 */  lw         $s5, 0x28($sp)
     /* 1C38 80001038 03E00008 */  jr         $ra
     /* 1C3C 8000103C 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80000DA4
+endlabel acacheFetch
 
 /* Create and start the main thread. DKR 100%. */
 glabel mainproc
@@ -395,10 +399,10 @@ glabel thread1Main
     /* 1CA4 800010A4 3C0E800A */  lui        $t6, %hi(D_800A5DB8)
     /* 1CA8 800010A8 25CE5DB8 */  addiu      $t6, $t6, %lo(D_800A5DB8)
     /* 1CAC 800010AC 3C04800A */  lui        $a0, %hi(D_800A5FF0)
-    /* 1CB0 800010B0 3C068001 */  lui        $a2, %hi(func_80013170)
+    /* 1CB0 800010B0 3C068001 */  lui        $a2, %hi(mainLoop)
     /* 1CB4 800010B4 240F000A */  addiu      $t7, $zero, 0xA
     /* 1CB8 800010B8 AFAF0014 */  sw         $t7, 0x14($sp)
-    /* 1CBC 800010BC 24C63170 */  addiu      $a2, $a2, %lo(func_80013170)
+    /* 1CBC 800010BC 24C63170 */  addiu      $a2, $a2, %lo(mainLoop)
     /* 1CC0 800010C0 24845FF0 */  addiu      $a0, $a0, %lo(D_800A5FF0)
     /* 1CC4 800010C4 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 1CC8 800010C8 24050003 */  addiu      $a1, $zero, 0x3
@@ -430,7 +434,8 @@ glabel thread1Main
     /* 1D2C 8000112C 00000000 */   nop
 endlabel thread1Main
 
-glabel func_80001130
+/* Adds one to two 64-bit counters. */
+glabel mainCountFrame
     /* 1D30 80001130 3C02800A */  lui        $v0, %hi(D_800A3DB8)
     /* 1D34 80001134 24423DB8 */  addiu      $v0, $v0, %lo(D_800A3DB8)
     /* 1D38 80001138 8C4F2004 */  lw         $t7, 0x2004($v0)
@@ -449,9 +454,10 @@ glabel func_80001130
     /* 1D6C 8000116C AC4B0004 */  sw         $t3, 0x4($v0)
     /* 1D70 80001170 03E00008 */  jr         $ra
     /* 1D74 80001174 00000000 */   nop
-endlabel func_80001130
+endlabel mainCountFrame
 
-glabel func_80001178
+/* Adds up all bytes of a list of address ranges; the first call stores the sum, later calls compare. */
+glabel checksumRanges
     /* 1D78 80001178 AFA40000 */  sw         $a0, 0x0($sp)
     /* 1D7C 8000117C 8CA40008 */  lw         $a0, 0x8($a1)
     /* 1D80 80001180 00001025 */  or         $v0, $zero, $zero
@@ -489,13 +495,13 @@ glabel func_80001178
   .L800011EC:
     /* 1DEC 800011EC 03E00008 */  jr         $ra
     /* 1DF0 800011F0 00000000 */   nop
-endlabel func_80001178
+endlabel checksumRanges
 
 glabel func_800011F4
     /* 1DF4 800011F4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1DF8 800011F8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1DFC 800011FC 240E0001 */  addiu      $t6, $zero, 0x1
-    /* 1E00 80001200 0C00045E */  jal        func_80001178
+    /* 1E00 80001200 0C00045E */  jal        checksumRanges
     /* 1E04 80001204 ACAE0000 */   sw        $t6, 0x0($a1)
     /* 1E08 80001208 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 1E0C 8000120C 27BD0018 */  addiu      $sp, $sp, 0x18

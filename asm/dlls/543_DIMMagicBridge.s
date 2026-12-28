@@ -15,13 +15,13 @@ dll_export DIMMagicBridge_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80059038, 0x14
-got_import func_80023914, 0x18
-got_import func_80014670, 0x1C
-got_import func_80035000, 0x20
+got_import bitTableGet, 0x10
+got_import hitLinesEnable, 0x14
+got_import objGetPlayer, 0x18
+got_import bitTableSet, 0x1C
+got_import objDrawModel, 0x20
 got_import D_8008C950, 0x24
-got_import func_800348A0, 0x28
+got_import objFindTexture, 0x28
 got_import sinCosF_A, 0x2C
 dll_gp_relocs
     .word DIMMagicBridge_setup
@@ -195,7 +195,7 @@ glabel DIMMagicBridge_setup
 /* 021C */ addiu  $t9, $zero, 0xA
 /* 0220 */ sb     $t9, 0x4F($s0)
 /* 0224 */ swc1   $f8, 0x0($s0)
-/* 0228 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0228 */ lw     $t9, GOT_bitTableGet($gp)
 /* 022C */ addiu  $a0, $zero, 0x1E9
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
@@ -216,7 +216,7 @@ glabel DIMMagicBridge_setup
 /* 0268 */ addiu  $t9, $zero, 0x1
 /* 026C */ sb     $t7, 0x50($s1)
 /* 0270 */ sb     $t9, 0x40($s1)
-/* 0274 */ lw     $t9, GOT_func_80059038($gp)
+/* 0274 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 0278 */ sw     $a3, 0x2C($sp)
 /* 027C */ addiu  $a0, $zero, 0x11
 /* 0280 */ or     $a1, $zero, $zero
@@ -251,7 +251,7 @@ glabel DIMMagicBridge_control
 /* 02E0 */ sw     $gp, 0x18($sp)
 /* 02E4 */ sw     $s0, 0x14($sp)
 /* 02E8 */ sw     $a0, 0x30($sp)
-/* 02EC */ lw     $t9, GOT_func_80023914($gp)
+/* 02EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x18($sp)
@@ -284,7 +284,7 @@ glabel DIMMagicBridge_control
 /* 0364 */ lw     $gp, 0x18($sp)
 /* 0368 */ sw     $v0, 0x24($sp)
 /* 036C */ addiu  $a0, $zero, 0x1EF
-/* 0370 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0370 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0374 */ jalr   $t9
 /* 0378 */ nop
 /* 037C */ beqz   $v0, .L3D4
@@ -322,7 +322,7 @@ glabel DIMMagicBridge_control
 /* 03F4 */ nop
 /* 03F8 */ bc1fl  .L438
 /* 03FC */ lw     $ra, 0x1C($sp)
-/* 0400 */ lw     $t9, GOT_func_80014670($gp)
+/* 0400 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0404 */ addiu  $a0, $zero, 0x1E8
 /* 0408 */ addiu  $a1, $zero, 0x1
 /* 040C */ jalr   $t9
@@ -330,7 +330,7 @@ glabel DIMMagicBridge_control
 /* 0414 */ b      .L434
 /* 0418 */ lw     $gp, 0x18($sp)
 .L41C:
-/* 041C */ lw     $t9, GOT_func_80059038($gp)
+/* 041C */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 0420 */ addiu  $a0, $zero, 0x11
 /* 0424 */ or     $a1, $zero, $zero
 /* 0428 */ jalr   $t9
@@ -363,7 +363,7 @@ glabel DIMMagicBridge_print
 /* 0474 */ lui    $at, 0x3F80
 /* 0478 */ beql   $t6, $zero, .L49C
 /* 047C */ lw     $ra, 0x24($sp)
-/* 0480 */ lw     $t9, GOT_func_80035000($gp)
+/* 0480 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0484 */ mtc1   $at, $f18
 /* 0488 */ sw     $t7, 0x10($sp)
 /* 048C */ jalr   $t9
@@ -513,7 +513,7 @@ glabel DIMMagicBridge_func_648
 /* 0670 */ sw     $a1, 0x2C($sp)
 /* 0674 */ or     $s0, $zero, $zero
 .L678:
-/* 0678 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0678 */ lw     $t9, GOT_objFindTexture($gp)
 /* 067C */ or     $a0, $s1, $zero
 /* 0680 */ or     $a1, $s0, $zero
 /* 0684 */ jalr   $t9
@@ -544,7 +544,7 @@ glabel DIMMagicBridge_func_648
 /* 06E0 */ addiu  $s0, $zero, 0xA
 /* 06E4 */ addiu  $s2, $zero, 0x14
 .L6E8:
-/* 06E8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 06E8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 06EC */ or     $a0, $s1, $zero
 /* 06F0 */ or     $a1, $s0, $zero
 /* 06F4 */ jalr   $t9

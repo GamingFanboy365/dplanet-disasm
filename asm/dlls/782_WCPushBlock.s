@@ -15,20 +15,20 @@ dll_export WCPushBlock_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80031238, 0x14
-got_import func_800348A0, 0x18
+got_import objGetPlayer, 0x10
+got_import objFindNearestInGroup, 0x14
+got_import objFindTexture, 0x18
 got_import gDLL_newday, 0x1C
-got_import func_800147EC, 0x20
+got_import bitTableGet, 0x20
 got_import D_8008C950, 0x24
 got_import gDLL_amsfx, 0x28
 got_import sqrtf, 0x2C
 got_import D_8008C958, 0x30
-got_import func_800239C0, 0x34
-got_import func_80014930, 0x38
+got_import objMove, 0x34
+got_import bitTableIncrement, 0x38
 got_import func_800267A4, 0x3C
-got_import func_8002674C, 0x40
-got_import func_80035000, 0x44
+got_import objHitsOn, 0x40
+got_import objDrawModel, 0x44
 dll_gp_relocs
     .word WCPushBlock_control
     .word WCPushBlock_print
@@ -79,7 +79,7 @@ glabel WCPushBlock_control
 /* 0070 */ sw     $ra, 0x34($sp)
 /* 0074 */ sw     $gp, 0x30($sp)
 /* 0078 */ sw     $s0, 0x28($sp)
-/* 007C */ lw     $t9, GOT_func_80023914($gp)
+/* 007C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0080 */ lw     $s0, 0xB8($s1)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
@@ -91,7 +91,7 @@ glabel WCPushBlock_control
 /* 00A0 */ lw     $t6, 0x260($s0)
 /* 00A4 */ bnez   $t6, .LD0
 /* 00A8 */ nop
-/* 00AC */ lw     $t9, GOT_func_80031238($gp)
+/* 00AC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 00B0 */ addiu  $a0, $zero, 0xA
 /* 00B4 */ or     $a1, $s1, $zero
 /* 00B8 */ jalr   $t9
@@ -101,7 +101,7 @@ glabel WCPushBlock_control
 /* 00C8 */ b      .LF24
 /* 00CC */ sb     $zero, 0x36($s1)
 .LD0:
-/* 00D0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00D0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00D4 */ or     $a0, $s1, $zero
 /* 00D8 */ or     $a1, $zero, $zero
 /* 00DC */ jalr   $t9
@@ -126,7 +126,7 @@ glabel WCPushBlock_control
 /* 0124 */ lw     $gp, 0x30($sp)
 /* 0128 */ bne    $t1, $at, .L1C8
 /* 012C */ or     $v1, $v0, $zero
-/* 0130 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0130 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0134 */ addiu  $a0, $zero, 0x812
 /* 0138 */ sw     $v0, 0x5C($sp)
 /* 013C */ jalr   $t9
@@ -166,7 +166,7 @@ glabel WCPushBlock_control
 /* 01C0 */ b      .L25C
 /* 01C4 */ sb     $t2, 0x274($s0)
 .L1C8:
-/* 01C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01CC */ addiu  $a0, $zero, 0x813
 /* 01D0 */ sw     $v1, 0x5C($sp)
 /* 01D4 */ jalr   $t9
@@ -588,7 +588,7 @@ glabel WCPushBlock_control
 /* 07F8 */ lwc1   $f10, 0x24($s1)
 /* 07FC */ lwc1   $f4, 0x2C($s1)
 /* 0800 */ lw     $t0, GOT_D_8008C958($gp)
-/* 0804 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0804 */ lw     $t9, GOT_objMove($gp)
 /* 0808 */ or     $a0, $s1, $zero
 /* 080C */ lwc1   $f0, 0x0($t0)
 /* 0810 */ addiu  $a2, $zero, 0x0
@@ -775,14 +775,14 @@ glabel WCPushBlock_control
 /* 0AB0 */ lw     $gp, 0x30($sp)
 /* 0AB4 */ bne    $t6, $at, .LAD4
 /* 0AB8 */ nop
-/* 0ABC */ lw     $t9, GOT_func_80014930($gp)
+/* 0ABC */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0AC0 */ addiu  $a0, $zero, 0x810
 /* 0AC4 */ jalr   $t9
 /* 0AC8 */ nop
 /* 0ACC */ b      .LB78
 /* 0AD0 */ lw     $gp, 0x30($sp)
 .LAD4:
-/* 0AD4 */ lw     $t9, GOT_func_80014930($gp)
+/* 0AD4 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0AD8 */ addiu  $a0, $zero, 0x811
 /* 0ADC */ jalr   $t9
 /* 0AE0 */ nop
@@ -945,7 +945,7 @@ glabel WCPushBlock_control
 .LD3C:
 /* 0D3C */ bnez   $t4, .LF24
 /* 0D40 */ sb     $v0, 0x36($s1)
-/* 0D44 */ lw     $t9, GOT_func_80023914($gp)
+/* 0D44 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0D48 */ jalr   $t9
 /* 0D4C */ nop
 /* 0D50 */ lw     $gp, 0x30($sp)
@@ -1022,7 +1022,7 @@ glabel WCPushBlock_control
 /* 0E60 */ lbu    $v1, 0x36($s1)
 /* 0E64 */ bnez   $v1, .LEBC
 /* 0E68 */ nop
-/* 0E6C */ lw     $t9, GOT_func_8002674C($gp)
+/* 0E6C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0E70 */ or     $a0, $s1, $zero
 /* 0E74 */ jalr   $t9
 /* 0E78 */ nop
@@ -1063,7 +1063,7 @@ glabel WCPushBlock_control
 /* 0EF8 */ addiu  $t3, $zero, 0xFF
 /* 0EFC */ sb     $t3, 0x36($s1)
 .LF00:
-/* 0F00 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0F00 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0F04 */ or     $a0, $s1, $zero
 /* 0F08 */ or     $a1, $zero, $zero
 /* 0F0C */ jalr   $t9
@@ -1099,7 +1099,7 @@ glabel WCPushBlock_print
 /* 0F64 */ lui    $at, 0x3F80
 /* 0F68 */ beql   $t6, $zero, .LF8C
 /* 0F6C */ lw     $ra, 0x24($sp)
-/* 0F70 */ lw     $t9, GOT_func_80035000($gp)
+/* 0F70 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0F74 */ mtc1   $at, $f18
 /* 0F78 */ sw     $t7, 0x10($sp)
 /* 0F7C */ jalr   $t9

@@ -16,49 +16,49 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_8000B030, 0x14
+got_import stackAlloc, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
-got_import func_80023914, 0x20
-got_import func_80031238, 0x24
+got_import objGetPlayer, 0x20
+got_import objFindNearestInGroup, 0x24
 got_import D_8008C958, 0x28
 got_import gDLL_objfsa, 0x2C
-got_import func_80032A08, 0x30
-got_import func_80035000, 0x34
+got_import objBlinkEyes, 0x30
+got_import objDrawModel, 0x34
 got_import func_8000B090, 0x38
 got_import func_8000B29C, 0x3C
-got_import func_8000B0B0, 0x40
+got_import stackPush, 0x40
 got_import func_8000B2B8, 0x44
-got_import func_8000B124, 0x48
+got_import stackPop, 0x48
 got_import gDLL_gameplay, 0x4C
-got_import func_80058680, 0x50
-got_import func_800233F4, 0x54
-got_import func_800213EC, 0x58
+got_import hitTrackHeightNearest, 0x50
+got_import objNewPlacement, 0x54
+got_import objCreate, 0x58
 got_import sqrtf, 0x5C
 got_import arctan2f, 0x60
 got_import sinCosF_A, 0x64
 got_import D_8008C950, 0x68
-got_import func_8000F404, 0x6C
-got_import func_80024108, 0x70
-got_import func_8004D1D4, 0x74
+got_import menuRequest, 0x6C
+got_import objAdvanceAnim, 0x70
+got_import mapWarp, 0x74
 got_import func_8000F44C, 0x78
 got_import func_8000F45C, 0x7C
 got_import gDLL_camcontrol, 0x80
-got_import func_8000F64C, 0x84
-got_import func_8000F6CC, 0x88
-got_import func_80014670, 0x8C
+got_import timerStart, 0x84
+got_import timerPlaySound, 0x88
+got_import bitTableSet, 0x8C
 got_import func_8001647C, 0x90
 got_import gDLL_amseq2, 0x94
-got_import func_80011180, 0x98
-got_import func_80010D50, 0x9C
-got_import func_800348A0, 0xA0
-got_import func_80023D30, 0xA4
-got_import func_800147EC, 0xA8
-got_import func_80057F1C, 0xAC
+got_import joyGetStickSteps, 0x98
+got_import joyGetPressed, 0x9C
+got_import objFindTexture, 0xA0
+got_import objSetAnim, 0xA4
+got_import bitTableGet, 0xA8
+got_import hitTrackGetHeights, 0xAC
 got_import gDLL_animseq, 0xB0
-got_import func_8001125C, 0xB4
-got_import func_8000FB1C, 0xB8
-got_import func_8000FA2C, 0xBC
+got_import joyMaskButtons, 0xB4
+got_import timerIsFinished, 0xB8
+got_import timerStop, 0xBC
 got_import gDLL_curves, 0xC0
 dll_gp_relocs
     .word SPShopKeeper_func_0
@@ -192,7 +192,7 @@ glabel SPShopKeeper_setup
 /* 0174 */ lwc1   $f8, %lo(ro_5C)($at)
 /* 0178 */ mul.s  $f10, $f6, $f8
 /* 017C */ swc1   $f10, 0x830($s0)
-/* 0180 */ lw     $t9, GOT_func_8000B030($gp)
+/* 0180 */ lw     $t9, GOT_stackAlloc($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x28($sp)
@@ -237,7 +237,7 @@ glabel SPShopKeeper_control
 /* 021C */ sw     $ra, 0x2C($sp)
 /* 0220 */ sw     $gp, 0x28($sp)
 /* 0224 */ sw     $s0, 0x20($sp)
-/* 0228 */ lw     $t9, GOT_func_80023914($gp)
+/* 0228 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x28($sp)
@@ -267,7 +267,7 @@ glabel SPShopKeeper_control
 /* 0290 */ lw     $t9, 0x82C($s0)
 /* 0294 */ bnel   $t9, $zero, .L2C0
 /* 0298 */ lw     $t0, 0x68($a3)
-/* 029C */ lw     $t9, GOT_func_80031238($gp)
+/* 029C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 02A0 */ or     $a1, $s1, $zero
 /* 02A4 */ addiu  $a2, $sp, 0x34
 /* 02A8 */ jalr   $t9
@@ -314,7 +314,7 @@ glabel SPShopKeeper_control
 /* 0348 */ lw     $gp, 0x28($sp)
 /* 034C */ or     $a0, $s1, $zero
 /* 0350 */ addiu  $a1, $s0, 0x804
-/* 0354 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0354 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ lw     $gp, 0x28($sp)
@@ -352,7 +352,7 @@ glabel SPShopKeeper_print
 /* 03C8 */ lui    $at, 0x3F80
 /* 03CC */ mtc1   $at, $f4
 /* 03D0 */ sw     $t9, 0x10($sp)
-/* 03D4 */ lw     $t9, GOT_func_80035000($gp)
+/* 03D4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03D8 */ sw     $v0, 0x2C($sp)
 /* 03DC */ sw     $a0, 0x30($sp)
 /* 03E0 */ jalr   $t9
@@ -426,7 +426,7 @@ glabel SPShopKeeper_func_494
 /* 04C0 */ nop
 /* 04C4 */ bnez   $v0, .L4E4
 /* 04C8 */ lw     $gp, 0x18($sp)
-/* 04CC */ lw     $t9, GOT_func_8000B0B0($gp)
+/* 04CC */ lw     $t9, GOT_stackPush($gp)
 /* 04D0 */ lw     $a0, 0x20($sp)
 /* 04D4 */ addiu  $a1, $sp, 0x24
 /* 04D8 */ jalr   $t9
@@ -453,7 +453,7 @@ glabel SPShopKeeper_func_4F4
 /* 0520 */ nop
 /* 0524 */ bnez   $v0, .L544
 /* 0528 */ lw     $gp, 0x18($sp)
-/* 052C */ lw     $t9, GOT_func_8000B124($gp)
+/* 052C */ lw     $t9, GOT_stackPop($gp)
 /* 0530 */ lw     $a0, 0x28($sp)
 /* 0534 */ addiu  $a1, $sp, 0x24
 /* 0538 */ jalr   $t9
@@ -507,7 +507,7 @@ glabel SPShopKeeper_func_570
 /* 05DC */ lw     $gp, 0x3C($sp)
 /* 05E0 */ lw     $a1, 0xC($s1)
 /* 05E4 */ lw     $a2, 0x10($s1)
-/* 05E8 */ lw     $t9, GOT_func_80058680($gp)
+/* 05E8 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 05EC */ lw     $a3, 0x14($s1)
 /* 05F0 */ addiu  $t8, $sp, 0x4C
 /* 05F4 */ sw     $t8, 0x10($sp)
@@ -522,7 +522,7 @@ glabel SPShopKeeper_func_570
 /* 0618 */ addiu  $s6, $zero, 0xFF
 /* 061C */ addiu  $s5, $zero, 0x1
 .L620:
-/* 0620 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0620 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0624 */ addiu  $a0, $zero, 0x24
 /* 0628 */ addiu  $a1, $zero, 0x47F
 /* 062C */ jalr   $t9
@@ -559,7 +559,7 @@ glabel SPShopKeeper_func_570
 /* 06A8 */ lw     $t2, 0x5C($sp)
 /* 06AC */ lw     $t3, 0x82C($t2)
 /* 06B0 */ sw     $t3, 0x14($s0)
-/* 06B4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 06B4 */ lw     $t9, GOT_objCreate($gp)
 /* 06B8 */ lw     $t4, 0x30($s1)
 /* 06BC */ lb     $a2, 0xAC($s1)
 /* 06C0 */ jalr   $t9
@@ -579,7 +579,7 @@ glabel SPShopKeeper_func_570
 /* 06F4 */ addiu  $fp, $zero, 0x6
 /* 06F8 */ addiu  $s4, $zero, 0x1
 .L6FC:
-/* 06FC */ lw     $t9, GOT_func_800233F4($gp)
+/* 06FC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0700 */ addiu  $a0, $zero, 0x24
 /* 0704 */ addiu  $a1, $zero, 0x47F
 /* 0708 */ jalr   $t9
@@ -617,7 +617,7 @@ glabel SPShopKeeper_func_570
 /* 0788 */ lw     $t8, 0x5C($sp)
 /* 078C */ lw     $t0, 0x82C($t8)
 /* 0790 */ sw     $t0, 0x14($s0)
-/* 0794 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0794 */ lw     $t9, GOT_objCreate($gp)
 /* 0798 */ lw     $t1, 0x30($s1)
 /* 079C */ lb     $a2, 0xAC($s1)
 /* 07A0 */ jalr   $t9
@@ -815,14 +815,14 @@ glabel SPShopKeeper_func_A1C
 /* 0A60 */ sw     $s1, 0x20($sp)
 /* 0A64 */ sw     $a1, 0x5C($sp)
 /* 0A68 */ sw     $a3, 0x64($sp)
-/* 0A6C */ lw     $t9, GOT_func_80023914($gp)
+/* 0A6C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A70 */ lw     $s6, 0xB8($s4)
 /* 0A74 */ jalr   $t9
 /* 0A78 */ or     $s1, $s6, $zero
 /* 0A7C */ lw     $gp, 0x38($sp)
 /* 0A80 */ sw     $v0, 0x40($sp)
 /* 0A84 */ addiu  $a0, $zero, 0x10
-/* 0A88 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0A88 */ lw     $t9, GOT_menuRequest($gp)
 /* 0A8C */ jalr   $t9
 /* 0A90 */ nop
 /* 0A94 */ lw     $gp, 0x38($sp)
@@ -854,7 +854,7 @@ glabel SPShopKeeper_func_A1C
 /* 0AF8 */ ori    $t4, $t3, 0x4
 /* 0AFC */ beqz   $s2, .LB24
 /* 0B00 */ sb     $t4, 0x848($s1)
-/* 0B04 */ lw     $t9, GOT_func_80024108($gp)
+/* 0B04 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0B08 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0B0C */ mfc1   $a1, $f0
 /* 0B10 */ or     $a0, $s4, $zero
@@ -989,7 +989,7 @@ glabel SPShopKeeper_func_A1C
 /* 0CF0 */ lh     $t7, 0x46($t6)
 /* 0CF4 */ bnez   $t7, .LD18
 /* 0CF8 */ nop
-/* 0CFC */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0CFC */ lw     $t9, GOT_mapWarp($gp)
 /* 0D00 */ addiu  $a0, $zero, 0xF
 /* 0D04 */ or     $a1, $zero, $zero
 /* 0D08 */ jalr   $t9
@@ -997,7 +997,7 @@ glabel SPShopKeeper_func_A1C
 /* 0D10 */ b      .LD30
 /* 0D14 */ lw     $gp, 0x38($sp)
 .LD18:
-/* 0D18 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0D18 */ lw     $t9, GOT_mapWarp($gp)
 /* 0D1C */ addiu  $a0, $zero, 0xE
 /* 0D20 */ or     $a1, $zero, $zero
 /* 0D24 */ jalr   $t9
@@ -1113,24 +1113,24 @@ glabel SPShopKeeper_func_E80
 /* 0EAC */ andi   $t7, $t6, 0x2
 /* 0EB0 */ beqz   $t7, .LF9C
 /* 0EB4 */ nop
-/* 0EB8 */ lw     $t9, GOT_func_8000F64C($gp)
+/* 0EB8 */ lw     $t9, GOT_timerStart($gp)
 /* 0EBC */ addiu  $a0, $zero, 0x11
 /* 0EC0 */ addiu  $a1, $zero, 0x1E
 /* 0EC4 */ jalr   $t9
 /* 0EC8 */ nop
 /* 0ECC */ lw     $gp, 0x20($sp)
-/* 0ED0 */ lw     $t9, GOT_func_8000F6CC($gp)
+/* 0ED0 */ lw     $t9, GOT_timerPlaySound($gp)
 /* 0ED4 */ jalr   $t9
 /* 0ED8 */ nop
 /* 0EDC */ lw     $gp, 0x20($sp)
 /* 0EE0 */ addiu  $a0, $zero, 0xE
-/* 0EE4 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0EE4 */ lw     $t9, GOT_menuRequest($gp)
 /* 0EE8 */ jalr   $t9
 /* 0EEC */ nop
 /* 0EF0 */ lw     $gp, 0x20($sp)
 /* 0EF4 */ addiu  $a0, $zero, 0x626
 /* 0EF8 */ addiu  $a1, $zero, 0x1
-/* 0EFC */ lw     $t9, GOT_func_80014670($gp)
+/* 0EFC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F00 */ jalr   $t9
 /* 0F04 */ nop
 /* 0F08 */ lbu    $t8, 0x849($s0)
@@ -1172,7 +1172,7 @@ glabel SPShopKeeper_func_E80
 /* 0F94 */ b      .LFB0
 /* 0F98 */ lw     $gp, 0x20($sp)
 .LF9C:
-/* 0F9C */ lw     $t9, GOT_func_8000F404($gp)
+/* 0F9C */ lw     $t9, GOT_menuRequest($gp)
 /* 0FA0 */ addiu  $a0, $zero, 0x1
 /* 0FA4 */ jalr   $t9
 /* 0FA8 */ nop
@@ -1200,7 +1200,7 @@ glabel SPShopKeeper_func_FC8
 /* 0FF4 */ lw     $v1, 0xB8($a3)
 /* 0FF8 */ bne    $t6, $at, .L10CC
 /* 0FFC */ lw     $t1, 0x40($sp)
-/* 1000 */ lw     $t9, GOT_func_80011180($gp)
+/* 1000 */ lw     $t9, GOT_joyGetStickSteps($gp)
 /* 1004 */ or     $a0, $zero, $zero
 /* 1008 */ addiu  $a1, $sp, 0x37
 /* 100C */ addiu  $a2, $sp, 0x36
@@ -1261,7 +1261,7 @@ glabel SPShopKeeper_func_FC8
 /* 10CC */ addiu  $at, $zero, 0x17
 /* 10D0 */ bne    $t1, $at, .L1194
 /* 10D4 */ or     $a0, $zero, $zero
-/* 10D8 */ lw     $t9, GOT_func_80011180($gp)
+/* 10D8 */ lw     $t9, GOT_joyGetStickSteps($gp)
 /* 10DC */ addiu  $a1, $sp, 0x37
 /* 10E0 */ addiu  $a2, $sp, 0x36
 /* 10E4 */ sw     $v1, 0x30($sp)
@@ -1315,7 +1315,7 @@ glabel SPShopKeeper_func_FC8
 /* 118C */ lw     $gp, 0x18($sp)
 /* 1190 */ lw     $v1, 0x30($sp)
 .L1194:
-/* 1194 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1194 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1198 */ or     $a0, $zero, $zero
 /* 119C */ sw     $v1, 0x30($sp)
 /* 11A0 */ jalr   $t9
@@ -1400,7 +1400,7 @@ glabel SPShopKeeper_func_1294
 /* 12B0 */ or     $a3, $a1, $zero
 /* 12B4 */ addiu  $v1, $zero, 0xA
 /* 12B8 */ div    $zero, $a3, $v1
-/* 12BC */ lw     $t9, GOT_func_800348A0($gp)
+/* 12BC */ lw     $t9, GOT_objFindTexture($gp)
 /* 12C0 */ bnez   $v1, .L12CC
 /* 12C4 */ nop
 /* 12C8 */ break  7
@@ -1429,7 +1429,7 @@ glabel SPShopKeeper_func_1294
 /* 131C */ sw     $t8, 0x0($v0)
 /* 1320 */ mfhi   $t9
 /* 1324 */ sw     $t9, 0x28($sp)
-/* 1328 */ lw     $t9, GOT_func_800348A0($gp)
+/* 1328 */ lw     $t9, GOT_objFindTexture($gp)
 /* 132C */ bnez   $v1, .L1338
 /* 1330 */ nop
 /* 1334 */ break  7
@@ -1456,7 +1456,7 @@ glabel SPShopKeeper_func_1294
 /* 1380 */ sw     $t1, 0x0($v0)
 /* 1384 */ addiu  $v1, $zero, 0x9
 .L1388:
-/* 1388 */ lw     $t9, GOT_func_800348A0($gp)
+/* 1388 */ lw     $t9, GOT_objFindTexture($gp)
 /* 138C */ lw     $a0, 0x30($sp)
 /* 1390 */ addiu  $a1, $zero, 0x6
 /* 1394 */ or     $a2, $zero, $zero
@@ -1546,7 +1546,7 @@ glabel SPShopKeeper_func_14A0
 /* 14C0 */ sw     $s0, 0x28($sp)
 /* 14C4 */ sw     $a1, 0x6C($sp)
 /* 14C8 */ sw     $a2, 0x70($sp)
-/* 14CC */ lw     $t9, GOT_func_80023914($gp)
+/* 14CC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 14D0 */ jalr   $t9
 /* 14D4 */ nop
 /* 14D8 */ lw     $t6, 0x6C($sp)
@@ -1589,7 +1589,7 @@ glabel SPShopKeeper_func_14A0
 /* 1568 */ nop
 /* 156C */ bc1f   .L1590
 /* 1570 */ nop
-/* 1574 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1574 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1578 */ or     $a0, $s1, $zero
 /* 157C */ addiu  $a2, $zero, 0x0
 /* 1580 */ jalr   $t9
@@ -1597,7 +1597,7 @@ glabel SPShopKeeper_func_14A0
 /* 1588 */ b      .L15A8
 /* 158C */ lw     $gp, 0x30($sp)
 .L1590:
-/* 1590 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1590 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1594 */ or     $a1, $zero, $zero
 /* 1598 */ addiu  $a2, $zero, 0x0
 /* 159C */ jalr   $t9
@@ -1628,7 +1628,7 @@ glabel SPShopKeeper_func_14A0
 /* 15F8 */ nop
 /* 15FC */ beqz   $v0, .L162C
 /* 1600 */ or     $a0, $s1, $zero
-/* 1604 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1604 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1608 */ or     $a1, $zero, $zero
 /* 160C */ addiu  $a2, $zero, 0x0
 /* 1610 */ jalr   $t9
@@ -1659,7 +1659,7 @@ glabel SPShopKeeper_func_14A0
 /* 1670 */ or     $a0, $s1, $zero
 /* 1674 */ bne    $t1, $at, .L16A8
 /* 1678 */ addiu  $a1, $zero, 0x11
-/* 167C */ lw     $t9, GOT_func_80023D30($gp)
+/* 167C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1680 */ lui    $a2, 0x3F7D
 /* 1684 */ ori    $a2, $a2, 0x70A4
 /* 1688 */ jalr   $t9
@@ -1680,7 +1680,7 @@ glabel SPShopKeeper_func_14A0
 /* 16C0 */ sll    $t4, $v0, 1
 /* 16C4 */ sw     $v0, 0x50($sp)
 /* 16C8 */ lw     $t2, GOT_data($gp)
-/* 16CC */ lw     $t9, GOT_func_80023D30($gp)
+/* 16CC */ lw     $t9, GOT_objSetAnim($gp)
 /* 16D0 */ or     $a0, $s1, $zero
 /* 16D4 */ addiu  $t2, $t2, %lo(data_0)
 /* 16D8 */ addu   $t5, $t4, $t2
@@ -1702,7 +1702,7 @@ glabel SPShopKeeper_func_14A0
 /* 1714 */ ori    $t3, $t1, 0x8
 /* 1718 */ sb     $t3, 0x848($s0)
 .L171C:
-/* 171C */ lw     $t9, GOT_func_800147EC($gp)
+/* 171C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1720 */ addiu  $a0, $zero, 0x617
 /* 1724 */ jalr   $t9
 /* 1728 */ nop
@@ -1764,7 +1764,7 @@ glabel SPShopKeeper_func_14A0
 /* 17F8 */ addiu  $t5, $sp, 0x48
 /* 17FC */ or     $a0, $s1, $zero
 /* 1800 */ swc1   $f18, 0x278($t2)
-/* 1804 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 1804 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 1808 */ lw     $a3, 0x14($s1)
 /* 180C */ lw     $a2, 0x10($s1)
 /* 1810 */ lw     $a1, 0xC($s1)
@@ -1826,7 +1826,7 @@ glabel SPShopKeeper_func_14A0
 /* 18E4 */ lw     $gp, 0x30($sp)
 /* 18E8 */ or     $a0, $zero, $zero
 /* 18EC */ ori    $a1, $zero, 0x8000
-/* 18F0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 18F0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 18F4 */ jalr   $t9
 /* 18F8 */ nop
 /* 18FC */ lw     $gp, 0x30($sp)
@@ -1849,7 +1849,7 @@ glabel SPShopKeeper_func_1918
 /* 1934 */ sw     $gp, 0x18($sp)
 /* 1938 */ sw     $a1, 0x2C($sp)
 /* 193C */ sw     $a2, 0x30($sp)
-/* 1940 */ lw     $t9, GOT_func_80023914($gp)
+/* 1940 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1944 */ jalr   $t9
 /* 1948 */ nop
 /* 194C */ sw     $v0, 0x24($sp)
@@ -1866,7 +1866,7 @@ glabel SPShopKeeper_func_1918
 /* 1978 */ lh     $t0, 0xA0($s0)
 /* 197C */ beql   $t0, $zero, .L19A0
 /* 1980 */ lbu    $t1, 0xAF($s0)
-/* 1984 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1984 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1988 */ or     $a1, $zero, $zero
 /* 198C */ addiu  $a2, $zero, 0x0
 /* 1990 */ jalr   $t9
@@ -1877,7 +1877,7 @@ glabel SPShopKeeper_func_1918
 /* 19A0 */ addiu  $a0, $zero, 0x617
 /* 19A4 */ andi   $t2, $t1, 0xFFF7
 /* 19A8 */ sb     $t2, 0xAF($s0)
-/* 19AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 19AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 19B0 */ jalr   $t9
 /* 19B4 */ nop
 /* 19B8 */ bnez   $v0, .L19E4
@@ -1910,7 +1910,7 @@ glabel SPShopKeeper_func_1918
 /* 1A20 */ andi   $t5, $t4, 0x1
 /* 1A24 */ beql   $t5, $zero, .L1A60
 /* 1A28 */ or     $v0, $zero, $zero
-/* 1A2C */ lw     $t9, GOT_func_80014670($gp)
+/* 1A2C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1A30 */ addiu  $a0, $zero, 0x61D
 /* 1A34 */ addiu  $a1, $zero, 0x1
 /* 1A38 */ jalr   $t9
@@ -1918,7 +1918,7 @@ glabel SPShopKeeper_func_1918
 /* 1A40 */ lw     $gp, 0x18($sp)
 /* 1A44 */ or     $a0, $zero, $zero
 /* 1A48 */ ori    $a1, $zero, 0x8000
-/* 1A4C */ lw     $t9, GOT_func_8001125C($gp)
+/* 1A4C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 1A50 */ jalr   $t9
 /* 1A54 */ nop
 /* 1A58 */ lw     $gp, 0x18($sp)
@@ -1958,7 +1958,7 @@ glabel SPShopKeeper_func_1A74
 /* 1AD4 */ lw     $gp, 0x20($sp)
 /* 1AD8 */ lw     $t1, 0x34($sp)
 /* 1ADC */ lw     $t2, 0x38($sp)
-/* 1AE0 */ lw     $t9, GOT_func_8000FB1C($gp)
+/* 1AE0 */ lw     $t9, GOT_timerIsFinished($gp)
 /* 1AE4 */ subu   $t3, $t1, $t2
 /* 1AE8 */ jalr   $t9
 /* 1AEC */ sw     $t3, 0x34($sp)
@@ -1970,18 +1970,18 @@ glabel SPShopKeeper_func_1A74
 /* 1B04 */ bnel   $at, $zero, .L1BF0
 /* 1B08 */ or     $v0, $zero, $zero
 .L1B0C:
-/* 1B0C */ lw     $t9, GOT_func_8000FA2C($gp)
+/* 1B0C */ lw     $t9, GOT_timerStop($gp)
 /* 1B10 */ jalr   $t9
 /* 1B14 */ nop
 /* 1B18 */ lw     $gp, 0x20($sp)
 /* 1B1C */ addiu  $a0, $zero, 0x1
-/* 1B20 */ lw     $t9, GOT_func_8000F404($gp)
+/* 1B20 */ lw     $t9, GOT_menuRequest($gp)
 /* 1B24 */ jalr   $t9
 /* 1B28 */ nop
 /* 1B2C */ lw     $gp, 0x20($sp)
 /* 1B30 */ addiu  $a0, $zero, 0x626
 /* 1B34 */ or     $a1, $zero, $zero
-/* 1B38 */ lw     $t9, GOT_func_80014670($gp)
+/* 1B38 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1B3C */ jalr   $t9
 /* 1B40 */ nop
 /* 1B44 */ lw     $t7, 0x34($sp)
@@ -1990,7 +1990,7 @@ glabel SPShopKeeper_func_1A74
 /* 1B50 */ slt    $at, $t7, $t8
 /* 1B54 */ bnez   $at, .L1B78
 /* 1B58 */ nop
-/* 1B5C */ lw     $t9, GOT_func_80014670($gp)
+/* 1B5C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1B60 */ addiu  $a0, $zero, 0x624
 /* 1B64 */ addiu  $a1, $zero, 0x1
 /* 1B68 */ jalr   $t9
@@ -1998,7 +1998,7 @@ glabel SPShopKeeper_func_1A74
 /* 1B70 */ b      .L1B90
 /* 1B74 */ lw     $gp, 0x20($sp)
 .L1B78:
-/* 1B78 */ lw     $t9, GOT_func_80014670($gp)
+/* 1B78 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1B7C */ addiu  $a0, $zero, 0x625
 /* 1B80 */ addiu  $a1, $zero, 0x1
 /* 1B84 */ jalr   $t9
@@ -2045,7 +2045,7 @@ glabel SPShopKeeper_func_1C00
 /* 1C18 */ sw     $a0, 0x20($sp)
 /* 1C1C */ sw     $a1, 0x24($sp)
 /* 1C20 */ sw     $a2, 0x28($sp)
-/* 1C24 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1C24 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1C28 */ addiu  $a0, $zero, 0x617
 /* 1C2C */ jalr   $t9
 /* 1C30 */ nop
@@ -2079,7 +2079,7 @@ glabel SPShopKeeper_func_1C58
 /* 1C90 */ lw     $t1, 0x4($t7)
 /* 1C94 */ sw     $at, 0x0($t6)
 /* 1C98 */ sw     $t1, 0x4($t6)
-/* 1C9C */ lw     $t9, GOT_func_80023914($gp)
+/* 1C9C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1CA0 */ jalr   $t9
 /* 1CA4 */ nop
 /* 1CA8 */ lw     $t2, 0x4C($sp)

@@ -15,12 +15,12 @@ dll_export DBbignest_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80035000, 0x18
-got_import func_80014670, 0x1C
-got_import func_800311E4, 0x20
-got_import func_80016298, 0x24
+got_import objDrawModel, 0x18
+got_import bitTableSet, 0x1C
+got_import objGetGroup, 0x20
+got_import vec3fDistanceXZ, 0x24
 dll_gp_relocs
     .word DBbignest_setup
     .word DBbignest_control
@@ -99,7 +99,7 @@ glabel DBbignest_setup
 /* 00DC */ lh     $a2, 0x1A($a1)
 /* 00E0 */ beql   $a2, $at, .L110
 /* 00E4 */ sb     $zero, 0x0($v1)
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ or     $a0, $a2, $zero
 /* 00F0 */ sw     $v1, 0x24($sp)
 /* 00F4 */ jalr   $t9
@@ -170,7 +170,7 @@ glabel DBbignest_control
 /* 01E0 */ lw     $gp, 0x18($sp)
 /* 01E4 */ lw     $v1, 0x24($sp)
 .L1E8:
-/* 01E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01EC */ addiu  $a0, $zero, 0x425
 /* 01F0 */ sw     $v1, 0x24($sp)
 /* 01F4 */ jalr   $t9
@@ -211,7 +211,7 @@ glabel DBbignest_print
 /* 0264 */ lui    $at, 0x3F80
 /* 0268 */ beql   $t6, $zero, .L28C
 /* 026C */ lw     $ra, 0x24($sp)
-/* 0270 */ lw     $t9, GOT_func_80035000($gp)
+/* 0270 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0274 */ mtc1   $at, $f18
 /* 0278 */ sw     $t7, 0x10($sp)
 /* 027C */ jalr   $t9
@@ -264,7 +264,7 @@ glabel DBbignest_func_2CC
 /* 0308 */ lbu    $v1, 0x0($s0)
 /* 030C */ bnez   $v1, .L36C
 /* 0310 */ nop
-/* 0314 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0314 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0318 */ lh     $a0, 0x18($a1)
 /* 031C */ sw     $a1, 0x20($sp)
 /* 0320 */ jalr   $t9
@@ -276,7 +276,7 @@ glabel DBbignest_func_2CC
 /* 0338 */ addiu  $at, $zero, -0x1
 /* 033C */ beql   $a0, $at, .L364
 /* 0340 */ addiu  $t7, $zero, 0x2
-/* 0344 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0344 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0348 */ sw     $a1, 0x20($sp)
 /* 034C */ jalr   $t9
 /* 0350 */ nop
@@ -290,7 +290,7 @@ glabel DBbignest_func_2CC
 .L36C:
 /* 036C */ bnel   $v1, $at, .L3A4
 /* 0370 */ lbu    $v1, 0x0($s0)
-/* 0374 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0374 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0378 */ lh     $a0, 0x18($a1)
 /* 037C */ sw     $a1, 0x20($sp)
 /* 0380 */ jalr   $t9
@@ -318,7 +318,7 @@ glabel DBbignest_func_2CC
 /* 03D0 */ addiu  $at, $zero, -0x1
 /* 03D4 */ beq    $a0, $at, .L434
 /* 03D8 */ nop
-/* 03DC */ lw     $t9, GOT_func_80014670($gp)
+/* 03DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 03E0 */ addiu  $a1, $zero, 0x1
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
@@ -336,13 +336,13 @@ glabel DBbignest_func_2CC
 /* 0414 */ lh     $a0, 0x1A($a1)
 /* 0418 */ beq    $v0, $a0, .L434
 /* 041C */ nop
-/* 0420 */ lw     $t9, GOT_func_80014670($gp)
+/* 0420 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0424 */ or     $a1, $zero, $zero
 /* 0428 */ jalr   $t9
 /* 042C */ nop
 /* 0430 */ lw     $gp, 0x18($sp)
 .L434:
-/* 0434 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0434 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0438 */ addiu  $a0, $zero, 0x425
 /* 043C */ jalr   $t9
 /* 0440 */ nop
@@ -389,7 +389,7 @@ glabel DBbignest_func_49C
 /* 04D4 */ sdc1   $f20, 0x10($sp)
 /* 04D8 */ sw     $a1, 0x74($sp)
 /* 04DC */ sw     $a2, 0x78($sp)
-/* 04E0 */ lw     $t9, GOT_func_800311E4($gp)
+/* 04E0 */ lw     $t9, GOT_objGetGroup($gp)
 /* 04E4 */ or     $s3, $zero, $zero
 /* 04E8 */ addiu  $a0, $zero, 0x26
 /* 04EC */ jalr   $t9
@@ -407,7 +407,7 @@ glabel DBbignest_func_49C
 /* 051C */ or     $s0, $v0, $zero
 /* 0520 */ lwc1   $f20, %lo(ro_50)($at)
 .L524:
-/* 0524 */ lw     $t9, GOT_func_80016298($gp)
+/* 0524 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0528 */ lw     $a1, 0x0($s0)
 /* 052C */ or     $a0, $s4, $zero
 /* 0530 */ jalr   $t9
@@ -461,7 +461,7 @@ glabel DBbignest_func_49C
 /* 05E0 */ slt    $at, $v0, $s0
 /* 05E4 */ beql   $at, $zero, .L618
 /* 05E8 */ lbu    $t4, 0x7B($sp)
-/* 05EC */ lw     $t9, GOT_func_80014670($gp)
+/* 05EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 05F0 */ addiu  $a0, $zero, 0x424
 /* 05F4 */ addiu  $a1, $zero, 0x1
 /* 05F8 */ jalr   $t9
@@ -475,7 +475,7 @@ glabel DBbignest_func_49C
 .L618:
 /* 0618 */ bnel   $s3, $t4, .L63C
 /* 061C */ lw     $t5, 0x74($sp)
-/* 0620 */ lw     $t9, GOT_func_80014670($gp)
+/* 0620 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0624 */ addiu  $a0, $zero, 0x425
 /* 0628 */ addiu  $a1, $zero, 0x1
 /* 062C */ jalr   $t9

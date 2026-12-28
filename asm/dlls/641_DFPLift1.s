@@ -15,14 +15,14 @@ dll_export DFPLift1_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_800147EC, 0x14
-got_import func_80016298, 0x18
+got_import objGetPlayer, 0x10
+got_import bitTableGet, 0x14
+got_import vec3fDistanceXZ, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 got_import gDLL_expgfx, 0x28
-got_import func_80000450, 0x2C
+got_import envLightFxStart, 0x2C
 dll_gp_relocs
     .word DFPLift1_setup
     .word DFPLift1_control
@@ -89,7 +89,7 @@ glabel DFPLift1_control
 /* 00B0 */ or     $s0, $a0, $zero
 /* 00B4 */ sw     $ra, 0x2C($sp)
 /* 00B8 */ sw     $gp, 0x28($sp)
-/* 00BC */ lw     $t9, GOT_func_80023914($gp)
+/* 00BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00C0 */ lw     $t0, 0x4C($s0)
 /* 00C4 */ lw     $v1, 0xB8($s0)
 /* 00C8 */ sw     $t0, 0x3C($sp)
@@ -112,7 +112,7 @@ glabel DFPLift1_control
 /* 010C */ jr     $t6
 /* 0110 */ nop
 .L114:
-/* 0114 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0114 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0118 */ lh     $a0, 0xA($v1)
 /* 011C */ sw     $t0, 0x3C($sp)
 /* 0120 */ jalr   $t9
@@ -126,7 +126,7 @@ glabel DFPLift1_control
 /* 0140 */ addiu  $a0, $s0, 0x18
 /* 0144 */ beq    $t7, $at, .L27C
 /* 0148 */ lw     $a1, 0x34($sp)
-/* 014C */ lw     $t9, GOT_func_80016298($gp)
+/* 014C */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0150 */ addiu  $a1, $a1, 0x18
 /* 0154 */ sw     $v1, 0x38($sp)
 /* 0158 */ jalr   $t9
@@ -210,7 +210,7 @@ glabel DFPLift1_control
 /* 0284 */ addiu  $a0, $s0, 0x18
 /* 0288 */ bne    $t6, $at, .L7D8
 /* 028C */ lw     $a1, 0x34($sp)
-/* 0290 */ lw     $t9, GOT_func_80016298($gp)
+/* 0290 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0294 */ addiu  $a1, $a1, 0x18
 /* 0298 */ sw     $v1, 0x38($sp)
 /* 029C */ jalr   $t9
@@ -274,7 +274,7 @@ glabel DFPLift1_control
 /* 037C */ b      .L7D8
 /* 0380 */ sh     $zero, 0xE($v1)
 .L384:
-/* 0384 */ lw     $t9, GOT_func_80016298($gp)
+/* 0384 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0388 */ addiu  $a1, $a1, 0x18
 /* 038C */ sw     $v1, 0x38($sp)
 /* 0390 */ jalr   $t9
@@ -420,7 +420,7 @@ glabel DFPLift1_control
 .L5B0:
 /* 05B0 */ sh     $t8, 0xE($v1)
 .L5B4:
-/* 05B4 */ lw     $t9, GOT_func_80016298($gp)
+/* 05B4 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 05B8 */ lw     $a1, 0x34($sp)
 /* 05BC */ addiu  $a0, $s0, 0x18
 /* 05C0 */ sw     $v1, 0x38($sp)
@@ -455,7 +455,7 @@ glabel DFPLift1_control
 /* 0630 */ lw     $gp, 0x28($sp)
 /* 0634 */ sw     $zero, 0x4($v1)
 .L638:
-/* 0638 */ lw     $t9, GOT_func_80016298($gp)
+/* 0638 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 063C */ lw     $a1, 0x34($sp)
 /* 0640 */ addiu  $a0, $s0, 0x18
 /* 0644 */ sw     $v1, 0x38($sp)
@@ -508,7 +508,7 @@ glabel DFPLift1_control
 /* 06FC */ lw     $gp, 0x28($sp)
 /* 0700 */ sw     $zero, 0x4($v1)
 .L704:
-/* 0704 */ lw     $t9, GOT_func_80016298($gp)
+/* 0704 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0708 */ lw     $a1, 0x34($sp)
 /* 070C */ addiu  $a0, $s0, 0x18
 /* 0710 */ sw     $v1, 0x38($sp)
@@ -545,7 +545,7 @@ glabel DFPLift1_control
 /* 0788 */ lw     $gp, 0x28($sp)
 /* 078C */ sw     $zero, 0x4($v1)
 .L790:
-/* 0790 */ lw     $t9, GOT_func_80016298($gp)
+/* 0790 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0794 */ lw     $a1, 0x34($sp)
 /* 0798 */ addiu  $a0, $s0, 0x18
 /* 079C */ sw     $v1, 0x38($sp)
@@ -590,7 +590,7 @@ glabel DFPLift1_print
 /* 0818 */ lui    $at, 0x3F80
 /* 081C */ beql   $t6, $zero, .L840
 /* 0820 */ lw     $ra, 0x24($sp)
-/* 0824 */ lw     $t9, GOT_func_80035000($gp)
+/* 0824 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0828 */ mtc1   $at, $f18
 /* 082C */ sw     $t7, 0x10($sp)
 /* 0830 */ jalr   $t9
@@ -635,7 +635,7 @@ glabel DFPLift1_free
 /* 08BC */ lw     $gp, 0x20($sp)
 /* 08C0 */ sw     $zero, 0x4($t3)
 .L8C4:
-/* 08C4 */ lw     $t9, GOT_func_80000450($gp)
+/* 08C4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 08C8 */ lw     $a0, 0x30($sp)
 /* 08CC */ or     $a2, $zero, $zero
 /* 08D0 */ or     $a3, $zero, $zero

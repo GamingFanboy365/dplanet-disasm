@@ -17,7 +17,8 @@ glabel func_8000BA60
     /* C67C 8000BA7C 00000000 */   nop
 endlabel func_8000BA60
 
-glabel func_8000BA80
+/* Puts a block back at the front of a free list. */
+glabel freeListPut
     /* C680 8000BA80 848E0002 */  lh         $t6, 0x2($a0)
     /* C684 8000BA84 8C820004 */  lw         $v0, 0x4($a0)
     /* C688 8000BA88 AC850004 */  sw         $a1, 0x4($a0)
@@ -28,9 +29,10 @@ glabel func_8000BA80
     /* C69C 8000BA9C A4990000 */  sh         $t9, 0x0($a0)
     /* C6A0 8000BAA0 03E00008 */  jr         $ra
     /* C6A4 8000BAA4 00000000 */   nop
-endlabel func_8000BA80
+endlabel freeListPut
 
-glabel func_8000BAA8
+/* Adds a node to the end of a linked list. */
+glabel listAppend
     /* C6A8 8000BAA8 8C820004 */  lw         $v0, 0x4($a0)
     /* C6AC 8000BAAC 14400003 */  bnez       $v0, .L8000BABC
     /* C6B0 8000BAB0 00401825 */   or        $v1, $v0, $zero
@@ -59,9 +61,10 @@ glabel func_8000BAA8
     /* C6FC 8000BAFC A48A0000 */  sh         $t2, 0x0($a0)
     /* C700 8000BB00 03E00008 */  jr         $ra
     /* C704 8000BB04 00000000 */   nop
-endlabel func_8000BAA8
+endlabel listAppend
 
-glabel func_8000BB08
+/* Puts a node into a linked list after another one. */
+glabel listInsertAfter
     /* C708 8000BB08 8C820004 */  lw         $v0, 0x4($a0)
     /* C70C 8000BB0C 14400003 */  bnez       $v0, .L8000BB1C
     /* C710 8000BB10 00000000 */   nop
@@ -87,9 +90,10 @@ glabel func_8000BB08
     /* C750 8000BB50 A4880000 */  sh         $t0, 0x0($a0)
     /* C754 8000BB54 03E00008 */  jr         $ra
     /* C758 8000BB58 00000000 */   nop
-endlabel func_8000BB08
+endlabel listInsertAfter
 
-glabel func_8000BB5C
+/* Searches a node in a linked list and takes it out. */
+glabel listRemove
     /* C75C 8000BB5C 8C820004 */  lw         $v0, 0x4($a0)
     /* C760 8000BB60 14A20009 */  bne        $a1, $v0, .L8000BB88
     /* C764 8000BB64 00403025 */   or        $a2, $v0, $zero
@@ -134,9 +138,10 @@ glabel func_8000BB5C
   .L8000BBEC:
     /* C7EC 8000BBEC 03E00008 */  jr         $ra
     /* C7F0 8000BBF0 00000000 */   nop
-endlabel func_8000BB5C
+endlabel listRemove
 
-glabel func_8000BBF4
+/* Takes a node out of a linked list, given the one before it. */
+glabel listRemoveAfter
     /* C7F4 8000BBF4 10C0000D */  beqz       $a2, .L8000BC2C
     /* C7F8 8000BBF8 00000000 */   nop
     /* C7FC 8000BBFC 84830002 */  lh         $v1, 0x2($a0)
@@ -156,7 +161,7 @@ glabel func_8000BBF4
   .L8000BC2C:
     /* C82C 8000BC2C 03E00008 */  jr         $ra
     /* C830 8000BC30 00000000 */   nop
-endlabel func_8000BBF4
+endlabel listRemoveAfter
     /* C834 8000BC34 00000000 */  nop
     /* C838 8000BC38 00000000 */  nop
     /* C83C 8000BC3C 00000000 */  nop

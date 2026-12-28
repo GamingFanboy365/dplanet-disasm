@@ -15,13 +15,13 @@ dll_export KyteCurveCreate_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8003234C, 0x10
-got_import func_80022338, 0x14
-got_import func_80010D50, 0x18
-got_import func_80035000, 0x1C
-got_import func_800233F4, 0x20
+got_import objExists, 0x10
+got_import objDelete, 0x14
+got_import joyGetPressed, 0x18
+got_import objDrawModel, 0x1C
+got_import objNewPlacement, 0x20
 got_import dllMissingImport_508, 0x24
-got_import func_800213EC, 0x28
+got_import objCreate, 0x28
 got_import dllMissingImport_509, 0x2C
 got_import dllMissingImport_510, 0x30
 got_import mtxfFromTransform, 0x34
@@ -243,12 +243,12 @@ glabel KyteCurveCreate_control
 /* 02CC */ lw     $a0, 0x0($s0)
 /* 02D0 */ beql   $a0, $zero, .L308
 /* 02D4 */ addiu  $s1, $s1, 0x4
-/* 02D8 */ lw     $t9, GOT_func_8003234C($gp)
+/* 02D8 */ lw     $t9, GOT_objExists($gp)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ beqz   $v0, .L304
 /* 02E8 */ lw     $gp, 0x30($sp)
-/* 02EC */ lw     $t9, GOT_func_80022338($gp)
+/* 02EC */ lw     $t9, GOT_objDelete($gp)
 /* 02F0 */ lw     $a0, 0x0($s0)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
@@ -314,14 +314,14 @@ glabel KyteCurveCreate_control
 /* 03D8 */ sw     $t4, 0x10($sp)
 /* 03DC */ lw     $gp, 0x30($sp)
 .L3E0:
-/* 03E0 */ lw     $t9, GOT_func_80010D50($gp)
+/* 03E0 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 03E4 */ or     $a0, $zero, $zero
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ andi   $t7, $v0, 0x4000
 /* 03F4 */ beqz   $t7, .L410
 /* 03F8 */ lw     $gp, 0x30($sp)
-/* 03FC */ lw     $t9, GOT_func_80022338($gp)
+/* 03FC */ lw     $t9, GOT_objDelete($gp)
 /* 0400 */ lw     $a0, 0x48($sp)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
@@ -353,7 +353,7 @@ glabel KyteCurveCreate_print
 /* 0454 */ lui    $at, 0x3F80
 /* 0458 */ beql   $t6, $zero, .L47C
 /* 045C */ lw     $ra, 0x24($sp)
-/* 0460 */ lw     $t9, GOT_func_80035000($gp)
+/* 0460 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0464 */ mtc1   $at, $f18
 /* 0468 */ sw     $t7, 0x10($sp)
 /* 046C */ jalr   $t9
@@ -423,7 +423,7 @@ glabel KyteCurveCreate_func_4BC
 /* 053C */ addiu  $s6, $zero, 0xD
 /* 0540 */ addiu  $s2, $zero, -0x1
 .L544:
-/* 0544 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0544 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0548 */ addiu  $a0, $zero, 0x34
 /* 054C */ addiu  $a1, $zero, 0x6E
 /* 0550 */ jalr   $t9
@@ -453,7 +453,7 @@ glabel KyteCurveCreate_func_4BC
 /* 05B0 */ lw     $gp, 0x44($sp)
 /* 05B4 */ sw     $v0, 0x14($s4)
 /* 05B8 */ lb     $a2, 0xAC($s5)
-/* 05BC */ lw     $t9, GOT_func_800213EC($gp)
+/* 05BC */ lw     $t9, GOT_objCreate($gp)
 /* 05C0 */ lw     $a0, 0x0($s0)
 /* 05C4 */ sw     $zero, 0x10($sp)
 /* 05C8 */ addiu  $a1, $zero, 0x5
@@ -638,7 +638,7 @@ glabel KyteCurveCreate_func_6B0
 /* 0868 */ swc1   $f16, 0xC($s0)
 /* 086C */ lwc1   $f18, 0x128($sp)
 /* 0870 */ swc1   $f18, 0x10($s0)
-/* 0874 */ lw     $t9, GOT_func_8003234C($gp)
+/* 0874 */ lw     $t9, GOT_objExists($gp)
 /* 0878 */ lw     $a0, 0x0($s4)
 /* 087C */ jalr   $t9
 /* 0880 */ nop

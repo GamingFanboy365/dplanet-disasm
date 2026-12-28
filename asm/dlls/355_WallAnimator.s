@@ -18,23 +18,23 @@ dll_export WallAnimator_func_C3C  # 9
 dll_header_end
 
 dll_got
-got_import func_8004A528, 0x10
+got_import blockCountVertices, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
 got_import mmAlloc, 0x1C
-got_import func_800147EC, 0x20
-got_import func_80030EF0, 0x24
-got_import func_80023914, 0x28
+got_import bitTableGet, 0x20
+got_import objAddToGroup, 0x24
+got_import objGetPlayer, 0x28
 got_import func_8002394C, 0x2C
-got_import func_80031238, 0x30
-got_import func_8001625C, 0x34
-got_import func_8004454C, 0x38
-got_import func_80044BB0, 0x3C
-got_import func_80014670, 0x40
+got_import objFindNearestInGroup, 0x30
+got_import vec3fDistanceSquared, 0x34
+got_import trackFindBlock, 0x38
+got_import trackGetBlockByIndex, 0x3C
+got_import bitTableSet, 0x40
 got_import gDLL_amsfx, 0x44
-got_import func_80035000, 0x48
+got_import objDrawModel, 0x48
 got_import mmFree, 0x4C
-got_import func_80031080, 0x50
+got_import objRemoveFromGroup, 0x50
 got_import D_80092A70, 0x54
 got_import func_8001647C, 0x58
 got_import D_80092A74, 0x5C
@@ -106,7 +106,7 @@ glabel WallAnimator_setup
 /* 00B8 */ add.s  $f16, $f16, $f18
 .LBC:
 /* 00BC */ swc1   $f16, 0x28($s0)
-/* 00C0 */ lw     $t9, GOT_func_8004A528($gp)
+/* 00C0 */ lw     $t9, GOT_blockCountVertices($gp)
 /* 00C4 */ or     $a0, $s2, $zero
 /* 00C8 */ lbu    $a1, 0x2D($s0)
 /* 00CC */ jalr   $t9
@@ -154,7 +154,7 @@ glabel WallAnimator_setup
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x20($sp)
 .L178:
-/* 0178 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0178 */ lw     $t9, GOT_bitTableGet($gp)
 /* 017C */ lh     $a0, 0x18($s1)
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
@@ -165,7 +165,7 @@ glabel WallAnimator_setup
 /* 0198 */ sb     $t6, 0x30($s0)
 /* 019C */ sw     $t7, 0x20($s0)
 .L1A0:
-/* 01A0 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 01A0 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 01A4 */ or     $a0, $s2, $zero
 /* 01A8 */ addiu  $a1, $zero, 0x33
 /* 01AC */ jalr   $t9
@@ -173,7 +173,7 @@ glabel WallAnimator_setup
 /* 01B4 */ lw     $gp, 0x20($sp)
 /* 01B8 */ or     $a0, $s2, $zero
 /* 01BC */ addiu  $a1, $zero, 0x25
-/* 01C0 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 01C0 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x20($sp)
@@ -205,7 +205,7 @@ glabel WallAnimator_control
 /* 0224 */ lw     $t8, 0x20($t2)
 /* 0228 */ beql   $t8, $at, .L330
 /* 022C */ lw     $t6, 0x20($t2)
-/* 0230 */ lw     $t9, GOT_func_80023914($gp)
+/* 0230 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0234 */ sw     $a0, 0x80($sp)
 /* 0238 */ sw     $t2, 0x7C($sp)
 /* 023C */ jalr   $t9
@@ -219,7 +219,7 @@ glabel WallAnimator_control
 /* 025C */ or     $s0, $v0, $zero
 /* 0260 */ addiu  $a0, $zero, 0x6
 /* 0264 */ lw     $at, GOT_ro($gp)
-/* 0268 */ lw     $t9, GOT_func_80031238($gp)
+/* 0268 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 026C */ lw     $a1, 0x80($sp)
 /* 0270 */ lwc1   $f4, %lo(ro_0)($at)
 /* 0274 */ addiu  $a2, $sp, 0x58
@@ -239,7 +239,7 @@ glabel WallAnimator_control
 /* 02AC */ bc1fl  .L330
 /* 02B0 */ lw     $t6, 0x20($t2)
 .L2B4:
-/* 02B4 */ lw     $t9, GOT_func_8001625C($gp)
+/* 02B4 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 02B8 */ lw     $a1, 0x50($sp)
 /* 02BC */ addiu  $a0, $a0, 0x18
 /* 02C0 */ sw     $t2, 0x7C($sp)
@@ -275,7 +275,7 @@ glabel WallAnimator_control
 /* 0330 */ lw     $a0, 0x80($sp)
 /* 0334 */ beql   $t6, $zero, .L6D8
 /* 0338 */ lw     $ra, 0x2C($sp)
-/* 033C */ lw     $t9, GOT_func_8004454C($gp)
+/* 033C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0340 */ lwc1   $f12, 0xC($a0)
 /* 0344 */ lwc1   $f14, 0x10($a0)
 /* 0348 */ lw     $a2, 0x14($a0)
@@ -284,7 +284,7 @@ glabel WallAnimator_control
 /* 0354 */ sw     $a0, 0x80($sp)
 /* 0358 */ lw     $gp, 0x28($sp)
 /* 035C */ or     $a0, $v0, $zero
-/* 0360 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0360 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ lw     $gp, 0x28($sp)
@@ -316,7 +316,7 @@ glabel WallAnimator_control
 /* 03D0 */ addiu  $a1, $zero, 0x1
 /* 03D4 */ sb     $t9, 0x30($t2)
 /* 03D8 */ sw     $t6, 0x20($t2)
-/* 03DC */ lw     $t9, GOT_func_80014670($gp)
+/* 03DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 03E0 */ lh     $a0, 0x32($t2)
 /* 03E4 */ sw     $t2, 0x7C($sp)
 /* 03E8 */ jalr   $t9
@@ -543,7 +543,7 @@ glabel WallAnimator_print
 /* 0714 */ lui    $at, 0x3F80
 /* 0718 */ beql   $t6, $zero, .L73C
 /* 071C */ lw     $ra, 0x24($sp)
-/* 0720 */ lw     $t9, GOT_func_80035000($gp)
+/* 0720 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0724 */ mtc1   $at, $f18
 /* 0728 */ sw     $t7, 0x10($sp)
 /* 072C */ jalr   $t9
@@ -576,7 +576,7 @@ glabel WallAnimator_free
 /* 0788 */ nop
 /* 078C */ lw     $gp, 0x18($sp)
 .L790:
-/* 0790 */ lw     $t9, GOT_func_80031080($gp)
+/* 0790 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0794 */ lw     $a0, 0x20($sp)
 /* 0798 */ addiu  $a1, $zero, 0x33
 /* 079C */ jalr   $t9
@@ -584,7 +584,7 @@ glabel WallAnimator_free
 /* 07A4 */ lw     $gp, 0x18($sp)
 /* 07A8 */ lw     $a0, 0x20($sp)
 /* 07AC */ addiu  $a1, $zero, 0x25
-/* 07B0 */ lw     $t9, GOT_func_80031080($gp)
+/* 07B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 07B4 */ jalr   $t9
 /* 07B8 */ nop
 /* 07BC */ lw     $gp, 0x18($sp)
@@ -618,7 +618,7 @@ glabel WallAnimator_func_7F4
 /* 080C */ sdc1   $f22, 0x20($sp)
 /* 0810 */ sdc1   $f20, 0x18($sp)
 /* 0814 */ or     $a3, $a1, $zero
-/* 0818 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0818 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 081C */ lwc1   $f12, 0xC($a0)
 /* 0820 */ lwc1   $f14, 0x10($a0)
 /* 0824 */ lw     $a2, 0x14($a0)
@@ -627,7 +627,7 @@ glabel WallAnimator_func_7F4
 /* 0830 */ sw     $a0, 0x70($sp)
 /* 0834 */ lw     $gp, 0x28($sp)
 /* 0838 */ or     $a0, $v0, $zero
-/* 083C */ lw     $t9, GOT_func_80044BB0($gp)
+/* 083C */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0840 */ jalr   $t9
 /* 0844 */ nop
 /* 0848 */ lw     $gp, 0x28($sp)

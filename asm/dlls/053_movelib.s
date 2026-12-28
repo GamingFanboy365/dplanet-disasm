@@ -5,79 +5,79 @@
 dll_header 13, 1, 1
 dll_ctor   movelib_ctor
 dll_dtor   movelib_dtor
-dll_export movelib_func_4B8  # 0
+dll_export movelibLookAround  # 0
 dll_export movelib_func_B84  # 1
-dll_export movelib_func_BA4  # 2
-dll_export movelib_func_CDC  # 3
-dll_export movelib_func_E9C  # 4
+dll_export movelibLookInit  # 2
+dll_export movelibLookUpdatePlace  # 3
+dll_export movelibSequenceTurnToPlayer  # 4
 dll_export movelib_func_B90  # 5
-dll_export movelib_func_1E70  # 6
-dll_export movelib_func_1C0C  # 7
-dll_export movelib_func_1DEC  # 8
-dll_export movelib_func_1CC8  # 9
-dll_export movelib_func_1130  # 10
-dll_export movelib_func_14F4  # 11
-dll_export movelib_func_1F1C  # 12
+dll_export movelibSetJointLimits  # 6
+dll_export movelibPlaceAtTag  # 7
+dll_export movelibGetTagDistance  # 8
+dll_export movelibPlaceAtTagFacing  # 9
+dll_export movelibMoveTo  # 10
+dll_export movelibMoveAlongCurve  # 11
+dll_export movelibGetVertex  # 12
 dll_header_end
 
 dll_got
 got_import func_800349B0, 0x10
-got_import func_80031DD8, 0x14
-got_import func_800334A4, 0x18
-got_import func_800333C8, 0x1C
-got_import func_80023D30, 0x20
-got_import func_80024D74, 0x24
-got_import func_80033224, 0x28
-got_import func_80023914, 0x2C
+got_import objGetAngleTo, 0x14
+got_import objAimJoints, 0x18
+got_import objEaseJoints, 0x1C
+got_import objSetAnim, 0x20
+got_import objSetBlendTime, 0x24
+got_import jointChangesLoad, 0x28
+got_import objGetPlayer, 0x2C
 got_import func_80033350, 0x30
-got_import func_800332A4, 0x34
-got_import func_80031238, 0x38
+got_import objRelaxJoints, 0x34
+got_import objFindNearestInGroup, 0x38
 got_import sqrtf, 0x3C
 got_import D_8008C950, 0x40
 got_import mathRnd, 0x44
 got_import func_80034D94, 0x48
-got_func   movelib_func_1E70, 0x4C
-got_import func_80031F6C, 0x50
+got_func   movelibSetJointLimits, 0x4C
+got_import objGetAttachPoint, 0x50
 got_import vec3fRotate, 0x54
-got_import func_80024108, 0x58
-got_import func_80034804, 0x5C
+got_import objAdvanceAnim, 0x58
+got_import objFindJoint, 0x5C
 got_import gDLL_camcontrol, 0x60
-got_import func_80058680, 0x64
-got_import func_8007F220, 0x68
+got_import hitTrackHeightNearest, 0x64
+got_import guNormalize, 0x68
 got_import D_8008C958, 0x6C
-got_import func_800239C0, 0x70
+got_import objMove, 0x70
 got_import arctan2f, 0x74
 got_import sinCosF_B, 0x78
-got_import func_8002493C, 0x7C
+got_import objCalcAnimSpeed, 0x7C
 got_import gDLL_curves, 0x80
-got_import func_800053B0, 0x84
+got_import curveMoveAdvance, 0x84
 got_import vec3fRotateYpr, 0x88
-got_import func_80004C5C, 0x8C
-got_import func_80031470, 0x90
+got_import curveEvalHermite, 0x8C
+got_import objFindNearestInGroupTo, 0x90
 got_import atan2s, 0x94
 got_import bcopy, 0x98
 got_import mtxfTransformPoint, 0x9C
 got_import D_80092A70, 0xA0
 got_import D_80092A74, 0xA4
 dll_gp_relocs
-    .word movelib_func_18
-    .word movelib_func_3B4
-    .word movelib_func_4B8
-    .word movelib_func_BA4
-    .word movelib_func_CDC
-    .word movelib_func_E9C
-    .word movelib_func_106C
-    .word movelib_func_1130
-    .word movelib_func_14F4
-    .word movelib_func_16B0
-    .word movelib_func_173C
-    .word movelib_func_17F4
-    .word movelib_func_1A1C
-    .word movelib_func_1C0C
-    .word movelib_func_1CC8
-    .word movelib_func_1DEC
-    .word movelib_func_1E70
-    .word movelib_func_1F1C
+    .word movelibTurnToTalk
+    .word movelibTurnToTalkStep
+    .word movelibLookAround
+    .word movelibLookInit
+    .word movelibLookUpdatePlace
+    .word movelibSequenceTurnToPlayer
+    .word movelibSequenceEnd
+    .word movelibMoveTo
+    .word movelibMoveAlongCurve
+    .word movelibStartCurve
+    .word movelibAdvanceCurve
+    .word movelibMoveOnHermite
+    .word movelibHermiteLength
+    .word movelibPlaceAtTag
+    .word movelibPlaceAtTagFacing
+    .word movelibGetTagDistance
+    .word movelibSetJointLimits
+    .word movelibGetVertex
 dll_data_relocs
 dll_got_end
 
@@ -93,7 +93,8 @@ glabel movelib_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
-glabel movelib_func_18
+# Turns head and then body to an object, with left and right turning animations.
+glabel movelibTurnToTalk
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -143,7 +144,7 @@ glabel movelib_func_18
 .LC8:
 /* 00C8 */ nop
 .LCC:
-/* 00CC */ lw     $t9, GOT_func_80031DD8($gp)
+/* 00CC */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 00D0 */ lw     $a0, 0x40($sp)
 /* 00D4 */ or     $a2, $zero, $zero
 /* 00D8 */ jalr   $t9
@@ -163,7 +164,7 @@ glabel movelib_func_18
 .L10C:
 /* 010C */ addiu  $t4, $s0, 0x454
 /* 0110 */ addiu  $t5, $zero, 0x8
-/* 0114 */ lw     $t9, GOT_func_800334A4($gp)
+/* 0114 */ lw     $t9, GOT_objAimJoints($gp)
 /* 0118 */ sw     $t5, 0x18($sp)
 /* 011C */ sw     $t4, 0x10($sp)
 /* 0120 */ swc1   $f0, 0x14($sp)
@@ -181,7 +182,7 @@ glabel movelib_func_18
 /* 0150 */ andi   $t7, $v1, 0x8
 /* 0154 */ bnez   $t7, .L188
 /* 0158 */ lw     $a0, 0x40($sp)
-/* 015C */ lw     $t9, GOT_func_800333C8($gp)
+/* 015C */ lw     $t9, GOT_objEaseJoints($gp)
 /* 0160 */ lbu    $a2, 0x4A8($s0)
 /* 0164 */ sh     $t0, 0x3E($sp)
 /* 0168 */ lw     $a1, 0x34($sp)
@@ -251,7 +252,7 @@ glabel movelib_func_18
 /* 0250 */ lh     $a1, 0x2($t2)
 /* 0254 */ beq    $t3, $a1, .L290
 /* 0258 */ nop
-/* 025C */ lw     $t9, GOT_func_80023D30($gp)
+/* 025C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0260 */ addiu  $a2, $zero, 0x0
 /* 0264 */ or     $a3, $zero, $zero
 /* 0268 */ jalr   $t9
@@ -259,7 +260,7 @@ glabel movelib_func_18
 /* 0270 */ lw     $gp, 0x28($sp)
 /* 0274 */ lw     $a0, 0x40($sp)
 /* 0278 */ addiu  $a1, $zero, 0x1E
-/* 027C */ lw     $t9, GOT_func_80024D74($gp)
+/* 027C */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $gp, 0x28($sp)
@@ -272,7 +273,7 @@ glabel movelib_func_18
 /* 02A0 */ lh     $a1, 0x0($t4)
 /* 02A4 */ beql   $t5, $a1, .L2E8
 /* 02A8 */ lh     $t6, 0x3C($sp)
-/* 02AC */ lw     $t9, GOT_func_80023D30($gp)
+/* 02AC */ lw     $t9, GOT_objSetAnim($gp)
 /* 02B0 */ addiu  $a2, $zero, 0x0
 /* 02B4 */ or     $a3, $zero, $zero
 /* 02B8 */ jalr   $t9
@@ -280,7 +281,7 @@ glabel movelib_func_18
 /* 02C0 */ lw     $gp, 0x28($sp)
 /* 02C4 */ lw     $a0, 0x40($sp)
 /* 02C8 */ addiu  $a1, $zero, 0x1E
-/* 02CC */ lw     $t9, GOT_func_80024D74($gp)
+/* 02CC */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ lw     $gp, 0x28($sp)
@@ -348,7 +349,8 @@ glabel movelib_func_18
 /* 03AC */ jr     $ra
 /* 03B0 */ nop
 
-glabel movelib_func_3B4
+# Steps of the turn: start, turn, end.
+glabel movelibTurnToTalkStep
 /* 03B4 */ lui    $gp, 0x0
 /* 03B8 */ ori    $gp, $gp, 0x0
 /* 03BC */ nop
@@ -379,7 +381,7 @@ glabel movelib_func_3B4
 /* 0420 */ b      .L4A4
 /* 0424 */ lw     $t1, 0x34($sp)
 .L428:
-/* 0428 */ lw     $t9, GOT_func_80033224($gp)
+/* 0428 */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 042C */ lw     $a0, 0x30($sp)
 /* 0430 */ lbu    $a2, 0x4A8($s0)
 /* 0434 */ jalr   $t9
@@ -392,7 +394,7 @@ glabel movelib_func_3B4
 /* 044C */ lw     $t9, GOT_text($gp)
 /* 0450 */ lw     $t7, 0x3C($sp)
 /* 0454 */ addiu  $t8, $s0, 0x10
-/* 0458 */ addiu  $t9, $t9, %lo(movelib_func_18)
+/* 0458 */ addiu  $t9, $t9, %lo(movelibTurnToTalk)
 /* 045C */ sw     $t8, 0x18($sp)
 /* 0460 */ lw     $a0, 0x30($sp)
 /* 0464 */ lw     $a1, 0x34($sp)
@@ -421,8 +423,9 @@ glabel movelib_func_3B4
 /* 04B0 */ jr     $ra
 /* 04B4 */ addiu  $sp, $sp, 0x30
 
+# Turns the head to the nearest object of group 9 or a set one, and back.
 # export 0
-glabel movelib_func_4B8
+glabel movelibLookAround
 /* 04B8 */ lui    $gp, 0x0
 /* 04BC */ ori    $gp, $gp, 0x0
 /* 04C0 */ nop
@@ -443,7 +446,7 @@ glabel movelib_func_4B8
 /* 04FC */ swc1   $f6, 0x60($sp)
 /* 0500 */ lw     $gp, 0x28($sp)
 /* 0504 */ sw     $v0, 0x54($sp)
-/* 0508 */ lw     $t9, GOT_func_80023914($gp)
+/* 0508 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 050C */ jalr   $t9
 /* 0510 */ nop
 /* 0514 */ lbu    $t6, 0x499($s0)
@@ -461,7 +464,7 @@ glabel movelib_func_4B8
 /* 0544 */ andi   $t9, $v1, 0x8
 /* 0548 */ bnez   $t9, .L598
 /* 054C */ sb     $t8, 0x498($s0)
-/* 0550 */ lw     $t9, GOT_func_80033224($gp)
+/* 0550 */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 0554 */ lbu    $a2, 0x4A8($s0)
 /* 0558 */ addiu  $a3, $s0, 0x1C
 /* 055C */ sw     $a3, 0x38($sp)
@@ -486,7 +489,7 @@ glabel movelib_func_4B8
 /* 05A4 */ lw     $gp, 0x28($sp)
 /* 05A8 */ lw     $a0, 0x68($sp)
 /* 05AC */ or     $a1, $v0, $zero
-/* 05B0 */ lw     $t9, GOT_func_800332A4($gp)
+/* 05B0 */ lw     $t9, GOT_objRelaxJoints($gp)
 /* 05B4 */ lbu    $a2, 0x4A8($s0)
 /* 05B8 */ jalr   $t9
 /* 05BC */ nop
@@ -502,7 +505,7 @@ glabel movelib_func_4B8
 /* 05E0 */ lbu    $t4, 0x498($s0)
 /* 05E4 */ bnez   $t2, .L610
 /* 05E8 */ sb     $zero, 0x498($s0)
-/* 05EC */ lw     $t9, GOT_func_80033224($gp)
+/* 05EC */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 05F0 */ lw     $a0, 0x68($sp)
 /* 05F4 */ lw     $a1, 0x54($sp)
 /* 05F8 */ lbu    $a2, 0x4A8($s0)
@@ -525,7 +528,7 @@ glabel movelib_func_4B8
 /* 0634 */ andi   $t7, $t6, 0x8
 /* 0638 */ bnez   $t7, .L664
 /* 063C */ nop
-/* 0640 */ lw     $t9, GOT_func_800333C8($gp)
+/* 0640 */ lw     $t9, GOT_objEaseJoints($gp)
 /* 0644 */ lw     $a1, 0x54($sp)
 /* 0648 */ lbu    $a2, 0x4A8($s0)
 /* 064C */ jalr   $t9
@@ -541,7 +544,7 @@ glabel movelib_func_4B8
 /* 0670 */ lw     $gp, 0x28($sp)
 /* 0674 */ lw     $a0, 0x68($sp)
 /* 0678 */ or     $a1, $v0, $zero
-/* 067C */ lw     $t9, GOT_func_800332A4($gp)
+/* 067C */ lw     $t9, GOT_objRelaxJoints($gp)
 /* 0680 */ lbu    $a2, 0x4A8($s0)
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
@@ -551,7 +554,7 @@ glabel movelib_func_4B8
 .L698:
 /* 0698 */ bnel   $v0, $zero, .L6C4
 /* 069C */ sw     $v0, 0x50($sp)
-/* 06A0 */ lw     $t9, GOT_func_80031238($gp)
+/* 06A0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 06A4 */ addiu  $a0, $zero, 0x9
 /* 06A8 */ lw     $a1, 0x68($sp)
 /* 06AC */ jalr   $t9
@@ -665,7 +668,7 @@ glabel movelib_func_4B8
 /* 0848 */ addu   $t1, $v1, $t0
 /* 084C */ blezl  $t1, .L89C
 /* 0850 */ lw     $t3, 0x490($s0)
-/* 0854 */ lw     $t9, GOT_func_80033224($gp)
+/* 0854 */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 0858 */ lbu    $a2, 0x4A8($s0)
 /* 085C */ addiu  $a3, $s0, 0x1C
 /* 0860 */ jalr   $t9
@@ -688,7 +691,7 @@ glabel movelib_func_4B8
 /* 089C */ lw     $a0, 0x68($sp)
 /* 08A0 */ beql   $t3, $zero, .L8D0
 /* 08A4 */ lw     $a0, 0x4B0($s0)
-/* 08A8 */ lw     $t9, GOT_func_800333C8($gp)
+/* 08A8 */ lw     $t9, GOT_objEaseJoints($gp)
 /* 08AC */ lw     $a1, 0x54($sp)
 /* 08B0 */ lbu    $a2, 0x4A8($s0)
 /* 08B4 */ jalr   $t9
@@ -753,7 +756,7 @@ glabel movelib_func_4B8
 .L988:
 /* 0988 */ beql   $t2, $zero, .L9B0
 /* 098C */ lbu    $t3, 0x4A9($s0)
-/* 0990 */ lw     $t9, GOT_func_80031DD8($gp)
+/* 0990 */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 0994 */ lw     $a0, 0x68($sp)
 /* 0998 */ or     $a1, $t2, $zero
 /* 099C */ jalr   $t9
@@ -801,7 +804,7 @@ glabel movelib_func_4B8
 /* 0A34 */ beqz   $t1, .LA7C
 /* 0A38 */ nop
 .LA3C:
-/* 0A3C */ lw     $t9, GOT_func_80033224($gp)
+/* 0A3C */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 0A40 */ lbu    $a2, 0x4A8($s0)
 /* 0A44 */ addiu  $a3, $s0, 0x1C
 /* 0A48 */ jalr   $t9
@@ -829,7 +832,7 @@ glabel movelib_func_4B8
 /* 0A98 */ bnel   $t5, $zero, .LAC4
 /* 0A9C */ lbu    $t6, 0x4A9($s0)
 .LAA0:
-/* 0AA0 */ lw     $t9, GOT_func_80033224($gp)
+/* 0AA0 */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 0AA4 */ lw     $a1, 0x54($sp)
 /* 0AA8 */ lbu    $a2, 0x4A8($s0)
 /* 0AAC */ jalr   $t9
@@ -855,7 +858,7 @@ glabel movelib_func_4B8
 /* 0AF4 */ addiu  $a3, $s0, 0x1C
 .LAF8:
 /* 0AF8 */ lwc1   $f18, 0x60($sp)
-/* 0AFC */ lw     $t9, GOT_func_800334A4($gp)
+/* 0AFC */ lw     $t9, GOT_objAimJoints($gp)
 /* 0B00 */ sw     $t0, 0x10($sp)
 /* 0B04 */ sw     $t1, 0x18($sp)
 /* 0B08 */ swc1   $f18, 0x14($sp)
@@ -877,7 +880,7 @@ glabel movelib_func_4B8
 /* 0B44 */ lw     $a0, 0x68($sp)
 /* 0B48 */ beql   $t7, $zero, .LB74
 /* 0B4C */ lw     $ra, 0x2C($sp)
-/* 0B50 */ lw     $t9, GOT_func_800333C8($gp)
+/* 0B50 */ lw     $t9, GOT_objEaseJoints($gp)
 /* 0B54 */ lw     $a1, 0x54($sp)
 /* 0B58 */ lbu    $a2, 0x4A8($s0)
 /* 0B5C */ jalr   $t9
@@ -907,8 +910,9 @@ glabel movelib_func_B90
 /* 0B9C */ jr     $ra
 /* 0BA0 */ nop
 
+# Clears the record and sets limits and number of joints.
 # export 2
-glabel movelib_func_BA4
+glabel movelibLookInit
 /* 0BA4 */ lui    $gp, 0x0
 /* 0BA8 */ ori    $gp, $gp, 0x0
 /* 0BAC */ nop
@@ -949,7 +953,7 @@ glabel movelib_func_BA4
 /* 0C38 */ lw     $gp, 0x18($sp)
 /* 0C3C */ lw     $a0, 0x28($sp)
 /* 0C40 */ or     $a1, $v0, $zero
-/* 0C44 */ lw     $t9, GOT_func_800332A4($gp)
+/* 0C44 */ lw     $t9, GOT_objRelaxJoints($gp)
 /* 0C48 */ lw     $a2, 0x38($sp)
 /* 0C4C */ jalr   $t9
 /* 0C50 */ nop
@@ -960,7 +964,7 @@ glabel movelib_func_BA4
 /* 0C64 */ lw     $gp, 0x18($sp)
 /* 0C68 */ addiu  $a3, $s0, 0x1C
 /* 0C6C */ sw     $a3, 0x20($sp)
-/* 0C70 */ lw     $t9, GOT_func_80033224($gp)
+/* 0C70 */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 0C74 */ lw     $a0, 0x28($sp)
 /* 0C78 */ or     $a1, $v0, $zero
 /* 0C7C */ jalr   $t9
@@ -977,7 +981,7 @@ glabel movelib_func_BA4
 /* 0CA8 */ or     $a0, $s0, $zero
 /* 0CAC */ addiu  $a3, $zero, 0x8
 /* 0CB0 */ lw     $a1, GOT_data($gp)
-/* 0CB4 */ lw     $t9, GOT_movelib_func_1E70($gp)
+/* 0CB4 */ lw     $t9, GOT_movelibSetJointLimits($gp)
 /* 0CB8 */ addiu  $a1, $a1, %lo(data_0)
 /* 0CBC */ jalr   $t9
 /* 0CC0 */ or     $a2, $a1, $zero
@@ -988,8 +992,9 @@ glabel movelib_func_BA4
 /* 0CD4 */ jr     $ra
 /* 0CD8 */ nop
 
+# Works out the place the head looks from, from two attach points.
 # export 3
-glabel movelib_func_CDC
+glabel movelibLookUpdatePlace
 /* 0CDC */ lui    $gp, 0x0
 /* 0CE0 */ ori    $gp, $gp, 0x0
 /* 0CE4 */ nop
@@ -1010,14 +1015,14 @@ glabel movelib_func_CDC
 /* 0D20 */ lw     $gp, 0x28($sp)
 /* 0D24 */ or     $a0, $s1, $zero
 /* 0D28 */ or     $a1, $v0, $zero
-/* 0D2C */ lw     $t9, GOT_func_800332A4($gp)
+/* 0D2C */ lw     $t9, GOT_objRelaxJoints($gp)
 /* 0D30 */ lbu    $a2, 0x4A8($s0)
 /* 0D34 */ jalr   $t9
 /* 0D38 */ nop
 /* 0D3C */ lw     $gp, 0x28($sp)
 /* 0D40 */ addiu  $t7, $sp, 0x48
 /* 0D44 */ sw     $t7, 0x10($sp)
-/* 0D48 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0D48 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0D4C */ or     $a0, $s1, $zero
 /* 0D50 */ lw     $a1, 0x60($sp)
 /* 0D54 */ addiu  $a2, $sp, 0x40
@@ -1027,7 +1032,7 @@ glabel movelib_func_CDC
 /* 0D64 */ lw     $gp, 0x28($sp)
 /* 0D68 */ lw     $a1, 0x60($sp)
 /* 0D6C */ addiu  $t8, $sp, 0x54
-/* 0D70 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0D70 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0D74 */ sw     $t8, 0x10($sp)
 /* 0D78 */ or     $a0, $s1, $zero
 /* 0D7C */ addiu  $a2, $sp, 0x4C
@@ -1082,7 +1087,7 @@ glabel movelib_func_CDC
 /* 0E40 */ lw     $gp, 0x28($sp)
 /* 0E44 */ sb     $zero, 0x499($s0)
 .LE48:
-/* 0E48 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0E48 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0E4C */ addiu  $t5, $sp, 0x48
 /* 0E50 */ sw     $t5, 0x10($sp)
 /* 0E54 */ or     $a0, $s1, $zero
@@ -1104,8 +1109,9 @@ glabel movelib_func_CDC
 /* 0E94 */ jr     $ra
 /* 0E98 */ addiu  $sp, $sp, 0x58
 
+# In a sequence: turns the object to the player before it goes on.
 # export 4
-glabel movelib_func_E9C
+glabel movelibSequenceTurnToPlayer
 /* 0E9C */ lui    $gp, 0x0
 /* 0EA0 */ ori    $gp, $gp, 0x0
 /* 0EA4 */ nop
@@ -1118,7 +1124,7 @@ glabel movelib_func_E9C
 /* 0EC0 */ sw     $gp, 0x20($sp)
 /* 0EC4 */ sw     $a0, 0x40($sp)
 /* 0EC8 */ sw     $a3, 0x4C($sp)
-/* 0ECC */ lw     $t9, GOT_func_80023914($gp)
+/* 0ECC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0ED0 */ jalr   $t9
 /* 0ED4 */ nop
 /* 0ED8 */ lh     $t6, 0x4E($sp)
@@ -1146,7 +1152,7 @@ glabel movelib_func_E9C
 /* 0F30 */ andi   $t3, $t2, 0xFFF7
 /* 0F34 */ sh     $t3, 0x7A($s0)
 /* 0F38 */ lh     $t4, 0x7A($s0)
-/* 0F3C */ addiu  $t0, $t0, %lo(movelib_func_106C)
+/* 0F3C */ addiu  $t0, $t0, %lo(movelibSequenceEnd)
 /* 0F40 */ addiu  $v0, $zero, 0x1
 /* 0F44 */ andi   $t5, $t4, 0xFFFD
 /* 0F48 */ sh     $t5, 0x7A($s0)
@@ -1170,7 +1176,7 @@ glabel movelib_func_E9C
 /* 0F8C */ lw     $t9, GOT_text($gp)
 /* 0F90 */ lw     $a0, 0x40($sp)
 /* 0F94 */ or     $a2, $s1, $zero
-/* 0F98 */ addiu  $t9, $t9, %lo(movelib_func_3B4)
+/* 0F98 */ addiu  $t9, $t9, %lo(movelibTurnToTalkStep)
 /* 0F9C */ jalr   $t9
 /* 0FA0 */ addiu  $a3, $sp, 0x38
 /* 0FA4 */ lw     $gp, 0x20($sp)
@@ -1186,7 +1192,7 @@ glabel movelib_func_E9C
 /* 0FCC */ nop
 /* 0FD0 */ add.s  $f4, $f4, $f6
 .LFD4:
-/* 0FD4 */ lw     $t9, GOT_func_80024108($gp)
+/* 0FD4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0FD8 */ mfc1   $a2, $f4
 /* 0FDC */ or     $a3, $zero, $zero
 /* 0FE0 */ jalr   $t9
@@ -1200,7 +1206,7 @@ glabel movelib_func_E9C
 /* 1000 */ or     $a1, $zero, $zero
 /* 1004 */ ori    $t4, $t3, 0x8
 /* 1008 */ sh     $t4, 0x7A($s0)
-/* 100C */ lw     $t9, GOT_func_80034804($gp)
+/* 100C */ lw     $t9, GOT_objFindJoint($gp)
 /* 1010 */ lw     $a0, 0x40($sp)
 /* 1014 */ jalr   $t9
 /* 1018 */ nop
@@ -1228,7 +1234,8 @@ glabel movelib_func_E9C
 /* 1064 */ jr     $ra
 /* 1068 */ addiu  $sp, $sp, 0x40
 
-glabel movelib_func_106C
+# End of that sequence: lets the head go back.
+glabel movelibSequenceEnd
 /* 106C */ lui    $gp, 0x0
 /* 1070 */ ori    $gp, $gp, 0x0
 /* 1074 */ nop
@@ -1256,7 +1263,7 @@ glabel movelib_func_106C
 /* 10CC */ lw     $v1, 0x2C($sp)
 /* 10D0 */ lw     $gp, 0x18($sp)
 /* 10D4 */ sb     $zero, 0x498($v1)
-/* 10D8 */ lw     $t9, GOT_func_80033224($gp)
+/* 10D8 */ lw     $t9, GOT_jointChangesLoad($gp)
 /* 10DC */ lbu    $a2, 0x4A8($v1)
 /* 10E0 */ addiu  $a3, $v1, 0x1C
 /* 10E4 */ sw     $a3, 0x24($sp)
@@ -1279,8 +1286,9 @@ glabel movelib_func_106C
 /* 1128 */ jr     $ra
 /* 112C */ nop
 
+# Moves an object to another at a speed; can follow ground and angles.
 # export 10
-glabel movelib_func_1130
+glabel movelibMoveTo
 /* 1130 */ lui    $gp, 0x0
 /* 1134 */ ori    $gp, $gp, 0x0
 /* 1138 */ nop
@@ -1347,7 +1355,7 @@ glabel movelib_func_1130
 /* 1228 */ lw     $a3, 0x14($s0)
 /* 122C */ addiu  $t9, $sp, 0x34
 /* 1230 */ sw     $t9, 0x10($sp)
-/* 1234 */ lw     $t9, GOT_func_80058680($gp)
+/* 1234 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 1238 */ sw     $zero, 0x14($sp)
 /* 123C */ or     $a0, $s0, $zero
 /* 1240 */ jalr   $t9
@@ -1362,7 +1370,7 @@ glabel movelib_func_1130
 /* 1260 */ b      .L14E0
 /* 1264 */ addiu  $v0, $zero, 0x1
 .L1268:
-/* 1268 */ lw     $t9, GOT_func_8007F220($gp)
+/* 1268 */ lw     $t9, GOT_guNormalize($gp)
 /* 126C */ addiu  $a1, $sp, 0x40
 /* 1270 */ addiu  $a2, $sp, 0x44
 /* 1274 */ jalr   $t9
@@ -1396,7 +1404,7 @@ glabel movelib_func_1130
 /* 12E4 */ andi   $t3, $t2, 0x1
 /* 12E8 */ beqz   $t3, .L1334
 /* 12EC */ nop
-/* 12F0 */ lw     $t9, GOT_func_80058680($gp)
+/* 12F0 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 12F4 */ lw     $a1, 0xC($s0)
 /* 12F8 */ lw     $a2, 0x10($s0)
 /* 12FC */ lw     $a3, 0x14($s0)
@@ -1459,7 +1467,7 @@ glabel movelib_func_1130
 /* 13D4 */ nop
 /* 13D8 */ sh     $t8, 0x0($s0)
 .L13DC:
-/* 13DC */ lw     $t9, GOT_func_800239C0($gp)
+/* 13DC */ lw     $t9, GOT_objMove($gp)
 /* 13E0 */ lw     $a1, 0x24($s0)
 /* 13E4 */ lw     $a2, 0x28($s0)
 /* 13E8 */ lw     $a3, 0x2C($s0)
@@ -1475,7 +1483,7 @@ glabel movelib_func_1130
 /* 1410 */ or     $a0, $s0, $zero
 /* 1414 */ beq    $a1, $t9, .L1438
 /* 1418 */ nop
-/* 141C */ lw     $t9, GOT_func_80023D30($gp)
+/* 141C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1420 */ addiu  $a2, $zero, 0x0
 /* 1424 */ or     $a3, $zero, $zero
 /* 1428 */ jalr   $t9
@@ -1520,7 +1528,7 @@ glabel movelib_func_1130
 /* 14B8 */ lw     $gp, 0x20($sp)
 /* 14BC */ mul.s  $f2, $f2, $f16
 /* 14C0 */ or     $a0, $s0, $zero
-/* 14C4 */ lw     $t9, GOT_func_8002493C($gp)
+/* 14C4 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 14C8 */ lw     $a2, 0x58($sp)
 /* 14CC */ mfc1   $a1, $f2
 /* 14D0 */ jalr   $t9
@@ -1535,8 +1543,9 @@ glabel movelib_func_1130
 /* 14EC */ jr     $ra
 /* 14F0 */ nop
 
+# Goes to a line of curve points and then along it.
 # export 11
-glabel movelib_func_14F4
+glabel movelibMoveAlongCurve
 /* 14F4 */ lui    $gp, 0x0
 /* 14F8 */ ori    $gp, $gp, 0x0
 /* 14FC */ nop
@@ -1564,7 +1573,7 @@ glabel movelib_func_14F4
 /* 1550 */ lw     $t9, GOT_text($gp)
 /* 1554 */ lwc1   $f6, 0x54($sp)
 /* 1558 */ or     $a1, $zero, $zero
-/* 155C */ addiu  $t9, $t9, %lo(movelib_func_17F4)
+/* 155C */ addiu  $t9, $t9, %lo(movelibMoveOnHermite)
 /* 1560 */ addiu  $a3, $a2, 0x30
 /* 1564 */ jalr   $t9
 /* 1568 */ swc1   $f6, 0x10($sp)
@@ -1573,7 +1582,7 @@ glabel movelib_func_14F4
 /* 1574 */ lw     $t9, GOT_text($gp)
 /* 1578 */ lui    $at, 0x4348
 /* 157C */ mtc1   $at, $f8
-/* 1580 */ addiu  $t9, $t9, %lo(movelib_func_16B0)
+/* 1580 */ addiu  $t9, $t9, %lo(movelibStartCurve)
 /* 1584 */ or     $a0, $s0, $zero
 /* 1588 */ lw     $a1, 0x4C($sp)
 /* 158C */ addiu  $a2, $zero, 0x2
@@ -1589,7 +1598,7 @@ glabel movelib_func_14F4
 /* 15B0 */ lw     $t9, GOT_text($gp)
 /* 15B4 */ or     $a0, $s0, $zero
 /* 15B8 */ lw     $a1, 0x4C($sp)
-/* 15BC */ addiu  $t9, $t9, %lo(movelib_func_173C)
+/* 15BC */ addiu  $t9, $t9, %lo(movelibAdvanceCurve)
 /* 15C0 */ jalr   $t9
 /* 15C4 */ lw     $a2, 0x54($sp)
 /* 15C8 */ lw     $gp, 0x28($sp)
@@ -1599,7 +1608,7 @@ glabel movelib_func_14F4
 /* 15D8 */ ori    $t1, $t0, 0x10
 /* 15DC */ sw     $t1, 0x0($s1)
 .L15E0:
-/* 15E0 */ lw     $t9, GOT_func_8002493C($gp)
+/* 15E0 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 15E4 */ or     $a0, $s0, $zero
 /* 15E8 */ lw     $a1, 0x54($sp)
 /* 15EC */ jalr   $t9
@@ -1610,7 +1619,7 @@ glabel movelib_func_14F4
 /* 1600 */ andi   $t3, $t2, 0x1
 /* 1604 */ beqz   $t3, .L1640
 /* 1608 */ addiu  $t4, $sp, 0x38
-/* 160C */ lw     $t9, GOT_func_80058680($gp)
+/* 160C */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 1610 */ lw     $a1, 0xC($s0)
 /* 1614 */ lw     $a2, 0x10($s0)
 /* 1618 */ lw     $a3, 0x14($s0)
@@ -1654,7 +1663,8 @@ glabel movelib_func_14F4
 /* 16A8 */ jr     $ra
 /* 16AC */ addiu  $sp, $sp, 0x48
 
-glabel movelib_func_16B0
+# curvesMoveStart with fixed types.
+glabel movelibStartCurve
 /* 16B0 */ lui    $gp, 0x0
 /* 16B4 */ ori    $gp, $gp, 0x0
 /* 16B8 */ nop
@@ -1693,7 +1703,8 @@ glabel movelib_func_16B0
 /* 1734 */ jr     $ra
 /* 1738 */ nop
 
-glabel movelib_func_173C
+# Goes on along the curve and sets the position.
+glabel movelibAdvanceCurve
 /* 173C */ lui    $gp, 0x0
 /* 1740 */ ori    $gp, $gp, 0x0
 /* 1744 */ nop
@@ -1704,7 +1715,7 @@ glabel movelib_func_173C
 /* 1758 */ sw     $gp, 0x18($sp)
 /* 175C */ sw     $a0, 0x28($sp)
 /* 1760 */ sw     $a1, 0x2C($sp)
-/* 1764 */ lw     $t9, GOT_func_800053B0($gp)
+/* 1764 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1768 */ mfc1   $a1, $f12
 /* 176C */ or     $a0, $a2, $zero
 /* 1770 */ sw     $zero, 0x24($sp)
@@ -1743,7 +1754,8 @@ glabel movelib_func_173C
 /* 17EC */ jr     $ra
 /* 17F0 */ addiu  $sp, $sp, 0x28
 
-glabel movelib_func_17F4
+# Sets up a curve to a place, or goes on along it.
+glabel movelibMoveOnHermite
 /* 17F4 */ lui    $gp, 0x0
 /* 17F8 */ ori    $gp, $gp, 0x0
 /* 17FC */ nop
@@ -1796,7 +1808,7 @@ glabel movelib_func_17F4
 /* 18B8 */ lw     $t9, GOT_text($gp)
 /* 18BC */ lw     $a1, 0x38($sp)
 /* 18C0 */ or     $a0, $s0, $zero
-/* 18C4 */ addiu  $t9, $t9, %lo(movelib_func_1A1C)
+/* 18C4 */ addiu  $t9, $t9, %lo(movelibHermiteLength)
 /* 18C8 */ jalr   $t9
 /* 18CC */ addiu  $a2, $s0, 0xC
 /* 18D0 */ lw     $gp, 0x28($sp)
@@ -1833,7 +1845,7 @@ glabel movelib_func_17F4
 .L1944:
 /* 1944 */ lwc1   $f16, 0x0($s0)
 .L1948:
-/* 1948 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1948 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 194C */ addiu  $a0, $sp, 0x48
 /* 1950 */ swc1   $f16, 0x48($sp)
 /* 1954 */ lwc1   $f18, 0xC($s0)
@@ -1850,7 +1862,7 @@ glabel movelib_func_17F4
 /* 1980 */ addiu  $a0, $sp, 0x48
 /* 1984 */ swc1   $f0, 0xC($t2)
 /* 1988 */ lwc1   $f4, 0x4($s0)
-/* 198C */ lw     $t9, GOT_func_80004C5C($gp)
+/* 198C */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1990 */ or     $a2, $zero, $zero
 /* 1994 */ swc1   $f4, 0x48($sp)
 /* 1998 */ lwc1   $f8, 0x10($s0)
@@ -1866,7 +1878,7 @@ glabel movelib_func_17F4
 /* 19C0 */ addiu  $a0, $sp, 0x48
 /* 19C4 */ swc1   $f0, 0x10($t3)
 /* 19C8 */ lwc1   $f10, 0x8($s0)
-/* 19CC */ lw     $t9, GOT_func_80004C5C($gp)
+/* 19CC */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 19D0 */ or     $a2, $zero, $zero
 /* 19D4 */ swc1   $f10, 0x48($sp)
 /* 19D8 */ lwc1   $f6, 0x14($s0)
@@ -1887,7 +1899,8 @@ glabel movelib_func_17F4
 /* 1A14 */ jr     $ra
 /* 1A18 */ addiu  $sp, $sp, 0x58
 
-glabel movelib_func_1A1C
+# Length of a curve from n pieces.
+glabel movelibHermiteLength
 /* 1A1C */ lui    $gp, 0x0
 /* 1A20 */ ori    $gp, $gp, 0x0
 /* 1A24 */ nop
@@ -1930,7 +1943,7 @@ glabel movelib_func_1A1C
 /* 1AB4 */ lwc1   $f0, 0x6C($sp)
 /* 1AB8 */ lwc1   $f8, 0x0($s2)
 /* 1ABC */ cvt.s.w $f6, $f4
-/* 1AC0 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1AC0 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1AC4 */ swc1   $f8, 0x7C($sp)
 /* 1AC8 */ lwc1   $f10, 0x0($s3)
 /* 1ACC */ or     $a0, $s0, $zero
@@ -1950,7 +1963,7 @@ glabel movelib_func_1A1C
 /* 1B04 */ mfc1   $a1, $f20
 /* 1B08 */ swc1   $f8, 0x7C($sp)
 /* 1B0C */ lwc1   $f10, 0x4($s3)
-/* 1B10 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1B10 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1B14 */ mov.s  $f26, $f0
 /* 1B18 */ swc1   $f10, 0x80($sp)
 /* 1B1C */ lwc1   $f16, 0x4($s4)
@@ -1966,7 +1979,7 @@ glabel movelib_func_1A1C
 /* 1B44 */ lwc1   $f2, 0xA4($sp)
 /* 1B48 */ swc1   $f4, 0x7C($sp)
 /* 1B4C */ lwc1   $f6, 0x8($s3)
-/* 1B50 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1B50 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1B54 */ mfc1   $a1, $f20
 /* 1B58 */ swc1   $f6, 0x80($sp)
 /* 1B5C */ lwc1   $f8, 0x8($s4)
@@ -2015,8 +2028,9 @@ glabel movelib_func_1A1C
 /* 1C04 */ jr     $ra
 /* 1C08 */ addiu  $sp, $sp, 0xB8
 
+# Puts an object at the curve point with a value.
 # export 7
-glabel movelib_func_1C0C
+glabel movelibPlaceAtTag
 /* 1C0C */ lui    $gp, 0x0
 /* 1C10 */ ori    $gp, $gp, 0x0
 /* 1C14 */ nop
@@ -2068,8 +2082,9 @@ glabel movelib_func_1C0C
 /* 1CC0 */ jr     $ra
 /* 1CC4 */ nop
 
+# The same, turned to the nearest object of group 9.
 # export 9
-glabel movelib_func_1CC8
+glabel movelibPlaceAtTagFacing
 /* 1CC8 */ lui    $gp, 0x0
 /* 1CCC */ ori    $gp, $gp, 0x0
 /* 1CD0 */ nop
@@ -2107,7 +2122,7 @@ glabel movelib_func_1CC8
 /* 1D50 */ swc1   $f8, 0x10($s0)
 /* 1D54 */ lwc1   $f10, 0x10($v0)
 /* 1D58 */ swc1   $f10, 0x14($s0)
-/* 1D5C */ lw     $t9, GOT_func_80031470($gp)
+/* 1D5C */ lw     $t9, GOT_objFindNearestInGroupTo($gp)
 /* 1D60 */ jalr   $t9
 /* 1D64 */ nop
 /* 1D68 */ beqz   $v0, .L1DBC
@@ -2147,8 +2162,9 @@ glabel movelib_func_1CC8
 /* 1DE4 */ jr     $ra
 /* 1DE8 */ nop
 
+# Distance to the curve point with a value.
 # export 8
-glabel movelib_func_1DEC
+glabel movelibGetTagDistance
 /* 1DEC */ lui    $gp, 0x0
 /* 1DF0 */ ori    $gp, $gp, 0x0
 /* 1DF4 */ nop
@@ -2185,8 +2201,9 @@ glabel movelib_func_1DEC
 /* 1E68 */ jr     $ra
 /* 1E6C */ nop
 
+# Copies two lists with a value for each joint.
 # export 6
-glabel movelib_func_1E70
+glabel movelibSetJointLimits
 /* 1E70 */ lui    $gp, 0x0
 /* 1E74 */ ori    $gp, $gp, 0x0
 /* 1E78 */ nop
@@ -2233,8 +2250,9 @@ glabel movelib_func_1E70
 /* 1F14 */ jr     $ra
 /* 1F18 */ nop
 
+# World position of a point of the model.
 # export 12
-glabel movelib_func_1F1C
+glabel movelibGetVertex
 /* 1F1C */ lui    $gp, 0x0
 /* 1F20 */ ori    $gp, $gp, 0x0
 /* 1F24 */ nop

@@ -1,30 +1,31 @@
-# DLL 94 (id 0x5E): unk
+# DLL 94 (id 0x5E): camcopy (camera mode: takes position and angles from a record)
 # text 0x90, rodata 0x0, data 0x0, bss 0x0
 .include "dll.inc"
 
 dll_header 4, 0, 0
-dll_ctor   dll94_ctor
-dll_dtor   dll94_dtor
-dll_export dll94_func_18  # 0
-dll_export dll94_func_64  # 1
-dll_export dll94_func_70  # 2
-dll_export dll94_func_7C  # 3
+dll_ctor   camcopy_ctor
+dll_dtor   camcopy_dtor
+dll_export camCopyStart  # 0
+dll_export camcopy_func_64  # 1
+dll_export camcopy_func_70  # 2
+dll_export camcopy_func_7C  # 3
 dll_header_end
 
 dll_text
 
-glabel dll94_ctor
+glabel camcopy_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll94_dtor
+glabel camcopy_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Takes position, angles and view angle from a record.
 # export 0
-glabel dll94_func_18
+glabel camCopyStart
 /* 0018 */ sw     $a1, 0x4($sp)
 /* 001C */ beqz   $a2, .L5C
 /* 0020 */ nop
@@ -47,19 +48,19 @@ glabel dll94_func_18
 /* 0060 */ nop
 
 # export 1
-glabel dll94_func_64
+glabel camcopy_func_64
 /* 0064 */ sw     $a0, 0x0($sp)
 /* 0068 */ jr     $ra
 /* 006C */ nop
 
 # export 2
-glabel dll94_func_70
+glabel camcopy_func_70
 /* 0070 */ sw     $a0, 0x0($sp)
 /* 0074 */ jr     $ra
 /* 0078 */ nop
 
 # export 3
-glabel dll94_func_7C
+glabel camcopy_func_7C
 /* 007C */ sw     $a0, 0x0($sp)
 /* 0080 */ sw     $a1, 0x4($sp)
 /* 0084 */ jr     $ra

@@ -15,13 +15,13 @@ dll_export IMSpaceRingGen_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80021150, 0x10
+got_import objGetList, 0x10
 got_import D_8008C950, 0x14
-got_import func_800233F4, 0x18
+got_import objNewPlacement, 0x18
 got_import mathRnd, 0x1C
-got_import func_800213EC, 0x20
-got_import func_800239C0, 0x24
-got_import func_80035000, 0x28
+got_import objCreate, 0x20
+got_import objMove, 0x24
+got_import objDrawModel, 0x28
 dll_gp_relocs
     .word IMSpaceRingGen_control
     .word IMSpaceRingGen_print
@@ -74,7 +74,7 @@ glabel IMSpaceRingGen_control
 /* 0080 */ bnel   $a0, $zero, .L108
 /* 0084 */ lw     $t2, 0x68($a0)
 .L88:
-/* 0088 */ lw     $t9, GOT_func_80021150($gp)
+/* 0088 */ lw     $t9, GOT_objGetList($gp)
 /* 008C */ addiu  $a0, $sp, 0x60
 /* 0090 */ addiu  $a1, $sp, 0x5C
 /* 0094 */ jalr   $t9
@@ -147,7 +147,7 @@ glabel IMSpaceRingGen_control
 /* 0184 */ addiu  $s6, $zero, 0xFF
 /* 0188 */ addiu  $s5, $zero, 0x1
 .L18C:
-/* 018C */ lw     $t9, GOT_func_800233F4($gp)
+/* 018C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0190 */ addiu  $a0, $zero, 0x24
 /* 0194 */ addiu  $a1, $zero, 0x301
 /* 0198 */ jalr   $t9
@@ -211,7 +211,7 @@ glabel IMSpaceRingGen_control
 /* 0278 */ sb     $s5, 0x5($s0)
 /* 027C */ sb     $s6, 0x7($s0)
 /* 0280 */ sb     $t7, 0x6($s0)
-/* 0284 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0284 */ lw     $t9, GOT_objCreate($gp)
 /* 0288 */ lw     $t0, 0x30($s1)
 /* 028C */ lb     $a2, 0xAC($s1)
 /* 0290 */ addiu  $a3, $zero, -0x1
@@ -235,7 +235,7 @@ glabel IMSpaceRingGen_control
 /* 02D4 */ lwc1   $f16, 0x14($s1)
 /* 02D8 */ add.s  $f6, $f18, $f4
 /* 02DC */ lwc1   $f10, 0x14($v0)
-/* 02E0 */ lw     $t9, GOT_func_800239C0($gp)
+/* 02E0 */ lw     $t9, GOT_objMove($gp)
 /* 02E4 */ mfc1   $a1, $f0
 /* 02E8 */ sub.s  $f2, $f6, $f8
 /* 02EC */ or     $a0, $s1, $zero
@@ -307,7 +307,7 @@ glabel IMSpaceRingGen_print
 /* 03D0 */ lui    $at, 0x3F80
 /* 03D4 */ mtc1   $at, $f4
 /* 03D8 */ sw     $t9, 0x10($sp)
-/* 03DC */ lw     $t9, GOT_func_80035000($gp)
+/* 03DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 03E0 */ swc1   $f4, 0x14($sp)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop

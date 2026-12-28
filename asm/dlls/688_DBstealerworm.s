@@ -18,44 +18,44 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import func_80030EF0, 0x14
+got_import objAddToGroup, 0x14
 got_import bzero, 0x18
 got_import mathRnd, 0x1C
-got_import func_80023D30, 0x20
+got_import objSetAnim, 0x20
 got_import gDLL_objfsa, 0x24
-got_import func_8002674C, 0x28
-got_import func_80031620, 0x2C
+got_import objHitsOn, 0x28
+got_import objAllocMessages, 0x2C
 got_import gDLL_animseq, 0x30
 got_import gDLL_newday, 0x34
-got_import func_80035000, 0x38
-got_import func_80031F6C, 0x3C
-got_import func_80031080, 0x40
-got_import func_80022338, 0x44
-got_import func_80023914, 0x48
+got_import objDrawModel, 0x38
+got_import objGetAttachPoint, 0x3C
+got_import objRemoveFromGroup, 0x40
+got_import objDelete, 0x44
+got_import objGetPlayer, 0x48
 got_import sqrtf, 0x4C
 got_import gDLL_partfx, 0x50
 got_import D_8008C958, 0x54
-got_import func_80031238, 0x58
+got_import objFindNearestInGroup, 0x58
 got_import gDLL_amsfx, 0x5C
-got_import func_800233F4, 0x60
-got_import func_800213EC, 0x64
+got_import objNewPlacement, 0x60
+got_import objCreate, 0x64
 got_import osTvType, 0x68
 got_import func_800349B0, 0x6C
-got_import func_80034804, 0x70
-got_import func_80031DD8, 0x74
-got_import func_80031350, 0x78
+got_import objFindJoint, 0x70
+got_import objGetAngleTo, 0x74
+got_import objFindNearestOtherInGroup, 0x78
 got_import func_80060B20, 0x7C
 got_import sinCosF_A, 0x80
 got_import sinCosF_B, 0x84
-got_import func_80014670, 0x88
-got_import func_80026128, 0x8C
-got_import func_80028D2C, 0x90
-got_import func_8003168C, 0x94
+got_import bitTableSet, 0x88
+got_import objSetAttack, 0x8C
+got_import hitAddExtraObject, 0x90
+got_import objSendMessage, 0x94
 got_import func_800267A4, 0x98
 got_import func_80026160, 0x9C
-got_import func_8003159C, 0xA0
-got_import func_8002493C, 0xA4
-got_import func_80031700, 0xA8
+got_import objIsInGroup, 0xA0
+got_import objCalcAnimSpeed, 0xA4
+got_import objSendMessageToAll, 0xA8
 dll_gp_relocs
     .word DBstealerworm_func_0
     .word DBstealerworm_ctor
@@ -219,7 +219,7 @@ glabel DBstealerworm_setup
 /* 01C0 */ lw     $gp, 0x30($sp)
 /* 01C4 */ or     $a0, $s0, $zero
 /* 01C8 */ addiu  $a1, $zero, 0x4
-/* 01CC */ lw     $t9, GOT_func_80030EF0($gp)
+/* 01CC */ lw     $t9, GOT_objAddToGroup($gp)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x30($sp)
@@ -254,7 +254,7 @@ glabel DBstealerworm_setup
 /* 024C */ addiu  $a2, $zero, 0x0
 /* 0250 */ or     $a3, $zero, $zero
 /* 0254 */ swc1   $f4, 0x8($t7)
-/* 0258 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0258 */ lw     $t9, GOT_objSetAnim($gp)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x30($sp)
@@ -274,14 +274,14 @@ glabel DBstealerworm_setup
 /* 029C */ addiu  $t3, $zero, 0x1
 /* 02A0 */ sh     $zero, 0x268($s1)
 /* 02A4 */ sb     $t3, 0x25B($s1)
-/* 02A8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 02A8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 02AC */ or     $a0, $s0, $zero
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ lw     $gp, 0x30($sp)
 /* 02BC */ or     $a0, $s0, $zero
 /* 02C0 */ addiu  $a1, $zero, 0x4
-/* 02C4 */ lw     $t9, GOT_func_80031620($gp)
+/* 02C4 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x30($sp)
@@ -463,7 +463,7 @@ glabel DBstealerworm_print
 /* 0554 */ lw     $a2, 0x38($sp)
 /* 0558 */ beqz   $t1, .L604
 /* 055C */ lw     $a3, 0x3C($sp)
-/* 0560 */ lw     $t9, GOT_func_80035000($gp)
+/* 0560 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0564 */ lui    $at, 0x3F80
 /* 0568 */ mtc1   $at, $f4
 /* 056C */ lw     $t2, 0x40($sp)
@@ -484,7 +484,7 @@ glabel DBstealerworm_print
 /* 05A8 */ andi   $t4, $t3, 0x40
 /* 05AC */ bnez   $t4, .L604
 /* 05B0 */ addiu  $a3, $v0, 0x10
-/* 05B4 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 05B4 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 05B8 */ addiu  $t5, $v0, 0x14
 /* 05BC */ sw     $t5, 0x10($sp)
 /* 05C0 */ sw     $zero, 0x14($sp)
@@ -493,7 +493,7 @@ glabel DBstealerworm_print
 /* 05CC */ lw     $gp, 0x20($sp)
 /* 05D0 */ lw     $t0, 0x28($sp)
 /* 05D4 */ lui    $at, 0x3F80
-/* 05D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 05D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05DC */ mtc1   $at, $f6
 /* 05E0 */ lw     $t6, 0x40($sp)
 /* 05E4 */ lw     $a0, 0x14($t0)
@@ -521,7 +521,7 @@ glabel DBstealerworm_free
 /* 0628 */ sw     $gp, 0x18($sp)
 /* 062C */ sw     $a1, 0x2C($sp)
 /* 0630 */ or     $a3, $a0, $zero
-/* 0634 */ lw     $t9, GOT_func_80031080($gp)
+/* 0634 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0638 */ lw     $t6, 0xB8($a3)
 /* 063C */ sw     $a3, 0x28($sp)
 /* 0640 */ or     $a0, $a3, $zero
@@ -533,7 +533,7 @@ glabel DBstealerworm_free
 /* 0658 */ lw     $a0, 0xC8($a3)
 /* 065C */ beqz   $a0, .L680
 /* 0660 */ nop
-/* 0664 */ lw     $t9, GOT_func_80022338($gp)
+/* 0664 */ lw     $t9, GOT_objDelete($gp)
 /* 0668 */ sw     $a3, 0x28($sp)
 /* 066C */ jalr   $t9
 /* 0670 */ nop
@@ -627,7 +627,7 @@ glabel DBstealerworm_func_72C
 /* 0790 */ addiu  $t1, $sp, 0x54
 /* 0794 */ sw     $t5, 0x4($t1)
 /* 0798 */ sw     $at, 0x0($t1)
-/* 079C */ lw     $t9, GOT_func_80023914($gp)
+/* 079C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07A0 */ jalr   $t9
 /* 07A4 */ nop
 /* 07A8 */ sw     $v0, 0x50($sp)
@@ -935,7 +935,7 @@ glabel DBstealerworm_func_BA0
 /* 0C34 */ lw     $v1, 0x4C($sp)
 /* 0C38 */ bnez   $v0, .LC64
 /* 0C3C */ or     $t0, $v0, $zero
-/* 0C40 */ lw     $t9, GOT_func_80031238($gp)
+/* 0C40 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0C44 */ addiu  $a0, $zero, 0x26
 /* 0C48 */ or     $a1, $s1, $zero
 /* 0C4C */ addiu  $a2, $sp, 0x54
@@ -1042,7 +1042,7 @@ glabel DBstealerworm_func_BA0
 /* 0DD0 */ b      .LF08
 /* 0DD4 */ swc1   $f16, 0x0($s2)
 .LDD8:
-/* 0DD8 */ lw     $t9, GOT_func_80023914($gp)
+/* 0DD8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0DDC */ jalr   $t9
 /* 0DE0 */ nop
 /* 0DE4 */ beqz   $v0, .LE50
@@ -1221,7 +1221,7 @@ glabel DBstealerworm_func_1048
 /* 1064 */ or     $s1, $a1, $zero
 /* 1068 */ sw     $ra, 0x2C($sp)
 /* 106C */ sw     $gp, 0x28($sp)
-/* 1070 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1070 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1074 */ addiu  $a0, $zero, 0x24
 /* 1078 */ addiu  $a1, $zero, 0x30A
 /* 107C */ jalr   $t9
@@ -1245,7 +1245,7 @@ glabel DBstealerworm_func_1048
 /* 10C4 */ sb     $t0, 0x6($v0)
 /* 10C8 */ sb     $t0, 0x7($v0)
 /* 10CC */ swc1   $f16, 0x10($v0)
-/* 10D0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 10D0 */ lw     $t9, GOT_objCreate($gp)
 /* 10D4 */ sw     $zero, 0x10($sp)
 /* 10D8 */ addiu  $a3, $zero, -0x1
 /* 10DC */ jalr   $t9
@@ -1340,7 +1340,7 @@ glabel DBstealerworm_func_11C0
 /* 1228 */ addiu  $s1, $v0, 0x4
 /* 122C */ addiu  $s2, $zero, 0x24
 .L1230:
-/* 1230 */ lw     $t9, GOT_func_80034804($gp)
+/* 1230 */ lw     $t9, GOT_objFindJoint($gp)
 /* 1234 */ or     $a0, $s3, $zero
 /* 1238 */ lw     $a1, 0x0($s1)
 /* 123C */ jalr   $t9
@@ -1373,7 +1373,7 @@ glabel DBstealerworm_func_1284
 /* 129C */ sw     $a1, 0x44($sp)
 /* 12A0 */ sw     $a2, 0x48($sp)
 /* 12A4 */ sw     $a3, 0x4C($sp)
-/* 12A8 */ lw     $t9, GOT_func_80031DD8($gp)
+/* 12A8 */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 12AC */ lw     $v1, 0xB8($a0)
 /* 12B0 */ sw     $a0, 0x40($sp)
 /* 12B4 */ lw     $a1, 0x44($sp)
@@ -1487,7 +1487,7 @@ glabel DBstealerworm_func_13B0
 /* 1448 */ lwc1   $f28, 0xC8($sp)
 /* 144C */ addiu  $fp, $sp, 0xA4
 .L1450:
-/* 1450 */ lw     $t9, GOT_func_80031350($gp)
+/* 1450 */ lw     $t9, GOT_objFindNearestOtherInGroup($gp)
 /* 1454 */ swc1   $f20, 0xA4($sp)
 /* 1458 */ lw     $a0, 0x0($s4)
 /* 145C */ or     $a1, $s1, $zero
@@ -1665,7 +1665,7 @@ glabel DBstealerworm_func_169C
 /* 16DC */ sll    $s0, $a2, 2
 /* 16E0 */ addu   $s1, $a1, $s0
 .L16E4:
-/* 16E4 */ lw     $t9, GOT_func_80031238($gp)
+/* 16E4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 16E8 */ lw     $a0, 0x0($s1)
 /* 16EC */ or     $a1, $s3, $zero
 /* 16F0 */ jalr   $t9
@@ -1708,7 +1708,7 @@ glabel DBstealerworm_func_1734
 /* 1774 */ lw     $t0, 0x3F4($t6)
 /* 1778 */ beqz   $v1, .L17A4
 /* 177C */ nop
-/* 1780 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1780 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1784 */ addiu  $a2, $zero, 0x0
 /* 1788 */ or     $a3, $zero, $zero
 /* 178C */ jalr   $t9
@@ -1725,7 +1725,7 @@ glabel DBstealerworm_func_1734
 /* 17B4 */ lw     $t9, 0x38($sp)
 /* 17B8 */ addiu  $a1, $zero, 0x1
 /* 17BC */ lh     $a0, 0x39E($t9)
-/* 17C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 17C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 17C4 */ sw     $t0, 0x34($sp)
 /* 17C8 */ jalr   $t9
 /* 17CC */ nop
@@ -1755,14 +1755,14 @@ glabel DBstealerworm_func_1734
 /* 1828 */ lwc1   $f18, %lo(ro_2D4)($at)
 /* 182C */ add.s  $f4, $f16, $f18
 /* 1830 */ swc1   $f4, 0x298($s1)
-/* 1834 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1834 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1838 */ jalr   $t9
 /* 183C */ nop
 /* 1840 */ lw     $gp, 0x28($sp)
 /* 1844 */ b      .L1898
 /* 1848 */ lw     $t0, 0x34($sp)
 .L184C:
-/* 184C */ lw     $t9, GOT_func_80026128($gp)
+/* 184C */ lw     $t9, GOT_objSetAttack($gp)
 /* 1850 */ addiu  $a1, $zero, 0xA
 /* 1854 */ addiu  $a2, $zero, 0x1
 /* 1858 */ addiu  $a3, $zero, -0x1
@@ -1776,7 +1776,7 @@ glabel DBstealerworm_func_1734
 /* 1878 */ addiu  $t9, $zero, 0x1
 /* 187C */ or     $a0, $s0, $zero
 /* 1880 */ sb     $t9, 0x5E($t1)
-/* 1884 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1884 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1888 */ jalr   $t9
 /* 188C */ nop
 /* 1890 */ lw     $gp, 0x28($sp)
@@ -1874,7 +1874,7 @@ glabel DBstealerworm_func_19B0
 /* 19E8 */ lb     $v0, 0x272($s0)
 /* 19EC */ beql   $v0, $zero, .L1A14
 /* 19F0 */ lui    $at, 0x3E80
-/* 19F4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 19F4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 19F8 */ addiu  $a1, $zero, 0xE
 /* 19FC */ addiu  $a2, $zero, 0x0
 /* 1A00 */ jalr   $t9
@@ -1916,14 +1916,14 @@ glabel DBstealerworm_func_19B0
 /* 1A84 */ or     $a1, $zero, $zero
 /* 1A88 */ swc1   $f16, 0x0($v0)
 /* 1A8C */ lw     $t4, 0x34($sp)
-/* 1A90 */ lw     $t9, GOT_func_80014670($gp)
+/* 1A90 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1A94 */ lh     $a0, 0x39E($t4)
 /* 1A98 */ jalr   $t9
 /* 1A9C */ sw     $v0, 0x30($sp)
 /* 1AA0 */ lw     $gp, 0x28($sp)
 /* 1AA4 */ or     $a0, $s1, $zero
 /* 1AA8 */ addiu  $a1, $zero, 0x8
-/* 1AAC */ lw     $t9, GOT_func_80023D30($gp)
+/* 1AAC */ lw     $t9, GOT_objSetAnim($gp)
 /* 1AB0 */ addiu  $a2, $zero, 0x0
 /* 1AB4 */ or     $a3, $zero, $zero
 /* 1AB8 */ jalr   $t9
@@ -1984,13 +1984,13 @@ glabel DBstealerworm_func_1B50
 /* 1B88 */ lw     $t8, 0x3F4($t6)
 /* 1B8C */ beqz   $v0, .L1BA8
 /* 1B90 */ sw     $t8, 0x30($sp)
-/* 1B94 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1B94 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1B98 */ or     $a0, $s1, $zero
 /* 1B9C */ jalr   $t9
 /* 1BA0 */ nop
 /* 1BA4 */ lw     $gp, 0x28($sp)
 .L1BA8:
-/* 1BA8 */ lw     $t9, GOT_func_80026128($gp)
+/* 1BA8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1BAC */ or     $a0, $s1, $zero
 /* 1BB0 */ addiu  $a1, $zero, 0xA
 /* 1BB4 */ addiu  $a2, $zero, 0x1
@@ -2004,7 +2004,7 @@ glabel DBstealerworm_func_1B50
 /* 1BD4 */ addiu  $t1, $zero, 0x1
 /* 1BD8 */ or     $a0, $s1, $zero
 /* 1BDC */ sb     $t1, 0x5E($t2)
-/* 1BE0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1BE0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1BE4 */ jalr   $t9
 /* 1BE8 */ nop
 /* 1BEC */ lb     $t3, 0x272($s0)
@@ -2022,7 +2022,7 @@ glabel DBstealerworm_func_1B50
 /* 1C1C */ or     $a0, $s1, $zero
 /* 1C20 */ beql   $t4, $zero, .L1C78
 /* 1C24 */ addiu  $t6, $zero, 0x1
-/* 1C28 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1C28 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1C2C */ addiu  $a1, $zero, 0x6
 /* 1C30 */ addiu  $a2, $zero, 0x0
 /* 1C34 */ jalr   $t9
@@ -2035,7 +2035,7 @@ glabel DBstealerworm_func_1B50
 /* 1C4C */ or     $a0, $s1, $zero
 /* 1C50 */ beql   $t5, $zero, .L1C78
 /* 1C54 */ addiu  $t6, $zero, 0x1
-/* 1C58 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1C58 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1C5C */ addiu  $a1, $zero, 0x7
 /* 1C60 */ addiu  $a2, $zero, 0x0
 /* 1C64 */ jalr   $t9
@@ -2139,13 +2139,13 @@ glabel DBstealerworm_func_1DA4
 /* 1DD0 */ lb     $v0, 0x272($s1)
 /* 1DD4 */ beqz   $v0, .L1DF0
 /* 1DD8 */ nop
-/* 1DDC */ lw     $t9, GOT_func_8002674C($gp)
+/* 1DDC */ lw     $t9, GOT_objHitsOn($gp)
 /* 1DE0 */ or     $a0, $s0, $zero
 /* 1DE4 */ jalr   $t9
 /* 1DE8 */ nop
 /* 1DEC */ lw     $gp, 0x20($sp)
 .L1DF0:
-/* 1DF0 */ lw     $t9, GOT_func_80026128($gp)
+/* 1DF0 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1DF4 */ or     $a0, $s0, $zero
 /* 1DF8 */ addiu  $a1, $zero, 0xA
 /* 1DFC */ addiu  $a2, $zero, 0x1
@@ -2159,7 +2159,7 @@ glabel DBstealerworm_func_1DA4
 /* 1E1C */ addiu  $t8, $zero, 0x1
 /* 1E20 */ or     $a0, $s0, $zero
 /* 1E24 */ sb     $t8, 0x5E($t9)
-/* 1E28 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1E28 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1E2C */ jalr   $t9
 /* 1E30 */ nop
 /* 1E34 */ lw     $gp, 0x20($sp)
@@ -2169,7 +2169,7 @@ glabel DBstealerworm_func_1DA4
 /* 1E44 */ lwc1   $f4, %lo(ro_2E8)($at)
 /* 1E48 */ beqz   $t0, .L1E6C
 /* 1E4C */ swc1   $f4, 0x298($s1)
-/* 1E50 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1E50 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1E54 */ addiu  $a1, $zero, 0x5
 /* 1E58 */ addiu  $a2, $zero, 0x0
 /* 1E5C */ jalr   $t9
@@ -2203,13 +2203,13 @@ glabel DBstealerworm_func_1E8C
 /* 1EC0 */ lb     $t7, 0x272($s1)
 /* 1EC4 */ beqz   $t7, .L1EE0
 /* 1EC8 */ nop
-/* 1ECC */ lw     $t9, GOT_func_8002674C($gp)
+/* 1ECC */ lw     $t9, GOT_objHitsOn($gp)
 /* 1ED0 */ or     $a0, $s0, $zero
 /* 1ED4 */ jalr   $t9
 /* 1ED8 */ nop
 /* 1EDC */ lw     $gp, 0x30($sp)
 .L1EE0:
-/* 1EE0 */ lw     $t9, GOT_func_80026128($gp)
+/* 1EE0 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1EE4 */ or     $a0, $s0, $zero
 /* 1EE8 */ addiu  $a1, $zero, 0xA
 /* 1EEC */ addiu  $a2, $zero, 0x1
@@ -2223,7 +2223,7 @@ glabel DBstealerworm_func_1E8C
 /* 1F0C */ addiu  $t0, $zero, 0x1
 /* 1F10 */ or     $a0, $s0, $zero
 /* 1F14 */ sb     $t0, 0x5E($t1)
-/* 1F18 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1F18 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1F1C */ jalr   $t9
 /* 1F20 */ nop
 /* 1F24 */ lw     $gp, 0x30($sp)
@@ -2233,7 +2233,7 @@ glabel DBstealerworm_func_1E8C
 /* 1F34 */ lwc1   $f4, %lo(ro_2EC)($at)
 /* 1F38 */ beqz   $v0, .L1F5C
 /* 1F3C */ swc1   $f4, 0x298($s1)
-/* 1F40 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F40 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F44 */ addiu  $a1, $zero, 0xA
 /* 1F48 */ addiu  $a2, $zero, 0x0
 /* 1F4C */ jalr   $t9
@@ -2307,7 +2307,7 @@ glabel DBstealerworm_func_2010
 /* 2048 */ lb     $v1, 0x272($s0)
 /* 204C */ beqz   $v1, .L2074
 /* 2050 */ nop
-/* 2054 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2054 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2058 */ or     $a1, $zero, $zero
 /* 205C */ addiu  $a2, $zero, 0x0
 /* 2060 */ jalr   $t9
@@ -2323,7 +2323,7 @@ glabel DBstealerworm_func_2010
 /* 2084 */ lw     $a0, 0x14($v1)
 /* 2088 */ beqz   $a0, .L20D4
 /* 208C */ nop
-/* 2090 */ lw     $t9, GOT_func_8003168C($gp)
+/* 2090 */ lw     $t9, GOT_objSendMessage($gp)
 /* 2094 */ lw     $a2, 0x40($sp)
 /* 2098 */ addiu  $a3, $zero, 0x10
 /* 209C */ jalr   $t9
@@ -2331,7 +2331,7 @@ glabel DBstealerworm_func_2010
 /* 20A4 */ lw     $gp, 0x28($sp)
 /* 20A8 */ lw     $v1, 0x34($sp)
 /* 20AC */ addiu  $a1, $zero, 0x26
-/* 20B0 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 20B0 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 20B4 */ lw     $a0, 0x14($v1)
 /* 20B8 */ jalr   $t9
 /* 20BC */ nop
@@ -2341,7 +2341,7 @@ glabel DBstealerworm_func_2010
 /* 20CC */ sw     $zero, 0x14($v1)
 /* 20D0 */ sb     $t9, 0x18($v1)
 .L20D4:
-/* 20D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 20D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 20D8 */ jalr   $t9
 /* 20DC */ nop
 /* 20E0 */ lw     $a0, 0xC8($v0)
@@ -2517,7 +2517,7 @@ glabel DBstealerworm_func_2278
 .L2370:
 /* 2370 */ beqz   $v0, .L2394
 /* 2374 */ or     $a0, $s0, $zero
-/* 2378 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2378 */ lw     $t9, GOT_objSetAnim($gp)
 /* 237C */ addiu  $a1, $zero, 0x1
 /* 2380 */ addiu  $a2, $zero, 0x0
 /* 2384 */ jalr   $t9
@@ -2602,21 +2602,21 @@ glabel DBstealerworm_func_2278
 /* 24A8 */ mtc1   $at, $f6
 /* 24AC */ or     $a1, $zero, $zero
 /* 24B0 */ swc1   $f6, 0x0($v1)
-/* 24B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 24B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 24B8 */ lw     $t2, 0x3C($sp)
 /* 24BC */ jalr   $t9
 /* 24C0 */ lh     $a0, 0x39E($t2)
 /* 24C4 */ lw     $gp, 0x30($sp)
 /* 24C8 */ lw     $t3, 0x3C($sp)
 /* 24CC */ addiu  $a1, $zero, 0x1
-/* 24D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 24D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 24D4 */ lh     $a0, 0x39C($t3)
 /* 24D8 */ jalr   $t9
 /* 24DC */ nop
 /* 24E0 */ lw     $gp, 0x30($sp)
 /* 24E4 */ or     $a0, $s0, $zero
 /* 24E8 */ addiu  $a1, $zero, 0x8
-/* 24EC */ lw     $t9, GOT_func_80023D30($gp)
+/* 24EC */ lw     $t9, GOT_objSetAnim($gp)
 /* 24F0 */ addiu  $a2, $zero, 0x0
 /* 24F4 */ or     $a3, $zero, $zero
 /* 24F8 */ jalr   $t9
@@ -2694,7 +2694,7 @@ glabel DBstealerworm_func_25BC
 /* 260C */ lb     $t2, 0x272($s0)
 /* 2610 */ beqz   $t2, .L2648
 /* 2614 */ nop
-/* 2618 */ lw     $t9, GOT_func_8002674C($gp)
+/* 2618 */ lw     $t9, GOT_objHitsOn($gp)
 /* 261C */ lw     $a0, 0x38($sp)
 /* 2620 */ sw     $v1, 0x30($sp)
 /* 2624 */ jalr   $t9
@@ -2707,7 +2707,7 @@ glabel DBstealerworm_func_25BC
 /* 2640 */ lw     $gp, 0x20($sp)
 /* 2644 */ lw     $v1, 0x30($sp)
 .L2648:
-/* 2648 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 2648 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 264C */ lw     $a0, 0x38($sp)
 /* 2650 */ sw     $v1, 0x30($sp)
 /* 2654 */ jalr   $t9
@@ -2725,7 +2725,7 @@ glabel DBstealerworm_func_25BC
 /* 2684 */ addiu  $a1, $zero, 0xF
 /* 2688 */ beql   $t4, $zero, .L26F8
 /* 268C */ addiu  $t6, $zero, 0x1F
-/* 2690 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2690 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2694 */ addiu  $a2, $zero, 0x0
 /* 2698 */ or     $a3, $zero, $zero
 /* 269C */ jalr   $t9
@@ -2740,7 +2740,7 @@ glabel DBstealerworm_func_25BC
 /* 26BC */ addiu  $a1, $zero, 0x11
 /* 26C0 */ beqz   $t5, .L26E8
 /* 26C4 */ nop
-/* 26C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 26C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 26CC */ addiu  $a2, $zero, 0x0
 /* 26D0 */ or     $a3, $zero, $zero
 /* 26D4 */ jalr   $t9
@@ -2793,7 +2793,7 @@ glabel DBstealerworm_func_25BC
 .L2780:
 /* 2780 */ lbu    $t4, 0x18($v1)
 /* 2784 */ lw     $t6, GOT_data($gp)
-/* 2788 */ lw     $t9, GOT_func_8003159C($gp)
+/* 2788 */ lw     $t9, GOT_objIsInGroup($gp)
 /* 278C */ sll    $t5, $t4, 1
 /* 2790 */ addiu  $t6, $t6, %lo(data_E4)
 /* 2794 */ addu   $t7, $t5, $t6
@@ -2893,7 +2893,7 @@ glabel DBstealerworm_func_25BC
 /* 28EC */ nop
 /* 28F0 */ lw     $gp, 0x20($sp)
 .L28F4:
-/* 28F4 */ lw     $t9, GOT_func_8002493C($gp)
+/* 28F4 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 28F8 */ lw     $a0, 0x38($sp)
 /* 28FC */ lw     $a1, 0x278($s0)
 /* 2900 */ jalr   $t9
@@ -2935,14 +2935,14 @@ glabel DBstealerworm_func_2924
 /* 2988 */ addiu  $a1, $zero, 0x11
 /* 298C */ addiu  $a3, $zero, 0x12
 /* 2990 */ sw     $a0, 0x14($s0)
-/* 2994 */ lw     $t9, GOT_func_8003168C($gp)
+/* 2994 */ lw     $t9, GOT_objSendMessage($gp)
 /* 2998 */ lw     $a2, 0x28($sp)
 /* 299C */ jalr   $t9
 /* 29A0 */ nop
 /* 29A4 */ lw     $gp, 0x20($sp)
 /* 29A8 */ lw     $a0, 0x14($s0)
 /* 29AC */ addiu  $a1, $zero, 0x26
-/* 29B0 */ lw     $t9, GOT_func_80031080($gp)
+/* 29B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 29B4 */ jalr   $t9
 /* 29B8 */ nop
 /* 29BC */ mtc1   $zero, $f0
@@ -2953,7 +2953,7 @@ glabel DBstealerworm_func_2924
 /* 29CC */ sb     $t2, 0x341($s1)
 /* 29D0 */ beqz   $t3, .L29F4
 /* 29D4 */ lw     $a0, 0x28($sp)
-/* 29D8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 29D8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 29DC */ mfc1   $a2, $f0
 /* 29E0 */ addiu  $a1, $zero, 0x10
 /* 29E4 */ jalr   $t9
@@ -3004,7 +3004,7 @@ glabel DBstealerworm_func_2A30
 /* 2A88 */ andi   $t0, $t9, 0x200
 /* 2A8C */ beql   $t0, $zero, .L2AD0
 /* 2A90 */ lb     $t2, 0x272($s1)
-/* 2A94 */ lw     $t9, GOT_func_8003168C($gp)
+/* 2A94 */ lw     $t9, GOT_objSendMessage($gp)
 /* 2A98 */ lw     $a0, 0x14($s0)
 /* 2A9C */ lw     $a2, 0x28($sp)
 /* 2AA0 */ jalr   $t9
@@ -3012,7 +3012,7 @@ glabel DBstealerworm_func_2A30
 /* 2AA8 */ lw     $gp, 0x20($sp)
 /* 2AAC */ lw     $a0, 0x14($s0)
 /* 2AB0 */ addiu  $a1, $zero, 0x26
-/* 2AB4 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 2AB4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 2AB8 */ jalr   $t9
 /* 2ABC */ nop
 /* 2AC0 */ lw     $gp, 0x20($sp)
@@ -3024,7 +3024,7 @@ glabel DBstealerworm_func_2A30
 /* 2AD4 */ sb     $t1, 0x341($s1)
 /* 2AD8 */ beqz   $t2, .L2AFC
 /* 2ADC */ lw     $a0, 0x28($sp)
-/* 2AE0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2AE0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2AE4 */ mfc1   $a2, $f0
 /* 2AE8 */ addiu  $a1, $zero, 0x12
 /* 2AEC */ jalr   $t9
@@ -3143,7 +3143,7 @@ glabel DBstealerworm_func_2BF8
 /* 2C7C */ or     $a0, $zero, $zero
 /* 2C80 */ beql   $t8, $zero, .L2CCC
 /* 2C84 */ or     $v0, $zero, $zero
-/* 2C88 */ lw     $t9, GOT_func_80031700($gp)
+/* 2C88 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 2C8C */ or     $a2, $s0, $zero
 /* 2C90 */ lui    $a3, 0xE
 /* 2C94 */ jalr   $t9
@@ -3152,7 +3152,7 @@ glabel DBstealerworm_func_2BF8
 /* 2CA0 */ lw     $gp, 0x20($sp)
 /* 2CA4 */ bnez   $t0, .L2CC0
 /* 2CA8 */ nop
-/* 2CAC */ lw     $t9, GOT_func_80022338($gp)
+/* 2CAC */ lw     $t9, GOT_objDelete($gp)
 /* 2CB0 */ or     $a0, $s0, $zero
 /* 2CB4 */ jalr   $t9
 /* 2CB8 */ nop
@@ -3281,7 +3281,7 @@ glabel DBstealerworm_func_2DC4
 /* 2E70 */ lh     $a0, 0x0($t5)
 /* 2E74 */ beql   $a0, $zero, .L2EA4
 /* 2E78 */ lw     $t6, 0x2C8($s1)
-/* 2E7C */ lw     $t9, GOT_func_80031238($gp)
+/* 2E7C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 2E80 */ or     $a1, $s0, $zero
 /* 2E84 */ addiu  $a2, $sp, 0x38
 /* 2E88 */ jalr   $t9

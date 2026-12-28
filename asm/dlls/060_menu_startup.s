@@ -5,44 +5,44 @@
 dll_header 3, 1, 1
 dll_ctor   menu_startup_ctor
 dll_dtor   menu_startup_dtor
-dll_export menu_startup_func_2F0  # 0
+dll_export menuStartupUpdate  # 0
 dll_export menu_startup_func_4FC  # 1
-dll_export menu_startup_func_504  # 2
+dll_export menuStartupDraw  # 2
 dll_header_end
 
 dll_got
-got_import func_8000CB00, 0x10
+got_import fontLoad, 0x10
 got_import osMemSize, 0x14
 got_import func_8003CD7C, 0x18
 got_import gDLL_gametext, 0x1C
 got_import loadMenuDlls, 0x20
-got_import func_800141A4, 0x24
+got_import mainStartMap, 0x24
 got_import gDLL_amseq, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 got_import gDLL_camcontrol, 0x30
 got_import gDLL_gameplay, 0x34
-got_import func_8003DA40, 0x38
+got_import texFree, 0x38
 got_import mmFree, 0x3C
 got_import D_8008C958, 0x40
 got_import gDLL_screenfade, 0x44
-got_import func_8000F404, 0x48
-got_import func_8005D6C8, 0x4C
+got_import menuRequest, 0x48
+got_import viGetSize, 0x4C
 got_import fontSetWindowCoords, 0x50
-got_import func_8000E7D8, 0x54
-got_import func_8000DB50, 0x58
-got_import func_80037A14, 0x5C
+got_import fontClearWindow, 0x54
+got_import fontSetWindowFont, 0x58
+got_import rcpClearBuffers, 0x5C
 got_import func_8000E9D8, 0x60
 got_import fontSetWindowTextColour, 0x64
-got_import func_8000E49C, 0x68
+got_import fontAddText, 0x68
 got_import func_8003825C, 0x6C
-got_import gDLL_dll76, 0x70
+got_import gDLL_wavepic, 0x70
 got_import func_8000EA04, 0x74
-got_import func_8000EF18, 0x78
+got_import fontDrawWindow, 0x78
 dll_gp_relocs
     .word menu_startup_ctor
     .word menu_startup_dtor
-    .word menu_startup_func_2F0
-    .word menu_startup_func_504
+    .word menuStartupUpdate
+    .word menuStartupDraw
 dll_data_relocs
 dll_got_end
 
@@ -56,7 +56,7 @@ glabel menu_startup_ctor
 /* 0010 */ sw     $ra, 0x24($sp)
 /* 0014 */ sw     $gp, 0x20($sp)
 /* 0018 */ sw     $a0, 0x28($sp)
-/* 001C */ lw     $t9, GOT_func_8000CB00($gp)
+/* 001C */ lw     $t9, GOT_fontLoad($gp)
 /* 0020 */ or     $a0, $zero, $zero
 /* 0024 */ jalr   $t9
 /* 0028 */ nop
@@ -88,7 +88,7 @@ glabel menu_startup_ctor
 /* 0090 */ sw     $v0, %lo(bss_14)($at)
 .L94:
 /* 0094 */ lw     $at, GOT_bss($gp)
-/* 0098 */ lw     $t9, GOT_func_8000CB00($gp)
+/* 0098 */ lw     $t9, GOT_fontLoad($gp)
 /* 009C */ mtc1   $zero, $f4
 /* 00A0 */ sb     $zero, %lo(bss_4)($at)
 /* 00A4 */ lw     $at, GOT_bss($gp)
@@ -97,7 +97,7 @@ glabel menu_startup_ctor
 /* 00B0 */ swc1   $f4, %lo(bss_0)($at)
 /* 00B4 */ lw     $gp, 0x20($sp)
 /* 00B8 */ addiu  $a0, $zero, 0x5
-/* 00BC */ lw     $t9, GOT_func_8000CB00($gp)
+/* 00BC */ lw     $t9, GOT_fontLoad($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x20($sp)
@@ -107,7 +107,7 @@ glabel menu_startup_ctor
 /* 00D8 */ lw     $gp, 0x20($sp)
 /* 00DC */ addiu  $a0, $zero, 0x1
 /* 00E0 */ or     $a1, $zero, $zero
-/* 00E4 */ lw     $t9, GOT_func_800141A4($gp)
+/* 00E4 */ lw     $t9, GOT_mainStartMap($gp)
 /* 00E8 */ lw     $at, GOT_data($gp)
 /* 00EC */ addiu  $a2, $zero, -0x1
 /* 00F0 */ addiu  $a3, $zero, -0x1
@@ -128,7 +128,7 @@ glabel menu_startup_ctor
 /* 012C */ lw     $gp, 0x20($sp)
 /* 0130 */ addiu  $a0, $zero, 0x44F
 /* 0134 */ addiu  $a1, $zero, 0x1
-/* 0138 */ lw     $t9, GOT_func_80014670($gp)
+/* 0138 */ lw     $t9, GOT_bitTableSet($gp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x20($sp)
@@ -206,29 +206,29 @@ glabel menu_startup_dtor
 /* 0258 */ lbu    $t6, %lo(data_4)($t6)
 /* 025C */ bne    $t6, $at, .L27C
 /* 0260 */ nop
-/* 0264 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0264 */ lw     $t9, GOT_texFree($gp)
 /* 0268 */ lw     $a0, GOT_data($gp)
 /* 026C */ jalr   $t9
 /* 0270 */ lw     $a0, %lo(data_10)($a0)
 /* 0274 */ b      .L2CC
 /* 0278 */ lw     $gp, 0x18($sp)
 .L27C:
-/* 027C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 027C */ lw     $t9, GOT_texFree($gp)
 /* 0280 */ lw     $a0, GOT_data($gp)
 /* 0284 */ jalr   $t9
 /* 0288 */ lw     $a0, %lo(data_8)($a0)
 /* 028C */ lw     $gp, 0x18($sp)
-/* 0290 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0290 */ lw     $t9, GOT_texFree($gp)
 /* 0294 */ lw     $a0, GOT_data($gp)
 /* 0298 */ jalr   $t9
 /* 029C */ lw     $a0, %lo(data_C)($a0)
 /* 02A0 */ lw     $gp, 0x18($sp)
-/* 02A4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 02A4 */ lw     $t9, GOT_texFree($gp)
 /* 02A8 */ lw     $a0, GOT_bss($gp)
 /* 02AC */ jalr   $t9
 /* 02B0 */ lw     $a0, %lo(bss_18)($a0)
 /* 02B4 */ lw     $gp, 0x18($sp)
-/* 02B8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 02B8 */ lw     $t9, GOT_texFree($gp)
 /* 02BC */ lw     $a0, GOT_bss($gp)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ lw     $a0, %lo(bss_1C)($a0)
@@ -244,8 +244,9 @@ glabel menu_startup_dtor
 /* 02E8 */ jr     $ra
 /* 02EC */ nop
 
+# Per frame: times, fades and the change to the next screen.
 # export 0
-glabel menu_startup_func_2F0
+glabel menuStartupUpdate
 /* 02F0 */ lui    $gp, 0x0
 /* 02F4 */ ori    $gp, $gp, 0x0
 /* 02F8 */ nop
@@ -375,7 +376,7 @@ glabel menu_startup_func_2F0
 /* 04CC */ sb     $zero, 0x0($v0)
 /* 04D0 */ addiu  $a0, $zero, 0x3
 /* 04D4 */ swc1   $f16, 0x0($t0)
-/* 04D8 */ lw     $t9, GOT_func_8000F404($gp)
+/* 04D8 */ lw     $t9, GOT_menuRequest($gp)
 /* 04DC */ jalr   $t9
 /* 04E0 */ nop
 /* 04E4 */ lw     $gp, 0x18($sp)
@@ -391,8 +392,9 @@ glabel menu_startup_func_4FC
 /* 04FC */ jr     $ra
 /* 0500 */ nop
 
+# Draws the first screens.
 # export 2
-glabel menu_startup_func_504
+glabel menuStartupDraw
 /* 0504 */ lui    $gp, 0x0
 /* 0508 */ ori    $gp, $gp, 0x0
 /* 050C */ nop
@@ -403,13 +405,13 @@ glabel menu_startup_func_504
 /* 0520 */ sw     $a1, 0x64($sp)
 /* 0524 */ sw     $a2, 0x68($sp)
 /* 0528 */ lw     $t6, GOT_data($gp)
-/* 052C */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 052C */ lw     $t9, GOT_viGetSize($gp)
 /* 0530 */ lw     $t6, %lo(data_18)($t6)
 /* 0534 */ jalr   $t9
 /* 0538 */ sw     $t6, 0x5C($sp)
 /* 053C */ lw     $gp, 0x38($sp)
 /* 0540 */ sw     $v0, 0x48($sp)
-/* 0544 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0544 */ lw     $t9, GOT_viGetSize($gp)
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ lw     $gp, 0x38($sp)
@@ -425,19 +427,19 @@ glabel menu_startup_func_504
 /* 0578 */ or     $a2, $zero, $zero
 /* 057C */ lw     $gp, 0x38($sp)
 /* 0580 */ addiu  $a0, $zero, 0x2
-/* 0584 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0584 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 0588 */ jalr   $t9
 /* 058C */ nop
 /* 0590 */ lw     $gp, 0x38($sp)
 /* 0594 */ addiu  $a0, $zero, 0x2
 /* 0598 */ or     $a1, $zero, $zero
-/* 059C */ lw     $t9, GOT_func_8000DB50($gp)
+/* 059C */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ nop
 /* 05A8 */ lw     $gp, 0x38($sp)
 /* 05AC */ lw     $a0, 0x60($sp)
 /* 05B0 */ lw     $a1, 0x64($sp)
-/* 05B4 */ lw     $t9, GOT_func_80037A14($gp)
+/* 05B4 */ lw     $t9, GOT_rcpClearBuffers($gp)
 /* 05B8 */ addiu  $a2, $zero, 0x1
 /* 05BC */ jalr   $t9
 /* 05C0 */ nop
@@ -467,7 +469,7 @@ glabel menu_startup_func_504
 /* 0620 */ addiu  $t4, $zero, 0x1
 /* 0624 */ addiu  $t5, $zero, 0x4
 /* 0628 */ lw     $t2, GOT_bss($gp)
-/* 062C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 062C */ lw     $t9, GOT_fontAddText($gp)
 /* 0630 */ addiu  $a0, $zero, 0x2
 /* 0634 */ lw     $t2, %lo(bss_14)($t2)
 /* 0638 */ addiu  $a1, $zero, 0x140
@@ -488,7 +490,7 @@ glabel menu_startup_func_504
 /* 0674 */ lw     $t7, 0x8($t6)
 /* 0678 */ lw     $a3, 0x4($t7)
 /* 067C */ sw     $t9, 0x14($sp)
-/* 0680 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0680 */ lw     $t9, GOT_fontAddText($gp)
 /* 0684 */ sw     $t8, 0x10($sp)
 /* 0688 */ jalr   $t9
 /* 068C */ nop
@@ -496,7 +498,7 @@ glabel menu_startup_func_504
 /* 0694 */ lw     $a2, 0x50($sp)
 /* 0698 */ addiu  $t2, $zero, 0x1
 /* 069C */ lw     $t0, GOT_bss($gp)
-/* 06A0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 06A0 */ lw     $t9, GOT_fontAddText($gp)
 /* 06A4 */ addiu  $t3, $zero, 0x4
 /* 06A8 */ lw     $t0, %lo(bss_14)($t0)
 /* 06AC */ addiu  $a0, $zero, 0x2
@@ -511,7 +513,7 @@ glabel menu_startup_func_504
 /* 06D0 */ addiu  $t6, $zero, 0x1
 /* 06D4 */ addiu  $t7, $zero, 0x4
 /* 06D8 */ lw     $t4, GOT_bss($gp)
-/* 06DC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 06DC */ lw     $t9, GOT_fontAddText($gp)
 /* 06E0 */ addiu  $a0, $zero, 0x2
 /* 06E4 */ lw     $t4, %lo(bss_14)($t4)
 /* 06E8 */ addiu  $a1, $zero, 0x140
@@ -532,7 +534,7 @@ glabel menu_startup_func_504
 /* 0724 */ addiu  $a2, $a2, 0x164
 /* 0728 */ lw     $t9, 0x8($t8)
 /* 072C */ lw     $a3, 0x10($t9)
-/* 0730 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0730 */ lw     $t9, GOT_fontAddText($gp)
 /* 0734 */ sw     $t1, 0x14($sp)
 /* 0738 */ sw     $t0, 0x10($sp)
 /* 073C */ jalr   $t9
@@ -553,12 +555,12 @@ glabel menu_startup_func_504
 /* 0778 */ b      .LCBC
 /* 077C */ lw     $gp, 0x38($sp)
 .L780:
-/* 0780 */ lw     $t3, GOT_gDLL_dll76($gp)
+/* 0780 */ lw     $t3, GOT_gDLL_wavepic($gp)
 /* 0784 */ lw     $a0, 0x60($sp)
 /* 0788 */ lw     $a1, 0x64($sp)
 /* 078C */ lw     $t3, 0x0($t3)
 /* 0790 */ lw     $t4, 0x0($t3)
-/* 0794 */ lw     $t9, 0xC($t4)  # gDLL_dll76[2]
+/* 0794 */ lw     $t9, 0xC($t4)  # gDLL_wavepic[2]
 /* 0798 */ jalr   $t9
 /* 079C */ nop
 /* 07A0 */ lw     $gp, 0x38($sp)
@@ -590,7 +592,7 @@ glabel menu_startup_func_504
 /* 0808 */ addiu  $t0, $zero, 0x1
 /* 080C */ addiu  $a0, $zero, 0x2
 /* 0810 */ lw     $t7, GOT_bss($gp)
-/* 0814 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0814 */ lw     $t9, GOT_fontAddText($gp)
 /* 0818 */ addiu  $a1, $zero, 0x39
 /* 081C */ lw     $t7, %lo(bss_14)($t7)
 /* 0820 */ addiu  $a2, $zero, 0x36
@@ -603,7 +605,7 @@ glabel menu_startup_func_504
 /* 083C */ addiu  $t3, $zero, 0x1
 /* 0840 */ addiu  $a0, $zero, 0x2
 /* 0844 */ lw     $t1, GOT_bss($gp)
-/* 0848 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0848 */ lw     $t9, GOT_fontAddText($gp)
 /* 084C */ addiu  $a1, $zero, 0xB3
 /* 0850 */ lw     $t1, %lo(bss_14)($t1)
 /* 0854 */ addiu  $a2, $zero, 0x58
@@ -621,7 +623,7 @@ glabel menu_startup_func_504
 /* 0884 */ lw     $t4, %lo(bss_14)($t4)
 /* 0888 */ lw     $t9, 0x8($t4)
 /* 088C */ lw     $a3, 0x8($t9)
-/* 0890 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0890 */ lw     $t9, GOT_fontAddText($gp)
 /* 0894 */ sw     $zero, 0x14($sp)
 /* 0898 */ sw     $t5, 0x10($sp)
 /* 089C */ jalr   $t9
@@ -630,7 +632,7 @@ glabel menu_startup_func_504
 /* 08A8 */ addiu  $t8, $zero, 0x1
 /* 08AC */ addiu  $a0, $zero, 0x2
 /* 08B0 */ lw     $t6, GOT_bss($gp)
-/* 08B4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 08B4 */ lw     $t9, GOT_fontAddText($gp)
 /* 08B8 */ addiu  $a1, $zero, 0x39
 /* 08BC */ lw     $t6, %lo(bss_14)($t6)
 /* 08C0 */ addiu  $a2, $zero, 0xDE
@@ -643,7 +645,7 @@ glabel menu_startup_func_504
 /* 08DC */ addiu  $t2, $zero, 0x1
 /* 08E0 */ addiu  $a0, $zero, 0x2
 /* 08E4 */ lw     $t0, GOT_bss($gp)
-/* 08E8 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 08E8 */ lw     $t9, GOT_fontAddText($gp)
 /* 08EC */ addiu  $a1, $zero, 0x39
 /* 08F0 */ lw     $t0, %lo(bss_14)($t0)
 /* 08F4 */ addiu  $a2, $zero, 0x17D
@@ -698,7 +700,7 @@ glabel menu_startup_func_504
 /* 09B4 */ addiu  $t7, $sp, 0x5C
 /* 09B8 */ bnez   $t9, .LA24
 /* 09BC */ ori    $t8, $zero, 0xE002
-/* 09C0 */ lw     $t2, GOT_gDLL_dll76($gp)
+/* 09C0 */ lw     $t2, GOT_gDLL_wavepic($gp)
 /* 09C4 */ mtc1   $at, $f14
 /* 09C8 */ sb     $t5, 0x0($v1)
 /* 09CC */ lw     $t2, 0x0($t2)
@@ -715,7 +717,7 @@ glabel menu_startup_func_504
 /* 09F8 */ lw     $t3, 0x0($t2)
 /* 09FC */ addiu  $a0, $zero, 0x41A
 /* 0A00 */ addiu  $a1, $zero, 0x2C9
-/* 0A04 */ lw     $t9, 0x4($t3)  # gDLL_dll76[0]
+/* 0A04 */ lw     $t9, 0x4($t3)  # gDLL_wavepic[0]
 /* 0A08 */ addiu  $a2, $zero, 0xF
 /* 0A0C */ addiu  $a3, $zero, -0x1D6
 /* 0A10 */ jalr   $t9
@@ -907,7 +909,7 @@ glabel menu_startup_func_504
 /* 0CB4 */ sw     $zero, 0x1C($sp)
 /* 0CB8 */ lw     $gp, 0x38($sp)
 .LCBC:
-/* 0CBC */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0CBC */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0CC0 */ lw     $a0, 0x60($sp)
 /* 0CC4 */ or     $a1, $zero, $zero
 /* 0CC8 */ or     $a2, $zero, $zero

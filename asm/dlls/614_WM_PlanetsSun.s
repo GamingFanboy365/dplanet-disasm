@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80023A18, 0x14
+got_import objSetModelNo, 0x14
 got_import vec3fRotate, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80035000, 0x20
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word WM_PlanetsSun_setup
     .word WM_PlanetsSun_control
@@ -112,7 +112,7 @@ glabel WM_PlanetsSun_setup
 /* 0120 */ swc1   $f6, 0x14($s0)
 /* 0124 */ lwc1   $f10, 0x14($s1)
 /* 0128 */ swc1   $f10, 0x18($s0)
-/* 012C */ lw     $t9, GOT_func_80023A18($gp)
+/* 012C */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0130 */ lh     $a1, 0x1A($s2)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
@@ -237,7 +237,7 @@ glabel WM_PlanetsSun_print
 /* 02F0 */ lui    $at, 0x3F80
 /* 02F4 */ beql   $t6, $zero, .L318
 /* 02F8 */ lw     $ra, 0x24($sp)
-/* 02FC */ lw     $t9, GOT_func_80035000($gp)
+/* 02FC */ lw     $t9, GOT_objDrawModel($gp)
 /* 0300 */ mtc1   $at, $f18
 /* 0304 */ sw     $t7, 0x10($sp)
 /* 0308 */ jalr   $t9

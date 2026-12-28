@@ -17,31 +17,31 @@ dll_header_end
 dll_got
 got_import menuSet, 0x10
 got_import D_8008CA24, 0x14
-got_import func_80035000, 0x18
-got_import func_80031F6C, 0x1C
+got_import objDrawModel, 0x18
+got_import objGetAttachPoint, 0x1C
 got_import gDLL_waterfx, 0x20
 got_import gDLL_partfx, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80022338, 0x2C
+got_import objDelete, 0x2C
 got_import func_80014A80, 0x30
-got_import func_80023914, 0x34
+got_import objGetPlayer, 0x34
 got_import gDLL_newday, 0x38
 got_import mathRnd, 0x3C
-got_import func_80000450, 0x40
-got_import func_80023D30, 0x44
-got_import func_80024D74, 0x48
+got_import envLightFxStart, 0x40
+got_import objSetAnim, 0x44
+got_import objSetBlendTime, 0x48
 got_import D_8008C950, 0x4C
-got_import func_8001125C, 0x50
-got_import func_800147EC, 0x54
-got_import func_80031DD8, 0x58
+got_import joyMaskButtons, 0x50
+got_import bitTableGet, 0x54
+got_import objGetAngleTo, 0x58
 got_import gDLL_animseq, 0x5C
-got_import func_80014670, 0x60
-got_import func_80024108, 0x64
+got_import bitTableSet, 0x60
+got_import objAdvanceAnim, 0x64
 got_import func_80034B54, 0x68
-got_import func_80034BC0, 0x6C
-got_import func_80032A08, 0x70
-got_import func_800233F4, 0x74
-got_import func_800213EC, 0x78
+got_import objUpdateJawSound, 0x6C
+got_import objBlinkEyes, 0x70
+got_import objNewPlacement, 0x74
+got_import objCreate, 0x78
 got_import vec3fRotate, 0x7C
 dll_gp_relocs
     .word GPBoneHead_setup
@@ -198,7 +198,7 @@ glabel GPBoneHead_print
 /* 01E4 */ lw     $t7, 0x60($sp)
 /* 01E8 */ beqz   $t6, .L324
 /* 01EC */ lui    $at, 0x3F80
-/* 01F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 01F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01F4 */ mtc1   $at, $f4
 /* 01F8 */ or     $a0, $s0, $zero
 /* 01FC */ sw     $t7, 0x10($sp)
@@ -219,7 +219,7 @@ glabel GPBoneHead_print
 /* 0238 */ or     $a0, $s0, $zero
 /* 023C */ beqz   $v0, .L324
 /* 0240 */ addiu  $a1, $v0, 0x1
-/* 0244 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0244 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0248 */ addiu  $t0, $sp, 0x48
 /* 024C */ sw     $t0, 0x10($sp)
 /* 0250 */ addiu  $a2, $sp, 0x40
@@ -318,7 +318,7 @@ glabel GPBoneHead_free
 /* 03A4 */ lw     $a0, 0x50C($s1)
 /* 03A8 */ beql   $a0, $zero, .L3C4
 /* 03AC */ addiu  $s0, $s0, 0x4
-/* 03B0 */ lw     $t9, GOT_func_80022338($gp)
+/* 03B0 */ lw     $t9, GOT_objDelete($gp)
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ lw     $gp, 0x20($sp)
@@ -373,7 +373,7 @@ glabel GPBoneHead_func_41C
 /* 0458 */ sw     $s2, 0x24($sp)
 /* 045C */ sw     $s1, 0x20($sp)
 /* 0460 */ sw     $a1, 0x7C($sp)
-/* 0464 */ lw     $t9, GOT_func_80023914($gp)
+/* 0464 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0468 */ lw     $s2, 0xB8($s5)
 /* 046C */ jalr   $t9
 /* 0470 */ nop
@@ -619,7 +619,7 @@ glabel GPBoneHead_func_6E8
 /* 07DC */ or     $a0, $s1, $zero
 /* 07E0 */ ori    $t1, $t0, 0x5
 /* 07E4 */ sb     $t1, 0x916($s0)
-/* 07E8 */ lw     $t9, GOT_func_80000450($gp)
+/* 07E8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 07EC */ sw     $zero, 0x14($sp)
 /* 07F0 */ sw     $zero, 0x10($sp)
 /* 07F4 */ or     $a1, $s1, $zero
@@ -664,7 +664,7 @@ glabel GPBoneHead_func_6E8
 /* 0888 */ or     $a3, $zero, $zero
 /* 088C */ ori    $t3, $t2, 0x10
 /* 0890 */ sb     $t3, 0xAF($s1)
-/* 0894 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0894 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0898 */ jalr   $t9
 /* 089C */ nop
 /* 08A0 */ lbu    $t4, 0x4A9($s0)
@@ -708,7 +708,7 @@ glabel GPBoneHead_func_6E8
 /* 092C */ addiu  $a2, $zero, 0x0
 /* 0930 */ or     $a3, $zero, $zero
 /* 0934 */ swc1   $f6, 0x67C($s0)
-/* 0938 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0938 */ lw     $t9, GOT_objSetAnim($gp)
 /* 093C */ jalr   $t9
 /* 0940 */ nop
 /* 0944 */ lw     $gp, 0x28($sp)
@@ -763,13 +763,13 @@ glabel GPBoneHead_func_6E8
 /* 0A00 */ or     $a0, $s1, $zero
 /* 0A04 */ addiu  $a1, $zero, 0x14
 /* 0A08 */ swc1   $f8, 0x67C($s0)
-/* 0A0C */ lw     $t9, GOT_func_80024D74($gp)
+/* 0A0C */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
 /* 0A18 */ lw     $gp, 0x28($sp)
 /* 0A1C */ or     $a0, $s1, $zero
 /* 0A20 */ or     $a1, $zero, $zero
-/* 0A24 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A24 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A28 */ addiu  $a2, $zero, 0x0
 /* 0A2C */ or     $a3, $zero, $zero
 /* 0A30 */ jalr   $t9
@@ -777,7 +777,7 @@ glabel GPBoneHead_func_6E8
 /* 0A38 */ lw     $gp, 0x28($sp)
 /* 0A3C */ or     $a0, $s1, $zero
 /* 0A40 */ or     $a1, $s1, $zero
-/* 0A44 */ lw     $t9, GOT_func_80000450($gp)
+/* 0A44 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0A48 */ addiu  $a2, $zero, 0x239
 /* 0A4C */ or     $a3, $zero, $zero
 /* 0A50 */ sw     $zero, 0x10($sp)
@@ -812,7 +812,7 @@ glabel GPBoneHead_func_6E8
 /* 0AB4 */ andi   $t7, $t6, 0x1
 /* 0AB8 */ beqz   $t7, .LCE8
 /* 0ABC */ nop
-/* 0AC0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0AC0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0AC4 */ or     $a0, $zero, $zero
 /* 0AC8 */ ori    $a1, $zero, 0x8000
 /* 0ACC */ jalr   $t9
@@ -831,7 +831,7 @@ glabel GPBoneHead_func_6E8
 /* 0B00 */ b      .LB48
 /* 0B04 */ nop
 .LB08:
-/* 0B08 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B08 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B0C */ addiu  $a0, $zero, 0x7A6
 /* 0B10 */ jalr   $t9
 /* 0B14 */ nop
@@ -907,7 +907,7 @@ glabel GPBoneHead_func_6E8
 /* 0C10 */ andi   $t0, $t8, 0xFF0F
 /* 0C14 */ or     $t1, $t7, $t0
 /* 0C18 */ sb     $t1, 0x917($s0)
-/* 0C1C */ lw     $t9, GOT_func_80023914($gp)
+/* 0C1C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C20 */ sw     $a3, 0x78($sp)
 /* 0C24 */ sw     $v1, 0x70($sp)
 /* 0C28 */ jalr   $t9
@@ -915,7 +915,7 @@ glabel GPBoneHead_func_6E8
 /* 0C30 */ lw     $gp, 0x28($sp)
 /* 0C34 */ or     $a0, $s1, $zero
 /* 0C38 */ or     $a1, $v0, $zero
-/* 0C3C */ lw     $t9, GOT_func_80031DD8($gp)
+/* 0C3C */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 0C40 */ or     $a2, $zero, $zero
 /* 0C44 */ jalr   $t9
 /* 0C48 */ nop
@@ -942,7 +942,7 @@ glabel GPBoneHead_func_6E8
 .LC9C:
 /* 0C9C */ bnez   $a3, .LCC0
 /* 0CA0 */ nop
-/* 0CA4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0CA4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0CA8 */ addiu  $a0, $zero, 0x7A5
 /* 0CAC */ addiu  $a1, $zero, 0x1
 /* 0CB0 */ jalr   $t9
@@ -973,7 +973,7 @@ glabel GPBoneHead_func_6E8
 /* 0D0C */ nop
 /* 0D10 */ add.s  $f10, $f10, $f16
 .LD14:
-/* 0D14 */ lw     $t9, GOT_func_80024108($gp)
+/* 0D14 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0D18 */ mfc1   $a2, $f10
 /* 0D1C */ addiu  $a3, $sp, 0x44
 /* 0D20 */ jalr   $t9
@@ -993,7 +993,7 @@ glabel GPBoneHead_func_6E8
 .LD58:
 /* 0D58 */ bnel   $v0, $at, .LD8C
 /* 0D5C */ lbu    $t4, 0xAF($s1)
-/* 0D60 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D60 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D64 */ addiu  $a1, $zero, 0x15
 /* 0D68 */ addiu  $a2, $zero, 0x0
 /* 0D6C */ jalr   $t9
@@ -1029,7 +1029,7 @@ glabel GPBoneHead_func_6E8
 /* 0DDC */ or     $a0, $s1, $zero
 /* 0DE0 */ beq    $v1, $at, .LE30
 /* 0DE4 */ addiu  $a2, $zero, 0x0
-/* 0DE8 */ lw     $t9, GOT_func_80024D74($gp)
+/* 0DE8 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0DEC */ or     $a0, $s1, $zero
 /* 0DF0 */ addiu  $a1, $zero, 0xA
 /* 0DF4 */ jalr   $t9
@@ -1037,7 +1037,7 @@ glabel GPBoneHead_func_6E8
 /* 0DFC */ lw     $gp, 0x28($sp)
 /* 0E00 */ or     $a0, $s1, $zero
 /* 0E04 */ lw     $a1, 0x74($sp)
-/* 0E08 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E08 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E0C */ addiu  $a2, $zero, 0x0
 /* 0E10 */ or     $a3, $zero, $zero
 /* 0E14 */ jalr   $t9
@@ -1049,7 +1049,7 @@ glabel GPBoneHead_func_6E8
 /* 0E2C */ sb     $t1, 0x916($s0)
 .LE30:
 /* 0E30 */ lw     $t2, GOT_data($gp)
-/* 0E34 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E34 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E38 */ or     $a3, $zero, $zero
 /* 0E3C */ addiu  $t2, $t2, %lo(data_3C)
 /* 0E40 */ addu   $t3, $v0, $t2
@@ -1090,7 +1090,7 @@ glabel GPBoneHead_func_6E8
 /* 0EC8 */ or     $a3, $zero, $zero
 /* 0ECC */ lw     $gp, 0x28($sp)
 .LED0:
-/* 0ED0 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 0ED0 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 0ED4 */ or     $a0, $s1, $zero
 /* 0ED8 */ addiu  $a1, $s0, 0x4DC
 /* 0EDC */ jalr   $t9
@@ -1098,7 +1098,7 @@ glabel GPBoneHead_func_6E8
 /* 0EE4 */ lw     $gp, 0x28($sp)
 /* 0EE8 */ or     $a0, $s1, $zero
 /* 0EEC */ addiu  $a1, $s0, 0x4B8
-/* 0EF0 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0EF0 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0EF4 */ jalr   $t9
 /* 0EF8 */ nop
 /* 0EFC */ lw     $gp, 0x28($sp)
@@ -1163,7 +1163,7 @@ glabel GPBoneHead_func_F18
 /* 0FD8 */ sw     $t5, 0xC($t1)
 /* 0FDC */ sh     $at, 0x10($t1)
 .LFE0:
-/* 0FE0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0FE0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0FE4 */ addiu  $a0, $zero, 0x30
 /* 0FE8 */ addiu  $a1, $zero, 0x49
 /* 0FEC */ jalr   $t9
@@ -1214,7 +1214,7 @@ glabel GPBoneHead_func_F18
 /* 10A0 */ lw     $t1, 0x0($s0)
 /* 10A4 */ lbu    $t3, 0x2($s1)
 /* 10A8 */ sb     $t3, 0x2A($t1)
-/* 10AC */ lw     $t9, GOT_func_800213EC($gp)
+/* 10AC */ lw     $t9, GOT_objCreate($gp)
 /* 10B0 */ lb     $a2, 0xAC($s4)
 /* 10B4 */ lw     $a0, 0x0($s0)
 /* 10B8 */ jalr   $t9
@@ -1275,7 +1275,7 @@ glabel GPBoneHead_func_1110
 /* 118C */ lhu    $at, 0x10($t7)
 /* 1190 */ sw     $t0, 0xC($t6)
 /* 1194 */ sh     $at, 0x10($t6)
-/* 1198 */ lw     $t9, GOT_func_80023914($gp)
+/* 1198 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 119C */ jalr   $t9
 /* 11A0 */ nop
 /* 11A4 */ lw     $t1, 0xCC($sp)

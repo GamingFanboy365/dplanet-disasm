@@ -15,18 +15,18 @@ dll_export DFP_ObjCreator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_800233F4, 0x18
-got_import func_800213EC, 0x1C
+got_import objNewPlacement, 0x18
+got_import objCreate, 0x1C
 got_import vec3fRotate, 0x20
 got_import dllLoad, 0x24
 got_import dllFree, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_partfx, 0x34
 got_import mathRnd, 0x38
-got_import func_80022338, 0x3C
+got_import objDelete, 0x3C
 dll_gp_relocs
     .word DFP_ObjCreator_control
     .word DFP_ObjCreator_update
@@ -98,14 +98,14 @@ glabel DFP_ObjCreator_control
 /* 00C4 */ lw     $t7, 0xE0($s1)
 /* 00C8 */ bnel   $t7, $zero, .LCA8
 /* 00CC */ lw     $ra, 0x34($sp)
-/* 00D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D4 */ lh     $a0, 0xC($s2)
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ beqz   $v0, .LCA4
 /* 00E4 */ lw     $gp, 0x30($sp)
 /* 00E8 */ lb     $a0, 0x1F($s0)
-/* 00EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F0 */ sll    $t8, $a0, 1
 /* 00F4 */ jalr   $t9
 /* 00F8 */ addiu  $a0, $t8, 0x798
@@ -127,7 +127,7 @@ glabel DFP_ObjCreator_control
 /* 0138 */ lw     $gp, 0x30($sp)
 /* 013C */ addiu  $v1, $zero, 0x1
 /* 0140 */ sw     $v1, 0xE0($s1)
-/* 0144 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0144 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0148 */ addiu  $a0, $zero, 0x24
 /* 014C */ addiu  $a1, $zero, 0x4DD
 /* 0150 */ jalr   $t9
@@ -163,7 +163,7 @@ glabel DFP_ObjCreator_control
 /* 01C8 */ lh     $t1, 0x0($s1)
 /* 01CC */ sra    $t2, $t1, 8
 /* 01D0 */ sb     $t2, 0x18($v0)
-/* 01D4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 01D4 */ lw     $t9, GOT_objCreate($gp)
 /* 01D8 */ lw     $t3, 0x30($s1)
 /* 01DC */ lb     $a2, 0xAC($s1)
 /* 01E0 */ jalr   $t9
@@ -196,7 +196,7 @@ glabel DFP_ObjCreator_control
 /* 024C */ lw     $gp, 0x30($sp)
 /* 0250 */ addiu  $a0, $zero, 0x24
 /* 0254 */ addiu  $a1, $zero, 0x4DD
-/* 0258 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0258 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lwc1   $f18, 0x8($s0)
@@ -228,7 +228,7 @@ glabel DFP_ObjCreator_control
 /* 02CC */ lh     $t4, 0x0($s1)
 /* 02D0 */ sra    $t5, $t4, 8
 /* 02D4 */ sb     $t5, 0x18($v0)
-/* 02D8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 02D8 */ lw     $t9, GOT_objCreate($gp)
 /* 02DC */ lw     $t6, 0x30($s1)
 /* 02E0 */ lb     $a2, 0xAC($s1)
 /* 02E4 */ jalr   $t9
@@ -267,7 +267,7 @@ glabel DFP_ObjCreator_control
 /* 0364 */ lw     $t1, 0xE0($s1)
 /* 0368 */ bnel   $t1, $zero, .L474
 /* 036C */ lh     $v0, 0x18($s2)
-/* 0370 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0370 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0374 */ lh     $a0, 0xC($s2)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
@@ -325,7 +325,7 @@ glabel DFP_ObjCreator_control
 /* 044C */ addiu  $v1, $zero, 0x1
 /* 0450 */ sh     $v1, 0x18($s2)
 /* 0454 */ sw     $v1, 0xE0($s1)
-/* 0458 */ lw     $t9, GOT_func_80014670($gp)
+/* 0458 */ lw     $t9, GOT_bitTableSet($gp)
 /* 045C */ lh     $a0, 0xC($s2)
 /* 0460 */ or     $a1, $zero, $zero
 /* 0464 */ jalr   $t9
@@ -352,7 +352,7 @@ glabel DFP_ObjCreator_control
 .L4B0:
 /* 04B0 */ bgtzl  $t7, .LCA8
 /* 04B4 */ lw     $ra, 0x34($sp)
-/* 04B8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 04B8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 04BC */ addiu  $a0, $zero, 0x38
 /* 04C0 */ addiu  $a1, $zero, 0x427
 /* 04C4 */ jalr   $t9
@@ -393,7 +393,7 @@ glabel DFP_ObjCreator_control
 /* 0550 */ sb     $a3, 0x2E($v0)
 /* 0554 */ sh     $t9, 0x34($v0)
 /* 0558 */ sb     $zero, 0x32($v0)
-/* 055C */ lw     $t9, GOT_func_800213EC($gp)
+/* 055C */ lw     $t9, GOT_objCreate($gp)
 /* 0560 */ lw     $t1, 0x30($s1)
 /* 0564 */ lb     $a2, 0xAC($s1)
 /* 0568 */ jalr   $t9
@@ -412,7 +412,7 @@ glabel DFP_ObjCreator_control
 /* 0594 */ lw     $t4, 0xE0($s1)
 /* 0598 */ bnel   $t4, $zero, .L68C
 /* 059C */ lh     $v0, 0x18($s2)
-/* 05A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05A4 */ lh     $a0, 0xC($s2)
 /* 05A8 */ jalr   $t9
 /* 05AC */ nop
@@ -491,7 +491,7 @@ glabel DFP_ObjCreator_control
 .L6C8:
 /* 06C8 */ bgtzl  $t1, .LCA8
 /* 06CC */ lw     $ra, 0x34($sp)
-/* 06D0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 06D0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 06D4 */ addiu  $a0, $zero, 0x38
 /* 06D8 */ addiu  $a1, $zero, 0x427
 /* 06DC */ jalr   $t9
@@ -532,7 +532,7 @@ glabel DFP_ObjCreator_control
 /* 0768 */ sb     $a3, 0x2E($v0)
 /* 076C */ sh     $t9, 0x34($v0)
 /* 0770 */ sb     $zero, 0x32($v0)
-/* 0774 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0774 */ lw     $t9, GOT_objCreate($gp)
 /* 0778 */ lw     $t4, 0x30($s1)
 /* 077C */ lb     $a2, 0xAC($s1)
 /* 0780 */ jalr   $t9
@@ -563,7 +563,7 @@ glabel DFP_ObjCreator_control
 /* 07DC */ addiu  $a0, $zero, 0x24
 /* 07E0 */ addiu  $a1, $zero, 0x4FA
 /* 07E4 */ sh     $t4, 0x10($s2)
-/* 07E8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 07E8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 07EC */ jalr   $t9
 /* 07F0 */ nop
 /* 07F4 */ lwc1   $f4, 0x8($s0)
@@ -586,7 +586,7 @@ glabel DFP_ObjCreator_control
 /* 0838 */ sh     $a3, 0x1E($v0)
 /* 083C */ sh     $a3, 0x20($v0)
 /* 0840 */ sb     $t7, 0x7($v0)
-/* 0844 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0844 */ lw     $t9, GOT_objCreate($gp)
 /* 0848 */ lw     $t8, 0x30($s1)
 /* 084C */ lb     $a2, 0xAC($s1)
 /* 0850 */ jalr   $t9
@@ -674,7 +674,7 @@ glabel DFP_ObjCreator_control
 /* 0998 */ b      .LCA4
 /* 099C */ lw     $gp, 0x30($sp)
 .L9A0:
-/* 09A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09A4 */ lh     $a0, 0xC($s2)
 /* 09A8 */ jalr   $t9
 /* 09AC */ nop
@@ -700,7 +700,7 @@ glabel DFP_ObjCreator_control
 /* 09F8 */ addiu  $a0, $zero, 0x28
 /* 09FC */ addiu  $a1, $zero, 0x263
 /* 0A00 */ sh     $t2, 0x10($s2)
-/* 0A04 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0A04 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0A08 */ jalr   $t9
 /* 0A0C */ nop
 /* 0A10 */ lw     $gp, 0x30($sp)
@@ -784,7 +784,7 @@ glabel DFP_ObjCreator_control
 /* 0B40 */ addiu  $t8, $v0, 0x5DC
 /* 0B44 */ sh     $t8, 0x1C($s0)
 /* 0B48 */ sb     $zero, 0x24($s0)
-/* 0B4C */ lw     $t9, GOT_func_800213EC($gp)
+/* 0B4C */ lw     $t9, GOT_objCreate($gp)
 /* 0B50 */ lw     $t6, 0x30($s1)
 /* 0B54 */ lb     $a2, 0xAC($s1)
 /* 0B58 */ or     $a0, $s0, $zero
@@ -922,7 +922,7 @@ glabel DFP_ObjCreator_update
 /* 0D44 */ bgtzl  $t2, .LD74
 /* 0D48 */ lw     $v0, 0x4($v1)
 /* 0D4C */ sw     $zero, 0xE0($v0)
-/* 0D50 */ lw     $t9, GOT_func_80022338($gp)
+/* 0D50 */ lw     $t9, GOT_objDelete($gp)
 /* 0D54 */ lw     $a0, 0x0($v1)
 /* 0D58 */ sw     $v1, 0x24($sp)
 /* 0D5C */ jalr   $t9
@@ -964,7 +964,7 @@ glabel DFP_ObjCreator_update
 /* 0DDC */ bgtzl  $t9, .LE0C
 /* 0DE0 */ lw     $v0, 0x8($v1)
 /* 0DE4 */ sw     $zero, 0xE0($v0)
-/* 0DE8 */ lw     $t9, GOT_func_80022338($gp)
+/* 0DE8 */ lw     $t9, GOT_objDelete($gp)
 /* 0DEC */ lw     $a0, 0x4($v1)
 /* 0DF0 */ sw     $v1, 0x24($sp)
 /* 0DF4 */ jalr   $t9
@@ -1006,7 +1006,7 @@ glabel DFP_ObjCreator_update
 /* 0E74 */ bgtzl  $t7, .LEA4
 /* 0E78 */ lw     $ra, 0x1C($sp)
 /* 0E7C */ sw     $zero, 0xE0($v0)
-/* 0E80 */ lw     $t9, GOT_func_80022338($gp)
+/* 0E80 */ lw     $t9, GOT_objDelete($gp)
 /* 0E84 */ lw     $a0, 0x8($v1)
 /* 0E88 */ sw     $v1, 0x24($sp)
 /* 0E8C */ jalr   $t9
@@ -1043,7 +1043,7 @@ glabel DFP_ObjCreator_free
 /* 0EE8 */ lw     $a0, 0x0($v0)
 /* 0EEC */ beql   $a0, $zero, .LF14
 /* 0EF0 */ lw     $ra, 0x1C($sp)
-/* 0EF4 */ lw     $t9, GOT_func_80022338($gp)
+/* 0EF4 */ lw     $t9, GOT_objDelete($gp)
 /* 0EF8 */ sw     $v0, 0x24($sp)
 /* 0EFC */ jalr   $t9
 /* 0F00 */ nop

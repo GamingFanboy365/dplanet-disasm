@@ -15,11 +15,11 @@ dll_export iceblast_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026128, 0x10
-got_import func_80023914, 0x14
+got_import objSetAttack, 0x10
+got_import objGetPlayer, 0x14
 got_import D_8008C958, 0x18
 got_import vec3fRotate, 0x1C
-got_import func_80035000, 0x20
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word iceblast_setup
     .word iceblast_control
@@ -58,7 +58,7 @@ glabel iceblast_setup
 /* 0050 */ b      .L58
 /* 0054 */ addiu  $a2, $zero, 0x3
 .L58:
-/* 0058 */ lw     $t9, GOT_func_80026128($gp)
+/* 0058 */ lw     $t9, GOT_objSetAttack($gp)
 /* 005C */ addiu  $a1, $zero, 0x19
 /* 0060 */ or     $a3, $zero, $zero
 /* 0064 */ jalr   $t9
@@ -79,7 +79,7 @@ glabel iceblast_control
 /* 0094 */ or     $s0, $a0, $zero
 /* 0098 */ sw     $ra, 0x1C($sp)
 /* 009C */ sw     $gp, 0x18($sp)
-/* 00A0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00A0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ lw     $gp, 0x18($sp)
@@ -211,7 +211,7 @@ glabel iceblast_print
 /* 0280 */ addiu  $sp, $sp, -0x28
 /* 0284 */ sw     $ra, 0x24($sp)
 /* 0288 */ sw     $gp, 0x20($sp)
-/* 028C */ lw     $t9, GOT_func_80035000($gp)
+/* 028C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0290 */ lw     $t6, 0x38($sp)
 /* 0294 */ lui    $at, 0x3F80
 /* 0298 */ mtc1   $at, $f18

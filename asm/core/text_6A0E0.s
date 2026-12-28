@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800694E0
+/* libultra audio: creates the effect unit of a bus. */
+glabel n_alSynAllocFX
     /* 6A0E0 800694E0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 6A0E4 800694E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6A0E8 800694E8 AFA40018 */  sw         $a0, 0x18($sp)
@@ -23,7 +24,7 @@ glabel func_800694E0
     /* 6A114 80069514 01F92021 */  addu       $a0, $t7, $t9
     /* 6A118 80069518 24840024 */  addiu      $a0, $a0, 0x24
     /* 6A11C 8006951C 8FA70020 */  lw         $a3, 0x20($sp)
-    /* 6A120 80069520 0C01AC2C */  jal        func_8006B0B0
+    /* 6A120 80069520 0C01AC2C */  jal        n_alFxNew
     /* 6A124 80069524 03003025 */   or        $a2, $t8, $zero
     /* 6A128 80069528 3C088009 */  lui        $t0, %hi(D_800938B4)
     /* 6A12C 8006952C 8D0838B4 */  lw         $t0, %lo(D_800938B4)($t0)
@@ -42,6 +43,6 @@ glabel func_800694E0
     /* 6A15C 8006955C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 6A160 80069560 03E00008 */  jr         $ra
     /* 6A164 80069564 00000000 */   nop
-endlabel func_800694E0
+endlabel n_alSynAllocFX
     /* 6A168 80069568 00000000 */  nop
     /* 6A16C 8006956C 00000000 */  nop

@@ -18,11 +18,11 @@ dll_got
 got_import func_80023A00, 0x10
 got_import gDLL_animseq, 0x14
 got_import D_8008C950, 0x18
-got_import func_80021150, 0x1C
+got_import objGetList, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_800233F4, 0x24
-got_import func_800213EC, 0x28
-got_import func_80035000, 0x2C
+got_import objNewPlacement, 0x24
+got_import objCreate, 0x28
+got_import objDrawModel, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import gDLL_amseq2, 0x34
 dll_gp_relocs
@@ -193,7 +193,7 @@ glabel DFbarrelanim_control
 /* 0230 */ or     $s2, $zero, $zero
 /* 0234 */ bnel   $s4, $t0, .L314
 /* 0238 */ lbu    $v1, 0x98($s3)
-/* 023C */ lw     $t9, GOT_func_80021150($gp)
+/* 023C */ lw     $t9, GOT_objGetList($gp)
 /* 0240 */ lb     $s1, 0x63($s3)
 /* 0244 */ addiu  $a0, $sp, 0x84
 /* 0248 */ jalr   $t9
@@ -267,7 +267,7 @@ glabel DFbarrelanim_control
 /* 0338 */ lbu    $t0, 0x8E($s2)
 /* 033C */ bnel   $s5, $t0, .L41C
 /* 0340 */ addiu  $s1, $s1, 0x1
-/* 0344 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0344 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0348 */ addiu  $a0, $zero, 0x24
 /* 034C */ addiu  $a1, $zero, 0x253
 /* 0350 */ jalr   $t9
@@ -286,7 +286,7 @@ glabel DFbarrelanim_control
 /* 0384 */ swc1   $f16, 0xC($v0)
 /* 0388 */ lwc1   $f18, 0x14($s0)
 /* 038C */ swc1   $f18, 0x10($v0)
-/* 0390 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0390 */ lw     $t9, GOT_objCreate($gp)
 /* 0394 */ lw     $t1, 0x30($s0)
 /* 0398 */ lb     $a2, 0xAC($s0)
 /* 039C */ jalr   $t9
@@ -358,7 +358,7 @@ glabel DFbarrelanim_print
 /* 0480 */ lui    $at, 0x3F80
 /* 0484 */ beql   $t6, $zero, .L4A8
 /* 0488 */ lw     $ra, 0x24($sp)
-/* 048C */ lw     $t9, GOT_func_80035000($gp)
+/* 048C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0490 */ mtc1   $at, $f18
 /* 0494 */ sw     $t7, 0x10($sp)
 /* 0498 */ jalr   $t9

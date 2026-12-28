@@ -15,10 +15,10 @@ dll_export DR_LightBeam_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C958, 0x14
-got_import func_80014670, 0x18
-got_import func_800348A0, 0x1C
+got_import bitTableSet, 0x18
+got_import objFindTexture, 0x1C
 got_import func_80060B20, 0x20
 dll_gp_relocs
     .word DR_LightBeam_setup
@@ -50,7 +50,7 @@ glabel DR_LightBeam_setup
 /* 0030 */ sw     $ra, 0x1C($sp)
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_800147EC($gp)
+/* 003C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0040 */ lw     $v1, 0xB8($a2)
 /* 0044 */ lh     $a0, 0x20($a1)
 /* 0048 */ sw     $a2, 0x28($sp)
@@ -144,7 +144,7 @@ glabel DR_LightBeam_control
 /* 018C */ bc1fl  .L1B8
 /* 0190 */ lh     $t9, 0x6($s0)
 /* 0194 */ swc1   $f2, 0x8($s0)
-/* 0198 */ lw     $t9, GOT_func_80014670($gp)
+/* 0198 */ lw     $t9, GOT_bitTableSet($gp)
 /* 019C */ lh     $a0, 0x1E($a3)
 /* 01A0 */ sw     $a3, 0x20($sp)
 /* 01A4 */ jalr   $t9
@@ -165,7 +165,7 @@ glabel DR_LightBeam_control
 /* 01DC */ b      .L290
 /* 01E0 */ lw     $gp, 0x18($sp)
 .L1E4:
-/* 01E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E8 */ lh     $a0, 0x20($a3)
 /* 01EC */ sw     $a3, 0x20($sp)
 /* 01F0 */ jalr   $t9
@@ -199,7 +199,7 @@ glabel DR_LightBeam_control
 /* 0260 */ bc1fl  .L294
 /* 0264 */ lw     $ra, 0x1C($sp)
 /* 0268 */ swc1   $f2, 0x8($s0)
-/* 026C */ lw     $t9, GOT_func_80014670($gp)
+/* 026C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0270 */ lh     $a0, 0x1E($a3)
 /* 0274 */ or     $a1, $zero, $zero
 /* 0278 */ jalr   $t9
@@ -262,7 +262,7 @@ glabel DR_LightBeam_func_2FC
 /* 0310 */ sw     $gp, 0x18($sp)
 /* 0314 */ sw     $a2, 0x30($sp)
 /* 0318 */ or     $a3, $a1, $zero
-/* 031C */ lw     $t9, GOT_func_800348A0($gp)
+/* 031C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0320 */ addiu  $a1, $a3, -0x1
 /* 0324 */ or     $a2, $zero, $zero
 /* 0328 */ jalr   $t9

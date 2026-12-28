@@ -15,28 +15,28 @@ dll_export CFTreasureChest_shared_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import mathRnd, 0x14
-got_import func_80023914, 0x18
-got_import func_80003800, 0x1C
+got_import objGetPlayer, 0x18
+got_import camGetView, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_partfx, 0x24
-got_import func_8001621C, 0x28
+got_import vec3fDistance, 0x28
 got_import func_80060B20, 0x2C
-got_import func_8003168C, 0x30
-got_import func_80022338, 0x34
+got_import objSendMessage, 0x30
+got_import objDelete, 0x34
 got_import gDLL_animseq, 0x38
 got_import D_8008C950, 0x3C
 got_import dllLoad, 0x40
 got_import dllFree, 0x44
-got_import func_80014670, 0x48
-got_import func_80025F40, 0x4C
+got_import bitTableSet, 0x48
+got_import objGetHit, 0x4C
 got_import gDLL_amsfx, 0x50
-got_import func_80003B70, 0x54
-got_import func_80026940, 0x58
+got_import camSetShake, 0x54
+got_import objSetHitRadius, 0x58
 got_import sqrtf, 0x5C
-got_import func_80000450, 0x60
-got_import func_80035000, 0x64
+got_import envLightFxStart, 0x60
+got_import objDrawModel, 0x64
 got_import gDLL_expgfx, 0x68
 dll_gp_relocs
     .word CFTreasureChest_shared_setup
@@ -211,7 +211,7 @@ glabel CFTreasureChest_shared_setup
 /* 023C */ sh     $t2, 0x36($v1)
 /* 0240 */ bne    $a3, $at, .L294
 /* 0244 */ swc1   $f8, 0xC($v1)
-/* 0248 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0248 */ lw     $t9, GOT_bitTableGet($gp)
 /* 024C */ addiu  $a0, $zero, 0x322
 /* 0250 */ sw     $a2, 0x30($sp)
 /* 0254 */ jalr   $t9
@@ -234,7 +234,7 @@ glabel CFTreasureChest_shared_setup
 /* 0294 */ addiu  $at, $zero, 0x295
 /* 0298 */ bne    $a3, $at, .L2E4
 /* 029C */ nop
-/* 02A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02A4 */ addiu  $a0, $zero, 0x369
 /* 02A8 */ sw     $a2, 0x30($sp)
 /* 02AC */ jalr   $t9
@@ -389,7 +389,7 @@ glabel CFTreasureChest_shared_setup
 /* 04E4 */ sb     $t3, 0xAD($a2)
 /* 04E8 */ lh     $t4, 0x20($a1)
 /* 04EC */ sh     $t4, 0x38($v1)
-/* 04F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04F4 */ lh     $a0, 0x38($v1)
 /* 04F8 */ sw     $a2, 0x30($sp)
 /* 04FC */ jalr   $t9
@@ -597,13 +597,13 @@ glabel CFTreasureChest_shared_control
 /* 07E0 */ or     $s0, $a0, $zero
 /* 07E4 */ sw     $ra, 0x2C($sp)
 /* 07E8 */ sw     $gp, 0x28($sp)
-/* 07EC */ lw     $t9, GOT_func_80023914($gp)
+/* 07EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ nop
 /* 07F8 */ lw     $gp, 0x28($sp)
 /* 07FC */ sw     $v0, 0x50($sp)
 /* 0800 */ lw     $t0, 0xB8($s0)
-/* 0804 */ lw     $t9, GOT_func_80003800($gp)
+/* 0804 */ lw     $t9, GOT_camGetView($gp)
 /* 0808 */ sw     $t0, 0x38($sp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
@@ -722,7 +722,7 @@ glabel CFTreasureChest_shared_control
 /* 09C0 */ lw     $gp, 0x28($sp)
 /* 09C4 */ lw     $a1, 0x50($sp)
 /* 09C8 */ addiu  $a0, $s0, 0x18
-/* 09CC */ lw     $t9, GOT_func_8001621C($gp)
+/* 09CC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 09D0 */ addiu  $a1, $a1, 0x18
 /* 09D4 */ jalr   $t9
 /* 09D8 */ nop
@@ -740,14 +740,14 @@ glabel CFTreasureChest_shared_control
 /* 0A08 */ lw     $gp, 0x28($sp)
 /* 0A0C */ lui    $a1, 0x6
 /* 0A10 */ ori    $a1, $a1, 0x4
-/* 0A14 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0A14 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0A18 */ lw     $a0, 0x50($sp)
 /* 0A1C */ or     $a2, $s0, $zero
 /* 0A20 */ jalr   $t9
 /* 0A24 */ addiu  $a3, $zero, 0x1
 /* 0A28 */ lw     $gp, 0x28($sp)
 /* 0A2C */ or     $a0, $s0, $zero
-/* 0A30 */ lw     $t9, GOT_func_80022338($gp)
+/* 0A30 */ lw     $t9, GOT_objDelete($gp)
 /* 0A34 */ jalr   $t9
 /* 0A38 */ nop
 /* 0A3C */ lw     $gp, 0x28($sp)
@@ -755,7 +755,7 @@ glabel CFTreasureChest_shared_control
 .LA44:
 /* 0A44 */ bgtzl  $t8, .L1D18
 /* 0A48 */ lw     $ra, 0x2C($sp)
-/* 0A4C */ lw     $t9, GOT_func_80022338($gp)
+/* 0A4C */ lw     $t9, GOT_objDelete($gp)
 /* 0A50 */ or     $a0, $s0, $zero
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
@@ -806,7 +806,7 @@ glabel CFTreasureChest_shared_control
 /* 0B08 */ lw     $gp, 0x28($sp)
 /* 0B0C */ lw     $a1, 0x50($sp)
 /* 0B10 */ addiu  $a0, $s0, 0x18
-/* 0B14 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0B14 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0B18 */ addiu  $a1, $a1, 0x18
 /* 0B1C */ jalr   $t9
 /* 0B20 */ nop
@@ -824,14 +824,14 @@ glabel CFTreasureChest_shared_control
 /* 0B50 */ lw     $gp, 0x28($sp)
 /* 0B54 */ lui    $a1, 0x6
 /* 0B58 */ ori    $a1, $a1, 0x4
-/* 0B5C */ lw     $t9, GOT_func_8003168C($gp)
+/* 0B5C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0B60 */ lw     $a0, 0x50($sp)
 /* 0B64 */ or     $a2, $s0, $zero
 /* 0B68 */ jalr   $t9
 /* 0B6C */ addiu  $a3, $zero, 0x1
 /* 0B70 */ lw     $gp, 0x28($sp)
 /* 0B74 */ or     $a0, $s0, $zero
-/* 0B78 */ lw     $t9, GOT_func_80022338($gp)
+/* 0B78 */ lw     $t9, GOT_objDelete($gp)
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lw     $gp, 0x28($sp)
@@ -839,7 +839,7 @@ glabel CFTreasureChest_shared_control
 .LB8C:
 /* 0B8C */ bgtzl  $t7, .L1D18
 /* 0B90 */ lw     $ra, 0x2C($sp)
-/* 0B94 */ lw     $t9, GOT_func_80022338($gp)
+/* 0B94 */ lw     $t9, GOT_objDelete($gp)
 /* 0B98 */ or     $a0, $s0, $zero
 /* 0B9C */ jalr   $t9
 /* 0BA0 */ nop
@@ -855,7 +855,7 @@ glabel CFTreasureChest_shared_control
 /* 0BC4 */ nop
 /* 0BC8 */ bc1fl  .L1D18
 /* 0BCC */ lw     $ra, 0x2C($sp)
-/* 0BD0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0BD0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0BD4 */ lh     $a0, 0x38($t0)
 /* 0BD8 */ jalr   $t9
 /* 0BDC */ nop
@@ -952,7 +952,7 @@ glabel CFTreasureChest_shared_control
 /* 0D38 */ b      .L1D14
 /* 0D3C */ swc1   $f8, 0x18($t0)
 .LD40:
-/* 0D40 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D40 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D44 */ lh     $a0, 0x38($t0)
 /* 0D48 */ jalr   $t9
 /* 0D4C */ nop
@@ -970,7 +970,7 @@ glabel CFTreasureChest_shared_control
 /* 0D7C */ b      .L1D14
 /* 0D80 */ lw     $gp, 0x28($sp)
 .LD84:
-/* 0D84 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0D84 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0D88 */ lw     $a1, 0x50($sp)
 /* 0D8C */ addiu  $a0, $s0, 0x18
 /* 0D90 */ sw     $t0, 0x38($sp)
@@ -999,7 +999,7 @@ glabel CFTreasureChest_shared_control
 /* 0DE8 */ addiu  $at, $zero, -0x1
 /* 0DEC */ beql   $a0, $at, .L1D18
 /* 0DF0 */ lw     $ra, 0x2C($sp)
-/* 0DF4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0DF4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0DF8 */ jalr   $t9
 /* 0DFC */ nop
 /* 0E00 */ beqz   $v0, .L1D14
@@ -1017,7 +1017,7 @@ glabel CFTreasureChest_shared_control
 /* 0E28 */ addiu  $at, $zero, -0x1
 /* 0E2C */ beql   $a0, $at, .L1100
 /* 0E30 */ lh     $v0, 0x3C($t0)
-/* 0E34 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0E34 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0E38 */ sw     $t0, 0x38($sp)
 /* 0E3C */ jalr   $t9
 /* 0E40 */ nop
@@ -1038,7 +1038,7 @@ glabel CFTreasureChest_shared_control
 /* 0E7C */ addiu  $a2, $zero, -0x1
 /* 0E80 */ beql   $a2, $a0, .LECC
 /* 0E84 */ lh     $v0, 0x36($t0)
-/* 0E88 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0E88 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0E8C */ sw     $t0, 0x38($sp)
 /* 0E90 */ jalr   $t9
 /* 0E94 */ nop
@@ -1047,7 +1047,7 @@ glabel CFTreasureChest_shared_control
 /* 0EA0 */ lw     $t0, 0x38($sp)
 /* 0EA4 */ addiu  $t7, $zero, 0x190
 /* 0EA8 */ sh     $t7, 0x3C($t0)
-/* 0EAC */ lw     $t9, GOT_func_80014670($gp)
+/* 0EAC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0EB0 */ lh     $a0, 0x3A($t0)
 /* 0EB4 */ sw     $t0, 0x38($sp)
 /* 0EB8 */ jalr   $t9
@@ -1085,7 +1085,7 @@ glabel CFTreasureChest_shared_control
 /* 0F30 */ addiu  $a1, $zero, 0x1
 /* 0F34 */ mflo   $t2
 /* 0F38 */ sh     $t2, 0x36($t0)
-/* 0F3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0F3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F40 */ sw     $t0, 0x38($sp)
 /* 0F44 */ jalr   $t9
 /* 0F48 */ nop
@@ -1109,7 +1109,7 @@ glabel CFTreasureChest_shared_control
 /* 0F8C */ or     $a1, $zero, $zero
 /* 0F90 */ mflo   $t1
 /* 0F94 */ sh     $t1, 0x36($t0)
-/* 0F98 */ lw     $t9, GOT_func_80014670($gp)
+/* 0F98 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F9C */ sw     $t0, 0x38($sp)
 /* 0FA0 */ jalr   $t9
 /* 0FA4 */ nop
@@ -1216,13 +1216,13 @@ glabel CFTreasureChest_shared_control
 /* 111C */ bgtzl  $t3, .L1D18
 /* 1120 */ lw     $ra, 0x2C($sp)
 /* 1124 */ sh     $zero, 0x3C($t0)
-/* 1128 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1128 */ lw     $t9, GOT_bitTableGet($gp)
 /* 112C */ addiu  $a0, $zero, 0x322
 /* 1130 */ jalr   $t9
 /* 1134 */ nop
 /* 1138 */ beqz   $v0, .L115C
 /* 113C */ lw     $gp, 0x28($sp)
-/* 1140 */ lw     $t9, GOT_func_80014670($gp)
+/* 1140 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1144 */ addiu  $a0, $zero, 0x322
 /* 1148 */ or     $a1, $zero, $zero
 /* 114C */ jalr   $t9
@@ -1230,13 +1230,13 @@ glabel CFTreasureChest_shared_control
 /* 1154 */ b      .L1D14
 /* 1158 */ lw     $gp, 0x28($sp)
 .L115C:
-/* 115C */ lw     $t9, GOT_func_800147EC($gp)
+/* 115C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1160 */ addiu  $a0, $zero, 0x369
 /* 1164 */ jalr   $t9
 /* 1168 */ nop
 /* 116C */ beqz   $v0, .L1D14
 /* 1170 */ lw     $gp, 0x28($sp)
-/* 1174 */ lw     $t9, GOT_func_80014670($gp)
+/* 1174 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1178 */ addiu  $a0, $zero, 0x369
 /* 117C */ or     $a1, $zero, $zero
 /* 1180 */ jalr   $t9
@@ -1244,7 +1244,7 @@ glabel CFTreasureChest_shared_control
 /* 1188 */ b      .L1D14
 /* 118C */ lw     $gp, 0x28($sp)
 .L1190:
-/* 1190 */ lw     $t9, GOT_func_80025F40($gp)
+/* 1190 */ lw     $t9, GOT_objGetHit($gp)
 /* 1194 */ or     $a0, $s0, $zero
 /* 1198 */ or     $a1, $zero, $zero
 /* 119C */ or     $a2, $zero, $zero
@@ -1260,7 +1260,7 @@ glabel CFTreasureChest_shared_control
 /* 11C4 */ lb     $t5, 0x41($t0)
 /* 11C8 */ bgez   $t5, .L11EC
 /* 11CC */ nop
-/* 11D0 */ lw     $t9, GOT_func_80022338($gp)
+/* 11D0 */ lw     $t9, GOT_objDelete($gp)
 /* 11D4 */ or     $a0, $s0, $zero
 /* 11D8 */ sw     $t0, 0x38($sp)
 /* 11DC */ jalr   $t9
@@ -1268,7 +1268,7 @@ glabel CFTreasureChest_shared_control
 /* 11E4 */ lw     $gp, 0x28($sp)
 /* 11E8 */ lw     $t0, 0x38($sp)
 .L11EC:
-/* 11EC */ lw     $t9, GOT_func_8001621C($gp)
+/* 11EC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 11F0 */ lw     $a1, 0x50($sp)
 /* 11F4 */ addiu  $a0, $s0, 0x18
 /* 11F8 */ sw     $t0, 0x38($sp)
@@ -1293,7 +1293,7 @@ glabel CFTreasureChest_shared_control
 /* 1244 */ b      .L1D14
 /* 1248 */ lw     $gp, 0x28($sp)
 .L124C:
-/* 124C */ lw     $t9, GOT_func_80025F40($gp)
+/* 124C */ lw     $t9, GOT_objGetHit($gp)
 /* 1250 */ or     $a0, $s0, $zero
 /* 1254 */ or     $a1, $zero, $zero
 /* 1258 */ or     $a2, $zero, $zero
@@ -1309,20 +1309,20 @@ glabel CFTreasureChest_shared_control
 /* 1280 */ lb     $t8, 0x41($t0)
 /* 1284 */ bgez   $t8, .L12BC
 /* 1288 */ nop
-/* 128C */ lw     $t9, GOT_func_80014670($gp)
+/* 128C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1290 */ lh     $a0, 0x38($t0)
 /* 1294 */ sw     $t0, 0x38($sp)
 /* 1298 */ jalr   $t9
 /* 129C */ addiu  $a1, $zero, 0x1
 /* 12A0 */ lw     $gp, 0x28($sp)
 /* 12A4 */ or     $a0, $s0, $zero
-/* 12A8 */ lw     $t9, GOT_func_80022338($gp)
+/* 12A8 */ lw     $t9, GOT_objDelete($gp)
 /* 12AC */ jalr   $t9
 /* 12B0 */ nop
 /* 12B4 */ lw     $gp, 0x28($sp)
 /* 12B8 */ lw     $t0, 0x38($sp)
 .L12BC:
-/* 12BC */ lw     $t9, GOT_func_8001621C($gp)
+/* 12BC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 12C0 */ lw     $a1, 0x50($sp)
 /* 12C4 */ addiu  $a0, $s0, 0x18
 /* 12C8 */ sw     $t0, 0x38($sp)
@@ -1368,7 +1368,7 @@ glabel CFTreasureChest_shared_control
 /* 1364 */ lh     $t7, 0x58($v0)
 /* 1368 */ ori    $t2, $t7, 0x1
 /* 136C */ sh     $t2, 0x58($v0)
-/* 1370 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1370 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1374 */ sw     $t0, 0x38($sp)
 /* 1378 */ jalr   $t9
 /* 137C */ nop
@@ -1458,7 +1458,7 @@ glabel CFTreasureChest_shared_control
 /* 14C4 */ lw     $gp, 0x28($sp)
 /* 14C8 */ lui    $at, 0x3F00
 /* 14CC */ mtc1   $at, $f12
-/* 14D0 */ lw     $t9, GOT_func_80003B70($gp)
+/* 14D0 */ lw     $t9, GOT_camSetShake($gp)
 /* 14D4 */ jalr   $t9
 /* 14D8 */ nop
 /* 14DC */ lw     $t0, 0x38($sp)
@@ -1483,7 +1483,7 @@ glabel CFTreasureChest_shared_control
 /* 1524 */ add.s  $f18, $f2, $f16
 /* 1528 */ swc1   $f18, 0x2C($t0)
 /* 152C */ lwc1   $f6, 0x2C($t0)
-/* 1530 */ lw     $t9, GOT_func_80026940($gp)
+/* 1530 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 1534 */ sw     $t0, 0x38($sp)
 /* 1538 */ div.s  $f10, $f6, $f8
 /* 153C */ trunc.w.s $f4, $f10
@@ -1579,7 +1579,7 @@ glabel CFTreasureChest_shared_control
 .L169C:
 /* 169C */ bgtzl  $t1, .L1D18
 /* 16A0 */ lw     $ra, 0x2C($sp)
-/* 16A4 */ lw     $t9, GOT_func_80022338($gp)
+/* 16A4 */ lw     $t9, GOT_objDelete($gp)
 /* 16A8 */ or     $a0, $s0, $zero
 /* 16AC */ jalr   $t9
 /* 16B0 */ nop
@@ -1640,7 +1640,7 @@ glabel CFTreasureChest_shared_control
 /* 1778 */ b      .L1D14
 /* 177C */ swc1   $f4, 0x18($t0)
 .L1780:
-/* 1780 */ lw     $t9, GOT_func_80023914($gp)
+/* 1780 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1784 */ jalr   $t9
 /* 1788 */ nop
 /* 178C */ beqz   $v0, .L1D14
@@ -1764,7 +1764,7 @@ glabel CFTreasureChest_shared_control
 /* 1954 */ b      .L1D14
 /* 1958 */ sw     $zero, 0xE0($s0)
 .L195C:
-/* 195C */ lw     $t9, GOT_func_80023914($gp)
+/* 195C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1960 */ jalr   $t9
 /* 1964 */ nop
 /* 1968 */ beqz   $v0, .L1D14
@@ -1950,7 +1950,7 @@ glabel CFTreasureChest_shared_control
 /* 1C18 */ mfc1   $t6, $f8
 /* 1C1C */ nop
 /* 1C20 */ sh     $t6, 0x4($s0)
-/* 1C24 */ lw     $t9, GOT_func_80023914($gp)
+/* 1C24 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1C28 */ sw     $t0, 0x38($sp)
 /* 1C2C */ jalr   $t9
 /* 1C30 */ nop
@@ -1985,7 +1985,7 @@ glabel CFTreasureChest_shared_control
 /* 1CA4 */ bne    $t8, $at, .L1CD0
 /* 1CA8 */ or     $a1, $s0, $zero
 /* 1CAC */ sb     $zero, 0x3F($t0)
-/* 1CB0 */ lw     $t9, GOT_func_80000450($gp)
+/* 1CB0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1CB4 */ sw     $zero, 0x14($sp)
 /* 1CB8 */ sw     $zero, 0x10($sp)
 /* 1CBC */ addiu  $a2, $zero, 0x5C
@@ -2006,7 +2006,7 @@ glabel CFTreasureChest_shared_control
 /* 1CF0 */ addiu  $a2, $zero, 0x5D
 /* 1CF4 */ addiu  $t9, $zero, 0x1
 /* 1CF8 */ sb     $t9, 0x3F($t0)
-/* 1CFC */ lw     $t9, GOT_func_80000450($gp)
+/* 1CFC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1D00 */ sw     $zero, 0x14($sp)
 /* 1D04 */ sw     $zero, 0x10($sp)
 /* 1D08 */ jalr   $t9
@@ -2110,7 +2110,7 @@ glabel CFTreasureChest_shared_func_1D34
 /* 1E64 */ b      .L1F08
 /* 1E68 */ or     $v0, $zero, $zero
 .L1E6C:
-/* 1E6C */ lw     $t9, GOT_func_800147EC($gp)
+/* 1E6C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1E70 */ lh     $a0, 0x3A($v1)
 /* 1E74 */ jalr   $t9
 /* 1E78 */ nop
@@ -2192,7 +2192,7 @@ glabel CFTreasureChest_shared_print
 /* 1F88 */ lui    $at, 0x3F80
 /* 1F8C */ mtc1   $at, $f4
 /* 1F90 */ sw     $t9, 0x10($sp)
-/* 1F94 */ lw     $t9, GOT_func_80035000($gp)
+/* 1F94 */ lw     $t9, GOT_objDrawModel($gp)
 /* 1F98 */ swc1   $f4, 0x14($sp)
 /* 1F9C */ jalr   $t9
 /* 1FA0 */ nop

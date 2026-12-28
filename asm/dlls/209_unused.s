@@ -9,8 +9,8 @@ dll_export dll209_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_800147EC, 0x14
+got_import objGetPlayer, 0x10
+got_import bitTableGet, 0x14
 got_import mathRnd, 0x18
 got_import vec3fRotate, 0x1C
 got_import gDLL_projgfx, 0x20
@@ -46,13 +46,13 @@ glabel dll209_func_18
 /* 0040 */ sw     $a1, 0x1DC($sp)
 /* 0044 */ sw     $a2, 0x1E0($sp)
 /* 0048 */ sw     $a3, 0x1E4($sp)
-/* 004C */ lw     $t9, GOT_func_80023914($gp)
+/* 004C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x28($sp)
 /* 005C */ sw     $v0, 0x34($sp)
 /* 0060 */ addiu  $a0, $zero, 0x1D9
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ beqz   $v0, .L84

@@ -5,23 +5,23 @@
 dll_header 3, 1, 0
 dll_ctor   projlib_ctor
 dll_dtor   projlib_dtor
-dll_export projlib_func_18  # 0
-dll_export projlib_func_304  # 1
-dll_export projlib_func_580  # 2
+dll_export projlibAim  # 0
+dll_export projlibGetAngle  # 1
+dll_export projlibBrakeSpeed  # 2
 dll_header_end
 
 dll_got
-got_import func_80007EE0, 0x10
-got_import func_80008048, 0x14
-got_func   projlib_func_304, 0x18
+got_import voxWorldToCell, 0x10
+got_import voxLineOfSight, 0x14
+got_func   projlibGetAngle, 0x18
 got_import arctan2f, 0x1C
 got_import sinCosF_B, 0x20
 got_import sinCosF_A, 0x24
 got_import sqrtf, 0x28
 dll_gp_relocs
-    .word projlib_func_18
-    .word projlib_func_304
-    .word projlib_func_580
+    .word projlibAim
+    .word projlibGetAngle
+    .word projlibBrakeSpeed
 dll_data_relocs
 dll_got_end
 
@@ -37,8 +37,9 @@ glabel projlib_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Speed for a shot at a place, if there is a free line of sight; can turn the object.
 # export 0
-glabel projlib_func_18
+glabel projlibAim
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -55,7 +56,7 @@ glabel projlib_func_18
 /* 004C */ andi   $t7, $t6, 0x10
 /* 0050 */ bnel   $t7, $zero, .LB8
 /* 0054 */ lwc1   $f4, 0x4($s1)
-/* 0058 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 0058 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 005C */ addiu  $a0, $s0, 0xC
 /* 0060 */ addiu  $a1, $sp, 0x68
 /* 0064 */ jalr   $t9
@@ -63,13 +64,13 @@ glabel projlib_func_18
 /* 006C */ lw     $gp, 0x38($sp)
 /* 0070 */ or     $a0, $s1, $zero
 /* 0074 */ addiu  $a1, $sp, 0x60
-/* 0078 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 0078 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x38($sp)
 /* 0088 */ addiu  $a0, $sp, 0x68
 /* 008C */ addiu  $a1, $sp, 0x60
-/* 0090 */ lw     $t9, GOT_func_80008048($gp)
+/* 0090 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 0094 */ addiu  $a2, $sp, 0x58
 /* 0098 */ or     $a3, $zero, $zero
 /* 009C */ jalr   $t9
@@ -90,7 +91,7 @@ glabel projlib_func_18
 /* 00D0 */ lwc1   $f6, 0x8($s1)
 /* 00D4 */ andi   $t9, $t8, 0x1
 /* 00D8 */ sw     $t9, 0x20($sp)
-/* 00DC */ lw     $t9, GOT_projlib_func_304($gp)
+/* 00DC */ lw     $t9, GOT_projlibGetAngle($gp)
 /* 00E0 */ lwc1   $f8, 0x78($sp)
 /* 00E4 */ lwc1   $f10, 0x7C($sp)
 /* 00E8 */ swc1   $f6, 0x14($sp)
@@ -235,8 +236,9 @@ glabel projlib_func_18
 /* 02FC */ jr     $ra
 /* 0300 */ addiu  $sp, $sp, 0x70
 
+# Angle of a shot that reaches a place, from speed and pull to the ground.
 # export 1
-glabel projlib_func_304
+glabel projlibGetAngle
 /* 0304 */ lui    $gp, 0x0
 /* 0308 */ ori    $gp, $gp, 0x0
 /* 030C */ nop
@@ -410,8 +412,9 @@ glabel projlib_func_304
 /* 0578 */ jr     $ra
 /* 057C */ addiu  $sp, $sp, 0xA8
 
+# Next speed for a way that is left, with a fixed change of speed per frame.
 # export 2
-glabel projlib_func_580
+glabel projlibBrakeSpeed
 /* 0580 */ lui    $gp, 0x0
 /* 0584 */ ori    $gp, $gp, 0x0
 /* 0588 */ nop

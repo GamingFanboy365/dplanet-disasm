@@ -15,20 +15,20 @@ dll_export GPSharpClaw_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800311E4, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023914, 0x18
-got_import func_8001621C, 0x1C
-got_import func_800456AC, 0x20
-got_import func_80035000, 0x24
-got_import func_80031F6C, 0x28
-got_import func_80022338, 0x2C
-got_import func_80023D30, 0x30
-got_import func_80025540, 0x34
+got_import objGetGroup, 0x10
+got_import bitTableGet, 0x14
+got_import objGetPlayer, 0x18
+got_import vec3fDistance, 0x1C
+got_import objCalcOpacity, 0x20
+got_import objDrawModel, 0x24
+got_import objGetAttachPoint, 0x28
+got_import objDelete, 0x2C
+got_import objSetAnim, 0x30
+got_import objSetBlendAnim, 0x34
 got_import D_8008C950, 0x38
-got_import func_80024108, 0x3C
-got_import func_800233F4, 0x40
-got_import func_800213EC, 0x44
+got_import objAdvanceAnim, 0x3C
+got_import objNewPlacement, 0x40
+got_import objCreate, 0x44
 dll_gp_relocs
     .word GPSharpClaw_setup
     .word GPSharpClaw_control
@@ -103,7 +103,7 @@ glabel GPSharpClaw_control
 /* 00B8 */ lw     $gp, 0x18($sp)
 /* 00BC */ bnel   $t6, $zero, .L144
 /* 00C0 */ lw     $t3, 0x48($sp)
-/* 00C4 */ lw     $t9, GOT_func_800311E4($gp)
+/* 00C4 */ lw     $t9, GOT_objGetGroup($gp)
 /* 00C8 */ addiu  $a0, $zero, 0xB
 /* 00CC */ addiu  $a1, $sp, 0x38
 /* 00D0 */ jalr   $t9
@@ -145,7 +145,7 @@ glabel GPSharpClaw_control
 /* 0148 */ lh     $t4, 0x46($t3)
 /* 014C */ beq    $t4, $at, .L16C
 /* 0150 */ nop
-/* 0154 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0154 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0158 */ addiu  $a0, $zero, 0x3A2
 /* 015C */ jalr   $t9
 /* 0160 */ nop
@@ -163,13 +163,13 @@ glabel GPSharpClaw_control
 /* 018C */ addiu  $t1, $zero, 0xFF
 /* 0190 */ beql   $t5, $zero, .L2DC
 /* 0194 */ sb     $t1, 0x20($s0)
-/* 0198 */ lw     $t9, GOT_func_80023914($gp)
+/* 0198 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x18($sp)
 /* 01A8 */ lw     $a0, 0x0($s0)
 /* 01AC */ addiu  $a1, $v0, 0x18
-/* 01B0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 01B0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01B4 */ addiu  $a0, $a0, 0x18
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
@@ -330,13 +330,13 @@ glabel GPSharpClaw_print
 /* 03E4 */ or     $a0, $s0, $zero
 /* 03E8 */ beq    $t6, $at, .L59C
 /* 03EC */ lw     $a1, 0x4C($sp)
-/* 03F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03F4 */ addiu  $a0, $zero, 0x6E
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop
 /* 0400 */ beqz   $v0, .L420
 /* 0404 */ lw     $gp, 0x30($sp)
-/* 0408 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0408 */ lw     $t9, GOT_bitTableGet($gp)
 /* 040C */ addiu  $a0, $zero, 0x382
 /* 0410 */ jalr   $t9
 /* 0414 */ nop
@@ -371,7 +371,7 @@ glabel GPSharpClaw_print
 /* 0480 */ or     $a0, $a1, $zero
 /* 0484 */ ori    $t2, $t1, 0x8
 /* 0488 */ sh     $t2, 0x6($s0)
-/* 048C */ lw     $t9, GOT_func_800456AC($gp)
+/* 048C */ lw     $t9, GOT_objCalcOpacity($gp)
 /* 0490 */ sw     $t0, 0x3C($sp)
 /* 0494 */ sw     $a1, 0x40($sp)
 /* 0498 */ jalr   $t9
@@ -418,7 +418,7 @@ glabel GPSharpClaw_print
 /* 0534 */ sw     $t1, 0x38($sp)
 /* 0538 */ sb     $v0, 0x37($s0)
 .L53C:
-/* 053C */ lw     $t9, GOT_func_80035000($gp)
+/* 053C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0540 */ lw     $t2, 0x58($sp)
 /* 0544 */ lw     $a1, 0x4C($sp)
 /* 0548 */ lw     $a2, 0x50($sp)
@@ -430,7 +430,7 @@ glabel GPSharpClaw_print
 /* 0560 */ lw     $gp, 0x30($sp)
 /* 0564 */ lw     $v1, 0x44($sp)
 /* 0568 */ or     $a0, $s0, $zero
-/* 056C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 056C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0570 */ addiu  $t3, $v1, 0x1C
 /* 0574 */ sw     $t3, 0x10($sp)
 /* 0578 */ addiu  $a1, $zero, 0x1
@@ -443,7 +443,7 @@ glabel GPSharpClaw_print
 /* 0594 */ b      .L5C4
 /* 0598 */ sb     $t4, 0x37($s0)
 .L59C:
-/* 059C */ lw     $t9, GOT_func_80035000($gp)
+/* 059C */ lw     $t9, GOT_objDrawModel($gp)
 /* 05A0 */ lui    $at, 0x3F80
 /* 05A4 */ mtc1   $at, $f6
 /* 05A8 */ lw     $t5, 0x58($sp)
@@ -473,7 +473,7 @@ glabel GPSharpClaw_free
 /* 05F4 */ lw     $a1, 0xC8($a0)
 /* 05F8 */ beql   $a1, $zero, .L618
 /* 05FC */ lw     $ra, 0x1C($sp)
-/* 0600 */ lw     $t9, GOT_func_80022338($gp)
+/* 0600 */ lw     $t9, GOT_objDelete($gp)
 /* 0604 */ or     $a0, $a1, $zero
 /* 0608 */ jalr   $t9
 /* 060C */ nop
@@ -556,7 +556,7 @@ glabel GPSharpClaw_func_648
 /* 0718 */ lw     $gp, 0x20($sp)
 /* 071C */ lw     $a0, 0x30($sp)
 /* 0720 */ addiu  $a1, $zero, 0x1A
-/* 0724 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0724 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0728 */ addiu  $a2, $zero, 0x0
 /* 072C */ addiu  $a3, $zero, 0x1
 /* 0730 */ jalr   $t9
@@ -724,7 +724,7 @@ glabel GPSharpClaw_func_960
 /* 098C */ or     $a0, $s0, $zero
 /* 0990 */ beql   $t6, $at, .L9B4
 /* 0994 */ lw     $a0, 0x3C($sp)
-/* 0998 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0998 */ lw     $t9, GOT_objSetAnim($gp)
 /* 099C */ addiu  $a1, $zero, 0x1A
 /* 09A0 */ addiu  $a2, $zero, 0x0
 /* 09A4 */ jalr   $t9
@@ -769,7 +769,7 @@ glabel GPSharpClaw_func_960
 .LA3C:
 /* 0A3C */ beqz   $t4, .LA60
 /* 0A40 */ nop
-/* 0A44 */ lw     $t9, GOT_func_80025540($gp)
+/* 0A44 */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 0A48 */ or     $a0, $s0, $zero
 /* 0A4C */ addiu  $a1, $zero, 0x1B
 /* 0A50 */ jalr   $t9
@@ -777,7 +777,7 @@ glabel GPSharpClaw_func_960
 /* 0A58 */ b      .LA78
 /* 0A5C */ lw     $gp, 0x18($sp)
 .LA60:
-/* 0A60 */ lw     $t9, GOT_func_80025540($gp)
+/* 0A60 */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 0A64 */ or     $a0, $s0, $zero
 /* 0A68 */ addiu  $a1, $zero, 0x1C
 /* 0A6C */ jalr   $t9
@@ -796,7 +796,7 @@ glabel GPSharpClaw_func_960
 /* 0A9C */ nop
 /* 0AA0 */ add.s  $f8, $f8, $f10
 .LAA4:
-/* 0AA4 */ lw     $t9, GOT_func_80024108($gp)
+/* 0AA4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0AA8 */ mfc1   $a2, $f8
 /* 0AAC */ or     $a3, $zero, $zero
 /* 0AB0 */ jalr   $t9
@@ -835,7 +835,7 @@ glabel GPSharpClaw_func_AD0
 /* 0B2C */ lw     $a0, 0xC8($t2)
 /* 0B30 */ beqz   $a0, .LB54
 /* 0B34 */ nop
-/* 0B38 */ lw     $t9, GOT_func_80022338($gp)
+/* 0B38 */ lw     $t9, GOT_objDelete($gp)
 /* 0B3C */ jalr   $t9
 /* 0B40 */ nop
 /* 0B44 */ lw     $t3, 0x40($sp)
@@ -848,14 +848,14 @@ glabel GPSharpClaw_func_AD0
 /* 0B5C */ addiu  $t5, $sp, 0x34
 /* 0B60 */ addu   $t9, $t4, $t5
 /* 0B64 */ lh     $a1, -0x2($t9)
-/* 0B68 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0B68 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0B6C */ addiu  $a0, $zero, 0x18
 /* 0B70 */ jalr   $t9
 /* 0B74 */ nop
 /* 0B78 */ lw     $gp, 0x20($sp)
 /* 0B7C */ lw     $t8, 0x40($sp)
 /* 0B80 */ or     $a0, $v0, $zero
-/* 0B84 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0B84 */ lw     $t9, GOT_objCreate($gp)
 /* 0B88 */ lw     $t6, 0x30($t8)
 /* 0B8C */ addiu  $a1, $zero, 0x4
 /* 0B90 */ addiu  $a2, $zero, -0x1

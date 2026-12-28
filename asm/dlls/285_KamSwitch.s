@@ -15,14 +15,14 @@ dll_export KamSwitch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C950, 0x14
-got_import func_80014670, 0x18
-got_import func_80025F40, 0x1C
+got_import bitTableSet, 0x18
+got_import objGetHit, 0x1C
 got_import func_80036F6C, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_800348A0, 0x2C
+got_import objFindTexture, 0x2C
 dll_gp_relocs
     .word KamSwitch_setup
     .word KamSwitch_control
@@ -109,7 +109,7 @@ glabel KamSwitch_setup
 /* 00FC */ nop
 /* 0100 */ sb     $zero, 0xAD($s0)
 .L104:
-/* 0104 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0104 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0108 */ lh     $a0, 0x18($a3)
 /* 010C */ sw     $a3, 0x2C($sp)
 /* 0110 */ jalr   $t9
@@ -173,7 +173,7 @@ glabel KamSwitch_control
 /* 01E0 */ lbu    $t7, 0x0($s0)
 /* 01E4 */ beql   $t7, $zero, .L224
 /* 01E8 */ mtc1   $zero, $f2
-/* 01EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F0 */ lh     $a0, 0x18($s1)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
@@ -212,14 +212,14 @@ glabel KamSwitch_control
 /* 0270 */ bc1fl  .L388
 /* 0274 */ lw     $ra, 0x24($sp)
 /* 0278 */ swc1   $f2, 0x4($s0)
-/* 027C */ lw     $t9, GOT_func_80014670($gp)
+/* 027C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0280 */ lh     $a0, 0x18($s1)
 /* 0284 */ or     $a1, $zero, $zero
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x20($sp)
 .L294:
-/* 0294 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0294 */ lw     $t9, GOT_objGetHit($gp)
 /* 0298 */ lw     $a0, 0x28($sp)
 /* 029C */ or     $a1, $zero, $zero
 /* 02A0 */ or     $a2, $zero, $zero
@@ -245,7 +245,7 @@ glabel KamSwitch_control
 /* 02F0 */ lw     $gp, 0x20($sp)
 /* 02F4 */ lh     $a0, 0x18($s1)
 /* 02F8 */ or     $a1, $zero, $zero
-/* 02FC */ lw     $t9, GOT_func_80014670($gp)
+/* 02FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
 /* 0308 */ b      .L384
@@ -260,7 +260,7 @@ glabel KamSwitch_control
 /* 0328 */ lw     $gp, 0x20($sp)
 /* 032C */ lh     $a0, 0x18($s1)
 /* 0330 */ addiu  $a1, $zero, 0x1
-/* 0334 */ lw     $t9, GOT_func_80014670($gp)
+/* 0334 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lbu    $t2, 0x1E($s1)
@@ -324,7 +324,7 @@ glabel KamSwitch_print
 /* 0404 */ lui    $at, 0x3F80
 /* 0408 */ mtc1   $at, $f4
 /* 040C */ sw     $t9, 0x10($sp)
-/* 0410 */ lw     $t9, GOT_func_80035000($gp)
+/* 0410 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0414 */ lw     $a0, 0x28($sp)
 /* 0418 */ lw     $a1, 0x2C($sp)
 /* 041C */ lw     $a2, 0x30($sp)
@@ -404,7 +404,7 @@ glabel KamSwitch_func_49C
 /* 050C */ lw     $gp, 0x28($sp)
 /* 0510 */ lw     $a0, 0x38($sp)
 .L514:
-/* 0514 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0514 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0518 */ or     $a1, $zero, $zero
 /* 051C */ or     $a2, $zero, $zero
 /* 0520 */ jalr   $t9

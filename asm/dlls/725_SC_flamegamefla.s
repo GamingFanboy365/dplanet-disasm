@@ -19,14 +19,14 @@ dll_export SC_flamegamefla_func_3D4  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import func_8002394C, 0x14
-got_import func_800147EC, 0x18
-got_import func_800162C8, 0x1C
+got_import bitTableGet, 0x18
+got_import vec3fDistanceSquaredXZ, 0x1C
 got_import gDLL_hud, 0x20
-got_import func_80014670, 0x24
-got_import func_80022338, 0x28
-got_import func_80031080, 0x2C
+got_import bitTableSet, 0x24
+got_import objDelete, 0x28
+got_import objRemoveFromGroup, 0x2C
 dll_gp_relocs
     .word SC_flamegamefla_setup
     .word SC_flamegamefla_control
@@ -61,7 +61,7 @@ glabel SC_flamegamefla_setup
 /* 0040 */ addiu  $a1, $zero, 0x30
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a0)
-/* 004C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 004C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0050 */ sw     $a3, 0x2C($sp)
 /* 0054 */ sw     $a2, 0x24($sp)
 /* 0058 */ jalr   $t9
@@ -123,7 +123,7 @@ glabel SC_flamegamefla_control
 /* 0124 */ andi   $t8, $t7, 0x2
 /* 0128 */ beql   $t8, $zero, .L21C
 /* 012C */ lbu    $t3, 0x8($s0)
-/* 0130 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0130 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0134 */ lh     $a0, 0xA($s0)
 /* 0138 */ jalr   $t9
 /* 013C */ nop
@@ -131,7 +131,7 @@ glabel SC_flamegamefla_control
 /* 0144 */ lw     $gp, 0x20($sp)
 /* 0148 */ beqz   $s1, .L1D0
 /* 014C */ nop
-/* 0150 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0150 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0154 */ lw     $a1, 0x30($sp)
 /* 0158 */ addiu  $a0, $s1, 0x18
 /* 015C */ jalr   $t9
@@ -174,7 +174,7 @@ glabel SC_flamegamefla_control
 /* 01E8 */ nop
 /* 01EC */ beqz   $v0, .L218
 /* 01F0 */ lw     $gp, 0x20($sp)
-/* 01F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F8 */ lw     $t0, 0x28($sp)
 /* 01FC */ addiu  $a0, $zero, 0x46E
 /* 0200 */ jalr   $t9
@@ -189,7 +189,7 @@ glabel SC_flamegamefla_control
 /* 021C */ andi   $t4, $t3, 0x8
 /* 0220 */ beql   $t4, $zero, .L294
 /* 0224 */ lw     $ra, 0x24($sp)
-/* 0228 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0228 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 022C */ lw     $a1, 0x30($sp)
 /* 0230 */ addiu  $a0, $s1, 0x18
 /* 0234 */ jalr   $t9
@@ -201,7 +201,7 @@ glabel SC_flamegamefla_control
 /* 024C */ nop
 /* 0250 */ bc1fl  .L294
 /* 0254 */ lw     $ra, 0x24($sp)
-/* 0258 */ lw     $t9, GOT_func_80014670($gp)
+/* 0258 */ lw     $t9, GOT_bitTableSet($gp)
 /* 025C */ lh     $a0, 0xC($s0)
 /* 0260 */ addiu  $a1, $zero, 0x1
 /* 0264 */ jalr   $t9
@@ -210,7 +210,7 @@ glabel SC_flamegamefla_control
 /* 0270 */ lw     $gp, 0x20($sp)
 /* 0274 */ andi   $t6, $t5, 0xFFF7
 /* 0278 */ sb     $t6, 0x8($s0)
-/* 027C */ lw     $t9, GOT_func_80022338($gp)
+/* 027C */ lw     $t9, GOT_objDelete($gp)
 /* 0280 */ lw     $a0, 0x30($sp)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
@@ -257,7 +257,7 @@ glabel SC_flamegamefla_free
 /* 0300 */ sw     $ra, 0x1C($sp)
 /* 0304 */ sw     $gp, 0x18($sp)
 /* 0308 */ sw     $a1, 0x24($sp)
-/* 030C */ lw     $t9, GOT_func_80031080($gp)
+/* 030C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0310 */ addiu  $a1, $zero, 0x30
 /* 0314 */ jalr   $t9
 /* 0318 */ nop

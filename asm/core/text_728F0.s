@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80071CF0
+/* Layer 3: reads the data of a frame into the bit reservoir. */
+glabel mpegReadMainData
     /* 728F0 80071CF0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 728F4 80071CF4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 728F8 80071CF8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -84,9 +85,10 @@ glabel func_80071CF0
     /* 72A0C 80071E0C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 72A10 80071E10 03E00008 */  jr         $ra
     /* 72A14 80071E14 00000000 */   nop
-endlabel func_80071CF0
+endlabel mpegReadMainData
 
-glabel func_80071E18
+/* Looks for the sync word, reads the header and the side information. */
+glabel mpegFindFrame
     /* 72A18 80071E18 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 72A1C 80071E1C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 72A20 80071E20 AFA40028 */  sw         $a0, 0x28($sp)
@@ -274,7 +276,7 @@ glabel func_80071E18
     /* 72CD8 800720D8 00000000 */   nop
   .L800720DC:
     /* 72CDC 800720DC 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 72CE0 800720E0 0C01C786 */  jal        func_80071E18
+    /* 72CE0 800720E0 0C01C786 */  jal        mpegFindFrame
     /* 72CE4 800720E4 2405FFFF */   addiu     $a1, $zero, -0x1
     /* 72CE8 800720E8 1000008A */  b          .L80072314
     /* 72CEC 800720EC 00000000 */   nop
@@ -336,7 +338,7 @@ glabel func_80071E18
     /* 72DC4 800721C4 00000000 */   nop
   .L800721C8:
     /* 72DC8 800721C8 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 72DCC 800721CC 0C01C786 */  jal        func_80071E18
+    /* 72DCC 800721CC 0C01C786 */  jal        mpegFindFrame
     /* 72DD0 800721D0 2405FFFF */   addiu     $a1, $zero, -0x1
     /* 72DD4 800721D4 1000004F */  b          .L80072314
     /* 72DD8 800721D8 00000000 */   nop
@@ -381,13 +383,13 @@ glabel func_80071E18
     /* 72E68 80072268 1561000C */  bne        $t3, $at, .L8007229C
     /* 72E6C 8007226C 00000000 */   nop
     /* 72E70 80072270 8FAE0028 */  lw         $t6, 0x28($sp)
-    /* 72E74 80072274 3C0C8007 */  lui        $t4, %hi(func_8007163C)
-    /* 72E78 80072278 258C163C */  addiu      $t4, $t4, %lo(func_8007163C)
+    /* 72E74 80072274 3C0C8007 */  lui        $t4, %hi(mpegDecodeFrame)
+    /* 72E78 80072278 258C163C */  addiu      $t4, $t4, %lo(mpegDecodeFrame)
     /* 72E7C 8007227C 25C17FFF */  addiu      $at, $t6, 0x7FFF
     /* 72E80 80072280 AC2C0479 */  sw         $t4, 0x479($at)
     /* 72E84 80072284 8FAD0028 */  lw         $t5, 0x28($sp)
-    /* 72E88 80072288 3C0A8007 */  lui        $t2, %hi(func_80070D58)
-    /* 72E8C 8007228C 254A0D58 */  addiu      $t2, $t2, %lo(func_80070D58)
+    /* 72E88 80072288 3C0A8007 */  lui        $t2, %hi(mpegReadSideInfo)
+    /* 72E8C 8007228C 254A0D58 */  addiu      $t2, $t2, %lo(mpegReadSideInfo)
     /* 72E90 80072290 25A17FFF */  addiu      $at, $t5, 0x7FFF
     /* 72E94 80072294 10000011 */  b          .L800722DC
     /* 72E98 80072298 AC2A047D */   sw        $t2, 0x47D($at)
@@ -430,7 +432,7 @@ glabel func_80071E18
     /* 72F18 80072318 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 72F1C 8007231C 03E00008 */  jr         $ra
     /* 72F20 80072320 00000000 */   nop
-endlabel func_80071E18
+endlabel mpegFindFrame
 
 glabel func_80072324
     /* 72F24 80072324 27BDFFD8 */  addiu      $sp, $sp, -0x28
@@ -446,7 +448,7 @@ glabel func_80072324
     /* 72F4C 8007234C 10000007 */  b          .L8007236C
     /* 72F50 80072350 24020002 */   addiu     $v0, $zero, 0x2
   .L80072354:
-    /* 72F54 80072354 0C01B608 */  jal        func_8006D820
+    /* 72F54 80072354 0C01B608 */  jal        mpegInitTables
     /* 72F58 80072358 00000000 */   nop
     /* 72F5C 8007235C 10000003 */  b          .L8007236C
     /* 72F60 80072360 00001025 */   or        $v0, $zero, $zero
@@ -460,7 +462,8 @@ glabel func_80072324
     /* 72F7C 8007237C 00000000 */   nop
 endlabel func_80072324
 
-glabel func_80072380
+/* Starts a stream: read function, address, size and first frame. */
+glabel mpegOpen
     /* 72F80 80072380 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 72F84 80072384 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 72F88 80072388 AFA40020 */  sw         $a0, 0x20($sp)
@@ -500,7 +503,7 @@ glabel func_80072380
     /* 7300C 8007240C 8FAA001C */  lw         $t2, 0x1C($sp)
     /* 73010 80072410 AD403BA0 */  sw         $zero, 0x3BA0($t2)
     /* 73014 80072414 8FA4001C */  lw         $a0, 0x1C($sp)
-    /* 73018 80072418 0C01C786 */  jal        func_80071E18
+    /* 73018 80072418 0C01C786 */  jal        mpegFindFrame
     /* 7301C 8007241C 00002825 */   or        $a1, $zero, $zero
     /* 73020 80072420 8FAB001C */  lw         $t3, 0x1C($sp)
     /* 73024 80072424 25617FFF */  addiu      $at, $t3, 0x7FFF
@@ -518,9 +521,10 @@ glabel func_80072380
     /* 73050 80072450 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 73054 80072454 03E00008 */  jr         $ra
     /* 73058 80072458 00000000 */   nop
-endlabel func_80072380
+endlabel mpegOpen
 
-glabel func_8007245C
+/* Decodes the next frame and returns the samples. */
+glabel mpegNextFrame
     /* 7305C 8007245C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 73060 80072460 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 73064 80072464 AFA40020 */  sw         $a0, 0x20($sp)
@@ -543,7 +547,7 @@ glabel func_8007245C
     /* 730A4 800724A4 8FAB001C */  lw         $t3, 0x1C($sp)
     /* 730A8 800724A8 25657FFF */  addiu      $a1, $t3, 0x7FFF
     /* 730AC 800724AC 8CA50475 */  lw         $a1, 0x475($a1)
-    /* 730B0 800724B0 0C01C786 */  jal        func_80071E18
+    /* 730B0 800724B0 0C01C786 */  jal        mpegFindFrame
     /* 730B4 800724B4 01602025 */   or        $a0, $t3, $zero
     /* 730B8 800724B8 14400006 */  bnez       $v0, .L800724D4
     /* 730BC 800724BC 00000000 */   nop
@@ -595,9 +599,10 @@ glabel func_8007245C
     /* 73164 80072564 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 73168 80072568 03E00008 */  jr         $ra
     /* 7316C 8007256C 00000000 */   nop
-endlabel func_8007245C
+endlabel mpegNextFrame
 
-glabel func_80072570
+/* Sine by its series, for the oscillators and decoder tables. */
+glabel amSin
     /* 73170 80072570 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 73174 80072574 44802000 */  mtc1       $zero, $f4
     /* 73178 80072578 00000000 */  nop
@@ -716,7 +721,7 @@ glabel func_80072570
   .L8007271C:
     /* 7331C 8007271C 03E00008 */  jr         $ra
     /* 73320 80072720 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_80072570
+endlabel amSin
     /* 73324 80072724 00000000 */  nop
     /* 73328 80072728 00000000 */  nop
     /* 7332C 8007272C 00000000 */  nop

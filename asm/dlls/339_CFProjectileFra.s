@@ -15,7 +15,7 @@ dll_export CFProjectileFra_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 dll_gp_relocs
     .word CFProjectileFra_setup
     .word CFProjectileFra_print
@@ -112,7 +112,7 @@ glabel CFProjectileFra_print
 /* 010C */ lui    $at, 0x3F80
 /* 0110 */ beql   $t6, $zero, .L134
 /* 0114 */ lw     $ra, 0x24($sp)
-/* 0118 */ lw     $t9, GOT_func_80035000($gp)
+/* 0118 */ lw     $t9, GOT_objDrawModel($gp)
 /* 011C */ mtc1   $at, $f18
 /* 0120 */ sw     $t7, 0x10($sp)
 /* 0124 */ jalr   $t9

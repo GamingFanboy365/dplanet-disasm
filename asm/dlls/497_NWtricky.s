@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
 got_import func_8002394C, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import D_8008C958, 0x24
-got_import func_80023914, 0x28
-got_import func_800211B4, 0x2C
-got_import func_8001625C, 0x30
+got_import objGetPlayer, 0x28
+got_import objFindByPlacementId, 0x2C
+got_import vec3fDistanceSquared, 0x30
 got_import gDLL_subtitles, 0x34
 got_import func_80010D9C, 0x38
 got_import gDLL_hud, 0x3C
@@ -71,13 +71,13 @@ glabel NWtricky_setup
 /* 0064 */ sw     $v0, 0x8($s0)
 /* 0068 */ sb     $zero, 0x1($s0)
 /* 006C */ sb     $zero, 0x2($s0)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ addiu  $a0, $zero, 0xD3
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ bnez   $v0, .LA8
 /* 0084 */ lw     $gp, 0x18($sp)
-/* 0088 */ lw     $t9, GOT_func_80014670($gp)
+/* 0088 */ lw     $t9, GOT_bitTableSet($gp)
 /* 008C */ addiu  $a0, $zero, 0x4E3
 /* 0090 */ addiu  $a1, $zero, 0xFF
 /* 0094 */ jalr   $t9
@@ -89,7 +89,7 @@ glabel NWtricky_setup
 /* 00A8 */ addiu  $t0, $zero, 0x2
 /* 00AC */ sb     $t0, 0x0($s0)
 .LB0:
-/* 00B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B4 */ addiu  $a0, $zero, 0x4D4
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
@@ -110,7 +110,7 @@ glabel NWtricky_setup
 /* 00F8 */ lw     $gp, 0x18($sp)
 /* 00FC */ addiu  $a0, $zero, 0x4D4
 /* 0100 */ addiu  $a1, $zero, 0x1
-/* 0104 */ lw     $t9, GOT_func_80014670($gp)
+/* 0104 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x18($sp)
@@ -151,7 +151,7 @@ glabel NWtricky_control
 /* 018C */ b      .L52C
 /* 0190 */ lw     $ra, 0x2C($sp)
 .L194:
-/* 0194 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0194 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0198 */ addiu  $a0, $zero, 0xD3
 /* 019C */ sw     $v1, 0x4C($sp)
 /* 01A0 */ jalr   $t9
@@ -159,7 +159,7 @@ glabel NWtricky_control
 /* 01A8 */ lw     $gp, 0x28($sp)
 /* 01AC */ beqz   $v0, .L1F4
 /* 01B0 */ lw     $v1, 0x4C($sp)
-/* 01B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01B8 */ addiu  $a0, $zero, 0x8
 /* 01BC */ addiu  $a1, $zero, 0x1
 /* 01C0 */ jalr   $t9
@@ -167,7 +167,7 @@ glabel NWtricky_control
 /* 01C8 */ lw     $gp, 0x28($sp)
 /* 01CC */ addiu  $a0, $zero, 0x4E4
 /* 01D0 */ addiu  $a1, $zero, 0x1
-/* 01D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $v1, 0x4C($sp)
@@ -192,7 +192,7 @@ glabel NWtricky_control
 /* 0228 */ b      .L528
 /* 022C */ swc1   $f4, 0x4($v1)
 .L230:
-/* 0230 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0230 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0234 */ addiu  $a0, $zero, 0xD3
 /* 0238 */ sw     $v1, 0x4C($sp)
 /* 023C */ jalr   $t9
@@ -220,7 +220,7 @@ glabel NWtricky_control
 /* 0294 */ lw     $gp, 0x28($sp)
 /* 0298 */ addiu  $a0, $zero, 0x4E3
 /* 029C */ or     $a1, $zero, $zero
-/* 02A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $v1, 0x4C($sp)
@@ -271,7 +271,7 @@ glabel NWtricky_control
 /* 0358 */ nop
 /* 035C */ bc1f   .L4F8
 /* 0360 */ nop
-/* 0364 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0364 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0368 */ addiu  $a0, $zero, 0x4E3
 /* 036C */ sw     $v1, 0x4C($sp)
 /* 0370 */ jalr   $t9
@@ -287,7 +287,7 @@ glabel NWtricky_control
 /* 0398 */ slti   $at, $t0, 0x4
 /* 039C */ beqz   $at, .L3C0
 /* 03A0 */ nop
-/* 03A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 03A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03A8 */ addiu  $a0, $zero, 0x4E3
 /* 03AC */ addiu  $a1, $zero, 0x1
 /* 03B0 */ jalr   $t9
@@ -295,31 +295,31 @@ glabel NWtricky_control
 /* 03B8 */ b      .L4F8
 /* 03BC */ lw     $gp, 0x28($sp)
 .L3C0:
-/* 03C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03C4 */ addiu  $a0, $zero, 0x111
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ bnez   $v0, .L4F8
 /* 03D4 */ lw     $gp, 0x28($sp)
-/* 03D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03DC */ addiu  $a0, $zero, 0x4E4
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ beqz   $v0, .L4F8
 /* 03EC */ lw     $gp, 0x28($sp)
-/* 03F0 */ lw     $t9, GOT_func_80023914($gp)
+/* 03F0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x28($sp)
 /* 0400 */ sw     $v0, 0x44($sp)
 /* 0404 */ addiu  $a0, $zero, 0x1785
-/* 0408 */ lw     $t9, GOT_func_800211B4($gp)
+/* 0408 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 040C */ jalr   $t9
 /* 0410 */ nop
 /* 0414 */ lw     $gp, 0x28($sp)
 /* 0418 */ lw     $a2, 0x44($sp)
 /* 041C */ lw     $t1, 0x4C($v0)
-/* 0420 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0420 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0424 */ addiu  $a2, $a2, 0x18
 /* 0428 */ or     $a1, $a2, $zero
 /* 042C */ sw     $a2, 0x34($sp)
@@ -339,7 +339,7 @@ glabel NWtricky_control
 /* 0464 */ nop
 /* 0468 */ bc1f   .L4F8
 /* 046C */ nop
-/* 0470 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0470 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0474 */ lw     $a1, 0x48($sp)
 /* 0478 */ or     $a0, $a2, $zero
 /* 047C */ jalr   $t9
@@ -374,13 +374,13 @@ glabel NWtricky_control
 /* 04F0 */ nop
 /* 04F4 */ lw     $gp, 0x28($sp)
 .L4F8:
-/* 04F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04FC */ addiu  $a0, $zero, 0x25
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ beqz   $v0, .L528
 /* 050C */ lw     $gp, 0x28($sp)
-/* 0510 */ lw     $t9, GOT_func_80014670($gp)
+/* 0510 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0514 */ addiu  $a0, $zero, 0x3F8
 /* 0518 */ addiu  $a1, $zero, 0x1
 /* 051C */ jalr   $t9
@@ -418,19 +418,19 @@ glabel NWtricky_free
 /* 0570 */ sw     $gp, 0x18($sp)
 /* 0574 */ sw     $a0, 0x20($sp)
 /* 0578 */ sw     $a1, 0x24($sp)
-/* 057C */ lw     $t9, GOT_func_800147EC($gp)
+/* 057C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0580 */ addiu  $a0, $zero, 0xD3
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
 /* 058C */ beqz   $v0, .L5DC
 /* 0590 */ lw     $gp, 0x18($sp)
-/* 0594 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0594 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0598 */ addiu  $a0, $zero, 0x4E3
 /* 059C */ jalr   $t9
 /* 05A0 */ nop
 /* 05A4 */ bnez   $v0, .L5DC
 /* 05A8 */ lw     $gp, 0x18($sp)
-/* 05AC */ lw     $t9, GOT_func_80014670($gp)
+/* 05AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 05B0 */ addiu  $a0, $zero, 0x4E3
 /* 05B4 */ addiu  $a1, $zero, 0xFF
 /* 05B8 */ jalr   $t9
@@ -438,7 +438,7 @@ glabel NWtricky_free
 /* 05C0 */ lw     $gp, 0x18($sp)
 /* 05C4 */ addiu  $a0, $zero, 0x4E4
 /* 05C8 */ addiu  $a1, $zero, 0x1
-/* 05CC */ lw     $t9, GOT_func_80014670($gp)
+/* 05CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
 /* 05D8 */ lw     $gp, 0x18($sp)

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8007BC20
+/* libultra audio: resamples a voice to its pitch. */
+glabel n_alResamplePull
     /* 7C820 8007BC20 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 7C824 8007BC24 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7C828 8007BC28 AFA40038 */  sw         $a0, 0x38($sp)
@@ -23,7 +24,7 @@ glabel func_8007BC20
     /* 7C854 8007BC54 8FA40038 */  lw         $a0, 0x38($sp)
     /* 7C858 8007BC58 27A50032 */  addiu      $a1, $sp, 0x32
     /* 7C85C 8007BC5C 240600B8 */  addiu      $a2, $zero, 0xB8
-    /* 7C860 8007BC60 0C01DA64 */  jal        func_80076990
+    /* 7C860 8007BC60 0C01DA64 */  jal        n_alAdpcmPull
     /* 7C864 8007BC64 8FA70040 */   lw        $a3, 0x40($sp)
     /* 7C868 8007BC68 AFA20034 */  sw         $v0, 0x34($sp)
     /* 7C86C 8007BC6C 8FA80034 */  lw         $t0, 0x34($sp)
@@ -104,7 +105,7 @@ glabel func_8007BC20
     /* 7C990 8007BD90 8FA40038 */  lw         $a0, 0x38($sp)
     /* 7C994 8007BD94 27A50032 */  addiu      $a1, $sp, 0x32
     /* 7C998 8007BD98 8FA6002C */  lw         $a2, 0x2C($sp)
-    /* 7C99C 8007BD9C 0C01DA64 */  jal        func_80076990
+    /* 7C99C 8007BD9C 0C01DA64 */  jal        n_alAdpcmPull
     /* 7C9A0 8007BDA0 8FA70040 */   lw        $a3, 0x40($sp)
     /* 7C9A4 8007BDA4 AFA20034 */  sw         $v0, 0x34($sp)
     /* 7C9A8 8007BDA8 8FAB0038 */  lw         $t3, 0x38($sp)
@@ -156,7 +157,7 @@ glabel func_8007BC20
     /* 7CA58 8007BE58 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 7CA5C 8007BE5C 03E00008 */  jr         $ra
     /* 7CA60 8007BE60 00000000 */   nop
-endlabel func_8007BC20
+endlabel n_alResamplePull
 
 glabel func_8007BE64
     /* 7CA64 8007BE64 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -166,7 +167,7 @@ glabel func_8007BE64
     /* 7CA74 8007BE74 AFA60020 */  sw         $a2, 0x20($sp)
     /* 7CA78 8007BE78 8FA40018 */  lw         $a0, 0x18($sp)
     /* 7CA7C 8007BE7C 8FA5001C */  lw         $a1, 0x1C($sp)
-    /* 7CA80 8007BE80 0C01DC0E */  jal        func_80077038
+    /* 7CA80 8007BE80 0C01DC0E */  jal        n_alLoadParam
     /* 7CA84 8007BE84 8FA60020 */   lw        $a2, 0x20($sp)
     /* 7CA88 8007BE88 10000003 */  b          .L8007BE98
     /* 7CA8C 8007BE8C 00001025 */   or        $v0, $zero, $zero

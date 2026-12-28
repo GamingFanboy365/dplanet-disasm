@@ -15,20 +15,20 @@ dll_export DIMBoulder_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C950, 0x14
 got_import D_8008C958, 0x18
-got_import func_80025F40, 0x1C
-got_import func_80010C44, 0x20
-got_import func_80014670, 0x24
-got_import func_800239C0, 0x28
-got_import func_80053438, 0x2C
-got_import func_80053750, 0x30
-got_import func_8005509C, 0x34
+got_import objGetHit, 0x1C
+got_import joyGetButtons, 0x20
+got_import bitTableSet, 0x24
+got_import objMove, 0x28
+got_import geomBoxOfSpheres, 0x2C
+got_import hitTrackCollect, 0x30
+got_import hitTrackMoveSpheres, 0x34
 got_import sqrtf, 0x38
 got_import gDLL_amsfx, 0x3C
-got_import func_8004B984, 0x40
-got_import func_80035000, 0x44
+got_import mapSaveObjectPosition, 0x40
+got_import objDrawModel, 0x44
 dll_gp_relocs
     .word DIMBoulder_setup
     .word DIMBoulder_control
@@ -82,7 +82,7 @@ glabel DIMBoulder_setup
 /* 0084 */ addiu  $a0, $zero, 0x4CE
 /* 0088 */ ori    $t1, $t0, 0x6000
 /* 008C */ sh     $t1, 0xB0($a2)
-/* 0090 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0090 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0094 */ sw     $v1, 0x24($sp)
 /* 0098 */ jalr   $t9
 /* 009C */ nop
@@ -122,7 +122,7 @@ glabel DIMBoulder_control
 /* 0114 */ addiu  $at, $zero, 0x2
 /* 0118 */ bnez   $v0, .L1EC
 /* 011C */ nop
-/* 0120 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0120 */ lw     $t9, GOT_objGetHit($gp)
 /* 0124 */ or     $a2, $zero, $zero
 /* 0128 */ or     $a3, $zero, $zero
 /* 012C */ jalr   $t9
@@ -131,7 +131,7 @@ glabel DIMBoulder_control
 /* 0138 */ lw     $gp, 0x28($sp)
 /* 013C */ beq    $v0, $at, .L168
 /* 0140 */ lw     $v1, 0xC4($sp)
-/* 0144 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0144 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 0148 */ addiu  $a0, $zero, 0x1
 /* 014C */ sw     $v1, 0xC4($sp)
 /* 0150 */ jalr   $t9
@@ -168,7 +168,7 @@ glabel DIMBoulder_control
 /* 01C8 */ lbu    $t9, 0x7($v1)
 /* 01CC */ addiu  $t1, $t9, 0x1
 /* 01D0 */ sb     $t1, 0x7($v1)
-/* 01D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01D8 */ andi   $a1, $t1, 0xFF
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
@@ -188,7 +188,7 @@ glabel DIMBoulder_control
 /* 0214 */ lwc1   $f18, 0x2C($s0)
 /* 0218 */ swc1   $f4, 0x28($s0)
 /* 021C */ lwc1   $f16, 0x28($s0)
-/* 0220 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0220 */ lw     $t9, GOT_objMove($gp)
 /* 0224 */ sw     $v1, 0xC4($sp)
 /* 0228 */ mul.s  $f10, $f16, $f0
 /* 022C */ mfc1   $a1, $f8
@@ -203,7 +203,7 @@ glabel DIMBoulder_control
 /* 0250 */ lw     $gp, 0x28($sp)
 /* 0254 */ lui    $at, 0x425C
 /* 0258 */ sub.s  $f8, $f6, $f0
-/* 025C */ lw     $t9, GOT_func_80053438($gp)
+/* 025C */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 0260 */ addiu  $t2, $zero, -0x1
 /* 0264 */ addiu  $t3, $zero, 0x5
 /* 0268 */ swc1   $f8, 0xEC($sp)
@@ -236,14 +236,14 @@ glabel DIMBoulder_control
 /* 02D4 */ lw     $gp, 0x28($sp)
 /* 02D8 */ or     $a0, $s0, $zero
 /* 02DC */ addiu  $a1, $sp, 0x34
-/* 02E0 */ lw     $t9, GOT_func_80053750($gp)
+/* 02E0 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 02E4 */ or     $a2, $zero, $zero
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
 /* 02F0 */ lw     $gp, 0x28($sp)
 /* 02F4 */ addiu  $t5, $sp, 0x4C
 /* 02F8 */ sw     $t5, 0x10($sp)
-/* 02FC */ lw     $t9, GOT_func_8005509C($gp)
+/* 02FC */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 0300 */ or     $a0, $s0, $zero
 /* 0304 */ addiu  $a1, $s0, 0x80
 /* 0308 */ addiu  $a2, $s0, 0xC
@@ -446,7 +446,7 @@ glabel DIMBoulder_control
 /* 0600 */ lwc1   $f10, 0x4($t3)
 /* 0604 */ mul.s  $f4, $f10, $f16
 /* 0608 */ swc1   $f4, 0x8($s0)
-/* 060C */ lw     $t9, GOT_func_8004B984($gp)
+/* 060C */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0610 */ swc1   $f18, 0x10($sp)
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
@@ -478,7 +478,7 @@ glabel DIMBoulder_print
 /* 0660 */ lui    $at, 0x3F80
 /* 0664 */ beql   $t6, $zero, .L688
 /* 0668 */ lw     $ra, 0x24($sp)
-/* 066C */ lw     $t9, GOT_func_80035000($gp)
+/* 066C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0670 */ mtc1   $at, $f18
 /* 0674 */ sw     $t7, 0x10($sp)
 /* 0678 */ jalr   $t9

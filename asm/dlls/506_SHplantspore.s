@@ -15,11 +15,11 @@ dll_export SHplantspore_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_hud, 0x14
-got_import func_800149AC, 0x18
-got_import func_80014670, 0x1C
-got_import func_80036438, 0x20
+got_import bitTableDecrement, 0x18
+got_import bitTableSet, 0x1C
+got_import objUpdateDefPoints, 0x20
 dll_gp_relocs
     .word SHplantspore_control
 dll_data_relocs
@@ -63,7 +63,7 @@ glabel SHplantspore_control
 /* 0060 */ lh     $a1, 0x20($t6)
 /* 0064 */ beq    $a1, $at, .L94
 /* 0068 */ nop
-/* 006C */ lw     $t9, GOT_func_800147EC($gp)
+/* 006C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0070 */ or     $a0, $a1, $zero
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
@@ -74,7 +74,7 @@ glabel SHplantspore_control
 /* 008C */ b      .L170
 /* 0090 */ sb     $t9, 0xAF($s0)
 .L94:
-/* 0094 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0094 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0098 */ addiu  $a0, $zero, 0x66C
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
@@ -102,14 +102,14 @@ glabel SHplantspore_control
 /* 00F0 */ nop
 /* 00F4 */ beqz   $v0, .L138
 /* 00F8 */ lw     $gp, 0x18($sp)
-/* 00FC */ lw     $t9, GOT_func_800149AC($gp)
+/* 00FC */ lw     $t9, GOT_bitTableDecrement($gp)
 /* 0100 */ addiu  $a0, $zero, 0x66C
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x18($sp)
 /* 0110 */ lw     $t8, 0x24($sp)
 /* 0114 */ addiu  $a1, $zero, 0x1
-/* 0118 */ lw     $t9, GOT_func_80014670($gp)
+/* 0118 */ lw     $t9, GOT_bitTableSet($gp)
 /* 011C */ lh     $a0, 0x1E($t8)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
@@ -118,7 +118,7 @@ glabel SHplantspore_control
 /* 0130 */ ori    $t1, $t0, 0x8
 /* 0134 */ sb     $t1, 0xAF($s0)
 .L138:
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ lw     $t2, 0x24($sp)
 /* 0140 */ jalr   $t9
 /* 0144 */ lh     $a0, 0x1E($t2)
@@ -128,7 +128,7 @@ glabel SHplantspore_control
 /* 0154 */ andi   $t4, $t3, 0xFFF7
 /* 0158 */ sb     $t4, 0xAF($s0)
 .L15C:
-/* 015C */ lw     $t9, GOT_func_80036438($gp)
+/* 015C */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 0160 */ or     $a0, $s0, $zero
 /* 0164 */ jalr   $t9
 /* 0168 */ nop

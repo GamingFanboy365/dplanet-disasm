@@ -16,41 +16,41 @@ dll_export CFbarrel_func_17F4  # 7
 dll_header_end
 
 dll_got
-got_import gDLL_dll54, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80031620, 0x18
-got_import func_8002674C, 0x1C
+got_import gDLL_carryable, 0x10
+got_import objAddToGroup, 0x14
+got_import objAllocMessages, 0x18
+got_import objHitsOn, 0x1C
 got_import menuSet, 0x20
 got_import D_8008C950, 0x24
-got_import func_8004454C, 0x28
-got_import func_8002683C, 0x2C
+got_import trackFindBlock, 0x28
+got_import objSetHitCylinder, 0x2C
 got_import gDLL_partfx, 0x30
 got_import D_8008CA24, 0x34
 got_import mathRnd, 0x38
 got_import bzero, 0x3C
-got_import func_8004B984, 0x40
+got_import mapSaveObjectPosition, 0x40
 got_import func_80026160, 0x44
-got_import func_80022274, 0x48
+got_import objListRemove, 0x48
 got_import func_800267A4, 0x4C
-got_import func_8005B5B8, 0x50
+got_import objSetCarrier, 0x50
 got_import func_80060B20, 0x54
 got_import D_8008C958, 0x58
-got_import func_80059C40, 0x5C
-got_import func_80035000, 0x60
-got_import func_80031080, 0x64
+got_import hitLinesMove, 0x5C
+got_import objDrawModel, 0x60
+got_import objRemoveFromGroup, 0x64
 got_import gDLL_expgfx, 0x68
 got_import func_80014A80, 0x6C
-got_import func_800239C0, 0x70
+got_import objMove, 0x70
 got_import sinCosF_A, 0x74
 got_import sinCosF_B, 0x78
-got_import func_80057F1C, 0x7C
-got_import func_80025F40, 0x80
+got_import hitTrackGetHeights, 0x7C
+got_import objGetHit, 0x80
 got_import gDLL_amsfx, 0x84
-got_import func_800233F4, 0x88
-got_import func_800213EC, 0x8C
-got_import func_80023914, 0x90
-got_import func_80031238, 0x94
-got_import func_80031980, 0x98
+got_import objNewPlacement, 0x88
+got_import objCreate, 0x8C
+got_import objGetPlayer, 0x90
+got_import objFindNearestInGroup, 0x94
+got_import objPopMessage, 0x98
 dll_gp_relocs
     .word CFbarrel_setup
     .word CFbarrel_control
@@ -91,7 +91,7 @@ glabel CFbarrel_setup
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ sw     $a2, 0x30($sp)
 /* 0044 */ lw     $a1, 0xB8($s1)
-/* 0048 */ lw     $t8, GOT_gDLL_dll54($gp)
+/* 0048 */ lw     $t8, GOT_gDLL_carryable($gp)
 /* 004C */ or     $a0, $s1, $zero
 /* 0050 */ lbu    $t6, 0x7($a1)
 /* 0054 */ addiu  $a2, $zero, 0x5A
@@ -100,25 +100,25 @@ glabel CFbarrel_setup
 /* 0060 */ sb     $t7, 0x7($a1)
 /* 0064 */ lw     $t8, 0x0($t8)
 /* 0068 */ lw     $t9, 0x0($t8)
-/* 006C */ lw     $t9, 0x4($t9)  # gDLL_dll54[0]
+/* 006C */ lw     $t9, 0x4($t9)  # gDLL_carryable[0]
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $gp, 0x20($sp)
 /* 007C */ or     $a0, $s1, $zero
 /* 0080 */ addiu  $a1, $zero, 0x1B
-/* 0084 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0084 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $gp, 0x20($sp)
 /* 0094 */ or     $a0, $s1, $zero
 /* 0098 */ addiu  $a1, $zero, 0x18
-/* 009C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 009C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x20($sp)
 /* 00AC */ or     $a0, $s1, $zero
 /* 00B0 */ addiu  $a1, $zero, 0x4
-/* 00B4 */ lw     $t9, GOT_func_80031620($gp)
+/* 00B4 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
 /* 00C0 */ lw     $v0, 0x2C($sp)
@@ -155,7 +155,7 @@ glabel CFbarrel_setup
 /* 0134 */ or     $a0, $s1, $zero
 /* 0138 */ lh     $t9, 0x58($v0)
 /* 013C */ sh     $t9, 0x58($v0)
-/* 0140 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0140 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $t0, 0x54($s1)
@@ -220,7 +220,7 @@ glabel CFbarrel_control
 /* 0224 */ andi   $t5, $t4, 0xFFF7
 /* 0228 */ sb     $t5, 0xAF($s0)
 .L22C:
-/* 022C */ lw     $t9, GOT_func_8004454C($gp)
+/* 022C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0230 */ lwc1   $f12, 0x18($s0)
 /* 0234 */ lwc1   $f14, 0x1C($s0)
 /* 0238 */ jalr   $t9
@@ -256,7 +256,7 @@ glabel CFbarrel_control
 /* 02AC */ trunc.w.s $f6, $f0
 /* 02B0 */ mul.s  $f4, $f10, $f2
 /* 02B4 */ swc1   $f0, 0x24($s1)
-/* 02B8 */ lw     $t9, GOT_func_8002683C($gp)
+/* 02B8 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 02BC */ mul.s  $f16, $f0, $f2
 /* 02C0 */ mfc1   $a1, $f6
 /* 02C4 */ nop
@@ -374,7 +374,7 @@ glabel CFbarrel_control
 /* 0484 */ srl    $t4, $t3, 31
 /* 0488 */ beqz   $t4, .L4F4
 /* 048C */ nop
-/* 0490 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0490 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0494 */ lwc1   $f6, 0x14($s0)
 /* 0498 */ lw     $a0, 0x4C($s0)
 /* 049C */ lb     $a1, 0xAC($s0)
@@ -392,7 +392,7 @@ glabel CFbarrel_control
 /* 04CC */ lw     $gp, 0x28($sp)
 /* 04D0 */ or     $a0, $s0, $zero
 /* 04D4 */ addiu  $a1, $zero, 0x8
-/* 04D8 */ lw     $t9, GOT_func_8002683C($gp)
+/* 04D8 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 04DC */ addiu  $a2, $zero, -0x2
 /* 04E0 */ addiu  $a3, $zero, 0x19
 /* 04E4 */ jalr   $t9
@@ -400,7 +400,7 @@ glabel CFbarrel_control
 /* 04EC */ b      .L6A4
 /* 04F0 */ lw     $gp, 0x28($sp)
 .L4F4:
-/* 04F4 */ lw     $t9, GOT_func_80022274($gp)
+/* 04F4 */ lw     $t9, GOT_objListRemove($gp)
 /* 04F8 */ or     $a0, $s0, $zero
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
@@ -415,12 +415,12 @@ glabel CFbarrel_control
 /* 0524 */ b      .L6A4
 /* 0528 */ sh     $t7, 0x6($s0)
 .L52C:
-/* 052C */ lw     $t8, GOT_gDLL_dll54($gp)
+/* 052C */ lw     $t8, GOT_gDLL_carryable($gp)
 /* 0530 */ or     $a0, $s0, $zero
 /* 0534 */ or     $a1, $s1, $zero
 /* 0538 */ lw     $t8, 0x0($t8)
 /* 053C */ lw     $t0, 0x0($t8)
-/* 0540 */ lw     $t9, 0x8($t0)  # gDLL_dll54[1]
+/* 0540 */ lw     $t9, 0x8($t0)  # gDLL_carryable[1]
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
 /* 054C */ bnez   $v0, .L5D4
@@ -428,7 +428,7 @@ glabel CFbarrel_control
 /* 0554 */ lbu    $t1, 0x11($s1)
 /* 0558 */ beql   $t1, $zero, .L57C
 /* 055C */ sb     $zero, 0x11($s1)
-/* 0560 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0560 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0564 */ or     $a0, $s0, $zero
 /* 0568 */ addiu  $a1, $zero, 0x18
 /* 056C */ jalr   $t9
@@ -436,7 +436,7 @@ glabel CFbarrel_control
 /* 0574 */ lw     $gp, 0x28($sp)
 /* 0578 */ sb     $zero, 0x11($s1)
 .L57C:
-/* 057C */ lw     $t9, GOT_func_8002674C($gp)
+/* 057C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0580 */ or     $a0, $s0, $zero
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
@@ -505,7 +505,7 @@ glabel CFbarrel_control
 /* 0674 */ srl    $t2, $t1, 31
 /* 0678 */ beql   $t2, $zero, .L6A8
 /* 067C */ lw     $ra, 0x2C($sp)
-/* 0680 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0680 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0684 */ lwc1   $f18, 0x14($s0)
 /* 0688 */ lw     $a0, 0x4C($s0)
 /* 068C */ lb     $a1, 0xAC($s0)
@@ -542,7 +542,7 @@ glabel CFbarrel_update
 /* 06F4 */ lw     $a1, 0xC($v1)
 /* 06F8 */ beql   $a1, $zero, .L724
 /* 06FC */ lhu    $t8, 0x3E($v1)
-/* 0700 */ lw     $t9, GOT_func_8005B5B8($gp)
+/* 0700 */ lw     $t9, GOT_objSetCarrier($gp)
 /* 0704 */ or     $a0, $s0, $zero
 /* 0708 */ addiu  $a2, $zero, 0x1
 /* 070C */ jalr   $t9
@@ -624,7 +624,7 @@ glabel CFbarrel_update
 /* 0834 */ addiu  $a1, $s0, 0xC
 /* 0838 */ bnez   $t2, .L900
 /* 083C */ lui    $a2, 0x4080
-/* 0840 */ lw     $t9, GOT_func_80059C40($gp)
+/* 0840 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0844 */ addiu  $t3, $sp, 0x3C
 /* 0848 */ addiu  $t4, $zero, 0x8
 /* 084C */ addiu  $t5, $zero, -0x1
@@ -708,18 +708,18 @@ glabel CFbarrel_print
 /* 096C */ sh     $zero, 0x4($a0)
 /* 0970 */ sh     $zero, 0x2($a0)
 .L974:
-/* 0974 */ lw     $t8, GOT_gDLL_dll54($gp)
+/* 0974 */ lw     $t8, GOT_gDLL_carryable($gp)
 /* 0978 */ sw     $a0, 0x28($sp)
 /* 097C */ lb     $a1, 0x3F($sp)
 /* 0980 */ lw     $t8, 0x0($t8)
 /* 0984 */ lw     $t9, 0x0($t8)
-/* 0988 */ lw     $t9, 0xC($t9)  # gDLL_dll54[2]
+/* 0988 */ lw     $t9, 0xC($t9)  # gDLL_carryable[2]
 /* 098C */ jalr   $t9
 /* 0990 */ nop
 /* 0994 */ lw     $gp, 0x20($sp)
 /* 0998 */ beqz   $v0, .L9CC
 /* 099C */ lw     $a0, 0x28($sp)
-/* 09A0 */ lw     $t9, GOT_func_80035000($gp)
+/* 09A0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 09A4 */ lui    $at, 0x3F80
 /* 09A8 */ mtc1   $at, $f4
 /* 09AC */ lw     $t0, 0x38($sp)
@@ -748,25 +748,25 @@ glabel CFbarrel_free
 /* 09F4 */ sw     $ra, 0x1C($sp)
 /* 09F8 */ sw     $gp, 0x18($sp)
 /* 09FC */ sw     $a1, 0x2C($sp)
-/* 0A00 */ lw     $t7, GOT_gDLL_dll54($gp)
+/* 0A00 */ lw     $t7, GOT_gDLL_carryable($gp)
 /* 0A04 */ lw     $t6, 0xB8($s0)
 /* 0A08 */ or     $a0, $s0, $zero
 /* 0A0C */ lw     $t7, 0x0($t7)
 /* 0A10 */ sw     $t6, 0x24($sp)
 /* 0A14 */ lw     $t8, 0x0($t7)
-/* 0A18 */ lw     $t9, 0x10($t8)  # gDLL_dll54[3]
+/* 0A18 */ lw     $t9, 0x10($t8)  # gDLL_carryable[3]
 /* 0A1C */ jalr   $t9
 /* 0A20 */ nop
 /* 0A24 */ lw     $gp, 0x18($sp)
 /* 0A28 */ or     $a0, $s0, $zero
 /* 0A2C */ addiu  $a1, $zero, 0x1B
-/* 0A30 */ lw     $t9, GOT_func_80031080($gp)
+/* 0A30 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0A34 */ jalr   $t9
 /* 0A38 */ nop
 /* 0A3C */ lw     $gp, 0x18($sp)
 /* 0A40 */ or     $a0, $s0, $zero
 /* 0A44 */ addiu  $a1, $zero, 0x18
-/* 0A48 */ lw     $t9, GOT_func_80031080($gp)
+/* 0A48 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
 /* 0A54 */ lw     $t0, 0x24($sp)
@@ -878,7 +878,7 @@ glabel CFbarrel_func_AD4
 /* 0BD8 */ lw     $a2, 0x28($s1)
 /* 0BDC */ mul.s  $f18, $f10, $f16
 /* 0BE0 */ swc1   $f18, 0x2C($s1)
-/* 0BE4 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0BE4 */ lw     $t9, GOT_objMove($gp)
 /* 0BE8 */ lw     $a3, 0x2C($s1)
 /* 0BEC */ jalr   $t9
 /* 0BF0 */ nop
@@ -979,7 +979,7 @@ glabel CFbarrel_func_AD4
 /* 0D64 */ sll    $t1, $s2, 16
 /* 0D68 */ sw     $t9, 0x18($sp)
 /* 0D6C */ add.s  $f10, $f18, $f10
-/* 0D70 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0D70 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0D74 */ mfc1   $a3, $f16
 /* 0D78 */ addiu  $t5, $sp, 0xA8
 /* 0D7C */ add.s  $f10, $f14, $f10
@@ -1290,7 +1290,7 @@ glabel CFbarrel_func_AD4
 /* 11B8 */ nop
 /* 11BC */ lw     $gp, 0x68($sp)
 .L11C0:
-/* 11C0 */ lw     $t9, GOT_func_800239C0($gp)
+/* 11C0 */ lw     $t9, GOT_objMove($gp)
 /* 11C4 */ or     $a0, $s1, $zero
 /* 11C8 */ lw     $a1, 0x24($s1)
 /* 11CC */ lw     $a2, 0x28($s1)
@@ -1322,7 +1322,7 @@ glabel CFbarrel_func_1214
 /* 1228 */ or     $s0, $a0, $zero
 /* 122C */ sw     $ra, 0x2C($sp)
 /* 1230 */ sw     $gp, 0x28($sp)
-/* 1234 */ lw     $t9, GOT_func_80025F40($gp)
+/* 1234 */ lw     $t9, GOT_objGetHit($gp)
 /* 1238 */ lw     $v1, 0xB8($s0)
 /* 123C */ or     $a0, $s0, $zero
 /* 1240 */ addiu  $a1, $sp, 0x38
@@ -1398,7 +1398,7 @@ glabel CFbarrel_func_1214
 /* 1350 */ add.s  $f10, $f6, $f8
 /* 1354 */ addiu  $a1, $zero, 0x253
 /* 1358 */ swc1   $f10, 0x10($s0)
-/* 135C */ lw     $t9, GOT_func_800233F4($gp)
+/* 135C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1360 */ jalr   $t9
 /* 1364 */ nop
 /* 1368 */ lwc1   $f16, 0xC($s0)
@@ -1411,7 +1411,7 @@ glabel CFbarrel_func_1214
 /* 1384 */ swc1   $f18, 0xC($v0)
 /* 1388 */ lwc1   $f4, 0x14($s0)
 /* 138C */ swc1   $f4, 0x10($v0)
-/* 1390 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1390 */ lw     $t9, GOT_objCreate($gp)
 /* 1394 */ lw     $t2, 0x30($s0)
 /* 1398 */ lb     $a2, 0xAC($s0)
 /* 139C */ jalr   $t9
@@ -1499,7 +1499,7 @@ glabel CFbarrel_func_14A0
 /* 14C8 */ sw     $gp, 0x28($sp)
 /* 14CC */ sw     $a1, 0x64($sp)
 /* 14D0 */ sw     $a2, 0x68($sp)
-/* 14D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 14D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 14D8 */ lui    $at, 0x4396
 /* 14DC */ mtc1   $at, $f4
 /* 14E0 */ sh     $a3, 0x66($sp)
@@ -1508,7 +1508,7 @@ glabel CFbarrel_func_14A0
 /* 14EC */ lw     $gp, 0x28($sp)
 /* 14F0 */ sw     $v0, 0x40($sp)
 /* 14F4 */ addiu  $a0, $zero, 0x20
-/* 14F8 */ lw     $t9, GOT_func_80031238($gp)
+/* 14F8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 14FC */ or     $a1, $s0, $zero
 /* 1500 */ addiu  $a2, $sp, 0x44
 /* 1504 */ jalr   $t9
@@ -1756,7 +1756,7 @@ glabel CFbarrel_func_1848
 /* 1874 */ sw     $gp, 0x28($sp)
 /* 1878 */ sw     $s2, 0x1C($sp)
 /* 187C */ sw     $s1, 0x18($sp)
-/* 1880 */ lw     $t9, GOT_func_80031980($gp)
+/* 1880 */ lw     $t9, GOT_objPopMessage($gp)
 /* 1884 */ sw     $zero, 0x3C($sp)
 /* 1888 */ sw     $zero, 0x38($sp)
 /* 188C */ or     $a0, $s0, $zero
@@ -1794,7 +1794,7 @@ glabel CFbarrel_func_1848
 /* 1900 */ nop
 /* 1904 */ lw     $gp, 0x28($sp)
 .L1908:
-/* 1908 */ lw     $t9, GOT_func_80031980($gp)
+/* 1908 */ lw     $t9, GOT_objPopMessage($gp)
 /* 190C */ or     $a0, $s0, $zero
 /* 1910 */ or     $a1, $s3, $zero
 /* 1914 */ or     $a2, $zero, $zero
@@ -1847,7 +1847,7 @@ glabel CFbarrel_func_1948
 /* 19C0 */ lw     $t6, 0x50($a0)
 /* 19C4 */ lbu    $t7, 0x92($t6)
 /* 19C8 */ sb     $t7, 0x5C($a2)
-/* 19CC */ lw     $t9, GOT_func_80031080($gp)
+/* 19CC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 19D0 */ sw     $a0, 0x28($sp)
 /* 19D4 */ sw     $v0, 0x24($sp)
 /* 19D8 */ jalr   $t9

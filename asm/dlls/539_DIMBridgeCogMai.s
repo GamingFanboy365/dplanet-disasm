@@ -15,12 +15,12 @@ dll_export DIMBridgeCogMai_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031080, 0x24
+got_import objDrawModel, 0x20
+got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
     .word DIMBridgeCogMai_setup
     .word DIMBridgeCogMai_control
@@ -62,14 +62,14 @@ glabel DIMBridgeCogMai_setup
 /* 0054 */ sw     $t9, 0xBC($a2)
 /* 0058 */ sll    $t8, $t7, 8
 /* 005C */ sh     $t8, 0x0($a2)
-/* 0060 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0064 */ sw     $a2, 0x20($sp)
 /* 0068 */ addiu  $a1, $zero, 0x11
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ lw     $t0, 0x24($sp)
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ lh     $a0, 0x18($t0)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
@@ -99,7 +99,7 @@ glabel DIMBridgeCogMai_control
 /* 00D8 */ sw     $s0, 0x14($sp)
 /* 00DC */ sw     $a0, 0x38($sp)
 /* 00E0 */ lw     $t6, 0x38($sp)
-/* 00E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E8 */ lw     $s0, 0x4C($t6)
 /* 00EC */ jalr   $t9
 /* 00F0 */ lh     $a0, 0x1A($s0)
@@ -118,7 +118,7 @@ glabel DIMBridgeCogMai_control
 /* 0124 */ b      .L244
 /* 0128 */ lw     $a3, 0x2C($sp)
 .L12C:
-/* 012C */ lw     $t9, GOT_func_800147EC($gp)
+/* 012C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0130 */ addiu  $a0, $zero, 0x181
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
@@ -132,7 +132,7 @@ glabel DIMBridgeCogMai_control
 /* 0158 */ b      .L244
 /* 015C */ sh     $t0, 0xB0($t8)
 .L160:
-/* 0160 */ lw     $t9, GOT_func_80014670($gp)
+/* 0160 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0164 */ lh     $a0, 0x1A($s0)
 /* 0168 */ or     $a1, $zero, $zero
 /* 016C */ jalr   $t9
@@ -142,20 +142,20 @@ glabel DIMBridgeCogMai_control
 /* 017C */ b      .L244
 /* 0180 */ addiu  $a0, $zero, 0x1
 .L184:
-/* 0184 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0184 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0188 */ addiu  $a0, $zero, 0x182
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $gp, 0x18($sp)
 /* 0198 */ addiu  $a0, $zero, 0x183
 /* 019C */ sb     $v0, 0x2B($sp)
-/* 01A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lw     $gp, 0x18($sp)
 /* 01B0 */ lbu    $v1, 0x2B($sp)
 /* 01B4 */ sll    $t1, $v0, 1
-/* 01B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01BC */ or     $t2, $v1, $t1
 /* 01C0 */ sb     $t2, 0x2B($sp)
 /* 01C4 */ jalr   $t9
@@ -175,7 +175,7 @@ glabel DIMBridgeCogMai_control
 /* 01FC */ b      .L244
 /* 0200 */ sh     $t7, 0xB0($t5)
 .L204:
-/* 0204 */ lw     $t9, GOT_func_80014670($gp)
+/* 0204 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0208 */ lh     $a0, 0x1A($s0)
 /* 020C */ sw     $a2, 0x20($sp)
 /* 0210 */ jalr   $t9
@@ -206,7 +206,7 @@ glabel DIMBridgeCogMai_control
 /* 026C */ andi   $t4, $t3, 0x2
 /* 0270 */ bnel   $t4, $zero, .L294
 /* 0274 */ lw     $ra, 0x1C($sp)
-/* 0278 */ lw     $t9, GOT_func_80014670($gp)
+/* 0278 */ lw     $t9, GOT_bitTableSet($gp)
 /* 027C */ lh     $a0, 0x18($s0)
 /* 0280 */ addiu  $a1, $zero, 0x1
 /* 0284 */ jalr   $t9
@@ -239,7 +239,7 @@ glabel DIMBridgeCogMai_print
 /* 02D0 */ lui    $at, 0x3F80
 /* 02D4 */ beql   $t6, $zero, .L2F8
 /* 02D8 */ lw     $ra, 0x24($sp)
-/* 02DC */ lw     $t9, GOT_func_80035000($gp)
+/* 02DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 02E0 */ mtc1   $at, $f18
 /* 02E4 */ sw     $t7, 0x10($sp)
 /* 02E8 */ jalr   $t9
@@ -260,7 +260,7 @@ glabel DIMBridgeCogMai_free
 /* 0314 */ sw     $ra, 0x1C($sp)
 /* 0318 */ sw     $gp, 0x18($sp)
 /* 031C */ sw     $a1, 0x24($sp)
-/* 0320 */ lw     $t9, GOT_func_80031080($gp)
+/* 0320 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0324 */ addiu  $a1, $zero, 0x11
 /* 0328 */ jalr   $t9
 /* 032C */ nop
@@ -304,7 +304,7 @@ glabel DIMBridgeCogMai_func_368
 /* 03A4 */ addiu  $at, $zero, 0x1
 /* 03A8 */ bnel   $t8, $at, .L3D4
 /* 03AC */ or     $v0, $zero, $zero
-/* 03B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 03B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03B4 */ lh     $a0, 0x18($v0)
 /* 03B8 */ sw     $a2, 0x28($sp)
 /* 03BC */ jalr   $t9

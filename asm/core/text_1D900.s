@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8001CD00
+/* Allocates the light list and the colour ramps. */
+glabel lightInit
     /* 1D900 8001CD00 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 1D904 8001CD04 AFBF0034 */  sw         $ra, 0x34($sp)
     /* 1D908 8001CD08 AFB20030 */  sw         $s2, 0x30($sp)
@@ -39,7 +40,7 @@ glabel func_8001CD00
     /* 1D970 8001CD70 AFB20018 */  sw         $s2, 0x18($sp)
     /* 1D974 8001CD74 AFA0001C */  sw         $zero, 0x1C($sp)
     /* 1D978 8001CD78 AFB80010 */  sw         $t8, 0x10($sp)
-    /* 1D97C 8001CD7C 0C007552 */  jal        func_8001D548
+    /* 1D97C 8001CD7C 0C007552 */  jal        lightMakeRamp2
     /* 1D980 8001CD80 AFB90014 */   sw        $t9, 0x14($sp)
     /* 1D984 8001CD84 26520001 */  addiu      $s2, $s2, 0x1
     /* 1D988 8001CD88 2A410010 */  slti       $at, $s2, 0x10
@@ -66,9 +67,10 @@ glabel func_8001CD00
     /* 1D9D8 8001CDD8 8FB20030 */  lw         $s2, 0x30($sp)
     /* 1D9DC 8001CDDC 03E00008 */  jr         $ra
     /* 1D9E0 8001CDE0 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_8001CD00
+endlabel lightInit
 
-glabel func_8001CDE4
+/* Fades the general light colour to a new one, or back. */
+glabel lightFadeColour
     /* 1D9E4 8001CDE4 AFA50004 */  sw         $a1, 0x4($sp)
     /* 1D9E8 8001CDE8 30AE00FF */  andi       $t6, $a1, 0xFF
     /* 1D9EC 8001CDEC AFA60008 */  sw         $a2, 0x8($sp)
@@ -395,9 +397,10 @@ glabel func_8001CDE4
   .L8001D2A0:
     /* 1DEA0 8001D2A0 03E00008 */  jr         $ra
     /* 1DEA4 8001D2A4 00000000 */   nop
-endlabel func_8001CDE4
+endlabel lightFadeColour
 
-glabel func_8001D2A8
+/* Fills a 256-step ramp from black to a colour. */
+glabel lightMakeRamp
     /* 1DEA8 8001D2A8 AFA40000 */  sw         $a0, 0x0($sp)
     /* 1DEAC 8001D2AC 308E00FF */  andi       $t6, $a0, 0xFF
     /* 1DEB0 8001D2B0 AFA50004 */  sw         $a1, 0x4($sp)
@@ -582,9 +585,10 @@ glabel func_8001D2A8
   .L8001D540:
     /* 1E140 8001D540 03E00008 */  jr         $ra
     /* 1E144 8001D544 00000000 */   nop
-endlabel func_8001D2A8
+endlabel lightMakeRamp
 
-glabel func_8001D548
+/* Fills a 256-step ramp between two colours. */
+glabel lightMakeRamp2
     /* 1E148 8001D548 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1E14C 8001D54C AFB00014 */  sw         $s0, 0x14($sp)
     /* 1E150 8001D550 AFA60020 */  sw         $a2, 0x20($sp)
@@ -1285,9 +1289,10 @@ glabel func_8001D548
     /* 1EB54 8001DF54 8FB00014 */  lw         $s0, 0x14($sp)
     /* 1EB58 8001DF58 03E00008 */  jr         $ra
     /* 1EB5C 8001DF5C 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8001D548
+endlabel lightMakeRamp2
 
-glabel func_8001DF60
+/* Lights the vertices of an object's model from the lights near it. */
+glabel modelLight
     /* 1EB60 8001DF60 27BDFF50 */  addiu      $sp, $sp, -0xB0
     /* 1EB64 8001DF64 3C013F00 */  lui        $at, (0x3F000000 >> 16)
     /* 1EB68 8001DF68 AFB50048 */  sw         $s5, 0x48($sp)
@@ -1422,7 +1427,7 @@ glabel func_8001DF60
     /* 1ED5C 8001E15C 8C460018 */  lw         $a2, 0x18($v0)
     /* 1ED60 8001E160 AFA40018 */  sw         $a0, 0x18($sp)
     /* 1ED64 8001E164 AFAE0014 */  sw         $t6, 0x14($sp)
-    /* 1ED68 8001E168 0C001162 */  jal        func_80004588
+    /* 1ED68 8001E168 0C001162 */  jal        carrierFromWorld
     /* 1ED6C 8001E16C AFAA0010 */   sw        $t2, 0x10($sp)
     /* 1ED70 8001E170 C7B2008C */  lwc1       $f18, 0x8C($sp)
     /* 1ED74 8001E174 8E2B0000 */  lw         $t3, 0x0($s1)
@@ -1814,7 +1819,7 @@ glabel func_8001DF60
     /* 1F31C 8001E71C AFA90014 */  sw         $t1, 0x14($sp)
     /* 1F320 8001E720 AFB90010 */  sw         $t9, 0x10($sp)
     /* 1F324 8001E724 C6AA00A8 */  lwc1       $f10, 0xA8($s5)
-    /* 1F328 8001E728 0C007E24 */  jal        func_8001F890
+    /* 1F328 8001E728 0C007E24 */  jal        modelLightVertices
     /* 1F32C 8001E72C E7AA0020 */   swc1      $f10, 0x20($sp)
     /* 1F330 8001E730 8EB80050 */  lw         $t8, 0x50($s5)
     /* 1F334 8001E734 93A300A2 */  lbu        $v1, 0xA2($sp)
@@ -1879,9 +1884,10 @@ glabel func_8001DF60
     /* 1F40C 8001E80C 8FB70050 */  lw         $s7, 0x50($sp)
     /* 1F410 8001E810 03E00008 */  jr         $ra
     /* 1F414 8001E814 27BD00B0 */   addiu     $sp, $sp, 0xB0
-endlabel func_8001DF60
+endlabel modelLight
 
-glabel func_8001E818
+/* Multiplies vertex colours with the tint of each part of a model. */
+glabel modelTintVertices
     /* 1F418 8001E818 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 1F41C 8001E81C AFBF002C */  sw         $ra, 0x2C($sp)
     /* 1F420 8001E820 AFBE0028 */  sw         $fp, 0x28($sp)
@@ -2058,7 +2064,7 @@ glabel func_8001E818
     /* 1F698 8001EA98 8FBE0028 */  lw         $fp, 0x28($sp)
     /* 1F69C 8001EA9C 03E00008 */  jr         $ra
     /* 1F6A0 8001EAA0 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel func_8001E818
+endlabel modelTintVertices
 
 glabel func_8001EAA4
     /* 1F6A4 8001EAA4 AFA40000 */  sw         $a0, 0x0($sp)
@@ -2121,7 +2127,8 @@ glabel func_8001EAA4
     /* 1F77C 8001EB7C 00000000 */   nop
 endlabel func_8001EAA4
 
-glabel func_8001EB80
+/* Empties the list of lights for a new frame. */
+glabel lightClear
     /* 1F780 8001EB80 3C01800B */  lui        $at, %hi(D_800B1845)
     /* 1F784 8001EB84 A0201845 */  sb         $zero, %lo(D_800B1845)($at)
     /* 1F788 8001EB88 3C01800B */  lui        $at, %hi(D_800B1846)
@@ -2143,7 +2150,7 @@ glabel func_8001EB80
     /* 1F7C4 8001EBC4 AC60FFF0 */   sw        $zero, -0x10($v1)
     /* 1F7C8 8001EBC8 03E00008 */  jr         $ra
     /* 1F7CC 8001EBCC 00000000 */   nop
-endlabel func_8001EB80
+endlabel lightClear
 
 glabel func_8001EBD0
     /* 1F7D0 8001EBD0 3C018009 */  lui        $at, %hi(D_80090CB0)
@@ -2159,7 +2166,8 @@ glabel func_8001EBE0
     /* 1F7EC 8001EBEC 00000000 */   nop
 endlabel func_8001EBE0
 
-glabel func_8001EBF0
+/* Sets direction and colours of the sun or moon light; called by newday. */
+glabel lightSetSky
     /* 1F7F0 8001EBF0 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 1F7F4 8001EBF4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 1F7F8 8001EBF8 AFA60048 */  sw         $a2, 0x48($sp)
@@ -2366,7 +2374,7 @@ glabel func_8001EBF0
     /* 1FAF4 8001EEF4 A0390C90 */  sb         $t9, %lo(D_80090C90)($at)
     /* 1FAF8 8001EEF8 91580000 */  lbu        $t8, 0x0($t2)
     /* 1FAFC 8001EEFC 3C018009 */  lui        $at, %hi(D_80090C94)
-    /* 1FB00 8001EF00 0C007379 */  jal        func_8001CDE4
+    /* 1FB00 8001EF00 0C007379 */  jal        lightFadeColour
     /* 1FB04 8001EF04 A0380C94 */   sb        $t8, %lo(D_80090C94)($at)
     /* 1FB08 8001EF08 3C0E8009 */  lui        $t6, %hi(D_80090C98)
     /* 1FB0C 8001EF0C 91CE0C98 */  lbu        $t6, %lo(D_80090C98)($t6)
@@ -2461,7 +2469,7 @@ glabel func_8001EBF0
   .L8001F048:
     /* 1FC48 8001F048 3C01800B */  lui        $at, %hi(D_800B1844)
     /* 1FC4C 8001F04C A02E1844 */  sb         $t6, %lo(D_800B1844)($at)
-    /* 1FC50 8001F050 0C0074AA */  jal        func_8001D2A8
+    /* 1FC50 8001F050 0C0074AA */  jal        lightMakeRamp
     /* 1FC54 8001F054 2407FFFF */   addiu     $a3, $zero, -0x1
     /* 1FC58 8001F058 10000002 */  b          .L8001F064
     /* 1FC5C 8001F05C 00000000 */   nop
@@ -2481,9 +2489,10 @@ glabel func_8001EBF0
     /* 1FC88 8001F088 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 1FC8C 8001F08C 03E00008 */  jr         $ra
     /* 1FC90 8001F090 00000000 */   nop
-endlabel func_8001EBF0
+endlabel lightSetSky
 
-glabel func_8001F094
+/* Texture coordinates for shiny surfaces: reflects the view direction off each normal. */
+glabel modelCalcReflectionUvs
     /* 1FC94 8001F094 27BDFF08 */  addiu      $sp, $sp, -0xF8
     /* 1FC98 8001F098 AFBF006C */  sw         $ra, 0x6C($sp)
     /* 1FC9C 8001F09C AFBE0068 */  sw         $fp, 0x68($sp)
@@ -2506,7 +2515,7 @@ glabel func_8001F094
     /* 1FCE0 8001F0E0 00000000 */   nop
     /* 1FCE4 8001F0E4 504000E5 */  beql       $v0, $zero, .L8001F47C
     /* 1FCE8 8001F0E8 8FBF006C */   lw        $ra, 0x6C($sp)
-    /* 1FCEC 8001F0EC 0C000DF6 */  jal        func_800037D8
+    /* 1FCEC 8001F0EC 0C000DF6 */  jal        camGetActive
     /* 1FCF0 8001F0F0 00000000 */   nop
     /* 1FCF4 8001F0F4 3C018009 */  lui        $at, %hi(D_80092A70)
     /* 1FCF8 8001F0F8 C4262A70 */  lwc1       $f6, %lo(D_80092A70)($at)
@@ -2761,9 +2770,10 @@ glabel func_8001F094
     /* 200B4 8001F4B4 8FBE0068 */  lw         $fp, 0x68($sp)
     /* 200B8 8001F4B8 03E00008 */  jr         $ra
     /* 200BC 8001F4BC 27BD00F8 */   addiu     $sp, $sp, 0xF8
-endlabel func_8001F094
+endlabel modelCalcReflectionUvs
 
-glabel func_8001F4C0
+/* The same for shiny surfaces of a map block, with the normal pointing up. */
+glabel blockCalcReflectionUvs
     /* 200C0 8001F4C0 27BDFF48 */  addiu      $sp, $sp, -0xB8
     /* 200C4 8001F4C4 AFB5005C */  sw         $s5, 0x5C($sp)
     /* 200C8 8001F4C8 AFB1004C */  sw         $s1, 0x4C($sp)
@@ -2784,7 +2794,7 @@ glabel func_8001F4C0
     /* 20104 8001F504 F7B80028 */  sdc1       $f24, 0x28($sp)
     /* 20108 8001F508 F7B60020 */  sdc1       $f22, 0x20($sp)
     /* 2010C 8001F50C F7B40018 */  sdc1       $f20, 0x18($sp)
-    /* 20110 8001F510 0C000DF6 */  jal        func_800037D8
+    /* 20110 8001F510 0C000DF6 */  jal        camGetActive
     /* 20114 8001F514 00000000 */   nop
     /* 20118 8001F518 44905000 */  mtc1       $s0, $f10
     /* 2011C 8001F51C 3C014420 */  lui        $at, (0x44200000 >> 16)
@@ -2987,9 +2997,10 @@ glabel func_8001F4C0
     /* 20410 8001F810 8FBE0068 */  lw         $fp, 0x68($sp)
     /* 20414 8001F814 03E00008 */  jr         $ra
     /* 20418 8001F818 27BD00B8 */   addiu     $sp, $sp, 0xB8
-endlabel func_8001F4C0
+endlabel blockCalcReflectionUvs
 
-glabel func_8001F81C
+/* Returns the three bytes of the ambient light colour. */
+glabel lightGetAmbient
     /* 2041C 8001F81C 3C0E800B */  lui        $t6, %hi(D_800B1830)
     /* 20420 8001F820 91CE1830 */  lbu        $t6, %lo(D_800B1830)($t6)
     /* 20424 8001F824 3C0F800B */  lui        $t7, %hi(D_800B1831)
@@ -3001,9 +3012,10 @@ glabel func_8001F81C
     /* 2043C 8001F83C A0D80000 */  sb         $t8, 0x0($a2)
     /* 20440 8001F840 03E00008 */  jr         $ra
     /* 20444 8001F844 00000000 */   nop
-endlabel func_8001F81C
+endlabel lightGetAmbient
 
-glabel func_8001F848
+/* Sets the primitive colour to the general light colour. */
+glabel lightSetPrimColour
     /* 20448 8001F848 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 2044C 8001F84C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 20450 8001F850 3C05800B */  lui        $a1, %hi(D_800B1830)
@@ -3013,13 +3025,13 @@ glabel func_8001F848
     /* 20460 8001F860 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 20464 8001F864 90E71832 */  lbu        $a3, %lo(D_800B1832)($a3)
     /* 20468 8001F868 90C61831 */  lbu        $a2, %lo(D_800B1831)($a2)
-    /* 2046C 8001F86C 0C0104CA */  jal        func_80041328
+    /* 2046C 8001F86C 0C0104CA */  jal        dlSetPrimColour
     /* 20470 8001F870 90A51830 */   lbu       $a1, %lo(D_800B1830)($a1)
     /* 20474 8001F874 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 20478 8001F878 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 2047C 8001F87C 03E00008 */  jr         $ra
     /* 20480 8001F880 00000000 */   nop
-endlabel func_8001F848
+endlabel lightSetPrimColour
     /* 20484 8001F884 00000000 */  nop
     /* 20488 8001F888 00000000 */  nop
     /* 2048C 8001F88C 00000000 */  nop

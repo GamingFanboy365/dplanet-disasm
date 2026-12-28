@@ -15,11 +15,11 @@ dll_export KT_Torch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023D30, 0x10
-got_import func_800147EC, 0x14
+got_import objSetAnim, 0x10
+got_import bitTableGet, 0x14
 got_import D_8008C958, 0x18
-got_import func_80024108, 0x1C
-got_import func_80035000, 0x20
+got_import objAdvanceAnim, 0x1C
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word KT_Torch_setup
     .word KT_Torch_control
@@ -106,7 +106,7 @@ glabel KT_Torch_setup
 .L104:
 /* 0104 */ lui    $at, 0x3B80
 /* 0108 */ mtc1   $at, $f10
-/* 010C */ lw     $t9, GOT_func_80023D30($gp)
+/* 010C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0110 */ or     $a3, $zero, $zero
 /* 0114 */ mul.s  $f16, $f6, $f10
 /* 0118 */ mfc1   $a2, $f16
@@ -117,7 +117,7 @@ glabel KT_Torch_setup
 /* 012C */ lw     $gp, 0x20($sp)
 /* 0130 */ beql   $a0, $at, .L160
 /* 0134 */ lw     $ra, 0x24($sp)
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ beqz   $v0, .L158
@@ -154,7 +154,7 @@ glabel KT_Torch_control
 /* 01A8 */ add.s  $f0, $f0, $f6
 .L1AC:
 /* 01AC */ lw     $at, GOT_ro($gp)
-/* 01B0 */ lw     $t9, GOT_func_80024108($gp)
+/* 01B0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 01B4 */ lw     $a2, GOT_D_8008C958($gp)
 /* 01B8 */ lwc1   $f8, %lo(ro_0)($at)
 /* 01BC */ or     $a3, $zero, $zero
@@ -171,7 +171,7 @@ glabel KT_Torch_control
 /* 01E8 */ lh     $a0, 0x20($v1)
 /* 01EC */ beql   $a0, $at, .L224
 /* 01F0 */ lw     $ra, 0x1C($sp)
-/* 01F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F8 */ jalr   $t9
 /* 01FC */ nop
 /* 0200 */ beqz   $v0, .L218
@@ -209,7 +209,7 @@ glabel KT_Torch_print
 /* 025C */ lui    $at, 0x3F80
 /* 0260 */ beql   $t6, $zero, .L284
 /* 0264 */ lw     $ra, 0x24($sp)
-/* 0268 */ lw     $t9, GOT_func_80035000($gp)
+/* 0268 */ lw     $t9, GOT_objDrawModel($gp)
 /* 026C */ mtc1   $at, $f18
 /* 0270 */ sw     $t7, 0x10($sp)
 /* 0274 */ jalr   $t9

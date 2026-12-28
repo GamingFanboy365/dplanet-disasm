@@ -15,18 +15,18 @@ dll_export DR_ExplodeDoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8002674C, 0x10
-got_import func_800147EC, 0x14
-got_import func_80022274, 0x18
-got_import func_80026940, 0x1C
+got_import objHitsOn, 0x10
+got_import bitTableGet, 0x14
+got_import objListRemove, 0x18
+got_import objSetHitRadius, 0x1C
 got_import dllLoad, 0x20
 got_import dllFree, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80025F40, 0x2C
+got_import objGetHit, 0x2C
 got_import bzero, 0x30
-got_import func_80014670, 0x34
+got_import bitTableSet, 0x34
 got_import func_800267A4, 0x38
-got_import func_80035000, 0x3C
+got_import objDrawModel, 0x3C
 dll_gp_relocs
     .word DR_ExplodeDoor_setup
     .word DR_ExplodeDoor_control
@@ -59,7 +59,7 @@ glabel DR_ExplodeDoor_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x24($sp)
 /* 003C */ sw     $a2, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0040 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ jalr   $t9
 /* 004C */ nop
@@ -72,7 +72,7 @@ glabel DR_ExplodeDoor_setup
 /* 0068 */ ori    $t8, $t7, 0x4000
 /* 006C */ sh     $t8, 0x6($s0)
 .L70:
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ lh     $a0, 0x1E($v0)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
@@ -85,7 +85,7 @@ glabel DR_ExplodeDoor_setup
 /* 0098 */ ori    $t2, $t1, 0x2000
 /* 009C */ sh     $t0, 0x6($s0)
 /* 00A0 */ sh     $t2, 0xB0($s0)
-/* 00A4 */ lw     $t9, GOT_func_80022274($gp)
+/* 00A4 */ lw     $t9, GOT_objListRemove($gp)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)
@@ -100,7 +100,7 @@ glabel DR_ExplodeDoor_setup
 /* 00D0 */ or     $v1, $v0, $zero
 .LD4:
 /* 00D4 */ mtc1   $v1, $f4
-/* 00D8 */ lw     $t9, GOT_func_80026940($gp)
+/* 00D8 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 00DC */ or     $a0, $s0, $zero
 /* 00E0 */ cvt.s.w $f6, $f4
 /* 00E4 */ trunc.w.s $f8, $f6
@@ -142,7 +142,7 @@ glabel DR_ExplodeDoor_control
 /* 0164 */ addiu  $at, $zero, 0x2
 /* 0168 */ bnel   $t2, $at, .L238
 /* 016C */ lw     $ra, 0x2C($sp)
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ lh     $a0, 0x1E($v0)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
@@ -187,7 +187,7 @@ glabel DR_ExplodeDoor_control
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x28($sp)
 /* 0220 */ lw     $a0, 0x40($sp)
-/* 0224 */ lw     $t9, GOT_func_80022274($gp)
+/* 0224 */ lw     $t9, GOT_objListRemove($gp)
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x28($sp)
@@ -221,13 +221,13 @@ glabel DR_ExplodeDoor_update
 /* 028C */ or     $a2, $zero, $zero
 /* 0290 */ addiu  $a3, $sp, 0x60
 /* 0294 */ sh     $at, 0x4($t6)
-/* 0298 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0298 */ lw     $t9, GOT_objGetHit($gp)
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
 /* 02A4 */ addiu  $at, $zero, 0x5
 /* 02A8 */ beq    $v0, $at, .L2C8
 /* 02AC */ lw     $gp, 0x30($sp)
-/* 02B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B4 */ lh     $a0, 0x1E($s1)
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
@@ -291,7 +291,7 @@ glabel DR_ExplodeDoor_update
 /* 03A0 */ ori    $t1, $t0, 0x4000
 /* 03A4 */ sh     $t7, 0xB0($s0)
 /* 03A8 */ sh     $t1, 0x6($s0)
-/* 03AC */ lw     $t9, GOT_func_80014670($gp)
+/* 03AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 03B0 */ lh     $a0, 0x1E($s1)
 /* 03B4 */ addiu  $a1, $zero, 0x1
 /* 03B8 */ jalr   $t9
@@ -322,7 +322,7 @@ glabel DR_ExplodeDoor_print
 /* 040C */ lui    $at, 0x3F80
 /* 0410 */ beql   $t6, $zero, .L434
 /* 0414 */ lw     $ra, 0x24($sp)
-/* 0418 */ lw     $t9, GOT_func_80035000($gp)
+/* 0418 */ lw     $t9, GOT_objDrawModel($gp)
 /* 041C */ mtc1   $at, $f18
 /* 0420 */ sw     $t7, 0x10($sp)
 /* 0424 */ jalr   $t9

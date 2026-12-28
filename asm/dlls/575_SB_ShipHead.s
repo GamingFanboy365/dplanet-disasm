@@ -15,30 +15,30 @@ dll_export SB_ShipHead_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80031620, 0x14
-got_import func_80023A18, 0x18
+got_import objAddToGroup, 0x10
+got_import objAllocMessages, 0x14
+got_import objSetModelNo, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80024108, 0x20
-got_import func_800240BC, 0x24
-got_import func_80021150, 0x28
-got_import func_80031980, 0x2C
+got_import objAdvanceAnim, 0x20
+got_import objSetAnimProgress, 0x24
+got_import objGetList, 0x28
+got_import objPopMessage, 0x2C
 got_import dllLoad, 0x30
 got_import dllFree, 0x34
-got_import func_80025F40, 0x38
+got_import objGetHit, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import D_8008C950, 0x40
-got_import func_80004464, 0x44
-got_import func_800233F4, 0x48
-got_import func_800213EC, 0x4C
-got_import func_80023914, 0x50
+got_import objGetWorldPosition, 0x44
+got_import objNewPlacement, 0x48
+got_import objCreate, 0x4C
+got_import objGetPlayer, 0x50
 got_import sqrtf, 0x54
 got_import mathRnd, 0x58
 got_import func_80036F6C, 0x5C
-got_import func_80035000, 0x60
-got_import func_80031F6C, 0x64
+got_import objDrawModel, 0x60
+got_import objGetAttachPoint, 0x64
 got_import gDLL_partfx, 0x68
-got_import func_80031080, 0x6C
+got_import objRemoveFromGroup, 0x6C
 dll_gp_relocs
     .word SB_ShipHead_setup
     .word SB_ShipHead_control
@@ -71,7 +71,7 @@ glabel SB_ShipHead_setup
 /* 0030 */ sw     $a0, 0x20($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0040 */ lw     $a0, 0x20($sp)
 /* 0044 */ addiu  $a1, $zero, 0x4
 /* 0048 */ jalr   $t9
@@ -79,7 +79,7 @@ glabel SB_ShipHead_setup
 /* 0050 */ lw     $gp, 0x18($sp)
 /* 0054 */ lw     $a0, 0x20($sp)
 /* 0058 */ addiu  $a1, $zero, 0xA
-/* 005C */ lw     $t9, GOT_func_80031620($gp)
+/* 005C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x18($sp)
@@ -112,7 +112,7 @@ glabel SB_ShipHead_control
 /* 00C8 */ addiu  $at, $zero, 0x1
 /* 00CC */ beql   $t8, $at, .LF0
 /* 00D0 */ lw     $v0, 0x54($s0)
-/* 00D4 */ lw     $t9, GOT_func_80023A18($gp)
+/* 00D4 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 00D8 */ or     $a0, $s0, $zero
 /* 00DC */ addiu  $a1, $zero, 0x1
 /* 00E0 */ jalr   $t9
@@ -130,7 +130,7 @@ glabel SB_ShipHead_control
 /* 010C */ lw     $t1, 0x58($sp)
 /* 0110 */ beq    $t1, $at, .L134
 /* 0114 */ nop
-/* 0118 */ lw     $t9, GOT_func_80024108($gp)
+/* 0118 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 011C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0120 */ or     $a3, $zero, $zero
 /* 0124 */ jalr   $t9
@@ -138,7 +138,7 @@ glabel SB_ShipHead_control
 /* 012C */ b      .L75C
 /* 0130 */ lw     $gp, 0x28($sp)
 .L134:
-/* 0134 */ lw     $t9, GOT_func_800240BC($gp)
+/* 0134 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 0138 */ or     $a0, $s0, $zero
 /* 013C */ addiu  $a1, $zero, 0x0
 /* 0140 */ jalr   $t9
@@ -152,7 +152,7 @@ glabel SB_ShipHead_control
 /* 015C */ lw     $t4, 0x0($t2)
 /* 0160 */ bnez   $t4, .L1CC
 /* 0164 */ nop
-/* 0168 */ lw     $t9, GOT_func_80021150($gp)
+/* 0168 */ lw     $t9, GOT_objGetList($gp)
 /* 016C */ addiu  $a0, $sp, 0x60
 /* 0170 */ addiu  $a1, $sp, 0x5C
 /* 0174 */ jalr   $t9
@@ -180,7 +180,7 @@ glabel SB_ShipHead_control
 /* 01C4 */ bnel   $at, $zero, .L19C
 /* 01C8 */ sll    $t6, $v1, 2
 .L1CC:
-/* 01CC */ lw     $t9, GOT_func_80031980($gp)
+/* 01CC */ lw     $t9, GOT_objPopMessage($gp)
 /* 01D0 */ or     $a0, $s0, $zero
 /* 01D4 */ addiu  $a1, $sp, 0x44
 /* 01D8 */ addiu  $a2, $sp, 0x54
@@ -251,7 +251,7 @@ glabel SB_ShipHead_control
 /* 02C8 */ bnel   $v1, $at, .L36C
 /* 02CC */ lw     $v0, 0xE0($s0)
 .L2D0:
-/* 02D0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 02D0 */ lw     $t9, GOT_objGetHit($gp)
 /* 02D4 */ addiu  $a1, $sp, 0x4C
 /* 02D8 */ or     $a2, $zero, $zero
 /* 02DC */ jalr   $t9
@@ -302,7 +302,7 @@ glabel SB_ShipHead_control
 .L388:
 /* 0388 */ bnel   $at, $zero, .L3B0
 /* 038C */ addiu  $at, $zero, 0x8
-/* 0390 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0390 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0394 */ or     $a0, $s0, $zero
 /* 0398 */ addiu  $a1, $zero, 0x1
 /* 039C */ jalr   $t9
@@ -361,7 +361,7 @@ glabel SB_ShipHead_control
 /* 0464 */ addiu  $a1, $sp, 0x84
 /* 0468 */ addiu  $a2, $sp, 0x80
 /* 046C */ swc1   $f6, 0x14($s0)
-/* 0470 */ lw     $t9, GOT_func_80004464($gp)
+/* 0470 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 0474 */ addiu  $a3, $sp, 0x7C
 /* 0478 */ jalr   $t9
 /* 047C */ nop
@@ -378,7 +378,7 @@ glabel SB_ShipHead_control
 /* 04A8 */ swc1   $f4, 0x10($s0)
 /* 04AC */ addiu  $a1, $zero, 0x114
 /* 04B0 */ swc1   $f10, 0x14($s0)
-/* 04B4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 04B4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ lw     $gp, 0x28($sp)
@@ -399,13 +399,13 @@ glabel SB_ShipHead_control
 /* 04FC */ swc1   $f6, 0xC($v0)
 /* 0500 */ lwc1   $f8, 0x7C($sp)
 /* 0504 */ swc1   $f8, 0x10($v0)
-/* 0508 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0508 */ lw     $t9, GOT_objCreate($gp)
 /* 050C */ sw     $zero, 0x10($sp)
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
 /* 0518 */ lw     $gp, 0x28($sp)
 /* 051C */ sw     $v0, 0x90($sp)
-/* 0520 */ lw     $t9, GOT_func_80023914($gp)
+/* 0520 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
 /* 052C */ lw     $v1, 0x90($sp)
@@ -472,13 +472,13 @@ glabel SB_ShipHead_control
 /* 061C */ jalr   $t9
 /* 0620 */ nop
 /* 0624 */ lw     $gp, 0x28($sp)
-/* 0628 */ lw     $t9, GOT_func_80023914($gp)
+/* 0628 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ lw     $gp, 0x28($sp)
 /* 0638 */ sw     $v0, 0x88($sp)
 /* 063C */ addiu  $a0, $zero, 0x18
-/* 0640 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0640 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0644 */ addiu  $a1, $zero, 0x138
 /* 0648 */ jalr   $t9
 /* 064C */ nop
@@ -530,7 +530,7 @@ glabel SB_ShipHead_control
 /* 0704 */ sb     $t4, 0x6($a0)
 /* 0708 */ swc1   $f6, 0x10($a0)
 /* 070C */ sb     $t5, 0x7($a0)
-/* 0710 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0710 */ lw     $t9, GOT_objCreate($gp)
 /* 0714 */ sw     $zero, 0x10($sp)
 /* 0718 */ addiu  $a1, $zero, 0x5
 /* 071C */ addiu  $a2, $zero, -0x1
@@ -538,7 +538,7 @@ glabel SB_ShipHead_control
 /* 0724 */ addiu  $a3, $zero, -0x1
 /* 0728 */ lw     $gp, 0x28($sp)
 .L72C:
-/* 072C */ lw     $t9, GOT_func_80024108($gp)
+/* 072C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0730 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0734 */ lui    $a1, 0x3BA3
 /* 0738 */ ori    $a1, $a1, 0xD70A
@@ -612,7 +612,7 @@ glabel SB_ShipHead_print
 /* 0824 */ or     $a2, $t1, $zero
 /* 0828 */ lw     $gp, 0x20($sp)
 .L82C:
-/* 082C */ lw     $t9, GOT_func_80035000($gp)
+/* 082C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0830 */ lui    $at, 0x3F80
 /* 0834 */ mtc1   $at, $f4
 /* 0838 */ lw     $t2, 0x60($sp)
@@ -642,7 +642,7 @@ glabel SB_ShipHead_print
 /* 0898 */ addiu  $at, $zero, 0x2
 /* 089C */ beq    $v0, $at, .LA18
 /* 08A0 */ addiu  $a1, $zero, 0x2
-/* 08A4 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 08A4 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 08A8 */ lui    $at, 0x3F80
 /* 08AC */ mtc1   $at, $f6
 /* 08B0 */ addiu  $t7, $sp, 0x4C
@@ -704,7 +704,7 @@ glabel SB_ShipHead_print
 /* 098C */ nop
 /* 0990 */ lw     $gp, 0x20($sp)
 .L994:
-/* 0994 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0994 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0998 */ addiu  $t5, $sp, 0x4C
 /* 099C */ sw     $t5, 0x10($sp)
 /* 09A0 */ lw     $a0, 0x50($sp)
@@ -753,7 +753,7 @@ glabel SB_ShipHead_free
 /* 0A38 */ sw     $ra, 0x1C($sp)
 /* 0A3C */ sw     $gp, 0x18($sp)
 /* 0A40 */ sw     $a1, 0x24($sp)
-/* 0A44 */ lw     $t9, GOT_func_80031080($gp)
+/* 0A44 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0A48 */ addiu  $a1, $zero, 0x4
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop

@@ -13,9 +13,9 @@ dll_export dll81_func_4DC  # 4
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
+got_import bitTableSet, 0x10
 got_import gDLL_newday, 0x14
-got_import func_80000860, 0x18
+got_import envFxActionStart, 0x18
 got_import gDLL_amseq2, 0x1C
 dll_gp_relocs
     .word dll81_func_18
@@ -54,7 +54,7 @@ glabel dll81_func_18
 /* 0048 */ addiu  $at, $zero, 0x1
 /* 004C */ bnel   $a2, $at, .L74
 /* 0050 */ addiu  $at, $zero, -0x1
-/* 0054 */ lw     $t9, GOT_func_80014670($gp)
+/* 0054 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0058 */ addiu  $a0, $zero, 0x351
 /* 005C */ addiu  $a1, $zero, 0x1
 /* 0060 */ jalr   $t9
@@ -65,7 +65,7 @@ glabel dll81_func_18
 .L74:
 /* 0074 */ bnel   $a2, $at, .L98
 /* 0078 */ lw     $ra, 0x1C($sp)
-/* 007C */ lw     $t9, GOT_func_80014670($gp)
+/* 007C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0080 */ addiu  $a0, $zero, 0x351
 /* 0084 */ or     $a1, $zero, $zero
 /* 0088 */ jalr   $t9
@@ -104,7 +104,7 @@ glabel dll81_func_A4
 /* 00F8 */ lw     $a3, 0x3C($sp)
 /* 00FC */ bne    $a0, $at, .L168
 /* 0100 */ or     $v1, $v0, $zero
-/* 0104 */ lw     $t9, GOT_func_80000860($gp)
+/* 0104 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0108 */ lw     $a0, 0x30($sp)
 /* 010C */ addiu  $a2, $zero, 0x142
 /* 0110 */ jalr   $t9
@@ -124,7 +124,7 @@ glabel dll81_func_A4
 /* 0148 */ lw     $gp, 0x20($sp)
 /* 014C */ addiu  $a0, $zero, 0x178
 /* 0150 */ addiu  $a1, $zero, 0x1
-/* 0154 */ lw     $t9, GOT_func_80014670($gp)
+/* 0154 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0158 */ jalr   $t9
 /* 015C */ nop
 /* 0160 */ b      .L214
@@ -133,7 +133,7 @@ glabel dll81_func_A4
 /* 0168 */ addiu  $at, $zero, -0x1
 /* 016C */ bnel   $a0, $at, .L218
 /* 0170 */ lw     $ra, 0x24($sp)
-/* 0174 */ lw     $t9, GOT_func_80000860($gp)
+/* 0174 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0178 */ lw     $a0, 0x30($sp)
 /* 017C */ addiu  $a2, $zero, 0x60
 /* 0180 */ jalr   $t9
@@ -169,7 +169,7 @@ glabel dll81_func_A4
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x20($sp)
 .L1FC:
-/* 01FC */ lw     $t9, GOT_func_80014670($gp)
+/* 01FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0200 */ addiu  $a0, $zero, 0x178
 /* 0204 */ or     $a1, $zero, $zero
 /* 0208 */ jalr   $t9
@@ -220,7 +220,7 @@ glabel dll81_func_224
 /* 02A8 */ lw     $gp, 0x20($sp)
 /* 02AC */ addiu  $a0, $zero, 0x177
 /* 02B0 */ addiu  $a1, $zero, 0x1
-/* 02B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 02B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ b      .L3B8
@@ -282,7 +282,7 @@ glabel dll81_func_224
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x20($sp)
 .L3A0:
-/* 03A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 03A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03A4 */ addiu  $a0, $zero, 0x177
 /* 03A8 */ or     $a1, $zero, $zero
 /* 03AC */ jalr   $t9

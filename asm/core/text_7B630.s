@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8007AA30
+/* libultra audio: opens a compact sequence. */
+glabel n_alCSeqNew
     /* 7B630 8007AA30 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 7B634 8007AA34 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7B638 8007AA38 AFA40028 */  sw         $a0, 0x28($sp)
@@ -66,7 +67,7 @@ glabel func_8007AA30
     /* 7B70C 8007AB0C 012A6821 */  addu       $t5, $t1, $t2
     /* 7B710 8007AB10 ADB90018 */  sw         $t9, 0x18($t5)
     /* 7B714 8007AB14 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 7B718 8007AB18 0C01EE13 */  jal        func_8007B84C
+    /* 7B718 8007AB18 0C01EE13 */  jal        __n_alCSeqGetDelta
     /* 7B71C 8007AB1C 8FA50024 */   lw        $a1, 0x24($sp)
     /* 7B720 8007AB20 8FAF0024 */  lw         $t7, 0x24($sp)
     /* 7B724 8007AB24 8FAC0028 */  lw         $t4, 0x28($sp)
@@ -108,9 +109,10 @@ glabel func_8007AA30
     /* 7B7A4 8007ABA4 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 7B7A8 8007ABA8 03E00008 */  jr         $ra
     /* 7B7AC 8007ABAC 00000000 */   nop
-endlabel func_8007AA30
+endlabel n_alCSeqNew
 
-glabel func_8007ABB0
+/* libultra audio: next event of all tracks. */
+glabel n_alCSeqNextEvent
     /* 7B7B0 8007ABB0 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 7B7B4 8007ABB4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7B7B8 8007ABB8 AFA40038 */  sw         $a0, 0x38($sp)
@@ -170,7 +172,7 @@ glabel func_8007ABB0
     /* 7B884 8007AC84 8FA40038 */  lw         $a0, 0x38($sp)
     /* 7B888 8007AC88 8FA5002C */  lw         $a1, 0x2C($sp)
     /* 7B88C 8007AC8C 8FA6003C */  lw         $a2, 0x3C($sp)
-    /* 7B890 8007AC90 0C01EB4B */  jal        func_8007AD2C
+    /* 7B890 8007AC90 0C01EB4B */  jal        __n_alCSeqGetTrackEvent
     /* 7B894 8007AC94 8FA70040 */   lw        $a3, 0x40($sp)
     /* 7B898 8007AC98 8FAE0030 */  lw         $t6, 0x30($sp)
     /* 7B89C 8007AC9C 8FB8003C */  lw         $t8, 0x3C($sp)
@@ -189,7 +191,7 @@ glabel func_8007ABB0
     /* 7B8D0 8007ACD0 11E1000C */  beq        $t7, $at, .L8007AD04
     /* 7B8D4 8007ACD4 00000000 */   nop
     /* 7B8D8 8007ACD8 8FA40038 */  lw         $a0, 0x38($sp)
-    /* 7B8DC 8007ACDC 0C01EE13 */  jal        func_8007B84C
+    /* 7B8DC 8007ACDC 0C01EE13 */  jal        __n_alCSeqGetDelta
     /* 7B8E0 8007ACE0 8FA5002C */   lw        $a1, 0x2C($sp)
     /* 7B8E4 8007ACE4 8FB8002C */  lw         $t8, 0x2C($sp)
     /* 7B8E8 8007ACE8 8FAE0038 */  lw         $t6, 0x38($sp)
@@ -211,9 +213,10 @@ glabel func_8007ABB0
     /* 7B920 8007AD20 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 7B924 8007AD24 03E00008 */  jr         $ra
     /* 7B928 8007AD28 00000000 */   nop
-endlabel func_8007ABB0
+endlabel n_alCSeqNextEvent
 
-glabel func_8007AD2C
+/* libultra audio: reads an event of one track. */
+glabel __n_alCSeqGetTrackEvent
     /* 7B92C 8007AD2C 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 7B930 8007AD30 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7B934 8007AD34 AFA40030 */  sw         $a0, 0x30($sp)
@@ -221,7 +224,7 @@ glabel func_8007AD2C
     /* 7B93C 8007AD3C AFA60038 */  sw         $a2, 0x38($sp)
     /* 7B940 8007AD40 AFA7003C */  sw         $a3, 0x3C($sp)
     /* 7B944 8007AD44 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7B948 8007AD48 0C01ED96 */  jal        func_8007B658
+    /* 7B948 8007AD48 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7B94C 8007AD4C 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7B950 8007AD50 A3A2002B */  sb         $v0, 0x2B($sp)
     /* 7B954 8007AD54 93AE002B */  lbu        $t6, 0x2B($sp)
@@ -229,7 +232,7 @@ glabel func_8007AD2C
     /* 7B95C 8007AD5C 15C100B9 */  bne        $t6, $at, .L8007B044
     /* 7B960 8007AD60 00000000 */   nop
     /* 7B964 8007AD64 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7B968 8007AD68 0C01ED96 */  jal        func_8007B658
+    /* 7B968 8007AD68 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7B96C 8007AD6C 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7B970 8007AD70 A3A20023 */  sb         $v0, 0x23($sp)
     /* 7B974 8007AD74 93AF0023 */  lbu        $t7, 0x23($sp)
@@ -246,17 +249,17 @@ glabel func_8007AD2C
     /* 7B9A0 8007ADA0 8FAB0038 */  lw         $t3, 0x38($sp)
     /* 7B9A4 8007ADA4 A16A0009 */  sb         $t2, 0x9($t3)
     /* 7B9A8 8007ADA8 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7B9AC 8007ADAC 0C01ED96 */  jal        func_8007B658
+    /* 7B9AC 8007ADAC 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7B9B0 8007ADB0 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7B9B4 8007ADB4 8FAC0038 */  lw         $t4, 0x38($sp)
     /* 7B9B8 8007ADB8 A182000B */  sb         $v0, 0xB($t4)
     /* 7B9BC 8007ADBC 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7B9C0 8007ADC0 0C01ED96 */  jal        func_8007B658
+    /* 7B9C0 8007ADC0 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7B9C4 8007ADC4 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7B9C8 8007ADC8 8FAD0038 */  lw         $t5, 0x38($sp)
     /* 7B9CC 8007ADCC A1A2000C */  sb         $v0, 0xC($t5)
     /* 7B9D0 8007ADD0 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7B9D4 8007ADD4 0C01ED96 */  jal        func_8007B658
+    /* 7B9D4 8007ADD4 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7B9D8 8007ADD8 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7B9DC 8007ADDC 8FAE0038 */  lw         $t6, 0x38($sp)
     /* 7B9E0 8007ADE0 A1C2000D */  sb         $v0, 0xD($t6)
@@ -300,7 +303,7 @@ glabel func_8007AD2C
     /* 7BA68 8007AE68 15A1001A */  bne        $t5, $at, .L8007AED4
     /* 7BA6C 8007AE6C 00000000 */   nop
     /* 7BA70 8007AE70 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7BA74 8007AE74 0C01ED96 */  jal        func_8007B658
+    /* 7BA74 8007AE74 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7BA78 8007AE78 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7BA7C 8007AE7C A3A2002B */  sb         $v0, 0x2B($sp)
     /* 7BA80 8007AE80 93AE002B */  lbu        $t6, 0x2B($sp)
@@ -308,7 +311,7 @@ glabel func_8007AD2C
     /* 7BA88 8007AE88 000E7A00 */  sll        $t7, $t6, 8
     /* 7BA8C 8007AE8C AD8F000C */  sw         $t7, 0xC($t4)
     /* 7BA90 8007AE90 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7BA94 8007AE94 0C01ED96 */  jal        func_8007B658
+    /* 7BA94 8007AE94 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7BA98 8007AE98 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7BA9C 8007AE9C A3A2002B */  sb         $v0, 0x2B($sp)
     /* 7BAA0 8007AEA0 8FB80038 */  lw         $t8, 0x38($sp)
@@ -437,7 +440,7 @@ glabel func_8007AD2C
     /* 7BC70 8007B070 01C95825 */  or         $t3, $t6, $t1
     /* 7BC74 8007B074 A1EB0008 */  sb         $t3, 0x8($t7)
     /* 7BC78 8007B078 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7BC7C 8007B07C 0C01ED96 */  jal        func_8007B658
+    /* 7BC7C 8007B07C 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7BC80 8007B080 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7BC84 8007B084 8FAC0038 */  lw         $t4, 0x38($sp)
     /* 7BC88 8007B088 A1820009 */  sb         $v0, 0x9($t4)
@@ -469,7 +472,7 @@ glabel func_8007AD2C
     /* 7BCE8 8007B0E8 13210013 */  beq        $t9, $at, .L8007B138
     /* 7BCEC 8007B0EC 00000000 */   nop
     /* 7BCF0 8007B0F0 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7BCF4 8007B0F4 0C01ED96 */  jal        func_8007B658
+    /* 7BCF4 8007B0F4 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7BCF8 8007B0F8 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7BCFC 8007B0FC 8FAE0038 */  lw         $t6, 0x38($sp)
     /* 7BD00 8007B100 A1C2000A */  sb         $v0, 0xA($t6)
@@ -480,7 +483,7 @@ glabel func_8007AD2C
     /* 7BD14 8007B114 15E10006 */  bne        $t7, $at, .L8007B130
     /* 7BD18 8007B118 00000000 */   nop
     /* 7BD1C 8007B11C 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 7BD20 8007B120 0C01EE13 */  jal        func_8007B84C
+    /* 7BD20 8007B120 0C01EE13 */  jal        __n_alCSeqGetDelta
     /* 7BD24 8007B124 8FA50034 */   lw        $a1, 0x34($sp)
     /* 7BD28 8007B128 8FAC0038 */  lw         $t4, 0x38($sp)
     /* 7BD2C 8007B12C AD82000C */  sw         $v0, 0xC($t4)
@@ -500,7 +503,7 @@ glabel func_8007AD2C
     /* 7BD54 8007B154 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 7BD58 8007B158 03E00008 */  jr         $ra
     /* 7BD5C 8007B15C 00000000 */   nop
-endlabel func_8007AD2C
+endlabel __n_alCSeqGetTrackEvent
 
 glabel func_8007B160
     /* 7BD60 8007B160 03E00008 */  jr         $ra
@@ -514,7 +517,8 @@ glabel func_8007B168
     /* 7BD74 8007B174 00000000 */   nop
 endlabel func_8007B168
 
-glabel func_8007B178
+/* libultra audio: goes to a stored place. */
+glabel n_alCSeqSetLoc
     /* 7BD78 8007B178 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 7BD7C 8007B17C 8CAE0000 */  lw         $t6, 0x0($a1)
     /* 7BD80 8007B180 AC8E0004 */  sw         $t6, 0x4($a0)
@@ -562,9 +566,10 @@ glabel func_8007B178
   .L8007B224:
     /* 7BE24 8007B224 03E00008 */  jr         $ra
     /* 7BE28 8007B228 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8007B178
+endlabel n_alCSeqSetLoc
 
-glabel func_8007B22C
+/* libultra audio: stores the present place. */
+glabel n_alCSeqGetLoc
     /* 7BE2C 8007B22C 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 7BE30 8007B230 8C8E0004 */  lw         $t6, 0x4($a0)
     /* 7BE34 8007B234 ACAE0000 */  sw         $t6, 0x0($a1)
@@ -612,7 +617,7 @@ glabel func_8007B22C
   .L8007B2D8:
     /* 7BED8 8007B2D8 03E00008 */  jr         $ra
     /* 7BEDC 8007B2DC 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8007B22C
+endlabel n_alCSeqGetLoc
 
 glabel func_8007B2E0
     /* 7BEE0 8007B2E0 27BDFED8 */  addiu      $sp, $sp, -0x128
@@ -622,7 +627,7 @@ glabel func_8007B2E0
     /* 7BEF0 8007B2F0 AFA60130 */  sw         $a2, 0x130($sp)
     /* 7BEF4 8007B2F4 8FAE0128 */  lw         $t6, 0x128($sp)
     /* 7BEF8 8007B2F8 27A40020 */  addiu      $a0, $sp, 0x20
-    /* 7BEFC 8007B2FC 0C01EA8C */  jal        func_8007AA30
+    /* 7BEFC 8007B2FC 0C01EA8C */  jal        n_alCSeqNew
     /* 7BF00 8007B300 8DC50000 */   lw        $a1, 0x0($t6)
   .L8007B304:
     /* 7BF04 8007B304 8FAF0024 */  lw         $t7, 0x24($sp)
@@ -676,7 +681,7 @@ glabel func_8007B2E0
     /* 7BFC0 8007B3C0 AFA9001C */   sw        $t1, 0x1C($sp)
     /* 7BFC4 8007B3C4 27A40020 */  addiu      $a0, $sp, 0x20
     /* 7BFC8 8007B3C8 27A50118 */  addiu      $a1, $sp, 0x118
-    /* 7BFCC 8007B3CC 0C01EAEC */  jal        func_8007ABB0
+    /* 7BFCC 8007B3CC 0C01EAEC */  jal        n_alCSeqNextEvent
     /* 7BFD0 8007B3D0 00003025 */   or        $a2, $zero, $zero
     /* 7BFD4 8007B3D4 87AF0118 */  lh         $t7, 0x118($sp)
     /* 7BFD8 8007B3D8 24010004 */  addiu      $at, $zero, 0x4
@@ -709,7 +714,7 @@ glabel func_8007B418
     /* 7C02C 8007B42C AFA70224 */  sw         $a3, 0x224($sp)
     /* 7C030 8007B430 8FAE0218 */  lw         $t6, 0x218($sp)
     /* 7C034 8007B434 27A40110 */  addiu      $a0, $sp, 0x110
-    /* 7C038 8007B438 0C01EA8C */  jal        func_8007AA30
+    /* 7C038 8007B438 0C01EA8C */  jal        n_alCSeqNew
     /* 7C03C 8007B43C 8DC50000 */   lw        $a1, 0x0($t6)
     /* 7C040 8007B440 8FAF0220 */  lw         $t7, 0x220($sp)
     /* 7C044 8007B444 AFA00108 */  sw         $zero, 0x108($sp)
@@ -775,7 +780,7 @@ glabel func_8007B418
     /* 7C128 8007B528 AFAE010C */   sw        $t6, 0x10C($sp)
     /* 7C12C 8007B52C 27A40110 */  addiu      $a0, $sp, 0x110
     /* 7C130 8007B530 27A50208 */  addiu      $a1, $sp, 0x208
-    /* 7C134 8007B534 0C01EAEC */  jal        func_8007ABB0
+    /* 7C134 8007B534 0C01EAEC */  jal        n_alCSeqNextEvent
     /* 7C138 8007B538 00003025 */   or        $a2, $zero, $zero
     /* 7C13C 8007B53C 87B90208 */  lh         $t9, 0x208($sp)
     /* 7C140 8007B540 24010013 */  addiu      $at, $zero, 0x13
@@ -853,7 +858,8 @@ glabel func_8007B418
     /* 7C254 8007B654 00000000 */   nop
 endlabel func_8007B418
 
-glabel func_8007B658
+/* libultra audio: next byte of a track, also from a repeated block. */
+glabel __n_alCSeqGetByte
     /* 7C258 8007B658 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 7C25C 8007B65C 00857021 */  addu       $t6, $a0, $a1
     /* 7C260 8007B660 91CF0098 */  lbu        $t7, 0x98($t6)
@@ -982,15 +988,16 @@ glabel func_8007B658
   .L8007B844:
     /* 7C444 8007B844 03E00008 */  jr         $ra
     /* 7C448 8007B848 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_8007B658
+endlabel __n_alCSeqGetByte
 
-glabel func_8007B84C
+/* libultra audio: time value of variable length. */
+glabel __n_alCSeqGetDelta
     /* 7C44C 8007B84C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7C450 8007B850 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7C454 8007B854 AFA40020 */  sw         $a0, 0x20($sp)
     /* 7C458 8007B858 AFA50024 */  sw         $a1, 0x24($sp)
     /* 7C45C 8007B85C 8FA40020 */  lw         $a0, 0x20($sp)
-    /* 7C460 8007B860 0C01ED96 */  jal        func_8007B658
+    /* 7C460 8007B860 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7C464 8007B864 8FA50024 */   lw        $a1, 0x24($sp)
     /* 7C468 8007B868 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 7C46C 8007B86C 8FAE001C */  lw         $t6, 0x1C($sp)
@@ -1002,7 +1009,7 @@ glabel func_8007B84C
     /* 7C484 8007B884 AFB9001C */  sw         $t9, 0x1C($sp)
   .L8007B888:
     /* 7C488 8007B888 8FA40020 */  lw         $a0, 0x20($sp)
-    /* 7C48C 8007B88C 0C01ED96 */  jal        func_8007B658
+    /* 7C48C 8007B88C 0C01ED96 */  jal        __n_alCSeqGetByte
     /* 7C490 8007B890 8FA50024 */   lw        $a1, 0x24($sp)
     /* 7C494 8007B894 AFA20018 */  sw         $v0, 0x18($sp)
     /* 7C498 8007B898 8FA8001C */  lw         $t0, 0x1C($sp)
@@ -1025,9 +1032,10 @@ glabel func_8007B84C
     /* 7C4D4 8007B8D4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7C4D8 8007B8D8 03E00008 */  jr         $ra
     /* 7C4DC 8007B8DC 00000000 */   nop
-endlabel func_8007B84C
+endlabel __n_alCSeqGetDelta
 
-glabel func_8007B8E0
+/* Posts parameter 17 (echo count) for a voice. */
+glabel n_alSynSetVoiceMix
     /* 7C4E0 8007B8E0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7C4E4 8007B8E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7C4E8 8007B8E8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -1036,7 +1044,7 @@ glabel func_8007B8E0
     /* 7C4F4 8007B8F4 8DCF0008 */  lw         $t7, 0x8($t6)
     /* 7C4F8 8007B8F8 11E0001F */  beqz       $t7, .L8007B978
     /* 7C4FC 8007B8FC 00000000 */   nop
-    /* 7C500 8007B900 0C019145 */  jal        func_80064514
+    /* 7C500 8007B900 0C019145 */  jal        __n_allocParam
     /* 7C504 8007B904 00000000 */   nop
     /* 7C508 8007B908 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 7C50C 8007B90C 8FB8001C */  lw         $t8, 0x1C($sp)
@@ -1065,7 +1073,7 @@ glabel func_8007B8E0
     /* 7C564 8007B964 8FAA0020 */  lw         $t2, 0x20($sp)
     /* 7C568 8007B968 24050003 */  addiu      $a1, $zero, 0x3
     /* 7C56C 8007B96C 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 7C570 8007B970 0C01B459 */  jal        func_8006D164
+    /* 7C570 8007B970 0C01B459 */  jal        n_alEnvmixerParam
     /* 7C574 8007B974 8D440008 */   lw        $a0, 0x8($t2)
   .L8007B978:
     /* 7C578 8007B978 10000001 */  b          .L8007B980
@@ -1075,9 +1083,10 @@ glabel func_8007B8E0
     /* 7C584 8007B984 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7C588 8007B988 03E00008 */  jr         $ra
     /* 7C58C 8007B98C 00000000 */   nop
-endlabel func_8007B8E0
+endlabel n_alSynSetVoiceMix
 
-glabel func_8007B990
+/* libultra audio: time to the next event of all tracks. */
+glabel n_alCSeqNextDelta
     /* 7C590 8007B990 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 7C594 8007B994 240EFFFF */  addiu      $t6, $zero, -0x1
     /* 7C598 8007B998 AFAE0008 */  sw         $t6, 0x8($sp)
@@ -1138,5 +1147,5 @@ glabel func_8007B990
   .L8007BA64:
     /* 7C664 8007BA64 03E00008 */  jr         $ra
     /* 7C668 8007BA68 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_8007B990
+endlabel n_alCSeqNextDelta
     /* 7C66C 8007BA6C 00000000 */  nop

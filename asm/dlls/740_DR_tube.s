@@ -15,14 +15,14 @@ dll_export DR_tube_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
-got_import func_800147EC, 0x14
+got_import objFindTexture, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80023D30, 0x1C
+got_import objSetAnim, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80024108, 0x24
-got_import func_80014670, 0x28
-got_import func_80035000, 0x2C
+got_import objAdvanceAnim, 0x24
+got_import bitTableSet, 0x28
+got_import objDrawModel, 0x2C
 got_import func_80060B20, 0x30
 got_import D_8008C950, 0x34
 dll_gp_relocs
@@ -90,7 +90,7 @@ glabel DR_tube_setup
 /* 00AC */ sll    $t8, $t7, 8
 /* 00B0 */ sh     $t8, 0x0($s2)
 .LB4:
-/* 00B4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00B4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00B8 */ or     $a0, $s2, $zero
 /* 00BC */ or     $a1, $s0, $zero
 /* 00C0 */ jalr   $t9
@@ -102,7 +102,7 @@ glabel DR_tube_setup
 /* 00D4 */ addiu  $s0, $s0, 0x1
 /* 00D8 */ bne    $s0, $s1, .LB4
 /* 00DC */ nop
-/* 00E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E4 */ addiu  $a0, $zero, 0x5FF
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
@@ -155,14 +155,14 @@ glabel DR_tube_control
 /* 0198 */ or     $a0, $s1, $zero
 /* 019C */ beqz   $t7, .L1BC
 /* 01A0 */ nop
-/* 01A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 01A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 01A8 */ or     $a1, $zero, $zero
 /* 01AC */ addiu  $a2, $zero, 0x0
 /* 01B0 */ jalr   $t9
 /* 01B4 */ or     $a3, $zero, $zero
 /* 01B8 */ lw     $gp, 0x30($sp)
 .L1BC:
-/* 01BC */ lw     $t9, GOT_func_80024108($gp)
+/* 01BC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 01C0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 01C4 */ lui    $a1, 0x3C23
 /* 01C8 */ ori    $a1, $a1, 0xD70A
@@ -232,7 +232,7 @@ glabel DR_tube_control
 /* 02BC */ slti   $at, $v0, 0x7
 /* 02C0 */ bnez   $at, .L350
 /* 02C4 */ lw     $gp, 0x30($sp)
-/* 02C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02CC */ addiu  $t5, $s0, 0x4
 /* 02D0 */ sw     $t5, 0x3C($sp)
 /* 02D4 */ addiu  $a0, $zero, 0x5FF
@@ -294,7 +294,7 @@ glabel DR_tube_print
 /* 0390 */ lui    $at, 0x3F80
 /* 0394 */ beql   $t6, $zero, .L3B8
 /* 0398 */ lw     $ra, 0x24($sp)
-/* 039C */ lw     $t9, GOT_func_80035000($gp)
+/* 039C */ lw     $t9, GOT_objDrawModel($gp)
 /* 03A0 */ mtc1   $at, $f18
 /* 03A4 */ sw     $t7, 0x10($sp)
 /* 03A8 */ jalr   $t9
@@ -390,7 +390,7 @@ glabel DR_tube_func_4B8
 /* 04C8 */ sw     $ra, 0x1C($sp)
 /* 04CC */ sw     $gp, 0x18($sp)
 /* 04D0 */ sw     $a1, 0x2C($sp)
-/* 04D4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 04D4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 04D8 */ lw     $a1, 0x2C($sp)
 /* 04DC */ or     $a2, $zero, $zero
 /* 04E0 */ jalr   $t9
@@ -428,7 +428,7 @@ glabel DR_tube_func_548
 /* 0554 */ addiu  $sp, $sp, -0x20
 /* 0558 */ sw     $ra, 0x1C($sp)
 /* 055C */ sw     $gp, 0x18($sp)
-/* 0560 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0560 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0564 */ or     $a2, $zero, $zero
 /* 0568 */ jalr   $t9
 /* 056C */ nop
@@ -457,7 +457,7 @@ glabel DR_tube_func_58C
 /* 05BC */ or     $s0, $zero, $zero
 /* 05C0 */ or     $s1, $zero, $zero
 .L5C4:
-/* 05C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05C8 */ lh     $a0, 0x0($s2)
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop

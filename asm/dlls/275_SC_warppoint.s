@@ -15,16 +15,16 @@ dll_export SC_warppoint_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import D_8008C950, 0x14
 got_import D_800B4A5E, 0x18
 got_import sqrtf, 0x1C
 got_import gDLL_animseq, 0x20
 got_import D_80092A78, 0x24
-got_import func_8001621C, 0x28
-got_import func_8004D1D4, 0x2C
-got_import func_800147EC, 0x30
-got_import func_80014670, 0x34
+got_import vec3fDistance, 0x28
+got_import mapWarp, 0x2C
+got_import bitTableGet, 0x30
+got_import bitTableSet, 0x34
 dll_gp_relocs
     .word SC_warppoint_setup
     .word SC_warppoint_control
@@ -97,7 +97,7 @@ glabel SC_warppoint_control
 /* 00C4 */ sw     $s0, 0x14($sp)
 /* 00C8 */ or     $a3, $a0, $zero
 /* 00CC */ lw     $t6, 0x4C($a3)
-/* 00D0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00D4 */ sw     $t6, 0x38($sp)
 /* 00D8 */ lw     $s0, 0xB8($a3)
 /* 00DC */ jalr   $t9
@@ -193,7 +193,7 @@ glabel SC_warppoint_control
 /* 0234 */ lb     $t4, 0x1A($t3)
 /* 0238 */ bltzl  $t4, .L82C
 /* 023C */ lw     $ra, 0x1C($sp)
-/* 0240 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0240 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0244 */ addiu  $a0, $a3, 0x18
 /* 0248 */ addiu  $a1, $v1, 0x18
 /* 024C */ jalr   $t9
@@ -204,7 +204,7 @@ glabel SC_warppoint_control
 /* 0260 */ nop
 /* 0264 */ bc1fl  .L82C
 /* 0268 */ lw     $ra, 0x1C($sp)
-/* 026C */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 026C */ lw     $t9, GOT_mapWarp($gp)
 /* 0270 */ lw     $t5, 0x38($sp)
 /* 0274 */ addiu  $a1, $zero, 0x1
 /* 0278 */ jalr   $t9
@@ -332,7 +332,7 @@ glabel SC_warppoint_control
 /* 0454 */ mov.s  $f2, $f0
 /* 0458 */ mov.s  $f2, $f0
 .L45C:
-/* 045C */ lw     $t9, GOT_func_800147EC($gp)
+/* 045C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0460 */ lh     $a0, 0x2($s0)
 /* 0464 */ swc1   $f2, 0x24($sp)
 /* 0468 */ sw     $a3, 0x40($sp)
@@ -378,7 +378,7 @@ glabel SC_warppoint_control
 /* 0500 */ addiu  $at, $zero, 0x1
 /* 0504 */ bnel   $t8, $at, .L82C
 /* 0508 */ lw     $ra, 0x1C($sp)
-/* 050C */ lw     $t9, GOT_func_800147EC($gp)
+/* 050C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0510 */ lh     $a0, 0x2($s0)
 /* 0514 */ swc1   $f2, 0x24($sp)
 /* 0518 */ jalr   $t9
@@ -398,7 +398,7 @@ glabel SC_warppoint_control
 /* 0550 */ lb     $t2, 0x1A($t1)
 /* 0554 */ bltzl  $t2, .L82C
 /* 0558 */ lw     $ra, 0x1C($sp)
-/* 055C */ lw     $t9, GOT_func_80014670($gp)
+/* 055C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0560 */ lh     $a0, 0x2($s0)
 /* 0564 */ or     $a1, $zero, $zero
 /* 0568 */ jalr   $t9
@@ -406,7 +406,7 @@ glabel SC_warppoint_control
 /* 0570 */ lw     $gp, 0x18($sp)
 /* 0574 */ lw     $t3, 0x38($sp)
 /* 0578 */ or     $a1, $zero, $zero
-/* 057C */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 057C */ lw     $t9, GOT_mapWarp($gp)
 /* 0580 */ lb     $a0, 0x1A($t3)
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
@@ -434,7 +434,7 @@ glabel SC_warppoint_control
 /* 05DC */ lw     $gp, 0x18($sp)
 /* 05E0 */ lh     $a0, 0x2($s0)
 /* 05E4 */ swc1   $f0, 0x24($sp)
-/* 05E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05EC */ jalr   $t9
 /* 05F0 */ nop
 /* 05F4 */ lw     $gp, 0x18($sp)
@@ -458,7 +458,7 @@ glabel SC_warppoint_control
 /* 063C */ lw     $t7, 0x30($v1)
 /* 0640 */ bnel   $t9, $t7, .L82C
 /* 0644 */ lw     $ra, 0x1C($sp)
-/* 0648 */ lw     $t9, GOT_func_80014670($gp)
+/* 0648 */ lw     $t9, GOT_bitTableSet($gp)
 /* 064C */ lh     $a0, 0x2($s0)
 /* 0650 */ sw     $a3, 0x40($sp)
 /* 0654 */ jalr   $t9
@@ -548,7 +548,7 @@ glabel SC_warppoint_control
 /* 079C */ sb     $t1, 0x0($at)
 /* 07A0 */ sb     $t2, 0xC($s0)
 .L7A4:
-/* 07A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 07A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 07A8 */ lh     $a0, 0x2($s0)
 /* 07AC */ swc1   $f2, 0x24($sp)
 /* 07B0 */ jalr   $t9
@@ -568,7 +568,7 @@ glabel SC_warppoint_control
 /* 07E8 */ lb     $t6, 0x1A($t4)
 /* 07EC */ bltzl  $t6, .L82C
 /* 07F0 */ lw     $ra, 0x1C($sp)
-/* 07F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 07F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07F8 */ lh     $a0, 0x2($s0)
 /* 07FC */ or     $a1, $zero, $zero
 /* 0800 */ jalr   $t9
@@ -576,7 +576,7 @@ glabel SC_warppoint_control
 /* 0808 */ lw     $gp, 0x18($sp)
 /* 080C */ lw     $t5, 0x38($sp)
 /* 0810 */ addiu  $a1, $zero, 0x1
-/* 0814 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0814 */ lw     $t9, GOT_mapWarp($gp)
 /* 0818 */ lb     $a0, 0x1A($t5)
 /* 081C */ jalr   $t9
 /* 0820 */ nop
@@ -650,7 +650,7 @@ glabel SC_warppoint_func_89C
 /* 08E0 */ lb     $a0, 0x1A($v0)
 /* 08E4 */ bltzl  $a0, .L910
 /* 08E8 */ or     $v0, $zero, $zero
-/* 08EC */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 08EC */ lw     $t9, GOT_mapWarp($gp)
 /* 08F0 */ addiu  $a1, $zero, 0x1
 /* 08F4 */ sw     $a2, 0x28($sp)
 /* 08F8 */ jalr   $t9

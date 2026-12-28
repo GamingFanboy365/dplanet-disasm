@@ -21,12 +21,12 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_80024108, 0x14
-got_import func_80035000, 0x18
+got_import objAdvanceAnim, 0x14
+got_import objDrawModel, 0x18
 got_import arctan2f, 0x1C
 got_import sqrtf, 0x20
-got_import func_80031F6C, 0x24
-got_import func_80023914, 0x28
+got_import objGetAttachPoint, 0x24
+got_import objGetPlayer, 0x28
 dll_gp_relocs
     .word fishingnet_setup
     .word fishingnet_func_DC
@@ -158,7 +158,7 @@ glabel fishingnet_func_DC
 /* 0164 */ lbu    $t6, 0x1($v0)
 /* 0168 */ beql   $t6, $zero, .L2EC
 /* 016C */ lw     $ra, 0x34($sp)
-/* 0170 */ lw     $t9, GOT_func_80024108($gp)
+/* 0170 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0174 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0178 */ sw     $v0, 0x3C($sp)
 /* 017C */ jalr   $t9
@@ -166,7 +166,7 @@ glabel fishingnet_func_DC
 /* 0184 */ lw     $gp, 0x30($sp)
 /* 0188 */ lui    $at, 0x3F80
 /* 018C */ mtc1   $at, $f4
-/* 0190 */ lw     $t9, GOT_func_80035000($gp)
+/* 0190 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0194 */ lw     $t7, 0x50($sp)
 /* 0198 */ or     $a0, $s1, $zero
 /* 019C */ lw     $a1, 0x44($sp)
@@ -221,7 +221,7 @@ glabel fishingnet_func_DC
 /* 0260 */ lw     $v1, 0x10($t0)
 /* 0264 */ beqz   $v1, .L2E8
 /* 0268 */ or     $s0, $v1, $zero
-/* 026C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 026C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0270 */ addiu  $t1, $v1, 0x14
 /* 0274 */ sw     $t1, 0x10($sp)
 /* 0278 */ addiu  $a2, $v1, 0xC
@@ -243,7 +243,7 @@ glabel fishingnet_func_DC
 /* 02B8 */ sh     $zero, 0x4($s0)
 /* 02BC */ or     $a0, $s0, $zero
 /* 02C0 */ sh     $t3, 0x2($s0)
-/* 02C4 */ lw     $t9, GOT_func_80035000($gp)
+/* 02C4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02C8 */ lw     $t4, 0x50($sp)
 /* 02CC */ lw     $a3, 0x4C($sp)
 /* 02D0 */ lw     $a2, 0x48($sp)
@@ -289,7 +289,7 @@ glabel fishingnet_func_338
 /* 0350 */ sw     $s0, 0x14($sp)
 /* 0354 */ sw     $a2, 0x30($sp)
 /* 0358 */ or     $a3, $a0, $zero
-/* 035C */ lw     $t9, GOT_func_80023914($gp)
+/* 035C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0360 */ lw     $s0, 0xB8($a3)
 /* 0364 */ sw     $a3, 0x28($sp)
 /* 0368 */ jalr   $t9

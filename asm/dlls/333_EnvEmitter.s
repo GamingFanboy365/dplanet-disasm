@@ -15,9 +15,9 @@ dll_export EnvEmitter_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_800147EC, 0x14
-got_import func_80000860, 0x18
+got_import objGetPlayer, 0x10
+got_import bitTableGet, 0x14
+got_import envFxActionStart, 0x18
 got_import sqrtf, 0x1C
 dll_gp_relocs
     .word EnvEmitter_setup
@@ -80,13 +80,13 @@ glabel EnvEmitter_control
 /* 00A4 */ sw     $ra, 0x24($sp)
 /* 00A8 */ sw     $gp, 0x20($sp)
 /* 00AC */ sw     $s1, 0x1C($sp)
-/* 00B0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00B0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00B4 */ lw     $s1, 0xB8($s0)
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
 /* 00C0 */ beqz   $v0, .L2E0
 /* 00C4 */ lw     $gp, 0x20($sp)
-/* 00C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00CC */ lw     $a0, 0x4($s1)
 /* 00D0 */ sw     $v0, 0x30($sp)
 /* 00D4 */ jalr   $t9
@@ -94,7 +94,7 @@ glabel EnvEmitter_control
 /* 00DC */ lw     $gp, 0x20($sp)
 /* 00E0 */ sw     $v0, 0x2C($sp)
 /* 00E4 */ lw     $a0, 0x8($s1)
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ lw     $t6, 0x2C($sp)
@@ -108,7 +108,7 @@ glabel EnvEmitter_control
 /* 0114 */ lw     $ra, 0x24($sp)
 /* 0118 */ lwc1   $f4, 0x0($s1)
 /* 011C */ lh     $a2, 0x16($s1)
-/* 0120 */ lw     $t9, GOT_func_80000860($gp)
+/* 0120 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0124 */ trunc.w.s $f6, $f4
 /* 0128 */ addiu  $a2, $a2, 0x2
 /* 012C */ andi   $t8, $a2, 0xFFFF
@@ -150,7 +150,7 @@ glabel EnvEmitter_control
 /* 01B8 */ trunc.w.s $f4, $f2
 /* 01BC */ lh     $t1, 0x16($s1)
 /* 01C0 */ lbu    $t2, 0x2B($sp)
-/* 01C4 */ lw     $t9, GOT_func_80000860($gp)
+/* 01C4 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 01C8 */ mfc1   $a3, $f4
 /* 01CC */ addu   $a2, $t1, $t2
 /* 01D0 */ andi   $t3, $a2, 0xFFFF
@@ -171,7 +171,7 @@ glabel EnvEmitter_control
 /* 0208 */ c.le.s $f0, $f2
 /* 020C */ trunc.w.s $f6, $f2
 /* 0210 */ lh     $a2, 0x16($s1)
-/* 0214 */ lw     $t9, GOT_func_80000860($gp)
+/* 0214 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0218 */ or     $a0, $s0, $zero
 /* 021C */ addiu  $a2, $a2, 0x2
 /* 0220 */ andi   $t7, $a2, 0xFFFF
@@ -197,7 +197,7 @@ glabel EnvEmitter_control
 /* 026C */ lw     $t8, 0x2C($sp)
 /* 0270 */ trunc.w.s $f8, $f2
 /* 0274 */ lh     $a2, 0x16($s1)
-/* 0278 */ lw     $t9, GOT_func_80000860($gp)
+/* 0278 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 027C */ sw     $a1, 0x30($sp)
 /* 0280 */ addiu  $a2, $a2, 0x2
 /* 0284 */ andi   $t2, $a2, 0xFFFF
@@ -209,7 +209,7 @@ glabel EnvEmitter_control
 /* 029C */ lh     $t4, 0x16($s1)
 /* 02A0 */ trunc.w.s $f10, $f16
 /* 02A4 */ lbu    $t5, 0x2B($sp)
-/* 02A8 */ lw     $t9, GOT_func_80000860($gp)
+/* 02A8 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 02AC */ lw     $a1, 0x30($sp)
 /* 02B0 */ addu   $a2, $t4, $t5
 /* 02B4 */ andi   $t6, $a2, 0xFFFF

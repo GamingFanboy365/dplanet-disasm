@@ -32,45 +32,45 @@ dll_got
 got_import bzero, 0x10
 got_import dllLoad, 0x14
 got_import gDLL_objcollide, 0x18
-got_import func_80023D30, 0x1C
-got_import func_80030EF0, 0x20
+got_import objSetAnim, 0x1C
+got_import objAddToGroup, 0x20
 got_import func_8003CD7C, 0x24
-got_import func_800147EC, 0x28
-got_import func_80026B84, 0x2C
-got_import func_80023914, 0x30
-got_import func_8001621C, 0x34
+got_import bitTableGet, 0x28
+got_import objMoverReset, 0x2C
+got_import objGetPlayer, 0x30
+got_import vec3fDistance, 0x34
 got_import mtxfTransformPoint, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
 got_func   IMSnow_func_1760, 0x44
 got_import gDLL_race, 0x48
-got_import func_8004454C, 0x4C
+got_import trackFindBlock, 0x4C
 got_import D_8008C958, 0x50
 got_import arctan2f, 0x54
-got_import func_80058680, 0x58
+got_import hitTrackHeightNearest, 0x58
 got_import D_8008C950, 0x5C
 got_import mtxfFromInverseTransform, 0x60
 got_import D_8008C960, 0x64
 got_import gDLL_expgfx, 0x68
-got_import func_80035000, 0x6C
-got_import func_80031F6C, 0x70
-got_import func_80031080, 0x74
-got_import func_8003DA40, 0x78
-got_import func_80010D50, 0x7C
-got_import func_80014670, 0x80
+got_import objDrawModel, 0x6C
+got_import objGetAttachPoint, 0x70
+got_import objRemoveFromGroup, 0x74
+got_import texFree, 0x78
+got_import joyGetPressed, 0x7C
+got_import bitTableSet, 0x80
 got_import sqrtf, 0x84
-got_import func_80044448, 0x88
-got_import func_80041328, 0x8C
+got_import trackFindRecord, 0x88
+got_import dlSetPrimColour, 0x8C
 got_import gDLL_partfx, 0x90
 got_import mathRnd, 0x94
 got_import mtxfFromTransform, 0x98
-got_import func_800239C0, 0x9C
+got_import objMove, 0x9C
 got_import sinCosF_A, 0xA0
 got_import sinCosF_B, 0xA4
-got_import func_80010FC8, 0xA8
-got_import func_800110CC, 0xAC
-got_import func_80025F40, 0xB0
-got_import func_80059C40, 0xB4
+got_import joyGetStickXAt, 0xA8
+got_import joyGetStickYAt, 0xAC
+got_import objGetHit, 0xB0
+got_import hitLinesMove, 0xB4
 got_import bcopy, 0xB8
 dll_gp_relocs
     .word IMSnow_setup
@@ -207,7 +207,7 @@ glabel IMSnow_setup
 /* 0180 */ lw     $gp, 0x28($sp)
 /* 0184 */ or     $a0, $s1, $zero
 /* 0188 */ or     $a1, $zero, $zero
-/* 018C */ lw     $t9, GOT_func_80023D30($gp)
+/* 018C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0190 */ addiu  $a2, $zero, 0x0
 /* 0194 */ or     $a3, $zero, $zero
 /* 0198 */ jalr   $t9
@@ -244,7 +244,7 @@ glabel IMSnow_setup
 /* 020C */ swc1   $f6, 0x10($s0)
 /* 0210 */ lwc1   $f8, 0x14($s1)
 /* 0214 */ swc1   $f8, 0x14($s0)
-/* 0218 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0218 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x28($sp)
@@ -261,7 +261,7 @@ glabel IMSnow_setup
 /* 0250 */ lw     $gp, 0x28($sp)
 /* 0254 */ lw     $t1, 0x48($sp)
 /* 0258 */ lw     $at, GOT_bss($gp)
-/* 025C */ lw     $t9, GOT_func_800147EC($gp)
+/* 025C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0260 */ sw     $v0, %lo(bss_4)($at)
 /* 0264 */ jalr   $t9
 /* 0268 */ lh     $a0, 0x1E($t1)
@@ -301,7 +301,7 @@ glabel IMSnow_control
 /* 02DC */ andi   $t7, $t6, 0x1
 /* 02E0 */ bnel   $t7, $zero, .LF20
 /* 02E4 */ lw     $ra, 0x34($sp)
-/* 02E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02EC */ lh     $a0, 0x1E($s0)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
@@ -329,7 +329,7 @@ glabel IMSnow_control
 /* 0348 */ addiu  $t5, $zero, 0x8
 /* 034C */ or     $a0, $s2, $zero
 /* 0350 */ sb     $t5, 0x5A($t6)
-/* 0354 */ lw     $t9, GOT_func_80026B84($gp)
+/* 0354 */ lw     $t9, GOT_objMoverReset($gp)
 /* 0358 */ jalr   $t9
 /* 035C */ nop
 /* 0360 */ b      .LF1C
@@ -346,7 +346,7 @@ glabel IMSnow_control
 /* 0388 */ b      .LF1C
 /* 038C */ sb     $v1, 0x5A($t8)
 .L390:
-/* 0390 */ lw     $t9, GOT_func_80023914($gp)
+/* 0390 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ sw     $v0, 0xBC($sp)
@@ -415,7 +415,7 @@ glabel IMSnow_control
 /* 0490 */ lh     $a0, 0x1A($s0)
 /* 0494 */ beql   $v0, $a0, .L4B4
 /* 0498 */ lbu    $t4, 0xAF($s2)
-/* 049C */ lw     $t9, GOT_func_800147EC($gp)
+/* 049C */ lw     $t9, GOT_bitTableGet($gp)
 /* 04A0 */ jalr   $t9
 /* 04A4 */ nop
 /* 04A8 */ beqz   $v0, .L4C0
@@ -433,7 +433,7 @@ glabel IMSnow_control
 /* 04CC */ lw     $t8, 0xBC($sp)
 /* 04D0 */ beql   $t8, $zero, .L658
 /* 04D4 */ lw     $a0, 0x3B8($s1)
-/* 04D8 */ lw     $t9, GOT_func_8001621C($gp)
+/* 04D8 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 04DC */ addiu  $a0, $t8, 0x18
 /* 04E0 */ addiu  $a1, $s2, 0x18
 /* 04E4 */ jalr   $t9
@@ -594,7 +594,7 @@ glabel IMSnow_control
 /* 0730 */ sw     $v0, 0x2C($s1)
 /* 0734 */ sw     $v0, 0x30($s1)
 /* 0738 */ sw     $zero, 0x34($s1)
-/* 073C */ lw     $t9, GOT_func_800147EC($gp)
+/* 073C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0740 */ addiu  $a0, $zero, 0x3A2
 /* 0744 */ jalr   $t9
 /* 0748 */ nop
@@ -645,7 +645,7 @@ glabel IMSnow_control
 /* 07EC */ b      .L818
 /* 07F0 */ lw     $gp, 0x30($sp)
 .L7F4:
-/* 07F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 07F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 07F8 */ addiu  $a0, $zero, 0x3A3
 /* 07FC */ jalr   $t9
 /* 0800 */ nop
@@ -668,7 +668,7 @@ glabel IMSnow_control
 /* 0840 */ andi   $t1, $v1, 0x8
 /* 0844 */ beql   $t1, $zero, .LF20
 /* 0848 */ lw     $ra, 0x34($sp)
-/* 084C */ lw     $t9, GOT_func_8004454C($gp)
+/* 084C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0850 */ lwc1   $f12, 0xC($s2)
 /* 0854 */ lwc1   $f14, 0x10($s2)
 /* 0858 */ jalr   $t9
@@ -765,7 +765,7 @@ glabel IMSnow_control
 /* 09C4 */ lw     $gp, 0x30($sp)
 /* 09C8 */ lw     $a1, 0xC($s2)
 /* 09CC */ lw     $a2, 0x10($s2)
-/* 09D0 */ lw     $t9, GOT_func_80058680($gp)
+/* 09D0 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 09D4 */ lw     $a3, 0x14($s2)
 /* 09D8 */ addiu  $t8, $sp, 0xB8
 /* 09DC */ sw     $t8, 0x10($sp)
@@ -1254,13 +1254,13 @@ glabel IMSnow_print
 /* 110C */ andi   $t7, $t6, 0x1
 /* 1110 */ bnel   $t7, $zero, .L12E4
 /* 1114 */ lw     $ra, 0x34($sp)
-/* 1118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 111C */ addiu  $a0, $zero, 0x6E
 /* 1120 */ jalr   $t9
 /* 1124 */ nop
 /* 1128 */ beqz   $v0, .L1148
 /* 112C */ lw     $gp, 0x30($sp)
-/* 1130 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1130 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1134 */ addiu  $a0, $zero, 0x382
 /* 1138 */ jalr   $t9
 /* 113C */ nop
@@ -1296,7 +1296,7 @@ glabel IMSnow_print
 /* 11B0 */ sw     $t3, 0x14($sp)
 /* 11B4 */ lw     $gp, 0x30($sp)
 .L11B8:
-/* 11B8 */ lw     $t9, GOT_func_80035000($gp)
+/* 11B8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 11BC */ lui    $at, 0x3F80
 /* 11C0 */ mtc1   $at, $f4
 /* 11C4 */ lw     $t4, 0x50($sp)
@@ -1310,7 +1310,7 @@ glabel IMSnow_print
 /* 11E4 */ lw     $gp, 0x30($sp)
 /* 11E8 */ addiu  $t5, $s0, 0x38C
 /* 11EC */ sw     $t5, 0x10($sp)
-/* 11F0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 11F0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 11F4 */ or     $a0, $s1, $zero
 /* 11F8 */ or     $a1, $zero, $zero
 /* 11FC */ addiu  $a2, $s0, 0x384
@@ -1351,7 +1351,7 @@ glabel IMSnow_print
 .L1284:
 /* 1284 */ beqz   $v0, .L12E0
 /* 1288 */ or     $a0, $s1, $zero
-/* 128C */ lw     $t9, GOT_func_80035000($gp)
+/* 128C */ lw     $t9, GOT_objDrawModel($gp)
 /* 1290 */ lui    $at, 0x3F80
 /* 1294 */ mtc1   $at, $f16
 /* 1298 */ lw     $t1, 0x50($sp)
@@ -1364,7 +1364,7 @@ glabel IMSnow_print
 /* 12B4 */ lw     $gp, 0x30($sp)
 /* 12B8 */ addiu  $t2, $s0, 0x38C
 /* 12BC */ sw     $t2, 0x10($sp)
-/* 12C0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 12C0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 12C4 */ or     $a0, $s1, $zero
 /* 12C8 */ or     $a1, $zero, $zero
 /* 12CC */ addiu  $a2, $s0, 0x384
@@ -1480,18 +1480,18 @@ glabel IMSnow_free
 /* 1458 */ nop
 /* 145C */ lw     $gp, 0x18($sp)
 .L1460:
-/* 1460 */ lw     $t9, GOT_func_80031080($gp)
+/* 1460 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 1464 */ lw     $a0, 0x28($sp)
 /* 1468 */ addiu  $a1, $zero, 0xB
 /* 146C */ jalr   $t9
 /* 1470 */ nop
 /* 1474 */ lw     $gp, 0x18($sp)
-/* 1478 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 1478 */ lw     $t9, GOT_texFree($gp)
 /* 147C */ lw     $a0, GOT_bss($gp)
 /* 1480 */ jalr   $t9
 /* 1484 */ lw     $a0, %lo(bss_0)($a0)
 /* 1488 */ lw     $gp, 0x18($sp)
-/* 148C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 148C */ lw     $t9, GOT_texFree($gp)
 /* 1490 */ lw     $a0, GOT_bss($gp)
 /* 1494 */ jalr   $t9
 /* 1498 */ lw     $a0, %lo(bss_4)($a0)
@@ -1567,7 +1567,7 @@ glabel IMSnow_func_1534
 /* 1564 */ b      .L1594
 /* 1568 */ or     $v0, $zero, $zero
 .L156C:
-/* 156C */ lw     $t9, GOT_func_80010D50($gp)
+/* 156C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1570 */ or     $a0, $zero, $zero
 /* 1574 */ jalr   $t9
 /* 1578 */ nop
@@ -1622,7 +1622,7 @@ glabel IMSnow_func_15E8
 /* 1604 */ addiu  $at, $zero, 0x2
 /* 1608 */ bne    $a1, $at, .L1628
 /* 160C */ sb     $a1, 0x3DE($v0)
-/* 1610 */ lw     $t9, GOT_func_80014670($gp)
+/* 1610 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1614 */ addiu  $a0, $zero, 0x42D
 /* 1618 */ addiu  $a1, $zero, 0x1
 /* 161C */ jalr   $t9
@@ -1744,7 +1744,7 @@ glabel IMSnow_func_1760
 /* 17A4 */ b      .L17AC
 /* 17A8 */ addiu  $a0, $zero, 0xCA3
 .L17AC:
-/* 17AC */ lw     $t9, GOT_func_80044448($gp)
+/* 17AC */ lw     $t9, GOT_trackFindRecord($gp)
 /* 17B0 */ or     $a2, $zero, $zero
 /* 17B4 */ or     $a3, $zero, $zero
 /* 17B8 */ jalr   $t9
@@ -1854,7 +1854,7 @@ glabel IMSnow_func_1870
 /* 193C */ nop
 /* 1940 */ lwc1   $f0, 0xC($v1)
 .L1944:
-/* 1944 */ lw     $t9, GOT_func_80041328($gp)
+/* 1944 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1948 */ swc1   $f0, 0x78($sp)
 /* 194C */ sw     $t8, 0x10($sp)
 /* 1950 */ jalr   $t9
@@ -2695,7 +2695,7 @@ glabel IMSnow_func_1F54
 /* 2590 */ swc1   $f10, 0x28($a0)
 /* 2594 */ lw     $a2, 0x28($a0)
 /* 2598 */ swc1   $f6, 0x2C($a0)
-/* 259C */ lw     $t9, GOT_func_800239C0($gp)
+/* 259C */ lw     $t9, GOT_objMove($gp)
 /* 25A0 */ lw     $a3, 0x2C($a0)
 /* 25A4 */ jalr   $t9
 /* 25A8 */ nop
@@ -3356,7 +3356,7 @@ glabel IMSnow_func_2BA0
 /* 2F48 */ swc1   $f6, 0x28($s3)
 /* 2F4C */ lw     $a2, 0x28($s3)
 /* 2F50 */ swc1   $f10, 0x2C($s3)
-/* 2F54 */ lw     $t9, GOT_func_800239C0($gp)
+/* 2F54 */ lw     $t9, GOT_objMove($gp)
 /* 2F58 */ lw     $a3, 0x2C($s3)
 /* 2F5C */ jalr   $t9
 /* 2F60 */ nop
@@ -3665,7 +3665,7 @@ glabel IMSnow_func_33B4
 /* 33D8 */ sw     $a0, 0x28($sp)
 /* 33DC */ sw     $a1, 0x2C($sp)
 /* 33E0 */ sw     $a3, 0x34($sp)
-/* 33E4 */ lw     $t9, GOT_func_80010FC8($gp)
+/* 33E4 */ lw     $t9, GOT_joyGetStickXAt($gp)
 /* 33E8 */ or     $a0, $a2, $zero
 /* 33EC */ lw     $a1, 0x34($sp)
 /* 33F0 */ jalr   $t9
@@ -3674,7 +3674,7 @@ glabel IMSnow_func_33B4
 /* 33FC */ lw     $gp, 0x18($sp)
 /* 3400 */ lw     $a0, 0x24($sp)
 /* 3404 */ sb     $v0, 0xE($t7)
-/* 3408 */ lw     $t9, GOT_func_800110CC($gp)
+/* 3408 */ lw     $t9, GOT_joyGetStickYAt($gp)
 /* 340C */ lw     $a1, 0x34($sp)
 /* 3410 */ jalr   $t9
 /* 3414 */ nop
@@ -3745,7 +3745,7 @@ glabel IMSnow_func_34E4
 /* 34F8 */ sw     $gp, 0x18($sp)
 /* 34FC */ sw     $a0, 0x38($sp)
 /* 3500 */ sw     $a1, 0x3C($sp)
-/* 3504 */ lw     $t9, GOT_func_80025F40($gp)
+/* 3504 */ lw     $t9, GOT_objGetHit($gp)
 /* 3508 */ lw     $a0, 0x38($sp)
 /* 350C */ addiu  $a1, $sp, 0x28
 /* 3510 */ addiu  $a2, $sp, 0x30
@@ -3990,7 +3990,7 @@ glabel IMSnow_func_3780
 /* 389C */ lw     $gp, 0x4C($sp)
 /* 38A0 */ addiu  $t2, $zero, 0x8
 /* 38A4 */ lw     $a2, 0x0($t1)
-/* 38A8 */ lw     $t9, GOT_func_80059C40($gp)
+/* 38A8 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 38AC */ addiu  $t3, $zero, -0x1
 /* 38B0 */ addiu  $t4, $zero, 0xFF
 /* 38B4 */ sw     $t4, 0x20($sp)

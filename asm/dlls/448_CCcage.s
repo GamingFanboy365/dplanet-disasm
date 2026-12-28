@@ -15,18 +15,18 @@ dll_export CCcage_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80031238, 0x14
+got_import bitTableGet, 0x10
+got_import objFindNearestInGroup, 0x14
 got_import gDLL_animseq, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80025F40, 0x20
+got_import objGetHit, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80014670, 0x28
-got_import func_80024108, 0x2C
-got_import func_80035000, 0x30
+got_import bitTableSet, 0x28
+got_import objAdvanceAnim, 0x2C
+got_import objDrawModel, 0x30
 got_import vec3fRotateYpr, 0x34
 got_import gDLL_partfx, 0x38
-got_import func_80023914, 0x3C
+got_import objGetPlayer, 0x3C
 dll_gp_relocs
     .word CCcage_setup
     .word CCcage_control
@@ -77,7 +77,7 @@ glabel CCcage_setup
 /* 0074 */ addiu  $a0, $zero, 0x3C3
 /* 0078 */ sll    $t7, $t6, 8
 /* 007C */ sh     $t7, 0x0($a2)
-/* 0080 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0080 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0084 */ sw     $a2, 0x28($sp)
 /* 0088 */ sw     $v1, 0x24($sp)
 /* 008C */ jalr   $t9
@@ -124,7 +124,7 @@ glabel CCcage_control
 /* 011C */ lw     $t7, 0x14($s2)
 /* 0120 */ bnel   $t7, $zero, .L17C
 /* 0124 */ lw     $t8, 0x18($s2)
-/* 0128 */ lw     $t9, GOT_func_80031238($gp)
+/* 0128 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 012C */ addiu  $a0, $zero, 0x28
 /* 0130 */ or     $a1, $s1, $zero
 /* 0134 */ jalr   $t9
@@ -148,7 +148,7 @@ glabel CCcage_control
 .L17C:
 /* 017C */ bnel   $t8, $zero, .L1D8
 /* 0180 */ lbu    $v0, 0x1($s2)
-/* 0184 */ lw     $t9, GOT_func_80031238($gp)
+/* 0184 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0188 */ addiu  $a0, $zero, 0x5
 /* 018C */ or     $a1, $s1, $zero
 /* 0190 */ jalr   $t9
@@ -191,7 +191,7 @@ glabel CCcage_control
 /* 021C */ lw     $gp, 0x30($sp)
 /* 0220 */ addiu  $a0, $zero, 0x3B0
 /* 0224 */ swc1   $f18, 0x3C($s2)
-/* 0228 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0228 */ lw     $t9, GOT_bitTableGet($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ bnez   $v0, .L298
@@ -473,7 +473,7 @@ glabel CCcage_control
 /* 0628 */ or     $a2, $zero, $zero
 /* 062C */ or     $a3, $zero, $zero
 /* 0630 */ swc1   $f4, 0x10($s2)
-/* 0634 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0634 */ lw     $t9, GOT_objGetHit($gp)
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ addiu  $at, $zero, 0xF
@@ -564,7 +564,7 @@ glabel CCcage_control
 /* 0780 */ slti   $at, $s0, 0x2
 /* 0784 */ bnez   $at, .L75C
 /* 0788 */ lw     $gp, 0x30($sp)
-/* 078C */ lw     $t9, GOT_func_80014670($gp)
+/* 078C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0790 */ addiu  $a0, $zero, 0x3C3
 /* 0794 */ addiu  $a1, $zero, 0x1
 /* 0798 */ jalr   $t9
@@ -623,7 +623,7 @@ glabel CCcage_control
 /* 0864 */ bnez   $at, .L83C
 /* 0868 */ lw     $gp, 0x30($sp)
 .L86C:
-/* 086C */ lw     $t9, GOT_func_80024108($gp)
+/* 086C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0870 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0874 */ or     $a0, $s1, $zero
 /* 0878 */ lw     $a1, 0x3C($s2)
@@ -658,7 +658,7 @@ glabel CCcage_print
 /* 08D0 */ lui    $at, 0x3F80
 /* 08D4 */ beql   $t6, $zero, .L8F8
 /* 08D8 */ lw     $ra, 0x24($sp)
-/* 08DC */ lw     $t9, GOT_func_80035000($gp)
+/* 08DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 08E0 */ mtc1   $at, $f18
 /* 08E4 */ sw     $t7, 0x10($sp)
 /* 08E8 */ jalr   $t9
@@ -842,7 +842,7 @@ glabel CCcage_func_B5C
 /* 0B68 */ addiu  $sp, $sp, -0x28
 /* 0B6C */ sw     $ra, 0x1C($sp)
 /* 0B70 */ sw     $gp, 0x18($sp)
-/* 0B74 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B74 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B78 */ sw     $a0, 0x28($sp)
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop

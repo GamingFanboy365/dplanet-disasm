@@ -15,13 +15,13 @@ dll_export DBwaterhole_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C950, 0x14
-got_import func_80014670, 0x18
+got_import bitTableSet, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80035000, 0x24
-got_import func_800348A0, 0x28
+got_import objDrawModel, 0x24
+got_import objFindTexture, 0x28
 got_import mathRnd, 0x2C
 got_import sinCosF_B, 0x30
 got_import sinCosF_A, 0x34
@@ -65,7 +65,7 @@ glabel DBwaterhole_setup
 /* 004C */ sll    $t9, $t8, 8
 /* 0050 */ sh     $t9, 0x2($a3)
 /* 0054 */ sb     $zero, 0xC($v1)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ lh     $a0, 0x1E($a1)
 /* 0060 */ sw     $a3, 0x38($sp)
 /* 0064 */ sw     $a1, 0x3C($sp)
@@ -177,7 +177,7 @@ glabel DBwaterhole_control
 /* 01E8 */ addiu  $a0, $zero, 0x412
 /* 01EC */ bnez   $t8, .L214
 /* 01F0 */ nop
-/* 01F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F8 */ addiu  $a1, $zero, 0x1
 /* 01FC */ sw     $v1, 0x44($sp)
 /* 0200 */ jalr   $t9
@@ -219,7 +219,7 @@ glabel DBwaterhole_control
 /* 0288 */ jr     $t5
 /* 028C */ nop
 .L290:
-/* 0290 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0290 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0294 */ lh     $a0, 0x20($t0)
 /* 0298 */ sw     $t1, 0x64($sp)
 /* 029C */ jalr   $t9
@@ -350,7 +350,7 @@ glabel DBwaterhole_control
 /* 0488 */ b      .L730
 /* 048C */ sh     $t7, 0xE($s0)
 .L490:
-/* 0490 */ lw     $t9, GOT_func_80014670($gp)
+/* 0490 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0494 */ lh     $a0, 0x1E($t0)
 /* 0498 */ sw     $t1, 0x64($sp)
 /* 049C */ sw     $v1, 0x44($sp)
@@ -508,7 +508,7 @@ glabel DBwaterhole_control
 /* 06E4 */ b      .L730
 /* 06E8 */ sb     $t5, 0xC($s0)
 .L6EC:
-/* 06EC */ lw     $t9, GOT_func_80014670($gp)
+/* 06EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 06F0 */ lh     $a0, 0x20($t0)
 /* 06F4 */ sw     $t0, 0x6C($sp)
 /* 06F8 */ jalr   $t9
@@ -516,7 +516,7 @@ glabel DBwaterhole_control
 /* 0700 */ lw     $gp, 0x30($sp)
 /* 0704 */ lw     $t0, 0x6C($sp)
 /* 0708 */ or     $a1, $zero, $zero
-/* 070C */ lw     $t9, GOT_func_80014670($gp)
+/* 070C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0710 */ lh     $a0, 0x1E($t0)
 /* 0714 */ jalr   $t9
 /* 0718 */ nop
@@ -557,7 +557,7 @@ glabel DBwaterhole_print
 /* 0780 */ slti   $at, $v0, 0x4
 /* 0784 */ beqz   $at, .L7A8
 /* 0788 */ lw     $t7, 0x38($sp)
-/* 078C */ lw     $t9, GOT_func_80035000($gp)
+/* 078C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0790 */ lui    $at, 0x3F80
 /* 0794 */ mtc1   $at, $f18
 /* 0798 */ sw     $t7, 0x10($sp)
@@ -625,7 +625,7 @@ glabel DBwaterhole_func_844
 /* 0858 */ sw     $gp, 0x18($sp)
 /* 085C */ sw     $a1, 0x24($sp)
 /* 0860 */ sw     $a2, 0x28($sp)
-/* 0864 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0864 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0868 */ or     $a1, $zero, $zero
 /* 086C */ or     $a2, $zero, $zero
 /* 0870 */ jalr   $t9

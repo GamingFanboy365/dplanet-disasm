@@ -16,52 +16,52 @@ dll_export CFGuardian_func_2778  # 7
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_80030EF0, 0x14
-got_import func_800147EC, 0x18
+got_import objAllocMessages, 0x10
+got_import objAddToGroup, 0x14
+got_import bitTableGet, 0x18
 got_import gDLL_objcollide, 0x1C
-got_import func_8002674C, 0x20
+got_import objHitsOn, 0x20
 got_import menuSet, 0x24
 got_import D_8008CA24, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import gDLL_amsfx, 0x30
-got_import func_80022338, 0x34
-got_import func_80031080, 0x38
+got_import objDelete, 0x34
+got_import objRemoveFromGroup, 0x38
 got_import func_80014A80, 0x3C
-got_import func_8004B984, 0x40
+got_import mapSaveObjectPosition, 0x40
 got_import func_80060B20, 0x44
-got_import func_80023914, 0x48
-got_import func_80023D30, 0x4C
-got_import func_80014670, 0x50
-got_import func_8001621C, 0x54
+got_import objGetPlayer, 0x48
+got_import objSetAnim, 0x4C
+got_import bitTableSet, 0x50
+got_import vec3fDistance, 0x54
 got_import gDLL_animseq, 0x58
 got_import D_8008C958, 0x5C
-got_import func_80058680, 0x60
-got_import func_80024D74, 0x64
-got_import func_80031238, 0x68
-got_import func_80016298, 0x6C
-got_import func_80022274, 0x70
+got_import hitTrackHeightNearest, 0x60
+got_import objSetBlendTime, 0x64
+got_import objFindNearestInGroup, 0x68
+got_import vec3fDistanceXZ, 0x6C
+got_import objListRemove, 0x70
 got_import gDLL_camcontrol, 0x74
-got_import func_80031980, 0x78
-got_import func_8001125C, 0x7C
+got_import objPopMessage, 0x78
+got_import joyMaskButtons, 0x7C
 got_import gDLL_hud, 0x80
 got_import D_8008C950, 0x84
-got_import func_80024108, 0x88
+got_import objAdvanceAnim, 0x88
 got_import mathRnd, 0x8C
 got_import func_80034B54, 0x90
-got_import func_80034BC0, 0x94
-got_import func_80032A08, 0x98
-got_import func_800233F4, 0x9C
-got_import func_800213EC, 0xA0
+got_import objUpdateJawSound, 0x94
+got_import objBlinkEyes, 0x98
+got_import objNewPlacement, 0x9C
+got_import objCreate, 0xA0
 got_import vec3fRotate, 0xA4
 got_import gDLL_partfx, 0xA8
 got_import gDLL_curves, 0xAC
 got_import sqrtf, 0xB0
-got_import func_8007F220, 0xB4
-got_import func_800239C0, 0xB8
-got_import func_8002493C, 0xBC
+got_import guNormalize, 0xB4
+got_import objMove, 0xB8
+got_import objCalcAnimSpeed, 0xBC
 got_import arctan2f, 0xC0
-got_import func_800053B0, 0xC4
+got_import curveMoveAdvance, 0xC4
 dll_gp_relocs
     .word CFGuardian_setup
     .word CFGuardian_control
@@ -123,7 +123,7 @@ glabel CFGuardian_setup
 /* 0080 */ lw     $s0, 0xB8($s1)
 /* 0084 */ beql   $s0, $zero, .L2DC
 /* 0088 */ lw     $ra, 0x2C($sp)
-/* 008C */ lw     $t9, GOT_func_80031620($gp)
+/* 008C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0090 */ or     $a0, $s1, $zero
 /* 0094 */ addiu  $a1, $zero, 0x4
 /* 0098 */ jalr   $t9
@@ -131,12 +131,12 @@ glabel CFGuardian_setup
 /* 00A0 */ lw     $gp, 0x28($sp)
 /* 00A4 */ or     $a0, $s1, $zero
 /* 00A8 */ addiu  $a1, $zero, 0x18
-/* 00AC */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00AC */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x28($sp)
 /* 00BC */ addiu  $a0, $zero, 0x4B
-/* 00C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ lw     $v1, 0x5C($sp)
@@ -211,7 +211,7 @@ glabel CFGuardian_setup
 /* 01E0 */ ori    $t0, $t6, 0x28
 /* 01E4 */ sb     $t0, 0x4A9($s0)
 /* 01E8 */ sb     $zero, 0x911($s0)
-/* 01EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F0 */ addiu  $a0, $zero, 0x57
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
@@ -220,7 +220,7 @@ glabel CFGuardian_setup
 /* 0204 */ addiu  $t8, $zero, 0x6
 /* 0208 */ sb     $t8, 0x8F8($s0)
 .L20C:
-/* 020C */ lw     $t9, GOT_func_800147EC($gp)
+/* 020C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0210 */ addiu  $a0, $zero, 0x4C1
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
@@ -229,7 +229,7 @@ glabel CFGuardian_setup
 /* 0224 */ addiu  $t1, $zero, 0xC
 /* 0228 */ sb     $t1, 0x8F8($s0)
 .L22C:
-/* 022C */ lw     $t9, GOT_func_8002674C($gp)
+/* 022C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0230 */ or     $a0, $s1, $zero
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
@@ -321,7 +321,7 @@ glabel CFGuardian_print
 /* 0368 */ lw     $t8, 0x40($sp)
 /* 036C */ beqz   $t7, .L3BC
 /* 0370 */ sw     $t6, 0x2C($sp)
-/* 0374 */ lw     $t9, GOT_func_80035000($gp)
+/* 0374 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0378 */ lui    $at, 0x3F80
 /* 037C */ mtc1   $at, $f4
 /* 0380 */ sw     $t8, 0x10($sp)
@@ -381,7 +381,7 @@ glabel CFGuardian_free
 /* 0440 */ lw     $a0, 0x50C($s1)
 /* 0444 */ beql   $a0, $zero, .L460
 /* 0448 */ addiu  $s0, $s0, 0x4
-/* 044C */ lw     $t9, GOT_func_80022338($gp)
+/* 044C */ lw     $t9, GOT_objDelete($gp)
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
 /* 0458 */ lw     $gp, 0x20($sp)
@@ -390,7 +390,7 @@ glabel CFGuardian_free
 /* 0460 */ bne    $s0, $s2, .L440
 /* 0464 */ addiu  $s1, $s1, 0x4
 .L468:
-/* 0468 */ lw     $t9, GOT_func_80031080($gp)
+/* 0468 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 046C */ lw     $a0, 0x28($sp)
 /* 0470 */ addiu  $a1, $zero, 0x18
 /* 0474 */ jalr   $t9
@@ -451,7 +451,7 @@ glabel CFGuardian_func_4D0
 /* 0530 */ lh     $t0, 0xB4($s0)
 /* 0534 */ bgezl  $t0, .L56C
 /* 0538 */ lbu    $t1, 0x8F8($s2)
-/* 053C */ lw     $t9, GOT_func_8004B984($gp)
+/* 053C */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0540 */ lwc1   $f4, 0x14($s0)
 /* 0544 */ lw     $a0, 0x4C($s0)
 /* 0548 */ lb     $a1, 0xAC($s0)
@@ -570,7 +570,7 @@ glabel CFGuardian_func_678
 /* 06EC */ lw     $at, GOT_ro($gp)
 /* 06F0 */ lwc1   $f8, %lo(ro_1E4)($at)
 /* 06F4 */ swc1   $f8, 0x67C($s1)
-/* 06F8 */ lw     $t9, GOT_func_80023914($gp)
+/* 06F8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 06FC */ jalr   $t9
 /* 0700 */ nop
 /* 0704 */ sw     $v0, 0x90($sp)
@@ -605,7 +605,7 @@ glabel CFGuardian_func_678
 /* 076C */ nop
 /* 0770 */ sb     $v0, 0x910($s1)
 .L774:
-/* 0774 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0774 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0778 */ addiu  $a0, $zero, 0x257
 /* 077C */ jalr   $t9
 /* 0780 */ nop
@@ -613,7 +613,7 @@ glabel CFGuardian_func_678
 /* 0788 */ lw     $gp, 0x28($sp)
 /* 078C */ addiu  $t2, $zero, 0x2
 /* 0790 */ sb     $t2, 0x8F8($s1)
-/* 0794 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0794 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0798 */ or     $a0, $s0, $zero
 /* 079C */ addiu  $a1, $zero, 0x1A
 /* 07A0 */ addiu  $a2, $zero, 0x0
@@ -622,7 +622,7 @@ glabel CFGuardian_func_678
 /* 07AC */ lw     $gp, 0x28($sp)
 /* 07B0 */ sw     $zero, 0xDC($s0)
 /* 07B4 */ addiu  $a0, $zero, 0x48
-/* 07B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 07B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07BC */ addiu  $a1, $zero, 0x1
 /* 07C0 */ jalr   $t9
 /* 07C4 */ nop
@@ -663,7 +663,7 @@ glabel CFGuardian_func_678
 /* 0840 */ lw     $t9, 0x49C($s1)
 /* 0844 */ bne    $v0, $t9, .L15A8
 /* 0848 */ nop
-/* 084C */ lw     $t9, GOT_func_8001621C($gp)
+/* 084C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0850 */ lw     $a1, 0x90($sp)
 /* 0854 */ addiu  $a0, $s0, 0x18
 /* 0858 */ jalr   $t9
@@ -687,7 +687,7 @@ glabel CFGuardian_func_678
 /* 08A0 */ lw     $gp, 0x28($sp)
 /* 08A4 */ addiu  $a0, $zero, 0x60
 /* 08A8 */ addiu  $a1, $zero, 0x1
-/* 08AC */ lw     $t9, GOT_func_80014670($gp)
+/* 08AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
 /* 08B8 */ lw     $gp, 0x28($sp)
@@ -695,7 +695,7 @@ glabel CFGuardian_func_678
 /* 08C0 */ b      .L15A8
 /* 08C4 */ sb     $t2, 0x8F8($s1)
 .L8C8:
-/* 08C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 08C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 08CC */ addiu  $a0, $zero, 0x57
 /* 08D0 */ jalr   $t9
 /* 08D4 */ nop
@@ -748,7 +748,7 @@ glabel CFGuardian_func_678
 /* 0984 */ or     $a0, $s0, $zero
 /* 0988 */ add.s  $f16, $f10, $f8
 /* 098C */ swc1   $f16, 0x10($s0)
-/* 0990 */ lw     $t9, GOT_func_80058680($gp)
+/* 0990 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 0994 */ lw     $a2, 0x10($s0)
 /* 0998 */ sw     $zero, 0x14($sp)
 /* 099C */ jalr   $t9
@@ -783,7 +783,7 @@ glabel CFGuardian_func_678
 /* 0A10 */ swc1   $f8, 0x10($s0)
 /* 0A14 */ sb     $zero, 0x910($s1)
 /* 0A18 */ sw     $zero, 0xDC($s0)
-/* 0A1C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A1C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A20 */ jalr   $t9
 /* 0A24 */ nop
 /* 0A28 */ lw     $gp, 0x28($sp)
@@ -820,7 +820,7 @@ glabel CFGuardian_func_678
 /* 0A9C */ nop
 /* 0AA0 */ bc1f   .LAE4
 /* 0AA4 */ nop
-/* 0AA8 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0AA8 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0AAC */ or     $a0, $s0, $zero
 /* 0AB0 */ addiu  $a1, $zero, 0x18
 /* 0AB4 */ jalr   $t9
@@ -828,7 +828,7 @@ glabel CFGuardian_func_678
 /* 0ABC */ lw     $gp, 0x28($sp)
 /* 0AC0 */ addiu  $t7, $zero, 0x7
 /* 0AC4 */ sb     $t7, 0x8F8($s1)
-/* 0AC8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0AC8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0ACC */ or     $a0, $s0, $zero
 /* 0AD0 */ addiu  $a1, $zero, 0x1A
 /* 0AD4 */ addiu  $a2, $zero, 0x0
@@ -869,12 +869,12 @@ glabel CFGuardian_func_678
 /* 0B54 */ sh     $t9, 0x0($s0)
 /* 0B58 */ lwc1   $f8, %lo(ro_228)($at)
 /* 0B5C */ swc1   $f8, 0x67C($s1)
-/* 0B60 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B60 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B64 */ jalr   $t9
 /* 0B68 */ nop
 /* 0B6C */ beqz   $v0, .LBF8
 /* 0B70 */ lw     $gp, 0x28($sp)
-/* 0B74 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B74 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B78 */ or     $a0, $s0, $zero
 /* 0B7C */ or     $a1, $zero, $zero
 /* 0B80 */ addiu  $a2, $zero, 0x0
@@ -883,14 +883,14 @@ glabel CFGuardian_func_678
 /* 0B8C */ lw     $gp, 0x28($sp)
 /* 0B90 */ or     $a0, $s0, $zero
 /* 0B94 */ addiu  $a1, $zero, 0x32
-/* 0B98 */ lw     $t9, GOT_func_80024D74($gp)
+/* 0B98 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0B9C */ jalr   $t9
 /* 0BA0 */ nop
 /* 0BA4 */ mtc1   $zero, $f16
 /* 0BA8 */ lw     $gp, 0x28($sp)
 /* 0BAC */ or     $a0, $s0, $zero
 /* 0BB0 */ swc1   $f16, 0x28($s0)
-/* 0BB4 */ lw     $t9, GOT_func_80031080($gp)
+/* 0BB4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0BB8 */ addiu  $a1, $zero, 0x18
 /* 0BBC */ jalr   $t9
 /* 0BC0 */ nop
@@ -1066,7 +1066,7 @@ glabel CFGuardian_func_678
 /* 0E54 */ lw     $gp, 0x28($sp)
 /* 0E58 */ addiu  $t8, $zero, 0x8
 /* 0E5C */ sb     $t8, 0x8F8($s1)
-/* 0E60 */ lw     $t9, GOT_func_80024D74($gp)
+/* 0E60 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0E64 */ or     $a0, $s0, $zero
 /* 0E68 */ addiu  $a1, $zero, 0x32
 /* 0E6C */ jalr   $t9
@@ -1074,7 +1074,7 @@ glabel CFGuardian_func_678
 /* 0E74 */ b      .L15A8
 /* 0E78 */ lw     $gp, 0x28($sp)
 .LE7C:
-/* 0E7C */ lw     $t9, GOT_func_80031238($gp)
+/* 0E7C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0E80 */ addiu  $a0, $zero, 0x4
 /* 0E84 */ or     $a1, $s0, $zero
 /* 0E88 */ jalr   $t9
@@ -1109,7 +1109,7 @@ glabel CFGuardian_func_678
 /* 0EF4 */ nop
 /* 0EF8 */ bc1fl  .L1000
 /* 0EFC */ lbu    $v0, 0x912($s1)
-/* 0F00 */ lw     $t9, GOT_func_80016298($gp)
+/* 0F00 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0F04 */ lw     $a0, 0x90($sp)
 /* 0F08 */ addiu  $a1, $s0, 0x18
 /* 0F0C */ jalr   $t9
@@ -1223,7 +1223,7 @@ glabel CFGuardian_func_678
 /* 10A8 */ addiu  $a3, $s1, 0x67C
 /* 10AC */ beqz   $v0, .L10DC
 /* 10B0 */ lw     $gp, 0x28($sp)
-/* 10B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 10B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 10B8 */ or     $a0, $s0, $zero
 /* 10BC */ addiu  $a1, $zero, 0x1A
 /* 10C0 */ addiu  $a2, $zero, 0x0
@@ -1234,7 +1234,7 @@ glabel CFGuardian_func_678
 /* 10D4 */ andi   $t3, $t2, 0xFFFA
 /* 10D8 */ sb     $t3, 0x912($s1)
 .L10DC:
-/* 10DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 10DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 10E0 */ addiu  $a0, $zero, 0x43
 /* 10E4 */ jalr   $t9
 /* 10E8 */ nop
@@ -1245,7 +1245,7 @@ glabel CFGuardian_func_678
 /* 10FC */ b      .L15A8
 /* 1100 */ sb     $zero, 0x911($s1)
 .L1104:
-/* 1104 */ lw     $t9, GOT_func_80031238($gp)
+/* 1104 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 1108 */ addiu  $a0, $zero, 0x4
 /* 110C */ or     $a1, $s0, $zero
 /* 1110 */ jalr   $t9
@@ -1277,7 +1277,7 @@ glabel CFGuardian_func_678
 /* 1170 */ nop
 /* 1174 */ bc1fl  .L1270
 /* 1178 */ lbu    $v0, 0x912($s1)
-/* 117C */ lw     $t9, GOT_func_80016298($gp)
+/* 117C */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 1180 */ lw     $a0, 0x90($sp)
 /* 1184 */ addiu  $a1, $s0, 0x18
 /* 1188 */ jalr   $t9
@@ -1388,7 +1388,7 @@ glabel CFGuardian_func_678
 /* 1318 */ addiu  $a3, $s1, 0x67C
 /* 131C */ beqz   $v0, .L134C
 /* 1320 */ lw     $gp, 0x28($sp)
-/* 1324 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1324 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1328 */ or     $a0, $s0, $zero
 /* 132C */ addiu  $a1, $zero, 0x1A
 /* 1330 */ addiu  $a2, $zero, 0x0
@@ -1399,7 +1399,7 @@ glabel CFGuardian_func_678
 /* 1344 */ andi   $t4, $t3, 0xFFFA
 /* 1348 */ sb     $t4, 0x912($s1)
 .L134C:
-/* 134C */ lw     $t9, GOT_func_800147EC($gp)
+/* 134C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1350 */ addiu  $a0, $zero, 0x4BE
 /* 1354 */ jalr   $t9
 /* 1358 */ nop
@@ -1407,7 +1407,7 @@ glabel CFGuardian_func_678
 /* 1360 */ lw     $gp, 0x28($sp)
 /* 1364 */ addiu  $t6, $zero, 0xA
 /* 1368 */ sb     $t6, 0x8F8($s1)
-/* 136C */ lw     $t9, GOT_func_80023D30($gp)
+/* 136C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1370 */ or     $a0, $s0, $zero
 /* 1374 */ addiu  $a1, $zero, 0x1A
 /* 1378 */ addiu  $a2, $zero, 0x0
@@ -1455,7 +1455,7 @@ glabel CFGuardian_func_678
 /* 1410 */ lh     $t2, 0x58($v1)
 /* 1414 */ andi   $t3, $t2, 0xFFFE
 /* 1418 */ sh     $t3, 0x58($v1)
-/* 141C */ lw     $t9, GOT_func_80022274($gp)
+/* 141C */ lw     $t9, GOT_objListRemove($gp)
 /* 1420 */ jalr   $t9
 /* 1424 */ nop
 /* 1428 */ lh     $t4, 0x6($s0)
@@ -1473,7 +1473,7 @@ glabel CFGuardian_func_678
 /* 1454 */ nop
 /* 1458 */ sb     $v0, 0x910($s1)
 .L145C:
-/* 145C */ lw     $t9, GOT_func_800147EC($gp)
+/* 145C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1460 */ addiu  $a0, $zero, 0x4B7
 /* 1464 */ jalr   $t9
 /* 1468 */ nop
@@ -1499,12 +1499,12 @@ glabel CFGuardian_func_678
 /* 14B8 */ lw     $gp, 0x28($sp)
 /* 14BC */ addiu  $a0, $zero, 0x4B7
 /* 14C0 */ or     $a1, $zero, $zero
-/* 14C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 14C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 14C8 */ jalr   $t9
 /* 14CC */ nop
 /* 14D0 */ lw     $gp, 0x28($sp)
 .L14D4:
-/* 14D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 14D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 14D8 */ addiu  $a0, $zero, 0x49A
 /* 14DC */ jalr   $t9
 /* 14E0 */ nop
@@ -1521,7 +1521,7 @@ glabel CFGuardian_func_678
 /* 1508 */ nop
 /* 150C */ sb     $v0, 0x910($s1)
 .L1510:
-/* 1510 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1510 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1514 */ addiu  $a0, $zero, 0x4B7
 /* 1518 */ jalr   $t9
 /* 151C */ nop
@@ -1547,12 +1547,12 @@ glabel CFGuardian_func_678
 /* 156C */ lw     $gp, 0x28($sp)
 /* 1570 */ addiu  $a0, $zero, 0x4B7
 /* 1574 */ or     $a1, $zero, $zero
-/* 1578 */ lw     $t9, GOT_func_80014670($gp)
+/* 1578 */ lw     $t9, GOT_bitTableSet($gp)
 /* 157C */ jalr   $t9
 /* 1580 */ nop
 /* 1584 */ lw     $gp, 0x28($sp)
 .L1588:
-/* 1588 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1588 */ lw     $t9, GOT_bitTableGet($gp)
 /* 158C */ addiu  $a0, $zero, 0x4AA
 /* 1590 */ jalr   $t9
 /* 1594 */ nop
@@ -1572,7 +1572,7 @@ glabel CFGuardian_func_678
 /* 15C8 */ lw     $gp, 0x28($sp)
 /* 15CC */ or     $a0, $s0, $zero
 /* 15D0 */ addiu  $a1, $sp, 0x74
-/* 15D4 */ lw     $t9, GOT_func_80031980($gp)
+/* 15D4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 15D8 */ or     $a2, $zero, $zero
 /* 15DC */ addiu  $a3, $sp, 0x70
 /* 15E0 */ jalr   $t9
@@ -1592,7 +1592,7 @@ glabel CFGuardian_func_678
 /* 1614 */ nop
 .L1618:
 /* 1618 */ sb     $t2, 0x8F8($s1)
-/* 161C */ lw     $t9, GOT_func_80023D30($gp)
+/* 161C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1620 */ addiu  $a1, $zero, 0x9
 /* 1624 */ addiu  $a2, $zero, 0x0
 /* 1628 */ jalr   $t9
@@ -1600,7 +1600,7 @@ glabel CFGuardian_func_678
 /* 1630 */ lw     $gp, 0x28($sp)
 /* 1634 */ or     $a0, $s0, $zero
 /* 1638 */ addiu  $a1, $zero, 0xFA
-/* 163C */ lw     $t9, GOT_func_80024D74($gp)
+/* 163C */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 1640 */ jalr   $t9
 /* 1644 */ nop
 /* 1648 */ mtc1   $zero, $f0
@@ -1620,7 +1620,7 @@ glabel CFGuardian_func_678
 /* 1680 */ b      .L16E8
 /* 1684 */ sb     $t5, 0x912($s1)
 .L1688:
-/* 1688 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1688 */ lw     $t9, GOT_objSetAnim($gp)
 /* 168C */ or     $a1, $zero, $zero
 /* 1690 */ addiu  $a2, $zero, 0x0
 /* 1694 */ jalr   $t9
@@ -1628,7 +1628,7 @@ glabel CFGuardian_func_678
 /* 169C */ lw     $gp, 0x28($sp)
 /* 16A0 */ or     $a0, $s0, $zero
 /* 16A4 */ addiu  $a1, $zero, 0x32
-/* 16A8 */ lw     $t9, GOT_func_80024D74($gp)
+/* 16A8 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 16AC */ jalr   $t9
 /* 16B0 */ nop
 /* 16B4 */ lw     $gp, 0x28($sp)
@@ -1645,7 +1645,7 @@ glabel CFGuardian_func_678
 /* 16E0 */ andi   $t1, $t7, 0xFFFE
 /* 16E4 */ sb     $t1, 0x912($s1)
 .L16E8:
-/* 16E8 */ lw     $t9, GOT_func_80031980($gp)
+/* 16E8 */ lw     $t9, GOT_objPopMessage($gp)
 /* 16EC */ or     $a0, $s0, $zero
 /* 16F0 */ addiu  $a1, $sp, 0x74
 /* 16F4 */ or     $a2, $zero, $zero
@@ -1658,7 +1658,7 @@ glabel CFGuardian_func_678
 /* 170C */ andi   $t2, $t9, 0x1
 /* 1710 */ beqz   $t2, .L17E0
 /* 1714 */ nop
-/* 1718 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1718 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 171C */ or     $a0, $zero, $zero
 /* 1720 */ ori    $a1, $zero, 0x8000
 /* 1724 */ jalr   $t9
@@ -1673,7 +1673,7 @@ glabel CFGuardian_func_678
 /* 1748 */ nop
 /* 174C */ beqz   $v0, .L1770
 /* 1750 */ lw     $gp, 0x28($sp)
-/* 1754 */ lw     $t9, GOT_func_80014670($gp)
+/* 1754 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1758 */ addiu  $a0, $zero, 0x4AB
 /* 175C */ addiu  $a1, $zero, 0x1
 /* 1760 */ jalr   $t9
@@ -1710,7 +1710,7 @@ glabel CFGuardian_func_678
 /* 17D8 */ nop
 /* 17DC */ lw     $gp, 0x28($sp)
 .L17E0:
-/* 17E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 17E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 17E4 */ addiu  $a0, $zero, 0x902
 /* 17E8 */ jalr   $t9
 /* 17EC */ nop
@@ -1742,7 +1742,7 @@ glabel CFGuardian_func_678
 /* 1854 */ lw     $gp, 0x28($sp)
 /* 1858 */ addiu  $a0, $zero, 0x902
 /* 185C */ or     $a1, $zero, $zero
-/* 1860 */ lw     $t9, GOT_func_80014670($gp)
+/* 1860 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1864 */ jalr   $t9
 /* 1868 */ nop
 /* 186C */ lw     $gp, 0x28($sp)
@@ -1763,7 +1763,7 @@ glabel CFGuardian_func_678
 /* 18A4 */ lh     $t7, 0xA0($s0)
 /* 18A8 */ beq    $t7, $a1, .L18E0
 /* 18AC */ nop
-/* 18B0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 18B0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 18B4 */ or     $a0, $s0, $zero
 /* 18B8 */ addiu  $a2, $zero, 0x0
 /* 18BC */ jalr   $t9
@@ -1771,7 +1771,7 @@ glabel CFGuardian_func_678
 /* 18C4 */ lw     $gp, 0x28($sp)
 /* 18C8 */ or     $a0, $s0, $zero
 /* 18CC */ addiu  $a1, $zero, 0x50
-/* 18D0 */ lw     $t9, GOT_func_80024D74($gp)
+/* 18D0 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 18D4 */ jalr   $t9
 /* 18D8 */ nop
 /* 18DC */ lw     $gp, 0x28($sp)
@@ -1788,7 +1788,7 @@ glabel CFGuardian_func_678
 /* 1904 */ nop
 /* 1908 */ add.s  $f4, $f4, $f16
 .L190C:
-/* 190C */ lw     $t9, GOT_func_80024108($gp)
+/* 190C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1910 */ mfc1   $a2, $f4
 /* 1914 */ addiu  $a3, $sp, 0x50
 /* 1918 */ jalr   $t9
@@ -1837,7 +1837,7 @@ glabel CFGuardian_func_678
 /* 19C0 */ lw     $gp, 0x28($sp)
 /* 19C4 */ beq    $v0, $at, .L1A14
 /* 19C8 */ sw     $v0, 0x80($sp)
-/* 19CC */ lw     $t9, GOT_func_80024D74($gp)
+/* 19CC */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 19D0 */ or     $a0, $s0, $zero
 /* 19D4 */ addiu  $a1, $zero, 0x28
 /* 19D8 */ jalr   $t9
@@ -1845,7 +1845,7 @@ glabel CFGuardian_func_678
 /* 19E0 */ lw     $gp, 0x28($sp)
 /* 19E4 */ or     $a0, $s0, $zero
 /* 19E8 */ lw     $a1, 0x80($sp)
-/* 19EC */ lw     $t9, GOT_func_80023D30($gp)
+/* 19EC */ lw     $t9, GOT_objSetAnim($gp)
 /* 19F0 */ addiu  $a2, $zero, 0x0
 /* 19F4 */ or     $a3, $zero, $zero
 /* 19F8 */ jalr   $t9
@@ -1858,7 +1858,7 @@ glabel CFGuardian_func_678
 .L1A14:
 /* 1A14 */ lbu    $t8, 0x8F8($s1)
 /* 1A18 */ lw     $t0, GOT_data($gp)
-/* 1A1C */ lw     $t9, GOT_func_80023D30($gp)
+/* 1A1C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1A20 */ sll    $t5, $t8, 2
 /* 1A24 */ addiu  $t0, $t0, %lo(data_188)
 /* 1A28 */ addu   $t7, $t5, $t0
@@ -1901,7 +1901,7 @@ glabel CFGuardian_func_678
 /* 1AB8 */ or     $a3, $zero, $zero
 /* 1ABC */ lw     $gp, 0x28($sp)
 .L1AC0:
-/* 1AC0 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 1AC0 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 1AC4 */ or     $a0, $s0, $zero
 /* 1AC8 */ addiu  $a1, $s1, 0x4B8
 /* 1ACC */ jalr   $t9
@@ -1909,7 +1909,7 @@ glabel CFGuardian_func_678
 /* 1AD4 */ lw     $gp, 0x28($sp)
 /* 1AD8 */ or     $a0, $s0, $zero
 /* 1ADC */ addiu  $a1, $s1, 0x4DC
-/* 1AE0 */ lw     $t9, GOT_func_80032A08($gp)
+/* 1AE0 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 1AE4 */ jalr   $t9
 /* 1AE8 */ nop
 /* 1AEC */ lw     $gp, 0x28($sp)
@@ -1925,20 +1925,20 @@ glabel CFGuardian_func_678
 /* 1B14 */ sw     $zero, 0x10($sp)
 /* 1B18 */ lw     $gp, 0x28($sp)
 /* 1B1C */ addiu  $a0, $zero, 0x4B
-/* 1B20 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1B20 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1B24 */ jalr   $t9
 /* 1B28 */ nop
 /* 1B2C */ lbu    $a1, 0x8F8($s1)
 /* 1B30 */ lw     $gp, 0x28($sp)
 /* 1B34 */ beq    $v0, $a1, .L1B50
 /* 1B38 */ nop
-/* 1B3C */ lw     $t9, GOT_func_80014670($gp)
+/* 1B3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1B40 */ addiu  $a0, $zero, 0x4B
 /* 1B44 */ jalr   $t9
 /* 1B48 */ nop
 /* 1B4C */ lw     $gp, 0x28($sp)
 .L1B50:
-/* 1B50 */ lw     $t9, GOT_func_8004B984($gp)
+/* 1B50 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 1B54 */ lwc1   $f6, 0x14($s0)
 /* 1B58 */ lw     $a0, 0x4C($s0)
 /* 1B5C */ lb     $a1, 0xAC($s0)
@@ -2007,7 +2007,7 @@ glabel CFGuardian_func_1B8C
 /* 1C4C */ sw     $t5, 0xC($t1)
 /* 1C50 */ sh     $at, 0x10($t1)
 .L1C54:
-/* 1C54 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1C54 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1C58 */ addiu  $a0, $zero, 0x30
 /* 1C5C */ addiu  $a1, $zero, 0x49
 /* 1C60 */ jalr   $t9
@@ -2058,7 +2058,7 @@ glabel CFGuardian_func_1B8C
 /* 1D14 */ lw     $t1, 0x0($s0)
 /* 1D18 */ lbu    $t3, 0x2($s1)
 /* 1D1C */ sb     $t3, 0x2A($t1)
-/* 1D20 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1D20 */ lw     $t9, GOT_objCreate($gp)
 /* 1D24 */ lb     $a2, 0xAC($s4)
 /* 1D28 */ lw     $a0, 0x0($s0)
 /* 1D2C */ jalr   $t9
@@ -2125,7 +2125,7 @@ glabel CFGuardian_func_1D84
 /* 1E18 */ lhu    $at, 0x10($t9)
 /* 1E1C */ sw     $t2, 0xC($t8)
 /* 1E20 */ sh     $at, 0x10($t8)
-/* 1E24 */ lw     $t9, GOT_func_80023914($gp)
+/* 1E24 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1E28 */ jalr   $t9
 /* 1E2C */ nop
 /* 1E30 */ lw     $s5, 0xCC($sp)
@@ -2145,7 +2145,7 @@ glabel CFGuardian_func_1D84
 /* 1E64 */ lw     $t3, 0xDC($s0)
 /* 1E68 */ beql   $t3, $zero, .L1E90
 /* 1E6C */ lwc1   $f8, 0xC($s0)
-/* 1E70 */ lw     $t9, GOT_func_80022338($gp)
+/* 1E70 */ lw     $t9, GOT_objDelete($gp)
 /* 1E74 */ or     $a0, $s0, $zero
 /* 1E78 */ jalr   $t9
 /* 1E7C */ nop
@@ -2378,7 +2378,7 @@ glabel CFGuardian_func_2104
 /* 21C8 */ b      .L2330
 /* 21CC */ addiu  $v0, $zero, 0x1
 .L21D0:
-/* 21D0 */ lw     $t9, GOT_func_8007F220($gp)
+/* 21D0 */ lw     $t9, GOT_guNormalize($gp)
 /* 21D4 */ addiu  $a1, $sp, 0x48
 /* 21D8 */ addiu  $a2, $sp, 0x44
 /* 21DC */ jalr   $t9
@@ -2447,7 +2447,7 @@ glabel CFGuardian_func_2104
 /* 22D0 */ mfc1   $t6, $f16
 /* 22D4 */ nop
 /* 22D8 */ sh     $t6, 0x0($s0)
-/* 22DC */ lw     $t9, GOT_func_800239C0($gp)
+/* 22DC */ lw     $t9, GOT_objMove($gp)
 /* 22E0 */ jalr   $t9
 /* 22E4 */ nop
 /* 22E8 */ lh     $t7, 0xA0($s0)
@@ -2455,14 +2455,14 @@ glabel CFGuardian_func_2104
 /* 22F0 */ lw     $gp, 0x28($sp)
 /* 22F4 */ beq    $t7, $at, .L2314
 /* 22F8 */ or     $a0, $s0, $zero
-/* 22FC */ lw     $t9, GOT_func_80023D30($gp)
+/* 22FC */ lw     $t9, GOT_objSetAnim($gp)
 /* 2300 */ addiu  $a1, $zero, 0x1A
 /* 2304 */ addiu  $a2, $zero, 0x0
 /* 2308 */ jalr   $t9
 /* 230C */ or     $a3, $zero, $zero
 /* 2310 */ lw     $gp, 0x28($sp)
 .L2314:
-/* 2314 */ lw     $t9, GOT_func_8002493C($gp)
+/* 2314 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 2318 */ mfc1   $a1, $f20
 /* 231C */ or     $a0, $s0, $zero
 /* 2320 */ jalr   $t9
@@ -2553,7 +2553,7 @@ glabel CFGuardian_func_2348
 /* 2460 */ addiu  $t7, $zero, -0x1
 /* 2464 */ sw     $t7, 0xDC($s0)
 .L2468:
-/* 2468 */ lw     $t9, GOT_func_80058680($gp)
+/* 2468 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 246C */ lw     $a1, 0xC($s0)
 /* 2470 */ lw     $a2, 0x10($s0)
 /* 2474 */ lw     $a3, 0x14($s0)
@@ -2569,7 +2569,7 @@ glabel CFGuardian_func_2348
 /* 249C */ sub.s  $f16, $f8, $f10
 /* 24A0 */ swc1   $f16, 0x10($s0)
 .L24A4:
-/* 24A4 */ lw     $t9, GOT_func_8002493C($gp)
+/* 24A4 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 24A8 */ or     $a0, $s0, $zero
 /* 24AC */ lw     $a1, 0x68($sp)
 /* 24B0 */ jalr   $t9
@@ -2627,7 +2627,7 @@ glabel CFGuardian_func_2348
 /* 2570 */ or     $a0, $s0, $zero
 /* 2574 */ beql   $t1, $at, .L2598
 /* 2578 */ lw     $v0, 0x54($sp)
-/* 257C */ lw     $t9, GOT_func_80023D30($gp)
+/* 257C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2580 */ addiu  $a1, $zero, 0x1A
 /* 2584 */ addiu  $a2, $zero, 0x0
 /* 2588 */ jalr   $t9
@@ -2691,7 +2691,7 @@ glabel CFGuardian_func_2638
 /* 2654 */ sw     $gp, 0x18($sp)
 /* 2658 */ sw     $a0, 0x28($sp)
 /* 265C */ sw     $a1, 0x2C($sp)
-/* 2660 */ lw     $t9, GOT_func_800053B0($gp)
+/* 2660 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 2664 */ mfc1   $a1, $f12
 /* 2668 */ or     $a0, $a2, $zero
 /* 266C */ sw     $zero, 0x24($sp)

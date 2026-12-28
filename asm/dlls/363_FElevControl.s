@@ -15,8 +15,8 @@ dll_export FElevControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_80035000, 0x14
+got_import objAllocMessages, 0x10
+got_import objDrawModel, 0x14
 dll_gp_relocs
     .word FElevControl_setup
     .word FElevControl_print
@@ -45,7 +45,7 @@ glabel FElevControl_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_func_80031620($gp)
+/* 0038 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 003C */ addiu  $a1, $zero, 0x2
 /* 0040 */ jalr   $t9
 /* 0044 */ nop
@@ -80,7 +80,7 @@ glabel FElevControl_print
 /* 0094 */ lui    $at, 0x3F80
 /* 0098 */ beql   $t6, $zero, .LBC
 /* 009C */ lw     $ra, 0x24($sp)
-/* 00A0 */ lw     $t9, GOT_func_80035000($gp)
+/* 00A0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00A4 */ mtc1   $at, $f18
 /* 00A8 */ sw     $t7, 0x10($sp)
 /* 00AC */ jalr   $t9

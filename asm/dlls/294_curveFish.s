@@ -15,21 +15,21 @@ dll_export curveFish_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80058B1C, 0x10
+got_import hitTrackHeightAbove, 0x10
 got_import gDLL_curves, 0x14
-got_import func_80026940, 0x18
-got_import func_80023914, 0x1C
-got_import func_800147EC, 0x20
-got_import func_80025F40, 0x24
+got_import objSetHitRadius, 0x18
+got_import objGetPlayer, 0x1C
+got_import bitTableGet, 0x20
+got_import objGetHit, 0x24
 got_import D_8008C958, 0x28
 got_import mathRnd, 0x2C
-got_import func_800053B0, 0x30
+got_import curveMoveAdvance, 0x30
 got_import arctan2f, 0x34
-got_import func_80023D30, 0x38
-got_import func_80024D74, 0x3C
-got_import func_80024108, 0x40
-got_import func_80035000, 0x44
-got_import func_80014670, 0x48
+got_import objSetAnim, 0x38
+got_import objSetBlendTime, 0x3C
+got_import objAdvanceAnim, 0x40
+got_import objDrawModel, 0x44
+got_import bitTableSet, 0x48
 dll_gp_relocs
     .word curveFish_setup
     .word curveFish_func_6C
@@ -88,7 +88,7 @@ glabel curveFish_func_6C
 /* 0090 */ lw     $v1, 0xB8($s0)
 /* 0094 */ lw     $t0, 0x4C($s0)
 /* 0098 */ lw     $t6, %lo(data_0)($t6)
-/* 009C */ lw     $t9, GOT_func_80058B1C($gp)
+/* 009C */ lw     $t9, GOT_hitTrackHeightAbove($gp)
 /* 00A0 */ or     $a0, $s0, $zero
 /* 00A4 */ sw     $t6, 0x2C($sp)
 /* 00A8 */ lw     $a3, 0x14($s0)
@@ -204,7 +204,7 @@ glabel curveFish_func_6C
 /* 024C */ div    $zero, $a1, $at
 /* 0250 */ mflo   $t9
 /* 0254 */ sll    $t2, $t9, 16
-/* 0258 */ lw     $t9, GOT_func_80026940($gp)
+/* 0258 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 025C */ sra    $a1, $t2, 16
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
@@ -227,7 +227,7 @@ glabel curveFish_control
 /* 0298 */ sw     $ra, 0x24($sp)
 /* 029C */ sw     $gp, 0x20($sp)
 /* 02A0 */ sw     $s0, 0x18($sp)
-/* 02A4 */ lw     $t9, GOT_func_80023914($gp)
+/* 02A4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02A8 */ lw     $t6, 0x4C($s1)
 /* 02AC */ lw     $s0, 0xB8($s1)
 /* 02B0 */ jalr   $t9
@@ -253,7 +253,7 @@ glabel curveFish_control
 /* 02FC */ addiu  $at, $zero, 0x1F
 /* 0300 */ bne    $t7, $at, .L340
 /* 0304 */ nop
-/* 0308 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0308 */ lw     $t9, GOT_bitTableGet($gp)
 /* 030C */ addiu  $a0, $zero, 0x2EA
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
@@ -269,7 +269,7 @@ glabel curveFish_control
 /* 0338 */ b      .L374
 /* 033C */ sb     $t1, 0xAF($s1)
 .L340:
-/* 0340 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0340 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0344 */ addiu  $a0, $zero, 0x3E1
 /* 0348 */ jalr   $t9
 /* 034C */ nop
@@ -284,7 +284,7 @@ glabel curveFish_control
 /* 036C */ andi   $t5, $t4, 0xFFF7
 /* 0370 */ sb     $t5, 0xAF($s1)
 .L374:
-/* 0374 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0374 */ lw     $t9, GOT_objGetHit($gp)
 /* 0378 */ or     $a0, $s1, $zero
 /* 037C */ or     $a1, $zero, $zero
 /* 0380 */ or     $a2, $zero, $zero
@@ -366,7 +366,7 @@ glabel curveFish_control
 /* 04A0 */ mul.s  $f18, $f14, $f4
 /* 04A4 */ div.s  $f6, $f18, $f12
 /* 04A8 */ swc1   $f6, 0x120($s0)
-/* 04AC */ lw     $t9, GOT_func_800053B0($gp)
+/* 04AC */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 04B0 */ sw     $a0, 0x28($sp)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
@@ -512,7 +512,7 @@ glabel curveFish_control
 /* 06C0 */ bc1f   .L894
 /* 06C4 */ nop
 /* 06C8 */ sb     $t9, 0x10C($s0)
-/* 06CC */ lw     $t9, GOT_func_80023D30($gp)
+/* 06CC */ lw     $t9, GOT_objSetAnim($gp)
 /* 06D0 */ mfc1   $a2, $f16
 /* 06D4 */ addiu  $a1, $zero, 0x2
 /* 06D8 */ jalr   $t9
@@ -520,7 +520,7 @@ glabel curveFish_control
 /* 06E0 */ lw     $gp, 0x20($sp)
 /* 06E4 */ or     $a0, $s1, $zero
 /* 06E8 */ addiu  $a1, $zero, 0x1E
-/* 06EC */ lw     $t9, GOT_func_80024D74($gp)
+/* 06EC */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 06F0 */ jalr   $t9
 /* 06F4 */ nop
 /* 06F8 */ b      .L894
@@ -544,7 +544,7 @@ glabel curveFish_control
 /* 073C */ swc1   $f0, 0x10($s1)
 /* 0740 */ sb     $t1, 0x10C($s0)
 /* 0744 */ swc1   $f16, 0x124($s0)
-/* 0748 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0748 */ lw     $t9, GOT_objSetAnim($gp)
 /* 074C */ mfc1   $a2, $f16
 /* 0750 */ or     $a1, $zero, $zero
 /* 0754 */ jalr   $t9
@@ -552,7 +552,7 @@ glabel curveFish_control
 /* 075C */ lw     $gp, 0x20($sp)
 /* 0760 */ or     $a0, $s1, $zero
 /* 0764 */ addiu  $a1, $zero, 0x1E
-/* 0768 */ lw     $t9, GOT_func_80024D74($gp)
+/* 0768 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 076C */ jalr   $t9
 /* 0770 */ nop
 /* 0774 */ b      .L894
@@ -576,7 +576,7 @@ glabel curveFish_control
 /* 07B4 */ bc1f   .L894
 /* 07B8 */ nop
 /* 07BC */ sb     $t4, 0x10C($s0)
-/* 07C0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 07C0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 07C4 */ mfc1   $a2, $f16
 /* 07C8 */ addiu  $a1, $zero, 0x3
 /* 07CC */ jalr   $t9
@@ -584,7 +584,7 @@ glabel curveFish_control
 /* 07D4 */ lw     $gp, 0x20($sp)
 /* 07D8 */ or     $a0, $s1, $zero
 /* 07DC */ addiu  $a1, $zero, 0x1E
-/* 07E0 */ lw     $t9, GOT_func_80024D74($gp)
+/* 07E0 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 07E4 */ jalr   $t9
 /* 07E8 */ nop
 /* 07EC */ b      .L894
@@ -619,7 +619,7 @@ glabel curveFish_control
 /* 0858 */ swc1   $f0, 0x10($s1)
 /* 085C */ sb     $t7, 0x10C($s0)
 /* 0860 */ swc1   $f16, 0x124($s0)
-/* 0864 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0864 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0868 */ mfc1   $a2, $f16
 /* 086C */ or     $a1, $zero, $zero
 /* 0870 */ jalr   $t9
@@ -627,12 +627,12 @@ glabel curveFish_control
 /* 0878 */ lw     $gp, 0x20($sp)
 /* 087C */ or     $a0, $s1, $zero
 /* 0880 */ addiu  $a1, $zero, 0x1E
-/* 0884 */ lw     $t9, GOT_func_80024D74($gp)
+/* 0884 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0888 */ jalr   $t9
 /* 088C */ nop
 /* 0890 */ lw     $gp, 0x20($sp)
 .L894:
-/* 0894 */ lw     $t9, GOT_func_80024108($gp)
+/* 0894 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0898 */ lw     $a2, GOT_D_8008C958($gp)
 /* 089C */ or     $a0, $s1, $zero
 /* 08A0 */ lw     $a1, 0x120($s0)
@@ -669,7 +669,7 @@ glabel curveFish_print
 /* 08FC */ lw     $ra, 0x24($sp)
 /* 0900 */ beqz   $t7, .L924
 /* 0904 */ lw     $t8, 0x38($sp)
-/* 0908 */ lw     $t9, GOT_func_80035000($gp)
+/* 0908 */ lw     $t9, GOT_objDrawModel($gp)
 /* 090C */ lui    $at, 0x3F80
 /* 0910 */ mtc1   $at, $f18
 /* 0914 */ sw     $t8, 0x10($sp)
@@ -720,7 +720,7 @@ glabel curveFish_func_968
 /* 0994 */ lh     $t8, 0x46($t6)
 /* 0998 */ bne    $t8, $at, .L9BC
 /* 099C */ nop
-/* 09A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 09A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09A4 */ addiu  $a0, $zero, 0x2B7
 /* 09A8 */ addiu  $a1, $zero, 0x1
 /* 09AC */ jalr   $t9
@@ -728,7 +728,7 @@ glabel curveFish_func_968
 /* 09B4 */ b      .LA0C
 /* 09B8 */ lw     $gp, 0x18($sp)
 .L9BC:
-/* 09BC */ lw     $t9, GOT_func_80023914($gp)
+/* 09BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 09C0 */ jalr   $t9
 /* 09C4 */ nop
 /* 09C8 */ lw     $t9, 0x68($v0)

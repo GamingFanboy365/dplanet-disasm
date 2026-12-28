@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80031620
+/* Allocates an object's message queue. */
+glabel objAllocMessages
     /* 32220 80031620 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 32224 80031624 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 32228 80031628 AFA40018 */  sw         $a0, 0x18($sp)
@@ -36,9 +37,10 @@ glabel func_80031620
     /* 32280 80031680 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 32284 80031684 03E00008 */  jr         $ra
     /* 32288 80031688 00000000 */   nop
-endlabel func_80031620
+endlabel objAllocMessages
 
-glabel func_8003168C
+/* Puts a message (number, sender, value) into an object's queue. */
+glabel objSendMessage
     /* 3228C 8003168C AFA50004 */  sw         $a1, 0x4($sp)
     /* 32290 80031690 AFA60008 */  sw         $a2, 0x8($sp)
     /* 32294 80031694 54800004 */  bnel       $a0, $zero, .L800316A8
@@ -70,9 +72,10 @@ glabel func_8003168C
   .L800316F8:
     /* 322F8 800316F8 03E00008 */  jr         $ra
     /* 322FC 800316FC 00000000 */   nop
-endlabel func_8003168C
+endlabel objSendMessage
 
-glabel func_80031700
+/* Sends a message to every object of a kind, or to all. */
+glabel objSendMessageToAll
     /* 32300 80031700 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 32304 80031704 AFB50028 */  sw         $s5, 0x28($sp)
     /* 32308 80031708 AFB40024 */  sw         $s4, 0x24($sp)
@@ -87,7 +90,7 @@ glabel func_80031700
     /* 3232C 8003172C AFB00014 */  sw         $s0, 0x14($sp)
     /* 32330 80031730 AFA5004C */  sw         $a1, 0x4C($sp)
     /* 32334 80031734 27A40040 */  addiu      $a0, $sp, 0x40
-    /* 32338 80031738 0C008454 */  jal        func_80021150
+    /* 32338 80031738 0C008454 */  jal        objGetList
     /* 3233C 8003173C 27A5003C */   addiu     $a1, $sp, 0x3C
     /* 32340 80031740 324E0004 */  andi       $t6, $s2, 0x4
     /* 32344 80031744 00409825 */  or         $s3, $v0, $zero
@@ -117,7 +120,7 @@ glabel func_80031700
     /* 3239C 8003179C 168C0003 */  bne        $s4, $t4, .L800317AC
   .L800317A0:
     /* 323A0 800317A0 02203025 */   or        $a2, $s1, $zero
-    /* 323A4 800317A4 0C00C5A3 */  jal        func_8003168C
+    /* 323A4 800317A4 0C00C5A3 */  jal        objSendMessage
     /* 323A8 800317A8 02403825 */   or        $a3, $s2, $zero
   .L800317AC:
     /* 323AC 800317AC 8FAD0040 */  lw         $t5, 0x40($sp)
@@ -154,7 +157,7 @@ glabel func_80031700
     /* 32418 80031818 168D0003 */  bne        $s4, $t5, .L80031828
   .L8003181C:
     /* 3241C 8003181C 02203025 */   or        $a2, $s1, $zero
-    /* 32420 80031820 0C00C5A3 */  jal        func_8003168C
+    /* 32420 80031820 0C00C5A3 */  jal        objSendMessage
     /* 32424 80031824 02403825 */   or        $a3, $s2, $zero
   .L80031828:
     /* 32428 80031828 8FAE0040 */  lw         $t6, 0x40($sp)
@@ -174,9 +177,10 @@ glabel func_80031700
     /* 32458 80031858 8FB50028 */  lw         $s5, 0x28($sp)
     /* 3245C 8003185C 03E00008 */  jr         $ra
     /* 32460 80031860 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_80031700
+endlabel objSendMessageToAll
 
-glabel func_80031864
+/* Sends a message to the objects of a kind within a distance. */
+glabel objSendMessageInRange
     /* 32464 80031864 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 32468 80031868 AFB60038 */  sw         $s6, 0x38($sp)
     /* 3246C 8003186C 0004B400 */  sll        $s6, $a0, 16
@@ -196,7 +200,7 @@ glabel func_80031864
     /* 324A4 800318A4 AFA40050 */  sw         $a0, 0x50($sp)
     /* 324A8 800318A8 AFA60058 */  sw         $a2, 0x58($sp)
     /* 324AC 800318AC 27A40044 */  addiu      $a0, $sp, 0x44
-    /* 324B0 800318B0 0C008454 */  jal        func_80021150
+    /* 324B0 800318B0 0C008454 */  jal        objGetList
     /* 324B4 800318B4 27A50040 */   addiu     $a1, $sp, 0x40
     /* 324B8 800318B8 8FAF0044 */  lw         $t7, 0x44($sp)
     /* 324BC 800318BC 8FB80040 */  lw         $t8, 0x40($sp)
@@ -224,7 +228,7 @@ glabel func_80031864
     /* 3250C 8003190C 5180000C */  beql       $t4, $zero, .L80031940
     /* 32510 80031910 8FAD0044 */   lw        $t5, 0x44($sp)
   .L80031914:
-    /* 32514 80031914 0C005887 */  jal        func_8001621C
+    /* 32514 80031914 0C005887 */  jal        vec3fDistance
     /* 32518 80031918 26050018 */   addiu     $a1, $s0, 0x18
     /* 3251C 8003191C 4614003C */  c.lt.s     $f0, $f20
     /* 32520 80031920 02002025 */  or         $a0, $s0, $zero
@@ -232,7 +236,7 @@ glabel func_80031864
     /* 32528 80031928 02203025 */  or         $a2, $s1, $zero
     /* 3252C 8003192C 45020004 */  bc1fl      .L80031940
     /* 32530 80031930 8FAD0044 */   lw        $t5, 0x44($sp)
-    /* 32534 80031934 0C00C5A3 */  jal        func_8003168C
+    /* 32534 80031934 0C00C5A3 */  jal        objSendMessage
     /* 32538 80031938 02803825 */   or        $a3, $s4, $zero
     /* 3253C 8003193C 8FAD0044 */  lw         $t5, 0x44($sp)
   .L80031940:
@@ -253,9 +257,10 @@ glabel func_80031864
     /* 32574 80031974 8FB60038 */  lw         $s6, 0x38($sp)
     /* 32578 80031978 03E00008 */  jr         $ra
     /* 3257C 8003197C 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_80031864
+endlabel objSendMessageInRange
 
-glabel func_80031980
+/* Reads and removes the oldest message. */
+glabel objPopMessage
     /* 32580 80031980 54800004 */  bnel       $a0, $zero, .L80031994
     /* 32584 80031984 8C8200CC */   lw        $v0, 0xCC($a0)
     /* 32588 80031988 03E00008 */  jr         $ra
@@ -307,9 +312,10 @@ glabel func_80031980
   .L80031A24:
     /* 32624 80031A24 03E00008 */  jr         $ra
     /* 32628 80031A28 00000000 */   nop
-endlabel func_80031980
+endlabel objPopMessage
 
-glabel func_80031A2C
+/* Reads the oldest message and leaves it in the queue. */
+glabel objPeekMessage
     /* 3262C 80031A2C 54800004 */  bnel       $a0, $zero, .L80031A40
     /* 32630 80031A30 8C8200CC */   lw        $v0, 0xCC($a0)
     /* 32634 80031A34 03E00008 */  jr         $ra
@@ -342,6 +348,6 @@ glabel func_80031A2C
   .L80031A90:
     /* 32690 80031A90 03E00008 */  jr         $ra
     /* 32694 80031A94 00000000 */   nop
-endlabel func_80031A2C
+endlabel objPeekMessage
     /* 32698 80031A98 00000000 */  nop
     /* 3269C 80031A9C 00000000 */  nop

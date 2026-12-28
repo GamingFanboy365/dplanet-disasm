@@ -5,49 +5,49 @@
 dll_header 12, 1, 1
 dll_ctor   cmdmenu_ctor
 dll_dtor   cmdmenu_dtor
-dll_export cmdmenu_func_E0  # 0
-dll_export cmdmenu_func_1C4  # 1
-dll_export cmdmenu_func_284  # 2
-dll_export cmdmenu_func_354  # 3
-dll_export cmdmenu_func_38C  # 4
-dll_export cmdmenu_func_6A0  # 5
+dll_export cmdmenuCreateSlider  # 0
+dll_export cmdmenuCreateTickBox  # 1
+dll_export cmdmenuCreateChoice  # 2
+dll_export cmdmenuFree  # 3
+dll_export cmdmenuUpdate  # 4
+dll_export cmdmenuDraw  # 5
 dll_export cmdmenu_func_77C  # 6
-dll_export cmdmenu_func_790  # 7
-dll_export cmdmenu_func_7C0  # 8
-dll_export cmdmenu_func_7CC  # 9
-dll_export cmdmenu_func_7E0  # 10
-dll_export cmdmenu_func_7F4  # 11
+dll_export cmdmenuSetSelected  # 7
+dll_export cmdmenuGetValue  # 8
+dll_export cmdmenuSetValue  # 9
+dll_export cmdmenuHasChanged  # 10
+dll_export cmdmenuSetEnabled  # 11
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
-got_import func_8003DA40, 0x14
+got_import texFree, 0x14
 got_import mmAlloc, 0x18
 got_import mmFree, 0x1C
-got_import func_80010158, 0x20
-got_import func_800100D4, 0x24
-got_import func_80011180, 0x28
+got_import menuGetBounds, 0x20
+got_import menuGrowBounds, 0x24
+got_import joyGetStickSteps, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import joyClampStickX, 0x30
 got_import D_8008C958, 0x34
-got_import func_80010D50, 0x38
+got_import joyGetPressed, 0x38
 got_import func_8003825C, 0x3C
-got_import func_8000DB50, 0x40
+got_import fontSetWindowFont, 0x40
 got_import fontSetWindowTextColour, 0x44
-got_import func_8000E49C, 0x48
-got_import func_8000D8C8, 0x4C
+got_import fontAddText, 0x48
+got_import fontGetTextWidth, 0x4C
 dll_gp_relocs
     .word cmdmenu_ctor
     .word cmdmenu_dtor
-    .word cmdmenu_func_E0
-    .word cmdmenu_func_1C4
-    .word cmdmenu_func_284
-    .word cmdmenu_func_354
-    .word cmdmenu_func_38C
-    .word cmdmenu_func_6A0
-    .word cmdmenu_func_820
-    .word cmdmenu_func_938
-    .word cmdmenu_func_A00
+    .word cmdmenuCreateSlider
+    .word cmdmenuCreateTickBox
+    .word cmdmenuCreateChoice
+    .word cmdmenuFree
+    .word cmdmenuUpdate
+    .word cmdmenuDraw
+    .word cmdmenuDrawSlider
+    .word cmdmenuDrawTickBox
+    .word cmdmenuDrawChoice
 dll_data_relocs
 dll_got_end
 
@@ -102,7 +102,7 @@ glabel cmdmenu_dtor
 /* 00A8 */ addiu  $s0, $s0, %lo(bss_0)
 /* 00AC */ addiu  $s1, $s1, %lo(bss_1C)
 .LB0:
-/* 00B0 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00B0 */ lw     $t9, GOT_texFree($gp)
 /* 00B4 */ lw     $a0, 0x0($s0)
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
@@ -115,8 +115,9 @@ glabel cmdmenu_dtor
 /* 00D8 */ jr     $ra
 /* 00DC */ addiu  $sp, $sp, 0x28
 
+# Creates a slider with limits and a value.
 # export 0
-glabel cmdmenu_func_E0
+glabel cmdmenuCreateSlider
 /* 00E0 */ lui    $gp, 0x0
 /* 00E4 */ ori    $gp, $gp, 0x0
 /* 00E8 */ nop
@@ -177,8 +178,9 @@ glabel cmdmenu_func_E0
 /* 01BC */ jr     $ra
 /* 01C0 */ addiu  $sp, $sp, 0x28
 
+# Creates a box with two states.
 # export 1
-glabel cmdmenu_func_1C4
+glabel cmdmenuCreateTickBox
 /* 01C4 */ lui    $gp, 0x0
 /* 01C8 */ ori    $gp, $gp, 0x0
 /* 01CC */ nop
@@ -230,8 +232,9 @@ glabel cmdmenu_func_1C4
 /* 027C */ jr     $ra
 /* 0280 */ addiu  $sp, $sp, 0x20
 
+# Creates a list of texts of which one is shown.
 # export 2
-glabel cmdmenu_func_284
+glabel cmdmenuCreateChoice
 /* 0284 */ lui    $gp, 0x0
 /* 0288 */ ori    $gp, $gp, 0x0
 /* 028C */ nop
@@ -287,8 +290,9 @@ glabel cmdmenu_func_284
 /* 034C */ jr     $ra
 /* 0350 */ addiu  $sp, $sp, 0x20
 
+# Frees an element.
 # export 3
-glabel cmdmenu_func_354
+glabel cmdmenuFree
 /* 0354 */ lui    $gp, 0x0
 /* 0358 */ ori    $gp, $gp, 0x0
 /* 035C */ nop
@@ -304,8 +308,9 @@ glabel cmdmenu_func_354
 /* 0384 */ jr     $ra
 /* 0388 */ nop
 
+# Changes the value with the stick or the A button.
 # export 4
-glabel cmdmenu_func_38C
+glabel cmdmenuUpdate
 /* 038C */ lui    $gp, 0x0
 /* 0390 */ ori    $gp, $gp, 0x0
 /* 0394 */ nop
@@ -318,7 +323,7 @@ glabel cmdmenu_func_38C
 /* 03B0 */ addiu  $a0, $sp, 0x50
 /* 03B4 */ beql   $t6, $zero, .L420
 /* 03B8 */ lbu    $v1, 0x4($s0)
-/* 03BC */ lw     $t9, GOT_func_80010158($gp)
+/* 03BC */ lw     $t9, GOT_menuGetBounds($gp)
 /* 03C0 */ addiu  $a1, $sp, 0x4C
 /* 03C4 */ addiu  $a2, $sp, 0x48
 /* 03C8 */ jalr   $t9
@@ -337,7 +342,7 @@ glabel cmdmenu_func_38C
 /* 03F8 */ addiu  $t0, $t9, 0x4
 /* 03FC */ sw     $t0, 0x44($sp)
 .L400:
-/* 0400 */ lw     $t9, GOT_func_800100D4($gp)
+/* 0400 */ lw     $t9, GOT_menuGrowBounds($gp)
 /* 0404 */ lw     $a0, 0x50($sp)
 /* 0408 */ lw     $a1, 0x4C($sp)
 /* 040C */ lw     $a2, 0x48($sp)
@@ -362,7 +367,7 @@ glabel cmdmenu_func_38C
 /* 0454 */ addiu  $at, $zero, 0x2
 /* 0458 */ bnel   $v0, $at, .L59C
 /* 045C */ lbu    $t4, 0x4($s0)
-/* 0460 */ lw     $t9, GOT_func_80011180($gp)
+/* 0460 */ lw     $t9, GOT_joyGetStickSteps($gp)
 /* 0464 */ or     $a0, $zero, $zero
 /* 0468 */ addiu  $a1, $sp, 0x57
 /* 046C */ jalr   $t9
@@ -449,7 +454,7 @@ glabel cmdmenu_func_38C
 /* 059C */ andi   $t5, $t4, 0x20
 /* 05A0 */ bnel   $t5, $zero, .L60C
 /* 05A4 */ lh     $v1, 0xC($s0)
-/* 05A8 */ lw     $t9, GOT_func_80010D50($gp)
+/* 05A8 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 05AC */ or     $a0, $zero, $zero
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
@@ -520,8 +525,9 @@ glabel cmdmenu_func_38C
 /* 0698 */ jr     $ra
 /* 069C */ nop
 
+# Draws an element by its kind.
 # export 5
-glabel cmdmenu_func_6A0
+glabel cmdmenuDraw
 /* 06A0 */ lui    $gp, 0x0
 /* 06A4 */ ori    $gp, $gp, 0x0
 /* 06A8 */ nop
@@ -546,7 +552,7 @@ glabel cmdmenu_func_6A0
 .L6F4:
 /* 06F4 */ lw     $t9, GOT_text($gp)
 /* 06F8 */ or     $a0, $s0, $zero
-/* 06FC */ addiu  $t9, $t9, %lo(cmdmenu_func_820)
+/* 06FC */ addiu  $t9, $t9, %lo(cmdmenuDrawSlider)
 /* 0700 */ jalr   $t9
 /* 0704 */ nop
 /* 0708 */ lw     $gp, 0x18($sp)
@@ -555,7 +561,7 @@ glabel cmdmenu_func_6A0
 .L714:
 /* 0714 */ lw     $t9, GOT_text($gp)
 /* 0718 */ or     $a0, $s0, $zero
-/* 071C */ addiu  $t9, $t9, %lo(cmdmenu_func_938)
+/* 071C */ addiu  $t9, $t9, %lo(cmdmenuDrawTickBox)
 /* 0720 */ jalr   $t9
 /* 0724 */ nop
 /* 0728 */ lw     $gp, 0x18($sp)
@@ -564,7 +570,7 @@ glabel cmdmenu_func_6A0
 .L734:
 /* 0734 */ lw     $t9, GOT_text($gp)
 /* 0738 */ or     $a0, $s0, $zero
-/* 073C */ addiu  $t9, $t9, %lo(cmdmenu_func_A00)
+/* 073C */ addiu  $t9, $t9, %lo(cmdmenuDrawChoice)
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
 /* 0748 */ lw     $gp, 0x18($sp)
@@ -592,8 +598,9 @@ glabel cmdmenu_func_77C
 /* 0788 */ jr     $ra
 /* 078C */ nop
 
+# Is this the element that takes the stick?
 # export 7
-glabel cmdmenu_func_790
+glabel cmdmenuSetSelected
 /* 0790 */ beql   $a1, $zero, .L7AC
 /* 0794 */ lbu    $t8, 0x4($a0)
 /* 0798 */ lbu    $t6, 0x4($a0)
@@ -608,30 +615,34 @@ glabel cmdmenu_func_790
 /* 07B8 */ jr     $ra
 /* 07BC */ nop
 
+# Value of an element.
 # export 8
-glabel cmdmenu_func_7C0
+glabel cmdmenuGetValue
 /* 07C0 */ lh     $v0, 0xC($a0)
 /* 07C4 */ jr     $ra
 /* 07C8 */ nop
 
+# Sets the value.
 # export 9
-glabel cmdmenu_func_7CC
+glabel cmdmenuSetValue
 /* 07CC */ addiu  $t6, $zero, 0x2
 /* 07D0 */ sh     $a1, 0xC($a0)
 /* 07D4 */ sb     $t6, 0x6($a0)
 /* 07D8 */ jr     $ra
 /* 07DC */ nop
 
+# Was the value changed in this frame?
 # export 10
-glabel cmdmenu_func_7E0
+glabel cmdmenuHasChanged
 /* 07E0 */ lbu    $v0, 0x4($a0)
 /* 07E4 */ andi   $t6, $v0, 0x10
 /* 07E8 */ or     $v0, $t6, $zero
 /* 07EC */ jr     $ra
 /* 07F0 */ nop
 
+# Can the value be changed?
 # export 11
-glabel cmdmenu_func_7F4
+glabel cmdmenuSetEnabled
 /* 07F4 */ beql   $a1, $zero, .L810
 /* 07F8 */ lbu    $t8, 0x4($a0)
 /* 07FC */ lbu    $t6, 0x4($a0)
@@ -645,7 +656,8 @@ glabel cmdmenu_func_7F4
 /* 0818 */ jr     $ra
 /* 081C */ nop
 
-glabel cmdmenu_func_820
+# Draws bar and knob.
+glabel cmdmenuDrawSlider
 /* 0820 */ lui    $gp, 0x0
 /* 0824 */ ori    $gp, $gp, 0x0
 /* 0828 */ nop
@@ -718,7 +730,8 @@ glabel cmdmenu_func_820
 /* 0930 */ jr     $ra
 /* 0934 */ nop
 
-glabel cmdmenu_func_938
+# Draws one of four pictures of a box.
+glabel cmdmenuDrawTickBox
 /* 0938 */ lui    $gp, 0x0
 /* 093C */ ori    $gp, $gp, 0x0
 /* 0940 */ nop
@@ -775,7 +788,8 @@ glabel cmdmenu_func_938
 /* 09F8 */ jr     $ra
 /* 09FC */ nop
 
-glabel cmdmenu_func_A00
+# Draws the text between two arrows.
+glabel cmdmenuDrawChoice
 /* 0A00 */ lui    $gp, 0x0
 /* 0A04 */ ori    $gp, $gp, 0x0
 /* 0A08 */ nop
@@ -785,7 +799,7 @@ glabel cmdmenu_func_A00
 /* 0A18 */ sw     $ra, 0x24($sp)
 /* 0A1C */ sw     $gp, 0x20($sp)
 /* 0A20 */ sw     $a1, 0x2C($sp)
-/* 0A24 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0A24 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0A28 */ addiu  $a0, $zero, 0x1
 /* 0A2C */ or     $a1, $zero, $zero
 /* 0A30 */ jalr   $t9
@@ -831,7 +845,7 @@ glabel cmdmenu_func_A00
 .LACC:
 /* 0ACC */ lh     $t4, 0xC($s0)
 /* 0AD0 */ lw     $t3, 0x10($s0)
-/* 0AD4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0AD4 */ lw     $t9, GOT_fontAddText($gp)
 /* 0AD8 */ sll    $t5, $t4, 2
 /* 0ADC */ addu   $t6, $t3, $t5
 /* 0AE0 */ lw     $a3, 0x0($t6)
@@ -857,7 +871,7 @@ glabel cmdmenu_func_A00
 /* 0B30 */ lw     $gp, 0x20($sp)
 /* 0B34 */ lh     $t2, 0xC($s0)
 /* 0B38 */ lw     $t1, 0x10($s0)
-/* 0B3C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0B3C */ lw     $t9, GOT_fontAddText($gp)
 /* 0B40 */ sll    $t4, $t2, 2
 /* 0B44 */ lh     $a1, 0x0($s0)
 /* 0B48 */ lh     $a2, 0x2($s0)
@@ -876,7 +890,7 @@ glabel cmdmenu_func_A00
 /* 0B7C */ lw     $gp, 0x20($sp)
 /* 0B80 */ sll    $t9, $t8, 2
 /* 0B84 */ addu   $t0, $t7, $t9
-/* 0B88 */ lw     $t9, GOT_func_8000D8C8($gp)
+/* 0B88 */ lw     $t9, GOT_fontGetTextWidth($gp)
 /* 0B8C */ lw     $a1, 0x0($t0)
 /* 0B90 */ addiu  $a0, $zero, 0x1
 /* 0B94 */ or     $a2, $zero, $zero
@@ -916,7 +930,7 @@ glabel cmdmenu_func_A00
 /* 0C14 */ lh     $a2, 0x2($s0)
 /* 0C18 */ addiu  $t9, $zero, 0x1
 /* 0C1C */ sw     $t9, 0x10($sp)
-/* 0C20 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0C20 */ lw     $t9, GOT_fontAddText($gp)
 /* 0C24 */ lw     $a3, GOT_data($gp)
 /* 0C28 */ addiu  $t0, $zero, 0x4
 /* 0C2C */ subu   $a1, $t8, $t7
@@ -959,7 +973,7 @@ glabel cmdmenu_func_A00
 /* 0CB8 */ lh     $a2, 0x2($s0)
 /* 0CBC */ addiu  $t9, $zero, 0x1
 /* 0CC0 */ sw     $t9, 0x10($sp)
-/* 0CC4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0CC4 */ lw     $t9, GOT_fontAddText($gp)
 /* 0CC8 */ lw     $a3, GOT_data($gp)
 /* 0CCC */ addiu  $t0, $zero, 0x4
 /* 0CD0 */ sw     $t0, 0x14($sp)
@@ -981,7 +995,7 @@ glabel cmdmenu_func_A00
 /* 0D10 */ lw     $gp, 0x20($sp)
 /* 0D14 */ lh     $t4, 0x0($s0)
 /* 0D18 */ lbu    $t3, 0x14($s0)
-/* 0D1C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0D1C */ lw     $t9, GOT_fontAddText($gp)
 /* 0D20 */ lw     $a3, GOT_data($gp)
 /* 0D24 */ lh     $a2, 0x2($s0)
 /* 0D28 */ addiu  $t5, $zero, 0x2
@@ -999,7 +1013,7 @@ glabel cmdmenu_func_A00
 /* 0D58 */ lh     $a2, 0x2($s0)
 /* 0D5C */ addiu  $t9, $zero, 0x2
 /* 0D60 */ sw     $t9, 0x10($sp)
-/* 0D64 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0D64 */ lw     $t9, GOT_fontAddText($gp)
 /* 0D68 */ lw     $a3, GOT_data($gp)
 /* 0D6C */ addiu  $t0, $zero, 0x4
 /* 0D70 */ addu   $a1, $t8, $t7

@@ -15,15 +15,15 @@ dll_export VFP_DoorSwitch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80035000, 0x14
+got_import bitTableGet, 0x10
+got_import objDrawModel, 0x14
 got_import gDLL_expgfx, 0x18
 got_import D_8008C958, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import gDLL_partfx, 0x24
 got_import dllLoad, 0x28
 got_import dllFree, 0x2C
-got_import func_80023A18, 0x30
+got_import objSetModelNo, 0x30
 dll_gp_relocs
     .word VFP_DoorSwitch_setup
     .word VFP_DoorSwitch_control
@@ -71,7 +71,7 @@ glabel VFP_DoorSwitch_setup
 /* 0068 */ lh     $t2, 0x1A($a1)
 /* 006C */ lh     $a0, 0x0($v1)
 /* 0070 */ sh     $t2, 0x2($v1)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ sw     $a2, 0x28($sp)
 /* 007C */ sw     $v1, 0x24($sp)
 /* 0080 */ jalr   $t9
@@ -161,7 +161,7 @@ glabel VFP_DoorSwitch_print
 /* 0198 */ beql   $t9, $zero, .L1C4
 /* 019C */ lw     $ra, 0x24($sp)
 .L1A0:
-/* 01A0 */ lw     $t9, GOT_func_80035000($gp)
+/* 01A0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01A4 */ lw     $t0, 0x38($sp)
 /* 01A8 */ lui    $at, 0x3F80
 /* 01AC */ mtc1   $at, $f18
@@ -240,7 +240,7 @@ glabel VFP_DoorSwitch_func_23C
 /* 02A0 */ lbu    $t4, 0x4($s3)
 /* 02A4 */ bnel   $t4, $zero, .L3BC
 /* 02A8 */ lw     $ra, 0x3C($sp)
-/* 02AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B0 */ lh     $a0, 0x0($s3)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
@@ -332,7 +332,7 @@ glabel VFP_DoorSwitch_func_3D4
 /* 03F8 */ lbu    $t7, 0x4($v0)
 /* 03FC */ bnel   $t7, $zero, .L480
 /* 0400 */ lw     $ra, 0x2C($sp)
-/* 0404 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0404 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0408 */ lh     $a0, 0x0($v0)
 /* 040C */ sw     $v0, 0x34($sp)
 /* 0410 */ jalr   $t9
@@ -355,7 +355,7 @@ glabel VFP_DoorSwitch_func_3D4
 /* 0454 */ lw     $gp, 0x28($sp)
 /* 0458 */ lw     $a0, 0x38($sp)
 /* 045C */ addiu  $a1, $zero, 0x1
-/* 0460 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0460 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lw     $t1, 0x34($sp)

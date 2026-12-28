@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import func_80023A00, 0x10
-got_import func_800147EC, 0x14
-got_import func_80031238, 0x18
+got_import bitTableGet, 0x14
+got_import objFindNearestInGroup, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031F6C, 0x24
+got_import objDrawModel, 0x20
+got_import objGetAttachPoint, 0x24
 got_import gDLL_partfx, 0x28
 dll_gp_relocs
     .word NWtree_setup
@@ -76,7 +76,7 @@ glabel NWtree_setup
 /* 008C */ sh     $t9, 0x2($v1)
 /* 0090 */ lh     $t0, 0x1E($a3)
 /* 0094 */ sh     $t0, 0x0($v1)
-/* 0098 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0098 */ lw     $t9, GOT_bitTableGet($gp)
 /* 009C */ lh     $a0, 0x0($v1)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
@@ -110,7 +110,7 @@ glabel NWtree_control
 /* 0104 */ lbu    $t6, 0x7($v1)
 /* 0108 */ beql   $t6, $zero, .L150
 /* 010C */ lbu    $t9, 0x6($v1)
-/* 0110 */ lw     $t9, GOT_func_80031238($gp)
+/* 0110 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0114 */ or     $a1, $a3, $zero
 /* 0118 */ addiu  $a2, $sp, 0x28
 /* 011C */ jalr   $t9
@@ -182,7 +182,7 @@ glabel NWtree_print
 /* 01F8 */ lw     $t7, 0x48($sp)
 /* 01FC */ beqz   $t6, .L22C
 /* 0200 */ lui    $at, 0x3F80
-/* 0204 */ lw     $t9, GOT_func_80035000($gp)
+/* 0204 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0208 */ mtc1   $at, $f4
 /* 020C */ sw     $t7, 0x10($sp)
 /* 0210 */ sw     $v0, 0x34($sp)
@@ -200,7 +200,7 @@ glabel NWtree_print
 /* 023C */ lw     $ra, 0x24($sp)
 /* 0240 */ addiu  $t9, $sp, 0x28
 /* 0244 */ sw     $t9, 0x10($sp)
-/* 0248 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0248 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 024C */ addiu  $a3, $sp, 0x2C
 /* 0250 */ sw     $zero, 0x14($sp)
 /* 0254 */ jalr   $t9
@@ -267,7 +267,7 @@ glabel NWtree_func_2CC
 /* 0318 */ lbu    $t6, 0x6($s6)
 /* 031C */ bnel   $t6, $zero, .L354
 /* 0320 */ lbu    $v1, 0x98($s3)
-/* 0324 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0324 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0328 */ lh     $a0, 0x0($s6)
 /* 032C */ jalr   $t9
 /* 0330 */ nop

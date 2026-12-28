@@ -18,18 +18,18 @@ dll_header_end
 
 dll_got
 got_import gDLL_curves, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80023914, 0x18
-got_import func_800053B0, 0x1C
+got_import objAddToGroup, 0x14
+got_import objGetPlayer, 0x18
+got_import curveMoveAdvance, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800147EC, 0x24
+got_import bitTableGet, 0x24
 got_import D_8008C950, 0x28
-got_import func_80022338, 0x2C
+got_import objDelete, 0x2C
 got_import mmAlloc, 0x30
-got_import func_800126E0, 0x34
+got_import queueReadFilePart, 0x34
 got_import gDLL_newlfx, 0x38
 got_import mmFree, 0x3C
-got_import func_80031080, 0x40
+got_import objRemoveFromGroup, 0x40
 dll_gp_relocs
     .word LFXEmitter_ctor
     .word LFXEmitter_setup
@@ -133,7 +133,7 @@ glabel LFXEmitter_setup
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x28($sp)
 .L150:
-/* 0150 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0150 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0154 */ or     $a0, $s2, $zero
 /* 0158 */ addiu  $a1, $zero, 0x1E
 /* 015C */ jalr   $t9
@@ -157,7 +157,7 @@ glabel LFXEmitter_control
 /* 0198 */ sw     $ra, 0x2C($sp)
 /* 019C */ sw     $gp, 0x28($sp)
 /* 01A0 */ sw     $s0, 0x20($sp)
-/* 01A4 */ lw     $t9, GOT_func_80023914($gp)
+/* 01A4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01A8 */ lw     $s0, 0xB8($s1)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
@@ -179,7 +179,7 @@ glabel LFXEmitter_control
 /* 01F0 */ andi   $t6, $t5, 0x1
 /* 01F4 */ beqz   $t6, .L260
 /* 01F8 */ nop
-/* 01FC */ lw     $t9, GOT_func_800053B0($gp)
+/* 01FC */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0200 */ or     $a0, $s0, $zero
 /* 0204 */ lw     $a1, 0x10C($s0)
 /* 0208 */ jalr   $t9
@@ -252,7 +252,7 @@ glabel LFXEmitter_control
 /* 0300 */ addiu  $at, $zero, -0x1
 /* 0304 */ beql   $a0, $at, .L324
 /* 0308 */ lbu    $t3, 0x11E($s0)
-/* 030C */ lw     $t9, GOT_func_800147EC($gp)
+/* 030C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
 /* 0318 */ beqz   $v0, .L494
@@ -269,7 +269,7 @@ glabel LFXEmitter_control
 /* 0340 */ lh     $t7, 0x110($s0)
 /* 0344 */ bgtzl  $t7, .L364
 /* 0348 */ lbu    $t8, 0x11F($s0)
-/* 034C */ lw     $t9, GOT_func_80022338($gp)
+/* 034C */ lw     $t9, GOT_objDelete($gp)
 /* 0350 */ or     $a0, $s1, $zero
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
@@ -314,7 +314,7 @@ glabel LFXEmitter_control
 /* 03E8 */ lw     $gp, 0x28($sp)
 /* 03EC */ lh     $a2, 0x112($s0)
 /* 03F0 */ sw     $v0, 0x108($s0)
-/* 03F4 */ lw     $t9, GOT_func_800126E0($gp)
+/* 03F4 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 03F8 */ sll    $t2, $a2, 2
 /* 03FC */ addu   $t2, $t2, $a2
 /* 0400 */ sll    $a2, $t2, 3
@@ -420,7 +420,7 @@ glabel LFXEmitter_free
 /* 055C */ lw     $gp, 0x20($sp)
 /* 0560 */ lw     $a0, 0x30($sp)
 .L564:
-/* 0564 */ lw     $t9, GOT_func_80031080($gp)
+/* 0564 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0568 */ addiu  $a1, $zero, 0x1E
 /* 056C */ jalr   $t9
 /* 0570 */ nop

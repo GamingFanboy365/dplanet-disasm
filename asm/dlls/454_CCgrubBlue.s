@@ -17,23 +17,23 @@ dll_header_end
 dll_got
 got_import gDLL_curves, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import func_800053B0, 0x18
-got_import func_80031620, 0x1C
-got_import func_80031980, 0x20
-got_import func_80023914, 0x24
-got_import func_80014930, 0x28
+got_import curveMoveAdvance, 0x18
+got_import objAllocMessages, 0x1C
+got_import objPopMessage, 0x20
+got_import objGetPlayer, 0x24
+got_import bitTableIncrement, 0x28
 got_import gDLL_hud, 0x2C
-got_import func_80025F40, 0x30
-got_import func_80023D30, 0x34
+got_import objGetHit, 0x30
+got_import objSetAnim, 0x34
 got_import mathRnd, 0x38
 got_import arctan2f, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80024108, 0x44
-got_import func_8003168C, 0x48
-got_import func_80035000, 0x4C
+got_import objAdvanceAnim, 0x44
+got_import objSendMessage, 0x48
+got_import objDrawModel, 0x4C
 got_import sqrtf, 0x50
-got_import func_8002493C, 0x54
-got_import func_800162C8, 0x58
+got_import objCalcAnimSpeed, 0x54
+got_import vec3fDistanceSquaredXZ, 0x58
 dll_gp_relocs
     .word CCgrubBlue_setup
     .word CCgrubBlue_control
@@ -159,7 +159,7 @@ glabel CCgrubBlue_setup
 /* 0194 */ lw     $gp, 0x28($sp)
 /* 0198 */ lui    $a1, 0x3DCC
 /* 019C */ ori    $a1, $a1, 0xCCCD
-/* 01A0 */ lw     $t9, GOT_func_800053B0($gp)
+/* 01A0 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 01A4 */ lw     $a0, 0x3C($sp)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
@@ -178,7 +178,7 @@ glabel CCgrubBlue_setup
 /* 01E0 */ lw     $t6, 0x30($v1)
 /* 01E4 */ or     $t7, $t6, $at
 /* 01E8 */ sw     $t7, 0x30($v1)
-/* 01EC */ lw     $t9, GOT_func_80031620($gp)
+/* 01EC */ lw     $t9, GOT_objAllocMessages($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x28($sp)
@@ -202,7 +202,7 @@ glabel CCgrubBlue_control
 /* 0230 */ sw     $gp, 0x20($sp)
 /* 0234 */ sw     $s0, 0x18($sp)
 /* 0238 */ addiu  $t6, $zero, -0x1
-/* 023C */ lw     $t9, GOT_func_80031980($gp)
+/* 023C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0240 */ sw     $t6, 0x60($sp)
 /* 0244 */ lw     $t7, 0x4C($s1)
 /* 0248 */ lw     $s0, 0xB8($s1)
@@ -220,7 +220,7 @@ glabel CCgrubBlue_control
 /* 0274 */ ori    $at, $at, 0xB
 /* 0278 */ bne    $t8, $at, .L340
 /* 027C */ nop
-/* 0280 */ lw     $t9, GOT_func_80023914($gp)
+/* 0280 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lw     $t9, 0x68($v0)
@@ -252,7 +252,7 @@ glabel CCgrubBlue_control
 /* 02F4 */ b      .L338
 /* 02F8 */ lw     $gp, 0x20($sp)
 .L2FC:
-/* 02FC */ lw     $t9, GOT_func_80014930($gp)
+/* 02FC */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0300 */ addiu  $a0, $zero, 0x23
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
@@ -271,7 +271,7 @@ glabel CCgrubBlue_control
 /* 0338 */ addiu  $t7, $zero, 0xA
 /* 033C */ sb     $t7, 0x109($s0)
 .L340:
-/* 0340 */ lw     $t9, GOT_func_80031980($gp)
+/* 0340 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0344 */ or     $a0, $s1, $zero
 /* 0348 */ addiu  $a1, $sp, 0x5C
 /* 034C */ or     $a2, $zero, $zero
@@ -280,7 +280,7 @@ glabel CCgrubBlue_control
 /* 0358 */ bnez   $v0, .L26C
 /* 035C */ lw     $gp, 0x20($sp)
 .L360:
-/* 0360 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0360 */ lw     $t9, GOT_objGetHit($gp)
 /* 0364 */ or     $a0, $s1, $zero
 /* 0368 */ or     $a1, $zero, $zero
 /* 036C */ or     $a2, $zero, $zero
@@ -292,7 +292,7 @@ glabel CCgrubBlue_control
 /* 0384 */ or     $a0, $s1, $zero
 /* 0388 */ beql   $t8, $zero, .L3BC
 /* 038C */ lw     $v0, 0x80($s0)
-/* 0390 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0390 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0394 */ or     $a1, $zero, $zero
 /* 0398 */ addiu  $a2, $zero, 0x0
 /* 039C */ jalr   $t9
@@ -407,7 +407,7 @@ glabel CCgrubBlue_control
 /* 0530 */ swc1   $f4, 0x10C($s0)
 /* 0534 */ lwc1   $f6, %lo(ro_88)($at)
 /* 0538 */ swc1   $f6, 0x110($s0)
-/* 053C */ lw     $t9, GOT_func_80023D30($gp)
+/* 053C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0540 */ jalr   $t9
 /* 0544 */ nop
 /* 0548 */ lw     $gp, 0x20($sp)
@@ -519,7 +519,7 @@ glabel CCgrubBlue_control
 /* 06D0 */ mtc1   $at, $f0
 /* 06D4 */ nop
 .L6D8:
-/* 06D8 */ lw     $t9, GOT_func_800053B0($gp)
+/* 06D8 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 06DC */ mfc1   $a1, $f0
 /* 06E0 */ or     $a0, $s0, $zero
 /* 06E4 */ jalr   $t9
@@ -585,7 +585,7 @@ glabel CCgrubBlue_control
 /* 07C0 */ lh     $a0, 0x13E($s0)
 /* 07C4 */ bnel   $a1, $a0, .L82C
 /* 07C8 */ subu   $v1, $a1, $a0
-/* 07CC */ lw     $t9, GOT_func_80023914($gp)
+/* 07CC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07D0 */ jalr   $t9
 /* 07D4 */ nop
 /* 07D8 */ lwc1   $f4, 0xC($v0)
@@ -708,7 +708,7 @@ glabel CCgrubBlue_control
 /* 0990 */ nop
 /* 0994 */ lw     $gp, 0x20($sp)
 .L998:
-/* 0998 */ lw     $t9, GOT_func_80024108($gp)
+/* 0998 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 099C */ lw     $a2, GOT_D_8008C958($gp)
 /* 09A0 */ or     $a0, $s1, $zero
 /* 09A4 */ lw     $a1, 0x110($s0)
@@ -747,13 +747,13 @@ glabel CCgrubBlue_control
 /* 0A24 */ andi   $t9, $t0, 0x1
 /* 0A28 */ beql   $t9, $zero, .LAA0
 /* 0A2C */ lw     $ra, 0x24($sp)
-/* 0A30 */ lw     $t9, GOT_func_80023914($gp)
+/* 0A30 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A34 */ jalr   $t9
 /* 0A38 */ nop
 /* 0A3C */ lw     $gp, 0x20($sp)
 /* 0A40 */ lui    $a1, 0x7
 /* 0A44 */ ori    $a1, $a1, 0xA
-/* 0A48 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0A48 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0A4C */ or     $a0, $v0, $zero
 /* 0A50 */ or     $a2, $s1, $zero
 /* 0A54 */ jalr   $t9
@@ -763,7 +763,7 @@ glabel CCgrubBlue_control
 /* 0A64 */ or     $a0, $s1, $zero
 /* 0A68 */ beql   $t1, $zero, .LA98
 /* 0A6C */ addiu  $t2, $zero, 0x9
-/* 0A70 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A70 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A74 */ or     $a1, $zero, $zero
 /* 0A78 */ addiu  $a2, $zero, 0x0
 /* 0A7C */ jalr   $t9
@@ -798,7 +798,7 @@ glabel CCgrubBlue_func_AB0
 /* 0AE0 */ nop
 /* 0AE4 */ bc1f   .LB0C
 /* 0AE8 */ nop
-/* 0AEC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0AEC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0AF0 */ addiu  $a1, $zero, 0x1
 /* 0AF4 */ addiu  $a2, $zero, 0x0
 /* 0AF8 */ jalr   $t9
@@ -807,7 +807,7 @@ glabel CCgrubBlue_func_AB0
 /* 0B04 */ b      .LB28
 /* 0B08 */ lw     $v0, 0x24($sp)
 .LB0C:
-/* 0B0C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B0C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B10 */ addiu  $a1, $zero, 0x2
 /* 0B14 */ addiu  $a2, $zero, 0x0
 /* 0B18 */ jalr   $t9
@@ -846,7 +846,7 @@ glabel CCgrubBlue_print
 /* 0B80 */ lui    $at, 0x3F80
 /* 0B84 */ beql   $t6, $zero, .LBA8
 /* 0B88 */ lw     $ra, 0x24($sp)
-/* 0B8C */ lw     $t9, GOT_func_80035000($gp)
+/* 0B8C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0B90 */ mtc1   $at, $f18
 /* 0B94 */ sw     $t7, 0x10($sp)
 /* 0B98 */ jalr   $t9
@@ -924,7 +924,7 @@ glabel CCgrubBlue_func_BE8
 /* 0C84 */ nop
 /* 0C88 */ bc1t   .LCC8
 /* 0C8C */ nop
-/* 0C90 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0C90 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0C94 */ mfc1   $a1, $f20
 /* 0C98 */ or     $a0, $s1, $zero
 /* 0C9C */ jalr   $t9
@@ -1037,7 +1037,7 @@ glabel CCgrubBlue_func_DC4
 /* 0E30 */ lwc1   $f0, 0x10C($s0)
 /* 0E34 */ swc1   $f16, 0x140($s0)
 .LE38:
-/* 0E38 */ lw     $t9, GOT_func_8002493C($gp)
+/* 0E38 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 0E3C */ mfc1   $a1, $f0
 /* 0E40 */ or     $a0, $s1, $zero
 /* 0E44 */ jalr   $t9
@@ -1065,13 +1065,13 @@ glabel CCgrubBlue_func_DC4
 /* 0E9C */ nop
 /* 0EA0 */ bc1fl  .L103C
 /* 0EA4 */ lw     $ra, 0x24($sp)
-/* 0EA8 */ lw     $t9, GOT_func_80023914($gp)
+/* 0EA8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0EAC */ jalr   $t9
 /* 0EB0 */ nop
 /* 0EB4 */ lw     $gp, 0x20($sp)
 /* 0EB8 */ addiu  $a0, $s1, 0x18
 /* 0EBC */ addiu  $a1, $v0, 0x18
-/* 0EC0 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0EC0 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0EC4 */ jalr   $t9
 /* 0EC8 */ nop
 /* 0ECC */ lw     $v1, 0x2C($sp)
@@ -1097,7 +1097,7 @@ glabel CCgrubBlue_func_DC4
 /* 0F1C */ nop
 /* 0F20 */ bc1fl  .LF5C
 /* 0F24 */ lh     $t0, 0x0($s1)
-/* 0F28 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0F28 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0F2C */ addiu  $a1, $zero, 0x3
 /* 0F30 */ addiu  $a2, $zero, 0x0
 /* 0F34 */ jalr   $t9
@@ -1118,7 +1118,7 @@ glabel CCgrubBlue_func_DC4
 /* 0F6C */ addiu  $a2, $zero, 0x0
 /* 0F70 */ or     $a3, $zero, $zero
 /* 0F74 */ sh     $t1, 0x13E($s0)
-/* 0F78 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0F78 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0F7C */ jalr   $t9
 /* 0F80 */ nop
 /* 0F84 */ lw     $t2, 0x2C($sp)
@@ -1159,7 +1159,7 @@ glabel CCgrubBlue_func_DC4
 /* 1000 */ addiu  $a1, $zero, 0x4
 /* 1004 */ ori    $t6, $t5, 0x8
 /* 1008 */ sb     $t6, 0xAF($s1)
-/* 100C */ lw     $t9, GOT_func_80023D30($gp)
+/* 100C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1010 */ addiu  $a2, $zero, 0x0
 /* 1014 */ or     $a3, $zero, $zero
 /* 1018 */ jalr   $t9

@@ -5,36 +5,36 @@
 dll_header 33, 1, 1
 dll_ctor   animseq_ctor
 dll_dtor   animseq_dtor
-dll_export animseq_func_98  # 0
-dll_export animseq_func_2C0  # 1
-dll_export animseq_func_324  # 2
-dll_export animseq_func_358  # 3
-dll_export animseq_func_3D0  # 4
-dll_export animseq_func_730C  # 5
-dll_export animseq_func_7974  # 6
-dll_export animseq_func_7B64  # 7
-dll_export animseq_func_7C6C  # 8
-dll_export animseq_func_7CF0  # 9
-dll_export animseq_func_8598  # 10
+dll_export animseqReset  # 0
+dll_export animseqQueueStart  # 1
+dll_export animseqSetFlag  # 2
+dll_export animseqGetFlag  # 3
+dll_export animseqUpdateActor  # 4
+dll_export animseqUpdateCamera  # 5
+dll_export animseqLoadActor  # 6
+dll_export animseqIndexCurves  # 7
+dll_export animseqFreeActor  # 8
+dll_export animseqUpdateAll  # 9
+dll_export animseqAttachObject  # 10
 dll_export animseq_func_88BC  # 11
 dll_export animseq_func_8878  # 12
 dll_export animseq_func_8884  # 13
 dll_export animseq_func_88A0  # 14
 dll_export animseq_func_88CC  # 15
 dll_export animseq_func_88E8  # 16
-dll_export animseq_func_8900  # 17
-dll_export animseq_func_906C  # 18
-dll_export animseq_func_65EC  # 19
-dll_export animseq_func_9358  # 20
-dll_export animseq_func_9440  # 21
+dll_export animseqPlay  # 17
+dll_export animseqStop  # 18
+dll_export animseqSetCamera  # 19
+dll_export animseqSetReplacement  # 20
+dll_export animseqJumpTo  # 21
 dll_export animseq_func_9458  # 22
 dll_export animseq_func_9474  # 23
 dll_export animseq_func_949C  # 24
 dll_export animseq_func_94B8  # 25
 dll_export animseq_func_94E0  # 26
 dll_export animseq_func_94FC  # 27
-dll_export animseq_func_394  # 28
-dll_export animseq_func_9524  # 29
+dll_export animseqSetTime  # 28
+dll_export animseqTurnToPlayer  # 29
 dll_export animseq_func_9E58  # 30
 dll_export animseq_func_9E88  # 31
 dll_export animseq_func_9F90  # 32
@@ -42,145 +42,145 @@ dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_func   animseq_func_98, 0x14
+got_func   animseqReset, 0x14
 got_import mmFree, 0x18
-got_import func_80010D50, 0x1C
+got_import joyGetPressed, 0x1C
 got_import D_8008C958, 0x20
-got_import func_8004D1D4, 0x24
+got_import mapWarp, 0x24
 got_import gDLL_screenfade, 0x28
 got_import gDLL_subtitles, 0x2C
 got_import gDLL_camcontrol, 0x30
 got_import sqrtf, 0x34
-got_import func_8002493C, 0x38
-got_import func_80024108, 0x3C
-got_import func_80025780, 0x40
-got_import func_80032B44, 0x44
-got_import func_8001B084, 0x48
+got_import objCalcAnimSpeed, 0x38
+got_import objAdvanceAnim, 0x3C
+got_import objHandleAnimEvents, 0x40
+got_import objLipSync, 0x44
+got_import modelTickMorphs, 0x48
 got_import gDLL_projgfx, 0x4C
-got_import func_80023D30, 0x50
-got_import func_80004464, 0x54
+got_import objSetAnim, 0x50
+got_import objGetWorldPosition, 0x54
 got_import gDLL_amsfx, 0x58
 got_import sinCosF_A, 0x5C
 got_import sinCosF_B, 0x60
-got_import func_80023914, 0x64
+got_import objGetPlayer, 0x64
 got_import gDLL_newday, 0x68
-got_import func_80034804, 0x6C
+got_import objFindJoint, 0x6C
 got_page   1, 0x70
-got_import func_800348A0, 0x74
-got_func   animseq_func_8598, 0x78
-got_import func_8001AF04, 0x7C
+got_import objFindTexture, 0x74
+got_func   animseqAttachObject, 0x78
+got_import modelSetMorph, 0x7C
 got_import gDLL_hud, 0x80
-got_import func_80000860, 0x84
+got_import envFxActionStart, 0x84
 got_import gDLL_amseq2, 0x88
 got_import gDLL_partfx, 0x8C
 got_import func_800007EC, 0x90
 got_import dllLoad, 0x94
 got_import dllFree, 0x98
 got_import func_8003F4A8, 0x9C
-got_import func_80014670, 0xA0
-got_func   animseq_func_9524, 0xA4
-got_import func_80057F1C, 0xA8
+got_import bitTableSet, 0xA0
+got_func   animseqTurnToPlayer, 0xA4
+got_import hitTrackGetHeights, 0xA8
 got_import gDLL_curves, 0xAC
-got_import func_80004C5C, 0xB0
+got_import curveEvalHermite, 0xB0
 got_import arctan2f, 0xB4
-got_import func_80004CE8, 0xB8
-got_import func_8000598C, 0xBC
-got_import func_8000FB1C, 0xC0
-got_import func_80031700, 0xC4
-got_import func_80031864, 0xC8
-got_import func_8003168C, 0xCC
+got_import curveCoefHermite, 0xB8
+got_import curveSample3, 0xBC
+got_import timerIsFinished, 0xC0
+got_import objSendMessageToAll, 0xC4
+got_import objSendMessageInRange, 0xC8
+got_import objSendMessage, 0xCC
 got_import bzero, 0xD0
-got_func   animseq_func_65EC, 0xD4
-got_import func_80023A18, 0xD8
+got_func   animseqSetCamera, 0xD4
+got_import objSetModelNo, 0xD8
 got_import func_80048498, 0xDC
 got_import gDLL_gameplay, 0xE0
-got_import func_800013BC, 0xE4
-got_import func_80016298, 0xE8
-got_import func_80003B70, 0xEC
-got_import func_8000F64C, 0xF0
-got_import func_8000F6CC, 0xF4
+got_import camEnableShakeOffset, 0xE4
+got_import vec3fDistanceXZ, 0xE8
+got_import camSetShake, 0xEC
+got_import timerStart, 0xF0
+got_import timerPlaySound, 0xF4
 got_import D_8008C950, 0xF8
 got_func   animseq_func_8878, 0xFC
-got_import func_800126E0, 0x100
-got_func   animseq_func_7B64, 0x104
-got_import func_80021150, 0x108
-got_func   animseq_func_3D0, 0x10C
-got_import func_800211B4, 0x110
+got_import queueReadFilePart, 0x100
+got_func   animseqIndexCurves, 0x104
+got_import objGetList, 0x108
+got_func   animseqUpdateActor, 0x10C
+got_import objFindByPlacementId, 0x110
 got_import func_8002394C, 0x114
-got_func   animseq_func_906C, 0x118
-got_import func_800233F4, 0x11C
-got_import func_800213EC, 0x120
-got_func   animseq_func_2C0, 0x124
-got_import func_80022338, 0x128
-got_import func_80031DD8, 0x12C
+got_func   animseqStop, 0x118
+got_import objNewPlacement, 0x11C
+got_import objCreate, 0x120
+got_func   animseqQueueStart, 0x124
+got_import objDelete, 0x128
+got_import objGetAngleTo, 0x12C
 got_import func_800349B0, 0x130
 dll_gp_relocs
     .word animseq_ctor
     .word animseq_dtor
-    .word animseq_func_98
-    .word animseq_func_2C0
-    .word animseq_func_324
-    .word animseq_func_358
-    .word animseq_func_394
-    .word animseq_func_3D0
-    .word animseq_func_15FC
-    .word animseq_func_1A04
-    .word animseq_func_1C04
-    .word animseq_func_2760
-    .word animseq_func_2EB4
-    .word animseq_func_2FE8
-    .word animseq_func_3170
-    .word animseq_func_32B0
-    .word animseq_func_3414
-    .word animseq_func_3614
-    .word animseq_func_4158
-    .word animseq_func_422C
-    .word animseq_func_4698
-    .word animseq_func_495C
-    .word animseq_func_4B20
-    .word animseq_func_4BAC
-    .word animseq_func_4FC4
-    .word animseq_func_51E0
-    .word animseq_func_5698
-    .word animseq_func_57A4
-    .word animseq_func_5A48
-    .word animseq_func_5D78
-    .word animseq_func_5E50
-    .word animseq_func_60AC
-    .word animseq_func_65EC
-    .word animseq_func_6620
-    .word animseq_func_6EBC
-    .word animseq_func_6F3C
-    .word animseq_func_71C0
-    .word animseq_func_72E0
-    .word animseq_func_730C
-    .word animseq_func_7974
-    .word animseq_func_7C6C
-    .word animseq_func_7CF0
-    .word animseq_func_81F8
-    .word animseq_func_8598
+    .word animseqReset
+    .word animseqQueueStart
+    .word animseqSetFlag
+    .word animseqGetFlag
+    .word animseqSetTime
+    .word animseqUpdateActor
+    .word animseqRunEvents
+    .word animseqPlaceObject
+    .word animseqApplyCurves
+    .word animseqSkipTo
+    .word animseqFindEvent
+    .word animseqToggleObject
+    .word animseqApplyRequests
+    .word animseqUpdateSounds
+    .word animseqStart
+    .word animseqDoEvent
+    .word animseqFreeSoundSlot
+    .word animseqRunQueued
+    .word animseqAnimateObject
+    .word animseqFindCondition
+    .word animseqSnapToGround
+    .word animseqFindGround
+    .word animseqFollowPath
+    .word animseqPathPosition
+    .word animseqPathInit
+    .word animseqPathSeek
+    .word animseqPathMeasure
+    .word animseqCheckButton
+    .word animseqCheckCondition
+    .word animseqRunCommands
+    .word animseqSetCamera
+    .word animseqDoAction
+    .word animseqGetCurve
+    .word animseqEvalCurve
+    .word animseqEndActor
+    .word animseqSetCameraActor
+    .word animseqUpdateCamera
+    .word animseqLoadActor
+    .word animseqFreeActor
+    .word animseqUpdateAll
+    .word animseqFindObject
+    .word animseqAttachObject
     .word animseq_func_8884
     .word animseq_func_88A0
-    .word animseq_func_8900
-    .word animseq_func_906C
-    .word animseq_func_9358
-    .word animseq_func_93A0
+    .word animseqPlay
+    .word animseqStop
+    .word animseqSetReplacement
+    .word animseqTakeReplacement
     .word animseq_func_9458
     .word animseq_func_9474
     .word animseq_func_949C
     .word animseq_func_94B8
     .word animseq_func_94E0
     .word animseq_func_94FC
-    .word animseq_func_9524
-    .word animseq_func_9B70
-    .word animseq_func_9BC0
-    .word animseq_func_9C08
-    .word animseq_func_9C94
-    .word animseq_func_9CE8
-    .word animseq_func_9DD4
+    .word animseqTurnToPlayer
+    .word animseqResetHead
+    .word animseqClearObjects
+    .word animseqGetPartner
+    .word animseqAddObject
+    .word animseqStartTalkCamera
+    .word animseqEndTalkCamera
     .word animseq_func_9E58
     .word animseq_func_9E88
-    .word animseq_func_9EC8
+    .word animseqTurnSpine
     .word animseq_func_9F90
 dll_data_relocs
 dll_got_end
@@ -201,7 +201,7 @@ glabel animseq_ctor
 /* 0028 */ jalr   $t9
 /* 002C */ or     $a2, $zero, $zero
 /* 0030 */ lw     $gp, 0x18($sp)
-/* 0034 */ lw     $t9, GOT_animseq_func_98($gp)
+/* 0034 */ lw     $t9, GOT_animseqReset($gp)
 /* 0038 */ lw     $at, GOT_bss($gp)
 /* 003C */ jalr   $t9
 /* 0040 */ sw     $v0, %lo(bss_5D8)($at)
@@ -229,8 +229,9 @@ glabel animseq_dtor
 /* 0090 */ jr     $ra
 /* 0094 */ nop
 
+# Clears the tables of the 45 sequence slots.
 # export 0
-glabel animseq_func_98
+glabel animseqReset
 /* 0098 */ lui    $gp, 0x0
 /* 009C */ ori    $gp, $gp, 0x0
 /* 00A0 */ nop
@@ -371,8 +372,9 @@ glabel animseq_func_98
 /* 02B8 */ jr     $ra
 /* 02BC */ addiu  $sp, $sp, 0x18
 
+# Remembers a slot, a value and a time in a list of 16.
 # export 1
-glabel animseq_func_2C0
+glabel animseqQueueStart
 /* 02C0 */ lui    $gp, 0x0
 /* 02C4 */ ori    $gp, $gp, 0x0
 /* 02C8 */ nop
@@ -400,8 +402,9 @@ glabel animseq_func_2C0
 /* 031C */ jr     $ra
 /* 0320 */ nop
 
+# Sets a byte of a slot.
 # export 2
-glabel animseq_func_324
+glabel animseqSetFlag
 /* 0324 */ lui    $gp, 0x0
 /* 0328 */ ori    $gp, $gp, 0x0
 /* 032C */ nop
@@ -417,8 +420,9 @@ glabel animseq_func_324
 /* 0350 */ jr     $ra
 /* 0354 */ nop
 
+# Reads the byte of a slot.
 # export 3
-glabel animseq_func_358
+glabel animseqGetFlag
 /* 0358 */ lui    $gp, 0x0
 /* 035C */ ori    $gp, $gp, 0x0
 /* 0360 */ nop
@@ -437,8 +441,9 @@ glabel animseq_func_358
 /* 038C */ jr     $ra
 /* 0390 */ nop
 
+# Asks for a jump of a slot to a frame.
 # export 28
-glabel animseq_func_394
+glabel animseqSetTime
 /* 0394 */ lui    $gp, 0x0
 /* 0398 */ ori    $gp, $gp, 0x0
 /* 039C */ nop
@@ -455,8 +460,9 @@ glabel animseq_func_394
 /* 03C8 */ jr     $ra
 /* 03CC */ nop
 
+# Runs one actor of a sequence: events, conditions, curves, position, sounds.
 # export 4
-glabel animseq_func_3D0
+glabel animseqUpdateActor
 /* 03D0 */ lui    $gp, 0x0
 /* 03D4 */ ori    $gp, $gp, 0x0
 /* 03D8 */ nop
@@ -512,7 +518,7 @@ glabel animseq_func_3D0
 /* 049C */ lbu    $t4, 0x0($t3)
 /* 04A0 */ bnel   $t4, $zero, .L4C8
 /* 04A4 */ lbu    $t6, 0x8B($s0)
-/* 04A8 */ lw     $t9, GOT_func_80010D50($gp)
+/* 04A8 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 04AC */ or     $a0, $zero, $zero
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
@@ -577,7 +583,7 @@ glabel animseq_func_3D0
 /* 0594 */ lh     $a0, %lo(bss_9C)($a0)
 /* 0598 */ beq    $a0, $at, .L5B8
 /* 059C */ nop
-/* 05A0 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 05A0 */ lw     $t9, GOT_mapWarp($gp)
 /* 05A4 */ or     $a1, $zero, $zero
 /* 05A8 */ jalr   $t9
 /* 05AC */ nop
@@ -597,7 +603,7 @@ glabel animseq_func_3D0
 /* 05DC */ lw     $t9, GOT_text($gp)
 /* 05E0 */ or     $a0, $s5, $zero
 /* 05E4 */ lw     $a1, 0xD0($sp)
-/* 05E8 */ addiu  $t9, $t9, %lo(animseq_func_71C0)
+/* 05E8 */ addiu  $t9, $t9, %lo(animseqEndActor)
 /* 05EC */ jalr   $t9
 /* 05F0 */ or     $a2, $s0, $zero
 /* 05F4 */ lw     $gp, 0x74($sp)
@@ -613,7 +619,7 @@ glabel animseq_func_3D0
 /* 0618 */ lw     $t9, GOT_text($gp)
 /* 061C */ lw     $a1, 0xD0($sp)
 /* 0620 */ or     $a2, $s0, $zero
-/* 0624 */ addiu  $t9, $t9, %lo(animseq_func_15FC)
+/* 0624 */ addiu  $t9, $t9, %lo(animseqRunEvents)
 /* 0628 */ jalr   $t9
 /* 062C */ lw     $a3, 0xCC($sp)
 /* 0630 */ lw     $gp, 0x74($sp)
@@ -640,7 +646,7 @@ glabel animseq_func_3D0
 /* 0680 */ lw     $t9, GOT_text($gp)
 /* 0684 */ or     $a0, $s5, $zero
 /* 0688 */ lw     $a1, 0xD0($sp)
-/* 068C */ addiu  $t9, $t9, %lo(animseq_func_71C0)
+/* 068C */ addiu  $t9, $t9, %lo(animseqEndActor)
 /* 0690 */ jalr   $t9
 /* 0694 */ or     $a2, $s0, $zero
 /* 0698 */ lw     $gp, 0x74($sp)
@@ -656,7 +662,7 @@ glabel animseq_func_3D0
 /* 06BC */ lw     $t9, GOT_text($gp)
 /* 06C0 */ lw     $a1, 0xD0($sp)
 /* 06C4 */ or     $a2, $s0, $zero
-/* 06C8 */ addiu  $t9, $t9, %lo(animseq_func_15FC)
+/* 06C8 */ addiu  $t9, $t9, %lo(animseqRunEvents)
 /* 06CC */ jalr   $t9
 /* 06D0 */ lw     $a3, 0xCC($sp)
 /* 06D4 */ b      .L750
@@ -695,7 +701,7 @@ glabel animseq_func_3D0
 /* 0750 */ lw     $t9, GOT_text($gp)
 /* 0754 */ or     $a0, $s5, $zero
 /* 0758 */ lw     $a1, 0xD0($sp)
-/* 075C */ addiu  $t9, $t9, %lo(animseq_func_1C04)
+/* 075C */ addiu  $t9, $t9, %lo(animseqApplyCurves)
 /* 0760 */ or     $a2, $s0, $zero
 /* 0764 */ jalr   $t9
 /* 0768 */ lh     $a3, 0x64($s0)
@@ -706,7 +712,7 @@ glabel animseq_func_3D0
 /* 077C */ lw     $t9, GOT_text($gp)
 /* 0780 */ or     $a1, $s5, $zero
 /* 0784 */ or     $a2, $s0, $zero
-/* 0788 */ addiu  $t9, $t9, %lo(animseq_func_4698)
+/* 0788 */ addiu  $t9, $t9, %lo(animseqAnimateObject)
 /* 078C */ jalr   $t9
 /* 0790 */ or     $a3, $zero, $zero
 /* 0794 */ lw     $gp, 0x74($sp)
@@ -714,7 +720,7 @@ glabel animseq_func_3D0
 /* 0798 */ lw     $t9, GOT_text($gp)
 /* 079C */ or     $a0, $s5, $zero
 /* 07A0 */ or     $a1, $s0, $zero
-/* 07A4 */ addiu  $t9, $t9, %lo(animseq_func_4FC4)
+/* 07A4 */ addiu  $t9, $t9, %lo(animseqFollowPath)
 /* 07A8 */ jalr   $t9
 /* 07AC */ nop
 /* 07B0 */ lb     $t7, 0x86($s0)
@@ -725,7 +731,7 @@ glabel animseq_func_3D0
 /* 07C4 */ lw     $t9, GOT_text($gp)
 /* 07C8 */ or     $a0, $s5, $zero
 /* 07CC */ lw     $a1, 0xCC($sp)
-/* 07D0 */ addiu  $t9, $t9, %lo(animseq_func_4B20)
+/* 07D0 */ addiu  $t9, $t9, %lo(animseqSnapToGround)
 /* 07D4 */ jalr   $t9
 /* 07D8 */ nop
 /* 07DC */ lw     $gp, 0x74($sp)
@@ -738,7 +744,7 @@ glabel animseq_func_3D0
 /* 07F4 */ lw     $t9, GOT_text($gp)
 /* 07F8 */ sh     $t1, 0x0($s5)
 /* 07FC */ lw     $a1, 0xD0($sp)
-/* 0800 */ addiu  $t9, $t9, %lo(animseq_func_1A04)
+/* 0800 */ addiu  $t9, $t9, %lo(animseqPlaceObject)
 /* 0804 */ jalr   $t9
 /* 0808 */ nop
 /* 080C */ lw     $v0, 0x0($s0)
@@ -806,7 +812,7 @@ glabel animseq_func_3D0
 /* 08F0 */ or     $a2, $s0, $zero
 /* 08F4 */ sh     $t0, 0x64($s0)
 /* 08F8 */ lh     $t3, 0x64($s0)
-/* 08FC */ addiu  $t9, $t9, %lo(animseq_func_2EB4)
+/* 08FC */ addiu  $t9, $t9, %lo(animseqFindEvent)
 /* 0900 */ sh     $t3, 0x66($s0)
 /* 0904 */ jalr   $t9
 /* 0908 */ lw     $a1, 0xD0($sp)
@@ -823,7 +829,7 @@ glabel animseq_func_3D0
 /* 092C */ lw     $t9, GOT_text($gp)
 /* 0930 */ or     $a0, $s0, $zero
 /* 0934 */ lw     $a1, 0xDC($sp)
-/* 0938 */ addiu  $t9, $t9, %lo(animseq_func_32B0)
+/* 0938 */ addiu  $t9, $t9, %lo(animseqUpdateSounds)
 /* 093C */ jalr   $t9
 /* 0940 */ nop
 /* 0944 */ lw     $gp, 0x74($sp)
@@ -897,7 +903,7 @@ glabel animseq_func_3D0
 /* 0A40 */ lw     $t9, GOT_text($gp)
 /* 0A44 */ addiu  $t3, $v0, -0x1
 /* 0A48 */ sh     $t3, 0x66($s0)
-/* 0A4C */ addiu  $t9, $t9, %lo(animseq_func_2760)
+/* 0A4C */ addiu  $t9, $t9, %lo(animseqSkipTo)
 /* 0A50 */ jalr   $t9
 /* 0A54 */ lw     $a1, 0xD0($sp)
 /* 0A58 */ lw     $gp, 0x74($sp)
@@ -912,7 +918,7 @@ glabel animseq_func_3D0
 /* 0A78 */ lw     $t9, GOT_text($gp)
 /* 0A7C */ addiu  $t6, $t6, %lo(bss_A8)
 /* 0A80 */ addu   $t7, $t4, $t6
-/* 0A84 */ addiu  $t9, $t9, %lo(animseq_func_4698)
+/* 0A84 */ addiu  $t9, $t9, %lo(animseqAnimateObject)
 /* 0A88 */ lb     $a3, 0x0($t7)
 /* 0A8C */ or     $a0, $t5, $zero
 /* 0A90 */ jalr   $t9
@@ -925,7 +931,7 @@ glabel animseq_func_3D0
 /* 0AA8 */ lw     $t9, GOT_text($gp)
 /* 0AAC */ or     $a0, $s5, $zero
 /* 0AB0 */ lw     $a1, 0xD0($sp)
-/* 0AB4 */ addiu  $t9, $t9, %lo(animseq_func_3170)
+/* 0AB4 */ addiu  $t9, $t9, %lo(animseqApplyRequests)
 /* 0AB8 */ jalr   $t9
 /* 0ABC */ or     $a2, $s0, $zero
 /* 0AC0 */ lbu    $t9, 0x8B($s0)
@@ -936,7 +942,7 @@ glabel animseq_func_3D0
 /* 0AD4 */ lw     $t9, GOT_text($gp)
 /* 0AD8 */ or     $a0, $s5, $zero
 /* 0ADC */ or     $a1, $s6, $zero
-/* 0AE0 */ addiu  $t9, $t9, %lo(animseq_func_3414)
+/* 0AE0 */ addiu  $t9, $t9, %lo(animseqStart)
 /* 0AE4 */ or     $a2, $s0, $zero
 /* 0AE8 */ lw     $a3, 0xCC($sp)
 /* 0AEC */ jalr   $t9
@@ -971,7 +977,7 @@ glabel animseq_func_3D0
 /* 0B54 */ lw     $t9, GOT_text($gp)
 /* 0B58 */ or     $a0, $s0, $zero
 /* 0B5C */ or     $a1, $s5, $zero
-/* 0B60 */ addiu  $t9, $t9, %lo(animseq_func_495C)
+/* 0B60 */ addiu  $t9, $t9, %lo(animseqFindCondition)
 /* 0B64 */ jalr   $t9
 /* 0B68 */ nop
 /* 0B6C */ bltz   $v0, .LB8C
@@ -1029,7 +1035,7 @@ glabel animseq_func_3D0
 /* 0C2C */ lw     $t9, GOT_text($gp)
 /* 0C30 */ addiu  $a0, $v0, -0x1
 /* 0C34 */ or     $a1, $s0, $zero
-/* 0C38 */ addiu  $t9, $t9, %lo(animseq_func_5E50)
+/* 0C38 */ addiu  $t9, $t9, %lo(animseqCheckCondition)
 /* 0C3C */ jalr   $t9
 /* 0C40 */ lw     $a2, 0xCC($sp)
 /* 0C44 */ bnez   $v0, .LC54
@@ -1066,7 +1072,7 @@ glabel animseq_func_3D0
 /* 0CB0 */ lw     $t9, GOT_text($gp)
 /* 0CB4 */ or     $s3, $v0, $zero
 /* 0CB8 */ lw     $a1, 0xD0($sp)
-/* 0CBC */ addiu  $t9, $t9, %lo(animseq_func_1C04)
+/* 0CBC */ addiu  $t9, $t9, %lo(animseqApplyCurves)
 /* 0CC0 */ jalr   $t9
 /* 0CC4 */ or     $a3, $v0, $zero
 /* 0CC8 */ lwc1   $f8, 0xC($s5)
@@ -1107,7 +1113,7 @@ glabel animseq_func_3D0
 /* 0D54 */ lw     $t9, GOT_text($gp)
 /* 0D58 */ or     $a0, $s0, $zero
 /* 0D5C */ addiu  $a1, $zero, 0xD
-/* 0D60 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 0D60 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 0D64 */ jalr   $t9
 /* 0D68 */ lh     $a2, 0x66($s0)
 /* 0D6C */ lw     $gp, 0x74($sp)
@@ -1116,7 +1122,7 @@ glabel animseq_func_3D0
 /* 0D78 */ lw     $t9, GOT_text($gp)
 /* 0D7C */ lwc1   $f18, 0x8($t0)
 /* 0D80 */ addiu  $a1, $zero, 0xB
-/* 0D84 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 0D84 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 0D88 */ lh     $a2, 0x66($s0)
 /* 0D8C */ jalr   $t9
 /* 0D90 */ add.s  $f30, $f0, $f18
@@ -1135,7 +1141,7 @@ glabel animseq_func_3D0
 /* 0DBC */ lw     $t9, GOT_text($gp)
 /* 0DC0 */ addiu  $t6, $v0, 0x1
 /* 0DC4 */ sh     $t6, 0x64($s0)
-/* 0DC8 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 0DC8 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 0DCC */ lh     $a2, 0x64($s0)
 /* 0DD0 */ or     $a0, $s0, $zero
 /* 0DD4 */ addiu  $a1, $zero, 0xD
@@ -1147,7 +1153,7 @@ glabel animseq_func_3D0
 /* 0DEC */ lw     $t9, GOT_text($gp)
 /* 0DF0 */ lwc1   $f6, 0x8($t7)
 /* 0DF4 */ addiu  $a1, $zero, 0xB
-/* 0DF8 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 0DF8 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 0DFC */ lh     $a2, 0x64($s0)
 /* 0E00 */ jalr   $t9
 /* 0E04 */ add.s  $f26, $f0, $f6
@@ -1182,7 +1188,7 @@ glabel animseq_func_3D0
 /* 0E78 */ lw     $gp, 0x74($sp)
 /* 0E7C */ mfc1   $a1, $f0
 /* 0E80 */ lw     $a0, 0xD0($sp)
-/* 0E84 */ lw     $t9, GOT_func_8002493C($gp)
+/* 0E84 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 0E88 */ addiu  $a2, $sp, 0xB4
 /* 0E8C */ jalr   $t9
 /* 0E90 */ nop
@@ -1191,7 +1197,7 @@ glabel animseq_func_3D0
 /* 0E9C */ lw     $t9, GOT_text($gp)
 /* 0EA0 */ lh     $a2, 0x64($s0)
 /* 0EA4 */ or     $a0, $s0, $zero
-/* 0EA8 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 0EA8 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 0EAC */ addiu  $a1, $zero, 0x9
 /* 0EB0 */ jalr   $t9
 /* 0EB4 */ addiu  $a2, $a2, -0x1
@@ -1205,7 +1211,7 @@ glabel animseq_func_3D0
 /* 0ED0 */ lw     $t9, GOT_text($gp)
 /* 0ED4 */ or     $a0, $s0, $zero
 /* 0ED8 */ addiu  $a1, $zero, 0x9
-/* 0EDC */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 0EDC */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 0EE0 */ jalr   $t9
 /* 0EE4 */ addiu  $a2, $v0, -0x1
 /* 0EE8 */ lw     $gp, 0x74($sp)
@@ -1219,7 +1225,7 @@ glabel animseq_func_3D0
 /* 0F04 */ lw     $t1, 0xD0($sp)
 /* 0F08 */ beqz   $t5, .L1034
 /* 0F0C */ lwc1   $f4, 0xB4($sp)
-/* 0F10 */ lw     $t9, GOT_func_80024108($gp)
+/* 0F10 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0F14 */ mfc1   $a2, $f20
 /* 0F18 */ addiu  $s2, $s0, 0xFC
 /* 0F1C */ or     $a3, $s2, $zero
@@ -1228,7 +1234,7 @@ glabel animseq_func_3D0
 /* 0F28 */ lw     $gp, 0x74($sp)
 /* 0F2C */ mfc1   $a1, $f20
 /* 0F30 */ lw     $a0, 0xD0($sp)
-/* 0F34 */ lw     $t9, GOT_func_80025780($gp)
+/* 0F34 */ lw     $t9, GOT_objHandleAnimEvents($gp)
 /* 0F38 */ or     $a2, $s2, $zero
 /* 0F3C */ or     $a3, $zero, $zero
 /* 0F40 */ jalr   $t9
@@ -1243,13 +1249,13 @@ glabel animseq_func_3D0
 /* 0F64 */ andi   $t2, $t7, 0x1
 /* 0F68 */ beqz   $t2, .LF84
 /* 0F6C */ nop
-/* 0F70 */ lw     $t9, GOT_func_80032B44($gp)
+/* 0F70 */ lw     $t9, GOT_objLipSync($gp)
 /* 0F74 */ lw     $a0, 0xD0($sp)
 /* 0F78 */ jalr   $t9
 /* 0F7C */ nop
 /* 0F80 */ lw     $gp, 0x74($sp)
 .LF84:
-/* 0F84 */ lw     $t9, GOT_func_8001B084($gp)
+/* 0F84 */ lw     $t9, GOT_modelTickMorphs($gp)
 /* 0F88 */ mfc1   $a1, $f20
 /* 0F8C */ lw     $a0, 0xBC($sp)
 /* 0F90 */ jalr   $t9
@@ -1268,7 +1274,7 @@ glabel animseq_func_3D0
 /* 0FC4 */ lw     $t9, GOT_text($gp)
 /* 0FC8 */ lh     $a2, 0x64($s0)
 /* 0FCC */ addiu  $a1, $zero, 0xA
-/* 0FD0 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 0FD0 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 0FD4 */ jalr   $t9
 /* 0FD8 */ addiu  $a2, $a2, -0x1
 /* 0FDC */ lw     $gp, 0x74($sp)
@@ -1380,7 +1386,7 @@ glabel animseq_func_3D0
 /* 1150 */ or     $a3, $zero, $zero
 /* 1154 */ addiu  $t8, $t2, 0x1
 /* 1158 */ sh     $t8, 0x72($s0)
-/* 115C */ addiu  $t9, $t9, %lo(animseq_func_3614)
+/* 115C */ addiu  $t9, $t9, %lo(animseqDoEvent)
 /* 1160 */ sw     $zero, 0x10($sp)
 /* 1164 */ jalr   $t9
 /* 1168 */ lw     $a1, 0xBC($sp)
@@ -1391,7 +1397,7 @@ glabel animseq_func_3D0
 /* 1178 */ lw     $t9, GOT_text($gp)
 /* 117C */ or     $a0, $s5, $zero
 /* 1180 */ or     $a1, $s6, $zero
-/* 1184 */ addiu  $t9, $t9, %lo(animseq_func_4924)
+/* 1184 */ addiu  $t9, $t9, %lo(animseqGetActor)
 /* 1188 */ jalr   $t9
 /* 118C */ or     $a2, $s7, $zero
 /* 1190 */ b      .L119C
@@ -1418,7 +1424,7 @@ glabel animseq_func_3D0
 /* 11D8 */ lw     $t9, GOT_text($gp)
 /* 11DC */ or     $a0, $s5, $zero
 /* 11E0 */ or     $a1, $v0, $zero
-/* 11E4 */ addiu  $t9, $t9, %lo(animseq_func_5D78)
+/* 11E4 */ addiu  $t9, $t9, %lo(animseqCheckButton)
 /* 11E8 */ jalr   $t9
 /* 11EC */ or     $a2, $s0, $zero
 /* 11F0 */ beqz   $v0, .L1254
@@ -1466,7 +1472,7 @@ glabel animseq_func_3D0
 /* 1288 */ lw     $t9, GOT_text($gp)
 /* 128C */ addiu  $t8, $t8, %lo(bss_A8)
 /* 1290 */ addu   $t1, $t2, $t8
-/* 1294 */ addiu  $t9, $t9, %lo(animseq_func_4698)
+/* 1294 */ addiu  $t9, $t9, %lo(animseqAnimateObject)
 /* 1298 */ lb     $a3, 0x0($t1)
 /* 129C */ or     $a1, $s5, $zero
 /* 12A0 */ jalr   $t9
@@ -1480,7 +1486,7 @@ glabel animseq_func_3D0
 /* 12B8 */ lw     $t9, GOT_text($gp)
 /* 12BC */ or     $a0, $s5, $zero
 /* 12C0 */ lw     $a1, 0xD0($sp)
-/* 12C4 */ addiu  $t9, $t9, %lo(animseq_func_3268)
+/* 12C4 */ addiu  $t9, $t9, %lo(animseqTakeJump)
 /* 12C8 */ jalr   $t9
 /* 12CC */ or     $a2, $s0, $zero
 /* 12D0 */ lw     $gp, 0x74($sp)
@@ -1509,7 +1515,7 @@ glabel animseq_func_3D0
 /* 1324 */ lw     $t9, GOT_text($gp)
 /* 1328 */ or     $a0, $s5, $zero
 /* 132C */ or     $a1, $s0, $zero
-/* 1330 */ addiu  $t9, $t9, %lo(animseq_func_4FC4)
+/* 1330 */ addiu  $t9, $t9, %lo(animseqFollowPath)
 /* 1334 */ jalr   $t9
 /* 1338 */ nop
 /* 133C */ lb     $t2, 0x86($s0)
@@ -1520,7 +1526,7 @@ glabel animseq_func_3D0
 /* 1350 */ lw     $t9, GOT_text($gp)
 /* 1354 */ or     $a0, $s5, $zero
 /* 1358 */ lw     $a1, 0xCC($sp)
-/* 135C */ addiu  $t9, $t9, %lo(animseq_func_4B20)
+/* 135C */ addiu  $t9, $t9, %lo(animseqSnapToGround)
 /* 1360 */ jalr   $t9
 /* 1364 */ nop
 /* 1368 */ lw     $gp, 0x74($sp)
@@ -1533,7 +1539,7 @@ glabel animseq_func_3D0
 /* 1380 */ sh     $t9, 0x0($s5)
 /* 1384 */ lw     $t9, GOT_text($gp)
 /* 1388 */ lw     $a1, 0xD0($sp)
-/* 138C */ addiu  $t9, $t9, %lo(animseq_func_1A04)
+/* 138C */ addiu  $t9, $t9, %lo(animseqPlaceObject)
 /* 1390 */ jalr   $t9
 /* 1394 */ nop
 /* 1398 */ lw     $gp, 0x74($sp)
@@ -1541,7 +1547,7 @@ glabel animseq_func_3D0
 /* 13A0 */ lw     $a1, 0xD0($sp)
 /* 13A4 */ lw     $t9, GOT_text($gp)
 /* 13A8 */ or     $a2, $zero, $zero
-/* 13AC */ addiu  $t9, $t9, %lo(animseq_func_422C)
+/* 13AC */ addiu  $t9, $t9, %lo(animseqRunQueued)
 /* 13B0 */ jalr   $t9
 /* 13B4 */ nop
 /* 13B8 */ lw     $gp, 0x74($sp)
@@ -1569,7 +1575,7 @@ glabel animseq_func_3D0
 /* 140C */ addu   $v0, $t7, $t2
 /* 1410 */ lh     $t8, 0x6($v0)
 /* 1414 */ lh     $t1, 0x4($v0)
-/* 1418 */ addiu  $t9, $t9, %lo(animseq_func_60AC)
+/* 1418 */ addiu  $t9, $t9, %lo(animseqRunCommands)
 /* 141C */ lw     $a3, 0x0($v0)
 /* 1420 */ or     $a0, $s5, $zero
 /* 1424 */ lw     $a1, 0xD0($sp)
@@ -1587,7 +1593,7 @@ glabel animseq_func_3D0
 /* 1450 */ lw     $t9, GOT_text($gp)
 /* 1454 */ or     $a0, $s5, $zero
 /* 1458 */ or     $a1, $s6, $zero
-/* 145C */ addiu  $t9, $t9, %lo(animseq_func_4924)
+/* 145C */ addiu  $t9, $t9, %lo(animseqGetActor)
 /* 1460 */ jalr   $t9
 /* 1464 */ or     $a2, $s7, $zero
 /* 1468 */ lw     $gp, 0x74($sp)
@@ -1607,7 +1613,7 @@ glabel animseq_func_3D0
 /* 149C */ lw     $t9, GOT_text($gp)
 /* 14A0 */ or     $a0, $s5, $zero
 /* 14A4 */ or     $a1, $s6, $zero
-/* 14A8 */ addiu  $t9, $t9, %lo(animseq_func_4924)
+/* 14A8 */ addiu  $t9, $t9, %lo(animseqGetActor)
 /* 14AC */ jalr   $t9
 /* 14B0 */ or     $a2, $s7, $zero
 /* 14B4 */ lw     $gp, 0x74($sp)
@@ -1615,7 +1621,7 @@ glabel animseq_func_3D0
 /* 14BC */ lw     $a1, 0xD0($sp)
 /* 14C0 */ lw     $t9, GOT_text($gp)
 /* 14C4 */ or     $a2, $s0, $zero
-/* 14C8 */ addiu  $t9, $t9, %lo(animseq_func_71C0)
+/* 14C8 */ addiu  $t9, $t9, %lo(animseqEndActor)
 /* 14CC */ jalr   $t9
 /* 14D0 */ nop
 /* 14D4 */ lw     $gp, 0x74($sp)
@@ -1698,7 +1704,8 @@ glabel animseq_func_3D0
 /* 15F4 */ jr     $ra
 /* 15F8 */ addiu  $sp, $sp, 0xD8
 
-glabel animseq_func_15FC
+# Runs all events of an actor up to the current frame.
+glabel animseqRunEvents
 /* 15FC */ lui    $gp, 0x0
 /* 1600 */ ori    $gp, $gp, 0x0
 /* 1604 */ nop
@@ -1780,7 +1787,7 @@ glabel animseq_func_15FC
 /* 1728 */ or     $a3, $zero, $zero
 /* 172C */ addu   $t7, $t4, $t5
 /* 1730 */ sh     $t7, 0x74($s2)
-/* 1734 */ addiu  $t9, $t9, %lo(animseq_func_3614)
+/* 1734 */ addiu  $t9, $t9, %lo(animseqDoEvent)
 /* 1738 */ sw     $s7, 0x10($sp)
 /* 173C */ jalr   $t9
 /* 1740 */ lw     $a1, 0x5C($sp)
@@ -1825,7 +1832,7 @@ glabel animseq_func_15FC
 /* 17C4 */ lw     $t9, GOT_text($gp)
 /* 17C8 */ lw     $a1, 0x5C($sp)
 /* 17CC */ or     $a2, $s6, $zero
-/* 17D0 */ addiu  $t9, $t9, %lo(animseq_func_3614)
+/* 17D0 */ addiu  $t9, $t9, %lo(animseqDoEvent)
 /* 17D4 */ addiu  $a3, $zero, 0x8
 /* 17D8 */ jalr   $t9
 /* 17DC */ sw     $s7, 0x10($sp)
@@ -1847,7 +1854,7 @@ glabel animseq_func_15FC
 /* 1814 */ lh     $t2, 0x6($v0)
 /* 1818 */ lh     $t4, 0x4($v0)
 /* 181C */ addiu  $t5, $zero, 0x1
-/* 1820 */ addiu  $t9, $t9, %lo(animseq_func_60AC)
+/* 1820 */ addiu  $t9, $t9, %lo(animseqRunCommands)
 /* 1824 */ sw     $t5, 0x1C($sp)
 /* 1828 */ lw     $a3, 0x0($v0)
 /* 182C */ or     $a0, $s3, $zero
@@ -1876,7 +1883,7 @@ glabel animseq_func_15FC
 /* 187C */ lw     $t9, GOT_text($gp)
 /* 1880 */ or     $a0, $s2, $zero
 /* 1884 */ or     $a1, $s4, $zero
-/* 1888 */ addiu  $t9, $t9, %lo(animseq_func_422C)
+/* 1888 */ addiu  $t9, $t9, %lo(animseqRunQueued)
 /* 188C */ jalr   $t9
 /* 1890 */ addiu  $a2, $zero, 0x1
 /* 1894 */ lw     $gp, 0x44($sp)
@@ -1891,7 +1898,7 @@ glabel animseq_func_15FC
 /* 18B4 */ lw     $t9, GOT_text($gp)
 /* 18B8 */ or     $a1, $s3, $zero
 /* 18BC */ or     $a2, $s2, $zero
-/* 18C0 */ addiu  $t9, $t9, %lo(animseq_func_4698)
+/* 18C0 */ addiu  $t9, $t9, %lo(animseqAnimateObject)
 /* 18C4 */ jalr   $t9
 /* 18C8 */ or     $a3, $zero, $zero
 /* 18CC */ lw     $gp, 0x44($sp)
@@ -1915,7 +1922,7 @@ glabel animseq_func_15FC
 /* 1904 */ lh     $t1, 0x6($v0)
 /* 1908 */ lh     $t2, 0x4($v0)
 /* 190C */ addiu  $t4, $zero, 0x1
-/* 1910 */ addiu  $t9, $t9, %lo(animseq_func_60AC)
+/* 1910 */ addiu  $t9, $t9, %lo(animseqRunCommands)
 /* 1914 */ sw     $t4, 0x1C($sp)
 /* 1918 */ lw     $a3, 0x0($v0)
 /* 191C */ or     $a0, $s3, $zero
@@ -1942,7 +1949,7 @@ glabel animseq_func_15FC
 /* 1968 */ lw     $t9, GOT_text($gp)
 /* 196C */ or     $a0, $s2, $zero
 /* 1970 */ or     $a1, $s4, $zero
-/* 1974 */ addiu  $t9, $t9, %lo(animseq_func_422C)
+/* 1974 */ addiu  $t9, $t9, %lo(animseqRunQueued)
 /* 1978 */ jalr   $t9
 /* 197C */ addiu  $a2, $zero, 0x1
 /* 1980 */ lw     $gp, 0x44($sp)
@@ -1955,7 +1962,7 @@ glabel animseq_func_15FC
 /* 1998 */ addiu  $at, $zero, -0x1
 /* 199C */ beql   $a1, $at, .L19CC
 /* 19A0 */ lh     $t9, 0x68($s2)
-/* 19A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 19A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 19A8 */ or     $a0, $s4, $zero
 /* 19AC */ addiu  $a2, $zero, 0x0
 /* 19B0 */ jalr   $t9
@@ -1981,7 +1988,8 @@ glabel animseq_func_15FC
 /* 19FC */ jr     $ra
 /* 1A00 */ addiu  $sp, $sp, 0x80
 
-glabel animseq_func_1A04
+# Gives position and turn of the actor to the object it plays.
+glabel animseqPlaceObject
 /* 1A04 */ lui    $gp, 0x0
 /* 1A08 */ ori    $gp, $gp, 0x0
 /* 1A0C */ nop
@@ -2103,12 +2111,12 @@ glabel animseq_func_1A04
 /* 1BB8 */ beqz   $t2, .L1BD4
 /* 1BBC */ nop
 /* 1BC0 */ lw     $t9, GOT_text($gp)
-/* 1BC4 */ addiu  $t9, $t9, %lo(animseq_func_72E0)
+/* 1BC4 */ addiu  $t9, $t9, %lo(animseqSetCameraActor)
 /* 1BC8 */ jalr   $t9
 /* 1BCC */ nop
 /* 1BD0 */ lw     $gp, 0x18($sp)
 .L1BD4:
-/* 1BD4 */ lw     $t9, GOT_func_80004464($gp)
+/* 1BD4 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 1BD8 */ or     $a0, $s0, $zero
 /* 1BDC */ addiu  $a1, $s0, 0x18
 /* 1BE0 */ addiu  $a2, $s0, 0x1C
@@ -2121,7 +2129,8 @@ glabel animseq_func_1A04
 /* 1BFC */ jr     $ra
 /* 1C00 */ nop
 
-glabel animseq_func_1C04
+# Position, turn, opacity, scale, head and light values from the curves at the current frame.
+glabel animseqApplyCurves
 /* 1C04 */ lui    $gp, 0x0
 /* 1C08 */ ori    $gp, $gp, 0x0
 /* 1C0C */ nop
@@ -2169,7 +2178,7 @@ glabel animseq_func_1C04
 /* 1CB0 */ lw     $t9, GOT_text($gp)
 /* 1CB4 */ addiu  $a1, $zero, 0x12
 /* 1CB8 */ lw     $a2, 0x6C($sp)
-/* 1CBC */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1CBC */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1CC0 */ jalr   $t9
 /* 1CC4 */ sw     $v0, 0x3C($sp)
 /* 1CC8 */ mtc1   $zero, $f10
@@ -2233,7 +2242,7 @@ glabel animseq_func_1C04
 /* 1DA0 */ lw     $t9, GOT_text($gp)
 /* 1DA4 */ or     $a0, $s1, $zero
 /* 1DA8 */ addiu  $a1, $zero, 0x7
-/* 1DAC */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1DAC */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1DB0 */ jalr   $t9
 /* 1DB4 */ lw     $a2, 0x6C($sp)
 /* 1DB8 */ lw     $gp, 0x20($sp)
@@ -2242,7 +2251,7 @@ glabel animseq_func_1C04
 /* 1DC4 */ lw     $at, GOT_ro($gp)
 /* 1DC8 */ lw     $t9, GOT_text($gp)
 /* 1DCC */ lwc1   $f18, %lo(ro_EC)($at)
-/* 1DD0 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1DD0 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1DD4 */ mul.s  $f4, $f0, $f18
 /* 1DD8 */ trunc.w.s $f6, $f4
 /* 1DDC */ mfc1   $t1, $f6
@@ -2256,7 +2265,7 @@ glabel animseq_func_1C04
 /* 1DFC */ lw     $at, GOT_ro($gp)
 /* 1E00 */ lw     $t9, GOT_text($gp)
 /* 1E04 */ lwc1   $f8, %lo(ro_F0)($at)
-/* 1E08 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1E08 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1E0C */ mul.s  $f10, $f0, $f8
 /* 1E10 */ trunc.w.s $f16, $f10
 /* 1E14 */ mfc1   $t3, $f16
@@ -2270,7 +2279,7 @@ glabel animseq_func_1C04
 /* 1E34 */ lw     $at, GOT_ro($gp)
 /* 1E38 */ lw     $t9, GOT_text($gp)
 /* 1E3C */ lwc1   $f18, %lo(ro_F4)($at)
-/* 1E40 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1E40 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1E44 */ mul.s  $f4, $f0, $f18
 /* 1E48 */ trunc.w.s $f6, $f4
 /* 1E4C */ mfc1   $t5, $f6
@@ -2284,7 +2293,7 @@ glabel animseq_func_1C04
 /* 1E6C */ lw     $t9, GOT_text($gp)
 /* 1E70 */ lw     $at, GOT_bss($gp)
 /* 1E74 */ lw     $a2, 0x6C($sp)
-/* 1E78 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1E78 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1E7C */ jalr   $t9
 /* 1E80 */ swc1   $f0, %lo(bss_5E0)($at)
 /* 1E84 */ lw     $gp, 0x20($sp)
@@ -2293,7 +2302,7 @@ glabel animseq_func_1C04
 /* 1E90 */ lw     $t9, GOT_text($gp)
 /* 1E94 */ lw     $at, GOT_bss($gp)
 /* 1E98 */ lw     $a2, 0x6C($sp)
-/* 1E9C */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1E9C */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1EA0 */ jalr   $t9
 /* 1EA4 */ swc1   $f0, %lo(bss_5E4)($at)
 /* 1EA8 */ lw     $gp, 0x20($sp)
@@ -2335,7 +2344,7 @@ glabel animseq_func_1C04
 /* 1F34 */ lw     $t9, GOT_text($gp)
 /* 1F38 */ or     $a0, $s1, $zero
 /* 1F3C */ addiu  $a1, $zero, 0xC
-/* 1F40 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1F40 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1F44 */ jalr   $t9
 /* 1F48 */ lw     $a2, 0x6C($sp)
 /* 1F4C */ lw     $gp, 0x20($sp)
@@ -2344,7 +2353,7 @@ glabel animseq_func_1C04
 /* 1F58 */ lw     $t9, GOT_text($gp)
 /* 1F5C */ lw     $at, GOT_bss($gp)
 /* 1F60 */ lw     $a2, 0x6C($sp)
-/* 1F64 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1F64 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1F68 */ jalr   $t9
 /* 1F6C */ swc1   $f0, %lo(bss_5E4)($at)
 /* 1F70 */ lw     $gp, 0x20($sp)
@@ -2353,7 +2362,7 @@ glabel animseq_func_1C04
 /* 1F7C */ lw     $t9, GOT_text($gp)
 /* 1F80 */ lw     $at, GOT_bss($gp)
 /* 1F84 */ lw     $a2, 0x6C($sp)
-/* 1F88 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1F88 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1F8C */ jalr   $t9
 /* 1F90 */ swc1   $f0, %lo(bss_5E8)($at)
 /* 1F94 */ lw     $gp, 0x20($sp)
@@ -2362,7 +2371,7 @@ glabel animseq_func_1C04
 /* 1FA0 */ lw     $at, GOT_ro($gp)
 /* 1FA4 */ lw     $t9, GOT_text($gp)
 /* 1FA8 */ lwc1   $f4, %lo(ro_F8)($at)
-/* 1FAC */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 1FAC */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 1FB0 */ mul.s  $f6, $f0, $f4
 /* 1FB4 */ trunc.w.s $f8, $f6
 /* 1FB8 */ mfc1   $t8, $f8
@@ -2410,7 +2419,7 @@ glabel animseq_func_1C04
 /* 2060 */ lwc1   $f8, 0x50($sp)
 /* 2064 */ lw     $at, GOT_bss($gp)
 /* 2068 */ lwc1   $f16, 0x58($sp)
-/* 206C */ lw     $t9, GOT_func_80023914($gp)
+/* 206C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 2070 */ lwc1   $f2, %lo(bss_5E8)($at)
 /* 2074 */ mul.s  $f4, $f2, $f0
 /* 2078 */ nop
@@ -2474,7 +2483,7 @@ glabel animseq_func_1C04
 /* 215C */ lw     $t9, GOT_text($gp)
 /* 2160 */ or     $a0, $s1, $zero
 /* 2164 */ addiu  $a1, $zero, 0xE
-/* 2168 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2168 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 216C */ jalr   $t9
 /* 2170 */ lw     $a2, 0x6C($sp)
 /* 2174 */ lb     $t9, 0x87($s1)
@@ -2518,7 +2527,7 @@ glabel animseq_func_1C04
 /* 21F8 */ lw     $t9, GOT_text($gp)
 /* 21FC */ or     $a0, $s1, $zero
 /* 2200 */ addiu  $a1, $zero, 0x3
-/* 2204 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2204 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2208 */ jalr   $t9
 /* 220C */ lw     $a2, 0x6C($sp)
 /* 2210 */ mtc1   $zero, $f6
@@ -2582,7 +2591,7 @@ glabel animseq_func_1C04
 /* 22E0 */ lw     $t9, GOT_text($gp)
 /* 22E4 */ or     $a0, $s1, $zero
 /* 22E8 */ addiu  $a1, $zero, 0x4
-/* 22EC */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 22EC */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 22F0 */ jalr   $t9
 /* 22F4 */ lw     $a2, 0x6C($sp)
 /* 22F8 */ lw     $gp, 0x20($sp)
@@ -2607,7 +2616,7 @@ glabel animseq_func_1C04
 /* 2340 */ lw     $t9, GOT_text($gp)
 /* 2344 */ or     $a0, $s1, $zero
 /* 2348 */ addiu  $a1, $zero, 0x5
-/* 234C */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 234C */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2350 */ jalr   $t9
 /* 2354 */ lw     $a2, 0x6C($sp)
 /* 2358 */ lw     $t1, 0x64($sp)
@@ -2621,7 +2630,7 @@ glabel animseq_func_1C04
 .L2378:
 /* 2378 */ beql   $t3, $zero, .L24F4
 /* 237C */ andi   $t3, $v0, 0x200
-/* 2380 */ lw     $t9, GOT_func_80034804($gp)
+/* 2380 */ lw     $t9, GOT_objFindJoint($gp)
 /* 2384 */ lw     $a0, 0x64($sp)
 /* 2388 */ or     $a1, $zero, $zero
 /* 238C */ jalr   $t9
@@ -2635,7 +2644,7 @@ glabel animseq_func_1C04
 /* 23AC */ lw     $t9, GOT_text($gp)
 /* 23B0 */ or     $a0, $s1, $zero
 /* 23B4 */ addiu  $a1, $zero, 0x1
-/* 23B8 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 23B8 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 23BC */ jalr   $t9
 /* 23C0 */ lw     $a2, 0x6C($sp)
 /* 23C4 */ lw     $gp, 0x20($sp)
@@ -2660,7 +2669,7 @@ glabel animseq_func_1C04
 /* 2408 */ lw     $t9, GOT_text($gp)
 /* 240C */ or     $a0, $s1, $zero
 /* 2410 */ addiu  $a1, $zero, 0x2
-/* 2414 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2414 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2418 */ jalr   $t9
 /* 241C */ lw     $a2, 0x6C($sp)
 /* 2420 */ lw     $gp, 0x20($sp)
@@ -2687,7 +2696,7 @@ glabel animseq_func_1C04
 /* 246C */ lw     $t9, GOT_text($gp)
 /* 2470 */ or     $a0, $s1, $zero
 /* 2474 */ or     $a1, $zero, $zero
-/* 2478 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2478 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 247C */ jalr   $t9
 /* 2480 */ lw     $a2, 0x6C($sp)
 /* 2484 */ lw     $gp, 0x20($sp)
@@ -2714,7 +2723,7 @@ glabel animseq_func_1C04
 /* 24D0 */ srl    $t9, $a2, 12
 /* 24D4 */ or     $a2, $t9, $zero
 /* 24D8 */ lw     $t9, GOT_page1($gp)
-/* 24DC */ addiu  $t9, $t9, %lo(animseq_func_9EC8)
+/* 24DC */ addiu  $t9, $t9, %lo(animseqTurnSpine)
 /* 24E0 */ jalr   $t9
 /* 24E4 */ nop
 /* 24E8 */ lw     $gp, 0x20($sp)
@@ -2725,7 +2734,7 @@ glabel animseq_func_1C04
 .L24F4:
 /* 24F4 */ beql   $t3, $zero, .L2578
 /* 24F8 */ andi   $t2, $v0, 0x40
-/* 24FC */ lw     $t9, GOT_func_80034804($gp)
+/* 24FC */ lw     $t9, GOT_objFindJoint($gp)
 /* 2500 */ lw     $a0, 0x64($sp)
 /* 2504 */ addiu  $a1, $zero, 0x1
 /* 2508 */ jalr   $t9
@@ -2739,7 +2748,7 @@ glabel animseq_func_1C04
 /* 2528 */ lw     $t9, GOT_text($gp)
 /* 252C */ or     $a0, $s1, $zero
 /* 2530 */ addiu  $a1, $zero, 0x11
-/* 2534 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2534 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2538 */ jalr   $t9
 /* 253C */ lw     $a2, 0x6C($sp)
 /* 2540 */ lw     $gp, 0x20($sp)
@@ -2762,7 +2771,7 @@ glabel animseq_func_1C04
 .L2578:
 /* 2578 */ beql   $t2, $zero, .L2750
 /* 257C */ lw     $ra, 0x24($sp)
-/* 2580 */ lw     $t9, GOT_func_800348A0($gp)
+/* 2580 */ lw     $t9, GOT_objFindTexture($gp)
 /* 2584 */ lw     $a0, 0x64($sp)
 /* 2588 */ addiu  $a1, $zero, 0x1
 /* 258C */ jalr   $t9
@@ -2770,7 +2779,7 @@ glabel animseq_func_1C04
 /* 2594 */ lw     $gp, 0x20($sp)
 /* 2598 */ or     $s0, $v0, $zero
 /* 259C */ lw     $a0, 0x64($sp)
-/* 25A0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 25A0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 25A4 */ or     $a1, $zero, $zero
 /* 25A8 */ or     $a2, $zero, $zero
 /* 25AC */ jalr   $t9
@@ -2788,7 +2797,7 @@ glabel animseq_func_1C04
 /* 25D8 */ lw     $t9, GOT_text($gp)
 /* 25DC */ addiu  $a1, $zero, 0xF
 /* 25E0 */ lw     $a2, 0x6C($sp)
-/* 25E4 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 25E4 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 25E8 */ jalr   $t9
 /* 25EC */ sw     $v1, 0x28($sp)
 /* 25F0 */ lw     $gp, 0x20($sp)
@@ -2820,7 +2829,7 @@ glabel animseq_func_1C04
 /* 2648 */ lw     $t9, GOT_text($gp)
 /* 264C */ addiu  $a1, $zero, 0x10
 /* 2650 */ lw     $a2, 0x6C($sp)
-/* 2654 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2654 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2658 */ jalr   $t9
 /* 265C */ sw     $v1, 0x28($sp)
 /* 2660 */ lw     $gp, 0x20($sp)
@@ -2847,7 +2856,7 @@ glabel animseq_func_1C04
 /* 26A8 */ negu   $t1, $t2
 /* 26AC */ sh     $t1, 0xA($v1)
 .L26B0:
-/* 26B0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 26B0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 26B4 */ lw     $a0, 0x64($sp)
 /* 26B8 */ addiu  $a1, $zero, 0x5
 /* 26BC */ jalr   $t9
@@ -2855,7 +2864,7 @@ glabel animseq_func_1C04
 /* 26C4 */ lw     $gp, 0x20($sp)
 /* 26C8 */ or     $s0, $v0, $zero
 /* 26CC */ lw     $a0, 0x64($sp)
-/* 26D0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 26D0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 26D4 */ addiu  $a1, $zero, 0x4
 /* 26D8 */ or     $a2, $zero, $zero
 /* 26DC */ jalr   $t9
@@ -2895,7 +2904,8 @@ glabel animseq_func_1C04
 /* 2758 */ jr     $ra
 /* 275C */ addiu  $sp, $sp, 0x60
 
-glabel animseq_func_2760
+# Goes through all events from the start to the wanted frame.
+glabel animseqSkipTo
 /* 2760 */ lui    $gp, 0x0
 /* 2764 */ ori    $gp, $gp, 0x0
 /* 2768 */ nop
@@ -2978,7 +2988,7 @@ glabel animseq_func_2760
 /* 2890 */ lw     $t9, GOT_text($gp)
 /* 2894 */ ori    $t2, $t1, 0x4
 /* 2898 */ sb     $t2, 0x8B($sp)
-/* 289C */ addiu  $t9, $t9, %lo(animseq_func_2FE8)
+/* 289C */ addiu  $t9, $t9, %lo(animseqToggleObject)
 /* 28A0 */ or     $a0, $s2, $zero
 /* 28A4 */ or     $a1, $s1, $zero
 /* 28A8 */ jalr   $t9
@@ -3033,7 +3043,7 @@ glabel animseq_func_2760
 /* 294C */ lw     $t9, GOT_text($gp)
 /* 2950 */ or     $a0, $s1, $zero
 /* 2954 */ addiu  $a1, $zero, 0xD
-/* 2958 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2958 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 295C */ jalr   $t9
 /* 2960 */ addiu  $a2, $zero, -0x1
 /* 2964 */ lw     $t0, 0xB8($sp)
@@ -3043,7 +3053,7 @@ glabel animseq_func_2760
 /* 2974 */ lw     $t9, GOT_text($gp)
 /* 2978 */ addiu  $a1, $zero, 0xB
 /* 297C */ add.s  $f6, $f0, $f4
-/* 2980 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2980 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2984 */ addiu  $a2, $zero, -0x1
 /* 2988 */ jalr   $t9
 /* 298C */ swc1   $f6, 0x90($sp)
@@ -3070,7 +3080,7 @@ glabel animseq_func_2760
 /* 29D8 */ lw     $t9, GOT_text($gp)
 /* 29DC */ addiu  $t3, $v0, 0x1
 /* 29E0 */ sh     $t3, 0x64($s1)
-/* 29E4 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 29E4 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 29E8 */ lh     $a2, 0x64($s1)
 /* 29EC */ or     $a0, $s1, $zero
 /* 29F0 */ addiu  $a1, $zero, 0xD
@@ -3083,7 +3093,7 @@ glabel animseq_func_2760
 /* 2A0C */ lw     $t9, GOT_text($gp)
 /* 2A10 */ addiu  $a1, $zero, 0xC
 /* 2A14 */ add.s  $f18, $f0, $f16
-/* 2A18 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2A18 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2A1C */ swc1   $f18, 0x7C($sp)
 /* 2A20 */ jalr   $t9
 /* 2A24 */ lh     $a2, 0x64($s1)
@@ -3094,7 +3104,7 @@ glabel animseq_func_2760
 /* 2A38 */ lw     $t9, GOT_text($gp)
 /* 2A3C */ addiu  $a1, $zero, 0xB
 /* 2A40 */ add.s  $f6, $f0, $f4
-/* 2A44 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2A44 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2A48 */ swc1   $f6, 0x80($sp)
 /* 2A4C */ jalr   $t9
 /* 2A50 */ lh     $a2, 0x64($s1)
@@ -3133,7 +3143,7 @@ glabel animseq_func_2760
 /* 2AD4 */ lw     $gp, 0x54($sp)
 /* 2AD8 */ mfc1   $a1, $f0
 /* 2ADC */ lw     $a0, 0xC4($sp)
-/* 2AE0 */ lw     $t9, GOT_func_8002493C($gp)
+/* 2AE0 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 2AE4 */ addiu  $a2, $sp, 0xA0
 /* 2AE8 */ jalr   $t9
 /* 2AEC */ nop
@@ -3142,7 +3152,7 @@ glabel animseq_func_2760
 /* 2AF8 */ lw     $t9, GOT_text($gp)
 /* 2AFC */ lh     $a2, 0x64($s1)
 /* 2B00 */ or     $a0, $s1, $zero
-/* 2B04 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2B04 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2B08 */ addiu  $a1, $zero, 0x9
 /* 2B0C */ jalr   $t9
 /* 2B10 */ addiu  $a2, $a2, -0x1
@@ -3156,7 +3166,7 @@ glabel animseq_func_2760
 /* 2B2C */ lw     $t9, GOT_text($gp)
 /* 2B30 */ or     $a0, $s1, $zero
 /* 2B34 */ addiu  $a1, $zero, 0x9
-/* 2B38 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2B38 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2B3C */ jalr   $t9
 /* 2B40 */ addiu  $a2, $v0, -0x1
 /* 2B44 */ lw     $gp, 0x54($sp)
@@ -3170,7 +3180,7 @@ glabel animseq_func_2760
 /* 2B60 */ lw     $t5, 0xC4($sp)
 /* 2B64 */ beqz   $t1, .L2C4C
 /* 2B68 */ lwc1   $f18, 0xA0($sp)
-/* 2B6C */ lw     $t9, GOT_func_80024108($gp)
+/* 2B6C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 2B70 */ mfc1   $a2, $f20
 /* 2B74 */ addiu  $s3, $s1, 0xFC
 /* 2B78 */ or     $a3, $s3, $zero
@@ -3179,7 +3189,7 @@ glabel animseq_func_2760
 /* 2B84 */ lw     $gp, 0x54($sp)
 /* 2B88 */ mfc1   $a1, $f20
 /* 2B8C */ lw     $a0, 0xC4($sp)
-/* 2B90 */ lw     $t9, GOT_func_80025780($gp)
+/* 2B90 */ lw     $t9, GOT_objHandleAnimEvents($gp)
 /* 2B94 */ or     $a2, $s3, $zero
 /* 2B98 */ or     $a3, $zero, $zero
 /* 2B9C */ jalr   $t9
@@ -3201,7 +3211,7 @@ glabel animseq_func_2760
 /* 2BDC */ lw     $t9, GOT_text($gp)
 /* 2BE0 */ lh     $a2, 0x64($s1)
 /* 2BE4 */ addiu  $a1, $zero, 0xA
-/* 2BE8 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 2BE8 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 2BEC */ jalr   $t9
 /* 2BF0 */ addiu  $a2, $a2, -0x1
 /* 2BF4 */ lw     $gp, 0x54($sp)
@@ -3315,7 +3325,7 @@ glabel animseq_func_2760
 /* 2D74 */ addiu  $t5, $sp, 0x70
 /* 2D78 */ addiu  $t3, $t2, 0x1
 /* 2D7C */ sh     $t3, 0x72($s1)
-/* 2D80 */ addiu  $t9, $t9, %lo(animseq_func_3614)
+/* 2D80 */ addiu  $t9, $t9, %lo(animseqDoEvent)
 /* 2D84 */ sw     $t5, 0x10($sp)
 /* 2D88 */ lb     $a3, 0x8B($sp)
 /* 2D8C */ jalr   $t9
@@ -3325,7 +3335,7 @@ glabel animseq_func_2760
 /* 2D9C */ lw     $t9, GOT_text($gp)
 /* 2DA0 */ or     $a0, $s2, $zero
 /* 2DA4 */ or     $a1, $s5, $zero
-/* 2DA8 */ addiu  $t9, $t9, %lo(animseq_func_4924)
+/* 2DA8 */ addiu  $t9, $t9, %lo(animseqGetActor)
 /* 2DAC */ jalr   $t9
 /* 2DB0 */ or     $a2, $s6, $zero
 /* 2DB4 */ b      .L2DC0
@@ -3354,7 +3364,7 @@ glabel animseq_func_2760
 /* 2E00 */ lw     $t9, GOT_text($gp)
 /* 2E04 */ sw     $t0, 0x18($sp)
 /* 2E08 */ lw     $a3, 0x0($v0)
-/* 2E0C */ addiu  $t9, $t9, %lo(animseq_func_60AC)
+/* 2E0C */ addiu  $t9, $t9, %lo(animseqRunCommands)
 /* 2E10 */ or     $a0, $s2, $zero
 /* 2E14 */ lw     $a1, 0xC4($sp)
 /* 2E18 */ or     $a2, $s1, $zero
@@ -3368,7 +3378,7 @@ glabel animseq_func_2760
 /* 2E34 */ lw     $t9, GOT_text($gp)
 /* 2E38 */ or     $a0, $s2, $zero
 /* 2E3C */ or     $a1, $s5, $zero
-/* 2E40 */ addiu  $t9, $t9, %lo(animseq_func_4924)
+/* 2E40 */ addiu  $t9, $t9, %lo(animseqGetActor)
 /* 2E44 */ jalr   $t9
 /* 2E48 */ or     $a2, $s6, $zero
 /* 2E4C */ lw     $t1, 0x0($s4)
@@ -3401,7 +3411,8 @@ glabel animseq_func_2760
 /* 2EAC */ jr     $ra
 /* 2EB0 */ addiu  $sp, $sp, 0xC0
 
-glabel animseq_func_2EB4
+# Sets the event position to the current frame.
+glabel animseqFindEvent
 /* 2EB4 */ lui    $gp, 0x0
 /* 2EB8 */ ori    $gp, $gp, 0x0
 /* 2EBC */ nop
@@ -3489,7 +3500,8 @@ glabel animseq_func_2EB4
 /* 2FE0 */ jr     $ra
 /* 2FE4 */ nop
 
-glabel animseq_func_2FE8
+# Event 3: takes an object into the sequence or gives it back.
+glabel animseqToggleObject
 /* 2FE8 */ lui    $gp, 0x0
 /* 2FEC */ ori    $gp, $gp, 0x0
 /* 2FF0 */ nop
@@ -3507,7 +3519,7 @@ glabel animseq_func_2FE8
 /* 3020 */ lb     $t8, 0x85($a3)
 /* 3024 */ beql   $t8, $zero, .L3098
 /* 3028 */ lw     $t1, 0x0($a3)
-/* 302C */ lw     $t9, GOT_animseq_func_8598($gp)
+/* 302C */ lw     $t9, GOT_animseqAttachObject($gp)
 /* 3030 */ or     $a0, $s0, $zero
 /* 3034 */ sw     $v1, 0x24($sp)
 /* 3038 */ jalr   $t9
@@ -3527,7 +3539,7 @@ glabel animseq_func_2FE8
 /* 3070 */ sw     $v0, 0x11C($a3)
 /* 3074 */ lw     $a1, 0x0($a3)
 /* 3078 */ lb     $a0, 0x63($a3)
-/* 307C */ addiu  $t9, $t9, %lo(animseq_func_9C94)
+/* 307C */ addiu  $t9, $t9, %lo(animseqAddObject)
 /* 3080 */ jalr   $t9
 /* 3084 */ sw     $v0, 0x24($sp)
 /* 3088 */ lw     $gp, 0x18($sp)
@@ -3552,7 +3564,7 @@ glabel animseq_func_2FE8
 /* 30D0 */ swc1   $f6, 0x10($s0)
 /* 30D4 */ swc1   $f8, 0x14($s0)
 /* 30D8 */ sh     $t4, 0x4($s0)
-/* 30DC */ addiu  $t9, $t9, %lo(animseq_func_4FC4)
+/* 30DC */ addiu  $t9, $t9, %lo(animseqFollowPath)
 /* 30E0 */ jalr   $t9
 /* 30E4 */ sw     $a3, 0x2C($sp)
 /* 30E8 */ lw     $gp, 0x18($sp)
@@ -3565,7 +3577,7 @@ glabel animseq_func_2FE8
 /* 3100 */ lw     $t9, GOT_text($gp)
 /* 3104 */ or     $a0, $s0, $zero
 /* 3108 */ lw     $a1, 0x30($sp)
-/* 310C */ addiu  $t9, $t9, %lo(animseq_func_4B20)
+/* 310C */ addiu  $t9, $t9, %lo(animseqSnapToGround)
 /* 3110 */ jalr   $t9
 /* 3114 */ sw     $a3, 0x2C($sp)
 /* 3118 */ lw     $gp, 0x18($sp)
@@ -3595,7 +3607,8 @@ glabel animseq_func_2FE8
 /* 3168 */ jr     $ra
 /* 316C */ nop
 
-glabel animseq_func_3170
+# Turns request bits of an actor into settings of its slot.
+glabel animseqApplyRequests
 /* 3170 */ lui    $gp, 0x0
 /* 3174 */ ori    $gp, $gp, 0x0
 /* 3178 */ nop
@@ -3665,7 +3678,8 @@ glabel animseq_func_3170
 /* 3260 */ jr     $ra
 /* 3264 */ nop
 
-glabel animseq_func_3268
+# If a jump was asked for, sets the frame.
+glabel animseqTakeJump
 /* 3268 */ sw     $a0, 0x0($sp)
 /* 326C */ sw     $a1, 0x4($sp)
 /* 3270 */ lbu    $v0, 0x9D($a2)
@@ -3686,7 +3700,8 @@ glabel animseq_func_3268
 /* 32A8 */ jr     $ra
 /* 32AC */ nop
 
-glabel animseq_func_32B0
+# Stops sounds that have ended or whose time is over (4 places).
+glabel animseqUpdateSounds
 /* 32B0 */ lui    $gp, 0x0
 /* 32B4 */ ori    $gp, $gp, 0x0
 /* 32B8 */ nop
@@ -3783,7 +3798,8 @@ glabel animseq_func_32B0
 /* 340C */ jr     $ra
 /* 3410 */ addiu  $sp, $sp, 0x40
 
-glabel animseq_func_3414
+# First frame of an actor: curves, events and position.
+glabel animseqStart
 /* 3414 */ lui    $gp, 0x0
 /* 3418 */ ori    $gp, $gp, 0x0
 /* 341C */ nop
@@ -3805,7 +3821,7 @@ glabel animseq_func_3414
 /* 345C */ sw     $s1, %lo(bss_90)($at)
 /* 3460 */ lw     $at, GOT_bss($gp)
 /* 3464 */ addiu  $t8, $zero, -0x3C
-/* 3468 */ addiu  $t9, $t9, %lo(animseq_func_1C04)
+/* 3468 */ addiu  $t9, $t9, %lo(animseqApplyCurves)
 /* 346C */ sw     $t6, %lo(bss_98)($at)
 /* 3470 */ lh     $t7, 0x6A($s0)
 /* 3474 */ sh     $t8, 0x66($s0)
@@ -3821,7 +3837,7 @@ glabel animseq_func_3414
 /* 349C */ lw     $t9, GOT_text($gp)
 /* 34A0 */ or     $a2, $s0, $zero
 /* 34A4 */ or     $a3, $s1, $zero
-/* 34A8 */ addiu  $t9, $t9, %lo(animseq_func_2760)
+/* 34A8 */ addiu  $t9, $t9, %lo(animseqSkipTo)
 /* 34AC */ jalr   $t9
 /* 34B0 */ nop
 /* 34B4 */ lw     $gp, 0x28($sp)
@@ -3829,14 +3845,14 @@ glabel animseq_func_3414
 /* 34BC */ or     $a1, $s3, $zero
 /* 34C0 */ lw     $t9, GOT_text($gp)
 /* 34C4 */ lw     $a2, 0x40($sp)
-/* 34C8 */ addiu  $t9, $t9, %lo(animseq_func_4924)
+/* 34C8 */ addiu  $t9, $t9, %lo(animseqGetActor)
 /* 34CC */ jalr   $t9
 /* 34D0 */ nop
 /* 34D4 */ lw     $gp, 0x28($sp)
 /* 34D8 */ or     $a0, $s2, $zero
 /* 34DC */ or     $a1, $s0, $zero
 /* 34E0 */ lw     $t9, GOT_text($gp)
-/* 34E4 */ addiu  $t9, $t9, %lo(animseq_func_4FC4)
+/* 34E4 */ addiu  $t9, $t9, %lo(animseqFollowPath)
 /* 34E8 */ jalr   $t9
 /* 34EC */ nop
 /* 34F0 */ lb     $t9, 0x86($s0)
@@ -3846,7 +3862,7 @@ glabel animseq_func_3414
 /* 3500 */ lw     $t9, GOT_text($gp)
 /* 3504 */ or     $a0, $s2, $zero
 /* 3508 */ lw     $a1, 0x3C($sp)
-/* 350C */ addiu  $t9, $t9, %lo(animseq_func_4B20)
+/* 350C */ addiu  $t9, $t9, %lo(animseqSnapToGround)
 /* 3510 */ jalr   $t9
 /* 3514 */ nop
 /* 3518 */ lw     $gp, 0x28($sp)
@@ -3870,7 +3886,7 @@ glabel animseq_func_3414
 /* 355C */ lw     $t9, GOT_text($gp)
 /* 3560 */ addiu  $t5, $t5, %lo(bss_A8)
 /* 3564 */ addu   $t6, $t4, $t5
-/* 3568 */ addiu  $t9, $t9, %lo(animseq_func_4698)
+/* 3568 */ addiu  $t9, $t9, %lo(animseqAnimateObject)
 /* 356C */ jalr   $t9
 /* 3570 */ lb     $a3, 0x0($t6)
 /* 3574 */ lw     $gp, 0x28($sp)
@@ -3879,7 +3895,7 @@ glabel animseq_func_3414
 /* 357C */ lw     $t9, GOT_text($gp)
 /* 3580 */ or     $a0, $s2, $zero
 /* 3584 */ or     $a1, $s1, $zero
-/* 3588 */ addiu  $t9, $t9, %lo(animseq_func_1A04)
+/* 3588 */ addiu  $t9, $t9, %lo(animseqPlaceObject)
 /* 358C */ jalr   $t9
 /* 3590 */ or     $a2, $s0, $zero
 /* 3594 */ lw     $gp, 0x28($sp)
@@ -3896,7 +3912,7 @@ glabel animseq_func_3414
 /* 35C0 */ lw     $t9, GOT_text($gp)
 /* 35C4 */ or     $a0, $s2, $zero
 /* 35C8 */ lw     $a1, 0x0($s3)
-/* 35CC */ addiu  $t9, $t9, %lo(animseq_func_71C0)
+/* 35CC */ addiu  $t9, $t9, %lo(animseqEndActor)
 /* 35D0 */ jalr   $t9
 /* 35D4 */ or     $a2, $s0, $zero
 /* 35D8 */ lw     $gp, 0x28($sp)
@@ -3916,7 +3932,8 @@ glabel animseq_func_3414
 /* 360C */ jr     $ra
 /* 3610 */ addiu  $sp, $sp, 0x30
 
-glabel animseq_func_3614
+# Carries out one event: animation, sound, face, music, effects and others.
+glabel animseqDoEvent
 /* 3614 */ lui    $gp, 0x0
 /* 3618 */ ori    $gp, $gp, 0x0
 /* 361C */ nop
@@ -4011,7 +4028,7 @@ glabel animseq_func_3614
 /* 376C */ lw     $t9, GOT_text($gp)
 /* 3770 */ lh     $a2, 0x64($s0)
 /* 3774 */ sw     $t1, 0x3C($sp)
-/* 3778 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 3778 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 377C */ jalr   $t9
 /* 3780 */ addiu  $a2, $a2, -0x1
 /* 3784 */ lw     $gp, 0x28($sp)
@@ -4045,7 +4062,7 @@ glabel animseq_func_3614
 .L37E8:
 /* 37E8 */ lui    $at, 0x3B80
 /* 37EC */ mtc1   $at, $f6
-/* 37F0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 37F0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 37F4 */ andi   $a3, $v0, 0xFF
 /* 37F8 */ mul.s  $f8, $f18, $f6
 /* 37FC */ sw     $t1, 0x3C($sp)
@@ -4102,7 +4119,7 @@ glabel animseq_func_3614
 /* 38B8 */ lw     $t9, GOT_text($gp)
 /* 38BC */ lw     $a0, 0x70($sp)
 /* 38C0 */ or     $a1, $s0, $zero
-/* 38C4 */ addiu  $t9, $t9, %lo(animseq_func_2FE8)
+/* 38C4 */ addiu  $t9, $t9, %lo(animseqToggleObject)
 /* 38C8 */ jalr   $t9
 /* 38CC */ sw     $t1, 0x3C($sp)
 /* 38D0 */ lw     $gp, 0x28($sp)
@@ -4187,7 +4204,7 @@ glabel animseq_func_3614
 /* 39F4 */ beql   $at, $zero, .L3A3C
 /* 39F8 */ lw     $v0, 0x30($a0)
 /* 39FC */ lw     $a0, 0x74($sp)
-/* 3A00 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 3A00 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 3A04 */ mfc1   $a3, $f0
 /* 3A08 */ lw     $v0, 0x30($a0)
 /* 3A0C */ addiu  $t8, $zero, 0x2
@@ -4203,7 +4220,7 @@ glabel animseq_func_3614
 /* 3A34 */ lw     $t1, 0x3C($sp)
 /* 3A38 */ lw     $v0, 0x30($a0)
 .L3A3C:
-/* 3A3C */ lw     $t9, GOT_func_8001AF04($gp)
+/* 3A3C */ lw     $t9, GOT_modelSetMorph($gp)
 /* 3A40 */ mfc1   $a3, $f0
 /* 3A44 */ lb     $a1, 0xD($v0)
 /* 3A48 */ sw     $t1, 0x3C($sp)
@@ -4313,7 +4330,7 @@ glabel animseq_func_3614
 /* 3BC8 */ b      .L4144
 /* 3BCC */ or     $v0, $zero, $zero
 .L3BD0:
-/* 3BD0 */ lw     $t9, GOT_func_80000860($gp)
+/* 3BD0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 3BD4 */ or     $a2, $v1, $zero
 /* 3BD8 */ andi   $t7, $a2, 0xFFF
 /* 3BDC */ or     $a2, $t7, $zero
@@ -4323,7 +4340,7 @@ glabel animseq_func_3614
 /* 3BEC */ b      .L4144
 /* 3BF0 */ or     $v0, $zero, $zero
 .L3BF4:
-/* 3BF4 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 3BF4 */ lw     $t9, GOT_mapWarp($gp)
 /* 3BF8 */ andi   $a0, $v1, 0xFFF
 /* 3BFC */ or     $a1, $zero, $zero
 /* 3C00 */ jalr   $t9
@@ -4402,7 +4419,7 @@ glabel animseq_func_3614
 /* 3D10 */ addiu  $t7, $zero, 0x7D00
 /* 3D14 */ sh     $t7, 0x4A($s0)
 /* 3D18 */ lh     $a2, 0x64($s0)
-/* 3D1C */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 3D1C */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 3D20 */ sw     $t1, 0x3C($sp)
 /* 3D24 */ or     $a0, $s0, $zero
 /* 3D28 */ jalr   $t9
@@ -4465,7 +4482,7 @@ glabel animseq_func_3614
 /* 3E04 */ b      .L4140
 /* 3E08 */ lw     $gp, 0x28($sp)
 .L3E0C:
-/* 3E0C */ lw     $t9, GOT_func_80000860($gp)
+/* 3E0C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 3E10 */ lw     $a1, 0x54($sp)
 /* 3E14 */ or     $a2, $v1, $zero
 /* 3E18 */ andi   $t5, $a2, 0xFFF
@@ -4482,7 +4499,7 @@ glabel animseq_func_3614
 /* 3E40 */ sra    $t3, $t2, 24
 /* 3E44 */ bnel   $t3, $zero, .L4144
 /* 3E48 */ or     $v0, $zero, $zero
-/* 3E4C */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 3E4C */ lw     $t9, GOT_mapWarp($gp)
 /* 3E50 */ andi   $a0, $v1, 0xFFF
 /* 3E54 */ or     $a1, $zero, $zero
 /* 3E58 */ jalr   $t9
@@ -4573,7 +4590,7 @@ glabel animseq_func_3614
 /* 3F94 */ lw     $t9, GOT_text($gp)
 /* 3F98 */ or     $a0, $s0, $zero
 /* 3F9C */ sw     $t1, 0x3C($sp)
-/* 3FA0 */ addiu  $t9, $t9, %lo(animseq_func_4158)
+/* 3FA0 */ addiu  $t9, $t9, %lo(animseqFreeSoundSlot)
 /* 3FA4 */ jalr   $t9
 /* 3FA8 */ nop
 /* 3FAC */ lw     $t1, 0x3C($sp)
@@ -4643,7 +4660,7 @@ glabel animseq_func_3614
 /* 40A4 */ lw     $t9, GOT_text($gp)
 /* 40A8 */ lh     $a2, 0x64($s0)
 /* 40AC */ sw     $t1, 0x3C($sp)
-/* 40B0 */ addiu  $t9, $t9, %lo(animseq_func_6EBC)
+/* 40B0 */ addiu  $t9, $t9, %lo(animseqGetCurve)
 /* 40B4 */ or     $a0, $s0, $zero
 /* 40B8 */ jalr   $t9
 /* 40BC */ addiu  $a1, $zero, 0x12
@@ -4690,7 +4707,8 @@ glabel animseq_func_3614
 /* 4150 */ jr     $ra
 /* 4154 */ nop
 
-glabel animseq_func_4158
+# Finds a free sound place or stops the oldest sound.
+glabel animseqFreeSoundSlot
 /* 4158 */ lui    $gp, 0x0
 /* 415C */ ori    $gp, $gp, 0x0
 /* 4160 */ nop
@@ -4750,7 +4768,8 @@ glabel animseq_func_4158
 /* 4224 */ jr     $ra
 /* 4228 */ nop
 
-glabel animseq_func_422C
+# Carries out the collected events: effects, warps, fades and others.
+glabel animseqRunQueued
 /* 422C */ lui    $gp, 0x0
 /* 4230 */ ori    $gp, $gp, 0x0
 /* 4234 */ nop
@@ -4999,7 +5018,7 @@ glabel animseq_func_422C
 /* 45BC */ b      .L4668
 /* 45C0 */ lb     $a0, 0x0($s5)
 .L45C4:
-/* 45C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 45C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 45C8 */ or     $a0, $s0, $zero
 /* 45CC */ addiu  $a1, $zero, 0x1
 /* 45D0 */ jalr   $t9
@@ -5008,7 +5027,7 @@ glabel animseq_func_422C
 /* 45DC */ b      .L4668
 /* 45E0 */ lb     $a0, 0x0($s5)
 .L45E4:
-/* 45E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 45E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 45E8 */ or     $a0, $s0, $zero
 /* 45EC */ or     $a1, $zero, $zero
 /* 45F0 */ jalr   $t9
@@ -5059,7 +5078,8 @@ glabel animseq_func_422C
 /* 4690 */ jr     $ra
 /* 4694 */ addiu  $sp, $sp, 0x48
 
-glabel animseq_func_4698
+# Calls the object's own sequence function and advances its animation.
+glabel animseqAnimateObject
 /* 4698 */ lui    $gp, 0x0
 /* 469C */ ori    $gp, $gp, 0x0
 /* 46A0 */ nop
@@ -5128,7 +5148,7 @@ glabel animseq_func_4698
 /* 4788 */ slti   $at, $v0, 0x4
 /* 478C */ bnez   $at, .L47F0
 /* 4790 */ addiu  $t3, $zero, 0x50
-/* 4794 */ lw     $t9, GOT_animseq_func_9524($gp)
+/* 4794 */ lw     $t9, GOT_animseqTurnToPlayer($gp)
 /* 4798 */ addiu  $t4, $zero, -0x1
 /* 479C */ addiu  $t5, $zero, -0x1
 /* 47A0 */ sw     $t5, 0x18($sp)
@@ -5211,7 +5231,7 @@ glabel animseq_func_4698
 /* 48C0 */ addiu  $a2, $a0, 0x1C
 /* 48C4 */ andi   $t5, $t4, 0xFFF8
 /* 48C8 */ sb     $t5, 0xAF($a0)
-/* 48CC */ lw     $t9, GOT_func_80004464($gp)
+/* 48CC */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 48D0 */ sw     $a0, 0x30($sp)
 /* 48D4 */ addiu  $a3, $a0, 0x20
 /* 48D8 */ jalr   $t9
@@ -5237,7 +5257,8 @@ glabel animseq_func_4698
 /* 491C */ jr     $ra
 /* 4920 */ nop
 
-glabel animseq_func_4924
+# Object that an actor controls, and its current model.
+glabel animseqGetActor
 /* 4924 */ lw     $v0, 0xB8($a0)
 /* 4928 */ lw     $v1, 0x0($v0)
 /* 492C */ bnel   $v1, $zero, .L493C
@@ -5254,7 +5275,8 @@ glabel animseq_func_4924
 /* 4954 */ jr     $ra
 /* 4958 */ nop
 
-glabel animseq_func_495C
+# Frame of the first event that checks a condition that is met.
+glabel animseqFindCondition
 /* 495C */ lui    $gp, 0x0
 /* 4960 */ ori    $gp, $gp, 0x0
 /* 4964 */ nop
@@ -5299,7 +5321,7 @@ glabel animseq_func_495C
 /* 49F8 */ lw     $t9, GOT_text($gp)
 /* 49FC */ andi   $t0, $a0, 0x3FF
 /* 4A00 */ or     $a0, $t0, $zero
-/* 4A04 */ addiu  $t9, $t9, %lo(animseq_func_5E50)
+/* 4A04 */ addiu  $t9, $t9, %lo(animseqCheckCondition)
 /* 4A08 */ jalr   $t9
 /* 4A0C */ lw     $a2, 0x4C($s6)
 /* 4A10 */ beqz   $v0, .L4A30
@@ -5336,7 +5358,8 @@ glabel animseq_func_495C
 /* 4A74 */ jr     $ra
 /* 4A78 */ addiu  $sp, $sp, 0x38
 
-glabel animseq_func_4A7C
+# Frame of the event with a given label number.
+glabel animseqFindLabel
 /* 4A7C */ addiu  $sp, $sp, -0x8
 /* 4A80 */ sw     $s0, 0x4($sp)
 /* 4A84 */ or     $s0, $a1, $zero
@@ -5385,7 +5408,8 @@ glabel animseq_func_4A7C
 /* 4B18 */ jr     $ra
 /* 4B1C */ addiu  $sp, $sp, 0x8
 
-glabel animseq_func_4B20
+# Moves the actor to the ground below.
+glabel animseqSnapToGround
 /* 4B20 */ lui    $gp, 0x0
 /* 4B24 */ ori    $gp, $gp, 0x0
 /* 4B28 */ nop
@@ -5403,7 +5427,7 @@ glabel animseq_func_4B20
 /* 4B58 */ sw     $t6, 0x14($sp)
 /* 4B5C */ swc1   $f4, 0x10($sp)
 /* 4B60 */ lwc1   $f6, 0xC($t7)
-/* 4B64 */ addiu  $t9, $t9, %lo(animseq_func_4BAC)
+/* 4B64 */ addiu  $t9, $t9, %lo(animseqFindGround)
 /* 4B68 */ sw     $a0, 0x38($sp)
 /* 4B6C */ jalr   $t9
 /* 4B70 */ swc1   $f6, 0x18($sp)
@@ -5423,7 +5447,8 @@ glabel animseq_func_4B20
 /* 4BA4 */ jr     $ra
 /* 4BA8 */ nop
 
-glabel animseq_func_4BAC
+# Height of the best ground near a point.
+glabel animseqFindGround
 /* 4BAC */ lui    $gp, 0x0
 /* 4BB0 */ ori    $gp, $gp, 0x0
 /* 4BB4 */ nop
@@ -5435,7 +5460,7 @@ glabel animseq_func_4BAC
 /* 4BCC */ or     $s0, $a1, $zero
 /* 4BD0 */ sw     $ra, 0x34($sp)
 /* 4BD4 */ sw     $gp, 0x30($sp)
-/* 4BD8 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 4BD8 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 4BDC */ lw     $a2, 0x1C($a0)
 /* 4BE0 */ mfc1   $a1, $f12
 /* 4BE4 */ addiu  $t6, $sp, 0x5C
@@ -5711,7 +5736,8 @@ glabel animseq_func_4BAC
 /* 4FBC */ jr     $ra
 /* 4FC0 */ addiu  $sp, $sp, 0x68
 
-glabel animseq_func_4FC4
+# Turns the actor's way by the sequence's angle, or lays it along a curve.
+glabel animseqFollowPath
 /* 4FC4 */ lui    $gp, 0x0
 /* 4FC8 */ ori    $gp, $gp, 0x0
 /* 4FCC */ nop
@@ -5805,7 +5831,7 @@ glabel animseq_func_4FC4
 /* 5124 */ lw     $t9, GOT_text($gp)
 /* 5128 */ lb     $t0, 0x86($s2)
 /* 512C */ lw     $a0, 0x2C($s2)
-/* 5130 */ addiu  $t9, $t9, %lo(animseq_func_51E0)
+/* 5130 */ addiu  $t9, $t9, %lo(animseqPathPosition)
 /* 5134 */ jalr   $t9
 /* 5138 */ sw     $t0, 0x10($sp)
 /* 513C */ beqz   $v0, .L5160
@@ -5853,7 +5879,8 @@ glabel animseq_func_4FC4
 /* 51D8 */ jr     $ra
 /* 51DC */ addiu  $sp, $sp, 0x78
 
-glabel animseq_func_51E0
+# Position and angle at a distance along a curve.
+glabel animseqPathPosition
 /* 51E0 */ lui    $gp, 0x0
 /* 51E4 */ ori    $gp, $gp, 0x0
 /* 51E8 */ nop
@@ -5871,7 +5898,7 @@ glabel animseq_func_51E0
 /* 5218 */ lw     $t9, GOT_text($gp)
 /* 521C */ or     $a0, $s0, $zero
 /* 5220 */ lwc1   $f0, 0x8($t6)
-/* 5224 */ addiu  $t9, $t9, %lo(animseq_func_57A4)
+/* 5224 */ addiu  $t9, $t9, %lo(animseqPathSeek)
 /* 5228 */ mfc1   $a1, $f0
 /* 522C */ jalr   $t9
 /* 5230 */ swc1   $f0, 0x80($sp)
@@ -6025,7 +6052,7 @@ glabel animseq_func_51E0
 /* 546C */ lw     $gp, 0x20($sp)
 /* 5470 */ addiu  $a0, $sp, 0x6C
 /* 5474 */ mul.s  $f4, $f0, $f10
-/* 5478 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 5478 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 547C */ lw     $a1, 0x7C($sp)
 /* 5480 */ addiu  $a2, $sp, 0x48
 /* 5484 */ jalr   $t9
@@ -6035,7 +6062,7 @@ glabel animseq_func_51E0
 /* 5494 */ swc1   $f0, 0x0($s2)
 /* 5498 */ bnez   $s0, .L54BC
 /* 549C */ nop
-/* 54A0 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 54A0 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 54A4 */ addiu  $a0, $sp, 0x5C
 /* 54A8 */ lw     $a1, 0x7C($sp)
 /* 54AC */ jalr   $t9
@@ -6043,7 +6070,7 @@ glabel animseq_func_51E0
 /* 54B4 */ lw     $gp, 0x20($sp)
 /* 54B8 */ swc1   $f0, 0x4($s2)
 .L54BC:
-/* 54BC */ lw     $t9, GOT_func_80004C5C($gp)
+/* 54BC */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 54C0 */ addiu  $a0, $sp, 0x4C
 /* 54C4 */ lw     $a1, 0x7C($sp)
 /* 54C8 */ jalr   $t9
@@ -6169,7 +6196,8 @@ glabel animseq_func_51E0
 /* 5690 */ jr     $ra
 /* 5694 */ addiu  $sp, $sp, 0x90
 
-glabel animseq_func_5698
+# Sets up the first piece of a curve from its first point.
+glabel animseqPathInit
 /* 5698 */ lui    $gp, 0x0
 /* 569C */ ori    $gp, $gp, 0x0
 /* 56A0 */ nop
@@ -6231,7 +6259,7 @@ glabel animseq_func_5698
 /* 5774 */ lw     $t9, GOT_text($gp)
 /* 5778 */ or     $a2, $v0, $zero
 /* 577C */ addiu  $a3, $zero, 0x0
-/* 5780 */ addiu  $t9, $t9, %lo(animseq_func_5A48)
+/* 5780 */ addiu  $t9, $t9, %lo(animseqPathMeasure)
 /* 5784 */ jalr   $t9
 /* 5788 */ sw     $zero, 0x10($sp)
 /* 578C */ lw     $gp, 0x20($sp)
@@ -6242,7 +6270,8 @@ glabel animseq_func_5698
 /* 579C */ jr     $ra
 /* 57A0 */ nop
 
-glabel animseq_func_57A4
+# Steps to the piece of the curve that has the wanted distance.
+glabel animseqPathSeek
 /* 57A4 */ lui    $gp, 0x0
 /* 57A8 */ ori    $gp, $gp, 0x0
 /* 57AC */ nop
@@ -6328,7 +6357,7 @@ glabel animseq_func_57A4
 /* 58D8 */ lw     $t9, GOT_text($gp)
 /* 58DC */ or     $s0, $v0, $zero
 /* 58E0 */ sw     $t8, 0x10($sp)
-/* 58E4 */ addiu  $t9, $t9, %lo(animseq_func_5A48)
+/* 58E4 */ addiu  $t9, $t9, %lo(animseqPathMeasure)
 /* 58E8 */ or     $a0, $s3, $zero
 /* 58EC */ or     $a1, $v0, $zero
 /* 58F0 */ jalr   $t9
@@ -6402,7 +6431,7 @@ glabel animseq_func_57A4
 /* 59EC */ lw     $t9, GOT_text($gp)
 /* 59F0 */ sw     $zero, 0x10($sp)
 /* 59F4 */ or     $a0, $s3, $zero
-/* 59F8 */ addiu  $t9, $t9, %lo(animseq_func_5A48)
+/* 59F8 */ addiu  $t9, $t9, %lo(animseqPathMeasure)
 /* 59FC */ or     $a1, $s0, $zero
 /* 5A00 */ jalr   $t9
 /* 5A04 */ or     $a2, $v0, $zero
@@ -6424,7 +6453,8 @@ glabel animseq_func_57A4
 /* 5A40 */ jr     $ra
 /* 5A44 */ addiu  $sp, $sp, 0x58
 
-glabel animseq_func_5A48
+# Lengths of the 8 parts of a curve piece between two points.
+glabel animseqPathMeasure
 /* 5A48 */ lui    $gp, 0x0
 /* 5A4C */ ori    $gp, $gp, 0x0
 /* 5A50 */ nop
@@ -6530,11 +6560,11 @@ glabel animseq_func_5A48
 /* 5BD8 */ lw     $gp, 0x48($sp)
 /* 5BDC */ lwc1   $f16, 0x100($sp)
 /* 5BE0 */ addiu  $t6, $sp, 0x88
-/* 5BE4 */ lw     $t9, GOT_func_80004CE8($gp)
+/* 5BE4 */ lw     $t9, GOT_curveCoefHermite($gp)
 /* 5BE8 */ mul.s  $f18, $f0, $f16
 /* 5BEC */ addiu  $t7, $sp, 0x64
 /* 5BF0 */ sw     $t9, 0x1C($sp)
-/* 5BF4 */ lw     $t9, GOT_func_8000598C($gp)
+/* 5BF4 */ lw     $t9, GOT_curveSample3($gp)
 /* 5BF8 */ addiu  $t8, $zero, 0x8
 /* 5BFC */ sw     $t8, 0x18($sp)
 /* 5C00 */ sw     $t7, 0x14($sp)
@@ -6636,7 +6666,8 @@ glabel animseq_func_5A48
 /* 5D70 */ jr     $ra
 /* 5D74 */ addiu  $sp, $sp, 0x118
 
-glabel animseq_func_5D78
+# Was the button of this condition pressed?
+glabel animseqCheckButton
 /* 5D78 */ lui    $gp, 0x0
 /* 5D7C */ ori    $gp, $gp, 0x0
 /* 5D80 */ nop
@@ -6658,7 +6689,7 @@ glabel animseq_func_5D78
 /* 5DC0 */ jr     $t6
 /* 5DC4 */ nop
 .L5DC8:
-/* 5DC8 */ lw     $t9, GOT_func_80010D50($gp)
+/* 5DC8 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 5DCC */ or     $a0, $zero, $zero
 /* 5DD0 */ jalr   $t9
 /* 5DD4 */ nop
@@ -6668,7 +6699,7 @@ glabel animseq_func_5D78
 /* 5DE4 */ b      .L5E40
 /* 5DE8 */ addiu  $v0, $zero, 0x1
 .L5DEC:
-/* 5DEC */ lw     $t9, GOT_func_80010D50($gp)
+/* 5DEC */ lw     $t9, GOT_joyGetPressed($gp)
 /* 5DF0 */ or     $a0, $zero, $zero
 /* 5DF4 */ jalr   $t9
 /* 5DF8 */ nop
@@ -6697,7 +6728,8 @@ glabel animseq_func_5D78
 /* 5E48 */ jr     $ra
 /* 5E4C */ nop
 
-glabel animseq_func_5E50
+# Is a condition of a sequence met?
+glabel animseqCheckCondition
 /* 5E50 */ lui    $gp, 0x0
 /* 5E54 */ ori    $gp, $gp, 0x0
 /* 5E58 */ nop
@@ -6826,7 +6858,7 @@ glabel animseq_func_5E50
 /* 6014 */ b      .L6098
 /* 6018 */ addiu  $v1, $zero, 0x1
 .L601C:
-/* 601C */ lw     $t9, GOT_func_8000FB1C($gp)
+/* 601C */ lw     $t9, GOT_timerIsFinished($gp)
 /* 6020 */ sw     $v1, 0x24($sp)
 /* 6024 */ jalr   $t9
 /* 6028 */ nop
@@ -6836,7 +6868,7 @@ glabel animseq_func_5E50
 /* 6038 */ b      .L6098
 /* 603C */ addiu  $v1, $zero, 0x1
 .L6040:
-/* 6040 */ lw     $t9, GOT_func_8000FB1C($gp)
+/* 6040 */ lw     $t9, GOT_timerIsFinished($gp)
 /* 6044 */ sw     $v1, 0x24($sp)
 /* 6048 */ jalr   $t9
 /* 604C */ nop
@@ -6869,7 +6901,8 @@ glabel animseq_func_5E50
 /* 60A4 */ jr     $ra
 /* 60A8 */ nop
 
-glabel animseq_func_60AC
+# Carries out the commands of an event: labels, jumps, conditions, bits and others.
+glabel animseqRunCommands
 /* 60AC */ lui    $gp, 0x0
 /* 60B0 */ ori    $gp, $gp, 0x0
 /* 60B4 */ nop
@@ -6939,7 +6972,7 @@ glabel animseq_func_60AC
 /* 61A0 */ lw     $t9, GOT_text($gp)
 /* 61A4 */ sll    $t2, $s1, 8
 /* 61A8 */ or     $a3, $t2, $s0
-/* 61AC */ addiu  $t9, $t9, %lo(animseq_func_6620)
+/* 61AC */ addiu  $t9, $t9, %lo(animseqDoAction)
 /* 61B0 */ jalr   $t9
 /* 61B4 */ sw     $s6, 0x10($sp)
 /* 61B8 */ bnez   $v0, .L61C8
@@ -6969,7 +7002,7 @@ glabel animseq_func_60AC
 /* 6210 */ or     $a0, $s7, $zero
 .L6214:
 /* 6214 */ lw     $t6, GOT_data($gp)
-/* 6218 */ lw     $t9, GOT_func_80031700($gp)
+/* 6218 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 621C */ sll    $t5, $s0, 2
 /* 6220 */ addiu  $t6, $t6, %lo(data_50)
 /* 6224 */ addu   $t7, $t5, $t6
@@ -6986,7 +7019,7 @@ glabel animseq_func_60AC
 /* 624C */ lui    $a1, 0x4416
 /* 6250 */ addiu  $t9, $t9, %lo(data_50)
 /* 6254 */ addu   $t0, $t8, $t9
-/* 6258 */ lw     $t9, GOT_func_80031864($gp)
+/* 6258 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 625C */ lw     $t1, 0x0($t0)
 /* 6260 */ sw     $s5, 0x14($sp)
 /* 6264 */ addiu  $a2, $zero, 0x2
@@ -6999,7 +7032,7 @@ glabel animseq_func_60AC
 /* 6280 */ or     $s0, $zero, $zero
 .L6284:
 /* 6284 */ lw     $t3, GOT_data($gp)
-/* 6288 */ lw     $t9, GOT_func_8003168C($gp)
+/* 6288 */ lw     $t9, GOT_objSendMessage($gp)
 /* 628C */ sll    $t2, $s0, 2
 /* 6290 */ addiu  $t3, $t3, %lo(data_50)
 /* 6294 */ addu   $t4, $t2, $t3
@@ -7038,7 +7071,7 @@ glabel animseq_func_60AC
 /* 6304 */ lw     $t9, GOT_text($gp)
 /* 6308 */ sb     $s0, 0x138($t5)
 /* 630C */ sw     $a3, 0x64($sp)
-/* 6310 */ addiu  $t9, $t9, %lo(animseq_func_4A7C)
+/* 6310 */ addiu  $t9, $t9, %lo(animseqFindLabel)
 /* 6314 */ sw     $a2, 0x60($sp)
 /* 6318 */ or     $a0, $s2, $zero
 /* 631C */ jalr   $t9
@@ -7059,7 +7092,7 @@ glabel animseq_func_60AC
 /* 6350 */ lw     $t9, GOT_text($gp)
 /* 6354 */ or     $a0, $s0, $zero
 /* 6358 */ or     $a1, $s2, $zero
-/* 635C */ addiu  $t9, $t9, %lo(animseq_func_5E50)
+/* 635C */ addiu  $t9, $t9, %lo(animseqCheckCondition)
 /* 6360 */ jalr   $t9
 /* 6364 */ lw     $a2, 0x4C($s5)
 /* 6368 */ lw     $gp, 0x3C($sp)
@@ -7108,7 +7141,7 @@ glabel animseq_func_60AC
 /* 6404 */ lw     $t9, GOT_text($gp)
 /* 6408 */ sb     $t4, 0x0($a2)
 /* 640C */ or     $a0, $s2, $zero
-/* 6410 */ addiu  $t9, $t9, %lo(animseq_func_4A7C)
+/* 6410 */ addiu  $t9, $t9, %lo(animseqFindLabel)
 /* 6414 */ jalr   $t9
 /* 6418 */ or     $a1, $s1, $zero
 /* 641C */ lw     $gp, 0x3C($sp)
@@ -7180,7 +7213,7 @@ glabel animseq_func_60AC
 /* 6500 */ b      .L6594
 /* 6504 */ sb     $s1, 0x0($t6)
 .L6508:
-/* 6508 */ lw     $t9, GOT_func_80014670($gp)
+/* 6508 */ lw     $t9, GOT_bitTableSet($gp)
 /* 650C */ lh     $a0, 0x76($s2)
 /* 6510 */ sltu   $a1, $zero, $s1
 /* 6514 */ jalr   $t9
@@ -7245,8 +7278,9 @@ glabel animseq_func_60AC
 /* 65E4 */ jr     $ra
 /* 65E8 */ addiu  $sp, $sp, 0x80
 
+# Sets four values for the camera of the sequence.
 # export 19
-glabel animseq_func_65EC
+glabel animseqSetCamera
 /* 65EC */ lui    $gp, 0x0
 /* 65F0 */ ori    $gp, $gp, 0x0
 /* 65F4 */ nop
@@ -7261,7 +7295,8 @@ glabel animseq_func_65EC
 /* 6618 */ jr     $ra
 /* 661C */ nop
 
-glabel animseq_func_6620
+# Command 6 of an event: a long list of actions by number.
+glabel animseqDoAction
 /* 6620 */ lui    $gp, 0x0
 /* 6624 */ ori    $gp, $gp, 0x0
 /* 6628 */ nop
@@ -7343,7 +7378,7 @@ glabel animseq_func_6620
 /* 674C */ lw     $t9, GOT_text($gp)
 /* 6750 */ or     $a0, $v0, $zero
 /* 6754 */ lw     $a1, 0x28($t3)
-/* 6758 */ addiu  $t9, $t9, %lo(animseq_func_5698)
+/* 6758 */ addiu  $t9, $t9, %lo(animseqPathInit)
 /* 675C */ jalr   $t9
 /* 6760 */ nop
 /* 6764 */ b      .L6778
@@ -7454,7 +7489,7 @@ glabel animseq_func_6620
 /* 68D4 */ addiu  $a0, $a0, %lo(bss_3A8)
 .L68D8:
 /* 68D8 */ lw     $a1, 0x54($sp)
-/* 68DC */ lw     $t9, GOT_animseq_func_65EC($gp)
+/* 68DC */ lw     $t9, GOT_animseqSetCamera($gp)
 /* 68E0 */ addiu  $a0, $zero, 0x59
 /* 68E4 */ andi   $t3, $a1, 0x7F
 /* 68E8 */ or     $a1, $t3, $zero
@@ -7491,7 +7526,7 @@ glabel animseq_func_6620
 /* 695C */ b      .L6EAC
 /* 6960 */ addiu  $v0, $zero, 0x1
 .L6964:
-/* 6964 */ lw     $t9, GOT_func_80023A18($gp)
+/* 6964 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 6968 */ lw     $a0, 0x5C($sp)
 /* 696C */ lw     $a1, 0x54($sp)
 /* 6970 */ jalr   $t9
@@ -7538,7 +7573,7 @@ glabel animseq_func_6620
 /* 6A00 */ b      .L6B80
 /* 6A04 */ addiu  $a0, $a0, %lo(bss_3A8)
 .L6A08:
-/* 6A08 */ lw     $t9, GOT_animseq_func_65EC($gp)
+/* 6A08 */ lw     $t9, GOT_animseqSetCamera($gp)
 /* 6A0C */ addiu  $a0, $zero, 0x54
 /* 6A10 */ addiu  $a1, $zero, 0x4
 /* 6A14 */ or     $a2, $zero, $zero
@@ -7614,12 +7649,12 @@ glabel animseq_func_6620
 /* 6B1C */ b      .L6B80
 /* 6B20 */ addiu  $a0, $a0, %lo(bss_3A8)
 .L6B24:
-/* 6B24 */ lw     $t9, GOT_func_80023914($gp)
+/* 6B24 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 6B28 */ jalr   $t9
 /* 6B2C */ nop
 /* 6B30 */ lw     $gp, 0x20($sp)
 /* 6B34 */ sw     $v0, 0x38($sp)
-/* 6B38 */ lw     $t9, GOT_func_80023914($gp)
+/* 6B38 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 6B3C */ jalr   $t9
 /* 6B40 */ nop
 /* 6B44 */ lw     $t3, 0x38($sp)
@@ -7680,16 +7715,16 @@ glabel animseq_func_6620
 /* 6C08 */ lb     $t3, 0x6B($sp)
 /* 6C0C */ bnel   $t3, $zero, .L6EAC
 /* 6C10 */ addiu  $v0, $zero, 0x1
-/* 6C14 */ lw     $t9, GOT_func_800013BC($gp)
+/* 6C14 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 6C18 */ jalr   $t9
 /* 6C1C */ nop
 /* 6C20 */ lw     $gp, 0x20($sp)
-/* 6C24 */ lw     $t9, GOT_func_80023914($gp)
+/* 6C24 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 6C28 */ jalr   $t9
 /* 6C2C */ nop
 /* 6C30 */ beqz   $v0, .L6EA8
 /* 6C34 */ lw     $gp, 0x20($sp)
-/* 6C38 */ lw     $t9, GOT_func_80016298($gp)
+/* 6C38 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 6C3C */ lw     $a1, 0x58($sp)
 /* 6C40 */ addiu  $a0, $v0, 0x18
 /* 6C44 */ jalr   $t9
@@ -7722,13 +7757,13 @@ glabel animseq_func_6620
 /* 6CB0 */ mul.s  $f12, $f12, $f4
 /* 6CB4 */ nop
 .L6CB8:
-/* 6CB8 */ lw     $t9, GOT_func_80003B70($gp)
+/* 6CB8 */ lw     $t9, GOT_camSetShake($gp)
 /* 6CBC */ jalr   $t9
 /* 6CC0 */ nop
 /* 6CC4 */ b      .L6EA8
 /* 6CC8 */ lw     $gp, 0x20($sp)
 .L6CCC:
-/* 6CCC */ lw     $t9, GOT_func_8000F64C($gp)
+/* 6CCC */ lw     $t9, GOT_timerStart($gp)
 /* 6CD0 */ addiu  $a0, $zero, 0x12
 /* 6CD4 */ lw     $a1, 0x54($sp)
 /* 6CD8 */ jalr   $t9
@@ -7736,7 +7771,7 @@ glabel animseq_func_6620
 /* 6CE0 */ b      .L6EA8
 /* 6CE4 */ lw     $gp, 0x20($sp)
 .L6CE8:
-/* 6CE8 */ lw     $t9, GOT_func_8000F64C($gp)
+/* 6CE8 */ lw     $t9, GOT_timerStart($gp)
 /* 6CEC */ addiu  $a0, $zero, 0x11
 /* 6CF0 */ lw     $a1, 0x54($sp)
 /* 6CF4 */ jalr   $t9
@@ -7744,7 +7779,7 @@ glabel animseq_func_6620
 /* 6CFC */ b      .L6EA8
 /* 6D00 */ lw     $gp, 0x20($sp)
 .L6D04:
-/* 6D04 */ lw     $t9, GOT_func_8000F6CC($gp)
+/* 6D04 */ lw     $t9, GOT_timerPlaySound($gp)
 /* 6D08 */ jalr   $t9
 /* 6D0C */ nop
 /* 6D10 */ b      .L6EA8
@@ -7775,7 +7810,7 @@ glabel animseq_func_6620
 /* 6D68 */ slt    $at, $t2, $t5
 /* 6D6C */ beql   $at, $zero, .L6EAC
 /* 6D70 */ addiu  $v0, $zero, 0x1
-/* 6D74 */ lw     $t9, GOT_func_80023A18($gp)
+/* 6D74 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 6D78 */ or     $a0, $t3, $zero
 /* 6D7C */ or     $a1, $t2, $zero
 /* 6D80 */ jalr   $t9
@@ -7867,7 +7902,8 @@ glabel animseq_func_6620
 /* 6EB4 */ jr     $ra
 /* 6EB8 */ nop
 
-glabel animseq_func_6EBC
+# Value of curve n of an actor at a frame.
+glabel animseqGetCurve
 /* 6EBC */ lui    $gp, 0x0
 /* 6EC0 */ ori    $gp, $gp, 0x0
 /* 6EC4 */ nop
@@ -7891,7 +7927,7 @@ glabel animseq_func_6EBC
 /* 6F08 */ lw     $t9, GOT_text($gp)
 /* 6F0C */ andi   $a1, $a3, 0xFFF
 /* 6F10 */ sll    $t8, $t7, 3
-/* 6F14 */ addiu  $t9, $t9, %lo(animseq_func_6F3C)
+/* 6F14 */ addiu  $t9, $t9, %lo(animseqEvalCurve)
 /* 6F18 */ jalr   $t9
 /* 6F1C */ addu   $a0, $t8, $v0
 /* 6F20 */ lw     $gp, 0x18($sp)
@@ -7904,7 +7940,8 @@ glabel animseq_func_6EBC
 /* 6F34 */ jr     $ra
 /* 6F38 */ nop
 
-glabel animseq_func_6F3C
+# Value of a list of key frames: step, line or curve.
+glabel animseqEvalCurve
 /* 6F3C */ lui    $gp, 0x0
 /* 6F40 */ ori    $gp, $gp, 0x0
 /* 6F44 */ nop
@@ -8059,7 +8096,7 @@ glabel animseq_func_6F3C
 /* 715C */ cvt.s.w $f8, $f18
 /* 7160 */ bnez   $t0, .L7188
 /* 7164 */ div.s  $f14, $f8, $f14
-/* 7168 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 7168 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 716C */ mfc1   $a1, $f14
 /* 7170 */ addiu  $a0, $sp, 0x2C
 /* 7174 */ jalr   $t9
@@ -8086,7 +8123,8 @@ glabel animseq_func_6F3C
 /* 71B8 */ jr     $ra
 /* 71BC */ nop
 
-glabel animseq_func_71C0
+# End of an actor: calls its end function, stops sounds, frees the object.
+glabel animseqEndActor
 /* 71C0 */ lui    $gp, 0x0
 /* 71C4 */ ori    $gp, $gp, 0x0
 /* 71C8 */ nop
@@ -8166,7 +8204,8 @@ glabel animseq_func_71C0
 /* 72D8 */ jr     $ra
 /* 72DC */ addiu  $sp, $sp, 0x30
 
-glabel animseq_func_72E0
+# Actor that is the camera in this frame.
+glabel animseqSetCameraActor
 /* 72E0 */ lui    $gp, 0x0
 /* 72E4 */ ori    $gp, $gp, 0x0
 /* 72E8 */ nop
@@ -8179,8 +8218,9 @@ glabel animseq_func_72E0
 /* 7304 */ jr     $ra
 /* 7308 */ nop
 
+# Gives the camera actor's place to camera DLL 0x5E, and ends it after the sequence.
 # export 5
-glabel animseq_func_730C
+glabel animseqUpdateCamera
 /* 730C */ lui    $gp, 0x0
 /* 7310 */ ori    $gp, $gp, 0x0
 /* 7314 */ nop
@@ -8612,8 +8652,9 @@ glabel animseq_func_730C
 /* 796C */ jr     $ra
 /* 7970 */ addiu  $sp, $sp, 0x190
 
+# Loads the events and key frames of a sequence from files 0xF, 0xE and 0xD.
 # export 6
-glabel animseq_func_7974
+glabel animseqLoadActor
 /* 7974 */ lui    $gp, 0x0
 /* 7978 */ ori    $gp, $gp, 0x0
 /* 797C */ nop
@@ -8637,7 +8678,7 @@ glabel animseq_func_7974
 /* 79C4 */ andi   $t9, $v0, 0x8000
 /* 79C8 */ beqz   $t9, .L7A0C
 /* 79CC */ andi   $a2, $v0, 0x7FF0
-/* 79D0 */ lw     $t9, GOT_func_800126E0($gp)
+/* 79D0 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 79D4 */ lw     $a0, GOT_bss($gp)
 /* 79D8 */ sra    $t0, $a2, 4
 /* 79DC */ sll    $a2, $t0, 1
@@ -8657,7 +8698,7 @@ glabel animseq_func_7974
 /* 7A10 */ addiu  $v0, $v0, 0x1
 /* 7A14 */ lw     $a0, %lo(bss_5D8)($a0)
 .L7A18:
-/* 7A18 */ lw     $t9, GOT_func_800126E0($gp)
+/* 7A18 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 7A1C */ addiu  $a1, $zero, 0xE
 /* 7A20 */ sll    $a2, $v0, 3
 /* 7A24 */ jalr   $t9
@@ -8681,7 +8722,7 @@ glabel animseq_func_7974
 /* 7A6C */ lw     $a3, 0x28($sp)
 /* 7A70 */ beqz   $v0, .L7B50
 /* 7A74 */ sw     $v0, 0xA0($s0)
-/* 7A78 */ lw     $t9, GOT_func_800126E0($gp)
+/* 7A78 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 7A7C */ or     $a0, $v0, $zero
 /* 7A80 */ addiu  $a1, $zero, 0xD
 /* 7A84 */ lw     $a2, 0x2C($sp)
@@ -8732,7 +8773,7 @@ glabel animseq_func_7974
 /* 7B34 */ sb     $t8, 0x8B($s0)
 /* 7B38 */ sb     $zero, 0x8B($s0)
 .L7B3C:
-/* 7B3C */ lw     $t9, GOT_animseq_func_7B64($gp)
+/* 7B3C */ lw     $t9, GOT_animseqIndexCurves($gp)
 /* 7B40 */ or     $a0, $s0, $zero
 /* 7B44 */ jalr   $t9
 /* 7B48 */ nop
@@ -8745,8 +8786,9 @@ glabel animseq_func_7974
 /* 7B5C */ jr     $ra
 /* 7B60 */ nop
 
+# Finds the start and number of key frames of each of the 19 curves.
 # export 7
-glabel animseq_func_7B64
+glabel animseqIndexCurves
 /* 7B64 */ or     $v0, $zero, $zero
 /* 7B68 */ or     $v1, $a0, $zero
 .L7B6C:
@@ -8822,8 +8864,9 @@ glabel animseq_func_7B64
 /* 7C64 */ jr     $ra
 /* 7C68 */ nop
 
+# Frees the event data and the path of an actor.
 # export 8
-glabel animseq_func_7C6C
+glabel animseqFreeActor
 /* 7C6C */ lui    $gp, 0x0
 /* 7C70 */ ori    $gp, $gp, 0x0
 /* 7C74 */ nop
@@ -8860,8 +8903,9 @@ glabel animseq_func_7C6C
 /* 7CE8 */ jr     $ra
 /* 7CEC */ nop
 
+# Per frame: advances all slots and starts the queued ones.
 # export 9
-glabel animseq_func_7CF0
+glabel animseqUpdateAll
 /* 7CF0 */ lui    $gp, 0x0
 /* 7CF4 */ ori    $gp, $gp, 0x0
 /* 7CF8 */ nop
@@ -8877,7 +8921,7 @@ glabel animseq_func_7CF0
 /* 7D20 */ sw     $s2, 0x1C($sp)
 /* 7D24 */ sw     $s1, 0x18($sp)
 /* 7D28 */ sw     $s0, 0x14($sp)
-/* 7D2C */ lw     $t9, GOT_func_80021150($gp)
+/* 7D2C */ lw     $t9, GOT_objGetList($gp)
 /* 7D30 */ addiu  $a0, $sp, 0x60
 /* 7D34 */ addiu  $a1, $sp, 0x64
 /* 7D38 */ jalr   $t9
@@ -9056,7 +9100,7 @@ glabel animseq_func_7CF0
 /* 7FB8 */ addu   $s2, $t7, $t8
 /* 7FBC */ lw     $t9, GOT_page1($gp)
 /* 7FC0 */ or     $a0, $s0, $zero
-/* 7FC4 */ addiu  $t9, $t9, %lo(animseq_func_81F8)
+/* 7FC4 */ addiu  $t9, $t9, %lo(animseqFindObject)
 /* 7FC8 */ jalr   $t9
 /* 7FCC */ nop
 /* 7FD0 */ bnez   $v0, .L7FE0
@@ -9092,7 +9136,7 @@ glabel animseq_func_7CF0
 /* 8034 */ addiu  $t8, $zero, 0x2
 /* 8038 */ sb     $t8, 0x8B($s1)
 /* 803C */ sh     $fp, 0x6A($s1)
-/* 8040 */ lw     $t9, GOT_animseq_func_3D0($gp)
+/* 8040 */ lw     $t9, GOT_animseqUpdateActor($gp)
 /* 8044 */ or     $a0, $s0, $zero
 /* 8048 */ addiu  $a1, $zero, 0x1
 /* 804C */ jalr   $t9
@@ -9100,7 +9144,7 @@ glabel animseq_func_7CF0
 /* 8054 */ lw     $gp, 0x34($sp)
 /* 8058 */ or     $a0, $s0, $zero
 /* 805C */ addiu  $a1, $s0, 0x18
-/* 8060 */ lw     $t9, GOT_func_80004464($gp)
+/* 8060 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 8064 */ addiu  $a2, $s0, 0x1C
 /* 8068 */ addiu  $a3, $s0, 0x20
 /* 806C */ jalr   $t9
@@ -9214,7 +9258,8 @@ glabel animseq_func_7CF0
 /* 81F0 */ jr     $ra
 /* 81F4 */ addiu  $sp, $sp, 0x148
 
-glabel animseq_func_81F8
+# Finds the object an actor should play.
+glabel animseqFindObject
 /* 81F8 */ lui    $gp, 0x0
 /* 81FC */ ori    $gp, $gp, 0x0
 /* 8200 */ nop
@@ -9226,14 +9271,14 @@ glabel animseq_func_81F8
 /* 8218 */ lw     $a1, 0x118($v0)
 /* 821C */ beqz   $a1, .L823C
 /* 8220 */ nop
-/* 8224 */ lw     $t9, GOT_func_800211B4($gp)
+/* 8224 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 8228 */ or     $a0, $a1, $zero
 /* 822C */ jalr   $t9
 /* 8230 */ nop
 /* 8234 */ b      .L8588
 /* 8238 */ lw     $gp, 0x18($sp)
 .L823C:
-/* 823C */ lw     $t9, GOT_func_80021150($gp)
+/* 823C */ lw     $t9, GOT_objGetList($gp)
 /* 8240 */ addiu  $a0, $sp, 0x6C
 /* 8244 */ addiu  $a1, $sp, 0x70
 /* 8248 */ jalr   $t9
@@ -9249,7 +9294,7 @@ glabel animseq_func_81F8
 /* 8270 */ bnez   $t0, .L828C
 /* 8274 */ addiu  $at, $zero, 0x24
 .L8278:
-/* 8278 */ lw     $t9, GOT_func_80023914($gp)
+/* 8278 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 827C */ jalr   $t9
 /* 8280 */ nop
 /* 8284 */ b      .L8588
@@ -9471,8 +9516,9 @@ glabel animseq_func_81F8
 /* 8590 */ jr     $ra
 /* 8594 */ nop
 
+# Links an actor to its object: none, player, sidekick or by number.
 # export 10
-glabel animseq_func_8598
+glabel animseqAttachObject
 /* 8598 */ lui    $gp, 0x0
 /* 859C */ ori    $gp, $gp, 0x0
 /* 85A0 */ nop
@@ -9484,7 +9530,7 @@ glabel animseq_func_8598
 /* 85B8 */ sw     $s3, 0x24($sp)
 /* 85BC */ sw     $s1, 0x1C($sp)
 /* 85C0 */ sw     $s0, 0x18($sp)
-/* 85C4 */ lw     $t9, GOT_func_80021150($gp)
+/* 85C4 */ lw     $t9, GOT_objGetList($gp)
 /* 85C8 */ addiu  $a0, $sp, 0x40
 /* 85CC */ addiu  $a1, $sp, 0x44
 /* 85D0 */ jalr   $t9
@@ -9516,7 +9562,7 @@ glabel animseq_func_8598
 /* 8630 */ b      .L8810
 /* 8634 */ sw     $zero, 0x0($s3)
 .L8638:
-/* 8638 */ lw     $t9, GOT_func_80023914($gp)
+/* 8638 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 863C */ jalr   $t9
 /* 8640 */ nop
 /* 8644 */ lw     $gp, 0x28($sp)
@@ -9562,7 +9608,7 @@ glabel animseq_func_8598
 /* 86D8 */ bnel   $a2, $zero, .L86FC
 /* 86DC */ lw     $a0, 0x118($s3)
 .L86E0:
-/* 86E0 */ lw     $t9, GOT_func_80023914($gp)
+/* 86E0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 86E4 */ jalr   $t9
 /* 86E8 */ nop
 /* 86EC */ lw     $gp, 0x28($sp)
@@ -9573,7 +9619,7 @@ glabel animseq_func_8598
 /* 86FC */ lw     $t6, 0x44($sp)
 /* 8700 */ beql   $a0, $zero, .L8724
 /* 8704 */ lui    $at, 0xBF80
-/* 8708 */ lw     $t9, GOT_func_800211B4($gp)
+/* 8708 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 870C */ jalr   $t9
 /* 8710 */ nop
 /* 8714 */ lw     $gp, 0x28($sp)
@@ -9589,7 +9635,7 @@ glabel animseq_func_8598
 /* 8734 */ lw     $t9, GOT_page1($gp)
 /* 8738 */ lw     $s0, 0x0($s1)
 /* 873C */ lb     $a0, 0x63($s3)
-/* 8740 */ addiu  $t9, $t9, %lo(animseq_func_9C08)
+/* 8740 */ addiu  $t9, $t9, %lo(animseqGetPartner)
 /* 8744 */ swc1   $f14, 0x58($sp)
 /* 8748 */ sw     $a2, 0x64($sp)
 /* 874C */ sw     $v1, 0x60($sp)
@@ -9659,7 +9705,7 @@ glabel animseq_func_8598
 /* 8834 */ addiu  $at, $zero, -0x1
 /* 8838 */ beq    $a0, $at, .L8854
 /* 883C */ nop
-/* 8840 */ lw     $t9, GOT_animseq_func_906C($gp)
+/* 8840 */ lw     $t9, GOT_animseqStop($gp)
 /* 8844 */ jalr   $t9
 /* 8848 */ nop
 /* 884C */ lw     $gp, 0x28($sp)
@@ -9728,8 +9774,9 @@ glabel animseq_func_88E8
 /* 88F8 */ jr     $ra
 /* 88FC */ nop
 
+# Starts sequence n of an object: takes a free slot and creates the actors.
 # export 17
-glabel animseq_func_8900
+glabel animseqPlay
 /* 8900 */ lui    $gp, 0x0
 /* 8904 */ ori    $gp, $gp, 0x0
 /* 8908 */ nop
@@ -9764,7 +9811,7 @@ glabel animseq_func_8900
 /* 8974 */ lw     $t9, GOT_page1($gp)
 /* 8978 */ sw     $s1, 0x7C($sp)
 /* 897C */ sb     $s4, 0x0($v0)
-/* 8980 */ addiu  $t9, $t9, %lo(animseq_func_9BC0)
+/* 8980 */ addiu  $t9, $t9, %lo(animseqClearObjects)
 /* 8984 */ jalr   $t9
 /* 8988 */ or     $a0, $s1, $zero
 /* 898C */ lw     $gp, 0x30($sp)
@@ -9807,7 +9854,7 @@ glabel animseq_func_8900
 /* 8A0C */ lw     $t6, %lo(data_24)($t6)
 /* 8A10 */ bnez   $t6, .L8A28
 /* 8A14 */ nop
-/* 8A18 */ lw     $t9, GOT_animseq_func_906C($gp)
+/* 8A18 */ lw     $t9, GOT_animseqStop($gp)
 /* 8A1C */ jalr   $t9
 /* 8A20 */ nop
 /* 8A24 */ lw     $gp, 0x30($sp)
@@ -9820,7 +9867,7 @@ glabel animseq_func_8900
 /* 8A3C */ lw     $gp, 0x30($sp)
 /* 8A40 */ lw     $a2, 0x98($sp)
 /* 8A44 */ sw     $v0, 0x70($sp)
-/* 8A48 */ lw     $t9, GOT_func_800126E0($gp)
+/* 8A48 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 8A4C */ sll    $t7, $a2, 1
 /* 8A50 */ or     $s0, $v0, $zero
 /* 8A54 */ or     $a2, $t7, $zero
@@ -9831,7 +9878,7 @@ glabel animseq_func_8900
 /* 8A68 */ lw     $gp, 0x30($sp)
 /* 8A6C */ lh     $v0, 0x0($s0)
 /* 8A70 */ lh     $t8, 0x2($s0)
-/* 8A74 */ lw     $t9, GOT_func_800126E0($gp)
+/* 8A74 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 8A78 */ lw     $a0, 0x70($sp)
 /* 8A7C */ subu   $v1, $t8, $v0
 /* 8A80 */ sll    $a3, $v1, 3
@@ -9923,7 +9970,7 @@ glabel animseq_func_8900
 /* 8BC8 */ sll    $t4, $s1, 3
 /* 8BCC */ andi   $t9, $t8, 0x7FF
 /* 8BD0 */ sll    $t2, $t9, 4
-/* 8BD4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 8BD4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 8BD8 */ ori    $t3, $t2, 0x8000
 /* 8BDC */ sw     $t3, 0x38($sp)
 /* 8BE0 */ addiu  $a1, $zero, 0x6
@@ -10060,7 +10107,7 @@ glabel animseq_func_8900
 /* 8DBC */ nop
 /* 8DC0 */ sh     $v1, 0x0($v0)
 .L8DC4:
-/* 8DC4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 8DC4 */ lw     $t9, GOT_objCreate($gp)
 /* 8DC8 */ lw     $t6, 0x68($sp)
 /* 8DCC */ swc1   $f2, 0x5C($sp)
 /* 8DD0 */ swc1   $f12, 0x54($sp)
@@ -10190,7 +10237,7 @@ glabel animseq_func_8900
 /* 8F98 */ lw     $t9, GOT_page1($gp)
 /* 8F9C */ addiu  $t5, $t5, %lo(bss_490)
 /* 8FA0 */ addu   $t8, $t4, $t5
-/* 8FA4 */ addiu  $t9, $t9, %lo(animseq_func_93A0)
+/* 8FA4 */ addiu  $t9, $t9, %lo(animseqTakeReplacement)
 /* 8FA8 */ sb     $zero, 0x0($t8)
 /* 8FAC */ jalr   $t9
 /* 8FB0 */ or     $a0, $s2, $zero
@@ -10205,7 +10252,7 @@ glabel animseq_func_8900
 /* 8FD4 */ ori    $t3, $t2, 0x10
 /* 8FD8 */ sb     $t3, 0x0($v0)
 .L8FDC:
-/* 8FDC */ lw     $t9, GOT_animseq_func_2C0($gp)
+/* 8FDC */ lw     $t9, GOT_animseqQueueStart($gp)
 /* 8FE0 */ lw     $a0, 0x7C($sp)
 /* 8FE4 */ lw     $a2, 0x88($sp)
 /* 8FE8 */ jalr   $t9
@@ -10216,7 +10263,7 @@ glabel animseq_func_8900
 /* 8FFC */ nop
 /* 9000 */ lw     $t9, GOT_page1($gp)
 /* 9004 */ lw     $a0, 0x4C($sp)
-/* 9008 */ addiu  $t9, $t9, %lo(animseq_func_9CE8)
+/* 9008 */ addiu  $t9, $t9, %lo(animseqStartTalkCamera)
 /* 900C */ jalr   $t9
 /* 9010 */ nop
 /* 9014 */ lw     $gp, 0x30($sp)
@@ -10244,8 +10291,9 @@ glabel animseq_func_8900
 /* 9064 */ jr     $ra
 /* 9068 */ addiu  $sp, $sp, 0x98
 
+# Ends the sequence in a slot and removes its actors.
 # export 18
-glabel animseq_func_906C
+glabel animseqStop
 /* 906C */ lui    $gp, 0x0
 /* 9070 */ ori    $gp, $gp, 0x0
 /* 9074 */ nop
@@ -10255,7 +10303,7 @@ glabel animseq_func_906C
 /* 9084 */ sw     $ra, 0x24($sp)
 /* 9088 */ sw     $gp, 0x20($sp)
 /* 908C */ sw     $s0, 0x18($sp)
-/* 9090 */ lw     $t9, GOT_func_80021150($gp)
+/* 9090 */ lw     $t9, GOT_objGetList($gp)
 /* 9094 */ addiu  $a0, $sp, 0x40
 /* 9098 */ addiu  $a1, $sp, 0x44
 /* 909C */ jalr   $t9
@@ -10429,7 +10477,7 @@ glabel animseq_func_906C
 /* 92E4 */ blez   $a1, .L9318
 /* 92E8 */ addiu  $s0, $sp, 0x48
 .L92EC:
-/* 92EC */ lw     $t9, GOT_func_80022338($gp)
+/* 92EC */ lw     $t9, GOT_objDelete($gp)
 /* 92F0 */ lw     $a0, 0x0($s0)
 /* 92F4 */ sw     $a2, 0x84($sp)
 /* 92F8 */ jalr   $t9
@@ -10442,7 +10490,7 @@ glabel animseq_func_906C
 /* 9314 */ lw     $gp, 0x20($sp)
 .L9318:
 /* 9318 */ lw     $t9, GOT_page1($gp)
-/* 931C */ addiu  $t9, $t9, %lo(animseq_func_9DD4)
+/* 931C */ addiu  $t9, $t9, %lo(animseqEndTalkCamera)
 /* 9320 */ jalr   $t9
 /* 9324 */ nop
 /* 9328 */ lw     $gp, 0x20($sp)
@@ -10458,8 +10506,9 @@ glabel animseq_func_906C
 /* 9350 */ jr     $ra
 /* 9354 */ addiu  $sp, $sp, 0x88
 
+# Remembers an object in a list of 4.
 # export 20
-glabel animseq_func_9358
+glabel animseqSetReplacement
 /* 9358 */ lui    $gp, 0x0
 /* 935C */ ori    $gp, $gp, 0x0
 /* 9360 */ nop
@@ -10480,7 +10529,8 @@ glabel animseq_func_9358
 /* 9398 */ jr     $ra
 /* 939C */ nop
 
-glabel animseq_func_93A0
+# Looks up and removes an entry of that list.
+glabel animseqTakeReplacement
 /* 93A0 */ lui    $gp, 0x0
 /* 93A4 */ ori    $gp, $gp, 0x0
 /* 93A8 */ nop
@@ -10527,8 +10577,9 @@ glabel animseq_func_93A0
 /* 9438 */ jr     $ra
 /* 943C */ nop
 
+# Asks an actor to jump to a frame.
 # export 21
-glabel animseq_func_9440
+glabel animseqJumpTo
 /* 9440 */ lbu    $t6, 0x9D($a0)
 /* 9444 */ sw     $a1, 0x80($a0)
 /* 9448 */ ori    $t7, $t6, 0x40
@@ -10605,8 +10656,9 @@ glabel animseq_func_94FC
 /* 951C */ jr     $ra
 /* 9520 */ nop
 
+# Stops the object's way and turns it or its head to the player.
 # export 29
-glabel animseq_func_9524
+glabel animseqTurnToPlayer
 /* 9524 */ lui    $gp, 0x0
 /* 9528 */ ori    $gp, $gp, 0x0
 /* 952C */ nop
@@ -10620,7 +10672,7 @@ glabel animseq_func_9524
 /* 954C */ sw     $gp, 0x18($sp)
 /* 9550 */ sw     $a0, 0x58($sp)
 /* 9554 */ sw     $a2, 0x60($sp)
-/* 9558 */ lw     $t9, GOT_func_80023914($gp)
+/* 9558 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 955C */ sh     $a3, 0x66($sp)
 /* 9560 */ jalr   $t9
 /* 9564 */ nop
@@ -10661,7 +10713,7 @@ glabel animseq_func_9524
 /* 95F0 */ or     $a1, $zero, $zero
 /* 95F4 */ andi   $t9, $t8, 0xFFFD
 /* 95F8 */ sh     $t9, 0x7A($s0)
-/* 95FC */ lw     $t9, GOT_func_80034804($gp)
+/* 95FC */ lw     $t9, GOT_objFindJoint($gp)
 /* 9600 */ sh     $t1, 0x66($sp)
 /* 9604 */ lw     $a0, 0x58($sp)
 /* 9608 */ jalr   $t9
@@ -10678,11 +10730,11 @@ glabel animseq_func_9524
 /* 9630 */ lw     $v0, GOT_page1($gp)
 /* 9634 */ or     $a2, $zero, $zero
 /* 9638 */ swc1   $f16, 0x4C($s0)
-/* 963C */ addiu  $v0, $v0, %lo(animseq_func_9B70)
+/* 963C */ addiu  $v0, $v0, %lo(animseqResetHead)
 /* 9640 */ sw     $v0, 0xF4($s0)
 /* 9644 */ swc1   $f16, 0x50($s0)
 /* 9648 */ swc1   $f16, 0x54($s0)
-/* 964C */ lw     $t9, GOT_func_80031DD8($gp)
+/* 964C */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 9650 */ sh     $a3, 0x66($sp)
 /* 9654 */ sw     $v0, 0x24($sp)
 /* 9658 */ jalr   $t9
@@ -10819,7 +10871,7 @@ glabel animseq_func_9524
 /* 9838 */ sh     $t7, 0x7A($s0)
 /* 983C */ beql   $a1, $v0, .L9888
 /* 9840 */ lw     $t1, 0x24($sp)
-/* 9844 */ lw     $t9, GOT_func_80023D30($gp)
+/* 9844 */ lw     $t9, GOT_objSetAnim($gp)
 /* 9848 */ mfc1   $a2, $f16
 /* 984C */ lw     $a0, 0x58($sp)
 /* 9850 */ jalr   $t9
@@ -10830,7 +10882,7 @@ glabel animseq_func_9524
 /* 9860 */ lh     $t9, 0x6E($sp)
 /* 9864 */ beq    $t9, $v0, .L9884
 /* 9868 */ or     $a1, $t9, $zero
-/* 986C */ lw     $t9, GOT_func_80023D30($gp)
+/* 986C */ lw     $t9, GOT_objSetAnim($gp)
 /* 9870 */ mfc1   $a2, $f16
 /* 9874 */ lw     $a0, 0x58($sp)
 /* 9878 */ jalr   $t9
@@ -10874,7 +10926,7 @@ glabel animseq_func_9524
 /* 9900 */ nop
 /* 9904 */ addu   $t8, $t2, $t7
 /* 9908 */ sh     $t8, 0x0($a0)
-/* 990C */ lw     $t9, GOT_func_80034804($gp)
+/* 990C */ lw     $t9, GOT_objFindJoint($gp)
 /* 9910 */ sh     $t0, 0x6A($sp)
 /* 9914 */ jalr   $t9
 /* 9918 */ nop
@@ -10886,7 +10938,7 @@ glabel animseq_func_9524
 /* 9930 */ or     $a2, $zero, $zero
 /* 9934 */ andi   $t1, $t9, 0xFFF7
 /* 9938 */ sh     $t1, 0x7A($s0)
-/* 993C */ lw     $t9, GOT_func_80031DD8($gp)
+/* 993C */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 9940 */ sh     $t0, 0x6A($sp)
 /* 9944 */ sw     $v0, 0x50($sp)
 /* 9948 */ jalr   $t9
@@ -10968,7 +11020,7 @@ glabel animseq_func_9524
 /* 9A64 */ cvt.s.w $f0, $f6
 .L9A68:
 /* 9A68 */ lw     $at, GOT_ro($gp)
-/* 9A6C */ lw     $t9, GOT_func_8002493C($gp)
+/* 9A6C */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 9A70 */ lw     $a0, 0x58($sp)
 /* 9A74 */ lwc1   $f4, %lo(ro_40C)($at)
 /* 9A78 */ lw     $at, GOT_ro($gp)
@@ -10992,7 +11044,7 @@ glabel animseq_func_9524
 /* 9AC0 */ nop
 /* 9AC4 */ add.s  $f8, $f8, $f6
 .L9AC8:
-/* 9AC8 */ lw     $t9, GOT_func_80024108($gp)
+/* 9AC8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 9ACC */ mfc1   $a2, $f8
 /* 9AD0 */ or     $a3, $zero, $zero
 /* 9AD4 */ jalr   $t9
@@ -11011,7 +11063,7 @@ glabel animseq_func_9524
 /* 9B04 */ or     $a1, $zero, $zero
 /* 9B08 */ ori    $t6, $t5, 0x8
 /* 9B0C */ sh     $t6, 0x7A($s0)
-/* 9B10 */ lw     $t9, GOT_func_80034804($gp)
+/* 9B10 */ lw     $t9, GOT_objFindJoint($gp)
 /* 9B14 */ lw     $a0, 0x58($sp)
 /* 9B18 */ jalr   $t9
 /* 9B1C */ nop
@@ -11038,7 +11090,8 @@ glabel animseq_func_9524
 /* 9B68 */ jr     $ra
 /* 9B6C */ nop
 
-glabel animseq_func_9B70
+# Sets the head joint back to 0.
+glabel animseqResetHead
 /* 9B70 */ lui    $gp, 0x0
 /* 9B74 */ ori    $gp, $gp, 0x0
 /* 9B78 */ nop
@@ -11047,7 +11100,7 @@ glabel animseq_func_9B70
 /* 9B84 */ sw     $gp, 0x18($sp)
 /* 9B88 */ sw     $a1, 0x24($sp)
 /* 9B8C */ sw     $a2, 0x28($sp)
-/* 9B90 */ lw     $t9, GOT_func_80034804($gp)
+/* 9B90 */ lw     $t9, GOT_objFindJoint($gp)
 /* 9B94 */ or     $a1, $zero, $zero
 /* 9B98 */ jalr   $t9
 /* 9B9C */ nop
@@ -11061,7 +11114,8 @@ glabel animseq_func_9B70
 /* 9BB8 */ jr     $ra
 /* 9BBC */ nop
 
-glabel animseq_func_9BC0
+# Clears the object pairs of a slot.
+glabel animseqClearObjects
 /* 9BC0 */ lui    $gp, 0x0
 /* 9BC4 */ ori    $gp, $gp, 0x0
 /* 9BC8 */ nop
@@ -11082,7 +11136,8 @@ glabel animseq_func_9BC0
 /* 9C00 */ jr     $ra
 /* 9C04 */ nop
 
-glabel animseq_func_9C08
+# Second object of a pair in a slot.
+glabel animseqGetPartner
 /* 9C08 */ lui    $gp, 0x0
 /* 9C0C */ ori    $gp, $gp, 0x0
 /* 9C10 */ nop
@@ -11124,7 +11179,8 @@ glabel animseq_func_9C08
 /* 9C8C */ jr     $ra
 /* 9C90 */ nop
 
-glabel animseq_func_9C94
+# Adds a pair of object and actor to a slot.
+glabel animseqAddObject
 /* 9C94 */ lui    $gp, 0x0
 /* 9C98 */ ori    $gp, $gp, 0x0
 /* 9C9C */ nop
@@ -11149,7 +11205,8 @@ glabel animseq_func_9C94
 /* 9CE0 */ jr     $ra
 /* 9CE4 */ nop
 
-glabel animseq_func_9CE8
+# Starts camera 0x5F at the target object.
+glabel animseqStartTalkCamera
 /* 9CE8 */ lui    $gp, 0x0
 /* 9CEC */ ori    $gp, $gp, 0x0
 /* 9CF0 */ nop
@@ -11212,7 +11269,8 @@ glabel animseq_func_9CE8
 /* 9DCC */ jr     $ra
 /* 9DD0 */ nop
 
-glabel animseq_func_9DD4
+# From camera 0x5F back to camera 0x54.
+glabel animseqEndTalkCamera
 /* 9DD4 */ lui    $gp, 0x0
 /* 9DD8 */ ori    $gp, $gp, 0x0
 /* 9DDC */ nop
@@ -11282,7 +11340,8 @@ glabel animseq_func_9E88
 /* 9EC0 */ jr     $ra
 /* 9EC4 */ nop
 
-glabel animseq_func_9EC8
+# Gives several joints of the actor the same angle.
+glabel animseqTurnSpine
 /* 9EC8 */ lui    $gp, 0x0
 /* 9ECC */ ori    $gp, $gp, 0x0
 /* 9ED0 */ nop
@@ -11311,7 +11370,7 @@ glabel animseq_func_9EC8
 /* 9F28 */ addiu  $s1, $zero, 0x1
 /* 9F2C */ addiu  $s0, $v1, 0x4
 .L9F30:
-/* 9F30 */ lw     $t9, GOT_func_80034804($gp)
+/* 9F30 */ lw     $t9, GOT_objFindJoint($gp)
 /* 9F34 */ or     $a0, $s4, $zero
 /* 9F38 */ lw     $a1, 0x0($s0)
 /* 9F3C */ jalr   $t9

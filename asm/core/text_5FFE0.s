@@ -260,7 +260,7 @@ glabel func_8005F6DC
     /* 602E8 8005F6E8 AFA60028 */  sw         $a2, 0x28($sp)
     /* 602EC 8005F6EC AFA7002C */  sw         $a3, 0x2C($sp)
     /* 602F0 8005F6F0 8FA50024 */  lw         $a1, 0x24($sp)
-    /* 602F4 8005F6F4 0C017DC3 */  jal        func_8005F70C
+    /* 602F4 8005F6F4 0C017DC3 */  jal        vsprintf
     /* 602F8 8005F6F8 27A60028 */   addiu     $a2, $sp, 0x28
     /* 602FC 8005F6FC 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 60300 8005F700 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -268,7 +268,8 @@ glabel func_8005F6DC
     /* 60308 8005F708 00000000 */   nop
 endlabel func_8005F6DC
 
-glabel func_8005F70C
+/* Formatted text with all conversions; used by sprintf and diPrintf. */
+glabel vsprintf
     /* 6030C 8005F70C 27BDFE70 */  addiu      $sp, $sp, -0x190
     /* 60310 8005F710 AFB20030 */  sw         $s2, 0x30($sp)
     /* 60314 8005F714 AFB00028 */  sw         $s0, 0x28($sp)
@@ -1699,12 +1700,13 @@ glabel func_8005F70C
     /* 61674 80060A74 8FBE0048 */  lw         $fp, 0x48($sp)
     /* 61678 80060A78 03E00008 */  jr         $ra
     /* 6167C 80060A7C 27BD0190 */   addiu     $sp, $sp, 0x190
-endlabel func_8005F70C
+endlabel vsprintf
 
-glabel func_80060A80
+/* Loads the three font textures (0, 1, 2) of diPrintf. */
+glabel diPrintfInit
     /* 61680 80060A80 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 61684 80060A84 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 61688 80060A88 0C0175B2 */  jal        func_8005D6C8
+    /* 61688 80060A88 0C0175B2 */  jal        viGetSize
     /* 6168C 80060A8C 00000000 */   nop
     /* 61690 80060A90 304EFFFF */  andi       $t6, $v0, 0xFFFF
     /* 61694 80060A94 2DC10141 */  sltiu      $at, $t6, 0x141
@@ -1744,7 +1746,7 @@ glabel func_80060A80
     /* 61714 80060B14 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 61718 80060B18 03E00008 */  jr         $ra
     /* 6171C 80060B1C 00000000 */   nop
-endlabel func_80060A80
+endlabel diPrintfInit
 
 glabel func_80060B20
     /* 61720 80060B20 27BDFFF8 */  addiu      $sp, $sp, -0x8
@@ -1787,7 +1789,8 @@ glabel func_80060B78
     /* 61790 80060B90 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel func_80060B78
 
-glabel func_80060B94
+/* Draws all texts that diPrintf collected. */
+glabel diPrintfFlush
     /* 61794 80060B94 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 61798 80060B98 AFB3002C */  sw         $s3, 0x2C($sp)
     /* 6179C 80060B9C 00809825 */  or         $s3, $a0, $zero
@@ -1796,7 +1799,7 @@ glabel func_80060B94
     /* 617A8 80060BA8 AFB20028 */  sw         $s2, 0x28($sp)
     /* 617AC 80060BAC AFB10024 */  sw         $s1, 0x24($sp)
     /* 617B0 80060BB0 AFB00020 */  sw         $s0, 0x20($sp)
-    /* 617B4 80060BB4 0C0175B2 */  jal        func_8005D6C8
+    /* 617B4 80060BB4 0C0175B2 */  jal        viGetSize
     /* 617B8 80060BB8 00000000 */   nop
     /* 617BC 80060BBC 3C05800C */  lui        $a1, %hi(D_800BEB02)
     /* 617C0 80060BC0 3C06800C */  lui        $a2, %hi(D_800BEB00)
@@ -1852,7 +1855,7 @@ glabel func_80060B94
     /* 61880 80060C80 24060030 */   addiu     $a2, $zero, 0x30
     /* 61884 80060C84 8E680000 */  lw         $t0, 0x0($s3)
     /* 61888 80060C88 25090030 */  addiu      $t1, $t0, 0x30
-    /* 6188C 80060C8C 0C0103F4 */  jal        func_80040FD0
+    /* 6188C 80060C8C 0C0103F4 */  jal        dlResetTexture
     /* 61890 80060C90 AE690000 */   sw        $t1, 0x0($s3)
     /* 61894 80060C94 0C00F6D7 */  jal        func_8003DB5C
     /* 61898 80060C98 00000000 */   nop
@@ -1884,7 +1887,7 @@ glabel func_80060B94
     /* 61900 80060D00 AE200000 */  sw         $zero, 0x0($s1)
   .L80060D04:
     /* 61904 80060D04 02602025 */  or         $a0, $s3, $zero
-    /* 61908 80060D08 0C018484 */  jal        func_80061210
+    /* 61908 80060D08 0C018484 */  jal        diPrintfDrawText
     /* 6190C 80060D0C 02002825 */   or        $a1, $s0, $zero
     /* 61910 80060D10 8E4E0000 */  lw         $t6, 0x0($s2)
     /* 61914 80060D14 02028021 */  addu       $s0, $s0, $v0
@@ -1905,7 +1908,7 @@ glabel func_80060B94
     /* 6194C 80060D4C AFAF0010 */  sw         $t7, 0x10($sp)
     /* 61950 80060D50 94C6EAE2 */  lhu        $a2, %lo(D_800BEAE0 + 0x2)($a2)
     /* 61954 80060D54 94A5EAE0 */  lhu        $a1, %lo(D_800BEAE0)($a1)
-    /* 61958 80060D58 0C0185C0 */  jal        func_80061700
+    /* 61958 80060D58 0C0185C0 */  jal        diPrintfDrawBackground
     /* 6195C 80060D5C 02602025 */   or        $a0, $s3, $zero
     /* 61960 80060D60 0C0187B6 */  jal        func_80061ED8
     /* 61964 80060D64 00000000 */   nop
@@ -1921,7 +1924,7 @@ glabel func_80060B94
     /* 6198C 80060D8C AE340000 */  sw         $s4, 0x0($s1)
   .L80060D90:
     /* 61990 80060D90 02602025 */  or         $a0, $s3, $zero
-    /* 61994 80060D94 0C018484 */  jal        func_80061210
+    /* 61994 80060D94 0C018484 */  jal        diPrintfDrawText
     /* 61998 80060D98 02002825 */   or        $a1, $s0, $zero
     /* 6199C 80060D9C 8E480000 */  lw         $t0, 0x0($s2)
     /* 619A0 80060DA0 02028021 */  addu       $s0, $s0, $v0
@@ -1930,7 +1933,7 @@ glabel func_80060B94
   .L80060DAC:
     /* 619AC 80060DAC 3C09800C */  lui        $t1, %hi(D_800BE1D0)
     /* 619B0 80060DB0 2529E1D0 */  addiu      $t1, $t1, %lo(D_800BE1D0)
-    /* 619B4 80060DB4 0C0103F4 */  jal        func_80040FD0
+    /* 619B4 80060DB4 0C0103F4 */  jal        dlResetTexture
     /* 619B8 80060DB8 AE490000 */   sw        $t1, 0x0($s2)
     /* 619BC 80060DBC 0C00F6D7 */  jal        func_8003DB5C
     /* 619C0 80060DC0 00000000 */   nop
@@ -1942,7 +1945,7 @@ glabel func_80060B94
     /* 619D8 80060DD8 8FB40030 */  lw         $s4, 0x30($sp)
     /* 619DC 80060DDC 03E00008 */  jr         $ra
     /* 619E0 80060DE0 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80060B94
+endlabel diPrintfFlush
 
 glabel func_80060DE4
     /* 619E4 80060DE4 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -2050,7 +2053,8 @@ glabel diPrintfSetBackground
     /* 61B5C 80060F5C 00000000 */   nop
 endlabel diPrintfSetBackground
 
-glabel func_80060F60
+/* Control code 0x87 with two values. */
+glabel diPrintfSetTabs
     /* 61B60 80060F60 AFA40000 */  sw         $a0, 0x0($sp)
     /* 61B64 80060F64 308E00FF */  andi       $t6, $a0, 0xFF
     /* 61B68 80060F68 AFA50004 */  sw         $a1, 0x4($sp)
@@ -2079,7 +2083,7 @@ glabel func_80060F60
     /* 61BC4 80060FC4 AC480000 */  sw         $t0, 0x0($v0)
     /* 61BC8 80060FC8 03E00008 */  jr         $ra
     /* 61BCC 80060FCC 00000000 */   nop
-endlabel func_80060F60
+endlabel diPrintfSetTabs
 
 /* DKR 75%. */
 glabel diPrintfSetPosition
@@ -2165,7 +2169,7 @@ glabel diPrintfTextWidth
     /* 61CF0 800610F0 AFA0012C */   sw        $zero, 0x12C($sp)
     /* 61CF4 800610F4 27A4002C */  addiu      $a0, $sp, 0x2C
     /* 61CF8 800610F8 8FA50138 */  lw         $a1, 0x138($sp)
-    /* 61CFC 800610FC 0C017DC3 */  jal        func_8005F70C
+    /* 61CFC 800610FC 0C017DC3 */  jal        vsprintf
     /* 61D00 80061100 27A6013C */   addiu     $a2, $sp, 0x13C
     /* 61D04 80061104 0C017DB3 */  jal        func_8005F6CC
     /* 61D08 80061108 00002025 */   or        $a0, $zero, $zero
@@ -2245,7 +2249,8 @@ glabel diPrintfTextWidth
     /* 61E0C 8006120C 00000000 */   nop
 endlabel diPrintfTextWidth
 
-glabel func_80061210
+/* Goes through one collected text and its control codes. */
+glabel diPrintfDrawText
     /* 61E10 80061210 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 61E14 80061214 AFB3002C */  sw         $s3, 0x2C($sp)
     /* 61E18 80061218 AFB00020 */  sw         $s0, 0x20($sp)
@@ -2332,7 +2337,7 @@ glabel func_80061210
     /* 61F44 80061344 13000004 */  beqz       $t8, .L80061358
     /* 61F48 80061348 26100004 */   addiu     $s0, $s0, 0x4
     /* 61F4C 8006134C 02602025 */  or         $a0, $s3, $zero
-    /* 61F50 80061350 0C010520 */  jal        func_80041480
+    /* 61F50 80061350 0C010520 */  jal        dlSetEnvColour
     /* 61F54 80061354 AFA20010 */   sw        $v0, 0x10($sp)
   .L80061358:
     /* 61F58 80061358 3C05800C */  lui        $a1, %hi(D_800BEB00)
@@ -2365,7 +2370,7 @@ glabel func_80061210
     /* 61FBC 800613BC 356B0C01 */  ori        $t3, $t3, (0xEF000C01 & 0xFFFF)
     /* 61FC0 800613C0 AC4B0000 */  sw         $t3, 0x0($v0)
     /* 61FC4 800613C4 AC4C0004 */  sw         $t4, 0x4($v0)
-    /* 61FC8 800613C8 0C010446 */  jal        func_80041118
+    /* 61FC8 800613C8 0C010446 */  jal        dlSetOtherMode
     /* 61FCC 800613CC 02602025 */   or        $a0, $s3, $zero
     /* 61FD0 800613D0 10000009 */  b          .L800613F8
     /* 61FD4 800613D4 00000000 */   nop
@@ -2376,7 +2381,7 @@ glabel func_80061210
     /* 61FE4 800613E4 35AD2C00 */  ori        $t5, $t5, (0xEF002C00 & 0xFFFF)
     /* 61FE8 800613E8 AC4D0000 */  sw         $t5, 0x0($v0)
     /* 61FEC 800613EC AC4E0004 */  sw         $t6, 0x4($v0)
-    /* 61FF0 800613F0 0C010446 */  jal        func_80041118
+    /* 61FF0 800613F0 0C010446 */  jal        dlSetOtherMode
     /* 61FF4 800613F4 02602025 */   or        $a0, $s3, $zero
   .L800613F8:
     /* 61FF8 800613F8 3C05800C */  lui        $a1, %hi(D_800BEB00)
@@ -2403,7 +2408,7 @@ glabel func_80061210
     /* 62048 80061448 3C01800C */  lui        $at, %hi(D_800BEB07)
     /* 6204C 8006144C A022EB07 */  sb         $v0, %lo(D_800BEB07)($at)
     /* 62050 80061450 02602025 */  or         $a0, $s3, $zero
-    /* 62054 80061454 0C0104CA */  jal        func_80041328
+    /* 62054 80061454 0C0104CA */  jal        dlSetPrimColour
     /* 62058 80061458 AFA20010 */   sw        $v0, 0x10($sp)
   .L8006145C:
     /* 6205C 8006145C 3C05800C */  lui        $a1, %hi(D_800BEB00)
@@ -2423,7 +2428,7 @@ glabel func_80061210
     /* 62090 80061490 96E60000 */  lhu        $a2, 0x0($s7)
     /* 62094 80061494 2728000A */  addiu      $t0, $t9, 0xA
     /* 62098 80061498 AFA80010 */  sw         $t0, 0x10($sp)
-    /* 6209C 8006149C 0C0185C0 */  jal        func_80061700
+    /* 6209C 8006149C 0C0185C0 */  jal        diPrintfDrawBackground
     /* 620A0 800614A0 96470000 */   lhu       $a3, 0x0($s2)
     /* 620A4 800614A4 92090000 */  lbu        $t1, 0x0($s0)
   .L800614A8:
@@ -2487,7 +2492,7 @@ glabel func_80061210
     /* 62180 80061580 96E60000 */  lhu        $a2, 0x0($s7)
     /* 62184 80061584 25F9000A */  addiu      $t9, $t7, 0xA
     /* 62188 80061588 AFB90010 */  sw         $t9, 0x10($sp)
-    /* 6218C 8006158C 0C0185C0 */  jal        func_80061700
+    /* 6218C 8006158C 0C0185C0 */  jal        diPrintfDrawBackground
     /* 62190 80061590 96470000 */   lhu       $a3, 0x0($s2)
   .L80061594:
     /* 62194 80061594 0C0187C0 */  jal        func_80061F00
@@ -2532,7 +2537,7 @@ glabel func_80061210
   .L80061620:
     /* 62220 80061620 02602025 */  or         $a0, $s3, $zero
   .L80061624:
-    /* 62224 80061624 0C01863D */  jal        func_800618F4
+    /* 62224 80061624 0C01863D */  jal        diPrintfDrawChar
     /* 62228 80061628 02202825 */   or        $a1, $s1, $zero
     /* 6222C 8006162C 3C05800C */  lui        $a1, %hi(D_800BEB00)
     /* 62230 80061630 94A5EB00 */  lhu        $a1, %lo(D_800BEB00)($a1)
@@ -2564,7 +2569,7 @@ glabel func_80061210
     /* 6228C 8006168C 96C50000 */  lhu        $a1, 0x0($s6)
     /* 62290 80061690 96E60000 */  lhu        $a2, 0x0($s7)
     /* 62294 80061694 258A000A */  addiu      $t2, $t4, 0xA
-    /* 62298 80061698 0C0185C0 */  jal        func_80061700
+    /* 62298 80061698 0C0185C0 */  jal        diPrintfDrawBackground
     /* 6229C 8006169C AFAA0010 */   sw        $t2, 0x10($sp)
   .L800616A0:
     /* 622A0 800616A0 0C0187C0 */  jal        func_80061F00
@@ -2593,9 +2598,10 @@ glabel func_80061210
     /* 622F4 800616F4 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 622F8 800616F8 03E00008 */  jr         $ra
     /* 622FC 800616FC 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_80061210
+endlabel diPrintfDrawText
 
-glabel func_80061700
+/* Draws the box behind a text. */
+glabel diPrintfDrawBackground
     /* 62300 80061700 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 62304 80061704 AFB30028 */  sw         $s3, 0x28($sp)
     /* 62308 80061708 AFB20024 */  sw         $s2, 0x24($sp)
@@ -2641,7 +2647,7 @@ glabel func_80061700
     /* 623A4 800617A4 35EFFFFF */  ori        $t7, $t7, (0xFCFFFFFF & 0xFFFF)
     /* 623A8 800617A8 ACAF0000 */  sw         $t7, 0x0($a1)
     /* 623AC 800617AC ACAE0004 */  sw         $t6, 0x4($a1)
-    /* 623B0 800617B0 0C010410 */  jal        func_80041040
+    /* 623B0 800617B0 0C010410 */  jal        dlSetCombine
     /* 623B4 800617B4 02202025 */   or        $a0, $s1, $zero
     /* 623B8 800617B8 3C188009 */  lui        $t8, %hi(D_800931B4)
     /* 623BC 800617BC 931831B4 */  lbu        $t8, %lo(D_800931B4)($t8)
@@ -2655,7 +2661,7 @@ glabel func_80061700
     /* 623D8 800617D8 240800FF */   addiu     $t0, $zero, 0xFF
     /* 623DC 800617DC AFA80010 */  sw         $t0, 0x10($sp)
     /* 623E0 800617E0 00003025 */  or         $a2, $zero, $zero
-    /* 623E4 800617E4 0C0104CA */  jal        func_80041328
+    /* 623E4 800617E4 0C0104CA */  jal        dlSetPrimColour
     /* 623E8 800617E8 00003825 */   or        $a3, $zero, $zero
     /* 623EC 800617EC 8E220000 */  lw         $v0, 0x0($s1)
     /* 623F0 800617F0 264A0004 */  addiu      $t2, $s2, 0x4
@@ -2692,7 +2698,7 @@ glabel func_80061700
     /* 6246C 8006186C 90C6EB05 */  lbu        $a2, %lo(D_800BEB05)($a2)
     /* 62470 80061870 90A5EB04 */  lbu        $a1, %lo(D_800BEB04)($a1)
     /* 62474 80061874 02202025 */  or         $a0, $s1, $zero
-    /* 62478 80061878 0C0104CA */  jal        func_80041328
+    /* 62478 80061878 0C0104CA */  jal        dlSetPrimColour
     /* 6247C 8006187C AFA80010 */   sw        $t0, 0x10($sp)
   .L80061880:
     /* 62480 80061880 8E220000 */  lw         $v0, 0x0($s1)
@@ -2725,9 +2731,10 @@ glabel func_80061700
     /* 624E8 800618E8 8FB30028 */  lw         $s3, 0x28($sp)
     /* 624EC 800618EC 03E00008 */  jr         $ra
     /* 624F0 800618F0 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80061700
+endlabel diPrintfDrawBackground
 
-glabel func_800618F4
+/* Draws one letter of diPrintf and returns its width. */
+glabel diPrintfDrawChar
     /* 624F4 800618F4 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 624F8 800618F8 AFB00018 */  sw         $s0, 0x18($sp)
     /* 624FC 800618FC 00A08025 */  or         $s0, $a1, $zero
@@ -2993,7 +3000,7 @@ glabel func_800618F4
     /* 628F4 80061CF4 AFA6002C */  sw         $a2, 0x2C($sp)
     /* 628F8 80061CF8 AFA70020 */  sw         $a3, 0x20($sp)
     /* 628FC 80061CFC AFA80028 */  sw         $t0, 0x28($sp)
-    /* 62900 80061D00 0C010410 */  jal        func_80041040
+    /* 62900 80061D00 0C010410 */  jal        dlSetCombine
     /* 62904 80061D04 AFA90024 */   sw        $t1, 0x24($sp)
     /* 62908 80061D08 3C0B8009 */  lui        $t3, %hi(D_800931B4)
     /* 6290C 80061D0C 3C0C8009 */  lui        $t4, %hi(D_800931B0)
@@ -3076,7 +3083,7 @@ glabel func_800618F4
     /* 62A3C 80061E3C 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 62A40 80061E40 03E00008 */  jr         $ra
     /* 62A44 80061E44 00000000 */   nop
-endlabel func_800618F4
+endlabel diPrintfDrawChar
 
 /* DKR 89%. */
 glabel diPrintfBounds

@@ -5,8 +5,8 @@
 dll_header 3, 1, 0
 dll_ctor   instruments_ctor
 dll_dtor   instruments_dtor
-dll_export instruments_func_18  # 0
-dll_export instruments_func_5C  # 1
+dll_export instrumentsUpdate  # 0
+dll_export instrumentsControl  # 1
 dll_export instruments_func_A0  # 2
 dll_header_end
 
@@ -15,8 +15,8 @@ got_import gDLL_hud, 0x10
 got_import D_800A7D94, 0x14
 got_import fontFormatNumber, 0x18
 dll_gp_relocs
-    .word instruments_func_18
-    .word instruments_func_5C
+    .word instrumentsUpdate
+    .word instrumentsControl
     .word instruments_func_A0
 dll_data_relocs
 dll_got_end
@@ -33,8 +33,9 @@ glabel instruments_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Calls hudUpdateMenus.
 # export 0
-glabel instruments_func_18
+glabel instrumentsUpdate
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -53,8 +54,9 @@ glabel instruments_func_18
 /* 0054 */ jr     $ra
 /* 0058 */ nop
 
+# Calls hudControl.
 # export 1
-glabel instruments_func_5C
+glabel instrumentsControl
 /* 005C */ lui    $gp, 0x0
 /* 0060 */ ori    $gp, $gp, 0x0
 /* 0064 */ nop

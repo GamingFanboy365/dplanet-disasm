@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8006B890
+/* libultra audio: adds the command that writes the output. */
+glabel n_alSavePull
     /* 6C490 8006B890 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 6C494 8006B894 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6C498 8006B898 AFA40028 */  sw         $a0, 0x28($sp)
@@ -14,7 +15,7 @@ glabel func_8006B890
     /* 6C4A0 8006B8A0 8FAE002C */  lw         $t6, 0x2C($sp)
     /* 6C4A4 8006B8A4 AFAE0024 */  sw         $t6, 0x24($sp)
     /* 6C4A8 8006B8A8 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 6C4AC 8006B8AC 0C01D984 */  jal        func_80076610
+    /* 6C4AC 8006B8AC 0C01D984 */  jal        n_alMainBusPull
     /* 6C4B0 8006B8B0 8FA50024 */   lw        $a1, 0x24($sp)
     /* 6C4B4 8006B8B4 AFA20024 */  sw         $v0, 0x24($sp)
     /* 6C4B8 8006B8B8 8FAF0024 */  lw         $t7, 0x24($sp)
@@ -45,7 +46,7 @@ glabel func_8006B890
     /* 6C518 8006B918 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 6C51C 8006B91C 03E00008 */  jr         $ra
     /* 6C520 8006B920 00000000 */   nop
-endlabel func_8006B890
+endlabel n_alSavePull
     /* 6C524 8006B924 00000000 */  nop
     /* 6C528 8006B928 00000000 */  nop
     /* 6C52C 8006B92C 00000000 */  nop

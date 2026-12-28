@@ -18,15 +18,15 @@ dll_got
 got_import dllFree, 0x10
 got_import dllLoad, 0x14
 got_import func_8004D984, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001621C, 0x20
-got_import func_800147EC, 0x24
+got_import objGetPlayer, 0x1C
+got_import vec3fDistance, 0x20
+got_import bitTableGet, 0x24
 got_import D_8008C950, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80035000, 0x34
-got_import func_80057F1C, 0x38
-got_import func_80016298, 0x3C
+got_import objDrawModel, 0x34
+got_import hitTrackGetHeights, 0x38
+got_import vec3fDistanceXZ, 0x3C
 dll_gp_relocs
     .word IMIcicle_ctor
     .word IMIcicle_dtor
@@ -236,7 +236,7 @@ glabel IMIcicle_control
 .L2C0:
 /* 02C0 */ sub.s  $f12, $f2, $f12
 .L2C4:
-/* 02C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 02C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02C8 */ sw     $v1, 0x50($sp)
 /* 02CC */ sw     $t0, 0x4C($sp)
 /* 02D0 */ jalr   $t9
@@ -246,7 +246,7 @@ glabel IMIcicle_control
 /* 02E0 */ lw     $t0, 0x4C($sp)
 /* 02E4 */ beqz   $v0, .L35C
 /* 02E8 */ lwc1   $f12, 0x58($sp)
-/* 02EC */ lw     $t9, GOT_func_8001621C($gp)
+/* 02EC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 02F0 */ addiu  $a0, $s0, 0x18
 /* 02F4 */ addiu  $a1, $v0, 0x18
 /* 02F8 */ sw     $v1, 0x50($sp)
@@ -326,7 +326,7 @@ glabel IMIcicle_control
 /* 0408 */ lh     $a0, 0x1C($t3)
 /* 040C */ beql   $a0, $at, .L43C
 /* 0410 */ lbu    $v0, 0xC($v1)
-/* 0414 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0414 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0418 */ sw     $v1, 0x50($sp)
 /* 041C */ sw     $t0, 0x4C($sp)
 /* 0420 */ jalr   $t9
@@ -350,7 +350,7 @@ glabel IMIcicle_control
 /* 0464 */ b      .L668
 /* 0468 */ lw     $t7, 0x48($t0)
 .L46C:
-/* 046C */ lw     $t9, GOT_func_80023914($gp)
+/* 046C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0470 */ sw     $v1, 0x50($sp)
 /* 0474 */ sw     $t0, 0x4C($sp)
 /* 0478 */ jalr   $t9
@@ -567,7 +567,7 @@ glabel IMIcicle_print
 /* 0784 */ lw     $ra, 0x24($sp)
 /* 0788 */ beqz   $t7, .L7AC
 /* 078C */ lw     $t8, 0x38($sp)
-/* 0790 */ lw     $t9, GOT_func_80035000($gp)
+/* 0790 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0794 */ lui    $at, 0x3F80
 /* 0798 */ mtc1   $at, $f18
 /* 079C */ sw     $t8, 0x10($sp)
@@ -633,7 +633,7 @@ glabel IMIcicle_func_83C
 /* 0854 */ sw     $ra, 0x2C($sp)
 /* 0858 */ sw     $gp, 0x28($sp)
 /* 085C */ lw     $t6, 0xB8($s0)
-/* 0860 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0860 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0864 */ addiu  $t7, $sp, 0x3C
 /* 0868 */ sw     $t6, 0x38($sp)
 /* 086C */ lw     $a3, 0x14($s0)
@@ -709,7 +709,7 @@ glabel IMIcicle_func_940
 /* 0968 */ b      .LA14
 /* 096C */ or     $v0, $zero, $zero
 .L970:
-/* 0970 */ lw     $t9, GOT_func_80016298($gp)
+/* 0970 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0974 */ lw     $t6, 0x4C($a3)
 /* 0978 */ sw     $a3, 0x30($sp)
 /* 097C */ sw     $a2, 0x34($sp)

@@ -7,23 +7,23 @@ dll_ctor   menu_71_ctor
 dll_dtor   menu_71_dtor
 dll_export menu_71_func_34  # 0
 dll_export menu_71_func_40  # 1
-dll_export menu_71_func_48  # 2
+dll_export menu71Draw  # 2
 dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
 got_import D_8008C8B4, 0x14
 got_import dllMissingImport_321, 0x18
-got_import func_80031700, 0x1C
-got_import func_8000F404, 0x20
-got_import func_8004D1D4, 0x24
+got_import objSendMessageToAll, 0x1C
+got_import menuRequest, 0x20
+got_import mapWarp, 0x24
 got_import fontSetWindowCoords, 0x28
-got_import func_8000DC0C, 0x2C
-got_import func_8000E7D8, 0x30
-got_import func_8000EF18, 0x34
+got_import fontSetWindowBoxColour, 0x2C
+got_import fontClearWindow, 0x30
+got_import fontDrawWindow, 0x34
 dll_gp_relocs
     .word menu_71_ctor
-    .word menu_71_func_48
+    .word menu71Draw
 dll_data_relocs
 dll_got_end
 
@@ -57,8 +57,9 @@ glabel menu_71_func_40
 /* 0040 */ jr     $ra
 /* 0044 */ nop
 
+# Draws CONTINUE, SWAP and TO WARLOCK and does what is chosen.
 # export 2
-glabel menu_71_func_48
+glabel menu71Draw
 /* 0048 */ lui    $gp, 0x0
 /* 004C */ ori    $gp, $gp, 0x0
 /* 0050 */ nop
@@ -161,7 +162,7 @@ glabel menu_71_func_48
 /* 01D4 */ b      .L2B4
 /* 01D8 */ sb     $v1, 0x0($at)
 .L1DC:
-/* 01DC */ lw     $t9, GOT_func_80031700($gp)
+/* 01DC */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 01E0 */ addiu  $a0, $zero, 0x10
 /* 01E4 */ addiu  $a1, $zero, 0x4
 /* 01E8 */ or     $a2, $zero, $zero
@@ -170,7 +171,7 @@ glabel menu_71_func_48
 /* 01F4 */ sw     $zero, 0x10($sp)
 /* 01F8 */ lw     $gp, 0x20($sp)
 /* 01FC */ addiu  $a0, $zero, 0x1
-/* 0200 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0200 */ lw     $t9, GOT_menuRequest($gp)
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
 /* 020C */ b      .L2B4
@@ -196,12 +197,12 @@ glabel menu_71_func_48
 /* 0254 */ lw     $gp, 0x20($sp)
 /* 0258 */ lw     $a0, 0x2C($sp)
 /* 025C */ addiu  $a1, $zero, 0x1
-/* 0260 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0260 */ lw     $t9, GOT_mapWarp($gp)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x20($sp)
 /* 0270 */ addiu  $a0, $zero, 0x1
-/* 0274 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0274 */ lw     $t9, GOT_menuRequest($gp)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ b      .L2B4
@@ -214,7 +215,7 @@ glabel menu_71_func_48
 .L298:
 /* 0298 */ addiu  $a2, $zero, 0x6
 .L29C:
-/* 029C */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 029C */ lw     $t9, GOT_mapWarp($gp)
 /* 02A0 */ sra    $t8, $a1, 24
 /* 02A4 */ or     $a1, $t8, $zero
 /* 02A8 */ jalr   $t9
@@ -232,7 +233,7 @@ glabel menu_71_func_48
 /* 02D4 */ lw     $gp, 0x20($sp)
 /* 02D8 */ addiu  $t1, $zero, 0x80
 /* 02DC */ sw     $t1, 0x10($sp)
-/* 02E0 */ lw     $t9, GOT_func_8000DC0C($gp)
+/* 02E0 */ lw     $t9, GOT_fontSetWindowBoxColour($gp)
 /* 02E4 */ addiu  $a0, $zero, 0x3
 /* 02E8 */ or     $a1, $zero, $zero
 /* 02EC */ or     $a2, $zero, $zero
@@ -240,13 +241,13 @@ glabel menu_71_func_48
 /* 02F4 */ or     $a3, $zero, $zero
 /* 02F8 */ lw     $gp, 0x20($sp)
 /* 02FC */ addiu  $a0, $zero, 0x3
-/* 0300 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0300 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ lw     $gp, 0x20($sp)
 /* 0310 */ lw     $a0, 0x30($sp)
 /* 0314 */ or     $a1, $zero, $zero
-/* 0318 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0318 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 031C */ or     $a2, $zero, $zero
 /* 0320 */ addiu  $a3, $zero, 0x3
 /* 0324 */ jalr   $t9
@@ -254,7 +255,7 @@ glabel menu_71_func_48
 /* 032C */ lw     $gp, 0x20($sp)
 /* 0330 */ lw     $a0, 0x30($sp)
 /* 0334 */ or     $a1, $zero, $zero
-/* 0338 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0338 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 033C */ or     $a2, $zero, $zero
 /* 0340 */ addiu  $a3, $zero, 0x1
 /* 0344 */ jalr   $t9

@@ -15,8 +15,8 @@ dll_export VFP_Doorlock_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
 got_import gDLL_expgfx, 0x18
 dll_gp_relocs
     .word VFP_Doorlock_control
@@ -68,7 +68,7 @@ glabel VFP_Doorlock_control
 /* 0078 */ lw     $v1, 0xB8($s0)
 /* 007C */ bne    $t8, $at, .L2AC
 /* 0080 */ nop
-/* 0084 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0084 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0088 */ lh     $a0, 0x0($v1)
 /* 008C */ sw     $v1, 0x20($sp)
 /* 0090 */ jalr   $t9
@@ -91,18 +91,18 @@ glabel VFP_Doorlock_control
 /* 00D4 */ lwc1   $f10, %lo(ro_0)($at)
 /* 00D8 */ sub.s  $f16, $f0, $f10
 /* 00DC */ swc1   $f16, 0x14($s0)
-/* 00E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ beqz   $v0, .L124
 /* 00F0 */ lw     $gp, 0x18($sp)
-/* 00F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F8 */ addiu  $a0, $zero, 0x504
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ beqz   $v0, .L124
 /* 0108 */ lw     $gp, 0x18($sp)
-/* 010C */ lw     $t9, GOT_func_80014670($gp)
+/* 010C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0110 */ addiu  $a0, $zero, 0x4ED
 /* 0114 */ addiu  $a1, $zero, 0x1
 /* 0118 */ jalr   $t9
@@ -120,19 +120,19 @@ glabel VFP_Doorlock_control
 /* 0144 */ bc1fl  .L4D4
 /* 0148 */ lw     $ra, 0x1C($sp)
 /* 014C */ swc1   $f0, 0x14($s0)
-/* 0150 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0150 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0154 */ addiu  $a0, $zero, 0x503
 /* 0158 */ jalr   $t9
 /* 015C */ nop
 /* 0160 */ beqz   $v0, .L4D0
 /* 0164 */ lw     $gp, 0x18($sp)
-/* 0168 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0168 */ lw     $t9, GOT_bitTableGet($gp)
 /* 016C */ addiu  $a0, $zero, 0x504
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ beqz   $v0, .L4D0
 /* 017C */ lw     $gp, 0x18($sp)
-/* 0180 */ lw     $t9, GOT_func_80014670($gp)
+/* 0180 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0184 */ addiu  $a0, $zero, 0x4EC
 /* 0188 */ addiu  $a1, $zero, 0x1
 /* 018C */ jalr   $t9
@@ -140,7 +140,7 @@ glabel VFP_Doorlock_control
 /* 0194 */ b      .L4D0
 /* 0198 */ lw     $gp, 0x18($sp)
 .L19C:
-/* 019C */ lw     $t9, GOT_func_800147EC($gp)
+/* 019C */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A0 */ lh     $a0, 0x0($v1)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
@@ -158,18 +158,18 @@ glabel VFP_Doorlock_control
 /* 01D8 */ lwc1   $f10, %lo(ro_4)($at)
 /* 01DC */ sub.s  $f16, $f0, $f10
 /* 01E0 */ swc1   $f16, 0x14($s0)
-/* 01E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ beqz   $v0, .L228
 /* 01F4 */ lw     $gp, 0x18($sp)
-/* 01F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01FC */ addiu  $a0, $zero, 0x504
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ beqz   $v0, .L228
 /* 020C */ lw     $gp, 0x18($sp)
-/* 0210 */ lw     $t9, GOT_func_80014670($gp)
+/* 0210 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0214 */ addiu  $a0, $zero, 0x4ED
 /* 0218 */ addiu  $a1, $zero, 0x1
 /* 021C */ jalr   $t9
@@ -184,19 +184,19 @@ glabel VFP_Doorlock_control
 /* 023C */ bc1fl  .L4D4
 /* 0240 */ lw     $ra, 0x1C($sp)
 /* 0244 */ swc1   $f0, 0x14($s0)
-/* 0248 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0248 */ lw     $t9, GOT_bitTableGet($gp)
 /* 024C */ addiu  $a0, $zero, 0x503
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ bnez   $v0, .L4D0
 /* 025C */ lw     $gp, 0x18($sp)
-/* 0260 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0260 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0264 */ addiu  $a0, $zero, 0x504
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ bnez   $v0, .L4D0
 /* 0274 */ lw     $gp, 0x18($sp)
-/* 0278 */ lw     $t9, GOT_func_80014670($gp)
+/* 0278 */ lw     $t9, GOT_bitTableSet($gp)
 /* 027C */ addiu  $a0, $zero, 0x4EA
 /* 0280 */ or     $a1, $zero, $zero
 /* 0284 */ jalr   $t9
@@ -204,13 +204,13 @@ glabel VFP_Doorlock_control
 /* 028C */ lw     $gp, 0x18($sp)
 /* 0290 */ addiu  $a0, $zero, 0x4EC
 /* 0294 */ or     $a1, $zero, $zero
-/* 0298 */ lw     $t9, GOT_func_80014670($gp)
+/* 0298 */ lw     $t9, GOT_bitTableSet($gp)
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
 /* 02A4 */ b      .L4D0
 /* 02A8 */ lw     $gp, 0x18($sp)
 .L2AC:
-/* 02AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B0 */ lh     $a0, 0x0($v1)
 /* 02B4 */ sw     $v1, 0x20($sp)
 /* 02B8 */ jalr   $t9
@@ -233,18 +233,18 @@ glabel VFP_Doorlock_control
 /* 02FC */ lwc1   $f10, %lo(ro_8)($at)
 /* 0300 */ add.s  $f16, $f0, $f10
 /* 0304 */ swc1   $f16, 0x14($s0)
-/* 0308 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0308 */ lw     $t9, GOT_bitTableGet($gp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ beqz   $v0, .L34C
 /* 0318 */ lw     $gp, 0x18($sp)
-/* 031C */ lw     $t9, GOT_func_800147EC($gp)
+/* 031C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0320 */ addiu  $a0, $zero, 0x504
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ beqz   $v0, .L34C
 /* 0330 */ lw     $gp, 0x18($sp)
-/* 0334 */ lw     $t9, GOT_func_80014670($gp)
+/* 0334 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0338 */ addiu  $a0, $zero, 0x4ED
 /* 033C */ addiu  $a1, $zero, 0x1
 /* 0340 */ jalr   $t9
@@ -262,19 +262,19 @@ glabel VFP_Doorlock_control
 /* 036C */ bc1fl  .L4D4
 /* 0370 */ lw     $ra, 0x1C($sp)
 /* 0374 */ swc1   $f0, 0x14($s0)
-/* 0378 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0378 */ lw     $t9, GOT_bitTableGet($gp)
 /* 037C */ addiu  $a0, $zero, 0x503
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ beqz   $v0, .L4D0
 /* 038C */ lw     $gp, 0x18($sp)
-/* 0390 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0390 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0394 */ addiu  $a0, $zero, 0x504
 /* 0398 */ jalr   $t9
 /* 039C */ nop
 /* 03A0 */ beqz   $v0, .L4D0
 /* 03A4 */ lw     $gp, 0x18($sp)
-/* 03A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03AC */ addiu  $a0, $zero, 0x4EC
 /* 03B0 */ addiu  $a1, $zero, 0x1
 /* 03B4 */ jalr   $t9
@@ -282,7 +282,7 @@ glabel VFP_Doorlock_control
 /* 03BC */ b      .L4D0
 /* 03C0 */ lw     $gp, 0x18($sp)
 .L3C4:
-/* 03C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03C8 */ lh     $a0, 0x0($v1)
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
@@ -300,18 +300,18 @@ glabel VFP_Doorlock_control
 /* 0400 */ lwc1   $f10, %lo(ro_C)($at)
 /* 0404 */ sub.s  $f16, $f0, $f10
 /* 0408 */ swc1   $f16, 0x14($s0)
-/* 040C */ lw     $t9, GOT_func_800147EC($gp)
+/* 040C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0410 */ jalr   $t9
 /* 0414 */ nop
 /* 0418 */ beqz   $v0, .L450
 /* 041C */ lw     $gp, 0x18($sp)
-/* 0420 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0420 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0424 */ addiu  $a0, $zero, 0x504
 /* 0428 */ jalr   $t9
 /* 042C */ nop
 /* 0430 */ beqz   $v0, .L450
 /* 0434 */ lw     $gp, 0x18($sp)
-/* 0438 */ lw     $t9, GOT_func_80014670($gp)
+/* 0438 */ lw     $t9, GOT_bitTableSet($gp)
 /* 043C */ addiu  $a0, $zero, 0x4ED
 /* 0440 */ addiu  $a1, $zero, 0x1
 /* 0444 */ jalr   $t9
@@ -326,19 +326,19 @@ glabel VFP_Doorlock_control
 /* 0464 */ bc1fl  .L4D4
 /* 0468 */ lw     $ra, 0x1C($sp)
 /* 046C */ swc1   $f0, 0x14($s0)
-/* 0470 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0470 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0474 */ addiu  $a0, $zero, 0x503
 /* 0478 */ jalr   $t9
 /* 047C */ nop
 /* 0480 */ bnez   $v0, .L4D0
 /* 0484 */ lw     $gp, 0x18($sp)
-/* 0488 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0488 */ lw     $t9, GOT_bitTableGet($gp)
 /* 048C */ addiu  $a0, $zero, 0x504
 /* 0490 */ jalr   $t9
 /* 0494 */ nop
 /* 0498 */ bnez   $v0, .L4D0
 /* 049C */ lw     $gp, 0x18($sp)
-/* 04A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 04A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04A4 */ addiu  $a0, $zero, 0x4EA
 /* 04A8 */ or     $a1, $zero, $zero
 /* 04AC */ jalr   $t9
@@ -346,7 +346,7 @@ glabel VFP_Doorlock_control
 /* 04B4 */ lw     $gp, 0x18($sp)
 /* 04B8 */ addiu  $a0, $zero, 0x4EC
 /* 04BC */ or     $a1, $zero, $zero
-/* 04C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 04C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04C4 */ jalr   $t9
 /* 04C8 */ nop
 /* 04CC */ lw     $gp, 0x18($sp)

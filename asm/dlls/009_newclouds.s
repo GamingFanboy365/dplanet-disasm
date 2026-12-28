@@ -5,77 +5,77 @@
 dll_header 8, 1, 1
 dll_ctor   newclouds_ctor
 dll_dtor   newclouds_dtor
-dll_export newclouds_func_178  # 0
-dll_export newclouds_func_B18  # 1
-dll_export newclouds_func_BB8  # 2
-dll_export newclouds_func_CD4  # 3
-dll_export newclouds_func_1388  # 4
+dll_export newcloudsStart  # 0
+dll_export newcloudsReset  # 1
+dll_export newcloudsStop  # 2
+dll_export newcloudsUpdate  # 3
+dll_export newcloudsDraw  # 4
 dll_export newclouds_func_1418  # 5
-dll_export newclouds_func_1434  # 6
+dll_export newcloudsFlash  # 6
 dll_export newclouds_func_44AC  # 7
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
-got_import func_8003DA40, 0x14
+got_import texFree, 0x14
 got_import dllFree, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import vec3fRotate, 0x20
-got_func   newclouds_func_BB8, 0x24
+got_func   newcloudsStop, 0x24
 got_import dllLoad, 0x28
-got_import func_80003800, 0x2C
+got_import camGetView, 0x2C
 got_import func_80000824, 0x30
 got_import D_8008C950, 0x34
-got_import func_80004464, 0x38
+got_import objGetWorldPosition, 0x38
 got_import mathRnd, 0x3C
 got_import sqrtf, 0x40
-got_import func_8005D6C8, 0x44
-got_import func_800417C8, 0x48
+got_import viGetSize, 0x44
+got_import dlSetFogColour, 0x48
 got_import func_8004B948, 0x4C
 got_import func_80041E08, 0x50
-got_import func_8003E18C, 0x54
-got_import func_80041040, 0x58
-got_import func_80041118, 0x5C
-got_import func_80041328, 0x60
+got_import texSetup, 0x54
+got_import dlSetCombine, 0x58
+got_import dlSetOtherMode, 0x5C
+got_import dlSetPrimColour, 0x60
 got_import D_80092A90, 0x64
 got_import func_8003DB5C, 0x68
 got_import gDLL_newfog, 0x6C
 got_import mmAlloc, 0x70
-got_import func_8007F220, 0x74
+got_import guNormalize, 0x74
 got_import func_80015584, 0x78
-got_func   newclouds_func_1434, 0x7C
-got_import func_80000450, 0x80
+got_func   newcloudsFlash, 0x7C
+got_import envLightFxStart, 0x80
 got_import sinCosF_B, 0x84
 got_import sinCosF_A, 0x88
 got_import mtxfFromScale, 0x8C
 got_import bzero, 0x90
 got_import D_80092A70, 0x94
 got_import D_80092A74, 0x98
-got_import func_800150E4, 0x9C
-got_import func_80015330, 0xA0
-got_import func_80041210, 0xA4
+got_import mtxfMulAffine, 0x9C
+got_import mtxfToMtxAffine, 0xA0
+got_import dlSetGeometryMode, 0xA4
 got_import gDLL_newday, 0xA8
-got_import func_800418E8, 0xAC
-got_import func_8001F848, 0xB0
+got_import dlTriangles, 0xAC
+got_import lightSetPrimColour, 0xB0
 got_import mmFree, 0xB4
 dll_gp_relocs
     .word newclouds_ctor
     .word newclouds_dtor
-    .word newclouds_func_178
-    .word newclouds_func_B18
-    .word newclouds_func_BB8
-    .word newclouds_func_CD4
-    .word newclouds_func_1388
+    .word newcloudsStart
+    .word newcloudsReset
+    .word newcloudsStop
+    .word newcloudsUpdate
+    .word newcloudsDraw
     .word newclouds_func_1418
-    .word newclouds_func_1434
-    .word newclouds_func_1B98
-    .word newclouds_func_2B44
-    .word newclouds_func_2DF8
-    .word newclouds_func_3844
+    .word newcloudsFlash
+    .word newcloudsCreate
+    .word newcloudsWindAt
+    .word newcloudsUpdateOne
+    .word newcloudsDrawOne
     .word newclouds_func_44AC
-    .word newclouds_func_44D4
-    .word newclouds_func_464C
-    .word newclouds_func_48F8
+    .word newcloudsFree
+    .word newcloudsMakePlaces
+    .word newcloudsMakeBox
 dll_data_relocs
 dll_got_end
 
@@ -130,7 +130,7 @@ glabel newclouds_dtor
 /* 00AC */ lw     $a0, %lo(bss_C8)($a0)
 /* 00B0 */ beqz   $a0, .LD0
 /* 00B4 */ nop
-/* 00B8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00B8 */ lw     $t9, GOT_texFree($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x18($sp)
@@ -141,7 +141,7 @@ glabel newclouds_dtor
 /* 00D4 */ lw     $a0, %lo(bss_D0)($a0)
 /* 00D8 */ beqz   $a0, .LF8
 /* 00DC */ nop
-/* 00E0 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00E0 */ lw     $t9, GOT_texFree($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x18($sp)
@@ -152,7 +152,7 @@ glabel newclouds_dtor
 /* 00FC */ lw     $a0, %lo(bss_D4)($a0)
 /* 0100 */ beqz   $a0, .L120
 /* 0104 */ nop
-/* 0108 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0108 */ lw     $t9, GOT_texFree($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x18($sp)
@@ -163,7 +163,7 @@ glabel newclouds_dtor
 /* 0124 */ lw     $a0, %lo(bss_CC)($a0)
 /* 0128 */ beqz   $a0, .L148
 /* 012C */ nop
-/* 0130 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0130 */ lw     $t9, GOT_texFree($gp)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ lw     $gp, 0x18($sp)
@@ -184,8 +184,9 @@ glabel newclouds_dtor
 /* 0170 */ jr     $ra
 /* 0174 */ nop
 
+# Starts, changes or ends a cloud or snow record of ENVFXACT in one of 8 places.
 # export 0
-glabel newclouds_func_178
+glabel newcloudsStart
 /* 0178 */ lui    $gp, 0x0
 /* 017C */ ori    $gp, $gp, 0x0
 /* 0180 */ nop
@@ -286,7 +287,7 @@ glabel newclouds_func_178
 /* 02E8 */ lw     $t9, GOT_text($gp)
 /* 02EC */ lwc1   $f4, 0x7C($sp)
 /* 02F0 */ lw     $a1, 0x84($sp)
-/* 02F4 */ addiu  $t9, $t9, %lo(newclouds_func_1B98)
+/* 02F4 */ addiu  $t9, $t9, %lo(newcloudsCreate)
 /* 02F8 */ sw     $t0, 0x40($sp)
 /* 02FC */ jalr   $t9
 /* 0300 */ swc1   $f4, 0x10($sp)
@@ -306,7 +307,7 @@ glabel newclouds_func_178
 /* 0334 */ lw     $t9, GOT_text($gp)
 /* 0338 */ lwc1   $f6, 0x70($sp)
 /* 033C */ lw     $a1, 0x84($sp)
-/* 0340 */ addiu  $t9, $t9, %lo(newclouds_func_1B98)
+/* 0340 */ addiu  $t9, $t9, %lo(newcloudsCreate)
 /* 0344 */ lw     $a2, 0x68($sp)
 /* 0348 */ lw     $a3, 0x6C($sp)
 /* 034C */ sw     $t0, 0x40($sp)
@@ -326,7 +327,7 @@ glabel newclouds_func_178
 /* 0380 */ lw     $t9, GOT_text($gp)
 /* 0384 */ lwc1   $f8, 0x7C($sp)
 /* 0388 */ lw     $a1, 0x84($sp)
-/* 038C */ addiu  $t9, $t9, %lo(newclouds_func_1B98)
+/* 038C */ addiu  $t9, $t9, %lo(newcloudsCreate)
 /* 0390 */ lw     $a2, 0x74($sp)
 /* 0394 */ lw     $a3, 0x78($sp)
 /* 0398 */ sw     $t0, 0x40($sp)
@@ -697,7 +698,7 @@ glabel newclouds_func_178
 .L92C:
 /* 092C */ beqz   $t8, .L9D4
 /* 0930 */ andi   $t7, $a1, 0x4
-/* 0934 */ lw     $t9, GOT_newclouds_func_BB8($gp)
+/* 0934 */ lw     $t9, GOT_newcloudsStop($gp)
 /* 0938 */ or     $a0, $a2, $zero
 /* 093C */ or     $a1, $zero, $zero
 /* 0940 */ jalr   $t9
@@ -832,8 +833,9 @@ glabel newclouds_func_178
 /* 0B10 */ jr     $ra
 /* 0B14 */ nop
 
+# Frees all clouds.
 # export 1
-glabel newclouds_func_B18
+glabel newcloudsReset
 /* 0B18 */ lui    $gp, 0x0
 /* 0B1C */ ori    $gp, $gp, 0x0
 /* 0B20 */ nop
@@ -853,7 +855,7 @@ glabel newclouds_func_B18
 /* 0B54 */ addiu  $s0, $s0, 0x1
 /* 0B58 */ lw     $t9, GOT_text($gp)
 /* 0B5C */ or     $a0, $s0, $zero
-/* 0B60 */ addiu  $t9, $t9, %lo(newclouds_func_44D4)
+/* 0B60 */ addiu  $t9, $t9, %lo(newcloudsFree)
 /* 0B64 */ jalr   $t9
 /* 0B68 */ nop
 /* 0B6C */ lw     $gp, 0x20($sp)
@@ -877,8 +879,9 @@ glabel newclouds_func_B18
 /* 0BB0 */ jr     $ra
 /* 0BB4 */ addiu  $sp, $sp, 0x28
 
+# Frees one cloud or all.
 # export 2
-glabel newclouds_func_BB8
+glabel newcloudsStop
 /* 0BB8 */ lui    $gp, 0x0
 /* 0BBC */ ori    $gp, $gp, 0x0
 /* 0BC0 */ nop
@@ -896,7 +899,7 @@ glabel newclouds_func_BB8
 .LBF0:
 /* 0BF0 */ lw     $t9, GOT_text($gp)
 /* 0BF4 */ or     $a0, $s0, $zero
-/* 0BF8 */ addiu  $t9, $t9, %lo(newclouds_func_44D4)
+/* 0BF8 */ addiu  $t9, $t9, %lo(newcloudsFree)
 /* 0BFC */ jalr   $t9
 /* 0C00 */ nop
 /* 0C04 */ addiu  $s0, $s0, 0x1
@@ -907,7 +910,7 @@ glabel newclouds_func_BB8
 .LC18:
 /* 0C18 */ lw     $t9, GOT_text($gp)
 /* 0C1C */ or     $a0, $a2, $zero
-/* 0C20 */ addiu  $t9, $t9, %lo(newclouds_func_44D4)
+/* 0C20 */ addiu  $t9, $t9, %lo(newcloudsFree)
 /* 0C24 */ jalr   $t9
 /* 0C28 */ nop
 /* 0C2C */ b      .LCC0
@@ -959,8 +962,9 @@ glabel newclouds_func_BB8
 /* 0CCC */ jr     $ra
 /* 0CD0 */ addiu  $sp, $sp, 0x28
 
+# Per frame: fades, moves and updates all clouds.
 # export 3
-glabel newclouds_func_CD4
+glabel newcloudsUpdate
 /* 0CD4 */ lui    $gp, 0x0
 /* 0CD8 */ ori    $gp, $gp, 0x0
 /* 0CDC */ nop
@@ -978,7 +982,7 @@ glabel newclouds_func_CD4
 /* 0D0C */ sdc1   $f22, 0x18($sp)
 /* 0D10 */ sdc1   $f20, 0x10($sp)
 /* 0D14 */ sw     $a0, 0xC0($sp)
-/* 0D18 */ lw     $t9, GOT_func_80003800($gp)
+/* 0D18 */ lw     $t9, GOT_camGetView($gp)
 /* 0D1C */ or     $s3, $zero, $zero
 /* 0D20 */ jalr   $t9
 /* 0D24 */ nop
@@ -1020,7 +1024,7 @@ glabel newclouds_func_CD4
 /* 0DB0 */ nop
 /* 0DB4 */ lw     $t9, GOT_text($gp)
 /* 0DB8 */ lw     $a0, 0x7090($s0)
-/* 0DBC */ addiu  $t9, $t9, %lo(newclouds_func_44D4)
+/* 0DBC */ addiu  $t9, $t9, %lo(newcloudsFree)
 /* 0DC0 */ jalr   $t9
 /* 0DC4 */ nop
 /* 0DC8 */ b      .L1348
@@ -1035,7 +1039,7 @@ glabel newclouds_func_CD4
 /* 0DE8 */ lw     $t9, GOT_text($gp)
 /* 0DEC */ lw     $a1, 0x70C4($s0)
 /* 0DF0 */ lw     $a2, 0x70C8($s0)
-/* 0DF4 */ addiu  $t9, $t9, %lo(newclouds_func_464C)
+/* 0DF4 */ addiu  $t9, $t9, %lo(newcloudsMakePlaces)
 /* 0DF8 */ jalr   $t9
 /* 0DFC */ or     $a3, $s3, $zero
 /* 0E00 */ b      .L1340
@@ -1114,7 +1118,7 @@ glabel newclouds_func_CD4
 .LF0C:
 /* 0F0C */ beql   $a0, $zero, .LF34
 /* 0F10 */ lbu    $t9, 0x70FE($s0)
-/* 0F14 */ lw     $t9, GOT_func_80004464($gp)
+/* 0F14 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 0F18 */ addiu  $a1, $sp, 0x98
 /* 0F1C */ addiu  $a2, $sp, 0x9C
 /* 0F20 */ jalr   $t9
@@ -1223,7 +1227,7 @@ glabel newclouds_func_CD4
 /* 10A4 */ swc1   $f18, 0xB0($sp)
 /* 10A8 */ swc1   $f6, 0xB4($sp)
 /* 10AC */ swc1   $f8, 0xB8($sp)
-/* 10B0 */ addiu  $t9, $t9, %lo(newclouds_func_2B44)
+/* 10B0 */ addiu  $t9, $t9, %lo(newcloudsWindAt)
 /* 10B4 */ jalr   $t9
 /* 10B8 */ lw     $a2, 0x70E4($s0)
 /* 10BC */ lw     $s0, 0x0($s1)
@@ -1368,7 +1372,7 @@ glabel newclouds_func_CD4
 /* 12C8 */ or     $a0, $s5, $zero
 /* 12CC */ swc1   $f8, 0xB0($sp)
 /* 12D0 */ lwc1   $f16, 0x70BC($s0)
-/* 12D4 */ addiu  $t9, $t9, %lo(newclouds_func_2B44)
+/* 12D4 */ addiu  $t9, $t9, %lo(newcloudsWindAt)
 /* 12D8 */ or     $a1, $s6, $zero
 /* 12DC */ swc1   $f16, 0xB4($sp)
 /* 12E0 */ lwc1   $f18, 0x70C0($s0)
@@ -1392,7 +1396,7 @@ glabel newclouds_func_CD4
 /* 1324 */ lw     $t9, 0x0($s1)
 /* 1328 */ lw     $a0, 0x7090($t9)
 /* 132C */ lw     $t9, GOT_text($gp)
-/* 1330 */ addiu  $t9, $t9, %lo(newclouds_func_2DF8)
+/* 1330 */ addiu  $t9, $t9, %lo(newcloudsUpdateOne)
 /* 1334 */ jalr   $t9
 /* 1338 */ nop
 /* 133C */ lw     $gp, 0x48($sp)
@@ -1419,8 +1423,9 @@ glabel newclouds_func_CD4
 /* 1380 */ jr     $ra
 /* 1384 */ addiu  $sp, $sp, 0xC0
 
+# Draws all clouds that are not hidden.
 # export 4
-glabel newclouds_func_1388
+glabel newcloudsDraw
 /* 1388 */ lui    $gp, 0x0
 /* 138C */ ori    $gp, $gp, 0x0
 /* 1390 */ nop
@@ -1445,7 +1450,7 @@ glabel newclouds_func_1388
 /* 13D8 */ lw     $t9, GOT_text($gp)
 /* 13DC */ or     $a0, $s2, $zero
 /* 13E0 */ lw     $a1, 0x7090($v0)
-/* 13E4 */ addiu  $t9, $t9, %lo(newclouds_func_3844)
+/* 13E4 */ addiu  $t9, $t9, %lo(newcloudsDrawOne)
 /* 13E8 */ jalr   $t9
 /* 13EC */ nop
 /* 13F0 */ lw     $gp, 0x20($sp)
@@ -1470,8 +1475,9 @@ glabel newclouds_func_1418
 /* 142C */ jr     $ra
 /* 1430 */ nop
 
+# Lightning: 1 starts a flash, else draws it over the whole screen.
 # export 6
-glabel newclouds_func_1434
+glabel newcloudsFlash
 /* 1434 */ lui    $gp, 0x0
 /* 1438 */ ori    $gp, $gp, 0x0
 /* 143C */ nop
@@ -1483,7 +1489,7 @@ glabel newclouds_func_1434
 /* 1454 */ sw     $a1, 0x64($sp)
 /* 1458 */ sw     $a2, 0x68($sp)
 /* 145C */ lw     $t6, GOT_bss($gp)
-/* 1460 */ lw     $t9, GOT_func_80003800($gp)
+/* 1460 */ lw     $t9, GOT_camGetView($gp)
 /* 1464 */ lw     $t6, %lo(bss_C8)($t6)
 /* 1468 */ jalr   $t9
 /* 146C */ sw     $t6, 0x5C($sp)
@@ -1496,7 +1502,7 @@ glabel newclouds_func_1434
 /* 1488 */ nop
 /* 148C */ lw     $gp, 0x28($sp)
 /* 1490 */ sw     $v0, 0x3C($sp)
-/* 1494 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 1494 */ lw     $t9, GOT_viGetSize($gp)
 /* 1498 */ jalr   $t9
 /* 149C */ nop
 /* 14A0 */ lw     $v1, 0x68($sp)
@@ -1519,7 +1525,7 @@ glabel newclouds_func_1434
 /* 14E4 */ or     $a2, $a1, $zero
 /* 14E8 */ beql   $t5, $zero, .L1B88
 /* 14EC */ lw     $ra, 0x2C($sp)
-/* 14F0 */ lw     $t9, GOT_func_800417C8($gp)
+/* 14F0 */ lw     $t9, GOT_dlSetFogColour($gp)
 /* 14F4 */ addiu  $t6, $zero, 0x37
 /* 14F8 */ sw     $t6, 0x10($sp)
 /* 14FC */ jalr   $t9
@@ -1627,7 +1633,7 @@ glabel newclouds_func_1434
 /* 1680 */ sh     $zero, 0x0($t1)
 /* 1684 */ lbu    $a1, 0x3F($sp)
 .L1688:
-/* 1688 */ lw     $t9, GOT_func_800417C8($gp)
+/* 1688 */ lw     $t9, GOT_dlSetFogColour($gp)
 /* 168C */ sw     $t4, 0x10($sp)
 /* 1690 */ or     $a2, $a1, $zero
 /* 1694 */ jalr   $t9
@@ -1687,7 +1693,7 @@ glabel newclouds_func_1434
 /* 175C */ nop
 /* 1760 */ sh     $zero, 0x0($t0)
 .L1764:
-/* 1764 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 1764 */ lw     $t9, GOT_texSetup($gp)
 /* 1768 */ sw     $zero, 0x10($sp)
 /* 176C */ sw     $zero, 0x14($sp)
 /* 1770 */ jalr   $t9
@@ -1700,7 +1706,7 @@ glabel newclouds_func_1434
 /* 178C */ ori    $t7, $t7, 0x9623
 /* 1790 */ sw     $t7, 0x0($v0)
 /* 1794 */ sw     $t9, 0x4($v0)
-/* 1798 */ lw     $t9, GOT_func_80041040($gp)
+/* 1798 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 179C */ or     $a0, $s0, $zero
 /* 17A0 */ jalr   $t9
 /* 17A4 */ nop
@@ -1712,7 +1718,7 @@ glabel newclouds_func_1434
 /* 17BC */ ori    $t8, $t8, 0x2C00
 /* 17C0 */ sw     $t8, 0x0($v0)
 /* 17C4 */ sw     $t5, 0x4($v0)
-/* 17C8 */ lw     $t9, GOT_func_80041118($gp)
+/* 17C8 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 17CC */ or     $a0, $s0, $zero
 /* 17D0 */ jalr   $t9
 /* 17D4 */ nop
@@ -1725,7 +1731,7 @@ glabel newclouds_func_1434
 /* 17F0 */ lw     $gp, 0x28($sp)
 /* 17F4 */ or     $a0, $s0, $zero
 /* 17F8 */ lw     $t0, GOT_data($gp)
-/* 17FC */ lw     $t9, GOT_func_80041328($gp)
+/* 17FC */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1800 */ lw     $a1, GOT_data($gp)
 /* 1804 */ addiu  $t0, $t0, %lo(data_D4)
 /* 1808 */ lh     $t4, 0x0($t0)
@@ -1969,7 +1975,8 @@ glabel newclouds_func_1434
 /* 1B90 */ jr     $ra
 /* 1B94 */ nop
 
-glabel newclouds_func_1B98
+# Allocates a cloud and fills in its record.
+glabel newcloudsCreate
 /* 1B98 */ lui    $gp, 0x0
 /* 1B9C */ ori    $gp, $gp, 0x0
 /* 1BA0 */ nop
@@ -2003,7 +2010,7 @@ glabel newclouds_func_1B98
 /* 1C10 */ sw     $zero, 0x0($s1)
 /* 1C14 */ lw     $t9, GOT_text($gp)
 /* 1C18 */ or     $a0, $s0, $zero
-/* 1C1C */ addiu  $t9, $t9, %lo(newclouds_func_44D4)
+/* 1C1C */ addiu  $t9, $t9, %lo(newcloudsFree)
 /* 1C20 */ jalr   $t9
 /* 1C24 */ nop
 /* 1C28 */ lw     $gp, 0x3C($sp)
@@ -2230,7 +2237,7 @@ glabel newclouds_func_1B98
 /* 1F50 */ lw     $t9, GOT_text($gp)
 /* 1F54 */ addiu  $a0, $t0, 0x30
 /* 1F58 */ lw     $a1, 0x70C4($t0)
-/* 1F5C */ addiu  $t9, $t9, %lo(newclouds_func_464C)
+/* 1F5C */ addiu  $t9, $t9, %lo(newcloudsMakePlaces)
 /* 1F60 */ jalr   $t9
 /* 1F64 */ lw     $a2, 0x70C8($t0)
 /* 1F68 */ lw     $gp, 0x3C($sp)
@@ -2238,7 +2245,7 @@ glabel newclouds_func_1B98
 /* 1F70 */ lw     $t9, GOT_text($gp)
 /* 1F74 */ addiu  $a0, $t0, 0x7030
 /* 1F78 */ lw     $a1, 0x70C4($t0)
-/* 1F7C */ addiu  $t9, $t9, %lo(newclouds_func_48F8)
+/* 1F7C */ addiu  $t9, $t9, %lo(newcloudsMakeBox)
 /* 1F80 */ jalr   $t9
 /* 1F84 */ lw     $a2, 0x70C8($t0)
 /* 1F88 */ lw     $t8, 0x0($s1)
@@ -2816,7 +2823,7 @@ glabel newclouds_func_1B98
 /* 2818 */ swc1   $f20, 0xC($s0)
 /* 281C */ swc1   $f20, 0x10($s0)
 /* 2820 */ swc1   $f8, 0x8($s0)
-/* 2824 */ lw     $t9, GOT_func_8007F220($gp)
+/* 2824 */ lw     $t9, GOT_guNormalize($gp)
 /* 2828 */ lw     $a0, GOT_bss($gp)
 /* 282C */ lw     $a1, GOT_bss($gp)
 /* 2830 */ lw     $a2, GOT_bss($gp)
@@ -2838,7 +2845,7 @@ glabel newclouds_func_1B98
 /* 2870 */ swc1   $f20, 0x28($s0)
 /* 2874 */ swc1   $f18, 0x14($s0)
 /* 2878 */ swc1   $f4, 0x2C($s0)
-/* 287C */ lw     $t9, GOT_func_8007F220($gp)
+/* 287C */ lw     $t9, GOT_guNormalize($gp)
 /* 2880 */ lw     $a0, GOT_bss($gp)
 /* 2884 */ lw     $a1, GOT_bss($gp)
 /* 2888 */ lw     $a2, GOT_bss($gp)
@@ -2860,7 +2867,7 @@ glabel newclouds_func_1B98
 /* 28C8 */ swc1   $f20, 0x48($s0)
 /* 28CC */ swc1   $f16, 0x30($s0)
 /* 28D0 */ swc1   $f6, 0x40($s0)
-/* 28D4 */ lw     $t9, GOT_func_8007F220($gp)
+/* 28D4 */ lw     $t9, GOT_guNormalize($gp)
 /* 28D8 */ lw     $a0, GOT_bss($gp)
 /* 28DC */ lw     $a1, GOT_bss($gp)
 /* 28E0 */ lw     $a2, GOT_bss($gp)
@@ -2882,7 +2889,7 @@ glabel newclouds_func_1B98
 /* 2920 */ swc1   $f20, 0x60($s0)
 /* 2924 */ swc1   $f10, 0x4C($s0)
 /* 2928 */ swc1   $f8, 0x64($s0)
-/* 292C */ lw     $t9, GOT_func_8007F220($gp)
+/* 292C */ lw     $t9, GOT_guNormalize($gp)
 /* 2930 */ lw     $a0, GOT_bss($gp)
 /* 2934 */ lw     $a1, GOT_bss($gp)
 /* 2938 */ lw     $a2, GOT_bss($gp)
@@ -2908,7 +2915,7 @@ glabel newclouds_func_1B98
 /* 2988 */ lw     $a0, GOT_bss($gp)
 /* 298C */ lw     $a1, GOT_bss($gp)
 /* 2990 */ swc1   $f16, 0x80($s0)
-/* 2994 */ lw     $t9, GOT_func_8007F220($gp)
+/* 2994 */ lw     $t9, GOT_guNormalize($gp)
 /* 2998 */ lw     $a2, GOT_bss($gp)
 /* 299C */ addiu  $a0, $a0, %lo(bss_78)
 /* 29A0 */ addiu  $a1, $a1, %lo(bss_7C)
@@ -2930,7 +2937,7 @@ glabel newclouds_func_1B98
 /* 29E0 */ swc1   $f20, 0x98($s0)
 /* 29E4 */ swc1   $f6, 0x84($s0)
 /* 29E8 */ swc1   $f10, 0x9C($s0)
-/* 29EC */ lw     $t9, GOT_func_8007F220($gp)
+/* 29EC */ lw     $t9, GOT_guNormalize($gp)
 /* 29F0 */ lw     $a2, GOT_bss($gp)
 /* 29F4 */ addiu  $s7, $s7, %lo(bss_94)
 /* 29F8 */ addiu  $fp, $fp, %lo(bss_98)
@@ -2990,7 +2997,7 @@ glabel newclouds_func_1B98
 /* 2AD0 */ swc1   $f20, 0x98($s0)
 /* 2AD4 */ swc1   $f8, 0xA0($s0)
 /* 2AD8 */ swc1   $f18, 0x9C($s0)
-/* 2ADC */ lw     $t9, GOT_func_8007F220($gp)
+/* 2ADC */ lw     $t9, GOT_guNormalize($gp)
 /* 2AE0 */ lw     $a2, GOT_bss($gp)
 /* 2AE4 */ or     $a0, $s7, $zero
 /* 2AE8 */ or     $a1, $fp, $zero
@@ -3019,7 +3026,8 @@ glabel newclouds_func_1B98
 /* 2B3C */ jr     $ra
 /* 2B40 */ addiu  $sp, $sp, 0x48
 
-glabel newclouds_func_2B44
+# Direction at a place from 6 wind sources, weighted by distance.
+glabel newcloudsWindAt
 /* 2B44 */ lui    $gp, 0x0
 /* 2B48 */ ori    $gp, $gp, 0x0
 /* 2B4C */ nop
@@ -3174,7 +3182,7 @@ glabel newclouds_func_2B44
 /* 2D8C */ neg.s  $f4, $f2
 /* 2D90 */ swc1   $f10, 0x0($s4)
 /* 2D94 */ swc1   $f4, 0x8($s4)
-/* 2D98 */ lw     $t9, GOT_func_8007F220($gp)
+/* 2D98 */ lw     $t9, GOT_guNormalize($gp)
 /* 2D9C */ jalr   $t9
 /* 2DA0 */ nop
 /* 2DA4 */ lwc1   $f0, 0xA0($sp)
@@ -3200,7 +3208,8 @@ glabel newclouds_func_2B44
 /* 2DF0 */ jr     $ra
 /* 2DF4 */ addiu  $sp, $sp, 0x98
 
-glabel newclouds_func_2DF8
+# Moves the flakes of one cloud and starts lightning.
+glabel newcloudsUpdateOne
 /* 2DF8 */ lui    $gp, 0x0
 /* 2DFC */ ori    $gp, $gp, 0x0
 /* 2E00 */ nop
@@ -3271,7 +3280,7 @@ glabel newclouds_func_2DF8
 /* 2EF8 */ lw     $t4, 0x7090($v1)
 /* 2EFC */ bnel   $s1, $t4, .L3828
 /* 2F00 */ lw     $ra, 0x44($sp)
-/* 2F04 */ lw     $t9, GOT_func_80003800($gp)
+/* 2F04 */ lw     $t9, GOT_camGetView($gp)
 /* 2F08 */ lw     $s0, 0x2C($v1)
 /* 2F0C */ addiu  $t5, $v1, 0x30
 /* 2F10 */ jalr   $t9
@@ -3478,7 +3487,7 @@ glabel newclouds_func_2DF8
 /* 322C */ nop
 /* 3230 */ lw     $gp, 0x40($sp)
 .L3234:
-/* 3234 */ lw     $t9, GOT_newclouds_func_1434($gp)
+/* 3234 */ lw     $t9, GOT_newcloudsFlash($gp)
 /* 3238 */ or     $a0, $zero, $zero
 /* 323C */ or     $a1, $zero, $zero
 /* 3240 */ jalr   $t9
@@ -3486,7 +3495,7 @@ glabel newclouds_func_2DF8
 /* 3248 */ lw     $gp, 0x40($sp)
 /* 324C */ lw     $t2, 0x0($s3)
 /* 3250 */ addiu  $t3, $sp, 0x5C
-/* 3254 */ lw     $t9, GOT_func_80000450($gp)
+/* 3254 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 3258 */ lw     $a1, 0x28($t2)
 /* 325C */ sw     $t3, 0x14($sp)
 /* 3260 */ sw     $zero, 0x10($sp)
@@ -3891,7 +3900,8 @@ glabel newclouds_func_2DF8
 /* 383C */ jr     $ra
 /* 3840 */ addiu  $sp, $sp, 0xB0
 
-glabel newclouds_func_3844
+# Draws the flakes of one cloud.
+glabel newcloudsDrawOne
 /* 3844 */ lui    $gp, 0x0
 /* 3848 */ ori    $gp, $gp, 0x0
 /* 384C */ nop
@@ -4098,7 +4108,7 @@ glabel newclouds_func_3844
 .L3B48:
 /* 3B48 */ lw     $at, GOT_D_80092A70($gp)
 /* 3B4C */ lwc1   $f10, 0x70B8($s0)
-/* 3B50 */ lw     $t9, GOT_func_800150E4($gp)
+/* 3B50 */ lw     $t9, GOT_mtxfMulAffine($gp)
 /* 3B54 */ lwc1   $f16, 0x0($at)
 /* 3B58 */ lw     $at, GOT_D_80092A74($gp)
 /* 3B5C */ addiu  $a0, $sp, 0x124
@@ -4117,7 +4127,7 @@ glabel newclouds_func_3844
 /* 3B90 */ lw     $gp, 0x30($sp)
 /* 3B94 */ addiu  $a0, $sp, 0xE4
 /* 3B98 */ lw     $a1, 0x170($sp)
-/* 3B9C */ lw     $t9, GOT_func_80015330($gp)
+/* 3B9C */ lw     $t9, GOT_mtxfToMtxAffine($gp)
 /* 3BA0 */ jalr   $t9
 /* 3BA4 */ nop
 /* 3BA8 */ lw     $gp, 0x30($sp)
@@ -4159,7 +4169,7 @@ glabel newclouds_func_3844
 /* 3C2C */ lw     $t8, %lo(bss_CC)($t8)
 /* 3C30 */ sw     $t8, 0x16C($sp)
 .L3C34:
-/* 3C34 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 3C34 */ lw     $t9, GOT_texSetup($gp)
 /* 3C38 */ or     $a0, $s1, $zero
 /* 3C3C */ lw     $a1, 0x16C($sp)
 /* 3C40 */ sw     $zero, 0x10($sp)
@@ -4174,7 +4184,7 @@ glabel newclouds_func_3844
 /* 3C64 */ lui    $t6, 0xD900
 /* 3C68 */ sw     $t6, 0x0($v0)
 /* 3C6C */ sw     $t7, 0x4($v0)
-/* 3C70 */ lw     $t9, GOT_func_80041210($gp)
+/* 3C70 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 3C74 */ or     $a0, $s1, $zero
 /* 3C78 */ jalr   $t9
 /* 3C7C */ nop
@@ -4191,7 +4201,7 @@ glabel newclouds_func_3844
 /* 3CA8 */ ori    $t9, $t9, 0x9623
 /* 3CAC */ sw     $t9, 0x0($v0)
 /* 3CB0 */ sw     $t8, 0x4($v0)
-/* 3CB4 */ lw     $t9, GOT_func_80041040($gp)
+/* 3CB4 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 3CB8 */ or     $a0, $s1, $zero
 /* 3CBC */ sw     $t0, 0x44($sp)
 /* 3CC0 */ jalr   $t9
@@ -4199,7 +4209,7 @@ glabel newclouds_func_3844
 /* 3CC8 */ lw     $gp, 0x30($sp)
 /* 3CCC */ addiu  $t6, $zero, 0xFF
 /* 3CD0 */ sw     $t6, 0x10($sp)
-/* 3CD4 */ lw     $t9, GOT_func_80041328($gp)
+/* 3CD4 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 3CD8 */ or     $a0, $s1, $zero
 /* 3CDC */ addiu  $a1, $zero, 0x7D
 /* 3CE0 */ addiu  $a2, $zero, 0x7D
@@ -4218,7 +4228,7 @@ glabel newclouds_func_3844
 /* 3D10 */ ori    $t7, $t7, 0x9623
 /* 3D14 */ sw     $t7, 0x0($v0)
 /* 3D18 */ sw     $t9, 0x4($v0)
-/* 3D1C */ lw     $t9, GOT_func_80041040($gp)
+/* 3D1C */ lw     $t9, GOT_dlSetCombine($gp)
 /* 3D20 */ or     $a0, $s1, $zero
 /* 3D24 */ sw     $t0, 0x44($sp)
 /* 3D28 */ jalr   $t9
@@ -4226,7 +4236,7 @@ glabel newclouds_func_3844
 /* 3D30 */ lw     $gp, 0x30($sp)
 /* 3D34 */ addiu  $t8, $zero, 0xFF
 /* 3D38 */ sw     $t8, 0x10($sp)
-/* 3D3C */ lw     $t9, GOT_func_80041328($gp)
+/* 3D3C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 3D40 */ or     $a0, $s1, $zero
 /* 3D44 */ addiu  $a1, $zero, 0x7D
 /* 3D48 */ addiu  $a2, $zero, 0x7D
@@ -4313,7 +4323,7 @@ glabel newclouds_func_3844
 /* 3E78 */ bltz   $t6, .L3E68
 /* 3E7C */ nop
 .L3E80:
-/* 3E80 */ lw     $t9, GOT_func_80041328($gp)
+/* 3E80 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 3E84 */ ctc1   $t8, $31
 /* 3E88 */ sw     $t6, 0x10($sp)
 /* 3E8C */ sw     $t0, 0x44($sp)
@@ -4333,7 +4343,7 @@ glabel newclouds_func_3844
 /* 3EC0 */ ori    $t9, $t9, 0x2C80
 /* 3EC4 */ sw     $t9, 0x0($v0)
 /* 3EC8 */ sw     $t8, 0x4($v0)
-/* 3ECC */ lw     $t9, GOT_func_80041118($gp)
+/* 3ECC */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 3ED0 */ or     $a0, $s1, $zero
 /* 3ED4 */ sw     $t0, 0x44($sp)
 /* 3ED8 */ jalr   $t9
@@ -4347,7 +4357,7 @@ glabel newclouds_func_3844
 /* 3EF4 */ ori    $t7, $t7, 0x4340
 /* 3EF8 */ sw     $t7, 0x4($v0)
 /* 3EFC */ sw     $t6, 0x0($v0)
-/* 3F00 */ lw     $t9, GOT_func_80041118($gp)
+/* 3F00 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 3F04 */ or     $a0, $s1, $zero
 /* 3F08 */ sw     $t0, 0x44($sp)
 /* 3F0C */ jalr   $t9
@@ -4374,7 +4384,7 @@ glabel newclouds_func_3844
 /* 3F5C */ sll    $t8, $t6, 2
 /* 3F60 */ addu   $t7, $s0, $t8
 /* 3F64 */ lw     $v1, 0x10($t7)
-/* 3F68 */ lw     $t9, GOT_func_80003800($gp)
+/* 3F68 */ lw     $t9, GOT_camGetView($gp)
 /* 3F6C */ sw     $v1, 0x178($sp)
 /* 3F70 */ lwc1   $f6, 0x70C8($s0)
 /* 3F74 */ lw     $a2, 0x2C($s0)
@@ -4701,7 +4711,7 @@ glabel newclouds_func_3844
 /* 4428 */ addu   $t8, $t9, $t6
 /* 442C */ addu   $t7, $t8, $at
 /* 4430 */ sw     $t7, 0x4($v1)
-/* 4434 */ lw     $t9, GOT_func_800418E8($gp)
+/* 4434 */ lw     $t9, GOT_dlTriangles($gp)
 /* 4438 */ or     $a0, $s1, $zero
 /* 443C */ addiu  $a2, $zero, 0xA
 /* 4440 */ sw     $a3, 0x184($sp)
@@ -4722,7 +4732,7 @@ glabel newclouds_func_3844
 /* 447C */ bnel   $at, $zero, .L4404
 /* 4480 */ lw     $a1, 0x44($sp)
 .L4484:
-/* 4484 */ lw     $t9, GOT_func_8001F848($gp)
+/* 4484 */ lw     $t9, GOT_lightSetPrimColour($gp)
 /* 4488 */ or     $a0, $s1, $zero
 /* 448C */ jalr   $t9
 /* 4490 */ nop
@@ -4749,7 +4759,8 @@ glabel newclouds_func_44AC
 /* 44CC */ jr     $ra
 /* 44D0 */ nop
 
-glabel newclouds_func_44D4
+# Frees one cloud.
+glabel newcloudsFree
 /* 44D4 */ lui    $gp, 0x0
 /* 44D8 */ ori    $gp, $gp, 0x0
 /* 44DC */ nop
@@ -4851,7 +4862,8 @@ glabel newclouds_func_44D4
 /* 4644 */ jr     $ra
 /* 4648 */ nop
 
-glabel newclouds_func_464C
+# Fills the table of 1024 places of the flakes, in a spiral.
+glabel newcloudsMakePlaces
 /* 464C */ lui    $gp, 0x0
 /* 4650 */ ori    $gp, $gp, 0x0
 /* 4654 */ nop
@@ -5033,7 +5045,8 @@ glabel newclouds_func_464C
 /* 48F0 */ jr     $ra
 /* 48F4 */ addiu  $sp, $sp, 0x70
 
-glabel newclouds_func_48F8
+# Corner points of the shape around a cloud.
+glabel newcloudsMakeBox
 /* 48F8 */ lui    $gp, 0x0
 /* 48FC */ ori    $gp, $gp, 0x0
 /* 4900 */ nop

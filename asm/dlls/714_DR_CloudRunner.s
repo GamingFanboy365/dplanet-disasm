@@ -29,67 +29,67 @@ dll_export DR_CloudRunner_func_3560  # 20
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
 got_import menuSet, 0x18
 got_import D_8008CA24, 0x1C
 got_import gDLL_objfsa, 0x20
 got_import func_8003CD7C, 0x24
-got_import func_80023914, 0x28
+got_import objGetPlayer, 0x28
 got_import D_8008C950, 0x2C
-got_import func_80028D2C, 0x30
+got_import hitAddExtraObject, 0x30
 got_import D_8008C958, 0x34
 got_import gDLL_objcollide, 0x38
-got_import func_80034BC0, 0x3C
-got_import func_800328F0, 0x40
-got_import func_80032A08, 0x44
-got_import func_8001125C, 0x48
+got_import objUpdateJawSound, 0x3C
+got_import objLookUpdate, 0x40
+got_import objBlinkEyes, 0x44
+got_import joyMaskButtons, 0x48
 got_import gDLL_animseq, 0x4C
 got_import gDLL_amseq2, 0x50
 got_import gDLL_hud, 0x54
-got_import func_80031DD8, 0x58
+got_import objGetAngleTo, 0x58
 got_import mathRnd, 0x5C
 got_import func_80034B54, 0x60
-got_import func_80016298, 0x64
+got_import vec3fDistanceXZ, 0x64
 got_import gDLL_gameplay, 0x68
-got_import func_800588D4, 0x6C
-got_import func_800037D8, 0x70
-got_import func_80010FC8, 0x74
-got_import func_800110CC, 0x78
-got_import func_80010DCC, 0x7C
-got_import func_80010C98, 0x80
-got_import func_80025F40, 0x84
-got_import func_80035000, 0x88
-got_import func_80031F6C, 0x8C
+got_import hitTrackHeightBelow, 0x6C
+got_import camGetActive, 0x70
+got_import joyGetStickXAt, 0x74
+got_import joyGetStickYAt, 0x78
+got_import joyGetPressedAt, 0x7C
+got_import joyGetButtonsAt, 0x80
+got_import objGetHit, 0x84
+got_import objDrawModel, 0x88
+got_import objGetAttachPoint, 0x8C
 got_import gDLL_amsfx, 0x90
-got_import func_80014670, 0x94
-got_import func_80031080, 0x98
-got_import func_8003DA40, 0x9C
+got_import bitTableSet, 0x94
+got_import objRemoveFromGroup, 0x98
+got_import texFree, 0x9C
 got_import func_80014A80, 0xA0
-got_import func_8001621C, 0xA4
-got_import func_80010D50, 0xA8
-got_import func_80031238, 0xAC
+got_import vec3fDistance, 0xA4
+got_import joyGetPressed, 0xA8
+got_import objFindNearestInGroup, 0xAC
 got_import mtxfFromTransform, 0xB0
 got_import mtxfTransformPoint, 0xB4
-got_import func_80032170, 0xB8
-got_import func_800321E4, 0xBC
-got_import func_800150E4, 0xC0
+got_import objGetAttachMatrix, 0xB8
+got_import objGetDefPoint, 0xBC
+got_import mtxfMulAffine, 0xC0
 got_import func_80034FF0, 0xC4
-got_import func_8002674C, 0xC8
+got_import objHitsOn, 0xC8
 got_import func_800267A4, 0xCC
-got_import func_80058680, 0xD0
-got_import func_80023D30, 0xD4
+got_import hitTrackHeightNearest, 0xD0
+got_import objSetAnim, 0xD4
 got_import sqrtf, 0xD8
 got_import vec3fRotate, 0xDC
-got_import func_80016708, 0xE0
+got_import vec3fNormalise, 0xE0
 got_import arctan2f, 0xE4
-got_import func_800239C0, 0xE8
-got_import func_800233F4, 0xEC
-got_import func_800213EC, 0xF0
+got_import objMove, 0xE8
+got_import objNewPlacement, 0xEC
+got_import objCreate, 0xF0
 got_import gDLL_partfx, 0xF4
-got_import func_80007EE0, 0xF8
-got_import func_80008048, 0xFC
-got_import func_80007E2C, 0x100
+got_import voxWorldToCell, 0xF8
+got_import voxLineOfSight, 0xFC
+got_import voxCellToWorld, 0x100
 dll_gp_relocs
     .word DR_CloudRunner_func_0
     .word DR_CloudRunner_ctor
@@ -208,7 +208,7 @@ glabel DR_CloudRunner_setup
 /* 0118 */ sw     $t9, 0xBC($s0)
 /* 011C */ sll    $t8, $t7, 8
 /* 0120 */ sh     $t8, 0x0($s0)
-/* 0124 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0124 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0128 */ addiu  $a1, $zero, 0xB
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -219,7 +219,7 @@ glabel DR_CloudRunner_setup
 /* 0144 */ addiu  $t2, $zero, 0x5
 /* 0148 */ sh     $t2, 0x90E($s1)
 /* 014C */ sb     $t1, 0x914($s1)
-/* 0150 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0150 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0154 */ addiu  $a0, $zero, 0x7AA
 /* 0158 */ jalr   $t9
 /* 015C */ nop
@@ -245,7 +245,7 @@ glabel DR_CloudRunner_setup
 /* 01AC */ mul.s  $f8, $f4, $f6
 /* 01B0 */ swc1   $f8, 0x2C($v1)
 .L1B4:
-/* 01B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01B8 */ addiu  $a0, $zero, 0x7A9
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
@@ -348,7 +348,7 @@ glabel DR_CloudRunner_control
 /* 0334 */ sw     $gp, 0x28($sp)
 /* 0338 */ sw     $s2, 0x24($sp)
 /* 033C */ sw     $s0, 0x1C($sp)
-/* 0340 */ lw     $t9, GOT_func_80023914($gp)
+/* 0340 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ sw     $v0, 0x48($sp)
@@ -404,7 +404,7 @@ glabel DR_CloudRunner_control
 /* 040C */ lbu    $a1, 0x0($a1)
 /* 0410 */ lw     $gp, 0x28($sp)
 .L414:
-/* 0414 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0414 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0418 */ or     $a0, $s1, $zero
 /* 041C */ jalr   $t9
 /* 0420 */ nop
@@ -484,14 +484,14 @@ glabel DR_CloudRunner_control
 /* 053C */ lw     $gp, 0x28($sp)
 /* 0540 */ addiu  $a1, $s2, 0x370
 /* 0544 */ sw     $a1, 0x38($sp)
-/* 0548 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 0548 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 054C */ or     $a0, $s1, $zero
 /* 0550 */ jalr   $t9
 /* 0554 */ nop
 /* 0558 */ lw     $gp, 0x28($sp)
 /* 055C */ addiu  $s0, $s2, 0x34C
 /* 0560 */ or     $a1, $s0, $zero
-/* 0564 */ lw     $t9, GOT_func_800328F0($gp)
+/* 0564 */ lw     $t9, GOT_objLookUpdate($gp)
 /* 0568 */ or     $a0, $s1, $zero
 /* 056C */ addiu  $a2, $zero, 0x0
 /* 0570 */ jalr   $t9
@@ -499,7 +499,7 @@ glabel DR_CloudRunner_control
 /* 0578 */ lw     $gp, 0x28($sp)
 /* 057C */ or     $a0, $s1, $zero
 /* 0580 */ or     $a1, $s0, $zero
-/* 0584 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0584 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0588 */ jalr   $t9
 /* 058C */ nop
 /* 0590 */ lbu    $t5, 0xAF($s1)
@@ -514,7 +514,7 @@ glabel DR_CloudRunner_control
 /* 05B4 */ sll    $t1, $t8, 3
 /* 05B8 */ bgez   $t1, .L6A0
 /* 05BC */ nop
-/* 05C0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 05C0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 05C4 */ or     $a0, $zero, $zero
 /* 05C8 */ ori    $a1, $zero, 0x8000
 /* 05CC */ jalr   $t9
@@ -572,7 +572,7 @@ glabel DR_CloudRunner_control
 /* 0698 */ b      .L844
 /* 069C */ lw     $gp, 0x28($sp)
 .L6A0:
-/* 06A0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 06A0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 06A4 */ or     $a0, $zero, $zero
 /* 06A8 */ ori    $a1, $zero, 0x8000
 /* 06AC */ jalr   $t9
@@ -604,7 +604,7 @@ glabel DR_CloudRunner_control
 /* 0714 */ b      .L768
 /* 0718 */ lw     $gp, 0x28($sp)
 .L71C:
-/* 071C */ lw     $t9, GOT_func_80031DD8($gp)
+/* 071C */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 0720 */ or     $a0, $s1, $zero
 /* 0724 */ lw     $a1, 0x48($sp)
 /* 0728 */ jalr   $t9
@@ -670,7 +670,7 @@ glabel DR_CloudRunner_control
 /* 080C */ or     $a3, $zero, $zero
 /* 0810 */ lw     $gp, 0x28($sp)
 .L814:
-/* 0814 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0814 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0818 */ lw     $t3, 0x44($sp)
 /* 081C */ jalr   $t9
 /* 0820 */ lh     $a0, 0x1E($t3)
@@ -698,13 +698,13 @@ glabel DR_CloudRunner_func_85C
 /* 086C */ sw     $ra, 0x1C($sp)
 /* 0870 */ sw     $gp, 0x18($sp)
 /* 0874 */ sw     $a0, 0x20($sp)
-/* 0878 */ lw     $t9, GOT_func_80023914($gp)
+/* 0878 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 087C */ jalr   $t9
 /* 0880 */ nop
 /* 0884 */ lw     $gp, 0x18($sp)
 /* 0888 */ lw     $a1, 0x20($sp)
 /* 088C */ addiu  $a0, $v0, 0x18
-/* 0890 */ lw     $t9, GOT_func_80016298($gp)
+/* 0890 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0894 */ addiu  $a1, $a1, 0x18
 /* 0898 */ jalr   $t9
 /* 089C */ nop
@@ -747,7 +747,7 @@ glabel DR_CloudRunner_func_8F8
 /* 0924 */ swc1   $f6, 0x20($v1)
 /* 0928 */ lwc1   $f8, 0x14($a0)
 /* 092C */ swc1   $f8, 0x28($v1)
-/* 0930 */ lw     $t9, GOT_func_800588D4($gp)
+/* 0930 */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 0934 */ lw     $a3, 0x14($a0)
 /* 0938 */ lw     $a2, 0x10($a0)
 /* 093C */ lw     $a1, 0xC($a0)
@@ -795,7 +795,7 @@ glabel DR_CloudRunner_func_984
 .L9D8:
 /* 09D8 */ sw     $t9, 0x30($sp)
 .L9DC:
-/* 09DC */ lw     $t9, GOT_func_800037D8($gp)
+/* 09DC */ lw     $t9, GOT_camGetActive($gp)
 /* 09E0 */ jalr   $t9
 /* 09E4 */ nop
 /* 09E8 */ lw     $t0, 0x40($sp)
@@ -811,7 +811,7 @@ glabel DR_CloudRunner_func_984
 /* 0A10 */ addiu  $at, $zero, 0x2
 /* 0A14 */ bne    $t3, $at, .LAAC
 /* 0A18 */ sw     $t2, 0x0($s0)
-/* 0A1C */ lw     $t9, GOT_func_80010FC8($gp)
+/* 0A1C */ lw     $t9, GOT_joyGetStickXAt($gp)
 /* 0A20 */ or     $a0, $zero, $zero
 /* 0A24 */ or     $a1, $s1, $zero
 /* 0A28 */ jalr   $t9
@@ -822,7 +822,7 @@ glabel DR_CloudRunner_func_984
 /* 0A3C */ cvt.s.w $f6, $f4
 /* 0A40 */ or     $a1, $s1, $zero
 /* 0A44 */ swc1   $f6, 0x288($s0)
-/* 0A48 */ lw     $t9, GOT_func_800110CC($gp)
+/* 0A48 */ lw     $t9, GOT_joyGetStickYAt($gp)
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
 /* 0A54 */ mtc1   $v0, $f8
@@ -831,13 +831,13 @@ glabel DR_CloudRunner_func_984
 /* 0A60 */ cvt.s.w $f10, $f8
 /* 0A64 */ or     $a1, $s1, $zero
 /* 0A68 */ swc1   $f10, 0x284($s0)
-/* 0A6C */ lw     $t9, GOT_func_80010DCC($gp)
+/* 0A6C */ lw     $t9, GOT_joyGetPressedAt($gp)
 /* 0A70 */ jalr   $t9
 /* 0A74 */ nop
 /* 0A78 */ lw     $gp, 0x28($sp)
 /* 0A7C */ sw     $v0, 0x310($s0)
 /* 0A80 */ or     $a0, $zero, $zero
-/* 0A84 */ lw     $t9, GOT_func_80010C98($gp)
+/* 0A84 */ lw     $t9, GOT_joyGetButtonsAt($gp)
 /* 0A88 */ or     $a1, $s1, $zero
 /* 0A8C */ jalr   $t9
 /* 0A90 */ nop
@@ -918,7 +918,7 @@ glabel DR_CloudRunner_update
 /* 0BA4 */ addiu  $a1, $sp, 0x28
 /* 0BA8 */ beq    $t7, $at, .LC7C
 /* 0BAC */ or     $a2, $zero, $zero
-/* 0BB0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0BB0 */ lw     $t9, GOT_objGetHit($gp)
 /* 0BB4 */ or     $a3, $zero, $zero
 /* 0BB8 */ sw     $v0, 0x34($sp)
 /* 0BBC */ jalr   $t9
@@ -1020,7 +1020,7 @@ glabel DR_CloudRunner_print
 /* 0D14 */ addiu  $at, $zero, -0x1
 /* 0D18 */ bne    $t8, $at, .LD9C
 /* 0D1C */ or     $a0, $s1, $zero
-/* 0D20 */ lw     $t9, GOT_func_80035000($gp)
+/* 0D20 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0D24 */ lui    $at, 0x3F80
 /* 0D28 */ mtc1   $at, $f4
 /* 0D2C */ lw     $t6, 0x80($sp)
@@ -1033,7 +1033,7 @@ glabel DR_CloudRunner_print
 /* 0D48 */ lw     $gp, 0x28($sp)
 /* 0D4C */ addiu  $t7, $s0, 0x874
 /* 0D50 */ sw     $t7, 0x10($sp)
-/* 0D54 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0D54 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0D58 */ or     $a0, $s1, $zero
 /* 0D5C */ addiu  $a1, $zero, 0x2
 /* 0D60 */ addiu  $a2, $s0, 0x86C
@@ -1043,7 +1043,7 @@ glabel DR_CloudRunner_print
 /* 0D70 */ lw     $gp, 0x28($sp)
 /* 0D74 */ addiu  $t0, $s0, 0x854
 /* 0D78 */ sw     $t0, 0x10($sp)
-/* 0D7C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0D7C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0D80 */ or     $a0, $s1, $zero
 /* 0D84 */ addiu  $a1, $zero, 0x3
 /* 0D88 */ addiu  $a2, $s0, 0x84C
@@ -1061,7 +1061,7 @@ glabel DR_CloudRunner_print
 /* 0DB4 */ or     $a0, $s1, $zero
 /* 0DB8 */ addiu  $t9, $s0, 0x874
 /* 0DBC */ sw     $t9, 0x30($sp)
-/* 0DC0 */ lw     $t9, GOT_func_80035000($gp)
+/* 0DC0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0DC4 */ lui    $at, 0x3F80
 /* 0DC8 */ mtc1   $at, $f6
 /* 0DCC */ lw     $t1, 0x80($sp)
@@ -1078,7 +1078,7 @@ glabel DR_CloudRunner_print
 /* 0DF8 */ lw     $gp, 0x28($sp)
 /* 0DFC */ lw     $t8, 0x30($sp)
 /* 0E00 */ or     $a0, $s1, $zero
-/* 0E04 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0E04 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0E08 */ addiu  $a1, $zero, 0x2
 /* 0E0C */ lw     $a2, 0x38($sp)
 /* 0E10 */ lw     $a3, 0x34($sp)
@@ -1130,7 +1130,7 @@ glabel DR_CloudRunner_free
 /* 0EB4 */ lw     $gp, 0x18($sp)
 /* 0EB8 */ lw     $v0, 0x24($sp)
 .LEBC:
-/* 0EBC */ lw     $t9, GOT_func_80014670($gp)
+/* 0EBC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0EC0 */ addiu  $a0, $zero, 0x7AA
 /* 0EC4 */ lh     $a1, 0x910($v0)
 /* 0EC8 */ jalr   $t9
@@ -1138,7 +1138,7 @@ glabel DR_CloudRunner_free
 /* 0ED0 */ lw     $gp, 0x18($sp)
 /* 0ED4 */ lw     $a0, 0x28($sp)
 /* 0ED8 */ addiu  $a1, $zero, 0xB
-/* 0EDC */ lw     $t9, GOT_func_80031080($gp)
+/* 0EDC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0EE0 */ jalr   $t9
 /* 0EE4 */ nop
 /* 0EE8 */ lw     $gp, 0x18($sp)
@@ -1146,7 +1146,7 @@ glabel DR_CloudRunner_free
 /* 0EF0 */ lw     $a0, %lo(data_18)($a0)
 /* 0EF4 */ beqz   $a0, .LF0C
 /* 0EF8 */ nop
-/* 0EFC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0EFC */ lw     $t9, GOT_texFree($gp)
 /* 0F00 */ jalr   $t9
 /* 0F04 */ nop
 /* 0F08 */ lw     $gp, 0x18($sp)
@@ -1155,7 +1155,7 @@ glabel DR_CloudRunner_free
 /* 0F10 */ lw     $a0, %lo(data_1C)($a0)
 /* 0F14 */ beqz   $a0, .LF2C
 /* 0F18 */ nop
-/* 0F1C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0F1C */ lw     $t9, GOT_texFree($gp)
 /* 0F20 */ jalr   $t9
 /* 0F24 */ nop
 /* 0F28 */ lw     $gp, 0x18($sp)
@@ -1211,7 +1211,7 @@ glabel DR_CloudRunner_func_F74
 /* 0FC4 */ b      .L10A8
 /* 0FC8 */ or     $v0, $zero, $zero
 .LFCC:
-/* 0FCC */ lw     $t9, GOT_func_8001621C($gp)
+/* 0FCC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0FD0 */ addiu  $a0, $a0, 0x18
 /* 0FD4 */ addiu  $a1, $s0, 0x18
 /* 0FD8 */ jalr   $t9
@@ -1316,7 +1316,7 @@ glabel DR_CloudRunner_func_1108
 /* 1124 */ sw     $a0, 0x38($sp)
 /* 1128 */ sw     $a1, 0x3C($sp)
 /* 112C */ lw     $t6, 0x38($sp)
-/* 1130 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1130 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1134 */ or     $a0, $zero, $zero
 /* 1138 */ lw     $s0, 0xB8($t6)
 /* 113C */ jalr   $t9
@@ -1374,14 +1374,14 @@ glabel DR_CloudRunner_func_1108
 .L1204:
 /* 1204 */ bnel   $t7, $zero, .L12FC
 /* 1208 */ lh     $v0, 0x910($s0)
-/* 120C */ lw     $t9, GOT_func_80010D50($gp)
+/* 120C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1210 */ or     $a0, $zero, $zero
 /* 1214 */ jalr   $t9
 /* 1218 */ nop
 /* 121C */ andi   $t8, $v0, 0x4000
 /* 1220 */ beqz   $t8, .L12F8
 /* 1224 */ lw     $gp, 0x20($sp)
-/* 1228 */ lw     $t9, GOT_func_80031238($gp)
+/* 1228 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 122C */ lui    $at, 0x437A
 /* 1230 */ mtc1   $at, $f4
 /* 1234 */ addiu  $a0, $zero, 0x15
@@ -1604,7 +1604,7 @@ glabel DR_CloudRunner_func_14F4
 /* 1508 */ sw     $gp, 0x20($sp)
 /* 150C */ sw     $a0, 0x50($sp)
 /* 1510 */ sw     $a1, 0x54($sp)
-/* 1514 */ lw     $t9, GOT_func_80032170($gp)
+/* 1514 */ lw     $t9, GOT_objGetAttachMatrix($gp)
 /* 1518 */ lw     $a0, 0x50($sp)
 /* 151C */ addiu  $a1, $zero, 0x2
 /* 1520 */ jalr   $t9
@@ -1612,7 +1612,7 @@ glabel DR_CloudRunner_func_14F4
 /* 1528 */ lw     $gp, 0x20($sp)
 /* 152C */ addiu  $t6, $sp, 0x40
 /* 1530 */ sw     $v0, 0x4C($sp)
-/* 1534 */ lw     $t9, GOT_func_800321E4($gp)
+/* 1534 */ lw     $t9, GOT_objGetDefPoint($gp)
 /* 1538 */ sw     $t6, 0x10($sp)
 /* 153C */ lw     $a0, 0x50($sp)
 /* 1540 */ addiu  $a1, $zero, 0x2
@@ -1643,7 +1643,7 @@ glabel DR_CloudRunner_func_14F4
 /* 15A4 */ lw     $gp, 0x20($sp)
 /* 15A8 */ lw     $a1, 0x4C($sp)
 /* 15AC */ lw     $a0, GOT_bss($gp)
-/* 15B0 */ lw     $t9, GOT_func_800150E4($gp)
+/* 15B0 */ lw     $t9, GOT_mtxfMulAffine($gp)
 /* 15B4 */ addiu  $a0, $a0, %lo(bss_28)
 /* 15B8 */ jalr   $t9
 /* 15BC */ or     $a2, $a0, $zero
@@ -1702,7 +1702,7 @@ glabel DR_CloudRunner_func_15E8
 /* 1684 */ swc1   $f20, 0x28($s0)
 .L1688:
 /* 1688 */ sb     $fp, 0x921($s5)
-/* 168C */ lw     $t9, GOT_func_8002674C($gp)
+/* 168C */ lw     $t9, GOT_objHitsOn($gp)
 /* 1690 */ or     $a0, $s0, $zero
 /* 1694 */ addiu  $s3, $s4, 0x4
 /* 1698 */ jalr   $t9
@@ -1810,7 +1810,7 @@ glabel DR_CloudRunner_func_15E8
 /* 1820 */ sb     $t2, 0x9D($s2)
 /* 1824 */ sh     $zero, 0x910($s5)
 /* 1828 */ sb     $zero, 0x921($s5)
-/* 182C */ lw     $t9, GOT_func_80058680($gp)
+/* 182C */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 1830 */ lw     $a3, 0x14($s0)
 /* 1834 */ lw     $a2, 0x10($s0)
 /* 1838 */ lw     $a1, 0xC($s0)
@@ -1875,7 +1875,7 @@ glabel DR_CloudRunner_func_18E0
 /* 1910 */ b      .L1958
 /* 1914 */ addiu  $v0, $zero, 0x2
 .L1918:
-/* 1918 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1918 */ lw     $t9, GOT_objHitsOn($gp)
 /* 191C */ sw     $v1, 0x24($sp)
 /* 1920 */ jalr   $t9
 /* 1924 */ nop
@@ -1987,7 +1987,7 @@ glabel DR_CloudRunner_func_1968
 /* 1AB8 */ nop
 /* 1ABC */ lw     $gp, 0x18($sp)
 .L1AC0:
-/* 1AC0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1AC0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1AC4 */ lw     $t7, 0x24($sp)
 /* 1AC8 */ jalr   $t9
 /* 1ACC */ lh     $a0, 0x1E($t7)
@@ -2051,7 +2051,7 @@ glabel DR_CloudRunner_func_1B20
 /* 1BA4 */ lh     $t9, 0xA0($a0)
 /* 1BA8 */ beql   $t9, $zero, .L1BD0
 /* 1BAC */ lw     $t0, 0x920($v1)
-/* 1BB0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1BB0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1BB4 */ addiu  $a2, $zero, 0x0
 /* 1BB8 */ or     $a3, $zero, $zero
 /* 1BBC */ jalr   $t9
@@ -2155,7 +2155,7 @@ glabel DR_CloudRunner_func_1C6C
 /* 1D24 */ lh     $t7, 0x910($s0)
 /* 1D28 */ beql   $t7, $zero, .L1DC4
 /* 1D2C */ addiu  $t3, $zero, 0x8
-/* 1D30 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1D30 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1D34 */ mfc1   $a2, $f0
 /* 1D38 */ addiu  $a1, $zero, 0x20C
 /* 1D3C */ jalr   $t9
@@ -2175,7 +2175,7 @@ glabel DR_CloudRunner_func_1C6C
 /* 1D70 */ b      .L1DCC
 /* 1D74 */ sb     $t0, 0x83D($s0)
 .L1D78:
-/* 1D78 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1D78 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1D7C */ mfc1   $a2, $f0
 /* 1D80 */ or     $a3, $zero, $zero
 /* 1D84 */ jalr   $t9
@@ -2262,7 +2262,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 1EB4 */ andi   $t6, $t8, 0xF7
 /* 1EB8 */ sb     $t6, 0x920($s1)
 .L1EBC:
-/* 1EBC */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1EBC */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1EC0 */ or     $a0, $s0, $zero
 /* 1EC4 */ sw     $v0, 0xD0($sp)
 /* 1EC8 */ jalr   $t9
@@ -2290,7 +2290,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 1F20 */ andi   $a2, $t5, 0xFF
 /* 1F24 */ lw     $gp, 0x30($sp)
 .L1F28:
-/* 1F28 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F28 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F2C */ lw     $a1, GOT_data($gp)
 /* 1F30 */ or     $a0, $s0, $zero
 /* 1F34 */ addiu  $a2, $zero, 0x0
@@ -2527,7 +2527,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 22AC */ nop
 /* 22B0 */ neg.s  $f12, $f0
 .L22B4:
-/* 22B4 */ lw     $t9, GOT_func_80016708($gp)
+/* 22B4 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 22B8 */ addiu  $a0, $sp, 0x9C
 /* 22BC */ sw     $t0, 0xD4($sp)
 /* 22C0 */ jalr   $t9
@@ -2708,7 +2708,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 256C */ nop
 /* 2570 */ bc1f   .L25FC
 /* 2574 */ nop
-/* 2578 */ lw     $t9, GOT_func_80016708($gp)
+/* 2578 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 257C */ sw     $v0, 0x40($sp)
 /* 2580 */ sw     $t0, 0xD4($sp)
 /* 2584 */ jalr   $t9
@@ -2750,7 +2750,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2610 */ nop
 /* 2614 */ bc1fl  .L26A4
 /* 2618 */ slti   $at, $t0, 0x4
-/* 261C */ lw     $t9, GOT_func_80016708($gp)
+/* 261C */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 2620 */ addiu  $a0, $s0, 0x24
 /* 2624 */ sw     $v0, 0x40($sp)
 /* 2628 */ sw     $t0, 0xD4($sp)
@@ -3046,7 +3046,7 @@ glabel DR_CloudRunner_func_1DE0
 .L2A6C:
 /* 2A6C */ mov.s  $f12, $f2
 .L2A70:
-/* 2A70 */ lw     $t9, GOT_func_80016708($gp)
+/* 2A70 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 2A74 */ sw     $t0, 0xD4($sp)
 /* 2A78 */ swc1   $f12, 0x70($sp)
 /* 2A7C */ jalr   $t9
@@ -3141,7 +3141,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2BD0 */ swc1   $f10, 0x10($s0)
 /* 2BD4 */ lwc1   $f4, 0x860($s1)
 /* 2BD8 */ swc1   $f4, 0x14($s0)
-/* 2BDC */ lw     $t9, GOT_func_800239C0($gp)
+/* 2BDC */ lw     $t9, GOT_objMove($gp)
 /* 2BE0 */ swc1   $f18, 0xC0($sp)
 /* 2BE4 */ sw     $t0, 0xD4($sp)
 /* 2BE8 */ jalr   $t9
@@ -3169,7 +3169,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2C38 */ b      .L2C6C
 /* 2C3C */ swc1   $f4, 0x860($s1)
 .L2C40:
-/* 2C40 */ lw     $t9, GOT_func_800239C0($gp)
+/* 2C40 */ lw     $t9, GOT_objMove($gp)
 /* 2C44 */ lw     $a1, 0x24($s0)
 /* 2C48 */ lw     $a2, 0x28($s0)
 /* 2C4C */ lw     $a3, 0x2C($s0)
@@ -3191,7 +3191,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2C88 */ andi   $t4, $t3, 0x8000
 /* 2C8C */ beqz   $t4, .L2CDC
 /* 2C90 */ addiu  $t7, $zero, 0x1
-/* 2C94 */ lw     $t9, GOT_func_8001125C($gp)
+/* 2C94 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 2C98 */ mtc1   $zero, $f6
 /* 2C9C */ sw     $t7, 0xD0($sp)
 /* 2CA0 */ sw     $t0, 0xD4($sp)
@@ -3223,7 +3223,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2D00 */ srl    $t3, $t2, 31
 /* 2D04 */ sll    $t4, $t3, 1
 /* 2D08 */ addu   $t7, $t9, $t4
-/* 2D0C */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D0C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D10 */ addiu  $t8, $t8, %lo(data_B4)
 /* 2D14 */ addu   $t1, $t7, $t8
 /* 2D18 */ lh     $a1, 0x0($t1)
@@ -3245,7 +3245,7 @@ glabel DR_CloudRunner_func_1DE0
 /* 2D58 */ b      .L2D84
 /* 2D5C */ swc1   $f10, 0x298($s2)
 .L2D60:
-/* 2D60 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D60 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D64 */ lw     $a2, 0xCC($sp)
 /* 2D68 */ or     $a3, $zero, $zero
 /* 2D6C */ jalr   $t9
@@ -3326,7 +3326,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2E7C */ addiu  $a1, $zero, 0xD
 /* 2E80 */ ori    $t3, $t2, 0x200
 /* 2E84 */ sh     $t3, 0x58($v0)
-/* 2E88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2E88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2E8C */ or     $a3, $zero, $zero
 /* 2E90 */ jalr   $t9
 /* 2E94 */ nop
@@ -3351,7 +3351,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2EE0 */ lw     $gp, 0x38($sp)
 /* 2EE4 */ addiu  $a0, $zero, 0x18
 /* 2EE8 */ addiu  $a1, $zero, 0x42A
-/* 2EEC */ lw     $t9, GOT_func_800233F4($gp)
+/* 2EEC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 2EF0 */ jalr   $t9
 /* 2EF4 */ nop
 /* 2EF8 */ lw     $gp, 0x38($sp)
@@ -3372,7 +3372,7 @@ glabel DR_CloudRunner_func_2E0C
 /* 2F34 */ swc1   $f8, 0xC($v0)
 /* 2F38 */ lwc1   $f10, 0x854($s0)
 /* 2F3C */ swc1   $f10, 0x10($v0)
-/* 2F40 */ lw     $t9, GOT_func_800213EC($gp)
+/* 2F40 */ lw     $t9, GOT_objCreate($gp)
 /* 2F44 */ sw     $zero, 0x10($sp)
 /* 2F48 */ jalr   $t9
 /* 2F4C */ nop
@@ -3465,7 +3465,7 @@ glabel DR_CloudRunner_func_303C
 /* 309C */ or     $a0, $s0, $zero
 /* 30A0 */ blez   $t8, .L30C4
 /* 30A4 */ nop
-/* 30A8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 30A8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 30AC */ or     $a0, $s0, $zero
 /* 30B0 */ addiu  $a2, $zero, 0x0
 /* 30B4 */ jalr   $t9
@@ -3473,7 +3473,7 @@ glabel DR_CloudRunner_func_303C
 /* 30BC */ b      .L30DC
 /* 30C0 */ lw     $gp, 0x30($sp)
 .L30C4:
-/* 30C4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 30C4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 30C8 */ addiu  $a1, $zero, 0x10A
 /* 30CC */ addiu  $a2, $zero, 0x0
 /* 30D0 */ jalr   $t9
@@ -3622,7 +3622,7 @@ glabel DR_CloudRunner_func_3280
 /* 32DC */ lw     $gp, 0x30($sp)
 /* 32E0 */ addiu  $a0, $zero, 0x24
 /* 32E4 */ addiu  $a1, $zero, 0x42A
-/* 32E8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 32E8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 32EC */ jalr   $t9
 /* 32F0 */ nop
 /* 32F4 */ lw     $gp, 0x30($sp)
@@ -3643,7 +3643,7 @@ glabel DR_CloudRunner_func_3280
 /* 3330 */ swc1   $f6, 0xC($v0)
 /* 3334 */ lwc1   $f8, 0x854($s0)
 /* 3338 */ swc1   $f8, 0x10($v0)
-/* 333C */ lw     $t9, GOT_func_800213EC($gp)
+/* 333C */ lw     $t9, GOT_objCreate($gp)
 /* 3340 */ sw     $zero, 0x10($sp)
 /* 3344 */ jalr   $t9
 /* 3348 */ nop
@@ -3686,7 +3686,7 @@ glabel DR_CloudRunner_func_3280
 /* 33DC */ lwc1   $f6, 0x78($sp)
 /* 33E0 */ addiu  $a1, $sp, 0x4C
 /* 33E4 */ swc1   $f6, 0x2C($s0)
-/* 33E8 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 33E8 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 33EC */ swc1   $f10, 0x54($sp)
 /* 33F0 */ lwc1   $f16, 0x28($s0)
 /* 33F4 */ lwc1   $f8, 0x54($sp)
@@ -3710,20 +3710,20 @@ glabel DR_CloudRunner_func_3280
 /* 343C */ lw     $gp, 0x30($sp)
 /* 3440 */ addiu  $a0, $sp, 0x54
 /* 3444 */ addiu  $a1, $sp, 0x44
-/* 3448 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 3448 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 344C */ jalr   $t9
 /* 3450 */ nop
 /* 3454 */ lw     $gp, 0x30($sp)
 /* 3458 */ addiu  $a0, $sp, 0x4C
 /* 345C */ addiu  $a1, $sp, 0x44
-/* 3460 */ lw     $t9, GOT_func_80008048($gp)
+/* 3460 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 3464 */ addiu  $a2, $sp, 0x3C
 /* 3468 */ or     $a3, $zero, $zero
 /* 346C */ jalr   $t9
 /* 3470 */ sw     $zero, 0x10($sp)
 /* 3474 */ bnez   $v0, .L34EC
 /* 3478 */ lw     $gp, 0x30($sp)
-/* 347C */ lw     $t9, GOT_func_80007E2C($gp)
+/* 347C */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 3480 */ addiu  $a0, $sp, 0x54
 /* 3484 */ addiu  $a1, $sp, 0x3C
 /* 3488 */ jalr   $t9
@@ -3967,7 +3967,7 @@ glabel DR_CloudRunner_func_37F4
 /* 380C */ sw     $ra, 0x24($sp)
 /* 3810 */ sw     $gp, 0x20($sp)
 /* 3814 */ sw     $a1, 0x2C($sp)
-/* 3818 */ lw     $t9, GOT_func_800233F4($gp)
+/* 3818 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 381C */ addiu  $a0, $zero, 0x2C
 /* 3820 */ addiu  $a1, $zero, 0xD4
 /* 3824 */ jalr   $t9
@@ -3992,7 +3992,7 @@ glabel DR_CloudRunner_func_37F4
 /* 3870 */ lw     $t9, 0x30($s0)
 /* 3874 */ lb     $a2, 0xAC($s0)
 /* 3878 */ sw     $t9, 0x10($sp)
-/* 387C */ lw     $t9, GOT_func_800213EC($gp)
+/* 387C */ lw     $t9, GOT_objCreate($gp)
 /* 3880 */ jalr   $t9
 /* 3884 */ nop
 /* 3888 */ lw     $gp, 0x20($sp)

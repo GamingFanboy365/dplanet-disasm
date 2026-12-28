@@ -15,16 +15,16 @@ dll_export WallTorch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import dllLoad, 0x14
 got_import dllFree, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001621C, 0x20
+got_import objGetPlayer, 0x1C
+got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80031238, 0x28
-got_import func_80035000, 0x2C
+got_import objFindNearestInGroup, 0x28
+got_import objDrawModel, 0x2C
 got_import gDLL_modgfx, 0x30
-got_import func_80031080, 0x34
+got_import objRemoveFromGroup, 0x34
 dll_gp_relocs
     .word WallTorch_setup
     .word WallTorch_control
@@ -73,7 +73,7 @@ glabel WallTorch_setup
 /* 0070 */ lwc1   $f16, %lo(ro_0)($at)
 /* 0074 */ swc1   $f16, 0x8($a0)
 .L78:
-/* 0078 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0078 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 007C */ addiu  $a1, $zero, 0x37
 /* 0080 */ sw     $v1, 0x24($sp)
 /* 0084 */ jalr   $t9
@@ -135,13 +135,13 @@ glabel WallTorch_control
 /* 0158 */ andi   $t3, $t2, 0xFFFD
 /* 015C */ sb     $t3, 0x4($s0)
 .L160:
-/* 0160 */ lw     $t9, GOT_func_80023914($gp)
+/* 0160 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
 /* 016C */ lw     $gp, 0x28($sp)
 /* 0170 */ lw     $a1, 0x68($sp)
 /* 0174 */ addiu  $a0, $v0, 0x18
-/* 0178 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0178 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 017C */ addiu  $a1, $a1, 0x18
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
@@ -207,7 +207,7 @@ glabel WallTorch_control
 /* 0264 */ cvt.s.w $f18, $f16
 /* 0268 */ swc1   $f18, 0x60($sp)
 .L26C:
-/* 026C */ lw     $t9, GOT_func_80031238($gp)
+/* 026C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0270 */ addiu  $a0, $zero, 0x38
 /* 0274 */ lw     $a1, 0x68($sp)
 /* 0278 */ jalr   $t9
@@ -268,7 +268,7 @@ glabel WallTorch_print
 /* 0330 */ lui    $at, 0x3F80
 /* 0334 */ beql   $t6, $zero, .L358
 /* 0338 */ lw     $ra, 0x24($sp)
-/* 033C */ lw     $t9, GOT_func_80035000($gp)
+/* 033C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0340 */ mtc1   $at, $f18
 /* 0344 */ sw     $t7, 0x10($sp)
 /* 0348 */ jalr   $t9
@@ -325,7 +325,7 @@ glabel WallTorch_free
 /* 0400 */ lw     $gp, 0x18($sp)
 /* 0404 */ sw     $zero, 0x0($v0)
 .L408:
-/* 0408 */ lw     $t9, GOT_func_80031080($gp)
+/* 0408 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 040C */ lw     $a0, 0x28($sp)
 /* 0410 */ addiu  $a1, $zero, 0x37
 /* 0414 */ jalr   $t9

@@ -86,7 +86,7 @@ glabel objPrint
     /* 35B00 80034F00 8FA6002C */  lw         $a2, 0x2C($sp)
     /* 35B04 80034F04 8FA70030 */  lw         $a3, 0x30($sp)
     /* 35B08 80034F08 AFA80010 */  sw         $t0, 0x10($sp)
-    /* 35B0C 80034F0C 0C00D400 */  jal        func_80035000
+    /* 35B0C 80034F0C 0C00D400 */  jal        objDrawModel
     /* 35B10 80034F10 E7A40014 */   swc1      $f4, 0x14($sp)
     /* 35B14 80034F14 1000000D */  b          .L80034F4C
     /* 35B18 80034F18 960A00B0 */   lhu       $t2, 0xB0($s0)
@@ -100,7 +100,7 @@ glabel objPrint
     /* 35B34 80034F34 8FA6002C */  lw         $a2, 0x2C($sp)
     /* 35B38 80034F38 8FA70030 */  lw         $a3, 0x30($sp)
     /* 35B3C 80034F3C AFA90010 */  sw         $t1, 0x10($sp)
-    /* 35B40 80034F40 0C00D400 */  jal        func_80035000
+    /* 35B40 80034F40 0C00D400 */  jal        objDrawModel
     /* 35B44 80034F44 E7A60014 */   swc1      $f6, 0x14($sp)
   .L80034F48:
     /* 35B48 80034F48 960A00B0 */  lhu        $t2, 0xB0($s0)
@@ -114,7 +114,7 @@ glabel objPrint
     /* 35B64 80034F64 000D7080 */  sll        $t6, $t5, 2
     /* 35B68 80034F68 018E7821 */  addu       $t7, $t4, $t6
     /* 35B6C 80034F6C 8DE50000 */  lw         $a1, 0x0($t7)
-    /* 35B70 80034F70 0C008E9E */  jal        func_80023A78
+    /* 35B70 80034F70 0C008E9E */  jal        objApplyModelNo
     /* 35B74 80034F74 8CA60000 */   lw        $a2, 0x0($a1)
     /* 35B78 80034F78 8E0400C8 */  lw         $a0, 0xC8($s0)
   .L80034F7C:
@@ -129,7 +129,7 @@ glabel objPrint
     /* 35B9C 80034F9C 00095080 */  sll        $t2, $t1, 2
     /* 35BA0 80034FA0 010A5821 */  addu       $t3, $t0, $t2
     /* 35BA4 80034FA4 8D650000 */  lw         $a1, 0x0($t3)
-    /* 35BA8 80034FA8 0C008E9E */  jal        func_80023A78
+    /* 35BA8 80034FA8 0C008E9E */  jal        objApplyModelNo
     /* 35BAC 80034FAC 8CA60000 */   lw        $a2, 0x0($a1)
     /* 35BB0 80034FB0 8FAD0028 */  lw         $t5, 0x28($sp)
   .L80034FB4:
@@ -158,7 +158,8 @@ glabel func_80034FF0
     /* 35BFC 80034FFC 00000000 */   nop
 endlabel func_80034FF0
 
-glabel func_80035000
+/* Writes the display list of an object's 3D model, its shadow and what it carries. */
+glabel objDrawModel
     /* 35C00 80035000 27BDFF00 */  addiu      $sp, $sp, -0x100
     /* 35C04 80035004 AFB00034 */  sw         $s0, 0x34($sp)
     /* 35C08 80035008 00808025 */  or         $s0, $a0, $zero
@@ -169,7 +170,7 @@ glabel func_80035000
     /* 35C1C 8003501C AFA7010C */  sw         $a3, 0x10C($sp)
     /* 35C20 80035020 27A4006F */  addiu      $a0, $sp, 0x6F
     /* 35C24 80035024 27A5006E */  addiu      $a1, $sp, 0x6E
-    /* 35C28 80035028 0C007E07 */  jal        func_8001F81C
+    /* 35C28 80035028 0C007E07 */  jal        lightGetAmbient
     /* 35C2C 8003502C 27A6006D */   addiu     $a2, $sp, 0x6D
     /* 35C30 80035030 8FAE0104 */  lw         $t6, 0x104($sp)
     /* 35C34 80035034 8FB80108 */  lw         $t8, 0x108($sp)
@@ -235,7 +236,7 @@ glabel func_80035000
     /* 35D10 80035110 02002025 */  or         $a0, $s0, $zero
     /* 35D14 80035114 19600003 */  blez       $t3, .L80035124
     /* 35D18 80035118 00000000 */   nop
-    /* 35D1C 8003511C 0C00DA24 */  jal        func_80036890
+    /* 35D1C 8003511C 0C00DA24 */  jal        objSetPartTextures
     /* 35D20 80035120 24050002 */   addiu     $a1, $zero, 0x2
   .L80035124:
     /* 35D24 80035124 3C058009 */  lui        $a1, %hi(D_80091754)
@@ -307,7 +308,7 @@ glabel func_80035000
     /* 35E14 80035214 27A50064 */  addiu      $a1, $sp, 0x64
     /* 35E18 80035218 1300000B */  beqz       $t8, .L80035248
     /* 35E1C 8003521C AFB800D8 */   sw        $t8, 0xD8($sp)
-    /* 35E20 80035220 0C001009 */  jal        func_80004024
+    /* 35E20 80035220 0C001009 */  jal        camPushCarrierMatrix
     /* 35E24 80035224 03003025 */   or        $a2, $t8, $zero
     /* 35E28 80035228 C604000C */  lwc1       $f4, 0xC($s0)
     /* 35E2C 8003522C E7A400C4 */  swc1       $f4, 0xC4($sp)
@@ -374,7 +375,7 @@ glabel func_80035000
     /* 35F10 80035310 44808000 */  mtc1       $zero, $f16
   .L80035314:
     /* 35F14 80035314 AFA00014 */  sw         $zero, 0x14($sp)
-    /* 35F18 80035318 0C000CB1 */  jal        func_800032C4
+    /* 35F18 80035318 0C000CB1 */  jal        camPushTransform
     /* 35F1C 8003531C E7B00010 */   swc1      $f16, 0x10($sp)
     /* 35F20 80035320 8FB90068 */  lw         $t9, 0x68($sp)
     /* 35F24 80035324 3C09DE00 */  lui        $t1, (0xDE000000 >> 16)
@@ -386,7 +387,7 @@ glabel func_80035000
     /* 35F3C 8003533C 8D4B000C */  lw         $t3, 0xC($t2)
     /* 35F40 80035340 01616821 */  addu       $t5, $t3, $at
     /* 35F44 80035344 AF2D0004 */  sw         $t5, 0x4($t9)
-    /* 35F48 80035348 0C0103F4 */  jal        func_80040FD0
+    /* 35F48 80035348 0C0103F4 */  jal        dlResetTexture
     /* 35F4C 8003534C 00000000 */   nop
     /* 35F50 80035350 0C00F6D7 */  jal        func_8003DB5C
     /* 35F54 80035354 00000000 */   nop
@@ -418,17 +419,17 @@ glabel func_80035000
     /* 35FB4 800353B4 8FA500F4 */   lw        $a1, 0xF4($sp)
     /* 35FB8 800353B8 02002025 */  or         $a0, $s0, $zero
     /* 35FBC 800353BC 27A50078 */  addiu      $a1, $sp, 0x78
-    /* 35FC0 800353C0 0C00650F */  jal        func_8001943C
+    /* 35FC0 800353C0 0C00650F */  jal        objGetMatrix
     /* 35FC4 800353C4 24070000 */   addiu     $a3, $zero, 0x0
     /* 35FC8 800353C8 02202025 */  or         $a0, $s1, $zero
     /* 35FCC 800353CC 8FA500F4 */  lw         $a1, 0xF4($sp)
     /* 35FD0 800353D0 02003025 */  or         $a2, $s0, $zero
-    /* 35FD4 800353D4 0C0065CC */  jal        func_80019730
+    /* 35FD4 800353D4 0C0065CC */  jal        modelAnimate
     /* 35FD8 800353D8 27A70078 */   addiu     $a3, $sp, 0x78
     /* 35FDC 800353DC 1000001A */  b          .L80035448
     /* 35FE0 800353E0 962F0034 */   lhu       $t7, 0x34($s1)
   .L800353E4:
-    /* 35FE4 800353E4 0C0065CC */  jal        func_80019730
+    /* 35FE4 800353E4 0C0065CC */  jal        modelAnimate
     /* 35FE8 800353E8 02003025 */   or        $a2, $s0, $zero
     /* 35FEC 800353EC 10000016 */  b          .L80035448
     /* 35FF0 800353F0 962F0034 */   lhu       $t7, 0x34($s1)
@@ -443,7 +444,7 @@ glabel func_80035000
     /* 3600C 8003540C 02002025 */  or         $a0, $s0, $zero
     /* 36010 80035410 8FA60114 */  lw         $a2, 0x114($sp)
     /* 36014 80035414 24070000 */  addiu      $a3, $zero, 0x0
-    /* 36018 80035418 0C00650F */  jal        func_8001943C
+    /* 36018 80035418 0C00650F */  jal        objGetMatrix
     /* 3601C 8003541C AFA50070 */   sw        $a1, 0x70($sp)
     /* 36020 80035420 10000006 */  b          .L8003543C
     /* 36024 80035424 8FA40070 */   lw        $a0, 0x70($sp)
@@ -454,7 +455,7 @@ glabel func_80035000
     /* 36034 80035434 AFA50070 */   sw        $a1, 0x70($sp)
     /* 36038 80035438 8FA40070 */  lw         $a0, 0x70($sp)
   .L8003543C:
-    /* 3603C 8003543C 0C000F22 */  jal        func_80003C88
+    /* 3603C 8003543C 0C000F22 */  jal        mtxfQueue
     /* 36040 80035440 24050001 */   addiu     $a1, $zero, 0x1
     /* 36044 80035444 962F0034 */  lhu        $t7, 0x34($s1)
   .L80035448:
@@ -474,7 +475,7 @@ glabel func_80035000
     /* 36078 80035478 8D4B001C */  lw         $t3, 0x1C($t2)
     /* 3607C 8003547C 11600007 */  beqz       $t3, .L8003549C
     /* 36080 80035480 00000000 */   nop
-    /* 36084 80035484 0C006C40 */  jal        func_8001B100
+    /* 36084 80035484 0C006C40 */  jal        modelApplyMorphs
     /* 36088 80035488 02202025 */   or        $a0, $s1, $zero
     /* 3608C 8003548C 8E020050 */  lw         $v0, 0x50($s0)
     /* 36090 80035490 8C430044 */  lw         $v1, 0x44($v0)
@@ -483,7 +484,7 @@ glabel func_80035000
   .L8003549C:
     /* 3609C 8003549C 10600004 */  beqz       $v1, .L800354B0
     /* 360A0 800354A0 02002025 */   or        $a0, $s0, $zero
-    /* 360A4 800354A4 0C0077D8 */  jal        func_8001DF60
+    /* 360A4 800354A4 0C0077D8 */  jal        modelLight
     /* 360A8 800354A8 02202825 */   or        $a1, $s1, $zero
     /* 360AC 800354AC 8E020050 */  lw         $v0, 0x50($s0)
   .L800354B0:
@@ -493,20 +494,20 @@ glabel func_80035000
     /* 360B8 800354B8 8FA500F4 */  lw         $a1, 0xF4($sp)
     /* 360BC 800354BC 51800004 */  beql       $t4, $zero, .L800354D0
     /* 360C0 800354C0 8FAE00F4 */   lw        $t6, 0xF4($sp)
-    /* 360C4 800354C4 0C007A06 */  jal        func_8001E818
+    /* 360C4 800354C4 0C007A06 */  jal        modelTintVertices
     /* 360C8 800354C8 02203025 */   or        $a2, $s1, $zero
     /* 360CC 800354CC 8FAE00F4 */  lw         $t6, 0xF4($sp)
   .L800354D0:
     /* 360D0 800354D0 91CF0074 */  lbu        $t7, 0x74($t6)
     /* 360D4 800354D4 51E00004 */  beql       $t7, $zero, .L800354E8
     /* 360D8 800354D8 8E190074 */   lw        $t9, 0x74($s0)
-    /* 360DC 800354DC 0C007C25 */  jal        func_8001F094
+    /* 360DC 800354DC 0C007C25 */  jal        modelCalcReflectionUvs
     /* 360E0 800354E0 02202025 */   or        $a0, $s1, $zero
     /* 360E4 800354E4 8E190074 */  lw         $t9, 0x74($s0)
   .L800354E8:
     /* 360E8 800354E8 53200004 */  beql       $t9, $zero, .L800354FC
     /* 360EC 800354EC 8FB800F4 */   lw        $t8, 0xF4($sp)
-    /* 360F0 800354F0 0C00D90E */  jal        func_80036438
+    /* 360F0 800354F0 0C00D90E */  jal        objUpdateDefPoints
     /* 360F4 800354F4 02002025 */   or        $a0, $s0, $zero
     /* 360F8 800354F8 8FB800F4 */  lw         $t8, 0xF4($sp)
   .L800354FC:
@@ -517,7 +518,7 @@ glabel func_80035000
     /* 3610C 8003550C 03002825 */  or         $a1, $t8, $zero
     /* 36110 80035510 51000006 */  beql       $t0, $zero, .L8003552C
     /* 36114 80035514 8E020054 */   lw        $v0, 0x54($s0)
-    /* 36118 80035518 0C006A3B */  jal        func_8001A8EC
+    /* 36118 80035518 0C006A3B */  jal        modelUpdateHitSpheres
     /* 3611C 8003551C AFB00010 */   sw        $s0, 0x10($sp)
     /* 36120 80035520 1000000D */  b          .L80035558
     /* 36124 80035524 8FAD00F4 */   lw        $t5, 0xF4($sp)
@@ -546,7 +547,7 @@ glabel func_80035000
     /* 36174 80035574 93A200FF */   lbu       $v0, 0xFF($sp)
     /* 36178 80035578 91EF2E23 */  lbu        $t7, %lo(D_800B2E23)($t7)
     /* 3617C 8003557C 93A700D5 */  lbu        $a3, 0xD5($sp)
-    /* 36180 80035580 0C010520 */  jal        func_80041480
+    /* 36180 80035580 0C010520 */  jal        dlSetEnvColour
     /* 36184 80035584 AFAF0010 */   sw        $t7, 0x10($sp)
     /* 36188 80035588 93A200FF */  lbu        $v0, 0xFF($sp)
   .L8003558C:
@@ -555,7 +556,7 @@ glabel func_80035000
     /* 36194 80035594 93A600D6 */  lbu        $a2, 0xD6($sp)
     /* 36198 80035598 93A700D5 */  lbu        $a3, 0xD5($sp)
     /* 3619C 8003559C AFA20010 */  sw         $v0, 0x10($sp)
-    /* 361A0 800355A0 0C0104CA */  jal        func_80041328
+    /* 361A0 800355A0 0C0104CA */  jal        dlSetPrimColour
     /* 361A4 800355A4 AFA20048 */   sw        $v0, 0x48($sp)
     /* 361A8 800355A8 86190006 */  lh         $t9, 0x6($s0)
     /* 361AC 800355AC 8FB80068 */  lw         $t8, 0x68($sp)
@@ -622,7 +623,7 @@ glabel func_80035000
     /* 36294 80035694 8E280018 */  lw         $t0, 0x18($s1)
     /* 36298 80035698 0101C021 */  addu       $t8, $t0, $at
     /* 3629C 8003569C ADD80004 */  sw         $t8, 0x4($t6)
-    /* 362A0 800356A0 0C0103F4 */  jal        func_80040FD0
+    /* 362A0 800356A0 0C0103F4 */  jal        dlResetTexture
     /* 362A4 800356A4 00000000 */   nop
     /* 362A8 800356A8 0C00F6D7 */  jal        func_8003DB5C
     /* 362AC 800356AC 00000000 */   nop
@@ -643,7 +644,7 @@ glabel func_80035000
     /* 362E4 800356E4 27A7005C */  addiu      $a3, $sp, 0x5C
     /* 362E8 800356E8 314B0003 */  andi       $t3, $t2, 0x3
     /* 362EC 800356EC AFAB0024 */  sw         $t3, 0x24($sp)
-    /* 362F0 800356F0 0C00D6BD */  jal        func_80035AF4
+    /* 362F0 800356F0 0C00D6BD */  jal        objDrawAttached
     /* 362F4 800356F4 AFAD0028 */   sw        $t5, 0x28($sp)
   .L800356F8:
     /* 362F8 800356F8 8E020054 */  lw         $v0, 0x54($s0)
@@ -659,7 +660,7 @@ glabel func_80035000
     /* 3631C 8003571C 02202825 */  or         $a1, $s1, $zero
     /* 36320 80035720 51E00004 */  beql       $t7, $zero, .L80035734
     /* 36324 80035724 96390034 */   lhu       $t9, 0x34($s1)
-    /* 36328 80035728 0C00D5ED */  jal        func_800357B4
+    /* 36328 80035728 0C00D5ED */  jal        modelUpdateBonePoints
     /* 3632C 8003572C 8E260000 */   lw        $a2, 0x0($s1)
     /* 36330 80035730 96390034 */  lhu        $t9, 0x34($s1)
   .L80035734:
@@ -676,7 +677,7 @@ glabel func_80035000
     /* 3635C 8003575C C7A600BC */  lwc1       $f6, 0xBC($sp)
     /* 36360 80035760 E6060014 */  swc1       $f6, 0x14($s0)
     /* 36364 80035764 87A900BA */  lh         $t1, 0xBA($sp)
-    /* 36368 80035768 0C001089 */  jal        func_80004224
+    /* 36368 80035768 0C001089 */  jal        camRestoreMatrix
     /* 3636C 8003576C A6090000 */   sh        $t1, 0x0($s0)
     /* 36370 80035770 8FAA0068 */  lw         $t2, 0x68($sp)
   .L80035774:
@@ -697,9 +698,10 @@ glabel func_80035000
     /* 363A8 800357A8 8FB10038 */  lw         $s1, 0x38($sp)
     /* 363AC 800357AC 03E00008 */  jr         $ra
     /* 363B0 800357B0 27BD0100 */   addiu     $sp, $sp, 0x100
-endlabel func_80035000
+endlabel objDrawModel
 
-glabel func_800357B4
+/* World position of every bone of a model, stretched by its bone scale. */
+glabel modelUpdateBonePoints
     /* 363B4 800357B4 27BDFF60 */  addiu      $sp, $sp, -0xA0
     /* 363B8 800357B8 AFB30030 */  sw         $s3, 0x30($sp)
     /* 363BC 800357BC AFB2002C */  sw         $s2, 0x2C($sp)
@@ -840,9 +842,10 @@ glabel func_800357B4
     /* 365C4 800359C4 8FB50038 */  lw         $s5, 0x38($sp)
     /* 365C8 800359C8 03E00008 */  jr         $ra
     /* 365CC 800359CC 27BD00A0 */   addiu     $sp, $sp, 0xA0
-endlabel func_800357B4
+endlabel modelUpdateBonePoints
 
-glabel func_800359D0
+/* Draws the finished model once more, without working out the animation. */
+glabel objDrawModelAgain
     /* 365D0 800359D0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 365D4 800359D4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 365D8 800359D8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -905,7 +908,7 @@ glabel func_800359D0
     /* 366B4 80035AB4 24420008 */  addiu      $v0, $v0, 0x8
     /* 366B8 80035AB8 01E1C021 */  addu       $t8, $t7, $at
     /* 366BC 80035ABC AD580004 */  sw         $t8, 0x4($t2)
-    /* 366C0 80035AC0 0C0103F4 */  jal        func_80040FD0
+    /* 366C0 80035AC0 0C0103F4 */  jal        dlResetTexture
     /* 366C4 80035AC4 AFA2001C */   sw        $v0, 0x1C($sp)
     /* 366C8 80035AC8 0C00F6D7 */  jal        func_8003DB5C
     /* 366CC 80035ACC 00000000 */   nop
@@ -918,9 +921,10 @@ glabel func_800359D0
     /* 366E8 80035AE8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 366EC 80035AEC 03E00008 */  jr         $ra
     /* 366F0 80035AF0 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_800359D0
+endlabel objDrawModelAgain
 
-glabel func_80035AF4
+/* Draws an object that is fixed to an attach point of another one. */
+glabel objDrawAttached
     /* 366F4 80035AF4 27BDFF88 */  addiu      $sp, $sp, -0x78
     /* 366F8 80035AF8 AFB00024 */  sw         $s0, 0x24($sp)
     /* 366FC 80035AFC 8FB00098 */  lw         $s0, 0x98($sp)
@@ -937,7 +941,7 @@ glabel func_80035AF4
     /* 36728 80035B28 91CF0071 */  lbu        $t7, 0x71($t6)
     /* 3672C 80035B2C 59E00004 */  blezl      $t7, .L80035B40
     /* 36730 80035B30 821900AD */   lb        $t9, 0xAD($s0)
-    /* 36734 80035B34 0C00DA24 */  jal        func_80036890
+    /* 36734 80035B34 0C00DA24 */  jal        objSetPartTextures
     /* 36738 80035B38 24050002 */   addiu     $a1, $zero, 0x2
     /* 3673C 80035B3C 821900AD */  lb         $t9, 0xAD($s0)
   .L80035B40:
@@ -1013,7 +1017,7 @@ glabel func_80035AF4
     /* 36854 80035C54 0019C080 */  sll        $t8, $t9, 2
     /* 36858 80035C58 01184821 */  addu       $t1, $t0, $t8
     /* 3685C 80035C5C 8D2E000C */  lw         $t6, 0xC($t1)
-    /* 36860 80035C60 0C005439 */  jal        func_800150E4
+    /* 36860 80035C60 0C005439 */  jal        mtxfMulAffine
     /* 36864 80035C64 01CC2821 */   addu      $a1, $t6, $t4
     /* 36868 80035C68 10000001 */  b          .L80035C70
     /* 3686C 80035C6C 8FA70090 */   lw        $a3, 0x90($sp)
@@ -1027,7 +1031,7 @@ glabel func_80035AF4
     /* 36888 80035C88 51E00016 */  beql       $t7, $zero, .L80035CE4
     /* 3688C 80035C8C 962F0034 */   lhu       $t7, 0x34($s1)
     /* 36890 80035C90 AC272E10 */  sw         $a3, %lo(D_800B2E10)($at)
-    /* 36894 80035C94 0C0065CC */  jal        func_80019730
+    /* 36894 80035C94 0C0065CC */  jal        modelAnimate
     /* 36898 80035C98 02003025 */   or        $a2, $s0, $zero
     /* 3689C 80035C9C 96390034 */  lhu        $t9, 0x34($s1)
     /* 368A0 80035CA0 8FAE007C */  lw         $t6, 0x7C($sp)
@@ -1042,7 +1046,7 @@ glabel func_80035AF4
     /* 368C4 80035CC4 8FA70078 */  lw         $a3, 0x78($sp)
     /* 368C8 80035CC8 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 368CC 80035CCC AFAC0014 */  sw         $t4, 0x14($sp)
-    /* 368D0 80035CD0 0C00D816 */  jal        func_80036058
+    /* 368D0 80035CD0 0C00D816 */  jal        objUpdateHeldPoints
     /* 368D4 80035CD4 AFAB0074 */   sw        $t3, 0x74($sp)
     /* 368D8 80035CD8 10000029 */  b          .L80035D80
     /* 368DC 80035CDC 962F0034 */   lhu       $t7, 0x34($s1)
@@ -1078,10 +1082,10 @@ glabel func_80035AF4
     /* 3694C 80035D4C 8FA70078 */  lw         $a3, 0x78($sp)
     /* 36950 80035D50 AFA80094 */  sw         $t0, 0x94($sp)
     /* 36954 80035D54 AFAB0010 */  sw         $t3, 0x10($sp)
-    /* 36958 80035D58 0C00D816 */  jal        func_80036058
+    /* 36958 80035D58 0C00D816 */  jal        objUpdateHeldPoints
     /* 3695C 80035D5C AFAE0014 */   sw        $t6, 0x14($sp)
     /* 36960 80035D60 8FA40094 */  lw         $a0, 0x94($sp)
-    /* 36964 80035D64 0C000F22 */  jal        func_80003C88
+    /* 36964 80035D64 0C000F22 */  jal        mtxfQueue
     /* 36968 80035D68 24050001 */   addiu     $a1, $zero, 0x1
     /* 3696C 80035D6C 8FAC0094 */  lw         $t4, 0x94($sp)
     /* 36970 80035D70 3C01800B */  lui        $at, %hi(D_800B2E10)
@@ -1105,18 +1109,18 @@ glabel func_80035AF4
   .L80035DB4:
     /* 369B4 80035DB4 51800004 */  beql       $t4, $zero, .L80035DC8
     /* 369B8 80035DB8 02002025 */   or        $a0, $s0, $zero
-    /* 369BC 80035DBC 0C006C40 */  jal        func_8001B100
+    /* 369BC 80035DBC 0C006C40 */  jal        modelApplyMorphs
     /* 369C0 80035DC0 02202025 */   or        $a0, $s1, $zero
     /* 369C4 80035DC4 02002025 */  or         $a0, $s0, $zero
   .L80035DC8:
-    /* 369C8 80035DC8 0C0077D8 */  jal        func_8001DF60
+    /* 369C8 80035DC8 0C0077D8 */  jal        modelLight
     /* 369CC 80035DCC 02202825 */   or        $a1, $s1, $zero
     /* 369D0 80035DD0 8FAF0064 */  lw         $t7, 0x64($sp)
   .L80035DD4:
     /* 369D4 80035DD4 91ED0074 */  lbu        $t5, 0x74($t7)
     /* 369D8 80035DD8 51A00004 */  beql       $t5, $zero, .L80035DEC
     /* 369DC 80035DDC 8FB90064 */   lw        $t9, 0x64($sp)
-    /* 369E0 80035DE0 0C007C25 */  jal        func_8001F094
+    /* 369E0 80035DE0 0C007C25 */  jal        modelCalcReflectionUvs
     /* 369E4 80035DE4 02202025 */   or        $a0, $s1, $zero
     /* 369E8 80035DE8 8FB90064 */  lw         $t9, 0x64($sp)
   .L80035DEC:
@@ -1128,7 +1132,7 @@ glabel func_80035AF4
     /* 36A00 80035E00 53000005 */  beql       $t8, $zero, .L80035E18
     /* 36A04 80035E04 8FAA0088 */   lw        $t2, 0x88($sp)
     /* 36A08 80035E08 8FA70094 */  lw         $a3, 0x94($sp)
-    /* 36A0C 80035E0C 0C006A3B */  jal        func_8001A8EC
+    /* 36A0C 80035E0C 0C006A3B */  jal        modelUpdateHitSpheres
     /* 36A10 80035E10 AFA90010 */   sw        $t1, 0x10($sp)
     /* 36A14 80035E14 8FAA0088 */  lw         $t2, 0x88($sp)
   .L80035E18:
@@ -1197,7 +1201,7 @@ glabel func_80035AF4
     /* 36B04 80035F04 8E390018 */  lw         $t9, 0x18($s1)
     /* 36B08 80035F08 03214821 */  addu       $t1, $t9, $at
     /* 36B0C 80035F0C AC490004 */  sw         $t1, 0x4($v0)
-    /* 36B10 80035F10 0C0103F4 */  jal        func_80040FD0
+    /* 36B10 80035F10 0C0103F4 */  jal        dlResetTexture
     /* 36B14 80035F14 00000000 */   nop
     /* 36B18 80035F18 0C00F6D7 */  jal        func_8003DB5C
     /* 36B1C 80035F1C 00000000 */   nop
@@ -1224,7 +1228,7 @@ glabel func_80035AF4
     /* 36B6C 80035F6C 8E060014 */  lw         $a2, 0x14($s0)
     /* 36B70 80035F70 AFA20018 */  sw         $v0, 0x18($sp)
     /* 36B74 80035F74 AFAF0014 */  sw         $t7, 0x14($sp)
-    /* 36B78 80035F78 0C001140 */  jal        func_80004500
+    /* 36B78 80035F78 0C001140 */  jal        carrierToWorld
     /* 36B7C 80035F7C AFAC0010 */   sw        $t4, 0x10($sp)
     /* 36B80 80035F80 10000011 */  b          .L80035FC8
     /* 36B84 80035F84 8E0D0050 */   lw        $t5, 0x50($s0)
@@ -1257,7 +1261,7 @@ glabel func_80035AF4
     /* 36BE8 80035FE8 8E090030 */  lw         $t1, 0x30($s0)
     /* 36BEC 80035FEC 51200004 */  beql       $t1, $zero, .L80036000
     /* 36BF0 80035FF0 8FAA0084 */   lw        $t2, 0x84($sp)
-    /* 36BF4 80035FF4 0C001089 */  jal        func_80004224
+    /* 36BF4 80035FF4 0C001089 */  jal        camRestoreMatrix
     /* 36BF8 80035FF8 8FA40078 */   lw        $a0, 0x78($sp)
     /* 36BFC 80035FFC 8FAA0084 */  lw         $t2, 0x84($sp)
   .L80036000:
@@ -1275,7 +1279,7 @@ glabel func_80035AF4
     /* 36C2C 8003602C 8FA40078 */  lw         $a0, 0x78($sp)
     /* 36C30 80036030 50C00004 */  beql       $a2, $zero, .L80036044
     /* 36C34 80036034 02201025 */   or        $v0, $s1, $zero
-    /* 36C38 80036038 0C001009 */  jal        func_80004024
+    /* 36C38 80036038 0C001009 */  jal        camPushCarrierMatrix
     /* 36C3C 8003603C 8FA5007C */   lw        $a1, 0x7C($sp)
     /* 36C40 80036040 02201025 */  or         $v0, $s1, $zero
   .L80036044:
@@ -1284,9 +1288,10 @@ glabel func_80035AF4
     /* 36C4C 8003604C 8FB10028 */  lw         $s1, 0x28($sp)
     /* 36C50 80036050 03E00008 */  jr         $ra
     /* 36C54 80036054 27BD0078 */   addiu     $sp, $sp, 0x78
-endlabel func_80035AF4
+endlabel objDrawAttached
 
-glabel func_80036058
+/* World positions of the attach points of a held object. */
+glabel objUpdateHeldPoints
     /* 36C58 80036058 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 36C5C 8003605C AFB40038 */  sw         $s4, 0x38($sp)
     /* 36C60 80036060 AFB30034 */  sw         $s3, 0x34($sp)
@@ -1375,7 +1380,7 @@ glabel func_80036058
     /* 36DA8 800361A8 C7AC007C */  lwc1       $f12, 0x7C($sp)
     /* 36DAC 800361AC C7AE0080 */  lwc1       $f14, 0x80($sp)
     /* 36DB0 800361B0 AFBE0010 */  sw         $fp, 0x10($sp)
-    /* 36DB4 800361B4 0C001140 */  jal        func_80004500
+    /* 36DB4 800361B4 0C001140 */  jal        carrierToWorld
     /* 36DB8 800361B8 AFA20018 */   sw        $v0, 0x18($sp)
     /* 36DBC 800361BC 10000009 */  b          .L800361E4
     /* 36DC0 800361C0 C7B2007C */   lwc1      $f18, 0x7C($sp)
@@ -1451,7 +1456,7 @@ glabel func_80036058
     /* 36ECC 800362CC AFAB0014 */  sw         $t3, 0x14($sp)
     /* 36ED0 800362D0 AFAA0010 */  sw         $t2, 0x10($sp)
     /* 36ED4 800362D4 27A70070 */  addiu      $a3, $sp, 0x70
-    /* 36ED8 800362D8 0C001140 */  jal        func_80004500
+    /* 36ED8 800362D8 0C001140 */  jal        carrierToWorld
     /* 36EDC 800362DC AFA20018 */   sw        $v0, 0x18($sp)
     /* 36EE0 800362E0 1000000A */  b          .L8003630C
     /* 36EE4 800362E4 C7B20070 */   lwc1      $f18, 0x70($sp)
@@ -1544,9 +1549,10 @@ glabel func_80036058
     /* 3702C 8003642C 8FBE0048 */  lw         $fp, 0x48($sp)
     /* 37030 80036430 03E00008 */  jr         $ra
     /* 37034 80036434 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_80036058
+endlabel objUpdateHeldPoints
 
-glabel func_80036438
+/* World positions of the points listed in the object definition at 0x40. */
+glabel objUpdateDefPoints
     /* 37038 80036438 27BDFEE0 */  addiu      $sp, $sp, -0x120
     /* 3703C 8003643C AFB20058 */  sw         $s2, 0x58($sp)
     /* 37040 80036440 00809025 */  or         $s2, $a0, $zero
@@ -1677,7 +1683,7 @@ glabel func_80036438
     /* 37228 80036628 10000003 */  b          .L80036638
     /* 3722C 8003662C E6080008 */   swc1      $f8, 0x8($s0)
   .L80036630:
-    /* 37230 80036630 0C001269 */  jal        func_800049A4
+    /* 37230 80036630 0C001269 */  jal        carrierSlotToWorld
     /* 37234 80036634 80460035 */   lb        $a2, 0x35($v0)
   .L80036638:
     /* 37238 80036638 86280006 */  lh         $t0, 0x6($s1)
@@ -1721,7 +1727,7 @@ glabel func_80036438
     /* 372D0 800366D0 10000048 */  b          .L800367F4
     /* 372D4 800366D4 E6120014 */   swc1      $f18, 0x14($s0)
   .L800366D8:
-    /* 372D8 800366D8 0C001269 */  jal        func_800049A4
+    /* 372D8 800366D8 0C001269 */  jal        carrierSlotToWorld
     /* 372DC 800366DC 80460035 */   lb        $a2, 0x35($v0)
     /* 372E0 800366E0 10000045 */  b          .L800367F8
     /* 372E4 800366E4 8FA90104 */   lw        $t1, 0x104($sp)
@@ -1838,9 +1844,10 @@ glabel func_80036438
     /* 37484 80036884 8FBE0070 */  lw         $fp, 0x70($sp)
     /* 37488 80036888 03E00008 */  jr         $ra
     /* 3748C 8003688C 27BD0120 */   addiu     $sp, $sp, 0x120
-endlabel func_80036438
+endlabel objUpdateDefPoints
 
-glabel func_80036890
+/* Writes the texture frame of each model part from the texture states at 0x70. */
+glabel objSetPartTextures
     /* 37490 80036890 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 37494 80036894 AFBF002C */  sw         $ra, 0x2C($sp)
     /* 37498 80036898 AFBE0028 */  sw         $fp, 0x28($sp)
@@ -2041,9 +2048,10 @@ glabel func_80036890
     /* 3776C 80036B6C 8FBE0028 */  lw         $fp, 0x28($sp)
     /* 37770 80036B70 03E00008 */  jr         $ra
     /* 37774 80036B74 27BD0070 */   addiu     $sp, $sp, 0x70
-endlabel func_80036890
+endlabel objSetPartTextures
 
-glabel func_80036B78
+/* Draws an object without model animation: shadow, then its display list. */
+glabel objDrawPlain
     /* 37778 80036B78 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 3777C 80036B7C AFB00028 */  sw         $s0, 0x28($sp)
     /* 37780 80036B80 00808025 */  or         $s0, $a0, $zero
@@ -2093,7 +2101,7 @@ glabel func_80036B78
     /* 37828 80036C28 8FA50078 */  lw         $a1, 0x78($sp)
     /* 3782C 80036C2C E7A00010 */  swc1       $f0, 0x10($sp)
     /* 37830 80036C30 E7A2004C */  swc1       $f2, 0x4C($sp)
-    /* 37834 80036C34 0C000CB1 */  jal        func_800032C4
+    /* 37834 80036C34 0C000CB1 */  jal        camPushTransform
     /* 37838 80036C38 E7A60058 */   swc1      $f6, 0x58($sp)
     /* 3783C 80036C3C 8FAC0074 */  lw         $t4, 0x74($sp)
     /* 37840 80036C40 3C0EDE00 */  lui        $t6, (0xDE000000 >> 16)
@@ -2106,7 +2114,7 @@ glabel func_80036B78
     /* 3785C 80036C5C 8DF8000C */  lw         $t8, 0xC($t7)
     /* 37860 80036C60 0301C821 */  addu       $t9, $t8, $at
     /* 37864 80036C64 AC790004 */  sw         $t9, 0x4($v1)
-    /* 37868 80036C68 0C0103F4 */  jal        func_80040FD0
+    /* 37868 80036C68 0C0103F4 */  jal        dlResetTexture
     /* 3786C 80036C6C 00000000 */   nop
     /* 37870 80036C70 0C00F6D7 */  jal        func_8003DB5C
     /* 37874 80036C74 00000000 */   nop
@@ -2130,7 +2138,7 @@ glabel func_80036B78
     /* 378B4 80036CB4 51C00065 */  beql       $t6, $zero, .L80036E4C
     /* 378B8 80036CB8 8FBF002C */   lw        $ra, 0x2C($sp)
   .L80036CBC:
-    /* 378BC 80036CBC 0C007E12 */  jal        func_8001F848
+    /* 378BC 80036CBC 0C007E12 */  jal        lightSetPrimColour
     /* 378C0 80036CC0 8FA40074 */   lw        $a0, 0x74($sp)
     /* 378C4 80036CC4 10000061 */  b          .L80036E4C
     /* 378C8 80036CC8 8FBF002C */   lw        $ra, 0x2C($sp)
@@ -2142,14 +2150,14 @@ glabel func_80036B78
     /* 378DC 80036CDC 240600FF */  addiu      $a2, $zero, 0xFF
     /* 378E0 80036CE0 240700FF */  addiu      $a3, $zero, 0xFF
     /* 378E4 80036CE4 AFA80010 */  sw         $t0, 0x10($sp)
-    /* 378E8 80036CE8 0C0104CA */  jal        func_80041328
+    /* 378E8 80036CE8 0C0104CA */  jal        dlSetPrimColour
     /* 378EC 80036CEC AFA9006C */   sw        $t1, 0x6C($sp)
     /* 378F0 80036CF0 10000006 */  b          .L80036D0C
     /* 378F4 80036CF4 8FA9006C */   lw        $t1, 0x6C($sp)
   .L80036CF8:
     /* 378F8 80036CF8 13000004 */  beqz       $t8, .L80036D0C
     /* 378FC 80036CFC 8FA40074 */   lw        $a0, 0x74($sp)
-    /* 37900 80036D00 0C007E12 */  jal        func_8001F848
+    /* 37900 80036D00 0C007E12 */  jal        lightSetPrimColour
     /* 37904 80036D04 AFA9006C */   sw        $t1, 0x6C($sp)
     /* 37908 80036D08 8FA9006C */  lw         $t1, 0x6C($sp)
   .L80036D0C:
@@ -2240,7 +2248,7 @@ glabel func_80036B78
     /* 37A38 80036E38 51A00004 */  beql       $t5, $zero, .L80036E4C
     /* 37A3C 80036E3C 8FBF002C */   lw        $ra, 0x2C($sp)
   .L80036E40:
-    /* 37A40 80036E40 0C007E12 */  jal        func_8001F848
+    /* 37A40 80036E40 0C007E12 */  jal        lightSetPrimColour
     /* 37A44 80036E44 8FA40074 */   lw        $a0, 0x74($sp)
     /* 37A48 80036E48 8FBF002C */  lw         $ra, 0x2C($sp)
   .L80036E4C:
@@ -2248,9 +2256,10 @@ glabel func_80036B78
     /* 37A50 80036E50 27BD0070 */  addiu      $sp, $sp, 0x70
     /* 37A54 80036E54 03E00008 */  jr         $ra
     /* 37A58 80036E58 00000000 */   nop
-endlabel func_80036B78
+endlabel objDrawPlain
 
-glabel func_80036E5C
+/* Draws the shadow display list of an object at its shadow position. */
+glabel objDrawShadow
     /* 37A5C 80036E5C 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 37A60 80036E60 AFB00020 */  sw         $s0, 0x20($sp)
     /* 37A64 80036E64 00808025 */  or         $s0, $a0, $zero
@@ -2294,7 +2303,7 @@ glabel func_80036E5C
     /* 37AF4 80036EF4 8FA50050 */  lw         $a1, 0x50($sp)
     /* 37AF8 80036EF8 AFA00014 */  sw         $zero, 0x14($sp)
     /* 37AFC 80036EFC E7A40038 */  swc1       $f4, 0x38($sp)
-    /* 37B00 80036F00 0C000CB1 */  jal        func_800032C4
+    /* 37B00 80036F00 0C000CB1 */  jal        camPushTransform
     /* 37B04 80036F04 E7A60010 */   swc1      $f6, 0x10($sp)
     /* 37B08 80036F08 8FA4004C */  lw         $a0, 0x4C($sp)
     /* 37B0C 80036F0C 8C830000 */  lw         $v1, 0x0($a0)
@@ -2310,10 +2319,10 @@ glabel func_80036E5C
     /* 37B34 80036F34 8E060030 */  lw         $a2, 0x30($s0)
     /* 37B38 80036F38 10C00003 */  beqz       $a2, .L80036F48
     /* 37B3C 80036F3C 00000000 */   nop
-    /* 37B40 80036F40 0C001009 */  jal        func_80004024
+    /* 37B40 80036F40 0C001009 */  jal        camPushCarrierMatrix
     /* 37B44 80036F44 8FA50050 */   lw        $a1, 0x50($sp)
   .L80036F48:
-    /* 37B48 80036F48 0C0103F4 */  jal        func_80040FD0
+    /* 37B48 80036F48 0C0103F4 */  jal        dlResetTexture
     /* 37B4C 80036F4C 00000000 */   nop
     /* 37B50 80036F50 0C00F6D7 */  jal        func_8003DB5C
     /* 37B54 80036F54 00000000 */   nop
@@ -2323,7 +2332,7 @@ glabel func_80036E5C
     /* 37B60 80036F60 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 37B64 80036F64 03E00008 */  jr         $ra
     /* 37B68 80036F68 00000000 */   nop
-endlabel func_80036E5C
+endlabel objDrawShadow
 
 glabel func_80036F6C
     /* 37B6C 80036F6C AFA40000 */  sw         $a0, 0x0($sp)
@@ -2348,7 +2357,8 @@ glabel func_80036F6C
     /* 37BB8 80036FB8 00000000 */   nop
 endlabel func_80036F6C
 
-glabel func_80036FBC
+/* Colour and strength for the next model that objDrawModel draws. */
+glabel objSetNextColour
     /* 37BBC 80036FBC AFA40000 */  sw         $a0, 0x0($sp)
     /* 37BC0 80036FC0 00047400 */  sll        $t6, $a0, 16
     /* 37BC4 80036FC4 AFA50004 */  sw         $a1, 0x4($sp)
@@ -2374,7 +2384,7 @@ glabel func_80036FBC
     /* 37C14 80037014 A0272E23 */  sb         $a3, %lo(D_800B2E23)($at)
     /* 37C18 80037018 03E00008 */  jr         $ra
     /* 37C1C 8003701C 00000000 */   nop
-endlabel func_80036FBC
+endlabel objSetNextColour
 
 glabel func_80037020
     /* 37C20 80037020 AFA60008 */  sw         $a2, 0x8($sp)

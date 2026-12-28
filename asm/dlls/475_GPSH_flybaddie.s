@@ -18,18 +18,18 @@ dll_got
 got_import mathRnd, 0x10
 got_import D_8008C958, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80004A60, 0x1C
+got_import curveEvalBSpline, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_80025F40, 0x24
-got_import func_80022338, 0x28
-got_import func_80014670, 0x2C
-got_import func_80023A18, 0x30
-got_import func_80035000, 0x34
+got_import objGetHit, 0x24
+got_import objDelete, 0x28
+got_import bitTableSet, 0x2C
+got_import objSetModelNo, 0x30
+got_import objDrawModel, 0x34
 got_import vec3fRotate, 0x38
-got_import func_80023914, 0x3C
+got_import objGetPlayer, 0x3C
 got_import mmAlloc, 0x40
 got_import bzero, 0x44
-got_import func_800213EC, 0x48
+got_import objCreate, 0x48
 got_import sqrtf, 0x4C
 dll_gp_relocs
     .word GPSH_flybaddie_setup
@@ -287,7 +287,7 @@ glabel GPSH_flybaddie_control
 /* 037C */ lw     $gp, 0x38($sp)
 /* 0380 */ lwc1   $f0, 0x30($s3)
 .L384:
-/* 0384 */ lw     $t9, GOT_func_80004A60($gp)
+/* 0384 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0388 */ mfc1   $a1, $f0
 /* 038C */ or     $a0, $s3, $zero
 /* 0390 */ jalr   $t9
@@ -295,7 +295,7 @@ glabel GPSH_flybaddie_control
 /* 0398 */ lw     $gp, 0x38($sp)
 /* 039C */ swc1   $f0, 0xC($s1)
 /* 03A0 */ lw     $a1, 0x30($s3)
-/* 03A4 */ lw     $t9, GOT_func_80004A60($gp)
+/* 03A4 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 03A8 */ addiu  $a0, $s3, 0x10
 /* 03AC */ or     $a2, $zero, $zero
 /* 03B0 */ jalr   $t9
@@ -303,7 +303,7 @@ glabel GPSH_flybaddie_control
 /* 03B8 */ lw     $gp, 0x38($sp)
 /* 03BC */ swc1   $f0, 0x10($s1)
 /* 03C0 */ lw     $a1, 0x30($s3)
-/* 03C4 */ lw     $t9, GOT_func_80004A60($gp)
+/* 03C4 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 03C8 */ addiu  $a0, $s3, 0x20
 /* 03CC */ or     $a2, $zero, $zero
 /* 03D0 */ jalr   $t9
@@ -354,7 +354,7 @@ glabel GPSH_flybaddie_control
 /* 0484 */ lw     $gp, 0x38($sp)
 /* 0488 */ or     $a0, $s1, $zero
 /* 048C */ addiu  $a1, $sp, 0x48
-/* 0490 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0490 */ lw     $t9, GOT_objGetHit($gp)
 /* 0494 */ or     $a2, $zero, $zero
 /* 0498 */ or     $a3, $zero, $zero
 /* 049C */ jalr   $t9
@@ -398,7 +398,7 @@ glabel GPSH_flybaddie_control
 /* 0530 */ mul.s  $f10, $f6, $f8
 /* 0534 */ bnez   $at, .L58C
 /* 0538 */ swc1   $f10, 0x34($s3)
-/* 053C */ lw     $t9, GOT_func_80022338($gp)
+/* 053C */ lw     $t9, GOT_objDelete($gp)
 /* 0540 */ or     $a0, $s1, $zero
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
@@ -411,7 +411,7 @@ glabel GPSH_flybaddie_control
 /* 0564 */ slti   $at, $t2, 0x3
 /* 0568 */ bnez   $at, .L5A4
 /* 056C */ sb     $t1, 0x0($v0)
-/* 0570 */ lw     $t9, GOT_func_80014670($gp)
+/* 0570 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0574 */ addiu  $a0, $zero, 0x5A9
 /* 0578 */ addiu  $a1, $zero, 0x1
 /* 057C */ jalr   $t9
@@ -419,7 +419,7 @@ glabel GPSH_flybaddie_control
 /* 0584 */ b      .L5A4
 /* 0588 */ lw     $gp, 0x38($sp)
 .L58C:
-/* 058C */ lw     $t9, GOT_func_80023A18($gp)
+/* 058C */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0590 */ lb     $a1, 0xAD($s1)
 /* 0594 */ or     $a0, $s1, $zero
 /* 0598 */ jalr   $t9
@@ -454,7 +454,7 @@ glabel GPSH_flybaddie_print
 /* 05EC */ lui    $at, 0x3F80
 /* 05F0 */ beql   $t6, $zero, .L614
 /* 05F4 */ lw     $ra, 0x24($sp)
-/* 05F8 */ lw     $t9, GOT_func_80035000($gp)
+/* 05F8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05FC */ mtc1   $at, $f18
 /* 0600 */ sw     $t7, 0x10($sp)
 /* 0604 */ jalr   $t9
@@ -608,7 +608,7 @@ glabel GPSH_flybaddie_func_7F8
 /* 0810 */ sw     $ra, 0x34($sp)
 /* 0814 */ sw     $gp, 0x30($sp)
 /* 0818 */ sw     $s0, 0x28($sp)
-/* 081C */ lw     $t9, GOT_func_80023914($gp)
+/* 081C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
 /* 0828 */ sw     $v0, 0x44($sp)
@@ -649,7 +649,7 @@ glabel GPSH_flybaddie_func_7F8
 /* 08B4 */ swc1   $f16, 0xC($s0)
 /* 08B8 */ lwc1   $f18, 0x14($s1)
 /* 08BC */ swc1   $f18, 0x10($s0)
-/* 08C0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 08C0 */ lw     $t9, GOT_objCreate($gp)
 /* 08C4 */ sw     $zero, 0x10($sp)
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop

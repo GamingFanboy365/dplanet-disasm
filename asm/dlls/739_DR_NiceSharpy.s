@@ -15,35 +15,35 @@ dll_export DR_NiceSharpy_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80022274, 0x18
-got_import func_80028D2C, 0x1C
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import objListRemove, 0x18
+got_import hitAddExtraObject, 0x1C
 got_import mathRnd, 0x20
-got_import func_80023D30, 0x24
+got_import objSetAnim, 0x24
 got_import menuSet, 0x28
 got_import D_8008CA24, 0x2C
-got_import func_80014670, 0x30
+got_import bitTableSet, 0x30
 got_import func_80060B20, 0x34
 got_import D_8008C950, 0x38
 got_import func_80034B54, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80024108, 0x44
-got_import func_80032A08, 0x48
-got_import func_80034BC0, 0x4C
-got_import func_80031238, 0x50
-got_import func_80035000, 0x54
+got_import objAdvanceAnim, 0x44
+got_import objBlinkEyes, 0x48
+got_import objUpdateJawSound, 0x4C
+got_import objFindNearestInGroup, 0x50
+got_import objDrawModel, 0x54
 got_import func_80014A80, 0x58
-got_import func_80031080, 0x5C
-got_import func_80023914, 0x60
-got_import func_8002674C, 0x64
+got_import objRemoveFromGroup, 0x5C
+got_import objGetPlayer, 0x60
+got_import objHitsOn, 0x64
 got_import func_800267A4, 0x68
 got_import gDLL_animseq, 0x6C
-got_import func_8001125C, 0x70
+got_import joyMaskButtons, 0x70
 got_import gDLL_hud, 0x74
 got_import func_8002394C, 0x78
-got_import func_80016298, 0x7C
-got_import func_80026128, 0x80
+got_import vec3fDistanceXZ, 0x7C
+got_import objSetAttack, 0x80
 got_import gDLL_amsfx, 0x84
 dll_gp_relocs
     .word DR_NiceSharpy_setup
@@ -102,7 +102,7 @@ glabel DR_NiceSharpy_setup
 /* 0088 */ lb     $t8, 0x18($a1)
 /* 008C */ sll    $t6, $t8, 8
 /* 0090 */ sh     $t6, 0x0($s1)
-/* 0094 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0094 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0098 */ lh     $a0, 0x1E($a1)
 /* 009C */ sw     $a1, 0x4C($sp)
 /* 00A0 */ jalr   $t9
@@ -141,7 +141,7 @@ glabel DR_NiceSharpy_setup
 /* 011C */ sw     $t8, 0x544($s0)
 /* 0120 */ sw     $t6, 0x548($s0)
 /* 0124 */ sw     $t7, 0x540($s0)
-/* 0128 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0128 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 012C */ or     $a0, $s1, $zero
 /* 0130 */ addiu  $a1, $zero, 0x4
 /* 0134 */ jalr   $t9
@@ -150,7 +150,7 @@ glabel DR_NiceSharpy_setup
 /* 0140 */ lw     $gp, 0x28($sp)
 /* 0144 */ bgez   $t4, .L16C
 /* 0148 */ nop
-/* 014C */ lw     $t9, GOT_func_80022274($gp)
+/* 014C */ lw     $t9, GOT_objListRemove($gp)
 /* 0150 */ or     $a0, $s1, $zero
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
@@ -159,7 +159,7 @@ glabel DR_NiceSharpy_setup
 /* 0164 */ ori    $t1, $t3, 0x4000
 /* 0168 */ sh     $t1, 0x6($s1)
 .L16C:
-/* 016C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 016C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0170 */ or     $a0, $s1, $zero
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
@@ -178,7 +178,7 @@ glabel DR_NiceSharpy_setup
 /* 01A8 */ sll    $t5, $v0, 1
 /* 01AC */ addu   $t9, $t2, $t5
 /* 01B0 */ lh     $a1, 0x0($t9)
-/* 01B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 01B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 01B8 */ or     $a0, $s1, $zero
 /* 01BC */ addiu  $a2, $zero, 0x0
 /* 01C0 */ jalr   $t9
@@ -260,7 +260,7 @@ glabel DR_NiceSharpy_control
 /* 02E4 */ nop
 /* 02E8 */ beqz   $v0, .L314
 /* 02EC */ lw     $gp, 0x20($sp)
-/* 02F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02F4 */ lw     $t1, 0x48($sp)
 /* 02F8 */ addiu  $a1, $zero, 0x1
 /* 02FC */ jalr   $t9
@@ -310,7 +310,7 @@ glabel DR_NiceSharpy_control
 /* 039C */ or     $a0, $s1, $zero
 /* 03A0 */ beql   $t7, $a1, .L3C8
 /* 03A4 */ lh     $t9, 0x0($s1)
-/* 03A8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 03A8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 03AC */ addiu  $a2, $zero, 0x0
 /* 03B0 */ or     $a3, $zero, $zero
 /* 03B4 */ jalr   $t9
@@ -355,7 +355,7 @@ glabel DR_NiceSharpy_control
 /* 0444 */ sll    $t1, $v0, 1
 /* 0448 */ addu   $t9, $t7, $t1
 /* 044C */ lh     $a1, 0x0($t9)
-/* 0450 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0450 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0454 */ or     $a0, $s1, $zero
 /* 0458 */ addiu  $a2, $zero, 0x0
 /* 045C */ jalr   $t9
@@ -396,7 +396,7 @@ glabel DR_NiceSharpy_control
 /* 04E4 */ addu   $a2, $t6, $t8
 /* 04E8 */ lw     $gp, 0x20($sp)
 .L4EC:
-/* 04EC */ lw     $t9, GOT_func_80024108($gp)
+/* 04EC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 04F0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 04F4 */ lw     $a1, 0x550($s0)
 /* 04F8 */ addiu  $a3, $s0, 0x524
@@ -438,7 +438,7 @@ glabel DR_NiceSharpy_control
 /* 0578 */ sll    $t0, $v1, 1
 /* 057C */ or     $a0, $s1, $zero
 /* 0580 */ addu   $t2, $t9, $t0
-/* 0584 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0584 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0588 */ lh     $a1, 0x0($t2)
 /* 058C */ sw     $t0, 0x2C($sp)
 /* 0590 */ addiu  $a2, $zero, 0x0
@@ -475,19 +475,19 @@ glabel DR_NiceSharpy_control
 /* 0604 */ lw     $gp, 0x20($sp)
 /* 0608 */ or     $a0, $s1, $zero
 /* 060C */ addiu  $a1, $s0, 0x4DC
-/* 0610 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0610 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ lw     $gp, 0x20($sp)
 /* 0620 */ or     $a0, $s1, $zero
 /* 0624 */ lw     $a1, 0x34($sp)
-/* 0628 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 0628 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ lw     $gp, 0x20($sp)
 /* 0638 */ addiu  $a0, $zero, 0x1
 /* 063C */ or     $a1, $s1, $zero
-/* 0640 */ lw     $t9, GOT_func_80031238($gp)
+/* 0640 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0644 */ addiu  $a2, $sp, 0x3C
 /* 0648 */ jalr   $t9
 /* 064C */ nop
@@ -527,7 +527,7 @@ glabel DR_NiceSharpy_print
 /* 06B8 */ lw     $t8, 0x40($sp)
 /* 06BC */ beqz   $t7, .L70C
 /* 06C0 */ sw     $t6, 0x2C($sp)
-/* 06C4 */ lw     $t9, GOT_func_80035000($gp)
+/* 06C4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 06C8 */ lui    $at, 0x3F80
 /* 06CC */ mtc1   $at, $f4
 /* 06D0 */ sw     $t8, 0x10($sp)
@@ -572,7 +572,7 @@ glabel DR_NiceSharpy_free
 /* 075C */ lb     $t9, 0x19($t8)
 /* 0760 */ beql   $t9, $zero, .L784
 /* 0764 */ lw     $ra, 0x1C($sp)
-/* 0768 */ lw     $t9, GOT_func_80031080($gp)
+/* 0768 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 076C */ lw     $a0, 0x28($sp)
 /* 0770 */ addiu  $a1, $zero, 0x4
 /* 0774 */ jalr   $t9
@@ -615,20 +615,20 @@ glabel DR_NiceSharpy_func_7B4
 /* 07E4 */ sw     $s1, 0x24($sp)
 /* 07E8 */ sw     $s0, 0x20($sp)
 /* 07EC */ sw     $a1, 0x54($sp)
-/* 07F0 */ lw     $t9, GOT_func_80023914($gp)
+/* 07F0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07F4 */ lw     $t6, 0xB8($s2)
 /* 07F8 */ jalr   $t9
 /* 07FC */ sw     $t6, 0x4C($sp)
 /* 0800 */ lw     $gp, 0x38($sp)
 /* 0804 */ sw     $v0, 0x44($sp)
 /* 0808 */ lw     $s5, 0x4C($s2)
-/* 080C */ lw     $t9, GOT_func_8002674C($gp)
+/* 080C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0810 */ or     $a0, $s2, $zero
 /* 0814 */ jalr   $t9
 /* 0818 */ nop
 /* 081C */ lw     $gp, 0x38($sp)
 /* 0820 */ or     $a0, $s2, $zero
-/* 0824 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0824 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0828 */ jalr   $t9
 /* 082C */ nop
 /* 0830 */ lbu    $v0, 0x98($s4)
@@ -644,7 +644,7 @@ glabel DR_NiceSharpy_func_7B4
 /* 0854 */ lb     $t8, 0x19($s5)
 /* 0858 */ beql   $t8, $zero, .L89C
 /* 085C */ addiu  $s0, $s0, 0x1
-/* 0860 */ lw     $t9, GOT_func_80022274($gp)
+/* 0860 */ lw     $t9, GOT_objListRemove($gp)
 /* 0864 */ or     $a0, $s2, $zero
 /* 0868 */ jalr   $t9
 /* 086C */ nop
@@ -706,7 +706,7 @@ glabel DR_NiceSharpy_func_7B4
 /* 093C */ lw     $gp, 0x38($sp)
 /* 0940 */ lh     $a0, 0x1E($s5)
 /* 0944 */ addiu  $a1, $zero, 0x1
-/* 0948 */ lw     $t9, GOT_func_80014670($gp)
+/* 0948 */ lw     $t9, GOT_bitTableSet($gp)
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ lw     $gp, 0x38($sp)
@@ -750,7 +750,7 @@ glabel DR_NiceSharpy_func_9C8
 /* 09D8 */ sw     $ra, 0x1C($sp)
 /* 09DC */ sw     $gp, 0x18($sp)
 /* 09E0 */ sw     $a0, 0x28($sp)
-/* 09E4 */ lw     $t9, GOT_func_80023914($gp)
+/* 09E4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 09E8 */ jalr   $t9
 /* 09EC */ nop
 /* 09F0 */ lw     $t6, 0x28($sp)
@@ -760,7 +760,7 @@ glabel DR_NiceSharpy_func_9C8
 /* 0A00 */ andi   $t8, $t7, 0x1
 /* 0A04 */ beql   $t8, $zero, .LA78
 /* 0A08 */ sw     $a0, 0x24($sp)
-/* 0A0C */ lw     $t9, GOT_func_8001125C($gp)
+/* 0A0C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0A10 */ or     $a0, $zero, $zero
 /* 0A14 */ ori    $a1, $zero, 0x8000
 /* 0A18 */ jalr   $t9
@@ -838,7 +838,7 @@ glabel DR_NiceSharpy_func_B04
 /* 0B18 */ or     $s0, $a0, $zero
 /* 0B1C */ sw     $ra, 0x1C($sp)
 /* 0B20 */ sw     $gp, 0x18($sp)
-/* 0B24 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B24 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B28 */ jalr   $t9
 /* 0B2C */ nop
 /* 0B30 */ lw     $gp, 0x18($sp)
@@ -874,7 +874,7 @@ glabel DR_NiceSharpy_func_B04
 /* 0BA4 */ nop
 /* 0BA8 */ bnez   $v0, .LC20
 /* 0BAC */ lw     $gp, 0x18($sp)
-/* 0BB0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0BB0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0BB4 */ or     $a0, $zero, $zero
 /* 0BB8 */ ori    $a1, $zero, 0x8000
 /* 0BBC */ jalr   $t9
@@ -907,7 +907,7 @@ glabel DR_NiceSharpy_func_B04
 .LC24:
 /* 0C24 */ beql   $t1, $zero, .LC60
 /* 0C28 */ lw     $v0, 0x2C($sp)
-/* 0C2C */ lw     $t9, GOT_func_80016298($gp)
+/* 0C2C */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0C30 */ addiu  $a0, $s0, 0x18
 /* 0C34 */ addiu  $a1, $t1, 0x18
 /* 0C38 */ jalr   $t9
@@ -923,7 +923,7 @@ glabel DR_NiceSharpy_func_B04
 .LC60:
 /* 0C60 */ beql   $v0, $zero, .LD08
 /* 0C64 */ lh     $t7, 0xA0($s0)
-/* 0C68 */ lw     $t9, GOT_func_80016298($gp)
+/* 0C68 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0C6C */ addiu  $a0, $s0, 0x18
 /* 0C70 */ addiu  $a1, $v0, 0x18
 /* 0C74 */ jalr   $t9
@@ -941,7 +941,7 @@ glabel DR_NiceSharpy_func_B04
 /* 0CA0 */ or     $a0, $s0, $zero
 /* 0CA4 */ beql   $t2, $at, .LD08
 /* 0CA8 */ lh     $t7, 0xA0($s0)
-/* 0CAC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0CAC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0CB0 */ addiu  $a1, $zero, 0x9
 /* 0CB4 */ addiu  $a2, $zero, 0x0
 /* 0CB8 */ jalr   $t9
@@ -976,14 +976,14 @@ glabel DR_NiceSharpy_func_B04
 /* 0D28 */ or     $a0, $s0, $zero
 /* 0D2C */ addiu  $a1, $zero, 0xB
 /* 0D30 */ sb     $t1, 0x60($t2)
-/* 0D34 */ lw     $t9, GOT_func_80026128($gp)
+/* 0D34 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0D38 */ addiu  $a2, $zero, 0x4
 /* 0D3C */ addiu  $a3, $zero, 0x7
 /* 0D40 */ jalr   $t9
 /* 0D44 */ nop
 /* 0D48 */ lw     $gp, 0x18($sp)
 /* 0D4C */ or     $a0, $s0, $zero
-/* 0D50 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0D50 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0D54 */ jalr   $t9
 /* 0D58 */ nop
 /* 0D5C */ lw     $gp, 0x18($sp)

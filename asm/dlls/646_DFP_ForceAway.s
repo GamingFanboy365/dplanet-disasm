@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import gDLL_expgfx, 0x10
-got_import func_80023914, 0x14
-got_import func_800147EC, 0x18
-got_import func_80014670, 0x1C
-got_import func_8003168C, 0x20
+got_import objGetPlayer, 0x14
+got_import bitTableGet, 0x18
+got_import bitTableSet, 0x1C
+got_import objSendMessage, 0x20
 got_import gDLL_partfx, 0x24
 got_import gDLL_amsfx, 0x28
 got_import mathRnd, 0x2C
 got_import D_8008C958, 0x30
-got_import func_8002635C, 0x34
+got_import objAddHit, 0x34
 dll_gp_relocs
     .word DFP_ForceAway_control
     .word DFP_ForceAway_free
@@ -186,7 +186,7 @@ glabel DFP_ForceAway_func_1B8
 /* 01CC */ sw     $gp, 0x28($sp)
 /* 01D0 */ sw     $s0, 0x24($sp)
 /* 01D4 */ sw     $a0, 0x60($sp)
-/* 01D8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01D8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01DC */ lw     $t6, 0x60($sp)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ lw     $s0, 0xB8($t6)
@@ -331,14 +331,14 @@ glabel DFP_ForceAway_func_1B8
 /* 03F4 */ nop
 /* 03F8 */ sh     $t4, 0x30($sp)
 .L3FC:
-/* 03FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0400 */ sb     $a1, 0x56($sp)
 /* 0404 */ sb     $a2, 0x55($sp)
 /* 0408 */ jalr   $t9
 /* 040C */ sb     $a3, 0x54($sp)
 /* 0410 */ beqz   $v0, .L48C
 /* 0414 */ lw     $gp, 0x28($sp)
-/* 0418 */ lw     $t9, GOT_func_80014670($gp)
+/* 0418 */ lw     $t9, GOT_bitTableSet($gp)
 /* 041C */ addiu  $a0, $zero, 0x468
 /* 0420 */ addiu  $a1, $zero, 0x1
 /* 0424 */ jalr   $t9
@@ -346,7 +346,7 @@ glabel DFP_ForceAway_func_1B8
 /* 042C */ lw     $gp, 0x28($sp)
 /* 0430 */ lui    $a1, 0x6
 /* 0434 */ ori    $a1, $a1, 0x4
-/* 0438 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0438 */ lw     $t9, GOT_objSendMessage($gp)
 /* 043C */ lw     $a0, 0x58($sp)
 /* 0440 */ lw     $a2, 0x60($sp)
 /* 0444 */ jalr   $t9
@@ -368,7 +368,7 @@ glabel DFP_ForceAway_func_1B8
 /* 0484 */ b      .L4E4
 /* 0488 */ lw     $gp, 0x28($sp)
 .L48C:
-/* 048C */ lw     $t9, GOT_func_8003168C($gp)
+/* 048C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0490 */ lui    $a1, 0x6
 /* 0494 */ ori    $a1, $a1, 0x4
 /* 0498 */ lw     $a0, 0x58($sp)
@@ -425,7 +425,7 @@ glabel DFP_ForceAway_func_548
 /* 0554 */ addiu  $sp, $sp, -0x40
 /* 0558 */ sw     $ra, 0x1C($sp)
 /* 055C */ sw     $gp, 0x18($sp)
-/* 0560 */ lw     $t9, GOT_func_80023914($gp)
+/* 0560 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0564 */ lw     $a1, 0xB8($a0)
 /* 0568 */ sw     $a0, 0x40($sp)
 /* 056C */ jalr   $t9
@@ -589,7 +589,7 @@ glabel DFP_ForceAway_func_7A8
 /* 07BC */ sw     $gp, 0x28($sp)
 /* 07C0 */ sw     $s0, 0x24($sp)
 /* 07C4 */ sw     $a0, 0x68($sp)
-/* 07C8 */ lw     $t9, GOT_func_80023914($gp)
+/* 07C8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07CC */ lw     $t6, 0x68($sp)
 /* 07D0 */ jalr   $t9
 /* 07D4 */ lw     $s0, 0xB8($t6)
@@ -757,7 +757,7 @@ glabel DFP_ForceAway_func_7A8
 /* 0A3C */ slti   $at, $t1, 0x15
 /* 0A40 */ bnez   $at, .LA98
 /* 0A44 */ nop
-/* 0A48 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A48 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A4C */ lw     $at, GOT_data($gp)
 /* 0A50 */ addiu  $a1, $zero, 0x1
 /* 0A54 */ jalr   $t9
@@ -797,7 +797,7 @@ glabel DFP_ForceAway_func_7A8
 /* 0AD8 */ b      .LB94
 /* 0ADC */ lbu    $a1, 0x5E($sp)
 .LAE0:
-/* 0AE0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AE0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AE4 */ addiu  $a0, $zero, 0x468
 /* 0AE8 */ addiu  $a1, $zero, 0x1
 /* 0AEC */ jalr   $t9
@@ -805,7 +805,7 @@ glabel DFP_ForceAway_func_7A8
 /* 0AF4 */ lw     $gp, 0x28($sp)
 /* 0AF8 */ lui    $a1, 0x6
 /* 0AFC */ ori    $a1, $a1, 0x4
-/* 0B00 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0B00 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0B04 */ lw     $a0, 0x60($sp)
 /* 0B08 */ lw     $a2, 0x68($sp)
 /* 0B0C */ jalr   $t9
@@ -859,7 +859,7 @@ glabel DFP_ForceAway_func_BB4
 /* 0BC0 */ addiu  $sp, $sp, -0x40
 /* 0BC4 */ sw     $ra, 0x2C($sp)
 /* 0BC8 */ sw     $gp, 0x28($sp)
-/* 0BCC */ lw     $t9, GOT_func_80023914($gp)
+/* 0BCC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BD0 */ lw     $t0, 0xB8($a0)
 /* 0BD4 */ sw     $a0, 0x40($sp)
 /* 0BD8 */ jalr   $t9
@@ -1022,7 +1022,7 @@ glabel DFP_ForceAway_func_BB4
 /* 0E2C */ lw     $gp, 0x28($sp)
 /* 0E30 */ bne    $v0, $at, .LEDC
 /* 0E34 */ lw     $t0, 0x3C($sp)
-/* 0E38 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E38 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E3C */ addiu  $a0, $zero, 0x468
 /* 0E40 */ addiu  $a1, $zero, 0x1
 /* 0E44 */ jalr   $t9
@@ -1064,7 +1064,7 @@ glabel DFP_ForceAway_func_BB4
 /* 0ED4 */ b      .LF50
 /* 0ED8 */ lbu    $t1, 0x34($sp)
 .LEDC:
-/* 0EDC */ lw     $t9, GOT_func_8002635C($gp)
+/* 0EDC */ lw     $t9, GOT_objAddHit($gp)
 /* 0EE0 */ lw     $a0, 0x38($sp)
 /* 0EE4 */ or     $a1, $zero, $zero
 /* 0EE8 */ addiu  $a2, $zero, 0x13

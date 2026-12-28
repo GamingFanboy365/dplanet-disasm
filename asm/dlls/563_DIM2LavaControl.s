@@ -16,12 +16,12 @@ dll_export DIM2LavaControl_func_190  # 7
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80035000, 0x14
-got_import func_80014670, 0x18
-got_import func_80031238, 0x1C
+got_import bitTableGet, 0x10
+got_import objDrawModel, 0x14
+got_import bitTableSet, 0x18
+got_import objFindNearestInGroup, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_80000450, 0x24
+got_import envLightFxStart, 0x24
 dll_gp_relocs
     .word DIM2LavaControl_setup
     .word DIM2LavaControl_print
@@ -58,7 +58,7 @@ glabel DIM2LavaControl_setup
 /* 0044 */ sb     $t6, 0x0($a3)
 /* 0048 */ lb     $t7, 0x0($a3)
 /* 004C */ sb     $t7, 0x1($a3)
-/* 0050 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0050 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0054 */ lh     $a0, 0x1E($a1)
 /* 0058 */ sw     $a3, 0x24($sp)
 /* 005C */ jalr   $t9
@@ -128,7 +128,7 @@ glabel DIM2LavaControl_print
 /* 0128 */ lui    $at, 0x3F80
 /* 012C */ beql   $t6, $zero, .L150
 /* 0130 */ lw     $ra, 0x24($sp)
-/* 0134 */ lw     $t9, GOT_func_80035000($gp)
+/* 0134 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0138 */ mtc1   $at, $f18
 /* 013C */ sw     $t7, 0x10($sp)
 /* 0140 */ jalr   $t9
@@ -190,7 +190,7 @@ glabel DIM2LavaControl_func_190
 /* 01EC */ addiu  $a1, $zero, 0x1
 /* 01F0 */ ori    $t2, $t1, 0x1
 /* 01F4 */ sb     $t2, 0x2($a3)
-/* 01F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01FC */ lh     $a0, 0x1E($v0)
 /* 0200 */ sw     $a3, 0x24($sp)
 /* 0204 */ jalr   $t9
@@ -246,7 +246,7 @@ glabel DIM2LavaControl_func_244
 /* 02B8 */ cvt.s.w $f10, $f8
 /* 02BC */ div.s  $f0, $f6, $f10
 .L2C0:
-/* 02C0 */ lw     $t9, GOT_func_80031238($gp)
+/* 02C0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 02C4 */ swc1   $f16, 0x44($sp)
 /* 02C8 */ lw     $a1, 0x48($sp)
 /* 02CC */ jalr   $t9
@@ -298,7 +298,7 @@ glabel DIM2LavaControl_func_244
 /* 0380 */ lw     $gp, 0x20($sp)
 /* 0384 */ beq    $t5, $v1, .L3A8
 /* 0388 */ or     $a1, $a0, $zero
-/* 038C */ lw     $t9, GOT_func_80000450($gp)
+/* 038C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0390 */ andi   $a2, $v1, 0xFFFF
 /* 0394 */ or     $a3, $zero, $zero
 /* 0398 */ sw     $zero, 0x10($sp)

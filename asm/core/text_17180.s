@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80016580
+/* Dot product. */
+glabel vec3fDot
     /* 17180 80016580 C4840000 */  lwc1       $f4, 0x0($a0)
     /* 17184 80016584 C4A60000 */  lwc1       $f6, 0x0($a1)
     /* 17188 80016588 C48A0004 */  lwc1       $f10, 0x4($a0)
@@ -20,9 +21,10 @@ glabel func_80016580
     /* 171A8 800165A8 46048000 */  add.s      $f0, $f16, $f4
     /* 171AC 800165AC 03E00008 */  jr         $ra
     /* 171B0 800165B0 00000000 */   nop
-endlabel func_80016580
+endlabel vec3fDot
 
-glabel func_800165B4
+/* Length of a vector. */
+glabel vec3fLength
     /* 171B4 800165B4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 171B8 800165B8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 171BC 800165BC C4820000 */  lwc1       $f2, 0x0($a0)
@@ -39,9 +41,10 @@ glabel func_800165B4
     /* 171E8 800165E8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 171EC 800165EC 03E00008 */  jr         $ra
     /* 171F0 800165F0 00000000 */   nop
-endlabel func_800165B4
+endlabel vec3fLength
 
-glabel func_800165F4
+/* Squared length. */
+glabel vec3fLengthSquared
     /* 171F4 800165F4 C48C0000 */  lwc1       $f12, 0x0($a0)
     /* 171F8 800165F8 C48E0004 */  lwc1       $f14, 0x4($a0)
     /* 171FC 800165FC C4820008 */  lwc1       $f2, 0x8($a0)
@@ -53,9 +56,10 @@ glabel func_800165F4
     /* 17214 80016614 46085000 */  add.s      $f0, $f10, $f8
     /* 17218 80016618 03E00008 */  jr         $ra
     /* 1721C 8001661C 00000000 */   nop
-endlabel func_800165F4
+endlabel vec3fLengthSquared
 
-glabel func_80016620
+/* Cross product. */
+glabel vec3fCross
     /* 17220 80016620 C4840004 */  lwc1       $f4, 0x4($a0)
     /* 17224 80016624 C4A60008 */  lwc1       $f6, 0x8($a1)
     /* 17228 80016628 C48A0008 */  lwc1       $f10, 0x8($a0)
@@ -85,9 +89,10 @@ glabel func_80016620
     /* 17288 80016688 E4CA0008 */  swc1       $f10, 0x8($a2)
     /* 1728C 8001668C 03E00008 */  jr         $ra
     /* 17290 80016690 00000000 */   nop
-endlabel func_80016620
+endlabel vec3fCross
 
-glabel func_80016694
+/* Same code as vec3fCross. */
+glabel vec3fCrossCopy
     /* 17294 80016694 C4840004 */  lwc1       $f4, 0x4($a0)
     /* 17298 80016698 C4A60008 */  lwc1       $f6, 0x8($a1)
     /* 1729C 8001669C C48A0008 */  lwc1       $f10, 0x8($a0)
@@ -117,9 +122,10 @@ glabel func_80016694
     /* 172FC 800166FC E4CA0008 */  swc1       $f10, 0x8($a2)
     /* 17300 80016700 03E00008 */  jr         $ra
     /* 17304 80016704 00000000 */   nop
-endlabel func_80016694
+endlabel vec3fCrossCopy
 
-glabel func_80016708
+/* Scales a vector to length 1 and returns its old length. */
+glabel vec3fNormalise
     /* 17308 80016708 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1730C 8001670C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 17310 80016710 C4820000 */  lwc1       $f2, 0x0($a0)
@@ -158,9 +164,10 @@ glabel func_80016708
     /* 17390 80016790 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 17394 80016794 03E00008 */  jr         $ra
     /* 17398 80016798 00000000 */   nop
-endlabel func_80016708
+endlabel vec3fNormalise
 
-glabel func_8001679C
+/* First vector minus the second. */
+glabel vec3fSub
     /* 1739C 8001679C C4840000 */  lwc1       $f4, 0x0($a0)
     /* 173A0 800167A0 C4A60000 */  lwc1       $f6, 0x0($a1)
     /* 173A4 800167A4 46062201 */  sub.s      $f8, $f4, $f6
@@ -175,9 +182,10 @@ glabel func_8001679C
     /* 173C8 800167C8 E4C80008 */  swc1       $f8, 0x8($a2)
     /* 173CC 800167CC 03E00008 */  jr         $ra
     /* 173D0 800167D0 00000000 */   nop
-endlabel func_8001679C
+endlabel vec3fSub
 
-glabel func_800167D4
+/* out = a + b * s. */
+glabel vec3fAddScaled
     /* 173D4 800167D4 44866000 */  mtc1       $a2, $f12
     /* 173D8 800167D8 00000000 */  nop
     /* 173DC 800167DC C4A60000 */  lwc1       $f6, 0x0($a1)
@@ -197,9 +205,10 @@ glabel func_800167D4
     /* 17414 80016814 E4F00008 */  swc1       $f16, 0x8($a3)
     /* 17418 80016818 03E00008 */  jr         $ra
     /* 1741C 8001681C 00000000 */   nop
-endlabel func_800167D4
+endlabel vec3fAddScaled
 
-glabel func_80016820
+/* Reflects a direction off a surface; copies it if it already points away. */
+glabel vec3fReflectFacing
     /* 17420 80016820 C4A40008 */  lwc1       $f4, 0x8($a1)
     /* 17424 80016824 C4860008 */  lwc1       $f6, 0x8($a0)
     /* 17428 80016828 C48A0004 */  lwc1       $f10, 0x4($a0)
@@ -255,6 +264,6 @@ glabel func_80016820
     /* 174EC 800168EC E4C40008 */  swc1       $f4, 0x8($a2)
     /* 174F0 800168F0 03E00008 */  jr         $ra
     /* 174F4 800168F4 00000000 */   nop
-endlabel func_80016820
+endlabel vec3fReflectFacing
     /* 174F8 800168F8 00000000 */  nop
     /* 174FC 800168FC 00000000 */  nop

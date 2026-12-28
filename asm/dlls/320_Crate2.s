@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_800147EC, 0x14
-got_import func_80025F40, 0x18
+got_import bitTableGet, 0x14
+got_import objGetHit, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80023A18, 0x20
-got_import func_80014670, 0x24
-got_import func_80031238, 0x28
+got_import objSetModelNo, 0x20
+got_import bitTableSet, 0x24
+got_import objFindNearestInGroup, 0x28
 got_import func_80036F6C, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 got_import dllFree, 0x34
 dll_gp_relocs
     .word Crate2_setup
@@ -128,7 +128,7 @@ glabel Crate2_setup
 .L148:
 /* 0148 */ addiu  $t1, $zero, 0x2
 /* 014C */ sb     $t1, 0x1($t2)
-/* 0150 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0150 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0154 */ lh     $a0, 0x1C($a3)
 /* 0158 */ swc1   $f0, 0x20($sp)
 /* 015C */ jalr   $t9
@@ -177,7 +177,7 @@ glabel Crate2_control
 /* 01FC */ b      .L3C0
 /* 0200 */ sb     $t8, 0xAF($s0)
 .L204:
-/* 0204 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0204 */ lw     $t9, GOT_objGetHit($gp)
 /* 0208 */ or     $a2, $zero, $zero
 /* 020C */ or     $a3, $zero, $zero
 /* 0210 */ jalr   $t9
@@ -208,7 +208,7 @@ glabel Crate2_control
 /* 0274 */ lw     $gp, 0x28($sp)
 /* 0278 */ lw     $v1, 0x48($sp)
 /* 027C */ addiu  $t5, $zero, 0x2
-/* 0280 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0280 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0284 */ lb     $t4, 0x1($v1)
 /* 0288 */ or     $a0, $s0, $zero
 /* 028C */ jalr   $t9
@@ -247,13 +247,13 @@ glabel Crate2_control
 /* 0308 */ lh     $a0, 0x1C($t5)
 /* 030C */ beq    $a0, $at, .L328
 /* 0310 */ nop
-/* 0314 */ lw     $t9, GOT_func_80014670($gp)
+/* 0314 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0318 */ addiu  $a1, $zero, 0x1
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x28($sp)
 .L328:
-/* 0328 */ lw     $t9, GOT_func_80031238($gp)
+/* 0328 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 032C */ lui    $at, 0x4248
 /* 0330 */ mtc1   $at, $f4
 /* 0334 */ addiu  $a0, $zero, 0x5
@@ -339,7 +339,7 @@ glabel Crate2_print
 /* 0450 */ lbu    $a2, 0x22($v0)
 /* 0454 */ lw     $gp, 0x20($sp)
 .L458:
-/* 0458 */ lw     $t9, GOT_func_80035000($gp)
+/* 0458 */ lw     $t9, GOT_objDrawModel($gp)
 /* 045C */ lui    $at, 0x3F80
 /* 0460 */ mtc1   $at, $f4
 /* 0464 */ lw     $t2, 0x38($sp)

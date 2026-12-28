@@ -6,8 +6,8 @@ dll_header 3, 1, 1
 dll_ctor   partfx_ctor
 dll_dtor   partfx_dtor
 dll_export partfx_func_398  # 0
-dll_export partfx_func_D74  # 1
-dll_export partfx_func_3A0  # 2
+dll_export partfxStart  # 1
+dll_export partfxUpdate  # 2
 dll_header_end
 
 dll_got
@@ -24,8 +24,8 @@ got_import func_80015584, 0x34
 dll_gp_relocs
     .word partfx_ctor
     .word partfx_dtor
-    .word partfx_func_3A0
-    .word partfx_func_D74
+    .word partfxUpdate
+    .word partfxStart
 dll_data_relocs
 dll_got_end
 
@@ -291,8 +291,9 @@ glabel partfx_func_398
 /* 0398 */ jr     $ra
 /* 039C */ nop
 
+# Per frame: shared swinging values, and frees particle DLLs that were not used for a time.
 # export 2
-glabel partfx_func_3A0
+glabel partfxUpdate
 /* 03A0 */ lui    $gp, 0x0
 /* 03A4 */ ori    $gp, $gp, 0x0
 /* 03A8 */ nop
@@ -966,8 +967,9 @@ glabel partfx_func_3A0
 /* 0D6C */ jr     $ra
 /* 0D70 */ nop
 
+# Starts particle effect n: passes ranges of numbers to DLLs 34-52, else fills in the settings itself.
 # export 1
-glabel partfx_func_D74
+glabel partfxStart
 /* 0D74 */ lui    $gp, 0x0
 /* 0D78 */ ori    $gp, $gp, 0x0
 /* 0D7C */ nop

@@ -17,20 +17,20 @@ dll_header_end
 dll_got
 got_import func_800267A4, 0x10
 got_import D_8008C958, 0x14
-got_import func_80022338, 0x18
-got_import func_800239C0, 0x1C
-got_import func_80026128, 0x20
-got_import func_80026940, 0x24
-got_import func_8002674C, 0x28
-got_import func_80023914, 0x2C
+got_import objDelete, 0x18
+got_import objMove, 0x1C
+got_import objSetAttack, 0x20
+got_import objSetHitRadius, 0x24
+got_import objHitsOn, 0x28
+got_import objGetPlayer, 0x2C
 got_import func_8002394C, 0x30
-got_import func_80035000, 0x34
+got_import objDrawModel, 0x34
 got_import func_800013D0, 0x38
-got_import func_800013BC, 0x3C
-got_import func_80003B70, 0x40
+got_import camEnableShakeOffset, 0x3C
+got_import camSetShake, 0x40
 got_import gDLL_amsfx, 0x44
 got_import gDLL_partfx, 0x48
-got_import func_80021150, 0x4C
+got_import objGetList, 0x4C
 dll_gp_relocs
     .word IceBall_setup
     .word IceBall_control
@@ -114,7 +114,7 @@ glabel IceBall_control
 /* 00E4 */ nop
 /* 00E8 */ bgez   $t9, .L108
 /* 00EC */ sw     $t9, 0xDC($s0)
-/* 00F0 */ lw     $t9, GOT_func_80022338($gp)
+/* 00F0 */ lw     $t9, GOT_objDelete($gp)
 /* 00F4 */ or     $a0, $s0, $zero
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
@@ -150,7 +150,7 @@ glabel IceBall_control
 /* 0170 */ swc1   $f4, 0x28($s0)
 /* 0174 */ lwc1   $f0, 0x0($v0)
 /* 0178 */ lwc1   $f10, 0x28($s0)
-/* 017C */ lw     $t9, GOT_func_800239C0($gp)
+/* 017C */ lw     $t9, GOT_objMove($gp)
 /* 0180 */ mul.s  $f6, $f8, $f0
 /* 0184 */ nop
 /* 0188 */ mul.s  $f16, $f10, $f0
@@ -164,7 +164,7 @@ glabel IceBall_control
 /* 01A8 */ lw     $gp, 0x18($sp)
 /* 01AC */ or     $a0, $s0, $zero
 /* 01B0 */ addiu  $a1, $zero, 0xA
-/* 01B4 */ lw     $t9, GOT_func_80026128($gp)
+/* 01B4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 01B8 */ addiu  $a2, $zero, 0x1
 /* 01BC */ or     $a3, $zero, $zero
 /* 01C0 */ jalr   $t9
@@ -172,12 +172,12 @@ glabel IceBall_control
 /* 01C8 */ lw     $gp, 0x18($sp)
 /* 01CC */ or     $a0, $s0, $zero
 /* 01D0 */ addiu  $a1, $zero, 0x5
-/* 01D4 */ lw     $t9, GOT_func_80026940($gp)
+/* 01D4 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)
 /* 01E4 */ or     $a0, $s0, $zero
-/* 01E8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 01E8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
 /* 01F4 */ lw     $v1, 0x54($s0)
@@ -185,7 +185,7 @@ glabel IceBall_control
 /* 01FC */ lw     $t7, 0x48($v1)
 /* 0200 */ beql   $t7, $zero, .L284
 /* 0204 */ lb     $t4, 0x9D($v1)
-/* 0208 */ lw     $t9, GOT_func_80023914($gp)
+/* 0208 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $t8, 0x54($s0)
@@ -260,7 +260,7 @@ glabel IceBall_print
 /* 0300 */ lui    $at, 0x3F80
 /* 0304 */ beql   $t6, $zero, .L328
 /* 0308 */ lw     $ra, 0x24($sp)
-/* 030C */ lw     $t9, GOT_func_80035000($gp)
+/* 030C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0310 */ mtc1   $at, $f18
 /* 0314 */ sw     $t7, 0x10($sp)
 /* 0318 */ jalr   $t9
@@ -318,13 +318,13 @@ glabel IceBall_func_398
 /* 03B8 */ sw     $s2, 0x30($sp)
 /* 03BC */ sw     $s1, 0x2C($sp)
 /* 03C0 */ sw     $s0, 0x28($sp)
-/* 03C4 */ lw     $t9, GOT_func_800013BC($gp)
+/* 03C4 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ lw     $gp, 0x38($sp)
 /* 03D4 */ lui    $at, 0x3F80
 /* 03D8 */ mtc1   $at, $f12
-/* 03DC */ lw     $t9, GOT_func_80003B70($gp)
+/* 03DC */ lw     $t9, GOT_camSetShake($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x38($sp)
@@ -558,13 +558,13 @@ glabel IceBall_func_620
 /* 072C */ jalr   $t9
 /* 0730 */ nop
 /* 0734 */ lw     $gp, 0x38($sp)
-/* 0738 */ lw     $t9, GOT_func_800013BC($gp)
+/* 0738 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 073C */ jalr   $t9
 /* 0740 */ nop
 /* 0744 */ lw     $gp, 0x38($sp)
 /* 0748 */ lui    $at, 0x3F80
 /* 074C */ mtc1   $at, $f12
-/* 0750 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0750 */ lw     $t9, GOT_camSetShake($gp)
 /* 0754 */ jalr   $t9
 /* 0758 */ nop
 /* 075C */ lw     $gp, 0x38($sp)
@@ -584,7 +584,7 @@ glabel IceBall_func_77C
 /* 078C */ sw     $ra, 0x1C($sp)
 /* 0790 */ sw     $gp, 0x18($sp)
 /* 0794 */ or     $a2, $a0, $zero
-/* 0798 */ lw     $t9, GOT_func_80021150($gp)
+/* 0798 */ lw     $t9, GOT_objGetList($gp)
 /* 079C */ addiu  $a0, $sp, 0x34
 /* 07A0 */ addiu  $a1, $sp, 0x30
 /* 07A4 */ jalr   $t9

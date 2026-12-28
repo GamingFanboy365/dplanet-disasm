@@ -18,26 +18,26 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
 got_import mmAlloc, 0x18
-got_import func_80030EF0, 0x1C
+got_import objAddToGroup, 0x1C
 got_import gDLL_animseq, 0x20
-got_import func_80035000, 0x24
-got_import func_80031080, 0x28
-got_import func_80022338, 0x2C
-got_import func_800147EC, 0x30
+got_import objDrawModel, 0x24
+got_import objRemoveFromGroup, 0x28
+got_import objDelete, 0x2C
+got_import bitTableGet, 0x30
 got_import sqrtf, 0x34
-got_import func_80032A08, 0x38
-got_import func_80023914, 0x3C
+got_import objBlinkEyes, 0x38
+got_import objGetPlayer, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80023D30, 0x44
-got_import func_8002493C, 0x48
-got_import func_80028D2C, 0x4C
+got_import objSetAnim, 0x44
+got_import objCalcAnimSpeed, 0x48
+got_import hitAddExtraObject, 0x4C
 got_import gDLL_amsfx, 0x50
 got_import mathRnd, 0x54
-got_import func_80014670, 0x58
+got_import bitTableSet, 0x58
 got_import D_8008C950, 0x5C
-got_import func_8003168C, 0x60
+got_import objSendMessage, 0x60
 got_import bcopy, 0x64
-got_import func_80009024, 0x68
+got_import voxPathUpdate, 0x68
 got_import gDLL_camcontrol, 0x6C
 dll_gp_relocs
     .word SabreBaddie_func_0
@@ -246,7 +246,7 @@ glabel SabreBaddie_setup
 /* 0274 */ or     $v1, $v0, $zero
 .L278:
 /* 0278 */ sb     $zero, 0x0($v1)
-/* 027C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 027C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0280 */ or     $a0, $s1, $zero
 /* 0284 */ addiu  $a1, $zero, 0x4
 /* 0288 */ jalr   $t9
@@ -412,7 +412,7 @@ glabel SabreBaddie_print
 /* 04CC */ lui    $at, 0x3F80
 /* 04D0 */ bnel   $t7, $zero, .L4F4
 /* 04D4 */ lw     $ra, 0x24($sp)
-/* 04D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04DC */ mtc1   $at, $f18
 /* 04E0 */ sw     $t8, 0x10($sp)
 /* 04E4 */ jalr   $t9
@@ -434,7 +434,7 @@ glabel SabreBaddie_free
 /* 0514 */ sw     $gp, 0x18($sp)
 /* 0518 */ sw     $a1, 0x2C($sp)
 /* 051C */ or     $a3, $a0, $zero
-/* 0520 */ lw     $t9, GOT_func_80031080($gp)
+/* 0520 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0524 */ lw     $t6, 0xB8($a3)
 /* 0528 */ sw     $a3, 0x28($sp)
 /* 052C */ or     $a0, $a3, $zero
@@ -446,7 +446,7 @@ glabel SabreBaddie_free
 /* 0544 */ lw     $a0, 0xC8($a3)
 /* 0548 */ beqz   $a0, .L56C
 /* 054C */ nop
-/* 0550 */ lw     $t9, GOT_func_80022338($gp)
+/* 0550 */ lw     $t9, GOT_objDelete($gp)
 /* 0554 */ sw     $a3, 0x28($sp)
 /* 0558 */ jalr   $t9
 /* 055C */ nop
@@ -535,7 +535,7 @@ glabel SabreBaddie_func_5C8
 /* 067C */ lw     $gp, 0x28($sp)
 /* 0680 */ beql   $a0, $at, .L6D0
 /* 0684 */ lbu    $v0, 0x3B4($s0)
-/* 0688 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0688 */ lw     $t9, GOT_bitTableGet($gp)
 /* 068C */ jalr   $t9
 /* 0690 */ nop
 /* 0694 */ beqz   $v0, .L6CC
@@ -714,7 +714,7 @@ glabel SabreBaddie_func_864
 /* 0914 */ lw     $gp, 0x38($sp)
 /* 0918 */ swc1   $f0, 0x2B8($s2)
 .L91C:
-/* 091C */ lw     $t9, GOT_func_80032A08($gp)
+/* 091C */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0920 */ or     $a0, $s0, $zero
 /* 0924 */ addiu  $a1, $s1, 0x3BC
 /* 0928 */ jalr   $t9
@@ -794,7 +794,7 @@ glabel SabreBaddie_func_864
 /* 0A4C */ lw     $gp, 0x38($sp)
 /* 0A50 */ addiu  $t8, $zero, 0x2
 /* 0A54 */ sb     $t8, 0x3B4($s1)
-/* 0A58 */ lw     $t9, GOT_func_80023914($gp)
+/* 0A58 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A5C */ jalr   $t9
 /* 0A60 */ nop
 /* 0A64 */ lw     $gp, 0x38($sp)
@@ -1006,7 +1006,7 @@ glabel SabreBaddie_func_D08
 /* 0D6C */ lw     $a0, 0x20($sp)
 /* 0D70 */ beqz   $t8, .LD94
 /* 0D74 */ nop
-/* 0D78 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D78 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D7C */ addiu  $a1, $zero, 0x89
 /* 0D80 */ addiu  $a2, $zero, 0x0
 /* 0D84 */ jalr   $t9
@@ -1110,7 +1110,7 @@ glabel SabreBaddie_func_DB4
 /* 0EE0 */ sll    $t7, $v1, 1
 /* 0EE4 */ addu   $t9, $t1, $t7
 /* 0EE8 */ lh     $a1, 0x0($t9)
-/* 0EEC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0EEC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0EF0 */ mfc1   $a2, $f2
 /* 0EF4 */ or     $a0, $s0, $zero
 /* 0EF8 */ jalr   $t9
@@ -1118,7 +1118,7 @@ glabel SabreBaddie_func_DB4
 /* 0F00 */ lw     $gp, 0x20($sp)
 /* 0F04 */ lw     $t0, 0x2C($sp)
 .LF08:
-/* 0F08 */ lw     $t9, GOT_func_8002493C($gp)
+/* 0F08 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 0F0C */ or     $a0, $s0, $zero
 /* 0F10 */ lw     $a1, 0x278($t0)
 /* 0F14 */ jalr   $t9
@@ -1148,7 +1148,7 @@ glabel SabreBaddie_func_F38
 /* 0F68 */ or     $a0, $s1, $zero
 /* 0F6C */ beqz   $t6, .LF90
 /* 0F70 */ nop
-/* 0F74 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0F74 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0F78 */ addiu  $a1, $zero, 0x8C
 /* 0F7C */ addiu  $a2, $zero, 0x0
 /* 0F80 */ jalr   $t9
@@ -1260,7 +1260,7 @@ glabel SabreBaddie_func_10EC
 /* 1118 */ lw     $a0, 0x20($sp)
 /* 111C */ beqz   $t6, .L1140
 /* 1120 */ nop
-/* 1124 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1124 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1128 */ addiu  $a1, $zero, 0x90
 /* 112C */ addiu  $a2, $zero, 0x0
 /* 1130 */ jalr   $t9
@@ -1309,7 +1309,7 @@ glabel SabreBaddie_func_11A4
 /* 11D0 */ lw     $a0, 0x20($sp)
 /* 11D4 */ beqz   $t6, .L11F8
 /* 11D8 */ nop
-/* 11DC */ lw     $t9, GOT_func_80023D30($gp)
+/* 11DC */ lw     $t9, GOT_objSetAnim($gp)
 /* 11E0 */ addiu  $a1, $zero, 0x91
 /* 11E4 */ addiu  $a2, $zero, 0x0
 /* 11E8 */ jalr   $t9
@@ -1360,7 +1360,7 @@ glabel SabreBaddie_func_1264
 /* 1290 */ lw     $a0, 0x20($sp)
 /* 1294 */ beqz   $t6, .L12B8
 /* 1298 */ nop
-/* 129C */ lw     $t9, GOT_func_80023D30($gp)
+/* 129C */ lw     $t9, GOT_objSetAnim($gp)
 /* 12A0 */ addiu  $a1, $zero, 0x92
 /* 12A4 */ addiu  $a2, $zero, 0x0
 /* 12A8 */ jalr   $t9
@@ -1421,7 +1421,7 @@ glabel SabreBaddie_func_134C
 /* 1378 */ lw     $a0, 0x20($sp)
 /* 137C */ beqz   $t6, .L13A0
 /* 1380 */ nop
-/* 1384 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1384 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1388 */ addiu  $a1, $zero, 0x93
 /* 138C */ addiu  $a2, $zero, 0x0
 /* 1390 */ jalr   $t9
@@ -1482,7 +1482,7 @@ glabel SabreBaddie_func_1434
 /* 1460 */ lw     $a0, 0x20($sp)
 /* 1464 */ beqz   $t6, .L1488
 /* 1468 */ nop
-/* 146C */ lw     $t9, GOT_func_80023D30($gp)
+/* 146C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1470 */ addiu  $a1, $zero, 0x8F
 /* 1474 */ addiu  $a2, $zero, 0x0
 /* 1478 */ jalr   $t9
@@ -1543,7 +1543,7 @@ glabel SabreBaddie_func_151C
 /* 1548 */ lw     $a0, 0x20($sp)
 /* 154C */ beqz   $t6, .L1570
 /* 1550 */ nop
-/* 1554 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1554 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1558 */ addiu  $a1, $zero, 0x8E
 /* 155C */ addiu  $a2, $zero, 0x0
 /* 1560 */ jalr   $t9
@@ -1608,7 +1608,7 @@ glabel SabreBaddie_func_1604
 /* 1640 */ lw     $t9, 0x54($s1)
 /* 1644 */ or     $a0, $s1, $zero
 /* 1648 */ sb     $t8, 0x60($t9)
-/* 164C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 164C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1650 */ jalr   $t9
 /* 1654 */ nop
 /* 1658 */ lb     $a0, 0x272($s0)
@@ -1616,7 +1616,7 @@ glabel SabreBaddie_func_1604
 /* 1660 */ addiu  $a1, $zero, 0x9E
 /* 1664 */ beqz   $a0, .L168C
 /* 1668 */ nop
-/* 166C */ lw     $t9, GOT_func_80023D30($gp)
+/* 166C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1670 */ or     $a0, $s1, $zero
 /* 1674 */ addiu  $a2, $zero, 0x0
 /* 1678 */ jalr   $t9
@@ -1773,7 +1773,7 @@ glabel SabreBaddie_func_1878
 /* 18B4 */ lw     $t9, 0x54($s1)
 /* 18B8 */ or     $a0, $s1, $zero
 /* 18BC */ sb     $t8, 0x60($t9)
-/* 18C0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 18C0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 18C4 */ jalr   $t9
 /* 18C8 */ nop
 /* 18CC */ lb     $a0, 0x272($s0)
@@ -1781,7 +1781,7 @@ glabel SabreBaddie_func_1878
 /* 18D4 */ addiu  $a1, $zero, 0x9A
 /* 18D8 */ beqz   $a0, .L1900
 /* 18DC */ nop
-/* 18E0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 18E0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 18E4 */ or     $a0, $s1, $zero
 /* 18E8 */ addiu  $a2, $zero, 0x0
 /* 18EC */ jalr   $t9
@@ -1938,7 +1938,7 @@ glabel SabreBaddie_func_1AEC
 /* 1B28 */ lw     $t9, 0x54($s1)
 /* 1B2C */ or     $a0, $s1, $zero
 /* 1B30 */ sb     $t8, 0x60($t9)
-/* 1B34 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1B34 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1B38 */ jalr   $t9
 /* 1B3C */ nop
 /* 1B40 */ lb     $a0, 0x272($s0)
@@ -1946,7 +1946,7 @@ glabel SabreBaddie_func_1AEC
 /* 1B48 */ addiu  $a1, $zero, 0x9B
 /* 1B4C */ beqz   $a0, .L1B74
 /* 1B50 */ nop
-/* 1B54 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1B54 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B58 */ or     $a0, $s1, $zero
 /* 1B5C */ addiu  $a2, $zero, 0x0
 /* 1B60 */ jalr   $t9
@@ -2099,7 +2099,7 @@ glabel SabreBaddie_func_1D60
 /* 1D8C */ lw     $a0, 0x30($sp)
 /* 1D90 */ beqz   $v0, .L1DB8
 /* 1D94 */ nop
-/* 1D98 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1D98 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1D9C */ addiu  $a1, $zero, 0xA2
 /* 1DA0 */ addiu  $a2, $zero, 0x0
 /* 1DA4 */ jalr   $t9
@@ -2174,7 +2174,7 @@ glabel SabreBaddie_func_1E60
 /* 1EA8 */ swc1   $f0, 0x27C($s0)
 /* 1EAC */ beqz   $t8, .L1ED0
 /* 1EB0 */ swc1   $f4, 0x298($s0)
-/* 1EB4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1EB4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1EB8 */ mfc1   $a2, $f0
 /* 1EBC */ addiu  $a1, $zero, 0x8B
 /* 1EC0 */ jalr   $t9
@@ -2185,13 +2185,13 @@ glabel SabreBaddie_func_1E60
 /* 1ED0 */ lw     $t9, 0x24($sp)
 /* 1ED4 */ or     $a1, $zero, $zero
 /* 1ED8 */ lh     $a0, 0x39E($t9)
-/* 1EDC */ lw     $t9, GOT_func_80014670($gp)
+/* 1EDC */ lw     $t9, GOT_bitTableSet($gp)
 /* 1EE0 */ jalr   $t9
 /* 1EE4 */ nop
 /* 1EE8 */ lw     $gp, 0x18($sp)
 /* 1EEC */ lw     $t0, 0x24($sp)
 /* 1EF0 */ addiu  $a1, $zero, 0x1
-/* 1EF4 */ lw     $t9, GOT_func_80014670($gp)
+/* 1EF4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1EF8 */ lh     $a0, 0x39C($t0)
 /* 1EFC */ jalr   $t9
 /* 1F00 */ nop
@@ -2230,7 +2230,7 @@ glabel SabreBaddie_func_1F38
 .L1F74:
 /* 1F74 */ beql   $at, $zero, .L1FAC
 /* 1F78 */ lb     $t7, 0x33A($a2)
-/* 1F7C */ lw     $t9, GOT_func_80014670($gp)
+/* 1F7C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1F80 */ addiu  $a0, $zero, 0x391
 /* 1F84 */ addiu  $a1, $zero, 0x1
 /* 1F88 */ jalr   $t9
@@ -2356,13 +2356,13 @@ glabel SabreBaddie_func_209C
 /* 2134 */ slt    $at, $t5, $t6
 /* 2138 */ bnel   $at, $zero, .L217C
 /* 213C */ or     $v0, $zero, $zero
-/* 2140 */ lw     $t9, GOT_func_80023914($gp)
+/* 2140 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 2144 */ jalr   $t9
 /* 2148 */ nop
 /* 214C */ lw     $gp, 0x18($sp)
 /* 2150 */ or     $a0, $v0, $zero
 /* 2154 */ lui    $a1, 0xE
-/* 2158 */ lw     $t9, GOT_func_8003168C($gp)
+/* 2158 */ lw     $t9, GOT_objSendMessage($gp)
 /* 215C */ or     $a2, $s0, $zero
 /* 2160 */ or     $a3, $zero, $zero
 /* 2164 */ jalr   $t9
@@ -2456,7 +2456,7 @@ glabel SabreBaddie_func_21F8
 /* 22A8 */ lw     $gp, 0x38($sp)
 /* 22AC */ or     $a0, $s0, $zero
 /* 22B0 */ addiu  $a1, $s2, 0x374
-/* 22B4 */ lw     $t9, GOT_func_80009024($gp)
+/* 22B4 */ lw     $t9, GOT_voxPathUpdate($gp)
 /* 22B8 */ jalr   $t9
 /* 22BC */ nop
 /* 22C0 */ lhu    $t0, 0x3E2($s2)
@@ -2604,7 +2604,7 @@ glabel SabreBaddie_func_2404
 /* 24CC */ nop
 /* 24D0 */ lw     $gp, 0x20($sp)
 /* 24D4 */ sb     $v0, 0x39($sp)
-/* 24D8 */ lw     $t9, GOT_func_80023914($gp)
+/* 24D8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 24DC */ jalr   $t9
 /* 24E0 */ nop
 /* 24E4 */ lw     $gp, 0x20($sp)

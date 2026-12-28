@@ -17,10 +17,10 @@ dll_header_end
 dll_got
 got_import func_80014C50, 0x10
 got_import gDLL_gameplay, 0x14
-got_import func_80014670, 0x18
+got_import bitTableSet, 0x18
 got_import func_80014C28, 0x1C
 got_import func_80014BD4, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word AMLevelControl_setup
     .word AMLevelControl_control
@@ -71,7 +71,7 @@ glabel AMLevelControl_setup
 /* 0080 */ lbu    $t0, 0x27($sp)
 /* 0084 */ addiu  $a1, $zero, 0x1
 /* 0088 */ lw     $t2, GOT_data($gp)
-/* 008C */ lw     $t9, GOT_func_80014670($gp)
+/* 008C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0090 */ sll    $t1, $t0, 1
 /* 0094 */ addiu  $t2, $t2, %lo(data_0)
 /* 0098 */ addu   $t3, $t1, $t2
@@ -145,7 +145,7 @@ glabel AMLevelControl_print
 /* 0180 */ lui    $at, 0x3F80
 /* 0184 */ beql   $t6, $zero, .L1A8
 /* 0188 */ lw     $ra, 0x24($sp)
-/* 018C */ lw     $t9, GOT_func_80035000($gp)
+/* 018C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0190 */ mtc1   $at, $f18
 /* 0194 */ sw     $t7, 0x10($sp)
 /* 0198 */ jalr   $t9

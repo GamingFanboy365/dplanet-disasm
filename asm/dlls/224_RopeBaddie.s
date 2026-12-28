@@ -18,21 +18,21 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80035000, 0x1C
-got_import gDLL_scaledump, 0x20
-got_import func_80031080, 0x24
-got_import func_80023914, 0x28
-got_import func_800311E4, 0x2C
+got_import objDrawModel, 0x1C
+got_import gDLL_partpoints, 0x20
+got_import objRemoveFromGroup, 0x24
+got_import objGetPlayer, 0x28
+got_import objGetGroup, 0x2C
 got_import mathRnd, 0x30
 got_import sqrtf, 0x34
 got_import arctan2f, 0x38
 got_import gDLL_amsfx, 0x3C
-got_import func_80023D30, 0x40
-got_import func_80028D2C, 0x44
+got_import objSetAnim, 0x40
+got_import hitAddExtraObject, 0x44
 got_import D_8008C958, 0x48
 got_import func_800267A4, 0x4C
-got_import func_80022338, 0x50
-got_import func_80014670, 0x54
+got_import objDelete, 0x50
+got_import bitTableSet, 0x54
 dll_gp_relocs
     .word RopeBaddie_func_0
     .word RopeBaddie_ctor
@@ -383,7 +383,7 @@ glabel RopeBaddie_print
 /* 047C */ lw     $t8, 0x50($sp)
 /* 0480 */ bnez   $t7, .L5EC
 /* 0484 */ lui    $at, 0x3F80
-/* 0488 */ lw     $t9, GOT_func_80035000($gp)
+/* 0488 */ lw     $t9, GOT_objDrawModel($gp)
 /* 048C */ mtc1   $at, $f4
 /* 0490 */ sw     $t8, 0x10($sp)
 /* 0494 */ sw     $v0, 0x38($sp)
@@ -397,13 +397,13 @@ glabel RopeBaddie_print
 /* 04B4 */ nop
 /* 04B8 */ bc1fl  .L4EC
 /* 04BC */ lhu    $v0, 0x3B2($s0)
-/* 04C0 */ lw     $t9, GOT_gDLL_scaledump($gp)
+/* 04C0 */ lw     $t9, GOT_gDLL_partpoints($gp)
 /* 04C4 */ or     $a0, $s1, $zero
 /* 04C8 */ addiu  $a1, $zero, 0x52A
 /* 04CC */ lw     $t9, 0x0($t9)
 /* 04D0 */ or     $a2, $zero, $zero
 /* 04D4 */ lw     $t0, 0x0($t9)
-/* 04D8 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
+/* 04D8 */ lw     $t9, 0xC($t0)  # gDLL_partpoints[2]
 /* 04DC */ jalr   $t9
 /* 04E0 */ nop
 /* 04E4 */ lw     $gp, 0x28($sp)
@@ -414,35 +414,35 @@ glabel RopeBaddie_print
 /* 04F4 */ andi   $t2, $v0, 0x20
 /* 04F8 */ beqz   $t2, .L554
 /* 04FC */ nop
-/* 0500 */ lw     $t3, GOT_gDLL_scaledump($gp)
+/* 0500 */ lw     $t3, GOT_gDLL_partpoints($gp)
 /* 0504 */ addiu  $a2, $s0, 0x3E8
 /* 0508 */ sw     $a2, 0x34($sp)
 /* 050C */ lw     $t3, 0x0($t3)
 /* 0510 */ or     $a0, $s1, $zero
 /* 0514 */ addiu  $a1, $zero, 0x330
 /* 0518 */ lw     $t4, 0x0($t3)
-/* 051C */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
+/* 051C */ lw     $t9, 0xC($t4)  # gDLL_partpoints[2]
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lw     $gp, 0x28($sp)
 /* 052C */ lw     $a2, 0x34($sp)
 /* 0530 */ or     $a0, $s1, $zero
-/* 0534 */ lw     $t5, GOT_gDLL_scaledump($gp)
+/* 0534 */ lw     $t5, GOT_gDLL_partpoints($gp)
 /* 0538 */ addiu  $a1, $zero, 0x330
 /* 053C */ lw     $t5, 0x0($t5)
 /* 0540 */ lw     $t6, 0x0($t5)
-/* 0544 */ lw     $t9, 0xC($t6)  # gDLL_scaledump[2]
+/* 0544 */ lw     $t9, 0xC($t6)  # gDLL_partpoints[2]
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ lw     $gp, 0x28($sp)
 .L554:
-/* 0554 */ lw     $t7, GOT_gDLL_scaledump($gp)
+/* 0554 */ lw     $t7, GOT_gDLL_partpoints($gp)
 /* 0558 */ or     $a0, $s1, $zero
 /* 055C */ addiu  $a1, $zero, 0x32F
 /* 0560 */ lw     $t7, 0x0($t7)
 /* 0564 */ addiu  $a2, $s0, 0x3E8
 /* 0568 */ lw     $t8, 0x0($t7)
-/* 056C */ lw     $t9, 0xC($t8)  # gDLL_scaledump[2]
+/* 056C */ lw     $t9, 0xC($t8)  # gDLL_partpoints[2]
 /* 0570 */ jalr   $t9
 /* 0574 */ nop
 /* 0578 */ lw     $gp, 0x28($sp)
@@ -451,24 +451,24 @@ glabel RopeBaddie_print
 /* 0580 */ andi   $t0, $v0, 0x100
 /* 0584 */ beql   $t0, $zero, .L5F0
 /* 0588 */ lw     $ra, 0x2C($sp)
-/* 058C */ lw     $t1, GOT_gDLL_scaledump($gp)
+/* 058C */ lw     $t1, GOT_gDLL_partpoints($gp)
 /* 0590 */ addiu  $a2, $s0, 0x3E8
 /* 0594 */ sw     $a2, 0x34($sp)
 /* 0598 */ lw     $t1, 0x0($t1)
 /* 059C */ or     $a0, $s1, $zero
 /* 05A0 */ addiu  $a1, $zero, 0x333
 /* 05A4 */ lw     $t2, 0x0($t1)
-/* 05A8 */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
+/* 05A8 */ lw     $t9, 0xC($t2)  # gDLL_partpoints[2]
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
 /* 05B4 */ lw     $gp, 0x28($sp)
 /* 05B8 */ lw     $a2, 0x34($sp)
 /* 05BC */ or     $a0, $s1, $zero
-/* 05C0 */ lw     $t3, GOT_gDLL_scaledump($gp)
+/* 05C0 */ lw     $t3, GOT_gDLL_partpoints($gp)
 /* 05C4 */ addiu  $a1, $zero, 0x334
 /* 05C8 */ lw     $t3, 0x0($t3)
 /* 05CC */ lw     $t4, 0x0($t3)
-/* 05D0 */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
+/* 05D0 */ lw     $t9, 0xC($t4)  # gDLL_partpoints[2]
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
 /* 05DC */ lhu    $t5, 0x3B2($s0)
@@ -492,7 +492,7 @@ glabel RopeBaddie_free
 /* 0610 */ sw     $ra, 0x1C($sp)
 /* 0614 */ sw     $gp, 0x18($sp)
 /* 0618 */ sw     $a1, 0x2C($sp)
-/* 061C */ lw     $t9, GOT_func_80031080($gp)
+/* 061C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0620 */ lw     $t6, 0xB8($a0)
 /* 0624 */ sw     $a0, 0x28($sp)
 /* 0628 */ addiu  $a1, $zero, 0x4
@@ -583,7 +583,7 @@ glabel RopeBaddie_func_694
 /* 075C */ lw     $gp, 0x30($sp)
 /* 0760 */ addiu  $t6, $zero, 0x2
 /* 0764 */ sb     $t6, 0x3B4($s0)
-/* 0768 */ lw     $t9, GOT_func_80023914($gp)
+/* 0768 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 076C */ jalr   $t9
 /* 0770 */ nop
 /* 0774 */ lw     $t7, 0x48($sp)
@@ -697,7 +697,7 @@ glabel RopeBaddie_func_8CC
 /* 08F8 */ sw     $s2, 0x2C($sp)
 /* 08FC */ sw     $s1, 0x28($sp)
 /* 0900 */ sw     $s0, 0x24($sp)
-/* 0904 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0904 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0908 */ lw     $s0, 0xB8($s3)
 /* 090C */ addiu  $a0, $zero, 0x19
 /* 0910 */ jalr   $t9
@@ -1100,7 +1100,7 @@ glabel RopeBaddie_func_EA0
 /* 0ED8 */ or     $a0, $s2, $zero
 /* 0EDC */ beqz   $t6, .LF00
 /* 0EE0 */ lw     $s0, 0x3F4($v0)
-/* 0EE4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0EE4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0EE8 */ or     $a1, $zero, $zero
 /* 0EEC */ addiu  $a2, $zero, 0x0
 /* 0EF0 */ jalr   $t9
@@ -1245,7 +1245,7 @@ glabel RopeBaddie_func_10C4
 /* 10FC */ or     $a0, $s2, $zero
 /* 1100 */ beqz   $t6, .L1124
 /* 1104 */ lw     $s0, 0x3F4($v0)
-/* 1108 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1108 */ lw     $t9, GOT_objSetAnim($gp)
 /* 110C */ or     $a1, $zero, $zero
 /* 1110 */ addiu  $a2, $zero, 0x0
 /* 1114 */ jalr   $t9
@@ -1335,7 +1335,7 @@ glabel RopeBaddie_func_1218
 /* 1250 */ or     $a0, $s2, $zero
 /* 1254 */ beqz   $t6, .L1278
 /* 1258 */ lw     $s0, 0x3F4($v0)
-/* 125C */ lw     $t9, GOT_func_80023D30($gp)
+/* 125C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1260 */ addiu  $a1, $zero, 0x3
 /* 1264 */ addiu  $a2, $zero, 0x0
 /* 1268 */ jalr   $t9
@@ -1539,7 +1539,7 @@ glabel RopeBaddie_func_1514
 /* 1550 */ lb     $t9, 0x272($t8)
 /* 1554 */ beqz   $t9, .L157C
 /* 1558 */ nop
-/* 155C */ lw     $t9, GOT_func_80023D30($gp)
+/* 155C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1560 */ addiu  $a1, $zero, 0x2
 /* 1564 */ addiu  $a2, $zero, 0x0
 /* 1568 */ jalr   $t9
@@ -1590,7 +1590,7 @@ glabel RopeBaddie_func_15D0
 /* 160C */ lb     $t9, 0x272($t8)
 /* 1610 */ beqz   $t9, .L1638
 /* 1614 */ nop
-/* 1618 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1618 */ lw     $t9, GOT_objSetAnim($gp)
 /* 161C */ addiu  $a1, $zero, 0x5
 /* 1620 */ addiu  $a2, $zero, 0x0
 /* 1624 */ jalr   $t9
@@ -1641,7 +1641,7 @@ glabel RopeBaddie_func_168C
 /* 16C8 */ lb     $t9, 0x272($t8)
 /* 16CC */ beqz   $t9, .L16F4
 /* 16D0 */ nop
-/* 16D4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 16D4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 16D8 */ addiu  $a1, $zero, 0x6
 /* 16DC */ addiu  $a2, $zero, 0x0
 /* 16E0 */ jalr   $t9
@@ -1702,7 +1702,7 @@ glabel RopeBaddie_func_1768
 /* 17B0 */ addiu  $t8, $zero, 0x1
 /* 17B4 */ or     $a0, $s0, $zero
 /* 17B8 */ sb     $t8, 0x60($t9)
-/* 17BC */ lw     $t9, GOT_func_80028D2C($gp)
+/* 17BC */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 17C0 */ jalr   $t9
 /* 17C4 */ nop
 /* 17C8 */ lw     $gp, 0x28($sp)
@@ -1718,7 +1718,7 @@ glabel RopeBaddie_func_1768
 /* 17F0 */ or     $a0, $s0, $zero
 /* 17F4 */ beqz   $t0, .L1848
 /* 17F8 */ nop
-/* 17FC */ lw     $t9, GOT_func_80023D30($gp)
+/* 17FC */ lw     $t9, GOT_objSetAnim($gp)
 /* 1800 */ addiu  $a1, $zero, 0x1
 /* 1804 */ addiu  $a2, $zero, 0x0
 /* 1808 */ jalr   $t9
@@ -1731,7 +1731,7 @@ glabel RopeBaddie_func_1768
 /* 1820 */ or     $a0, $s0, $zero
 /* 1824 */ beqz   $t1, .L1848
 /* 1828 */ nop
-/* 182C */ lw     $t9, GOT_func_80023D30($gp)
+/* 182C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1830 */ addiu  $a1, $zero, 0x4
 /* 1834 */ addiu  $a2, $zero, 0x0
 /* 1838 */ jalr   $t9
@@ -1833,7 +1833,7 @@ glabel RopeBaddie_func_1974
 /* 19A8 */ lb     $v1, 0x272($s0)
 /* 19AC */ beqz   $v1, .L19D8
 /* 19B0 */ nop
-/* 19B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 19B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 19B8 */ addiu  $a2, $zero, 0x0
 /* 19BC */ or     $a3, $zero, $zero
 /* 19C0 */ jalr   $t9
@@ -1920,7 +1920,7 @@ glabel RopeBaddie_func_1AA4
 /* 1ADC */ lb     $t8, 0x272($s0)
 /* 1AE0 */ beqz   $t8, .L1B04
 /* 1AE4 */ nop
-/* 1AE8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1AE8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1AEC */ addiu  $a1, $zero, 0x8
 /* 1AF0 */ addiu  $a2, $zero, 0x0
 /* 1AF4 */ jalr   $t9
@@ -2011,7 +2011,7 @@ glabel RopeBaddie_func_1BAC
 /* 1C38 */ lw     $gp, 0x28($sp)
 /* 1C3C */ beqz   $t0, .L1C6C
 /* 1C40 */ lw     $v0, 0x34($sp)
-/* 1C44 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1C44 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1C48 */ mfc1   $a2, $f0
 /* 1C4C */ lw     $a0, 0x38($sp)
 /* 1C50 */ addiu  $a1, $zero, 0x2
@@ -2429,7 +2429,7 @@ glabel RopeBaddie_func_219C
 /* 2230 */ lw     $t3, 0x4C($a0)
 /* 2234 */ bnez   $t3, .L224C
 /* 2238 */ nop
-/* 223C */ lw     $t9, GOT_func_80022338($gp)
+/* 223C */ lw     $t9, GOT_objDelete($gp)
 /* 2240 */ jalr   $t9
 /* 2244 */ nop
 /* 2248 */ lw     $gp, 0x18($sp)
@@ -2455,7 +2455,7 @@ glabel RopeBaddie_func_2264
 /* 2288 */ beql   $t6, $zero, .L22CC
 /* 228C */ or     $v0, $zero, $zero
 /* 2290 */ sb     $zero, 0x3B4($v0)
-/* 2294 */ lw     $t9, GOT_func_80014670($gp)
+/* 2294 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2298 */ lh     $a0, 0x39E($v0)
 /* 229C */ sw     $v0, 0x24($sp)
 /* 22A0 */ jalr   $t9
@@ -2463,7 +2463,7 @@ glabel RopeBaddie_func_2264
 /* 22A8 */ lw     $gp, 0x18($sp)
 /* 22AC */ lw     $v0, 0x24($sp)
 /* 22B0 */ addiu  $a1, $zero, 0x1
-/* 22B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 22B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 22B8 */ lh     $a0, 0x39C($v0)
 /* 22BC */ jalr   $t9
 /* 22C0 */ nop

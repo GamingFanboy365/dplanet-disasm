@@ -6,13 +6,15 @@
 
 .section .text, "ax"
 
-glabel func_800849F0
+/* libultra: debugger request that only answers -1. */
+glabel __rmonPanic
     /* 855F0 800849F0 AFA40000 */  sw         $a0, 0x0($sp)
     /* 855F4 800849F4 03E00008 */  jr         $ra
     /* 855F8 800849F8 2402FFFF */   addiu     $v0, $zero, -0x1
-endlabel func_800849F0
+endlabel __rmonPanic
 
-glabel func_800849FC
+/* libultra: calls the debugger function by its number (below 0x35). */
+glabel __rmonExecute
     /* 855FC 800849FC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 85600 80084A00 AFA40028 */  sw         $a0, 0x28($sp)
     /* 85604 80084A04 8FAE0028 */  lw         $t6, 0x28($sp)
@@ -43,7 +45,7 @@ glabel func_800849FC
     /* 85664 80084A64 914B0004 */  lbu        $t3, 0x4($t2)
     /* 85668 80084A68 A7A9001E */  sh         $t1, 0x1E($sp)
     /* 8566C 80084A6C 24060001 */  addiu      $a2, $zero, 0x1
-    /* 85670 80084A70 0C0223FE */  jal        func_80088FF8
+    /* 85670 80084A70 0C0223FE */  jal        __rmonSendReply
     /* 85674 80084A74 A3AB001C */   sb        $t3, 0x1C($sp)
   .L80084A78:
     /* 85678 80084A78 8FA20024 */  lw         $v0, 0x24($sp)
@@ -52,5 +54,5 @@ glabel func_800849FC
     /* 85680 80084A80 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 85684 80084A84 03E00008 */  jr         $ra
     /* 85688 80084A88 00000000 */   nop
-endlabel func_800849FC
+endlabel __rmonExecute
     /* 8568C 80084A8C 00000000 */  nop

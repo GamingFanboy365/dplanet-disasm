@@ -1,30 +1,30 @@
-# DLL 59 (id 0x3B): unk
+# DLL 59 (id 0x3B): minimap (draws the map piece at the player; item 0x57D switches it)
 # text 0x980, rodata 0x10, data 0xCF0, bss 0x0
 .include "dll.inc"
 
 dll_header 2, 1, 1
-dll_ctor   dll59_ctor
-dll_dtor   dll59_dtor
-dll_export dll59_func_E4  # 0
-dll_export dll59_func_148  # 1
+dll_ctor   minimap_ctor
+dll_dtor   minimap_dtor
+dll_export minimapCheckItem  # 0
+dll_export minimapDraw  # 1
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
-got_import func_8003DA40, 0x14
+got_import texFree, 0x14
 got_import gDLL_hud, 0x18
-got_import func_80023914, 0x1C
+got_import objGetPlayer, 0x1C
 got_import func_8002394C, 0x20
-got_import func_80044810, 0x24
-got_import func_800147EC, 0x28
-got_import func_80014670, 0x2C
-got_import func_80004A4C, 0x30
+got_import trackGetMapAt, 0x24
+got_import bitTableGet, 0x28
+got_import bitTableSet, 0x2C
+got_import camGetBarHeight, 0x30
 got_import func_8003825C, 0x34
 dll_gp_relocs
-    .word dll59_ctor
-    .word dll59_dtor
-    .word dll59_func_E4
-    .word dll59_func_148
+    .word minimap_ctor
+    .word minimap_dtor
+    .word minimapCheckItem
+    .word minimapDraw
 dll_data_relocs
     .word data_BF8
     .word data_C00
@@ -60,7 +60,7 @@ dll_got_end
 
 dll_text
 
-glabel dll59_ctor
+glabel minimap_ctor
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -85,7 +85,7 @@ glabel dll59_ctor
 /* 0054 */ jr     $ra
 /* 0058 */ addiu  $sp, $sp, 0x20
 
-glabel dll59_dtor
+glabel minimap_dtor
 /* 005C */ lui    $gp, 0x0
 /* 0060 */ ori    $gp, $gp, 0x0
 /* 0064 */ nop
@@ -97,17 +97,17 @@ glabel dll59_dtor
 /* 007C */ lw     $a0, %lo(data_C)($a0)
 /* 0080 */ beqz   $a0, .L98
 /* 0084 */ nop
-/* 0088 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0088 */ lw     $t9, GOT_texFree($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
 .L98:
-/* 0098 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0098 */ lw     $t9, GOT_texFree($gp)
 /* 009C */ lw     $a0, GOT_data($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ lw     $a0, %lo(data_10)($a0)
 /* 00A8 */ lw     $gp, 0x18($sp)
-/* 00AC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00AC */ lw     $t9, GOT_texFree($gp)
 /* 00B0 */ lw     $a0, GOT_data($gp)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ lw     $a0, %lo(data_14)($a0)
@@ -122,8 +122,9 @@ glabel dll59_dtor
 /* 00DC */ jr     $ra
 /* 00E0 */ addiu  $sp, $sp, 0x20
 
+# Switches the map on or off when item 0x57D was used.
 # export 0
-glabel dll59_func_E4
+glabel minimapCheckItem
 /* 00E4 */ lui    $gp, 0x0
 /* 00E8 */ ori    $gp, $gp, 0x0
 /* 00EC */ nop
@@ -151,8 +152,9 @@ glabel dll59_func_E4
 /* 0140 */ jr     $ra
 /* 0144 */ nop
 
+# Finds the map piece at the player and draws it with marks for player and helper.
 # export 1
-glabel dll59_func_148
+glabel minimapDraw
 /* 0148 */ lui    $gp, 0x0
 /* 014C */ ori    $gp, $gp, 0x0
 /* 0150 */ nop
@@ -163,7 +165,7 @@ glabel dll59_func_148
 /* 0164 */ sw     $s0, 0x28($sp)
 /* 0168 */ sw     $a0, 0x68($sp)
 /* 016C */ sw     $a1, 0x6C($sp)
-/* 0170 */ lw     $t9, GOT_func_80023914($gp)
+/* 0170 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0174 */ sw     $zero, 0x5C($sp)
 /* 0178 */ or     $s1, $zero, $zero
 /* 017C */ sb     $zero, 0x55($sp)
@@ -187,7 +189,7 @@ glabel dll59_func_148
 /* 01C4 */ b      .L1F4
 /* 01C8 */ lbu    $a0, 0xAC($v0)
 .L1CC:
-/* 01CC */ lw     $t9, GOT_func_80044810($gp)
+/* 01CC */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 01D0 */ lwc1   $f12, 0xC($t7)
 /* 01D4 */ lwc1   $f14, 0x14($t7)
 /* 01D8 */ sb     $t1, 0x54($sp)
@@ -274,7 +276,7 @@ glabel dll59_func_148
 /* 0304 */ beql   $at, $zero, .L55C
 /* 0308 */ lbu    $t7, 0x7($t2)
 /* 030C */ lhu    $a0, 0xC($a1)
-/* 0310 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0310 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0314 */ sw     $t4, 0x4C($sp)
 /* 0318 */ sw     $t2, 0x44($sp)
 /* 031C */ sb     $t1, 0x54($sp)
@@ -444,7 +446,7 @@ glabel dll59_func_148
 /* 0568 */ bnez   $at, .L2A0
 /* 056C */ or     $t1, $t6, $zero
 .L570:
-/* 0570 */ lw     $t9, GOT_func_80014670($gp)
+/* 0570 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0574 */ lw     $s0, GOT_data($gp)
 /* 0578 */ addiu  $a0, $zero, 0x57D
 /* 057C */ or     $a1, $s1, $zero
@@ -455,7 +457,7 @@ glabel dll59_func_148
 /* 0590 */ lbu    $t8, %lo(data_4)($t8)
 /* 0594 */ beql   $t8, $zero, .L5B8
 /* 0598 */ sw     $zero, 0x5C($sp)
-/* 059C */ lw     $t9, GOT_func_800147EC($gp)
+/* 059C */ lw     $t9, GOT_bitTableGet($gp)
 /* 05A0 */ addiu  $a0, $zero, 0x58D
 /* 05A4 */ jalr   $t9
 /* 05A8 */ nop
@@ -463,7 +465,7 @@ glabel dll59_func_148
 /* 05B0 */ lw     $gp, 0x30($sp)
 /* 05B4 */ sw     $zero, 0x5C($sp)
 .L5B8:
-/* 05B8 */ lw     $t9, GOT_func_80004A4C($gp)
+/* 05B8 */ lw     $t9, GOT_camGetBarHeight($gp)
 /* 05BC */ jalr   $t9
 /* 05C0 */ nop
 /* 05C4 */ beqz   $v0, .L5DC
@@ -509,7 +511,7 @@ glabel dll59_func_148
 /* 065C */ bnel   $t7, $zero, .L68C
 /* 0660 */ lw     $t8, 0x5C($sp)
 .L664:
-/* 0664 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0664 */ lw     $t9, GOT_texFree($gp)
 /* 0668 */ or     $a0, $a1, $zero
 /* 066C */ jalr   $t9
 /* 0670 */ nop

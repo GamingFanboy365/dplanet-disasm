@@ -15,21 +15,21 @@ dll_export LaserBeam_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
 got_import sinCosF_B, 0x1C
 got_import sinCosF_A, 0x20
-got_import func_800311E4, 0x24
+got_import objGetGroup, 0x24
 got_import mtxfTransformPoint, 0x28
 got_import sqrtf, 0x2C
-got_import func_80023914, 0x30
+got_import objGetPlayer, 0x30
 got_import D_8008C950, 0x34
-got_import func_8003168C, 0x38
-got_import func_800032C4, 0x3C
-got_import func_8003E18C, 0x40
+got_import objSendMessage, 0x38
+got_import camPushTransform, 0x3C
+got_import texSetup, 0x40
 got_import bcopy, 0x44
-got_import func_800418E8, 0x48
+got_import dlTriangles, 0x48
 dll_gp_relocs
     .word LaserBeam_setup
     .word LaserBeam_control
@@ -60,7 +60,7 @@ glabel LaserBeam_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x2C($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
-/* 0038 */ lw     $t9, GOT_func_80031620($gp)
+/* 0038 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 003C */ lw     $t6, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x28($sp)
 /* 0044 */ addiu  $a1, $zero, 0x2
@@ -106,7 +106,7 @@ glabel LaserBeam_control
 /* 00D8 */ addiu  $v1, $zero, 0x1
 /* 00DC */ beq    $a1, $at, .L108
 /* 00E0 */ nop
-/* 00E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E8 */ or     $a0, $a1, $zero
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
@@ -180,7 +180,7 @@ glabel LaserBeam_control
 /* 01EC */ lw     $gp, 0x68($sp)
 /* 01F0 */ mul.s  $f6, $f16, $f28
 /* 01F4 */ addiu  $a0, $zero, 0x6
-/* 01F8 */ lw     $t9, GOT_func_800311E4($gp)
+/* 01F8 */ lw     $t9, GOT_objGetGroup($gp)
 /* 01FC */ mul.s  $f8, $f18, $f0
 /* 0200 */ addiu  $a1, $sp, 0xBC
 /* 0204 */ add.s  $f10, $f6, $f8
@@ -320,7 +320,7 @@ glabel LaserBeam_control
 /* 0408 */ lw     $a0, 0x0($s2)
 /* 040C */ swc1   $f24, 0xF0($sp)
 .L410:
-/* 0410 */ lw     $t9, GOT_func_80023914($gp)
+/* 0410 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ lw     $gp, 0x68($sp)
@@ -447,7 +447,7 @@ glabel LaserBeam_control
 /* 05E8 */ lwc1   $f10, 0x14($a0)
 /* 05EC */ add.s  $f6, $f10, $f8
 /* 05F0 */ swc1   $f6, 0x3C($s4)
-/* 05F4 */ lw     $t9, GOT_func_8003168C($gp)
+/* 05F4 */ lw     $t9, GOT_objSendMessage($gp)
 /* 05F8 */ jalr   $t9
 /* 05FC */ nop
 /* 0600 */ lw     $gp, 0x68($sp)
@@ -545,14 +545,14 @@ glabel LaserBeam_print
 /* 0744 */ sw     $zero, 0x14($sp)
 /* 0748 */ swc1   $f0, 0x48($sp)
 /* 074C */ sh     $t9, 0x44($sp)
-/* 0750 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0750 */ lw     $t9, GOT_camPushTransform($gp)
 /* 0754 */ swc1   $f10, 0x10($sp)
 /* 0758 */ jalr   $t9
 /* 075C */ nop
 /* 0760 */ lw     $gp, 0x30($sp)
 /* 0764 */ addiu  $t4, $zero, 0x1
 /* 0768 */ sw     $t4, 0x18($sp)
-/* 076C */ lw     $t9, GOT_func_8003E18C($gp)
+/* 076C */ lw     $t9, GOT_texSetup($gp)
 /* 0770 */ or     $a0, $s2, $zero
 /* 0774 */ or     $a1, $zero, $zero
 /* 0778 */ or     $a2, $zero, $zero
@@ -588,7 +588,7 @@ glabel LaserBeam_print
 /* 07F0 */ addu   $t5, $t4, $at
 /* 07F4 */ sw     $t5, 0x4($t1)
 /* 07F8 */ lw     $t6, 0x80($sp)
-/* 07FC */ lw     $t9, GOT_func_800418E8($gp)
+/* 07FC */ lw     $t9, GOT_dlTriangles($gp)
 /* 0800 */ addiu  $a2, $zero, 0x8
 /* 0804 */ lw     $a1, 0x0($t6)
 /* 0808 */ sb     $a3, 0x59($sp)

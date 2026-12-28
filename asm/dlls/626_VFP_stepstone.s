@@ -15,18 +15,18 @@ dll_export VFP_stepstone_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80000450, 0x14
-got_import func_80023914, 0x18
-got_import func_80016298, 0x1C
+got_import bitTableGet, 0x10
+got_import envLightFxStart, 0x14
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceXZ, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_80014670, 0x28
+got_import bitTableSet, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 got_import gDLL_expgfx, 0x34
 got_import func_80060B20, 0x38
-got_import func_8001621C, 0x3C
+got_import vec3fDistance, 0x3C
 dll_gp_relocs
     .word VFP_stepstone_setup
     .word VFP_stepstone_control
@@ -84,7 +84,7 @@ glabel VFP_stepstone_setup
 /* 008C */ lh     $t3, 0x46($s0)
 /* 0090 */ bne    $t3, $at, .LE0
 /* 0094 */ nop
-/* 0098 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0098 */ lw     $t9, GOT_bitTableGet($gp)
 /* 009C */ lh     $a0, 0x10($v0)
 /* 00A0 */ sw     $a1, 0x2C($sp)
 /* 00A4 */ jalr   $t9
@@ -103,7 +103,7 @@ glabel VFP_stepstone_setup
 /* 00D8 */ nop
 /* 00DC */ swc1   $f0, 0x10($s0)
 .LE0:
-/* 00E0 */ lw     $t9, GOT_func_80000450($gp)
+/* 00E0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 00E4 */ or     $a0, $s0, $zero
 /* 00E8 */ or     $a1, $s0, $zero
 /* 00EC */ addiu  $a2, $zero, 0x175
@@ -130,7 +130,7 @@ glabel VFP_stepstone_control
 /* 0134 */ or     $s0, $a0, $zero
 /* 0138 */ sw     $ra, 0x2C($sp)
 /* 013C */ sw     $gp, 0x28($sp)
-/* 0140 */ lw     $t9, GOT_func_80023914($gp)
+/* 0140 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0144 */ lw     $a2, 0x4C($s0)
 /* 0148 */ lw     $t0, 0xB8($s0)
 /* 014C */ sw     $a2, 0x3C($sp)
@@ -203,7 +203,7 @@ glabel VFP_stepstone_control
 /* 0244 */ addiu  $a0, $s0, 0x18
 /* 0248 */ beq    $v1, $t7, .L2F0
 /* 024C */ addiu  $a1, $a3, 0x18
-/* 0250 */ lw     $t9, GOT_func_80016298($gp)
+/* 0250 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0254 */ sw     $a2, 0x3C($sp)
 /* 0258 */ sw     $a3, 0x34($sp)
 /* 025C */ jalr   $t9
@@ -248,7 +248,7 @@ glabel VFP_stepstone_control
 /* 02F4 */ addiu  $a0, $s0, 0x18
 /* 02F8 */ bnel   $v1, $t8, .LA3C
 /* 02FC */ lw     $ra, 0x2C($sp)
-/* 0300 */ lw     $t9, GOT_func_80016298($gp)
+/* 0300 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0304 */ addiu  $a1, $a3, 0x18
 /* 0308 */ sw     $a2, 0x3C($sp)
 /* 030C */ jalr   $t9
@@ -261,7 +261,7 @@ glabel VFP_stepstone_control
 /* 0328 */ lw     $t0, 0x38($sp)
 /* 032C */ bc1fl  .LA3C
 /* 0330 */ lw     $ra, 0x2C($sp)
-/* 0334 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0334 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0338 */ addiu  $a0, $zero, 0x4EB
 /* 033C */ sw     $a2, 0x3C($sp)
 /* 0340 */ jalr   $t9
@@ -310,7 +310,7 @@ glabel VFP_stepstone_control
 /* 03E8 */ b      .LA38
 /* 03EC */ sh     $v1, 0xE($t0)
 .L3F0:
-/* 03F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03F4 */ addiu  $a0, $zero, 0x507
 /* 03F8 */ sw     $t0, 0x38($sp)
 /* 03FC */ jalr   $t9
@@ -318,7 +318,7 @@ glabel VFP_stepstone_control
 /* 0404 */ lw     $gp, 0x28($sp)
 /* 0408 */ beqz   $v0, .L53C
 /* 040C */ lw     $t0, 0x38($sp)
-/* 0410 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0410 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0414 */ addiu  $a0, $zero, 0x508
 /* 0418 */ sw     $t0, 0x38($sp)
 /* 041C */ jalr   $t9
@@ -326,7 +326,7 @@ glabel VFP_stepstone_control
 /* 0424 */ lw     $gp, 0x28($sp)
 /* 0428 */ beqz   $v0, .L53C
 /* 042C */ lw     $t0, 0x38($sp)
-/* 0430 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0430 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0434 */ addiu  $a0, $zero, 0x509
 /* 0438 */ sw     $t0, 0x38($sp)
 /* 043C */ jalr   $t9
@@ -334,7 +334,7 @@ glabel VFP_stepstone_control
 /* 0444 */ lw     $gp, 0x28($sp)
 /* 0448 */ beqz   $v0, .L53C
 /* 044C */ lw     $t0, 0x38($sp)
-/* 0450 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0450 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0454 */ addiu  $a0, $zero, 0x50A
 /* 0458 */ sw     $t0, 0x38($sp)
 /* 045C */ jalr   $t9
@@ -342,7 +342,7 @@ glabel VFP_stepstone_control
 /* 0464 */ lw     $gp, 0x28($sp)
 /* 0468 */ beqz   $v0, .L53C
 /* 046C */ lw     $t0, 0x38($sp)
-/* 0470 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0470 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0474 */ addiu  $a0, $zero, 0x4EE
 /* 0478 */ sw     $t0, 0x38($sp)
 /* 047C */ jalr   $t9
@@ -363,13 +363,13 @@ glabel VFP_stepstone_control
 /* 04B8 */ lw     $gp, 0x28($sp)
 /* 04BC */ addiu  $a0, $zero, 0x4EE
 /* 04C0 */ addiu  $a1, $zero, 0x1
-/* 04C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 04C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x28($sp)
 /* 04D4 */ lw     $t0, 0x38($sp)
 .L4D8:
-/* 04D8 */ lw     $t9, GOT_func_80000450($gp)
+/* 04D8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 04DC */ or     $a0, $s0, $zero
 /* 04E0 */ or     $a1, $s0, $zero
 /* 04E4 */ addiu  $a2, $zero, 0x176
@@ -381,7 +381,7 @@ glabel VFP_stepstone_control
 /* 04FC */ lw     $gp, 0x28($sp)
 /* 0500 */ or     $a0, $s0, $zero
 /* 0504 */ or     $a1, $s0, $zero
-/* 0508 */ lw     $t9, GOT_func_80000450($gp)
+/* 0508 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 050C */ addiu  $a2, $zero, 0x177
 /* 0510 */ or     $a3, $zero, $zero
 /* 0514 */ sw     $zero, 0x10($sp)
@@ -395,7 +395,7 @@ glabel VFP_stepstone_control
 /* 0534 */ b      .LA38
 /* 0538 */ sh     $t3, 0x14($t0)
 .L53C:
-/* 053C */ lw     $t9, GOT_func_800147EC($gp)
+/* 053C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0540 */ addiu  $a0, $zero, 0x4EB
 /* 0544 */ sw     $t0, 0x38($sp)
 /* 0548 */ jalr   $t9
@@ -429,7 +429,7 @@ glabel VFP_stepstone_control
 /* 05B4 */ b      .LA38
 /* 05B8 */ sh     $zero, 0x14($t0)
 .L5BC:
-/* 05BC */ lw     $t9, GOT_func_80016298($gp)
+/* 05BC */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 05C0 */ sw     $a2, 0x3C($sp)
 /* 05C4 */ sw     $a3, 0x34($sp)
 /* 05C8 */ jalr   $t9
@@ -578,7 +578,7 @@ glabel VFP_stepstone_control
 .L7F4:
 /* 07F4 */ sh     $t4, 0x14($t0)
 .L7F8:
-/* 07F8 */ lw     $t9, GOT_func_80016298($gp)
+/* 07F8 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 07FC */ addiu  $a0, $s0, 0x18
 /* 0800 */ addiu  $a1, $a3, 0x18
 /* 0804 */ jalr   $t9
@@ -614,7 +614,7 @@ glabel VFP_stepstone_control
 /* 0878 */ lw     $a3, 0x34($sp)
 /* 087C */ sw     $zero, 0x8($t0)
 .L880:
-/* 0880 */ lw     $t9, GOT_func_80016298($gp)
+/* 0880 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0884 */ addiu  $a0, $s0, 0x18
 /* 0888 */ addiu  $a1, $a3, 0x18
 /* 088C */ jalr   $t9
@@ -674,7 +674,7 @@ glabel VFP_stepstone_control
 /* 095C */ lw     $a3, 0x34($sp)
 /* 0960 */ sw     $zero, 0x8($t0)
 .L964:
-/* 0964 */ lw     $t9, GOT_func_80016298($gp)
+/* 0964 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0968 */ addiu  $a0, $s0, 0x18
 /* 096C */ addiu  $a1, $a3, 0x18
 /* 0970 */ jalr   $t9
@@ -712,7 +712,7 @@ glabel VFP_stepstone_control
 /* 09EC */ lw     $a3, 0x34($sp)
 /* 09F0 */ sw     $zero, 0x8($t0)
 .L9F4:
-/* 09F4 */ lw     $t9, GOT_func_80016298($gp)
+/* 09F4 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 09F8 */ addiu  $a0, $s0, 0x18
 /* 09FC */ addiu  $a1, $a3, 0x18
 /* 0A00 */ jalr   $t9
@@ -756,7 +756,7 @@ glabel VFP_stepstone_print
 /* 0A78 */ lui    $at, 0x3F80
 /* 0A7C */ beql   $t6, $zero, .LAA0
 /* 0A80 */ lw     $ra, 0x24($sp)
-/* 0A84 */ lw     $t9, GOT_func_80035000($gp)
+/* 0A84 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0A88 */ mtc1   $at, $f18
 /* 0A8C */ sw     $t7, 0x10($sp)
 /* 0A90 */ jalr   $t9
@@ -801,7 +801,7 @@ glabel VFP_stepstone_free
 /* 0B1C */ lw     $gp, 0x20($sp)
 /* 0B20 */ sw     $zero, 0x8($t3)
 .LB24:
-/* 0B24 */ lw     $t9, GOT_func_80000450($gp)
+/* 0B24 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0B28 */ lw     $a0, 0x30($sp)
 /* 0B2C */ or     $a2, $zero, $zero
 /* 0B30 */ or     $a3, $zero, $zero
@@ -841,7 +841,7 @@ glabel VFP_stepstone_func_B7C
 /* 0B98 */ sw     $gp, 0x30($sp)
 /* 0B9C */ sw     $s0, 0x28($sp)
 /* 0BA0 */ lw     $t6, 0x4C($s1)
-/* 0BA4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0BA4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BA8 */ sw     $t6, 0x4C($sp)
 /* 0BAC */ jalr   $t9
 /* 0BB0 */ lw     $s0, 0xB8($s1)
@@ -865,24 +865,24 @@ glabel VFP_stepstone_func_B7C
 /* 0BF4 */ addiu  $a0, $a0, %lo(ro_0)
 /* 0BF8 */ lw     $gp, 0x30($sp)
 /* 0BFC */ addiu  $a0, $zero, 0x507
-/* 0C00 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C00 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C04 */ jalr   $t9
 /* 0C08 */ nop
 /* 0C0C */ beqz   $v0, .LD18
 /* 0C10 */ lw     $gp, 0x30($sp)
-/* 0C14 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C14 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C18 */ addiu  $a0, $zero, 0x508
 /* 0C1C */ jalr   $t9
 /* 0C20 */ nop
 /* 0C24 */ beqz   $v0, .LD18
 /* 0C28 */ lw     $gp, 0x30($sp)
-/* 0C2C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C2C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C30 */ addiu  $a0, $zero, 0x509
 /* 0C34 */ jalr   $t9
 /* 0C38 */ nop
 /* 0C3C */ beqz   $v0, .LD18
 /* 0C40 */ lw     $gp, 0x30($sp)
-/* 0C44 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C44 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C48 */ addiu  $a0, $zero, 0x50A
 /* 0C4C */ jalr   $t9
 /* 0C50 */ nop
@@ -891,7 +891,7 @@ glabel VFP_stepstone_func_B7C
 /* 0C5C */ lh     $t8, 0xE($s0)
 /* 0C60 */ bnez   $t8, .LD18
 /* 0C64 */ nop
-/* 0C68 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C68 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C6C */ addiu  $a0, $zero, 0x4EE
 /* 0C70 */ jalr   $t9
 /* 0C74 */ nop
@@ -909,12 +909,12 @@ glabel VFP_stepstone_func_B7C
 /* 0CA4 */ lw     $gp, 0x30($sp)
 /* 0CA8 */ addiu  $a0, $zero, 0x4EE
 /* 0CAC */ addiu  $a1, $zero, 0x1
-/* 0CB0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0CB0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0CB4 */ jalr   $t9
 /* 0CB8 */ nop
 /* 0CBC */ lw     $gp, 0x30($sp)
 .LCC0:
-/* 0CC0 */ lw     $t9, GOT_func_80000450($gp)
+/* 0CC0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0CC4 */ or     $a0, $s1, $zero
 /* 0CC8 */ or     $a1, $s1, $zero
 /* 0CCC */ addiu  $a2, $zero, 0x176
@@ -925,7 +925,7 @@ glabel VFP_stepstone_func_B7C
 /* 0CE0 */ lw     $gp, 0x30($sp)
 /* 0CE4 */ or     $a0, $s1, $zero
 /* 0CE8 */ or     $a1, $s1, $zero
-/* 0CEC */ lw     $t9, GOT_func_80000450($gp)
+/* 0CEC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0CF0 */ addiu  $a2, $zero, 0x177
 /* 0CF4 */ or     $a3, $zero, $zero
 /* 0CF8 */ sw     $zero, 0x10($sp)
@@ -937,7 +937,7 @@ glabel VFP_stepstone_func_B7C
 /* 0D10 */ sh     $t1, 0xE($s0)
 /* 0D14 */ sh     $t2, 0x14($s0)
 .LD18:
-/* 0D18 */ lw     $t9, GOT_func_80016298($gp)
+/* 0D18 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0D1C */ lw     $a1, 0x44($sp)
 /* 0D20 */ addiu  $a0, $s1, 0x18
 /* 0D24 */ jalr   $t9
@@ -1253,7 +1253,7 @@ glabel VFP_stepstone_func_11AC
 /* 11B8 */ addiu  $sp, $sp, -0x48
 /* 11BC */ sw     $ra, 0x2C($sp)
 /* 11C0 */ sw     $gp, 0x28($sp)
-/* 11C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 11C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 11C8 */ lw     $a3, 0x4C($a0)
 /* 11CC */ lw     $v1, 0xB8($a0)
 /* 11D0 */ sw     $a0, 0x48($sp)
@@ -1282,7 +1282,7 @@ glabel VFP_stepstone_func_11AC
 .L1228:
 /* 1228 */ beqz   $v0, .L171C
 /* 122C */ addiu  $a0, $t0, 0x18
-/* 1230 */ lw     $t9, GOT_func_80016298($gp)
+/* 1230 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 1234 */ addiu  $a1, $a2, 0x18
 /* 1238 */ sw     $v1, 0x40($sp)
 /* 123C */ sw     $a2, 0x3C($sp)
@@ -1316,7 +1316,7 @@ glabel VFP_stepstone_func_11AC
 /* 12A8 */ b      .L171C
 /* 12AC */ sh     $t7, 0xE($v1)
 .L12B0:
-/* 12B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 12B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 12B4 */ lh     $a0, 0x10($v1)
 /* 12B8 */ sw     $v1, 0x40($sp)
 /* 12BC */ jalr   $t9
@@ -1627,13 +1627,13 @@ glabel VFP_stepstone_func_172C
 /* 1740 */ or     $s0, $a0, $zero
 /* 1744 */ sw     $ra, 0x1C($sp)
 /* 1748 */ sw     $gp, 0x18($sp)
-/* 174C */ lw     $t9, GOT_func_80023914($gp)
+/* 174C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1750 */ lw     $t6, 0xB8($s0)
 /* 1754 */ jalr   $t9
 /* 1758 */ sw     $t6, 0x2C($sp)
 /* 175C */ beqz   $v0, .L1820
 /* 1760 */ lw     $gp, 0x18($sp)
-/* 1764 */ lw     $t9, GOT_func_8001621C($gp)
+/* 1764 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 1768 */ addiu  $a0, $s0, 0x18
 /* 176C */ addiu  $a1, $v0, 0x18
 /* 1770 */ jalr   $t9
@@ -1645,7 +1645,7 @@ glabel VFP_stepstone_func_172C
 /* 1788 */ nop
 /* 178C */ bc1fl  .L17D8
 /* 1790 */ lw     $t0, 0x4C($s0)
-/* 1794 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1794 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1798 */ lh     $a0, 0x12($v0)
 /* 179C */ jalr   $t9
 /* 17A0 */ nop
@@ -1664,7 +1664,7 @@ glabel VFP_stepstone_func_172C
 .L17D4:
 /* 17D4 */ lw     $t0, 0x4C($s0)
 .L17D8:
-/* 17D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 17D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 17DC */ lw     $v0, 0x2C($sp)
 /* 17E0 */ sw     $t0, 0x24($sp)
 /* 17E4 */ jalr   $t9

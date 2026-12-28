@@ -15,11 +15,11 @@ dll_export CFBigDoorSwitch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80014670, 0x1C
-got_import func_80035000, 0x20
+got_import bitTableSet, 0x1C
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word CFBigDoorSwitch_setup
     .word CFBigDoorSwitch_control
@@ -60,7 +60,7 @@ glabel CFBigDoorSwitch_setup
 /* 0058 */ sh     $t9, 0x58($v0)
 .L5C:
 /* 005C */ lw     $t0, 0xB8($a2)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ sw     $t0, 0x24($sp)
 /* 0068 */ lh     $a0, 0x1E($a1)
 /* 006C */ jalr   $t9
@@ -69,7 +69,7 @@ glabel CFBigDoorSwitch_setup
 /* 0078 */ lw     $gp, 0x18($sp)
 /* 007C */ lw     $a1, 0x2C($sp)
 /* 0080 */ sb     $v0, 0x2($t1)
-/* 0084 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0084 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0088 */ lh     $a0, 0x20($a1)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
@@ -95,7 +95,7 @@ glabel CFBigDoorSwitch_control
 /* 00D4 */ sw     $gp, 0x20($sp)
 /* 00D8 */ sw     $s2, 0x1C($sp)
 /* 00DC */ sw     $s0, 0x14($sp)
-/* 00E0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 00E0 */ lw     $t9, GOT_objGetHit($gp)
 /* 00E4 */ lw     $s0, 0xB8($s1)
 /* 00E8 */ lw     $s2, 0x4C($s1)
 /* 00EC */ or     $a0, $s1, $zero
@@ -108,7 +108,7 @@ glabel CFBigDoorSwitch_control
 /* 0108 */ andi   $t7, $t6, 0x1
 /* 010C */ beql   $t7, $zero, .L194
 /* 0110 */ lbu    $t5, 0x1($s0)
-/* 0114 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0114 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0118 */ lh     $a0, 0x1E($s2)
 /* 011C */ jalr   $t9
 /* 0120 */ nop
@@ -129,7 +129,7 @@ glabel CFBigDoorSwitch_control
 /* 015C */ lw     $gp, 0x20($sp)
 /* 0160 */ xori   $t2, $t1, 0x1
 /* 0164 */ sb     $t2, 0x0($s0)
-/* 0168 */ lw     $t9, GOT_func_80014670($gp)
+/* 0168 */ lw     $t9, GOT_bitTableSet($gp)
 /* 016C */ lh     $a0, 0x20($s2)
 /* 0170 */ andi   $a1, $t2, 0xFF
 /* 0174 */ jalr   $t9
@@ -167,7 +167,7 @@ glabel CFBigDoorSwitch_control
 /* 01F0 */ andi   $t3, $t2, 0xFFFE
 /* 01F4 */ sb     $t3, 0x1($s0)
 .L1F8:
-/* 01F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01FC */ lh     $a0, 0x20($s2)
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
@@ -175,7 +175,7 @@ glabel CFBigDoorSwitch_control
 /* 020C */ lw     $gp, 0x20($sp)
 /* 0210 */ beql   $v0, $t4, .L240
 /* 0214 */ lw     $ra, 0x24($sp)
-/* 0218 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0218 */ lw     $t9, GOT_bitTableGet($gp)
 /* 021C */ lh     $a0, 0x20($s2)
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
@@ -211,7 +211,7 @@ glabel CFBigDoorSwitch_print
 /* 0280 */ lui    $at, 0x3F80
 /* 0284 */ beql   $t6, $zero, .L2A8
 /* 0288 */ lw     $ra, 0x24($sp)
-/* 028C */ lw     $t9, GOT_func_80035000($gp)
+/* 028C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0290 */ mtc1   $at, $f18
 /* 0294 */ sw     $t7, 0x10($sp)
 /* 0298 */ jalr   $t9

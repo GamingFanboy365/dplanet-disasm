@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800670D0
+/* libultra audio: posts the tempo meta event (0xFF 0x51). */
+glabel n_alSeqpSetTempo
     /* 67CD0 800670D0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67CD4 800670D4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67CD8 800670D8 AFA40028 */  sw         $a0, 0x28($sp)
@@ -33,7 +34,7 @@ glabel func_800670D0
     /* 67D2C 8006712C 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67D30 80067130 00003025 */  or         $a2, $zero, $zero
     /* 67D34 80067134 00003825 */  or         $a3, $zero, $zero
-    /* 67D38 80067138 0C01AE9C */  jal        func_8006BA70
+    /* 67D38 80067138 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67D3C 8006713C 24840048 */   addiu     $a0, $a0, 0x48
     /* 67D40 80067140 10000001 */  b          .L80067148
     /* 67D44 80067144 00000000 */   nop
@@ -42,6 +43,6 @@ glabel func_800670D0
     /* 67D4C 8006714C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67D50 80067150 03E00008 */  jr         $ra
     /* 67D54 80067154 00000000 */   nop
-endlabel func_800670D0
+endlabel n_alSeqpSetTempo
     /* 67D58 80067158 00000000 */  nop
     /* 67D5C 8006715C 00000000 */  nop

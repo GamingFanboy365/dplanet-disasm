@@ -15,13 +15,13 @@ dll_export KD_Sequences_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031080, 0x24
-got_import func_8004D1D4, 0x28
+got_import objDrawModel, 0x20
+got_import objRemoveFromGroup, 0x24
+got_import mapWarp, 0x28
 dll_gp_relocs
     .word KD_Sequences_setup
     .word KD_Sequences_control
@@ -74,7 +74,7 @@ glabel KD_Sequences_setup
 /* 0080 */ nop
 /* 0084 */ sb     $zero, 0xAD($a2)
 .L88:
-/* 0088 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0088 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 008C */ sw     $v1, 0x24($sp)
 /* 0090 */ sw     $a2, 0x28($sp)
 /* 0094 */ jalr   $t9
@@ -88,7 +88,7 @@ glabel KD_Sequences_setup
 /* 00B4 */ addiu  $at, $zero, -0x1
 /* 00B8 */ beql   $a0, $at, .L10C
 /* 00BC */ sb     $zero, 0x1($v1)
-/* 00C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C4 */ sw     $v1, 0x24($sp)
 /* 00C8 */ sw     $a2, 0x28($sp)
 /* 00CC */ jalr   $t9
@@ -140,7 +140,7 @@ glabel KD_Sequences_control
 /* 0170 */ andi   $t9, $v0, 0x4
 /* 0174 */ bnel   $t9, $zero, .L1D8
 /* 0178 */ andi   $t2, $v1, 0xFFFB
-/* 017C */ lw     $t9, GOT_func_80014670($gp)
+/* 017C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0180 */ lh     $a0, 0x1A($s0)
 /* 0184 */ sw     $a3, 0x24($sp)
 /* 0188 */ jalr   $t9
@@ -152,7 +152,7 @@ glabel KD_Sequences_control
 .L1A0:
 /* 01A0 */ beql   $t0, $zero, .L1CC
 /* 01A4 */ ori    $t1, $v1, 0x1
-/* 01A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01AC */ lh     $a0, 0x18($s0)
 /* 01B0 */ sw     $a3, 0x24($sp)
 /* 01B4 */ jalr   $t9
@@ -173,7 +173,7 @@ glabel KD_Sequences_control
 .L1E4:
 /* 01E4 */ bnez   $t3, .L2B8
 /* 01E8 */ andi   $t2, $v1, 0x2
-/* 01EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F0 */ lh     $a0, 0x18($s0)
 /* 01F4 */ sw     $a3, 0x24($sp)
 /* 01F8 */ jalr   $t9
@@ -185,7 +185,7 @@ glabel KD_Sequences_control
 /* 0210 */ ori    $t5, $t4, 0x1
 /* 0214 */ sb     $t5, 0x0($a3)
 .L218:
-/* 0218 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0218 */ lw     $t9, GOT_bitTableGet($gp)
 /* 021C */ lh     $a0, 0x1A($s0)
 /* 0220 */ sw     $a3, 0x24($sp)
 /* 0224 */ jalr   $t9
@@ -219,7 +219,7 @@ glabel KD_Sequences_control
 /* 0290 */ andi   $t1, $v0, 0xA
 /* 0294 */ bnel   $t1, $zero, .L3A8
 /* 0298 */ lw     $ra, 0x1C($sp)
-/* 029C */ lw     $t9, GOT_func_80014670($gp)
+/* 029C */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A0 */ lh     $a0, 0x18($s0)
 /* 02A4 */ addiu  $a1, $zero, 0x1
 /* 02A8 */ jalr   $t9
@@ -278,7 +278,7 @@ glabel KD_Sequences_control
 /* 036C */ andi   $t5, $t4, 0x1
 /* 0370 */ beql   $t5, $zero, .L3A8
 /* 0374 */ lw     $ra, 0x1C($sp)
-/* 0378 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0378 */ lw     $t9, GOT_bitTableGet($gp)
 /* 037C */ lh     $a0, 0x18($s0)
 /* 0380 */ sw     $a3, 0x24($sp)
 /* 0384 */ jalr   $t9
@@ -316,7 +316,7 @@ glabel KD_Sequences_print
 /* 03E4 */ lui    $at, 0x3F80
 /* 03E8 */ beql   $t6, $zero, .L40C
 /* 03EC */ lw     $ra, 0x24($sp)
-/* 03F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03F4 */ mtc1   $at, $f18
 /* 03F8 */ sw     $t7, 0x10($sp)
 /* 03FC */ jalr   $t9
@@ -337,7 +337,7 @@ glabel KD_Sequences_free
 /* 0428 */ sw     $ra, 0x1C($sp)
 /* 042C */ sw     $gp, 0x18($sp)
 /* 0430 */ sw     $a1, 0x24($sp)
-/* 0434 */ lw     $t9, GOT_func_80031080($gp)
+/* 0434 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0438 */ addiu  $a1, $zero, 0x11
 /* 043C */ jalr   $t9
 /* 0440 */ nop
@@ -409,7 +409,7 @@ glabel KD_Sequences_func_47C
 /* 051C */ andi   $t9, $v0, 0x2
 /* 0520 */ beqz   $t9, .L544
 /* 0524 */ nop
-/* 0528 */ lw     $t9, GOT_func_80014670($gp)
+/* 0528 */ lw     $t9, GOT_bitTableSet($gp)
 /* 052C */ lh     $a0, 0x18($s2)
 /* 0530 */ addiu  $a1, $zero, 0x1
 /* 0534 */ jalr   $t9
@@ -423,7 +423,7 @@ glabel KD_Sequences_func_47C
 .L550:
 /* 0550 */ beql   $v0, $zero, .L578
 /* 0554 */ addu   $v0, $v1, $s0
-/* 0558 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0558 */ lw     $t9, GOT_mapWarp($gp)
 /* 055C */ or     $a0, $v0, $zero
 /* 0560 */ or     $a1, $zero, $zero
 /* 0564 */ jalr   $t9

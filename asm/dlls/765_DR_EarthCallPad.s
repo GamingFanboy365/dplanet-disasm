@@ -16,14 +16,14 @@ dll_export DR_EarthCallPad_func_144  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80022338, 0x14
-got_import func_80031080, 0x18
-got_import func_800147EC, 0x1C
+got_import objAddToGroup, 0x10
+got_import objDelete, 0x14
+got_import objRemoveFromGroup, 0x18
+got_import bitTableGet, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_800233F4, 0x28
-got_import func_800213EC, 0x2C
+got_import objNewPlacement, 0x28
+got_import objCreate, 0x2C
 dll_gp_relocs
     .word DR_EarthCallPad_setup
     .word DR_EarthCallPad_free
@@ -54,7 +54,7 @@ glabel DR_EarthCallPad_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 003C */ addiu  $a1, $zero, 0x3B
 /* 0040 */ sw     $a0, 0x20($sp)
 /* 0044 */ jalr   $t9
@@ -107,7 +107,7 @@ glabel DR_EarthCallPad_free
 /* 00D0 */ lw     $a1, 0x0($v0)
 /* 00D4 */ beqz   $a1, .LF8
 /* 00D8 */ nop
-/* 00DC */ lw     $t9, GOT_func_80022338($gp)
+/* 00DC */ lw     $t9, GOT_objDelete($gp)
 /* 00E0 */ or     $a0, $a1, $zero
 /* 00E4 */ sw     $a2, 0x20($sp)
 /* 00E8 */ jalr   $t9
@@ -115,7 +115,7 @@ glabel DR_EarthCallPad_free
 /* 00F0 */ lw     $gp, 0x18($sp)
 /* 00F4 */ lw     $a2, 0x20($sp)
 .LF8:
-/* 00F8 */ lw     $t9, GOT_func_80031080($gp)
+/* 00F8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 00FC */ or     $a0, $a2, $zero
 /* 0100 */ addiu  $a1, $zero, 0x3B
 /* 0104 */ jalr   $t9
@@ -152,7 +152,7 @@ glabel DR_EarthCallPad_func_144
 /* 015C */ or     $a1, $a0, $zero
 /* 0160 */ lw     $t6, 0xB8($a1)
 /* 0164 */ lw     $v0, 0x4C($a1)
-/* 0168 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0168 */ lw     $t9, GOT_bitTableGet($gp)
 /* 016C */ sw     $t6, 0x20($sp)
 /* 0170 */ lh     $a0, 0x20($v0)
 /* 0174 */ jalr   $t9
@@ -213,7 +213,7 @@ glabel DR_EarthCallPad_func_224
 /* 023C */ sw     $ra, 0x24($sp)
 /* 0240 */ sw     $gp, 0x20($sp)
 /* 0244 */ sw     $a1, 0x2C($sp)
-/* 0248 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0248 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 024C */ addiu  $a0, $zero, 0x2C
 /* 0250 */ addiu  $a1, $zero, 0xD4
 /* 0254 */ jalr   $t9
@@ -238,7 +238,7 @@ glabel DR_EarthCallPad_func_224
 /* 02A0 */ lw     $t9, 0x30($s0)
 /* 02A4 */ lb     $a2, 0xAC($s0)
 /* 02A8 */ sw     $t9, 0x10($sp)
-/* 02AC */ lw     $t9, GOT_func_800213EC($gp)
+/* 02AC */ lw     $t9, GOT_objCreate($gp)
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ lw     $gp, 0x20($sp)

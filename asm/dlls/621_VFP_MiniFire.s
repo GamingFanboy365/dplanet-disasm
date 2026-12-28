@@ -17,12 +17,12 @@ dll_header_end
 dll_got
 got_import gDLL_partfx, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_80058680, 0x18
+got_import hitTrackHeightNearest, 0x18
 got_import D_8008C958, 0x1C
 got_import mathRnd, 0x20
-got_import func_80022338, 0x24
+got_import objDelete, 0x24
 got_import func_8003E9B4, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import func_8003E9D0, 0x30
 got_import gDLL_expgfx, 0x34
 dll_gp_relocs
@@ -128,7 +128,7 @@ glabel VFP_MiniFire_control
 /* 0144 */ nop
 /* 0148 */ bc1fl  .L18C
 /* 014C */ lui    $at, 0xC170
-/* 0150 */ lw     $t9, GOT_func_80058680($gp)
+/* 0150 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 0154 */ lw     $a1, 0xC($s1)
 /* 0158 */ lw     $a2, 0x10($s1)
 /* 015C */ lw     $a3, 0x14($s1)
@@ -411,7 +411,7 @@ glabel VFP_MiniFire_control
 /* 0578 */ nop
 /* 057C */ bc1fl  .L59C
 /* 0580 */ lw     $ra, 0x3C($sp)
-/* 0584 */ lw     $t9, GOT_func_80022338($gp)
+/* 0584 */ lw     $t9, GOT_objDelete($gp)
 /* 0588 */ or     $a0, $s1, $zero
 /* 058C */ jalr   $t9
 /* 0590 */ nop
@@ -458,7 +458,7 @@ glabel VFP_MiniFire_print
 /* 0618 */ lw     $gp, 0x20($sp)
 /* 061C */ lui    $at, 0x3F80
 /* 0620 */ sw     $t9, 0x10($sp)
-/* 0624 */ lw     $t9, GOT_func_80035000($gp)
+/* 0624 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0628 */ mtc1   $at, $f4
 /* 062C */ lw     $a0, 0x28($sp)
 /* 0630 */ lw     $a1, 0x2C($sp)

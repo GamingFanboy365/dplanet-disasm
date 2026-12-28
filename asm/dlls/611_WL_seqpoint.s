@@ -15,12 +15,12 @@ dll_export WL_seqpoint_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
-got_import func_8001621C, 0x1C
+got_import objGetPlayer, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
+got_import vec3fDistance, 0x1C
 got_import gDLL_animseq, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 got_import gDLL_gameplay, 0x28
 got_import func_80060B20, 0x2C
 dll_gp_relocs
@@ -85,7 +85,7 @@ glabel WL_seqpoint_control
 /* 00A0 */ sw     $gp, 0x18($sp)
 /* 00A4 */ sw     $s0, 0x14($sp)
 /* 00A8 */ sw     $a0, 0x28($sp)
-/* 00AC */ lw     $t9, GOT_func_80023914($gp)
+/* 00AC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $a3, 0x28($sp)
@@ -99,12 +99,12 @@ glabel WL_seqpoint_control
 /* 00D8 */ lbu    $t6, 0xD($s0)
 /* 00DC */ beqz   $t6, .L11C
 /* 00E0 */ nop
-/* 00E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ bnez   $v0, .L40C
 /* 00F4 */ lw     $gp, 0x18($sp)
-/* 00F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 00F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00FC */ lh     $a0, 0x6($s0)
 /* 0100 */ addiu  $a1, $zero, 0x1
 /* 0104 */ jalr   $t9
@@ -114,7 +114,7 @@ glabel WL_seqpoint_control
 /* 0114 */ b      .L40C
 /* 0118 */ sb     $t7, 0xD($s0)
 .L11C:
-/* 011C */ lw     $t9, GOT_func_800147EC($gp)
+/* 011C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0120 */ sw     $v1, 0x24($sp)
 /* 0124 */ jalr   $t9
 /* 0128 */ nop
@@ -143,7 +143,7 @@ glabel WL_seqpoint_control
 /* 017C */ jr     $t0
 /* 0180 */ nop
 .L184:
-/* 0184 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0184 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0188 */ addiu  $a0, $a3, 0x18
 /* 018C */ addiu  $a1, $v1, 0x18
 /* 0190 */ jalr   $t9
@@ -171,7 +171,7 @@ glabel WL_seqpoint_control
 /* 01E4 */ lh     $a0, 0x4($s0)
 /* 01E8 */ beql   $a2, $a0, .L410
 /* 01EC */ lw     $ra, 0x1C($sp)
-/* 01F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ beqz   $v0, .L40C
@@ -190,7 +190,7 @@ glabel WL_seqpoint_control
 /* 0230 */ b      .L40C
 /* 0234 */ sb     $t6, 0xD($s0)
 .L238:
-/* 0238 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0238 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 023C */ addiu  $a0, $a3, 0x18
 /* 0240 */ addiu  $a1, $v1, 0x18
 /* 0244 */ jalr   $t9
@@ -205,7 +205,7 @@ glabel WL_seqpoint_control
 /* 0268 */ lh     $a0, 0x4($s0)
 /* 026C */ beql   $a2, $a0, .L410
 /* 0270 */ lw     $ra, 0x1C($sp)
-/* 0274 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0274 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ beqz   $v0, .L40C
@@ -224,7 +224,7 @@ glabel WL_seqpoint_control
 /* 02B4 */ b      .L40C
 /* 02B8 */ sb     $t0, 0xD($s0)
 .L2BC:
-/* 02BC */ lw     $t9, GOT_func_8001621C($gp)
+/* 02BC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 02C0 */ addiu  $a0, $a3, 0x18
 /* 02C4 */ addiu  $a1, $v1, 0x18
 /* 02C8 */ jalr   $t9
@@ -239,7 +239,7 @@ glabel WL_seqpoint_control
 /* 02EC */ lh     $a0, 0x4($s0)
 /* 02F0 */ beql   $a2, $a0, .L410
 /* 02F4 */ lw     $ra, 0x1C($sp)
-/* 02F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ bnez   $v0, .L40C
@@ -256,7 +256,7 @@ glabel WL_seqpoint_control
 /* 0330 */ lw     $gp, 0x18($sp)
 /* 0334 */ lh     $a0, 0x4($s0)
 /* 0338 */ addiu  $a1, $zero, 0x1
-/* 033C */ lw     $t9, GOT_func_80014670($gp)
+/* 033C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x18($sp)
@@ -267,7 +267,7 @@ glabel WL_seqpoint_control
 /* 0358 */ lh     $a0, 0x4($s0)
 /* 035C */ beql   $a2, $a0, .L410
 /* 0360 */ lw     $ra, 0x1C($sp)
-/* 0364 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0364 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ bnez   $v0, .L40C
@@ -284,7 +284,7 @@ glabel WL_seqpoint_control
 /* 039C */ lw     $gp, 0x18($sp)
 /* 03A0 */ lh     $a0, 0x4($s0)
 /* 03A4 */ addiu  $a1, $zero, 0x1
-/* 03A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03AC */ jalr   $t9
 /* 03B0 */ nop
 /* 03B4 */ lw     $gp, 0x18($sp)
@@ -295,7 +295,7 @@ glabel WL_seqpoint_control
 /* 03C4 */ lh     $a0, 0x4($s0)
 /* 03C8 */ beql   $a2, $a0, .L410
 /* 03CC */ lw     $ra, 0x1C($sp)
-/* 03D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ beqz   $v0, .L40C
@@ -337,7 +337,7 @@ glabel WL_seqpoint_print
 /* 044C */ lui    $at, 0x3F80
 /* 0450 */ beql   $t6, $zero, .L474
 /* 0454 */ lw     $ra, 0x24($sp)
-/* 0458 */ lw     $t9, GOT_func_80035000($gp)
+/* 0458 */ lw     $t9, GOT_objDrawModel($gp)
 /* 045C */ mtc1   $at, $f18
 /* 0460 */ sw     $t7, 0x10($sp)
 /* 0464 */ jalr   $t9
@@ -387,7 +387,7 @@ glabel WL_seqpoint_func_4B4
 /* 04E4 */ sw     $a1, 0x3C($sp)
 /* 04E8 */ sw     $a2, 0x40($sp)
 /* 04EC */ sw     $a3, 0x44($sp)
-/* 04F0 */ lw     $t9, GOT_func_80023914($gp)
+/* 04F0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04F4 */ lw     $s1, 0xB8($a0)
 /* 04F8 */ jalr   $t9
 /* 04FC */ nop
@@ -426,7 +426,7 @@ glabel WL_seqpoint_func_4B4
 /* 0578 */ b      .L11F8
 /* 057C */ sb     $zero, 0x8E($s0)
 .L580:
-/* 0580 */ lw     $t9, GOT_func_80014670($gp)
+/* 0580 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0584 */ addiu  $a0, $zero, 0x125
 /* 0588 */ addiu  $a1, $zero, 0x1
 /* 058C */ jalr   $t9
@@ -434,7 +434,7 @@ glabel WL_seqpoint_func_4B4
 /* 0594 */ b      .L11F4
 /* 0598 */ lw     $gp, 0x30($sp)
 .L59C:
-/* 059C */ lw     $t9, GOT_func_80014670($gp)
+/* 059C */ lw     $t9, GOT_bitTableSet($gp)
 /* 05A0 */ addiu  $a0, $zero, 0x125
 /* 05A4 */ or     $a1, $zero, $zero
 /* 05A8 */ jalr   $t9
@@ -453,7 +453,7 @@ glabel WL_seqpoint_func_4B4
 /* 05D8 */ lw     $gp, 0x30($sp)
 /* 05DC */ addiu  $a0, $zero, 0x1FC
 /* 05E0 */ addiu  $a1, $zero, 0x1
-/* 05E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 05E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05E8 */ jalr   $t9
 /* 05EC */ nop
 /* 05F0 */ b      .L11F4
@@ -466,7 +466,7 @@ glabel WL_seqpoint_func_4B4
 /* 0608 */ lbu    $t1, 0x8E($s0)
 /* 060C */ bnel   $s3, $t1, .L11F8
 /* 0610 */ sb     $zero, 0x8E($s0)
-/* 0614 */ lw     $t9, GOT_func_80014670($gp)
+/* 0614 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0618 */ lh     $a0, 0x4($s1)
 /* 061C */ or     $a1, $zero, $zero
 /* 0620 */ jalr   $t9
@@ -492,19 +492,19 @@ glabel WL_seqpoint_func_4B4
 /* 066C */ lw     $gp, 0x30($sp)
 /* 0670 */ addiu  $a0, $zero, 0x367
 /* 0674 */ addiu  $a1, $zero, 0x1
-/* 0678 */ lw     $t9, GOT_func_80014670($gp)
+/* 0678 */ lw     $t9, GOT_bitTableSet($gp)
 /* 067C */ jalr   $t9
 /* 0680 */ nop
 /* 0684 */ lw     $gp, 0x30($sp)
 /* 0688 */ addiu  $a0, $zero, 0x368
 /* 068C */ addiu  $a1, $zero, 0x1
-/* 0690 */ lw     $t9, GOT_func_80014670($gp)
+/* 0690 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0694 */ jalr   $t9
 /* 0698 */ nop
 /* 069C */ lw     $gp, 0x30($sp)
 /* 06A0 */ addiu  $a0, $zero, 0x366
 /* 06A4 */ or     $a1, $zero, $zero
-/* 06A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 06A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06AC */ jalr   $t9
 /* 06B0 */ nop
 /* 06B4 */ b      .L11F4
@@ -526,7 +526,7 @@ glabel WL_seqpoint_func_4B4
 /* 06F0 */ b      .L11F8
 /* 06F4 */ sb     $zero, 0x8E($s0)
 .L6F8:
-/* 06F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 06F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06FC */ addiu  $a0, $zero, 0x1D2
 /* 0700 */ addiu  $a1, $zero, 0x1
 /* 0704 */ jalr   $t9
@@ -534,7 +534,7 @@ glabel WL_seqpoint_func_4B4
 /* 070C */ b      .L11F4
 /* 0710 */ lw     $gp, 0x30($sp)
 .L714:
-/* 0714 */ lw     $t9, GOT_func_80014670($gp)
+/* 0714 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0718 */ addiu  $a0, $zero, 0x1D2
 /* 071C */ or     $a1, $zero, $zero
 /* 0720 */ jalr   $t9
@@ -542,7 +542,7 @@ glabel WL_seqpoint_func_4B4
 /* 0728 */ b      .L11F4
 /* 072C */ lw     $gp, 0x30($sp)
 .L730:
-/* 0730 */ lw     $t9, GOT_func_80014670($gp)
+/* 0730 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0734 */ addiu  $a0, $zero, 0x227
 /* 0738 */ addiu  $a1, $zero, 0x1
 /* 073C */ jalr   $t9
@@ -550,7 +550,7 @@ glabel WL_seqpoint_func_4B4
 /* 0744 */ b      .L11F4
 /* 0748 */ lw     $gp, 0x30($sp)
 .L74C:
-/* 074C */ lw     $t9, GOT_func_80014670($gp)
+/* 074C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0750 */ addiu  $a0, $zero, 0x227
 /* 0754 */ or     $a1, $zero, $zero
 /* 0758 */ jalr   $t9
@@ -567,7 +567,7 @@ glabel WL_seqpoint_func_4B4
 /* 0784 */ lw     $gp, 0x30($sp)
 /* 0788 */ addiu  $a0, $zero, 0x222
 /* 078C */ addiu  $a1, $zero, 0x1
-/* 0790 */ lw     $t9, GOT_func_80014670($gp)
+/* 0790 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
 /* 079C */ b      .L11F4
@@ -616,7 +616,7 @@ glabel WL_seqpoint_func_4B4
 /* 0834 */ b      .L11F8
 /* 0838 */ sb     $zero, 0x8E($s0)
 .L83C:
-/* 083C */ lw     $t9, GOT_func_80014670($gp)
+/* 083C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0840 */ addiu  $a0, $zero, 0x1CF
 /* 0844 */ addiu  $a1, $zero, 0x1
 /* 0848 */ jalr   $t9
@@ -624,7 +624,7 @@ glabel WL_seqpoint_func_4B4
 /* 0850 */ b      .L11F4
 /* 0854 */ lw     $gp, 0x30($sp)
 .L858:
-/* 0858 */ lw     $t9, GOT_func_80014670($gp)
+/* 0858 */ lw     $t9, GOT_bitTableSet($gp)
 /* 085C */ addiu  $a0, $zero, 0x1CF
 /* 0860 */ or     $a1, $zero, $zero
 /* 0864 */ jalr   $t9
@@ -632,7 +632,7 @@ glabel WL_seqpoint_func_4B4
 /* 086C */ b      .L11F4
 /* 0870 */ lw     $gp, 0x30($sp)
 .L874:
-/* 0874 */ lw     $t9, GOT_func_80014670($gp)
+/* 0874 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0878 */ addiu  $a0, $zero, 0x227
 /* 087C */ addiu  $a1, $zero, 0x1
 /* 0880 */ jalr   $t9
@@ -640,7 +640,7 @@ glabel WL_seqpoint_func_4B4
 /* 0888 */ b      .L11F4
 /* 088C */ lw     $gp, 0x30($sp)
 .L890:
-/* 0890 */ lw     $t9, GOT_func_80014670($gp)
+/* 0890 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0894 */ addiu  $a0, $zero, 0x227
 /* 0898 */ or     $a1, $zero, $zero
 /* 089C */ jalr   $t9
@@ -648,7 +648,7 @@ glabel WL_seqpoint_func_4B4
 /* 08A4 */ lw     $gp, 0x30($sp)
 /* 08A8 */ addiu  $a0, $zero, 0x221
 /* 08AC */ addiu  $a1, $zero, 0x1
-/* 08B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 08B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08B4 */ jalr   $t9
 /* 08B8 */ nop
 /* 08BC */ lw     $t7, 0x68($s2)
@@ -663,19 +663,19 @@ glabel WL_seqpoint_func_4B4
 /* 08E0 */ lw     $gp, 0x30($sp)
 /* 08E4 */ addiu  $a0, $zero, 0x31D
 /* 08E8 */ addiu  $a1, $zero, 0x1
-/* 08EC */ lw     $t9, GOT_func_80014670($gp)
+/* 08EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 08F0 */ jalr   $t9
 /* 08F4 */ nop
 /* 08F8 */ lw     $gp, 0x30($sp)
 /* 08FC */ addiu  $a0, $zero, 0x31E
 /* 0900 */ addiu  $a1, $zero, 0x1
-/* 0904 */ lw     $t9, GOT_func_80014670($gp)
+/* 0904 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0908 */ jalr   $t9
 /* 090C */ nop
 /* 0910 */ lw     $gp, 0x30($sp)
 /* 0914 */ addiu  $a0, $zero, 0x31C
 /* 0918 */ addiu  $a1, $zero, 0x1
-/* 091C */ lw     $t9, GOT_func_80014670($gp)
+/* 091C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0920 */ jalr   $t9
 /* 0924 */ nop
 /* 0928 */ b      .L11F4
@@ -697,7 +697,7 @@ glabel WL_seqpoint_func_4B4
 /* 0964 */ b      .L11F8
 /* 0968 */ sb     $zero, 0x8E($s0)
 .L96C:
-/* 096C */ lw     $t9, GOT_func_80014670($gp)
+/* 096C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0970 */ addiu  $a0, $zero, 0x125
 /* 0974 */ addiu  $a1, $zero, 0x1
 /* 0978 */ jalr   $t9
@@ -705,7 +705,7 @@ glabel WL_seqpoint_func_4B4
 /* 0980 */ b      .L11F4
 /* 0984 */ lw     $gp, 0x30($sp)
 .L988:
-/* 0988 */ lw     $t9, GOT_func_80014670($gp)
+/* 0988 */ lw     $t9, GOT_bitTableSet($gp)
 /* 098C */ addiu  $a0, $zero, 0x125
 /* 0990 */ or     $a1, $zero, $zero
 /* 0994 */ jalr   $t9
@@ -713,7 +713,7 @@ glabel WL_seqpoint_func_4B4
 /* 099C */ b      .L11F4
 /* 09A0 */ lw     $gp, 0x30($sp)
 .L9A4:
-/* 09A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 09A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09A8 */ addiu  $a0, $zero, 0x227
 /* 09AC */ addiu  $a1, $zero, 0x1
 /* 09B0 */ jalr   $t9
@@ -721,7 +721,7 @@ glabel WL_seqpoint_func_4B4
 /* 09B8 */ b      .L11F4
 /* 09BC */ lw     $gp, 0x30($sp)
 .L9C0:
-/* 09C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 09C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09C4 */ addiu  $a0, $zero, 0x227
 /* 09C8 */ or     $a1, $zero, $zero
 /* 09CC */ jalr   $t9
@@ -729,7 +729,7 @@ glabel WL_seqpoint_func_4B4
 /* 09D4 */ lw     $gp, 0x30($sp)
 /* 09D8 */ addiu  $a0, $zero, 0x21F
 /* 09DC */ addiu  $a1, $zero, 0x1
-/* 09E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 09E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09E4 */ jalr   $t9
 /* 09E8 */ nop
 /* 09EC */ lw     $t0, 0x68($s2)
@@ -744,19 +744,19 @@ glabel WL_seqpoint_func_4B4
 /* 0A10 */ lw     $gp, 0x30($sp)
 /* 0A14 */ addiu  $a0, $zero, 0x231
 /* 0A18 */ addiu  $a1, $zero, 0x1
-/* 0A1C */ lw     $t9, GOT_func_80014670($gp)
+/* 0A1C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A20 */ jalr   $t9
 /* 0A24 */ nop
 /* 0A28 */ lw     $gp, 0x30($sp)
 /* 0A2C */ addiu  $a0, $zero, 0x232
 /* 0A30 */ addiu  $a1, $zero, 0x1
-/* 0A34 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A34 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A38 */ jalr   $t9
 /* 0A3C */ nop
 /* 0A40 */ lw     $gp, 0x30($sp)
 /* 0A44 */ addiu  $a0, $zero, 0x316
 /* 0A48 */ addiu  $a1, $zero, 0x1
-/* 0A4C */ lw     $t9, GOT_func_80014670($gp)
+/* 0A4C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A50 */ jalr   $t9
 /* 0A54 */ nop
 /* 0A58 */ b      .L11F4
@@ -779,7 +779,7 @@ glabel WL_seqpoint_func_4B4
 /* 0A98 */ jr     $t3
 /* 0A9C */ nop
 .LAA0:
-/* 0AA0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AA0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AA4 */ addiu  $a0, $zero, 0x125
 /* 0AA8 */ addiu  $a1, $zero, 0x1
 /* 0AAC */ jalr   $t9
@@ -787,7 +787,7 @@ glabel WL_seqpoint_func_4B4
 /* 0AB4 */ b      .L11F4
 /* 0AB8 */ lw     $gp, 0x30($sp)
 .LABC:
-/* 0ABC */ lw     $t9, GOT_func_80014670($gp)
+/* 0ABC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AC0 */ addiu  $a0, $zero, 0x125
 /* 0AC4 */ or     $a1, $zero, $zero
 /* 0AC8 */ jalr   $t9
@@ -795,7 +795,7 @@ glabel WL_seqpoint_func_4B4
 /* 0AD0 */ b      .L11F4
 /* 0AD4 */ lw     $gp, 0x30($sp)
 .LAD8:
-/* 0AD8 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AD8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0ADC */ addiu  $a0, $zero, 0x227
 /* 0AE0 */ addiu  $a1, $zero, 0x1
 /* 0AE4 */ jalr   $t9
@@ -803,7 +803,7 @@ glabel WL_seqpoint_func_4B4
 /* 0AEC */ b      .L11F4
 /* 0AF0 */ lw     $gp, 0x30($sp)
 .LAF4:
-/* 0AF4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AF4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AF8 */ addiu  $a0, $zero, 0x21B
 /* 0AFC */ addiu  $a1, $zero, 0x1
 /* 0B00 */ jalr   $t9
@@ -811,7 +811,7 @@ glabel WL_seqpoint_func_4B4
 /* 0B08 */ b      .L11F4
 /* 0B0C */ lw     $gp, 0x30($sp)
 .LB10:
-/* 0B10 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B10 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B14 */ addiu  $a0, $zero, 0x227
 /* 0B18 */ or     $a1, $zero, $zero
 /* 0B1C */ jalr   $t9
@@ -819,7 +819,7 @@ glabel WL_seqpoint_func_4B4
 /* 0B24 */ lw     $gp, 0x30($sp)
 /* 0B28 */ addiu  $a0, $zero, 0x21B
 /* 0B2C */ addiu  $a1, $zero, 0x1
-/* 0B30 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B30 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B34 */ jalr   $t9
 /* 0B38 */ nop
 /* 0B3C */ lw     $t4, 0x68($s2)
@@ -834,19 +834,19 @@ glabel WL_seqpoint_func_4B4
 /* 0B60 */ lw     $gp, 0x30($sp)
 /* 0B64 */ addiu  $a0, $zero, 0x231
 /* 0B68 */ addiu  $a1, $zero, 0x1
-/* 0B6C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B6C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B70 */ jalr   $t9
 /* 0B74 */ nop
 /* 0B78 */ lw     $gp, 0x30($sp)
 /* 0B7C */ addiu  $a0, $zero, 0x232
 /* 0B80 */ addiu  $a1, $zero, 0x1
-/* 0B84 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B84 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B88 */ jalr   $t9
 /* 0B8C */ nop
 /* 0B90 */ lw     $gp, 0x30($sp)
 /* 0B94 */ addiu  $a0, $zero, 0x277
 /* 0B98 */ addiu  $a1, $zero, 0x1
-/* 0B9C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B9C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ b      .L11F4
@@ -868,7 +868,7 @@ glabel WL_seqpoint_func_4B4
 /* 0BE4 */ b      .L11F8
 /* 0BE8 */ sb     $zero, 0x8E($s0)
 .LBEC:
-/* 0BEC */ lw     $t9, GOT_func_80014670($gp)
+/* 0BEC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BF0 */ addiu  $a0, $zero, 0x12B
 /* 0BF4 */ addiu  $a1, $zero, 0x1
 /* 0BF8 */ jalr   $t9
@@ -876,7 +876,7 @@ glabel WL_seqpoint_func_4B4
 /* 0C00 */ b      .L11F4
 /* 0C04 */ lw     $gp, 0x30($sp)
 .LC08:
-/* 0C08 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C08 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C0C */ addiu  $a0, $zero, 0x12B
 /* 0C10 */ or     $a1, $zero, $zero
 /* 0C14 */ jalr   $t9
@@ -884,7 +884,7 @@ glabel WL_seqpoint_func_4B4
 /* 0C1C */ b      .L11F4
 /* 0C20 */ lw     $gp, 0x30($sp)
 .LC24:
-/* 0C24 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C24 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C28 */ addiu  $a0, $zero, 0x227
 /* 0C2C */ addiu  $a1, $zero, 0x1
 /* 0C30 */ jalr   $t9
@@ -892,7 +892,7 @@ glabel WL_seqpoint_func_4B4
 /* 0C38 */ b      .L11F4
 /* 0C3C */ lw     $gp, 0x30($sp)
 .LC40:
-/* 0C40 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C40 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C44 */ addiu  $a0, $zero, 0x227
 /* 0C48 */ or     $a1, $zero, $zero
 /* 0C4C */ jalr   $t9
@@ -900,7 +900,7 @@ glabel WL_seqpoint_func_4B4
 /* 0C54 */ lw     $gp, 0x30($sp)
 /* 0C58 */ addiu  $a0, $zero, 0x21C
 /* 0C5C */ addiu  $a1, $zero, 0x1
-/* 0C60 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C60 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C64 */ jalr   $t9
 /* 0C68 */ nop
 /* 0C6C */ lw     $t6, 0x68($s2)
@@ -915,19 +915,19 @@ glabel WL_seqpoint_func_4B4
 /* 0C90 */ lw     $gp, 0x30($sp)
 /* 0C94 */ addiu  $a0, $zero, 0x231
 /* 0C98 */ addiu  $a1, $zero, 0x1
-/* 0C9C */ lw     $t9, GOT_func_80014670($gp)
+/* 0C9C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0CA0 */ jalr   $t9
 /* 0CA4 */ nop
 /* 0CA8 */ lw     $gp, 0x30($sp)
 /* 0CAC */ addiu  $a0, $zero, 0x232
 /* 0CB0 */ addiu  $a1, $zero, 0x1
-/* 0CB4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0CB4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0CB8 */ jalr   $t9
 /* 0CBC */ nop
 /* 0CC0 */ lw     $gp, 0x30($sp)
 /* 0CC4 */ addiu  $a0, $zero, 0x317
 /* 0CC8 */ addiu  $a1, $zero, 0x1
-/* 0CCC */ lw     $t9, GOT_func_80014670($gp)
+/* 0CCC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0CD0 */ jalr   $t9
 /* 0CD4 */ nop
 /* 0CD8 */ b      .L11F4
@@ -949,7 +949,7 @@ glabel WL_seqpoint_func_4B4
 /* 0D14 */ b      .L11F8
 /* 0D18 */ sb     $zero, 0x8E($s0)
 .LD1C:
-/* 0D1C */ lw     $t9, GOT_func_80014670($gp)
+/* 0D1C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D20 */ addiu  $a0, $zero, 0x143
 /* 0D24 */ addiu  $a1, $zero, 0x1
 /* 0D28 */ jalr   $t9
@@ -957,7 +957,7 @@ glabel WL_seqpoint_func_4B4
 /* 0D30 */ b      .L11F4
 /* 0D34 */ lw     $gp, 0x30($sp)
 .LD38:
-/* 0D38 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D38 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D3C */ addiu  $a0, $zero, 0x143
 /* 0D40 */ or     $a1, $zero, $zero
 /* 0D44 */ jalr   $t9
@@ -965,7 +965,7 @@ glabel WL_seqpoint_func_4B4
 /* 0D4C */ b      .L11F4
 /* 0D50 */ lw     $gp, 0x30($sp)
 .LD54:
-/* 0D54 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D54 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D58 */ addiu  $a0, $zero, 0x227
 /* 0D5C */ addiu  $a1, $zero, 0x1
 /* 0D60 */ jalr   $t9
@@ -973,7 +973,7 @@ glabel WL_seqpoint_func_4B4
 /* 0D68 */ b      .L11F4
 /* 0D6C */ lw     $gp, 0x30($sp)
 .LD70:
-/* 0D70 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D70 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D74 */ addiu  $a0, $zero, 0x227
 /* 0D78 */ or     $a1, $zero, $zero
 /* 0D7C */ jalr   $t9
@@ -981,7 +981,7 @@ glabel WL_seqpoint_func_4B4
 /* 0D84 */ lw     $gp, 0x30($sp)
 /* 0D88 */ addiu  $a0, $zero, 0x21D
 /* 0D8C */ addiu  $a1, $zero, 0x1
-/* 0D90 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D90 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D94 */ jalr   $t9
 /* 0D98 */ nop
 /* 0D9C */ lw     $t8, 0x68($s2)
@@ -996,19 +996,19 @@ glabel WL_seqpoint_func_4B4
 /* 0DC0 */ lw     $gp, 0x30($sp)
 /* 0DC4 */ addiu  $a0, $zero, 0x2F5
 /* 0DC8 */ addiu  $a1, $zero, 0x1
-/* 0DCC */ lw     $t9, GOT_func_80014670($gp)
+/* 0DCC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DD0 */ jalr   $t9
 /* 0DD4 */ nop
 /* 0DD8 */ lw     $gp, 0x30($sp)
 /* 0DDC */ addiu  $a0, $zero, 0x2F6
 /* 0DE0 */ addiu  $a1, $zero, 0x1
-/* 0DE4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DE4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DE8 */ jalr   $t9
 /* 0DEC */ nop
 /* 0DF0 */ lw     $gp, 0x30($sp)
 /* 0DF4 */ addiu  $a0, $zero, 0x318
 /* 0DF8 */ addiu  $a1, $zero, 0x1
-/* 0DFC */ lw     $t9, GOT_func_80014670($gp)
+/* 0DFC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E00 */ jalr   $t9
 /* 0E04 */ nop
 /* 0E08 */ b      .L11F4

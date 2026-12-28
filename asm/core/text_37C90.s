@@ -54,7 +54,8 @@ glabel fsInit
     /* 37D3C 8003713C 00000000 */   nop
 endlabel fsInit
 
-glabel func_80037140
+/* Allocates memory for a whole file and reads it from the cartridge. */
+glabel romLoadFile
     /* 37D40 80037140 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 37D44 80037144 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 37D48 80037148 AFA5002C */  sw         $a1, 0x2C($sp)
@@ -97,9 +98,10 @@ glabel func_80037140
     /* 37DD0 800371D0 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 37DD4 800371D4 03E00008 */  jr         $ra
     /* 37DD8 800371D8 00000000 */   nop
-endlabel func_80037140
+endlabel romLoadFile
 
-glabel func_800371DC
+/* Reads a whole file from the cartridge to a given address. */
+glabel romLoadFileTo
     /* 37DDC 800371DC 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 37DE0 800371E0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 37DE4 800371E4 00803825 */  or         $a3, $a0, $zero
@@ -128,7 +130,7 @@ glabel func_800371DC
     /* 37E38 80037238 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 37E3C 8003723C 03E00008 */  jr         $ra
     /* 37E40 80037240 00000000 */   nop
-endlabel func_800371DC
+endlabel romLoadFileTo
 
 /* romReadFilePart(file id, dest, offset, size) */
 glabel romReadFilePart
@@ -170,7 +172,8 @@ glabel romReadFilePart
     /* 37EC4 800372C4 00000000 */   nop
 endlabel romReadFilePart
 
-glabel func_800372C8
+/* ROM address of a file plus an offset. */
+glabel romFileAddress
     /* 37EC8 800372C8 00A03825 */  or         $a3, $a1, $zero
     /* 37ECC 800372CC 3C03800B */  lui        $v1, %hi(D_800B2EC0)
     /* 37ED0 800372D0 8C632EC0 */  lw         $v1, %lo(D_800B2EC0)($v1)
@@ -190,9 +193,10 @@ glabel func_800372C8
     /* 37F04 80037304 00D91021 */  addu       $v0, $a2, $t9
     /* 37F08 80037308 03E00008 */  jr         $ra
     /* 37F0C 8003730C 00000000 */   nop
-endlabel func_800372C8
+endlabel romFileAddress
 
-glabel func_80037310
+/* Size of a file. */
+glabel romFileSize
     /* 37F10 80037310 3C03800B */  lui        $v1, %hi(D_800B2EC0)
     /* 37F14 80037314 8C632EC0 */  lw         $v1, %lo(D_800B2EC0)($v1)
     /* 37F18 80037318 8C6E0000 */  lw         $t6, 0x0($v1)
@@ -209,7 +213,7 @@ glabel func_80037310
     /* 37F40 80037340 03191023 */  subu       $v0, $t8, $t9
     /* 37F44 80037344 03E00008 */  jr         $ra
     /* 37F48 80037348 00000000 */   nop
-endlabel func_80037310
+endlabel romFileSize
 
 /* PI transfer in 20 KB pieces. DKR 84% (dmacopy_v1). */
 glabel fsReadRom

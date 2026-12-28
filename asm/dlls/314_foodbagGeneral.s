@@ -27,15 +27,15 @@ dll_header_end
 dll_got
 got_import gDLL_gameplay, 0x10
 got_import dllLoad, 0x14
-got_import func_800147EC, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableGet, 0x18
+got_import bitTableSet, 0x1C
 got_import gDLL_hud, 0x20
 got_func   foodbagGeneral_func_83C, 0x24
 got_func   foodbagGeneral_func_650, 0x28
 got_func   foodbagGeneral_func_7E0, 0x2C
 got_func   foodbagGeneral_func_708, 0x30
 got_import dllFree, 0x34
-got_import func_80023914, 0x38
+got_import objGetPlayer, 0x38
 got_import gDLL_amsfx, 0x3C
 dll_gp_relocs
     .word foodbagGeneral_setup
@@ -141,7 +141,7 @@ glabel foodbagGeneral_setup
 /* 012C */ lw     $gp, 0x18($sp)
 /* 0130 */ sw     $v0, 0xC($s0)
 /* 0134 */ addiu  $a0, $zero, 0x383
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ beqz   $v0, .L158
@@ -163,19 +163,19 @@ glabel foodbagGeneral_setup
 /* 017C */ addiu  $t2, $v0, 0x2
 /* 0180 */ sw     $t1, 0x10($s0)
 /* 0184 */ sw     $t2, 0x14($s0)
-/* 0188 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0188 */ lw     $t9, GOT_bitTableGet($gp)
 /* 018C */ addiu  $a0, $zero, 0x384
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ bnez   $v0, .L218
 /* 019C */ lw     $gp, 0x18($sp)
-/* 01A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A4 */ addiu  $a0, $zero, 0x383
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ bnez   $v0, .L218
 /* 01B4 */ lw     $gp, 0x18($sp)
-/* 01B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01BC */ addiu  $a0, $zero, 0x385
 /* 01C0 */ addiu  $a1, $zero, 0x1
 /* 01C4 */ jalr   $t9
@@ -183,19 +183,19 @@ glabel foodbagGeneral_setup
 /* 01CC */ lw     $gp, 0x18($sp)
 /* 01D0 */ addiu  $a0, $zero, 0x386
 /* 01D4 */ addiu  $a1, $zero, 0x1
-/* 01D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x18($sp)
 /* 01E8 */ addiu  $a0, $zero, 0x387
 /* 01EC */ addiu  $a1, $zero, 0x1
-/* 01F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ lw     $gp, 0x18($sp)
 /* 0200 */ addiu  $a0, $zero, 0x384
 /* 0204 */ addiu  $a1, $zero, 0x1
-/* 0208 */ lw     $t9, GOT_func_80014670($gp)
+/* 0208 */ lw     $t9, GOT_bitTableSet($gp)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $gp, 0x18($sp)
@@ -521,7 +521,7 @@ glabel foodbagGeneral_func_650
 /* 0670 */ lbu    $t8, 0x18($t6)
 /* 0674 */ bnez   $a1, .L6B8
 /* 0678 */ sw     $t8, 0x20($sp)
-/* 067C */ lw     $t9, GOT_func_80014670($gp)
+/* 067C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0680 */ addiu  $a0, $zero, 0x383
 /* 0684 */ or     $a1, $zero, $zero
 /* 0688 */ jalr   $t9
@@ -529,7 +529,7 @@ glabel foodbagGeneral_func_650
 /* 0690 */ lw     $gp, 0x18($sp)
 /* 0694 */ addiu  $a0, $zero, 0x384
 /* 0698 */ addiu  $a1, $zero, 0x1
-/* 069C */ lw     $t9, GOT_func_80014670($gp)
+/* 069C */ lw     $t9, GOT_bitTableSet($gp)
 /* 06A0 */ jalr   $t9
 /* 06A4 */ nop
 /* 06A8 */ lw     $t9, 0x24($sp)
@@ -537,7 +537,7 @@ glabel foodbagGeneral_func_650
 /* 06B0 */ b      .L6F4
 /* 06B4 */ sb     $zero, 0x18($t9)
 .L6B8:
-/* 06B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 06B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06BC */ addiu  $a0, $zero, 0x383
 /* 06C0 */ addiu  $a1, $zero, 0x1
 /* 06C4 */ jalr   $t9
@@ -545,7 +545,7 @@ glabel foodbagGeneral_func_650
 /* 06CC */ lw     $gp, 0x18($sp)
 /* 06D0 */ addiu  $a0, $zero, 0x384
 /* 06D4 */ or     $a1, $zero, $zero
-/* 06D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 06D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06DC */ jalr   $t9
 /* 06E0 */ nop
 /* 06E4 */ lw     $t1, 0x24($sp)
@@ -706,7 +706,7 @@ glabel foodbagGeneral_func_890
 /* 0910 */ sb     $a2, 0x0($v1)
 /* 0914 */ beql   $a3, $a0, .L974
 /* 0918 */ sb     $a0, 0x0($v1)
-/* 091C */ lw     $t9, GOT_func_80023914($gp)
+/* 091C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0920 */ jalr   $t9
 /* 0924 */ nop
 /* 0928 */ lw     $gp, 0x28($sp)
@@ -744,7 +744,7 @@ glabel foodbagGeneral_func_890
 /* 09A0 */ nop
 /* 09A4 */ swc1   $f4, 0x98($s0)
 .L9A8:
-/* 09A8 */ lw     $t9, GOT_func_80023914($gp)
+/* 09A8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 09AC */ jalr   $t9
 /* 09B0 */ nop
 /* 09B4 */ lw     $gp, 0x28($sp)

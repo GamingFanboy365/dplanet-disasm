@@ -15,20 +15,20 @@ dll_export DIMTent_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import dllLoad, 0x14
 got_import D_8008C958, 0x18
-got_import func_80014670, 0x1C
-got_import func_800233F4, 0x20
-got_import func_800213EC, 0x24
-got_import func_80035000, 0x28
+got_import bitTableSet, 0x1C
+got_import objNewPlacement, 0x20
+got_import objCreate, 0x24
+got_import objDrawModel, 0x28
 got_import dllFree, 0x2C
-got_import func_80041328, 0x30
-got_import func_80041210, 0x34
-got_import func_80041040, 0x38
-got_import func_80041118, 0x3C
-got_import func_800032C4, 0x40
-got_import func_800418E8, 0x44
+got_import dlSetPrimColour, 0x30
+got_import dlSetGeometryMode, 0x34
+got_import dlSetCombine, 0x38
+got_import dlSetOtherMode, 0x3C
+got_import camPushTransform, 0x40
+got_import dlTriangles, 0x44
 got_import gDLL_partfx, 0x48
 got_import mathRnd, 0x4C
 got_import D_8008C950, 0x50
@@ -73,7 +73,7 @@ glabel DIMTent_setup
 /* 0054 */ sh     $t9, 0xB0($a2)
 /* 0058 */ addiu  $t0, $zero, 0x1
 /* 005C */ sb     $t0, 0x9($v1)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ lh     $a0, 0x1E($a1)
 /* 0068 */ sw     $a2, 0x28($sp)
 /* 006C */ jalr   $t9
@@ -218,7 +218,7 @@ glabel DIMTent_control
 /* 026C */ lb     $t6, 0x9($t1)
 /* 0270 */ bgtzl  $t6, .L36C
 /* 0274 */ lw     $ra, 0x24($sp)
-/* 0278 */ lw     $t9, GOT_func_80014670($gp)
+/* 0278 */ lw     $t9, GOT_bitTableSet($gp)
 /* 027C */ lh     $a0, 0x1E($t2)
 /* 0280 */ sw     $t2, 0x30($sp)
 /* 0284 */ jalr   $t9
@@ -227,7 +227,7 @@ glabel DIMTent_control
 /* 0290 */ lw     $gp, 0x20($sp)
 /* 0294 */ addiu  $t7, $zero, 0x1
 /* 0298 */ sb     $t7, 0x8($t1)
-/* 029C */ lw     $t9, GOT_func_800147EC($gp)
+/* 029C */ lw     $t9, GOT_bitTableGet($gp)
 /* 02A0 */ addiu  $a0, $zero, 0x46D
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
@@ -236,7 +236,7 @@ glabel DIMTent_control
 /* 02B4 */ lh     $t9, 0x1A($t2)
 /* 02B8 */ bnel   $v0, $t9, .L36C
 /* 02BC */ lw     $ra, 0x24($sp)
-/* 02C0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 02C0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 02C4 */ addiu  $a0, $zero, 0x30
 /* 02C8 */ addiu  $a1, $zero, 0x246
 /* 02CC */ jalr   $t9
@@ -272,7 +272,7 @@ glabel DIMTent_control
 /* 0344 */ lh     $t8, 0x0($s0)
 /* 0348 */ sra    $t4, $t8, 8
 /* 034C */ sb     $t4, 0x1B($v0)
-/* 0350 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0350 */ lw     $t9, GOT_objCreate($gp)
 /* 0354 */ lb     $a2, 0xAC($s0)
 /* 0358 */ sw     $zero, 0x10($sp)
 /* 035C */ jalr   $t9
@@ -325,7 +325,7 @@ glabel DIMTent_print
 /* 03F8 */ lui    $at, 0x3F80
 /* 03FC */ mtc1   $at, $f4
 /* 0400 */ sw     $t9, 0x10($sp)
-/* 0404 */ lw     $t9, GOT_func_80035000($gp)
+/* 0404 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0408 */ lw     $a1, 0x2C($sp)
 /* 040C */ lw     $a2, 0x30($sp)
 /* 0410 */ lw     $a3, 0x34($sp)
@@ -398,7 +398,7 @@ glabel DIMTent_func_4A4
 /* 04E8 */ mtc1   $at, $f4
 /* 04EC */ lwc1   $f0, 0x0($s4)
 /* 04F0 */ lw     $t6, 0x94($sp)
-/* 04F4 */ lw     $t9, GOT_func_80041328($gp)
+/* 04F4 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 04F8 */ div.s  $f2, $f0, $f4
 /* 04FC */ lw     $s0, 0x0($t6)
 /* 0500 */ addiu  $t7, $zero, 0x80
@@ -418,7 +418,7 @@ glabel DIMTent_func_4A4
 /* 0538 */ lui    $t8, 0xD900
 /* 053C */ sw     $t8, 0x0($v0)
 /* 0540 */ sw     $t9, 0x4($v0)
-/* 0544 */ lw     $t9, GOT_func_80041210($gp)
+/* 0544 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 0548 */ or     $a0, $s1, $zero
 /* 054C */ jalr   $t9
 /* 0550 */ nop
@@ -429,7 +429,7 @@ glabel DIMTent_func_4A4
 /* 0564 */ addiu  $t2, $zero, -0x8
 /* 0568 */ sw     $t2, 0x4($v0)
 /* 056C */ sw     $t1, 0x0($v0)
-/* 0570 */ lw     $t9, GOT_func_80041040($gp)
+/* 0570 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0574 */ or     $a0, $s1, $zero
 /* 0578 */ jalr   $t9
 /* 057C */ nop
@@ -512,7 +512,7 @@ glabel DIMTent_func_4A4
 /* 069C */ ori    $t5, $t5, 0x2C00
 /* 06A0 */ sw     $t5, 0x0($v0)
 /* 06A4 */ sw     $t6, 0x4($v0)
-/* 06A8 */ lw     $t9, GOT_func_80041118($gp)
+/* 06A8 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 06AC */ or     $a0, $s1, $zero
 /* 06B0 */ swc1   $f2, 0x70($sp)
 /* 06B4 */ jalr   $t9
@@ -523,7 +523,7 @@ glabel DIMTent_func_4A4
 /* 06C8 */ swc1   $f6, 0x64($sp)
 /* 06CC */ lwc1   $f8, 0x10($s3)
 /* 06D0 */ lw     $at, GOT_ro($gp)
-/* 06D4 */ lw     $t9, GOT_func_800032C4($gp)
+/* 06D4 */ lw     $t9, GOT_camPushTransform($gp)
 /* 06D8 */ swc1   $f8, 0x68($sp)
 /* 06DC */ lwc1   $f10, 0x14($s3)
 /* 06E0 */ lwc1   $f16, %lo(ro_12C)($at)
@@ -553,7 +553,7 @@ glabel DIMTent_func_4A4
 /* 0740 */ or     $a0, $s1, $zero
 /* 0744 */ addu   $t2, $t1, $at
 /* 0748 */ sw     $t2, 0x4($v0)
-/* 074C */ lw     $t9, GOT_func_800418E8($gp)
+/* 074C */ lw     $t9, GOT_dlTriangles($gp)
 /* 0750 */ lw     $a1, GOT_ro($gp)
 /* 0754 */ addiu  $a2, $zero, 0xC
 /* 0758 */ jalr   $t9

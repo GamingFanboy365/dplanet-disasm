@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import D_8008C950, 0x10
-got_import func_800233F4, 0x14
+got_import objNewPlacement, 0x14
 got_import mathRnd, 0x18
-got_import func_800213EC, 0x1C
-got_import func_80035000, 0x20
+got_import objCreate, 0x1C
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word DIMSnowBallGene_control
     .word DIMSnowBallGene_print
@@ -76,7 +76,7 @@ glabel DIMSnowBallGene_control
 /* 0090 */ lh     $t9, 0x0($t0)
 /* 0094 */ bgtzl  $t9, .L1A4
 /* 0098 */ lw     $ra, 0x24($sp)
-/* 009C */ lw     $t9, GOT_func_800233F4($gp)
+/* 009C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 00A0 */ lw     $v1, 0x4C($s0)
 /* 00A4 */ sw     $t0, 0x2C($sp)
 /* 00A8 */ jalr   $t9
@@ -133,7 +133,7 @@ glabel DIMSnowBallGene_control
 /* 0170 */ mfc1   $t1, $f18
 /* 0174 */ nop
 /* 0178 */ sh     $t1, 0x1C($a0)
-/* 017C */ lw     $t9, GOT_func_800213EC($gp)
+/* 017C */ lw     $t9, GOT_objCreate($gp)
 /* 0180 */ lb     $a2, 0xAC($s0)
 /* 0184 */ sw     $zero, 0x10($sp)
 /* 0188 */ jalr   $t9
@@ -168,7 +168,7 @@ glabel DIMSnowBallGene_print
 /* 01E0 */ lui    $at, 0x3F80
 /* 01E4 */ beql   $t6, $zero, .L208
 /* 01E8 */ lw     $ra, 0x24($sp)
-/* 01EC */ lw     $t9, GOT_func_80035000($gp)
+/* 01EC */ lw     $t9, GOT_objDrawModel($gp)
 /* 01F0 */ mtc1   $at, $f18
 /* 01F4 */ sw     $t7, 0x10($sp)
 /* 01F8 */ jalr   $t9

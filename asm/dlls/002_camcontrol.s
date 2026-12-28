@@ -5,115 +5,115 @@
 dll_header 27, 1, 1
 dll_ctor   camcontrol_ctor
 dll_dtor   camcontrol_dtor
-dll_export camcontrol_func_E4  # 0
-dll_export camcontrol_func_1A4  # 1
-dll_export camcontrol_func_57C  # 2
-dll_export camcontrol_func_598  # 3
-dll_export camcontrol_func_5B4  # 4
-dll_export camcontrol_func_5D0  # 5
-dll_export camcontrol_func_630  # 6
-dll_export camcontrol_func_804  # 7
-dll_export camcontrol_func_888  # 8
-dll_export camcontrol_func_B08  # 9
-dll_export camcontrol_func_B38  # 10
-dll_export camcontrol_func_B80  # 11
-dll_export camcontrol_func_BD4  # 12
-dll_export camcontrol_func_C28  # 13
-dll_export camcontrol_func_D10  # 14
-dll_export camcontrol_func_D30  # 15
+dll_export camcontrolInit  # 0
+dll_export camcontrolUpdate  # 1
+dll_export camcontrolGetState  # 2
+dll_export camcontrolGetMode  # 3
+dll_export camcontrolGetEntry  # 4
+dll_export camcontrolFindNormal  # 5
+dll_export camcontrolSetMode  # 6
+dll_export camcontrolLoadAction  # 7
+dll_export camcontrolStartAction  # 8
+dll_export camcontrolSetFocus  # 9
+dll_export camcontrolSetFocusPos  # 10
+dll_export camcontrolMove  # 11
+dll_export camcontrolStartSpeedCurve  # 12
+dll_export camcontrolGetOffset  # 13
+dll_export camcontrolGetLocked  # 14
+dll_export camcontrolGetTarget  # 15
 dll_export camcontrol_func_1548  # 16
-dll_export camcontrol_func_D50  # 17
-dll_export camcontrol_func_D7C  # 18
-dll_export camcontrol_func_DB8  # 19
-dll_export camcontrol_func_1408  # 20
-dll_export camcontrol_func_14A8  # 21
-dll_export camcontrol_func_7B4  # 22
+dll_export camcontrolSetTarget  # 17
+dll_export camcontrolIsBlending  # 18
+dll_export camcontrolUpdateTarget  # 19
+dll_export camcontrolDrawTarget  # 20
+dll_export camcontrolSetBars  # 21
+dll_export camcontrolCallExport3  # 22
 dll_export camcontrol_func_25D4  # 23
-dll_export camcontrol_func_1520  # 24
-dll_export camcontrol_func_1594  # 25
-dll_export camcontrol_func_738  # 26
+dll_export camcontrolAddFlags  # 24
+dll_export camcontrolSetTargetButton  # 25
+dll_export camcontrolRestoreMode  # 26
 dll_header_end
 
 dll_got
 got_import bzero, 0x10
-got_import func_80006F50, 0x14
-got_import func_800070FC, 0x18
+got_import voxInit, 0x14
+got_import voxFree, 0x18
 got_import func_8000F44C, 0x1C
 got_import func_80008D90, 0x20
-got_import func_80004500, 0x24
+got_import carrierToWorld, 0x24
 got_import mmFree, 0x28
 got_import mmAlloc, 0x2C
 got_import bcopy, 0x30
-got_func   camcontrol_func_630, 0x34
-got_import func_800126E0, 0x38
-got_func   camcontrol_func_804, 0x3C
+got_func   camcontrolSetMode, 0x34
+got_import queueReadFilePart, 0x38
+got_func   camcontrolLoadAction, 0x3C
 got_import gDLL_gameplay, 0x40
-got_func   camcontrol_func_5D0, 0x44
+got_func   camcontrolFindNormal, 0x44
 got_import sqrtf, 0x48
-got_import func_80023914, 0x4C
-got_import func_80010D50, 0x50
+got_import objGetPlayer, 0x4C
+got_import joyGetPressed, 0x50
 got_import gDLL_amsfx, 0x54
 got_import D_8008C950, 0x58
 got_import D_8008C958, 0x5C
-got_import func_80004A30, 0x60
+got_import camSetBarHeight, 0x60
 got_import dllFree, 0x64
 got_import dllLoad, 0x68
 got_import camSetActive, 0x6C
-got_import func_800037D8, 0x70
-got_import func_80004C5C, 0x74
+got_import camGetActive, 0x70
+got_import curveEvalHermite, 0x74
 got_import func_800013F0, 0x78
-got_import func_80001400, 0x7C
-got_import func_800048D4, 0x80
-got_import func_80046B58, 0x84
-got_import func_80004A4C, 0x88
+got_import camSetFov, 0x7C
+got_import camCalcWorldPlace, 0x80
+got_import trackSetCentre, 0x84
+got_import camGetBarHeight, 0x88
 got_import gDLL_hud, 0x8C
 got_import atan2s, 0x90
-got_import func_80007EE0, 0x94
-got_import func_80008048, 0x98
-got_import func_800233F4, 0x9C
-got_import func_800213EC, 0xA0
-got_import func_80004588, 0xA4
-got_import func_80035000, 0xA8
+got_import voxWorldToCell, 0x94
+got_import voxLineOfSight, 0x98
+got_import objNewPlacement, 0x9C
+got_import objCreate, 0xA0
+got_import carrierFromWorld, 0xA4
+got_import objDrawModel, 0xA8
 dll_gp_relocs
     .word camcontrol_ctor
     .word camcontrol_dtor
-    .word camcontrol_func_E4
-    .word camcontrol_func_1A4
-    .word camcontrol_func_57C
-    .word camcontrol_func_598
-    .word camcontrol_func_5B4
-    .word camcontrol_func_5D0
-    .word camcontrol_func_630
-    .word camcontrol_func_738
-    .word camcontrol_func_7B4
-    .word camcontrol_func_804
-    .word camcontrol_func_888
-    .word camcontrol_func_B08
-    .word camcontrol_func_B38
-    .word camcontrol_func_B80
-    .word camcontrol_func_BD4
-    .word camcontrol_func_C28
-    .word camcontrol_func_D10
-    .word camcontrol_func_D30
-    .word camcontrol_func_D50
-    .word camcontrol_func_D7C
-    .word camcontrol_func_DB8
-    .word camcontrol_func_1408
-    .word camcontrol_func_14A8
-    .word camcontrol_func_1520
+    .word camcontrolInit
+    .word camcontrolUpdate
+    .word camcontrolGetState
+    .word camcontrolGetMode
+    .word camcontrolGetEntry
+    .word camcontrolFindNormal
+    .word camcontrolSetMode
+    .word camcontrolRestoreMode
+    .word camcontrolCallExport3
+    .word camcontrolLoadAction
+    .word camcontrolStartAction
+    .word camcontrolSetFocus
+    .word camcontrolSetFocusPos
+    .word camcontrolMove
+    .word camcontrolStartSpeedCurve
+    .word camcontrolGetOffset
+    .word camcontrolGetLocked
+    .word camcontrolGetTarget
+    .word camcontrolSetTarget
+    .word camcontrolIsBlending
+    .word camcontrolUpdateTarget
+    .word camcontrolDrawTarget
+    .word camcontrolSetBars
+    .word camcontrolAddFlags
     .word camcontrol_func_1548
-    .word camcontrol_func_1594
-    .word camcontrol_func_15C4
-    .word camcontrol_func_1630
-    .word camcontrol_func_16C8
-    .word camcontrol_func_1770
-    .word camcontrol_func_1BD0
-    .word camcontrol_func_1D94
-    .word camcontrol_func_1DF0
-    .word camcontrol_func_1E64
-    .word camcontrol_func_1F8C
-    .word camcontrol_func_236C
-    .word camcontrol_func_23D0
+    .word camcontrolSetTargetButton
+    .word camcontrolFindMode
+    .word camcontrolFreeMode
+    .word camcontrolLoadMode
+    .word camcontrolApply
+    .word camcontrolChangeMode
+    .word camcontrolSaveFocusPos
+    .word camcontrolRestoreFocusPos
+    .word camcontrolAverageSpeed
+    .word camcontrolChooseTarget
+    .word camcontrolCreateMarker
+    .word camcontrolDrawMarker
     .word camcontrol_func_25D4
 dll_data_relocs
 dll_got_end
@@ -138,7 +138,7 @@ glabel camcontrol_ctor
 /* 0038 */ jalr   $t9
 /* 003C */ nop
 /* 0040 */ lw     $gp, 0x18($sp)
-/* 0044 */ lw     $t9, GOT_func_80006F50($gp)
+/* 0044 */ lw     $t9, GOT_voxInit($gp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
 /* 0050 */ lw     $gp, 0x18($sp)
@@ -147,7 +147,7 @@ glabel camcontrol_ctor
 /* 005C */ lw     $t9, GOT_text($gp)
 /* 0060 */ sw     $v0, %lo(bss_178)($at)
 /* 0064 */ lw     $at, GOT_bss($gp)
-/* 0068 */ addiu  $t9, $t9, %lo(camcontrol_func_236C)
+/* 0068 */ addiu  $t9, $t9, %lo(camcontrolCreateMarker)
 /* 006C */ sw     $v0, %lo(bss_17C)($at)
 /* 0070 */ lw     $at, GOT_bss($gp)
 /* 0074 */ sw     $v0, %lo(bss_180)($at)
@@ -170,7 +170,7 @@ glabel camcontrol_dtor
 /* 00B0 */ sw     $ra, 0x1C($sp)
 /* 00B4 */ sw     $gp, 0x18($sp)
 /* 00B8 */ sw     $a0, 0x20($sp)
-/* 00BC */ lw     $t9, GOT_func_800070FC($gp)
+/* 00BC */ lw     $t9, GOT_voxFree($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -181,8 +181,9 @@ glabel camcontrol_dtor
 /* 00DC */ jr     $ra
 /* 00E0 */ addiu  $sp, $sp, 0x20
 
+# Clears the camera record and sets position and the object that the camera follows.
 # export 0
-glabel camcontrol_func_E4
+glabel camcontrolInit
 /* 00E4 */ lui    $gp, 0x0
 /* 00E8 */ ori    $gp, $gp, 0x0
 /* 00EC */ nop
@@ -232,8 +233,9 @@ glabel camcontrol_func_E4
 /* 019C */ jr     $ra
 /* 01A0 */ addiu  $sp, $sp, 0x20
 
+# Main function: takes the followed object, runs the camera DLL, sets the camera.
 # export 1
-glabel camcontrol_func_1A4
+glabel camcontrolUpdate
 /* 01A4 */ lui    $gp, 0x0
 /* 01A8 */ ori    $gp, $gp, 0x0
 /* 01AC */ nop
@@ -267,14 +269,14 @@ glabel camcontrol_func_1A4
 /* 0214 */ lw     $gp, 0x30($sp)
 /* 0218 */ or     $a0, $s0, $zero
 /* 021C */ lw     $t9, GOT_text($gp)
-/* 0220 */ addiu  $t9, $t9, %lo(camcontrol_func_1D94)
+/* 0220 */ addiu  $t9, $t9, %lo(camcontrolSaveFocusPos)
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x30($sp)
 /* 0230 */ lw     $a0, 0x0($s1)
 /* 0234 */ or     $a1, $s0, $zero
 /* 0238 */ lw     $t9, GOT_text($gp)
-/* 023C */ addiu  $t9, $t9, %lo(camcontrol_func_1E64)
+/* 023C */ addiu  $t9, $t9, %lo(camcontrolAverageSpeed)
 /* 0240 */ jalr   $t9
 /* 0244 */ nop
 /* 0248 */ lw     $a2, 0x0($s1)
@@ -308,7 +310,7 @@ glabel camcontrol_func_1A4
 .L2B8:
 /* 02B8 */ beqz   $v0, .L2F8
 /* 02BC */ nop
-/* 02C0 */ lw     $t9, GOT_func_80004500($gp)
+/* 02C0 */ lw     $t9, GOT_carrierToWorld($gp)
 /* 02C4 */ lwc1   $f12, 0xC($s0)
 /* 02C8 */ lwc1   $f14, 0x10($s0)
 /* 02CC */ lw     $a2, 0x14($s0)
@@ -407,7 +409,7 @@ glabel camcontrol_func_1A4
 /* 0428 */ lw     $at, GOT_bss($gp)
 /* 042C */ lw     $a1, GOT_bss($gp)
 /* 0430 */ lw     $t1, %lo(bss_188)($t1)
-/* 0434 */ addiu  $t9, $t9, %lo(camcontrol_func_1BD0)
+/* 0434 */ addiu  $t9, $t9, %lo(camcontrolChangeMode)
 /* 0438 */ lhu    $a0, %lo(bss_182)($a0)
 /* 043C */ lw     $a1, %lo(bss_18C)($a1)
 /* 0440 */ jalr   $t9
@@ -440,7 +442,7 @@ glabel camcontrol_func_1A4
 /* 04A8 */ lw     $gp, 0x30($sp)
 /* 04AC */ lw     $a0, 0x0($s1)
 /* 04B0 */ lw     $t9, GOT_text($gp)
-/* 04B4 */ addiu  $t9, $t9, %lo(camcontrol_func_1770)
+/* 04B4 */ addiu  $t9, $t9, %lo(camcontrolApply)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ lw     $gp, 0x30($sp)
@@ -455,7 +457,7 @@ glabel camcontrol_func_1A4
 /* 04E0 */ lw     $t9, GOT_text($gp)
 /* 04E4 */ or     $a0, $a2, $zero
 /* 04E8 */ or     $a1, $s0, $zero
-/* 04EC */ addiu  $t9, $t9, %lo(camcontrol_func_1F8C)
+/* 04EC */ addiu  $t9, $t9, %lo(camcontrolChooseTarget)
 /* 04F0 */ jalr   $t9
 /* 04F4 */ nop
 /* 04F8 */ lw     $t6, 0x0($s1)
@@ -478,7 +480,7 @@ glabel camcontrol_func_1A4
 /* 0534 */ or     $a0, $s0, $zero
 /* 0538 */ swc1   $f10, 0xA4($a2)
 /* 053C */ lw     $a2, 0x0($s1)
-/* 0540 */ addiu  $t9, $t9, %lo(camcontrol_func_1DF0)
+/* 0540 */ addiu  $t9, $t9, %lo(camcontrolRestoreFocusPos)
 /* 0544 */ lwc1   $f16, 0x10($a2)
 /* 0548 */ swc1   $f16, 0xA8($a2)
 /* 054C */ lw     $a2, 0x0($s1)
@@ -495,8 +497,9 @@ glabel camcontrol_func_1A4
 /* 0574 */ jr     $ra
 /* 0578 */ addiu  $sp, $sp, 0x48
 
+# Address of the camera record.
 # export 2
-glabel camcontrol_func_57C
+glabel camcontrolGetState
 /* 057C */ lui    $gp, 0x0
 /* 0580 */ ori    $gp, $gp, 0x0
 /* 0584 */ nop
@@ -505,8 +508,9 @@ glabel camcontrol_func_57C
 /* 0590 */ jr     $ra
 /* 0594 */ nop
 
+# Number of the current camera DLL.
 # export 3
-glabel camcontrol_func_598
+glabel camcontrolGetMode
 /* 0598 */ lui    $gp, 0x0
 /* 059C */ ori    $gp, $gp, 0x0
 /* 05A0 */ nop
@@ -515,8 +519,9 @@ glabel camcontrol_func_598
 /* 05AC */ jr     $ra
 /* 05B0 */ nop
 
+# List entry of the current camera DLL.
 # export 4
-glabel camcontrol_func_5B4
+glabel camcontrolGetEntry
 /* 05B4 */ lui    $gp, 0x0
 /* 05B8 */ ori    $gp, $gp, 0x0
 /* 05BC */ nop
@@ -525,8 +530,9 @@ glabel camcontrol_func_5B4
 /* 05C8 */ jr     $ra
 /* 05CC */ nop
 
+# List entry of the normal camera, DLL 0x54, or 0.
 # export 5
-glabel camcontrol_func_5D0
+glabel camcontrolFindNormal
 /* 05D0 */ lui    $gp, 0x0
 /* 05D4 */ ori    $gp, $gp, 0x0
 /* 05D8 */ nop
@@ -555,8 +561,9 @@ glabel camcontrol_func_5D0
 /* 0628 */ jr     $ra
 /* 062C */ nop
 
+# Asks for another camera DLL with its settings and a time for the change.
 # export 6
-glabel camcontrol_func_630
+glabel camcontrolSetMode
 /* 0630 */ lui    $gp, 0x0
 /* 0634 */ ori    $gp, $gp, 0x0
 /* 0638 */ nop
@@ -627,8 +634,9 @@ glabel camcontrol_func_630
 /* 0730 */ jr     $ra
 /* 0734 */ addiu  $sp, $sp, 0x28
 
+# Asks for the camera DLL that was kept before.
 # export 26
-glabel camcontrol_func_738
+glabel camcontrolRestoreMode
 /* 0738 */ lui    $gp, 0x0
 /* 073C */ ori    $gp, $gp, 0x0
 /* 0740 */ nop
@@ -643,7 +651,7 @@ glabel camcontrol_func_738
 /* 0764 */ lw     $t6, %lo(bss_19C)($t6)
 /* 0768 */ beq    $t6, $at, .L7A4
 /* 076C */ sw     $t6, 0x34($sp)
-/* 0770 */ lw     $t9, GOT_camcontrol_func_630($gp)
+/* 0770 */ lw     $t9, GOT_camcontrolSetMode($gp)
 /* 0774 */ lw     $a1, GOT_bss($gp)
 /* 0778 */ lw     $a2, GOT_bss($gp)
 /* 077C */ lw     $t7, 0x38($sp)
@@ -662,8 +670,9 @@ glabel camcontrol_func_738
 /* 07AC */ jr     $ra
 /* 07B0 */ nop
 
+# Calls export 3 of the current camera DLL.
 # export 22
-glabel camcontrol_func_7B4
+glabel camcontrolCallExport3
 /* 07B4 */ lui    $gp, 0x0
 /* 07B8 */ ori    $gp, $gp, 0x0
 /* 07BC */ nop
@@ -686,8 +695,9 @@ glabel camcontrol_func_7B4
 /* 07FC */ jr     $ra
 /* 0800 */ nop
 
+# Reads a 16 byte record from CAMACTIONS (file 0xB).
 # export 7
-glabel camcontrol_func_804
+glabel camcontrolLoadAction
 /* 0804 */ lui    $gp, 0x0
 /* 0808 */ ori    $gp, $gp, 0x0
 /* 080C */ nop
@@ -709,7 +719,7 @@ glabel camcontrol_func_804
 /* 0848 */ lw     $gp, 0x18($sp)
 /* 084C */ lw     $a2, 0x28($sp)
 /* 0850 */ sw     $v0, 0x24($sp)
-/* 0854 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0854 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0858 */ sll    $t6, $a2, 4
 /* 085C */ or     $a2, $t6, $zero
 /* 0860 */ or     $a0, $v0, $zero
@@ -724,8 +734,9 @@ glabel camcontrol_func_804
 /* 0880 */ jr     $ra
 /* 0884 */ nop
 
+# Starts a camera by type and number, or by a record of file 0xB.
 # export 8
-glabel camcontrol_func_888
+glabel camcontrolStartAction
 /* 0888 */ lui    $gp, 0x0
 /* 088C */ ori    $gp, $gp, 0x0
 /* 0890 */ nop
@@ -749,7 +760,7 @@ glabel camcontrol_func_888
 /* 08D4 */ addiu  $t1, $zero, 0x78
 /* 08D8 */ andi   $t9, $t7, 0x80
 /* 08DC */ sb     $t9, 0x54($sp)
-/* 08E0 */ lw     $t9, GOT_camcontrol_func_630($gp)
+/* 08E0 */ lw     $t9, GOT_camcontrolSetMode($gp)
 /* 08E4 */ addiu  $t2, $zero, 0xFF
 /* 08E8 */ andi   $t8, $t7, 0x7F
 /* 08EC */ sw     $t8, 0x50($sp)
@@ -765,7 +776,7 @@ glabel camcontrol_func_888
 /* 0914 */ lw     $gp, 0x28($sp)
 .L918:
 /* 0918 */ lw     $t3, 0x5C($sp)
-/* 091C */ lw     $t9, GOT_camcontrol_func_630($gp)
+/* 091C */ lw     $t9, GOT_camcontrolSetMode($gp)
 /* 0920 */ addiu  $t6, $sp, 0x48
 /* 0924 */ addiu  $t8, $zero, 0x78
 /* 0928 */ addiu  $t7, $zero, 0xFF
@@ -786,7 +797,7 @@ glabel camcontrol_func_888
 .L964:
 /* 0964 */ addiu  $t9, $zero, 0x78
 /* 0968 */ sw     $t9, 0x14($sp)
-/* 096C */ lw     $t9, GOT_camcontrol_func_630($gp)
+/* 096C */ lw     $t9, GOT_camcontrolSetMode($gp)
 /* 0970 */ addiu  $t0, $zero, 0xFF
 /* 0974 */ sw     $t0, 0x18($sp)
 /* 0978 */ addiu  $a0, $zero, 0x54
@@ -798,7 +809,7 @@ glabel camcontrol_func_888
 /* 0990 */ b      .LAF8
 /* 0994 */ lw     $gp, 0x28($sp)
 .L998:
-/* 0998 */ lw     $t9, GOT_camcontrol_func_630($gp)
+/* 0998 */ lw     $t9, GOT_camcontrolSetMode($gp)
 /* 099C */ lw     $a0, 0x5C($sp)
 /* 09A0 */ addiu  $t1, $zero, 0x78
 /* 09A4 */ addiu  $t2, $zero, 0xFF
@@ -817,7 +828,7 @@ glabel camcontrol_func_888
 .L9D4:
 /* 09D4 */ beql   $t4, $zero, .L9F8
 /* 09D8 */ lw     $t3, 0x44($sp)
-/* 09DC */ lw     $t9, GOT_camcontrol_func_804($gp)
+/* 09DC */ lw     $t9, GOT_camcontrolLoadAction($gp)
 /* 09E0 */ or     $a0, $t4, $zero
 /* 09E4 */ jalr   $t9
 /* 09E8 */ nop
@@ -844,7 +855,7 @@ glabel camcontrol_func_888
 /* 0A38 */ bnel   $v1, $at, .LA78
 /* 0A3C */ lw     $v1, 0x44($sp)
 .LA40:
-/* 0A40 */ lw     $t9, GOT_camcontrol_func_5D0($gp)
+/* 0A40 */ lw     $t9, GOT_camcontrolFindNormal($gp)
 /* 0A44 */ jalr   $t9
 /* 0A48 */ nop
 /* 0A4C */ lw     $t7, 0x4($v0)
@@ -869,7 +880,7 @@ glabel camcontrol_func_888
 /* 0A94 */ beq    $v0, $at, .LABC
 /* 0A98 */ addiu  $t2, $zero, 0xFF
 .LA9C:
-/* 0A9C */ lw     $t9, GOT_camcontrol_func_630($gp)
+/* 0A9C */ lw     $t9, GOT_camcontrolSetMode($gp)
 /* 0AA0 */ addiu  $t1, $zero, 0xFF
 /* 0AA4 */ sw     $t1, 0x18($sp)
 /* 0AA8 */ sw     $v1, 0x10($sp)
@@ -878,7 +889,7 @@ glabel camcontrol_func_888
 /* 0AB4 */ b      .LAE4
 /* 0AB8 */ lw     $gp, 0x28($sp)
 .LABC:
-/* 0ABC */ lw     $t9, GOT_camcontrol_func_630($gp)
+/* 0ABC */ lw     $t9, GOT_camcontrolSetMode($gp)
 /* 0AC0 */ addiu  $a0, $zero, 0x5D
 /* 0AC4 */ addiu  $a1, $zero, 0x1
 /* 0AC8 */ addiu  $a2, $zero, 0x2
@@ -901,8 +912,9 @@ glabel camcontrol_func_888
 /* 0B00 */ jr     $ra
 /* 0B04 */ nop
 
+# Sets the object that the camera follows.
 # export 9
-glabel camcontrol_func_B08
+glabel camcontrolSetFocus
 /* 0B08 */ lui    $gp, 0x0
 /* 0B0C */ ori    $gp, $gp, 0x0
 /* 0B10 */ nop
@@ -917,8 +929,9 @@ glabel camcontrol_func_B08
 /* 0B30 */ jr     $ra
 /* 0B34 */ nop
 
+# Position used in place of that of the followed object in the next frame.
 # export 10
-glabel camcontrol_func_B38
+glabel camcontrolSetFocusPos
 /* 0B38 */ lui    $gp, 0x0
 /* 0B3C */ ori    $gp, $gp, 0x0
 /* 0B40 */ nop
@@ -938,8 +951,9 @@ glabel camcontrol_func_B38
 /* 0B78 */ jr     $ra
 /* 0B7C */ nop
 
+# Adds to the camera position.
 # export 11
-glabel camcontrol_func_B80
+glabel camcontrolMove
 /* 0B80 */ lui    $gp, 0x0
 /* 0B84 */ ori    $gp, $gp, 0x0
 /* 0B88 */ nop
@@ -962,8 +976,9 @@ glabel camcontrol_func_B80
 /* 0BCC */ jr     $ra
 /* 0BD0 */ nop
 
+# Fills a speed record from a distance and the smallest and largest speed.
 # export 12
-glabel camcontrol_func_BD4
+glabel camcontrolStartSpeedCurve
 /* 0BD4 */ lui    $gp, 0x0
 /* 0BD8 */ ori    $gp, $gp, 0x0
 /* 0BDC */ nop
@@ -987,8 +1002,9 @@ glabel camcontrol_func_BD4
 /* 0C20 */ jr     $ra
 /* 0C24 */ nop
 
+# Distance of the camera from the followed object on each axis and on the ground.
 # export 13
-glabel camcontrol_func_C28
+glabel camcontrolGetOffset
 /* 0C28 */ lui    $gp, 0x0
 /* 0C2C */ ori    $gp, $gp, 0x0
 /* 0C30 */ nop
@@ -1051,8 +1067,9 @@ glabel camcontrol_func_C28
 /* 0D08 */ jr     $ra
 /* 0D0C */ nop
 
+# Object that the player is locked on to.
 # export 14
-glabel camcontrol_func_D10
+glabel camcontrolGetLocked
 /* 0D10 */ lui    $gp, 0x0
 /* 0D14 */ ori    $gp, $gp, 0x0
 /* 0D18 */ nop
@@ -1062,8 +1079,9 @@ glabel camcontrol_func_D10
 /* 0D28 */ jr     $ra
 /* 0D2C */ nop
 
+# Object that the target marker is on.
 # export 15
-glabel camcontrol_func_D30
+glabel camcontrolGetTarget
 /* 0D30 */ lui    $gp, 0x0
 /* 0D34 */ ori    $gp, $gp, 0x0
 /* 0D38 */ nop
@@ -1073,8 +1091,9 @@ glabel camcontrol_func_D30
 /* 0D48 */ jr     $ra
 /* 0D4C */ nop
 
+# Sets both the lock and the target object.
 # export 17
-glabel camcontrol_func_D50
+glabel camcontrolSetTarget
 /* 0D50 */ lui    $gp, 0x0
 /* 0D54 */ ori    $gp, $gp, 0x0
 /* 0D58 */ nop
@@ -1087,8 +1106,9 @@ glabel camcontrol_func_D50
 /* 0D74 */ jr     $ra
 /* 0D78 */ nop
 
+# Is a change between two cameras still running?
 # export 18
-glabel camcontrol_func_D7C
+glabel camcontrolIsBlending
 /* 0D7C */ lui    $gp, 0x0
 /* 0D80 */ ori    $gp, $gp, 0x0
 /* 0D84 */ nop
@@ -1106,8 +1126,9 @@ glabel camcontrol_func_D7C
 /* 0DB0 */ jr     $ra
 /* 0DB4 */ nop
 
+# Chooses, locks and releases the target and moves its marker.
 # export 19
-glabel camcontrol_func_DB8
+glabel camcontrolUpdateTarget
 /* 0DB8 */ lui    $gp, 0x0
 /* 0DBC */ ori    $gp, $gp, 0x0
 /* 0DC0 */ nop
@@ -1117,7 +1138,7 @@ glabel camcontrol_func_DB8
 /* 0DD0 */ sw     $s0, 0x24($sp)
 /* 0DD4 */ lw     $t6, GOT_bss($gp)
 /* 0DD8 */ lw     $t1, GOT_bss($gp)
-/* 0DDC */ lw     $t9, GOT_func_80023914($gp)
+/* 0DDC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0DE0 */ lw     $t6, %lo(bss_11C)($t6)
 /* 0DE4 */ lw     $t1, %lo(bss_1D0)($t1)
 /* 0DE8 */ lw     $s0, 0x110($t6)
@@ -1216,7 +1237,7 @@ glabel camcontrol_func_DB8
 /* 0F48 */ andi   $t5, $v1, 0x10
 /* 0F4C */ bnez   $t5, .LF88
 /* 0F50 */ nop
-/* 0F54 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0F54 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0F58 */ or     $a0, $zero, $zero
 /* 0F5C */ sw     $t1, 0x38($sp)
 /* 0F60 */ jalr   $t9
@@ -1230,7 +1251,7 @@ glabel camcontrol_func_DB8
 /* 0F80 */ b      .LFEC
 /* 0F84 */ sb     $t8, 0xAF($s0)
 .LF88:
-/* 0F88 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0F88 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0F8C */ or     $a0, $zero, $zero
 /* 0F90 */ sw     $t1, 0x38($sp)
 /* 0F94 */ jalr   $t9
@@ -1542,8 +1563,9 @@ glabel camcontrol_func_DB8
 /* 1400 */ jr     $ra
 /* 1404 */ nop
 
+# Draws the target marker, unless menu 4 is open.
 # export 20
-glabel camcontrol_func_1408
+glabel camcontrolDrawTarget
 /* 1408 */ lui    $gp, 0x0
 /* 140C */ ori    $gp, $gp, 0x0
 /* 1410 */ nop
@@ -1572,7 +1594,7 @@ glabel camcontrol_func_1408
 /* 146C */ lw     $t9, GOT_text($gp)
 /* 1470 */ lw     $a1, %lo(bss_178)($a1)
 /* 1474 */ lw     $t0, 0x34($sp)
-/* 1478 */ addiu  $t9, $t9, %lo(camcontrol_func_23D0)
+/* 1478 */ addiu  $t9, $t9, %lo(camcontrolDrawMarker)
 /* 147C */ xori   $t8, $a1, 0x5B
 /* 1480 */ sltiu  $a1, $t8, 0x1
 /* 1484 */ lw     $a2, 0x28($sp)
@@ -1586,8 +1608,9 @@ glabel camcontrol_func_1408
 /* 14A0 */ jr     $ra
 /* 14A4 */ nop
 
+# Asks for the black bars above and below the picture.
 # export 21
-glabel camcontrol_func_14A8
+glabel camcontrolSetBars
 /* 14A8 */ lui    $gp, 0x0
 /* 14AC */ ori    $gp, $gp, 0x0
 /* 14B0 */ nop
@@ -1610,7 +1633,7 @@ glabel camcontrol_func_14A8
 /* 14F4 */ sll    $a0, $a2, 16
 /* 14F8 */ sra    $t9, $a0, 16
 /* 14FC */ or     $a0, $t9, $zero
-/* 1500 */ lw     $t9, GOT_func_80004A30($gp)
+/* 1500 */ lw     $t9, GOT_camSetBarHeight($gp)
 /* 1504 */ jalr   $t9
 /* 1508 */ nop
 /* 150C */ lw     $gp, 0x18($sp)
@@ -1621,8 +1644,9 @@ glabel camcontrol_func_14A8
 /* 1518 */ jr     $ra
 /* 151C */ nop
 
+# Sets bits in the flags for the next frame.
 # export 24
-glabel camcontrol_func_1520
+glabel camcontrolAddFlags
 /* 1520 */ lui    $gp, 0x0
 /* 1524 */ ori    $gp, $gp, 0x0
 /* 1528 */ nop
@@ -1657,8 +1681,9 @@ glabel camcontrol_func_1548
 /* 158C */ jr     $ra
 /* 1590 */ nop
 
+# Setting of the options menu for the Z button, as two bits.
 # export 25
-glabel camcontrol_func_1594
+glabel camcontrolSetTargetButton
 /* 1594 */ lui    $gp, 0x0
 /* 1598 */ ori    $gp, $gp, 0x0
 /* 159C */ nop
@@ -1672,7 +1697,8 @@ glabel camcontrol_func_1594
 /* 15BC */ jr     $ra
 /* 15C0 */ nop
 
-glabel camcontrol_func_15C4
+# Place of a camera DLL in the list, or -1.
+glabel camcontrolFindMode
 /* 15C4 */ lui    $gp, 0x0
 /* 15C8 */ ori    $gp, $gp, 0x0
 /* 15CC */ nop
@@ -1704,7 +1730,8 @@ glabel camcontrol_func_15C4
 /* 1628 */ jr     $ra
 /* 162C */ nop
 
-glabel camcontrol_func_1630
+# Frees a camera DLL and its place in the list.
+glabel camcontrolFreeMode
 /* 1630 */ lui    $gp, 0x0
 /* 1634 */ ori    $gp, $gp, 0x0
 /* 1638 */ nop
@@ -1744,7 +1771,8 @@ glabel camcontrol_func_1630
 /* 16C0 */ jr     $ra
 /* 16C4 */ addiu  $sp, $sp, 0x28
 
-glabel camcontrol_func_16C8
+# Loads a camera DLL and adds it to the list.
+glabel camcontrolLoadMode
 /* 16C8 */ lui    $gp, 0x0
 /* 16CC */ ori    $gp, $gp, 0x0
 /* 16D0 */ nop
@@ -1788,7 +1816,8 @@ glabel camcontrol_func_16C8
 /* 1768 */ jr     $ra
 /* 176C */ addiu  $sp, $sp, 0x28
 
-glabel camcontrol_func_1770
+# Copies the camera record to the real camera, with a blend after a change.
+glabel camcontrolApply
 /* 1770 */ lui    $gp, 0x0
 /* 1774 */ ori    $gp, $gp, 0x0
 /* 1778 */ nop
@@ -1803,7 +1832,7 @@ glabel camcontrol_func_1770
 /* 179C */ jalr   $t9
 /* 17A0 */ nop
 /* 17A4 */ lw     $gp, 0x18($sp)
-/* 17A8 */ lw     $t9, GOT_func_800037D8($gp)
+/* 17A8 */ lw     $t9, GOT_camGetActive($gp)
 /* 17AC */ jalr   $t9
 /* 17B0 */ nop
 /* 17B4 */ lw     $a3, 0x40($sp)
@@ -1840,7 +1869,7 @@ glabel camcontrol_func_1770
 /* 1830 */ or     $a2, $zero, $zero
 /* 1834 */ sub.s  $f6, $f0, $f4
 /* 1838 */ swc1   $f6, 0xE4($a3)
-/* 183C */ lw     $t9, GOT_func_80004C5C($gp)
+/* 183C */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1840 */ swc1   $f2, 0x34($sp)
 /* 1844 */ swc1   $f2, 0x30($sp)
 /* 1848 */ swc1   $f2, 0x28($sp)
@@ -2001,14 +2030,14 @@ glabel camcontrol_func_1770
 /* 1A84 */ nop
 /* 1A88 */ bc1t   .L1AA8
 /* 1A8C */ nop
-/* 1A90 */ lw     $t9, GOT_func_80001400($gp)
+/* 1A90 */ lw     $t9, GOT_camSetFov($gp)
 /* 1A94 */ sw     $a3, 0x40($sp)
 /* 1A98 */ jalr   $t9
 /* 1A9C */ nop
 /* 1AA0 */ lw     $gp, 0x18($sp)
 /* 1AA4 */ lw     $a3, 0x40($sp)
 .L1AA8:
-/* 1AA8 */ lw     $t9, GOT_func_800048D4($gp)
+/* 1AA8 */ lw     $t9, GOT_camCalcWorldPlace($gp)
 /* 1AAC */ or     $a0, $s0, $zero
 /* 1AB0 */ sw     $a3, 0x40($sp)
 /* 1AB4 */ jalr   $t9
@@ -2016,12 +2045,12 @@ glabel camcontrol_func_1770
 /* 1ABC */ lw     $gp, 0x18($sp)
 /* 1AC0 */ lwc1   $f12, 0x44($s0)
 /* 1AC4 */ lwc1   $f14, 0x48($s0)
-/* 1AC8 */ lw     $t9, GOT_func_80046B58($gp)
+/* 1AC8 */ lw     $t9, GOT_trackSetCentre($gp)
 /* 1ACC */ lw     $a2, 0x4C($s0)
 /* 1AD0 */ jalr   $t9
 /* 1AD4 */ nop
 /* 1AD8 */ lw     $gp, 0x18($sp)
-/* 1ADC */ lw     $t9, GOT_func_80004A4C($gp)
+/* 1ADC */ lw     $t9, GOT_camGetBarHeight($gp)
 /* 1AE0 */ jalr   $t9
 /* 1AE4 */ nop
 /* 1AE8 */ lw     $gp, 0x18($sp)
@@ -2072,7 +2101,7 @@ glabel camcontrol_func_1770
 /* 1B98 */ sh     $v1, 0x0($a1)
 /* 1B9C */ lh     $a0, 0x0($a1)
 .L1BA0:
-/* 1BA0 */ lw     $t9, GOT_func_80004A30($gp)
+/* 1BA0 */ lw     $t9, GOT_camSetBarHeight($gp)
 /* 1BA4 */ sw     $a3, 0x40($sp)
 /* 1BA8 */ jalr   $t9
 /* 1BAC */ nop
@@ -2086,7 +2115,8 @@ glabel camcontrol_func_1770
 /* 1BC8 */ jr     $ra
 /* 1BCC */ nop
 
-glabel camcontrol_func_1BD0
+# Ends the old camera DLL and starts the new one.
+glabel camcontrolChangeMode
 /* 1BD0 */ lui    $gp, 0x0
 /* 1BD4 */ ori    $gp, $gp, 0x0
 /* 1BD8 */ nop
@@ -2122,7 +2152,7 @@ glabel camcontrol_func_1BD0
 /* 1C50 */ nop
 /* 1C54 */ lw     $t9, GOT_text($gp)
 /* 1C58 */ lw     $a0, GOT_bss($gp)
-/* 1C5C */ addiu  $t9, $t9, %lo(camcontrol_func_1630)
+/* 1C5C */ addiu  $t9, $t9, %lo(camcontrolFreeMode)
 /* 1C60 */ jalr   $t9
 /* 1C64 */ lw     $a0, %lo(bss_17C)($a0)
 /* 1C68 */ lw     $gp, 0x18($sp)
@@ -2138,7 +2168,7 @@ glabel camcontrol_func_1BD0
 .L1C90:
 /* 1C90 */ lw     $t9, GOT_text($gp)
 /* 1C94 */ lhu    $a0, 0x22($sp)
-/* 1C98 */ addiu  $t9, $t9, %lo(camcontrol_func_15C4)
+/* 1C98 */ addiu  $t9, $t9, %lo(camcontrolFindMode)
 /* 1C9C */ jalr   $t9
 /* 1CA0 */ nop
 /* 1CA4 */ lw     $gp, 0x18($sp)
@@ -2153,7 +2183,7 @@ glabel camcontrol_func_1BD0
 /* 1CC8 */ lw     $t9, GOT_text($gp)
 /* 1CCC */ lw     $a1, GOT_bss($gp)
 /* 1CD0 */ lhu    $a0, 0x22($sp)
-/* 1CD4 */ addiu  $t9, $t9, %lo(camcontrol_func_16C8)
+/* 1CD4 */ addiu  $t9, $t9, %lo(camcontrolLoadMode)
 /* 1CD8 */ jalr   $t9
 /* 1CDC */ lb     $a1, %lo(bss_192)($a1)
 /* 1CE0 */ lw     $gp, 0x18($sp)
@@ -2205,7 +2235,8 @@ glabel camcontrol_func_1BD0
 /* 1D8C */ jr     $ra
 /* 1D90 */ addiu  $sp, $sp, 0x20
 
-glabel camcontrol_func_1D94
+# Keeps the two positions of the followed object.
+glabel camcontrolSaveFocusPos
 /* 1D94 */ lui    $gp, 0x0
 /* 1D98 */ ori    $gp, $gp, 0x0
 /* 1D9C */ nop
@@ -2230,7 +2261,8 @@ glabel camcontrol_func_1D94
 /* 1DE8 */ jr     $ra
 /* 1DEC */ nop
 
-glabel camcontrol_func_1DF0
+# Gives the followed object its two positions back.
+glabel camcontrolRestoreFocusPos
 /* 1DF0 */ lui    $gp, 0x0
 /* 1DF4 */ ori    $gp, $gp, 0x0
 /* 1DF8 */ nop
@@ -2262,7 +2294,8 @@ glabel camcontrol_func_1DF0
 /* 1E5C */ jr     $ra
 /* 1E60 */ nop
 
-glabel camcontrol_func_1E64
+# Mean of the last five speeds of the followed object.
+glabel camcontrolAverageSpeed
 /* 1E64 */ lui    $gp, 0x0
 /* 1E68 */ ori    $gp, $gp, 0x0
 /* 1E6C */ nop
@@ -2341,7 +2374,8 @@ glabel camcontrol_func_1E64
 /* 1F84 */ jr     $ra
 /* 1F88 */ nop
 
-glabel camcontrol_func_1F8C
+# Looks through the objects near the camera and picks the best one as target.
+glabel camcontrolChooseTarget
 /* 1F8C */ lui    $gp, 0x0
 /* 1F90 */ ori    $gp, $gp, 0x0
 /* 1F94 */ nop
@@ -2538,7 +2572,7 @@ glabel camcontrol_func_1F8C
 /* 2268 */ andi   $t9, $t1, 0x20
 /* 226C */ beql   $t9, $zero, .L22EC
 /* 2270 */ sw     $s0, 0x0($t7)
-/* 2274 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 2274 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 2278 */ addu   $a0, $t0, $a3
 /* 227C */ or     $a1, $s5, $zero
 /* 2280 */ jalr   $t9
@@ -2546,13 +2580,13 @@ glabel camcontrol_func_1F8C
 /* 2288 */ lw     $gp, 0x3C($sp)
 /* 228C */ or     $a0, $s1, $zero
 /* 2290 */ or     $a1, $s6, $zero
-/* 2294 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 2294 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 2298 */ jalr   $t9
 /* 229C */ nop
 /* 22A0 */ lw     $gp, 0x3C($sp)
 /* 22A4 */ lh     $t3, 0x6E($sp)
 /* 22A8 */ or     $a0, $s5, $zero
-/* 22AC */ lw     $t9, GOT_func_80008048($gp)
+/* 22AC */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 22B0 */ addiu  $t2, $t3, 0x2
 /* 22B4 */ sh     $t2, 0x6E($sp)
 /* 22B8 */ or     $a1, $s6, $zero
@@ -2607,14 +2641,15 @@ glabel camcontrol_func_1F8C
 /* 2364 */ jr     $ra
 /* 2368 */ addiu  $sp, $sp, 0xC8
 
-glabel camcontrol_func_236C
+# Creates the target marker, object 0x1FE.
+glabel camcontrolCreateMarker
 /* 236C */ lui    $gp, 0x0
 /* 2370 */ ori    $gp, $gp, 0x0
 /* 2374 */ nop
 /* 2378 */ addiu  $sp, $sp, -0x28
 /* 237C */ sw     $ra, 0x24($sp)
 /* 2380 */ sw     $gp, 0x20($sp)
-/* 2384 */ lw     $t9, GOT_func_800233F4($gp)
+/* 2384 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 2388 */ addiu  $a0, $zero, 0x18
 /* 238C */ addiu  $a1, $zero, 0x1FE
 /* 2390 */ jalr   $t9
@@ -2622,7 +2657,7 @@ glabel camcontrol_func_236C
 /* 2398 */ lw     $gp, 0x20($sp)
 /* 239C */ or     $a0, $v0, $zero
 /* 23A0 */ or     $a1, $zero, $zero
-/* 23A4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 23A4 */ lw     $t9, GOT_objCreate($gp)
 /* 23A8 */ addiu  $a2, $zero, -0x1
 /* 23AC */ addiu  $a3, $zero, -0x1
 /* 23B0 */ jalr   $t9
@@ -2634,7 +2669,8 @@ glabel camcontrol_func_236C
 /* 23C8 */ jr     $ra
 /* 23CC */ addiu  $sp, $sp, 0x28
 
-glabel camcontrol_func_23D0
+# Sets colour and size of the target marker by the target's settings and draws it.
+glabel camcontrolDrawMarker
 /* 23D0 */ lui    $gp, 0x0
 /* 23D4 */ ori    $gp, $gp, 0x0
 /* 23D8 */ nop
@@ -2719,7 +2755,7 @@ glabel camcontrol_func_23D0
 /* 2500 */ lw     $t0, 0x30($s1)
 /* 2504 */ beqz   $t0, .L2538
 /* 2508 */ sw     $t0, 0x30($s0)
-/* 250C */ lw     $t9, GOT_func_80004588($gp)
+/* 250C */ lw     $t9, GOT_carrierFromWorld($gp)
 /* 2510 */ lwc1   $f12, 0x18($s0)
 /* 2514 */ lwc1   $f14, 0x1C($s0)
 /* 2518 */ lw     $a2, 0x20($s0)
@@ -2746,7 +2782,7 @@ glabel camcontrol_func_23D0
 /* 2564 */ sb     $v1, 0x37($s0)
 /* 2568 */ lui    $at, 0x3F80
 /* 256C */ swc1   $f4, 0x8($s0)
-/* 2570 */ lw     $t9, GOT_func_80035000($gp)
+/* 2570 */ lw     $t9, GOT_objDrawModel($gp)
 /* 2574 */ lw     $t3, 0x4C($sp)
 /* 2578 */ mtc1   $at, $f6
 /* 257C */ lw     $a3, 0x48($sp)

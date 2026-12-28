@@ -24,7 +24,8 @@ glabel func_80067340
     /* 67F4C 8006734C 00000000 */   nop
 endlabel func_80067340
 
-glabel func_80067350
+/* Allocates the buffers of the speech decoder and sets its volume. */
+glabel mpegInit
     /* 67F50 80067350 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 67F54 80067354 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 67F58 80067358 AFA40020 */  sw         $a0, 0x20($sp)
@@ -122,9 +123,9 @@ glabel func_80067350
     /* 680C8 800674C8 A428FF14 */  sh         $t0, %lo(D_800BFF14)($at)
     /* 680CC 800674CC 3C01800C */  lui        $at, %hi(D_800BFF16)
     /* 680D0 800674D0 A420FF16 */  sh         $zero, %lo(D_800BFF16)($at)
-    /* 680D4 800674D4 3C048007 */  lui        $a0, %hi(func_80068278)
+    /* 680D4 800674D4 3C048007 */  lui        $a0, %hi(mpegRead)
     /* 680D8 800674D8 0C01A098 */  jal        func_80068260
-    /* 680DC 800674DC 24848278 */   addiu     $a0, $a0, %lo(func_80068278)
+    /* 680DC 800674DC 24848278 */   addiu     $a0, $a0, %lo(mpegRead)
     /* 680E0 800674E0 10000001 */  b          .L800674E8
     /* 680E4 800674E4 00000000 */   nop
   .L800674E8:
@@ -132,9 +133,10 @@ glabel func_80067350
     /* 680EC 800674EC 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 680F0 800674F0 03E00008 */  jr         $ra
     /* 680F4 800674F4 00000000 */   nop
-endlabel func_80067350
+endlabel mpegInit
 
-glabel func_800674F8
+/* Starts to decode a track at an address in the cartridge. */
+glabel mpegStart
     /* 680F8 800674F8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 680FC 800674FC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 68100 80067500 AFA40018 */  sw         $a0, 0x18($sp)
@@ -162,7 +164,7 @@ glabel func_800674F8
     /* 68154 80067554 24080005 */  addiu      $t0, $zero, 0x5
     /* 68158 80067558 3C01800C */  lui        $at, %hi(D_800BFF60)
     /* 6815C 8006755C A028FF60 */  sb         $t0, %lo(D_800BFF60)($at)
-    /* 68160 80067560 0C01A0DF */  jal        func_8006837C
+    /* 68160 80067560 0C01A0DF */  jal        mpegReadAhead
     /* 68164 80067564 00000000 */   nop
     /* 68168 80067568 24090004 */  addiu      $t1, $zero, 0x4
     /* 6816C 8006756C 3C01800C */  lui        $at, %hi(D_800BFF50)
@@ -174,7 +176,7 @@ glabel func_800674F8
     /* 68180 80067580 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 68184 80067584 03E00008 */  jr         $ra
     /* 68188 80067588 00000000 */   nop
-endlabel func_800674F8
+endlabel mpegStart
 
 glabel func_8006758C
     /* 6818C 8006758C 240E0003 */  addiu      $t6, $zero, 0x3
@@ -209,7 +211,8 @@ glabel func_800675C4
     /* 681E8 800675E8 00000000 */   nop
 endlabel func_800675C4
 
-glabel func_800675EC
+/* State of the speech player, or 0 if it is not active. */
+glabel mpegGetState
     /* 681EC 800675EC 3C0E800C */  lui        $t6, %hi(D_800BFF50)
     /* 681F0 800675F0 8DCEFF50 */  lw         $t6, %lo(D_800BFF50)($t6)
     /* 681F4 800675F4 24010001 */  addiu      $at, $zero, 0x1
@@ -238,7 +241,7 @@ glabel func_800675EC
     /* 68244 80067644 00000000 */   nop
     /* 68248 80067648 03E00008 */  jr         $ra
     /* 6824C 8006764C 00000000 */   nop
-endlabel func_800675EC
+endlabel mpegGetState
 
 glabel func_80067650
     /* 68250 80067650 04810004 */  bgez       $a0, .L80067664
@@ -292,7 +295,8 @@ glabel func_800676A4
     /* 682EC 800676EC 00000000 */   nop
 endlabel func_800676A4
 
-glabel func_800676F0
+/* Adds the decoded speech to the audio command list, with volume and pan. */
+glabel mpegPull
     /* 682F0 800676F0 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 682F4 800676F4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 682F8 800676F8 AFA40068 */  sw         $a0, 0x68($sp)
@@ -352,7 +356,7 @@ glabel func_800676F0
     /* 683C4 800677C4 24010004 */  addiu      $at, $zero, 0x4
     /* 683C8 800677C8 15410033 */  bne        $t2, $at, .L80067898
     /* 683CC 800677CC 00000000 */   nop
-    /* 683D0 800677D0 0C01A0DF */  jal        func_8006837C
+    /* 683D0 800677D0 0C01A0DF */  jal        mpegReadAhead
     /* 683D4 800677D4 00000000 */   nop
     /* 683D8 800677D8 3C0B800C */  lui        $t3, %hi(D_800BFF60)
     /* 683DC 800677DC 916BFF60 */  lbu        $t3, %lo(D_800BFF60)($t3)
@@ -362,7 +366,7 @@ glabel func_800676F0
     /* 683EC 800677EC 3C06800C */  lui        $a2, %hi(D_800BFF30)
     /* 683F0 800677F0 8CC6FF30 */  lw         $a2, %lo(D_800BFF30)($a2)
     /* 683F4 800677F4 8CA5FF4C */  lw         $a1, %lo(D_800BFF4C)($a1)
-    /* 683F8 800677F8 0C01C8E0 */  jal        func_80072380
+    /* 683F8 800677F8 0C01C8E0 */  jal        mpegOpen
     /* 683FC 800677FC 00002025 */   or        $a0, $zero, $zero
     /* 68400 80067800 3C01800C */  lui        $at, %hi(D_800BFF04)
     /* 68404 80067804 AC22FF04 */  sw         $v0, %lo(D_800BFF04)($at)
@@ -411,7 +415,7 @@ glabel func_800676F0
     /* 684A0 800678A0 24010005 */  addiu      $at, $zero, 0x5
     /* 684A4 800678A4 15010010 */  bne        $t0, $at, .L800678E8
     /* 684A8 800678A8 00000000 */   nop
-    /* 684AC 800678AC 0C01A0DF */  jal        func_8006837C
+    /* 684AC 800678AC 0C01A0DF */  jal        mpegReadAhead
     /* 684B0 800678B0 00000000 */   nop
     /* 684B4 800678B4 3C09800C */  lui        $t1, %hi(D_800BFF60)
     /* 684B8 800678B8 9129FF60 */  lbu        $t1, %lo(D_800BFF60)($t1)
@@ -475,7 +479,7 @@ glabel func_800676F0
     /* 68594 80067994 3C04800C */  lui        $a0, %hi(D_800BFF04)
     /* 68598 80067998 8C84FF04 */  lw         $a0, %lo(D_800BFF04)($a0)
     /* 6859C 8006799C 27A50058 */  addiu      $a1, $sp, 0x58
-    /* 685A0 800679A0 0C01C917 */  jal        func_8007245C
+    /* 685A0 800679A0 0C01C917 */  jal        mpegNextFrame
     /* 685A4 800679A4 27A6005C */   addiu     $a2, $sp, 0x5C
     /* 685A8 800679A8 10400042 */  beqz       $v0, .L80067AB4
     /* 685AC 800679AC 00000000 */   nop
@@ -547,7 +551,7 @@ glabel func_800676F0
     /* 686AC 80067AAC 10000001 */  b          .L80067AB4
     /* 686B0 80067AB0 A028FF61 */   sb        $t0, %lo(D_800BFF61)($at)
   .L80067AB4:
-    /* 686B4 80067AB4 0C01A0DF */  jal        func_8006837C
+    /* 686B4 80067AB4 0C01A0DF */  jal        mpegReadAhead
     /* 686B8 80067AB8 00000000 */   nop
     /* 686BC 80067ABC 3C0B800C */  lui        $t3, %hi(D_800BFF61)
     /* 686C0 80067AC0 916BFF61 */  lbu        $t3, %lo(D_800BFF61)($t3)
@@ -695,7 +699,7 @@ glabel func_800676F0
     /* 688E8 80067CE8 AC2BFF40 */  sw         $t3, %lo(D_800BFF40)($at)
   .L80067CEC:
     /* 688EC 80067CEC 3C04800C */  lui        $a0, %hi(D_800BFF00)
-    /* 688F0 80067CF0 0C01A013 */  jal        func_8006804C
+    /* 688F0 80067CF0 0C01A013 */  jal        mpegUpdateVolume
     /* 688F4 80067CF4 2484FF00 */   addiu     $a0, $a0, %lo(D_800BFF00)
     /* 688F8 80067CF8 3C0D800C */  lui        $t5, %hi(D_800BFF61)
     /* 688FC 80067CFC 91ADFF61 */  lbu        $t5, %lo(D_800BFF61)($t5)
@@ -745,7 +749,7 @@ glabel func_800676F0
     /* 689AC 80067DAC 8CC6FF2C */  lw         $a2, %lo(D_800BFF2C)($a2)
     /* 689B0 80067DB0 24E70018 */  addiu      $a3, $a3, 0x18
     /* 689B4 80067DB4 468033A0 */  cvt.s.w    $f14, $f6
-    /* 689B8 80067DB8 0C01B563 */  jal        func_8006D58C
+    /* 689B8 80067DB8 0C01B563 */  jal        _n_getRate
     /* 689BC 80067DBC 46802320 */   cvt.s.w   $f12, $f4
     /* 689C0 80067DC0 3C01800C */  lui        $at, %hi(D_800BFF1A)
     /* 689C4 80067DC4 A422FF1A */  sh         $v0, %lo(D_800BFF1A)($at)
@@ -775,7 +779,7 @@ glabel func_800676F0
     /* 68A24 80067E24 8CC6FF2C */  lw         $a2, %lo(D_800BFF2C)($a2)
     /* 68A28 80067E28 24E7001E */  addiu      $a3, $a3, 0x1E
     /* 68A2C 80067E2C 468053A0 */  cvt.s.w    $f14, $f10
-    /* 68A30 80067E30 0C01B563 */  jal        func_8006D58C
+    /* 68A30 80067E30 0C01B563 */  jal        _n_getRate
     /* 68A34 80067E34 46804320 */   cvt.s.w   $f12, $f8
     /* 68A38 80067E38 3C01800C */  lui        $at, %hi(D_800BFF20)
     /* 68A3C 80067E3C A422FF20 */  sh         $v0, %lo(D_800BFF20)($at)
@@ -916,9 +920,10 @@ glabel func_800676F0
     /* 68C40 80068040 27BD0068 */  addiu      $sp, $sp, 0x68
     /* 68C44 80068044 03E00008 */  jr         $ra
     /* 68C48 80068048 00000000 */   nop
-endlabel func_800676F0
+endlabel mpegPull
 
-glabel func_8006804C
+/* Moves volume and pan of the speech to their targets. */
+glabel mpegUpdateVolume
     /* 68C4C 8006804C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 68C50 80068050 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 68C54 80068054 AFA40018 */  sw         $a0, 0x18($sp)
@@ -976,7 +981,7 @@ glabel func_8006804C
     /* 68D1C 8006811C 87040010 */  lh         $a0, 0x10($t8)
     /* 68D20 80068120 8F050028 */  lw         $a1, 0x28($t8)
     /* 68D24 80068124 8706001A */  lh         $a2, 0x1A($t8)
-    /* 68D28 80068128 0C01B5E7 */  jal        func_8006D79C
+    /* 68D28 80068128 0C01B5E7 */  jal        _n_getVol
     /* 68D2C 8006812C 97070018 */   lhu       $a3, 0x18($t8)
     /* 68D30 80068130 8FAE0018 */  lw         $t6, 0x18($sp)
     /* 68D34 80068134 A5C20010 */  sh         $v0, 0x10($t6)
@@ -984,7 +989,7 @@ glabel func_8006804C
     /* 68D3C 8006813C 87240012 */  lh         $a0, 0x12($t9)
     /* 68D40 80068140 8F250028 */  lw         $a1, 0x28($t9)
     /* 68D44 80068144 87260020 */  lh         $a2, 0x20($t9)
-    /* 68D48 80068148 0C01B5E7 */  jal        func_8006D79C
+    /* 68D48 80068148 0C01B5E7 */  jal        _n_getVol
     /* 68D4C 8006814C 9727001E */   lhu       $a3, 0x1E($t9)
     /* 68D50 80068150 8FA90018 */  lw         $t1, 0x18($sp)
     /* 68D54 80068154 A5220012 */  sh         $v0, 0x12($t1)
@@ -1062,7 +1067,7 @@ glabel func_8006804C
     /* 68E54 80068254 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 68E58 80068258 03E00008 */  jr         $ra
     /* 68E5C 8006825C 00000000 */   nop
-endlabel func_8006804C
+endlabel mpegUpdateVolume
 
 glabel func_80068260
     /* 68E60 80068260 3C01800C */  lui        $at, %hi(D_800BFF4C)
@@ -1073,7 +1078,8 @@ glabel func_80068260
     /* 68E74 80068274 00000000 */   nop
 endlabel func_80068260
 
-glabel func_80068278
+/* Read function of the decoder: loads the next bytes of the track. */
+glabel mpegRead
     /* 68E78 80068278 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 68E7C 8006827C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 68E80 80068280 AFA40020 */  sw         $a0, 0x20($sp)
@@ -1142,9 +1148,10 @@ glabel func_80068278
     /* 68F70 80068370 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 68F74 80068374 03E00008 */  jr         $ra
     /* 68F78 80068378 00000000 */   nop
-endlabel func_80068278
+endlabel mpegRead
 
-glabel func_8006837C
+/* Asks for the next 1024 bytes of the track. */
+glabel mpegReadAhead
     /* 68F7C 8006837C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 68F80 80068380 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 68F84 80068384 3C0E8009 */  lui        $t6, %hi(D_800938B4)
@@ -1170,5 +1177,5 @@ glabel func_8006837C
     /* 68FD0 800683D0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 68FD4 800683D4 03E00008 */  jr         $ra
     /* 68FD8 800683D8 00000000 */   nop
-endlabel func_8006837C
+endlabel mpegReadAhead
     /* 68FDC 800683DC 00000000 */  nop

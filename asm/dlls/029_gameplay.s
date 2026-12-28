@@ -5,53 +5,53 @@
 dll_header 49, 1, 1
 dll_ctor   gameplay_ctor
 dll_dtor   gameplay_dtor
-dll_export gameplay_func_110  # 0
-dll_export gameplay_func_198  # 1
-dll_export gameplay_func_3E4  # 2
-dll_export gameplay_func_638  # 3
-dll_export gameplay_func_6AC  # 4
+dll_export gameplayEraseSlot  # 0
+dll_export gameplayNewGame  # 1
+dll_export gameplayLoadSlot  # 2
+dll_export gameplayCopySlot  # 3
+dll_export gameplaySave  # 4
 dll_export gameplay_func_94C  # 5
-dll_export gameplay_func_958  # 6
-dll_export gameplay_func_AE0  # 7
-dll_export gameplay_func_B3C  # 8
-dll_export gameplay_func_CBC  # 9
-dll_export gameplay_func_D20  # 10
-dll_export gameplay_func_D70  # 11
-dll_export gameplay_func_8D8  # 12
-dll_export gameplay_func_79C  # 13
-dll_export gameplay_func_930  # 14
-dll_export gameplay_func_143C  # 15
-dll_export gameplay_func_139C  # 16
-dll_export gameplay_func_1378  # 17
-dll_export gameplay_func_14F0  # 18
-dll_export gameplay_func_16C4  # 19
-dll_export gameplay_func_1590  # 20
-dll_export gameplay_func_15B8  # 21
-dll_export gameplay_func_163C  # 22
-dll_export gameplay_func_1680  # 23
-dll_export gameplay_func_1014  # 24
-dll_export gameplay_func_109C  # 25
-dll_export gameplay_func_10F4  # 26
-dll_export gameplay_func_115C  # 27
-dll_export gameplay_func_E90  # 28
-dll_export gameplay_func_EAC  # 29
-dll_export gameplay_func_1254  # 30
-dll_export gameplay_func_121C  # 31
-dll_export gameplay_func_1238  # 32
-dll_export gameplay_func_E74  # 33
-dll_export gameplay_func_ED4  # 34
-dll_export gameplay_func_F04  # 35
-dll_export gameplay_func_F30  # 36
-dll_export gameplay_func_F60  # 37
-dll_export gameplay_func_FA8  # 38
-dll_export gameplay_func_FE8  # 39
-dll_export gameplay_func_1974  # 40
-dll_export gameplay_func_19B8  # 41
-dll_export gameplay_func_1270  # 42
-dll_export gameplay_func_19FC  # 43
-dll_export gameplay_func_1A48  # 44
-dll_export gameplay_func_1A90  # 45
-dll_export gameplay_func_1AF8  # 46
+dll_export gameplaySavePoint  # 6
+dll_export gameplayGoToSavePoint  # 7
+dll_export gameplaySetRestartPoint  # 8
+dll_export gameplayGoToRestartPoint  # 9
+dll_export gameplayClearRestartPoint  # 10
+dll_export gameplayHasRestartPoint  # 11
+dll_export gameplaySaveOptions  # 12
+dll_export gameplayLoadOptions  # 13
+dll_export gameplayGetOptions  # 14
+dll_export gameplayGetAct  # 15
+dll_export gameplaySetAct  # 16
+dll_export gameplaySetMapAlias  # 17
+dll_export gameplayIsGroupOn  # 18
+dll_export gameplaySetGroup  # 19
+dll_export gameplayGetGroupBit  # 20
+dll_export gameplayReadGroups  # 21
+dll_export gameplayGetNewGroups  # 22
+dll_export gameplayClearNewGroups  # 23
+dll_export gameplayAddTimer  # 24
+dll_export gameplayIsTimerDone  # 25
+dll_export gameplayGetTimerLeft  # 26
+dll_export gameplayUpdateTimers  # 27
+dll_export gameplayGetPlayerNumber  # 28
+dll_export gameplaySetPlayerNumber  # 29
+dll_export gameplayGetPositions  # 30
+dll_export gameplayGetPositionCount  # 31
+dll_export gameplaySetPositionCount  # 32
+dll_export gameplayGetState  # 33
+dll_export gameplayGetPlayerStats  # 34
+dll_export gameplayGetPlayerPosition  # 35
+dll_export gameplayGetHelperStats  # 36
+dll_export gameplayGetLightState  # 37
+dll_export gameplayGetEnvironmentState  # 38
+dll_export gameplayGetMusicState  # 39
+dll_export gameplayGetFoodbag  # 40
+dll_export gameplayGetSideFoodbag  # 41
+dll_export gameplayGetPlayTime  # 42
+dll_export gameplayIsCheatFound  # 43
+dll_export gameplaySetCheatFound  # 44
+dll_export gameplayIsCheatOn  # 45
+dll_export gameplaySetCheat  # 46
 dll_export gameplay_func_1B78  # 47
 dll_export gameplay_func_1BC4  # 48
 dll_header_end
@@ -59,76 +59,76 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import mmFree, 0x14
-got_func   gameplay_func_6AC, 0x18
+got_func   gameplaySave, 0x18
 got_import gDLL_gameplay, 0x1C
-got_import func_80014670, 0x20
-got_func   gameplay_func_958, 0x24
+got_import bitTableSet, 0x20
+got_func   gameplaySavePoint, 0x24
 got_import gDLL_savegame, 0x28
-got_import func_800126E0, 0x2C
-got_func   gameplay_func_AE0, 0x30
+got_import queueReadFilePart, 0x2C
+got_func   gameplayGoToSavePoint, 0x30
 got_import bcopy, 0x34
-got_func   gameplay_func_3E4, 0x38
+got_func   gameplayLoadSlot, 0x38
 got_import bzero, 0x3C
 got_import func_8001EBE0, 0x40
 got_import func_8001442C, 0x44
-got_import func_800142A0, 0x48
+got_import mainLoadMapAt, 0x48
 got_import func_8000F44C, 0x4C
-got_import func_8000F404, 0x50
+got_import menuRequest, 0x50
 got_import gDLL_screenfade, 0x54
 got_import D_8008C958, 0x58
-got_func   gameplay_func_15B8, 0x5C
-got_import func_800147EC, 0x60
+got_func   gameplayReadGroups, 0x5C
+got_import bitTableGet, 0x60
 dll_gp_relocs
     .word gameplay_ctor
     .word gameplay_dtor
-    .word gameplay_func_110
-    .word gameplay_func_198
-    .word gameplay_func_3E4
-    .word gameplay_func_638
-    .word gameplay_func_6AC
-    .word gameplay_func_79C
-    .word gameplay_func_8D8
-    .word gameplay_func_930
-    .word gameplay_func_958
-    .word gameplay_func_AE0
-    .word gameplay_func_B3C
-    .word gameplay_func_CBC
-    .word gameplay_func_D20
-    .word gameplay_func_D70
-    .word gameplay_func_D94
-    .word gameplay_func_E74
-    .word gameplay_func_E90
-    .word gameplay_func_EAC
-    .word gameplay_func_ED4
-    .word gameplay_func_F04
-    .word gameplay_func_F30
-    .word gameplay_func_F60
-    .word gameplay_func_FA8
-    .word gameplay_func_FE8
-    .word gameplay_func_1014
-    .word gameplay_func_109C
-    .word gameplay_func_10F4
-    .word gameplay_func_115C
-    .word gameplay_func_121C
-    .word gameplay_func_1238
-    .word gameplay_func_1254
-    .word gameplay_func_1270
-    .word gameplay_func_1314
-    .word gameplay_func_1378
-    .word gameplay_func_139C
-    .word gameplay_func_143C
-    .word gameplay_func_14F0
-    .word gameplay_func_1590
-    .word gameplay_func_15B8
-    .word gameplay_func_163C
-    .word gameplay_func_1680
-    .word gameplay_func_16C4
-    .word gameplay_func_1974
-    .word gameplay_func_19B8
-    .word gameplay_func_19FC
-    .word gameplay_func_1A48
-    .word gameplay_func_1A90
-    .word gameplay_func_1AF8
+    .word gameplayEraseSlot
+    .word gameplayNewGame
+    .word gameplayLoadSlot
+    .word gameplayCopySlot
+    .word gameplaySave
+    .word gameplayLoadOptions
+    .word gameplaySaveOptions
+    .word gameplayGetOptions
+    .word gameplaySavePoint
+    .word gameplayGoToSavePoint
+    .word gameplaySetRestartPoint
+    .word gameplayGoToRestartPoint
+    .word gameplayClearRestartPoint
+    .word gameplayHasRestartPoint
+    .word gameplayRestart
+    .word gameplayGetState
+    .word gameplayGetPlayerNumber
+    .word gameplaySetPlayerNumber
+    .word gameplayGetPlayerStats
+    .word gameplayGetPlayerPosition
+    .word gameplayGetHelperStats
+    .word gameplayGetLightState
+    .word gameplayGetEnvironmentState
+    .word gameplayGetMusicState
+    .word gameplayAddTimer
+    .word gameplayIsTimerDone
+    .word gameplayGetTimerLeft
+    .word gameplayUpdateTimers
+    .word gameplayGetPositionCount
+    .word gameplaySetPositionCount
+    .word gameplayGetPositions
+    .word gameplayGetPlayTime
+    .word gameplayClear
+    .word gameplaySetMapAlias
+    .word gameplaySetAct
+    .word gameplayGetAct
+    .word gameplayIsGroupOn
+    .word gameplayGetGroupBit
+    .word gameplayReadGroups
+    .word gameplayGetNewGroups
+    .word gameplayClearNewGroups
+    .word gameplaySetGroup
+    .word gameplayGetFoodbag
+    .word gameplayGetSideFoodbag
+    .word gameplayIsCheatFound
+    .word gameplaySetCheatFound
+    .word gameplayIsCheatOn
+    .word gameplaySetCheat
     .word gameplay_func_1B78
     .word gameplay_func_1BC4
 dll_data_relocs
@@ -153,7 +153,7 @@ glabel gameplay_ctor
 /* 0034 */ lw     $gp, 0x18($sp)
 /* 0038 */ lw     $t9, GOT_text($gp)
 /* 003C */ lw     $at, GOT_bss($gp)
-/* 0040 */ addiu  $t9, $t9, %lo(gameplay_func_1314)
+/* 0040 */ addiu  $t9, $t9, %lo(gameplayClear)
 /* 0044 */ jalr   $t9
 /* 0048 */ sw     $v0, %lo(bss_0)($at)
 /* 004C */ lw     $gp, 0x18($sp)
@@ -209,8 +209,9 @@ glabel gameplay_dtor
 /* 0108 */ jr     $ra
 /* 010C */ nop
 
+# Clears the state, marks the slot as empty and saves it twice.
 # export 0
-glabel gameplay_func_110
+glabel gameplayEraseSlot
 /* 0110 */ lui    $gp, 0x0
 /* 0114 */ ori    $gp, $gp, 0x0
 /* 0118 */ nop
@@ -219,7 +220,7 @@ glabel gameplay_func_110
 /* 0124 */ sw     $gp, 0x18($sp)
 /* 0128 */ sw     $a0, 0x20($sp)
 /* 012C */ lw     $t9, GOT_text($gp)
-/* 0130 */ addiu  $t9, $t9, %lo(gameplay_func_1314)
+/* 0130 */ addiu  $t9, $t9, %lo(gameplayClear)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ lw     $gp, 0x18($sp)
@@ -233,11 +234,11 @@ glabel gameplay_func_110
 /* 015C */ addiu  $v0, $v0, %lo(bss_10)
 /* 0160 */ sb     $t7, 0x2F6($v0)
 /* 0164 */ swc1   $f4, 0x2FC($v0)
-/* 0168 */ lw     $t9, GOT_gameplay_func_6AC($gp)
+/* 0168 */ lw     $t9, GOT_gameplaySave($gp)
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x18($sp)
-/* 0178 */ lw     $t9, GOT_gameplay_func_6AC($gp)
+/* 0178 */ lw     $t9, GOT_gameplaySave($gp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x18($sp)
@@ -246,8 +247,9 @@ glabel gameplay_func_110
 /* 0190 */ jr     $ra
 /* 0194 */ nop
 
+# Fills in the start values of a new game and the player name.
 # export 1
-glabel gameplay_func_198
+glabel gameplayNewGame
 /* 0198 */ lui    $gp, 0x0
 /* 019C */ ori    $gp, $gp, 0x0
 /* 01A0 */ nop
@@ -270,7 +272,7 @@ glabel gameplay_func_198
 /* 01E4 */ addiu  $t8, $t8, %lo(data_1E0)
 /* 01E8 */ lw     $at, 0x0($t8)
 /* 01EC */ lw     $t6, 0x4($t8)
-/* 01F0 */ addiu  $t9, $t9, %lo(gameplay_func_1314)
+/* 01F0 */ addiu  $t9, $t9, %lo(gameplayClear)
 /* 01F4 */ sw     $at, 0x0($t7)
 /* 01F8 */ lw     $at, 0x8($t8)
 /* 01FC */ sw     $t6, 0x4($t7)
@@ -356,7 +358,7 @@ glabel gameplay_func_198
 .L334:
 /* 0334 */ bne    $s1, $s4, .L304
 /* 0338 */ addiu  $s0, $s0, 0x2
-/* 033C */ lw     $t9, GOT_func_80014670($gp)
+/* 033C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0340 */ addiu  $a0, $zero, 0x4E5
 /* 0344 */ addiu  $a1, $zero, 0x1
 /* 0348 */ jalr   $t9
@@ -377,18 +379,18 @@ glabel gameplay_func_198
 /* 0380 */ bnez   $v0, .L374
 /* 0384 */ sb     $v0, -0x1($v1)
 .L388:
-/* 0388 */ lw     $t9, GOT_gameplay_func_958($gp)
+/* 0388 */ lw     $t9, GOT_gameplaySavePoint($gp)
 /* 038C */ addiu  $a0, $sp, 0x54
 /* 0390 */ or     $a1, $zero, $zero
 /* 0394 */ or     $a2, $zero, $zero
 /* 0398 */ jalr   $t9
 /* 039C */ or     $a3, $zero, $zero
 /* 03A0 */ lw     $gp, 0x28($sp)
-/* 03A4 */ lw     $t9, GOT_gameplay_func_6AC($gp)
+/* 03A4 */ lw     $t9, GOT_gameplaySave($gp)
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop
 /* 03B0 */ lw     $gp, 0x28($sp)
-/* 03B4 */ lw     $t9, GOT_gameplay_func_6AC($gp)
+/* 03B4 */ lw     $t9, GOT_gameplaySave($gp)
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
 /* 03C0 */ lw     $gp, 0x28($sp)
@@ -401,8 +403,9 @@ glabel gameplay_func_198
 /* 03DC */ jr     $ra
 /* 03E0 */ addiu  $sp, $sp, 0x70
 
+# Loads a slot; of the two copies takes the newer good one. Numbers from 4 come from file 0x3D.
 # export 2
-glabel gameplay_func_3E4
+glabel gameplayLoadSlot
 /* 03E4 */ lui    $gp, 0x0
 /* 03E8 */ ori    $gp, $gp, 0x0
 /* 03EC */ nop
@@ -520,7 +523,7 @@ glabel gameplay_func_3E4
 /* 059C */ sw     $a1, %lo(bss_0)($at)
 .L5A0:
 /* 05A0 */ lb     $a2, 0x33($sp)
-/* 05A4 */ lw     $t9, GOT_func_800126E0($gp)
+/* 05A4 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 05A8 */ lw     $a0, GOT_bss($gp)
 /* 05AC */ sll    $t7, $a2, 2
 /* 05B0 */ subu   $t7, $t7, $a2
@@ -537,7 +540,7 @@ glabel gameplay_func_3E4
 /* 05D8 */ addiu  $a2, $zero, 0x17AC
 /* 05DC */ beqz   $t6, .L600
 /* 05E0 */ nop
-/* 05E4 */ lw     $t9, GOT_gameplay_func_AE0($gp)
+/* 05E4 */ lw     $t9, GOT_gameplayGoToSavePoint($gp)
 /* 05E8 */ sw     $v1, 0x24($sp)
 /* 05EC */ jalr   $t9
 /* 05F0 */ nop
@@ -561,8 +564,9 @@ glabel gameplay_func_3E4
 /* 0630 */ jr     $ra
 /* 0634 */ nop
 
+# Loads one slot and saves it as another.
 # export 3
-glabel gameplay_func_638
+glabel gameplayCopySlot
 /* 0638 */ lui    $gp, 0x0
 /* 063C */ ori    $gp, $gp, 0x0
 /* 0640 */ nop
@@ -573,18 +577,18 @@ glabel gameplay_func_638
 /* 0654 */ sw     $ra, 0x1C($sp)
 /* 0658 */ sw     $gp, 0x18($sp)
 /* 065C */ sw     $a1, 0x24($sp)
-/* 0660 */ lw     $t9, GOT_gameplay_func_3E4($gp)
+/* 0660 */ lw     $t9, GOT_gameplayLoadSlot($gp)
 /* 0664 */ or     $a1, $zero, $zero
 /* 0668 */ jalr   $t9
 /* 066C */ nop
 /* 0670 */ lw     $gp, 0x18($sp)
 /* 0674 */ lb     $t8, 0x27($sp)
-/* 0678 */ lw     $t9, GOT_gameplay_func_6AC($gp)
+/* 0678 */ lw     $t9, GOT_gameplaySave($gp)
 /* 067C */ lw     $at, GOT_bss($gp)
 /* 0680 */ jalr   $t9
 /* 0684 */ sb     $t8, %lo(bss_183C)($at)
 /* 0688 */ lw     $gp, 0x18($sp)
-/* 068C */ lw     $t9, GOT_gameplay_func_6AC($gp)
+/* 068C */ lw     $t9, GOT_gameplaySave($gp)
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ lw     $gp, 0x18($sp)
@@ -593,8 +597,9 @@ glabel gameplay_func_638
 /* 06A4 */ jr     $ra
 /* 06A8 */ nop
 
+# Saves the state to the flash, to the two copies in turn.
 # export 4
-glabel gameplay_func_6AC
+glabel gameplaySave
 /* 06AC */ lui    $gp, 0x0
 /* 06B0 */ ori    $gp, $gp, 0x0
 /* 06B4 */ nop
@@ -658,8 +663,9 @@ glabel gameplay_func_6AC
 /* 0794 */ jr     $ra
 /* 0798 */ nop
 
+# Loads the options; sets start values if they are not good.
 # export 13
-glabel gameplay_func_79C
+glabel gameplayLoadOptions
 /* 079C */ lui    $gp, 0x0
 /* 07A0 */ ori    $gp, $gp, 0x0
 /* 07A4 */ nop
@@ -745,8 +751,9 @@ glabel gameplay_func_79C
 /* 08D0 */ jr     $ra
 /* 08D4 */ nop
 
+# Saves the options.
 # export 12
-glabel gameplay_func_8D8
+glabel gameplaySaveOptions
 /* 08D8 */ lui    $gp, 0x0
 /* 08DC */ ori    $gp, $gp, 0x0
 /* 08E0 */ nop
@@ -770,8 +777,9 @@ glabel gameplay_func_8D8
 /* 0928 */ jr     $ra
 /* 092C */ nop
 
+# Returns the options.
 # export 14
-glabel gameplay_func_930
+glabel gameplayGetOptions
 /* 0930 */ lui    $gp, 0x0
 /* 0934 */ ori    $gp, $gp, 0x0
 /* 0938 */ nop
@@ -786,8 +794,9 @@ glabel gameplay_func_94C
 /* 0950 */ jr     $ra
 /* 0954 */ nop
 
+# Keeps position, angle and map of the player as the place to go on from.
 # export 6
-glabel gameplay_func_958
+glabel gameplaySavePoint
 /* 0958 */ lui    $gp, 0x0
 /* 095C */ ori    $gp, $gp, 0x0
 /* 0960 */ nop
@@ -892,8 +901,9 @@ glabel gameplay_func_958
 /* 0AD8 */ jr     $ra
 /* 0ADC */ nop
 
+# Goes back to the last save point.
 # export 7
-glabel gameplay_func_AE0
+glabel gameplayGoToSavePoint
 /* 0AE0 */ lui    $gp, 0x0
 /* 0AE4 */ ori    $gp, $gp, 0x0
 /* 0AE8 */ nop
@@ -909,7 +919,7 @@ glabel gameplay_func_AE0
 /* 0B10 */ addiu  $a1, $a1, %lo(bss_10)
 /* 0B14 */ lw     $gp, 0x18($sp)
 /* 0B18 */ lw     $t9, GOT_text($gp)
-/* 0B1C */ addiu  $t9, $t9, %lo(gameplay_func_D94)
+/* 0B1C */ addiu  $t9, $t9, %lo(gameplayRestart)
 /* 0B20 */ jalr   $t9
 /* 0B24 */ nop
 /* 0B28 */ lw     $gp, 0x18($sp)
@@ -918,8 +928,9 @@ glabel gameplay_func_AE0
 /* 0B34 */ jr     $ra
 /* 0B38 */ nop
 
+# Keeps a copy of the state with position, angle and map.
 # export 8
-glabel gameplay_func_B3C
+glabel gameplaySetRestartPoint
 /* 0B3C */ lui    $gp, 0x0
 /* 0B40 */ ori    $gp, $gp, 0x0
 /* 0B44 */ nop
@@ -1021,8 +1032,9 @@ glabel gameplay_func_B3C
 /* 0CB4 */ jr     $ra
 /* 0CB8 */ nop
 
+# Goes back to the restart point if there is one.
 # export 9
-glabel gameplay_func_CBC
+glabel gameplayGoToRestartPoint
 /* 0CBC */ lui    $gp, 0x0
 /* 0CC0 */ ori    $gp, $gp, 0x0
 /* 0CC4 */ nop
@@ -1040,7 +1052,7 @@ glabel gameplay_func_CBC
 /* 0CF4 */ addiu  $a1, $a1, %lo(bss_10)
 /* 0CF8 */ lw     $gp, 0x18($sp)
 /* 0CFC */ lw     $t9, GOT_text($gp)
-/* 0D00 */ addiu  $t9, $t9, %lo(gameplay_func_D94)
+/* 0D00 */ addiu  $t9, $t9, %lo(gameplayRestart)
 /* 0D04 */ jalr   $t9
 /* 0D08 */ nop
 /* 0D0C */ lw     $gp, 0x18($sp)
@@ -1050,8 +1062,9 @@ glabel gameplay_func_CBC
 /* 0D18 */ jr     $ra
 /* 0D1C */ nop
 
+# Frees the restart point.
 # export 10
-glabel gameplay_func_D20
+glabel gameplayClearRestartPoint
 /* 0D20 */ lui    $gp, 0x0
 /* 0D24 */ ori    $gp, $gp, 0x0
 /* 0D28 */ nop
@@ -1074,8 +1087,9 @@ glabel gameplay_func_D20
 /* 0D68 */ jr     $ra
 /* 0D6C */ nop
 
+# Is there a restart point?
 # export 11
-glabel gameplay_func_D70
+glabel gameplayHasRestartPoint
 /* 0D70 */ lui    $gp, 0x0
 /* 0D74 */ ori    $gp, $gp, 0x0
 /* 0D78 */ nop
@@ -1086,7 +1100,8 @@ glabel gameplay_func_D70
 /* 0D8C */ jr     $ra
 /* 0D90 */ nop
 
-glabel gameplay_func_D94
+# Loads the map at the saved position and uncovers the screen.
+glabel gameplayRestart
 /* 0D94 */ lui    $gp, 0x0
 /* 0D98 */ ori    $gp, $gp, 0x0
 /* 0D9C */ nop
@@ -1109,7 +1124,7 @@ glabel gameplay_func_D94
 /* 0DE0 */ nop
 /* 0DE4 */ lw     $gp, 0x18($sp)
 /* 0DE8 */ lw     $v1, GOT_bss($gp)
-/* 0DEC */ lw     $t9, GOT_func_800142A0($gp)
+/* 0DEC */ lw     $t9, GOT_mainLoadMapAt($gp)
 /* 0DF0 */ addiu  $v1, $v1, %lo(bss_10)
 /* 0DF4 */ lbu    $t6, 0x2F7($v1)
 /* 0DF8 */ sll    $t7, $t6, 4
@@ -1125,7 +1140,7 @@ glabel gameplay_func_D94
 /* 0E20 */ addiu  $at, $zero, 0x4
 /* 0E24 */ beq    $v0, $at, .LE40
 /* 0E28 */ lw     $gp, 0x18($sp)
-/* 0E2C */ lw     $t9, GOT_func_8000F404($gp)
+/* 0E2C */ lw     $t9, GOT_menuRequest($gp)
 /* 0E30 */ addiu  $a0, $zero, 0x1
 /* 0E34 */ jalr   $t9
 /* 0E38 */ nop
@@ -1145,8 +1160,9 @@ glabel gameplay_func_D94
 /* 0E6C */ jr     $ra
 /* 0E70 */ nop
 
+# Returns the saved state.
 # export 33
-glabel gameplay_func_E74
+glabel gameplayGetState
 /* 0E74 */ lui    $gp, 0x0
 /* 0E78 */ ori    $gp, $gp, 0x0
 /* 0E7C */ nop
@@ -1155,8 +1171,9 @@ glabel gameplay_func_E74
 /* 0E88 */ jr     $ra
 /* 0E8C */ nop
 
+# Returns which of the two players is played.
 # export 28
-glabel gameplay_func_E90
+glabel gameplayGetPlayerNumber
 /* 0E90 */ lui    $gp, 0x0
 /* 0E94 */ ori    $gp, $gp, 0x0
 /* 0E98 */ nop
@@ -1165,8 +1182,9 @@ glabel gameplay_func_E90
 /* 0EA4 */ jr     $ra
 /* 0EA8 */ nop
 
+# Sets which of the two players is played.
 # export 29
-glabel gameplay_func_EAC
+glabel gameplaySetPlayerNumber
 /* 0EAC */ lui    $gp, 0x0
 /* 0EB0 */ ori    $gp, $gp, 0x0
 /* 0EB4 */ nop
@@ -1178,8 +1196,9 @@ glabel gameplay_func_EAC
 /* 0ECC */ jr     $ra
 /* 0ED0 */ nop
 
+# Record of 12 bytes for the player played (life and magic).
 # export 34
-glabel gameplay_func_ED4
+glabel gameplayGetPlayerStats
 /* 0ED4 */ lui    $gp, 0x0
 /* 0ED8 */ ori    $gp, $gp, 0x0
 /* 0EDC */ nop
@@ -1193,8 +1212,9 @@ glabel gameplay_func_ED4
 /* 0EFC */ jr     $ra
 /* 0F00 */ nop
 
+# Saved position of the player played.
 # export 35
-glabel gameplay_func_F04
+glabel gameplayGetPlayerPosition
 /* 0F04 */ lui    $gp, 0x0
 /* 0F08 */ ori    $gp, $gp, 0x0
 /* 0F0C */ nop
@@ -1207,8 +1227,9 @@ glabel gameplay_func_F04
 /* 0F28 */ jr     $ra
 /* 0F2C */ nop
 
+# Record of 3 bytes for Tricky or Kyte.
 # export 36
-glabel gameplay_func_F30
+glabel gameplayGetHelperStats
 /* 0F30 */ lui    $gp, 0x0
 /* 0F34 */ ori    $gp, $gp, 0x0
 /* 0F38 */ nop
@@ -1222,8 +1243,9 @@ glabel gameplay_func_F30
 /* 0F58 */ jr     $ra
 /* 0F5C */ nop
 
+# Saved numbers of light effects.
 # export 37
-glabel gameplay_func_F60
+glabel gameplayGetLightState
 /* 0F60 */ lui    $gp, 0x0
 /* 0F64 */ ori    $gp, $gp, 0x0
 /* 0F68 */ nop
@@ -1244,8 +1266,9 @@ glabel gameplay_func_F60
 /* 0FA0 */ jr     $ra
 /* 0FA4 */ nop
 
+# Saved numbers of day, fog, cloud and weather effects.
 # export 38
-glabel gameplay_func_FA8
+glabel gameplayGetEnvironmentState
 /* 0FA8 */ lui    $gp, 0x0
 /* 0FAC */ ori    $gp, $gp, 0x0
 /* 0FB0 */ nop
@@ -1264,8 +1287,9 @@ glabel gameplay_func_FA8
 /* 0FE0 */ jr     $ra
 /* 0FE4 */ nop
 
+# Saved numbers of music effects.
 # export 39
-glabel gameplay_func_FE8
+glabel gameplayGetMusicState
 /* 0FE8 */ lui    $gp, 0x0
 /* 0FEC */ ori    $gp, $gp, 0x0
 /* 0FF0 */ nop
@@ -1278,8 +1302,9 @@ glabel gameplay_func_FE8
 /* 100C */ jr     $ra
 /* 1010 */ nop
 
+# Stores the time at which an object comes back.
 # export 24
-glabel gameplay_func_1014
+glabel gameplayAddTimer
 /* 1014 */ lui    $gp, 0x0
 /* 1018 */ ori    $gp, $gp, 0x0
 /* 101C */ nop
@@ -1320,8 +1345,9 @@ glabel gameplay_func_1014
 /* 1094 */ jr     $ra
 /* 1098 */ nop
 
+# Is there no timer for this object?
 # export 25
-glabel gameplay_func_109C
+glabel gameplayIsTimerDone
 /* 109C */ lui    $gp, 0x0
 /* 10A0 */ ori    $gp, $gp, 0x0
 /* 10A4 */ nop
@@ -1348,8 +1374,9 @@ glabel gameplay_func_109C
 /* 10EC */ jr     $ra
 /* 10F0 */ nop
 
+# Time left until an object comes back.
 # export 26
-glabel gameplay_func_10F4
+glabel gameplayGetTimerLeft
 /* 10F4 */ lui    $gp, 0x0
 /* 10F8 */ ori    $gp, $gp, 0x0
 /* 10FC */ nop
@@ -1380,8 +1407,9 @@ glabel gameplay_func_10F4
 /* 1154 */ jr     $ra
 /* 1158 */ nop
 
+# Per frame: adds to the play time and drops timers that have run out.
 # export 27
-glabel gameplay_func_115C
+glabel gameplayUpdateTimers
 /* 115C */ lui    $gp, 0x0
 /* 1160 */ ori    $gp, $gp, 0x0
 /* 1164 */ nop
@@ -1435,8 +1463,9 @@ glabel gameplay_func_115C
 /* 1214 */ jr     $ra
 /* 1218 */ nop
 
+# Number of saved object positions.
 # export 31
-glabel gameplay_func_121C
+glabel gameplayGetPositionCount
 /* 121C */ lui    $gp, 0x0
 /* 1220 */ ori    $gp, $gp, 0x0
 /* 1224 */ nop
@@ -1445,8 +1474,9 @@ glabel gameplay_func_121C
 /* 1230 */ jr     $ra
 /* 1234 */ nop
 
+# Sets the number of saved object positions.
 # export 32
-glabel gameplay_func_1238
+glabel gameplaySetPositionCount
 /* 1238 */ lui    $gp, 0x0
 /* 123C */ ori    $gp, $gp, 0x0
 /* 1240 */ nop
@@ -1455,8 +1485,9 @@ glabel gameplay_func_1238
 /* 124C */ jr     $ra
 /* 1250 */ nop
 
+# List of saved object positions.
 # export 30
-glabel gameplay_func_1254
+glabel gameplayGetPositions
 /* 1254 */ lui    $gp, 0x0
 /* 1258 */ ori    $gp, $gp, 0x0
 /* 125C */ nop
@@ -1465,8 +1496,9 @@ glabel gameplay_func_1254
 /* 1268 */ jr     $ra
 /* 126C */ nop
 
+# Play time as a whole number.
 # export 42
-glabel gameplay_func_1270
+glabel gameplayGetPlayTime
 /* 1270 */ lui    $gp, 0x0
 /* 1274 */ ori    $gp, $gp, 0x0
 /* 1278 */ nop
@@ -1512,7 +1544,8 @@ glabel gameplay_func_1270
 /* 130C */ jr     $ra
 /* 1310 */ nop
 
-glabel gameplay_func_1314
+# Clears the state; no slot is chosen.
+glabel gameplayClear
 /* 1314 */ lui    $gp, 0x0
 /* 1318 */ ori    $gp, $gp, 0x0
 /* 131C */ nop
@@ -1539,8 +1572,9 @@ glabel gameplay_func_1314
 /* 1370 */ jr     $ra
 /* 1374 */ nop
 
+# Sets which map a number from 0x50 stands for.
 # export 17
-glabel gameplay_func_1378
+glabel gameplaySetMapAlias
 /* 1378 */ lui    $gp, 0x0
 /* 137C */ ori    $gp, $gp, 0x0
 /* 1380 */ nop
@@ -1551,8 +1585,9 @@ glabel gameplay_func_1378
 /* 1394 */ jr     $ra
 /* 1398 */ nop
 
+# Sets the act of a map in its game bits.
 # export 16
-glabel gameplay_func_139C
+glabel gameplaySetAct
 /* 139C */ lui    $gp, 0x0
 /* 13A0 */ ori    $gp, $gp, 0x0
 /* 13A4 */ nop
@@ -1574,7 +1609,7 @@ glabel gameplay_func_139C
 /* 13E0 */ lw     $a1, 0x24($sp)
 /* 13E4 */ addiu  $t9, $t9, %lo(data_0)
 /* 13E8 */ addu   $t0, $t8, $t9
-/* 13EC */ lw     $t9, GOT_func_80014670($gp)
+/* 13EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 13F0 */ lhu    $a0, 0x0($t0)
 /* 13F4 */ sw     $a2, 0x20($sp)
 /* 13F8 */ jalr   $t9
@@ -1586,7 +1621,7 @@ glabel gameplay_func_139C
 /* 1410 */ addiu  $v0, $v0, %lo(bss_1A48)
 /* 1414 */ sb     $a0, 0x0($v0)
 /* 1418 */ sb     $t1, 0x1($v0)
-/* 141C */ lw     $t9, GOT_gameplay_func_15B8($gp)
+/* 141C */ lw     $t9, GOT_gameplayReadGroups($gp)
 /* 1420 */ jalr   $t9
 /* 1424 */ nop
 /* 1428 */ lw     $gp, 0x18($sp)
@@ -1595,8 +1630,9 @@ glabel gameplay_func_139C
 /* 1434 */ jr     $ra
 /* 1438 */ nop
 
+# Act of a map.
 # export 15
-glabel gameplay_func_143C
+glabel gameplayGetAct
 /* 143C */ lui    $gp, 0x0
 /* 1440 */ ori    $gp, $gp, 0x0
 /* 1444 */ nop
@@ -1632,7 +1668,7 @@ glabel gameplay_func_143C
 /* 14B4 */ b      .L14DC
 /* 14B8 */ sb     $zero, 0x1($v1)
 .L14BC:
-/* 14BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 14BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 14C0 */ or     $a0, $v0, $zero
 /* 14C4 */ jalr   $t9
 /* 14C8 */ nop
@@ -1648,8 +1684,9 @@ glabel gameplay_func_143C
 /* 14E8 */ jr     $ra
 /* 14EC */ nop
 
+# Is an object group of a map switched on?
 # export 18
-glabel gameplay_func_14F0
+glabel gameplayIsGroupOn
 /* 14F0 */ lui    $gp, 0x0
 /* 14F4 */ ori    $gp, $gp, 0x0
 /* 14F8 */ nop
@@ -1676,7 +1713,7 @@ glabel gameplay_func_14F0
 /* 1548 */ sw     $a2, 0x0($v1)
 /* 154C */ addiu  $t0, $t0, %lo(data_F0)
 /* 1550 */ addu   $t1, $t9, $t0
-/* 1554 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1554 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1558 */ lhu    $a0, 0x0($t1)
 /* 155C */ jalr   $t9
 /* 1560 */ nop
@@ -1693,8 +1730,9 @@ glabel gameplay_func_14F0
 /* 1588 */ jr     $ra
 /* 158C */ addiu  $sp, $sp, 0x20
 
+# Number of the game bit with the object groups of a map.
 # export 20
-glabel gameplay_func_1590
+glabel gameplayGetGroupBit
 /* 1590 */ lui    $gp, 0x0
 /* 1594 */ ori    $gp, $gp, 0x0
 /* 1598 */ nop
@@ -1706,8 +1744,9 @@ glabel gameplay_func_1590
 /* 15B0 */ jr     $ra
 /* 15B4 */ nop
 
+# Copies the object groups of a map from its game bits.
 # export 21
-glabel gameplay_func_15B8
+glabel gameplayReadGroups
 /* 15B8 */ lui    $gp, 0x0
 /* 15BC */ ori    $gp, $gp, 0x0
 /* 15C0 */ nop
@@ -1727,7 +1766,7 @@ glabel gameplay_func_15B8
 /* 15F4 */ sll    $t8, $a1, 1
 /* 15F8 */ addiu  $t9, $t9, %lo(data_F0)
 /* 15FC */ addu   $t0, $t8, $t9
-/* 1600 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1600 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1604 */ lhu    $a0, 0x0($t0)
 /* 1608 */ sw     $a1, 0x20($sp)
 /* 160C */ jalr   $t9
@@ -1743,8 +1782,9 @@ glabel gameplay_func_15B8
 /* 1634 */ jr     $ra
 /* 1638 */ addiu  $sp, $sp, 0x20
 
+# Copy of the object groups of a map.
 # export 22
-glabel gameplay_func_163C
+glabel gameplayGetNewGroups
 /* 163C */ lui    $gp, 0x0
 /* 1640 */ ori    $gp, $gp, 0x0
 /* 1644 */ nop
@@ -1764,8 +1804,9 @@ glabel gameplay_func_163C
 /* 1678 */ jr     $ra
 /* 167C */ nop
 
+# Clears that copy.
 # export 23
-glabel gameplay_func_1680
+glabel gameplayClearNewGroups
 /* 1680 */ lui    $gp, 0x0
 /* 1684 */ ori    $gp, $gp, 0x0
 /* 1688 */ nop
@@ -1785,8 +1826,9 @@ glabel gameplay_func_1680
 /* 16BC */ jr     $ra
 /* 16C0 */ nop
 
+# Switches an object group of a map on or off.
 # export 19
-glabel gameplay_func_16C4
+glabel gameplaySetGroup
 /* 16C4 */ lui    $gp, 0x0
 /* 16C8 */ ori    $gp, $gp, 0x0
 /* 16CC */ nop
@@ -1832,7 +1874,7 @@ glabel gameplay_func_16C4
 /* 175C */ nop
 /* 1760 */ or     $a2, $zero, $zero
 .L1764:
-/* 1764 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1764 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1768 */ or     $a0, $a3, $zero
 /* 176C */ sw     $a2, 0x40($sp)
 /* 1770 */ jalr   $t9
@@ -1853,7 +1895,7 @@ glabel gameplay_func_16C4
 /* 17A8 */ not    $t7, $a2
 /* 17AC */ and    $a1, $v0, $t7
 .L17B0:
-/* 17B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 17B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 17B4 */ lhu    $a0, 0x0($t0)
 /* 17B8 */ sw     $v1, 0x30($sp)
 /* 17BC */ sw     $a1, 0x34($sp)
@@ -1980,8 +2022,9 @@ glabel gameplay_func_16C4
 /* 196C */ jr     $ra
 /* 1970 */ nop
 
+# Saved contents of the food bag of the player played.
 # export 40
-glabel gameplay_func_1974
+glabel gameplayGetFoodbag
 /* 1974 */ lui    $gp, 0x0
 /* 1978 */ ori    $gp, $gp, 0x0
 /* 197C */ nop
@@ -2000,8 +2043,9 @@ glabel gameplay_func_1974
 /* 19B0 */ jr     $ra
 /* 19B4 */ nop
 
+# Saved contents of the food bag for Tricky or Kyte.
 # export 41
-glabel gameplay_func_19B8
+glabel gameplayGetSideFoodbag
 /* 19B8 */ lui    $gp, 0x0
 /* 19BC */ ori    $gp, $gp, 0x0
 /* 19C0 */ nop
@@ -2020,8 +2064,9 @@ glabel gameplay_func_19B8
 /* 19F4 */ jr     $ra
 /* 19F8 */ nop
 
+# Is the cheat found?
 # export 43
-glabel gameplay_func_19FC
+glabel gameplayIsCheatFound
 /* 19FC */ lui    $gp, 0x0
 /* 1A00 */ ori    $gp, $gp, 0x0
 /* 1A04 */ nop
@@ -2043,8 +2088,9 @@ glabel gameplay_func_19FC
 /* 1A40 */ jr     $ra
 /* 1A44 */ nop
 
+# Marks the cheat as found.
 # export 44
-glabel gameplay_func_1A48
+glabel gameplaySetCheatFound
 /* 1A48 */ lui    $gp, 0x0
 /* 1A4C */ ori    $gp, $gp, 0x0
 /* 1A50 */ nop
@@ -2065,8 +2111,9 @@ glabel gameplay_func_1A48
 /* 1A88 */ jr     $ra
 /* 1A8C */ nop
 
+# Is the cheat found and switched on?
 # export 45
-glabel gameplay_func_1A90
+glabel gameplayIsCheatOn
 /* 1A90 */ lui    $gp, 0x0
 /* 1A94 */ ori    $gp, $gp, 0x0
 /* 1A98 */ nop
@@ -2096,8 +2143,9 @@ glabel gameplay_func_1A90
 /* 1AF0 */ jr     $ra
 /* 1AF4 */ nop
 
+# Switches a cheat on or off if it was found.
 # export 46
-glabel gameplay_func_1AF8
+glabel gameplaySetCheat
 /* 1AF8 */ lui    $gp, 0x0
 /* 1AFC */ ori    $gp, $gp, 0x0
 /* 1B00 */ nop

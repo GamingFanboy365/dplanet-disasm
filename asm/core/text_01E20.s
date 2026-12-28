@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80001220
+/* Sets up the cameras again; sets D_8008C520 if the word at 0xB0000578 of the cartridge is not 0x8965. */
+glabel camReset
     /* 1E20 80001220 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 1E24 80001224 AFBF0034 */  sw         $ra, 0x34($sp)
     /* 1E28 80001228 AFB20030 */  sw         $s2, 0x30($sp)
@@ -24,7 +25,7 @@ glabel func_80001220
     /* 1E54 80001254 240500C8 */  addiu      $a1, $zero, 0xC8
     /* 1E58 80001258 240600C8 */  addiu      $a2, $zero, 0xC8
     /* 1E5C 8000125C 00003825 */  or         $a3, $zero, $zero
-    /* 1E60 80001260 0C000645 */  jal        func_80001914
+    /* 1E60 80001260 0C000645 */  jal        camSetPlace
     /* 1E64 80001264 AFA00010 */   sw        $zero, 0x10($sp)
     /* 1E68 80001268 26100001 */  addiu      $s0, $s0, 0x1
     /* 1E6C 8000126C 5612FFF6 */  bnel       $s0, $s2, .L80001248
@@ -95,7 +96,7 @@ glabel func_80001220
     /* 1F64 80001364 02002025 */  or         $a0, $s0, $zero
     /* 1F68 80001368 E7AA0010 */  swc1       $f10, 0x10($sp)
     /* 1F6C 8000136C E7B00014 */  swc1       $f16, 0x14($sp)
-    /* 1F70 80001370 0C017954 */  jal        func_8005E550
+    /* 1F70 80001370 0C017954 */  jal        mtxfPerspective
     /* 1F74 80001374 E7B20018 */   swc1      $f18, 0x18($sp)
     /* 1F78 80001378 3C05800A */  lui        $a1, %hi(D_800A6BA8)
     /* 1F7C 8000137C 24A56BA8 */  addiu      $a1, $a1, %lo(D_800A6BA8)
@@ -114,15 +115,16 @@ glabel func_80001220
     /* 1FB0 800013B0 8FB20030 */  lw         $s2, 0x30($sp)
     /* 1FB4 800013B4 03E00008 */  jr         $ra
     /* 1FB8 800013B8 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80001220
+endlabel camReset
 
-glabel func_800013BC
+/* Sets the flag that adds the shake height to the view. */
+glabel camEnableShakeOffset
     /* 1FBC 800013BC 240E0001 */  addiu      $t6, $zero, 0x1
     /* 1FC0 800013C0 3C01800A */  lui        $at, %hi(D_800A6A54)
     /* 1FC4 800013C4 AC2E6A54 */  sw         $t6, %lo(D_800A6A54)($at)
     /* 1FC8 800013C8 03E00008 */  jr         $ra
     /* 1FCC 800013CC 00000000 */   nop
-endlabel func_800013BC
+endlabel camEnableShakeOffset
 
 glabel func_800013D0
     /* 1FD0 800013D0 3C01800A */  lui        $at, %hi(D_800A6A54)
@@ -145,7 +147,8 @@ glabel func_800013F0
     /* 1FFC 800013FC 00000000 */   nop
 endlabel func_800013F0
 
-glabel func_80001400
+/* Sets the field of view, 40 to 90 degrees. */
+glabel camSetFov
     /* 2000 80001400 3C0142B4 */  lui        $at, (0x42B40000 >> 16)
     /* 2004 80001404 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 2008 80001408 44810000 */  mtc1       $at, $f0
@@ -183,7 +186,7 @@ glabel func_80001400
     /* 207C 8000147C 8C460000 */  lw         $a2, 0x0($v0)
     /* 2080 80001480 E7A40010 */  swc1       $f4, 0x10($sp)
     /* 2084 80001484 E7A60014 */  swc1       $f6, 0x14($sp)
-    /* 2088 80001488 0C017954 */  jal        func_8005E550
+    /* 2088 80001488 0C017954 */  jal        mtxfPerspective
     /* 208C 8000148C E7A80018 */   swc1      $f8, 0x18($sp)
     /* 2090 80001490 3C04800A */  lui        $a0, %hi(D_800A6AE8)
     /* 2094 80001494 3C05800A */  lui        $a1, %hi(D_800A6BA8)
@@ -197,9 +200,10 @@ glabel func_80001400
     /* 20B4 800014B4 E42AC52C */  swc1       $f10, %lo(D_8008C52C)($at)
     /* 20B8 800014B8 03E00008 */  jr         $ra
     /* 20BC 800014BC 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80001400
+endlabel camSetFov
 
-glabel func_800014C0
+/* Sets a flat projection from left, right, bottom and top. */
+glabel camSetOrtho
     /* 20C0 800014C0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 20C4 800014C4 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 20C8 800014C8 AFA60030 */  sw         $a2, 0x30($sp)
@@ -224,9 +228,10 @@ glabel func_800014C0
     /* 2114 80001514 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 2118 80001518 03E00008 */  jr         $ra
     /* 211C 8000151C 00000000 */   nop
-endlabel func_800014C0
+endlabel camSetOrtho
 
-glabel func_80001520
+/* Sets the aspect ratio of the picture. */
+glabel camSetAspect
     /* 2120 80001520 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 2124 80001524 3C02800A */  lui        $v0, %hi(D_800A6724)
     /* 2128 80001528 24426724 */  addiu      $v0, $v0, %lo(D_800A6724)
@@ -247,7 +252,7 @@ glabel func_80001520
     /* 2164 80001564 8C470000 */  lw         $a3, 0x0($v0)
     /* 2168 80001568 E7A40010 */  swc1       $f4, 0x10($sp)
     /* 216C 8000156C E7A60014 */  swc1       $f6, 0x14($sp)
-    /* 2170 80001570 0C017954 */  jal        func_8005E550
+    /* 2170 80001570 0C017954 */  jal        mtxfPerspective
     /* 2174 80001574 E7A80018 */   swc1      $f8, 0x18($sp)
     /* 2178 80001578 3C04800A */  lui        $a0, %hi(D_800A6AE8)
     /* 217C 8000157C 3C05800A */  lui        $a1, %hi(D_800A6BA8)
@@ -267,9 +272,10 @@ glabel func_80001520
     /* 21B4 800015B4 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 21B8 800015B8 03E00008 */  jr         $ra
     /* 21BC 800015BC 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80001520
+endlabel camSetAspect
 
-glabel func_800015C0
+/* Sets the near plane. */
+glabel camSetNear
     /* 21C0 800015C0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 21C4 800015C4 3C028009 */  lui        $v0, %hi(D_8008C510)
     /* 21C8 800015C8 2442C510 */  addiu      $v0, $v0, %lo(D_8008C510)
@@ -290,7 +296,7 @@ glabel func_800015C0
     /* 2204 80001604 24846AE8 */  addiu      $a0, $a0, %lo(D_800A6AE8)
     /* 2208 80001608 E7A60014 */  swc1       $f6, 0x14($sp)
     /* 220C 8000160C E7A40010 */  swc1       $f4, 0x10($sp)
-    /* 2210 80001610 0C017954 */  jal        func_8005E550
+    /* 2210 80001610 0C017954 */  jal        mtxfPerspective
     /* 2214 80001614 E7A80018 */   swc1      $f8, 0x18($sp)
     /* 2218 80001618 3C04800A */  lui        $a0, %hi(D_800A6AE8)
     /* 221C 8000161C 3C05800A */  lui        $a1, %hi(D_800A6BA8)
@@ -310,9 +316,10 @@ glabel func_800015C0
     /* 2254 80001654 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 2258 80001658 03E00008 */  jr         $ra
     /* 225C 8000165C 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_800015C0
+endlabel camSetNear
 
-glabel func_80001660
+/* Sets the far plane, at once or over some frames. */
+glabel camSetFar
     /* 2260 80001660 10A0000D */  beqz       $a1, .L80001698
     /* 2264 80001664 3C028009 */   lui       $v0, %hi(D_8008C51C)
     /* 2268 80001668 2442C51C */  addiu      $v0, $v0, %lo(D_8008C51C)
@@ -332,7 +339,7 @@ glabel func_80001660
     /* 229C 8000169C E42CC514 */  swc1       $f12, %lo(D_8008C514)($at)
     /* 22A0 800016A0 03E00008 */  jr         $ra
     /* 22A4 800016A4 00000000 */   nop
-endlabel func_80001660
+endlabel camSetFar
 
 glabel func_800016A8
     /* 22A8 800016A8 3C018009 */  lui        $at, %hi(D_8008C514)
@@ -341,31 +348,33 @@ glabel func_800016A8
     /* 22B4 800016B4 00000000 */   nop
 endlabel func_800016A8
 
-glabel func_800016B8
+/* Near plane back to 4. */
+glabel camSetNearDefault
     /* 22B8 800016B8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 22BC 800016BC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 22C0 800016C0 3C014080 */  lui        $at, (0x40800000 >> 16)
     /* 22C4 800016C4 44816000 */  mtc1       $at, $f12
-    /* 22C8 800016C8 0C000570 */  jal        func_800015C0
+    /* 22C8 800016C8 0C000570 */  jal        camSetNear
     /* 22CC 800016CC 00000000 */   nop
     /* 22D0 800016D0 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 22D4 800016D4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 22D8 800016D8 03E00008 */  jr         $ra
     /* 22DC 800016DC 00000000 */   nop
-endlabel func_800016B8
+endlabel camSetNearDefault
 
-glabel func_800016E0
+/* Far plane back to 10000. */
+glabel camSetFarDefault
     /* 22E0 800016E0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 22E4 800016E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 22E8 800016E8 3C01800A */  lui        $at, %hi(D_80098384)
     /* 22EC 800016EC C42C8384 */  lwc1       $f12, %lo(D_80098384)($at)
-    /* 22F0 800016F0 0C000598 */  jal        func_80001660
+    /* 22F0 800016F0 0C000598 */  jal        camSetFar
     /* 22F4 800016F4 2405003C */   addiu     $a1, $zero, 0x3C
     /* 22F8 800016F8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 22FC 800016FC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 2300 80001700 03E00008 */  jr         $ra
     /* 2304 80001704 00000000 */   nop
-endlabel func_800016E0
+endlabel camSetFarDefault
 
 /* DKR 89% (cam_reset_fov). */
 glabel camSetFovDefault
@@ -386,7 +395,7 @@ glabel camSetFovDefault
     /* 2340 80001740 3C064270 */  lui        $a2, (0x42700000 >> 16)
     /* 2344 80001744 E7A40010 */  swc1       $f4, 0x10($sp)
     /* 2348 80001748 E7A60014 */  swc1       $f6, 0x14($sp)
-    /* 234C 8000174C 0C017954 */  jal        func_8005E550
+    /* 234C 8000174C 0C017954 */  jal        mtxfPerspective
     /* 2350 80001750 E7A80018 */   swc1      $f8, 0x18($sp)
     /* 2354 80001754 3C04800A */  lui        $a0, %hi(D_800A6AE8)
     /* 2358 80001758 3C05800A */  lui        $a1, %hi(D_800A6BA8)
@@ -430,7 +439,7 @@ glabel camInit
     /* 23BC 800017BC 00002025 */   or        $a0, $zero, $zero
     /* 23C0 800017C0 0C0006C6 */  jal        camSetActive
     /* 23C4 800017C4 00002025 */   or        $a0, $zero, $zero
-    /* 23C8 800017C8 0C000E00 */  jal        func_80003800
+    /* 23C8 800017C8 0C000E00 */  jal        camGetView
     /* 23CC 800017CC 00000000 */   nop
     /* 23D0 800017D0 844E0000 */  lh         $t6, 0x0($v0)
     /* 23D4 800017D4 44800000 */  mtc1       $zero, $f0
@@ -457,7 +466,7 @@ glabel camInit
     /* 2428 80001828 E4400014 */  swc1       $f0, 0x14($v0)
     /* 242C 8000182C AFA2002C */  sw         $v0, 0x2C($sp)
     /* 2430 80001830 8FA50034 */  lw         $a1, 0x34($sp)
-    /* 2434 80001834 0C000868 */  jal        func_800021A0
+    /* 2434 80001834 0C000868 */  jal        camApply
     /* 2438 80001838 8FA40030 */   lw        $a0, 0x30($sp)
     /* 243C 8000183C 8FA3002C */  lw         $v1, 0x2C($sp)
     /* 2440 80001840 87A90024 */  lh         $t1, 0x24($sp)
@@ -520,7 +529,8 @@ glabel camDistanceToActive
     /* 2510 80001910 00000000 */   nop
 endlabel camDistanceToActive
 
-glabel func_80001914
+/* Start position and angles of a camera. */
+glabel camSetPlace
     /* 2514 80001914 44800000 */  mtc1       $zero, $f0
     /* 2518 80001918 240300B6 */  addiu      $v1, $zero, 0xB6
     /* 251C 8000191C 00E30019 */  multu      $a3, $v1
@@ -563,9 +573,10 @@ glabel func_80001914
     /* 25B0 800019B0 00000000 */  nop
     /* 25B4 800019B4 03E00008 */  jr         $ra
     /* 25B8 800019B8 00000000 */   nop
-endlabel func_80001914
+endlabel camSetPlace
 
-glabel func_800019BC
+/* Position and angles for the second set of cameras (4 to 7) that a scene uses. */
+glabel camSetOverride
     /* 25BC 800019BC 44856000 */  mtc1       $a1, $f12
     /* 25C0 800019C0 44867000 */  mtc1       $a2, $f14
     /* 25C4 800019C4 AFA7000C */  sw         $a3, 0xC($sp)
@@ -595,7 +606,7 @@ glabel func_800019BC
   .L80001A24:
     /* 2624 80001A24 03E00008 */  jr         $ra
     /* 2628 80001A28 00000000 */   nop
-endlabel func_800019BC
+endlabel camSetOverride
 
 glabel func_80001A2C
     /* 262C 80001A2C 3C02800A */  lui        $v0, %hi(D_800A6729)
@@ -604,7 +615,8 @@ glabel func_80001A2C
     /* 2638 80001A38 00000000 */   nop
 endlabel func_80001A2C
 
-glabel func_80001A3C
+/* Takes over the request of camSetOverride for this frame. */
+glabel camUpdateOverride
     /* 263C 80001A3C 3C02800A */  lui        $v0, %hi(D_800A6728)
     /* 2640 80001A40 24426728 */  addiu      $v0, $v0, %lo(D_800A6728)
     /* 2644 80001A44 804E0000 */  lb         $t6, 0x0($v0)
@@ -613,7 +625,7 @@ glabel func_80001A3C
     /* 2650 80001A50 A0400000 */  sb         $zero, 0x0($v0)
     /* 2654 80001A54 03E00008 */  jr         $ra
     /* 2658 80001A58 00000000 */   nop
-endlabel func_80001A3C
+endlabel camUpdateOverride
 
 /* DKR 80%. */
 glabel camSetLayout
@@ -689,7 +701,8 @@ glabel camSetActive
     /* 273C 80001B3C 00000000 */   nop
 endlabel camSetActive
 
-glabel func_80001B40
+/* Turns the asked screen areas into viewports. */
+glabel camUpdateUserViews
     /* 2740 80001B40 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 2744 80001B44 3C048009 */  lui        $a0, %hi(D_8008C600)
     /* 2748 80001B48 2484C600 */  addiu      $a0, $a0, %lo(D_8008C600)
@@ -806,7 +819,7 @@ glabel func_80001B40
     /* 28D4 80001CD4 8FB00004 */  lw         $s0, 0x4($sp)
     /* 28D8 80001CD8 03E00008 */  jr         $ra
     /* 28DC 80001CDC 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80001B40
+endlabel camUpdateUserViews
 
 /* DKR 87%. */
 glabel camEnableUserView
@@ -881,7 +894,8 @@ glabel camDisableUserView
     /* 29D0 80001DD0 00000000 */   nop
 endlabel camDisableUserView
 
-glabel func_80001DD4
+/* Bit 0 of the flags of one of the views. */
+glabel camViewIsOn
     /* 29D4 80001DD4 00047080 */  sll        $t6, $a0, 2
     /* 29D8 80001DD8 01C47023 */  subu       $t6, $t6, $a0
     /* 29DC 80001DDC 000E7080 */  sll        $t6, $t6, 2
@@ -894,7 +908,7 @@ glabel func_80001DD4
     /* 29F8 80001DF8 01E01025 */  or         $v0, $t7, $zero
     /* 29FC 80001DFC 03E00008 */  jr         $ra
     /* 2A00 80001E00 00000000 */   nop
-endlabel func_80001DD4
+endlabel camViewIsOn
 
 /* DKR 92% (viewport_menu_set). */
 glabel camSetUserView
@@ -904,7 +918,7 @@ glabel camSetUserView
     /* 2A10 80001E10 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 2A14 80001E14 AFA40020 */  sw         $a0, 0x20($sp)
     /* 2A18 80001E18 AFA50024 */  sw         $a1, 0x24($sp)
-    /* 2A1C 80001E1C 0C0175B2 */  jal        func_8005D6C8
+    /* 2A1C 80001E1C 0C0175B2 */  jal        viGetSize
     /* 2A20 80001E20 AFA7002C */   sw        $a3, 0x2C($sp)
     /* 2A24 80001E24 8FA50024 */  lw         $a1, 0x24($sp)
     /* 2A28 80001E28 8FA7002C */  lw         $a3, 0x2C($sp)
@@ -1134,14 +1148,15 @@ glabel camGetViewportSize
     /* 2D2C 8000212C 00000000 */   nop
 endlabel camGetViewportSize
 
-glabel func_80002130
+/* Visible area of the screen without the black bars. */
+glabel camGetViewArea
     /* 2D30 80002130 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 2D34 80002134 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 2D38 80002138 AFA40018 */  sw         $a0, 0x18($sp)
     /* 2D3C 8000213C AFA5001C */  sw         $a1, 0x1C($sp)
     /* 2D40 80002140 AFA60020 */  sw         $a2, 0x20($sp)
     /* 2D44 80002144 AFA70024 */  sw         $a3, 0x24($sp)
-    /* 2D48 80002148 0C0175B2 */  jal        func_8005D6C8
+    /* 2D48 80002148 0C0175B2 */  jal        viGetSize
     /* 2D4C 8000214C 00000000 */   nop
     /* 2D50 80002150 8FAE0018 */  lw         $t6, 0x18($sp)
     /* 2D54 80002154 3C038009 */  lui        $v1, %hi(D_8008C524)
@@ -1163,9 +1178,10 @@ glabel func_80002130
     /* 2D94 80002194 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 2D98 80002198 03E00008 */  jr         $ra
     /* 2D9C 8000219C 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_80002130
+endlabel camGetViewArea
 
-glabel func_800021A0
+/* Viewport, clipping area and matrices of the active camera. */
+glabel camApply
     /* 2DA0 800021A0 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 2DA4 800021A4 3C0C800A */  lui        $t4, %hi(D_800A66FC)
     /* 2DA8 800021A8 258C66FC */  addiu      $t4, $t4, %lo(D_800A66FC)
@@ -1174,7 +1190,7 @@ glabel func_800021A0
     /* 2DB4 800021B4 AFA5005C */  sw         $a1, 0x5C($sp)
     /* 2DB8 800021B8 8D820000 */  lw         $v0, 0x0($t4)
     /* 2DBC 800021BC AFA2002C */  sw         $v0, 0x2C($sp)
-    /* 2DC0 800021C0 0C0175B2 */  jal        func_8005D6C8
+    /* 2DC0 800021C0 0C0175B2 */  jal        viGetSize
     /* 2DC4 800021C4 AFA20028 */   sw        $v0, 0x28($sp)
     /* 2DC8 800021C8 8FA90028 */  lw         $t1, 0x28($sp)
     /* 2DCC 800021CC 240B0034 */  addiu      $t3, $zero, 0x34
@@ -1253,7 +1269,7 @@ glabel func_800021A0
     /* 2EF0 800022F0 000D7B00 */  sll        $t7, $t5, 12
     /* 2EF4 800022F4 01CFC025 */  or         $t8, $t6, $t7
     /* 2EF8 800022F8 AD180004 */  sw         $t8, 0x4($t0)
-    /* 2EFC 800022FC 0C000B03 */  jal        func_80002C0C
+    /* 2EFC 800022FC 0C000B03 */  jal        camSetViewport
     /* 2F00 80002300 AFA00010 */   sw        $zero, 0x10($sp)
     /* 2F04 80002304 8FA5005C */  lw         $a1, 0x5C($sp)
     /* 2F08 80002308 8FB90024 */  lw         $t9, 0x24($sp)
@@ -1261,7 +1277,7 @@ glabel func_800021A0
     /* 2F10 80002310 258C66FC */  addiu      $t4, $t4, %lo(D_800A66FC)
     /* 2F14 80002314 10A00005 */  beqz       $a1, .L8000232C
     /* 2F18 80002318 AD990000 */   sw        $t9, 0x0($t4)
-    /* 2F1C 8000231C 0C0009B2 */  jal        func_800026C8
+    /* 2F1C 8000231C 0C0009B2 */  jal        camSetMatrices
     /* 2F20 80002320 8FA40058 */   lw        $a0, 0x58($sp)
     /* 2F24 80002324 3C0C800A */  lui        $t4, %hi(D_800A66FC)
     /* 2F28 80002328 258C66FC */  addiu      $t4, $t4, %lo(D_800A66FC)
@@ -1351,15 +1367,15 @@ glabel func_800021A0
     /* 3044 80002444 24E7FFFC */  addiu      $a3, $a3, -0x4
   .L80002448:
     /* 3048 80002448 8FA50044 */  lw         $a1, 0x44($sp)
-    /* 304C 8000244C 0C000B03 */  jal        func_80002C0C
+    /* 304C 8000244C 0C000B03 */  jal        camSetViewport
     /* 3050 80002450 AFA30010 */   sw        $v1, 0x10($sp)
     /* 3054 80002454 8FA5005C */  lw         $a1, 0x5C($sp)
     /* 3058 80002458 10A00003 */  beqz       $a1, .L80002468
     /* 305C 8000245C 00000000 */   nop
-    /* 3060 80002460 0C0009B2 */  jal        func_800026C8
+    /* 3060 80002460 0C0009B2 */  jal        camSetMatrices
     /* 3064 80002464 8FA40058 */   lw        $a0, 0x58($sp)
   .L80002468:
-    /* 3068 80002468 0C000924 */  jal        func_80002490
+    /* 3068 80002468 0C000924 */  jal        camSetScissor
     /* 306C 8000246C 8FA40058 */   lw        $a0, 0x58($sp)
     /* 3070 80002470 8FAF002C */  lw         $t7, 0x2C($sp)
     /* 3074 80002474 3C0C800A */  lui        $t4, %hi(D_800A66FC)
@@ -1370,13 +1386,14 @@ glabel func_800021A0
     /* 3084 80002484 27BD0058 */  addiu      $sp, $sp, 0x58
     /* 3088 80002488 03E00008 */  jr         $ra
     /* 308C 8000248C 00000000 */   nop
-endlabel func_800021A0
+endlabel camApply
 
-glabel func_80002490
+/* Clipping area of the active camera, for one to four views. */
+glabel camSetScissor
     /* 3090 80002490 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3094 80002494 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3098 80002498 AFA40018 */  sw         $a0, 0x18($sp)
-    /* 309C 8000249C 0C0175B2 */  jal        func_8005D6C8
+    /* 309C 8000249C 0C0175B2 */  jal        viGetSize
     /* 30A0 800024A0 00000000 */   nop
     /* 30A4 800024A4 3C03800A */  lui        $v1, %hi(D_800A66F8)
     /* 30A8 800024A8 8C6366F8 */  lw         $v1, %lo(D_800A66F8)($v1)
@@ -1527,9 +1544,10 @@ glabel func_80002490
     /* 32BC 800026BC 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 32C0 800026C0 03E00008 */  jr         $ra
     /* 32C4 800026C4 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_80002490
+endlabel camSetScissor
 
-glabel func_800026C8
+/* View and projection matrix of the active camera. */
+glabel camSetMatrices
     /* 32C8 800026C8 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 32CC 800026CC 3C08800A */  lui        $t0, %hi(D_800A66FC)
     /* 32D0 800026D0 250866FC */  addiu      $t0, $t0, %lo(D_800A66FC)
@@ -1561,7 +1579,7 @@ glabel func_800026C8
     /* 3334 80002734 000A5140 */  sll        $t2, $t2, 5
     /* 3338 80002738 014B8021 */  addu       $s0, $t2, $t3
     /* 333C 8000273C 02002025 */  or         $a0, $s0, $zero
-    /* 3340 80002740 0C001235 */  jal        func_800048D4
+    /* 3340 80002740 0C001235 */  jal        camCalcWorldPlace
     /* 3344 80002744 AFA70030 */   sw        $a3, 0x30($sp)
     /* 3348 80002748 3C0C800A */  lui        $t4, %hi(D_800A66FC)
     /* 334C 8000274C 8D8C66FC */  lw         $t4, %lo(D_800A66FC)($t4)
@@ -1570,7 +1588,7 @@ glabel func_800026C8
     /* 3358 80002758 00000000 */   nop
     /* 335C 8000275C C60C0044 */  lwc1       $f12, 0x44($s0)
     /* 3360 80002760 C60E0048 */  lwc1       $f14, 0x48($s0)
-    /* 3364 80002764 0C011AD6 */  jal        func_80046B58
+    /* 3364 80002764 0C011AD6 */  jal        trackSetCentre
     /* 3368 80002768 8E06004C */   lw        $a2, 0x4C($s0)
   .L8000276C:
     /* 336C 8000276C 3C01800A */  lui        $at, %hi(D_80098388)
@@ -1728,7 +1746,7 @@ glabel func_800026C8
     /* 35B8 800029B8 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 35BC 800029BC 03E00008 */  jr         $ra
     /* 35C0 800029C0 00000000 */   nop
-endlabel func_800026C8
+endlabel camSetMatrices
 
 glabel func_800029C4
     /* 35C4 800029C4 3C018009 */  lui        $at, %hi(D_8008C79C)
@@ -1743,7 +1761,7 @@ glabel func_800029D4
     /* 35DC 800029DC 00A08025 */  or         $s0, $a1, $zero
     /* 35E0 800029E0 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 35E4 800029E4 AFA40020 */  sw         $a0, 0x20($sp)
-    /* 35E8 800029E8 0C0175B2 */  jal        func_8005D6C8
+    /* 35E8 800029E8 0C0175B2 */  jal        viGetSize
     /* 35EC 800029EC 00000000 */   nop
     /* 35F0 800029F0 3C0C800A */  lui        $t4, %hi(D_800A66FC)
     /* 35F4 800029F4 258C66FC */  addiu      $t4, $t4, %lo(D_800A66FC)
@@ -1828,7 +1846,8 @@ glabel func_800029D4
     /* 3728 80002B28 00000000 */   nop
 endlabel func_800029D4
 
-glabel func_80002B2C
+/* Matrices of a fixed camera, for menus. */
+glabel camSetFixedMatrices
     /* 372C 80002B2C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3730 80002B30 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3734 80002B34 00A08025 */  or         $s0, $a1, $zero
@@ -1886,9 +1905,10 @@ glabel func_80002B2C
     /* 3800 80002C00 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3804 80002C04 03E00008 */  jr         $ra
     /* 3808 80002C08 00000000 */   nop
-endlabel func_80002B2C
+endlabel camSetFixedMatrices
 
-glabel func_80002C0C
+/* Viewport command of the active camera. */
+glabel camSetViewport
     /* 380C 80002C0C AFA40000 */  sw         $a0, 0x0($sp)
     /* 3810 80002C10 3C09800A */  lui        $t1, %hi(D_800A66FC)
     /* 3814 80002C14 252966FC */  addiu      $t1, $t1, %lo(D_800A66FC)
@@ -1956,9 +1976,10 @@ glabel func_80002C0C
     /* 3908 80002D08 AD0C0004 */  sw         $t4, 0x4($t0)
     /* 390C 80002D0C 03E00008 */  jr         $ra
     /* 3910 80002D10 00000000 */   nop
-endlabel func_80002C0C
+endlabel camSetViewport
 
-glabel func_80002D14
+/* World position to projected coordinates (-1 to 1). */
+glabel camProject
     /* 3914 80002D14 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 3918 80002D18 3C04800A */  lui        $a0, %hi(D_800A6AA0)
     /* 391C 80002D1C 24846AA0 */  addiu      $a0, $a0, %lo(D_800A6AA0)
@@ -2012,9 +2033,10 @@ glabel func_80002D14
     /* 39D8 80002DD8 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 39DC 80002DDC 03E00008 */  jr         $ra
     /* 39E0 80002DE0 00000000 */   nop
-endlabel func_80002D14
+endlabel camProject
 
-glabel func_80002DE4
+/* Projected coordinates back to world position. */
+glabel camUnproject
     /* 39E4 80002DE4 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 39E8 80002DE8 3C02800A */  lui        $v0, %hi(D_800A6AA0)
     /* 39EC 80002DEC 24426AA0 */  addiu      $v0, $v0, %lo(D_800A6AA0)
@@ -2060,9 +2082,10 @@ glabel func_80002DE4
     /* 3A88 80002E88 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 3A8C 80002E8C 03E00008 */  jr         $ra
     /* 3A90 80002E90 00000000 */   nop
-endlabel func_80002DE4
+endlabel camUnproject
 
-glabel func_80002E94
+/* Projected coordinates to screen pixels. */
+glabel camToScreen
     /* 3A94 80002E94 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 3A98 80002E98 F7B40008 */  sdc1       $f20, 0x8($sp)
     /* 3A9C 80002E9C 4486A000 */  mtc1       $a2, $f20
@@ -2127,9 +2150,10 @@ glabel func_80002E94
   .L80002F80:
     /* 3B80 80002F80 03E00008 */  jr         $ra
     /* 3B84 80002F84 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_80002E94
+endlabel camToScreen
 
-glabel func_80002F88
+/* Screen pixels to projected coordinates. */
+glabel camFromScreen
     /* 3B88 80002F88 3C028009 */  lui        $v0, %hi(D_8008C618)
     /* 3B8C 80002F8C 2442C618 */  addiu      $v0, $v0, %lo(D_8008C618)
     /* 3B90 80002F90 844E0008 */  lh         $t6, 0x8($v0)
@@ -2171,7 +2195,7 @@ glabel func_80002F88
     /* 3C20 80003020 E5060000 */  swc1       $f6, 0x0($t0)
     /* 3C24 80003024 03E00008 */  jr         $ra
     /* 3C28 80003028 00000000 */   nop
-endlabel func_80002F88
+endlabel camFromScreen
 
 /* DKR 69%. */
 glabel camResetViewport
@@ -2180,7 +2204,7 @@ glabel camResetViewport
     /* 3C34 80003034 240E0004 */  addiu      $t6, $zero, 0x4
     /* 3C38 80003038 3C01800A */  lui        $at, %hi(D_800A66FC)
     /* 3C3C 8000303C AC2E66FC */  sw         $t6, %lo(D_800A66FC)($at)
-    /* 3C40 80003040 0C0175B2 */  jal        func_8005D6C8
+    /* 3C40 80003040 0C0175B2 */  jal        viGetSize
     /* 3C44 80003044 AFA40020 */   sw        $a0, 0x20($sp)
     /* 3C48 80003048 3C0F800A */  lui        $t7, %hi(D_800A66FC)
     /* 3C4C 8000304C 8DEF66FC */  lw         $t7, %lo(D_800A66FC)($t7)
@@ -2238,18 +2262,18 @@ glabel camResetViewport
     /* 3D14 80003114 318D0FFF */  andi       $t5, $t4, 0xFFF
     /* 3D18 80003118 032D7025 */  or         $t6, $t9, $t5
     /* 3D1C 8000311C AC4E0004 */  sw         $t6, 0x4($v0)
-    /* 3D20 80003120 0C000B03 */  jal        func_80002C0C
+    /* 3D20 80003120 0C000B03 */  jal        camSetViewport
     /* 3D24 80003124 AFA60010 */   sw        $a2, 0x10($sp)
     /* 3D28 80003128 10000009 */  b          .L80003150
     /* 3D2C 8000312C 00000000 */   nop
   .L80003130:
-    /* 3D30 80003130 0C000924 */  jal        func_80002490
+    /* 3D30 80003130 0C000924 */  jal        camSetScissor
     /* 3D34 80003134 AFA40020 */   sw        $a0, 0x20($sp)
     /* 3D38 80003138 8FA40020 */  lw         $a0, 0x20($sp)
     /* 3D3C 8000313C 00002825 */  or         $a1, $zero, $zero
     /* 3D40 80003140 00003025 */  or         $a2, $zero, $zero
     /* 3D44 80003144 00003825 */  or         $a3, $zero, $zero
-    /* 3D48 80003148 0C000B03 */  jal        func_80002C0C
+    /* 3D48 80003148 0C000B03 */  jal        camSetViewport
     /* 3D4C 8000314C AFA00010 */   sw        $zero, 0x10($sp)
   .L80003150:
     /* 3D50 80003150 3C01800A */  lui        $at, %hi(D_800A66FC)
@@ -2260,7 +2284,8 @@ glabel camResetViewport
     /* 3D64 80003164 00000000 */   nop
 endlabel camResetViewport
 
-glabel func_80003168
+/* Matrix of a map block (640 units a step) as display list command. */
+glabel camPushBlockMatrix
     /* 3D68 80003168 27BDFFA0 */  addiu      $sp, $sp, -0x60
     /* 3D6C 8000316C 3C014420 */  lui        $at, (0x44200000 >> 16)
     /* 3D70 80003170 44810000 */  mtc1       $at, $f0
@@ -2310,7 +2335,7 @@ glabel func_80003168
   .L80003220:
     /* 3E20 80003220 3C04800A */  lui        $a0, %hi(D_800A6A60)
     /* 3E24 80003224 24846A60 */  addiu      $a0, $a0, %lo(D_800A6A60)
-    /* 3E28 80003228 0C0054CC */  jal        func_80015330
+    /* 3E28 80003228 0C0054CC */  jal        mtxfToMtxAffine
     /* 3E2C 8000322C 8F250000 */   lw        $a1, 0x0($t9)
     /* 3E30 80003230 8FA40064 */  lw         $a0, 0x64($sp)
     /* 3E34 80003234 8FA50060 */  lw         $a1, 0x60($sp)
@@ -2330,7 +2355,7 @@ glabel func_80003168
     /* 3E6C 8000326C 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 3E70 80003270 03E00008 */  jr         $ra
     /* 3E74 80003274 27BD0060 */   addiu     $sp, $sp, 0x60
-endlabel func_80003168
+endlabel camPushBlockMatrix
 
 glabel func_80003278
     /* 3E78 80003278 AFA40000 */  sw         $a0, 0x0($sp)
@@ -2360,7 +2385,8 @@ glabel func_800032AC
     /* 3EC0 800032C0 00000000 */   nop
 endlabel func_800032AC
 
-glabel func_800032C4
+/* Matrix of a position, angles and scale as display list command. */
+glabel camPushTransform
     /* 3EC4 800032C4 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 3EC8 800032C8 AFB10018 */  sw         $s1, 0x18($sp)
     /* 3ECC 800032CC AFB00014 */  sw         $s0, 0x14($sp)
@@ -2444,7 +2470,7 @@ glabel func_800032C4
     /* 3FF4 800033F4 45010006 */  bc1t       .L80003410
     /* 3FF8 800033F8 00000000 */   nop
     /* 3FFC 800033FC 44056000 */  mfc1       $a1, $f12
-    /* 4000 80003400 0C005623 */  jal        func_8001588C
+    /* 4000 80003400 0C005623 */  jal        mtxfScaleY
     /* 4004 80003404 AFA40024 */   sw        $a0, 0x24($sp)
     /* 4008 80003408 8FA40024 */  lw         $a0, 0x24($sp)
     /* 400C 8000340C 8FA7003C */  lw         $a3, 0x3C($sp)
@@ -2452,7 +2478,7 @@ glabel func_800032C4
     /* 4010 80003410 14E00014 */  bnez       $a3, .L80003464
     /* 4014 80003414 3C0FDA38 */   lui       $t7, (0xDA380003 >> 16)
     /* 4018 80003418 8FB9002C */  lw         $t9, 0x2C($sp)
-    /* 401C 8000341C 0C0054CC */  jal        func_80015330
+    /* 401C 8000341C 0C0054CC */  jal        mtxfToMtxAffine
     /* 4020 80003420 8F250000 */   lw        $a1, 0x0($t9)
     /* 4024 80003424 8FA4002C */  lw         $a0, 0x2C($sp)
     /* 4028 80003428 8E230000 */  lw         $v1, 0x0($s1)
@@ -2480,7 +2506,7 @@ glabel func_800032C4
     /* 407C 8000347C AC6F0000 */  sw         $t7, 0x0($v1)
     /* 4080 80003480 AC780004 */  sw         $t8, 0x4($v1)
     /* 4084 80003484 00E02025 */  or         $a0, $a3, $zero
-    /* 4088 80003488 0C000F22 */  jal        func_80003C88
+    /* 4088 80003488 0C000F22 */  jal        mtxfQueue
     /* 408C 8000348C 24050001 */   addiu     $a1, $zero, 0x1
   .L80003490:
     /* 4090 80003490 3C018009 */  lui        $at, %hi(D_80092A70)
@@ -2499,9 +2525,10 @@ glabel func_800032C4
     /* 40C0 800034C0 8FB10018 */  lw         $s1, 0x18($sp)
     /* 40C4 800034C4 03E00008 */  jr         $ra
     /* 40C8 800034C8 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_800032C4
+endlabel camPushTransform
 
-glabel func_800034CC
+/* Moves the active camera and looks up its map block. */
+glabel camMoveBy
     /* 40CC 800034CC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 40D0 800034D0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 40D4 800034D4 E7AC0018 */  swc1       $f12, 0x18($sp)
@@ -2529,7 +2556,7 @@ glabel func_800034CC
     /* 412C 8000352C E4520010 */  swc1       $f18, 0x10($v0)
     /* 4130 80003530 C44E0010 */  lwc1       $f14, 0x10($v0)
     /* 4134 80003534 E4480014 */  swc1       $f8, 0x14($v0)
-    /* 4138 80003538 0C011153 */  jal        func_8004454C
+    /* 4138 80003538 0C011153 */  jal        trackFindBlock
     /* 413C 8000353C 8C460014 */   lw        $a2, 0x14($v0)
     /* 4140 80003540 3C19800A */  lui        $t9, %hi(D_800A66FC)
     /* 4144 80003544 8F3966FC */  lw         $t9, %lo(D_800A66FC)($t9)
@@ -2542,7 +2569,7 @@ glabel func_800034CC
     /* 4160 80003560 A42262CE */  sh         $v0, %lo(D_800A62CE)($at)
     /* 4164 80003564 03E00008 */  jr         $ra
     /* 4168 80003568 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_800034CC
+endlabel camMoveBy
 
 /* DKR 83%. */
 glabel camMoveDir
@@ -2610,7 +2637,7 @@ glabel camMoveDir
     /* 4260 80003660 C60E0010 */  lwc1       $f14, 0x10($s0)
     /* 4264 80003664 460A3200 */  add.s      $f8, $f6, $f10
     /* 4268 80003668 E6080014 */  swc1       $f8, 0x14($s0)
-    /* 426C 8000366C 0C011153 */  jal        func_8004454C
+    /* 426C 8000366C 0C011153 */  jal        trackFindBlock
     /* 4270 80003670 8E060014 */   lw        $a2, 0x14($s0)
     /* 4274 80003674 8E4F0000 */  lw         $t7, 0x0($s2)
     /* 4278 80003678 01F30019 */  multu      $t7, $s3
@@ -2626,7 +2653,8 @@ glabel camMoveDir
     /* 42A0 800036A0 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel camMoveDir
 
-glabel func_800036A4
+/* Unit vector from a point to the active camera. */
+glabel camGetDirectionFrom
     /* 42A4 800036A4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 42A8 800036A8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 42AC 800036AC E7AC0018 */  swc1       $f12, 0x18($sp)
@@ -2686,7 +2714,7 @@ glabel func_800036A4
     /* 4380 80003780 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 4384 80003784 03E00008 */  jr         $ra
     /* 4388 80003788 00000000 */   nop
-endlabel func_800036A4
+endlabel camGetDirectionFrom
 
 /* DKR 78%. */
 glabel camRotate
@@ -2711,7 +2739,8 @@ glabel camRotate
     /* 43D4 800037D4 00000000 */   nop
 endlabel camRotate
 
-glabel func_800037D8
+/* The active camera. */
+glabel camGetActive
     /* 43D8 800037D8 3C0E800A */  lui        $t6, %hi(D_800A66FC)
     /* 43DC 800037DC 8DCE66FC */  lw         $t6, %lo(D_800A66FC)($t6)
     /* 43E0 800037E0 3C18800A */  lui        $t8, %hi(D_800A6278)
@@ -2722,9 +2751,10 @@ glabel func_800037D8
     /* 43F4 800037F4 01F81021 */  addu       $v0, $t7, $t8
     /* 43F8 800037F8 03E00008 */  jr         $ra
     /* 43FC 800037FC 00000000 */   nop
-endlabel func_800037D8
+endlabel camGetActive
 
-glabel func_80003800
+/* The camera that is shown: active one, or the one a scene has put in its place. */
+glabel camGetView
     /* 4400 80003800 3C0E800A */  lui        $t6, %hi(D_800A6729)
     /* 4404 80003804 81CE6729 */  lb         $t6, %lo(D_800A6729)($t6)
     /* 4408 80003808 3C0F800A */  lui        $t7, %hi(D_800A66FC)
@@ -2750,9 +2780,10 @@ glabel func_80003800
     /* 4454 80003854 014B1021 */  addu       $v0, $t2, $t3
     /* 4458 80003858 03E00008 */  jr         $ra
     /* 445C 8000385C 00000000 */   nop
-endlabel func_80003800
+endlabel camGetView
 
-glabel func_80003860
+/* Camera for sound: entry 4 while the second camera set is used. */
+glabel camGetForSound
     /* 4460 80003860 3C0E800A */  lui        $t6, %hi(D_800A6729)
     /* 4464 80003864 81CE6729 */  lb         $t6, %lo(D_800A6729)($t6)
     /* 4468 80003868 3C02800A */  lui        $v0, %hi(D_800A6278)
@@ -2765,7 +2796,7 @@ glabel func_80003860
   .L80003884:
     /* 4484 80003884 03E00008 */  jr         $ra
     /* 4488 80003888 00000000 */   nop
-endlabel func_80003860
+endlabel camGetForSound
 
 glabel func_8000388C
     /* 448C 8000388C 3C02800A */  lui        $v0, %hi(D_800A6B68)
@@ -2802,7 +2833,8 @@ glabel func_800038CC
     /* 44D8 800038D8 00000000 */   nop
 endlabel func_800038CC
 
-glabel func_800038DC
+/* Pixel position of a point; 0 if it is behind the camera. */
+glabel camGetPointOnScreen
     /* 44DC 800038DC 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 44E0 800038E0 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 44E4 800038E4 E7AC0030 */  swc1       $f12, 0x30($sp)
@@ -2903,9 +2935,10 @@ glabel func_800038DC
     /* 4654 80003A54 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 4658 80003A58 03E00008 */  jr         $ra
     /* 465C 80003A5C 00000000 */   nop
-endlabel func_800038DC
+endlabel camGetPointOnScreen
 
-glabel func_80003A60
+/* Distance of a point along the view direction. */
+glabel camGetDepth
     /* 4660 80003A60 3C02800A */  lui        $v0, %hi(D_800A6B28)
     /* 4664 80003A64 24426B28 */  addiu      $v0, $v0, %lo(D_800A6B28)
     /* 4668 80003A68 AFA60008 */  sw         $a2, 0x8($sp)
@@ -2922,9 +2955,10 @@ glabel func_80003A60
     /* 4694 80003A94 46065000 */  add.s      $f0, $f10, $f6
     /* 4698 80003A98 03E00008 */  jr         $ra
     /* 469C 80003A9C 00000000 */   nop
-endlabel func_80003A60
+endlabel camGetDepth
 
-glabel func_80003AA0
+/* Shakes the cameras within a distance of a point. */
+glabel camShakeNear
     /* 46A0 80003AA0 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 46A4 80003AA4 F7BA0028 */  sdc1       $f26, 0x28($sp)
     /* 46A8 80003AA8 F7B40010 */  sdc1       $f20, 0x10($sp)
@@ -2979,9 +3013,10 @@ glabel func_80003AA0
     /* 4764 80003B64 8FB10040 */  lw         $s1, 0x40($sp)
     /* 4768 80003B68 03E00008 */  jr         $ra
     /* 476C 80003B6C 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_80003AA0
+endlabel camShakeNear
 
-glabel func_80003B70
+/* Sets the shake height of all cameras. */
+glabel camSetShake
     /* 4770 80003B70 3C03800A */  lui        $v1, %hi(D_800A6278)
     /* 4774 80003B74 3C02800A */  lui        $v0, %hi(D_800A66F8)
     /* 4778 80003B78 244266F8 */  addiu      $v0, $v0, %lo(D_800A66F8)
@@ -2999,9 +3034,10 @@ glabel func_80003B70
     /* 47A4 80003BA4 A060FEDD */   sb        $zero, -0x123($v1)
     /* 47A8 80003BA8 03E00008 */  jr         $ra
     /* 47AC 80003BAC 00000000 */   nop
-endlabel func_80003B70
+endlabel camSetShake
 
-glabel func_80003BB0
+/* Starts a shake with height, speed and fading. */
+glabel camStartShake
     /* 47B0 80003BB0 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 47B4 80003BB4 F7B40008 */  sdc1       $f20, 0x8($sp)
     /* 47B8 80003BB8 4486A000 */  mtc1       $a2, $f20
@@ -3041,7 +3077,7 @@ glabel func_80003BB0
     /* 483C 80003C3C D7B40008 */  ldc1       $f20, 0x8($sp)
     /* 4840 80003C40 03E00008 */  jr         $ra
     /* 4844 80003C44 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_80003BB0
+endlabel camStartShake
 
 glabel func_80003C48
     /* 4848 80003C48 AFA40000 */  sw         $a0, 0x0($sp)
@@ -3067,7 +3103,8 @@ glabel func_80003C68
     /* 4884 80003C84 00000000 */   nop
 endlabel func_80003C68
 
-glabel func_80003C88
+/* Puts a matrix into the list that is converted at the end of the frame. */
+glabel mtxfQueue
     /* 4888 80003C88 3C06800A */  lui        $a2, %hi(D_800A6A50)
     /* 488C 80003C8C 24C66A50 */  addiu      $a2, $a2, %lo(D_800A6A50)
     /* 4890 80003C90 8CC20000 */  lw         $v0, 0x0($a2)
@@ -3081,9 +3118,10 @@ glabel func_80003C88
     /* 48B0 80003CB0 A4650004 */  sh         $a1, 0x4($v1)
     /* 48B4 80003CB4 03E00008 */  jr         $ra
     /* 48B8 80003CB8 00000000 */   nop
-endlabel func_80003C88
+endlabel mtxfQueue
 
-glabel func_80003CBC
+/* Per frame: far plane, conversion of queued matrices and camera shake. */
+glabel camUpdate
     /* 48BC 80003CBC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 48C0 80003CC0 3C038009 */  lui        $v1, %hi(D_8008C518)
     /* 48C4 80003CC4 2463C518 */  addiu      $v1, $v1, %lo(D_8008C518)
@@ -3128,7 +3166,7 @@ glabel func_80003CBC
     /* 4958 80003D58 2408FFFF */  addiu      $t0, $zero, -0x1
     /* 495C 80003D5C 000950C0 */  sll        $t2, $t1, 3
     /* 4960 80003D60 008A5821 */  addu       $t3, $a0, $t2
-    /* 4964 80003D64 0C007235 */  jal        func_8001C8D4
+    /* 4964 80003D64 0C007235 */  jal        mtxfListToMtx
     /* 4968 80003D68 A5680004 */   sh        $t0, 0x4($t3)
     /* 496C 80003D6C 3C0C800A */  lui        $t4, %hi(D_800A6729)
     /* 4970 80003D70 818C6729 */  lb         $t4, %lo(D_800A6729)($t4)
@@ -3184,7 +3222,7 @@ glabel func_80003CBC
     /* 4A2C 80003E2C 46009107 */  neg.s      $f4, $f18
     /* 4A30 80003E30 24050014 */  addiu      $a1, $zero, 0x14
     /* 4A34 80003E34 46082302 */  mul.s      $f12, $f4, $f8
-    /* 4A38 80003E38 0C000FC3 */  jal        func_80003F0C
+    /* 4A38 80003E38 0C000FC3 */  jal        mathExp
     /* 4A3C 80003E3C 00000000 */   nop
     /* 4A40 80003E40 8FA3001C */  lw         $v1, 0x1C($sp)
     /* 4A44 80003E44 E7A00018 */  swc1       $f0, 0x18($sp)
@@ -3239,9 +3277,10 @@ glabel func_80003CBC
     /* 4B00 80003F00 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 4B04 80003F04 03E00008 */  jr         $ra
     /* 4B08 80003F08 00000000 */   nop
-endlabel func_80003CBC
+endlabel camUpdate
 
-glabel func_80003F0C
+/* Exponential function by its series, with n terms. */
+glabel mathExp
     /* 4B0C 80003F0C 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* 4B10 80003F10 44819000 */  mtc1       $at, $f18
     /* 4B14 80003F14 46006386 */  mov.s      $f14, $f12
@@ -3317,9 +3356,10 @@ glabel func_80003F0C
     /* 4C18 80004018 46001006 */  mov.s      $f0, $f2
     /* 4C1C 8000401C 03E00008 */  jr         $ra
     /* 4C20 80004020 00000000 */   nop
-endlabel func_80003F0C
+endlabel mathExp
 
-glabel func_80004024
+/* Matrix of a carrier object as display list command. */
+glabel camPushCarrierMatrix
     /* 4C24 80004024 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 4C28 80004028 AFB00024 */  sw         $s0, 0x24($sp)
     /* 4C2C 8000402C 00C08025 */  or         $s0, $a2, $zero
@@ -3385,7 +3425,7 @@ glabel func_80004024
     /* 4D0C 8000410C 02002825 */   or        $a1, $s0, $zero
     /* 4D10 80004110 02202025 */  or         $a0, $s1, $zero
     /* 4D14 80004114 02802825 */  or         $a1, $s4, $zero
-    /* 4D18 80004118 0C005439 */  jal        func_800150E4
+    /* 4D18 80004118 0C005439 */  jal        mtxfMulAffine
     /* 4D1C 8000411C 02203025 */   or        $a2, $s1, $zero
     /* 4D20 80004120 8E020030 */  lw         $v0, 0x30($s0)
   .L80004124:
@@ -3456,9 +3496,10 @@ glabel func_80004024
     /* 4E18 80004218 8FB50038 */  lw         $s5, 0x38($sp)
     /* 4E1C 8000421C 03E00008 */  jr         $ra
     /* 4E20 80004220 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_80004024
+endlabel camPushCarrierMatrix
 
-glabel func_80004224
+/* Loads the camera matrix again. */
+glabel camRestoreMatrix
     /* 4E24 80004224 8C830000 */  lw         $v1, 0x0($a0)
     /* 4E28 80004228 3C0FDA38 */  lui        $t7, (0xDA380007 >> 16)
     /* 4E2C 8000422C 35EF0007 */  ori        $t7, $t7, (0xDA380007 & 0xFFFF)
@@ -3472,14 +3513,15 @@ glabel func_80004224
     /* 4E4C 8000424C AC790004 */  sw         $t9, 0x4($v1)
     /* 4E50 80004250 03E00008 */  jr         $ra
     /* 4E54 80004254 00000000 */   nop
-endlabel func_80004224
+endlabel camRestoreMatrix
 
-glabel func_80004258
+/* Gives a carrier the next matrix slot and works its matrices out. */
+glabel objAddCarrierMatrix
     /* 4E58 80004258 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 4E5C 8000425C 3C02800A */  lui        $v0, %hi(D_800A7C20)
     /* 4E60 80004260 24427C20 */  addiu      $v0, $v0, %lo(D_800A7C20)
     /* 4E64 80004264 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 4E68 80004268 0C0010B2 */  jal        func_800042C8
+    /* 4E68 80004268 0C0010B2 */  jal        objCalcCarrierMatrices
     /* 4E6C 8000426C 80450000 */   lb        $a1, 0x0($v0)
     /* 4E70 80004270 3C02800A */  lui        $v0, %hi(D_800A7C20)
     /* 4E74 80004274 24427C20 */  addiu      $v0, $v0, %lo(D_800A7C20)
@@ -3495,20 +3537,22 @@ glabel func_80004258
     /* 4E9C 8000429C 2462FFFF */  addiu      $v0, $v1, -0x1
     /* 4EA0 800042A0 03E00008 */  jr         $ra
     /* 4EA4 800042A4 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_80004258
+endlabel objAddCarrierMatrix
 
-glabel func_800042A8
+/* Works the matrices of one carrier out again. */
+glabel objUpdateCarrierMatrix
     /* 4EA8 800042A8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 4EAC 800042AC AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 4EB0 800042B0 0C0010B2 */  jal        func_800042C8
+    /* 4EB0 800042B0 0C0010B2 */  jal        objCalcCarrierMatrices
     /* 4EB4 800042B4 80850035 */   lb        $a1, 0x35($a0)
     /* 4EB8 800042B8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 4EBC 800042BC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 4EC0 800042C0 03E00008 */  jr         $ra
     /* 4EC4 800042C4 00000000 */   nop
-endlabel func_800042A8
+endlabel objUpdateCarrierMatrix
 
-glabel func_800042C8
+/* Matrix from a carrier's space to the world and its inverse. */
+glabel objCalcCarrierMatrices
     /* 4EC8 800042C8 27BDFF80 */  addiu      $sp, $sp, -0x80
     /* 4ECC 800042CC AFB00024 */  sw         $s0, 0x24($sp)
     /* 4ED0 800042D0 00808025 */  or         $s0, $a0, $zero
@@ -3618,9 +3662,10 @@ glabel func_800042C8
     /* 5058 80004458 8FB50038 */  lw         $s5, 0x38($sp)
     /* 505C 8000445C 03E00008 */  jr         $ra
     /* 5060 80004460 27BD0080 */   addiu     $sp, $sp, 0x80
-endlabel func_800042C8
+endlabel objCalcCarrierMatrices
 
-glabel func_80004464
+/* World position of an object, also on a carrier. */
+glabel objGetWorldPosition
     /* 5064 80004464 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 5068 80004468 AFB00028 */  sw         $s0, 0x28($sp)
     /* 506C 8000446C 00808025 */  or         $s0, $a0, $zero
@@ -3662,9 +3707,10 @@ glabel func_80004464
     /* 50F4 800044F4 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 50F8 800044F8 03E00008 */  jr         $ra
     /* 50FC 800044FC 00000000 */   nop
-endlabel func_80004464
+endlabel objGetWorldPosition
 
-glabel func_80004500
+/* Position in a carrier's space to world position. */
+glabel carrierToWorld
     /* 5100 80004500 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5104 80004504 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 5108 80004508 AFA60030 */  sw         $a2, 0x30($sp)
@@ -3701,9 +3747,10 @@ glabel func_80004500
     /* 517C 8000457C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 5180 80004580 03E00008 */  jr         $ra
     /* 5184 80004584 00000000 */   nop
-endlabel func_80004500
+endlabel carrierToWorld
 
-glabel func_80004588
+/* World position to position in a carrier's space. */
+glabel carrierFromWorld
     /* 5188 80004588 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 518C 8000458C AFBF0024 */  sw         $ra, 0x24($sp)
     /* 5190 80004590 AFA60030 */  sw         $a2, 0x30($sp)
@@ -3740,9 +3787,10 @@ glabel func_80004588
     /* 5204 80004604 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 5208 80004608 03E00008 */  jr         $ra
     /* 520C 8000460C 00000000 */   nop
-endlabel func_80004588
+endlabel carrierFromWorld
 
-glabel func_80004610
+/* World direction to direction in a carrier's space. */
+glabel carrierFromWorldDir
     /* 5210 80004610 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5214 80004614 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5218 80004618 AFA60030 */  sw         $a2, 0x30($sp)
@@ -3772,9 +3820,10 @@ glabel func_80004610
     /* 5278 80004678 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 527C 8000467C 03E00008 */  jr         $ra
     /* 5280 80004680 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80004610
+endlabel carrierFromWorldDir
 
-glabel func_80004684
+/* Direction in a carrier's space to world direction. */
+glabel carrierToWorldDir
     /* 5284 80004684 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5288 80004688 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 528C 8000468C AFA60030 */  sw         $a2, 0x30($sp)
@@ -3804,9 +3853,10 @@ glabel func_80004684
     /* 52EC 800046EC 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 52F0 800046F0 03E00008 */  jr         $ra
     /* 52F4 800046F4 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80004684
+endlabel carrierToWorldDir
 
-glabel func_800046F8
+/* Position and angles in a carrier's space to world. */
+glabel carrierToWorldTransform
     /* 52F8 800046F8 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 52FC 800046FC AFB10028 */  sw         $s1, 0x28($sp)
     /* 5300 80004700 AFB00024 */  sw         $s0, 0x24($sp)
@@ -3861,9 +3911,10 @@ glabel func_800046F8
     /* 53BC 800047BC 8FB10028 */  lw         $s1, 0x28($sp)
     /* 53C0 800047C0 03E00008 */  jr         $ra
     /* 53C4 800047C4 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_800046F8
+endlabel carrierToWorldTransform
 
-glabel func_800047C8
+/* Position and angles of one transform in the space of another. */
+glabel transformRelativeTo
     /* 53C8 800047C8 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 53CC 800047CC AFB20030 */  sw         $s2, 0x30($sp)
     /* 53D0 800047D0 AFB1002C */  sw         $s1, 0x2C($sp)
@@ -3933,9 +3984,10 @@ glabel func_800047C8
     /* 54C8 800048C8 8FB20030 */  lw         $s2, 0x30($sp)
     /* 54CC 800048CC 03E00008 */  jr         $ra
     /* 54D0 800048D0 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_800047C8
+endlabel transformRelativeTo
 
-glabel func_800048D4
+/* World position and angles of a camera, also on a carrier. */
+glabel camCalcWorldPlace
     /* 54D4 800048D4 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 54D8 800048D8 AFB00028 */  sw         $s0, 0x28($sp)
     /* 54DC 800048DC 00808025 */  or         $s0, $a0, $zero
@@ -3990,9 +4042,10 @@ glabel func_800048D4
     /* 5598 80004998 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 559C 8000499C 03E00008 */  jr         $ra
     /* 55A0 800049A0 00000000 */   nop
-endlabel func_800048D4
+endlabel camCalcWorldPlace
 
-glabel func_800049A4
+/* carrierToWorld by matrix slot number. */
+glabel carrierSlotToWorld
     /* 55A4 800049A4 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 55A8 800049A8 AFB10028 */  sw         $s1, 0x28($sp)
     /* 55AC 800049AC AFB00024 */  sw         $s0, 0x24($sp)
@@ -4030,9 +4083,10 @@ glabel func_800049A4
     /* 5624 80004A24 8FB10028 */  lw         $s1, 0x28($sp)
     /* 5628 80004A28 03E00008 */  jr         $ra
     /* 562C 80004A2C 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_800049A4
+endlabel carrierSlotToWorld
 
-glabel func_80004A30
+/* Height of the black bars at top and bottom. */
+glabel camSetBarHeight
     /* 5630 80004A30 AFA40000 */  sw         $a0, 0x0($sp)
     /* 5634 80004A34 00047400 */  sll        $t6, $a0, 16
     /* 5638 80004A38 000E2403 */  sra        $a0, $t6, 16
@@ -4040,12 +4094,13 @@ glabel func_80004A30
     /* 5640 80004A40 A424C528 */  sh         $a0, %lo(D_8008C528)($at)
     /* 5644 80004A44 03E00008 */  jr         $ra
     /* 5648 80004A48 00000000 */   nop
-endlabel func_80004A30
+endlabel camSetBarHeight
 
-glabel func_80004A4C
+/* Height of the black bars at top and bottom. */
+glabel camGetBarHeight
     /* 564C 80004A4C 3C028009 */  lui        $v0, %hi(D_8008C528)
     /* 5650 80004A50 8442C528 */  lh         $v0, %lo(D_8008C528)($v0)
     /* 5654 80004A54 03E00008 */  jr         $ra
     /* 5658 80004A58 00000000 */   nop
-endlabel func_80004A4C
+endlabel camGetBarHeight
     /* 565C 80004A5C 00000000 */  nop

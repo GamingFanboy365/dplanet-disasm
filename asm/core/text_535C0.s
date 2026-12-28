@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800529C0
+/* Turns a drawn picture into a small texture, eight words at a time. */
+glabel shadowPackPicture
     /* 535C0 800529C0 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 535C4 800529C4 FFB10008 */  sd         $s1, 0x8($sp)
     /* 535C8 800529C8 FFB20010 */  sd         $s2, 0x10($sp)
@@ -282,9 +283,10 @@ glabel func_800529C0
     /* 539B4 80052DB4 DFBE0040 */  ld         $fp, 0x40($sp)
     /* 539B8 80052DB8 03E00008 */  jr         $ra
     /* 539BC 80052DBC 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_800529C0
+endlabel shadowPackPicture
 
-glabel func_80052DC0
+/* Turns a drawn picture into a small texture with soft edges. */
+glabel shadowSoftenPicture
     /* 539C0 80052DC0 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 539C4 80052DC4 00C03825 */  or         $a3, $a2, $zero
     /* 539C8 80052DC8 FFB00000 */  sd         $s0, 0x0($sp)
@@ -582,7 +584,7 @@ glabel func_80052DC0
     /* 53E00 80053200 DFBE0040 */  ld         $fp, 0x40($sp)
     /* 53E04 80053204 03E00008 */  jr         $ra
     /* 53E08 80053208 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_80052DC0
+endlabel shadowSoftenPicture
 
 /* Handwritten function */
 

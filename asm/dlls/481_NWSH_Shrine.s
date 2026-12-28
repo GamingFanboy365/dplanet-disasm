@@ -15,27 +15,27 @@ dll_export NWSH_Shrine_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_80014670, 0x14
+got_import objAllocMessages, 0x10
+got_import bitTableSet, 0x14
 got_import gDLL_amseq, 0x18
 got_import dllLoad, 0x1C
 got_import dllFree, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import D_8008C950, 0x28
-got_import func_80031238, 0x2C
-got_import func_80003B70, 0x30
+got_import objFindNearestInGroup, 0x2C
+got_import camSetShake, 0x30
 got_import mathRnd, 0x34
 got_import gDLL_amsfx, 0x38
-got_import func_8001621C, 0x3C
+got_import vec3fDistance, 0x3C
 got_import gDLL_modgfx, 0x40
 got_import gDLL_animseq, 0x44
-got_import func_800147EC, 0x48
+got_import bitTableGet, 0x48
 got_import gDLL_gameplay, 0x4C
-got_import func_80035000, 0x50
-got_import func_80000860, 0x54
+got_import objDrawModel, 0x50
+got_import envFxActionStart, 0x54
 got_import D_80092A7C, 0x58
-got_import func_8004A1E8, 0x5C
-got_import func_80031980, 0x60
+got_import blockTexFind, 0x5C
+got_import objPopMessage, 0x60
 dll_gp_relocs
     .word NWSH_Shrine_setup
     .word NWSH_Shrine_control
@@ -85,7 +85,7 @@ glabel NWSH_Shrine_setup
 /* 006C */ sh     $zero, 0x2($s0)
 /* 0070 */ addiu  $t8, $t8, %lo(NWSH_Shrine_func_C10)
 /* 0074 */ sw     $t8, 0xBC($s1)
-/* 0078 */ lw     $t9, GOT_func_80031620($gp)
+/* 0078 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 007C */ or     $a0, $s1, $zero
 /* 0080 */ addiu  $a1, $zero, 0x4
 /* 0084 */ jalr   $t9
@@ -93,31 +93,31 @@ glabel NWSH_Shrine_setup
 /* 008C */ lw     $gp, 0x28($sp)
 /* 0090 */ addiu  $a0, $zero, 0x129
 /* 0094 */ addiu  $a1, $zero, 0x1
-/* 0098 */ lw     $t9, GOT_func_80014670($gp)
+/* 0098 */ lw     $t9, GOT_bitTableSet($gp)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ lw     $gp, 0x28($sp)
 /* 00A8 */ addiu  $a0, $zero, 0x15F
 /* 00AC */ or     $a1, $zero, $zero
-/* 00B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 00B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
 /* 00BC */ lw     $gp, 0x28($sp)
 /* 00C0 */ addiu  $a0, $zero, 0x126
 /* 00C4 */ addiu  $a1, $zero, 0x1
-/* 00C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x28($sp)
 /* 00D8 */ addiu  $a0, $zero, 0x127
 /* 00DC */ addiu  $a1, $zero, 0x1
-/* 00E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 00E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x28($sp)
 /* 00F0 */ addiu  $a0, $zero, 0x128
 /* 00F4 */ or     $a1, $zero, $zero
-/* 00F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 00F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x28($sp)
@@ -188,7 +188,7 @@ glabel NWSH_Shrine_control
 /* 01FC */ sw     $gp, 0x28($sp)
 /* 0200 */ sw     $s0, 0x24($sp)
 /* 0204 */ sw     $a0, 0x50($sp)
-/* 0208 */ lw     $t9, GOT_func_80023914($gp)
+/* 0208 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 020C */ lw     $t6, 0x50($sp)
 /* 0210 */ jalr   $t9
 /* 0214 */ lw     $s0, 0xB8($t6)
@@ -210,7 +210,7 @@ glabel NWSH_Shrine_control
 /* 0254 */ lw     $gp, 0x28($sp)
 /* 0258 */ addiu  $a0, $zero, 0x127
 /* 025C */ addiu  $a1, $zero, 0x1
-/* 0260 */ lw     $t9, GOT_func_80014670($gp)
+/* 0260 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lh     $v1, 0x6($s0)
@@ -328,7 +328,7 @@ glabel NWSH_Shrine_control
 /* 040C */ b      .LAF4
 /* 0410 */ sb     $t1, 0x16($s0)
 .L414:
-/* 0414 */ lw     $t9, GOT_func_80031238($gp)
+/* 0414 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0418 */ addiu  $a0, $zero, 0x10
 /* 041C */ lw     $a1, 0x48($sp)
 /* 0420 */ jalr   $t9
@@ -442,7 +442,7 @@ glabel NWSH_Shrine_control
 /* 05B4 */ lh     $t5, 0xE($s0)
 /* 05B8 */ bgtzl  $t5, .L61C
 /* 05BC */ lh     $v0, 0x10($s0)
-/* 05C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 05C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05C4 */ addiu  $a0, $zero, 0x176
 /* 05C8 */ addiu  $a1, $zero, 0x1
 /* 05CC */ jalr   $t9
@@ -450,7 +450,7 @@ glabel NWSH_Shrine_control
 /* 05D4 */ lw     $gp, 0x28($sp)
 /* 05D8 */ lui    $at, 0x3F80
 /* 05DC */ mtc1   $at, $f12
-/* 05E0 */ lw     $t9, GOT_func_80003B70($gp)
+/* 05E0 */ lw     $t9, GOT_camSetShake($gp)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lw     $gp, 0x28($sp)
@@ -494,7 +494,7 @@ glabel NWSH_Shrine_control
 /* 067C */ subu   $t2, $v0, $t1
 /* 0680 */ sh     $t2, 0x10($s0)
 .L684:
-/* 0684 */ lw     $t9, GOT_func_80014670($gp)
+/* 0684 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0688 */ addiu  $a0, $zero, 0x176
 /* 068C */ or     $a1, $zero, $zero
 /* 0690 */ jalr   $t9
@@ -506,7 +506,7 @@ glabel NWSH_Shrine_control
 /* 06A8 */ subu   $t5, $t3, $t4
 /* 06AC */ sh     $t5, 0xE($s0)
 .L6B0:
-/* 06B0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 06B0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 06B4 */ lw     $a0, 0x50($sp)
 /* 06B8 */ lw     $a1, 0x48($sp)
 /* 06BC */ addiu  $a0, $a0, 0x18
@@ -521,7 +521,7 @@ glabel NWSH_Shrine_control
 /* 06E0 */ nop
 /* 06E4 */ bc1fl  .LAF8
 /* 06E8 */ lw     $ra, 0x2C($sp)
-/* 06EC */ lw     $t9, GOT_func_80014670($gp)
+/* 06EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 06F0 */ addiu  $a0, $zero, 0x5C6
 /* 06F4 */ addiu  $a1, $zero, 0x1
 /* 06F8 */ jalr   $t9
@@ -529,7 +529,7 @@ glabel NWSH_Shrine_control
 /* 0700 */ lw     $gp, 0x28($sp)
 /* 0704 */ addiu  $t7, $zero, 0x1
 /* 0708 */ sb     $t7, 0x12($s0)
-/* 070C */ lw     $t9, GOT_func_80014670($gp)
+/* 070C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0710 */ addiu  $a0, $zero, 0x129
 /* 0714 */ or     $a1, $zero, $zero
 /* 0718 */ jalr   $t9
@@ -607,37 +607,37 @@ glabel NWSH_Shrine_control
 /* 0828 */ lw     $gp, 0x28($sp)
 /* 082C */ addiu  $a0, $zero, 0x15F
 /* 0830 */ or     $a1, $zero, $zero
-/* 0834 */ lw     $t9, GOT_func_80014670($gp)
+/* 0834 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0838 */ jalr   $t9
 /* 083C */ nop
 /* 0840 */ lw     $gp, 0x28($sp)
 /* 0844 */ addiu  $a0, $zero, 0x127
 /* 0848 */ or     $a1, $zero, $zero
-/* 084C */ lw     $t9, GOT_func_80014670($gp)
+/* 084C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
 /* 0858 */ lw     $gp, 0x28($sp)
 /* 085C */ addiu  $a0, $zero, 0x129
 /* 0860 */ addiu  $a1, $zero, 0x1
-/* 0864 */ lw     $t9, GOT_func_80014670($gp)
+/* 0864 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0868 */ jalr   $t9
 /* 086C */ nop
 /* 0870 */ lw     $gp, 0x28($sp)
 /* 0874 */ addiu  $a0, $zero, 0x5BE
 /* 0878 */ or     $a1, $zero, $zero
-/* 087C */ lw     $t9, GOT_func_80014670($gp)
+/* 087C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0880 */ jalr   $t9
 /* 0884 */ nop
 /* 0888 */ lw     $gp, 0x28($sp)
 /* 088C */ addiu  $a0, $zero, 0x1CB
 /* 0890 */ or     $a1, $zero, $zero
-/* 0894 */ lw     $t9, GOT_func_80014670($gp)
+/* 0894 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0898 */ jalr   $t9
 /* 089C */ nop
 /* 08A0 */ lw     $gp, 0x28($sp)
 /* 08A4 */ addiu  $a0, $zero, 0x5C6
 /* 08A8 */ or     $a1, $zero, $zero
-/* 08AC */ lw     $t9, GOT_func_80014670($gp)
+/* 08AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
 /* 08B8 */ lw     $gp, 0x28($sp)
@@ -645,7 +645,7 @@ glabel NWSH_Shrine_control
 /* 08C0 */ b      .LAF4
 /* 08C4 */ sb     $t5, 0x12($s0)
 .L8C8:
-/* 08C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 08C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 08CC */ addiu  $a0, $zero, 0x15E
 /* 08D0 */ jalr   $t9
 /* 08D4 */ nop
@@ -668,7 +668,7 @@ glabel NWSH_Shrine_control
 /* 0918 */ lw     $gp, 0x28($sp)
 /* 091C */ addiu  $t2, $zero, 0x1
 /* 0920 */ sh     $t2, 0xA($s0)
-/* 0924 */ lw     $t9, GOT_func_80014670($gp)
+/* 0924 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0928 */ addiu  $a0, $zero, 0x129
 /* 092C */ addiu  $a1, $zero, 0x1
 /* 0930 */ jalr   $t9
@@ -678,7 +678,7 @@ glabel NWSH_Shrine_control
 /* 0940 */ b      .LAF4
 /* 0944 */ sb     $t3, 0x12($s0)
 .L948:
-/* 0948 */ lw     $t9, GOT_func_80014670($gp)
+/* 0948 */ lw     $t9, GOT_bitTableSet($gp)
 /* 094C */ addiu  $a0, $zero, 0x126
 /* 0950 */ or     $a1, $zero, $zero
 /* 0954 */ jalr   $t9
@@ -714,20 +714,20 @@ glabel NWSH_Shrine_control
 /* 09CC */ b      .LAF4
 /* 09D0 */ sb     $t2, 0x12($s0)
 .L9D4:
-/* 09D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09D8 */ addiu  $a0, $zero, 0xFD
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ bnez   $v0, .LA04
 /* 09E8 */ lw     $gp, 0x28($sp)
-/* 09EC */ lw     $t9, GOT_func_80014670($gp)
+/* 09EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 09F0 */ addiu  $a0, $zero, 0xFD
 /* 09F4 */ addiu  $a1, $zero, 0x1
 /* 09F8 */ jalr   $t9
 /* 09FC */ nop
 /* 0A00 */ lw     $gp, 0x28($sp)
 .LA04:
-/* 0A04 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A04 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A08 */ addiu  $a0, $zero, 0x15F
 /* 0A0C */ or     $a1, $zero, $zero
 /* 0A10 */ jalr   $t9
@@ -735,19 +735,19 @@ glabel NWSH_Shrine_control
 /* 0A18 */ lw     $gp, 0x28($sp)
 /* 0A1C */ addiu  $a0, $zero, 0x127
 /* 0A20 */ or     $a1, $zero, $zero
-/* 0A24 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A24 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A28 */ jalr   $t9
 /* 0A2C */ nop
 /* 0A30 */ lw     $gp, 0x28($sp)
 /* 0A34 */ addiu  $a0, $zero, 0x129
 /* 0A38 */ addiu  $a1, $zero, 0x1
-/* 0A3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0A3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A40 */ jalr   $t9
 /* 0A44 */ nop
 /* 0A48 */ lw     $gp, 0x28($sp)
 /* 0A4C */ addiu  $t3, $zero, 0x6
 /* 0A50 */ sb     $t3, 0x12($s0)
-/* 0A54 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A54 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A58 */ addiu  $a0, $zero, 0x126
 /* 0A5C */ addiu  $a1, $zero, 0x1
 /* 0A60 */ jalr   $t9
@@ -755,7 +755,7 @@ glabel NWSH_Shrine_control
 /* 0A68 */ lw     $gp, 0x28($sp)
 /* 0A6C */ addiu  $a0, $zero, 0x15E
 /* 0A70 */ addiu  $a1, $zero, 0x1
-/* 0A74 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A74 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A78 */ jalr   $t9
 /* 0A7C */ nop
 /* 0A80 */ lw     $gp, 0x28($sp)
@@ -770,20 +770,20 @@ glabel NWSH_Shrine_control
 /* 0AA4 */ b      .LAF4
 /* 0AA8 */ lw     $gp, 0x28($sp)
 .LAAC:
-/* 0AAC */ lw     $t9, GOT_func_800147EC($gp)
+/* 0AAC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0AB0 */ addiu  $a0, $zero, 0x5C2
 /* 0AB4 */ jalr   $t9
 /* 0AB8 */ nop
 /* 0ABC */ bnez   $v0, .LADC
 /* 0AC0 */ lw     $gp, 0x28($sp)
-/* 0AC4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AC4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AC8 */ addiu  $a0, $zero, 0x5C2
 /* 0ACC */ addiu  $a1, $zero, 0x1
 /* 0AD0 */ jalr   $t9
 /* 0AD4 */ nop
 /* 0AD8 */ lw     $gp, 0x28($sp)
 .LADC:
-/* 0ADC */ lw     $t9, GOT_func_80014670($gp)
+/* 0ADC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AE0 */ addiu  $a0, $zero, 0x5C6
 /* 0AE4 */ or     $a1, $zero, $zero
 /* 0AE8 */ jalr   $t9
@@ -811,7 +811,7 @@ glabel NWSH_Shrine_print
 /* 0B20 */ addiu  $sp, $sp, -0x28
 /* 0B24 */ sw     $ra, 0x24($sp)
 /* 0B28 */ sw     $gp, 0x20($sp)
-/* 0B2C */ lw     $t9, GOT_func_80035000($gp)
+/* 0B2C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0B30 */ lw     $t6, 0x38($sp)
 /* 0B34 */ lui    $at, 0x3F80
 /* 0B38 */ mtc1   $at, $f18
@@ -950,7 +950,7 @@ glabel NWSH_Shrine_func_C10
 /* 0D10 */ jr     $t4
 /* 0D14 */ nop
 .LD18:
-/* 0D18 */ lw     $t9, GOT_func_80000860($gp)
+/* 0D18 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0D1C */ lw     $a0, 0x28($sp)
 /* 0D20 */ addiu  $a2, $zero, 0xD5
 /* 0D24 */ or     $a3, $zero, $zero
@@ -966,7 +966,7 @@ glabel NWSH_Shrine_func_C10
 /* 0D48 */ addiu  $a2, $zero, 0x14
 /* 0D4C */ bne    $v0, $at, .LD70
 /* 0D50 */ nop
-/* 0D54 */ lw     $t9, GOT_func_80000860($gp)
+/* 0D54 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0D58 */ lw     $a0, 0x28($sp)
 /* 0D5C */ or     $a3, $zero, $zero
 /* 0D60 */ jalr   $t9
@@ -974,7 +974,7 @@ glabel NWSH_Shrine_func_C10
 /* 0D68 */ b      .LF0C
 /* 0D6C */ lw     $gp, 0x20($sp)
 .LD70:
-/* 0D70 */ lw     $t9, GOT_func_80000860($gp)
+/* 0D70 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0D74 */ or     $a1, $a0, $zero
 /* 0D78 */ andi   $a2, $v0, 0xFFFF
 /* 0D7C */ jalr   $t9
@@ -994,7 +994,7 @@ glabel NWSH_Shrine_func_C10
 /* 0DA8 */ addiu  $t8, $zero, 0x2
 /* 0DAC */ sb     $t7, 0x12($s0)
 /* 0DB0 */ sb     $t8, 0x13($s0)
-/* 0DB4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DB4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DB8 */ addiu  $a0, $zero, 0x129
 /* 0DBC */ addiu  $a1, $zero, 0x1
 /* 0DC0 */ jalr   $t9
@@ -1006,7 +1006,7 @@ glabel NWSH_Shrine_func_C10
 /* 0DD4 */ addiu  $t1, $zero, 0x3
 /* 0DD8 */ sb     $t0, 0x12($s0)
 /* 0DDC */ sb     $t1, 0x13($s0)
-/* 0DE0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DE0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DE4 */ addiu  $a0, $zero, 0x129
 /* 0DE8 */ addiu  $a1, $zero, 0x1
 /* 0DEC */ jalr   $t9
@@ -1014,7 +1014,7 @@ glabel NWSH_Shrine_func_C10
 /* 0DF4 */ b      .LF0C
 /* 0DF8 */ lw     $gp, 0x20($sp)
 .LDFC:
-/* 0DFC */ lw     $t9, GOT_func_80014670($gp)
+/* 0DFC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E00 */ addiu  $a0, $zero, 0x15F
 /* 0E04 */ addiu  $a1, $zero, 0x1
 /* 0E08 */ jalr   $t9
@@ -1022,7 +1022,7 @@ glabel NWSH_Shrine_func_C10
 /* 0E10 */ b      .LF0C
 /* 0E14 */ lw     $gp, 0x20($sp)
 .LE18:
-/* 0E18 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E18 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E1C */ addiu  $a0, $zero, 0x15F
 /* 0E20 */ or     $a1, $zero, $zero
 /* 0E24 */ jalr   $t9
@@ -1032,7 +1032,7 @@ glabel NWSH_Shrine_func_C10
 /* 0E34 */ b      .LF0C
 /* 0E38 */ sh     $t2, 0xA($s0)
 .LE3C:
-/* 0E3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0E3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E40 */ addiu  $a0, $zero, 0x128
 /* 0E44 */ addiu  $a1, $zero, 0x1
 /* 0E48 */ jalr   $t9
@@ -1042,7 +1042,7 @@ glabel NWSH_Shrine_func_C10
 /* 0E58 */ lw     $t9, %lo(data_0)($t9)
 /* 0E5C */ bnel   $t9, $zero, .LF10
 /* 0E60 */ lw     $t1, 0x30($sp)
-/* 0E64 */ lw     $t9, GOT_func_8004A1E8($gp)
+/* 0E64 */ lw     $t9, GOT_blockTexFind($gp)
 /* 0E68 */ addiu  $a0, $zero, 0x1
 /* 0E6C */ jalr   $t9
 /* 0E70 */ nop
@@ -1051,7 +1051,7 @@ glabel NWSH_Shrine_func_C10
 /* 0E7C */ b      .LF0C
 /* 0E80 */ sw     $v0, %lo(data_0)($at)
 .LE84:
-/* 0E84 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E84 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E88 */ addiu  $a0, $zero, 0x127
 /* 0E8C */ addiu  $a1, $zero, 0x1
 /* 0E90 */ jalr   $t9
@@ -1095,7 +1095,7 @@ glabel NWSH_Shrine_func_C10
 /* 0F18 */ lbu    $t2, 0x12($s0)
 /* 0F1C */ bnel   $t2, $at, .L1070
 /* 0F20 */ or     $v0, $zero, $zero
-/* 0F24 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F24 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F28 */ addiu  $a0, $zero, 0x5BE
 /* 0F2C */ jalr   $t9
 /* 0F30 */ nop
@@ -1114,7 +1114,7 @@ glabel NWSH_Shrine_func_C10
 /* 0F64 */ b      .L106C
 /* 0F68 */ lw     $gp, 0x20($sp)
 .LF6C:
-/* 0F6C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F6C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F70 */ addiu  $a0, $zero, 0x1CB
 /* 0F74 */ jalr   $t9
 /* 0F78 */ nop
@@ -1136,7 +1136,7 @@ glabel NWSH_Shrine_func_C10
 /* 0FB4 */ lh     $t2, 0xE($s0)
 /* 0FB8 */ bgtz   $t2, .L1028
 /* 0FBC */ nop
-/* 0FC0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0FC0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0FC4 */ addiu  $a0, $zero, 0x176
 /* 0FC8 */ addiu  $a1, $zero, 0x1
 /* 0FCC */ jalr   $t9
@@ -1144,13 +1144,13 @@ glabel NWSH_Shrine_func_C10
 /* 0FD4 */ lw     $gp, 0x20($sp)
 /* 0FD8 */ addiu  $a0, $zero, 0x1CA
 /* 0FDC */ addiu  $a1, $zero, 0x1
-/* 0FE0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0FE0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0FE4 */ jalr   $t9
 /* 0FE8 */ nop
 /* 0FEC */ lw     $gp, 0x20($sp)
 /* 0FF0 */ lui    $at, 0x3F80
 /* 0FF4 */ mtc1   $at, $f12
-/* 0FF8 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0FF8 */ lw     $t9, GOT_camSetShake($gp)
 /* 0FFC */ jalr   $t9
 /* 1000 */ nop
 /* 1004 */ lw     $gp, 0x20($sp)
@@ -1163,7 +1163,7 @@ glabel NWSH_Shrine_func_C10
 /* 1020 */ b      .L106C
 /* 1024 */ sh     $v0, 0xE($s0)
 .L1028:
-/* 1028 */ lw     $t9, GOT_func_80014670($gp)
+/* 1028 */ lw     $t9, GOT_bitTableSet($gp)
 /* 102C */ addiu  $a0, $zero, 0x176
 /* 1030 */ or     $a1, $zero, $zero
 /* 1034 */ jalr   $t9
@@ -1171,7 +1171,7 @@ glabel NWSH_Shrine_func_C10
 /* 103C */ lw     $gp, 0x20($sp)
 /* 1040 */ addiu  $a0, $zero, 0x1CA
 /* 1044 */ or     $a1, $zero, $zero
-/* 1048 */ lw     $t9, GOT_func_80014670($gp)
+/* 1048 */ lw     $t9, GOT_bitTableSet($gp)
 /* 104C */ jalr   $t9
 /* 1050 */ nop
 /* 1054 */ lw     $gp, 0x20($sp)
@@ -1209,7 +1209,7 @@ glabel NWSH_Shrine_func_1084
 /* 10C4 */ sw     $s2, 0x1C($sp)
 /* 10C8 */ sw     $s1, 0x18($sp)
 /* 10CC */ sw     $s0, 0x14($sp)
-/* 10D0 */ lw     $t9, GOT_func_80031980($gp)
+/* 10D0 */ lw     $t9, GOT_objPopMessage($gp)
 /* 10D4 */ lw     $s0, 0xB8($s5)
 /* 10D8 */ sw     $zero, 0x4C($sp)
 /* 10DC */ or     $a0, $s5, $zero
@@ -1239,7 +1239,7 @@ glabel NWSH_Shrine_func_1084
 /* 1134 */ sh     $s4, 0x6($s0)
 /* 1138 */ sh     $s3, 0x6($s0)
 .L113C:
-/* 113C */ lw     $t9, GOT_func_80031980($gp)
+/* 113C */ lw     $t9, GOT_objPopMessage($gp)
 /* 1140 */ or     $a1, $s6, $zero
 /* 1144 */ or     $a2, $s7, $zero
 /* 1148 */ jalr   $t9

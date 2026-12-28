@@ -15,16 +15,16 @@ dll_export CFForceField_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
-got_import func_800147EC, 0x14
+got_import objFindTexture, 0x10
+got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
-got_import func_80014670, 0x1C
-got_import func_80022338, 0x20
+got_import bitTableSet, 0x1C
+got_import objDelete, 0x20
 got_import D_8008C958, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import sqrtf, 0x2C
 got_import mathRnd, 0x30
-got_import func_80057F1C, 0x34
+got_import hitTrackGetHeights, 0x34
 dll_gp_relocs
     .word CFForceField_setup
     .word CFForceField_control
@@ -59,7 +59,7 @@ glabel CFForceField_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0040 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0044 */ lw     $a3, 0xB8($s0)
 /* 0048 */ or     $a0, $s0, $zero
 /* 004C */ or     $a1, $zero, $zero
@@ -149,7 +149,7 @@ glabel CFForceField_control
 /* 017C */ sw     $gp, 0x18($sp)
 /* 0180 */ sw     $a0, 0x28($sp)
 /* 0184 */ lw     $t6, 0x28($sp)
-/* 0188 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0188 */ lw     $t9, GOT_bitTableGet($gp)
 /* 018C */ addiu  $a0, $zero, 0x43
 /* 0190 */ lw     $a3, 0xB8($t6)
 /* 0194 */ jalr   $t9
@@ -164,7 +164,7 @@ glabel CFForceField_control
 /* 01B8 */ sb     $zero, 0x26($a3)
 /* 01BC */ sh     $t8, 0x28($a3)
 .L1C0:
-/* 01C0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 01C0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 01C4 */ lw     $a0, 0x28($sp)
 /* 01C8 */ or     $a1, $zero, $zero
 /* 01CC */ or     $a2, $zero, $zero
@@ -293,14 +293,14 @@ glabel CFForceField_control
 /* 0398 */ lh     $v0, 0x28($a3)
 /* 039C */ bgez   $v0, .L3D0
 /* 03A0 */ sh     $v0, 0x24($a3)
-/* 03A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 03A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03A8 */ addiu  $a0, $zero, 0x34F
 /* 03AC */ addiu  $a1, $zero, 0x1
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ lw     $gp, 0x18($sp)
 /* 03BC */ lw     $a0, 0x28($sp)
-/* 03C0 */ lw     $t9, GOT_func_80022338($gp)
+/* 03C0 */ lw     $t9, GOT_objDelete($gp)
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
 /* 03CC */ lw     $gp, 0x18($sp)
@@ -385,7 +385,7 @@ glabel CFForceField_print
 /* 04DC */ lw     $a2, 0x38($sp)
 /* 04E0 */ beqz   $t2, .L514
 /* 04E4 */ lw     $a1, 0x34($sp)
-/* 04E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04EC */ lw     $t3, 0x40($sp)
 /* 04F0 */ mtc1   $at, $f4
 /* 04F4 */ sw     $a0, 0x30($sp)
@@ -508,7 +508,7 @@ glabel CFForceField_func_66C
 /* 067C */ sw     $ra, 0x34($sp)
 /* 0680 */ sw     $gp, 0x30($sp)
 /* 0684 */ sdc1   $f20, 0x28($sp)
-/* 0688 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0688 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 068C */ lw     $a1, 0xC($a0)
 /* 0690 */ lw     $a2, 0x10($a0)
 /* 0694 */ lw     $a3, 0x14($a0)

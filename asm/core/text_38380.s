@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80037780
+/* Fills in a graphics task and sends it to the scheduler. */
+glabel rcpSendGfxTask
     /* 38380 80037780 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 38384 80037784 AFA60028 */  sw         $a2, 0x28($sp)
     /* 38388 80037788 3C038009 */  lui        $v1, %hi(D_800917C0)
@@ -100,7 +101,7 @@ glabel func_80037780
     /* 384DC 800378DC 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 384E0 800378E0 03E00008 */  jr         $ra
     /* 384E4 800378E4 00000000 */   nop
-endlabel func_80037780
+endlabel rcpSendGfxTask
 
 glabel func_800378E8
     /* 384E8 800378E8 AFA40000 */  sw         $a0, 0x0($sp)
@@ -202,7 +203,8 @@ glabel rcpSetFillColour
     /* 38610 80037A10 00000000 */   nop
 endlabel rcpSetFillColour
 
-glabel func_80037A14
+/* Display list part that clears depth buffer and picture. */
+glabel rcpClearBuffers
     /* 38614 80037A14 27BDFF88 */  addiu      $sp, $sp, -0x78
     /* 38618 80037A18 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3861C 80037A1C 00808025 */  or         $s0, $a0, $zero
@@ -212,11 +214,11 @@ glabel func_80037A14
     /* 3862C 80037A2C 27A40068 */  addiu      $a0, $sp, 0x68
     /* 38630 80037A30 27A50064 */  addiu      $a1, $sp, 0x64
     /* 38634 80037A34 27A60060 */  addiu      $a2, $sp, 0x60
-    /* 38638 80037A38 0C00084C */  jal        func_80002130
+    /* 38638 80037A38 0C00084C */  jal        camGetViewArea
     /* 3863C 80037A3C 27A7005C */   addiu     $a3, $sp, 0x5C
-    /* 38640 80037A40 0C001293 */  jal        func_80004A4C
+    /* 38640 80037A40 0C001293 */  jal        camGetBarHeight
     /* 38644 80037A44 00000000 */   nop
-    /* 38648 80037A48 0C0175B2 */  jal        func_8005D6C8
+    /* 38648 80037A48 0C0175B2 */  jal        viGetSize
     /* 3864C 80037A4C AFA20058 */   sw        $v0, 0x58($sp)
     /* 38650 80037A50 3C014080 */  lui        $at, (0x40800000 >> 16)
     /* 38654 80037A54 3045FFFF */  andi       $a1, $v0, 0xFFFF
@@ -253,7 +255,7 @@ glabel func_80037A14
     /* 386D0 80037AD0 358CFFFF */  ori        $t4, $t4, (0xFCFFFFFF & 0xFFFF)
     /* 386D4 80037AD4 AD0C0000 */  sw         $t4, 0x0($t0)
     /* 386D8 80037AD8 AD0E0004 */  sw         $t6, 0x4($t0)
-    /* 386DC 80037ADC 0C010410 */  jal        func_80041040
+    /* 386DC 80037ADC 0C010410 */  jal        dlSetCombine
     /* 386E0 80037AE0 02002025 */   or        $a0, $s0, $zero
     /* 386E4 80037AE4 8E020000 */  lw         $v0, 0x0($s0)
     /* 386E8 80037AE8 3C0FEF38 */  lui        $t7, (0xEF382C00 >> 16)
@@ -262,7 +264,7 @@ glabel func_80037A14
     /* 386F4 80037AF4 35EF2C00 */  ori        $t7, $t7, (0xEF382C00 & 0xFFFF)
     /* 386F8 80037AF8 AC4F0000 */  sw         $t7, 0x0($v0)
     /* 386FC 80037AFC AC580004 */  sw         $t8, 0x4($v0)
-    /* 38700 80037B00 0C010446 */  jal        func_80041118
+    /* 38700 80037B00 0C010446 */  jal        dlSetOtherMode
     /* 38704 80037B04 02002025 */   or        $a0, $s0, $zero
     /* 38708 80037B08 3C098009 */  lui        $t1, %hi(D_80092A90)
     /* 3870C 80037B0C 25292A90 */  addiu      $t1, $t1, %lo(D_80092A90)
@@ -298,7 +300,7 @@ glabel func_80037A14
     /* 38780 80037B80 51A00021 */  beql       $t5, $zero, .L80037C08
     /* 38784 80037B84 8D220000 */   lw        $v0, 0x0($t1)
     /* 38788 80037B88 AFA70024 */  sw         $a3, 0x24($sp)
-    /* 3878C 80037B8C 0C0105CA */  jal        func_80041728
+    /* 3878C 80037B8C 0C0105CA */  jal        dlSetFillColour
     /* 38790 80037B90 AFA80020 */   sw        $t0, 0x20($sp)
     /* 38794 80037B94 3C098009 */  lui        $t1, %hi(D_80092A90)
     /* 38798 80037B98 25292A90 */  addiu      $t1, $t1, %lo(D_80092A90)
@@ -375,7 +377,7 @@ glabel func_80037A14
     /* 388A8 80037CA8 01F92825 */  or         $a1, $t7, $t9
     /* 388AC 80037CAC 03201025 */  or         $v0, $t9, $zero
     /* 388B0 80037CB0 AFA60028 */  sw         $a2, 0x28($sp)
-    /* 388B4 80037CB4 0C0105CA */  jal        func_80041728
+    /* 388B4 80037CB4 0C0105CA */  jal        dlSetFillColour
     /* 388B8 80037CB8 AFA70024 */   sw        $a3, 0x24($sp)
     /* 388BC 80037CBC 8FA60028 */  lw         $a2, 0x28($sp)
     /* 388C0 80037CC0 3C098009 */  lui        $t1, %hi(D_80092A90)
@@ -435,19 +437,20 @@ glabel func_80037A14
     /* 38994 80037D94 8D2E0000 */  lw         $t6, 0x0($t1)
     /* 38998 80037D98 A1CA0028 */  sb         $t2, 0x28($t6)
   .L80037D9C:
-    /* 3899C 80037D9C 0C000924 */  jal        func_80002490
+    /* 3899C 80037D9C 0C000924 */  jal        camSetScissor
     /* 389A0 80037DA0 02002025 */   or        $a0, $s0, $zero
     /* 389A4 80037DA4 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 389A8 80037DA8 8FB00018 */  lw         $s0, 0x18($sp)
     /* 389AC 80037DAC 27BD0078 */  addiu      $sp, $sp, 0x78
     /* 389B0 80037DB0 03E00008 */  jr         $ra
     /* 389B4 80037DB4 00000000 */   nop
-endlabel func_80037A14
+endlabel rcpClearBuffers
 
-glabel func_80037DB8
+/* Display list part that sets picture and depth buffer. */
+glabel rcpSetBuffers
     /* 389B8 80037DB8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 389BC 80037DBC AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 389C0 80037DC0 0C0175B2 */  jal        func_8005D6C8
+    /* 389C0 80037DC0 0C0175B2 */  jal        viGetSize
     /* 389C4 80037DC4 AFA40018 */   sw        $a0, 0x18($sp)
     /* 389C8 80037DC8 3C078009 */  lui        $a3, %hi(D_80092A90)
     /* 389CC 80037DCC 24E72A90 */  addiu      $a3, $a3, %lo(D_80092A90)
@@ -499,7 +502,7 @@ glabel func_80037DB8
     /* 38A7C 80037E7C 354AF87C */  ori        $t2, $t2, (0xFFFCF87C & 0xFFFF)
     /* 38A80 80037E80 ACAA0004 */  sw         $t2, 0x4($a1)
     /* 38A84 80037E84 ACA90000 */  sw         $t1, 0x0($a1)
-    /* 38A88 80037E88 0C010410 */  jal        func_80041040
+    /* 38A88 80037E88 0C010410 */  jal        dlSetCombine
     /* 38A8C 80037E8C AFA40018 */   sw        $a0, 0x18($sp)
     /* 38A90 80037E90 8FA40018 */  lw         $a0, 0x18($sp)
     /* 38A94 80037E94 8C820000 */  lw         $v0, 0x0($a0)
@@ -509,13 +512,13 @@ glabel func_80037DB8
     /* 38AA4 80037EA4 356B2C00 */  ori        $t3, $t3, (0xEF882C00 & 0xFFFF)
     /* 38AA8 80037EA8 AC4B0000 */  sw         $t3, 0x0($v0)
     /* 38AAC 80037EAC AC4C0004 */  sw         $t4, 0x4($v0)
-    /* 38AB0 80037EB0 0C010446 */  jal        func_80041118
+    /* 38AB0 80037EB0 0C010446 */  jal        dlSetOtherMode
     /* 38AB4 80037EB4 00000000 */   nop
     /* 38AB8 80037EB8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 38ABC 80037EBC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 38AC0 80037EC0 03E00008 */  jr         $ra
     /* 38AC4 80037EC4 00000000 */   nop
-endlabel func_80037DB8
+endlabel rcpSetBuffers
 
 glabel func_80037EC8
     /* 38AC8 80037EC8 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -524,7 +527,7 @@ glabel func_80037EC8
     /* 38AD4 80037ED4 3C0ED900 */  lui        $t6, (0xD9000000 >> 16)
     /* 38AD8 80037ED8 AC4E0000 */  sw         $t6, 0x0($v0)
     /* 38ADC 80037EDC AC400004 */  sw         $zero, 0x4($v0)
-    /* 38AE0 80037EE0 0C010484 */  jal        func_80041210
+    /* 38AE0 80037EE0 0C010484 */  jal        dlSetGeometryMode
     /* 38AE4 80037EE4 AFA40018 */   sw        $a0, 0x18($sp)
     /* 38AE8 80037EE8 8FA40018 */  lw         $a0, 0x18($sp)
     /* 38AEC 80037EEC 8C820000 */  lw         $v0, 0x0($a0)
@@ -580,7 +583,8 @@ glabel func_80037F8C
     /* 38B98 80037F98 00000000 */   nop
 endlabel func_80037F8C
 
-glabel func_80037F9C
+/* Draws a list of textures as screen rectangles in one colour. */
+glabel texDrawRects
     /* 38B9C 80037F9C 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 38BA0 80037FA0 AFBE0040 */  sw         $fp, 0x40($sp)
     /* 38BA4 80037FA4 AFB7003C */  sw         $s7, 0x3C($sp)
@@ -605,7 +609,7 @@ glabel func_80037F9C
     /* 38BF0 80037FF0 AFAF0068 */  sw         $t7, 0x68($sp)
     /* 38BF4 80037FF4 ADF80000 */  sw         $t8, 0x0($t7)
     /* 38BF8 80037FF8 ADF90004 */  sw         $t9, 0x4($t7)
-    /* 38BFC 80037FFC 0C010484 */  jal        func_80041210
+    /* 38BFC 80037FFC 0C010484 */  jal        dlSetGeometryMode
     /* 38C00 80038000 27A40068 */   addiu     $a0, $sp, 0x68
     /* 38C04 80038004 8FA80068 */  lw         $t0, 0x68($sp)
     /* 38C08 80038008 3C09FC11 */  lui        $t1, (0xFC119623 >> 16)
@@ -614,7 +618,7 @@ glabel func_80037F9C
     /* 38C14 80038014 35299623 */  ori        $t1, $t1, (0xFC119623 & 0xFFFF)
     /* 38C18 80038018 AD090000 */  sw         $t1, 0x0($t0)
     /* 38C1C 8003801C AD0A0004 */  sw         $t2, 0x4($t0)
-    /* 38C20 80038020 0C010410 */  jal        func_80041040
+    /* 38C20 80038020 0C010410 */  jal        dlSetCombine
     /* 38C24 80038024 27A40068 */   addiu     $a0, $sp, 0x68
     /* 38C28 80038028 8FAB0068 */  lw         $t3, 0x68($sp)
     /* 38C2C 8003802C 3C0CEF00 */  lui        $t4, (0xEF000C00 >> 16)
@@ -623,7 +627,7 @@ glabel func_80037F9C
     /* 38C38 80038038 358C0C00 */  ori        $t4, $t4, (0xEF000C00 & 0xFFFF)
     /* 38C3C 8003803C AD6C0000 */  sw         $t4, 0x0($t3)
     /* 38C40 80038040 AD6D0004 */  sw         $t5, 0x4($t3)
-    /* 38C44 80038044 0C010446 */  jal        func_80041118
+    /* 38C44 80038044 0C010446 */  jal        dlSetOtherMode
     /* 38C48 80038048 27A40068 */   addiu     $a0, $sp, 0x68
     /* 38C4C 8003804C 8E450000 */  lw         $a1, 0x0($s2)
     /* 38C50 80038050 00177080 */  sll        $t6, $s7, 2
@@ -703,7 +707,7 @@ glabel func_80037F9C
     /* 38D64 80038164 93A500AB */  lbu        $a1, 0xAB($sp)
     /* 38D68 80038168 93A600AF */  lbu        $a2, 0xAF($sp)
     /* 38D6C 8003816C 93A700B3 */  lbu        $a3, 0xB3($sp)
-    /* 38D70 80038170 0C0104CA */  jal        func_80041328
+    /* 38D70 80038170 0C0104CA */  jal        dlSetPrimColour
     /* 38D74 80038174 AFB90010 */   sw        $t9, 0x10($sp)
     /* 38D78 80038178 8FA20068 */  lw         $v0, 0x68($sp)
     /* 38D7C 8003817C 32AA0FFF */  andi       $t2, $s5, 0xFFF
@@ -764,7 +768,7 @@ glabel func_80037F9C
     /* 38E50 80038250 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 38E54 80038254 03E00008 */  jr         $ra
     /* 38E58 80038258 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_80037F9C
+endlabel texDrawRects
 
 glabel func_8003825C
     /* 38E5C 8003825C 27BDFFD0 */  addiu      $sp, $sp, -0x30
@@ -781,7 +785,7 @@ glabel func_8003825C
     /* 38E88 80038288 AFA00010 */  sw         $zero, 0x10($sp)
     /* 38E8C 8003828C AFA80018 */  sw         $t0, 0x18($sp)
     /* 38E90 80038290 AFA9001C */  sw         $t1, 0x1C($sp)
-    /* 38E94 80038294 0C00E0CF */  jal        func_8003833C
+    /* 38E94 80038294 0C00E0CF */  jal        texDrawRectPart
     /* 38E98 80038298 AFAA0020 */   sw        $t2, 0x20($sp)
     /* 38E9C 8003829C 8FBF002C */  lw         $ra, 0x2C($sp)
     /* 38EA0 800382A0 27BD0030 */  addiu      $sp, $sp, 0x30
@@ -789,7 +793,8 @@ glabel func_8003825C
     /* 38EA8 800382A8 00000000 */   nop
 endlabel func_8003825C
 
-glabel func_800382AC
+/* Draws some rows of a texture on screen. */
+glabel texDrawRectRows
     /* 38EAC 800382AC 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 38EB0 800382B0 AFB00030 */  sw         $s0, 0x30($sp)
     /* 38EB4 800382B4 8FB00048 */  lw         $s0, 0x48($sp)
@@ -821,7 +826,7 @@ glabel func_800382AC
     /* 38F14 80038314 AFA20014 */  sw         $v0, 0x14($sp)
     /* 38F18 80038318 AFA00018 */  sw         $zero, 0x18($sp)
     /* 38F1C 8003831C AFA8001C */  sw         $t0, 0x1C($sp)
-    /* 38F20 80038320 0C00E0CF */  jal        func_8003833C
+    /* 38F20 80038320 0C00E0CF */  jal        texDrawRectPart
     /* 38F24 80038324 AFA90020 */   sw        $t1, 0x20($sp)
     /* 38F28 80038328 8FBF0034 */  lw         $ra, 0x34($sp)
   .L8003832C:
@@ -829,9 +834,10 @@ glabel func_800382AC
     /* 38F30 80038330 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 38F34 80038334 03E00008 */  jr         $ra
     /* 38F38 80038338 00000000 */   nop
-endlabel func_800382AC
+endlabel texDrawRectRows
 
-glabel func_8003833C
+/* Draws a large texture on screen in strips that fit into texture memory. */
+glabel texDrawRectPart
     /* 38F3C 8003833C 27BDFEB0 */  addiu      $sp, $sp, -0x150
     /* 38F40 80038340 AFB00020 */  sw         $s0, 0x20($sp)
     /* 38F44 80038344 00A08025 */  or         $s0, $a1, $zero
@@ -846,7 +852,7 @@ glabel func_8003833C
     /* 38F68 80038368 AFB10024 */  sw         $s1, 0x24($sp)
     /* 38F6C 8003836C AFA60158 */  sw         $a2, 0x158($sp)
     /* 38F70 80038370 AFA7015C */  sw         $a3, 0x15C($sp)
-    /* 38F74 80038374 0C01076F */  jal        func_80041DBC
+    /* 38F74 80038374 0C01076F */  jal        trackIsWidescreen
     /* 38F78 80038378 AFA40150 */   sw        $a0, 0x150($sp)
     /* 38F7C 8003837C 0C010782 */  jal        func_80041E08
     /* 38F80 80038380 AFA2012C */   sw        $v0, 0x12C($sp)
@@ -882,7 +888,7 @@ glabel func_8003833C
     /* 38FE8 800383E8 AC4E0000 */  sw         $t6, 0x0($v0)
     /* 38FEC 800383EC AC400004 */  sw         $zero, 0x4($v0)
     /* 38FF0 800383F0 AFA3011C */  sw         $v1, 0x11C($sp)
-    /* 38FF4 800383F4 0C010484 */  jal        func_80041210
+    /* 38FF4 800383F4 0C010484 */  jal        dlSetGeometryMode
     /* 38FF8 800383F8 AFA40150 */   sw        $a0, 0x150($sp)
     /* 38FFC 800383FC 9205001B */  lbu        $a1, 0x1B($s0)
     /* 39000 80038400 8FB9012C */  lw         $t9, 0x12C($sp)
@@ -1006,7 +1012,7 @@ glabel func_8003833C
     /* 391A8 800385A8 AC4F0004 */  sw         $t7, 0x4($v0)
     /* 391AC 800385AC AC4E0000 */  sw         $t6, 0x0($v0)
     /* 391B0 800385B0 AFA40150 */  sw         $a0, 0x150($sp)
-    /* 391B4 800385B4 0C010410 */  jal        func_80041040
+    /* 391B4 800385B4 0C010410 */  jal        dlSetCombine
     /* 391B8 800385B8 AFAD013C */   sw        $t5, 0x13C($sp)
     /* 391BC 800385BC 8FA40150 */  lw         $a0, 0x150($sp)
     /* 391C0 800385C0 8C820000 */  lw         $v0, 0x0($a0)
@@ -1014,7 +1020,7 @@ glabel func_8003833C
     /* 391C8 800385C8 37180CC0 */  ori        $t8, $t8, (0xEF200CC0 & 0xFFFF)
     /* 391CC 800385CC AC580000 */  sw         $t8, 0x0($v0)
     /* 391D0 800385D0 AC400004 */  sw         $zero, 0x4($v0)
-    /* 391D4 800385D4 0C010446 */  jal        func_80041118
+    /* 391D4 800385D4 0C010446 */  jal        dlSetOtherMode
     /* 391D8 800385D8 00000000 */   nop
     /* 391DC 800385DC 8FA40150 */  lw         $a0, 0x150($sp)
     /* 391E0 800385E0 10000033 */  b          .L800386B0
@@ -1034,7 +1040,7 @@ glabel func_8003833C
     /* 39214 80038614 AC580004 */  sw         $t8, 0x4($v0)
     /* 39218 80038618 AC4F0000 */  sw         $t7, 0x0($v0)
     /* 3921C 8003861C AFA40150 */  sw         $a0, 0x150($sp)
-    /* 39220 80038620 0C010410 */  jal        func_80041040
+    /* 39220 80038620 0C010410 */  jal        dlSetCombine
     /* 39224 80038624 AFAD013C */   sw        $t5, 0x13C($sp)
     /* 39228 80038628 8FA40150 */  lw         $a0, 0x150($sp)
     /* 3922C 8003862C 8C820000 */  lw         $v0, 0x0($a0)
@@ -1044,7 +1050,7 @@ glabel func_8003833C
     /* 3923C 8003863C 37390CC0 */  ori        $t9, $t9, (0xEF000CC0 & 0xFFFF)
     /* 39240 80038640 AC590000 */  sw         $t9, 0x0($v0)
     /* 39244 80038644 AC4E0004 */  sw         $t6, 0x4($v0)
-    /* 39248 80038648 0C010446 */  jal        func_80041118
+    /* 39248 80038648 0C010446 */  jal        dlSetOtherMode
     /* 3924C 8003864C 00000000 */   nop
     /* 39250 80038650 8FA40150 */  lw         $a0, 0x150($sp)
     /* 39254 80038654 10000016 */  b          .L800386B0
@@ -1057,7 +1063,7 @@ glabel func_8003833C
     /* 3926C 8003866C AC4F0000 */  sw         $t7, 0x0($v0)
     /* 39270 80038670 AC580004 */  sw         $t8, 0x4($v0)
     /* 39274 80038674 AFA40150 */  sw         $a0, 0x150($sp)
-    /* 39278 80038678 0C010410 */  jal        func_80041040
+    /* 39278 80038678 0C010410 */  jal        dlSetCombine
     /* 3927C 8003867C AFAD013C */   sw        $t5, 0x13C($sp)
     /* 39280 80038680 8FA40150 */  lw         $a0, 0x150($sp)
     /* 39284 80038684 8C820000 */  lw         $v0, 0x0($a0)
@@ -1067,7 +1073,7 @@ glabel func_8003833C
     /* 39294 80038694 37390CC0 */  ori        $t9, $t9, (0xEF000CC0 & 0xFFFF)
     /* 39298 80038698 AC590000 */  sw         $t9, 0x0($v0)
     /* 3929C 8003869C AC4E0004 */  sw         $t6, 0x4($v0)
-    /* 392A0 800386A0 0C010446 */  jal        func_80041118
+    /* 392A0 800386A0 0C010446 */  jal        dlSetOtherMode
     /* 392A4 800386A4 00000000 */   nop
     /* 392A8 800386A8 8FA40150 */  lw         $a0, 0x150($sp)
     /* 392AC 800386AC 8FAD013C */  lw         $t5, 0x13C($sp)
@@ -1080,7 +1086,7 @@ glabel func_8003833C
     /* 392C4 800386C4 AFAD013C */  sw         $t5, 0x13C($sp)
     /* 392C8 800386C8 AFB00068 */  sw         $s0, 0x68($sp)
     /* 392CC 800386CC AFB10134 */  sw         $s1, 0x134($sp)
-    /* 392D0 800386D0 0C0104CA */  jal        func_80041328
+    /* 392D0 800386D0 0C0104CA */  jal        dlSetPrimColour
     /* 392D4 800386D4 AFAF0010 */   sw        $t7, 0x10($sp)
     /* 392D8 800386D8 8FBF0158 */  lw         $ra, 0x158($sp)
     /* 392DC 800386DC 26B8FFFF */  addiu      $t8, $s5, -0x1
@@ -1541,9 +1547,10 @@ glabel func_8003833C
     /* 399B4 80038DB4 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 399B8 80038DB8 03E00008 */  jr         $ra
     /* 399BC 80038DBC 27BD0150 */   addiu     $sp, $sp, 0x150
-endlabel func_8003833C
+endlabel texDrawRectPart
 
-glabel func_80038DC0
+/* Draws a full-screen picture (320 x 240) in strips of six lines. */
+glabel rcpDrawBackdrop
     /* 399C0 80038DC0 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 399C4 80038DC4 AFB00018 */  sw         $s0, 0x18($sp)
     /* 399C8 80038DC8 00808025 */  or         $s0, $a0, $zero
@@ -1567,7 +1574,7 @@ glabel func_80038DC0
     /* 39A10 80038E10 AC6F0000 */  sw         $t7, 0x0($v1)
     /* 39A14 80038E14 AC600004 */  sw         $zero, 0x4($v1)
     /* 39A18 80038E18 AFAA0044 */  sw         $t2, 0x44($sp)
-    /* 39A1C 80038E1C 0C010484 */  jal        func_80041210
+    /* 39A1C 80038E1C 0C010484 */  jal        dlSetGeometryMode
     /* 39A20 80038E20 AFAC0054 */   sw        $t4, 0x54($sp)
     /* 39A24 80038E24 8E020000 */  lw         $v0, 0x0($s0)
     /* 39A28 80038E28 3C18FCFF */  lui        $t8, (0xFCFFFFFF >> 16)
@@ -1576,14 +1583,14 @@ glabel func_80038DC0
     /* 39A34 80038E34 3718FFFF */  ori        $t8, $t8, (0xFCFFFFFF & 0xFFFF)
     /* 39A38 80038E38 AC580000 */  sw         $t8, 0x0($v0)
     /* 39A3C 80038E3C AC590004 */  sw         $t9, 0x4($v0)
-    /* 39A40 80038E40 0C010410 */  jal        func_80041040
+    /* 39A40 80038E40 0C010410 */  jal        dlSetCombine
     /* 39A44 80038E44 02002025 */   or        $a0, $s0, $zero
     /* 39A48 80038E48 8E020000 */  lw         $v0, 0x0($s0)
     /* 39A4C 80038E4C 3C0EEF20 */  lui        $t6, (0xEF200CC0 >> 16)
     /* 39A50 80038E50 35CE0CC0 */  ori        $t6, $t6, (0xEF200CC0 & 0xFFFF)
     /* 39A54 80038E54 AC4E0000 */  sw         $t6, 0x0($v0)
     /* 39A58 80038E58 AC400004 */  sw         $zero, 0x4($v0)
-    /* 39A5C 80038E5C 0C010446 */  jal        func_80041118
+    /* 39A5C 80038E5C 0C010446 */  jal        dlSetOtherMode
     /* 39A60 80038E60 02002025 */   or        $a0, $s0, $zero
     /* 39A64 80038E64 3C150708 */  lui        $s5, (0x7080200 >> 16)
     /* 39A68 80038E68 8FAA0044 */  lw         $t2, 0x44($sp)
@@ -1734,9 +1741,10 @@ glabel func_80038DC0
     /* 39C98 80039098 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 39C9C 8003909C 03E00008 */  jr         $ra
     /* 39CA0 800390A0 27BD0058 */   addiu     $sp, $sp, 0x58
-endlabel func_80038DC0
+endlabel rcpDrawBackdrop
 
-glabel func_800390A4
+/* texDrawRects with scale, flipping and a choice of blend modes. */
+glabel texDrawRectsScaled
     /* 39CA4 800390A4 27BDFF20 */  addiu      $sp, $sp, -0xE0
     /* 39CA8 800390A8 F7BA0038 */  sdc1       $f26, 0x38($sp)
     /* 39CAC 800390AC F7B80030 */  sdc1       $f24, 0x30($sp)
@@ -1758,7 +1766,7 @@ glabel func_800390A4
     /* 39CEC 800390EC AFA400E0 */  sw         $a0, 0xE0($sp)
     /* 39CF0 800390F0 8FAE00E0 */  lw         $t6, 0xE0($sp)
     /* 39CF4 800390F4 8DCF0000 */  lw         $t7, 0x0($t6)
-    /* 39CF8 800390F8 0C0175B2 */  jal        func_8005D6C8
+    /* 39CF8 800390F8 0C0175B2 */  jal        viGetSize
     /* 39CFC 800390FC AFAF00A8 */   sw        $t7, 0xA8($sp)
     /* 39D00 80039100 0002C403 */  sra        $t8, $v0, 16
     /* 39D04 80039104 8FAD010C */  lw         $t5, 0x10C($sp)
@@ -1794,19 +1802,19 @@ glabel func_800390A4
     /* 39D74 80039174 3C0FD900 */  lui        $t7, (0xD9000000 >> 16)
     /* 39D78 80039178 ADCF0000 */  sw         $t7, 0x0($t6)
     /* 39D7C 8003917C ADD80004 */  sw         $t8, 0x4($t6)
-    /* 39D80 80039180 0C010484 */  jal        func_80041210
+    /* 39D80 80039180 0C010484 */  jal        dlSetGeometryMode
     /* 39D84 80039184 02202025 */   or        $a0, $s1, $zero
     /* 39D88 80039188 02002025 */  or         $a0, $s0, $zero
     /* 39D8C 8003918C 8FA500A8 */  lw         $a1, 0xA8($sp)
     /* 39D90 80039190 0C01F140 */  jal        bcopy
     /* 39D94 80039194 24060008 */   addiu     $a2, $zero, 0x8
-    /* 39D98 80039198 0C010410 */  jal        func_80041040
+    /* 39D98 80039198 0C010410 */  jal        dlSetCombine
     /* 39D9C 8003919C 02202025 */   or        $a0, $s1, $zero
     /* 39DA0 800391A0 26040008 */  addiu      $a0, $s0, 0x8
     /* 39DA4 800391A4 8FA500A8 */  lw         $a1, 0xA8($sp)
     /* 39DA8 800391A8 0C01F140 */  jal        bcopy
     /* 39DAC 800391AC 24060008 */   addiu     $a2, $zero, 0x8
-    /* 39DB0 800391B0 0C010446 */  jal        func_80041118
+    /* 39DB0 800391B0 0C010446 */  jal        dlSetOtherMode
     /* 39DB4 800391B4 02202025 */   or        $a0, $s1, $zero
     /* 39DB8 800391B8 8FA20108 */  lw         $v0, 0x108($sp)
     /* 39DBC 800391BC 02202025 */  or         $a0, $s1, $zero
@@ -1817,7 +1825,7 @@ glabel func_800390A4
     /* 39DD0 800391D0 0002CA02 */  srl        $t9, $v0, 8
     /* 39DD4 800391D4 304E00FF */  andi       $t6, $v0, 0xFF
     /* 39DD8 800391D8 AFAE0010 */  sw         $t6, 0x10($sp)
-    /* 39DDC 800391DC 0C0104CA */  jal        func_80041328
+    /* 39DDC 800391DC 0C0104CA */  jal        dlSetPrimColour
     /* 39DE0 800391E0 332700FF */   andi      $a3, $t9, 0xFF
     /* 39DE4 800391E4 3C014080 */  lui        $at, (0x40800000 >> 16)
     /* 39DE8 800391E8 44810000 */  mtc1       $at, $f0
@@ -2054,7 +2062,7 @@ glabel func_800390A4
     /* 3A154 80039554 8FBE0060 */  lw         $fp, 0x60($sp)
     /* 3A158 80039558 03E00008 */  jr         $ra
     /* 3A15C 8003955C 27BD00E0 */   addiu     $sp, $sp, 0xE0
-endlabel func_800390A4
+endlabel texDrawRectsScaled
 
 glabel func_80039560
     /* 3A160 80039560 AFA40000 */  sw         $a0, 0x0($sp)
@@ -2113,7 +2121,8 @@ glabel func_800395D8
     /* 3A20C 8003960C 00000000 */   nop
 endlabel func_800395D8
 
-glabel func_80039610
+/* Starts a route search over the curve points from one point to another. */
+glabel routeInit
     /* 3A210 80039610 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3A214 80039614 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3A218 80039618 00808025 */  or         $s0, $a0, $zero
@@ -2121,7 +2130,7 @@ glabel func_80039610
     /* 3A220 80039620 AFA50024 */  sw         $a1, 0x24($sp)
     /* 3A224 80039624 AFA60028 */  sw         $a2, 0x28($sp)
     /* 3A228 80039628 AFA7002C */  sw         $a3, 0x2C($sp)
-    /* 3A22C 8003962C 0C00E774 */  jal        func_80039DD0
+    /* 3A22C 8003962C 0C00E774 */  jal        routeClear
     /* 3A230 80039630 02002025 */   or        $a0, $s0, $zero
     /* 3A234 80039634 8FA50024 */  lw         $a1, 0x24($sp)
     /* 3A238 80039638 24082710 */  addiu      $t0, $zero, 0x2710
@@ -2136,7 +2145,7 @@ glabel func_80039610
     /* 3A25C 8003965C 8FB80030 */  lw         $t8, 0x30($sp)
     /* 3A260 80039660 AE080024 */  sw         $t0, 0x24($s0)
     /* 3A264 80039664 33190001 */  andi       $t9, $t8, 0x1
-    /* 3A268 80039668 0C00E84C */  jal        func_8003A130
+    /* 3A268 80039668 0C00E84C */  jal        routeAddNode
     /* 3A26C 8003966C A2190028 */   sb        $t9, 0x28($s0)
     /* 3A270 80039670 86060020 */  lh         $a2, 0x20($s0)
     /* 3A274 80039674 8C4A0004 */  lw         $t2, 0x4($v0)
@@ -2146,7 +2155,7 @@ glabel func_80039610
     /* 3A284 80039684 01203025 */  or         $a2, $t1, $zero
     /* 3A288 80039688 8E040004 */  lw         $a0, 0x4($s0)
     /* 3A28C 8003968C 26050022 */  addiu      $a1, $s0, 0x22
-    /* 3A290 80039690 0C00E7E9 */  jal        func_80039FA4
+    /* 3A290 80039690 0C00E7E9 */  jal        routeHeapPush
     /* 3A294 80039694 014B3821 */   addu      $a3, $t2, $t3
     /* 3A298 80039698 00001025 */  or         $v0, $zero, $zero
     /* 3A29C 8003969C 8FBF001C */  lw         $ra, 0x1C($sp)
@@ -2154,9 +2163,10 @@ glabel func_80039610
     /* 3A2A4 800396A4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3A2A8 800396A8 03E00008 */  jr         $ra
     /* 3A2AC 800396AC 00000000 */   nop
-endlabel func_80039610
+endlabel routeInit
 
-glabel func_800396B0
+/* Takes the best open point and follows its links, up to n steps. */
+glabel routeSearch
     /* 3A2B0 800396B0 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 3A2B4 800396B4 AFB40024 */  sw         $s4, 0x24($sp)
     /* 3A2B8 800396B8 AFB2001C */  sw         $s2, 0x1C($sp)
@@ -2176,7 +2186,7 @@ glabel func_800396B0
     /* 3A2F0 800396F0 24170001 */  addiu      $s7, $zero, 0x1
     /* 3A2F4 800396F4 8E440004 */  lw         $a0, 0x4($s2)
   .L800396F8:
-    /* 3A2F8 800396F8 0C00E82E */  jal        func_8003A0B8
+    /* 3A2F8 800396F8 0C00E82E */  jal        routeHeapPop
     /* 3A2FC 800396FC 02C02825 */   or        $a1, $s6, $zero
     /* 3A300 80039700 04400013 */  bltz       $v0, .L80039750
     /* 3A304 80039704 00408025 */   or        $s0, $v0, $zero
@@ -2185,7 +2195,7 @@ glabel func_800396B0
     /* 3A310 80039710 AE42001C */  sw         $v0, 0x1C($s2)
     /* 3A314 80039714 01CF8821 */  addu       $s1, $t6, $t7
     /* 3A318 80039718 02202825 */  or         $a1, $s1, $zero
-    /* 3A31C 8003971C 0C00E8A6 */  jal        func_8003A298
+    /* 3A31C 8003971C 0C00E8A6 */  jal        routeIsGoal
     /* 3A320 80039720 02402025 */   or        $a0, $s2, $zero
     /* 3A324 80039724 10400004 */  beqz       $v0, .L80039738
     /* 3A328 80039728 02402025 */   or        $a0, $s2, $zero
@@ -2195,7 +2205,7 @@ glabel func_800396B0
   .L80039738:
     /* 3A338 80039738 A237000E */  sb         $s7, 0xE($s1)
     /* 3A33C 8003973C 02202825 */  or         $a1, $s1, $zero
-    /* 3A340 80039740 0C00E65F */  jal        func_8003997C
+    /* 3A340 80039740 0C00E65F */  jal        routeExpand
     /* 3A344 80039744 02003025 */   or        $a2, $s0, $zero
     /* 3A348 80039748 10000003 */  b          .L80039758
     /* 3A34C 8003974C 00000000 */   nop
@@ -2220,9 +2230,10 @@ glabel func_800396B0
     /* 3A38C 8003978C 8FB70030 */  lw         $s7, 0x30($sp)
     /* 3A390 80039790 03E00008 */  jr         $ra
     /* 3A394 80039794 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_800396B0
+endlabel routeSearch
 
-glabel func_80039798
+/* Turns the links of a finished search around and lists the points of the route. */
+glabel routeBuild
     /* 3A398 80039798 240800FF */  addiu      $t0, $zero, 0xFF
     /* 3A39C 8003979C 8C82001C */  lw         $v0, 0x1C($a0)
     /* 3A3A0 800397A0 8C8E0000 */  lw         $t6, 0x0($a0)
@@ -2286,7 +2297,7 @@ glabel func_80039798
     /* 3A464 80039864 00A01025 */  or         $v0, $a1, $zero
     /* 3A468 80039868 03E00008 */  jr         $ra
     /* 3A46C 8003986C 00000000 */   nop
-endlabel func_80039798
+endlabel routeBuild
 
 glabel func_80039870
     /* 3A470 80039870 8483002C */  lh         $v1, 0x2C($a0)
@@ -2307,7 +2318,8 @@ glabel func_80039870
     /* 3A4A8 800398A8 00000000 */   nop
 endlabel func_80039870
 
-glabel func_800398AC
+/* Are the game bits of a curve point right to pass it? */
+glabel routeIsAllowed
     /* 3A4AC 800398AC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3A4B0 800398B0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3A4B4 800398B4 00803825 */  or         $a3, $a0, $zero
@@ -2316,7 +2328,7 @@ glabel func_800398AC
     /* 3A4C0 800398C0 10C10007 */  beq        $a2, $at, .L800398E0
     /* 3A4C4 800398C4 00C02025 */   or        $a0, $a2, $zero
     /* 3A4C8 800398C8 AFA5001C */  sw         $a1, 0x1C($sp)
-    /* 3A4CC 800398CC 0C0051FB */  jal        func_800147EC
+    /* 3A4CC 800398CC 0C0051FB */  jal        bitTableGet
     /* 3A4D0 800398D0 AFA70018 */   sw        $a3, 0x18($sp)
     /* 3A4D4 800398D4 8FA5001C */  lw         $a1, 0x1C($sp)
     /* 3A4D8 800398D8 10400023 */  beqz       $v0, .L80039968
@@ -2327,7 +2339,7 @@ glabel func_800398AC
     /* 3A4E8 800398E8 50810008 */  beql       $a0, $at, .L8003990C
     /* 3A4EC 800398EC 94E20004 */   lhu       $v0, 0x4($a3)
     /* 3A4F0 800398F0 AFA5001C */  sw         $a1, 0x1C($sp)
-    /* 3A4F4 800398F4 0C0051FB */  jal        func_800147EC
+    /* 3A4F4 800398F4 0C0051FB */  jal        bitTableGet
     /* 3A4F8 800398F8 AFA70018 */   sw        $a3, 0x18($sp)
     /* 3A4FC 800398FC 8FA5001C */  lw         $a1, 0x1C($sp)
     /* 3A500 80039900 14400019 */  bnez       $v0, .L80039968
@@ -2367,9 +2379,10 @@ glabel func_800398AC
     /* 3A570 80039970 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3A574 80039974 03E00008 */  jr         $ra
     /* 3A578 80039978 00000000 */   nop
-endlabel func_800398AC
+endlabel routeIsAllowed
 
-glabel func_8003997C
+/* Tries every curve point linked to the present one. */
+glabel routeExpand
     /* 3A57C 8003997C 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 3A580 80039980 AFB7003C */  sw         $s7, 0x3C($sp)
     /* 3A584 80039984 AFB40030 */  sw         $s4, 0x30($sp)
@@ -2423,11 +2436,11 @@ glabel func_8003997C
     /* 3A638 80039A38 1000007B */  b          .L80039C28
     /* 3A63C 80039A3C 3C01800B */   lui       $at, %hi(D_800B4920)
   .L80039A40:
-    /* 3A640 80039A40 0C00E62B */  jal        func_800398AC
+    /* 3A640 80039A40 0C00E62B */  jal        routeIsAllowed
     /* 3A644 80039A44 8E850010 */   lw        $a1, 0x10($s4)
     /* 3A648 80039A48 10400078 */  beqz       $v0, .L80039C2C
     /* 3A64C 80039A4C 26A40008 */   addiu     $a0, $s5, 0x8
-    /* 3A650 80039A50 0C005897 */  jal        func_8001625C
+    /* 3A650 80039A50 0C005897 */  jal        vec3fDistanceSquared
     /* 3A654 80039A54 26050008 */   addiu     $a1, $s0, 0x8
     /* 3A658 80039A58 8E4B0008 */  lw         $t3, 0x8($s2)
     /* 3A65C 80039A5C 02802025 */  or         $a0, $s4, $zero
@@ -2478,17 +2491,17 @@ glabel func_8003997C
     /* 3A704 80039B04 00000000 */   nop
   .L80039B08:
     /* 3A708 80039B08 44CCF800 */  ctc1       $t4, $31
-    /* 3A70C 80039B0C 0C00E71B */  jal        func_80039C6C
+    /* 3A70C 80039B0C 0C00E71B */  jal        routeVisit
     /* 3A710 80039B10 AFB00010 */   sw        $s0, 0x10($sp)
     /* 3A714 80039B14 10000046 */  b          .L80039C30
     /* 3A718 80039B18 26310001 */   addiu     $s1, $s1, 0x1
   .L80039B1C:
-    /* 3A71C 80039B1C 0C0051FB */  jal        func_800147EC
+    /* 3A71C 80039B1C 0C0051FB */  jal        bitTableGet
     /* 3A720 80039B20 240404E2 */   addiu     $a0, $zero, 0x4E2
     /* 3A724 80039B24 86040030 */  lh         $a0, 0x30($s0)
     /* 3A728 80039B28 52C40006 */  beql       $s6, $a0, .L80039B44
     /* 3A72C 80039B2C 86040032 */   lh        $a0, 0x32($s0)
-    /* 3A730 80039B30 0C0051FB */  jal        func_800147EC
+    /* 3A730 80039B30 0C0051FB */  jal        bitTableGet
     /* 3A734 80039B34 00000000 */   nop
     /* 3A738 80039B38 5040003D */  beql       $v0, $zero, .L80039C30
     /* 3A73C 80039B3C 26310001 */   addiu     $s1, $s1, 0x1
@@ -2496,12 +2509,12 @@ glabel func_8003997C
   .L80039B44:
     /* 3A744 80039B44 52C40005 */  beql       $s6, $a0, .L80039B5C
     /* 3A748 80039B48 26A40008 */   addiu     $a0, $s5, 0x8
-    /* 3A74C 80039B4C 0C0051FB */  jal        func_800147EC
+    /* 3A74C 80039B4C 0C0051FB */  jal        bitTableGet
     /* 3A750 80039B50 00000000 */   nop
     /* 3A754 80039B54 14400035 */  bnez       $v0, .L80039C2C
     /* 3A758 80039B58 26A40008 */   addiu     $a0, $s5, 0x8
   .L80039B5C:
-    /* 3A75C 80039B5C 0C005897 */  jal        func_8001625C
+    /* 3A75C 80039B5C 0C005897 */  jal        vec3fDistanceSquared
     /* 3A760 80039B60 26050008 */   addiu     $a1, $s0, 0x8
     /* 3A764 80039B64 8E4D0008 */  lw         $t5, 0x8($s2)
     /* 3A768 80039B68 02802025 */  or         $a0, $s4, $zero
@@ -2552,7 +2565,7 @@ glabel func_8003997C
     /* 3A810 80039C10 00000000 */   nop
   .L80039C14:
     /* 3A814 80039C14 44CEF800 */  ctc1       $t6, $31
-    /* 3A818 80039C18 0C00E71B */  jal        func_80039C6C
+    /* 3A818 80039C18 0C00E71B */  jal        routeVisit
     /* 3A81C 80039C1C AFB00010 */   sw        $s0, 0x10($sp)
     /* 3A820 80039C20 10000003 */  b          .L80039C30
     /* 3A824 80039C24 26310001 */   addiu     $s1, $s1, 0x1
@@ -2576,16 +2589,17 @@ glabel func_8003997C
     /* 3A860 80039C60 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 3A864 80039C64 03E00008 */  jr         $ra
     /* 3A868 80039C68 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_8003997C
+endlabel routeExpand
 
-glabel func_80039C6C
+/* Adds a point to the search, or improves it if the new way is shorter. */
+glabel routeVisit
     /* 3A86C 80039C6C 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 3A870 80039C70 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3A874 80039C74 00808025 */  or         $s0, $a0, $zero
     /* 3A878 80039C78 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 3A87C 80039C7C AFA60048 */  sw         $a2, 0x48($sp)
     /* 3A880 80039C80 AFA7004C */  sw         $a3, 0x4C($sp)
-    /* 3A884 80039C84 0C00E8A6 */  jal        func_8003A298
+    /* 3A884 80039C84 0C00E8A6 */  jal        routeIsGoal
     /* 3A888 80039C88 02002025 */   or        $a0, $s0, $zero
     /* 3A88C 80039C8C 1040000D */  beqz       $v0, .L80039CC4
     /* 3A890 80039C90 02002025 */   or        $a0, $s0, $zero
@@ -2593,13 +2607,13 @@ glabel func_80039C6C
     /* 3A898 80039C98 8FA50050 */  lw         $a1, 0x50($sp)
     /* 3A89C 80039C9C 8FA6004C */  lw         $a2, 0x4C($sp)
     /* 3A8A0 80039CA0 97A7004A */  lhu        $a3, 0x4A($sp)
-    /* 3A8A4 80039CA4 0C00E84C */  jal        func_8003A130
+    /* 3A8A4 80039CA4 0C00E84C */  jal        routeAddNode
     /* 3A8A8 80039CA8 AFA80038 */   sw        $t0, 0x38($sp)
     /* 3A8AC 80039CAC 8FA80038 */  lw         $t0, 0x38($sp)
     /* 3A8B0 80039CB0 8E040004 */  lw         $a0, 0x4($s0)
     /* 3A8B4 80039CB4 26050022 */  addiu      $a1, $s0, 0x22
     /* 3A8B8 80039CB8 24070001 */  addiu      $a3, $zero, 0x1
-    /* 3A8BC 80039CBC 0C00E7E9 */  jal        func_80039FA4
+    /* 3A8BC 80039CBC 0C00E7E9 */  jal        routeHeapPush
     /* 3A8C0 80039CC0 3106FFFF */   andi      $a2, $t0, 0xFFFF
   .L80039CC4:
     /* 3A8C4 80039CC4 02002025 */  or         $a0, $s0, $zero
@@ -2626,7 +2640,7 @@ glabel func_80039C6C
     /* 3A918 80039D18 AC690008 */  sw         $t1, 0x8($v1)
     /* 3A91C 80039D1C 86050022 */  lh         $a1, 0x22($s0)
     /* 3A920 80039D20 8E040004 */  lw         $a0, 0x4($s0)
-    /* 3A924 80039D24 0C00E804 */  jal        func_8003A010
+    /* 3A924 80039D24 0C00E804 */  jal        routeHeapChange
     /* 3A928 80039D28 01693821 */   addu      $a3, $t3, $t1
     /* 3A92C 80039D2C 10000024 */  b          .L80039DC0
     /* 3A930 80039D30 8FBF001C */   lw        $ra, 0x1C($sp)
@@ -2637,7 +2651,7 @@ glabel func_80039C6C
     /* 3A940 80039D40 8FA50050 */  lw         $a1, 0x50($sp)
     /* 3A944 80039D44 8FA6004C */  lw         $a2, 0x4C($sp)
     /* 3A948 80039D48 97A7004A */  lhu        $a3, 0x4A($sp)
-    /* 3A94C 80039D4C 0C00E84C */  jal        func_8003A130
+    /* 3A94C 80039D4C 0C00E84C */  jal        routeAddNode
     /* 3A950 80039D50 AFA80038 */   sw        $t0, 0x38($sp)
     /* 3A954 80039D54 8FA80038 */  lw         $t0, 0x38($sp)
     /* 3A958 80039D58 10400018 */  beqz       $v0, .L80039DBC
@@ -2652,7 +2666,7 @@ glabel func_80039C6C
     /* 3A97C 80039D7C 8C4D0008 */  lw         $t5, 0x8($v0)
     /* 3A980 80039D80 8E040004 */  lw         $a0, 0x4($s0)
     /* 3A984 80039D84 3106FFFF */  andi       $a2, $t0, 0xFFFF
-    /* 3A988 80039D88 0C00E7E9 */  jal        func_80039FA4
+    /* 3A988 80039D88 0C00E7E9 */  jal        routeHeapPush
     /* 3A98C 80039D8C 018D3821 */   addu      $a3, $t4, $t5
     /* 3A990 80039D90 1000000B */  b          .L80039DC0
     /* 3A994 80039D94 8FBF001C */   lw        $ra, 0x1C($sp)
@@ -2665,7 +2679,7 @@ glabel func_80039C6C
     /* 3A9A8 80039DA8 8C6E0004 */  lw         $t6, 0x4($v1)
     /* 3A9AC 80039DAC 8C6F0008 */  lw         $t7, 0x8($v1)
     /* 3A9B0 80039DB0 8E040004 */  lw         $a0, 0x4($s0)
-    /* 3A9B4 80039DB4 0C00E7E9 */  jal        func_80039FA4
+    /* 3A9B4 80039DB4 0C00E7E9 */  jal        routeHeapPush
     /* 3A9B8 80039DB8 01CF3821 */   addu      $a3, $t6, $t7
   .L80039DBC:
     /* 3A9BC 80039DBC 8FBF001C */  lw         $ra, 0x1C($sp)
@@ -2674,9 +2688,10 @@ glabel func_80039C6C
     /* 3A9C4 80039DC4 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 3A9C8 80039DC8 03E00008 */  jr         $ra
     /* 3A9CC 80039DCC 00000000 */   nop
-endlabel func_80039C6C
+endlabel routeVisit
 
-glabel func_80039DD0
+/* Empties the points and the heap of a search. */
+glabel routeClear
     /* 3A9D0 80039DD0 8C8E0004 */  lw         $t6, 0x4($a0)
     /* 3A9D4 80039DD4 A4800022 */  sh         $zero, 0x22($a0)
     /* 3A9D8 80039DD8 A4800020 */  sh         $zero, 0x20($a0)
@@ -2720,9 +2735,10 @@ glabel func_80039DD0
     /* 3AA6C 80039E6C A1A0003E */   sb        $zero, 0x3E($t5)
     /* 3AA70 80039E70 03E00008 */  jr         $ra
     /* 3AA74 80039E74 00000000 */   nop
-endlabel func_80039DD0
+endlabel routeClear
 
-glabel func_80039E78
+/* Moves a heap entry up to its place. */
+glabel routeHeapUp
     /* 3AA78 80039E78 000570C0 */  sll        $t6, $a1, 3
     /* 3AA7C 80039E7C 008E1821 */  addu       $v1, $a0, $t6
     /* 3AA80 80039E80 00054043 */  sra        $t0, $a1, 1
@@ -2761,9 +2777,10 @@ glabel func_80039E78
     /* 3AAFC 80039EFC A4660004 */  sh         $a2, 0x4($v1)
     /* 3AB00 80039F00 03E00008 */  jr         $ra
     /* 3AB04 80039F04 00000000 */   nop
-endlabel func_80039E78
+endlabel routeHeapUp
 
-glabel func_80039F08
+/* Moves a heap entry down to its place. */
+glabel routeHeapDown
     /* 3AB08 80039F08 000670C0 */  sll        $t6, $a2, 3
     /* 3AB0C 80039F0C 00054043 */  sra        $t0, $a1, 1
     /* 3AB10 80039F10 008E1821 */  addu       $v1, $a0, $t6
@@ -2808,9 +2825,10 @@ glabel func_80039F08
     /* 3AB98 80039F98 A4670004 */  sh         $a3, 0x4($v1)
     /* 3AB9C 80039F9C 03E00008 */  jr         $ra
     /* 3ABA0 80039FA0 00000000 */   nop
-endlabel func_80039F08
+endlabel routeHeapDown
 
-glabel func_80039FA4
+/* Adds an entry to the heap. */
+glabel routeHeapPush
     /* 3ABA4 80039FA4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3ABA8 80039FA8 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3ABAC 80039FAC AFA60028 */  sw         $a2, 0x28($sp)
@@ -2831,16 +2849,17 @@ glabel func_80039FA4
     /* 3ABE8 80039FE8 000C68C0 */  sll        $t5, $t4, 3
     /* 3ABEC 80039FEC 008D7021 */  addu       $t6, $a0, $t5
     /* 3ABF0 80039FF0 ADCB0000 */  sw         $t3, 0x0($t6)
-    /* 3ABF4 80039FF4 0C00E79E */  jal        func_80039E78
+    /* 3ABF4 80039FF4 0C00E79E */  jal        routeHeapUp
     /* 3ABF8 80039FF8 86050000 */   lh        $a1, 0x0($s0)
     /* 3ABFC 80039FFC 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 3AC00 8003A000 8FB00018 */  lw         $s0, 0x18($sp)
     /* 3AC04 8003A004 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3AC08 8003A008 03E00008 */  jr         $ra
     /* 3AC0C 8003A00C 00000000 */   nop
-endlabel func_80039FA4
+endlabel routeHeapPush
 
-glabel func_8003A010
+/* Changes the value of an entry and puts it in its place. */
+glabel routeHeapChange
     /* 3AC10 8003A010 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3AC14 8003A014 AFA60028 */  sw         $a2, 0x28($sp)
     /* 3AC18 8003A018 30CEFFFF */  andi       $t6, $a2, 0xFFFF
@@ -2873,7 +2892,7 @@ glabel func_8003A010
     /* 3AC78 8003A078 00E3082B */  sltu       $at, $a3, $v1
     /* 3AC7C 8003A07C 50200006 */  beql       $at, $zero, .L8003A098
     /* 3AC80 8003A080 0067082B */   sltu      $at, $v1, $a3
-    /* 3AC84 8003A084 0C00E7C2 */  jal        func_80039F08
+    /* 3AC84 8003A084 0C00E7C2 */  jal        routeHeapDown
     /* 3AC88 8003A088 00000000 */   nop
     /* 3AC8C 8003A08C 10000007 */  b          .L8003A0AC
     /* 3AC90 8003A090 8FBF0014 */   lw        $ra, 0x14($sp)
@@ -2881,16 +2900,17 @@ glabel func_8003A010
   .L8003A098:
     /* 3AC98 8003A098 50200004 */  beql       $at, $zero, .L8003A0AC
     /* 3AC9C 8003A09C 8FBF0014 */   lw        $ra, 0x14($sp)
-    /* 3ACA0 8003A0A0 0C00E79E */  jal        func_80039E78
+    /* 3ACA0 8003A0A0 0C00E79E */  jal        routeHeapUp
     /* 3ACA4 8003A0A4 00C02825 */   or        $a1, $a2, $zero
     /* 3ACA8 8003A0A8 8FBF0014 */  lw         $ra, 0x14($sp)
   .L8003A0AC:
     /* 3ACAC 8003A0AC 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3ACB0 8003A0B0 03E00008 */  jr         $ra
     /* 3ACB4 8003A0B4 00000000 */   nop
-endlabel func_8003A010
+endlabel routeHeapChange
 
-glabel func_8003A0B8
+/* Takes the best entry out of the heap. */
+glabel routeHeapPop
     /* 3ACB8 8003A0B8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3ACBC 8003A0BC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3ACC0 8003A0C0 00A03825 */  or         $a3, $a1, $zero
@@ -2915,7 +2935,7 @@ glabel func_8003A0B8
     /* 3AD08 8003A108 84EC0000 */  lh         $t4, 0x0($a3)
     /* 3AD0C 8003A10C 258DFFFF */  addiu      $t5, $t4, -0x1
     /* 3AD10 8003A110 A4ED0000 */  sh         $t5, 0x0($a3)
-    /* 3AD14 8003A114 0C00E7C2 */  jal        func_80039F08
+    /* 3AD14 8003A114 0C00E7C2 */  jal        routeHeapDown
     /* 3AD18 8003A118 84E50000 */   lh        $a1, 0x0($a3)
     /* 3AD1C 8003A11C 97A2001E */  lhu        $v0, 0x1E($sp)
   .L8003A120:
@@ -2923,9 +2943,10 @@ glabel func_8003A0B8
     /* 3AD24 8003A124 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3AD28 8003A128 03E00008 */  jr         $ra
     /* 3AD2C 8003A12C 00000000 */   nop
-endlabel func_8003A0B8
+endlabel routeHeapPop
 
-glabel func_8003A130
+/* Adds a point with its cost and its distance to the goal (at most 254). */
+glabel routeAddNode
     /* 3AD30 8003A130 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3AD34 8003A134 AFA7002C */  sw         $a3, 0x2C($sp)
     /* 3AD38 8003A138 30EEFFFF */  andi       $t6, $a3, 0xFFFF
@@ -2954,7 +2975,7 @@ glabel func_8003A130
     /* 3AD90 8003A190 8FA40024 */  lw         $a0, 0x24($sp)
     /* 3AD94 8003A194 8D65000C */  lw         $a1, 0xC($t3)
     /* 3AD98 8003A198 AFA3001C */  sw         $v1, 0x1C($sp)
-    /* 3AD9C 8003A19C 0C005897 */  jal        func_8001625C
+    /* 3AD9C 8003A19C 0C005897 */  jal        vec3fDistanceSquared
     /* 3ADA0 8003A1A0 24840008 */   addiu     $a0, $a0, 0x8
     /* 3ADA4 8003A1A4 444CF800 */  cfc1       $t4, $31
     /* 3ADA8 8003A1A8 240D0001 */  addiu      $t5, $zero, 0x1
@@ -2999,7 +3020,7 @@ glabel func_8003A130
     /* 3AE34 8003A234 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3AE38 8003A238 03E00008 */  jr         $ra
     /* 3AE3C 8003A23C 00000000 */   nop
-endlabel func_8003A130
+endlabel routeAddNode
 
 glabel func_8003A240
     /* 3AE40 8003A240 00A03825 */  or         $a3, $a1, $zero
@@ -3029,7 +3050,8 @@ glabel func_8003A240
     /* 3AE94 8003A294 00000000 */   nop
 endlabel func_8003A240
 
-glabel func_8003A298
+/* Is this point the goal of the search? */
+glabel routeIsGoal
     /* 3AE98 8003A298 8CA70000 */  lw         $a3, 0x0($a1)
     /* 3AE9C 8003A29C 8C820010 */  lw         $v0, 0x10($a0)
     /* 3AEA0 8003A2A0 24010022 */  addiu      $at, $zero, 0x22
@@ -3109,7 +3131,7 @@ glabel func_8003A298
   .L8003A3A8:
     /* 3AFA8 8003A3A8 03E00008 */  jr         $ra
     /* 3AFAC 8003A3AC 00000000 */   nop
-endlabel func_8003A298
+endlabel routeIsGoal
 
 /* DKR gzip_init; allocates the tables of the inflate routines. */
 glabel rzipInit
@@ -3158,7 +3180,8 @@ glabel rzipReadSize
     /* 3B048 8003A448 00000000 */   nop
 endlabel rzipReadSize
 
-glabel func_8003A44C
+/* Reads the first 8 bytes of a packed file part and returns its unpacked size. */
+glabel rzipReadFileSize
     /* 3B04C 8003A44C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3B050 8003A450 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3B054 8003A454 AFA40018 */  sw         $a0, 0x18($sp)
@@ -3177,7 +3200,7 @@ glabel func_8003A44C
     /* 3B084 8003A484 8C8418B4 */  lw         $a0, %lo(D_800918B4)($a0)
     /* 3B088 8003A488 8FA50018 */  lw         $a1, 0x18($sp)
     /* 3B08C 8003A48C 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 3B090 8003A490 0C0049B8 */  jal        func_800126E0
+    /* 3B090 8003A490 0C0049B8 */  jal        queueReadFilePart
     /* 3B094 8003A494 24070008 */   addiu     $a3, $zero, 0x8
   .L8003A498:
     /* 3B098 8003A498 3C048009 */  lui        $a0, %hi(D_800918B4)
@@ -3187,9 +3210,10 @@ glabel func_8003A44C
     /* 3B0A8 8003A4A8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3B0AC 8003A4AC 03E00008 */  jr         $ra
     /* 3B0B0 8003A4B0 00000000 */   nop
-endlabel func_8003A44C
+endlabel rzipReadFileSize
 
-glabel func_8003A4B4
+/* Unpacks a whole rzip stream; called by all loaders of packed files. */
+glabel rzipUnpack
     /* 3B0B4 8003A4B4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3B0B8 8003A4B8 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3B0BC 8003A4BC 3C078009 */  lui        $a3, %hi(D_800918B8)
@@ -3225,7 +3249,7 @@ glabel func_8003A4B4
     /* 3B128 8003A528 8FB00018 */  lw         $s0, 0x18($sp)
     /* 3B12C 8003A52C 03E00008 */  jr         $ra
     /* 3B130 8003A530 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8003A4B4
+endlabel rzipUnpack
 
 /* DKR 85% (gzip_huft_build). */
 glabel rzipHuftBuild

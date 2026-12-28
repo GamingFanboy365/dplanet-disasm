@@ -15,9 +15,9 @@ dll_export coldWaterContro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8002635C, 0x10
+got_import objAddHit, 0x10
 got_import D_8008C958, 0x14
-got_import func_80023914, 0x18
+got_import objGetPlayer, 0x18
 dll_gp_relocs
     .word coldWaterContro_setup
     .word coldWaterContro_control
@@ -86,7 +86,7 @@ glabel coldWaterContro_control
 /* 00C0 */ or     $a3, $zero, $zero
 /* 00C4 */ bc1f   .LE8
 /* 00C8 */ nop
-/* 00CC */ lw     $t9, GOT_func_8002635C($gp)
+/* 00CC */ lw     $t9, GOT_objAddHit($gp)
 /* 00D0 */ lw     $a0, 0x4($s0)
 /* 00D4 */ addiu  $t0, $zero, 0x1
 /* 00D8 */ jalr   $t9
@@ -108,7 +108,7 @@ glabel coldWaterContro_control
 /* 0114 */ nop
 /* 0118 */ bc1fl  .L1D0
 /* 011C */ lw     $ra, 0x24($sp)
-/* 0120 */ lw     $t9, GOT_func_8002635C($gp)
+/* 0120 */ lw     $t9, GOT_objAddHit($gp)
 /* 0124 */ lw     $a0, 0x4($s0)
 /* 0128 */ addiu  $t1, $zero, 0x1
 /* 012C */ jalr   $t9
@@ -136,7 +136,7 @@ glabel coldWaterContro_control
 /* 0180 */ addiu  $a2, $zero, 0x1C
 /* 0184 */ beqz   $t4, .L1A8
 /* 0188 */ addiu  $a3, $zero, 0x7F
-/* 018C */ lw     $t9, GOT_func_8002635C($gp)
+/* 018C */ lw     $t9, GOT_objAddHit($gp)
 /* 0190 */ lw     $a0, 0x4($s0)
 /* 0194 */ addiu  $t5, $zero, 0x1
 /* 0198 */ jalr   $t9
@@ -149,7 +149,7 @@ glabel coldWaterContro_control
 /* 01B0 */ b      .L1CC
 /* 01B4 */ swc1   $f16, 0x0($s0)
 .L1B8:
-/* 01B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x20($sp)

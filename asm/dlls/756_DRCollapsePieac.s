@@ -15,26 +15,26 @@ dll_export DRCollapsePieac_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_800267A4, 0x14
-got_import func_8002674C, 0x18
-got_import func_80022338, 0x1C
+got_import objHitsOn, 0x18
+got_import objDelete, 0x1C
 got_import func_80026160, 0x20
-got_import func_80026128, 0x24
-got_import func_80014670, 0x28
+got_import objSetAttack, 0x24
+got_import bitTableSet, 0x28
 got_import D_8008C950, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_partfx, 0x34
-got_import func_800013BC, 0x38
-got_import func_80003B70, 0x3C
+got_import camEnableShakeOffset, 0x38
+got_import camSetShake, 0x3C
 got_import mathRnd, 0x40
 got_import gDLL_amsfx, 0x44
 got_import dllLoad, 0x48
 got_import dllFree, 0x4C
-got_import func_80035000, 0x50
+got_import objDrawModel, 0x50
 got_import gDLL_modgfx, 0x54
 got_import gDLL_expgfx, 0x58
-got_import func_800588D4, 0x5C
+got_import hitTrackHeightBelow, 0x5C
 dll_gp_relocs
     .word DRCollapsePieac_setup
     .word DRCollapsePieac_control
@@ -79,7 +79,7 @@ glabel DRCollapsePieac_setup
 /* 0058 */ sw     $a1, 0x24($sp)
 /* 005C */ lw     $gp, 0x18($sp)
 /* 0060 */ lw     $t6, 0x2C($sp)
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ lh     $a0, 0x20($t6)
 /* 006C */ jalr   $t9
 /* 0070 */ nop
@@ -154,7 +154,7 @@ glabel DRCollapsePieac_control
 /* 0164 */ addiu  $at, $zero, -0x1
 /* 0168 */ beql   $a0, $at, .L188
 /* 016C */ addiu  $t8, $zero, 0x3
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ beqz   $v0, .L284
@@ -162,7 +162,7 @@ glabel DRCollapsePieac_control
 /* 0184 */ addiu  $t8, $zero, 0x3
 .L188:
 /* 0188 */ sb     $t8, 0x21($s1)
-/* 018C */ lw     $t9, GOT_func_8002674C($gp)
+/* 018C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0190 */ or     $a0, $s0, $zero
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
@@ -180,7 +180,7 @@ glabel DRCollapsePieac_control
 /* 01C4 */ andi   $t4, $t3, 0x2000
 /* 01C8 */ beqz   $t4, .L284
 /* 01CC */ nop
-/* 01D0 */ lw     $t9, GOT_func_80022338($gp)
+/* 01D0 */ lw     $t9, GOT_objDelete($gp)
 /* 01D4 */ or     $a0, $s0, $zero
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
@@ -194,7 +194,7 @@ glabel DRCollapsePieac_control
 /* 01F8 */ b      .L284
 /* 01FC */ lw     $gp, 0x20($sp)
 .L200:
-/* 0200 */ lw     $t9, GOT_func_80026128($gp)
+/* 0200 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0204 */ addiu  $a1, $zero, 0xB
 /* 0208 */ addiu  $a2, $zero, 0x1
 /* 020C */ jalr   $t9
@@ -215,7 +215,7 @@ glabel DRCollapsePieac_control
 /* 0248 */ lh     $a0, 0x1E($t6)
 /* 024C */ beql   $a0, $at, .L26C
 /* 0250 */ lw     $t7, 0x28($sp)
-/* 0254 */ lw     $t9, GOT_func_80014670($gp)
+/* 0254 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0258 */ addiu  $a1, $zero, 0x1
 /* 025C */ jalr   $t9
 /* 0260 */ nop
@@ -385,13 +385,13 @@ glabel DRCollapsePieac_func_3AC
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lw     $gp, 0x30($sp)
-/* 04CC */ lw     $t9, GOT_func_800013BC($gp)
+/* 04CC */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
 /* 04D8 */ lw     $gp, 0x30($sp)
 /* 04DC */ lui    $at, 0x3FC0
 /* 04E0 */ mtc1   $at, $f12
-/* 04E4 */ lw     $t9, GOT_func_80003B70($gp)
+/* 04E4 */ lw     $t9, GOT_camSetShake($gp)
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
 /* 04F0 */ lw     $gp, 0x30($sp)
@@ -574,7 +574,7 @@ glabel DRCollapsePieac_print
 /* 0778 */ lui    $at, 0x3F80
 /* 077C */ beql   $t6, $zero, .L7A0
 /* 0780 */ lw     $ra, 0x24($sp)
-/* 0784 */ lw     $t9, GOT_func_80035000($gp)
+/* 0784 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0788 */ mtc1   $at, $f18
 /* 078C */ sw     $t7, 0x10($sp)
 /* 0790 */ jalr   $t9
@@ -688,7 +688,7 @@ glabel DRCollapsePieac_func_840
 /* 0910 */ or     $a0, $s0, $zero
 /* 0914 */ swc1   $f10, 0x8($s2)
 /* 0918 */ lwc1   $f16, 0x10($s0)
-/* 091C */ lw     $t9, GOT_func_800588D4($gp)
+/* 091C */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 0920 */ lw     $a3, 0x14($s0)
 /* 0924 */ sub.s  $f4, $f16, $f18
 /* 0928 */ lw     $a1, 0xC($s0)

@@ -18,30 +18,30 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import func_80023D30, 0x14
+got_import objSetAnim, 0x14
 got_import gDLL_objfsa, 0x18
 got_import func_800267A4, 0x1C
 got_import mathRnd, 0x20
 got_import gDLL_gameplay, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80036FBC, 0x2C
-got_import func_80035000, 0x30
-got_import gDLL_scaledump, 0x34
-got_import func_80031080, 0x38
-got_import func_80023914, 0x3C
+got_import objSetNextColour, 0x2C
+got_import objDrawModel, 0x30
+got_import gDLL_partpoints, 0x34
+got_import objRemoveFromGroup, 0x38
+got_import objGetPlayer, 0x3C
 got_import sqrtf, 0x40
 got_import gDLL_partfx, 0x44
 got_import D_8008C958, 0x48
 got_import func_8002394C, 0x4C
-got_import func_800348A0, 0x50
+got_import objFindTexture, 0x50
 got_import sinCosF_A, 0x54
-got_import func_800233F4, 0x58
-got_import func_800213EC, 0x5C
-got_import func_80014670, 0x60
-got_import func_8002674C, 0x64
-got_import func_80026128, 0x68
-got_import func_80028D2C, 0x6C
-got_import func_80022338, 0x70
+got_import objNewPlacement, 0x58
+got_import objCreate, 0x5C
+got_import bitTableSet, 0x60
+got_import objHitsOn, 0x64
+got_import objSetAttack, 0x68
+got_import hitAddExtraObject, 0x6C
+got_import objDelete, 0x70
 dll_gp_relocs
     .word Lunaimar_func_0
     .word Lunaimar_ctor
@@ -177,7 +177,7 @@ glabel Lunaimar_setup
 /* 0178 */ lw     $gp, 0x30($sp)
 /* 017C */ sw     $zero, 0xBC($s0)
 /* 0180 */ lw     $s2, 0x3F4($s1)
-/* 0184 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0184 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0188 */ or     $a0, $s0, $zero
 /* 018C */ addiu  $a1, $zero, 0x4
 /* 0190 */ addiu  $a2, $zero, 0x0
@@ -301,7 +301,7 @@ glabel Lunaimar_control
 /* 035C */ lw     $gp, 0x30($sp)
 /* 0360 */ or     $a0, $s1, $zero
 /* 0364 */ addiu  $a1, $zero, 0x4
-/* 0368 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0368 */ lw     $t9, GOT_objSetAnim($gp)
 /* 036C */ addiu  $a2, $zero, 0x0
 /* 0370 */ addiu  $a3, $zero, 0x10
 /* 0374 */ jalr   $t9
@@ -438,14 +438,14 @@ glabel Lunaimar_print
 /* 054C */ nop
 .L550:
 /* 0550 */ ctc1   $t9, $31
-/* 0554 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 0554 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 0558 */ andi   $t0, $a3, 0xFF
 /* 055C */ or     $a3, $t0, $zero
 /* 0560 */ jalr   $t9
 /* 0564 */ nop
 /* 0568 */ lw     $gp, 0x28($sp)
 .L56C:
-/* 056C */ lw     $t9, GOT_func_80035000($gp)
+/* 056C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0570 */ lui    $at, 0x3F80
 /* 0574 */ mtc1   $at, $f8
 /* 0578 */ lw     $t1, 0x48($sp)
@@ -463,35 +463,35 @@ glabel Lunaimar_print
 /* 05A8 */ andi   $t3, $v0, 0x20
 /* 05AC */ beqz   $t3, .L608
 /* 05B0 */ nop
-/* 05B4 */ lw     $t4, GOT_gDLL_scaledump($gp)
+/* 05B4 */ lw     $t4, GOT_gDLL_partpoints($gp)
 /* 05B8 */ addiu  $a2, $s0, 0x3E8
 /* 05BC */ sw     $a2, 0x30($sp)
 /* 05C0 */ lw     $t4, 0x0($t4)
 /* 05C4 */ or     $a0, $s1, $zero
 /* 05C8 */ addiu  $a1, $zero, 0x330
 /* 05CC */ lw     $t5, 0x0($t4)
-/* 05D0 */ lw     $t9, 0xC($t5)  # gDLL_scaledump[2]
+/* 05D0 */ lw     $t9, 0xC($t5)  # gDLL_partpoints[2]
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
 /* 05DC */ lw     $gp, 0x28($sp)
 /* 05E0 */ lw     $a2, 0x30($sp)
 /* 05E4 */ or     $a0, $s1, $zero
-/* 05E8 */ lw     $t6, GOT_gDLL_scaledump($gp)
+/* 05E8 */ lw     $t6, GOT_gDLL_partpoints($gp)
 /* 05EC */ addiu  $a1, $zero, 0x330
 /* 05F0 */ lw     $t6, 0x0($t6)
 /* 05F4 */ lw     $t7, 0x0($t6)
-/* 05F8 */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
+/* 05F8 */ lw     $t9, 0xC($t7)  # gDLL_partpoints[2]
 /* 05FC */ jalr   $t9
 /* 0600 */ nop
 /* 0604 */ lw     $gp, 0x28($sp)
 .L608:
-/* 0608 */ lw     $t8, GOT_gDLL_scaledump($gp)
+/* 0608 */ lw     $t8, GOT_gDLL_partpoints($gp)
 /* 060C */ or     $a0, $s1, $zero
 /* 0610 */ addiu  $a1, $zero, 0x32F
 /* 0614 */ lw     $t8, 0x0($t8)
 /* 0618 */ addiu  $a2, $s0, 0x3E8
 /* 061C */ lw     $t0, 0x0($t8)
-/* 0620 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
+/* 0620 */ lw     $t9, 0xC($t0)  # gDLL_partpoints[2]
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ lw     $gp, 0x28($sp)
@@ -512,7 +512,7 @@ glabel Lunaimar_free
 /* 0654 */ sw     $ra, 0x1C($sp)
 /* 0658 */ sw     $gp, 0x18($sp)
 /* 065C */ sw     $a1, 0x2C($sp)
-/* 0660 */ lw     $t9, GOT_func_80031080($gp)
+/* 0660 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0664 */ lw     $t6, 0xB8($a0)
 /* 0668 */ sw     $a0, 0x28($sp)
 /* 066C */ addiu  $a1, $zero, 0x4
@@ -596,7 +596,7 @@ glabel Lunaimar_func_700
 /* 076C */ addiu  $t1, $sp, 0x7C
 /* 0770 */ sw     $t5, 0x4($t1)
 /* 0774 */ sw     $at, 0x0($t1)
-/* 0778 */ lw     $t9, GOT_func_80023914($gp)
+/* 0778 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 077C */ jalr   $t9
 /* 0780 */ nop
 /* 0784 */ sw     $v0, 0x78($sp)
@@ -939,7 +939,7 @@ glabel Lunaimar_func_C44
 /* 0C88 */ lw     $gp, 0x30($sp)
 /* 0C8C */ or     $s1, $v0, $zero
 /* 0C90 */ or     $a0, $s0, $zero
-/* 0C94 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0C94 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0C98 */ or     $a1, $zero, $zero
 /* 0C9C */ or     $a2, $zero, $zero
 /* 0CA0 */ jalr   $t9
@@ -1029,7 +1029,7 @@ glabel Lunaimar_func_C44
 /* 0DE0 */ b      .LDFC
 /* 0DE4 */ sw     $s1, 0x2C8($s3)
 .LDE8:
-/* 0DE8 */ lw     $t9, GOT_func_80023914($gp)
+/* 0DE8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0DEC */ jalr   $t9
 /* 0DF0 */ nop
 /* 0DF4 */ lw     $gp, 0x30($sp)
@@ -1482,7 +1482,7 @@ glabel Lunaimar_func_1484
 /* 149C */ sw     $ra, 0x24($sp)
 /* 14A0 */ sw     $gp, 0x20($sp)
 /* 14A4 */ sw     $a0, 0x38($sp)
-/* 14A8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 14A8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 14AC */ addiu  $a0, $zero, 0x24
 /* 14B0 */ addiu  $a1, $zero, 0x51B
 /* 14B4 */ jalr   $t9
@@ -1508,7 +1508,7 @@ glabel Lunaimar_func_1484
 /* 1504 */ sb     $t1, 0x6($v0)
 /* 1508 */ sb     $t1, 0x7($v0)
 /* 150C */ swc1   $f16, 0x10($v0)
-/* 1510 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1510 */ lw     $t9, GOT_objCreate($gp)
 /* 1514 */ sw     $zero, 0x10($sp)
 /* 1518 */ addiu  $a3, $zero, -0x1
 /* 151C */ jalr   $t9
@@ -1628,7 +1628,7 @@ glabel Lunaimar_func_1614
 /* 16D0 */ lw     $t4, 0x14($t3)
 /* 16D4 */ bnel   $t4, $zero, .L176C
 /* 16D8 */ lw     $ra, 0x34($sp)
-/* 16DC */ lw     $t9, GOT_func_800233F4($gp)
+/* 16DC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 16E0 */ lw     $s0, 0x4C($s1)
 /* 16E4 */ addiu  $a0, $zero, 0x24
 /* 16E8 */ jalr   $t9
@@ -1655,7 +1655,7 @@ glabel Lunaimar_func_1614
 /* 173C */ sb     $t7, 0x6($v0)
 /* 1740 */ lbu    $t8, 0x7($s0)
 /* 1744 */ sb     $t8, 0x7($v0)
-/* 1748 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1748 */ lw     $t9, GOT_objCreate($gp)
 /* 174C */ sw     $zero, 0x10($sp)
 /* 1750 */ jalr   $t9
 /* 1754 */ nop
@@ -1689,7 +1689,7 @@ glabel Lunaimar_func_1780
 /* 17B8 */ lb     $v0, 0x272($s1)
 /* 17BC */ beqz   $v0, .L17E4
 /* 17C0 */ nop
-/* 17C4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 17C4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 17C8 */ addiu  $a1, $zero, 0x4
 /* 17CC */ addiu  $a2, $zero, 0x0
 /* 17D0 */ jalr   $t9
@@ -1702,7 +1702,7 @@ glabel Lunaimar_func_1780
 /* 17E8 */ or     $a0, $s0, $zero
 /* 17EC */ addiu  $t7, $zero, 0x1
 /* 17F0 */ sb     $t7, 0x25B($s1)
-/* 17F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 17F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 17F8 */ lw     $t8, 0x2C($sp)
 /* 17FC */ addiu  $a1, $zero, 0x1
 /* 1800 */ jalr   $t9
@@ -1733,13 +1733,13 @@ glabel Lunaimar_func_1780
 /* 1860 */ lwc1   $f18, %lo(ro_4)($at)
 /* 1864 */ add.s  $f4, $f16, $f18
 /* 1868 */ swc1   $f4, 0x298($s1)
-/* 186C */ lw     $t9, GOT_func_8002674C($gp)
+/* 186C */ lw     $t9, GOT_objHitsOn($gp)
 /* 1870 */ jalr   $t9
 /* 1874 */ nop
 /* 1878 */ b      .L18D8
 /* 187C */ lw     $gp, 0x20($sp)
 .L1880:
-/* 1880 */ lw     $t9, GOT_func_80026128($gp)
+/* 1880 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1884 */ addiu  $a1, $zero, 0xA
 /* 1888 */ addiu  $a2, $zero, 0x1
 /* 188C */ jalr   $t9
@@ -1752,7 +1752,7 @@ glabel Lunaimar_func_1780
 /* 18A8 */ addiu  $t7, $zero, 0x1
 /* 18AC */ or     $a0, $s0, $zero
 /* 18B0 */ sb     $t7, 0x5E($t8)
-/* 18B4 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 18B4 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 18B8 */ jalr   $t9
 /* 18BC */ nop
 /* 18C0 */ lb     $t9, 0x33A($s1)
@@ -1787,7 +1787,7 @@ glabel Lunaimar_func_18F0
 /* 1928 */ lb     $v0, 0x272($s0)
 /* 192C */ beqz   $v0, .L1954
 /* 1930 */ nop
-/* 1934 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1934 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1938 */ addiu  $a1, $zero, 0x5
 /* 193C */ addiu  $a2, $zero, 0x0
 /* 1940 */ jalr   $t9
@@ -1815,13 +1815,13 @@ glabel Lunaimar_func_18F0
 /* 1990 */ lw     $t9, 0x24($sp)
 /* 1994 */ or     $a1, $zero, $zero
 /* 1998 */ lh     $a0, 0x39E($t9)
-/* 199C */ lw     $t9, GOT_func_80014670($gp)
+/* 199C */ lw     $t9, GOT_bitTableSet($gp)
 /* 19A0 */ jalr   $t9
 /* 19A4 */ nop
 /* 19A8 */ lw     $gp, 0x18($sp)
 /* 19AC */ lw     $a0, 0x28($sp)
 /* 19B0 */ addiu  $a1, $zero, 0x4
-/* 19B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 19B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 19B8 */ addiu  $a2, $zero, 0x0
 /* 19BC */ or     $a3, $zero, $zero
 /* 19C0 */ jalr   $t9
@@ -1873,7 +1873,7 @@ glabel Lunaimar_func_19F8
 /* 1A6C */ or     $a3, $zero, $zero
 /* 1A70 */ addiu  $t9, $t9, %lo(data_C)
 /* 1A74 */ addu   $t0, $t8, $t9
-/* 1A78 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1A78 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1A7C */ lh     $a1, 0x0($t0)
 /* 1A80 */ jalr   $t9
 /* 1A84 */ nop
@@ -1881,7 +1881,7 @@ glabel Lunaimar_func_19F8
 /* 1A8C */ lw     $gp, 0x18($sp)
 /* 1A90 */ sb     $zero, 0x33A($t1)
 .L1A94:
-/* 1A94 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1A94 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1A98 */ or     $a0, $s0, $zero
 /* 1A9C */ jalr   $t9
 /* 1AA0 */ nop
@@ -1890,7 +1890,7 @@ glabel Lunaimar_func_19F8
 /* 1AAC */ addiu  $t2, $zero, 0x4
 /* 1AB0 */ sb     $t2, 0x10($t3)
 .L1AB4:
-/* 1AB4 */ lw     $t9, GOT_func_80026128($gp)
+/* 1AB4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1AB8 */ or     $a0, $s0, $zero
 /* 1ABC */ addiu  $a1, $zero, 0xA
 /* 1AC0 */ addiu  $a2, $zero, 0x1
@@ -1904,7 +1904,7 @@ glabel Lunaimar_func_19F8
 /* 1AE0 */ addiu  $t6, $zero, 0x1
 /* 1AE4 */ or     $a0, $s0, $zero
 /* 1AE8 */ sb     $t6, 0x5E($t7)
-/* 1AEC */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1AEC */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1AF0 */ jalr   $t9
 /* 1AF4 */ nop
 /* 1AF8 */ lw     $gp, 0x18($sp)
@@ -1941,7 +1941,7 @@ glabel Lunaimar_func_1B40
 /* 1B6C */ lb     $t6, 0x272($s1)
 /* 1B70 */ beqz   $t6, .L1BD4
 /* 1B74 */ nop
-/* 1B78 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1B78 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1B7C */ or     $a0, $s0, $zero
 /* 1B80 */ jalr   $t9
 /* 1B84 */ nop
@@ -1957,7 +1957,7 @@ glabel Lunaimar_func_1B40
 /* 1BAC */ lw     $gp, 0x20($sp)
 /* 1BB0 */ or     $a0, $s0, $zero
 /* 1BB4 */ or     $a1, $v0, $zero
-/* 1BB8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1BB8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1BBC */ addiu  $a2, $zero, 0x0
 /* 1BC0 */ or     $a3, $zero, $zero
 /* 1BC4 */ jalr   $t9
@@ -1965,7 +1965,7 @@ glabel Lunaimar_func_1B40
 /* 1BCC */ lw     $gp, 0x20($sp)
 /* 1BD0 */ sb     $zero, 0x33A($s1)
 .L1BD4:
-/* 1BD4 */ lw     $t9, GOT_func_80026128($gp)
+/* 1BD4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1BD8 */ or     $a0, $s0, $zero
 /* 1BDC */ addiu  $a1, $zero, 0xA
 /* 1BE0 */ addiu  $a2, $zero, 0x1
@@ -1979,7 +1979,7 @@ glabel Lunaimar_func_1B40
 /* 1C00 */ addiu  $t0, $zero, 0x1
 /* 1C04 */ or     $a0, $s0, $zero
 /* 1C08 */ sb     $t0, 0x5E($t1)
-/* 1C0C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1C0C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1C10 */ jalr   $t9
 /* 1C14 */ nop
 /* 1C18 */ lw     $gp, 0x20($sp)
@@ -2012,7 +2012,7 @@ glabel Lunaimar_func_1C48
 /* 1C7C */ nop
 /* 1C80 */ beqz   $v0, .L1CB0
 /* 1C84 */ lw     $v1, 0xB8($t6)
-/* 1C88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1C88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1C8C */ or     $a0, $t6, $zero
 /* 1C90 */ addiu  $a1, $zero, 0x3
 /* 1C94 */ addiu  $a2, $zero, 0x0
@@ -2091,7 +2091,7 @@ glabel Lunaimar_func_1D58
 /* 1DA8 */ swc1   $f0, 0x27C($s0)
 /* 1DAC */ beqz   $t8, .L1DD4
 /* 1DB0 */ swc1   $f4, 0x298($s0)
-/* 1DB4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1DB4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1DB8 */ mfc1   $a2, $f0
 /* 1DBC */ or     $a0, $s1, $zero
 /* 1DC0 */ addiu  $a1, $zero, 0x5
@@ -2300,7 +2300,7 @@ glabel Lunaimar_func_2020
 /* 20B4 */ lw     $t3, 0x4C($a0)
 /* 20B8 */ bnez   $t3, .L20D0
 /* 20BC */ nop
-/* 20C0 */ lw     $t9, GOT_func_80022338($gp)
+/* 20C0 */ lw     $t9, GOT_objDelete($gp)
 /* 20C4 */ jalr   $t9
 /* 20C8 */ nop
 /* 20CC */ lw     $gp, 0x18($sp)
@@ -2331,7 +2331,7 @@ glabel Lunaimar_func_20EC
 /* 211C */ lw     $v0, 0xB8($a2)
 /* 2120 */ or     $a1, $zero, $zero
 /* 2124 */ sb     $zero, 0x3B4($v0)
-/* 2128 */ lw     $t9, GOT_func_80014670($gp)
+/* 2128 */ lw     $t9, GOT_bitTableSet($gp)
 /* 212C */ lh     $a0, 0x39E($v0)
 /* 2130 */ sw     $v0, 0x24($sp)
 /* 2134 */ jalr   $t9
@@ -2339,7 +2339,7 @@ glabel Lunaimar_func_20EC
 /* 213C */ lw     $gp, 0x18($sp)
 /* 2140 */ lw     $v0, 0x24($sp)
 /* 2144 */ addiu  $a1, $zero, 0x1
-/* 2148 */ lw     $t9, GOT_func_80014670($gp)
+/* 2148 */ lw     $t9, GOT_bitTableSet($gp)
 /* 214C */ lh     $a0, 0x39C($v0)
 /* 2150 */ jalr   $t9
 /* 2154 */ nop

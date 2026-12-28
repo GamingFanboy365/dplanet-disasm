@@ -15,26 +15,26 @@ dll_export MMP_barrel_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8002674C, 0x10
-got_import func_80026940, 0x14
-got_import func_80026128, 0x18
+got_import objHitsOn, 0x10
+got_import objSetHitRadius, 0x14
+got_import objSetAttack, 0x18
 got_import gDLL_curves, 0x1C
 got_import mmAlloc, 0x20
-got_import func_800126E0, 0x24
+got_import queueReadFilePart, 0x24
 got_import dllLoad, 0x28
-got_import func_800053B0, 0x2C
+got_import curveMoveAdvance, 0x2C
 got_import D_8008C958, 0x30
 got_import arctan2f, 0x34
-got_import func_80023914, 0x38
-got_import func_80025F40, 0x3C
+got_import objGetPlayer, 0x38
+got_import objGetHit, 0x3C
 got_import mathRnd, 0x40
 got_import func_800267A4, 0x44
 got_import gDLL_newlfx, 0x48
-got_import func_80030EF0, 0x4C
-got_import func_80022338, 0x50
-got_import func_80035000, 0x54
-got_import func_800311E4, 0x58
-got_import func_80031080, 0x5C
+got_import objAddToGroup, 0x4C
+got_import objDelete, 0x50
+got_import objDrawModel, 0x54
+got_import objGetGroup, 0x58
+got_import objRemoveFromGroup, 0x5C
 got_import mmFree, 0x60
 got_import dllFree, 0x64
 got_import gDLL_amsfx, 0x68
@@ -89,21 +89,21 @@ glabel MMP_barrel_setup
 /* 0078 */ sw     $at, 0x0($t6)
 /* 007C */ sw     $t0, 0x4($t6)
 /* 0080 */ sw     $t1, 0x14($s1)
-/* 0084 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0084 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0088 */ or     $a0, $s0, $zero
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x28($sp)
 /* 0098 */ lw     $t2, 0x50($s0)
 /* 009C */ or     $a0, $s0, $zero
-/* 00A0 */ lw     $t9, GOT_func_80026940($gp)
+/* 00A0 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 00A4 */ lbu    $a1, 0x90($t2)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x28($sp)
 /* 00B4 */ or     $a0, $s0, $zero
 /* 00B8 */ addiu  $a1, $zero, 0x4
-/* 00BC */ lw     $t9, GOT_func_80026128($gp)
+/* 00BC */ lw     $t9, GOT_objSetAttack($gp)
 /* 00C0 */ addiu  $a2, $zero, 0x2
 /* 00C4 */ addiu  $a3, $zero, 0x1
 /* 00C8 */ jalr   $t9
@@ -183,7 +183,7 @@ glabel MMP_barrel_setup
 /* 01EC */ lw     $gp, 0x28($sp)
 /* 01F0 */ sw     $v0, 0x11C($s2)
 /* 01F4 */ or     $a0, $v0, $zero
-/* 01F8 */ lw     $t9, GOT_func_800126E0($gp)
+/* 01F8 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 01FC */ addiu  $a1, $zero, 0xC
 /* 0200 */ addiu  $a2, $zero, 0x4A38
 /* 0204 */ jalr   $t9
@@ -230,7 +230,7 @@ glabel MMP_barrel_control
 /* 0298 */ b      .L764
 /* 029C */ lw     $ra, 0x2C($sp)
 .L2A0:
-/* 02A0 */ lw     $t9, GOT_func_800053B0($gp)
+/* 02A0 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 02A4 */ lw     $a1, 0x108($s0)
 /* 02A8 */ sw     $a2, 0x44($sp)
 /* 02AC */ jalr   $t9
@@ -371,7 +371,7 @@ glabel MMP_barrel_control
 /* 04B0 */ lw     $t3, 0x54($s1)
 /* 04B4 */ bnez   $t4, .L500
 /* 04B8 */ lw     $v1, 0x48($t3)
-/* 04BC */ lw     $t9, GOT_func_80023914($gp)
+/* 04BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04C0 */ sw     $v1, 0x3C($sp)
 /* 04C4 */ jalr   $t9
 /* 04C8 */ nop
@@ -380,7 +380,7 @@ glabel MMP_barrel_control
 /* 04D4 */ or     $a0, $s1, $zero
 /* 04D8 */ beq    $v0, $v1, .L500
 /* 04DC */ or     $a1, $zero, $zero
-/* 04E0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 04E0 */ lw     $t9, GOT_objGetHit($gp)
 /* 04E4 */ or     $a2, $zero, $zero
 /* 04E8 */ or     $a3, $zero, $zero
 /* 04EC */ jalr   $t9
@@ -509,7 +509,7 @@ glabel MMP_barrel_control
 /* 06C4 */ nop
 /* 06C8 */ bc1fl  .L764
 /* 06CC */ lw     $ra, 0x2C($sp)
-/* 06D0 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 06D0 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 06D4 */ or     $a0, $s1, $zero
 /* 06D8 */ addiu  $a1, $zero, 0x31
 /* 06DC */ jalr   $t9
@@ -541,7 +541,7 @@ glabel MMP_barrel_control
 /* 0740 */ nop
 /* 0744 */ bc1fl  .L764
 /* 0748 */ lw     $ra, 0x2C($sp)
-/* 074C */ lw     $t9, GOT_func_80022338($gp)
+/* 074C */ lw     $t9, GOT_objDelete($gp)
 /* 0750 */ or     $a0, $s1, $zero
 /* 0754 */ jalr   $t9
 /* 0758 */ nop
@@ -577,7 +577,7 @@ glabel MMP_barrel_print
 /* 07B0 */ lui    $at, 0x3F80
 /* 07B4 */ bgtzl  $t7, .L7D8
 /* 07B8 */ lw     $ra, 0x24($sp)
-/* 07BC */ lw     $t9, GOT_func_80035000($gp)
+/* 07BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 07C0 */ mtc1   $at, $f18
 /* 07C4 */ sw     $t8, 0x10($sp)
 /* 07C8 */ jalr   $t9
@@ -601,7 +601,7 @@ glabel MMP_barrel_free
 /* 0800 */ sw     $gp, 0x28($sp)
 /* 0804 */ sw     $s1, 0x24($sp)
 /* 0808 */ sw     $a1, 0x4C($sp)
-/* 080C */ lw     $t9, GOT_func_800311E4($gp)
+/* 080C */ lw     $t9, GOT_objGetGroup($gp)
 /* 0810 */ lw     $s1, 0xB8($s0)
 /* 0814 */ addiu  $a0, $zero, 0x31
 /* 0818 */ jalr   $t9
@@ -616,7 +616,7 @@ glabel MMP_barrel_free
 /* 0838 */ lw     $t8, 0x40($sp)
 /* 083C */ bnel   $s0, $t7, .L864
 /* 0840 */ addiu  $v1, $v1, 0x1
-/* 0844 */ lw     $t9, GOT_func_80031080($gp)
+/* 0844 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0848 */ or     $a0, $s0, $zero
 /* 084C */ addiu  $a1, $zero, 0x31
 /* 0850 */ jalr   $t9
@@ -786,7 +786,7 @@ glabel MMP_barrel_func_940
 /* 0AAC */ sb     $t7, 0x110($s1)
 /* 0AB0 */ swc1   $f4, 0x114($s1)
 /* 0AB4 */ lw     $t8, 0x50($s0)
-/* 0AB8 */ lw     $t9, GOT_func_80026940($gp)
+/* 0AB8 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0ABC */ or     $a0, $s0, $zero
 /* 0AC0 */ lbu    $t0, 0x90($t8)
 /* 0AC4 */ sll    $t1, $t0, 18
@@ -795,7 +795,7 @@ glabel MMP_barrel_func_940
 /* 0AD0 */ lw     $gp, 0x30($sp)
 /* 0AD4 */ or     $a0, $s0, $zero
 /* 0AD8 */ addiu  $a1, $zero, 0x5
-/* 0ADC */ lw     $t9, GOT_func_80026128($gp)
+/* 0ADC */ lw     $t9, GOT_objSetAttack($gp)
 /* 0AE0 */ addiu  $a2, $zero, 0x2
 /* 0AE4 */ addiu  $a3, $zero, 0x1
 /* 0AE8 */ jalr   $t9

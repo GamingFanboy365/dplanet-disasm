@@ -194,7 +194,8 @@ glabel mtxfMul
     /* 15CE0 800150E0 00000000 */   nop
 endlabel mtxfMul
 
-glabel func_800150E4
+/* Product of two matrices whose last column is 0, 0, 0, 1. */
+glabel mtxfMulAffine
     /* 15CE4 800150E4 24880030 */  addiu      $t0, $a0, 0x30
   .L800150E8:
     /* 15CE8 800150E8 C4850000 */  lwc1       $f5, 0x0($a0)
@@ -268,9 +269,10 @@ glabel func_800150E4
     /* 15DF8 800151F8 46107480 */  add.s      $f18, $f14, $f16
     /* 15DFC 800151FC 03E00008 */  jr         $ra
     /* 15E00 80015200 E4D20008 */   swc1      $f18, 0x8($a2)
-endlabel func_800150E4
+endlabel mtxfMulAffine
 
-glabel func_80015204
+/* mtxfMulAffine without the translation row. */
+glabel mtxfMulNoTranslate
     /* 15E04 80015204 24880030 */  addiu      $t0, $a0, 0x30
   .L80015208:
     /* 15E08 80015208 C4850000 */  lwc1       $f5, 0x0($a0)
@@ -309,7 +311,7 @@ glabel func_80015204
     /* 15E8C 8001528C 00000000 */   nop
     /* 15E90 80015290 03E00008 */  jr         $ra
     /* 15E94 80015294 00000000 */   nop
-endlabel func_80015204
+endlabel mtxfMulNoTranslate
 
 /* DKR 93%. */
 glabel mtxfToMtx
@@ -354,7 +356,8 @@ glabel mtxfToMtx
     /* 15F2C 8001532C 00000000 */   nop
 endlabel mtxfToMtx
 
-glabel func_80015330
+/* mtxfToMtx with a fixed last column. */
+glabel mtxfToMtxAffine
     /* 15F30 80015330 3C014780 */  lui        $at, (0x47800000 >> 16)
     /* 15F34 80015334 44816800 */  mtc1       $at, $f13
     /* 15F38 80015338 C4800000 */  lwc1       $f0, 0x0($a0)
@@ -460,9 +463,10 @@ glabel func_80015330
     /* 160C8 800154C8 000C6402 */  srl        $t4, $t4, 16
     /* 160CC 800154CC 03E00008 */  jr         $ra
     /* 160D0 800154D0 A4AC001C */   sh        $t4, 0x1C($a1)
-endlabel func_80015330
+endlabel mtxfToMtxAffine
 
-glabel func_800154D4
+/* Fixed-point matrix from the translation of a float matrix only. */
+glabel mtxfTranslationToMtx
     /* 160D4 800154D4 3C014780 */  lui        $at, (0x47800000 >> 16)
     /* 160D8 800154D8 44816800 */  mtc1       $at, $f13
     /* 160DC 800154DC C4800030 */  lwc1       $f0, 0x30($a0)
@@ -507,7 +511,7 @@ glabel func_800154D4
     /* 16178 80015578 000C6402 */  srl        $t4, $t4, 16
     /* 1617C 8001557C 03E00008 */  jr         $ra
     /* 16180 80015580 A4AC001C */   sh        $t4, 0x1C($a1)
-endlabel func_800154D4
+endlabel mtxfTranslationToMtx
 
 glabel func_80015584
     /* 16184 80015584 3C018009 */  lui        $at, %hi(D_8008CA84)
@@ -735,7 +739,8 @@ glabel mtxfFromTransform
     /* 16488 80015888 00000000 */   nop
 endlabel mtxfFromTransform
 
-glabel func_8001588C
+/* Multiplies row 1 of a matrix by a factor. */
+glabel mtxfScaleY
     /* 1648C 8001588C 44859000 */  mtc1       $a1, $f18
     /* 16490 80015890 C4900010 */  lwc1       $f16, 0x10($a0)
     /* 16494 80015894 46128402 */  mul.s      $f16, $f16, $f18
@@ -747,7 +752,7 @@ glabel func_8001588C
     /* 164AC 800158AC 46128402 */  mul.s      $f16, $f16, $f18
     /* 164B0 800158B0 03E00008 */  jr         $ra
     /* 164B4 800158B4 E4900018 */   swc1      $f16, 0x18($a0)
-endlabel func_8001588C
+endlabel mtxfScaleY
 
 /* DKR 100%. */
 glabel mtxfTranslateY
@@ -953,10 +958,11 @@ glabel mtxfFromRotation
     /* 167B4 80015BB4 00000000 */   nop
 endlabel mtxfFromRotation
 
-glabel func_80015BB8
+/* Assembly: takes sine and cosine of an angle and mixes rows 0 and 2 of a matrix. */
+glabel mtxfPreRotateY
     /* 167B8 80015BB8 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 167BC 80015BBC FFBF0000 */  sd         $ra, 0x0($sp)
-    /* 167C0 80015BC0 0C0058BE */  jal        func_800162F8
+    /* 167C0 80015BC0 0C0058BE */  jal        sinTable
     /* 167C4 80015BC4 00000000 */   nop
     /* 167C8 80015BC8 0C0058BD */  jal        func_800162F4
     /* 167CC 80015BCC 46000046 */   mov.s     $f1, $f0
@@ -1000,7 +1006,7 @@ glabel func_80015BB8
     /* 16864 80015C64 27BD0008 */  addiu      $sp, $sp, 0x8
     /* 16868 80015C68 03E00008 */  jr         $ra
     /* 1686C 80015C6C 00000000 */   nop
-endlabel func_80015BB8
+endlabel mtxfPreRotateY
 
 /* Handwritten function */
 
@@ -1441,7 +1447,8 @@ glabel sins2
     /* 16E18 80016218 00000000 */   nop
 endlabel sins2
 
-glabel func_8001621C
+/* Distance of two points. */
+glabel vec3fDistance
     /* 16E1C 8001621C C4800000 */  lwc1       $f0, 0x0($a0)
     /* 16E20 80016220 C4A10000 */  lwc1       $f1, 0x0($a1)
     /* 16E24 80016224 C4820004 */  lwc1       $f2, 0x4($a0)
@@ -1458,9 +1465,10 @@ glabel func_8001621C
     /* 16E50 80016250 46040000 */  add.s      $f0, $f0, $f4
     /* 16E54 80016254 03E00008 */  jr         $ra
     /* 16E58 80016258 46000004 */   sqrt.s    $f0, $f0
-endlabel func_8001621C
+endlabel vec3fDistance
 
-glabel func_8001625C
+/* Squared distance of two points. */
+glabel vec3fDistanceSquared
     /* 16E5C 8001625C C4800000 */  lwc1       $f0, 0x0($a0)
     /* 16E60 80016260 C4A10000 */  lwc1       $f1, 0x0($a1)
     /* 16E64 80016264 C4820004 */  lwc1       $f2, 0x4($a0)
@@ -1476,9 +1484,10 @@ glabel func_8001625C
     /* 16E8C 8001628C 46042102 */  mul.s      $f4, $f4, $f4
     /* 16E90 80016290 03E00008 */  jr         $ra
     /* 16E94 80016294 46040000 */   add.s     $f0, $f0, $f4
-endlabel func_8001625C
+endlabel vec3fDistanceSquared
 
-glabel func_80016298
+/* Distance on the ground plane. */
+glabel vec3fDistanceXZ
     /* 16E98 80016298 C4800000 */  lwc1       $f0, 0x0($a0)
     /* 16E9C 8001629C C4A10000 */  lwc1       $f1, 0x0($a1)
     /* 16EA0 800162A0 C4840008 */  lwc1       $f4, 0x8($a0)
@@ -1491,9 +1500,10 @@ glabel func_80016298
     /* 16EBC 800162BC 46040000 */  add.s      $f0, $f0, $f4
     /* 16EC0 800162C0 03E00008 */  jr         $ra
     /* 16EC4 800162C4 46000004 */   sqrt.s    $f0, $f0
-endlabel func_80016298
+endlabel vec3fDistanceXZ
 
-glabel func_800162C8
+/* Squared distance on the ground plane. */
+glabel vec3fDistanceSquaredXZ
     /* 16EC8 800162C8 C4800000 */  lwc1       $f0, 0x0($a0)
     /* 16ECC 800162CC C4A10000 */  lwc1       $f1, 0x0($a1)
     /* 16ED0 800162D0 C4840008 */  lwc1       $f4, 0x8($a0)
@@ -1505,7 +1515,7 @@ glabel func_800162C8
     /* 16EE8 800162E8 46042102 */  mul.s      $f4, $f4, $f4
     /* 16EEC 800162EC 03E00008 */  jr         $ra
     /* 16EF0 800162F0 46040000 */   add.s     $f0, $f0, $f4
-endlabel func_800162C8
+endlabel vec3fDistanceSquaredXZ
 
 glabel func_800162F4
     /* 16EF4 800162F4 24844000 */  addiu      $a0, $a0, 0x4000
@@ -1513,7 +1523,8 @@ endlabel func_800162F4
 
 /* Handwritten function */
 
-glabel func_800162F8
+/* Sine as a float from a table of a quarter turn (0x8008D290). */
+glabel sinTable
     /* 16EF8 800162F8 3C0A8009 */  lui        $t2, %hi(D_8008D290)
     /* 16EFC 800162FC 00044102 */  srl        $t0, $a0, 4
     /* 16F00 80016300 30894000 */  andi       $t1, $a0, 0x4000
@@ -1537,11 +1548,12 @@ glabel func_800162F8
   .L80016340:
     /* 16F40 80016340 03E00008 */  jr         $ra
     /* 16F44 80016344 00000000 */   nop
-endlabel func_800162F8
+endlabel sinTable
 
 /* Handwritten function */
 
-glabel func_80016348
+/* Angle of x and y from a table of 1024 entries (0x8008E294). */
+glabel arctan2Table
     /* 16F48 80016348 44800000 */  mtc1       $zero, $f0
     /* 16F4C 8001634C 24020000 */  addiu      $v0, $zero, 0x0
     /* 16F50 80016350 46006032 */  c.eq.s     $f12, $f0
@@ -1613,11 +1625,12 @@ glabel func_80016348
   .L8001643C:
     /* 1703C 8001643C 03E00008 */  jr         $ra
     /* 17040 80016440 00000000 */   nop
-endlabel func_80016348
+endlabel arctan2Table
 
 /* Handwritten function */
 
-glabel func_80016444
+/* Shortest difference of two 16-bit angles. */
+glabel angleDiff
     /* 17044 80016444 00A41022 */  sub        $v0, $a1, $a0 /* handwritten instruction */
     /* 17048 80016448 34018000 */  ori        $at, $zero, 0x8000
     /* 1704C 8001644C 0041082A */  slt        $at, $v0, $at
@@ -1634,7 +1647,7 @@ glabel func_80016444
   .L80016474:
     /* 17074 80016474 03E00008 */  jr         $ra
     /* 17078 80016478 00481020 */   add       $v0, $v0, $t0 /* handwritten instruction */
-endlabel func_80016444
+endlabel angleDiff
 
 glabel func_8001647C
     /* 1707C 8001647C 4600638F */  floor.w.s  $f14, $f12

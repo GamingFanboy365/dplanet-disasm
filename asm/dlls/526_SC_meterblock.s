@@ -15,10 +15,10 @@ dll_export SC_meterblock_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word SC_meterblock_setup
     .word SC_meterblock_control
@@ -58,7 +58,7 @@ glabel SC_meterblock_setup
 /* 0050 */ cvt.s.w $f8, $f6
 /* 0054 */ div.s  $f10, $f4, $f8
 /* 0058 */ swc1   $f10, 0x8($v1)
-/* 005C */ lw     $t9, GOT_func_800147EC($gp)
+/* 005C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0060 */ lh     $a0, 0x20($a1)
 /* 0064 */ sw     $a2, 0x28($sp)
 /* 0068 */ jalr   $t9
@@ -80,7 +80,7 @@ glabel SC_meterblock_setup
 /* 00A8 */ mul.s  $f4, $f18, $f6
 /* 00AC */ add.s  $f10, $f8, $f4
 /* 00B0 */ swc1   $f10, 0x10($a2)
-/* 00B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 00B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
 /* 00C0 */ lw     $gp, 0x18($sp)
@@ -101,14 +101,14 @@ glabel SC_meterblock_control
 /* 00F0 */ sw     $gp, 0x30($sp)
 /* 00F4 */ sw     $s1, 0x28($sp)
 /* 00F8 */ sw     $s0, 0x24($sp)
-/* 00FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0100 */ lw     $s1, 0x4C($s2)
 /* 0104 */ lw     $s0, 0xB8($s2)
 /* 0108 */ jalr   $t9
 /* 010C */ lh     $a0, 0x1E($s1)
 /* 0110 */ beqz   $v0, .L228
 /* 0114 */ lw     $gp, 0x30($sp)
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ lh     $a0, 0x1C($s1)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
@@ -119,13 +119,13 @@ glabel SC_meterblock_control
 /* 0138 */ slt    $at, $t6, $t7
 /* 013C */ beql   $at, $zero, .L22C
 /* 0140 */ lw     $ra, 0x34($sp)
-/* 0144 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0144 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0148 */ addiu  $a0, $zero, 0x642
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ beqz   $v0, .L228
 /* 0158 */ lw     $gp, 0x30($sp)
-/* 015C */ lw     $t9, GOT_func_80014670($gp)
+/* 015C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0160 */ addiu  $a0, $zero, 0x642
 /* 0164 */ or     $a1, $zero, $zero
 /* 0168 */ jalr   $t9
@@ -133,7 +133,7 @@ glabel SC_meterblock_control
 /* 0170 */ lw     $gp, 0x30($sp)
 /* 0174 */ lh     $a0, 0x20($s1)
 /* 0178 */ lh     $a1, 0xC($s0)
-/* 017C */ lw     $t9, GOT_func_80014670($gp)
+/* 017C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lwc1   $f4, 0x10($s2)
@@ -165,13 +165,13 @@ glabel SC_meterblock_control
 /* 01F0 */ lw     $gp, 0x30($sp)
 /* 01F4 */ addiu  $a0, $zero, 0x647
 /* 01F8 */ addiu  $a1, $zero, 0x1
-/* 01FC */ lw     $t9, GOT_func_80014670($gp)
+/* 01FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ b      .L228
 /* 020C */ lw     $gp, 0x30($sp)
 .L210:
-/* 0210 */ lw     $t9, GOT_func_80014670($gp)
+/* 0210 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0214 */ addiu  $a0, $zero, 0x647
 /* 0218 */ or     $a1, $zero, $zero
 /* 021C */ jalr   $t9
@@ -205,7 +205,7 @@ glabel SC_meterblock_print
 /* 026C */ lui    $at, 0x3F80
 /* 0270 */ beql   $t6, $zero, .L294
 /* 0274 */ lw     $ra, 0x24($sp)
-/* 0278 */ lw     $t9, GOT_func_80035000($gp)
+/* 0278 */ lw     $t9, GOT_objDrawModel($gp)
 /* 027C */ mtc1   $at, $f18
 /* 0280 */ sw     $t7, 0x10($sp)
 /* 0284 */ jalr   $t9
@@ -229,7 +229,7 @@ glabel SC_meterblock_free
 /* 02BC */ or     $a2, $a0, $zero
 /* 02C0 */ lw     $v0, 0x4C($a2)
 /* 02C4 */ lw     $v1, 0xB8($a2)
-/* 02C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02CC */ lh     $a0, 0x20($v0)
 /* 02D0 */ lh     $a1, 0xC($v1)
 /* 02D4 */ jalr   $t9

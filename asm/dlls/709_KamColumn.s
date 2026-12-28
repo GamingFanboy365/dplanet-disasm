@@ -15,12 +15,12 @@ dll_export KamColumn_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800323C4, 0x10
-got_import func_800147EC, 0x14
+got_import objFindNearestById, 0x10
+got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
-got_import func_800162F8, 0x1C
+got_import sinTable, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word KamColumn_setup
     .word KamColumn_control
@@ -76,7 +76,7 @@ glabel KamColumn_control
 /* 0088 */ sw     $ra, 0x2C($sp)
 /* 008C */ sw     $gp, 0x28($sp)
 /* 0090 */ lw     $at, GOT_ro($gp)
-/* 0094 */ lw     $t9, GOT_func_800323C4($gp)
+/* 0094 */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0098 */ or     $a0, $s0, $zero
 /* 009C */ lwc1   $f4, %lo(ro_0)($at)
 /* 00A0 */ addiu  $a1, $zero, 0x4D9
@@ -94,7 +94,7 @@ glabel KamColumn_control
 /* 00D0 */ b      .LD8
 /* 00D4 */ addiu  $a0, $zero, 0x7E4
 .LD8:
-/* 00D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00DC */ sw     $v1, 0x44($sp)
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
@@ -132,7 +132,7 @@ glabel KamColumn_control
 /* 0160 */ sh     $t5, 0x0($v1)
 /* 0164 */ lh     $a0, 0x0($v1)
 .L168:
-/* 0168 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0168 */ lw     $t9, GOT_sinTable($gp)
 /* 016C */ lwc1   $f2, 0x10($s0)
 /* 0170 */ sw     $v1, 0x44($sp)
 /* 0174 */ jalr   $t9
@@ -247,7 +247,7 @@ glabel KamColumn_print
 /* 02FC */ lui    $at, 0x3F80
 /* 0300 */ beql   $t6, $zero, .L324
 /* 0304 */ lw     $ra, 0x24($sp)
-/* 0308 */ lw     $t9, GOT_func_80035000($gp)
+/* 0308 */ lw     $t9, GOT_objDrawModel($gp)
 /* 030C */ mtc1   $at, $f18
 /* 0310 */ sw     $t7, 0x10($sp)
 /* 0314 */ jalr   $t9

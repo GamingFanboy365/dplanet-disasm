@@ -15,11 +15,11 @@ dll_export DFP_PerchSwitch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
 got_import gDLL_animseq, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80014670, 0x20
+got_import bitTableSet, 0x20
 dll_gp_relocs
     .word DFP_PerchSwitch_setup
     .word DFP_PerchSwitch_control
@@ -59,7 +59,7 @@ glabel DFP_PerchSwitch_setup
 /* 0058 */ sh     $t9, 0x58($v0)
 .L5C:
 /* 005C */ lw     $t0, 0xB8($a2)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ sw     $t0, 0x24($sp)
 /* 0068 */ lh     $a0, 0x1E($a1)
 /* 006C */ sw     $a2, 0x28($sp)
@@ -69,7 +69,7 @@ glabel DFP_PerchSwitch_setup
 /* 007C */ lw     $gp, 0x18($sp)
 /* 0080 */ lw     $a1, 0x2C($sp)
 /* 0084 */ sb     $v0, 0x1($t1)
-/* 0088 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0088 */ lw     $t9, GOT_bitTableGet($gp)
 /* 008C */ lh     $a0, 0x20($a1)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
@@ -95,7 +95,7 @@ glabel DFP_PerchSwitch_control
 /* 00D8 */ addiu  $sp, $sp, -0x40
 /* 00DC */ sw     $ra, 0x2C($sp)
 /* 00E0 */ sw     $gp, 0x28($sp)
-/* 00E4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 00E4 */ lw     $t9, GOT_objGetHit($gp)
 /* 00E8 */ lw     $t6, 0x4C($a0)
 /* 00EC */ sw     $a0, 0x40($sp)
 /* 00F0 */ addiu  $a1, $sp, 0x34
@@ -106,14 +106,14 @@ glabel DFP_PerchSwitch_control
 /* 0104 */ addiu  $at, $zero, 0xF
 /* 0108 */ beq    $v0, $at, .L128
 /* 010C */ lw     $gp, 0x28($sp)
-/* 0110 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0110 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0114 */ addiu  $a0, $zero, 0x8C7
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ beqz   $v0, .L1D8
 /* 0124 */ lw     $gp, 0x28($sp)
 .L128:
-/* 0128 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0128 */ lw     $t9, GOT_bitTableGet($gp)
 /* 012C */ lw     $t7, 0x3C($sp)
 /* 0130 */ jalr   $t9
 /* 0134 */ lh     $a0, 0x1E($t7)
@@ -145,14 +145,14 @@ glabel DFP_PerchSwitch_control
 /* 019C */ lw     $gp, 0x28($sp)
 /* 01A0 */ lw     $t2, 0x3C($sp)
 /* 01A4 */ addiu  $a1, $zero, 0x1
-/* 01A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01AC */ lh     $a0, 0x20($t2)
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x28($sp)
 /* 01BC */ lw     $t3, 0x3C($sp)
 /* 01C0 */ addiu  $a1, $zero, 0x1
-/* 01C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C8 */ lh     $a0, 0x1E($t3)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop

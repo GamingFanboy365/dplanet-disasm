@@ -15,28 +15,28 @@ dll_export DFSH_LaserBeam_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
+got_import objAllocMessages, 0x10
 got_import mathRnd, 0x14
 got_import dllLoad, 0x18
 got_import func_8003CD7C, 0x1C
 got_import D_8008C950, 0x20
-got_import func_800147EC, 0x24
+got_import bitTableGet, 0x24
 got_import gDLL_amsfx, 0x28
 got_import D_8008C958, 0x2C
 got_import sinCosF_B, 0x30
 got_import sinCosF_A, 0x34
-got_import func_80023914, 0x38
+got_import objGetPlayer, 0x38
 got_import gDLL_modgfx, 0x3C
 got_import gDLL_partfx, 0x40
-got_import func_8003168C, 0x44
-got_import func_80014670, 0x48
-got_import func_800032C4, 0x4C
-got_import func_80041328, 0x50
-got_import func_8003E18C, 0x54
+got_import objSendMessage, 0x44
+got_import bitTableSet, 0x48
+got_import camPushTransform, 0x4C
+got_import dlSetPrimColour, 0x50
+got_import texSetup, 0x54
 got_import bcopy, 0x58
-got_import func_800418E8, 0x5C
+got_import dlTriangles, 0x5C
 got_import dllFree, 0x60
-got_import func_8003DA40, 0x64
+got_import texFree, 0x64
 dll_gp_relocs
     .word DFSH_LaserBeam_setup
     .word DFSH_LaserBeam_control
@@ -70,7 +70,7 @@ glabel DFSH_LaserBeam_setup
 /* 0038 */ sw     $s0, 0x14($sp)
 /* 003C */ sw     $a0, 0x20($sp)
 /* 0040 */ sw     $a1, 0x24($sp)
-/* 0044 */ lw     $t9, GOT_func_80031620($gp)
+/* 0044 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0048 */ lw     $s0, 0xB8($a2)
 /* 004C */ sw     $a2, 0x20($sp)
 /* 0050 */ or     $a0, $a2, $zero
@@ -138,7 +138,7 @@ glabel DFSH_LaserBeam_control
 /* 0138 */ lbu    $t7, 0x0($t7)
 /* 013C */ subu   $t8, $t6, $t7
 /* 0140 */ sh     $t8, 0x30($s0)
-/* 0144 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0144 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0148 */ lh     $a0, 0x1E($v0)
 /* 014C */ sw     $a1, 0x70($sp)
 /* 0150 */ jalr   $t9
@@ -364,7 +364,7 @@ glabel DFSH_LaserBeam_control
 /* 0494 */ lwc1   $f4, 0x14($v0)
 /* 0498 */ lw     $gp, 0x28($sp)
 /* 049C */ mul.s  $f10, $f6, $f8
-/* 04A0 */ lw     $t9, GOT_func_80023914($gp)
+/* 04A0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04A4 */ mul.s  $f6, $f4, $f0
 /* 04A8 */ add.s  $f8, $f10, $f6
 /* 04AC */ neg.s  $f4, $f8
@@ -438,7 +438,7 @@ glabel DFSH_LaserBeam_control
 /* 05A8 */ sb     $t3, 0x28($s0)
 /* 05AC */ sb     $t4, 0x28($s0)
 .L5B0:
-/* 05B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05B4 */ lw     $t5, 0x6C($sp)
 /* 05B8 */ jalr   $t9
 /* 05BC */ lh     $a0, 0x1E($t5)
@@ -600,7 +600,7 @@ glabel DFSH_LaserBeam_control
 /* 0810 */ lw     $gp, 0x28($sp)
 /* 0814 */ or     $v1, $zero, $zero
 .L818:
-/* 0818 */ lw     $t9, GOT_func_80023914($gp)
+/* 0818 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 081C */ sw     $v1, 0x30($sp)
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
@@ -645,7 +645,7 @@ glabel DFSH_LaserBeam_control
 /* 08C0 */ bnel   $v1, $at, .L8E4
 /* 08C4 */ addiu  $t5, $zero, 0x14
 .L8C8:
-/* 08C8 */ lw     $t9, GOT_func_8003168C($gp)
+/* 08C8 */ lw     $t9, GOT_objSendMessage($gp)
 /* 08CC */ lw     $a0, 0x34($sp)
 /* 08D0 */ addiu  $a2, $s0, 0x34
 /* 08D4 */ jalr   $t9
@@ -656,7 +656,7 @@ glabel DFSH_LaserBeam_control
 /* 08E4 */ b      .L904
 /* 08E8 */ sb     $t5, 0x2B($s0)
 .L8EC:
-/* 08EC */ lw     $t9, GOT_func_80014670($gp)
+/* 08EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 08F0 */ addiu  $a0, $zero, 0x468
 /* 08F4 */ addiu  $a1, $zero, 0x1
 /* 08F8 */ jalr   $t9
@@ -760,7 +760,7 @@ glabel DFSH_LaserBeam_print
 /* 0A58 */ sh     $t8, 0x46($sp)
 /* 0A5C */ lh     $t9, 0x4($s0)
 /* 0A60 */ sh     $t9, 0x48($sp)
-/* 0A64 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0A64 */ lw     $t9, GOT_camPushTransform($gp)
 /* 0A68 */ lwc1   $f10, 0x20($s1)
 /* 0A6C */ sw     $zero, 0x14($sp)
 /* 0A70 */ swc1   $f16, 0x10($sp)
@@ -775,7 +775,7 @@ glabel DFSH_LaserBeam_print
 /* 0A94 */ lw     $gp, 0x30($sp)
 /* 0A98 */ addiu  $t5, $zero, 0xFF
 /* 0A9C */ sw     $t5, 0x10($sp)
-/* 0AA0 */ lw     $t9, GOT_func_80041328($gp)
+/* 0AA0 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0AA4 */ or     $a0, $s2, $zero
 /* 0AA8 */ addiu  $a1, $zero, 0xFF
 /* 0AAC */ mul.s  $f10, $f6, $f8
@@ -788,7 +788,7 @@ glabel DFSH_LaserBeam_print
 /* 0AC8 */ lw     $gp, 0x30($sp)
 /* 0ACC */ lw     $t6, 0x40($sp)
 /* 0AD0 */ lw     $a1, 0x0($s1)
-/* 0AD4 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 0AD4 */ lw     $t9, GOT_texSetup($gp)
 /* 0AD8 */ lui    $a3, 0x8000
 /* 0ADC */ addiu  $t7, $zero, 0x1
 /* 0AE0 */ sw     $t7, 0x18($sp)
@@ -821,7 +821,7 @@ glabel DFSH_LaserBeam_print
 /* 0B4C */ lw     $t5, 0x0($t4)
 /* 0B50 */ addu   $t6, $t5, $at
 /* 0B54 */ sw     $t6, 0x4($a3)
-/* 0B58 */ lw     $t9, GOT_func_800418E8($gp)
+/* 0B58 */ lw     $t9, GOT_dlTriangles($gp)
 /* 0B5C */ or     $a0, $s2, $zero
 /* 0B60 */ lw     $a1, 0x0($s0)
 /* 0B64 */ jalr   $t9
@@ -952,7 +952,7 @@ glabel DFSH_LaserBeam_free
 /* 0D44 */ lw     $a0, 0x0($t2)
 /* 0D48 */ beql   $a0, $zero, .LD64
 /* 0D4C */ lw     $t3, 0x24($sp)
-/* 0D50 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0D50 */ lw     $t9, GOT_texFree($gp)
 /* 0D54 */ jalr   $t9
 /* 0D58 */ nop
 /* 0D5C */ lw     $gp, 0x18($sp)

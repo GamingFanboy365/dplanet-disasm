@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80000860
+/* Reads one 0x60-byte record of ENVFXACT.bin (file 0x49) and hands it to newclouds, newfog, newday or minic by its type byte. */
+glabel envFxActionStart
     /* 1460 80000860 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 1464 80000864 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 1468 80000868 AFB00020 */  sw         $s0, 0x20($sp)
@@ -25,7 +26,7 @@ glabel func_80000860
     /* 149C 8000089C 01C67023 */  subu       $t6, $t6, $a2
     /* 14A0 800008A0 000E3140 */  sll        $a2, $t6, 5
     /* 14A4 800008A4 24050049 */  addiu      $a1, $zero, 0x49
-    /* 14A8 800008A8 0C0049B8 */  jal        func_800126E0
+    /* 14A8 800008A8 0C0049B8 */  jal        queueReadFilePart
     /* 14AC 800008AC 24070060 */   addiu     $a3, $zero, 0x60
     /* 14B0 800008B0 1200003D */  beqz       $s0, .L800009A8
     /* 14B4 800008B4 97A30032 */   lhu       $v1, 0x32($sp)
@@ -102,9 +103,10 @@ glabel func_80000860
     /* 15BC 800009BC 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 15C0 800009C0 03E00008 */  jr         $ra
     /* 15C4 800009C4 00000000 */   nop
-endlabel func_80000860
+endlabel envFxActionStart
 
-glabel func_800009C8
+/* Same as envFxActionStart, but clears field 0x2A of fog records. */
+glabel envFxActionStartNoFade
     /* 15C8 800009C8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 15CC 800009CC AFBF0024 */  sw         $ra, 0x24($sp)
     /* 15D0 800009D0 AFB00020 */  sw         $s0, 0x20($sp)
@@ -123,7 +125,7 @@ glabel func_800009C8
     /* 1604 80000A04 01C67023 */  subu       $t6, $t6, $a2
     /* 1608 80000A08 000E3140 */  sll        $a2, $t6, 5
     /* 160C 80000A0C 24050049 */  addiu      $a1, $zero, 0x49
-    /* 1610 80000A10 0C0049B8 */  jal        func_800126E0
+    /* 1610 80000A10 0C0049B8 */  jal        queueReadFilePart
     /* 1614 80000A14 24070060 */   addiu     $a3, $zero, 0x60
     /* 1618 80000A18 1200003E */  beqz       $s0, .L80000B14
     /* 161C 80000A1C 97A30032 */   lhu       $v1, 0x32($sp)
@@ -201,7 +203,7 @@ glabel func_800009C8
     /* 1728 80000B28 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 172C 80000B2C 03E00008 */  jr         $ra
     /* 1730 80000B30 00000000 */   nop
-endlabel func_800009C8
+endlabel envFxActionStartNoFade
     /* 1734 80000B34 00000000 */  nop
     /* 1738 80000B38 00000000 */  nop
     /* 173C 80000B3C 00000000 */  nop

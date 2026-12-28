@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   menu_charselect_ctor
 dll_dtor   menu_charselect_dtor
-dll_export menu_charselect_func_224  # 0
+dll_export menuCharselectUpdate  # 0
 dll_export menu_charselect_func_42C  # 1
-dll_export menu_charselect_func_434  # 2
+dll_export menuCharselectDraw  # 2
 dll_header_end
 
 dll_got
@@ -17,26 +17,26 @@ got_import gDLL_picmenu, 0x18
 got_import bcopy, 0x1C
 got_import func_80010078, 0x20
 got_import gDLL_gameplay, 0x24
-got_import func_8000F404, 0x28
-got_import func_8005D6C8, 0x2C
+got_import menuRequest, 0x28
+got_import viGetSize, 0x2C
 got_import fontSetWindowCoords, 0x30
-got_import func_8000E7D8, 0x34
-got_import func_8000DB50, 0x38
+got_import fontClearWindow, 0x34
+got_import fontSetWindowFont, 0x38
 got_import func_8003825C, 0x3C
 got_import fontSetWindowTextColour, 0x40
-got_import func_8000E49C, 0x44
-got_import func_80010158, 0x48
-got_import func_800382AC, 0x4C
-got_import func_8000EF18, 0x50
+got_import fontAddText, 0x44
+got_import menuGetBounds, 0x48
+got_import texDrawRectRows, 0x4C
+got_import fontDrawWindow, 0x50
 got_import mmFree, 0x54
-got_import func_8003DA40, 0x58
+got_import texFree, 0x58
 dll_gp_relocs
     .word menu_charselect_ctor
     .word menu_charselect_dtor
-    .word menu_charselect_func_224
-    .word menu_charselect_func_434
-    .word menu_charselect_func_85C
-    .word menu_charselect_func_8DC
+    .word menuCharselectUpdate
+    .word menuCharselectDraw
+    .word menuCharselectFree
+    .word menuCharselectDrawName
 dll_data_relocs
 dll_got_end
 
@@ -179,7 +179,7 @@ glabel menu_charselect_dtor
 /* 01F8 */ sw     $gp, 0x18($sp)
 /* 01FC */ sw     $a0, 0x20($sp)
 /* 0200 */ lw     $t9, GOT_text($gp)
-/* 0204 */ addiu  $t9, $t9, %lo(menu_charselect_func_85C)
+/* 0204 */ addiu  $t9, $t9, %lo(menuCharselectFree)
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ lw     $gp, 0x18($sp)
@@ -188,8 +188,9 @@ glabel menu_charselect_dtor
 /* 021C */ jr     $ra
 /* 0220 */ nop
 
+# Per frame: adds or deletes letters; the last entry starts the game.
 # export 0
-glabel menu_charselect_func_224
+glabel menuCharselectUpdate
 /* 0224 */ lui    $gp, 0x0
 /* 0228 */ ori    $gp, $gp, 0x0
 /* 022C */ nop
@@ -303,7 +304,7 @@ glabel menu_charselect_func_224
 /* 03C8 */ nop
 /* 03CC */ lw     $gp, 0x18($sp)
 /* 03D0 */ addiu  $a0, $zero, 0x5
-/* 03D4 */ lw     $t9, GOT_func_8000F404($gp)
+/* 03D4 */ lw     $t9, GOT_menuRequest($gp)
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
 /* 03E0 */ lw     $gp, 0x18($sp)
@@ -333,8 +334,9 @@ glabel menu_charselect_func_42C
 /* 042C */ jr     $ra
 /* 0430 */ nop
 
+# Draws background, letters and name.
 # export 2
-glabel menu_charselect_func_434
+glabel menuCharselectDraw
 /* 0434 */ lui    $gp, 0x0
 /* 0438 */ ori    $gp, $gp, 0x0
 /* 043C */ nop
@@ -344,12 +346,12 @@ glabel menu_charselect_func_434
 /* 044C */ sw     $a0, 0x48($sp)
 /* 0450 */ sw     $a1, 0x4C($sp)
 /* 0454 */ sw     $a2, 0x50($sp)
-/* 0458 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0458 */ lw     $t9, GOT_viGetSize($gp)
 /* 045C */ jalr   $t9
 /* 0460 */ nop
 /* 0464 */ lw     $gp, 0x28($sp)
 /* 0468 */ sw     $v0, 0x30($sp)
-/* 046C */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 046C */ lw     $t9, GOT_viGetSize($gp)
 /* 0470 */ jalr   $t9
 /* 0474 */ nop
 /* 0478 */ lw     $gp, 0x28($sp)
@@ -365,13 +367,13 @@ glabel menu_charselect_func_434
 /* 04A0 */ or     $a2, $zero, $zero
 /* 04A4 */ lw     $gp, 0x28($sp)
 /* 04A8 */ addiu  $a0, $zero, 0x1
-/* 04AC */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 04AC */ lw     $t9, GOT_fontClearWindow($gp)
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
 /* 04B8 */ lw     $gp, 0x28($sp)
 /* 04BC */ addiu  $a0, $zero, 0x1
 /* 04C0 */ addiu  $a1, $zero, 0x4
-/* 04C4 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 04C4 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x28($sp)
@@ -407,7 +409,7 @@ glabel menu_charselect_func_434
 /* 0548 */ addiu  $t4, $zero, 0x1
 /* 054C */ addiu  $t5, $zero, 0x4
 /* 0550 */ lw     $t2, GOT_data($gp)
-/* 0554 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0554 */ lw     $t9, GOT_fontAddText($gp)
 /* 0558 */ addiu  $a0, $zero, 0x1
 /* 055C */ lw     $t2, %lo(data_708)($t2)
 /* 0560 */ addiu  $a1, $zero, 0x140
@@ -438,7 +440,7 @@ glabel menu_charselect_func_434
 /* 05C4 */ addiu  $a2, $zero, 0x44
 /* 05C8 */ lw     $t9, 0x8($t8)
 /* 05CC */ lw     $a3, 0x78($t9)
-/* 05D0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 05D0 */ lw     $t9, GOT_fontAddText($gp)
 /* 05D4 */ sw     $t1, 0x14($sp)
 /* 05D8 */ sw     $t0, 0x10($sp)
 /* 05DC */ jalr   $t9
@@ -446,7 +448,7 @@ glabel menu_charselect_func_434
 /* 05E4 */ lw     $gp, 0x28($sp)
 /* 05E8 */ addiu  $a0, $zero, 0x1
 /* 05EC */ or     $a1, $zero, $zero
-/* 05F0 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 05F0 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 05F4 */ jalr   $t9
 /* 05F8 */ nop
 /* 05FC */ lw     $gp, 0x28($sp)
@@ -464,7 +466,7 @@ glabel menu_charselect_func_434
 /* 062C */ addiu  $t6, $zero, 0x1
 /* 0630 */ addiu  $t7, $zero, 0x4
 /* 0634 */ lw     $t4, GOT_data($gp)
-/* 0638 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0638 */ lw     $t9, GOT_fontAddText($gp)
 /* 063C */ addiu  $a0, $zero, 0x1
 /* 0640 */ lw     $t4, %lo(data_708)($t4)
 /* 0644 */ addiu  $a1, $zero, 0x140
@@ -489,7 +491,7 @@ glabel menu_charselect_func_434
 /* 0690 */ addiu  $t2, $zero, 0x2
 /* 0694 */ addiu  $t3, $zero, 0x4
 /* 0698 */ lw     $t0, GOT_data($gp)
-/* 069C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 069C */ lw     $t9, GOT_fontAddText($gp)
 /* 06A0 */ addiu  $a0, $zero, 0x1
 /* 06A4 */ lw     $t0, %lo(data_708)($t0)
 /* 06A8 */ addiu  $a1, $zero, 0x13E
@@ -502,7 +504,7 @@ glabel menu_charselect_func_434
 /* 06C4 */ b      .L724
 /* 06C8 */ lw     $gp, 0x28($sp)
 .L6CC:
-/* 06CC */ lw     $t9, GOT_func_80010158($gp)
+/* 06CC */ lw     $t9, GOT_menuGetBounds($gp)
 /* 06D0 */ addiu  $a1, $sp, 0x40
 /* 06D4 */ addiu  $a2, $sp, 0x3C
 /* 06D8 */ jalr   $t9
@@ -510,7 +512,7 @@ glabel menu_charselect_func_434
 /* 06E0 */ lw     $gp, 0x28($sp)
 /* 06E4 */ lw     $t4, 0x3C($sp)
 /* 06E8 */ lw     $t5, 0x38($sp)
-/* 06EC */ lw     $t9, GOT_func_800382AC($gp)
+/* 06EC */ lw     $t9, GOT_texDrawRectRows($gp)
 /* 06F0 */ lw     $a1, GOT_bss($gp)
 /* 06F4 */ addiu  $t6, $zero, 0xFF
 /* 06F8 */ addiu  $t7, $zero, 0x2
@@ -560,7 +562,7 @@ glabel menu_charselect_func_434
 /* 07A4 */ or     $t6, $t2, $t5
 /* 07A8 */ addiu  $t9, $t6, 0x6E
 /* 07AC */ sw     $t9, 0x14($sp)
-/* 07B0 */ lw     $t9, GOT_func_800382AC($gp)
+/* 07B0 */ lw     $t9, GOT_texDrawRectRows($gp)
 /* 07B4 */ sw     $t6, 0x38($sp)
 /* 07B8 */ sw     $t0, 0x18($sp)
 /* 07BC */ jalr   $t9
@@ -570,12 +572,12 @@ glabel menu_charselect_func_434
 /* 07C8 */ lw     $t9, GOT_text($gp)
 /* 07CC */ lw     $a0, 0x48($sp)
 /* 07D0 */ addiu  $a1, $zero, 0xB3
-/* 07D4 */ addiu  $t9, $t9, %lo(menu_charselect_func_8DC)
+/* 07D4 */ addiu  $t9, $t9, %lo(menuCharselectDrawName)
 /* 07D8 */ jalr   $t9
 /* 07DC */ addiu  $a2, $zero, 0x6E
 /* 07E0 */ lw     $gp, 0x28($sp)
 .L7E4:
-/* 07E4 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 07E4 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 07E8 */ lw     $a0, 0x48($sp)
 /* 07EC */ or     $a1, $zero, $zero
 /* 07F0 */ or     $a2, $zero, $zero
@@ -608,7 +610,8 @@ glabel menu_charselect_func_434
 /* 0854 */ jr     $ra
 /* 0858 */ nop
 
-glabel menu_charselect_func_85C
+# Frees list, text and textures.
+glabel menuCharselectFree
 /* 085C */ lui    $gp, 0x0
 /* 0860 */ ori    $gp, $gp, 0x0
 /* 0864 */ nop
@@ -627,12 +630,12 @@ glabel menu_charselect_func_85C
 /* 0898 */ jalr   $t9
 /* 089C */ lw     $a0, %lo(data_708)($a0)
 /* 08A0 */ lw     $gp, 0x18($sp)
-/* 08A4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 08A4 */ lw     $t9, GOT_texFree($gp)
 /* 08A8 */ lw     $a0, GOT_bss($gp)
 /* 08AC */ jalr   $t9
 /* 08B0 */ lw     $a0, %lo(bss_0)($a0)
 /* 08B4 */ lw     $gp, 0x18($sp)
-/* 08B8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 08B8 */ lw     $t9, GOT_texFree($gp)
 /* 08BC */ lw     $a0, GOT_bss($gp)
 /* 08C0 */ jalr   $t9
 /* 08C4 */ lw     $a0, %lo(bss_14)($a0)
@@ -642,7 +645,8 @@ glabel menu_charselect_func_85C
 /* 08D4 */ jr     $ra
 /* 08D8 */ nop
 
-glabel menu_charselect_func_8DC
+# Draws five fields and the letters typed.
+glabel menuCharselectDrawName
 /* 08DC */ lui    $gp, 0x0
 /* 08E0 */ ori    $gp, $gp, 0x0
 /* 08E4 */ nop
@@ -681,7 +685,7 @@ glabel menu_charselect_func_8DC
 /* 0964 */ lw     $gp, 0x40($sp)
 /* 0968 */ bnez   $at, .L930
 /* 096C */ addiu  $s0, $s0, 0x34
-/* 0970 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0970 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0974 */ addiu  $a0, $zero, 0x1
 /* 0978 */ addiu  $a1, $zero, 0x4
 /* 097C */ jalr   $t9
@@ -708,7 +712,7 @@ glabel menu_charselect_func_8DC
 .L9D0:
 /* 09D0 */ addiu  $t9, $zero, 0x2
 /* 09D4 */ sw     $t9, 0x10($sp)
-/* 09D8 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 09D8 */ lw     $t9, GOT_fontAddText($gp)
 /* 09DC */ addiu  $t0, $zero, 0x4
 /* 09E0 */ sw     $t0, 0x14($sp)
 /* 09E4 */ addiu  $a0, $zero, 0x1

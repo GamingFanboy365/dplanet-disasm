@@ -16,16 +16,16 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80014670, 0x14
-got_import func_8004A528, 0x18
+got_import bitTableSet, 0x14
+got_import blockCountVertices, 0x18
 got_import mmAlloc, 0x1C
-got_import func_800126E0, 0x20
-got_import func_80000860, 0x24
-got_import func_80030EF0, 0x28
-got_import func_8004454C, 0x2C
-got_import func_80044BB0, 0x30
-got_import func_800147EC, 0x34
-got_import func_80031700, 0x38
+got_import queueReadFilePart, 0x20
+got_import envFxActionStart, 0x24
+got_import objAddToGroup, 0x28
+got_import trackFindBlock, 0x2C
+got_import trackGetBlockByIndex, 0x30
+got_import bitTableGet, 0x34
+got_import objSendMessageToAll, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_partfx, 0x40
 got_import gDLL_newlfx, 0x44
@@ -34,9 +34,9 @@ got_import D_80092A74, 0x4C
 got_import func_8001647C, 0x50
 got_import sinCosF_B, 0x54
 got_import sinCosF_A, 0x58
-got_import func_80023914, 0x5C
+got_import objGetPlayer, 0x5C
 got_import gDLL_amsfx, 0x60
-got_import func_8003168C, 0x64
+got_import objSendMessage, 0x64
 dll_gp_relocs
     .word CrackAnimator_setup
     .word CrackAnimator_control
@@ -124,7 +124,7 @@ glabel CrackAnimator_setup
 /* 010C */ lh     $v1, 0x40($s0)
 /* 0110 */ beqz   $v1, .L134
 /* 0114 */ nop
-/* 0118 */ lw     $t9, GOT_func_80014670($gp)
+/* 0118 */ lw     $t9, GOT_bitTableSet($gp)
 /* 011C */ addiu  $a0, $zero, 0x1C9
 /* 0120 */ or     $a1, $zero, $zero
 /* 0124 */ jalr   $t9
@@ -134,14 +134,14 @@ glabel CrackAnimator_setup
 .L134:
 /* 0134 */ beqz   $v1, .L154
 /* 0138 */ nop
-/* 013C */ lw     $t9, GOT_func_80014670($gp)
+/* 013C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0140 */ addiu  $a0, $zero, 0x1CB
 /* 0144 */ or     $a1, $zero, $zero
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ lw     $gp, 0x18($sp)
 .L154:
-/* 0154 */ lw     $t9, GOT_func_8004A528($gp)
+/* 0154 */ lw     $t9, GOT_blockCountVertices($gp)
 /* 0158 */ lw     $a0, 0x20($sp)
 /* 015C */ lbu    $a1, 0x35($s0)
 /* 0160 */ jalr   $t9
@@ -181,7 +181,7 @@ glabel CrackAnimator_setup
 /* 01E0 */ sw     $v0, 0x0($s0)
 /* 01E4 */ or     $a0, $v0, $zero
 /* 01E8 */ lw     $a2, GOT_data($gp)
-/* 01EC */ lw     $t9, GOT_func_800126E0($gp)
+/* 01EC */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 01F0 */ addiu  $a1, $zero, 0xC
 /* 01F4 */ lbu    $a2, %lo(data_0)($a2)
 /* 01F8 */ addiu  $a3, $zero, 0x28
@@ -201,7 +201,7 @@ glabel CrackAnimator_setup
 /* 0230 */ sw     $v0, 0x4($s0)
 /* 0234 */ or     $a0, $v0, $zero
 /* 0238 */ lw     $a2, GOT_data($gp)
-/* 023C */ lw     $t9, GOT_func_800126E0($gp)
+/* 023C */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0240 */ addiu  $a1, $zero, 0xC
 /* 0244 */ lbu    $a2, %lo(data_0)($a2)
 /* 0248 */ addiu  $a3, $zero, 0x28
@@ -216,7 +216,7 @@ glabel CrackAnimator_setup
 /* 026C */ lbu    $t8, %lo(data_0)($t8)
 /* 0270 */ bnez   $t8, .L29C
 /* 0274 */ nop
-/* 0278 */ lw     $t9, GOT_func_80000860($gp)
+/* 0278 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 027C */ or     $a0, $a1, $zero
 /* 0280 */ addiu  $a2, $zero, 0xD6
 /* 0284 */ jalr   $t9
@@ -226,7 +226,7 @@ glabel CrackAnimator_setup
 /* 0294 */ lw     $at, GOT_data($gp)
 /* 0298 */ sb     $t0, %lo(data_0)($at)
 .L29C:
-/* 029C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 029C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 02A0 */ lw     $a0, 0x20($sp)
 /* 02A4 */ addiu  $a1, $zero, 0x13
 /* 02A8 */ jalr   $t9
@@ -258,14 +258,14 @@ glabel CrackAnimator_control
 /* 0300 */ lbu    $t6, 0x35($s0)
 /* 0304 */ beql   $t6, $zero, .LEC0
 /* 0308 */ lw     $ra, 0x3C($sp)
-/* 030C */ lw     $t9, GOT_func_8004454C($gp)
+/* 030C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0310 */ lwc1   $f12, 0xC($s5)
 /* 0314 */ lwc1   $f14, 0x10($s5)
 /* 0318 */ jalr   $t9
 /* 031C */ lw     $a2, 0x14($s5)
 /* 0320 */ lw     $gp, 0x38($sp)
 /* 0324 */ or     $a0, $v0, $zero
-/* 0328 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0328 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ beqz   $v0, .LEBC
@@ -274,7 +274,7 @@ glabel CrackAnimator_control
 /* 0340 */ andi   $t8, $t7, 0x8
 /* 0344 */ beql   $t8, $zero, .LEC0
 /* 0348 */ lw     $ra, 0x3C($sp)
-/* 034C */ lw     $t9, GOT_func_800147EC($gp)
+/* 034C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0350 */ addiu  $a0, $zero, 0x5C6
 /* 0354 */ sw     $v0, 0x98($sp)
 /* 0358 */ jalr   $t9
@@ -287,7 +287,7 @@ glabel CrackAnimator_control
 /* 0374 */ addiu  $a0, $zero, 0x3D
 /* 0378 */ bne    $s2, $t9, .L3A8
 /* 037C */ addiu  $a1, $zero, 0x3
-/* 0380 */ lw     $t9, GOT_func_80031700($gp)
+/* 0380 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0384 */ lui    $a3, 0x4
 /* 0388 */ addiu  $t6, $s0, 0x18
 /* 038C */ sw     $t6, 0x10($sp)
@@ -305,7 +305,7 @@ glabel CrackAnimator_control
 /* 03B8 */ nop
 /* 03BC */ bc1fl  .LC70
 /* 03C0 */ lh     $t7, 0x40($s0)
-/* 03C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03C8 */ addiu  $a0, $zero, 0x5BE
 /* 03CC */ sw     $t3, 0x98($sp)
 /* 03D0 */ jalr   $t9
@@ -462,7 +462,7 @@ glabel CrackAnimator_control
 /* 05F8 */ bnez   $at, .L41C
 /* 05FC */ addiu  $t4, $t4, 0x18
 .L600:
-/* 0600 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0600 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0604 */ addiu  $a0, $zero, 0x1C9
 /* 0608 */ jalr   $t9
 /* 060C */ nop
@@ -484,7 +484,7 @@ glabel CrackAnimator_control
 /* 064C */ sub.s  $f4, $f6, $f18
 /* 0650 */ swc1   $f4, 0x14($s0)
 .L654:
-/* 0654 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0654 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0658 */ lh     $a0, 0x3A($s0)
 /* 065C */ jalr   $t9
 /* 0660 */ nop
@@ -897,7 +897,7 @@ glabel CrackAnimator_control
 .LC70:
 /* 0C70 */ beql   $t7, $zero, .LC98
 /* 0C74 */ lh     $t8, 0x30($t3)
-/* 0C78 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C78 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C7C */ addiu  $a0, $zero, 0x1CB
 /* 0C80 */ addiu  $a1, $zero, 0x1
 /* 0C84 */ jalr   $t9
@@ -1170,14 +1170,14 @@ glabel CrackAnimator_func_1008
 /* 1024 */ or     $s1, $a0, $zero
 /* 1028 */ sw     $ra, 0x24($sp)
 /* 102C */ sw     $gp, 0x20($sp)
-/* 1030 */ lw     $t9, GOT_func_8004454C($gp)
+/* 1030 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 1034 */ lwc1   $f12, 0xC($s1)
 /* 1038 */ lwc1   $f14, 0x10($s1)
 /* 103C */ jalr   $t9
 /* 1040 */ lw     $a2, 0x14($s1)
 /* 1044 */ lw     $gp, 0x20($sp)
 /* 1048 */ or     $a0, $v0, $zero
-/* 104C */ lw     $t9, GOT_func_80044BB0($gp)
+/* 104C */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 1050 */ jalr   $t9
 /* 1054 */ nop
 /* 1058 */ beqz   $v0, .L118C
@@ -1311,7 +1311,7 @@ glabel CrackAnimator_func_11A0
 /* 1238 */ lwc1   $f4, 0x14($v0)
 /* 123C */ lw     $gp, 0x28($sp)
 /* 1240 */ mul.s  $f10, $f6, $f8
-/* 1244 */ lw     $t9, GOT_func_80023914($gp)
+/* 1244 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1248 */ mul.s  $f6, $f4, $f0
 /* 124C */ add.s  $f8, $f10, $f6
 /* 1250 */ neg.s  $f4, $f8
@@ -1399,7 +1399,7 @@ glabel CrackAnimator_func_11A0
 /* 1390 */ nop
 /* 1394 */ swc1   $f4, 0x70($sp)
 .L1398:
-/* 1398 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1398 */ lw     $t9, GOT_bitTableGet($gp)
 /* 139C */ addiu  $a0, $zero, 0x1D9
 /* 13A0 */ jalr   $t9
 /* 13A4 */ nop
@@ -1492,7 +1492,7 @@ glabel CrackAnimator_func_11A0
 .L14F4:
 /* 14F4 */ swc1   $f4, 0x50($sp)
 .L14F8:
-/* 14F8 */ lw     $t9, GOT_func_8003168C($gp)
+/* 14F8 */ lw     $t9, GOT_objSendMessage($gp)
 /* 14FC */ ori    $a1, $a1, 0x3
 /* 1500 */ addiu  $a2, $sp, 0x3C
 /* 1504 */ jalr   $t9
@@ -1500,7 +1500,7 @@ glabel CrackAnimator_func_11A0
 /* 150C */ b      .L152C
 /* 1510 */ lw     $gp, 0x28($sp)
 .L1514:
-/* 1514 */ lw     $t9, GOT_func_80014670($gp)
+/* 1514 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1518 */ addiu  $a0, $zero, 0x468
 /* 151C */ addiu  $a1, $zero, 0x1
 /* 1520 */ jalr   $t9

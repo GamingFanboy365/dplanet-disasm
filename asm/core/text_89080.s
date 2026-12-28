@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80088480
+/* libultra: puts temporary break instructions (0x40D) at one or two addresses. */
+glabel __rmonSetSingleStep
     /* 89080 80088480 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 89084 80088484 AFA40018 */  sw         $a0, 0x18($sp)
     /* 89088 80088488 8FAE0018 */  lw         $t6, 0x18($sp)
@@ -51,9 +52,10 @@ glabel func_80088480
     /* 89120 80088520 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 89124 80088524 03E00008 */  jr         $ra
     /* 89128 80088528 00000000 */   nop
-endlabel func_80088480
+endlabel __rmonSetSingleStep
 
-glabel func_8008852C
+/* libultra: takes the temporary break instructions away. */
+glabel __rmonClearSingleStep
     /* 8912C 8008852C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 89130 80088530 3C0E800D */  lui        $t6, %hi(D_800D3DE0)
     /* 89134 80088534 AFBF0014 */  sw         $ra, 0x14($sp)
@@ -116,9 +118,10 @@ glabel func_8008852C
     /* 89208 80088608 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 8920C 8008860C 03E00008 */  jr         $ra
     /* 89210 80088610 00000000 */   nop
-endlabel func_8008852C
+endlabel __rmonClearSingleStep
 
-glabel func_80088614
+/* libultra: debugger request, set a break point in one of 16 places. */
+glabel __rmonSetBreak
     /* 89214 80088614 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 89218 80088618 AFA40050 */  sw         $a0, 0x50($sp)
     /* 8921C 8008861C 8FAE0050 */  lw         $t6, 0x50($sp)
@@ -174,7 +177,7 @@ glabel func_80088614
     /* 892D0 800886D0 918D0009 */  lbu        $t5, 0x9($t4)
     /* 892D4 800886D4 15A10014 */  bne        $t5, $at, .L80088728
     /* 892D8 800886D8 00000000 */   nop
-    /* 892DC 800886DC 0C0218EE */  jal        func_800863B8
+    /* 892DC 800886DC 0C0218EE */  jal        __rmonReadWordAt
     /* 892E0 800886E0 8E040010 */   lw        $a0, 0x10($s0)
     /* 892E4 800886E4 02512823 */  subu       $a1, $s2, $s1
     /* 892E8 800886E8 000570C3 */  sra        $t6, $a1, 3
@@ -189,7 +192,7 @@ glabel func_80088614
     /* 8930C 8008870C AE420004 */  sw         $v0, 0x4($s2)
     /* 89310 80088710 34B9000D */  ori        $t9, $a1, 0xD
     /* 89314 80088714 03202825 */  or         $a1, $t9, $zero
-    /* 89318 80088718 0C0218DC */  jal        func_80086370
+    /* 89318 80088718 0C0218DC */  jal        __rmonWriteWordTo
     /* 8931C 8008871C 8E040010 */   lw        $a0, 0x10($s0)
     /* 89320 80088720 10000014 */  b          .L80088774
     /* 89324 80088724 00000000 */   nop
@@ -229,7 +232,7 @@ glabel func_80088614
     /* 893A0 800887A0 27A40028 */  addiu      $a0, $sp, 0x28
     /* 893A4 800887A4 24050018 */  addiu      $a1, $zero, 0x18
     /* 893A8 800887A8 24060001 */  addiu      $a2, $zero, 0x1
-    /* 893AC 800887AC 0C0223FE */  jal        func_80088FF8
+    /* 893AC 800887AC 0C0223FE */  jal        __rmonSendReply
     /* 893B0 800887B0 AFAC003C */   sw        $t4, 0x3C($sp)
     /* 893B4 800887B4 00001025 */  or         $v0, $zero, $zero
   .L800887B8:
@@ -240,7 +243,7 @@ glabel func_80088614
     /* 893C8 800887C8 8FB30020 */  lw         $s3, 0x20($sp)
     /* 893CC 800887CC 03E00008 */  jr         $ra
     /* 893D0 800887D0 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_80088614
+endlabel __rmonSetBreak
 
 glabel func_800887D4
     /* 893D4 800887D4 AFA40000 */  sw         $a0, 0x0($sp)
@@ -248,7 +251,8 @@ glabel func_800887D4
     /* 893DC 800887DC 2402FFFF */   addiu     $v0, $zero, -0x1
 endlabel func_800887D4
 
-glabel func_800887E0
+/* libultra: debugger request, remove a break point. */
+glabel __rmonClearBreak
     /* 893E0 800887E0 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 893E4 800887E4 AFA40048 */  sw         $a0, 0x48($sp)
     /* 893E8 800887E8 AFB00014 */  sw         $s0, 0x14($sp)
@@ -278,7 +282,7 @@ glabel func_800887E0
     /* 89444 80088844 10000038 */  b          .L80088928
     /* 89448 80088848 2402FFFE */   addiu     $v0, $zero, -0x2
   .L8008884C:
-    /* 8944C 8008884C 0C0218EE */  jal        func_800863B8
+    /* 8944C 8008884C 0C0218EE */  jal        __rmonReadWordAt
     /* 89450 80088850 8E240000 */   lw        $a0, 0x0($s1)
     /* 89454 80088854 AFA20024 */  sw         $v0, 0x24($sp)
     /* 89458 80088858 8FAB0024 */  lw         $t3, 0x24($sp)
@@ -289,7 +293,7 @@ glabel func_800887E0
     /* 8946C 8008886C 15810021 */  bne        $t4, $at, .L800888F4
     /* 89470 80088870 00000000 */   nop
     /* 89474 80088874 8E240000 */  lw         $a0, 0x0($s1)
-    /* 89478 80088878 0C0218DC */  jal        func_80086370
+    /* 89478 80088878 0C0218DC */  jal        __rmonWriteWordTo
     /* 8947C 8008887C 8E250004 */   lw        $a1, 0x4($s1)
     /* 89480 80088880 1000001C */  b          .L800888F4
     /* 89484 80088884 00000000 */   nop
@@ -333,7 +337,7 @@ glabel func_800887E0
     /* 89510 80088910 24060001 */  addiu      $a2, $zero, 0x1
     /* 89514 80088914 AFAD0034 */  sw         $t5, 0x34($sp)
     /* 89518 80088918 8E0E0010 */  lw         $t6, 0x10($s0)
-    /* 8951C 8008891C 0C0223FE */  jal        func_80088FF8
+    /* 8951C 8008891C 0C0223FE */  jal        __rmonSendReply
     /* 89520 80088920 AFAE0038 */   sw        $t6, 0x38($sp)
     /* 89524 80088924 00001025 */  or         $v0, $zero, $zero
   .L80088928:
@@ -342,9 +346,10 @@ glabel func_800887E0
     /* 89530 80088930 8FB10018 */  lw         $s1, 0x18($sp)
     /* 89534 80088934 03E00008 */  jr         $ra
     /* 89538 80088938 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_800887E0
+endlabel __rmonClearBreak
 
-glabel func_8008893C
+/* libultra: address where a branch or jump instruction goes. */
+glabel __rmonGetBranchTarget
     /* 8953C 8008893C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 89540 80088940 AFA40028 */  sw         $a0, 0x28($sp)
     /* 89544 80088944 8FAE0028 */  lw         $t6, 0x28($sp)
@@ -354,7 +359,7 @@ glabel func_8008893C
     /* 89554 80088954 AFA60030 */  sw         $a2, 0x30($sp)
     /* 89558 80088958 15C10005 */  bne        $t6, $at, .L80088970
     /* 8955C 8008895C AFB00018 */   sw        $s0, 0x18($sp)
-    /* 89560 80088960 0C0218EE */  jal        func_800863B8
+    /* 89560 80088960 0C0218EE */  jal        __rmonReadWordAt
     /* 89564 80088964 8FA40030 */   lw        $a0, 0x30($sp)
     /* 89568 80088968 10000004 */  b          .L8008897C
     /* 8956C 8008896C AFA20024 */   sw        $v0, 0x24($sp)
@@ -389,7 +394,7 @@ glabel func_8008893C
     /* 895D4 800889D4 30CE001F */  andi       $t6, $a2, 0x1F
     /* 895D8 800889D8 01C03025 */  or         $a2, $t6, $zero
     /* 895DC 800889DC 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 895E0 800889E0 0C0220EC */  jal        func_800883B0
+    /* 895E0 800889E0 0C0220EC */  jal        __rmonGetRegisterValue
     /* 895E4 800889E4 8FA5002C */   lw        $a1, 0x2C($sp)
     /* 895E8 800889E8 10000059 */  b          .L80088B50
     /* 895EC 800889EC 00000000 */   nop
@@ -407,7 +412,7 @@ glabel func_8008893C
     /* 89618 80088A18 30C9001F */  andi       $t1, $a2, 0x1F
     /* 8961C 80088A1C 01203025 */  or         $a2, $t1, $zero
     /* 89620 80088A20 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 89624 80088A24 0C0220EC */  jal        func_800883B0
+    /* 89624 80088A24 0C0220EC */  jal        __rmonGetRegisterValue
     /* 89628 80088A28 8FA5002C */   lw        $a1, 0x2C($sp)
     /* 8962C 80088A2C 10000048 */  b          .L80088B50
     /* 89630 80088A30 00000000 */   nop
@@ -496,9 +501,10 @@ glabel func_8008893C
     /* 89758 80088B58 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 8975C 80088B5C 03E00008 */  jr         $ra
     /* 89760 80088B60 00000000 */   nop
-endlabel func_8008893C
+endlabel __rmonGetBranchTarget
 
-glabel func_80088B64
+/* libultra: is the instruction j, jal, jr or jalr? */
+glabel __rmonIsJump
     /* 89764 80088B64 00042E82 */  srl        $a1, $a0, 26
     /* 89768 80088B68 30AE003F */  andi       $t6, $a1, 0x3F
     /* 8976C 80088B6C 01C02825 */  or         $a1, $t6, $zero
@@ -541,16 +547,17 @@ glabel func_80088B64
   .L80088BF0:
     /* 897F0 80088BF0 03E00008 */  jr         $ra
     /* 897F4 80088BF4 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80088B64
+endlabel __rmonIsJump
 
-glabel func_80088BF8
+/* libultra: sets the breaks for one step of a thread. */
+glabel __rmonSetNextStep
     /* 897F8 80088BF8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 897FC 80088BFC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 89800 80088C00 AFA40020 */  sw         $a0, 0x20($sp)
     /* 89804 80088C04 AFA50024 */  sw         $a1, 0x24($sp)
     /* 89808 80088C08 8FA60024 */  lw         $a2, 0x24($sp)
     /* 8980C 80088C0C 8FA50020 */  lw         $a1, 0x20($sp)
-    /* 89810 80088C10 0C02224F */  jal        func_8008893C
+    /* 89810 80088C10 0C02224F */  jal        __rmonGetBranchTarget
     /* 89814 80088C14 00002025 */   or        $a0, $zero, $zero
     /* 89818 80088C18 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 8981C 80088C1C 8FAE001C */  lw         $t6, 0x1C($sp)
@@ -559,7 +566,7 @@ glabel func_80088BF8
     /* 89828 80088C28 00000000 */   nop
     /* 8982C 80088C2C 8FA40024 */  lw         $a0, 0x24($sp)
     /* 89830 80088C30 00002825 */  or         $a1, $zero, $zero
-    /* 89834 80088C34 0C022120 */  jal        func_80088480
+    /* 89834 80088C34 0C022120 */  jal        __rmonSetSingleStep
     /* 89838 80088C38 24840004 */   addiu     $a0, $a0, 0x4
     /* 8983C 80088C3C 1000001A */  b          .L80088CA8
     /* 89840 80088C40 00000000 */   nop
@@ -572,7 +579,7 @@ glabel func_80088BF8
     /* 89858 80088C58 00001025 */   or        $v0, $zero, $zero
   .L80088C5C:
     /* 8985C 80088C5C 8FA80024 */  lw         $t0, 0x24($sp)
-    /* 89860 80088C60 0C0222D9 */  jal        func_80088B64
+    /* 89860 80088C60 0C0222D9 */  jal        __rmonIsJump
     /* 89864 80088C64 8D040000 */   lw        $a0, 0x0($t0)
     /* 89868 80088C68 14400006 */  bnez       $v0, .L80088C84
     /* 8986C 80088C6C 00000000 */   nop
@@ -583,14 +590,14 @@ glabel func_80088BF8
     /* 89880 80088C80 00000000 */   nop
   .L80088C84:
     /* 89884 80088C84 8FA4001C */  lw         $a0, 0x1C($sp)
-    /* 89888 80088C88 0C022120 */  jal        func_80088480
+    /* 89888 80088C88 0C022120 */  jal        __rmonSetSingleStep
     /* 8988C 80088C8C 00002825 */   or        $a1, $zero, $zero
     /* 89890 80088C90 10000005 */  b          .L80088CA8
     /* 89894 80088C94 00000000 */   nop
   .L80088C98:
     /* 89898 80088C98 8FA50024 */  lw         $a1, 0x24($sp)
     /* 8989C 80088C9C 8FA4001C */  lw         $a0, 0x1C($sp)
-    /* 898A0 80088CA0 0C022120 */  jal        func_80088480
+    /* 898A0 80088CA0 0C022120 */  jal        __rmonSetSingleStep
     /* 898A4 80088CA4 24A50008 */   addiu     $a1, $a1, 0x8
   .L80088CA8:
     /* 898A8 80088CA8 24020001 */  addiu      $v0, $zero, 0x1
@@ -599,9 +606,10 @@ glabel func_80088BF8
     /* 898B0 80088CB0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 898B4 80088CB4 03E00008 */  jr         $ra
     /* 898B8 80088CB8 00000000 */   nop
-endlabel func_80088BF8
+endlabel __rmonSetNextStep
 
-glabel func_80088CBC
+/* libultra: fills in the reason of a stop. */
+glabel __rmonGetExceptionStatus
     /* 898BC 80088CBC 240E0001 */  addiu      $t6, $zero, 0x1
     /* 898C0 80088CC0 240F0002 */  addiu      $t7, $zero, 0x2
     /* 898C4 80088CC4 24180002 */  addiu      $t8, $zero, 0x2
@@ -618,9 +626,10 @@ glabel func_80088CBC
     /* 898F0 80088CF0 A4800006 */  sh         $zero, 0x6($a0)
     /* 898F4 80088CF4 03E00008 */  jr         $ra
     /* 898F8 80088CF8 AC890000 */   sw        $t1, 0x0($a0)
-endlabel func_80088CBC
+endlabel __rmonGetExceptionStatus
 
-glabel func_80088CFC
+/* libultra: tells the debugger that a thread stopped at a break. */
+glabel __rmonSendBreakMessage
     /* 898FC 80088CFC 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 89900 80088D00 AFA40070 */  sw         $a0, 0x70($sp)
     /* 89904 80088D04 8FAE0070 */  lw         $t6, 0x70($sp)
@@ -635,9 +644,9 @@ glabel func_80088CFC
   .L80088D24:
     /* 89924 80088D24 00002025 */  or         $a0, $zero, $zero
     /* 89928 80088D28 02002825 */  or         $a1, $s0, $zero
-    /* 8992C 80088D2C 0C021BEE */  jal        func_80086FB8
+    /* 8992C 80088D2C 0C021BEE */  jal        rmonGetThreadStatus
     /* 89930 80088D30 27A60024 */   addiu     $a2, $sp, 0x24
-    /* 89934 80088D34 0C02232F */  jal        func_80088CBC
+    /* 89934 80088D34 0C02232F */  jal        __rmonGetExceptionStatus
     /* 89938 80088D38 27A40024 */   addiu     $a0, $sp, 0x24
     /* 8993C 80088D3C 8FAF0074 */  lw         $t7, 0x74($sp)
     /* 89940 80088D40 2401000F */  addiu      $at, $zero, 0xF
@@ -667,49 +676,51 @@ glabel func_80088CFC
   .L80088D94:
     /* 89994 80088D94 27A40024 */  addiu      $a0, $sp, 0x24
     /* 89998 80088D98 2405004C */  addiu      $a1, $zero, 0x4C
-    /* 8999C 80088D9C 0C0223FE */  jal        func_80088FF8
+    /* 8999C 80088D9C 0C0223FE */  jal        __rmonSendReply
     /* 899A0 80088DA0 24060002 */   addiu     $a2, $zero, 0x2
     /* 899A4 80088DA4 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 899A8 80088DA8 8FB00018 */  lw         $s0, 0x18($sp)
     /* 899AC 80088DAC 27BD0070 */  addiu      $sp, $sp, 0x70
     /* 899B0 80088DB0 03E00008 */  jr         $ra
     /* 899B4 80088DB4 00000000 */   nop
-endlabel func_80088CFC
+endlabel __rmonSendBreakMessage
 
-glabel func_80088DB8
+/* libultra: break event: remove step breaks, stop threads, report. */
+glabel __rmonHandleBreak
     /* 899B8 80088DB8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 899BC 80088DBC AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 899C0 80088DC0 0C02214B */  jal        func_8008852C
+    /* 899C0 80088DC0 0C02214B */  jal        __rmonClearSingleStep
     /* 899C4 80088DC4 00000000 */   nop
-    /* 899C8 80088DC8 0C021B5F */  jal        func_80086D7C
+    /* 899C8 80088DC8 0C021B5F */  jal        __rmonStopUserThreads
     /* 899CC 80088DCC 00002025 */   or        $a0, $zero, $zero
-    /* 899D0 80088DD0 0C0223A0 */  jal        func_80088E80
+    /* 899D0 80088DD0 0C0223A0 */  jal        __rmonReportStopped
     /* 899D4 80088DD4 00000000 */   nop
     /* 899D8 80088DD8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 899DC 80088DDC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 899E0 80088DE0 03E00008 */  jr         $ra
     /* 899E4 80088DE4 00000000 */   nop
-endlabel func_80088DB8
+endlabel __rmonHandleBreak
 
-glabel func_80088DE8
+/* libultra: RSP break event: step back and report. */
+glabel __rmonHandleRspBreak
     /* 899E8 80088DE8 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 899EC 80088DEC AFBF001C */  sw         $ra, 0x1C($sp)
     /* 899F0 80088DF0 AFB00018 */  sw         $s0, 0x18($sp)
-    /* 899F4 80088DF4 0C0218EE */  jal        func_800863B8
+    /* 899F4 80088DF4 0C0218EE */  jal        __rmonReadWordAt
     /* 899F8 80088DF8 3C040408 */   lui       $a0, (0x4080000 >> 16)
     /* 899FC 80088DFC 00408025 */  or         $s0, $v0, $zero
     /* 89A00 80088E00 2605FFFC */  addiu      $a1, $s0, -0x4
-    /* 89A04 80088E04 0C0218DC */  jal        func_80086370
+    /* 89A04 80088E04 0C0218DC */  jal        __rmonWriteWordTo
     /* 89A08 80088E08 3C040408 */   lui       $a0, (0x4080000 >> 16)
     /* 89A0C 80088E0C 24040001 */  addiu      $a0, $zero, 0x1
     /* 89A10 80088E10 240503E8 */  addiu      $a1, $zero, 0x3E8
-    /* 89A14 80088E14 0C021BEE */  jal        func_80086FB8
+    /* 89A14 80088E14 0C021BEE */  jal        rmonGetThreadStatus
     /* 89A18 80088E18 27A60024 */   addiu     $a2, $sp, 0x24
-    /* 89A1C 80088E1C 0C02232F */  jal        func_80088CBC
+    /* 89A1C 80088E1C 0C02232F */  jal        __rmonGetExceptionStatus
     /* 89A20 80088E20 27A40024 */   addiu     $a0, $sp, 0x24
     /* 89A24 80088E24 27A40024 */  addiu      $a0, $sp, 0x24
     /* 89A28 80088E28 2405004C */  addiu      $a1, $zero, 0x4C
-    /* 89A2C 80088E2C 0C0223FE */  jal        func_80088FF8
+    /* 89A2C 80088E2C 0C0223FE */  jal        __rmonSendReply
     /* 89A30 80088E30 24060002 */   addiu     $a2, $zero, 0x2
     /* 89A34 80088E34 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 89A38 80088E38 240E0001 */  addiu      $t6, $zero, 0x1
@@ -718,24 +729,26 @@ glabel func_80088DE8
     /* 89A44 80088E44 A02E3EE8 */  sb         $t6, %lo(D_800D3EE8)($at)
     /* 89A48 80088E48 03E00008 */  jr         $ra
     /* 89A4C 80088E4C 27BD0070 */   addiu     $sp, $sp, 0x70
-endlabel func_80088DE8
+endlabel __rmonHandleRspBreak
 
-glabel func_80088E50
+/* libultra: fault event: mask, stop threads, report. */
+glabel __rmonHandleFault
     /* 89A50 80088E50 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 89A54 80088E54 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 89A58 80088E58 0C021B20 */  jal        func_80086C80
+    /* 89A58 80088E58 0C021B20 */  jal        __rmonMaskIdleThreadInts
     /* 89A5C 80088E5C 00000000 */   nop
-    /* 89A60 80088E60 0C021B5F */  jal        func_80086D7C
+    /* 89A60 80088E60 0C021B5F */  jal        __rmonStopUserThreads
     /* 89A64 80088E64 00002025 */   or        $a0, $zero, $zero
-    /* 89A68 80088E68 0C0223A0 */  jal        func_80088E80
+    /* 89A68 80088E68 0C0223A0 */  jal        __rmonReportStopped
     /* 89A6C 80088E6C 00000000 */   nop
     /* 89A70 80088E70 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 89A74 80088E74 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 89A78 80088E78 03E00008 */  jr         $ra
     /* 89A7C 80088E7C 00000000 */   nop
-endlabel func_80088E50
+endlabel __rmonHandleFault
 
-glabel func_80088E80
+/* libultra: goes through all threads and reports break and fault flags. */
+glabel __rmonReportStopped
     /* 89A80 80088E80 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 89A84 80088E84 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 89A88 80088E88 0C01FA14 */  jal        __osGetActiveQueue
@@ -766,23 +779,23 @@ glabel func_80088E80
     /* 89AE8 80088EE8 15610006 */  bne        $t3, $at, .L80088F04
     /* 89AEC 80088EEC AFAA0020 */   sw        $t2, 0x20($sp)
     /* 89AF0 80088EF0 8E040014 */  lw         $a0, 0x14($s0)
-    /* 89AF4 80088EF4 0C02233F */  jal        func_80088CFC
+    /* 89AF4 80088EF4 0C02233F */  jal        __rmonSendBreakMessage
     /* 89AF8 80088EF8 000A2983 */   sra       $a1, $t2, 6
     /* 89AFC 80088EFC 10000004 */  b          .L80088F10
     /* 89B00 80088F00 00000000 */   nop
   .L80088F04:
     /* 89B04 80088F04 8E040014 */  lw         $a0, 0x14($s0)
-    /* 89B08 80088F08 0C02233F */  jal        func_80088CFC
+    /* 89B08 80088F08 0C02233F */  jal        __rmonSendBreakMessage
     /* 89B0C 80088F0C 00002825 */   or        $a1, $zero, $zero
   .L80088F10:
     /* 89B10 80088F10 960C0012 */  lhu        $t4, 0x12($s0)
     /* 89B14 80088F14 318D0002 */  andi       $t5, $t4, 0x2
     /* 89B18 80088F18 11A00006 */  beqz       $t5, .L80088F34
     /* 89B1C 80088F1C 00000000 */   nop
-    /* 89B20 80088F20 0C020B78 */  jal        func_80082DE0
+    /* 89B20 80088F20 0C020B78 */  jal        __rmonSendFault
     /* 89B24 80088F24 02002025 */   or        $a0, $s0, $zero
     /* 89B28 80088F28 8E040014 */  lw         $a0, 0x14($s0)
-    /* 89B2C 80088F2C 0C02233F */  jal        func_80088CFC
+    /* 89B2C 80088F2C 0C02233F */  jal        __rmonSendBreakMessage
     /* 89B30 80088F30 2405000F */   addiu     $a1, $zero, 0xF
   .L80088F34:
     /* 89B34 80088F34 8E10000C */  lw         $s0, 0xC($s0)
@@ -796,5 +809,5 @@ glabel func_80088E80
     /* 89B50 80088F50 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 89B54 80088F54 03E00008 */  jr         $ra
     /* 89B58 80088F58 00000000 */   nop
-endlabel func_80088E80
+endlabel __rmonReportStopped
     /* 89B5C 80088F5C 00000000 */  nop

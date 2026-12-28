@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80014670, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableSet, 0x14
+got_import bitTableGet, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DIM_LevelContro_setup
     .word DIM_LevelContro_control
@@ -61,13 +61,13 @@ glabel DIM_LevelContro_setup
 /* 0058 */ lw     $gp, 0x18($sp)
 /* 005C */ addiu  $a0, $zero, 0x46D
 /* 0060 */ sb     $zero, 0x0($v1)
-/* 0064 */ lw     $t9, GOT_func_80014670($gp)
+/* 0064 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0068 */ andi   $a1, $v0, 0xFF
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ addiu  $a0, $zero, 0x42C
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ beqz   $v0, .LB8
@@ -111,7 +111,7 @@ glabel DIM_LevelContro_control
 /* 010C */ sw     $gp, 0x28($sp)
 /* 0110 */ sw     $a0, 0x40($sp)
 /* 0114 */ lw     $t6, 0x40($sp)
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ addiu  $a0, $zero, 0x3E3
 /* 0120 */ lw     $t7, 0xB8($t6)
 /* 0124 */ jalr   $t9
@@ -119,7 +119,7 @@ glabel DIM_LevelContro_control
 /* 012C */ lw     $gp, 0x28($sp)
 /* 0130 */ sltiu  $t8, $v0, 0x1
 /* 0134 */ sw     $t8, 0x34($sp)
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ addiu  $a0, $zero, 0x3E2
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
@@ -131,7 +131,7 @@ glabel DIM_LevelContro_control
 /* 015C */ andi   $t2, $v1, 0xFF
 /* 0160 */ beq    $t1, $t2, .L18C
 /* 0164 */ andi   $a1, $v1, 0xFF
-/* 0168 */ lw     $t9, GOT_func_80014670($gp)
+/* 0168 */ lw     $t9, GOT_bitTableSet($gp)
 /* 016C */ addiu  $a0, $zero, 0x3E8
 /* 0170 */ sb     $a1, 0x3F($sp)
 /* 0174 */ jalr   $t9
@@ -141,26 +141,26 @@ glabel DIM_LevelContro_control
 /* 0184 */ lw     $gp, 0x28($sp)
 /* 0188 */ sb     $a1, 0x0($t3)
 .L18C:
-/* 018C */ lw     $t9, GOT_func_800147EC($gp)
+/* 018C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0190 */ addiu  $a0, $zero, 0x8A4
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ andi   $t4, $v0, 0xFF
 /* 01A0 */ bnez   $t4, .L240
 /* 01A4 */ lw     $gp, 0x28($sp)
-/* 01A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01AC */ addiu  $a0, $zero, 0x89D
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ beqz   $v0, .L240
 /* 01BC */ lw     $gp, 0x28($sp)
-/* 01C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C4 */ addiu  $a0, $zero, 0x89E
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ beqz   $v0, .L240
 /* 01D4 */ lw     $gp, 0x28($sp)
-/* 01D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01DC */ addiu  $a0, $zero, 0x89F
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
@@ -182,7 +182,7 @@ glabel DIM_LevelContro_control
 /* 0224 */ lw     $gp, 0x28($sp)
 /* 0228 */ addiu  $a0, $zero, 0x8A4
 /* 022C */ addiu  $a1, $zero, 0x1
-/* 0230 */ lw     $t9, GOT_func_80014670($gp)
+/* 0230 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
 /* 023C */ lw     $gp, 0x28($sp)
@@ -211,7 +211,7 @@ glabel DIM_LevelContro_print
 /* 027C */ lui    $at, 0x3F80
 /* 0280 */ beql   $t6, $zero, .L2A4
 /* 0284 */ lw     $ra, 0x24($sp)
-/* 0288 */ lw     $t9, GOT_func_80035000($gp)
+/* 0288 */ lw     $t9, GOT_objDrawModel($gp)
 /* 028C */ mtc1   $at, $f18
 /* 0290 */ sw     $t7, 0x10($sp)
 /* 0294 */ jalr   $t9

@@ -15,23 +15,23 @@ dll_export DBSH_Symbol_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_8000F64C, 0x20
-got_import func_8000F6CC, 0x24
+got_import timerStart, 0x20
+got_import timerPlaySound, 0x24
 got_import gDLL_amsfx, 0x28
 got_import D_8008C958, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_80035000, 0x34
-got_import func_8000FA2C, 0x38
-got_import func_80023914, 0x3C
-got_import func_80021150, 0x40
-got_import func_80010EC8, 0x44
+got_import objDrawModel, 0x34
+got_import timerStop, 0x38
+got_import objGetPlayer, 0x3C
+got_import objGetList, 0x40
+got_import joyGetReleasedAt, 0x44
 got_import mathRnd, 0x48
-got_import func_80023D30, 0x4C
-got_import func_80024108, 0x50
+got_import objSetAnim, 0x4C
+got_import objAdvanceAnim, 0x50
 dll_gp_relocs
     .word DBSH_Symbol_setup
     .word DBSH_Symbol_control
@@ -97,7 +97,7 @@ glabel DBSH_Symbol_control
 /* 00A8 */ or     $s0, $a0, $zero
 /* 00AC */ sw     $ra, 0x2C($sp)
 /* 00B0 */ sw     $gp, 0x28($sp)
-/* 00B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B8 */ lw     $v1, 0xB8($s0)
 /* 00BC */ addiu  $a0, $zero, 0x16A
 /* 00C0 */ jalr   $t9
@@ -109,7 +109,7 @@ glabel DBSH_Symbol_control
 /* 00D8 */ sh     $t6, 0x20($v1)
 /* 00DC */ sh     $zero, 0x1C($v1)
 /* 00E0 */ sw     $zero, 0x0($v1)
-/* 00E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 00E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00E8 */ addiu  $a0, $zero, 0x16C
 /* 00EC */ or     $a1, $zero, $zero
 /* 00F0 */ jalr   $t9
@@ -162,12 +162,12 @@ glabel DBSH_Symbol_control
 /* 01A0 */ lw     $gp, 0x28($sp)
 /* 01A4 */ addiu  $a0, $zero, 0x1D
 /* 01A8 */ sw     $v0, 0x14($v1)
-/* 01AC */ lw     $t9, GOT_func_8000F64C($gp)
+/* 01AC */ lw     $t9, GOT_timerStart($gp)
 /* 01B0 */ addiu  $a1, $zero, 0x42
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lw     $gp, 0x28($sp)
-/* 01C0 */ lw     $t9, GOT_func_8000F6CC($gp)
+/* 01C0 */ lw     $t9, GOT_timerPlaySound($gp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ b      .L5E4
@@ -339,7 +339,7 @@ glabel DBSH_Symbol_control
 /* 044C */ lh     $t3, 0x20($v1)
 /* 0450 */ bgtzl  $t3, .L47C
 /* 0454 */ c.le.s $f0, $f2
-/* 0458 */ lw     $t9, GOT_func_80014670($gp)
+/* 0458 */ lw     $t9, GOT_bitTableSet($gp)
 /* 045C */ addiu  $a0, $zero, 0x16C
 /* 0460 */ addiu  $a1, $zero, 0x1
 /* 0464 */ jalr   $t9
@@ -352,7 +352,7 @@ glabel DBSH_Symbol_control
 /* 047C */ nop
 /* 0480 */ bc1f   .L4A4
 /* 0484 */ nop
-/* 0488 */ lw     $t9, GOT_func_80014670($gp)
+/* 0488 */ lw     $t9, GOT_bitTableSet($gp)
 /* 048C */ addiu  $a0, $zero, 0x16B
 /* 0490 */ addiu  $a1, $zero, 0x1
 /* 0494 */ jalr   $t9
@@ -463,7 +463,7 @@ glabel DBSH_Symbol_print
 /* 0610 */ addiu  $sp, $sp, -0x28
 /* 0614 */ sw     $ra, 0x24($sp)
 /* 0618 */ sw     $gp, 0x20($sp)
-/* 061C */ lw     $t9, GOT_func_80035000($gp)
+/* 061C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0620 */ lw     $t6, 0x38($sp)
 /* 0624 */ lui    $at, 0x3F80
 /* 0628 */ mtc1   $at, $f18
@@ -486,7 +486,7 @@ glabel DBSH_Symbol_free
 /* 0660 */ sw     $gp, 0x18($sp)
 /* 0664 */ sw     $a0, 0x20($sp)
 /* 0668 */ sw     $a1, 0x24($sp)
-/* 066C */ lw     $t9, GOT_func_8000FA2C($gp)
+/* 066C */ lw     $t9, GOT_timerStop($gp)
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
 /* 0678 */ lw     $gp, 0x18($sp)
@@ -534,7 +534,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0700 */ sdc1   $f20, 0x20($sp)
 /* 0704 */ sw     $a1, 0x9C($sp)
 /* 0708 */ sw     $a3, 0xA4($sp)
-/* 070C */ lw     $t9, GOT_func_80023914($gp)
+/* 070C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0710 */ lw     $s1, 0xB8($s3)
 /* 0714 */ jalr   $t9
 /* 0718 */ nop
@@ -626,7 +626,7 @@ glabel DBSH_Symbol_func_6B0
 .L860:
 /* 0860 */ bnez   $t1, .L8D4
 /* 0864 */ nop
-/* 0868 */ lw     $t9, GOT_func_80021150($gp)
+/* 0868 */ lw     $t9, GOT_objGetList($gp)
 /* 086C */ addiu  $a0, $sp, 0x84
 /* 0870 */ addiu  $a1, $sp, 0x80
 /* 0874 */ jalr   $t9
@@ -696,12 +696,12 @@ glabel DBSH_Symbol_func_6B0
 /* 0964 */ jalr   $t9
 /* 0968 */ nop
 /* 096C */ lw     $gp, 0x64($sp)
-/* 0970 */ lw     $t9, GOT_func_8000FA2C($gp)
+/* 0970 */ lw     $t9, GOT_timerStop($gp)
 /* 0974 */ jalr   $t9
 /* 0978 */ nop
 /* 097C */ lw     $gp, 0x64($sp)
 .L980:
-/* 0980 */ lw     $t9, GOT_func_80010EC8($gp)
+/* 0980 */ lw     $t9, GOT_joyGetReleasedAt($gp)
 /* 0984 */ or     $a0, $zero, $zero
 /* 0988 */ or     $a1, $s2, $zero
 /* 098C */ jalr   $t9
@@ -777,7 +777,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0A98 */ jalr   $t9
 /* 0A9C */ nop
 /* 0AA0 */ lw     $gp, 0x64($sp)
-/* 0AA4 */ lw     $t9, GOT_func_8000FA2C($gp)
+/* 0AA4 */ lw     $t9, GOT_timerStop($gp)
 /* 0AA8 */ jalr   $t9
 /* 0AAC */ nop
 /* 0AB0 */ lw     $gp, 0x64($sp)
@@ -785,7 +785,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0AB8 */ addiu  $t3, $zero, 0x14
 /* 0ABC */ sh     $t2, 0x1E($s1)
 /* 0AC0 */ sh     $t3, 0x1A($s1)
-/* 0AC4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0AC4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0AC8 */ mfc1   $a2, $f20
 /* 0ACC */ or     $a0, $s6, $zero
 /* 0AD0 */ or     $a1, $zero, $zero
@@ -815,7 +815,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0B2C */ nop
 /* 0B30 */ swc1   $f20, 0x8($s1)
 .LB34:
-/* 0B34 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B34 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B38 */ lw     $a1, 0x0($s3)
 /* 0B3C */ or     $a3, $zero, $zero
 /* 0B40 */ jalr   $t9
@@ -823,7 +823,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0B48 */ lw     $gp, 0x64($sp)
 /* 0B4C */ lw     $a1, 0x0($s4)
 /* 0B50 */ mfc1   $a2, $f26
-/* 0B54 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B54 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B58 */ lw     $a0, 0x0($s1)
 /* 0B5C */ or     $a3, $zero, $zero
 /* 0B60 */ jalr   $t9
@@ -866,7 +866,7 @@ glabel DBSH_Symbol_func_6B0
 .LBEC:
 /* 0BEC */ lw     $t7, GOT_bss($gp)
 /* 0BF0 */ mtc1   $s0, $f10
-/* 0BF4 */ lw     $t9, GOT_func_80024108($gp)
+/* 0BF4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0BF8 */ lw     $t7, %lo(bss_0)($t7)
 /* 0BFC */ cvt.s.w $f18, $f10
 /* 0C00 */ or     $a0, $s6, $zero
@@ -900,7 +900,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0C70 */ nop
 /* 0C74 */ bc1f   .LC98
 /* 0C78 */ nop
-/* 0C7C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C7C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C80 */ mfc1   $a2, $f26
 /* 0C84 */ or     $a0, $s6, $zero
 /* 0C88 */ jalr   $t9
@@ -908,7 +908,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0C90 */ b      .LCB0
 /* 0C94 */ lw     $gp, 0x64($sp)
 .LC98:
-/* 0C98 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C98 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C9C */ lw     $a1, 0x0($s3)
 /* 0CA0 */ mfc1   $a2, $f20
 /* 0CA4 */ jalr   $t9
@@ -920,7 +920,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0CB8 */ nop
 /* 0CBC */ lw     $t4, GOT_bss($gp)
 /* 0CC0 */ lw     $t3, 0x10($s1)
-/* 0CC4 */ lw     $t9, GOT_func_80024108($gp)
+/* 0CC4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0CC8 */ lw     $t4, %lo(bss_0)($t4)
 /* 0CCC */ mtc1   $t3, $f10
 /* 0CD0 */ lw     $a2, 0x0($s7)
@@ -954,7 +954,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0D40 */ nop
 /* 0D44 */ bc1f   .LD68
 /* 0D48 */ nop
-/* 0D4C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D4C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D50 */ mfc1   $a2, $f20
 /* 0D54 */ lw     $a0, 0x0($s1)
 /* 0D58 */ jalr   $t9
@@ -962,7 +962,7 @@ glabel DBSH_Symbol_func_6B0
 /* 0D60 */ b      .LD84
 /* 0D64 */ lw     $gp, 0x64($sp)
 .LD68:
-/* 0D68 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D68 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D6C */ lw     $a1, 0x0($s4)
 /* 0D70 */ mfc1   $a2, $f26
 /* 0D74 */ lw     $a0, 0x0($s1)

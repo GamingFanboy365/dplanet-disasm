@@ -19,18 +19,18 @@ got_import func_800267A4, 0x10
 got_import gDLL_amsfx, 0x14
 got_import gDLL_partfx, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80022338, 0x20
+got_import objDelete, 0x20
 got_import D_8008C958, 0x24
 got_import arctan2f, 0x28
 got_import sqrtf, 0x2C
-got_import func_800239C0, 0x30
-got_import func_80026128, 0x34
-got_import func_80026940, 0x38
-got_import func_8002674C, 0x3C
-got_import func_80023914, 0x40
+got_import objMove, 0x30
+got_import objSetAttack, 0x34
+got_import objSetHitRadius, 0x38
+got_import objHitsOn, 0x3C
+got_import objGetPlayer, 0x40
 got_import func_8002394C, 0x44
-got_import func_800013BC, 0x48
-got_import func_80003B70, 0x4C
+got_import camEnableShakeOffset, 0x48
+got_import camSetShake, 0x4C
 got_import func_800013D0, 0x50
 dll_gp_relocs
     .word KamerianFlame_setup
@@ -235,7 +235,7 @@ glabel KamerianFlame_control
 /* 02C0 */ bnez   $at, .L2E4
 /* 02C4 */ or     $v1, $t6, $zero
 /* 02C8 */ sb     $zero, 0x36($s1)
-/* 02CC */ lw     $t9, GOT_func_80022338($gp)
+/* 02CC */ lw     $t9, GOT_objDelete($gp)
 /* 02D0 */ or     $a0, $s1, $zero
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
@@ -284,7 +284,7 @@ glabel KamerianFlame_control
 /* 037C */ lwc1   $f8, 0x28($s1)
 /* 0380 */ lwc1   $f18, 0x2C($s1)
 /* 0384 */ mul.s  $f10, $f6, $f0
-/* 0388 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0388 */ lw     $t9, GOT_objMove($gp)
 /* 038C */ or     $a0, $s1, $zero
 /* 0390 */ mul.s  $f16, $f8, $f0
 /* 0394 */ nop
@@ -297,7 +297,7 @@ glabel KamerianFlame_control
 /* 03B0 */ lw     $gp, 0x28($sp)
 /* 03B4 */ or     $a0, $s1, $zero
 /* 03B8 */ addiu  $a1, $zero, 0xA
-/* 03BC */ lw     $t9, GOT_func_80026128($gp)
+/* 03BC */ lw     $t9, GOT_objSetAttack($gp)
 /* 03C0 */ addiu  $a2, $zero, 0x1
 /* 03C4 */ or     $a3, $zero, $zero
 /* 03C8 */ jalr   $t9
@@ -305,12 +305,12 @@ glabel KamerianFlame_control
 /* 03D0 */ lw     $gp, 0x28($sp)
 /* 03D4 */ or     $a0, $s1, $zero
 /* 03D8 */ addiu  $a1, $zero, 0x10
-/* 03DC */ lw     $t9, GOT_func_80026940($gp)
+/* 03DC */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x28($sp)
 /* 03EC */ or     $a0, $s1, $zero
-/* 03F0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 03F0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $t9, 0x54($s1)
@@ -318,7 +318,7 @@ glabel KamerianFlame_control
 /* 0404 */ lw     $t0, 0x48($t9)
 /* 0408 */ beqz   $t0, .L4E8
 /* 040C */ nop
-/* 0410 */ lw     $t9, GOT_func_80023914($gp)
+/* 0410 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ lw     $t1, 0x54($s1)
@@ -335,13 +335,13 @@ glabel KamerianFlame_control
 /* 0448 */ bne    $v0, $t4, .L4E8
 /* 044C */ nop
 .L450:
-/* 0450 */ lw     $t9, GOT_func_800013BC($gp)
+/* 0450 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $gp, 0x28($sp)
 /* 0460 */ lui    $at, 0x3F80
 /* 0464 */ mtc1   $at, $f12
-/* 0468 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0468 */ lw     $t9, GOT_camSetShake($gp)
 /* 046C */ jalr   $t9
 /* 0470 */ nop
 /* 0474 */ lw     $gp, 0x28($sp)

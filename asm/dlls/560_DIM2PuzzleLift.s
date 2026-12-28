@@ -15,12 +15,12 @@ dll_export DIM2PuzzleLift_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DIM2PuzzleLift_setup
     .word DIM2PuzzleLift_control
@@ -55,7 +55,7 @@ glabel DIM2PuzzleLift_setup
 /* 0040 */ lw     $v1, 0xB8($a2)
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a2)
-/* 004C */ lw     $t9, GOT_func_800147EC($gp)
+/* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ lh     $a0, 0x1E($a1)
 /* 0054 */ sw     $a2, 0x28($sp)
 /* 0058 */ jalr   $t9
@@ -88,7 +88,7 @@ glabel DIM2PuzzleLift_control
 /* 00B0 */ sw     $gp, 0x28($sp)
 /* 00B4 */ sw     $s0, 0x24($sp)
 /* 00B8 */ sw     $a0, 0x40($sp)
-/* 00BC */ lw     $t9, GOT_func_80023914($gp)
+/* 00BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00C0 */ lw     $t6, 0x40($sp)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ lw     $s0, 0xB8($t6)
@@ -177,7 +177,7 @@ glabel DIM2PuzzleLift_control
 /* 01F4 */ sb     $t7, 0x8($s0)
 /* 01F8 */ swc1   $f4, 0x0($s0)
 .L1FC:
-/* 01FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0200 */ lw     $t1, 0x38($sp)
 /* 0204 */ jalr   $t9
 /* 0208 */ lh     $a0, 0x20($t1)
@@ -249,7 +249,7 @@ glabel DIM2PuzzleLift_control
 /* 0300 */ sb     $t4, 0x8($s0)
 /* 0304 */ sb     $zero, 0x9($s0)
 /* 0308 */ swc1   $f8, 0x0($s0)
-/* 030C */ lw     $t9, GOT_func_80014670($gp)
+/* 030C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0310 */ lw     $t5, 0x38($sp)
 /* 0314 */ or     $a1, $zero, $zero
 /* 0318 */ jalr   $t9
@@ -257,7 +257,7 @@ glabel DIM2PuzzleLift_control
 /* 0320 */ b      .L5C8
 /* 0324 */ lw     $gp, 0x28($sp)
 .L328:
-/* 0328 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0328 */ lw     $t9, GOT_bitTableGet($gp)
 /* 032C */ lw     $t6, 0x38($sp)
 /* 0330 */ jalr   $t9
 /* 0334 */ lh     $a0, 0x20($t6)
@@ -286,7 +286,7 @@ glabel DIM2PuzzleLift_control
 /* 038C */ sb     $t2, 0x8($s0)
 /* 0390 */ sb     $zero, 0x9($s0)
 /* 0394 */ swc1   $f10, 0x0($s0)
-/* 0398 */ lw     $t9, GOT_func_80014670($gp)
+/* 0398 */ lw     $t9, GOT_bitTableSet($gp)
 /* 039C */ lw     $t3, 0x38($sp)
 /* 03A0 */ or     $a1, $zero, $zero
 /* 03A4 */ jalr   $t9
@@ -408,7 +408,7 @@ glabel DIM2PuzzleLift_control
 /* 0564 */ sub.s  $f18, $f8, $f10
 /* 0568 */ swc1   $f18, 0x10($t8)
 /* 056C */ sb     $t7, 0x8($s0)
-/* 0570 */ lw     $t9, GOT_func_80014670($gp)
+/* 0570 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0574 */ lw     $t1, 0x38($sp)
 /* 0578 */ jalr   $t9
 /* 057C */ lh     $a0, 0x1E($t1)
@@ -417,7 +417,7 @@ glabel DIM2PuzzleLift_control
 .L588:
 /* 0588 */ bnel   $t3, $zero, .L5CC
 /* 058C */ lw     $ra, 0x2C($sp)
-/* 0590 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0590 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0594 */ lw     $t2, 0x38($sp)
 /* 0598 */ jalr   $t9
 /* 059C */ lh     $a0, 0x20($t2)
@@ -425,7 +425,7 @@ glabel DIM2PuzzleLift_control
 /* 05A4 */ lw     $gp, 0x28($sp)
 /* 05A8 */ addiu  $t5, $zero, 0x3
 /* 05AC */ sb     $t5, 0x8($s0)
-/* 05B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 05B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05B4 */ lw     $t4, 0x38($sp)
 /* 05B8 */ or     $a1, $zero, $zero
 /* 05BC */ jalr   $t9
@@ -458,7 +458,7 @@ glabel DIM2PuzzleLift_print
 /* 0608 */ lui    $at, 0x3F80
 /* 060C */ beql   $t6, $zero, .L630
 /* 0610 */ lw     $ra, 0x24($sp)
-/* 0614 */ lw     $t9, GOT_func_80035000($gp)
+/* 0614 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0618 */ mtc1   $at, $f18
 /* 061C */ sw     $t7, 0x10($sp)
 /* 0620 */ jalr   $t9

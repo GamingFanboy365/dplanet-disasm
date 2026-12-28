@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   menu_startpage_ctor
 dll_dtor   menu_startpage_dtor
-dll_export menu_startpage_func_31C  # 0
+dll_export menuStartpageUpdate  # 0
 dll_export menu_startpage_func_764  # 1
-dll_export menu_startpage_func_76C  # 2
+dll_export menuStartpageDraw  # 2
 dll_header_end
 
 dll_got
@@ -20,23 +20,23 @@ got_import gDLL_picmenu, 0x24
 got_import D_8008C950, 0x28
 got_import func_80014604, 0x2C
 got_import viInit, 0x30
-got_import func_80041D20, 0x34
-got_import func_80041C6C, 0x38
-got_import func_800141A4, 0x3C
+got_import trackSetDepthBuffer, 0x34
+got_import trackSetSky, 0x38
+got_import mainStartMap, 0x3C
 got_import gDLL_screenfade, 0x40
 got_import mmFree, 0x44
-got_import func_8005D6C8, 0x48
+got_import viGetSize, 0x48
 got_import fontSetWindowCoords, 0x4C
-got_import func_8000E7D8, 0x50
+got_import fontClearWindow, 0x50
 got_import func_80014C60, 0x54
 got_import func_8003825C, 0x58
-got_import func_8000EF18, 0x5C
-got_import func_8003DA40, 0x60
+got_import fontDrawWindow, 0x5C
+got_import texFree, 0x60
 dll_gp_relocs
     .word menu_startpage_ctor
-    .word menu_startpage_func_31C
-    .word menu_startpage_func_76C
-    .word menu_startpage_func_8AC
+    .word menuStartpageUpdate
+    .word menuStartpageDraw
+    .word menuStartpageFree
 dll_data_relocs
 dll_got_end
 
@@ -251,8 +251,9 @@ glabel menu_startpage_dtor
 /* 0314 */ jr     $ra
 /* 0318 */ nop
 
+# Per frame: language list and start button.
 # export 0
-glabel menu_startpage_func_31C
+glabel menuStartpageUpdate
 /* 031C */ lui    $gp, 0x0
 /* 0320 */ ori    $gp, $gp, 0x0
 /* 0324 */ nop
@@ -298,17 +299,17 @@ glabel menu_startpage_func_31C
 /* 03BC */ nop
 /* 03C0 */ lw     $gp, 0x38($sp)
 /* 03C4 */ lw     $t9, GOT_text($gp)
-/* 03C8 */ addiu  $t9, $t9, %lo(menu_startpage_func_8AC)
+/* 03C8 */ addiu  $t9, $t9, %lo(menuStartpageFree)
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ lw     $gp, 0x38($sp)
 /* 03D8 */ or     $a0, $zero, $zero
-/* 03DC */ lw     $t9, GOT_func_80041D20($gp)
+/* 03DC */ lw     $t9, GOT_trackSetDepthBuffer($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x38($sp)
 /* 03EC */ or     $a0, $zero, $zero
-/* 03F0 */ lw     $t9, GOT_func_80041C6C($gp)
+/* 03F0 */ lw     $t9, GOT_trackSetSky($gp)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x38($sp)
@@ -331,7 +332,7 @@ glabel menu_startpage_func_31C
 .L43C:
 /* 043C */ bgtzl  $v0, .L468
 /* 0440 */ slti   $at, $v0, 0xD
-/* 0444 */ lw     $t9, GOT_func_800141A4($gp)
+/* 0444 */ lw     $t9, GOT_mainStartMap($gp)
 /* 0448 */ addiu  $a0, $zero, 0x1
 /* 044C */ or     $a1, $zero, $zero
 /* 0450 */ jalr   $t9
@@ -548,8 +549,9 @@ glabel menu_startpage_func_764
 /* 0764 */ jr     $ra
 /* 0768 */ nop
 
+# Draws the list.
 # export 2
-glabel menu_startpage_func_76C
+glabel menuStartpageDraw
 /* 076C */ lui    $gp, 0x0
 /* 0770 */ ori    $gp, $gp, 0x0
 /* 0774 */ nop
@@ -569,12 +571,12 @@ glabel menu_startpage_func_76C
 /* 07AC */ bnel   $at, $zero, .L8A0
 /* 07B0 */ lw     $ra, 0x2C($sp)
 .L7B4:
-/* 07B4 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 07B4 */ lw     $t9, GOT_viGetSize($gp)
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x28($sp)
 /* 07C4 */ sw     $v0, 0x30($sp)
-/* 07C8 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 07C8 */ lw     $t9, GOT_viGetSize($gp)
 /* 07CC */ jalr   $t9
 /* 07D0 */ nop
 /* 07D4 */ lw     $gp, 0x28($sp)
@@ -590,7 +592,7 @@ glabel menu_startpage_func_76C
 /* 07FC */ or     $a2, $zero, $zero
 /* 0800 */ lw     $gp, 0x28($sp)
 /* 0804 */ addiu  $a0, $zero, 0x1
-/* 0808 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0808 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ lw     $gp, 0x28($sp)
@@ -621,7 +623,7 @@ glabel menu_startpage_func_76C
 /* 0878 */ lw     $a1, %lo(bss_10)($a1)
 /* 087C */ lw     $gp, 0x28($sp)
 .L880:
-/* 0880 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0880 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0884 */ lw     $a0, 0x38($sp)
 /* 0888 */ or     $a1, $zero, $zero
 /* 088C */ or     $a2, $zero, $zero
@@ -634,14 +636,15 @@ glabel menu_startpage_func_76C
 /* 08A4 */ jr     $ra
 /* 08A8 */ nop
 
-glabel menu_startpage_func_8AC
+# Frees texture, list and text.
+glabel menuStartpageFree
 /* 08AC */ lui    $gp, 0x0
 /* 08B0 */ ori    $gp, $gp, 0x0
 /* 08B4 */ nop
 /* 08B8 */ addiu  $sp, $sp, -0x20
 /* 08BC */ sw     $ra, 0x1C($sp)
 /* 08C0 */ sw     $gp, 0x18($sp)
-/* 08C4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 08C4 */ lw     $t9, GOT_texFree($gp)
 /* 08C8 */ lw     $a0, GOT_bss($gp)
 /* 08CC */ jalr   $t9
 /* 08D0 */ lw     $a0, %lo(bss_10)($a0)

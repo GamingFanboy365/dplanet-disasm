@@ -11,8 +11,8 @@ dll_header_end
 dll_got
 got_import gDLL_modgfx, 0x10
 got_import mathRnd, 0x14
-got_import func_8004454C, 0x18
-got_import func_80044BB0, 0x1C
+got_import trackFindBlock, 0x18
+got_import trackGetBlockByIndex, 0x1C
 got_import vec3fRotate, 0x20
 got_import gDLL_partfx, 0x24
 dll_gp_relocs
@@ -185,14 +185,14 @@ glabel modgfx76_func_18
 /* 0248 */ b      .L2F8
 /* 024C */ sw     $fp, 0x98($sp)
 .L250:
-/* 0250 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0250 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0254 */ lwc1   $f12, 0xC($t8)
 /* 0258 */ lwc1   $f14, 0x10($t8)
 /* 025C */ jalr   $t9
 /* 0260 */ lw     $a2, 0x14($t8)
 /* 0264 */ lw     $gp, 0x5C($sp)
 /* 0268 */ or     $a0, $v0, $zero
-/* 026C */ lw     $t9, GOT_func_80044BB0($gp)
+/* 026C */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ lw     $gp, 0x5C($sp)

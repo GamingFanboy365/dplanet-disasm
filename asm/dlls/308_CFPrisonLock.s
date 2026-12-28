@@ -15,15 +15,15 @@ dll_export CFPrisonLock_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
 got_import gDLL_hud, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80014670, 0x20
-got_import func_8001125C, 0x24
-got_import func_80036438, 0x28
-got_import func_80035000, 0x2C
-got_import func_80031080, 0x30
+got_import bitTableSet, 0x20
+got_import joyMaskButtons, 0x24
+got_import objUpdateDefPoints, 0x28
+got_import objDrawModel, 0x2C
+got_import objRemoveFromGroup, 0x30
 dll_gp_relocs
     .word CFPrisonLock_setup
     .word CFPrisonLock_control
@@ -81,7 +81,7 @@ glabel CFPrisonLock_setup
 /* 0090 */ sb     $zero, 0xAD($a2)
 /* 0094 */ lw     $t7, 0xB8($a2)
 .L98:
-/* 0098 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0098 */ lw     $t9, GOT_bitTableGet($gp)
 /* 009C */ sw     $t7, 0x24($sp)
 /* 00A0 */ lh     $a0, 0x1C($a3)
 /* 00A4 */ sw     $a3, 0x2C($sp)
@@ -91,7 +91,7 @@ glabel CFPrisonLock_setup
 /* 00B4 */ lw     $gp, 0x18($sp)
 /* 00B8 */ lw     $a0, 0x28($sp)
 /* 00BC */ sb     $v0, 0x0($t8)
-/* 00C0 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00C0 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00C4 */ addiu  $a1, $zero, 0x11
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -124,7 +124,7 @@ glabel CFPrisonLock_control
 /* 0128 */ sw     $ra, 0x1C($sp)
 /* 012C */ sw     $gp, 0x18($sp)
 /* 0130 */ lw     $t6, 0xB8($s0)
-/* 0134 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0134 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0138 */ sw     $t6, 0x24($sp)
 /* 013C */ lw     $v1, 0x4C($s0)
 /* 0140 */ lh     $a0, 0x1C($v1)
@@ -142,7 +142,7 @@ glabel CFPrisonLock_control
 /* 0170 */ lh     $a0, 0x22($v1)
 /* 0174 */ beql   $a0, $at, .L1D4
 /* 0178 */ lbu    $t8, 0xAF($s0)
-/* 017C */ lw     $t9, GOT_func_800147EC($gp)
+/* 017C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0180 */ sw     $v1, 0x20($sp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
@@ -210,7 +210,7 @@ glabel CFPrisonLock_control
 /* 0268 */ andi   $t6, $v0, 0x4
 /* 026C */ bnel   $t6, $zero, .L298
 /* 0270 */ andi   $t7, $v0, 0x8
-/* 0274 */ lw     $t9, GOT_func_80014670($gp)
+/* 0274 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0278 */ lh     $a0, 0x1C($v1)
 /* 027C */ sw     $v1, 0x20($sp)
 /* 0280 */ jalr   $t9
@@ -222,7 +222,7 @@ glabel CFPrisonLock_control
 .L298:
 /* 0298 */ beqz   $t7, .L2BC
 /* 029C */ lw     $t0, 0x24($sp)
-/* 02A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A4 */ lh     $a0, 0x22($v1)
 /* 02A8 */ or     $a1, $zero, $zero
 /* 02AC */ jalr   $t9
@@ -235,7 +235,7 @@ glabel CFPrisonLock_control
 /* 02C4 */ addiu  $t1, $zero, 0x1
 /* 02C8 */ sw     $t1, 0xDC($s0)
 .L2CC:
-/* 02CC */ lw     $t9, GOT_func_8001125C($gp)
+/* 02CC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 02D0 */ or     $a0, $zero, $zero
 /* 02D4 */ ori    $a1, $zero, 0x8000
 /* 02D8 */ jalr   $t9
@@ -319,7 +319,7 @@ glabel CFPrisonLock_update
 /* 03E4 */ lw     $t9, 0x74($a0)
 /* 03E8 */ beql   $t9, $zero, .L404
 /* 03EC */ lw     $ra, 0x1C($sp)
-/* 03F0 */ lw     $t9, GOT_func_80036438($gp)
+/* 03F0 */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x18($sp)
@@ -342,7 +342,7 @@ glabel CFPrisonLock_print
 /* 0430 */ lui    $at, 0x3F80
 /* 0434 */ beql   $t6, $zero, .L458
 /* 0438 */ lw     $ra, 0x24($sp)
-/* 043C */ lw     $t9, GOT_func_80035000($gp)
+/* 043C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0440 */ mtc1   $at, $f18
 /* 0444 */ sw     $t7, 0x10($sp)
 /* 0448 */ jalr   $t9
@@ -363,7 +363,7 @@ glabel CFPrisonLock_free
 /* 0474 */ sw     $ra, 0x1C($sp)
 /* 0478 */ sw     $gp, 0x18($sp)
 /* 047C */ sw     $a1, 0x24($sp)
-/* 0480 */ lw     $t9, GOT_func_80031080($gp)
+/* 0480 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0484 */ addiu  $a1, $zero, 0x11
 /* 0488 */ jalr   $t9
 /* 048C */ nop
@@ -411,7 +411,7 @@ glabel CFPrisonLock_func_4C8
 /* 0514 */ addiu  $at, $zero, 0x2
 /* 0518 */ bne    $v0, $at, .L544
 /* 051C */ addiu  $a1, $zero, 0x1
-/* 0520 */ lw     $t9, GOT_func_80014670($gp)
+/* 0520 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0524 */ lh     $a0, 0x1C($v1)
 /* 0528 */ sw     $a2, 0x30($sp)
 /* 052C */ jalr   $t9

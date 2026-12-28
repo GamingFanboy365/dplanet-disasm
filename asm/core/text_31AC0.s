@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80030EC0
+/* Clears the group table and its count. */
+glabel objClearGroups
     /* 31AC0 80030EC0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 31AC4 80030EC4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 31AC8 80030EC8 3C04800B */  lui        $a0, %hi(D_800B28B0)
@@ -19,9 +20,10 @@ glabel func_80030EC0
     /* 31AE4 80030EE4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 31AE8 80030EE8 03E00008 */  jr         $ra
     /* 31AEC 80030EEC 00000000 */   nop
-endlabel func_80030EC0
+endlabel objClearGroups
 
-glabel func_80030EF0
+/* Adds an object to one of 65 groups. */
+glabel objAddToGroup
     /* 31AF0 80030EF0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 31AF4 80030EF4 AFB00004 */  sw         $s0, 0x4($sp)
     /* 31AF8 80030EF8 00808025 */  or         $s0, $a0, $zero
@@ -133,9 +135,10 @@ glabel func_80030EF0
   .L80031078:
     /* 31C78 80031078 03E00008 */  jr         $ra
     /* 31C7C 8003107C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80030EF0
+endlabel objAddToGroup
 
-glabel func_80031080
+/* Takes an object out of a group. */
+glabel objRemoveFromGroup
     /* 31C80 80031080 00803025 */  or         $a2, $a0, $zero
     /* 31C84 80031084 04A00055 */  bltz       $a1, .L800311DC
     /* 31C88 80031088 28A10041 */   slti      $at, $a1, 0x41
@@ -234,9 +237,10 @@ glabel func_80031080
   .L800311DC:
     /* 31DDC 800311DC 03E00008 */  jr         $ra
     /* 31DE0 800311E0 00000000 */   nop
-endlabel func_80031080
+endlabel objRemoveFromGroup
 
-glabel func_800311E4
+/* List and number of the objects in a group. */
+glabel objGetGroup
     /* 31DE4 800311E4 04800003 */  bltz       $a0, .L800311F4
     /* 31DE8 800311E8 28810041 */   slti      $at, $a0, 0x41
     /* 31DEC 800311EC 14200004 */  bnez       $at, .L80031200
@@ -260,9 +264,10 @@ glabel func_800311E4
     /* 31E2C 8003122C 014B1021 */  addu       $v0, $t2, $t3
     /* 31E30 80031230 03E00008 */  jr         $ra
     /* 31E34 80031234 00000000 */   nop
-endlabel func_800311E4
+endlabel objGetGroup
 
-glabel func_80031238
+/* The object of a group that is nearest to another object. */
+glabel objFindNearestInGroup
     /* 31E38 80031238 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 31E3C 8003123C AFBF0034 */  sw         $ra, 0x34($sp)
     /* 31E40 80031240 AFB40030 */  sw         $s4, 0x30($sp)
@@ -308,7 +313,7 @@ glabel func_80031238
     /* 31ED0 800312D0 8E050000 */  lw         $a1, 0x0($s0)
   .L800312D4:
     /* 31ED4 800312D4 02202025 */  or         $a0, $s1, $zero
-    /* 31ED8 800312D8 0C005897 */  jal        func_8001625C
+    /* 31ED8 800312D8 0C005897 */  jal        vec3fDistanceSquared
     /* 31EDC 800312DC 24A50018 */   addiu     $a1, $a1, 0x18
     /* 31EE0 800312E0 4614003C */  c.lt.s     $f0, $f20
     /* 31EE4 800312E4 00000000 */  nop
@@ -342,9 +347,10 @@ glabel func_80031238
     /* 31F44 80031344 8FB40030 */  lw         $s4, 0x30($sp)
     /* 31F48 80031348 03E00008 */  jr         $ra
     /* 31F4C 8003134C 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80031238
+endlabel objFindNearestInGroup
 
-glabel func_80031350
+/* Same as objFindNearestInGroup, leaving out the asking object. */
+glabel objFindNearestOtherInGroup
     /* 31F50 80031350 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 31F54 80031354 AFB10024 */  sw         $s1, 0x24($sp)
     /* 31F58 80031358 00A08825 */  or         $s1, $a1, $zero
@@ -392,7 +398,7 @@ glabel func_80031350
     /* 31FEC 800313EC 26240018 */  addiu      $a0, $s1, 0x18
     /* 31FF0 800313F0 5222000A */  beql       $s1, $v0, .L8003141C
     /* 31FF4 800313F4 26100004 */   addiu     $s0, $s0, 0x4
-    /* 31FF8 800313F8 0C005897 */  jal        func_8001625C
+    /* 31FF8 800313F8 0C005897 */  jal        vec3fDistanceSquared
     /* 31FFC 800313FC 24450018 */   addiu     $a1, $v0, 0x18
     /* 32000 80031400 4614003C */  c.lt.s     $f0, $f20
     /* 32004 80031404 00000000 */  nop
@@ -426,9 +432,10 @@ glabel func_80031350
     /* 32064 80031464 8FB40030 */  lw         $s4, 0x30($sp)
     /* 32068 80031468 03E00008 */  jr         $ra
     /* 3206C 8003146C 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80031350
+endlabel objFindNearestOtherInGroup
 
-glabel func_80031470
+/* The object of a group that is nearest to a point. */
+glabel objFindNearestInGroupTo
     /* 32070 80031470 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 32074 80031474 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 32078 80031478 AFA40030 */  sw         $a0, 0x30($sp)
@@ -511,9 +518,10 @@ glabel func_80031470
     /* 32190 80031590 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 32194 80031594 03E00008 */  jr         $ra
     /* 32198 80031598 00000000 */   nop
-endlabel func_80031470
+endlabel objFindNearestInGroupTo
 
-glabel func_8003159C
+/* Is this object in a group? */
+glabel objIsInGroup
     /* 3219C 8003159C 00803825 */  or         $a3, $a0, $zero
     /* 321A0 800315A0 04A00003 */  bltz       $a1, .L800315B0
     /* 321A4 800315A4 28A10041 */   slti      $at, $a1, 0x41
@@ -551,5 +559,5 @@ glabel func_8003159C
   .L80031614:
     /* 32214 80031614 03E00008 */  jr         $ra
     /* 32218 80031618 00000000 */   nop
-endlabel func_8003159C
+endlabel objIsInGroup
     /* 3221C 8003161C 00000000 */  nop

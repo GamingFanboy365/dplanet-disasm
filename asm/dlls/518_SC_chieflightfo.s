@@ -16,24 +16,24 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import gDLL_gameplay, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80014670, 0x20
-got_import func_80035000, 0x24
-got_import func_80031080, 0x28
-got_import func_8001125C, 0x2C
-got_import func_80023914, 0x30
+got_import bitTableSet, 0x20
+got_import objDrawModel, 0x24
+got_import objRemoveFromGroup, 0x28
+got_import joyMaskButtons, 0x2C
+got_import objGetPlayer, 0x30
 got_import gDLL_animseq, 0x34
-got_import func_80032A08, 0x38
+got_import objBlinkEyes, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_objfsa, 0x40
 got_import gDLL_amsfx, 0x44
-got_import func_80021150, 0x48
-got_import func_80032C0C, 0x4C
+got_import objGetList, 0x48
+got_import objTurnHeadTo, 0x4C
 got_import mathRnd, 0x50
-got_import func_80023D30, 0x54
-got_import func_8000FB1C, 0x58
+got_import objSetAnim, 0x54
+got_import timerIsFinished, 0x58
 dll_gp_relocs
     .word SC_chieflightfo_func_0
     .word SC_chieflightfo_ctor
@@ -143,7 +143,7 @@ glabel SC_chieflightfo_setup
 /* 0130 */ addiu  $t0, $t0, %lo(SC_chieflightfo_func_424)
 /* 0134 */ sw     $t0, 0xBC($s0)
 /* 0138 */ sh     $zero, 0x26C($s1)
-/* 013C */ lw     $t9, GOT_func_800147EC($gp)
+/* 013C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ bnez   $v0, .L178
@@ -219,7 +219,7 @@ glabel SC_chieflightfo_control
 /* 0240 */ beqz   $t9, .L268
 /* 0244 */ andi   $t0, $v0, 0xFFFE
 /* 0248 */ sb     $t0, 0x3B0($s0)
-/* 024C */ lw     $t9, GOT_func_80014670($gp)
+/* 024C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0250 */ addiu  $a0, $zero, 0x2B3
 /* 0254 */ addiu  $a1, $zero, 0x1
 /* 0258 */ jalr   $t9
@@ -243,7 +243,7 @@ glabel SC_chieflightfo_control
 /* 0298 */ beqz   $t3, .L2BC
 /* 029C */ andi   $t4, $v0, 0xFFFB
 /* 02A0 */ sb     $t4, 0x3B0($s0)
-/* 02A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 02A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A8 */ addiu  $a0, $zero, 0x781
 /* 02AC */ addiu  $a1, $zero, 0x1
 /* 02B0 */ jalr   $t9
@@ -302,7 +302,7 @@ glabel SC_chieflightfo_print
 /* 035C */ lui    $at, 0x3F80
 /* 0360 */ bnel   $t7, $zero, .L384
 /* 0364 */ lw     $ra, 0x24($sp)
-/* 0368 */ lw     $t9, GOT_func_80035000($gp)
+/* 0368 */ lw     $t9, GOT_objDrawModel($gp)
 /* 036C */ mtc1   $at, $f18
 /* 0370 */ sw     $t8, 0x10($sp)
 /* 0374 */ jalr   $t9
@@ -323,7 +323,7 @@ glabel SC_chieflightfo_free
 /* 03A0 */ sw     $ra, 0x1C($sp)
 /* 03A4 */ sw     $gp, 0x18($sp)
 /* 03A8 */ sw     $a1, 0x2C($sp)
-/* 03AC */ lw     $t9, GOT_func_80031080($gp)
+/* 03AC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03B0 */ lw     $t6, 0xB8($a0)
 /* 03B4 */ sw     $a0, 0x28($sp)
 /* 03B8 */ addiu  $a1, $zero, 0x4
@@ -389,7 +389,7 @@ glabel SC_chieflightfo_func_424
 /* 0488 */ or     $t0, $v0, $zero
 /* 048C */ beq    $a0, $at, .L4BC
 /* 0490 */ sh     $t1, 0x3B2($a1)
-/* 0494 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0494 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0498 */ sw     $a1, 0x20($sp)
 /* 049C */ sw     $a2, 0x30($sp)
 /* 04A0 */ jalr   $t9
@@ -437,7 +437,7 @@ glabel SC_chieflightfo_func_424
 /* 0534 */ addiu  $at, $zero, 0x9
 /* 0538 */ bnel   $t0, $at, .L5B4
 /* 053C */ lbu    $v0, 0x3B4($a1)
-/* 0540 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0540 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0544 */ addiu  $a0, $zero, 0x60E
 /* 0548 */ sw     $a1, 0x20($sp)
 /* 054C */ jalr   $t9
@@ -449,7 +449,7 @@ glabel SC_chieflightfo_func_424
 /* 0564 */ andi   $t2, $t1, 0x1
 /* 0568 */ beql   $t2, $zero, .L5B4
 /* 056C */ lbu    $v0, 0x3B4($a1)
-/* 0570 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0570 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0574 */ or     $a0, $zero, $zero
 /* 0578 */ ori    $a1, $zero, 0x8000
 /* 057C */ jalr   $t9
@@ -457,7 +457,7 @@ glabel SC_chieflightfo_func_424
 /* 0584 */ lw     $gp, 0x18($sp)
 /* 0588 */ addiu  $a0, $zero, 0x60E
 /* 058C */ addiu  $a1, $zero, 0x1
-/* 0590 */ lw     $t9, GOT_func_80014670($gp)
+/* 0590 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
 /* 059C */ lw     $gp, 0x18($sp)
@@ -489,7 +489,7 @@ glabel SC_chieflightfo_func_5D0
 /* 05F0 */ sw     $ra, 0x2C($sp)
 /* 05F4 */ sw     $gp, 0x28($sp)
 /* 05F8 */ sw     $a2, 0x40($sp)
-/* 05FC */ lw     $t9, GOT_func_80023914($gp)
+/* 05FC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0600 */ lw     $a3, 0x3F4($s1)
 /* 0604 */ lw     $t6, 0x4C($s0)
 /* 0608 */ sw     $a3, 0x34($sp)
@@ -541,13 +541,13 @@ glabel SC_chieflightfo_func_5D0
 /* 06BC */ b      .L79C
 /* 06C0 */ sw     $t7, 0xE0($s0)
 .L6C4:
-/* 06C4 */ lw     $t9, GOT_func_80032A08($gp)
+/* 06C4 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 06C8 */ or     $a0, $s0, $zero
 /* 06CC */ addiu  $a1, $s1, 0x3BC
 /* 06D0 */ jalr   $t9
 /* 06D4 */ nop
 /* 06D8 */ lw     $gp, 0x28($sp)
-/* 06DC */ lw     $t9, GOT_func_80023914($gp)
+/* 06DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lw     $gp, 0x28($sp)
@@ -712,7 +712,7 @@ glabel SC_chieflightfo_func_92C
 /* 0940 */ sw     $gp, 0x18($sp)
 /* 0944 */ sw     $a1, 0x3C($sp)
 /* 0948 */ or     $a3, $a0, $zero
-/* 094C */ lw     $t9, GOT_func_80021150($gp)
+/* 094C */ lw     $t9, GOT_objGetList($gp)
 /* 0950 */ addiu  $a0, $sp, 0x30
 /* 0954 */ addiu  $a1, $sp, 0x2C
 /* 0958 */ jalr   $t9
@@ -777,7 +777,7 @@ glabel SC_chieflightfo_func_9F4
 /* 0A2C */ lw     $t8, 0x2C8($s0)
 /* 0A30 */ beqz   $t8, .LA50
 /* 0A34 */ sw     $t8, 0x24($sp)
-/* 0A38 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 0A38 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 0A3C */ or     $a1, $t8, $zero
 /* 0A40 */ addiu  $a2, $t7, 0x3BC
 /* 0A44 */ jalr   $t9
@@ -803,7 +803,7 @@ glabel SC_chieflightfo_func_9F4
 /* 0A8C */ andi   $t3, $v0, 0xFFFF
 /* 0A90 */ lw     $t5, GOT_data($gp)
 /* 0A94 */ sh     $v0, 0x6($v1)
-/* 0A98 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A98 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A9C */ sll    $t4, $t3, 1
 /* 0AA0 */ addiu  $t5, $t5, %lo(data_8)
 /* 0AA4 */ addu   $t8, $t4, $t5
@@ -881,7 +881,7 @@ glabel SC_chieflightfo_func_B7C
 /* 0BB0 */ or     $a0, $s1, $zero
 /* 0BB4 */ beqz   $t6, .LBDC
 /* 0BB8 */ sw     $t6, 0x2C($sp)
-/* 0BBC */ lw     $t9, GOT_func_80032C0C($gp)
+/* 0BBC */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 0BC0 */ or     $a1, $t6, $zero
 /* 0BC4 */ addiu  $a2, $v0, 0x3BC
 /* 0BC8 */ addiu  $a3, $zero, 0x19
@@ -903,7 +903,7 @@ glabel SC_chieflightfo_func_B7C
 .LC04:
 /* 0C04 */ beqz   $at, .LC2C
 /* 0C08 */ sb     $zero, 0x8($v1)
-/* 0C0C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C0C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C10 */ or     $a0, $s1, $zero
 /* 0C14 */ addiu  $a1, $zero, 0x11
 /* 0C18 */ addiu  $a2, $zero, 0x0
@@ -912,7 +912,7 @@ glabel SC_chieflightfo_func_B7C
 /* 0C24 */ b      .LC48
 /* 0C28 */ lw     $gp, 0x20($sp)
 .LC2C:
-/* 0C2C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C2C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C30 */ or     $a0, $s1, $zero
 /* 0C34 */ addiu  $a1, $zero, 0x10
 /* 0C38 */ addiu  $a2, $zero, 0x0
@@ -1090,7 +1090,7 @@ glabel SC_chieflightfo_func_D1C
 /* 0EB0 */ nop
 /* 0EB4 */ bc1f   .LEE4
 /* 0EB8 */ nop
-/* 0EBC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0EBC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0EC0 */ addiu  $a1, $zero, 0x110
 /* 0EC4 */ addiu  $a2, $zero, 0x0
 /* 0EC8 */ sw     $a0, 0x28($sp)
@@ -1101,7 +1101,7 @@ glabel SC_chieflightfo_func_D1C
 /* 0EDC */ b      .LF04
 /* 0EE0 */ lw     $t0, 0x20($sp)
 .LEE4:
-/* 0EE4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0EE4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0EE8 */ or     $a3, $zero, $zero
 /* 0EEC */ sw     $a0, 0x28($sp)
 /* 0EF0 */ jalr   $t9
@@ -1171,7 +1171,7 @@ glabel SC_chieflightfo_func_F94
 /* 0FDC */ or     $v0, $zero, $zero
 /* 0FE0 */ lw     $v1, 0x3F4($a2)
 .LFE4:
-/* 0FE4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0FE4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0FE8 */ sw     $a3, 0x28($sp)
 /* 0FEC */ sw     $a2, 0x24($sp)
 /* 0FF0 */ sw     $a1, 0x2C($sp)
@@ -1284,24 +1284,24 @@ glabel SC_chieflightfo_func_1100
 /* 1178 */ andi   $t2, $t1, 0x1
 /* 117C */ beql   $t2, $zero, .L1258
 /* 1180 */ lw     $a3, 0x34($sp)
-/* 1184 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1184 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 1188 */ ori    $a1, $zero, 0x8000
 /* 118C */ sw     $a2, 0x2C($sp)
 /* 1190 */ jalr   $t9
 /* 1194 */ sw     $a3, 0x34($sp)
 /* 1198 */ lw     $gp, 0x18($sp)
 /* 119C */ addiu  $a0, $zero, 0x61C
-/* 11A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 11A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 11A4 */ jalr   $t9
 /* 11A8 */ nop
 /* 11AC */ bnez   $v0, .L1254
 /* 11B0 */ lw     $gp, 0x18($sp)
-/* 11B4 */ lw     $t9, GOT_func_8000FB1C($gp)
+/* 11B4 */ lw     $t9, GOT_timerIsFinished($gp)
 /* 11B8 */ jalr   $t9
 /* 11BC */ nop
 /* 11C0 */ beqz   $v0, .L1254
 /* 11C4 */ lw     $gp, 0x18($sp)
-/* 11C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 11C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 11CC */ addiu  $a0, $zero, 0x7CF
 /* 11D0 */ jalr   $t9
 /* 11D4 */ nop

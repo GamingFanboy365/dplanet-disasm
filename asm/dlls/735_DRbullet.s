@@ -20,22 +20,22 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_800239C0, 0x14
+got_import objMove, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import func_800267A4, 0x20
-got_import func_80023914, 0x24
-got_import func_80035000, 0x28
-got_import func_80022338, 0x2C
+got_import objGetPlayer, 0x24
+got_import objDrawModel, 0x28
+got_import objDelete, 0x2C
 got_import sqrtf, 0x30
 got_import arctan2f, 0x34
-got_import func_8002674C, 0x38
-got_import func_80007EE0, 0x3C
-got_import func_80008048, 0x40
-got_import func_80007E2C, 0x44
+got_import objHitsOn, 0x38
+got_import voxWorldToCell, 0x3C
+got_import voxLineOfSight, 0x40
+got_import voxCellToWorld, 0x44
 got_import gDLL_partfx, 0x48
-got_import func_800233F4, 0x4C
-got_import func_800213EC, 0x50
+got_import objNewPlacement, 0x4C
+got_import objCreate, 0x50
 dll_gp_relocs
     .word DRbullet_setup
     .word DRbullet_control
@@ -150,7 +150,7 @@ glabel DRbullet_control
 /* 0150 */ lwc1   $f8, 0x28($s0)
 /* 0154 */ lwc1   $f0, 0x0($at)
 /* 0158 */ lwc1   $f16, 0x2C($s0)
-/* 015C */ lw     $t9, GOT_func_800239C0($gp)
+/* 015C */ lw     $t9, GOT_objMove($gp)
 /* 0160 */ mul.s  $f6, $f4, $f0
 /* 0164 */ sw     $t0, 0x34($sp)
 /* 0168 */ or     $a0, $s0, $zero
@@ -230,7 +230,7 @@ glabel DRbullet_control
 .L280:
 /* 0280 */ beql   $t1, $zero, .L2D0
 /* 0284 */ lw     $ra, 0x2C($sp)
-/* 0288 */ lw     $t9, GOT_func_80023914($gp)
+/* 0288 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 028C */ sw     $t0, 0x34($sp)
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
@@ -277,7 +277,7 @@ glabel DRbullet_print
 /* 031C */ lui    $at, 0x3F80
 /* 0320 */ beql   $t7, $zero, .L344
 /* 0324 */ lw     $ra, 0x24($sp)
-/* 0328 */ lw     $t9, GOT_func_80035000($gp)
+/* 0328 */ lw     $t9, GOT_objDrawModel($gp)
 /* 032C */ mtc1   $at, $f18
 /* 0330 */ sw     $t8, 0x10($sp)
 /* 0334 */ jalr   $t9
@@ -302,7 +302,7 @@ glabel DRbullet_free
 /* 0370 */ lw     $a1, 0x0($v0)
 /* 0374 */ beql   $a1, $zero, .L394
 /* 0378 */ lw     $ra, 0x1C($sp)
-/* 037C */ lw     $t9, GOT_func_80022338($gp)
+/* 037C */ lw     $t9, GOT_objDelete($gp)
 /* 0380 */ or     $a0, $a1, $zero
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
@@ -429,7 +429,7 @@ glabel DRbullet_func_3DC
 /* 0534 */ negu   $t6, $v0
 /* 0538 */ sh     $t6, 0x2($s0)
 /* 053C */ sh     $zero, 0x4($s0)
-/* 0540 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0540 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0544 */ or     $a0, $s0, $zero
 /* 0548 */ jalr   $t9
 /* 054C */ nop
@@ -455,7 +455,7 @@ glabel DRbullet_func_3DC
 /* 059C */ lw     $gp, 0x30($sp)
 /* 05A0 */ addiu  $a0, $s0, 0xC
 /* 05A4 */ mul.s  $f6, $f10, $f0
-/* 05A8 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 05A8 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 05AC */ addiu  $a1, $sp, 0x54
 /* 05B0 */ swc1   $f6, 0x5C($sp)
 /* 05B4 */ lwc1   $f18, 0x28($s0)
@@ -480,20 +480,20 @@ glabel DRbullet_func_3DC
 /* 0600 */ lw     $gp, 0x30($sp)
 /* 0604 */ addiu  $a0, $sp, 0x5C
 /* 0608 */ addiu  $a1, $sp, 0x4C
-/* 060C */ lw     $t9, GOT_func_80007EE0($gp)
+/* 060C */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lw     $gp, 0x30($sp)
 /* 061C */ addiu  $a0, $sp, 0x54
 /* 0620 */ addiu  $a1, $sp, 0x4C
-/* 0624 */ lw     $t9, GOT_func_80008048($gp)
+/* 0624 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 0628 */ addiu  $a2, $sp, 0x44
 /* 062C */ or     $a3, $zero, $zero
 /* 0630 */ jalr   $t9
 /* 0634 */ sw     $zero, 0x10($sp)
 /* 0638 */ bnez   $v0, .L6C0
 /* 063C */ lw     $gp, 0x30($sp)
-/* 0640 */ lw     $t9, GOT_func_80007E2C($gp)
+/* 0640 */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 0644 */ addiu  $a0, $sp, 0x5C
 /* 0648 */ addiu  $a1, $sp, 0x44
 /* 064C */ jalr   $t9
@@ -532,7 +532,7 @@ glabel DRbullet_func_3DC
 /* 06C8 */ lw     $a0, 0x0($s1)
 /* 06CC */ beqz   $a0, .L6E4
 /* 06D0 */ nop
-/* 06D4 */ lw     $t9, GOT_func_80022338($gp)
+/* 06D4 */ lw     $t9, GOT_objDelete($gp)
 /* 06D8 */ jalr   $t9
 /* 06DC */ nop
 /* 06E0 */ lw     $gp, 0x30($sp)
@@ -580,7 +580,7 @@ glabel DRbullet_func_750
 /* 0774 */ ori    $t7, $t6, 0x1
 /* 0778 */ bnez   $t8, .L790
 /* 077C */ sb     $t7, 0x9($v0)
-/* 0780 */ lw     $t9, GOT_func_80022338($gp)
+/* 0780 */ lw     $t9, GOT_objDelete($gp)
 /* 0784 */ jalr   $t9
 /* 0788 */ nop
 /* 078C */ lw     $gp, 0x18($sp)
@@ -744,7 +744,7 @@ glabel DRbullet_func_7C4
 .L9D8:
 /* 09D8 */ beql   $a0, $zero, .L9F8
 /* 09DC */ sb     $zero, 0x36($s3)
-/* 09E0 */ lw     $t9, GOT_func_80022338($gp)
+/* 09E0 */ lw     $t9, GOT_objDelete($gp)
 /* 09E4 */ jalr   $t9
 /* 09E8 */ nop
 /* 09EC */ lw     $gp, 0x38($sp)
@@ -772,7 +772,7 @@ glabel DRbullet_func_A1C
 /* 0A34 */ sw     $ra, 0x24($sp)
 /* 0A38 */ sw     $gp, 0x20($sp)
 /* 0A3C */ sw     $a1, 0x2C($sp)
-/* 0A40 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0A40 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0A44 */ addiu  $a0, $zero, 0x28
 /* 0A48 */ addiu  $a1, $zero, 0x263
 /* 0A4C */ jalr   $t9
@@ -796,7 +796,7 @@ glabel DRbullet_func_A1C
 /* 0A94 */ lw     $t9, 0x30($s0)
 /* 0A98 */ lb     $a2, 0xAC($s0)
 /* 0A9C */ sw     $t9, 0x10($sp)
-/* 0AA0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0AA0 */ lw     $t9, GOT_objCreate($gp)
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x20($sp)

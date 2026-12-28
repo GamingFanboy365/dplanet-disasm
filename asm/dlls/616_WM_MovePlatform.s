@@ -15,15 +15,15 @@ dll_export WM_MovePlatform_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80016298, 0x14
+got_import objGetPlayer, 0x10
+got_import vec3fDistanceXZ, 0x14
 got_import joyClampStickY, 0x18
 got_import joyClampStickX, 0x1C
-got_import func_80010C44, 0x20
+got_import joyGetButtons, 0x20
 got_import gDLL_partfx, 0x24
-got_import func_80057F1C, 0x28
+got_import hitTrackGetHeights, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word WM_MovePlatform_setup
     .word WM_MovePlatform_control
@@ -79,14 +79,14 @@ glabel WM_MovePlatform_control
 /* 0088 */ or     $s0, $a0, $zero
 /* 008C */ sw     $ra, 0x2C($sp)
 /* 0090 */ sw     $gp, 0x28($sp)
-/* 0094 */ lw     $t9, GOT_func_80023914($gp)
+/* 0094 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0098 */ lw     $t6, 0xB8($s0)
 /* 009C */ jalr   $t9
 /* 00A0 */ sw     $t6, 0x8C($sp)
 /* 00A4 */ lw     $gp, 0x28($sp)
 /* 00A8 */ lui    $at, 0x3F80
 /* 00AC */ mtc1   $at, $f4
-/* 00B0 */ lw     $t9, GOT_func_80016298($gp)
+/* 00B0 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 00B4 */ mtc1   $zero, $f6
 /* 00B8 */ sw     $zero, 0x78($sp)
 /* 00BC */ addiu  $a0, $v0, 0x18
@@ -153,7 +153,7 @@ glabel WM_MovePlatform_control
 /* 01AC */ mul.s  $f8, $f6, $f4
 /* 01B0 */ add.s  $f6, $f10, $f8
 /* 01B4 */ swc1   $f6, 0x2C($s0)
-/* 01B8 */ lw     $t9, GOT_func_80010C44($gp)
+/* 01B8 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ andi   $t9, $v0, 0x200
@@ -336,7 +336,7 @@ glabel WM_MovePlatform_control
 /* 047C */ lw     $a3, 0x14($s0)
 /* 0480 */ addiu  $t5, $sp, 0x78
 /* 0484 */ swc1   $f8, 0x28($s0)
-/* 0488 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0488 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 048C */ lwc1   $f12, %lo(ro_14)($at)
 /* 0490 */ sw     $zero, 0x18($sp)
 /* 0494 */ sw     $zero, 0x14($sp)
@@ -445,7 +445,7 @@ glabel WM_MovePlatform_control
 /* 0608 */ add.s  $f8, $f12, $f0
 /* 060C */ or     $a0, $zero, $zero
 /* 0610 */ swc1   $f8, 0x2C($s0)
-/* 0614 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0614 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 0618 */ jalr   $t9
 /* 061C */ nop
 /* 0620 */ lui    $at, 0xBF80
@@ -520,7 +520,7 @@ glabel WM_MovePlatform_print
 /* 0710 */ lui    $at, 0x3F80
 /* 0714 */ beql   $t6, $zero, .L738
 /* 0718 */ lw     $ra, 0x24($sp)
-/* 071C */ lw     $t9, GOT_func_80035000($gp)
+/* 071C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0720 */ mtc1   $at, $f18
 /* 0724 */ sw     $t7, 0x10($sp)
 /* 0728 */ jalr   $t9

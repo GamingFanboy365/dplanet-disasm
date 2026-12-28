@@ -15,12 +15,12 @@ dll_export DRSpecialLoader_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import gDLL_gameplay, 0x14
-got_import func_800147EC, 0x18
-got_import func_8001621C, 0x1C
-got_import func_80014670, 0x20
-got_import func_80035000, 0x24
+got_import bitTableGet, 0x18
+got_import vec3fDistance, 0x1C
+got_import bitTableSet, 0x20
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DRSpecialLoader_control
     .word DRSpecialLoader_print
@@ -56,7 +56,7 @@ glabel DRSpecialLoader_control
 /* 003C */ sw     $ra, 0x1C($sp)
 /* 0040 */ sw     $gp, 0x18($sp)
 /* 0044 */ sw     $a0, 0x28($sp)
-/* 0048 */ lw     $t9, GOT_func_80023914($gp)
+/* 0048 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
 /* 0054 */ sw     $v0, 0x24($sp)
@@ -98,18 +98,18 @@ glabel DRSpecialLoader_control
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x18($sp)
 /* 00E8 */ addiu  $a0, $zero, 0x7C8
-/* 00EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
 /* 00F8 */ bnez   $v0, .L164
 /* 00FC */ lw     $gp, 0x18($sp)
-/* 0100 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0100 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0104 */ addiu  $a0, $zero, 0x667
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ beqz   $v0, .L164
 /* 0114 */ lw     $gp, 0x18($sp)
-/* 0118 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0118 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 011C */ lw     $a0, 0x24($sp)
 /* 0120 */ lw     $a1, 0x28($sp)
 /* 0124 */ addiu  $a0, $a0, 0x18
@@ -122,7 +122,7 @@ glabel DRSpecialLoader_control
 /* 0140 */ nop
 /* 0144 */ bc1fl  .L168
 /* 0148 */ lw     $ra, 0x1C($sp)
-/* 014C */ lw     $t9, GOT_func_80014670($gp)
+/* 014C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0150 */ addiu  $a0, $zero, 0x7C7
 /* 0154 */ addiu  $a1, $zero, 0x1
 /* 0158 */ jalr   $t9
@@ -154,7 +154,7 @@ glabel DRSpecialLoader_print
 /* 01A0 */ lui    $at, 0x3F80
 /* 01A4 */ beql   $t6, $zero, .L1C8
 /* 01A8 */ lw     $ra, 0x24($sp)
-/* 01AC */ lw     $t9, GOT_func_80035000($gp)
+/* 01AC */ lw     $t9, GOT_objDrawModel($gp)
 /* 01B0 */ mtc1   $at, $f18
 /* 01B4 */ sw     $t7, 0x10($sp)
 /* 01B8 */ jalr   $t9

@@ -15,16 +15,16 @@ dll_export WCTemplePressur_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
 got_import D_8008C958, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import func_8002394C, 0x28
-got_import func_8001625C, 0x2C
-got_import func_80035000, 0x30
-got_import func_80031080, 0x34
+got_import vec3fDistanceSquared, 0x2C
+got_import objDrawModel, 0x30
+got_import objRemoveFromGroup, 0x34
 dll_gp_relocs
     .word WCTemplePressur_setup
     .word WCTemplePressur_control
@@ -74,7 +74,7 @@ glabel WCTemplePressur_setup
 /* 0074 */ nop
 /* 0078 */ sb     $zero, 0xAD($a2)
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ lh     $a0, 0x1A($a1)
 /* 0084 */ sw     $a3, 0x24($sp)
 /* 0088 */ sw     $a2, 0x28($sp)
@@ -100,7 +100,7 @@ glabel WCTemplePressur_setup
 /* 00D4 */ swc1   $f16, 0x10($a2)
 /* 00D8 */ sb     $t5, 0x4($a3)
 .LDC:
-/* 00DC */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00DC */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00E0 */ or     $a0, $a2, $zero
 /* 00E4 */ addiu  $a1, $zero, 0x33
 /* 00E8 */ sw     $a2, 0x28($sp)
@@ -146,7 +146,7 @@ glabel WCTemplePressur_control
 /* 0178 */ lh     $a1, 0x20($s1)
 /* 017C */ blezl  $a1, .L1A0
 /* 0180 */ lw     $t7, 0x4C($sp)
-/* 0184 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0184 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0188 */ or     $a0, $a1, $zero
 /* 018C */ jalr   $t9
 /* 0190 */ nop
@@ -251,7 +251,7 @@ glabel WCTemplePressur_control
 /* 02FC */ nop
 /* 0300 */ swc1   $f0, 0x10($s0)
 .L304:
-/* 0304 */ lw     $t9, GOT_func_80014670($gp)
+/* 0304 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0308 */ lh     $a0, 0x1A($s1)
 /* 030C */ sb     $v0, 0x4B($sp)
 /* 0310 */ jalr   $t9
@@ -272,7 +272,7 @@ glabel WCTemplePressur_control
 /* 0348 */ bc1f   .L374
 /* 034C */ nop
 /* 0350 */ swc1   $f0, 0x10($s0)
-/* 0354 */ lw     $t9, GOT_func_80014670($gp)
+/* 0354 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0358 */ lh     $a0, 0x1A($s1)
 /* 035C */ sb     $v0, 0x4B($sp)
 /* 0360 */ jalr   $t9
@@ -298,7 +298,7 @@ glabel WCTemplePressur_control
 /* 03A8 */ bc1fl  .L3D8
 /* 03AC */ addiu  $v0, $zero, 0x1
 /* 03B0 */ swc1   $f0, 0x10($s0)
-/* 03B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 03B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03B8 */ lh     $a0, 0x1A($s1)
 /* 03BC */ sb     $v0, 0x4B($sp)
 /* 03C0 */ jalr   $t9
@@ -343,7 +343,7 @@ glabel WCTemplePressur_control
 /* 0454 */ lw     $gp, 0x30($sp)
 /* 0458 */ sw     $zero, 0x0($t4)
 .L45C:
-/* 045C */ lw     $t9, GOT_func_800147EC($gp)
+/* 045C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0460 */ lh     $a0, 0x1A($s1)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
@@ -352,7 +352,7 @@ glabel WCTemplePressur_control
 /* 0474 */ lbu    $t5, 0x1E($s1)
 /* 0478 */ beql   $t5, $zero, .L514
 /* 047C */ lw     $ra, 0x34($sp)
-/* 0480 */ lw     $t9, GOT_func_80023914($gp)
+/* 0480 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0484 */ jalr   $t9
 /* 0488 */ nop
 /* 048C */ lw     $gp, 0x30($sp)
@@ -362,7 +362,7 @@ glabel WCTemplePressur_control
 /* 049C */ nop
 /* 04A0 */ beqz   $v0, .L510
 /* 04A4 */ lw     $gp, 0x30($sp)
-/* 04A8 */ lw     $t9, GOT_func_8001625C($gp)
+/* 04A8 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 04AC */ lw     $a1, 0x5C($sp)
 /* 04B0 */ addiu  $a0, $s0, 0x18
 /* 04B4 */ sw     $v0, 0x60($sp)
@@ -415,7 +415,7 @@ glabel WCTemplePressur_print
 /* 0550 */ lui    $at, 0x3F80
 /* 0554 */ beql   $t6, $zero, .L578
 /* 0558 */ lw     $ra, 0x24($sp)
-/* 055C */ lw     $t9, GOT_func_80035000($gp)
+/* 055C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0560 */ mtc1   $at, $f18
 /* 0564 */ sw     $t7, 0x10($sp)
 /* 0568 */ jalr   $t9
@@ -452,7 +452,7 @@ glabel WCTemplePressur_free
 /* 05D4 */ lw     $gp, 0x18($sp)
 /* 05D8 */ lw     $a2, 0x20($sp)
 .L5DC:
-/* 05DC */ lw     $t9, GOT_func_80031080($gp)
+/* 05DC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 05E0 */ or     $a0, $a2, $zero
 /* 05E4 */ addiu  $a1, $zero, 0x33
 /* 05E8 */ jalr   $t9
@@ -602,7 +602,7 @@ glabel WCTemplePressur_func_718
 /* 07D4 */ swc1   $f10, 0x10($s0)
 /* 07D8 */ lwc1   $f16, 0x10($v0)
 /* 07DC */ swc1   $f16, 0x14($s0)
-/* 07E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 07E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07E4 */ lh     $a0, 0x1A($v0)
 /* 07E8 */ sw     $a2, 0x28($sp)
 /* 07EC */ jalr   $t9

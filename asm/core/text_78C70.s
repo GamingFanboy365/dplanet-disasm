@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80078070
+/* Layer 3: 36-point transform of long blocks. */
+glabel mpegImdctLong
     /* 78C70 80078070 27BDFF70 */  addiu      $sp, $sp, -0x90
     /* 78C74 80078074 03A04025 */  or         $t0, $sp, $zero
     /* 78C78 80078078 25090048 */  addiu      $t1, $t0, 0x48
@@ -967,6 +968,6 @@ glabel func_80078070
     /* 79B5C 80078F5C 27BD0090 */  addiu      $sp, $sp, 0x90
     /* 79B60 80078F60 03E00008 */  jr         $ra
     /* 79B64 80078F64 00000000 */   nop
-endlabel func_80078070
+endlabel mpegImdctLong
     /* 79B68 80078F68 00000000 */  nop
     /* 79B6C 80078F6C 00000000 */  nop

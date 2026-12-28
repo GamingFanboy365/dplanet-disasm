@@ -15,12 +15,12 @@ dll_export WLseqobject_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800311E4, 0x14
+got_import bitTableGet, 0x10
+got_import objGetGroup, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import gDLL_screenfade, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word WLseqobject_setup
     .word WLseqobject_control
@@ -80,20 +80,20 @@ glabel WLseqobject_control
 .L94:
 /* 0094 */ bnel   $t6, $zero, .L288
 /* 0098 */ lw     $ra, 0x1C($sp)
-/* 009C */ lw     $t9, GOT_func_800147EC($gp)
+/* 009C */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A0 */ addiu  $a0, $zero, 0xA4
 /* 00A4 */ sw     $a1, 0x48($sp)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ bnez   $v0, .L284
 /* 00B4 */ lw     $gp, 0x18($sp)
-/* 00B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00BC */ addiu  $a0, $zero, 0x78
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ bnez   $v0, .L284
 /* 00CC */ lw     $gp, 0x18($sp)
-/* 00D0 */ lw     $t9, GOT_func_800311E4($gp)
+/* 00D0 */ lw     $t9, GOT_objGetGroup($gp)
 /* 00D4 */ addiu  $a0, $zero, 0x7
 /* 00D8 */ addiu  $a1, $sp, 0x3C
 /* 00DC */ jalr   $t9
@@ -177,7 +177,7 @@ glabel WLseqobject_control
 /* 01F0 */ lw     $gp, 0x18($sp)
 /* 01F4 */ addiu  $t6, $zero, 0x1
 /* 01F8 */ sw     $t6, 0xDC($t7)
-/* 01FC */ lw     $t9, GOT_func_80014670($gp)
+/* 01FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0200 */ addiu  $a0, $zero, 0xA4
 /* 0204 */ addiu  $a1, $zero, 0x1
 /* 0208 */ jalr   $t9
@@ -240,7 +240,7 @@ glabel WLseqobject_print
 /* 02C0 */ lui    $at, 0x3F80
 /* 02C4 */ beql   $t6, $zero, .L2E8
 /* 02C8 */ lw     $ra, 0x24($sp)
-/* 02CC */ lw     $t9, GOT_func_80035000($gp)
+/* 02CC */ lw     $t9, GOT_objDrawModel($gp)
 /* 02D0 */ mtc1   $at, $f18
 /* 02D4 */ sw     $t7, 0x10($sp)
 /* 02D8 */ jalr   $t9

@@ -15,45 +15,45 @@ dll_export DBPointMum_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import menuSet, 0x14
 got_import D_8008CA24, 0x18
 got_import gDLL_objcollide, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_80031F6C, 0x2C
+got_import objGetAttachPoint, 0x2C
 got_import func_80014A80, 0x30
-got_import func_80014670, 0x34
-got_import func_8001125C, 0x38
+got_import bitTableSet, 0x34
+got_import joyMaskButtons, 0x38
 got_import gDLL_hud, 0x3C
 got_import gDLL_animseq, 0x40
 got_import mathRnd, 0x44
 got_import func_80034B54, 0x48
-got_import func_80034BC0, 0x4C
-got_import func_80032A08, 0x50
-got_import func_80023914, 0x54
+got_import objUpdateJawSound, 0x4C
+got_import objBlinkEyes, 0x50
+got_import objGetPlayer, 0x54
 got_import func_8002394C, 0x58
-got_import func_80031238, 0x5C
-got_import func_8001621C, 0x60
-got_import func_80023D30, 0x64
-got_import func_80024108, 0x68
+got_import objFindNearestInGroup, 0x5C
+got_import vec3fDistance, 0x60
+got_import objSetAnim, 0x64
+got_import objAdvanceAnim, 0x68
 got_import D_8008C950, 0x6C
-got_import func_800323C4, 0x70
+got_import objFindNearestById, 0x70
 got_import bcopy, 0x74
-got_import func_800239C0, 0x78
-got_import func_80010D50, 0x7C
+got_import objMove, 0x78
+got_import joyGetPressed, 0x7C
 got_import gDLL_screenfade, 0x80
 got_import gDLL_curves, 0x84
 got_import sqrtf, 0x88
-got_import func_8002493C, 0x8C
+got_import objCalcAnimSpeed, 0x8C
 got_import arctan2f, 0x90
-got_import func_800053B0, 0x94
+got_import curveMoveAdvance, 0x94
 got_import vec3fRotateYpr, 0x98
-got_import func_80004C5C, 0x9C
-got_import func_80057F1C, 0xA0
+got_import curveEvalHermite, 0x9C
+got_import hitTrackGetHeights, 0xA0
 got_import gDLL_amsfx, 0xA4
-got_import func_80034804, 0xA8
+got_import objFindJoint, 0xA8
 dll_gp_relocs
     .word DBPointMum_setup
     .word DBPointMum_control
@@ -119,13 +119,13 @@ glabel DBPointMum_setup
 /* 0078 */ or     $s2, $zero, $zero
 /* 007C */ sh     $at, 0x8($t7)
 /* 0080 */ sb     $zero, 0x524($s3)
-/* 0084 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0084 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0088 */ addiu  $a0, $zero, 0x3EE
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x30($sp)
 /* 0098 */ addiu  $a0, $zero, 0x3EE
-/* 009C */ lw     $t9, GOT_func_800147EC($gp)
+/* 009C */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ addiu  $at, $zero, 0x1
@@ -272,7 +272,7 @@ glabel DBPointMum_setup
 /* 02D0 */ nop
 /* 02D4 */ lw     $gp, 0x30($sp)
 /* 02D8 */ lw     $t8, 0x0($s1)
-/* 02DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02E0 */ lh     $a0, 0x4($t8)
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
@@ -287,7 +287,7 @@ glabel DBPointMum_setup
 /* 0308 */ addiu  $t2, $t1, 0x1
 /* 030C */ sb     $t2, 0x524($s3)
 /* 0310 */ lw     $t3, 0x0($s1)
-/* 0314 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0314 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0318 */ addu   $t4, $t3, $s0
 /* 031C */ jalr   $t9
 /* 0320 */ lh     $a0, 0x4($t4)
@@ -394,7 +394,7 @@ glabel DBPointMum_print
 /* 048C */ lw     $t7, 0x80($sp)
 /* 0490 */ beqz   $t6, .L584
 /* 0494 */ swc1   $f4, 0x5C($sp)
-/* 0498 */ lw     $t9, GOT_func_80035000($gp)
+/* 0498 */ lw     $t9, GOT_objDrawModel($gp)
 /* 049C */ lui    $at, 0x3F80
 /* 04A0 */ mtc1   $at, $f6
 /* 04A4 */ or     $a0, $s1, $zero
@@ -431,7 +431,7 @@ glabel DBPointMum_print
 /* 051C */ and    $t5, $t3, $t4
 /* 0520 */ beqz   $t5, .L578
 /* 0524 */ or     $a0, $s1, $zero
-/* 0528 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0528 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 052C */ addiu  $a1, $s0, 0x2
 /* 0530 */ or     $a2, $s2, $zero
 /* 0534 */ or     $a3, $s3, $zero
@@ -549,7 +549,7 @@ glabel DBPointMum_func_61C
 /* 06B8 */ addiu  $at, $zero, -0x1
 /* 06BC */ beql   $a0, $at, .L6EC
 /* 06C0 */ lw     $v0, 0xC($v1)
-/* 06C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06C8 */ sw     $v1, 0x2C($sp)
 /* 06CC */ jalr   $t9
 /* 06D0 */ nop
@@ -606,7 +606,7 @@ glabel DBPointMum_func_720
 /* 0780 */ lh     $a0, 0x4($s0)
 /* 0784 */ beql   $a0, $at, .L7D0
 /* 0788 */ lw     $v0, 0xC($s0)
-/* 078C */ lw     $t9, GOT_func_800147EC($gp)
+/* 078C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0790 */ sw     $a2, 0x28($sp)
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
@@ -651,7 +651,7 @@ glabel DBPointMum_func_720
 .L824:
 /* 0824 */ beql   $t2, $zero, .L84C
 /* 0828 */ andi   $t3, $v0, 0x2
-/* 082C */ lw     $t9, GOT_func_80014670($gp)
+/* 082C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0830 */ lh     $a0, 0x4($s0)
 /* 0834 */ addiu  $a1, $zero, 0x1
 /* 0838 */ jalr   $t9
@@ -662,7 +662,7 @@ glabel DBPointMum_func_720
 .L84C:
 /* 084C */ bnel   $t3, $zero, .L874
 /* 0850 */ andi   $t4, $v0, 0x20
-/* 0854 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0854 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0858 */ or     $a0, $zero, $zero
 /* 085C */ ori    $a1, $zero, 0x8000
 /* 0860 */ jalr   $t9
@@ -694,13 +694,13 @@ glabel DBPointMum_func_720
 /* 08C4 */ lw     $gp, 0x20($sp)
 /* 08C8 */ lh     $a0, 0x4($s0)
 /* 08CC */ addiu  $a1, $zero, 0x1
-/* 08D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 08D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08D4 */ jalr   $t9
 /* 08D8 */ nop
 /* 08DC */ lw     $gp, 0x20($sp)
 /* 08E0 */ addiu  $a0, $zero, 0x86D
 /* 08E4 */ or     $a1, $zero, $zero
-/* 08E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 08E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08EC */ jalr   $t9
 /* 08F0 */ nop
 /* 08F4 */ b      .L9B8
@@ -783,7 +783,7 @@ glabel DBPointMum_func_720
 /* 0A0C */ or     $a3, $zero, $zero
 /* 0A10 */ lw     $gp, 0x20($sp)
 .LA14:
-/* 0A14 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 0A14 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 0A18 */ lw     $a0, 0x38($sp)
 /* 0A1C */ addiu  $a1, $s1, 0x4B8
 /* 0A20 */ jalr   $t9
@@ -791,7 +791,7 @@ glabel DBPointMum_func_720
 /* 0A28 */ lw     $gp, 0x20($sp)
 /* 0A2C */ lw     $a0, 0x38($sp)
 /* 0A30 */ addiu  $a1, $s1, 0x4DC
-/* 0A34 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0A34 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0A38 */ jalr   $t9
 /* 0A3C */ nop
 /* 0A40 */ lw     $gp, 0x20($sp)
@@ -853,7 +853,7 @@ glabel DBPointMum_func_ACC
 /* 0B0C */ mtc1   $at, $f4
 /* 0B10 */ beqz   $s4, .LBE0
 /* 0B14 */ swc1   $f4, 0x50($sp)
-/* 0B18 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B18 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B1C */ jalr   $t9
 /* 0B20 */ nop
 /* 0B24 */ lw     $gp, 0x30($sp)
@@ -864,7 +864,7 @@ glabel DBPointMum_func_ACC
 /* 0B38 */ lw     $gp, 0x30($sp)
 /* 0B3C */ sw     $v0, 0x58($sp)
 /* 0B40 */ addiu  $a0, $zero, 0x4
-/* 0B44 */ lw     $t9, GOT_func_80031238($gp)
+/* 0B44 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0B48 */ or     $a1, $s3, $zero
 /* 0B4C */ addiu  $a2, $sp, 0x50
 /* 0B50 */ jalr   $t9
@@ -880,7 +880,7 @@ glabel DBPointMum_func_ACC
 .LB78:
 /* 0B78 */ beql   $v0, $zero, .LBB4
 /* 0B7C */ addiu  $s0, $s0, 0x4
-/* 0B80 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0B80 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0B84 */ addiu  $a0, $s3, 0x18
 /* 0B88 */ addiu  $a1, $v0, 0x18
 /* 0B8C */ jalr   $t9
@@ -931,7 +931,7 @@ glabel DBPointMum_func_C08
 /* 0C28 */ sw     $s0, 0x18($sp)
 /* 0C2C */ beqz   $a2, .LC68
 /* 0C30 */ lw     $s0, 0xB8($s1)
-/* 0C34 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C34 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C38 */ or     $a0, $s1, $zero
 /* 0C3C */ addiu  $a1, $zero, 0xD
 /* 0C40 */ addiu  $a2, $zero, 0x0
@@ -950,13 +950,13 @@ glabel DBPointMum_func_C08
 /* 0C70 */ b      .LF1C
 /* 0C74 */ or     $v0, $zero, $zero
 .LC78:
-/* 0C78 */ lw     $t9, GOT_func_80023914($gp)
+/* 0C78 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C7C */ jalr   $t9
 /* 0C80 */ nop
 /* 0C84 */ lw     $gp, 0x20($sp)
 /* 0C88 */ addiu  $a0, $s1, 0x18
 /* 0C8C */ addiu  $a1, $v0, 0x18
-/* 0C90 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0C90 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0C94 */ jalr   $t9
 /* 0C98 */ nop
 /* 0C9C */ lui    $at, 0x437A
@@ -980,7 +980,7 @@ glabel DBPointMum_func_C08
 /* 0CE4 */ nop
 /* 0CE8 */ bc1fl  .LD1C
 /* 0CEC */ neg.s  $f16, $f0
-/* 0CF0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0CF0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0CF4 */ addiu  $a1, $zero, 0xD
 /* 0CF8 */ addiu  $a2, $zero, 0x0
 /* 0CFC */ jalr   $t9
@@ -1000,7 +1000,7 @@ glabel DBPointMum_func_C08
 .LD2C:
 /* 0D2C */ bne    $v0, $at, .LE0C
 /* 0D30 */ or     $a0, $s1, $zero
-/* 0D34 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D34 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D38 */ addiu  $a1, $zero, 0xB
 /* 0D3C */ lui    $a2, 0x3F80
 /* 0D40 */ jalr   $t9
@@ -1020,7 +1020,7 @@ glabel DBPointMum_func_C08
 /* 0D74 */ or     $a0, $s1, $zero
 /* 0D78 */ bnel   $v0, $at, .LDB0
 /* 0D7C */ addiu  $at, $zero, 0xB
-/* 0D80 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D80 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D84 */ addiu  $a1, $zero, 0xB
 /* 0D88 */ addiu  $a2, $zero, 0x0
 /* 0D8C */ jalr   $t9
@@ -1042,7 +1042,7 @@ glabel DBPointMum_func_C08
 /* 0DC8 */ nop
 /* 0DCC */ bc1fl  .LE04
 /* 0DD0 */ neg.s  $f10, $f0
-/* 0DD4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0DD4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0DD8 */ addiu  $a1, $zero, 0xC
 /* 0DDC */ addiu  $a2, $zero, 0x0
 /* 0DE0 */ jalr   $t9
@@ -1080,7 +1080,7 @@ glabel DBPointMum_func_C08
 /* 0E58 */ sll    $t6, $v0, 3
 /* 0E5C */ or     $a0, $s1, $zero
 /* 0E60 */ lw     $t7, GOT_data($gp)
-/* 0E64 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E64 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E68 */ addiu  $a2, $zero, 0x0
 /* 0E6C */ addiu  $t7, $t7, %lo(data_0)
 /* 0E70 */ addu   $v1, $t6, $t7
@@ -1097,7 +1097,7 @@ glabel DBPointMum_func_C08
 .LE9C:
 /* 0E9C */ bnez   $at, .LEC8
 /* 0EA0 */ or     $a0, $s1, $zero
-/* 0EA4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0EA4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0EA8 */ addiu  $a1, $zero, 0xD
 /* 0EAC */ addiu  $a2, $zero, 0x0
 /* 0EB0 */ jalr   $t9
@@ -1107,7 +1107,7 @@ glabel DBPointMum_func_C08
 /* 0EC0 */ lwc1   $f18, %lo(ro_194)($at)
 /* 0EC4 */ swc1   $f18, 0x528($s0)
 .LEC8:
-/* 0EC8 */ lw     $t9, GOT_func_80024108($gp)
+/* 0EC8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0ECC */ lw     $a2, GOT_D_8008C958($gp)
 /* 0ED0 */ or     $a0, $s1, $zero
 /* 0ED4 */ lw     $a1, 0x528($s0)
@@ -1151,7 +1151,7 @@ glabel DBPointMum_func_F30
 /* 0F60 */ or     $a0, $t6, $zero
 /* 0F64 */ beq    $t7, $at, .LF84
 /* 0F68 */ nop
-/* 0F6C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0F6C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0F70 */ addiu  $a1, $zero, 0xD
 /* 0F74 */ addiu  $a2, $zero, 0x0
 /* 0F78 */ jalr   $t9
@@ -1171,19 +1171,19 @@ glabel DBPointMum_func_F30
 /* 0FAC */ nop
 /* 0FB0 */ add.s  $f4, $f4, $f6
 .LFB4:
-/* 0FB4 */ lw     $t9, GOT_func_80024108($gp)
+/* 0FB4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0FB8 */ mfc1   $a2, $f4
 /* 0FBC */ or     $a3, $zero, $zero
 /* 0FC0 */ jalr   $t9
 /* 0FC4 */ nop
 /* 0FC8 */ lw     $gp, 0x18($sp)
 /* 0FCC */ addiu  $a0, $zero, 0x424
-/* 0FD0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0FD0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0FD4 */ jalr   $t9
 /* 0FD8 */ nop
 /* 0FDC */ beqz   $v0, .L1018
 /* 0FE0 */ lw     $gp, 0x18($sp)
-/* 0FE4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0FE4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0FE8 */ addiu  $a0, $zero, 0x425
 /* 0FEC */ jalr   $t9
 /* 0FF0 */ nop
@@ -1197,13 +1197,13 @@ glabel DBPointMum_func_F30
 /* 1010 */ b      .L1054
 /* 1014 */ sb     $t1, 0x524($v1)
 .L1018:
-/* 1018 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1018 */ lw     $t9, GOT_bitTableGet($gp)
 /* 101C */ addiu  $a0, $zero, 0x428
 /* 1020 */ jalr   $t9
 /* 1024 */ nop
 /* 1028 */ lw     $gp, 0x18($sp)
 /* 102C */ addiu  $a0, $zero, 0x428
-/* 1030 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1030 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1034 */ jalr   $t9
 /* 1038 */ nop
 /* 103C */ sltiu  $at, $v0, 0x4
@@ -1240,7 +1240,7 @@ glabel DBPointMum_func_1064
 .L10A8:
 /* 10A8 */ beqz   $a2, .L10D0
 /* 10AC */ or     $a0, $s0, $zero
-/* 10B0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 10B0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 10B4 */ mfc1   $a2, $f0
 /* 10B8 */ addiu  $a1, $zero, 0xD
 /* 10BC */ jalr   $t9
@@ -1280,7 +1280,7 @@ glabel DBPointMum_func_1064
 /* 113C */ sw     $v1, 0x38($sp)
 /* 1140 */ beqz   $v0, .L128C
 /* 1144 */ lw     $gp, 0x28($sp)
-/* 1148 */ lw     $t9, GOT_func_80014670($gp)
+/* 1148 */ lw     $t9, GOT_bitTableSet($gp)
 /* 114C */ addiu  $a0, $zero, 0x41F
 /* 1150 */ addiu  $a1, $zero, 0x1
 /* 1154 */ jalr   $t9
@@ -1288,7 +1288,7 @@ glabel DBPointMum_func_1064
 /* 115C */ lw     $gp, 0x28($sp)
 /* 1160 */ or     $a0, $s0, $zero
 /* 1164 */ addiu  $a1, $zero, 0x3
-/* 1168 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1168 */ lw     $t9, GOT_objSetAnim($gp)
 /* 116C */ addiu  $a2, $zero, 0x0
 /* 1170 */ or     $a3, $zero, $zero
 /* 1174 */ jalr   $t9
@@ -1303,7 +1303,7 @@ glabel DBPointMum_func_1064
 /* 1194 */ sw     $v1, 0x38($sp)
 /* 1198 */ bnez   $v0, .L11BC
 /* 119C */ lw     $gp, 0x28($sp)
-/* 11A0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 11A0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 11A4 */ or     $a0, $s0, $zero
 /* 11A8 */ addiu  $a1, $zero, 0x1
 /* 11AC */ addiu  $a2, $zero, 0x0
@@ -1316,7 +1316,7 @@ glabel DBPointMum_func_1064
 /* 11C4 */ b      .L128C
 /* 11C8 */ swc1   $f8, 0x44($sp)
 .L11CC:
-/* 11CC */ lw     $t9, GOT_func_800323C4($gp)
+/* 11CC */ lw     $t9, GOT_objFindNearestById($gp)
 /* 11D0 */ addiu  $a1, $zero, 0x339
 /* 11D4 */ addiu  $a2, $sp, 0x40
 /* 11D8 */ jalr   $t9
@@ -1360,7 +1360,7 @@ glabel DBPointMum_func_1064
 /* 1270 */ lwc1   $f16, %lo(ro_1A4)($at)
 /* 1274 */ swc1   $f16, 0x44($sp)
 /* 1278 */ sw     $zero, 0xDC($s0)
-/* 127C */ lw     $t9, GOT_func_80023D30($gp)
+/* 127C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1280 */ jalr   $t9
 /* 1284 */ nop
 /* 1288 */ lw     $gp, 0x28($sp)
@@ -1377,7 +1377,7 @@ glabel DBPointMum_func_1064
 /* 12B0 */ nop
 /* 12B4 */ add.s  $f18, $f18, $f4
 .L12B8:
-/* 12B8 */ lw     $t9, GOT_func_80024108($gp)
+/* 12B8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 12BC */ lw     $a3, 0x38($sp)
 /* 12C0 */ mfc1   $a2, $f18
 /* 12C4 */ jalr   $t9
@@ -1385,7 +1385,7 @@ glabel DBPointMum_func_1064
 /* 12CC */ lw     $gp, 0x28($sp)
 /* 12D0 */ or     $a0, $s0, $zero
 /* 12D4 */ lw     $a1, 0x24($s0)
-/* 12D8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 12D8 */ lw     $t9, GOT_objMove($gp)
 /* 12DC */ lw     $a2, 0x28($s0)
 /* 12E0 */ lw     $a3, 0x2C($s0)
 /* 12E4 */ jalr   $t9
@@ -1416,19 +1416,19 @@ glabel DBPointMum_func_1308
 /* 133C */ addiu  $at, $zero, 0x1
 /* 1340 */ bnel   $t7, $at, .L13A0
 /* 1344 */ lw     $t9, 0x24($sp)
-/* 1348 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1348 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 134C */ or     $a0, $zero, $zero
 /* 1350 */ jalr   $t9
 /* 1354 */ nop
 /* 1358 */ lw     $gp, 0x18($sp)
 /* 135C */ or     $a0, $zero, $zero
-/* 1360 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1360 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1364 */ jalr   $t9
 /* 1368 */ nop
 /* 136C */ andi   $t8, $v0, 0x4000
 /* 1370 */ beqz   $t8, .L1394
 /* 1374 */ lw     $gp, 0x18($sp)
-/* 1378 */ lw     $t9, GOT_func_80014670($gp)
+/* 1378 */ lw     $t9, GOT_bitTableSet($gp)
 /* 137C */ addiu  $a0, $zero, 0x42A
 /* 1380 */ addiu  $a1, $zero, 0x1
 /* 1384 */ jalr   $t9
@@ -1444,13 +1444,13 @@ glabel DBPointMum_func_1308
 /* 13A0 */ b      .L1528
 /* 13A4 */ sb     $zero, 0x8E($t9)
 .L13A8:
-/* 13A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 13A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 13AC */ addiu  $a0, $zero, 0x42A
 /* 13B0 */ jalr   $t9
 /* 13B4 */ nop
 /* 13B8 */ beqz   $v0, .L1528
 /* 13BC */ lw     $gp, 0x18($sp)
-/* 13C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 13C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 13C4 */ addiu  $a0, $zero, 0x41F
 /* 13C8 */ or     $a1, $zero, $zero
 /* 13CC */ jalr   $t9
@@ -1458,49 +1458,49 @@ glabel DBPointMum_func_1308
 /* 13D4 */ lw     $gp, 0x18($sp)
 /* 13D8 */ addiu  $a0, $zero, 0x425
 /* 13DC */ or     $a1, $zero, $zero
-/* 13E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 13E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 13E4 */ jalr   $t9
 /* 13E8 */ nop
 /* 13EC */ lw     $gp, 0x18($sp)
 /* 13F0 */ addiu  $a0, $zero, 0x428
 /* 13F4 */ or     $a1, $zero, $zero
-/* 13F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 13F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 13FC */ jalr   $t9
 /* 1400 */ nop
 /* 1404 */ lw     $gp, 0x18($sp)
 /* 1408 */ addiu  $a0, $zero, 0x420
 /* 140C */ or     $a1, $zero, $zero
-/* 1410 */ lw     $t9, GOT_func_80014670($gp)
+/* 1410 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1414 */ jalr   $t9
 /* 1418 */ nop
 /* 141C */ lw     $gp, 0x18($sp)
 /* 1420 */ addiu  $a0, $zero, 0x422
 /* 1424 */ or     $a1, $zero, $zero
-/* 1428 */ lw     $t9, GOT_func_80014670($gp)
+/* 1428 */ lw     $t9, GOT_bitTableSet($gp)
 /* 142C */ jalr   $t9
 /* 1430 */ nop
 /* 1434 */ lw     $gp, 0x18($sp)
 /* 1438 */ addiu  $a0, $zero, 0x423
 /* 143C */ or     $a1, $zero, $zero
-/* 1440 */ lw     $t9, GOT_func_80014670($gp)
+/* 1440 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1444 */ jalr   $t9
 /* 1448 */ nop
 /* 144C */ lw     $gp, 0x18($sp)
 /* 1450 */ addiu  $a0, $zero, 0x427
 /* 1454 */ or     $a1, $zero, $zero
-/* 1458 */ lw     $t9, GOT_func_80014670($gp)
+/* 1458 */ lw     $t9, GOT_bitTableSet($gp)
 /* 145C */ jalr   $t9
 /* 1460 */ nop
 /* 1464 */ lw     $gp, 0x18($sp)
 /* 1468 */ addiu  $a0, $zero, 0x42A
 /* 146C */ or     $a1, $zero, $zero
-/* 1470 */ lw     $t9, GOT_func_80014670($gp)
+/* 1470 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1474 */ jalr   $t9
 /* 1478 */ nop
 /* 147C */ lw     $gp, 0x18($sp)
 /* 1480 */ addiu  $a0, $zero, 0x426
 /* 1484 */ or     $a1, $zero, $zero
-/* 1488 */ lw     $t9, GOT_func_80014670($gp)
+/* 1488 */ lw     $t9, GOT_bitTableSet($gp)
 /* 148C */ jalr   $t9
 /* 1490 */ nop
 /* 1494 */ lw     $gp, 0x18($sp)
@@ -1671,7 +1671,7 @@ glabel DBPointMum_func_1618
 /* 16FC */ or     $a0, $s0, $zero
 /* 1700 */ lw     $a2, 0x58($sp)
 /* 1704 */ lw     $at, GOT_ro($gp)
-/* 1708 */ lw     $t9, GOT_func_8002493C($gp)
+/* 1708 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 170C */ lwc1   $f6, %lo(ro_1A8)($at)
 /* 1710 */ mul.s  $f8, $f0, $f6
 /* 1714 */ mfc1   $a1, $f8
@@ -1693,7 +1693,7 @@ glabel DBPointMum_func_1618
 /* 1750 */ addiu  $t8, $zero, -0x1
 /* 1754 */ sw     $t8, 0xDC($s0)
 .L1758:
-/* 1758 */ lw     $t9, GOT_func_8002493C($gp)
+/* 1758 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 175C */ mfc1   $a1, $f12
 /* 1760 */ or     $a0, $s0, $zero
 /* 1764 */ jalr   $t9
@@ -1838,7 +1838,7 @@ glabel DBPointMum_func_1944
 /* 1960 */ sw     $gp, 0x18($sp)
 /* 1964 */ sw     $a0, 0x28($sp)
 /* 1968 */ sw     $a1, 0x2C($sp)
-/* 196C */ lw     $t9, GOT_func_800053B0($gp)
+/* 196C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1970 */ mfc1   $a1, $f12
 /* 1974 */ or     $a0, $a2, $zero
 /* 1978 */ sw     $zero, 0x24($sp)
@@ -1967,7 +1967,7 @@ glabel DBPointMum_func_19FC
 .L1B4C:
 /* 1B4C */ lwc1   $f16, 0x0($s0)
 .L1B50:
-/* 1B50 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1B50 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1B54 */ addiu  $a0, $sp, 0x48
 /* 1B58 */ swc1   $f16, 0x48($sp)
 /* 1B5C */ lwc1   $f18, 0xC($s0)
@@ -1984,7 +1984,7 @@ glabel DBPointMum_func_19FC
 /* 1B88 */ addiu  $a0, $sp, 0x48
 /* 1B8C */ swc1   $f0, 0xC($t2)
 /* 1B90 */ lwc1   $f4, 0x4($s0)
-/* 1B94 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1B94 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1B98 */ or     $a2, $zero, $zero
 /* 1B9C */ swc1   $f4, 0x48($sp)
 /* 1BA0 */ lwc1   $f8, 0x10($s0)
@@ -2000,7 +2000,7 @@ glabel DBPointMum_func_19FC
 /* 1BC8 */ addiu  $a0, $sp, 0x48
 /* 1BCC */ swc1   $f0, 0x10($t3)
 /* 1BD0 */ lwc1   $f10, 0x8($s0)
-/* 1BD4 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1BD4 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1BD8 */ or     $a2, $zero, $zero
 /* 1BDC */ swc1   $f10, 0x48($sp)
 /* 1BE0 */ lwc1   $f6, 0x14($s0)
@@ -2064,7 +2064,7 @@ glabel DBPointMum_func_1C24
 /* 1CBC */ lwc1   $f0, 0x6C($sp)
 /* 1CC0 */ lwc1   $f8, 0x0($s2)
 /* 1CC4 */ cvt.s.w $f6, $f4
-/* 1CC8 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1CC8 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1CCC */ swc1   $f8, 0x7C($sp)
 /* 1CD0 */ lwc1   $f10, 0x0($s3)
 /* 1CD4 */ or     $a0, $s0, $zero
@@ -2084,7 +2084,7 @@ glabel DBPointMum_func_1C24
 /* 1D0C */ mfc1   $a1, $f20
 /* 1D10 */ swc1   $f8, 0x7C($sp)
 /* 1D14 */ lwc1   $f10, 0x4($s3)
-/* 1D18 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1D18 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1D1C */ mov.s  $f26, $f0
 /* 1D20 */ swc1   $f10, 0x80($sp)
 /* 1D24 */ lwc1   $f16, 0x4($s4)
@@ -2100,7 +2100,7 @@ glabel DBPointMum_func_1C24
 /* 1D4C */ lwc1   $f2, 0xA4($sp)
 /* 1D50 */ swc1   $f4, 0x7C($sp)
 /* 1D54 */ lwc1   $f6, 0x8($s3)
-/* 1D58 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1D58 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1D5C */ mfc1   $a1, $f20
 /* 1D60 */ swc1   $f6, 0x80($sp)
 /* 1D64 */ lwc1   $f8, 0x8($s4)
@@ -2161,7 +2161,7 @@ glabel DBPointMum_func_1E14
 /* 1E34 */ sdc1   $f22, 0x28($sp)
 /* 1E38 */ sdc1   $f20, 0x20($sp)
 /* 1E3C */ sw     $a1, 0x7C($sp)
-/* 1E40 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 1E40 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 1E44 */ lw     $a1, 0xC($s0)
 /* 1E48 */ lw     $a2, 0x10($s0)
 /* 1E4C */ lw     $a3, 0x14($s0)
@@ -2572,7 +2572,7 @@ glabel DBPointMum_func_23CC
 /* 23EC */ sw     $gp, 0x18($sp)
 /* 23F0 */ sw     $a2, 0x28($sp)
 /* 23F4 */ sw     $a3, 0x2C($sp)
-/* 23F8 */ lw     $t9, GOT_func_80034804($gp)
+/* 23F8 */ lw     $t9, GOT_objFindJoint($gp)
 /* 23FC */ jalr   $t9
 /* 2400 */ nop
 /* 2404 */ lw     $gp, 0x18($sp)

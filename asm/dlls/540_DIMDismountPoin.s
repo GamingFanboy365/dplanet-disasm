@@ -17,12 +17,12 @@ dll_export DIMDismountPoin_func_28C  # 8
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
-got_import func_80035000, 0x1C
-got_import func_80031080, 0x20
-got_import func_80023914, 0x24
+got_import objDrawModel, 0x1C
+got_import objRemoveFromGroup, 0x20
+got_import objGetPlayer, 0x24
 got_import gDLL_animseq, 0x28
 dll_gp_relocs
     .word DIMDismountPoin_setup
@@ -57,7 +57,7 @@ glabel DIMDismountPoin_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0x15
 /* 004C */ jalr   $t9
@@ -130,7 +130,7 @@ glabel DIMDismountPoin_print
 /* 0134 */ lui    $at, 0x3F80
 /* 0138 */ beql   $t6, $zero, .L15C
 /* 013C */ lw     $ra, 0x24($sp)
-/* 0140 */ lw     $t9, GOT_func_80035000($gp)
+/* 0140 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0144 */ mtc1   $at, $f18
 /* 0148 */ sw     $t7, 0x10($sp)
 /* 014C */ jalr   $t9
@@ -151,7 +151,7 @@ glabel DIMDismountPoin_free
 /* 0178 */ sw     $ra, 0x1C($sp)
 /* 017C */ sw     $gp, 0x18($sp)
 /* 0180 */ sw     $a1, 0x24($sp)
-/* 0184 */ lw     $t9, GOT_func_80031080($gp)
+/* 0184 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0188 */ addiu  $a1, $zero, 0x15
 /* 018C */ jalr   $t9
 /* 0190 */ nop
@@ -185,7 +185,7 @@ glabel DIMDismountPoin_func_1CC
 /* 01DC */ sw     $ra, 0x1C($sp)
 /* 01E0 */ sw     $gp, 0x18($sp)
 /* 01E4 */ sw     $a0, 0x30($sp)
-/* 01E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
 /* 01F4 */ lw     $a1, 0x30($sp)

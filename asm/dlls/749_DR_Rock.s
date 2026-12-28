@@ -18,20 +18,20 @@ dll_export DR_Rock_func_89C  # 9
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
 got_import D_8008C958, 0x18
-got_import func_80057F1C, 0x1C
+got_import hitTrackGetHeights, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_80026184, 0x24
-got_import func_8004B984, 0x28
+got_import objAddRider, 0x24
+got_import mapSaveObjectPosition, 0x28
 got_import sqrtf, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_amsfx, 0x34
-got_import func_80035000, 0x38
-got_import func_80031080, 0x3C
+got_import objDrawModel, 0x38
+got_import objRemoveFromGroup, 0x3C
 got_import arctan2f, 0x40
-got_import func_80031F6C, 0x44
+got_import objGetAttachPoint, 0x44
 dll_gp_relocs
     .word DR_Rock_setup
     .word DR_Rock_control
@@ -66,7 +66,7 @@ glabel DR_Rock_setup
 /* 0034 */ sw     $a2, 0x30($sp)
 /* 0038 */ or     $a3, $a0, $zero
 /* 003C */ lw     $t6, 0x2C($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ lw     $v1, 0xB8($a3)
 /* 0048 */ lh     $a0, 0x1E($t6)
 /* 004C */ sw     $a3, 0x28($sp)
@@ -97,7 +97,7 @@ glabel DR_Rock_setup
 /* 00B0 */ cvt.s.w $f6, $f4
 /* 00B4 */ swc1   $f6, 0xC($v1)
 /* 00B8 */ sw     $t8, 0xBC($a0)
-/* 00BC */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00BC */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $t0, 0x30($sp)
@@ -134,7 +134,7 @@ glabel DR_Rock_control
 /* 0134 */ sll    $t8, $t6, 2
 /* 0138 */ bgezl  $t8, .L180
 /* 013C */ lb     $v0, 0x19($v1)
-/* 0140 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0140 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0144 */ lh     $a0, 0x1E($v1)
 /* 0148 */ sw     $t1, 0x6C($sp)
 /* 014C */ jalr   $t9
@@ -187,7 +187,7 @@ glabel DR_Rock_control
 /* 01FC */ mul.s  $f6, $f18, $f4
 /* 0200 */ add.s  $f10, $f8, $f6
 /* 0204 */ swc1   $f10, 0x10($s0)
-/* 0208 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0208 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 020C */ lw     $a2, 0x10($s0)
 /* 0210 */ sw     $t1, 0x6C($sp)
 /* 0214 */ sw     $t3, 0x18($sp)
@@ -270,7 +270,7 @@ glabel DR_Rock_control
 /* 0338 */ lw     $a0, 0x10($t4)
 /* 033C */ beqz   $a0, .L364
 /* 0340 */ nop
-/* 0344 */ lw     $t9, GOT_func_80026184($gp)
+/* 0344 */ lw     $t9, GOT_objAddRider($gp)
 /* 0348 */ or     $a1, $s0, $zero
 /* 034C */ jalr   $t9
 /* 0350 */ nop
@@ -280,7 +280,7 @@ glabel DR_Rock_control
 /* 035C */ bnez   $at, .L254
 /* 0360 */ addiu  $t0, $t0, 0x4
 .L364:
-/* 0364 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0364 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0368 */ lwc1   $f6, 0x14($s0)
 /* 036C */ lw     $a0, 0x4C($s0)
 /* 0370 */ lb     $a1, 0xAC($s0)
@@ -397,7 +397,7 @@ glabel DR_Rock_print
 /* 04FC */ lui    $at, 0x3F80
 /* 0500 */ beql   $t9, $zero, .L524
 /* 0504 */ lw     $ra, 0x24($sp)
-/* 0508 */ lw     $t9, GOT_func_80035000($gp)
+/* 0508 */ lw     $t9, GOT_objDrawModel($gp)
 /* 050C */ mtc1   $at, $f18
 /* 0510 */ sw     $t0, 0x10($sp)
 /* 0514 */ jalr   $t9
@@ -418,7 +418,7 @@ glabel DR_Rock_free
 /* 0540 */ sw     $ra, 0x1C($sp)
 /* 0544 */ sw     $gp, 0x18($sp)
 /* 0548 */ sw     $a1, 0x24($sp)
-/* 054C */ lw     $t9, GOT_func_80031080($gp)
+/* 054C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0550 */ addiu  $a1, $zero, 0x3A
 /* 0554 */ jalr   $t9
 /* 0558 */ nop
@@ -602,7 +602,7 @@ glabel DR_Rock_func_594
 .L7EC:
 /* 07EC */ sh     $v1, 0x2($s0)
 .L7F0:
-/* 07F0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 07F0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 07F4 */ lw     $a0, 0x54($sp)
 /* 07F8 */ lw     $a1, 0x58($sp)
 /* 07FC */ sw     $t8, 0x10($sp)
@@ -622,7 +622,7 @@ glabel DR_Rock_func_594
 /* 0834 */ lw     $a3, 0x64($sp)
 /* 0838 */ lw     $a2, 0x60($sp)
 /* 083C */ sw     $t9, 0x10($sp)
-/* 0840 */ lw     $t9, GOT_func_80035000($gp)
+/* 0840 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0844 */ lw     $a1, 0x5C($sp)
 /* 0848 */ swc1   $f18, 0x14($sp)
 /* 084C */ jalr   $t9
@@ -714,7 +714,7 @@ glabel DR_Rock_func_8B8
 /* 0968 */ lw     $a1, 0xC($s0)
 /* 096C */ lw     $a2, 0x10($s0)
 /* 0970 */ lw     $a3, 0x14($s0)
-/* 0974 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0974 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0978 */ sw     $t1, 0x50($sp)
 /* 097C */ sw     $zero, 0x48($sp)
 /* 0980 */ sw     $t6, 0x18($sp)
@@ -750,7 +750,7 @@ glabel DR_Rock_func_8B8
 /* 09F4 */ lw     $a0, 0x10($t3)
 /* 09F8 */ beql   $a0, $zero, .LA2C
 /* 09FC */ lbu    $t5, 0x14($t1)
-/* 0A00 */ lw     $t9, GOT_func_80026184($gp)
+/* 0A00 */ lw     $t9, GOT_objAddRider($gp)
 /* 0A04 */ or     $a1, $s0, $zero
 /* 0A08 */ sw     $t1, 0x50($sp)
 /* 0A0C */ jalr   $t9

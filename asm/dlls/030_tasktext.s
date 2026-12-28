@@ -5,27 +5,27 @@
 dll_header 6, 1, 0
 dll_ctor   tasktext_ctor
 dll_dtor   tasktext_dtor
-dll_export tasktext_func_18  # 0
-dll_export tasktext_func_DC  # 1
-dll_export tasktext_func_368  # 2
-dll_export tasktext_func_390  # 3
-dll_export tasktext_func_3F8  # 4
-dll_export tasktext_func_454  # 5
+dll_export tasktextLoad  # 0
+dll_export tasktextAdd  # 1
+dll_export tasktextGetCount  # 2
+dll_export tasktextGetDone  # 3
+dll_export tasktextGetNext  # 4
+dll_export tasktextGetPercent  # 5
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
 got_import func_80048498, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_gametext, 0x20
 dll_gp_relocs
-    .word tasktext_func_18
-    .word tasktext_func_DC
-    .word tasktext_func_368
-    .word tasktext_func_390
-    .word tasktext_func_3F8
-    .word tasktext_func_454
+    .word tasktextLoad
+    .word tasktextAdd
+    .word tasktextGetCount
+    .word tasktextGetDone
+    .word tasktextGetNext
+    .word tasktextGetPercent
 dll_data_relocs
 dll_got_end
 
@@ -41,8 +41,9 @@ glabel tasktext_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Reads the last five tasks and the next task from the game bits.
 # export 0
-glabel tasktext_func_18
+glabel tasktextLoad
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -60,7 +61,7 @@ glabel tasktext_func_18
 /* 0050 */ addiu  $s1, $s1, %lo(bss_0)
 /* 0054 */ addiu  $s3, $s3, %lo(bss_6)
 .L58:
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ addiu  $a0, $s0, 0x137
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
@@ -73,7 +74,7 @@ glabel tasktext_func_18
 /* 007C */ addiu  $s0, $s0, 0x1
 /* 0080 */ bne    $s0, $s2, .L58
 /* 0084 */ addiu  $s1, $s1, 0x1
-/* 0088 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0088 */ lw     $t9, GOT_bitTableGet($gp)
 /* 008C */ addiu  $a0, $zero, 0x13C
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
@@ -96,8 +97,9 @@ glabel tasktext_func_18
 /* 00D4 */ jr     $ra
 /* 00D8 */ addiu  $sp, $sp, 0x30
 
+# Adds a finished task and finds the next one that is not done.
 # export 1
-glabel tasktext_func_DC
+glabel tasktextAdd
 /* 00DC */ lui    $gp, 0x0
 /* 00E0 */ ori    $gp, $gp, 0x0
 /* 00E4 */ nop
@@ -137,7 +139,7 @@ glabel tasktext_func_DC
 /* 0168 */ or     $a1, $a2, $zero
 /* 016C */ addu   $t1, $s1, $v0
 /* 0170 */ sb     $a2, 0x0($t1)
-/* 0174 */ lw     $t9, GOT_func_80014670($gp)
+/* 0174 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0178 */ sb     $a2, 0x33($sp)
 /* 017C */ addiu  $a0, $v0, 0x137
 /* 0180 */ jalr   $t9
@@ -157,7 +159,7 @@ glabel tasktext_func_DC
 /* 01B4 */ or     $s0, $zero, $zero
 /* 01B8 */ sb     $a2, 0x33($sp)
 .L1BC:
-/* 01BC */ lw     $t9, GOT_func_80014670($gp)
+/* 01BC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C0 */ addu   $t5, $s1, $s0
 /* 01C4 */ lbu    $a1, 0x0($t5)
 /* 01C8 */ jalr   $t9
@@ -175,7 +177,7 @@ glabel tasktext_func_DC
 /* 01F4 */ sra    $v0, $at, 5
 .L1F8:
 /* 01F8 */ addiu  $v0, $v0, 0x12F
-/* 01FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0200 */ sll    $s0, $v0, 16
 /* 0204 */ sll    $s2, $v0, 16
 /* 0208 */ sra    $t8, $s0, 16
@@ -191,7 +193,7 @@ glabel tasktext_func_DC
 /* 0230 */ addiu  $t0, $t0, -0x20
 .L234:
 /* 0234 */ sll    $t1, $t0, 16
-/* 0238 */ lw     $t9, GOT_func_80014670($gp)
+/* 0238 */ lw     $t9, GOT_bitTableSet($gp)
 /* 023C */ sra    $t2, $t1, 16
 /* 0240 */ addiu  $t3, $zero, 0x1
 /* 0244 */ sllv   $t4, $t3, $t2
@@ -219,7 +221,7 @@ glabel tasktext_func_DC
 /* 0294 */ sra    $t7, $t6, 16
 /* 0298 */ beq    $t7, $s0, .L2C4
 /* 029C */ or     $a0, $t7, $zero
-/* 02A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02A4 */ sll    $s0, $t7, 16
 /* 02A8 */ sra    $t8, $s0, 16
 /* 02AC */ jalr   $t9
@@ -241,7 +243,7 @@ glabel tasktext_func_DC
 /* 02E4 */ andi   $t3, $t1, 0x1
 /* 02E8 */ bnel   $t3, $zero, .L270
 /* 02EC */ addiu  $t5, $a1, 0x1
-/* 02F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02F4 */ addiu  $a0, $zero, 0x13C
 /* 02F8 */ jalr   $t9
 /* 02FC */ nop
@@ -274,8 +276,9 @@ glabel tasktext_func_DC
 /* 0360 */ jr     $ra
 /* 0364 */ addiu  $sp, $sp, 0x30
 
+# Number of last tasks.
 # export 2
-glabel tasktext_func_368
+glabel tasktextGetCount
 /* 0368 */ lui    $gp, 0x0
 /* 036C */ ori    $gp, $gp, 0x0
 /* 0370 */ nop
@@ -287,8 +290,9 @@ glabel tasktext_func_368
 /* 0388 */ jr     $ra
 /* 038C */ nop
 
+# Text of one of the last tasks.
 # export 3
-glabel tasktext_func_390
+glabel tasktextGetDone
 /* 0390 */ lui    $gp, 0x0
 /* 0394 */ ori    $gp, $gp, 0x0
 /* 0398 */ nop
@@ -316,8 +320,9 @@ glabel tasktext_func_390
 /* 03F0 */ jr     $ra
 /* 03F4 */ nop
 
+# Text of the next task.
 # export 4
-glabel tasktext_func_3F8
+glabel tasktextGetNext
 /* 03F8 */ lui    $gp, 0x0
 /* 03FC */ ori    $gp, $gp, 0x0
 /* 0400 */ nop
@@ -342,8 +347,9 @@ glabel tasktext_func_3F8
 /* 044C */ jr     $ra
 /* 0450 */ nop
 
+# Next task number as a part of 206 in percent.
 # export 5
-glabel tasktext_func_454
+glabel tasktextGetPercent
 /* 0454 */ lui    $gp, 0x0
 /* 0458 */ ori    $gp, $gp, 0x0
 /* 045C */ nop

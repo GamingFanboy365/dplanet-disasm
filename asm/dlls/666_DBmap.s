@@ -22,26 +22,26 @@ dll_got
 got_import mmAlloc, 0x10
 got_import bcopy, 0x14
 got_import func_8003CD7C, 0x18
-got_import func_80023914, 0x1C
-got_import func_80010C44, 0x20
+got_import objGetPlayer, 0x1C
+got_import joyGetButtons, 0x20
 got_import D_80092A70, 0x24
 got_import D_80092A74, 0x28
 got_import gDLL_camcontrol, 0x2C
-got_import func_80022338, 0x30
-got_import func_80035000, 0x34
-got_import func_8003DA40, 0x38
+got_import objDelete, 0x30
+got_import objDrawModel, 0x34
+got_import texFree, 0x38
 got_import mmFree, 0x3C
 got_import sinCosF_A, 0x40
 got_import sinCosF_B, 0x44
 got_import sqrtf, 0x48
 got_import mtxfFromTransform, 0x4C
-got_import func_800311E4, 0x50
+got_import objGetGroup, 0x50
 got_import mtxfTransformPoint, 0x54
-got_import func_8001F848, 0x58
-got_import func_800032C4, 0x5C
-got_import func_80041328, 0x60
-got_import func_8003E18C, 0x64
-got_import func_800418E8, 0x68
+got_import lightSetPrimColour, 0x58
+got_import camPushTransform, 0x5C
+got_import dlSetPrimColour, 0x60
+got_import texSetup, 0x64
+got_import dlTriangles, 0x68
 dll_gp_relocs
     .word DBmap_setup
     .word DBmap_control
@@ -223,13 +223,13 @@ glabel DBmap_control
 /* 0238 */ or     $s0, $a0, $zero
 /* 023C */ sw     $ra, 0x2C($sp)
 /* 0240 */ sw     $gp, 0x28($sp)
-/* 0244 */ lw     $t9, GOT_func_80023914($gp)
+/* 0244 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x28($sp)
 /* 0254 */ sw     $v0, 0x3C($sp)
 /* 0258 */ lw     $v1, 0xB8($s0)
-/* 025C */ lw     $t9, GOT_func_80010C44($gp)
+/* 025C */ lw     $t9, GOT_joyGetButtons($gp)
 /* 0260 */ addiu  $a0, $zero, 0x2
 /* 0264 */ sw     $v1, 0x38($sp)
 /* 0268 */ jalr   $t9
@@ -311,7 +311,7 @@ glabel DBmap_control
 /* 038C */ lw     $gp, 0x28($sp)
 /* 0390 */ bne    $v0, $at, .L468
 /* 0394 */ lw     $v1, 0x38($sp)
-/* 0398 */ lw     $t9, GOT_func_80023914($gp)
+/* 0398 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 039C */ sw     $v1, 0x38($sp)
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
@@ -382,7 +382,7 @@ glabel DBmap_control
 /* 0494 */ b      .L4B0
 /* 0498 */ sb     $t3, 0x2B($v1)
 .L49C:
-/* 049C */ lw     $t9, GOT_func_80022338($gp)
+/* 049C */ lw     $t9, GOT_objDelete($gp)
 /* 04A0 */ or     $a0, $s0, $zero
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
@@ -421,7 +421,7 @@ glabel DBmap_print
 /* 050C */ lui    $at, 0x3F80
 /* 0510 */ mtc1   $at, $f4
 /* 0514 */ sw     $t9, 0x10($sp)
-/* 0518 */ lw     $t9, GOT_func_80035000($gp)
+/* 0518 */ lw     $t9, GOT_objDrawModel($gp)
 /* 051C */ swc1   $f4, 0x14($sp)
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
@@ -452,7 +452,7 @@ glabel DBmap_free
 .L578:
 /* 0578 */ beql   $a0, $zero, .L594
 /* 057C */ lw     $a0, 0x10($s0)
-/* 0580 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0580 */ lw     $t9, GOT_texFree($gp)
 /* 0584 */ jalr   $t9
 /* 0588 */ nop
 /* 058C */ lw     $gp, 0x20($sp)
@@ -460,7 +460,7 @@ glabel DBmap_free
 .L594:
 /* 0594 */ beql   $a0, $zero, .L5B0
 /* 0598 */ addiu  $s0, $s0, 0x24
-/* 059C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 059C */ lw     $t9, GOT_texFree($gp)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ nop
 /* 05A8 */ lw     $gp, 0x20($sp)
@@ -653,7 +653,7 @@ glabel DBmap_func_7F0
 /* 083C */ sdc1   $f20, 0x28($sp)
 /* 0840 */ sw     $a1, 0x104($sp)
 /* 0844 */ sw     $a2, 0x108($sp)
-/* 0848 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0848 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 084C */ addiu  $a0, $zero, 0x2
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
@@ -721,7 +721,7 @@ glabel DBmap_func_7F0
 /* 0940 */ lwc1   $f4, 0x24($s6)
 /* 0944 */ add.s  $f6, $f4, $f0
 /* 0948 */ swc1   $f6, 0x20($s5)
-/* 094C */ lw     $t9, GOT_func_80035000($gp)
+/* 094C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0950 */ lw     $t3, 0x110($sp)
 /* 0954 */ lw     $a2, 0x108($sp)
 /* 0958 */ lw     $a1, 0x104($sp)
@@ -738,7 +738,7 @@ glabel DBmap_func_7F0
 /* 0984 */ lwc1   $f10, 0x4($s6)
 /* 0988 */ lwc1   $f18, 0x8($s6)
 /* 098C */ lw     $v0, GOT_data($gp)
-/* 0990 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0990 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0994 */ addiu  $a0, $zero, 0x27
 /* 0998 */ addiu  $v0, $v0, %lo(data_C)
 /* 099C */ lwc1   $f16, 0x0($v0)
@@ -956,7 +956,7 @@ glabel DBmap_func_7F0
 /* 0CBC */ bnez   $s2, .LB84
 /* 0CC0 */ addiu  $s2, $s2, -0x1
 .LCC4:
-/* 0CC4 */ lw     $t9, GOT_func_8001F848($gp)
+/* 0CC4 */ lw     $t9, GOT_lightSetPrimColour($gp)
 /* 0CC8 */ lw     $a0, 0x104($sp)
 /* 0CCC */ jalr   $t9
 /* 0CD0 */ nop
@@ -1189,7 +1189,7 @@ glabel DBmap_func_FFC
 /* 1014 */ sw     $ra, 0x2C($sp)
 /* 1018 */ sw     $gp, 0x28($sp)
 /* 101C */ sw     $a3, 0x3C($sp)
-/* 1020 */ lw     $t9, GOT_func_800032C4($gp)
+/* 1020 */ lw     $t9, GOT_camPushTransform($gp)
 /* 1024 */ mtc1   $zero, $f4
 /* 1028 */ or     $a0, $s0, $zero
 /* 102C */ lui    $a3, 0x3F80
@@ -1201,7 +1201,7 @@ glabel DBmap_func_FFC
 /* 1044 */ or     $a0, $s0, $zero
 /* 1048 */ beqz   $t6, .L1078
 /* 104C */ or     $a1, $zero, $zero
-/* 1050 */ lw     $t9, GOT_func_80041328($gp)
+/* 1050 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1054 */ addiu  $t7, $zero, 0x80
 /* 1058 */ sw     $t7, 0x10($sp)
 /* 105C */ or     $a0, $s0, $zero
@@ -1212,7 +1212,7 @@ glabel DBmap_func_FFC
 /* 1070 */ b      .L1094
 /* 1074 */ lw     $gp, 0x28($sp)
 .L1078:
-/* 1078 */ lw     $t9, GOT_func_80041328($gp)
+/* 1078 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 107C */ addiu  $t8, $zero, 0xFF
 /* 1080 */ sw     $t8, 0x10($sp)
 /* 1084 */ or     $a2, $zero, $zero
@@ -1222,7 +1222,7 @@ glabel DBmap_func_FFC
 .L1094:
 /* 1094 */ addiu  $t9, $zero, 0x1
 /* 1098 */ sw     $t9, 0x18($sp)
-/* 109C */ lw     $t9, GOT_func_8003E18C($gp)
+/* 109C */ lw     $t9, GOT_texSetup($gp)
 /* 10A0 */ lui    $a3, 0x8000
 /* 10A4 */ ori    $a3, $a3, 0x4
 /* 10A8 */ or     $a0, $s0, $zero
@@ -1248,7 +1248,7 @@ glabel DBmap_func_FFC
 /* 10F8 */ lui    $at, 0x8000
 /* 10FC */ addu   $t8, $t7, $at
 /* 1100 */ sw     $t8, 0x4($v1)
-/* 1104 */ lw     $t9, GOT_func_800418E8($gp)
+/* 1104 */ lw     $t9, GOT_dlTriangles($gp)
 /* 1108 */ or     $a0, $s0, $zero
 /* 110C */ lw     $a1, 0x4C($sp)
 /* 1110 */ jalr   $t9

@@ -15,10 +15,10 @@ dll_export DFwhirlpool_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C950, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word DFwhirlpool_setup
     .word DFwhirlpool_control
@@ -50,7 +50,7 @@ glabel DFwhirlpool_setup
 /* 0034 */ sw     $a1, 0x3C($sp)
 /* 0038 */ sw     $a2, 0x40($sp)
 /* 003C */ lw     $t6, 0x38($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ addiu  $a0, $zero, 0x106
 /* 0048 */ lw     $t7, 0xB8($t6)
 /* 004C */ jalr   $t9
@@ -122,7 +122,7 @@ glabel DFwhirlpool_control
 /* 013C */ sll    $t8, $t8, 1
 /* 0140 */ subu   $t9, $t6, $t8
 /* 0144 */ sh     $t9, 0x0($s1)
-/* 0148 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0148 */ lw     $t9, GOT_bitTableGet($gp)
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ beqz   $v0, .L2C0
@@ -248,7 +248,7 @@ glabel DFwhirlpool_print
 /* 0300 */ lui    $at, 0x3F80
 /* 0304 */ beql   $t6, $zero, .L328
 /* 0308 */ lw     $ra, 0x24($sp)
-/* 030C */ lw     $t9, GOT_func_80035000($gp)
+/* 030C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0310 */ mtc1   $at, $f18
 /* 0314 */ sw     $t7, 0x10($sp)
 /* 0318 */ jalr   $t9

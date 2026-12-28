@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import gDLL_animseq, 0x10
-got_import func_800233F4, 0x14
-got_import func_800213EC, 0x18
+got_import objNewPlacement, 0x14
+got_import objCreate, 0x18
 got_import D_8008C954, 0x1C
-got_import func_80021150, 0x20
-got_import func_80022338, 0x24
-got_import func_80035000, 0x28
+got_import objGetList, 0x20
+got_import objDelete, 0x24
+got_import objDrawModel, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import gDLL_amseq2, 0x30
 dll_gp_relocs
@@ -131,7 +131,7 @@ glabel MMSH_Scales_setup
 /* 0154 */ addiu  $t0, $v0, 0x1
 /* 0158 */ sw     $t0, 0xDC($s1)
 .L15C:
-/* 015C */ lw     $t9, GOT_func_800233F4($gp)
+/* 015C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0160 */ addiu  $a0, $zero, 0x24
 /* 0164 */ addiu  $a1, $zero, 0x1B8
 /* 0168 */ jalr   $t9
@@ -149,7 +149,7 @@ glabel MMSH_Scales_setup
 /* 0198 */ sb     $t2, 0x5($v0)
 /* 019C */ sb     $t3, 0x7($v0)
 /* 01A0 */ swc1   $f8, 0x10($v0)
-/* 01A4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 01A4 */ lw     $t9, GOT_objCreate($gp)
 /* 01A8 */ sw     $zero, 0x10($sp)
 /* 01AC */ or     $a0, $v0, $zero
 /* 01B0 */ addiu  $a1, $zero, 0x5
@@ -202,7 +202,7 @@ glabel MMSH_Scales_control
 /* 0260 */ bnel   $t2, $t3, .L364
 /* 0264 */ lw     $ra, 0x1C($sp)
 /* 0268 */ lw     $a2, 0xB8($v0)
-/* 026C */ lw     $t9, GOT_func_80021150($gp)
+/* 026C */ lw     $t9, GOT_objGetList($gp)
 /* 0270 */ addiu  $a1, $sp, 0x30
 /* 0274 */ lb     $s0, 0x63($a2)
 /* 0278 */ jalr   $t9
@@ -264,7 +264,7 @@ glabel MMSH_Scales_control
 .L348:
 /* 0348 */ addiu  $v0, $zero, -0x1
 /* 034C */ sh     $v0, 0xB4($a0)
-/* 0350 */ lw     $t9, GOT_func_80022338($gp)
+/* 0350 */ lw     $t9, GOT_objDelete($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $gp, 0x18($sp)
@@ -295,7 +295,7 @@ glabel MMSH_Scales_print
 /* 03A0 */ lui    $at, 0x3F80
 /* 03A4 */ beql   $t6, $zero, .L3C8
 /* 03A8 */ lw     $ra, 0x24($sp)
-/* 03AC */ lw     $t9, GOT_func_80035000($gp)
+/* 03AC */ lw     $t9, GOT_objDrawModel($gp)
 /* 03B0 */ mtc1   $at, $f18
 /* 03B4 */ sw     $t7, 0x10($sp)
 /* 03B8 */ jalr   $t9
@@ -379,7 +379,7 @@ glabel MMSH_Scales_free
 /* 04D4 */ lw     $ra, 0x34($sp)
 /* 04D8 */ bnel   $t8, $zero, .L4F4
 /* 04DC */ lw     $ra, 0x34($sp)
-/* 04E0 */ lw     $t9, GOT_func_80022338($gp)
+/* 04E0 */ lw     $t9, GOT_objDelete($gp)
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lw     $gp, 0x30($sp)

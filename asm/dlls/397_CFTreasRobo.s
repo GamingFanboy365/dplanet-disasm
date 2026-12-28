@@ -15,33 +15,33 @@ dll_export CFTreasRobo_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_hud, 0x14
-got_import func_800233F4, 0x18
-got_import func_800213EC, 0x1C
-got_import func_800147EC, 0x20
-got_import func_80014670, 0x24
-got_import func_80031238, 0x28
+got_import objNewPlacement, 0x18
+got_import objCreate, 0x1C
+got_import bitTableGet, 0x20
+got_import bitTableSet, 0x24
+got_import objFindNearestInGroup, 0x28
 got_import gDLL_gameplay, 0x2C
 got_import func_80048498, 0x30
 got_import func_80047374, 0x34
 got_import sinCosF_A, 0x38
 got_import sqrtf, 0x3C
 got_import atan2s, 0x40
-got_import func_80034804, 0x44
+got_import objFindJoint, 0x44
 got_import gDLL_amsfx, 0x48
-got_import func_80025F40, 0x4C
-got_import func_80035000, 0x50
-got_import func_80031F6C, 0x54
+got_import objGetHit, 0x4C
+got_import objDrawModel, 0x50
+got_import objGetAttachPoint, 0x54
 got_import gDLL_partfx, 0x58
-got_import func_800348A0, 0x5C
-got_import func_80022338, 0x60
-got_import func_80031080, 0x64
+got_import objFindTexture, 0x5C
+got_import objDelete, 0x60
+got_import objRemoveFromGroup, 0x64
 got_import gDLL_expgfx, 0x68
-got_import func_8007F220, 0x6C
+got_import guNormalize, 0x6C
 got_import D_8008C958, 0x70
 got_import gDLL_curves, 0x74
-got_import func_800053B0, 0x78
+got_import curveMoveAdvance, 0x78
 got_import mathRnd, 0x7C
 got_import D_8008C950, 0x80
 got_import sinCosF_B, 0x84
@@ -100,7 +100,7 @@ glabel CFTreasRobo_setup
 /* 005C */ sb     $zero, 0x1A4($v0)
 /* 0060 */ sb     $t6, 0x1A6($v0)
 /* 0064 */ sb     $zero, 0x1A7($v0)
-/* 0068 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0068 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 006C */ addiu  $a1, $zero, 0x35
 /* 0070 */ sw     $v0, 0x2C($sp)
 /* 0074 */ jalr   $t9
@@ -199,7 +199,7 @@ glabel CFTreasRobo_control
 .L1D8:
 /* 01D8 */ bnel   $t8, $zero, .L24C
 /* 01DC */ lw     $v0, 0x154($s0)
-/* 01E0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 01E0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 01E4 */ addiu  $a0, $zero, 0x18
 /* 01E8 */ addiu  $a1, $zero, 0x3C9
 /* 01EC */ jalr   $t9
@@ -216,7 +216,7 @@ glabel CFTreasRobo_control
 /* 0218 */ sb     $t6, 0x4($v0)
 /* 021C */ sb     $t7, 0x5($v0)
 /* 0220 */ swc1   $f10, 0x10($v0)
-/* 0224 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0224 */ lw     $t9, GOT_objCreate($gp)
 /* 0228 */ lw     $t0, 0x30($s1)
 /* 022C */ addiu  $a1, $zero, 0x5
 /* 0230 */ addiu  $a2, $zero, -0x1
@@ -242,7 +242,7 @@ glabel CFTreasRobo_control
 /* 0278 */ addiu  $at, $zero, 0xE
 /* 027C */ bne    $t1, $at, .L2A4
 /* 0280 */ nop
-/* 0284 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0284 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0288 */ addiu  $a0, $zero, 0x334
 /* 028C */ jalr   $t9
 /* 0290 */ nop
@@ -259,7 +259,7 @@ glabel CFTreasRobo_control
 /* 02B8 */ addiu  $at, $zero, 0x3
 /* 02BC */ bne    $v0, $at, .L2DC
 /* 02C0 */ lw     $gp, 0x28($sp)
-/* 02C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 02C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02C8 */ addiu  $a0, $zero, 0x8C9
 /* 02CC */ addiu  $a1, $zero, 0x1
 /* 02D0 */ jalr   $t9
@@ -274,7 +274,7 @@ glabel CFTreasRobo_control
 /* 02F0 */ addiu  $at, $zero, 0x2
 /* 02F4 */ bne    $v0, $at, .L314
 /* 02F8 */ lw     $gp, 0x28($sp)
-/* 02FC */ lw     $t9, GOT_func_80014670($gp)
+/* 02FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0300 */ addiu  $a0, $zero, 0x8CA
 /* 0304 */ addiu  $a1, $zero, 0x1
 /* 0308 */ jalr   $t9
@@ -284,7 +284,7 @@ glabel CFTreasRobo_control
 /* 0314 */ lw     $t2, 0x150($s0)
 /* 0318 */ beql   $t2, $zero, .L38C
 /* 031C */ lbu    $t6, 0x1A3($s0)
-/* 0320 */ lw     $t9, GOT_func_80031238($gp)
+/* 0320 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0324 */ addiu  $a0, $zero, 0x4
 /* 0328 */ or     $a1, $s1, $zero
 /* 032C */ jalr   $t9
@@ -569,7 +569,7 @@ glabel CFTreasRobo_control
 /* 073C */ b      .L934
 /* 0740 */ lw     $a0, 0x150($s0)
 .L744:
-/* 0744 */ lw     $t9, GOT_func_80014670($gp)
+/* 0744 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0748 */ addiu  $a0, $zero, 0x8F7
 /* 074C */ or     $a1, $zero, $zero
 /* 0750 */ jalr   $t9
@@ -577,19 +577,19 @@ glabel CFTreasRobo_control
 /* 0758 */ lw     $gp, 0x28($sp)
 /* 075C */ addiu  $a0, $zero, 0x529
 /* 0760 */ addiu  $a1, $zero, 0x1
-/* 0764 */ lw     $t9, GOT_func_80014670($gp)
+/* 0764 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0768 */ jalr   $t9
 /* 076C */ nop
 /* 0770 */ lw     $gp, 0x28($sp)
 /* 0774 */ addiu  $a0, $zero, 0x590
 /* 0778 */ addiu  $a1, $zero, 0x1
-/* 077C */ lw     $t9, GOT_func_80014670($gp)
+/* 077C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
 /* 0788 */ lw     $gp, 0x28($sp)
 /* 078C */ addiu  $a0, $zero, 0x591
 /* 0790 */ or     $a1, $zero, $zero
-/* 0794 */ lw     $t9, GOT_func_80014670($gp)
+/* 0794 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0798 */ jalr   $t9
 /* 079C */ nop
 /* 07A0 */ lw     $gp, 0x28($sp)
@@ -628,7 +628,7 @@ glabel CFTreasRobo_control
 /* 0820 */ b      .L934
 /* 0824 */ lw     $a0, 0x150($s0)
 .L828:
-/* 0828 */ lw     $t9, GOT_func_80014670($gp)
+/* 0828 */ lw     $t9, GOT_bitTableSet($gp)
 /* 082C */ addiu  $a0, $zero, 0x334
 /* 0830 */ addiu  $a1, $zero, 0x1
 /* 0834 */ jalr   $t9
@@ -821,7 +821,7 @@ glabel CFTreasRobo_control
 /* 0AEC */ addu   $t8, $a0, $t5
 /* 0AF0 */ sh     $t8, 0x0($s1)
 .LAF4:
-/* 0AF4 */ lw     $t9, GOT_func_80034804($gp)
+/* 0AF4 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0AF8 */ or     $a0, $s1, $zero
 /* 0AFC */ or     $a1, $zero, $zero
 /* 0B00 */ jalr   $t9
@@ -891,7 +891,7 @@ glabel CFTreasRobo_update
 /* 0BE8 */ or     $s0, $a0, $zero
 /* 0BEC */ sw     $ra, 0x2C($sp)
 /* 0BF0 */ sw     $gp, 0x28($sp)
-/* 0BF4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0BF4 */ lw     $t9, GOT_objGetHit($gp)
 /* 0BF8 */ lw     $t6, 0xB8($s0)
 /* 0BFC */ or     $a0, $s0, $zero
 /* 0C00 */ addiu  $a1, $sp, 0x38
@@ -992,7 +992,7 @@ glabel CFTreasRobo_print
 /* 0D64 */ lui    $at, 0x3F80
 /* 0D68 */ mtc1   $at, $f4
 /* 0D6C */ sw     $t9, 0x10($sp)
-/* 0D70 */ lw     $t9, GOT_func_80035000($gp)
+/* 0D70 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0D74 */ lw     $a2, 0x70($sp)
 /* 0D78 */ lw     $a3, 0x74($sp)
 /* 0D7C */ jalr   $t9
@@ -1012,7 +1012,7 @@ glabel CFTreasRobo_print
 /* 0DB4 */ or     $a0, $s0, $zero
 /* 0DB8 */ bnez   $t1, .LE4C
 /* 0DBC */ or     $a1, $zero, $zero
-/* 0DC0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0DC0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0DC4 */ addiu  $t3, $sp, 0x4C
 /* 0DC8 */ sh     $t2, 0x3C($sp)
 /* 0DCC */ sw     $t3, 0x10($sp)
@@ -1077,7 +1077,7 @@ glabel CFTreasRobo_print
 /* 0EB4 */ swc1   $f4, 0x5C($sp)
 /* 0EB8 */ lw     $gp, 0x28($sp)
 .LEBC:
-/* 0EBC */ lw     $t9, GOT_func_800348A0($gp)
+/* 0EBC */ lw     $t9, GOT_objFindTexture($gp)
 /* 0EC0 */ or     $a0, $s2, $zero
 /* 0EC4 */ or     $a1, $zero, $zero
 /* 0EC8 */ jalr   $t9
@@ -1125,7 +1125,7 @@ glabel CFTreasRobo_print
 /* 0F64 */ swc1   $f18, 0x10($s2)
 /* 0F68 */ lwc1   $f4, 0x14($s0)
 /* 0F6C */ swc1   $f4, 0x14($s2)
-/* 0F70 */ lw     $t9, GOT_func_80035000($gp)
+/* 0F70 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0F74 */ lw     $t8, 0x78($sp)
 /* 0F78 */ lw     $a3, 0x74($sp)
 /* 0F7C */ lw     $a2, 0x70($sp)
@@ -1206,7 +1206,7 @@ glabel CFTreasRobo_free
 /* 1090 */ lw     $a0, 0x158($v0)
 /* 1094 */ beql   $a0, $zero, .L10C0
 /* 1098 */ lw     $a0, 0x154($v0)
-/* 109C */ lw     $t9, GOT_func_80022338($gp)
+/* 109C */ lw     $t9, GOT_objDelete($gp)
 /* 10A0 */ sw     $v0, 0x24($sp)
 /* 10A4 */ sw     $a1, 0x2C($sp)
 /* 10A8 */ jalr   $t9
@@ -1221,12 +1221,12 @@ glabel CFTreasRobo_free
 /* 10C4 */ nop
 /* 10C8 */ bnez   $a1, .L10E0
 /* 10CC */ nop
-/* 10D0 */ lw     $t9, GOT_func_80022338($gp)
+/* 10D0 */ lw     $t9, GOT_objDelete($gp)
 /* 10D4 */ jalr   $t9
 /* 10D8 */ nop
 /* 10DC */ lw     $gp, 0x18($sp)
 .L10E0:
-/* 10E0 */ lw     $t9, GOT_func_80031080($gp)
+/* 10E0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 10E4 */ lw     $a0, 0x28($sp)
 /* 10E8 */ addiu  $a1, $zero, 0x35
 /* 10EC */ jalr   $t9
@@ -1277,7 +1277,7 @@ glabel CFTreasRobo_func_1168
 /* 1180 */ or     $a1, $a0, $zero
 /* 1184 */ lui    $at, 0x43C8
 /* 1188 */ mtc1   $at, $f4
-/* 118C */ lw     $t9, GOT_func_80031238($gp)
+/* 118C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 1190 */ addiu  $a0, $zero, 0x21
 /* 1194 */ swc1   $f4, 0x2C($sp)
 /* 1198 */ lw     $t6, 0xB8($a1)
@@ -1395,7 +1395,7 @@ glabel CFTreasRobo_func_1214
 /* 1340 */ bc1tl  .L136C
 /* 1344 */ lwc1   $f10, 0x34($sp)
 .L1348:
-/* 1348 */ lw     $t9, GOT_func_8007F220($gp)
+/* 1348 */ lw     $t9, GOT_guNormalize($gp)
 /* 134C */ addiu  $a2, $sp, 0x2C
 /* 1350 */ sw     $a3, 0x38($sp)
 /* 1354 */ jalr   $t9
@@ -1584,7 +1584,7 @@ glabel CFTreasRobo_func_15D0
 /* 15E4 */ sw     $gp, 0x18($sp)
 /* 15E8 */ sw     $a0, 0x28($sp)
 /* 15EC */ or     $a2, $a1, $zero
-/* 15F0 */ lw     $t9, GOT_func_800053B0($gp)
+/* 15F0 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 15F4 */ or     $a0, $a2, $zero
 /* 15F8 */ lui    $a1, 0x3F80
 /* 15FC */ sw     $zero, 0x24($sp)
@@ -1667,7 +1667,7 @@ glabel CFTreasRobo_func_16B0
 /* 1710 */ bc1t   .L1730
 /* 1714 */ nop
 .L1718:
-/* 1718 */ lw     $t9, GOT_func_8007F220($gp)
+/* 1718 */ lw     $t9, GOT_guNormalize($gp)
 /* 171C */ addiu  $a0, $sp, 0x50
 /* 1720 */ addiu  $a1, $sp, 0x54
 /* 1724 */ jalr   $t9

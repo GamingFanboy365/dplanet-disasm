@@ -15,28 +15,28 @@ dll_export SHrocketmushroo_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
 got_import gDLL_amsfx, 0x18
 got_import mtxfFromTransform, 0x1C
 got_import mtxfTransformPoint, 0x20
 got_import gDLL_partfx, 0x24
-got_import func_8002683C, 0x28
-got_import func_8002674C, 0x2C
+got_import objSetHitCylinder, 0x28
+got_import objHitsOn, 0x2C
 got_import func_800267A4, 0x30
-got_import func_80026128, 0x34
+got_import objSetAttack, 0x34
 got_import func_80026160, 0x38
-got_import func_80023D30, 0x3C
+got_import objSetAnim, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80024108, 0x44
-got_import func_80014670, 0x48
+got_import objAdvanceAnim, 0x44
+got_import bitTableSet, 0x48
 got_import mathRnd, 0x4C
-got_import func_800233F4, 0x50
-got_import func_800213EC, 0x54
-got_import func_80031238, 0x58
-got_import func_800264D0, 0x5C
-got_import func_80023914, 0x60
-got_import func_8001625C, 0x64
+got_import objNewPlacement, 0x50
+got_import objCreate, 0x54
+got_import objFindNearestInGroup, 0x58
+got_import objInitHitState, 0x5C
+got_import objGetPlayer, 0x60
+got_import vec3fDistanceSquared, 0x64
 dll_gp_relocs
     .word SHrocketmushroo_setup
     .word SHrocketmushroo_control
@@ -90,7 +90,7 @@ glabel SHrocketmushroo_setup
 /* 006C */ addiu  $at, $zero, -0x1
 /* 0070 */ beq    $a0, $at, .LBC
 /* 0074 */ nop
-/* 0078 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0078 */ lw     $t9, GOT_bitTableGet($gp)
 /* 007C */ sw     $a3, 0x20($sp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
@@ -200,7 +200,7 @@ glabel SHrocketmushroo_control
 /* 01F8 */ andi   $t1, $t0, 0x1
 /* 01FC */ beql   $t1, $zero, .L458
 /* 0200 */ lw     $t5, 0xA8($sp)
-/* 0204 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0204 */ lw     $t9, GOT_objGetHit($gp)
 /* 0208 */ addiu  $a1, $sp, 0x9C
 /* 020C */ addiu  $a2, $sp, 0xA4
 /* 0210 */ jalr   $t9
@@ -333,7 +333,7 @@ glabel SHrocketmushroo_control
 /* 0408 */ bne    $v1, $at, .L3C0
 /* 040C */ nop
 /* 0410 */ lw     $v0, 0x50($s0)
-/* 0414 */ lw     $t9, GOT_func_8002683C($gp)
+/* 0414 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 0418 */ or     $a0, $s0, $zero
 /* 041C */ lbu    $a1, 0x90($v0)
 /* 0420 */ lh     $a2, 0x94($v0)
@@ -356,7 +356,7 @@ glabel SHrocketmushroo_control
 /* 045C */ andi   $t7, $t6, 0x8
 /* 0460 */ beqz   $t7, .L480
 /* 0464 */ nop
-/* 0468 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0468 */ lw     $t9, GOT_objHitsOn($gp)
 /* 046C */ or     $a0, $s0, $zero
 /* 0470 */ jalr   $t9
 /* 0474 */ nop
@@ -375,7 +375,7 @@ glabel SHrocketmushroo_control
 /* 04A0 */ andi   $t0, $t8, 0x10
 /* 04A4 */ beqz   $t0, .L4C8
 /* 04A8 */ nop
-/* 04AC */ lw     $t9, GOT_func_80026128($gp)
+/* 04AC */ lw     $t9, GOT_objSetAttack($gp)
 /* 04B0 */ addiu  $a1, $zero, 0xA
 /* 04B4 */ addiu  $a2, $zero, 0x1
 /* 04B8 */ jalr   $t9
@@ -422,14 +422,14 @@ glabel SHrocketmushroo_control
 /* 0544 */ lh     $a1, 0x0($t5)
 /* 0548 */ beq    $a1, $t6, .L568
 /* 054C */ nop
-/* 0550 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0550 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0554 */ or     $a0, $s0, $zero
 /* 0558 */ addiu  $a2, $zero, 0x0
 /* 055C */ jalr   $t9
 /* 0560 */ or     $a3, $zero, $zero
 /* 0564 */ lw     $gp, 0x28($sp)
 .L568:
-/* 0568 */ lw     $t9, GOT_func_80024108($gp)
+/* 0568 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 056C */ lw     $t7, 0xA8($sp)
 /* 0570 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0574 */ or     $a0, $s0, $zero
@@ -484,7 +484,7 @@ glabel SHrocketmushroo_func_5C8
 /* 0624 */ addiu  $at, $zero, -0x1
 /* 0628 */ beq    $a0, $at, .L688
 /* 062C */ nop
-/* 0630 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0630 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0634 */ sw     $a1, 0x20($sp)
 /* 0638 */ jalr   $t9
 /* 063C */ nop
@@ -752,7 +752,7 @@ glabel SHrocketmushroo_func_970
 /* 0A10 */ lh     $a0, 0x1C($t0)
 /* 0A14 */ beql   $a0, $at, .LA34
 /* 0A18 */ lw     $ra, 0x2C($sp)
-/* 0A1C */ lw     $t9, GOT_func_80014670($gp)
+/* 0A1C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A20 */ or     $a1, $zero, $zero
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop
@@ -873,7 +873,7 @@ glabel SHrocketmushroo_func_B78
 /* 0B94 */ sw     $gp, 0x30($sp)
 /* 0B98 */ sw     $s0, 0x28($sp)
 /* 0B9C */ sw     $a1, 0xAC($sp)
-/* 0BA0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0BA0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0BA4 */ lw     $t6, 0x4C($s1)
 /* 0BA8 */ addiu  $a0, $zero, 0x24
 /* 0BAC */ addiu  $a1, $zero, 0x198
@@ -949,7 +949,7 @@ glabel SHrocketmushroo_func_B78
 /* 0CC4 */ sh     $t7, 0x1A($s0)
 /* 0CC8 */ lh     $t8, 0x0($s1)
 /* 0CCC */ sh     $t8, 0x1C($s0)
-/* 0CD0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0CD0 */ lw     $t9, GOT_objCreate($gp)
 /* 0CD4 */ sw     $zero, 0x10($sp)
 /* 0CD8 */ jalr   $t9
 /* 0CDC */ nop
@@ -1050,7 +1050,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0E50 */ addiu  $s4, $zero, 0x1
 /* 0E54 */ addiu  $s3, $zero, -0x1
 .LE58:
-/* 0E58 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0E58 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0E5C */ addiu  $a0, $zero, 0x48
 /* 0E60 */ addiu  $a1, $zero, 0x36E
 /* 0E64 */ jalr   $t9
@@ -1130,7 +1130,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0F8C */ sb     $t9, 0x3C($s0)
 /* 0F90 */ sh     $s3, 0x3E($s0)
 /* 0F94 */ sh     $s3, 0x40($s0)
-/* 0F98 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0F98 */ lw     $t9, GOT_objCreate($gp)
 /* 0F9C */ sw     $zero, 0x10($sp)
 /* 0FA0 */ or     $a0, $s0, $zero
 /* 0FA4 */ addiu  $a1, $zero, 0x5
@@ -1148,7 +1148,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0FD4 */ addiu  $a2, $sp, 0x8C
 /* 0FD8 */ ori    $t6, $t5, 0x40
 /* 0FDC */ sh     $t6, 0x58($v0)
-/* 0FE0 */ lw     $t9, GOT_func_80031238($gp)
+/* 0FE0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0FE4 */ jalr   $t9
 /* 0FE8 */ nop
 /* 0FEC */ beqz   $v0, .L1018
@@ -1157,7 +1157,7 @@ glabel SHrocketmushroo_func_CF8
 /* 0FF8 */ lh     $a0, 0x34($v1)
 /* 0FFC */ beql   $s3, $a0, .L101C
 /* 1000 */ lw     $ra, 0x54($sp)
-/* 1004 */ lw     $t9, GOT_func_80014670($gp)
+/* 1004 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1008 */ addiu  $a1, $zero, 0x1
 /* 100C */ jalr   $t9
 /* 1010 */ nop
@@ -1234,7 +1234,7 @@ glabel SHrocketmushroo_func_104C
 /* 111C */ swc1   $f0, 0x4($s0)
 /* 1120 */ swc1   $f16, 0x10($s0)
 .L1124:
-/* 1124 */ lw     $t9, GOT_func_800264D0($gp)
+/* 1124 */ lw     $t9, GOT_objInitHitState($gp)
 /* 1128 */ or     $a0, $a3, $zero
 /* 112C */ jalr   $t9
 /* 1130 */ nop
@@ -1253,13 +1253,13 @@ glabel SHrocketmushroo_func_114C
 /* 115C */ sw     $ra, 0x1C($sp)
 /* 1160 */ sw     $gp, 0x18($sp)
 /* 1164 */ sw     $a0, 0x20($sp)
-/* 1168 */ lw     $t9, GOT_func_80023914($gp)
+/* 1168 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 116C */ jalr   $t9
 /* 1170 */ nop
 /* 1174 */ lw     $gp, 0x18($sp)
 /* 1178 */ lw     $a0, 0x20($sp)
 /* 117C */ addiu  $a1, $v0, 0x18
-/* 1180 */ lw     $t9, GOT_func_8001625C($gp)
+/* 1180 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1184 */ addiu  $a0, $a0, 0x18
 /* 1188 */ jalr   $t9
 /* 118C */ nop

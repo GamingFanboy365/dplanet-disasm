@@ -19,19 +19,19 @@ got_import func_800267A4, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80022338, 0x20
+got_import objDelete, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
-got_import func_800239C0, 0x2C
-got_import func_80023914, 0x30
-got_import func_80026128, 0x34
-got_import func_80026940, 0x38
-got_import func_8002674C, 0x3C
+got_import objMove, 0x2C
+got_import objGetPlayer, 0x30
+got_import objSetAttack, 0x34
+got_import objSetHitRadius, 0x38
+got_import objHitsOn, 0x3C
 got_import func_8002394C, 0x40
-got_import func_800013BC, 0x44
-got_import func_80003B70, 0x48
+got_import camEnableShakeOffset, 0x44
+got_import camSetShake, 0x48
 got_import gDLL_partfx, 0x4C
-got_import func_80035000, 0x50
+got_import objDrawModel, 0x50
 got_import func_800013D0, 0x54
 dll_gp_relocs
     .word Caictua_Thorn_setup
@@ -140,7 +140,7 @@ glabel Caictua_Thorn_control
 /* 014C */ nop
 .L150:
 /* 0150 */ sb     $zero, 0x36($s2)
-/* 0154 */ lw     $t9, GOT_func_80022338($gp)
+/* 0154 */ lw     $t9, GOT_objDelete($gp)
 /* 0158 */ or     $a0, $s2, $zero
 /* 015C */ jalr   $t9
 /* 0160 */ nop
@@ -192,7 +192,7 @@ glabel Caictua_Thorn_control
 /* 0210 */ lwc1   $f6, 0x28($s2)
 /* 0214 */ lwc1   $f16, 0x2C($s2)
 /* 0218 */ mul.s  $f8, $f4, $f0
-/* 021C */ lw     $t9, GOT_func_800239C0($gp)
+/* 021C */ lw     $t9, GOT_objMove($gp)
 /* 0220 */ or     $a0, $s2, $zero
 /* 0224 */ mul.s  $f10, $f6, $f0
 /* 0228 */ nop
@@ -206,7 +206,7 @@ glabel Caictua_Thorn_control
 /* 0248 */ lw     $gp, 0x30($sp)
 /* 024C */ beqz   $t4, .L290
 /* 0250 */ nop
-/* 0254 */ lw     $t9, GOT_func_80023914($gp)
+/* 0254 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0258 */ jalr   $t9
 /* 025C */ nop
 /* 0260 */ lw     $gp, 0x30($sp)
@@ -222,7 +222,7 @@ glabel Caictua_Thorn_control
 /* 0288 */ nop
 /* 028C */ lw     $gp, 0x30($sp)
 .L290:
-/* 0290 */ lw     $t9, GOT_func_80026128($gp)
+/* 0290 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0294 */ or     $a0, $s2, $zero
 /* 0298 */ addiu  $a1, $zero, 0xA
 /* 029C */ addiu  $a2, $zero, 0x1
@@ -231,12 +231,12 @@ glabel Caictua_Thorn_control
 /* 02A8 */ lw     $gp, 0x30($sp)
 /* 02AC */ or     $a0, $s2, $zero
 /* 02B0 */ addiu  $a1, $zero, 0x2
-/* 02B4 */ lw     $t9, GOT_func_80026940($gp)
+/* 02B4 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ lw     $gp, 0x30($sp)
 /* 02C4 */ or     $a0, $s2, $zero
-/* 02C8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 02C8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lw     $t7, 0x54($s2)
@@ -244,7 +244,7 @@ glabel Caictua_Thorn_control
 /* 02DC */ lw     $t8, 0x48($t7)
 /* 02E0 */ beql   $t8, $zero, .L424
 /* 02E4 */ lw     $ra, 0x34($sp)
-/* 02E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 02E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $t0, 0x54($s2)
@@ -261,13 +261,13 @@ glabel Caictua_Thorn_control
 /* 0320 */ bnel   $v0, $t3, .L424
 /* 0324 */ lw     $ra, 0x34($sp)
 .L328:
-/* 0328 */ lw     $t9, GOT_func_800013BC($gp)
+/* 0328 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lw     $gp, 0x30($sp)
 /* 0338 */ lui    $at, 0x3F80
 /* 033C */ mtc1   $at, $f12
-/* 0340 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0340 */ lw     $t9, GOT_camSetShake($gp)
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x30($sp)
@@ -412,7 +412,7 @@ glabel Caictua_Thorn_print
 /* 0550 */ lui    $at, 0x3F80
 /* 0554 */ beql   $t6, $zero, .L578
 /* 0558 */ lw     $ra, 0x24($sp)
-/* 055C */ lw     $t9, GOT_func_80035000($gp)
+/* 055C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0560 */ mtc1   $at, $f18
 /* 0564 */ sw     $t7, 0x10($sp)
 /* 0568 */ jalr   $t9

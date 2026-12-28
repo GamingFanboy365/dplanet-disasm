@@ -15,26 +15,26 @@ dll_export WL_deaddino_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80014670, 0x1C
-got_import func_80026DF4, 0x20
-got_import func_80031980, 0x24
-got_import func_80023914, 0x28
-got_import func_80031DD8, 0x2C
+got_import bitTableSet, 0x1C
+got_import objReactToHit, 0x20
+got_import objPopMessage, 0x24
+got_import objGetPlayer, 0x28
+got_import objGetAngleTo, 0x2C
 got_import D_8008C950, 0x30
-got_import func_8001125C, 0x34
+got_import joyMaskButtons, 0x34
 got_import gDLL_amsfx, 0x38
 got_import mathRnd, 0x3C
-got_import func_80023D30, 0x40
+got_import objSetAnim, 0x40
 got_import D_8008C958, 0x44
-got_import func_80024108, 0x48
-got_import func_800348A0, 0x4C
-got_import func_80035000, 0x50
-got_import gDLL_scaledump, 0x54
-got_import func_800233F4, 0x58
-got_import func_800213EC, 0x5C
+got_import objAdvanceAnim, 0x48
+got_import objFindTexture, 0x4C
+got_import objDrawModel, 0x50
+got_import gDLL_partpoints, 0x54
+got_import objNewPlacement, 0x58
+got_import objCreate, 0x5C
 dll_gp_relocs
     .word WL_deaddino_setup
     .word WL_deaddino_control
@@ -68,7 +68,7 @@ glabel WL_deaddino_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
-/* 0040 */ lw     $t9, GOT_func_80031620($gp)
+/* 0040 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0044 */ lw     $t6, 0xB8($a2)
 /* 0048 */ sw     $a2, 0x28($sp)
 /* 004C */ or     $a0, $a2, $zero
@@ -87,7 +87,7 @@ glabel WL_deaddino_setup
 /* 0080 */ sh     $t9, 0x0($a2)
 /* 0084 */ lh     $t0, 0x1C($v0)
 /* 0088 */ sh     $t0, 0x2($a2)
-/* 008C */ lw     $t9, GOT_func_800147EC($gp)
+/* 008C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
 /* 0098 */ lw     $gp, 0x18($sp)
@@ -128,7 +128,7 @@ glabel WL_deaddino_control
 /* 0114 */ andi   $t0, $t9, 0x4
 /* 0118 */ beqz   $t0, .L17C
 /* 011C */ sb     $t8, 0xAF($s1)
-/* 0120 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0120 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0124 */ addiu  $a0, $zero, 0x915
 /* 0128 */ jalr   $t9
 /* 012C */ nop
@@ -146,7 +146,7 @@ glabel WL_deaddino_control
 /* 015C */ lw     $gp, 0x30($sp)
 /* 0160 */ addiu  $a0, $zero, 0x915
 /* 0164 */ addiu  $a1, $zero, 0x1
-/* 0168 */ lw     $t9, GOT_func_80014670($gp)
+/* 0168 */ lw     $t9, GOT_bitTableSet($gp)
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ b      .L608
@@ -171,7 +171,7 @@ glabel WL_deaddino_control
 /* 01B8 */ b      .L1C0
 /* 01BC */ addiu  $v0, $zero, 0x1
 .L1C0:
-/* 01C0 */ lw     $t9, GOT_func_80026DF4($gp)
+/* 01C0 */ lw     $t9, GOT_objReactToHit($gp)
 /* 01C4 */ lw     $a1, GOT_data($gp)
 /* 01C8 */ andi   $a3, $v0, 0xFF
 /* 01CC */ sw     $t8, 0x10($sp)
@@ -189,7 +189,7 @@ glabel WL_deaddino_control
 /* 01F8 */ addiu  $a1, $sp, 0x4C
 /* 01FC */ andi   $t9, $t2, 0xFFFE
 /* 0200 */ sb     $t9, 0x12($s0)
-/* 0204 */ lw     $t9, GOT_func_80031980($gp)
+/* 0204 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0208 */ or     $a2, $zero, $zero
 /* 020C */ or     $a3, $zero, $zero
 /* 0210 */ jalr   $t9
@@ -197,7 +197,7 @@ glabel WL_deaddino_control
 /* 0218 */ beqz   $v0, .L240
 /* 021C */ lw     $gp, 0x30($sp)
 .L220:
-/* 0220 */ lw     $t9, GOT_func_80031980($gp)
+/* 0220 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0224 */ or     $a0, $s1, $zero
 /* 0228 */ addiu  $a1, $sp, 0x4C
 /* 022C */ or     $a2, $zero, $zero
@@ -206,7 +206,7 @@ glabel WL_deaddino_control
 /* 0238 */ bnez   $v0, .L220
 /* 023C */ lw     $gp, 0x30($sp)
 .L240:
-/* 0240 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0240 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0244 */ addiu  $t3, $zero, 0x1
 /* 0248 */ sb     $t3, 0x52($sp)
 /* 024C */ jalr   $t9
@@ -229,14 +229,14 @@ glabel WL_deaddino_control
 /* 028C */ lw     $at, GOT_ro($gp)
 /* 0290 */ andi   $t1, $t0, 0xFFF7
 /* 0294 */ sb     $t1, 0xAF($s1)
-/* 0298 */ lw     $t9, GOT_func_80023914($gp)
+/* 0298 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 029C */ lwc1   $f6, %lo(ro_0)($at)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ swc1   $f6, 0x40($sp)
 /* 02A8 */ lw     $gp, 0x30($sp)
 /* 02AC */ beqz   $v0, .L408
 /* 02B0 */ or     $a1, $v0, $zero
-/* 02B4 */ lw     $t9, GOT_func_80031DD8($gp)
+/* 02B4 */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 02B8 */ or     $a0, $s1, $zero
 /* 02BC */ addiu  $a2, $sp, 0x44
 /* 02C0 */ jalr   $t9
@@ -280,7 +280,7 @@ glabel WL_deaddino_control
 /* 0350 */ lw     $gp, 0x30($sp)
 /* 0354 */ addiu  $t7, $zero, 0x2
 /* 0358 */ sb     $t7, 0x14($s0)
-/* 035C */ lw     $t9, GOT_func_8001125C($gp)
+/* 035C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0360 */ or     $a0, $zero, $zero
 /* 0364 */ ori    $a1, $zero, 0x8000
 /* 0368 */ jalr   $t9
@@ -337,7 +337,7 @@ glabel WL_deaddino_control
 /* 0420 */ nop
 /* 0424 */ bc1fl  .L490
 /* 0428 */ lbu    $t5, 0x52($sp)
-/* 042C */ lw     $t9, GOT_func_800147EC($gp)
+/* 042C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0430 */ addiu  $a0, $zero, 0xBD
 /* 0434 */ jalr   $t9
 /* 0438 */ nop
@@ -373,14 +373,14 @@ glabel WL_deaddino_control
 /* 04A8 */ lh     $t6, 0xA0($s1)
 /* 04AC */ beq    $a1, $t6, .L4CC
 /* 04B0 */ nop
-/* 04B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 04B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 04B8 */ or     $a0, $s1, $zero
 /* 04BC */ addiu  $a2, $zero, 0x0
 /* 04C0 */ jalr   $t9
 /* 04C4 */ or     $a3, $zero, $zero
 /* 04C8 */ lw     $gp, 0x30($sp)
 .L4CC:
-/* 04CC */ lw     $t9, GOT_func_80024108($gp)
+/* 04CC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 04D0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 04D4 */ or     $a0, $s1, $zero
 /* 04D8 */ lw     $a1, 0x40($sp)
@@ -440,7 +440,7 @@ glabel WL_deaddino_control
 .L59C:
 /* 059C */ beql   $v1, $t8, .L60C
 /* 05A0 */ lw     $ra, 0x34($sp)
-/* 05A4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 05A4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 05A8 */ or     $a0, $s1, $zero
 /* 05AC */ addiu  $a1, $zero, 0x5
 /* 05B0 */ jalr   $t9
@@ -448,7 +448,7 @@ glabel WL_deaddino_control
 /* 05B8 */ lw     $gp, 0x30($sp)
 /* 05BC */ or     $a0, $s1, $zero
 /* 05C0 */ addiu  $a1, $zero, 0x4
-/* 05C4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 05C4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 05C8 */ or     $a2, $zero, $zero
 /* 05CC */ sw     $v0, 0x5C($sp)
 /* 05D0 */ jalr   $t9
@@ -499,7 +499,7 @@ glabel WL_deaddino_print
 /* 0664 */ lui    $at, 0x3F80
 /* 0668 */ bnel   $t7, $zero, .L7AC
 /* 066C */ lw     $ra, 0x34($sp)
-/* 0670 */ lw     $t9, GOT_func_80035000($gp)
+/* 0670 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0674 */ mtc1   $at, $f4
 /* 0678 */ or     $a0, $s1, $zero
 /* 067C */ sw     $t8, 0x10($sp)
@@ -518,25 +518,25 @@ glabel WL_deaddino_print
 /* 06B0 */ nop
 /* 06B4 */ bc1f   .L6E8
 /* 06B8 */ nop
-/* 06BC */ lw     $t9, GOT_gDLL_scaledump($gp)
+/* 06BC */ lw     $t9, GOT_gDLL_partpoints($gp)
 /* 06C0 */ or     $a0, $s1, $zero
 /* 06C4 */ addiu  $a1, $zero, 0x330
 /* 06C8 */ lw     $t9, 0x0($t9)
 /* 06CC */ or     $a2, $zero, $zero
 /* 06D0 */ lw     $t0, 0x0($t9)
-/* 06D4 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
+/* 06D4 */ lw     $t9, 0xC($t0)  # gDLL_partpoints[2]
 /* 06D8 */ jalr   $t9
 /* 06DC */ nop
 /* 06E0 */ b      .L710
 /* 06E4 */ lw     $gp, 0x30($sp)
 .L6E8:
-/* 06E8 */ lw     $t1, GOT_gDLL_scaledump($gp)
+/* 06E8 */ lw     $t1, GOT_gDLL_partpoints($gp)
 /* 06EC */ or     $a0, $s1, $zero
 /* 06F0 */ addiu  $a1, $zero, 0x32F
 /* 06F4 */ lw     $t1, 0x0($t1)
 /* 06F8 */ addiu  $a2, $s0, 0x8
 /* 06FC */ lw     $t2, 0x0($t1)
-/* 0700 */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
+/* 0700 */ lw     $t9, 0xC($t2)  # gDLL_partpoints[2]
 /* 0704 */ jalr   $t9
 /* 0708 */ nop
 /* 070C */ lw     $gp, 0x30($sp)
@@ -642,7 +642,7 @@ glabel WL_deaddino_func_7F0
 /* 0864 */ bnel   $s3, $t9, .L894
 /* 0868 */ addiu  $s1, $s1, 0x1
 /* 086C */ sb     $s4, 0x14($s5)
-/* 0870 */ lw     $t9, GOT_func_80014670($gp)
+/* 0870 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0874 */ addiu  $a0, $zero, 0xBD
 /* 0878 */ addiu  $a1, $zero, 0x1
 /* 087C */ jalr   $t9
@@ -688,7 +688,7 @@ glabel WL_deaddino_func_8EC
 /* 0900 */ or     $s0, $a0, $zero
 /* 0904 */ sw     $ra, 0x24($sp)
 /* 0908 */ sw     $gp, 0x20($sp)
-/* 090C */ lw     $t9, GOT_func_800233F4($gp)
+/* 090C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0910 */ addiu  $a0, $zero, 0x30
 /* 0914 */ addiu  $a1, $zero, 0x2CD
 /* 0918 */ jalr   $t9
@@ -719,7 +719,7 @@ glabel WL_deaddino_func_8EC
 /* 097C */ sb     $t0, 0x7($v0)
 /* 0980 */ sh     $t9, 0x0($v0)
 /* 0984 */ swc1   $f16, 0x10($v0)
-/* 0988 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0988 */ lw     $t9, GOT_objCreate($gp)
 /* 098C */ lw     $t1, 0x30($s0)
 /* 0990 */ lb     $a2, 0xAC($s0)
 /* 0994 */ addiu  $a1, $zero, 0x5

@@ -15,16 +15,16 @@ dll_export DR_CollapseTube_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80026128, 0x18
-got_import func_80014670, 0x1C
-got_import func_800348A0, 0x20
+got_import objSetAttack, 0x18
+got_import bitTableSet, 0x1C
+got_import objFindTexture, 0x20
 got_import D_8008C950, 0x24
 got_import mathRnd, 0x28
-got_import func_8002674C, 0x2C
-got_import func_800013BC, 0x30
-got_import func_80003B70, 0x34
+got_import objHitsOn, 0x2C
+got_import camEnableShakeOffset, 0x30
+got_import camSetShake, 0x34
 dll_gp_relocs
     .word DR_CollapseTube_setup
     .word DR_CollapseTube_control
@@ -60,7 +60,7 @@ glabel DR_CollapseTube_setup
 /* 0040 */ lw     $v1, 0xB8($a2)
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a2)
-/* 004C */ lw     $t9, GOT_func_800147EC($gp)
+/* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ lh     $a0, 0x1E($a1)
 /* 0054 */ sw     $a2, 0x28($sp)
 /* 0058 */ sw     $a1, 0x2C($sp)
@@ -122,7 +122,7 @@ glabel DR_CollapseTube_control
 /* 0120 */ or     $a2, $zero, $zero
 /* 0124 */ lw     $gp, 0x20($sp)
 /* 0128 */ lw     $t7, 0x28($sp)
-/* 012C */ lw     $t9, GOT_func_800147EC($gp)
+/* 012C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0130 */ lh     $a0, 0x20($t7)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
@@ -156,7 +156,7 @@ glabel DR_CollapseTube_control
 /* 01A4 */ b      .L210
 /* 01A8 */ sw     $zero, 0x4($s1)
 .L1AC:
-/* 01AC */ lw     $t9, GOT_func_80026128($gp)
+/* 01AC */ lw     $t9, GOT_objSetAttack($gp)
 /* 01B0 */ addiu  $a1, $zero, 0xB
 /* 01B4 */ addiu  $a2, $zero, 0x3
 /* 01B8 */ jalr   $t9
@@ -174,7 +174,7 @@ glabel DR_CollapseTube_control
 /* 01E8 */ lw     $gp, 0x20($sp)
 /* 01EC */ lw     $t5, 0x28($sp)
 /* 01F0 */ addiu  $a1, $zero, 0x1
-/* 01F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F8 */ lh     $a0, 0x1E($t5)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
@@ -235,7 +235,7 @@ glabel DR_CollapseTube_func_27C
 /* 0290 */ sw     $gp, 0x18($sp)
 /* 0294 */ sw     $a2, 0x30($sp)
 /* 0298 */ or     $a3, $a1, $zero
-/* 029C */ lw     $t9, GOT_func_800348A0($gp)
+/* 029C */ lw     $t9, GOT_objFindTexture($gp)
 /* 02A0 */ addiu  $a1, $a3, -0x1
 /* 02A4 */ or     $a2, $zero, $zero
 /* 02A8 */ jalr   $t9
@@ -296,14 +296,14 @@ glabel DR_CollapseTube_func_33C
 /* 036C */ sw     $s0, 0x1C($sp)
 /* 0370 */ sdc1   $f20, 0x10($sp)
 /* 0374 */ sw     $a1, 0x3C($sp)
-/* 0378 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0378 */ lw     $t9, GOT_objHitsOn($gp)
 /* 037C */ or     $a0, $s4, $zero
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ lw     $gp, 0x30($sp)
 /* 038C */ or     $a0, $s4, $zero
 /* 0390 */ addiu  $a1, $zero, 0xB
-/* 0394 */ lw     $t9, GOT_func_80026128($gp)
+/* 0394 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0398 */ addiu  $a2, $zero, 0x3
 /* 039C */ or     $a3, $zero, $zero
 /* 03A0 */ jalr   $t9
@@ -326,12 +326,12 @@ glabel DR_CollapseTube_func_33C
 /* 03E0 */ lbu    $t8, 0x8E($s1)
 /* 03E4 */ bnel   $s2, $t8, .L418
 /* 03E8 */ addiu  $s0, $s0, 0x1
-/* 03EC */ lw     $t9, GOT_func_800013BC($gp)
+/* 03EC */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x30($sp)
 /* 03FC */ mov.s  $f12, $f20
-/* 0400 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0400 */ lw     $t9, GOT_camSetShake($gp)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x30($sp)

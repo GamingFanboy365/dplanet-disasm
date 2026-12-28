@@ -15,12 +15,12 @@ dll_export DIMWoodDoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C950, 0x14
-got_import func_80014670, 0x18
+got_import bitTableSet, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80023A18, 0x20
-got_import func_80035000, 0x24
+got_import objSetModelNo, 0x20
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DIMWoodDoor_setup
     .word DIMWoodDoor_control
@@ -60,7 +60,7 @@ glabel DIMWoodDoor_setup
 /* 0054 */ sh     $t9, 0xB0($a2)
 /* 0058 */ addiu  $t0, $zero, 0x3
 /* 005C */ sb     $t0, 0x0($v1)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ lh     $a0, 0x1E($a1)
 /* 0068 */ sw     $a2, 0x28($sp)
 /* 006C */ jalr   $t9
@@ -142,7 +142,7 @@ glabel DIMWoodDoor_control
 /* 0174 */ lb     $t6, 0x0($t1)
 /* 0178 */ bgtz   $t6, .L1D8
 /* 017C */ nop
-/* 0180 */ lw     $t9, GOT_func_80014670($gp)
+/* 0180 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0184 */ lh     $a0, 0x1E($t4)
 /* 0188 */ sw     $t1, 0x34($sp)
 /* 018C */ jalr   $t9
@@ -193,7 +193,7 @@ glabel DIMWoodDoor_control
 .L238:
 /* 0238 */ beql   $a1, $t5, .L258
 /* 023C */ lw     $ra, 0x2C($sp)
-/* 0240 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0240 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0244 */ or     $a0, $s0, $zero
 /* 0248 */ jalr   $t9
 /* 024C */ nop
@@ -225,7 +225,7 @@ glabel DIMWoodDoor_print
 /* 0294 */ lui    $at, 0x3F80
 /* 0298 */ beql   $t6, $zero, .L2BC
 /* 029C */ lw     $ra, 0x24($sp)
-/* 02A0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02A0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02A4 */ mtc1   $at, $f18
 /* 02A8 */ sw     $t7, 0x10($sp)
 /* 02AC */ jalr   $t9

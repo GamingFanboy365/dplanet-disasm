@@ -15,7 +15,7 @@ dll_export dll365_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 dll_gp_relocs
     .word dll365_setup
     .word dll365_print
@@ -73,7 +73,7 @@ glabel dll365_print
 /* 007C */ lui    $at, 0x3F80
 /* 0080 */ beql   $t6, $zero, .LA4
 /* 0084 */ lw     $ra, 0x24($sp)
-/* 0088 */ lw     $t9, GOT_func_80035000($gp)
+/* 0088 */ lw     $t9, GOT_objDrawModel($gp)
 /* 008C */ mtc1   $at, $f18
 /* 0090 */ sw     $t7, 0x10($sp)
 /* 0094 */ jalr   $t9

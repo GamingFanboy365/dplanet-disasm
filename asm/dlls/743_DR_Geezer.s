@@ -15,10 +15,10 @@ dll_export DR_Geezer_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C950, 0x18
-got_import func_80031238, 0x1C
+got_import objFindNearestInGroup, 0x1C
 got_import gDLL_partfx, 0x20
 dll_gp_relocs
     .word DR_Geezer_setup
@@ -51,7 +51,7 @@ glabel DR_Geezer_setup
 /* 0038 */ sw     $a2, 0x40($sp)
 /* 003C */ lw     $t6, 0x38($sp)
 /* 0040 */ lw     $t7, 0x3C($sp)
-/* 0044 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0044 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0048 */ lw     $t0, 0xB8($t6)
 /* 004C */ lh     $a0, 0x20($t7)
 /* 0050 */ jalr   $t9
@@ -169,7 +169,7 @@ glabel DR_Geezer_control
 /* 0200 */ lw     $gp, 0x38($sp)
 /* 0204 */ addiu  $a0, $zero, 0x1B
 /* 0208 */ or     $a1, $s2, $zero
-/* 020C */ lw     $t9, GOT_func_80031238($gp)
+/* 020C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0210 */ addiu  $a2, $sp, 0x54
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
@@ -191,7 +191,7 @@ glabel DR_Geezer_control
 /* 0258 */ lw     $gp, 0x38($sp)
 /* 025C */ lui    $at, 0x447A
 /* 0260 */ mtc1   $at, $f6
-/* 0264 */ lw     $t9, GOT_func_80031238($gp)
+/* 0264 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0268 */ addiu  $a0, $zero, 0x20
 /* 026C */ or     $a1, $s2, $zero
 /* 0270 */ addiu  $a2, $sp, 0x54
@@ -328,7 +328,7 @@ glabel DR_Geezer_control
 /* 045C */ b      .L500
 /* 0460 */ lw     $ra, 0x3C($sp)
 .L464:
-/* 0464 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0464 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0468 */ lh     $a0, 0x20($v0)
 /* 046C */ jalr   $t9
 /* 0470 */ nop

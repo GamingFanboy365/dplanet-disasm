@@ -17,22 +17,22 @@ dll_header_end
 dll_got
 got_import gDLL_curves, 0x10
 got_import mmAlloc, 0x14
-got_import func_80004C5C, 0x18
-got_import func_80004CE8, 0x1C
-got_import func_80005094, 0x20
-got_import func_800147EC, 0x24
+got_import curveEvalHermite, 0x18
+got_import curveCoefHermite, 0x1C
+got_import curveMoveInit, 0x20
+got_import bitTableGet, 0x24
 got_import mathRnd, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_80023914, 0x30
-got_import func_800311E4, 0x34
-got_import func_8001621C, 0x38
+got_import objGetPlayer, 0x30
+got_import objGetGroup, 0x34
+got_import vec3fDistance, 0x38
 got_import D_8008C958, 0x3C
 got_import func_80060B20, 0x40
-got_import func_800053B0, 0x44
-got_import func_80014670, 0x48
+got_import curveMoveAdvance, 0x44
+got_import bitTableSet, 0x48
 got_import arctan2f, 0x4C
-got_import func_800211B4, 0x50
-got_import func_80035000, 0x54
+got_import objFindByPlacementId, 0x50
+got_import objDrawModel, 0x54
 dll_gp_relocs
     .word DR_cradle_setup
     .word DR_cradle_control
@@ -126,8 +126,8 @@ glabel DR_cradle_setup
 /* 0128 */ lw     $gp, 0x20($sp)
 /* 012C */ sw     $v0, 0xA0($s0)
 /* 0130 */ lw     $v1, 0x30($sp)
-/* 0134 */ lw     $t5, GOT_func_80004C5C($gp)
-/* 0138 */ lw     $t6, GOT_func_80004CE8($gp)
+/* 0134 */ lw     $t5, GOT_curveEvalHermite($gp)
+/* 0138 */ lw     $t6, GOT_curveCoefHermite($gp)
 /* 013C */ sll    $t4, $v1, 2
 /* 0140 */ addu   $a2, $v0, $t4
 /* 0144 */ lw     $t7, GOT_gDLL_curves($gp)
@@ -151,12 +151,12 @@ glabel DR_cradle_setup
 /* 018C */ lw     $gp, 0x20($sp)
 /* 0190 */ sw     $v0, 0x90($s0)
 /* 0194 */ or     $a0, $s0, $zero
-/* 0198 */ lw     $t9, GOT_func_80005094($gp)
+/* 0198 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x20($sp)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01AC */ addiu  $a0, $zero, 0x65F
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
@@ -232,7 +232,7 @@ glabel DR_cradle_control
 /* 02BC */ addiu  $t3, $v0, -0x1
 /* 02C0 */ sb     $t3, 0xB6($s2)
 .L2C4:
-/* 02C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 02C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ beqz   $v0, .L7FC
@@ -254,7 +254,7 @@ glabel DR_cradle_control
 /* 0310 */ add.s  $f8, $f4, $f6
 /* 0314 */ beqz   $at, .L6D0
 /* 0318 */ add.s  $f12, $f8, $f10
-/* 031C */ lw     $t9, GOT_func_800311E4($gp)
+/* 031C */ lw     $t9, GOT_objGetGroup($gp)
 /* 0320 */ addiu  $a0, $zero, 0x1A
 /* 0324 */ addiu  $a1, $sp, 0x70
 /* 0328 */ jalr   $t9
@@ -268,7 +268,7 @@ glabel DR_cradle_control
 .L348:
 /* 0348 */ bnez   $s1, .L394
 /* 034C */ or     $v0, $s1, $zero
-/* 0350 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0350 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0354 */ lw     $a1, 0x0($s0)
 /* 0358 */ sw     $v1, 0x6C($sp)
 /* 035C */ sw     $v0, 0x44($sp)
@@ -290,7 +290,7 @@ glabel DR_cradle_control
 .L398:
 /* 0398 */ beq    $v0, $at, .L3D8
 /* 039C */ addiu  $a0, $s3, 0x18
-/* 03A0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 03A0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 03A4 */ lw     $a1, 0x0($s0)
 /* 03A8 */ sw     $v1, 0x6C($sp)
 /* 03AC */ jalr   $t9
@@ -341,7 +341,7 @@ glabel DR_cradle_control
 /* 0458 */ bnez   $at, .L348
 /* 045C */ nop
 .L460:
-/* 0460 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0460 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0464 */ addiu  $a0, $zero, 0x65D
 /* 0468 */ jalr   $t9
 /* 046C */ nop
@@ -425,7 +425,7 @@ glabel DR_cradle_control
 /* 0584 */ mtc1   $t3, $f16
 /* 0588 */ lui    $at, 0x4254
 /* 058C */ mul.s  $f4, $f0, $f18
-/* 0590 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0590 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0594 */ or     $a0, $s2, $zero
 /* 0598 */ cvt.s.w $f10, $f16
 /* 059C */ mul.s  $f6, $f4, $f10
@@ -466,7 +466,7 @@ glabel DR_cradle_control
 /* 0624 */ lb     $t9, 0xB5($s2)
 /* 0628 */ blez   $t9, .L64C
 /* 062C */ nop
-/* 0630 */ lw     $t9, GOT_func_80014670($gp)
+/* 0630 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0634 */ addiu  $a0, $zero, 0x65D
 /* 0638 */ or     $a1, $zero, $zero
 /* 063C */ jalr   $t9
@@ -474,7 +474,7 @@ glabel DR_cradle_control
 /* 0644 */ b      .L6B4
 /* 0648 */ lw     $gp, 0x38($sp)
 .L64C:
-/* 064C */ lw     $t9, GOT_func_80014670($gp)
+/* 064C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0650 */ addiu  $a0, $zero, 0x65D
 /* 0654 */ addiu  $a1, $zero, 0x1
 /* 0658 */ jalr   $t9
@@ -518,7 +518,7 @@ glabel DR_cradle_control
 /* 06D8 */ or     $s0, $zero, $zero
 /* 06DC */ addiu  $s1, $s1, %lo(data_14)
 .L6E0:
-/* 06E0 */ lw     $t9, GOT_func_800211B4($gp)
+/* 06E0 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 06E4 */ sll    $t4, $s0, 2
 /* 06E8 */ addu   $t5, $s1, $t4
 /* 06EC */ jalr   $t9
@@ -542,7 +542,7 @@ glabel DR_cradle_control
 /* 0730 */ b      .L800
 /* 0734 */ lw     $ra, 0x3C($sp)
 .L738:
-/* 0738 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0738 */ lw     $t9, GOT_bitTableGet($gp)
 /* 073C */ addiu  $a0, $zero, 0x65F
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
@@ -551,7 +551,7 @@ glabel DR_cradle_control
 /* 0750 */ lw     $gp, 0x38($sp)
 /* 0754 */ beqz   $t1, .L7CC
 /* 0758 */ sb     $v0, 0xB4($s2)
-/* 075C */ lw     $t9, GOT_func_800147EC($gp)
+/* 075C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0760 */ addiu  $a0, $zero, 0x690
 /* 0764 */ jalr   $t9
 /* 0768 */ nop
@@ -560,7 +560,7 @@ glabel DR_cradle_control
 /* 0774 */ lb     $t2, 0xB4($s2)
 /* 0778 */ beqz   $t2, .L7B8
 /* 077C */ nop
-/* 0780 */ lw     $t9, GOT_func_80023914($gp)
+/* 0780 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0784 */ jalr   $t9
 /* 0788 */ nop
 /* 078C */ beqz   $v0, .L7B8
@@ -622,7 +622,7 @@ glabel DR_cradle_print
 /* 0844 */ lui    $at, 0x3F80
 /* 0848 */ beql   $t6, $zero, .L86C
 /* 084C */ lw     $ra, 0x24($sp)
-/* 0850 */ lw     $t9, GOT_func_80035000($gp)
+/* 0850 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0854 */ mtc1   $at, $f18
 /* 0858 */ sw     $t7, 0x10($sp)
 /* 085C */ jalr   $t9

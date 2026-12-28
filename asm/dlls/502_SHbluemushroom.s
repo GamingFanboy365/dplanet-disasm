@@ -15,38 +15,38 @@ dll_export SHbluemushroom_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023D30, 0x18
-got_import func_80024108, 0x1C
-got_import func_80031620, 0x20
+got_import objGetPlayer, 0x10
+got_import bitTableGet, 0x14
+got_import objSetAnim, 0x18
+got_import objAdvanceAnim, 0x1C
+got_import objAllocMessages, 0x20
 got_import gDLL_curves, 0x24
-got_import func_8001621C, 0x28
-got_import func_80030EF0, 0x2C
+got_import vec3fDistance, 0x28
+got_import objAddToGroup, 0x2C
 got_import func_80023D08, 0x30
 got_import func_8002394C, 0x34
-got_import func_80031980, 0x38
-got_import func_80014930, 0x3C
-got_import func_8001625C, 0x40
+got_import objPopMessage, 0x38
+got_import bitTableIncrement, 0x3C
+got_import vec3fDistanceSquared, 0x40
 got_import sqrtf, 0x44
-got_import func_80025F40, 0x48
+got_import objGetHit, 0x48
 got_import gDLL_amsfx, 0x4C
 got_import func_800267A4, 0x50
-got_import func_80057F1C, 0x54
-got_import func_80059C40, 0x58
-got_import func_80031080, 0x5C
+got_import hitTrackGetHeights, 0x54
+got_import hitLinesMove, 0x58
+got_import objRemoveFromGroup, 0x5C
 got_import arctan2f, 0x60
 got_import sinCosF_A, 0x64
 got_import sinCosF_B, 0x68
-got_import func_800053B0, 0x6C
+got_import curveMoveAdvance, 0x6C
 got_import D_8008C958, 0x70
 got_import mathRnd, 0x74
 got_import gDLL_expgfx, 0x78
 got_import gDLL_partfx, 0x7C
 got_import gDLL_animseq, 0x80
-got_import func_80014670, 0x84
-got_import func_8003168C, 0x88
-got_import func_800239C0, 0x8C
+got_import bitTableSet, 0x84
+got_import objSendMessage, 0x88
+got_import objMove, 0x8C
 dll_gp_relocs
     .word SHbluemushroom_setup
     .word SHbluemushroom_control
@@ -82,7 +82,7 @@ glabel SHbluemushroom_setup
 /* 0038 */ sw     $s0, 0x20($sp)
 /* 003C */ sw     $a1, 0x6C($sp)
 /* 0040 */ sw     $a2, 0x70($sp)
-/* 0044 */ lw     $t9, GOT_func_80023914($gp)
+/* 0044 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0048 */ lw     $s0, 0xB8($s1)
 /* 004C */ addiu  $t6, $zero, 0x19
 /* 0050 */ jalr   $t9
@@ -94,7 +94,7 @@ glabel SHbluemushroom_setup
 /* 0068 */ sh     $t8, 0xB0($s1)
 /* 006C */ lw     $t9, 0x6C($sp)
 /* 0070 */ lh     $a0, 0x1A($t9)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ beqz   $v0, .LAC
@@ -162,13 +162,13 @@ glabel SHbluemushroom_setup
 /* 0168 */ lw     $t3, 0x50($s1)
 /* 016C */ lwc1   $f18, 0x4($t3)
 /* 0170 */ swc1   $f18, 0x8($s1)
-/* 0174 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0174 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lw     $gp, 0x28($sp)
 /* 0184 */ lui    $at, 0x3F80
 /* 0188 */ mtc1   $at, $f0
-/* 018C */ lw     $t9, GOT_func_80024108($gp)
+/* 018C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0190 */ or     $a0, $s1, $zero
 /* 0194 */ mfc1   $a1, $f0
 /* 0198 */ mfc1   $a2, $f0
@@ -199,13 +199,13 @@ glabel SHbluemushroom_setup
 /* 01F8 */ lwc1   $f16, 0x118($s0)
 /* 01FC */ add.s  $f6, $f16, $f18
 /* 0200 */ swc1   $f6, 0x118($s0)
-/* 0204 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0204 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ lw     $gp, 0x28($sp)
 /* 0214 */ lui    $at, 0x3F80
 /* 0218 */ mtc1   $at, $f0
-/* 021C */ lw     $t9, GOT_func_80024108($gp)
+/* 021C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0220 */ or     $a0, $s1, $zero
 /* 0224 */ mfc1   $a1, $f0
 /* 0228 */ mfc1   $a2, $f0
@@ -230,7 +230,7 @@ glabel SHbluemushroom_setup
 /* 0270 */ or     $a0, $s1, $zero
 /* 0274 */ addiu  $a1, $zero, 0x1
 /* 0278 */ swc1   $f18, 0x11C($s0)
-/* 027C */ lw     $t9, GOT_func_80031620($gp)
+/* 027C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $t4, 0x6C($sp)
@@ -269,7 +269,7 @@ glabel SHbluemushroom_setup
 /* 0304 */ lui    $at, 0x4348
 /* 0308 */ beqz   $v0, .L334
 /* 030C */ swc1   $f10, 0x120($s0)
-/* 0310 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0310 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0314 */ addiu  $a0, $v0, 0x18
 /* 0318 */ addiu  $a1, $s1, 0x18
 /* 031C */ jalr   $t9
@@ -284,7 +284,7 @@ glabel SHbluemushroom_setup
 /* 033C */ swc1   $f0, 0x108($s0)
 /* 0340 */ swc1   $f0, 0x10C($s0)
 .L344:
-/* 0344 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0344 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0348 */ or     $a0, $s1, $zero
 /* 034C */ addiu  $a1, $zero, 0x33
 /* 0350 */ jalr   $t9
@@ -325,7 +325,7 @@ glabel SHbluemushroom_control
 /* 03C8 */ sw     $s3, 0x3C($sp)
 /* 03CC */ sw     $s1, 0x34($sp)
 /* 03D0 */ sw     $s0, 0x30($sp)
-/* 03D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 03D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03D8 */ lw     $t6, 0x4C($s2)
 /* 03DC */ lw     $s3, 0xB8($s2)
 /* 03E0 */ jalr   $t9
@@ -341,7 +341,7 @@ glabel SHbluemushroom_control
 /* 0408 */ lw     $gp, 0x40($sp)
 /* 040C */ bne    $t7, $at, .L50C
 /* 0410 */ or     $a0, $s2, $zero
-/* 0414 */ lw     $t9, GOT_func_80031980($gp)
+/* 0414 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0418 */ addiu  $a1, $sp, 0xAC
 /* 041C */ or     $a2, $zero, $zero
 /* 0420 */ jalr   $t9
@@ -384,20 +384,20 @@ glabel SHbluemushroom_control
 /* 04B0 */ b      .L4E4
 /* 04B4 */ lw     $gp, 0x40($sp)
 .L4B8:
-/* 04B8 */ lw     $t9, GOT_func_80014930($gp)
+/* 04B8 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 04BC */ lh     $a0, 0x134($s3)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ b      .L4E4
 /* 04CC */ lw     $gp, 0x40($sp)
 .L4D0:
-/* 04D0 */ lw     $t9, GOT_func_80014930($gp)
+/* 04D0 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 04D4 */ lh     $a0, 0x134($s3)
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
 /* 04E0 */ lw     $gp, 0x40($sp)
 .L4E4:
-/* 04E4 */ lw     $t9, GOT_func_80031980($gp)
+/* 04E4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 04E8 */ or     $a0, $s2, $zero
 /* 04EC */ addiu  $a1, $sp, 0xAC
 /* 04F0 */ or     $a2, $zero, $zero
@@ -412,7 +412,7 @@ glabel SHbluemushroom_control
 /* 0510 */ addiu  $s0, $s2, 0x18
 /* 0514 */ or     $a1, $s0, $zero
 /* 0518 */ swc1   $f4, 0x10C($s3)
-/* 051C */ lw     $t9, GOT_func_8001625C($gp)
+/* 051C */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0520 */ addiu  $a0, $s1, 0x18
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
@@ -428,7 +428,7 @@ glabel SHbluemushroom_control
 /* 0550 */ b      .L610
 /* 0554 */ swc1   $f0, 0x108($s3)
 .L558:
-/* 0558 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0558 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 055C */ addiu  $a0, $s1, 0x18
 /* 0560 */ or     $a1, $s0, $zero
 /* 0564 */ jalr   $t9
@@ -478,7 +478,7 @@ glabel SHbluemushroom_control
 /* 0608 */ nop
 /* 060C */ lw     $gp, 0x40($sp)
 .L610:
-/* 0610 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0610 */ lw     $t9, GOT_objGetHit($gp)
 /* 0614 */ or     $a0, $s2, $zero
 /* 0618 */ addiu  $a1, $sp, 0xCC
 /* 061C */ or     $a2, $zero, $zero
@@ -556,7 +556,7 @@ glabel SHbluemushroom_control
 /* 0730 */ andi   $t7, $t6, 0x8
 /* 0734 */ beqz   $t7, .L82C
 /* 0738 */ addiu  $t8, $sp, 0xBC
-/* 073C */ lw     $t9, GOT_func_80057F1C($gp)
+/* 073C */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0740 */ lw     $a1, 0xC($s2)
 /* 0744 */ lw     $a2, 0x10($s2)
 /* 0748 */ lw     $a3, 0x14($s2)
@@ -588,7 +588,7 @@ glabel SHbluemushroom_control
 /* 07A8 */ bnez   $at, .L780
 /* 07AC */ addiu  $v0, $v0, 0x4
 .L7B0:
-/* 07B0 */ lw     $t9, GOT_func_80059C40($gp)
+/* 07B0 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 07B4 */ addiu  $t0, $sp, 0x58
 /* 07B8 */ addiu  $t1, $zero, 0x8
 /* 07BC */ addiu  $t2, $zero, -0x1
@@ -653,7 +653,7 @@ glabel SHbluemushroom_free
 /* 087C */ sw     $ra, 0x1C($sp)
 /* 0880 */ sw     $gp, 0x18($sp)
 /* 0884 */ sw     $a1, 0x2C($sp)
-/* 0888 */ lw     $t9, GOT_func_80031080($gp)
+/* 0888 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 088C */ lw     $t6, 0xB8($a0)
 /* 0890 */ addiu  $a1, $zero, 0x33
 /* 0894 */ jalr   $t9
@@ -760,7 +760,7 @@ glabel SHbluemushroom_func_910
 /* 0A04 */ swc1   $f6, 0x78($sp)
 /* 0A08 */ lwc1   $f8, 0x14($s0)
 /* 0A0C */ sw     $t9, 0x20($sp)
-/* 0A10 */ lw     $t9, GOT_func_80059C40($gp)
+/* 0A10 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0A14 */ sub.s  $f16, $f8, $f10
 /* 0A18 */ sw     $zero, 0x24($sp)
 /* 0A1C */ sw     $t8, 0x1C($sp)
@@ -816,7 +816,7 @@ glabel SHbluemushroom_func_910
 /* 0AE0 */ lwc1   $f8, 0x98($sp)
 /* 0AE4 */ lwc1   $f10, 0x80($sp)
 /* 0AE8 */ mul.s  $f6, $f18, $f4
-/* 0AEC */ lw     $t9, GOT_func_80059C40($gp)
+/* 0AEC */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0AF0 */ addiu  $s3, $s3, 0xE38
 /* 0AF4 */ mul.s  $f16, $f8, $f10
 /* 0AF8 */ sll    $t2, $s3, 16
@@ -885,7 +885,7 @@ glabel SHbluemushroom_func_910
 /* 0BF0 */ swc1   $f4, 0x74($sp)
 /* 0BF4 */ lwc1   $f10, 0x14($s0)
 /* 0BF8 */ sw     $t9, 0x20($sp)
-/* 0BFC */ lw     $t9, GOT_func_80059C40($gp)
+/* 0BFC */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0C00 */ sub.s  $f18, $f10, $f8
 /* 0C04 */ sw     $zero, 0x24($sp)
 /* 0C08 */ sw     $t8, 0x1C($sp)
@@ -951,7 +951,7 @@ glabel SHbluemushroom_func_C70
 /* 0CDC */ nop
 /* 0CE0 */ bc1f   .LD38
 /* 0CE4 */ nop
-/* 0CE8 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0CE8 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0CEC */ or     $a0, $s0, $zero
 /* 0CF0 */ lw     $a1, 0x120($s0)
 /* 0CF4 */ jalr   $t9
@@ -1001,7 +1001,7 @@ glabel SHbluemushroom_func_D74
 /* 0D94 */ sw     $ra, 0x34($sp)
 /* 0D98 */ sw     $gp, 0x30($sp)
 /* 0D9C */ sw     $a2, 0x90($sp)
-/* 0DA0 */ lw     $t9, GOT_func_80023914($gp)
+/* 0DA0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0DA4 */ jalr   $t9
 /* 0DA8 */ nop
 /* 0DAC */ sw     $v0, 0x44($sp)
@@ -1535,7 +1535,7 @@ glabel SHbluemushroom_func_D74
 /* 1554 */ lb     $t9, 0xAD($s1)
 /* 1558 */ bnez   $t9, .L15B8
 /* 155C */ nop
-/* 1560 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1560 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1564 */ addiu  $a0, $zero, 0x911
 /* 1568 */ jalr   $t9
 /* 156C */ nop
@@ -1553,12 +1553,12 @@ glabel SHbluemushroom_func_D74
 /* 159C */ lw     $gp, 0x30($sp)
 /* 15A0 */ addiu  $a0, $zero, 0x911
 /* 15A4 */ addiu  $a1, $zero, 0x1
-/* 15A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 15A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 15AC */ jalr   $t9
 /* 15B0 */ nop
 /* 15B4 */ lw     $gp, 0x30($sp)
 .L15B8:
-/* 15B8 */ lw     $t9, GOT_func_8003168C($gp)
+/* 15B8 */ lw     $t9, GOT_objSendMessage($gp)
 /* 15BC */ lui    $a1, 0x7
 /* 15C0 */ ori    $a1, $a1, 0xA
 /* 15C4 */ lw     $a0, 0x44($sp)
@@ -1571,7 +1571,7 @@ glabel SHbluemushroom_func_D74
 /* 15E0 */ lh     $a0, 0x1A($t5)
 /* 15E4 */ beql   $a0, $at, .L1604
 /* 15E8 */ lbu    $t6, 0xAF($s1)
-/* 15EC */ lw     $t9, GOT_func_80014670($gp)
+/* 15EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 15F0 */ addiu  $a1, $zero, 0x1
 /* 15F4 */ jalr   $t9
 /* 15F8 */ nop
@@ -1603,7 +1603,7 @@ glabel SHbluemushroom_func_D74
 /* 1658 */ lh     $a1, 0x0($t4)
 /* 165C */ beq    $t5, $a1, .L1680
 /* 1660 */ nop
-/* 1664 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1664 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1668 */ or     $a0, $s1, $zero
 /* 166C */ lui    $a2, 0x3E80
 /* 1670 */ jalr   $t9
@@ -1612,7 +1612,7 @@ glabel SHbluemushroom_func_D74
 /* 167C */ lbu    $v1, 0x136($s0)
 .L1680:
 /* 1680 */ lw     $t7, GOT_data($gp)
-/* 1684 */ lw     $t9, GOT_func_80024108($gp)
+/* 1684 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1688 */ lw     $a2, GOT_D_8008C958($gp)
 /* 168C */ sll    $t6, $v1, 2
 /* 1690 */ addiu  $t7, $t7, %lo(data_14)
@@ -1680,7 +1680,7 @@ glabel SHbluemushroom_func_D74
 /* 1774 */ addiu  $a2, $zero, 0x0
 /* 1778 */ swc1   $f12, 0x2C($s1)
 /* 177C */ lwc1   $f2, 0x0($at)
-/* 1780 */ lw     $t9, GOT_func_800239C0($gp)
+/* 1780 */ lw     $t9, GOT_objMove($gp)
 /* 1784 */ mul.s  $f10, $f6, $f2
 /* 1788 */ nop
 /* 178C */ mul.s  $f4, $f12, $f2

@@ -8,7 +8,8 @@
 
 /* Handwritten function */
 
-glabel func_80077BF0
+/* Layer 3: looks up one Huffman code (first 8 bits by table, then by tree). */
+glabel mpegHuffmanCode
     /* 787F0 80077BF0 310C0007 */  andi       $t4, $t0, 0x7
     /* 787F4 80077BF4 240B0008 */  addiu      $t3, $zero, 0x8
     /* 787F8 80077BF8 908D0000 */  lbu        $t5, 0x0($a0)
@@ -63,7 +64,7 @@ glabel func_80077BF0
     /* 788AC 80077CAC 00091020 */  add        $v0, $zero, $t1 /* handwritten instruction */
     /* 788B0 80077CB0 03E00008 */  jr         $ra
     /* 788B4 80077CB4 81E90003 */   lb        $t1, 0x3($t7)
-endlabel func_80077BF0
+endlabel mpegHuffmanCode
 
 /* Handwritten function */
 
@@ -103,7 +104,8 @@ endlabel func_80077CEC
 
 /* Handwritten function */
 
-glabel func_80077D20
+/* Layer 3: reads the pairs of large values. */
+glabel mpegHuffmanPairs
     /* 78920 80077D20 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 78924 80077D24 AFBF0000 */  sw         $ra, 0x0($sp)
     /* 78928 80077D28 AFB00004 */  sw         $s0, 0x4($sp)
@@ -135,7 +137,7 @@ glabel func_80077D20
     /* 78990 80077D90 1920003B */  blez       $t1, .L80077E80
     /* 78994 80077D94 00000000 */   nop
   .L80077D98:
-    /* 78998 80077D98 0C01DEFC */  jal        func_80077BF0
+    /* 78998 80077D98 0C01DEFC */  jal        mpegHuffmanCode
     /* 7899C 80077D9C 00000000 */   nop
     /* 789A0 80077DA0 12200007 */  beqz       $s1, .L80077DC0
     /* 789A4 80077DA4 0009B020 */   add       $s6, $zero, $t1 /* handwritten instruction */
@@ -218,11 +220,12 @@ glabel func_80077D20
     /* 78AC4 80077EC4 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 78AC8 80077EC8 03E00008 */  jr         $ra
     /* 78ACC 80077ECC 00071020 */   add       $v0, $zero, $a3 /* handwritten instruction */
-endlabel func_80077D20
+endlabel mpegHuffmanPairs
 
 /* Handwritten function */
 
-glabel func_80077ED0
+/* Layer 3: reads the groups of four small values. */
+glabel mpegHuffmanQuads
     /* 78AD0 80077ED0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 78AD4 80077ED4 AFBF0000 */  sw         $ra, 0x0($sp)
     /* 78AD8 80077ED8 AFB00004 */  sw         $s0, 0x4($sp)
@@ -256,7 +259,7 @@ glabel func_80077ED0
     /* 78B48 80077F48 05210034 */  bgez       $t1, .L8007801C
     /* 78B4C 80077F4C 00000000 */   nop
   .L80077F50:
-    /* 78B50 80077F50 0C01DEFC */  jal        func_80077BF0
+    /* 78B50 80077F50 0C01DEFC */  jal        mpegHuffmanCode
     /* 78B54 80077F54 00000000 */   nop
     /* 78B58 80077F58 000258C2 */  srl        $t3, $v0, 3
     /* 78B5C 80077F5C 316B0001 */  andi       $t3, $t3, 0x1
@@ -333,5 +336,5 @@ glabel func_80077ED0
     /* 78C60 80078060 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 78C64 80078064 03E00008 */  jr         $ra
     /* 78C68 80078068 00071020 */   add       $v0, $zero, $a3 /* handwritten instruction */
-endlabel func_80077ED0
+endlabel mpegHuffmanQuads
     /* 78C6C 8007806C 00000000 */  nop

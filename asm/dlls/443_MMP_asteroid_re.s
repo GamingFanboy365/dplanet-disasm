@@ -15,18 +15,18 @@ dll_export MMP_asteroid_re_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
-got_import func_80000450, 0x18
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
+got_import envLightFxStart, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800239C0, 0x24
+got_import objMove, 0x24
 got_import sinCosF_A, 0x28
 got_import gDLL_partfx, 0x2C
 got_import mathRnd, 0x30
-got_import func_80014670, 0x34
-got_import func_80035000, 0x38
-got_import func_80041CE4, 0x3C
+got_import bitTableSet, 0x34
+got_import objDrawModel, 0x38
+got_import trackSetStars, 0x3C
 got_func   MMP_asteroid_re_control, 0x40
 dll_gp_relocs
     .word MMP_asteroid_re_setup
@@ -70,14 +70,14 @@ glabel MMP_asteroid_re_setup
 /* 0058 */ sh     $t7, 0xB0($s0)
 /* 005C */ sw     $t8, 0xBC($s0)
 /* 0060 */ sb     $zero, 0x0($s1)
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ addiu  $a0, $zero, 0x88C
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x28($sp)
 /* 0078 */ sb     $v0, 0x2($s1)
 /* 007C */ addiu  $a0, $zero, 0x87B
-/* 0080 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0080 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ lw     $gp, 0x28($sp)
@@ -107,13 +107,13 @@ glabel MMP_asteroid_re_setup
 /* 00E4 */ lbu    $t1, 0x0($s1)
 /* 00E8 */ ori    $t2, $t1, 0x40
 /* 00EC */ sb     $t2, 0x0($s1)
-/* 00F0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00F0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
 /* 00FC */ lw     $gp, 0x28($sp)
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ or     $a1, $v0, $zero
-/* 0108 */ lw     $t9, GOT_func_80000450($gp)
+/* 0108 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 010C */ addiu  $a2, $zero, 0x274
 /* 0110 */ or     $a3, $zero, $zero
 /* 0114 */ sw     $zero, 0x10($sp)
@@ -126,13 +126,13 @@ glabel MMP_asteroid_re_setup
 /* 012C */ addiu  $t4, $zero, 0x4
 /* 0130 */ sb     $t4, 0x0($s1)
 /* 0134 */ sb     $v0, 0xAD($s0)
-/* 0138 */ lw     $t9, GOT_func_80023914($gp)
+/* 0138 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x28($sp)
 /* 0148 */ or     $a0, $s0, $zero
 /* 014C */ or     $a1, $v0, $zero
-/* 0150 */ lw     $t9, GOT_func_80000450($gp)
+/* 0150 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0154 */ addiu  $a2, $zero, 0x274
 /* 0158 */ or     $a3, $zero, $zero
 /* 015C */ sw     $zero, 0x10($sp)
@@ -145,13 +145,13 @@ glabel MMP_asteroid_re_setup
 /* 0174 */ addiu  $t6, $zero, 0x4
 /* 0178 */ sb     $t6, 0x0($s1)
 /* 017C */ sb     $v0, 0xAD($s0)
-/* 0180 */ lw     $t9, GOT_func_80023914($gp)
+/* 0180 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x28($sp)
 /* 0190 */ or     $a0, $s0, $zero
 /* 0194 */ or     $a1, $v0, $zero
-/* 0198 */ lw     $t9, GOT_func_80000450($gp)
+/* 0198 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 019C */ addiu  $a2, $zero, 0x274
 /* 01A0 */ or     $a3, $zero, $zero
 /* 01A4 */ sw     $zero, 0x10($sp)
@@ -186,7 +186,7 @@ glabel MMP_asteroid_re_control
 /* 0204 */ andi   $t6, $a1, 0x80
 /* 0208 */ bnez   $t6, .L54C
 /* 020C */ nop
-/* 0210 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0210 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0214 */ addiu  $a0, $zero, 0x88C
 /* 0218 */ jalr   $t9
 /* 021C */ nop
@@ -273,7 +273,7 @@ glabel MMP_asteroid_re_control
 /* 0350 */ lwc1   $f8, 0x28($s0)
 /* 0354 */ lwc1   $f6, 0x0($at)
 /* 0358 */ mtc1   $zero, $f0
-/* 035C */ lw     $t9, GOT_func_800239C0($gp)
+/* 035C */ lw     $t9, GOT_objMove($gp)
 /* 0360 */ mul.s  $f10, $f8, $f6
 /* 0364 */ mfc1   $a1, $f0
 /* 0368 */ mfc1   $a3, $f0
@@ -623,7 +623,7 @@ glabel MMP_asteroid_re_control
 /* 08A0 */ nop
 /* 08A4 */ bc1fl  .L8C8
 /* 08A8 */ lbu    $t2, 0x0($s1)
-/* 08AC */ lw     $t9, GOT_func_80014670($gp)
+/* 08AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 08B0 */ addiu  $a0, $zero, 0x88B
 /* 08B4 */ or     $a1, $zero, $zero
 /* 08B8 */ jalr   $t9
@@ -659,7 +659,7 @@ glabel MMP_asteroid_re_print
 /* 0914 */ lui    $at, 0x3F80
 /* 0918 */ beql   $t6, $zero, .L93C
 /* 091C */ lw     $ra, 0x24($sp)
-/* 0920 */ lw     $t9, GOT_func_80035000($gp)
+/* 0920 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0924 */ mtc1   $at, $f18
 /* 0928 */ sw     $t7, 0x10($sp)
 /* 092C */ jalr   $t9
@@ -759,13 +759,13 @@ glabel MMP_asteroid_re_func_9C8
 /* 0A6C */ jr     $t6
 /* 0A70 */ nop
 .LA74:
-/* 0A74 */ lw     $t9, GOT_func_80023914($gp)
+/* 0A74 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A78 */ jalr   $t9
 /* 0A7C */ nop
 /* 0A80 */ lw     $gp, 0x44($sp)
 /* 0A84 */ or     $a0, $s2, $zero
 /* 0A88 */ or     $a1, $v0, $zero
-/* 0A8C */ lw     $t9, GOT_func_80000450($gp)
+/* 0A8C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0A90 */ addiu  $a2, $zero, 0x273
 /* 0A94 */ or     $a3, $zero, $zero
 /* 0A98 */ sw     $zero, 0x10($sp)
@@ -773,7 +773,7 @@ glabel MMP_asteroid_re_func_9C8
 /* 0AA0 */ sw     $zero, 0x14($sp)
 /* 0AA4 */ lw     $gp, 0x44($sp)
 /* 0AA8 */ or     $a0, $zero, $zero
-/* 0AAC */ lw     $t9, GOT_func_80041CE4($gp)
+/* 0AAC */ lw     $t9, GOT_trackSetStars($gp)
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ nop
 /* 0AB8 */ lbu    $v1, 0x98($s1)
@@ -783,7 +783,7 @@ glabel MMP_asteroid_re_func_9C8
 .LAC8:
 /* 0AC8 */ sb     $fp, 0x0($s0)
 /* 0ACC */ sb     $s4, 0x1($s0)
-/* 0AD0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AD0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AD4 */ addiu  $a0, $zero, 0x87B
 /* 0AD8 */ andi   $a1, $s4, 0xFF
 /* 0ADC */ jalr   $t9
@@ -822,17 +822,17 @@ glabel MMP_asteroid_re_func_9C8
 /* 0B58 */ addiu  $a0, $zero, 0x87B
 /* 0B5C */ andi   $a1, $s4, 0xFF
 /* 0B60 */ swc1   $f6, 0x8($s0)
-/* 0B64 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B64 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B68 */ jalr   $t9
 /* 0B6C */ nop
 /* 0B70 */ lw     $gp, 0x44($sp)
-/* 0B74 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B74 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B78 */ jalr   $t9
 /* 0B7C */ nop
 /* 0B80 */ lw     $gp, 0x44($sp)
 /* 0B84 */ or     $a0, $s2, $zero
 /* 0B88 */ or     $a1, $v0, $zero
-/* 0B8C */ lw     $t9, GOT_func_80000450($gp)
+/* 0B8C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0B90 */ addiu  $a2, $zero, 0x274
 /* 0B94 */ or     $a3, $zero, $zero
 /* 0B98 */ sw     $zero, 0x10($sp)
@@ -843,13 +843,13 @@ glabel MMP_asteroid_re_func_9C8
 /* 0BAC */ b      .LC10
 /* 0BB0 */ addu   $a0, $v1, $s1
 .LBB4:
-/* 0BB4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0BB4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BB8 */ jalr   $t9
 /* 0BBC */ nop
 /* 0BC0 */ lw     $gp, 0x44($sp)
 /* 0BC4 */ or     $a0, $s2, $zero
 /* 0BC8 */ or     $a1, $v0, $zero
-/* 0BCC */ lw     $t9, GOT_func_80000450($gp)
+/* 0BCC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0BD0 */ addiu  $a2, $zero, 0x1DC
 /* 0BD4 */ or     $a3, $zero, $zero
 /* 0BD8 */ sw     $zero, 0x10($sp)
@@ -858,7 +858,7 @@ glabel MMP_asteroid_re_func_9C8
 /* 0BE4 */ lw     $gp, 0x44($sp)
 /* 0BE8 */ swc1   $f20, 0x4($s0)
 /* 0BEC */ or     $a0, $s7, $zero
-/* 0BF0 */ lw     $t9, GOT_func_80041CE4($gp)
+/* 0BF0 */ lw     $t9, GOT_trackSetStars($gp)
 /* 0BF4 */ jalr   $t9
 /* 0BF8 */ nop
 /* 0BFC */ lbu    $v1, 0x98($s1)

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8006C6E0
+/* libultra audio: cents to pitch ratio (1.00057779). */
+glabel alCents2Ratio
     /* 6D2E0 8006C6E0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 6D2E4 8006C6E4 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* 6D2E8 8006C6E8 44812000 */  mtc1       $at, $f4
@@ -49,9 +50,10 @@ glabel func_8006C6E0
   .L8006C768:
     /* 6D368 8006C768 03E00008 */  jr         $ra
     /* 6D36C 8006C76C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8006C6E0
+endlabel alCents2Ratio
 
-glabel func_8006C770
+/* libultra audio: takes a player off the synthesizer. */
+glabel n_alSynRemovePlayer
     /* 6D370 8006C770 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 6D374 8006C774 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6D378 8006C778 AFA40028 */  sw         $a0, 0x28($sp)
@@ -111,9 +113,10 @@ glabel func_8006C770
     /* 6D434 8006C834 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 6D438 8006C838 03E00008 */  jr         $ra
     /* 6D43C 8006C83C 00000000 */   nop
-endlabel func_8006C770
+endlabel n_alSynRemovePlayer
 
-glabel func_8006C840
+/* libultra audio: goes through a voice's parameter list and mixes it. */
+glabel n_alEnvmixerPull
     /* 6D440 8006C840 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 6D444 8006C844 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6D448 8006C848 AFA40058 */  sw         $a0, 0x58($sp)
@@ -194,7 +197,7 @@ glabel func_8006C840
     /* 6D560 8006C960 8FAD002C */  lw         $t5, 0x2C($sp)
     /* 6D564 8006C964 8FA40050 */  lw         $a0, 0x50($sp)
     /* 6D568 8006C968 24050005 */  addiu      $a1, $zero, 0x5
-    /* 6D56C 8006C96C 0C01DC0E */  jal        func_80077038
+    /* 6D56C 8006C96C 0C01DC0E */  jal        n_alLoadParam
     /* 6D570 8006C970 8DA60020 */   lw        $a2, 0x20($t5)
     /* 6D574 8006C974 8FAF0050 */  lw         $t7, 0x50($sp)
     /* 6D578 8006C978 240E0001 */  addiu      $t6, $zero, 0x1
@@ -350,7 +353,7 @@ glabel func_8006C840
     /* 6D7B4 8006CBB4 27A5004E */  addiu      $a1, $sp, 0x4E
     /* 6D7B8 8006CBB8 27A6003E */  addiu      $a2, $sp, 0x3E
     /* 6D7BC 8006CBBC 8FA70040 */  lw         $a3, 0x40($sp)
-    /* 6D7C0 8006CBC0 0C01B4AA */  jal        func_8006D2A8
+    /* 6D7C0 8006CBC0 0C01B4AA */  jal        _n_pullSubFrame
     /* 6D7C4 8006CBC4 AFAA0010 */   sw        $t2, 0x10($sp)
     /* 6D7C8 8006CBC8 AFA20054 */  sw         $v0, 0x54($sp)
     /* 6D7CC 8006CBCC 8FAB0050 */  lw         $t3, 0x50($sp)
@@ -397,7 +400,7 @@ glabel func_8006C840
     /* 6D86C 8006CC6C 85C4005C */  lh         $a0, 0x5C($t6)
     /* 6D870 8006CC70 8DC50070 */  lw         $a1, 0x70($t6)
     /* 6D874 8006CC74 85C60066 */  lh         $a2, 0x66($t6)
-    /* 6D878 8006CC78 0C01B5E7 */  jal        func_8006D79C
+    /* 6D878 8006CC78 0C01B5E7 */  jal        _n_getVol
     /* 6D87C 8006CC7C 95C70064 */   lhu       $a3, 0x64($t6)
     /* 6D880 8006CC80 8FAF0050 */  lw         $t7, 0x50($sp)
     /* 6D884 8006CC84 A5E2005C */  sh         $v0, 0x5C($t7)
@@ -405,7 +408,7 @@ glabel func_8006C840
     /* 6D88C 8006CC8C 8524005E */  lh         $a0, 0x5E($t1)
     /* 6D890 8006CC90 8D250070 */  lw         $a1, 0x70($t1)
     /* 6D894 8006CC94 8526006C */  lh         $a2, 0x6C($t1)
-    /* 6D898 8006CC98 0C01B5E7 */  jal        func_8006D79C
+    /* 6D898 8006CC98 0C01B5E7 */  jal        _n_getVol
     /* 6D89C 8006CC9C 9527006A */   lhu       $a3, 0x6A($t1)
     /* 6D8A0 8006CCA0 8FAB0050 */  lw         $t3, 0x50($sp)
     /* 6D8A4 8006CCA4 A562005E */  sh         $v0, 0x5E($t3)
@@ -581,7 +584,7 @@ glabel func_8006C840
     /* 6DB18 8006CF18 8FAF0024 */  lw         $t7, 0x24($sp)
     /* 6DB1C 8006CF1C 8FA40050 */  lw         $a0, 0x50($sp)
     /* 6DB20 8006CF20 24050005 */  addiu      $a1, $zero, 0x5
-    /* 6DB24 8006CF24 0C01DC0E */  jal        func_80077038
+    /* 6DB24 8006CF24 0C01DC0E */  jal        n_alLoadParam
     /* 6DB28 8006CF28 8DE6000C */   lw        $a2, 0xC($t7)
     /* 6DB2C 8006CF2C 8FA90050 */  lw         $t1, 0x50($sp)
     /* 6DB30 8006CF30 240D0001 */  addiu      $t5, $zero, 0x1
@@ -594,12 +597,12 @@ glabel func_8006C840
     /* 6DB48 8006CF48 27A5004E */  addiu      $a1, $sp, 0x4E
     /* 6DB4C 8006CF4C 27A6003E */  addiu      $a2, $sp, 0x3E
     /* 6DB50 8006CF50 8FA70040 */  lw         $a3, 0x40($sp)
-    /* 6DB54 8006CF54 0C01B4AA */  jal        func_8006D2A8
+    /* 6DB54 8006CF54 0C01B4AA */  jal        _n_pullSubFrame
     /* 6DB58 8006CF58 AFAA0010 */   sw        $t2, 0x10($sp)
     /* 6DB5C 8006CF5C AFA20054 */  sw         $v0, 0x54($sp)
     /* 6DB60 8006CF60 8FA40050 */  lw         $a0, 0x50($sp)
     /* 6DB64 8006CF64 24050004 */  addiu      $a1, $zero, 0x4
-    /* 6DB68 8006CF68 0C01B459 */  jal        func_8006D164
+    /* 6DB68 8006CF68 0C01B459 */  jal        n_alEnvmixerParam
     /* 6DB6C 8006CF6C 00003025 */   or        $a2, $zero, $zero
     /* 6DB70 8006CF70 10000047 */  b          .L8006D090
     /* 6DB74 8006CF74 00000000 */   nop
@@ -611,7 +614,7 @@ glabel func_8006C840
     /* 6DB88 8006CF88 8D0C000C */  lw         $t4, 0xC($t0)
     /* 6DB8C 8006CF8C AD800088 */  sw         $zero, 0x88($t4)
     /* 6DB90 8006CF90 8FB80020 */  lw         $t8, 0x20($sp)
-    /* 6DB94 8006CF94 0C019181 */  jal        func_80064604
+    /* 6DB94 8006CF94 0C019181 */  jal        __n_freePVoice
     /* 6DB98 8006CF98 8F04000C */   lw        $a0, 0xC($t8)
     /* 6DB9C 8006CF9C 1000003C */  b          .L8006D090
     /* 6DBA0 8006CFA0 00000000 */   nop
@@ -621,7 +624,7 @@ glabel func_8006C840
     /* 6DBAC 8006CFAC 27A5004E */  addiu      $a1, $sp, 0x4E
     /* 6DBB0 8006CFB0 27A6003E */  addiu      $a2, $sp, 0x3E
     /* 6DBB4 8006CFB4 8FA70040 */  lw         $a3, 0x40($sp)
-    /* 6DBB8 8006CFB8 0C01B4AA */  jal        func_8006D2A8
+    /* 6DBB8 8006CFB8 0C01B4AA */  jal        _n_pullSubFrame
     /* 6DBBC 8006CFBC AFB90010 */   sw        $t9, 0x10($sp)
     /* 6DBC0 8006CFC0 AFA20054 */  sw         $v0, 0x54($sp)
     /* 6DBC4 8006CFC4 8FAF0050 */  lw         $t7, 0x50($sp)
@@ -636,7 +639,7 @@ glabel func_8006C840
     /* 6DBE4 8006CFE4 27A5004E */  addiu      $a1, $sp, 0x4E
     /* 6DBE8 8006CFE8 27A6003E */  addiu      $a2, $sp, 0x3E
     /* 6DBEC 8006CFEC 8FA70040 */  lw         $a3, 0x40($sp)
-    /* 6DBF0 8006CFF0 0C01B4AA */  jal        func_8006D2A8
+    /* 6DBF0 8006CFF0 0C01B4AA */  jal        _n_pullSubFrame
     /* 6DBF4 8006CFF4 AFA90010 */   sw        $t1, 0x10($sp)
     /* 6DBF8 8006CFF8 AFA20054 */  sw         $v0, 0x54($sp)
     /* 6DBFC 8006CFFC 8FAE0050 */  lw         $t6, 0x50($sp)
@@ -650,14 +653,14 @@ glabel func_8006C840
     /* 6DC18 8006D018 27A5004E */  addiu      $a1, $sp, 0x4E
     /* 6DC1C 8006D01C 27A6003E */  addiu      $a2, $sp, 0x3E
     /* 6DC20 8006D020 8FA70040 */  lw         $a3, 0x40($sp)
-    /* 6DC24 8006D024 0C01B4AA */  jal        func_8006D2A8
+    /* 6DC24 8006D024 0C01B4AA */  jal        _n_pullSubFrame
     /* 6DC28 8006D028 AFAB0010 */   sw        $t3, 0x10($sp)
     /* 6DC2C 8006D02C AFA20054 */  sw         $v0, 0x54($sp)
     /* 6DC30 8006D030 8FA80050 */  lw         $t0, 0x50($sp)
     /* 6DC34 8006D034 24050005 */  addiu      $a1, $zero, 0x5
     /* 6DC38 8006D038 8D0C007C */  lw         $t4, 0x7C($t0)
     /* 6DC3C 8006D03C 01002025 */  or         $a0, $t0, $zero
-    /* 6DC40 8006D040 0C01DC0E */  jal        func_80077038
+    /* 6DC40 8006D040 0C01DC0E */  jal        n_alLoadParam
     /* 6DC44 8006D044 8D86000C */   lw        $a2, 0xC($t4)
     /* 6DC48 8006D048 10000011 */  b          .L8006D090
     /* 6DC4C 8006D04C 00000000 */   nop
@@ -667,14 +670,14 @@ glabel func_8006C840
     /* 6DC58 8006D058 27A5004E */  addiu      $a1, $sp, 0x4E
     /* 6DC5C 8006D05C 27A6003E */  addiu      $a2, $sp, 0x3E
     /* 6DC60 8006D060 8FA70040 */  lw         $a3, 0x40($sp)
-    /* 6DC64 8006D064 0C01B4AA */  jal        func_8006D2A8
+    /* 6DC64 8006D064 0C01B4AA */  jal        _n_pullSubFrame
     /* 6DC68 8006D068 AFB80010 */   sw        $t8, 0x10($sp)
     /* 6DC6C 8006D06C AFA20054 */  sw         $v0, 0x54($sp)
     /* 6DC70 8006D070 8FB90050 */  lw         $t9, 0x50($sp)
     /* 6DC74 8006D074 8F2D007C */  lw         $t5, 0x7C($t9)
     /* 6DC78 8006D078 03202025 */  or         $a0, $t9, $zero
     /* 6DC7C 8006D07C 85A50008 */  lh         $a1, 0x8($t5)
-    /* 6DC80 8006D080 0C01B459 */  jal        func_8006D164
+    /* 6DC80 8006D080 0C01B459 */  jal        n_alEnvmixerParam
     /* 6DC84 8006D084 8DA6000C */   lw        $a2, 0xC($t5)
     /* 6DC88 8006D088 10000001 */  b          .L8006D090
     /* 6DC8C 8006D08C 00000000 */   nop
@@ -702,7 +705,7 @@ glabel func_8006C840
     /* 6DCE0 8006D0E0 8FAB0050 */  lw         $t3, 0x50($sp)
     /* 6DCE4 8006D0E4 AD600080 */  sw         $zero, 0x80($t3)
   .L8006D0E8:
-    /* 6DCE8 8006D0E8 0C01915D */  jal        func_80064574
+    /* 6DCE8 8006D0E8 0C01915D */  jal        __n_freeParam
     /* 6DCEC 8006D0EC 8FA40034 */   lw        $a0, 0x34($sp)
     /* 6DCF0 8006D0F0 8FA80050 */  lw         $t0, 0x50($sp)
     /* 6DCF4 8006D0F4 8D0C007C */  lw         $t4, 0x7C($t0)
@@ -714,7 +717,7 @@ glabel func_8006C840
     /* 6DD08 8006D108 27A5004E */  addiu      $a1, $sp, 0x4E
     /* 6DD0C 8006D10C 27A6003E */  addiu      $a2, $sp, 0x3E
     /* 6DD10 8006D110 8FA70030 */  lw         $a3, 0x30($sp)
-    /* 6DD14 8006D114 0C01B4AA */  jal        func_8006D2A8
+    /* 6DD14 8006D114 0C01B4AA */  jal        _n_pullSubFrame
     /* 6DD18 8006D118 AFB80010 */   sw        $t8, 0x10($sp)
     /* 6DD1C 8006D11C AFA20054 */  sw         $v0, 0x54($sp)
     /* 6DD20 8006D120 8FB90050 */  lw         $t9, 0x50($sp)
@@ -736,9 +739,10 @@ glabel func_8006C840
     /* 6DD58 8006D158 27BD0058 */  addiu      $sp, $sp, 0x58
     /* 6DD5C 8006D15C 03E00008 */  jr         $ra
     /* 6DD60 8006D160 00000000 */   nop
-endlabel func_8006C840
+endlabel n_alEnvmixerPull
 
-glabel func_8006D164
+/* libultra audio: adds an entry to a voice's parameter list. */
+glabel n_alEnvmixerParam
     /* 6DD64 8006D164 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 6DD68 8006D168 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6DD6C 8006D16C AFA40028 */  sw         $a0, 0x28($sp)
@@ -800,7 +804,7 @@ glabel func_8006D164
     /* 6DE3C 8006D23C ADA00048 */  sw         $zero, 0x48($t5)
     /* 6DE40 8006D240 8FA40024 */  lw         $a0, 0x24($sp)
     /* 6DE44 8006D244 24050004 */  addiu      $a1, $zero, 0x4
-    /* 6DE48 8006D248 0C01DDF6 */  jal        func_800777D8
+    /* 6DE48 8006D248 0C01DDF6 */  jal        n_alFilterParam
     /* 6DE4C 8006D24C 8FA60030 */   lw        $a2, 0x30($sp)
     /* 6DE50 8006D250 1000000C */  b          .L8006D284
     /* 6DE54 8006D254 00000000 */   nop
@@ -813,7 +817,7 @@ glabel func_8006D164
   .L8006D26C:
     /* 6DE6C 8006D26C 8FA40024 */  lw         $a0, 0x24($sp)
     /* 6DE70 8006D270 8FA5002C */  lw         $a1, 0x2C($sp)
-    /* 6DE74 8006D274 0C01DDF6 */  jal        func_800777D8
+    /* 6DE74 8006D274 0C01DDF6 */  jal        n_alFilterParam
     /* 6DE78 8006D278 8FA60030 */   lw        $a2, 0x30($sp)
     /* 6DE7C 8006D27C 10000001 */  b          .L8006D284
     /* 6DE80 8006D280 00000000 */   nop
@@ -828,9 +832,10 @@ glabel func_8006D164
     /* 6DE9C 8006D29C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 6DEA0 8006D2A0 03E00008 */  jr         $ra
     /* 6DEA4 8006D2A4 00000000 */   nop
-endlabel func_8006D164
+endlabel n_alEnvmixerParam
 
-glabel func_8006D2A8
+/* libultra audio: mixes a part of a frame with the present envelope. */
+glabel _n_pullSubFrame
     /* 6DEA8 8006D2A8 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 6DEAC 8006D2AC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6DEB0 8006D2B0 AFA40038 */  sw         $a0, 0x38($sp)
@@ -856,7 +861,7 @@ glabel func_8006D2A8
     /* 6DEF8 8006D2F8 8FA40030 */  lw         $a0, 0x30($sp)
     /* 6DEFC 8006D2FC 8FA5003C */  lw         $a1, 0x3C($sp)
     /* 6DF00 8006D300 8FA60044 */  lw         $a2, 0x44($sp)
-    /* 6DF04 8006D304 0C01DD38 */  jal        func_800774E0
+    /* 6DF04 8006D304 0C01DD38 */  jal        n_alFilterPull
     /* 6DF08 8006D308 8FA70048 */   lw        $a3, 0x48($sp)
     /* 6DF0C 8006D30C AFA20034 */  sw         $v0, 0x34($sp)
     /* 6DF10 8006D310 8FA90030 */  lw         $t1, 0x30($sp)
@@ -884,7 +889,7 @@ glabel func_8006D2A8
     /* 6DF68 8006D368 448B3000 */  mtc1       $t3, $f6
     /* 6DF6C 8006D36C 25270064 */  addiu      $a3, $t1, 0x64
     /* 6DF70 8006D370 46802320 */  cvt.s.w    $f12, $f4
-    /* 6DF74 8006D374 0C01B563 */  jal        func_8006D58C
+    /* 6DF74 8006D374 0C01B563 */  jal        _n_getRate
     /* 6DF78 8006D378 468033A0 */   cvt.s.w   $f14, $f6
     /* 6DF7C 8006D37C 8FAD0030 */  lw         $t5, 0x30($sp)
     /* 6DF80 8006D380 A5A20066 */  sh         $v0, 0x66($t5)
@@ -908,7 +913,7 @@ glabel func_8006D2A8
     /* 6DFC8 8006D3C8 448F5000 */  mtc1       $t7, $f10
     /* 6DFCC 8006D3CC 2527006A */  addiu      $a3, $t1, 0x6A
     /* 6DFD0 8006D3D0 46804320 */  cvt.s.w    $f12, $f8
-    /* 6DFD4 8006D3D4 0C01B563 */  jal        func_8006D58C
+    /* 6DFD4 8006D3D4 0C01B563 */  jal        _n_getRate
     /* 6DFD8 8006D3D8 468053A0 */   cvt.s.w   $f14, $f10
     /* 6DFDC 8006D3DC 8FB80030 */  lw         $t8, 0x30($sp)
     /* 6DFE0 8006D3E0 A702006C */  sh         $v0, 0x6C($t8)
@@ -1021,9 +1026,10 @@ glabel func_8006D2A8
     /* 6E180 8006D580 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 6E184 8006D584 03E00008 */  jr         $ra
     /* 6E188 8006D588 00000000 */   nop
-endlabel func_8006D2A8
+endlabel _n_pullSubFrame
 
-glabel func_8006D58C
+/* libultra audio: volume step for the sound chip. */
+glabel _n_getRate
     /* 6E18C 8006D58C 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 6E190 8006D590 14C0000E */  bnez       $a2, .L8006D5CC
     /* 6E194 8006D594 00000000 */   nop
@@ -1164,9 +1170,10 @@ glabel func_8006D58C
   .L8006D794:
     /* 6E394 8006D794 03E00008 */  jr         $ra
     /* 6E398 8006D798 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_8006D58C
+endlabel _n_getRate
 
-glabel func_8006D79C
+/* libultra audio: volume after a number of samples. */
+glabel _n_getVol
     /* 6E39C 8006D79C 00042400 */  sll        $a0, $a0, 16
     /* 6E3A0 8006D7A0 00063400 */  sll        $a2, $a2, 16
     /* 6E3A4 8006D7A4 00063403 */  sra        $a2, $a2, 16
@@ -1202,9 +1209,10 @@ glabel func_8006D79C
   .L8006D818:
     /* 6E418 8006D818 03E00008 */  jr         $ra
     /* 6E41C 8006D81C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8006D79C
+endlabel _n_getVol
 
-glabel func_8006D820
+/* Fills the sine windows, powers and Huffman tables of the Layer 3 decoder. */
+glabel mpegInitTables
     /* 6E420 8006D820 27BDFDA0 */  addiu      $sp, $sp, -0x260
     /* 6E424 8006D824 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6E428 8006D828 240E0001 */  addiu      $t6, $zero, 0x1
@@ -1228,7 +1236,7 @@ glabel func_8006D820
     /* 6E46C 8006D86C 468021A0 */  cvt.s.w    $f6, $f4
     /* 6E470 8006D870 46083280 */  add.s      $f10, $f6, $f8
     /* 6E474 8006D874 46105302 */  mul.s      $f12, $f10, $f16
-    /* 6E478 8006D878 0C01C95C */  jal        func_80072570
+    /* 6E478 8006D878 0C01C95C */  jal        amSin
     /* 6E47C 8006D87C 00000000 */   nop
     /* 6E480 8006D880 8FAA025C */  lw         $t2, 0x25C($sp)
     /* 6E484 8006D884 3C01800C */  lui        $at, %hi(D_800BFF80)
@@ -1251,7 +1259,7 @@ glabel func_8006D820
     /* 6E4C4 8006D8C4 46809120 */  cvt.s.w    $f4, $f18
     /* 6E4C8 8006D8C8 46062200 */  add.s      $f8, $f4, $f6
     /* 6E4CC 8006D8CC 460A4302 */  mul.s      $f12, $f8, $f10
-    /* 6E4D0 8006D8D0 0C01C95C */  jal        func_80072570
+    /* 6E4D0 8006D8D0 0C01C95C */  jal        amSin
     /* 6E4D4 8006D8D4 00000000 */   nop
     /* 6E4D8 8006D8D8 8FAF025C */  lw         $t7, 0x25C($sp)
     /* 6E4DC 8006D8DC 3C01800C */  lui        $at, %hi(D_800C0010)
@@ -1293,7 +1301,7 @@ glabel func_8006D820
     /* 6E564 8006D964 46062200 */  add.s      $f8, $f4, $f6
     /* 6E568 8006D968 460A4401 */  sub.s      $f16, $f8, $f10
     /* 6E56C 8006D96C 46128302 */  mul.s      $f12, $f16, $f18
-    /* 6E570 8006D970 0C01C95C */  jal        func_80072570
+    /* 6E570 8006D970 0C01C95C */  jal        amSin
     /* 6E574 8006D974 00000000 */   nop
     /* 6E578 8006D978 8FB8025C */  lw         $t8, 0x25C($sp)
     /* 6E57C 8006D97C 3C01800C */  lui        $at, %hi(D_800C0010)
@@ -1347,7 +1355,7 @@ glabel func_8006D820
     /* 6E630 8006DA30 46105480 */  add.s      $f18, $f10, $f16
     /* 6E634 8006DA34 46049181 */  sub.s      $f6, $f18, $f4
     /* 6E638 8006DA38 46083302 */  mul.s      $f12, $f6, $f8
-    /* 6E63C 8006DA3C 0C01C95C */  jal        func_80072570
+    /* 6E63C 8006DA3C 0C01C95C */  jal        amSin
     /* 6E640 8006DA40 00000000 */   nop
     /* 6E644 8006DA44 8FAB025C */  lw         $t3, 0x25C($sp)
     /* 6E648 8006DA48 3C01800C */  lui        $at, %hi(D_800C0130)
@@ -1386,7 +1394,7 @@ glabel func_8006D820
     /* 6E6C4 8006DAC4 468084A0 */  cvt.s.w    $f18, $f16
     /* 6E6C8 8006DAC8 46049180 */  add.s      $f6, $f18, $f4
     /* 6E6CC 8006DACC 46083302 */  mul.s      $f12, $f6, $f8
-    /* 6E6D0 8006DAD0 0C01C95C */  jal        func_80072570
+    /* 6E6D0 8006DAD0 0C01C95C */  jal        amSin
     /* 6E6D4 8006DAD4 00000000 */   nop
     /* 6E6D8 8006DAD8 8FAC025C */  lw         $t4, 0x25C($sp)
     /* 6E6DC 8006DADC 3C01800C */  lui        $at, %hi(D_800C0130)
@@ -1726,7 +1734,7 @@ glabel func_8006D820
     /* 6EBB0 8006DFB0 3C01800A */  lui        $at, %hi(D_800A2218)
     /* 6EBB4 8006DFB4 C42E2218 */  lwc1       $f14, %lo(D_800A2218)($at)
     /* 6EBB8 8006DFB8 448D5000 */  mtc1       $t5, $f10
-    /* 6EBBC 8006DFBC 0C01DE40 */  jal        func_80077900
+    /* 6EBBC 8006DFBC 0C01DE40 */  jal        pow
     /* 6EBC0 8006DFC0 46805320 */   cvt.s.w   $f12, $f10
     /* 6EBC4 8006DFC4 8FAC025C */  lw         $t4, 0x25C($sp)
     /* 6EBC8 8006DFC8 3C09800C */  lui        $t1, %hi(D_800C01C8)
@@ -1749,7 +1757,7 @@ glabel func_8006D820
     /* 6EC08 8006E008 44812000 */  mtc1       $at, $f4
     /* 6EC0C 8006E00C 468084A0 */  cvt.s.w    $f18, $f16
     /* 6EC10 8006E010 46049382 */  mul.s      $f14, $f18, $f4
-    /* 6EC14 8006E014 0C01DE40 */  jal        func_80077900
+    /* 6EC14 8006E014 0C01DE40 */  jal        pow
     /* 6EC18 8006E018 00000000 */   nop
     /* 6EC1C 8006E01C 8FAA025C */  lw         $t2, 0x25C($sp)
     /* 6EC20 8006E020 3C01800C */  lui        $at, %hi(D_800C01D0)
@@ -1764,7 +1772,7 @@ glabel func_8006D820
     /* 6EC44 8006E044 44815000 */  mtc1       $at, $f10
     /* 6EC48 8006E048 46803220 */  cvt.s.w    $f8, $f6
     /* 6EC4C 8006E04C 460A4382 */  mul.s      $f14, $f8, $f10
-    /* 6EC50 8006E050 0C01DE40 */  jal        func_80077900
+    /* 6EC50 8006E050 0C01DE40 */  jal        pow
     /* 6EC54 8006E054 00000000 */   nop
     /* 6EC58 8006E058 8FAC025C */  lw         $t4, 0x25C($sp)
     /* 6EC5C 8006E05C 3C01800C */  lui        $at, %hi(D_800C05D0)
@@ -1785,9 +1793,10 @@ glabel func_8006D820
     /* 6EC94 8006E094 27BD0260 */  addiu      $sp, $sp, 0x260
     /* 6EC98 8006E098 03E00008 */  jr         $ra
     /* 6EC9C 8006E09C 00000000 */   nop
-endlabel func_8006D820
+endlabel mpegInitTables
 
-glabel func_8006E0A0
+/* Layer 3: scales the values of a granule with gain and scale factors, and handles the two-channel modes. */
+glabel mpegDequantise
     /* 6ECA0 8006E0A0 27BDFE40 */  addiu      $sp, $sp, -0x1C0
     /* 6ECA4 8006E0A4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6ECA8 8006E0A8 AFA401C0 */  sw         $a0, 0x1C0($sp)
@@ -1909,7 +1918,7 @@ glabel func_8006E0A0
     /* 6EE64 8006E264 44818000 */  mtc1       $at, $f16
     /* 6EE68 8006E268 46083281 */  sub.s      $f10, $f6, $f8
     /* 6EE6C 8006E26C 46105382 */  mul.s      $f14, $f10, $f16
-    /* 6EE70 8006E270 0C01DE40 */  jal        func_80077900
+    /* 6EE70 8006E270 0C01DE40 */  jal        pow
     /* 6EE74 8006E274 00000000 */   nop
     /* 6EE78 8006E278 E7A00060 */  swc1       $f0, 0x60($sp)
     /* 6EE7C 8006E27C 8FAF01C4 */  lw         $t7, 0x1C4($sp)
@@ -2606,9 +2615,10 @@ glabel func_8006E0A0
     /* 6F8D0 8006ECD0 27BD01C0 */  addiu      $sp, $sp, 0x1C0
     /* 6F8D4 8006ECD4 03E00008 */  jr         $ra
     /* 6F8D8 8006ECD8 00000000 */   nop
-endlabel func_8006E0A0
+endlabel mpegDequantise
 
-glabel func_8006ECDC
+/* Layer 3: reads the scale factors of MPEG 1. */
+glabel mpegReadScaleFactors
     /* 6F8DC 8006ECDC 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 6F8E0 8006ECE0 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6F8E4 8006ECE4 AFA40038 */  sw         $a0, 0x38($sp)
@@ -3178,9 +3188,10 @@ glabel func_8006ECDC
     /* 70124 8006F524 8FB10018 */  lw         $s1, 0x18($sp)
     /* 70128 8006F528 03E00008 */  jr         $ra
     /* 7012C 8006F52C 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_8006ECDC
+endlabel mpegReadScaleFactors
 
-glabel func_8006F530
+/* Layer 3: reads the scale factors of MPEG 2 (low rates). */
+glabel mpegReadScaleFactorsLsf
     /* 70130 8006F530 27BDFE70 */  addiu      $sp, $sp, -0x190
     /* 70134 8006F534 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 70138 8006F538 AFA40190 */  sw         $a0, 0x190($sp)
@@ -4017,9 +4028,10 @@ glabel func_8006F530
     /* 70D5C 8007015C 27BD0190 */  addiu      $sp, $sp, 0x190
     /* 70D60 80070160 03E00008 */  jr         $ra
     /* 70D64 80070164 00000000 */   nop
-endlabel func_8006F530
+endlabel mpegReadScaleFactorsLsf
 
-glabel func_80070168
+/* Layer 3: scale factors and Huffman values of one channel. */
+glabel mpegReadValues
     /* 70D68 80070168 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 70D6C 8007016C AFBF0024 */  sw         $ra, 0x24($sp)
     /* 70D70 80070170 AFA40068 */  sw         $a0, 0x68($sp)
@@ -4034,14 +4046,14 @@ glabel func_80070168
     /* 70D94 80070194 00000000 */   nop
     /* 70D98 80070198 8FA40068 */  lw         $a0, 0x68($sp)
     /* 70D9C 8007019C 8FA5006C */  lw         $a1, 0x6C($sp)
-    /* 70DA0 800701A0 0C01BB37 */  jal        func_8006ECDC
+    /* 70DA0 800701A0 0C01BB37 */  jal        mpegReadScaleFactors
     /* 70DA4 800701A4 8FA60070 */   lw        $a2, 0x70($sp)
     /* 70DA8 800701A8 10000005 */  b          .L800701C0
     /* 70DAC 800701AC 00000000 */   nop
   .L800701B0:
     /* 70DB0 800701B0 8FA40068 */  lw         $a0, 0x68($sp)
     /* 70DB4 800701B4 8FA5006C */  lw         $a1, 0x6C($sp)
-    /* 70DB8 800701B8 0C01BD4C */  jal        func_8006F530
+    /* 70DB8 800701B8 0C01BD4C */  jal        mpegReadScaleFactorsLsf
     /* 70DBC 800701BC 8FA60070 */   lw        $a2, 0x70($sp)
   .L800701C0:
     /* 70DC0 800701C0 8FA9006C */  lw         $t1, 0x6C($sp)
@@ -4290,7 +4302,7 @@ glabel func_80070168
     /* 71168 80070568 2504001C */  addiu      $a0, $t0, 0x1C
     /* 7116C 8007056C 25052020 */  addiu      $a1, $t0, 0x2020
     /* 71170 80070570 AFAE0010 */  sw         $t6, 0x10($sp)
-    /* 71174 80070574 0C01DF48 */  jal        func_80077D20
+    /* 71174 80070574 0C01DF48 */  jal        mpegHuffmanPairs
     /* 71178 80070578 AFAC0014 */   sw        $t4, 0x14($sp)
     /* 7117C 8007057C AFA20048 */  sw         $v0, 0x48($sp)
   .L80070580:
@@ -4330,7 +4342,7 @@ glabel func_80070168
     /* 71204 80070604 8FA70048 */  lw         $a3, 0x48($sp)
     /* 71208 80070608 2704001C */  addiu      $a0, $t8, 0x1C
     /* 7120C 8007060C 27052020 */  addiu      $a1, $t8, 0x2020
-    /* 71210 80070610 0C01DFB4 */  jal        func_80077ED0
+    /* 71210 80070610 0C01DFB4 */  jal        mpegHuffmanQuads
     /* 71214 80070614 AFAD0010 */   sw        $t5, 0x10($sp)
     /* 71218 80070618 AFA20048 */  sw         $v0, 0x48($sp)
     /* 7121C 8007061C 8FAF0028 */  lw         $t7, 0x28($sp)
@@ -4393,9 +4405,10 @@ glabel func_80070168
     /* 712EC 800706EC 27BD0068 */  addiu      $sp, $sp, 0x68
     /* 712F0 800706F0 03E00008 */  jr         $ra
     /* 712F4 800706F4 00000000 */   nop
-endlabel func_80070168
+endlabel mpegReadValues
 
-glabel func_800706F8
+/* Layer 3: puts the values of short blocks in order. */
+glabel mpegReorder
     /* 712F8 800706F8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 712FC 800706FC 8C8E3BA4 */  lw         $t6, 0x3BA4($a0)
     /* 71300 80070700 8C983BB4 */  lw         $t8, 0x3BB4($a0)
@@ -4514,9 +4527,10 @@ glabel func_800706F8
   .L800708A8:
     /* 714A8 800708A8 03E00008 */  jr         $ra
     /* 714AC 800708AC 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_800706F8
+endlabel mpegReorder
 
-glabel func_800708B0
+/* Layer 3: alias reduction butterflies between the 32 bands. */
+glabel mpegReduceAlias
     /* 714B0 800708B0 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 714B4 800708B4 00057080 */  sll        $t6, $a1, 2
     /* 714B8 800708B8 008E7821 */  addu       $t7, $a0, $t6
@@ -4818,9 +4832,10 @@ glabel func_800708B0
   .L80070D50:
     /* 71950 80070D50 03E00008 */  jr         $ra
     /* 71954 80070D54 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_800708B0
+endlabel mpegReduceAlias
 
-glabel func_80070D58
+/* Layer 3: reads the side information of a frame. */
+glabel mpegReadSideInfo
     /* 71958 80070D58 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 7195C 80070D5C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 71960 80070D60 AFA40038 */  sw         $a0, 0x38($sp)
@@ -5428,9 +5443,10 @@ glabel func_80070D58
     /* 72230 80071630 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 72234 80071634 03E00008 */  jr         $ra
     /* 72238 80071638 00000000 */   nop
-endlabel func_80070D58
+endlabel mpegReadSideInfo
 
-glabel func_8007163C
+/* Layer 3: decodes the channels of a frame and writes samples. */
+glabel mpegDecodeFrame
     /* 7223C 8007163C 27BDF6A8 */  addiu      $sp, $sp, -0x958
     /* 72240 80071640 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 72244 80071644 AFA40958 */  sw         $a0, 0x958($sp)
@@ -5445,7 +5461,7 @@ glabel func_8007163C
     /* 72268 80071668 01D8C821 */  addu       $t9, $t6, $t8
     /* 7226C 8007166C 27282070 */  addiu      $t0, $t9, 0x2070
     /* 72270 80071670 AFA80934 */  sw         $t0, 0x934($sp)
-    /* 72274 80071674 0C01C73C */  jal        func_80071CF0
+    /* 72274 80071674 0C01C73C */  jal        mpegReadMainData
     /* 72278 80071678 8FA40958 */   lw        $a0, 0x958($sp)
     /* 7227C 8007167C AFA20954 */  sw         $v0, 0x954($sp)
     /* 72280 80071680 8FA90954 */  lw         $t1, 0x954($sp)
@@ -5476,11 +5492,11 @@ glabel func_8007163C
   .L800716DC:
     /* 722DC 800716DC 8FA40958 */  lw         $a0, 0x958($sp)
     /* 722E0 800716E0 8FA50950 */  lw         $a1, 0x950($sp)
-    /* 722E4 800716E4 0C01C05A */  jal        func_80070168
+    /* 722E4 800716E4 0C01C05A */  jal        mpegReadValues
     /* 722E8 800716E8 8FA6094C */   lw        $a2, 0x94C($sp)
     /* 722EC 800716EC 8FA40958 */  lw         $a0, 0x958($sp)
     /* 722F0 800716F0 8FA50950 */  lw         $a1, 0x950($sp)
-    /* 722F4 800716F4 0C01B828 */  jal        func_8006E0A0
+    /* 722F4 800716F4 0C01B828 */  jal        mpegDequantise
     /* 722F8 800716F8 8FA6094C */   lw        $a2, 0x94C($sp)
     /* 722FC 800716FC 8FA9094C */  lw         $t1, 0x94C($sp)
     /* 72300 80071700 8FAC0958 */  lw         $t4, 0x958($sp)
@@ -5492,7 +5508,7 @@ glabel func_8007163C
     /* 72318 80071718 00000000 */   nop
   .L8007171C:
     /* 7231C 8007171C 8FA40958 */  lw         $a0, 0x958($sp)
-    /* 72320 80071720 0C01C1BE */  jal        func_800706F8
+    /* 72320 80071720 0C01C1BE */  jal        mpegReorder
     /* 72324 80071724 8FA50950 */   lw        $a1, 0x950($sp)
     /* 72328 80071728 8FAB0950 */  lw         $t3, 0x950($sp)
     /* 7232C 8007172C 8FAF0958 */  lw         $t7, 0x958($sp)
@@ -5528,7 +5544,7 @@ glabel func_8007163C
   .L8007179C:
     /* 7239C 8007179C 8FA40958 */  lw         $a0, 0x958($sp)
     /* 723A0 800717A0 8FA50950 */  lw         $a1, 0x950($sp)
-    /* 723A4 800717A4 0C01C22C */  jal        func_800708B0
+    /* 723A4 800717A4 0C01C22C */  jal        mpegReduceAlias
     /* 723A8 800717A8 8FA6094C */   lw        $a2, 0x94C($sp)
     /* 723AC 800717AC 8FA90950 */  lw         $t1, 0x950($sp)
     /* 723B0 800717B0 8FA80958 */  lw         $t0, 0x958($sp)
@@ -5594,7 +5610,7 @@ glabel func_8007163C
     /* 72490 80071890 012D3021 */  addu       $a2, $t1, $t5
     /* 72494 80071894 25444F64 */  addiu      $a0, $t2, 0x4F64
     /* 72498 80071898 25476A64 */  addiu      $a3, $t2, 0x6A64
-    /* 7249C 8007189C 0C01E3DC */  jal        func_80078F70
+    /* 7249C 8007189C 0C01E3DC */  jal        mpegImdctShort
     /* 724A0 800718A0 01802825 */   or        $a1, $t4, $zero
     /* 724A4 800718A4 8FAB093C */  lw         $t3, 0x93C($sp)
     /* 724A8 800718A8 256E0001 */  addiu      $t6, $t3, 0x1
@@ -5629,7 +5645,7 @@ glabel func_8007163C
     /* 72514 80071914 25A44F64 */  addiu      $a0, $t5, 0x4F64
     /* 72518 80071918 25A76A64 */  addiu      $a3, $t5, 0x6A64
     /* 7251C 8007191C AFB80010 */  sw         $t8, 0x10($sp)
-    /* 72520 80071920 0C01E01C */  jal        func_80078070
+    /* 72520 80071920 0C01E01C */  jal        mpegImdctLong
     /* 72524 80071924 01802825 */   or        $a1, $t4, $zero
     /* 72528 80071928 8FAF093C */  lw         $t7, 0x93C($sp)
     /* 7252C 8007192C 25E80001 */  addiu      $t0, $t7, 0x1
@@ -5683,7 +5699,7 @@ glabel func_8007163C
     /* 725E0 800719E0 010C3021 */  addu       $a2, $t0, $t4
     /* 725E4 800719E4 25244F64 */  addiu      $a0, $t1, 0x4F64
     /* 725E8 800719E8 25276A64 */  addiu      $a3, $t1, 0x6A64
-    /* 725EC 800719EC 0C01E3DC */  jal        func_80078F70
+    /* 725EC 800719EC 0C01E3DC */  jal        mpegImdctShort
     /* 725F0 800719F0 03202825 */   or        $a1, $t9, $zero
     /* 725F4 800719F4 8FAA093C */  lw         $t2, 0x93C($sp)
     /* 725F8 800719F8 8FAE0948 */  lw         $t6, 0x948($sp)
@@ -5725,7 +5741,7 @@ glabel func_8007163C
     /* 7267C 80071A7C 25644F64 */  addiu      $a0, $t3, 0x4F64
     /* 72680 80071A80 25676A64 */  addiu      $a3, $t3, 0x6A64
     /* 72684 80071A84 AFAF0010 */  sw         $t7, 0x10($sp)
-    /* 72688 80071A88 0C01E01C */  jal        func_80078070
+    /* 72688 80071A88 0C01E01C */  jal        mpegImdctLong
     /* 7268C 80071A8C 01202825 */   or        $a1, $t1, $zero
     /* 72690 80071A90 8FA8093C */  lw         $t0, 0x93C($sp)
     /* 72694 80071A94 8FA90948 */  lw         $t1, 0x948($sp)
@@ -5885,5 +5901,5 @@ glabel func_8007163C
     /* 728E0 80071CE0 27BD0958 */  addiu      $sp, $sp, 0x958
     /* 728E4 80071CE4 03E00008 */  jr         $ra
     /* 728E8 80071CE8 00000000 */   nop
-endlabel func_8007163C
+endlabel mpegDecodeFrame
     /* 728EC 80071CEC 00000000 */  nop

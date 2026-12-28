@@ -20,21 +20,21 @@ dll_export DBkillboulder_func_A8C  # 11
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80023914, 0x14
+got_import objAddToGroup, 0x10
+got_import objGetPlayer, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_800239C0, 0x1C
+got_import objMove, 0x1C
 got_import D_8008C958, 0x20
 got_import mathRnd, 0x24
-got_import func_800311E4, 0x28
-got_import func_80058680, 0x2C
-got_import func_80022338, 0x30
-got_import func_80023A18, 0x34
+got_import objGetGroup, 0x28
+got_import hitTrackHeightNearest, 0x2C
+got_import objDelete, 0x30
+got_import objSetModelNo, 0x34
 got_import D_8008C950, 0x38
-got_import func_80035000, 0x3C
-got_import func_80031080, 0x40
-got_import func_80016298, 0x44
-got_import func_8007F220, 0x48
+got_import objDrawModel, 0x3C
+got_import objRemoveFromGroup, 0x40
+got_import vec3fDistanceXZ, 0x44
+got_import guNormalize, 0x48
 dll_gp_relocs
     .word DBkillboulder_setup
     .word DBkillboulder_control
@@ -68,7 +68,7 @@ glabel DBkillboulder_setup
 /* 0030 */ sw     $ra, 0x1C($sp)
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
-/* 003C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0040 */ lw     $v1, 0xB8($a0)
 /* 0044 */ sw     $a2, 0x2C($sp)
 /* 0048 */ sw     $a0, 0x28($sp)
@@ -168,7 +168,7 @@ glabel DBkillboulder_control
 /* 01A8 */ sw     $s1, 0x34($sp)
 /* 01AC */ sw     $s0, 0x30($sp)
 /* 01B0 */ sdc1   $f20, 0x28($sp)
-/* 01B4 */ lw     $t9, GOT_func_80023914($gp)
+/* 01B4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01B8 */ lw     $s3, 0xB8($s2)
 /* 01BC */ lw     $s1, 0x4C($s2)
 /* 01C0 */ jalr   $t9
@@ -241,7 +241,7 @@ glabel DBkillboulder_control
 /* 02C0 */ swc1   $f18, 0x0($t7)
 /* 02C4 */ sb     $t8, 0x14($s3)
 .L2C8:
-/* 02C8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 02C8 */ lw     $t9, GOT_objMove($gp)
 /* 02CC */ or     $a0, $s2, $zero
 /* 02D0 */ lw     $a1, 0x24($s2)
 /* 02D4 */ lw     $a2, 0x28($s2)
@@ -323,7 +323,7 @@ glabel DBkillboulder_control
 /* 03FC */ sub.s  $f18, $f10, $f4
 /* 0400 */ swc1   $f18, 0x14($s2)
 .L404:
-/* 0404 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0404 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0408 */ addiu  $a0, $zero, 0x2D
 /* 040C */ addiu  $a1, $sp, 0x84
 /* 0410 */ jalr   $t9
@@ -408,7 +408,7 @@ glabel DBkillboulder_control
 /* 0538 */ lw     $a1, 0xC($s2)
 /* 053C */ lw     $a2, 0x10($s2)
 /* 0540 */ swc1   $f6, 0x28($s2)
-/* 0544 */ lw     $t9, GOT_func_80058680($gp)
+/* 0544 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 0548 */ lw     $a3, 0x14($s2)
 /* 054C */ sw     $zero, 0x14($sp)
 /* 0550 */ jalr   $t9
@@ -455,7 +455,7 @@ glabel DBkillboulder_control
 /* 05EC */ lwc1   $f6, %lo(ro_80)($at)
 /* 05F0 */ add.s  $f8, $f16, $f6
 /* 05F4 */ swc1   $f8, 0x28($s2)
-/* 05F8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 05F8 */ lw     $t9, GOT_objMove($gp)
 /* 05FC */ lw     $a2, 0x28($s2)
 /* 0600 */ jalr   $t9
 /* 0604 */ nop
@@ -470,7 +470,7 @@ glabel DBkillboulder_control
 /* 0628 */ andi   $t6, $t5, 0x1
 /* 062C */ beql   $t6, $zero, .L64C
 /* 0630 */ addiu  $t7, $zero, 0x5
-/* 0634 */ lw     $t9, GOT_func_80022338($gp)
+/* 0634 */ lw     $t9, GOT_objDelete($gp)
 /* 0638 */ or     $a0, $s2, $zero
 /* 063C */ jalr   $t9
 /* 0640 */ nop
@@ -524,7 +524,7 @@ glabel DBkillboulder_control
 /* 06F0 */ ori    $t7, $t6, 0x1000
 /* 06F4 */ sw     $t7, 0x30($v1)
 /* 06F8 */ sh     $t8, 0x2($s2)
-/* 06FC */ lw     $t9, GOT_func_80023A18($gp)
+/* 06FC */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0700 */ jalr   $t9
 /* 0704 */ nop
 /* 0708 */ lw     $t0, 0x50($s2)
@@ -590,7 +590,7 @@ glabel DBkillboulder_control
 /* 07E8 */ lw     $t3, 0x30($v1)
 /* 07EC */ ori    $t4, $t3, 0x1000
 /* 07F0 */ sw     $t4, 0x30($v1)
-/* 07F4 */ lw     $t9, GOT_func_80023A18($gp)
+/* 07F4 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 07F8 */ jalr   $t9
 /* 07FC */ nop
 /* 0800 */ lwc1   $f4, 0x8($s3)
@@ -663,7 +663,7 @@ glabel DBkillboulder_print
 /* 08E4 */ lbu    $t6, 0x14($v0)
 /* 08E8 */ beql   $t6, $zero, .L90C
 /* 08EC */ lw     $ra, 0x24($sp)
-/* 08F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 08F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 08F4 */ mtc1   $at, $f18
 /* 08F8 */ sw     $t7, 0x10($sp)
 /* 08FC */ jalr   $t9
@@ -700,7 +700,7 @@ glabel DBkillboulder_free
 /* 0968 */ lw     $gp, 0x18($sp)
 /* 096C */ lw     $a2, 0x20($sp)
 .L970:
-/* 0970 */ lw     $t9, GOT_func_80031080($gp)
+/* 0970 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0974 */ or     $a0, $a2, $zero
 /* 0978 */ addiu  $a1, $zero, 0x2D
 /* 097C */ jalr   $t9
@@ -810,7 +810,7 @@ glabel DBkillboulder_func_A8C
 /* 0AB0 */ sw     $gp, 0x18($sp)
 /* 0AB4 */ sw     $a1, 0x3C($sp)
 /* 0AB8 */ sw     $a3, 0x44($sp)
-/* 0ABC */ lw     $t9, GOT_func_80016298($gp)
+/* 0ABC */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0AC0 */ addiu  $a0, $s0, 0x18
 /* 0AC4 */ addiu  $a1, $a2, 0x18
 /* 0AC8 */ jalr   $t9
@@ -854,7 +854,7 @@ glabel DBkillboulder_func_A8C
 /* 0B60 */ bc1tl  .LB8C
 /* 0B64 */ lwc1   $f10, 0x30($sp)
 .LB68:
-/* 0B68 */ lw     $t9, GOT_func_8007F220($gp)
+/* 0B68 */ lw     $t9, GOT_guNormalize($gp)
 /* 0B6C */ addiu  $a1, $sp, 0x2C
 /* 0B70 */ addiu  $a2, $sp, 0x28
 /* 0B74 */ jalr   $t9

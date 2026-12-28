@@ -15,16 +15,16 @@ dll_export dll597_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_8002674C, 0x14
+got_import objGetPlayer, 0x10
+got_import objHitsOn, 0x14
 got_import D_8008C958, 0x18
-got_import func_80057F1C, 0x1C
-got_import func_8004B984, 0x20
+got_import hitTrackGetHeights, 0x1C
+got_import mapSaveObjectPosition, 0x20
 got_import func_800267A4, 0x24
-got_import func_80010D50, 0x28
-got_import func_8001125C, 0x2C
-got_import func_8003168C, 0x30
-got_import func_80035000, 0x34
+got_import joyGetPressed, 0x28
+got_import joyMaskButtons, 0x2C
+got_import objSendMessage, 0x30
+got_import objDrawModel, 0x34
 dll_gp_relocs
     .word dll597_control
     .word dll597_print
@@ -66,7 +66,7 @@ glabel dll597_control
 /* 0050 */ sw     $ra, 0x34($sp)
 /* 0054 */ sw     $gp, 0x30($sp)
 /* 0058 */ sw     $s1, 0x2C($sp)
-/* 005C */ lw     $t9, GOT_func_80023914($gp)
+/* 005C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0060 */ lw     $s1, 0xB8($s0)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
@@ -92,7 +92,7 @@ glabel dll597_control
 .LB8:
 /* 00B8 */ bnel   $t9, $zero, .L304
 /* 00BC */ lw     $ra, 0x34($sp)
-/* 00C0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 00C0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 00C4 */ or     $a0, $s0, $zero
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -119,7 +119,7 @@ glabel dll597_control
 /* 0120 */ mul.s  $f6, $f18, $f4
 /* 0124 */ add.s  $f8, $f10, $f6
 /* 0128 */ swc1   $f8, 0x10($s0)
-/* 012C */ lw     $t9, GOT_func_80057F1C($gp)
+/* 012C */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0130 */ lw     $a2, 0x10($s0)
 /* 0134 */ sw     $t3, 0x18($sp)
 /* 0138 */ sw     $zero, 0x14($sp)
@@ -179,7 +179,7 @@ glabel dll597_control
 .L200:
 /* 0200 */ lwc1   $f18, 0x10($s0)
 /* 0204 */ mtc1   $at, $f4
-/* 0208 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0208 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 020C */ lwc1   $f6, 0x14($s0)
 /* 0210 */ add.s  $f10, $f18, $f4
 /* 0214 */ lw     $a0, 0x4C($s0)
@@ -201,14 +201,14 @@ glabel dll597_control
 /* 0250 */ or     $a0, $zero, $zero
 /* 0254 */ ori    $t3, $t2, 0x8
 /* 0258 */ sb     $t3, 0xAF($s0)
-/* 025C */ lw     $t9, GOT_func_80010D50($gp)
+/* 025C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ andi   $t4, $v0, 0x8000
 /* 026C */ beqz   $t4, .L290
 /* 0270 */ lw     $gp, 0x30($sp)
 /* 0274 */ sb     $zero, 0x6($s1)
-/* 0278 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0278 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 027C */ or     $a0, $zero, $zero
 /* 0280 */ ori    $a1, $zero, 0x8000
 /* 0284 */ jalr   $t9
@@ -240,7 +240,7 @@ glabel dll597_control
 /* 02DC */ lw     $ra, 0x34($sp)
 /* 02E0 */ lh     $t0, 0x2($s1)
 /* 02E4 */ lh     $t2, 0x0($s1)
-/* 02E8 */ lw     $t9, GOT_func_8003168C($gp)
+/* 02E8 */ lw     $t9, GOT_objSendMessage($gp)
 /* 02EC */ sll    $t1, $t0, 16
 /* 02F0 */ andi   $t3, $t2, 0xFFFF
 /* 02F4 */ jalr   $t9
@@ -302,7 +302,7 @@ glabel dll597_print
 /* 03A8 */ ori    $t5, $t4, 0x1000
 /* 03AC */ sw     $t5, 0x30($v0)
 .L3B0:
-/* 03B0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03B0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03B4 */ lw     $t6, 0x38($sp)
 /* 03B8 */ lui    $at, 0x3F80
 /* 03BC */ mtc1   $at, $f18
@@ -363,7 +363,7 @@ glabel dll597_func_428
 /* 0464 */ addiu  $t9, $zero, 0x28
 /* 0468 */ sh     $zero, 0x0($a2)
 /* 046C */ sh     $t9, 0x2($a2)
-/* 0470 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0470 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0474 */ or     $a0, $zero, $zero
 /* 0478 */ ori    $a1, $zero, 0x8000
 /* 047C */ jalr   $t9

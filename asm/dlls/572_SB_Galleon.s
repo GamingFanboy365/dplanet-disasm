@@ -20,30 +20,30 @@ dll_export SB_Galleon_func_710  # 11
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import func_80023A00, 0x14
 got_import func_8003CD7C, 0x18
 got_import gDLL_gameplay, 0x1C
-got_import func_80000450, 0x20
-got_import func_800147EC, 0x24
+got_import envLightFxStart, 0x20
+got_import bitTableGet, 0x24
 got_import gDLL_screenfade, 0x28
 got_import gDLL_animseq, 0x2C
-got_import func_80035000, 0x30
-got_import func_8003DA40, 0x34
+got_import objDrawModel, 0x30
+got_import texFree, 0x34
 got_import gDLL_amsfx, 0x38
-got_import func_80031080, 0x3C
+got_import objRemoveFromGroup, 0x3C
 got_import dllLoad, 0x40
-got_import func_80021150, 0x44
+got_import objGetList, 0x44
 got_import dllFree, 0x48
 got_import gDLL_minic, 0x4C
 got_import D_8008C950, 0x50
-got_import func_80014670, 0x54
-got_import func_80023914, 0x58
-got_import func_80000860, 0x5C
+got_import bitTableSet, 0x54
+got_import objGetPlayer, 0x58
+got_import envFxActionStart, 0x5C
 got_import sinCosF_A, 0x60
 got_import gDLL_camcontrol, 0x64
 got_import sinCosF_B, 0x68
-got_import func_80010D50, 0x6C
+got_import joyGetPressed, 0x6C
 got_import gDLL_subtitles, 0x70
 got_import D_8008C958, 0x74
 got_import sqrtf, 0x78
@@ -89,7 +89,7 @@ glabel SB_Galleon_setup
 /* 0038 */ sw     $s1, 0x24($sp)
 /* 003C */ sw     $a1, 0x34($sp)
 /* 0040 */ sw     $a2, 0x38($sp)
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ lw     $s1, 0xB8($s0)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ jalr   $t9
@@ -151,7 +151,7 @@ glabel SB_Galleon_setup
 /* 0130 */ lw     $gp, 0x28($sp)
 /* 0134 */ or     $a0, $s0, $zero
 /* 0138 */ or     $a1, $s0, $zero
-/* 013C */ lw     $t9, GOT_func_80000450($gp)
+/* 013C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0140 */ addiu  $a2, $zero, 0x58
 /* 0144 */ or     $a3, $zero, $zero
 /* 0148 */ sw     $zero, 0x10($sp)
@@ -178,7 +178,7 @@ glabel SB_Galleon_control
 /* 0190 */ addiu  $a0, $zero, 0x75
 /* 0194 */ lh     $t6, 0x7E($v0)
 /* 0198 */ sb     $t6, 0xAC($s0)
-/* 019C */ lw     $t9, GOT_func_800147EC($gp)
+/* 019C */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A0 */ sw     $v0, 0x24($sp)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
@@ -373,7 +373,7 @@ glabel SB_Galleon_print
 /* 0458 */ lui    $at, 0x3F80
 /* 045C */ beql   $t6, $zero, .L480
 /* 0460 */ lw     $ra, 0x24($sp)
-/* 0464 */ lw     $t9, GOT_func_80035000($gp)
+/* 0464 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0468 */ mtc1   $at, $f18
 /* 046C */ sw     $t7, 0x10($sp)
 /* 0470 */ jalr   $t9
@@ -402,7 +402,7 @@ glabel SB_Galleon_free
 /* 04BC */ lw     $s0, 0xB8($t6)
 /* 04C0 */ beqz   $a2, .L4E4
 /* 04C4 */ nop
-/* 04C8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 04C8 */ lw     $t9, GOT_texFree($gp)
 /* 04CC */ or     $a0, $a2, $zero
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
@@ -414,7 +414,7 @@ glabel SB_Galleon_free
 /* 04E8 */ lw     $a0, %lo(data_4)($a0)
 /* 04EC */ beql   $a0, $zero, .L510
 /* 04F0 */ lw     $a0, 0x6C($s0)
-/* 04F4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 04F4 */ lw     $t9, GOT_texFree($gp)
 /* 04F8 */ jalr   $t9
 /* 04FC */ nop
 /* 0500 */ lw     $gp, 0x18($sp)
@@ -443,7 +443,7 @@ glabel SB_Galleon_free
 /* 0554 */ nop
 /* 0558 */ lw     $gp, 0x18($sp)
 .L55C:
-/* 055C */ lw     $t9, GOT_func_80031080($gp)
+/* 055C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0560 */ lw     $a0, 0x20($sp)
 /* 0564 */ addiu  $a1, $zero, 0x4
 /* 0568 */ jalr   $t9
@@ -688,7 +688,7 @@ glabel SB_Galleon_func_770
 /* 088C */ lw     $gp, 0x48($sp)
 /* 0890 */ sw     $v0, 0x50($s1)
 /* 0894 */ or     $s4, $v0, $zero
-/* 0898 */ lw     $t9, GOT_func_80021150($gp)
+/* 0898 */ lw     $t9, GOT_objGetList($gp)
 /* 089C */ addiu  $a0, $sp, 0x5C
 /* 08A0 */ addiu  $a1, $sp, 0x58
 /* 08A4 */ jalr   $t9
@@ -909,20 +909,20 @@ glabel SB_Galleon_func_B88
 /* 0BA4 */ or     $a1, $a0, $zero
 /* 0BA8 */ addiu  $t6, $zero, 0x7
 /* 0BAC */ sw     $t6, 0xDC($a1)
-/* 0BB0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0BB0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0BB4 */ lw     $s0, 0xB8($a1)
 /* 0BB8 */ sw     $a1, 0x48($sp)
 /* 0BBC */ jalr   $t9
 /* 0BC0 */ addiu  $a0, $zero, 0x9F
 /* 0BC4 */ beqz   $v0, .LC28
 /* 0BC8 */ lw     $gp, 0x28($sp)
-/* 0BCC */ lw     $t9, GOT_func_800147EC($gp)
+/* 0BCC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0BD0 */ addiu  $a0, $zero, 0xA0
 /* 0BD4 */ jalr   $t9
 /* 0BD8 */ nop
 /* 0BDC */ bnez   $v0, .LC28
 /* 0BE0 */ lw     $gp, 0x28($sp)
-/* 0BE4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0BE4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BE8 */ lw     $at, GOT_data($gp)
 /* 0BEC */ addiu  $t7, $zero, 0x1
 /* 0BF0 */ addiu  $a0, $zero, 0xA0
@@ -943,18 +943,18 @@ glabel SB_Galleon_func_B88
 /* 0C28 */ lb     $t0, 0x8E($s0)
 /* 0C2C */ beqz   $t0, .LC7C
 /* 0C30 */ nop
-/* 0C34 */ lw     $t9, GOT_func_80023914($gp)
+/* 0C34 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C38 */ jalr   $t9
 /* 0C3C */ nop
 /* 0C40 */ lw     $gp, 0x28($sp)
 /* 0C44 */ sw     $v0, 0x34($sp)
-/* 0C48 */ lw     $t9, GOT_func_80023914($gp)
+/* 0C48 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C4C */ jalr   $t9
 /* 0C50 */ nop
 /* 0C54 */ lw     $gp, 0x28($sp)
 /* 0C58 */ lw     $a0, 0x34($sp)
 /* 0C5C */ or     $a1, $v0, $zero
-/* 0C60 */ lw     $t9, GOT_func_80000860($gp)
+/* 0C60 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0C64 */ addiu  $a2, $zero, 0x94
 /* 0C68 */ or     $a3, $zero, $zero
 /* 0C6C */ jalr   $t9
@@ -1137,7 +1137,7 @@ glabel SB_Galleon_func_EAC
 .LF10:
 /* 0F10 */ bnel   $v0, $zero, .LF80
 /* 0F14 */ lb     $t6, 0x29($t0)
-/* 0F18 */ lw     $t9, GOT_func_80021150($gp)
+/* 0F18 */ lw     $t9, GOT_objGetList($gp)
 /* 0F1C */ addiu  $a0, $sp, 0xC0
 /* 0F20 */ addiu  $a1, $sp, 0xBC
 /* 0F24 */ jalr   $t9
@@ -1450,7 +1450,7 @@ glabel SB_Galleon_func_EAC
 /* 1398 */ swc1   $f6, 0x8($t0)
 /* 139C */ lwc1   $f10, %lo(ro_54)($at)
 /* 13A0 */ lw     $at, GOT_ro($gp)
-/* 13A4 */ lw     $t9, GOT_func_80010D50($gp)
+/* 13A4 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 13A8 */ sw     $t0, 0xA8($sp)
 /* 13AC */ lwc1   $f8, %lo(ro_58)($at)
 /* 13B0 */ lui    $at, 0x4120

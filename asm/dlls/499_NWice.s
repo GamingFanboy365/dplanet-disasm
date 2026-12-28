@@ -15,12 +15,12 @@ dll_export NWice_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80031350, 0x14
+got_import objAddToGroup, 0x10
+got_import objFindNearestOtherInGroup, 0x14
 got_import func_800267A4, 0x18
-got_import func_8002674C, 0x1C
-got_import func_800311E4, 0x20
-got_import func_80031080, 0x24
+got_import objHitsOn, 0x1C
+got_import objGetGroup, 0x20
+got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
     .word NWice_setup
     .word NWice_control
@@ -57,7 +57,7 @@ glabel NWice_setup
 /* 0048 */ ori    $t9, $t8, 0x2000
 /* 004C */ sh     $t7, 0x6($a0)
 /* 0050 */ sh     $t9, 0xB0($a0)
-/* 0054 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -97,7 +97,7 @@ glabel NWice_control
 /* 00DC */ lw     $t8, 0x0($t0)
 /* 00E0 */ lh     $t9, 0x0($t8)
 /* 00E4 */ sh     $t9, 0x0($s0)
-/* 00E8 */ lw     $t9, GOT_func_80031350($gp)
+/* 00E8 */ lw     $t9, GOT_objFindNearestOtherInGroup($gp)
 /* 00EC */ sw     $t0, 0x44($sp)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -117,7 +117,7 @@ glabel NWice_control
 /* 012C */ b      .L150
 /* 0130 */ lw     $t0, 0x44($sp)
 .L134:
-/* 0134 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0134 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0138 */ or     $a0, $s0, $zero
 /* 013C */ sw     $t0, 0x44($sp)
 /* 0140 */ jalr   $t9
@@ -148,7 +148,7 @@ glabel NWice_control
 /* 0198 */ b      .L208
 /* 019C */ sh     $t8, 0xB0($s0)
 .L1A0:
-/* 01A0 */ lw     $t9, GOT_func_800311E4($gp)
+/* 01A0 */ lw     $t9, GOT_objGetGroup($gp)
 /* 01A4 */ addiu  $a0, $zero, 0x3E
 /* 01A8 */ addiu  $a1, $sp, 0x40
 /* 01AC */ jalr   $t9
@@ -207,7 +207,7 @@ glabel NWice_free
 /* 0250 */ sw     $ra, 0x1C($sp)
 /* 0254 */ sw     $gp, 0x18($sp)
 /* 0258 */ sw     $a1, 0x24($sp)
-/* 025C */ lw     $t9, GOT_func_80031080($gp)
+/* 025C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0260 */ addiu  $a1, $zero, 0x3D
 /* 0264 */ jalr   $t9
 /* 0268 */ nop

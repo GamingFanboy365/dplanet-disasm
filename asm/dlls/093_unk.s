@@ -5,9 +5,9 @@
 dll_header 4, 1, 0
 dll_ctor   dll93_ctor
 dll_dtor   dll93_dtor
-dll_export dll93_func_18  # 0
-dll_export dll93_func_340  # 1
-dll_export dll93_func_5E8  # 2
+dll_export cam93Start  # 0
+dll_export cam93Update  # 1
+dll_export cam93End  # 2
 dll_export dll93_func_62C  # 3
 dll_header_end
 
@@ -22,10 +22,10 @@ got_import arctan2f, 0x28
 got_import D_8008C950, 0x2C
 got_import mmFree, 0x30
 dll_gp_relocs
-    .word dll93_func_18
-    .word dll93_func_340
-    .word dll93_func_5E8
-    .word dll93_func_63C
+    .word cam93Start
+    .word cam93Update
+    .word cam93End
+    .word cam93BlendValues
 dll_data_relocs
 dll_got_end
 
@@ -41,8 +41,9 @@ glabel dll93_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Takes the values of the normal camera, or new ones with a time.
 # export 0
-glabel dll93_func_18
+glabel cam93Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -253,8 +254,9 @@ glabel dll93_func_18
 /* 0338 */ jr     $ra
 /* 033C */ addiu  $sp, $sp, 0x68
 
+# Per frame: stands in the direction of the player at a distance and height.
 # export 1
-glabel dll93_func_340
+glabel cam93Update
 /* 0340 */ lui    $gp, 0x0
 /* 0344 */ ori    $gp, $gp, 0x0
 /* 0348 */ nop
@@ -267,7 +269,7 @@ glabel dll93_func_340
 /* 0364 */ lw     $t9, GOT_text($gp)
 /* 0368 */ lw     $s0, 0xA0($s1)
 /* 036C */ or     $a0, $s1, $zero
-/* 0370 */ addiu  $t9, $t9, %lo(dll93_func_63C)
+/* 0370 */ addiu  $t9, $t9, %lo(cam93BlendValues)
 /* 0374 */ jalr   $t9
 /* 0378 */ nop
 /* 037C */ lw     $gp, 0x28($sp)
@@ -433,8 +435,9 @@ glabel dll93_func_340
 /* 05E0 */ jr     $ra
 /* 05E4 */ addiu  $sp, $sp, 0x60
 
+# Frees the record.
 # export 2
-glabel dll93_func_5E8
+glabel cam93End
 /* 05E8 */ lui    $gp, 0x0
 /* 05EC */ ori    $gp, $gp, 0x0
 /* 05F0 */ nop
@@ -460,7 +463,8 @@ glabel dll93_func_62C
 /* 0634 */ jr     $ra
 /* 0638 */ nop
 
-glabel dll93_func_63C
+# Step of the change to new values.
+glabel cam93BlendValues
 /* 063C */ lui    $gp, 0x0
 /* 0640 */ ori    $gp, $gp, 0x0
 /* 0644 */ nop

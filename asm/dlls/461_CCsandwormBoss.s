@@ -16,37 +16,37 @@ dll_header_end
 
 dll_got
 got_import func_800267A4, 0x10
-got_import func_80030EF0, 0x14
-got_import func_800147EC, 0x18
-got_import func_80014670, 0x1C
+got_import objAddToGroup, 0x14
+got_import bitTableGet, 0x18
+got_import bitTableSet, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import func_8002394C, 0x28
-got_import func_80031238, 0x2C
+got_import objFindNearestInGroup, 0x2C
 got_import gDLL_animseq, 0x30
-got_import func_8002674C, 0x34
-got_import func_80026128, 0x38
+got_import objHitsOn, 0x34
+got_import objSetAttack, 0x38
 got_import D_8008C958, 0x3C
-got_import func_80016298, 0x40
+got_import vec3fDistanceXZ, 0x40
 got_import func_80060B20, 0x44
-got_import func_800162C8, 0x48
-got_import func_80023D30, 0x4C
-got_import func_8002493C, 0x50
+got_import vec3fDistanceSquaredXZ, 0x48
+got_import objSetAnim, 0x4C
+got_import objCalcAnimSpeed, 0x50
 got_import mathRnd, 0x54
 got_import gDLL_amsfx, 0x58
-got_import gDLL_dll54, 0x5C
+got_import gDLL_carryable, 0x5C
 got_import func_80026160, 0x60
-got_import func_80024108, 0x64
+got_import objAdvanceAnim, 0x64
 got_import arctan2f, 0x68
 got_import sqrtf, 0x6C
-got_import func_80025F40, 0x70
+got_import objGetHit, 0x70
 got_import gDLL_partfx, 0x74
-got_import func_80036FBC, 0x78
-got_import func_80035000, 0x7C
-got_import func_80031F6C, 0x80
+got_import objSetNextColour, 0x78
+got_import objDrawModel, 0x7C
+got_import objGetAttachPoint, 0x80
 got_import sinCosF_A, 0x84
 got_import sinCosF_B, 0x88
-got_import func_80031080, 0x8C
+got_import objRemoveFromGroup, 0x8C
 dll_gp_relocs
     .word CCsandwormBoss_setup
     .word CCsandwormBoss_control
@@ -108,17 +108,17 @@ glabel CCsandwormBoss_setup
 /* 007C */ lw     $t1, GOT_text($gp)
 /* 0080 */ addiu  $t1, $t1, %lo(CCsandwormBoss_func_1AE4)
 /* 0084 */ sw     $t1, 0xBC($s0)
-/* 0088 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0088 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
 /* 0098 */ addiu  $a0, $zero, 0x3FB
-/* 009C */ lw     $t9, GOT_func_800147EC($gp)
+/* 009C */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ beqz   $v0, .LE8
 /* 00AC */ lw     $gp, 0x18($sp)
-/* 00B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B4 */ addiu  $a0, $zero, 0x3D4
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
@@ -134,19 +134,19 @@ glabel CCsandwormBoss_setup
 /* 00E0 */ b      .L2B4
 /* 00E4 */ sb     $t4, 0x0($t5)
 .LE8:
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ addiu  $a0, $zero, 0x1EB
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
 /* 00F8 */ beqz   $v0, .L284
 /* 00FC */ lw     $gp, 0x18($sp)
-/* 0100 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0100 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0104 */ addiu  $a0, $zero, 0x1EC
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ beqz   $v0, .L1A4
 /* 0114 */ lw     $gp, 0x18($sp)
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ addiu  $a0, $zero, 0x22A
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
@@ -157,7 +157,7 @@ glabel CCsandwormBoss_setup
 /* 0138 */ b      .L2B4
 /* 013C */ sb     $t6, 0x0($t7)
 .L140:
-/* 0140 */ lw     $t9, GOT_func_80014670($gp)
+/* 0140 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0144 */ addiu  $a0, $zero, 0x1EB
 /* 0148 */ or     $a1, $zero, $zero
 /* 014C */ jalr   $t9
@@ -165,7 +165,7 @@ glabel CCsandwormBoss_setup
 /* 0154 */ lw     $gp, 0x18($sp)
 /* 0158 */ addiu  $a0, $zero, 0x22A
 /* 015C */ addiu  $a1, $zero, 0x1
-/* 0160 */ lw     $t9, GOT_func_80014670($gp)
+/* 0160 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
 /* 016C */ lw     $gp, 0x18($sp)
@@ -183,13 +183,13 @@ glabel CCsandwormBoss_setup
 /* 019C */ b      .L2B4
 /* 01A0 */ lw     $gp, 0x18($sp)
 .L1A4:
-/* 01A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A8 */ addiu  $a0, $zero, 0x22A
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ beqz   $v0, .L220
 /* 01B8 */ lw     $gp, 0x18($sp)
-/* 01BC */ lw     $t9, GOT_func_80014670($gp)
+/* 01BC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C0 */ addiu  $a0, $zero, 0x1EB
 /* 01C4 */ or     $a1, $zero, $zero
 /* 01C8 */ jalr   $t9
@@ -197,7 +197,7 @@ glabel CCsandwormBoss_setup
 /* 01D0 */ lw     $gp, 0x18($sp)
 /* 01D4 */ addiu  $a0, $zero, 0x1EC
 /* 01D8 */ addiu  $a1, $zero, 0x1
-/* 01DC */ lw     $t9, GOT_func_80014670($gp)
+/* 01DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x18($sp)
@@ -215,7 +215,7 @@ glabel CCsandwormBoss_setup
 /* 0218 */ b      .L2B4
 /* 021C */ lw     $gp, 0x18($sp)
 .L220:
-/* 0220 */ lw     $t9, GOT_func_80014670($gp)
+/* 0220 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0224 */ addiu  $a0, $zero, 0x1EB
 /* 0228 */ or     $a1, $zero, $zero
 /* 022C */ jalr   $t9
@@ -223,7 +223,7 @@ glabel CCsandwormBoss_setup
 /* 0234 */ lw     $gp, 0x18($sp)
 /* 0238 */ addiu  $a0, $zero, 0x22A
 /* 023C */ addiu  $a1, $zero, 0x1
-/* 0240 */ lw     $t9, GOT_func_80014670($gp)
+/* 0240 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x18($sp)
@@ -304,7 +304,7 @@ glabel CCsandwormBoss_func_330
 /* 0354 */ lw     $t6, 0x4($s0)
 /* 0358 */ bnel   $t6, $zero, .L378
 /* 035C */ lw     $t7, 0x8($s0)
-/* 0360 */ lw     $t9, GOT_func_80023914($gp)
+/* 0360 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ lw     $gp, 0x18($sp)
@@ -322,7 +322,7 @@ glabel CCsandwormBoss_func_330
 .L398:
 /* 0398 */ bnel   $t8, $zero, .L3C0
 /* 039C */ lbu    $v0, 0x0($s0)
-/* 03A0 */ lw     $t9, GOT_func_80031238($gp)
+/* 03A0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 03A4 */ addiu  $a0, $zero, 0x11
 /* 03A8 */ lw     $a1, 0x20($sp)
 /* 03AC */ jalr   $t9
@@ -343,7 +343,7 @@ glabel CCsandwormBoss_func_330
 /* 03E4 */ b      .L554
 /* 03E8 */ lw     $ra, 0x1C($sp)
 .L3EC:
-/* 03EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 03F0 */ addiu  $a0, $zero, 0x1EB
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
@@ -375,13 +375,13 @@ glabel CCsandwormBoss_func_330
 /* 0460 */ b      .L550
 /* 0464 */ sb     $t5, 0x0($s0)
 .L468:
-/* 0468 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0468 */ lw     $t9, GOT_bitTableGet($gp)
 /* 046C */ addiu  $a0, $zero, 0x1EC
 /* 0470 */ jalr   $t9
 /* 0474 */ nop
 /* 0478 */ beqz   $v0, .L550
 /* 047C */ lw     $gp, 0x18($sp)
-/* 0480 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0480 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0484 */ addiu  $a0, $zero, 0x22A
 /* 0488 */ jalr   $t9
 /* 048C */ nop
@@ -457,14 +457,14 @@ glabel CCsandwormBoss_func_564
 /* 0590 */ lh     $t7, 0x6($a0)
 /* 0594 */ andi   $t8, $t7, 0xBFFF
 /* 0598 */ sh     $t8, 0x6($a0)
-/* 059C */ lw     $t9, GOT_func_8002674C($gp)
+/* 059C */ lw     $t9, GOT_objHitsOn($gp)
 /* 05A0 */ sw     $a0, 0x20($sp)
 /* 05A4 */ jalr   $t9
 /* 05A8 */ nop
 /* 05AC */ lw     $gp, 0x18($sp)
 /* 05B0 */ lw     $a0, 0x20($sp)
 /* 05B4 */ addiu  $a1, $zero, 0xA
-/* 05B8 */ lw     $t9, GOT_func_80026128($gp)
+/* 05B8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 05BC */ addiu  $a2, $zero, 0x1
 /* 05C0 */ addiu  $a3, $zero, -0x1
 /* 05C4 */ jalr   $t9
@@ -497,14 +497,14 @@ glabel CCsandwormBoss_func_5E0
 /* 0628 */ add.s  $f8, $f4, $f6
 /* 062C */ addiu  $a2, $sp, 0x48
 /* 0630 */ swc1   $f8, 0x18($s0)
-/* 0634 */ lw     $t9, GOT_func_80031238($gp)
+/* 0634 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0638 */ lwc1   $f10, %lo(ro_178)($at)
 /* 063C */ jalr   $t9
 /* 0640 */ swc1   $f10, 0x48($sp)
 /* 0644 */ lw     $gp, 0x30($sp)
 /* 0648 */ lw     $a1, 0x4($s0)
 /* 064C */ addiu  $a0, $s1, 0x18
-/* 0650 */ lw     $t9, GOT_func_80016298($gp)
+/* 0650 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0654 */ sw     $a0, 0x3C($sp)
 /* 0658 */ addiu  $a1, $a1, 0x18
 /* 065C */ jalr   $t9
@@ -542,7 +542,7 @@ glabel CCsandwormBoss_func_5E0
 /* 06D8 */ lw     $gp, 0x30($sp)
 /* 06DC */ lw     $a1, 0x4($s0)
 /* 06E0 */ lw     $a0, 0x3C($sp)
-/* 06E4 */ lw     $t9, GOT_func_800162C8($gp)
+/* 06E4 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 06E8 */ addiu  $a1, $a1, 0x18
 /* 06EC */ jalr   $t9
 /* 06F0 */ nop
@@ -571,7 +571,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0748 */ nop
 /* 074C */ beqz   $v0, .LFE0
 /* 0750 */ lw     $gp, 0x30($sp)
-/* 0754 */ lw     $t9, GOT_func_80016298($gp)
+/* 0754 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0758 */ lw     $a1, 0x8($s0)
 /* 075C */ lw     $a0, 0x3C($sp)
 /* 0760 */ jalr   $t9
@@ -586,7 +586,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0784 */ lw     $gp, 0x30($sp)
 /* 0788 */ lw     $a1, 0x8($s0)
 /* 078C */ lw     $a0, 0x3C($sp)
-/* 0790 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0790 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0794 */ addiu  $a1, $a1, 0x18
 /* 0798 */ jalr   $t9
 /* 079C */ nop
@@ -698,7 +698,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0934 */ or     $a0, $s1, $zero
 /* 0938 */ addiu  $a1, $zero, 0x5
 /* 093C */ swc1   $f6, 0x14($s0)
-/* 0940 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0940 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0944 */ addiu  $a2, $zero, 0x0
 /* 0948 */ or     $a3, $zero, $zero
 /* 094C */ jalr   $t9
@@ -728,7 +728,7 @@ glabel CCsandwormBoss_func_5E0
 /* 09A4 */ nop
 /* 09A8 */ bc1f   .L9CC
 /* 09AC */ nop
-/* 09B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 09B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09B4 */ addiu  $a0, $zero, 0x46E
 /* 09B8 */ addiu  $a1, $zero, 0x65
 /* 09BC */ jalr   $t9
@@ -736,14 +736,14 @@ glabel CCsandwormBoss_func_5E0
 /* 09C4 */ b      .L9E4
 /* 09C8 */ lw     $gp, 0x30($sp)
 .L9CC:
-/* 09CC */ lw     $t9, GOT_func_80014670($gp)
+/* 09CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 09D0 */ addiu  $a0, $zero, 0x46E
 /* 09D4 */ addiu  $a1, $zero, 0xC3
 /* 09D8 */ jalr   $t9
 /* 09DC */ nop
 /* 09E0 */ lw     $gp, 0x30($sp)
 .L9E4:
-/* 09E4 */ lw     $t9, GOT_func_800162C8($gp)
+/* 09E4 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 09E8 */ lw     $a1, 0x4($s0)
 /* 09EC */ lw     $a0, 0x3C($sp)
 /* 09F0 */ jalr   $t9
@@ -765,7 +765,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0A30 */ b      .LFE0
 /* 0A34 */ lw     $gp, 0x30($sp)
 .LA38:
-/* 0A38 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0A38 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0A3C */ lw     $a1, 0x8($s0)
 /* 0A40 */ lw     $a0, 0x3C($sp)
 /* 0A44 */ jalr   $t9
@@ -795,7 +795,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0AA0 */ nop
 /* 0AA4 */ bnez   $v0, .LADC
 /* 0AA8 */ lw     $gp, 0x30($sp)
-/* 0AAC */ lw     $t9, GOT_func_800162C8($gp)
+/* 0AAC */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0AB0 */ lw     $a1, 0x8($s0)
 /* 0AB4 */ lw     $a0, 0x3C($sp)
 /* 0AB8 */ jalr   $t9
@@ -808,7 +808,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0AD4 */ bc1f   .LB1C
 /* 0AD8 */ nop
 .LADC:
-/* 0ADC */ lw     $t9, GOT_func_8002493C($gp)
+/* 0ADC */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 0AE0 */ or     $a0, $s1, $zero
 /* 0AE4 */ lui    $a1, 0x3FC0
 /* 0AE8 */ jalr   $t9
@@ -825,7 +825,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0B14 */ b      .LFE0
 /* 0B18 */ lw     $gp, 0x30($sp)
 .LB1C:
-/* 0B1C */ lw     $t9, GOT_func_800162C8($gp)
+/* 0B1C */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0B20 */ lw     $a1, 0x4C($sp)
 /* 0B24 */ lw     $a0, 0x3C($sp)
 /* 0B28 */ jalr   $t9
@@ -853,7 +853,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0B7C */ or     $a0, $s1, $zero
 /* 0B80 */ addiu  $a1, $zero, 0x2
 /* 0B84 */ swc1   $f8, 0x14($s0)
-/* 0B88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B8C */ addiu  $a2, $zero, 0x0
 /* 0B90 */ or     $a3, $zero, $zero
 /* 0B94 */ jalr   $t9
@@ -892,7 +892,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0C10 */ nop
 /* 0C14 */ bne    $t5, $t9, .LE10
 /* 0C18 */ nop
-/* 0C1C */ lw     $t9, GOT_func_800162C8($gp)
+/* 0C1C */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0C20 */ lw     $a1, 0x4($s0)
 /* 0C24 */ lw     $a0, 0x3C($sp)
 /* 0C28 */ jalr   $t9
@@ -934,7 +934,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0CB4 */ or     $a0, $s1, $zero
 /* 0CB8 */ addiu  $a1, $zero, 0x8
 /* 0CBC */ swc1   $f10, 0x14($s0)
-/* 0CC0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0CC0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0CC4 */ addiu  $a2, $zero, 0x0
 /* 0CC8 */ or     $a3, $zero, $zero
 /* 0CCC */ jalr   $t9
@@ -969,7 +969,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0D40 */ b      .LFE0
 /* 0D44 */ sb     $t5, 0x1($s0)
 .LD48:
-/* 0D48 */ lw     $t9, GOT_func_80031238($gp)
+/* 0D48 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0D4C */ mtc1   $at, $f16
 /* 0D50 */ addiu  $a2, $sp, 0x48
 /* 0D54 */ jalr   $t9
@@ -977,11 +977,11 @@ glabel CCsandwormBoss_func_5E0
 /* 0D5C */ lw     $gp, 0x30($sp)
 /* 0D60 */ beqz   $v0, .LDCC
 /* 0D64 */ sw     $v0, 0x10($s0)
-/* 0D68 */ lw     $t8, GOT_gDLL_dll54($gp)
+/* 0D68 */ lw     $t8, GOT_gDLL_carryable($gp)
 /* 0D6C */ lw     $a0, 0xB8($v0)
 /* 0D70 */ lw     $t8, 0x0($t8)
 /* 0D74 */ lw     $t0, 0x0($t8)
-/* 0D78 */ lw     $t9, 0x14($t0)  # gDLL_dll54[4]
+/* 0D78 */ lw     $t9, 0x14($t0)  # gDLL_carryable[4]
 /* 0D7C */ jalr   $t9
 /* 0D80 */ nop
 /* 0D84 */ bnez   $v0, .LDCC
@@ -1010,7 +1010,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0DDC */ or     $a0, $s1, $zero
 /* 0DE0 */ addiu  $a1, $zero, 0xB
 /* 0DE4 */ swc1   $f4, 0x14($s0)
-/* 0DE8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0DE8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0DEC */ addiu  $a2, $zero, 0x0
 /* 0DF0 */ or     $a3, $zero, $zero
 /* 0DF4 */ jalr   $t9
@@ -1030,7 +1030,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0E28 */ lw     $gp, 0x30($sp)
 /* 0E2C */ lw     $a1, 0x38($sp)
 /* 0E30 */ lw     $a0, 0x3C($sp)
-/* 0E34 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0E34 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0E38 */ jalr   $t9
 /* 0E3C */ nop
 /* 0E40 */ lw     $gp, 0x30($sp)
@@ -1092,7 +1092,7 @@ glabel CCsandwormBoss_func_5E0
 /* 0F14 */ b      .LF6C
 /* 0F18 */ sb     $t0, 0x0($s0)
 .LF1C:
-/* 0F1C */ lw     $t9, GOT_func_800162C8($gp)
+/* 0F1C */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0F20 */ lw     $a1, 0x4($s0)
 /* 0F24 */ lw     $a0, 0x3C($sp)
 /* 0F28 */ jalr   $t9
@@ -1139,12 +1139,12 @@ glabel CCsandwormBoss_func_5E0
 /* 0FC4 */ lw     $gp, 0x30($sp)
 /* 0FC8 */ addiu  $a0, $zero, 0x3FB
 /* 0FCC */ addiu  $a1, $zero, 0x1
-/* 0FD0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0FD0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0FD4 */ jalr   $t9
 /* 0FD8 */ nop
 /* 0FDC */ lw     $gp, 0x30($sp)
 .LFE0:
-/* 0FE0 */ lw     $t9, GOT_func_80024108($gp)
+/* 0FE0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0FE4 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0FE8 */ or     $a0, $s1, $zero
 /* 0FEC */ lw     $a1, 0x14($s0)
@@ -1182,7 +1182,7 @@ glabel CCsandwormBoss_func_1030
 /* 1060 */ addiu  $a1, $zero, 0x5
 /* 1064 */ addiu  $a2, $zero, 0x0
 /* 1068 */ swc1   $f4, 0x14($t7)
-/* 106C */ lw     $t9, GOT_func_80023D30($gp)
+/* 106C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1070 */ or     $a3, $zero, $zero
 /* 1074 */ jalr   $t9
 /* 1078 */ nop
@@ -1204,7 +1204,7 @@ glabel CCsandwormBoss_func_1090
 /* 10B0 */ sw     $a1, 0x34($sp)
 /* 10B4 */ sw     $a2, 0x38($sp)
 /* 10B8 */ sw     $a3, 0x3C($sp)
-/* 10BC */ lw     $t9, GOT_func_800162C8($gp)
+/* 10BC */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 10C0 */ lw     $a1, 0x34($sp)
 /* 10C4 */ addiu  $a0, $s0, 0x18
 /* 10C8 */ jalr   $t9
@@ -1225,7 +1225,7 @@ glabel CCsandwormBoss_func_1090
 /* 1104 */ addiu  $a1, $zero, 0x100
 /* 1108 */ addiu  $a2, $zero, 0x0
 /* 110C */ swc1   $f6, 0x14($v0)
-/* 1110 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1110 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1114 */ or     $a3, $zero, $zero
 /* 1118 */ jalr   $t9
 /* 111C */ nop
@@ -1269,7 +1269,7 @@ glabel CCsandwormBoss_func_1090
 /* 11B0 */ sll    $t1, $v0, 2
 /* 11B4 */ or     $a0, $s0, $zero
 /* 11B8 */ lw     $t2, GOT_data($gp)
-/* 11BC */ lw     $t9, GOT_func_80023D30($gp)
+/* 11BC */ lw     $t9, GOT_objSetAnim($gp)
 /* 11C0 */ addiu  $a2, $zero, 0x0
 /* 11C4 */ addiu  $t2, $t2, %lo(data_0)
 /* 11C8 */ addu   $t3, $t1, $t2
@@ -1324,7 +1324,7 @@ glabel CCsandwormBoss_func_1250
 /* 1280 */ addiu  $a1, $zero, 0xF
 /* 1284 */ addiu  $a2, $zero, 0x0
 /* 1288 */ swc1   $f4, 0x14($t7)
-/* 128C */ lw     $t9, GOT_func_80023D30($gp)
+/* 128C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1290 */ or     $a3, $zero, $zero
 /* 1294 */ jalr   $t9
 /* 1298 */ nop
@@ -1405,7 +1405,7 @@ glabel CCsandwormBoss_func_1384
 /* 13A4 */ sw     $ra, 0x24($sp)
 /* 13A8 */ sw     $gp, 0x20($sp)
 /* 13AC */ sw     $a2, 0x48($sp)
-/* 13B0 */ lw     $t9, GOT_func_800162C8($gp)
+/* 13B0 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 13B4 */ addiu  $a0, $s0, 0xC
 /* 13B8 */ sw     $a0, 0x28($sp)
 /* 13BC */ jalr   $t9
@@ -1450,7 +1450,7 @@ glabel CCsandwormBoss_func_1384
 /* 1458 */ mul.s  $f6, $f8, $f10
 /* 145C */ add.s  $f18, $f16, $f6
 /* 1460 */ swc1   $f18, 0x14($s0)
-/* 1464 */ lw     $t9, GOT_func_800162C8($gp)
+/* 1464 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 1468 */ lw     $a0, 0x28($sp)
 /* 146C */ jalr   $t9
 /* 1470 */ nop
@@ -1480,7 +1480,7 @@ glabel CCsandwormBoss_func_14B0
 /* 14C4 */ sw     $gp, 0x18($sp)
 /* 14C8 */ sw     $a0, 0x20($sp)
 /* 14CC */ sw     $a1, 0x24($sp)
-/* 14D0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 14D0 */ lw     $t9, GOT_objGetHit($gp)
 /* 14D4 */ lw     $a0, 0x20($sp)
 /* 14D8 */ or     $a1, $zero, $zero
 /* 14DC */ or     $a2, $zero, $zero
@@ -1686,14 +1686,14 @@ glabel CCsandwormBoss_print
 /* 17C0 */ andi   $t9, $a3, 0xFF
 /* 17C4 */ or     $a3, $t9, $zero
 .L17C8:
-/* 17C8 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 17C8 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 17CC */ addiu  $a0, $zero, 0xC8
 /* 17D0 */ or     $a1, $zero, $zero
 /* 17D4 */ jalr   $t9
 /* 17D8 */ or     $a2, $zero, $zero
 /* 17DC */ lw     $gp, 0x28($sp)
 .L17E0:
-/* 17E0 */ lw     $t9, GOT_func_80035000($gp)
+/* 17E0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 17E4 */ lui    $at, 0x3F80
 /* 17E8 */ mtc1   $at, $f18
 /* 17EC */ lw     $t8, 0x68($sp)
@@ -1713,7 +1713,7 @@ glabel CCsandwormBoss_print
 /* 1824 */ or     $a0, $s1, $zero
 /* 1828 */ bne    $t7, $at, .L185C
 /* 182C */ or     $a1, $zero, $zero
-/* 1830 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 1830 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 1834 */ addiu  $t0, $sp, 0x4C
 /* 1838 */ sw     $t0, 0x10($sp)
 /* 183C */ or     $a0, $s1, $zero
@@ -1725,7 +1725,7 @@ glabel CCsandwormBoss_print
 /* 1854 */ b      .L187C
 /* 1858 */ lw     $gp, 0x28($sp)
 .L185C:
-/* 185C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 185C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 1860 */ addiu  $t1, $sp, 0x4C
 /* 1864 */ sw     $t1, 0x10($sp)
 /* 1868 */ addiu  $a2, $sp, 0x44
@@ -1875,7 +1875,7 @@ glabel CCsandwormBoss_free
 /* 1A94 */ lw     $gp, 0x18($sp)
 /* 1A98 */ lw     $a0, 0x20($sp)
 /* 1A9C */ addiu  $a1, $zero, 0x4
-/* 1AA0 */ lw     $t9, GOT_func_80031080($gp)
+/* 1AA0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 1AA4 */ jalr   $t9
 /* 1AA8 */ nop
 /* 1AAC */ lw     $gp, 0x18($sp)

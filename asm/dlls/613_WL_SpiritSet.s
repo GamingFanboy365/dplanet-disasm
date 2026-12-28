@@ -15,8 +15,8 @@ dll_export WL_SpiritSet_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80035000, 0x14
+got_import bitTableGet, 0x10
+got_import objDrawModel, 0x14
 dll_gp_relocs
     .word WL_SpiritSet_setup
     .word WL_SpiritSet_print
@@ -87,7 +87,7 @@ glabel WL_SpiritSet_print
 /* 00AC */ lh     $a0, 0x0($v0)
 /* 00B0 */ beql   $a0, $at, .LD0
 /* 00B4 */ lb     $t7, 0x3F($sp)
-/* 00B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ beqz   $v0, .L104
@@ -98,7 +98,7 @@ glabel WL_SpiritSet_print
 /* 00D4 */ lw     $a1, 0x2C($sp)
 /* 00D8 */ beqz   $t7, .L104
 /* 00DC */ lw     $a2, 0x30($sp)
-/* 00E0 */ lw     $t9, GOT_func_80035000($gp)
+/* 00E0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00E4 */ lui    $at, 0x3F80
 /* 00E8 */ mtc1   $at, $f4
 /* 00EC */ lw     $t8, 0x38($sp)

@@ -16,18 +16,18 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import gDLL_gameplay, 0x18
 got_import dllFree, 0x1C
 got_import gDLL_expgfx, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80023914, 0x28
-got_import func_800348A0, 0x2C
+got_import objGetPlayer, 0x28
+got_import objFindTexture, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_hud, 0x34
-got_import func_8001621C, 0x38
+got_import vec3fDistance, 0x38
 got_import gDLL_animseq, 0x3C
-got_import func_80014670, 0x40
+got_import bitTableSet, 0x40
 dll_gp_relocs
     .word DFP_DoorSwitch2_setup
     .word DFP_DoorSwitch2_control
@@ -91,7 +91,7 @@ glabel DFP_DoorSwitch2_setup
 /* 00A8 */ lw     $v1, 0x24($sp)
 /* 00AC */ lw     $a3, 0x28($sp)
 /* 00B0 */ lw     $at, GOT_data($gp)
-/* 00B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B8 */ sw     $v0, %lo(data_4)($at)
 /* 00BC */ lh     $a0, 0xC($v1)
 /* 00C0 */ sw     $v1, 0x24($sp)
@@ -311,7 +311,7 @@ glabel DFP_DoorSwitch2_func_384
 /* 039C */ sw     $ra, 0x34($sp)
 /* 03A0 */ sw     $gp, 0x30($sp)
 /* 03A4 */ sw     $s0, 0x28($sp)
-/* 03A8 */ lw     $t9, GOT_func_80023914($gp)
+/* 03A8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03AC */ lw     $s0, 0xB8($s1)
 /* 03B0 */ addiu  $t6, $zero, 0x1
 /* 03B4 */ jalr   $t9
@@ -323,13 +323,13 @@ glabel DFP_DoorSwitch2_func_384
 /* 03CC */ addiu  $at, $zero, -0x1
 /* 03D0 */ beq    $a0, $at, .L3EC
 /* 03D4 */ nop
-/* 03D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
 /* 03E4 */ lw     $gp, 0x30($sp)
 /* 03E8 */ sh     $v0, 0x42($sp)
 .L3EC:
-/* 03EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 03F0 */ lh     $a0, 0xC($s0)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
@@ -361,7 +361,7 @@ glabel DFP_DoorSwitch2_func_384
 /* 0460 */ nop
 /* 0464 */ lw     $gp, 0x30($sp)
 .L468:
-/* 0468 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0468 */ lw     $t9, GOT_objFindTexture($gp)
 /* 046C */ or     $a0, $s1, $zero
 /* 0470 */ or     $a1, $zero, $zero
 /* 0474 */ jalr   $t9
@@ -410,7 +410,7 @@ glabel DFP_DoorSwitch2_func_384
 /* 0514 */ nop
 /* 0518 */ beqz   $v0, .L584
 /* 051C */ lw     $gp, 0x30($sp)
-/* 0520 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0520 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0524 */ lw     $a1, 0x38($sp)
 /* 0528 */ addiu  $a0, $s1, 0x18
 /* 052C */ jalr   $t9
@@ -485,13 +485,13 @@ glabel DFP_DoorSwitch2_func_384
 /* 0634 */ bc1fl  .L6CC
 /* 0638 */ lw     $ra, 0x34($sp)
 /* 063C */ swc1   $f2, 0x10($s1)
-/* 0640 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0640 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0644 */ lh     $a0, 0xC($s0)
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ bnez   $v0, .L670
 /* 0654 */ lw     $gp, 0x30($sp)
-/* 0658 */ lw     $t9, GOT_func_80014670($gp)
+/* 0658 */ lw     $t9, GOT_bitTableSet($gp)
 /* 065C */ lh     $a0, 0xC($s0)
 /* 0660 */ addiu  $a1, $zero, 0x1
 /* 0664 */ jalr   $t9
@@ -539,7 +539,7 @@ glabel DFP_DoorSwitch2_func_6DC
 /* 06F4 */ sw     $s0, 0x14($sp)
 /* 06F8 */ or     $a1, $a0, $zero
 /* 06FC */ lw     $s0, 0xB8($a1)
-/* 0700 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0700 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0704 */ lh     $a0, 0xC($s0)
 /* 0708 */ jalr   $t9
 /* 070C */ sw     $a1, 0x20($sp)
@@ -607,13 +607,13 @@ glabel DFP_DoorSwitch2_func_6DC
 /* 07FC */ bc1fl  .L83C
 /* 0800 */ lw     $ra, 0x1C($sp)
 /* 0804 */ swc1   $f2, 0x10($a1)
-/* 0808 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0808 */ lw     $t9, GOT_bitTableGet($gp)
 /* 080C */ lh     $a0, 0xC($s0)
 /* 0810 */ jalr   $t9
 /* 0814 */ nop
 /* 0818 */ bnez   $v0, .L838
 /* 081C */ lw     $gp, 0x18($sp)
-/* 0820 */ lw     $t9, GOT_func_80014670($gp)
+/* 0820 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0824 */ lh     $a0, 0xC($s0)
 /* 0828 */ addiu  $a1, $zero, 0x1
 /* 082C */ jalr   $t9
@@ -637,14 +637,14 @@ glabel DFP_DoorSwitch2_func_84C
 /* 0864 */ sw     $s0, 0x14($sp)
 /* 0868 */ or     $a1, $a0, $zero
 /* 086C */ lw     $s0, 0xB8($a1)
-/* 0870 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0870 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0874 */ lh     $a0, 0xC($s0)
 /* 0878 */ jalr   $t9
 /* 087C */ sw     $a1, 0x28($sp)
 /* 0880 */ lw     $gp, 0x18($sp)
 /* 0884 */ sh     $v0, 0x22($sp)
 /* 0888 */ lh     $a0, 0xE($s0)
-/* 088C */ lw     $t9, GOT_func_800147EC($gp)
+/* 088C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0890 */ jalr   $t9
 /* 0894 */ nop
 /* 0898 */ lh     $t6, 0x22($sp)
@@ -691,13 +691,13 @@ glabel DFP_DoorSwitch2_func_84C
 /* 0938 */ bc1fl  .L978
 /* 093C */ lw     $ra, 0x1C($sp)
 /* 0940 */ swc1   $f2, 0x10($a1)
-/* 0944 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0944 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0948 */ lh     $a0, 0xC($s0)
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ bnez   $v0, .L974
 /* 0958 */ lw     $gp, 0x18($sp)
-/* 095C */ lw     $t9, GOT_func_80014670($gp)
+/* 095C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0960 */ lh     $a0, 0xC($s0)
 /* 0964 */ addiu  $a1, $zero, 0x1
 /* 0968 */ jalr   $t9

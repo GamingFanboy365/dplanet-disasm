@@ -17,19 +17,19 @@ dll_header_end
 dll_got
 got_import gDLL_animseq, 0x10
 got_import D_8008C954, 0x14
-got_import func_80021150, 0x18
-got_import func_80022338, 0x1C
-got_import func_80035000, 0x20
+got_import objGetList, 0x18
+got_import objDelete, 0x1C
+got_import objDrawModel, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_amseq2, 0x28
 got_import gDLL_partfx, 0x2C
-got_import func_80041480, 0x30
-got_import func_80041328, 0x34
-got_import func_80041210, 0x38
-got_import func_80041040, 0x3C
-got_import func_80041118, 0x40
-got_import func_800032C4, 0x44
-got_import func_800418E8, 0x48
+got_import dlSetEnvColour, 0x30
+got_import dlSetPrimColour, 0x34
+got_import dlSetGeometryMode, 0x38
+got_import dlSetCombine, 0x3C
+got_import dlSetOtherMode, 0x40
+got_import camPushTransform, 0x44
+got_import dlTriangles, 0x48
 got_import D_8008C958, 0x4C
 dll_gp_relocs
     .word generalscales_setup
@@ -198,7 +198,7 @@ glabel generalscales_control
 /* 022C */ bnel   $t2, $t4, .L330
 /* 0230 */ lw     $ra, 0x1C($sp)
 /* 0234 */ lw     $a2, 0xB8($v0)
-/* 0238 */ lw     $t9, GOT_func_80021150($gp)
+/* 0238 */ lw     $t9, GOT_objGetList($gp)
 /* 023C */ addiu  $a1, $sp, 0x30
 /* 0240 */ lb     $s0, 0x63($a2)
 /* 0244 */ jalr   $t9
@@ -260,7 +260,7 @@ glabel generalscales_control
 .L314:
 /* 0314 */ addiu  $v0, $zero, -0x1
 /* 0318 */ sh     $v0, 0xB4($a0)
-/* 031C */ lw     $t9, GOT_func_80022338($gp)
+/* 031C */ lw     $t9, GOT_objDelete($gp)
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
 /* 0328 */ lw     $gp, 0x18($sp)
@@ -322,7 +322,7 @@ glabel generalscales_print
 /* 03E4 */ lui    $at, 0x3F80
 /* 03E8 */ mtc1   $at, $f4
 /* 03EC */ sw     $t9, 0x10($sp)
-/* 03F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03F4 */ lw     $a2, 0x30($sp)
 /* 03F8 */ lw     $a3, 0x34($sp)
 /* 03FC */ jalr   $t9
@@ -582,7 +582,7 @@ glabel generalscales_func_75C
 /* 0794 */ sw     $a2, 0x88($sp)
 /* 0798 */ sw     $a3, 0x8C($sp)
 /* 079C */ lw     $t6, 0x8C($sp)
-/* 07A0 */ lw     $t9, GOT_func_80041480($gp)
+/* 07A0 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 07A4 */ addiu  $t7, $zero, 0xFF
 /* 07A8 */ lw     $s1, 0x0($t6)
 /* 07AC */ sw     $t7, 0x10($sp)
@@ -595,7 +595,7 @@ glabel generalscales_func_75C
 /* 07C8 */ lw     $gp, 0x38($sp)
 /* 07CC */ addiu  $t8, $zero, 0x80
 /* 07D0 */ sw     $t8, 0x10($sp)
-/* 07D4 */ lw     $t9, GOT_func_80041328($gp)
+/* 07D4 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 07D8 */ or     $a0, $s2, $zero
 /* 07DC */ addiu  $a1, $zero, 0xFF
 /* 07E0 */ addiu  $a2, $zero, 0xFF
@@ -608,7 +608,7 @@ glabel generalscales_func_75C
 /* 07FC */ lui    $t9, 0xD900
 /* 0800 */ sw     $t9, 0x0($v0)
 /* 0804 */ sw     $t1, 0x4($v0)
-/* 0808 */ lw     $t9, GOT_func_80041210($gp)
+/* 0808 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 080C */ or     $a0, $s2, $zero
 /* 0810 */ jalr   $t9
 /* 0814 */ nop
@@ -619,7 +619,7 @@ glabel generalscales_func_75C
 /* 0828 */ addiu  $t3, $zero, -0x8
 /* 082C */ sw     $t3, 0x4($v0)
 /* 0830 */ sw     $t2, 0x0($v0)
-/* 0834 */ lw     $t9, GOT_func_80041040($gp)
+/* 0834 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0838 */ or     $a0, $s2, $zero
 /* 083C */ jalr   $t9
 /* 0840 */ nop
@@ -693,7 +693,7 @@ glabel generalscales_func_75C
 /* 0940 */ ori    $t6, $t6, 0x2C00
 /* 0944 */ sw     $t6, 0x0($v0)
 /* 0948 */ sw     $t7, 0x4($v0)
-/* 094C */ lw     $t9, GOT_func_80041118($gp)
+/* 094C */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 0950 */ or     $a0, $s2, $zero
 /* 0954 */ jalr   $t9
 /* 0958 */ nop
@@ -706,7 +706,7 @@ glabel generalscales_func_75C
 /* 0974 */ mtc1   $zero, $f8
 /* 0978 */ add.s  $f18, $f10, $f16
 /* 097C */ lw     $at, GOT_ro($gp)
-/* 0980 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0980 */ lw     $t9, GOT_camPushTransform($gp)
 /* 0984 */ addiu  $s3, $sp, 0x5C
 /* 0988 */ swc1   $f18, 0x6C($sp)
 /* 098C */ lwc1   $f4, 0x20($s4)
@@ -736,7 +736,7 @@ glabel generalscales_func_75C
 /* 09EC */ or     $a0, $s2, $zero
 /* 09F0 */ addu   $s0, $s0, $at
 /* 09F4 */ sw     $s0, 0x4($v0)
-/* 09F8 */ lw     $t9, GOT_func_800418E8($gp)
+/* 09F8 */ lw     $t9, GOT_dlTriangles($gp)
 /* 09FC */ lw     $a1, GOT_ro($gp)
 /* 0A00 */ addiu  $a2, $zero, 0xC
 /* 0A04 */ jalr   $t9
@@ -750,7 +750,7 @@ glabel generalscales_func_75C
 /* 0A24 */ mtc1   $zero, $f10
 /* 0A28 */ add.s  $f4, $f16, $f18
 /* 0A2C */ lw     $at, GOT_ro($gp)
-/* 0A30 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0A30 */ lw     $t9, GOT_camPushTransform($gp)
 /* 0A34 */ addiu  $t3, $zero, 0x7FFF
 /* 0A38 */ swc1   $f4, 0x6C($sp)
 /* 0A3C */ lwc1   $f6, 0x20($s4)
@@ -776,7 +776,7 @@ glabel generalscales_func_75C
 /* 0A8C */ sw     $t4, 0x0($s2)
 /* 0A90 */ sw     $s0, 0x4($v0)
 /* 0A94 */ sw     $t5, 0x0($v0)
-/* 0A98 */ lw     $t9, GOT_func_800418E8($gp)
+/* 0A98 */ lw     $t9, GOT_dlTriangles($gp)
 /* 0A9C */ lw     $a1, GOT_ro($gp)
 /* 0AA0 */ or     $a0, $s2, $zero
 /* 0AA4 */ addiu  $a2, $zero, 0xC

@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import vec3fRotate, 0x10
-got_import func_80003800, 0x14
+got_import camGetView, 0x14
 got_import sqrtf, 0x18
 got_import sinCosF_A, 0x1C
 got_import func_8001EAA4, 0x20
 got_import gDLL_partfx, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import gDLL_modgfx, 0x2C
 got_import gDLL_expgfx, 0x30
 dll_gp_relocs
@@ -128,7 +128,7 @@ glabel Beacon_control
 /* 0140 */ jalr   $t9
 /* 0144 */ sh     $t6, 0x34($sp)
 /* 0148 */ lw     $gp, 0x20($sp)
-/* 014C */ lw     $t9, GOT_func_80003800($gp)
+/* 014C */ lw     $t9, GOT_camGetView($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ beqz   $v0, .L618
@@ -477,7 +477,7 @@ glabel Beacon_print
 /* 0654 */ lui    $at, 0x3F80
 /* 0658 */ beql   $t6, $zero, .L67C
 /* 065C */ lw     $ra, 0x24($sp)
-/* 0660 */ lw     $t9, GOT_func_80035000($gp)
+/* 0660 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0664 */ mtc1   $at, $f18
 /* 0668 */ sw     $t7, 0x10($sp)
 /* 066C */ jalr   $t9

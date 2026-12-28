@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import func_80023A00, 0x10
-got_import func_80035000, 0x14
+got_import objDrawModel, 0x14
 dll_gp_relocs
     .word dll385_setup
     .word dll385_print
@@ -85,7 +85,7 @@ glabel dll385_print
 /* 00A8 */ lui    $at, 0x3F80
 /* 00AC */ beql   $t6, $zero, .LD0
 /* 00B0 */ lw     $ra, 0x24($sp)
-/* 00B4 */ lw     $t9, GOT_func_80035000($gp)
+/* 00B4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00B8 */ mtc1   $at, $f18
 /* 00BC */ sw     $t7, 0x10($sp)
 /* 00C0 */ jalr   $t9

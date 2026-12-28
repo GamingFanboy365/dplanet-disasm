@@ -19,29 +19,29 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
-got_import func_80057F1C, 0x18
+got_import hitTrackGetHeights, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_80036FBC, 0x28
-got_import func_80035000, 0x2C
-got_import gDLL_scaledump, 0x30
-got_import func_80031080, 0x34
-got_import func_80022338, 0x38
-got_import func_800147EC, 0x3C
-got_import func_80023914, 0x40
+got_import objSetNextColour, 0x28
+got_import objDrawModel, 0x2C
+got_import gDLL_partpoints, 0x30
+got_import objRemoveFromGroup, 0x34
+got_import objDelete, 0x38
+got_import bitTableGet, 0x3C
+got_import objGetPlayer, 0x40
 got_import sqrtf, 0x44
-got_import func_80032A08, 0x48
+got_import objBlinkEyes, 0x48
 got_import gDLL_partfx, 0x4C
 got_import D_8008C958, 0x50
 got_import sins, 0x54
 got_import sinCosF_A, 0x58
 got_import sinCosF_B, 0x5C
 got_import mathRnd, 0x60
-got_import func_8003168C, 0x64
+got_import objSendMessage, 0x64
 got_import func_800267A4, 0x68
-got_import func_80014670, 0x6C
-got_import func_800053B0, 0x70
+got_import bitTableSet, 0x6C
+got_import curveMoveAdvance, 0x70
 got_import gDLL_curves, 0x74
 dll_gp_relocs
     .word WaterBaddie_func_0
@@ -203,7 +203,7 @@ glabel WaterBaddie_setup
 /* 01E0 */ or     $a0, $s0, $zero
 /* 01E4 */ div.s  $f18, $f8, $f16
 /* 01E8 */ swc1   $f18, 0x14($t0)
-/* 01EC */ lw     $t9, GOT_func_80057F1C($gp)
+/* 01EC */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 01F0 */ lw     $a3, 0x14($s0)
 /* 01F4 */ lw     $a2, 0x10($s0)
 /* 01F8 */ lw     $a1, 0xC($s0)
@@ -592,13 +592,13 @@ glabel WaterBaddie_print
 .L784:
 /* 0784 */ andi   $t9, $a3, 0xFF
 /* 0788 */ or     $a3, $t9, $zero
-/* 078C */ lw     $t9, GOT_func_80036FBC($gp)
+/* 078C */ lw     $t9, GOT_objSetNextColour($gp)
 /* 0790 */ ctc1   $t8, $31
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
 /* 079C */ lw     $gp, 0x28($sp)
 .L7A0:
-/* 07A0 */ lw     $t9, GOT_func_80035000($gp)
+/* 07A0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 07A4 */ lui    $at, 0x3F80
 /* 07A8 */ mtc1   $at, $f8
 /* 07AC */ lw     $t0, 0x48($sp)
@@ -616,35 +616,35 @@ glabel WaterBaddie_print
 /* 07DC */ andi   $t2, $v0, 0x20
 /* 07E0 */ beqz   $t2, .L83C
 /* 07E4 */ nop
-/* 07E8 */ lw     $t3, GOT_gDLL_scaledump($gp)
+/* 07E8 */ lw     $t3, GOT_gDLL_partpoints($gp)
 /* 07EC */ addiu  $a2, $s0, 0x3E8
 /* 07F0 */ sw     $a2, 0x30($sp)
 /* 07F4 */ lw     $t3, 0x0($t3)
 /* 07F8 */ or     $a0, $s1, $zero
 /* 07FC */ addiu  $a1, $zero, 0x330
 /* 0800 */ lw     $t4, 0x0($t3)
-/* 0804 */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
+/* 0804 */ lw     $t9, 0xC($t4)  # gDLL_partpoints[2]
 /* 0808 */ jalr   $t9
 /* 080C */ nop
 /* 0810 */ lw     $gp, 0x28($sp)
 /* 0814 */ lw     $a2, 0x30($sp)
 /* 0818 */ or     $a0, $s1, $zero
-/* 081C */ lw     $t5, GOT_gDLL_scaledump($gp)
+/* 081C */ lw     $t5, GOT_gDLL_partpoints($gp)
 /* 0820 */ addiu  $a1, $zero, 0x330
 /* 0824 */ lw     $t5, 0x0($t5)
 /* 0828 */ lw     $t6, 0x0($t5)
-/* 082C */ lw     $t9, 0xC($t6)  # gDLL_scaledump[2]
+/* 082C */ lw     $t9, 0xC($t6)  # gDLL_partpoints[2]
 /* 0830 */ jalr   $t9
 /* 0834 */ nop
 /* 0838 */ lw     $gp, 0x28($sp)
 .L83C:
-/* 083C */ lw     $t7, GOT_gDLL_scaledump($gp)
+/* 083C */ lw     $t7, GOT_gDLL_partpoints($gp)
 /* 0840 */ or     $a0, $s1, $zero
 /* 0844 */ addiu  $a1, $zero, 0x32F
 /* 0848 */ lw     $t7, 0x0($t7)
 /* 084C */ addiu  $a2, $s0, 0x3E8
 /* 0850 */ lw     $t8, 0x0($t7)
-/* 0854 */ lw     $t9, 0xC($t8)  # gDLL_scaledump[2]
+/* 0854 */ lw     $t9, 0xC($t8)  # gDLL_partpoints[2]
 /* 0858 */ jalr   $t9
 /* 085C */ nop
 /* 0860 */ lw     $gp, 0x28($sp)
@@ -653,24 +653,24 @@ glabel WaterBaddie_print
 /* 0868 */ andi   $t0, $v0, 0x100
 /* 086C */ beql   $t0, $zero, .L8D8
 /* 0870 */ lw     $ra, 0x2C($sp)
-/* 0874 */ lw     $t1, GOT_gDLL_scaledump($gp)
+/* 0874 */ lw     $t1, GOT_gDLL_partpoints($gp)
 /* 0878 */ addiu  $a2, $s0, 0x3E8
 /* 087C */ sw     $a2, 0x30($sp)
 /* 0880 */ lw     $t1, 0x0($t1)
 /* 0884 */ or     $a0, $s1, $zero
 /* 0888 */ addiu  $a1, $zero, 0x333
 /* 088C */ lw     $t2, 0x0($t1)
-/* 0890 */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
+/* 0890 */ lw     $t9, 0xC($t2)  # gDLL_partpoints[2]
 /* 0894 */ jalr   $t9
 /* 0898 */ nop
 /* 089C */ lw     $gp, 0x28($sp)
 /* 08A0 */ lw     $a2, 0x30($sp)
 /* 08A4 */ or     $a0, $s1, $zero
-/* 08A8 */ lw     $t3, GOT_gDLL_scaledump($gp)
+/* 08A8 */ lw     $t3, GOT_gDLL_partpoints($gp)
 /* 08AC */ addiu  $a1, $zero, 0x334
 /* 08B0 */ lw     $t3, 0x0($t3)
 /* 08B4 */ lw     $t4, 0x0($t3)
-/* 08B8 */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
+/* 08B8 */ lw     $t9, 0xC($t4)  # gDLL_partpoints[2]
 /* 08BC */ jalr   $t9
 /* 08C0 */ nop
 /* 08C4 */ lhu    $t5, 0x3B2($s0)
@@ -694,7 +694,7 @@ glabel WaterBaddie_free
 /* 08FC */ sw     $gp, 0x18($sp)
 /* 0900 */ sw     $a1, 0x2C($sp)
 /* 0904 */ or     $a3, $a0, $zero
-/* 0908 */ lw     $t9, GOT_func_80031080($gp)
+/* 0908 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 090C */ lw     $t6, 0xB8($a3)
 /* 0910 */ sw     $a3, 0x28($sp)
 /* 0914 */ or     $a0, $a3, $zero
@@ -706,7 +706,7 @@ glabel WaterBaddie_free
 /* 092C */ lw     $a0, 0xC8($a3)
 /* 0930 */ beqz   $a0, .L954
 /* 0934 */ nop
-/* 0938 */ lw     $t9, GOT_func_80022338($gp)
+/* 0938 */ lw     $t9, GOT_objDelete($gp)
 /* 093C */ sw     $a3, 0x28($sp)
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
@@ -809,7 +809,7 @@ glabel WaterBaddie_func_9D0
 /* 0A84 */ lw     $gp, 0x28($sp)
 /* 0A88 */ beql   $a0, $at, .LAD8
 /* 0A8C */ lbu    $v0, 0x3B4($s0)
-/* 0A90 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A90 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A94 */ jalr   $t9
 /* 0A98 */ nop
 /* 0A9C */ beqz   $v0, .LAD4
@@ -954,7 +954,7 @@ glabel WaterBaddie_func_C6C
 /* 0C98 */ sw     $gp, 0x40($sp)
 /* 0C9C */ sw     $s4, 0x3C($sp)
 /* 0CA0 */ sw     $s2, 0x34($sp)
-/* 0CA4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0CA4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0CA8 */ jalr   $t9
 /* 0CAC */ nop
 /* 0CB0 */ lw     $gp, 0x40($sp)
@@ -1009,7 +1009,7 @@ glabel WaterBaddie_func_C6C
 /* 0D70 */ lw     $gp, 0x40($sp)
 /* 0D74 */ swc1   $f0, 0x2B8($s1)
 .LD78:
-/* 0D78 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0D78 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0D7C */ or     $a0, $s3, $zero
 /* 0D80 */ addiu  $a1, $s0, 0x3BC
 /* 0D84 */ jalr   $t9
@@ -2172,13 +2172,13 @@ glabel WaterBaddie_func_1E50
 /* 1E7C */ lb     $t7, 0x273($t6)
 /* 1E80 */ beql   $t7, $zero, .L1F5C
 /* 1E84 */ addiu  $v0, $zero, 0x3
-/* 1E88 */ lw     $t9, GOT_func_80023914($gp)
+/* 1E88 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1E8C */ jalr   $t9
 /* 1E90 */ nop
 /* 1E94 */ lw     $gp, 0x28($sp)
 /* 1E98 */ or     $a0, $v0, $zero
 /* 1E9C */ lui    $a1, 0xE
-/* 1EA0 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1EA0 */ lw     $t9, GOT_objSendMessage($gp)
 /* 1EA4 */ or     $a2, $s0, $zero
 /* 1EA8 */ or     $a3, $zero, $zero
 /* 1EAC */ jalr   $t9
@@ -2250,7 +2250,7 @@ glabel WaterBaddie_func_1F70
 /* 1FA8 */ lh     $a0, 0x39E($v0)
 /* 1FAC */ beql   $a0, $at, .L1FD4
 /* 1FB0 */ lh     $a0, 0x39C($v0)
-/* 1FB4 */ lw     $t9, GOT_func_80014670($gp)
+/* 1FB4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1FB8 */ or     $a1, $zero, $zero
 /* 1FBC */ sw     $v0, 0x24($sp)
 /* 1FC0 */ jalr   $t9
@@ -2262,7 +2262,7 @@ glabel WaterBaddie_func_1F70
 /* 1FD4 */ addiu  $at, $zero, -0x1
 /* 1FD8 */ beq    $a0, $at, .L1FFC
 /* 1FDC */ nop
-/* 1FE0 */ lw     $t9, GOT_func_80014670($gp)
+/* 1FE0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1FE4 */ addiu  $a1, $zero, 0x1
 /* 1FE8 */ sw     $v0, 0x24($sp)
 /* 1FEC */ jalr   $t9
@@ -2346,7 +2346,7 @@ glabel WaterBaddie_func_203C
 /* 2110 */ nop
 /* 2114 */ swc1   $f8, 0x98($s1)
 .L2118:
-/* 2118 */ lw     $t9, GOT_func_800053B0($gp)
+/* 2118 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 211C */ mfc1   $a1, $f12
 /* 2120 */ lw     $a0, 0x3C($sp)
 /* 2124 */ jalr   $t9

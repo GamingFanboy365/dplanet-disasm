@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80069570
+/* libultra audio: runs the delay lines of the effect unit. */
+glabel n_alFxPull
     /* 6A170 80069570 27BDFF80 */  addiu      $sp, $sp, -0x80
     /* 6A174 80069574 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6A178 80069578 AFA40080 */  sw         $a0, 0x80($sp)
@@ -30,7 +31,7 @@ glabel func_80069570
     /* 6A1C0 800695C0 8FA40080 */  lw         $a0, 0x80($sp)
     /* 6A1C4 800695C4 8FA50084 */  lw         $a1, 0x84($sp)
     /* 6A1C8 800695C8 8FA60088 */  lw         $a2, 0x88($sp)
-    /* 6A1CC 800695CC 0C01D7C8 */  jal        func_80075F20
+    /* 6A1CC 800695CC 0C01D7C8 */  jal        n_alAuxBusPull
     /* 6A1D0 800695D0 27A70058 */   addiu     $a3, $sp, 0x58
     /* 6A1D4 800695D4 AFA2007C */  sw         $v0, 0x7C($sp)
     /* 6A1D8 800695D8 240C07C0 */  addiu      $t4, $zero, 0x7C0
@@ -81,7 +82,7 @@ glabel func_80069570
     /* 6A288 80069688 8DA60028 */  lw         $a2, 0x28($t5)
     /* 6A28C 8006968C 87A70070 */  lh         $a3, 0x70($sp)
     /* 6A290 80069690 01A02025 */  or         $a0, $t5, $zero
-    /* 6A294 80069694 0C01A9F8 */  jal        func_8006A7E0
+    /* 6A294 80069694 0C01A9F8 */  jal        _n_saveBuffer
     /* 6A298 80069698 AFAE0010 */   sw        $t6, 0x10($sp)
     /* 6A29C 8006969C AFA2007C */  sw         $v0, 0x7C($sp)
     /* 6A2A0 800696A0 8FAF0088 */  lw         $t7, 0x88($sp)
@@ -96,7 +97,7 @@ glabel func_80069570
     /* 6A2C4 800696C4 8F06002C */  lw         $a2, 0x2C($t8)
     /* 6A2C8 800696C8 24070930 */  addiu      $a3, $zero, 0x930
     /* 6A2CC 800696CC 03002025 */  or         $a0, $t8, $zero
-    /* 6A2D0 800696D0 0C01A9F8 */  jal        func_8006A7E0
+    /* 6A2D0 800696D0 0C01A9F8 */  jal        _n_saveBuffer
     /* 6A2D4 800696D4 AFA80010 */   sw        $t0, 0x10($sp)
     /* 6A2D8 800696D8 AFA2007C */  sw         $v0, 0x7C($sp)
   .L800696DC:
@@ -197,7 +198,7 @@ glabel func_80069570
     /* 6A444 80069844 8FA50054 */  lw         $a1, 0x54($sp)
     /* 6A448 80069848 8FA60068 */  lw         $a2, 0x68($sp)
     /* 6A44C 8006984C 87A70074 */  lh         $a3, 0x74($sp)
-    /* 6A450 80069850 0C01A97A */  jal        func_8006A5E8
+    /* 6A450 80069850 0C01A97A */  jal        _n_loadBuffer
     /* 6A454 80069854 AFA90014 */   sw        $t1, 0x14($sp)
     /* 6A458 80069858 AFA2007C */  sw         $v0, 0x7C($sp)
   .L8006985C:
@@ -206,7 +207,7 @@ glabel func_80069570
     /* 6A464 80069864 8FA5005C */  lw         $a1, 0x5C($sp)
     /* 6A468 80069868 8FA60054 */  lw         $a2, 0x54($sp)
     /* 6A46C 8006986C 87A70072 */  lh         $a3, 0x72($sp)
-    /* 6A470 80069870 0C01A8B4 */  jal        func_8006A2D0
+    /* 6A470 80069870 0C01A8B4 */  jal        _n_loadOutputBuffer
     /* 6A474 80069874 AFAB0010 */   sw        $t3, 0x10($sp)
     /* 6A478 80069878 AFA2007C */  sw         $v0, 0x7C($sp)
     /* 6A47C 8006987C 8FAE005C */  lw         $t6, 0x5C($sp)
@@ -244,7 +245,7 @@ glabel func_80069570
     /* 6A4FC 800698FC 8FA50054 */  lw         $a1, 0x54($sp)
     /* 6A500 80069900 8FA60064 */  lw         $a2, 0x64($sp)
     /* 6A504 80069904 87A70072 */  lh         $a3, 0x72($sp)
-    /* 6A508 80069908 0C01A9F8 */  jal        func_8006A7E0
+    /* 6A508 80069908 0C01A9F8 */  jal        _n_saveBuffer
     /* 6A50C 8006990C AFAB0010 */   sw        $t3, 0x10($sp)
     /* 6A510 80069910 AFA2007C */  sw         $v0, 0x7C($sp)
   .L80069914:
@@ -276,7 +277,7 @@ glabel func_80069570
     /* 6A578 80069978 8FA50054 */  lw         $a1, 0x54($sp)
     /* 6A57C 8006997C 8FA60068 */  lw         $a2, 0x68($sp)
     /* 6A580 80069980 87A70074 */  lh         $a3, 0x74($sp)
-    /* 6A584 80069984 0C01A9F8 */  jal        func_8006A7E0
+    /* 6A584 80069984 0C01A9F8 */  jal        _n_saveBuffer
     /* 6A588 80069988 AFAC0010 */   sw        $t4, 0x10($sp)
     /* 6A58C 8006998C AFA2007C */  sw         $v0, 0x7C($sp)
   .L80069990:
@@ -288,7 +289,7 @@ glabel func_80069570
     /* 6A5A4 800699A4 8FA50054 */  lw         $a1, 0x54($sp)
     /* 6A5A8 800699A8 87A60072 */  lh         $a2, 0x72($sp)
     /* 6A5AC 800699AC 8FA7007C */  lw         $a3, 0x7C($sp)
-    /* 6A5B0 800699B0 0C01AA6F */  jal        func_8006A9BC
+    /* 6A5B0 800699B0 0C01AA6F */  jal        _n_filterBuffer
     /* 6A5B4 800699B4 8D640020 */   lw        $a0, 0x20($t3)
     /* 6A5B8 800699B8 AFA2007C */  sw         $v0, 0x7C($sp)
   .L800699BC:
@@ -301,7 +302,7 @@ glabel func_80069570
     /* 6A5D4 800699D4 8FA50054 */  lw         $a1, 0x54($sp)
     /* 6A5D8 800699D8 8FA60064 */  lw         $a2, 0x64($sp)
     /* 6A5DC 800699DC 87A70072 */  lh         $a3, 0x72($sp)
-    /* 6A5E0 800699E0 0C01A9F8 */  jal        func_8006A7E0
+    /* 6A5E0 800699E0 0C01A9F8 */  jal        _n_saveBuffer
     /* 6A5E4 800699E4 AFAF0010 */   sw        $t7, 0x10($sp)
     /* 6A5E8 800699E8 AFA2007C */  sw         $v0, 0x7C($sp)
   .L800699EC:
@@ -450,7 +451,7 @@ glabel func_80069570
     /* 6A808 80069C08 24050001 */  addiu      $a1, $zero, 0x1
     /* 6A80C 80069C0C 87A70070 */  lh         $a3, 0x70($sp)
     /* 6A810 80069C10 01202025 */  or         $a0, $t1, $zero
-    /* 6A814 80069C14 0C01A97A */  jal        func_8006A5E8
+    /* 6A814 80069C14 0C01A97A */  jal        _n_loadBuffer
     /* 6A818 80069C18 AFAA0014 */   sw        $t2, 0x14($sp)
     /* 6A81C 80069C1C AFA2007C */  sw         $v0, 0x7C($sp)
     /* 6A820 80069C20 8FAE0088 */  lw         $t6, 0x88($sp)
@@ -558,9 +559,10 @@ glabel func_80069570
     /* 6A9A4 80069DA4 27BD0080 */  addiu      $sp, $sp, 0x80
     /* 6A9A8 80069DA8 03E00008 */  jr         $ra
     /* 6A9AC 80069DAC 00000000 */   nop
-endlabel func_80069570
+endlabel n_alFxPull
 
-glabel func_80069DB0
+/* libultra audio: changes a value of a delay line. */
+glabel n_alFxParamHdl
     /* 6A9B0 80069DB0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 6A9B4 80069DB4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6A9B8 80069DB8 AFA40030 */  sw         $a0, 0x30($sp)
@@ -742,7 +744,7 @@ glabel func_80069DB0
     /* 6AC54 8006A054 01EA7821 */  addu       $t7, $t7, $t2
     /* 6AC58 8006A058 000F78C0 */  sll        $t7, $t7, 3
     /* 6AC5C 8006A05C 018F4821 */  addu       $t1, $t4, $t7
-    /* 6AC60 8006A060 0C01AB39 */  jal        func_8006ACE4
+    /* 6AC60 8006A060 0C01AB39 */  jal        _n_init_lpfilter
     /* 6AC64 8006A064 8D240020 */   lw        $a0, 0x20($t1)
   .L8006A068:
     /* 6AC68 8006A068 10000001 */  b          .L8006A070
@@ -909,9 +911,10 @@ glabel func_80069DB0
     /* 6AEC4 8006A2C4 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 6AEC8 8006A2C8 03E00008 */  jr         $ra
     /* 6AECC 8006A2CC 00000000 */   nop
-endlabel func_80069DB0
+endlabel n_alFxParamHdl
 
-glabel func_8006A2D0
+/* libultra audio: reads a delay line, with chorus resampling. */
+glabel _n_loadOutputBuffer
     /* 6AED0 8006A2D0 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 6AED4 8006A2D4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6AED8 8006A2D8 AFA40058 */  sw         $a0, 0x58($sp)
@@ -935,7 +938,7 @@ glabel func_8006A2D0
     /* 6AF20 8006A320 014B6023 */  subu       $t4, $t2, $t3
     /* 6AF24 8006A324 AFAC0030 */  sw         $t4, 0x30($sp)
     /* 6AF28 8006A328 8FA4005C */  lw         $a0, 0x5C($sp)
-    /* 6AF2C 8006A32C 0C01AAAF */  jal        func_8006AABC
+    /* 6AF2C 8006A32C 0C01AAAF */  jal        _n_doModFunc
     /* 6AF30 8006A330 8FA5002C */   lw        $a1, 0x2C($sp)
     /* 6AF34 8006A334 E7A00038 */  swc1       $f0, 0x38($sp)
     /* 6AF38 8006A338 8FAD0030 */  lw         $t5, 0x30($sp)
@@ -1017,7 +1020,7 @@ glabel func_8006A2D0
     /* 6B068 8006A468 8FA50060 */  lw         $a1, 0x60($sp)
     /* 6B06C 8006A46C 8FA70048 */  lw         $a3, 0x48($sp)
     /* 6B070 8006A470 014C3023 */  subu       $a2, $t2, $t4
-    /* 6B074 8006A474 0C01A97A */  jal        func_8006A5E8
+    /* 6B074 8006A474 0C01A97A */  jal        _n_loadBuffer
     /* 6B078 8006A478 AFAF0014 */   sw        $t7, 0x14($sp)
     /* 6B07C 8006A47C AFA20054 */  sw         $v0, 0x54($sp)
     /* 6B080 8006A480 3C014700 */  lui        $at, (0x47000000 >> 16)
@@ -1100,7 +1103,7 @@ glabel func_8006A2D0
     /* 6B1B0 8006A5B0 8FA50060 */  lw         $a1, 0x60($sp)
     /* 6B1B4 8006A5B4 8FA60044 */  lw         $a2, 0x44($sp)
     /* 6B1B8 8006A5B8 8FA70064 */  lw         $a3, 0x64($sp)
-    /* 6B1BC 8006A5BC 0C01A97A */  jal        func_8006A5E8
+    /* 6B1BC 8006A5BC 0C01A97A */  jal        _n_loadBuffer
     /* 6B1C0 8006A5C0 AFAA0014 */   sw        $t2, 0x14($sp)
     /* 6B1C4 8006A5C4 AFA20054 */  sw         $v0, 0x54($sp)
   .L8006A5C8:
@@ -1113,9 +1116,10 @@ glabel func_8006A2D0
     /* 6B1DC 8006A5DC 27BD0058 */  addiu      $sp, $sp, 0x58
     /* 6B1E0 8006A5E0 03E00008 */  jr         $ra
     /* 6B1E4 8006A5E4 00000000 */   nop
-endlabel func_8006A2D0
+endlabel _n_loadOutputBuffer
 
-glabel func_8006A5E8
+/* libultra audio: load commands from the ring buffer of the effect. */
+glabel _n_loadBuffer
     /* 6B1E8 8006A5E8 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 6B1EC 8006A5EC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6B1F0 8006A5F0 AFA40038 */  sw         $a0, 0x38($sp)
@@ -1246,9 +1250,10 @@ glabel func_8006A5E8
     /* 6B3D4 8006A7D4 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 6B3D8 8006A7D8 03E00008 */  jr         $ra
     /* 6B3DC 8006A7DC 00000000 */   nop
-endlabel func_8006A5E8
+endlabel _n_loadBuffer
 
-glabel func_8006A7E0
+/* libultra audio: save commands to the ring buffer of the effect. */
+glabel _n_saveBuffer
     /* 6B3E0 8006A7E0 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 6B3E4 8006A7E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6B3E8 8006A7E8 AFA40038 */  sw         $a0, 0x38($sp)
@@ -1372,9 +1377,10 @@ glabel func_8006A7E0
     /* 6B5B0 8006A9B0 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 6B5B4 8006A9B4 03E00008 */  jr         $ra
     /* 6B5B8 8006A9B8 00000000 */   nop
-endlabel func_8006A7E0
+endlabel _n_saveBuffer
 
-glabel func_8006A9BC
+/* libultra audio: low-pass command for a delay line. */
+glabel _n_filterBuffer
     /* 6B5BC 8006A9BC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 6B5C0 8006A9C0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6B5C4 8006A9C4 AFA40028 */  sw         $a0, 0x28($sp)
@@ -1440,9 +1446,10 @@ glabel func_8006A9BC
     /* 6B6B0 8006AAB0 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 6B6B4 8006AAB4 03E00008 */  jr         $ra
     /* 6B6B8 8006AAB8 00000000 */   nop
-endlabel func_8006A9BC
+endlabel _n_filterBuffer
 
-glabel func_8006AABC
+/* libultra audio: triangle wave of the chorus. */
+glabel _n_doModFunc
     /* 6B6BC 8006AABC 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 6B6C0 8006AAC0 44853000 */  mtc1       $a1, $f6
     /* 6B6C4 8006AAC4 C4840010 */  lwc1       $f4, 0x10($a0)
@@ -1496,9 +1503,10 @@ glabel func_8006AABC
   .L8006AB78:
     /* 6B778 8006AB78 03E00008 */  jr         $ra
     /* 6B77C 8006AB7C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8006AABC
+endlabel _n_doModFunc
 
-glabel func_8006AB80
+/* Coefficients of a resonant low-pass filter from frequency and resonance. */
+glabel amCalcFilter
     /* 6B780 8006AB80 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 6B784 8006AB84 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6B788 8006AB88 AFA60030 */  sw         $a2, 0x30($sp)
@@ -1525,7 +1533,7 @@ glabel func_8006AB80
     /* 6B7D8 8006ABD8 C7A8002C */  lwc1       $f8, 0x2C($sp)
     /* 6B7DC 8006ABDC C7AE0028 */  lwc1       $f14, 0x28($sp)
     /* 6B7E0 8006ABE0 46044302 */  mul.s      $f12, $f8, $f4
-    /* 6B7E4 8006ABE4 0C01D904 */  jal        func_80076410
+    /* 6B7E4 8006ABE4 0C01D904 */  jal        amAtan2
     /* 6B7E8 8006ABE8 00000000 */   nop
     /* 6B7EC 8006ABEC E7A00024 */  swc1       $f0, 0x24($sp)
     /* 6B7F0 8006ABF0 C7AA0024 */  lwc1       $f10, 0x24($sp)
@@ -1590,9 +1598,10 @@ glabel func_8006AB80
     /* 6B8D8 8006ACD8 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 6B8DC 8006ACDC 03E00008 */  jr         $ra
     /* 6B8E0 8006ACE0 00000000 */   nop
-endlabel func_8006AB80
+endlabel amCalcFilter
 
-glabel func_8006ACE4
+/* libultra audio: table of the one-pole low-pass filter. */
+glabel _n_init_lpfilter
     /* 6B8E4 8006ACE4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 6B8E8 8006ACE8 848E0000 */  lh         $t6, 0x0($a0)
     /* 6B8EC 8006ACEC 3C014680 */  lui        $at, (0x46800000 >> 16)
@@ -1681,9 +1690,10 @@ glabel func_8006ACE4
   .L8006AE2C:
     /* 6BA2C 8006AE2C 03E00008 */  jr         $ra
     /* 6BA30 8006AE30 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8006ACE4
+endlabel _n_init_lpfilter
 
-glabel func_8006AE34
+/* Semitones to pitch ratio, by repeated multiplication with 1.0594. */
+glabel amSemitonesToRatio
     /* 6BA34 8006AE34 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 6BA38 8006AE38 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* 6BA3C 8006AE3C 44812000 */  mtc1       $at, $f4
@@ -1726,9 +1736,10 @@ glabel func_8006AE34
   .L8006AEBC:
     /* 6BABC 8006AEBC 03E00008 */  jr         $ra
     /* 6BAC0 8006AEC0 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8006AE34
+endlabel amSemitonesToRatio
 
-glabel func_8006AEC4
+/* Fills the table of a resonant filter for the sound chip. */
+glabel amSetFilter
     /* 6BAC4 8006AEC4 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 6BAC8 8006AEC8 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6BACC 8006AECC AFA40040 */  sw         $a0, 0x40($sp)
@@ -1766,7 +1777,7 @@ glabel func_8006AEC4
     /* 6BB44 8006AF44 46128103 */  div.s      $f4, $f16, $f18
     /* 6BB48 8006AF48 46083380 */  add.s      $f14, $f6, $f8
     /* 6BB4C 8006AF4C 44062000 */  mfc1       $a2, $f4
-    /* 6BB50 8006AF50 0C01AAE0 */  jal        func_8006AB80
+    /* 6BB50 8006AF50 0C01AAE0 */  jal        amCalcFilter
     /* 6BB54 8006AF54 00000000 */   nop
     /* 6BB58 8006AF58 240E0003 */  addiu      $t6, $zero, 0x3
     /* 6BB5C 8006AF5C AFAE003C */  sw         $t6, 0x3C($sp)
@@ -1857,9 +1868,10 @@ glabel func_8006AEC4
     /* 6BCA4 8006B0A4 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 6BCA8 8006B0A8 03E00008 */  jr         $ra
     /* 6BCAC 8006B0AC 00000000 */   nop
-endlabel func_8006AEC4
+endlabel amSetFilter
 
-glabel func_8006B0B0
+/* libultra audio: creates the delay lines of an effect type. */
+glabel n_alFxNew
     /* 6BCB0 8006B0B0 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 6BCB4 8006B0B4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6BCB8 8006B0B8 AFA40038 */  sw         $a0, 0x38($sp)
@@ -2214,7 +2226,7 @@ glabel func_8006B0B0
     /* 6C208 8006B608 25590001 */  addiu      $t9, $t2, 0x1
     /* 6C20C 8006B60C A7B90034 */  sh         $t9, 0x34($sp)
     /* 6C210 8006B610 8FAC0028 */  lw         $t4, 0x28($sp)
-    /* 6C214 8006B614 0C01AB39 */  jal        func_8006ACE4
+    /* 6C214 8006B614 0C01AB39 */  jal        _n_init_lpfilter
     /* 6C218 8006B618 8D840020 */   lw        $a0, 0x20($t4)
     /* 6C21C 8006B61C 10000006 */  b          .L8006B638
     /* 6C220 8006B620 00000000 */   nop
@@ -2242,9 +2254,10 @@ glabel func_8006B0B0
     /* 6C268 8006B668 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 6C26C 8006B66C 03E00008 */  jr         $ra
     /* 6C270 8006B670 00000000 */   nop
-endlabel func_8006B0B0
+endlabel n_alFxNew
 
-glabel func_8006B674
+/* libultra audio: sets the start values of a hardware voice. */
+glabel alN_PVoiceNew
     /* 6C274 8006B674 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6C278 8006B678 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 6C27C 8006B67C AFA40020 */  sw         $a0, 0x20($sp)
@@ -2379,6 +2392,6 @@ glabel func_8006B674
     /* 6C47C 8006B87C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6C480 8006B880 03E00008 */  jr         $ra
     /* 6C484 8006B884 00000000 */   nop
-endlabel func_8006B674
+endlabel alN_PVoiceNew
     /* 6C488 8006B888 00000000 */  nop
     /* 6C48C 8006B88C 00000000 */  nop

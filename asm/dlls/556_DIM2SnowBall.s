@@ -15,27 +15,27 @@ dll_export DIM2SnowBall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800211B4, 0x10
+got_import objFindByPlacementId, 0x10
 got_import D_8008C950, 0x14
-got_import func_80004C5C, 0x18
-got_import func_80004CE8, 0x1C
-got_import func_80005094, 0x20
+got_import curveEvalHermite, 0x18
+got_import curveCoefHermite, 0x1C
+got_import curveMoveInit, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_80022338, 0x2C
+got_import objDelete, 0x2C
 got_import D_8008C958, 0x30
-got_import func_800239C0, 0x34
-got_import func_80059C40, 0x38
-got_import func_800053B0, 0x3C
+got_import objMove, 0x34
+got_import hitLinesMove, 0x38
+got_import curveMoveAdvance, 0x3C
 got_import arctan2f, 0x40
 got_import D_8008C960, 0x44
-got_import func_800147EC, 0x48
-got_import func_80057F1C, 0x4C
-got_import func_80023914, 0x50
-got_import func_8001621C, 0x54
+got_import bitTableGet, 0x48
+got_import hitTrackGetHeights, 0x4C
+got_import objGetPlayer, 0x50
+got_import vec3fDistance, 0x54
 got_import func_80036F6C, 0x58
-got_import func_80035000, 0x5C
-got_import func_80021150, 0x60
+got_import objDrawModel, 0x5C
+got_import objGetList, 0x60
 dll_gp_relocs
     .word DIM2SnowBall_setup
     .word DIM2SnowBall_control
@@ -92,7 +92,7 @@ glabel DIM2SnowBall_setup
 /* 0094 */ mul.s  $f8, $f4, $f6
 /* 0098 */ swc1   $f8, 0x2C($t5)
 .L9C:
-/* 009C */ lw     $t9, GOT_func_800211B4($gp)
+/* 009C */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 00A0 */ lw     $a0, 0xA0($v1)
 /* 00A4 */ sw     $a2, 0x28($sp)
 /* 00A8 */ jalr   $t9
@@ -174,12 +174,12 @@ glabel DIM2SnowBall_control
 /* 01B8 */ lw     $gp, 0x38($sp)
 /* 01BC */ sw     $v0, 0x90($s1)
 /* 01C0 */ sw     $zero, 0x80($s1)
-/* 01C4 */ lw     $t0, GOT_func_80004C5C($gp)
-/* 01C8 */ lw     $t1, GOT_func_80004CE8($gp)
+/* 01C4 */ lw     $t0, GOT_curveEvalHermite($gp)
+/* 01C8 */ lw     $t1, GOT_curveCoefHermite($gp)
 /* 01CC */ or     $a0, $s1, $zero
 /* 01D0 */ sw     $t0, 0x94($s1)
 /* 01D4 */ sw     $t1, 0x98($s1)
-/* 01D8 */ lw     $t9, GOT_func_80005094($gp)
+/* 01D8 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lbu    $t3, 0xB0($s1)
@@ -274,7 +274,7 @@ glabel DIM2SnowBall_control
 /* 033C */ lw     $gp, 0x38($sp)
 /* 0340 */ bnez   $t6, .L35C
 /* 0344 */ nop
-/* 0348 */ lw     $t9, GOT_func_80022338($gp)
+/* 0348 */ lw     $t9, GOT_objDelete($gp)
 /* 034C */ or     $a0, $s0, $zero
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
@@ -285,7 +285,7 @@ glabel DIM2SnowBall_control
 /* 0364 */ lwc1   $f16, 0x28($s0)
 /* 0368 */ lwc1   $f0, 0x0($v0)
 /* 036C */ lwc1   $f4, 0x2C($s0)
-/* 0370 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0370 */ lw     $t9, GOT_objMove($gp)
 /* 0374 */ mul.s  $f10, $f8, $f0
 /* 0378 */ or     $a0, $s0, $zero
 /* 037C */ mul.s  $f18, $f16, $f0
@@ -320,7 +320,7 @@ glabel DIM2SnowBall_control
 /* 03EC */ swc1   $f8, 0x28($s0)
 /* 03F0 */ lwc1   $f0, 0x0($v0)
 /* 03F4 */ lwc1   $f4, 0x28($s0)
-/* 03F8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 03F8 */ lw     $t9, GOT_objMove($gp)
 /* 03FC */ mul.s  $f6, $f18, $f0
 /* 0400 */ nop
 /* 0404 */ mul.s  $f8, $f4, $f0
@@ -334,7 +334,7 @@ glabel DIM2SnowBall_control
 /* 0424 */ lw     $gp, 0x38($sp)
 /* 0428 */ addiu  $t8, $zero, 0x8
 /* 042C */ addiu  $t7, $zero, -0x1
-/* 0430 */ lw     $t9, GOT_func_80059C40($gp)
+/* 0430 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0434 */ sw     $t7, 0x1C($sp)
 /* 0438 */ sw     $t8, 0x18($sp)
 /* 043C */ addiu  $a0, $s0, 0x80
@@ -364,7 +364,7 @@ glabel DIM2SnowBall_control
 /* 049C */ b      .L684
 /* 04A0 */ swc1   $f6, 0x2C($s0)
 .L4A4:
-/* 04A4 */ lw     $t9, GOT_func_800053B0($gp)
+/* 04A4 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 04A8 */ lui    $a1, 0x4006
 /* 04AC */ ori    $a1, $a1, 0x6666
 /* 04B0 */ jalr   $t9
@@ -416,7 +416,7 @@ glabel DIM2SnowBall_control
 /* 0568 */ lw     $t4, 0x80($sp)
 /* 056C */ beql   $t4, $zero, .L58C
 /* 0570 */ lw     $t9, 0x10($s1)
-/* 0574 */ lw     $t9, GOT_func_80022338($gp)
+/* 0574 */ lw     $t9, GOT_objDelete($gp)
 /* 0578 */ or     $a0, $s0, $zero
 /* 057C */ jalr   $t9
 /* 0580 */ nop
@@ -430,7 +430,7 @@ glabel DIM2SnowBall_control
 /* 059C */ lbu    $t7, 0x0($t8)
 /* 05A0 */ bnel   $t7, $at, .L688
 /* 05A4 */ lbu    $t5, 0x36($s0)
-/* 05A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05AC */ addiu  $a0, $zero, 0x288
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
@@ -441,7 +441,7 @@ glabel DIM2SnowBall_control
 /* 05C8 */ or     $a0, $s0, $zero
 /* 05CC */ ori    $t0, $t1, 0x2
 /* 05D0 */ sb     $t0, 0xB0($s1)
-/* 05D4 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 05D4 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 05D8 */ lw     $a3, 0x14($s0)
 /* 05DC */ lw     $a2, 0x10($s0)
 /* 05E0 */ lw     $a1, 0xC($s0)
@@ -508,13 +508,13 @@ glabel DIM2SnowBall_control
 /* 06BC */ sw     $v1, 0x40($v0)
 /* 06C0 */ sw     $v1, 0x44($v0)
 .L6C4:
-/* 06C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 06C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $gp, 0x38($sp)
 /* 06D4 */ addiu  $a0, $s0, 0x18
 /* 06D8 */ addiu  $a1, $v0, 0x18
-/* 06DC */ lw     $t9, GOT_func_8001621C($gp)
+/* 06DC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lui    $at, 0x43C8
@@ -584,7 +584,7 @@ glabel DIM2SnowBall_print
 /* 07CC */ lw     $gp, 0x20($sp)
 /* 07D0 */ lui    $at, 0x3F80
 /* 07D4 */ mtc1   $at, $f4
-/* 07D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 07D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 07DC */ lw     $t7, 0x38($sp)
 /* 07E0 */ lw     $a0, 0x28($sp)
 /* 07E4 */ lw     $a1, 0x2C($sp)
@@ -629,7 +629,7 @@ glabel DIM2SnowBall_func_844
 /* 0850 */ addiu  $sp, $sp, -0x38
 /* 0854 */ sw     $ra, 0x1C($sp)
 /* 0858 */ sw     $gp, 0x18($sp)
-/* 085C */ lw     $t9, GOT_func_80021150($gp)
+/* 085C */ lw     $t9, GOT_objGetList($gp)
 /* 0860 */ addiu  $a0, $sp, 0x34
 /* 0864 */ addiu  $a1, $sp, 0x30
 /* 0868 */ jalr   $t9

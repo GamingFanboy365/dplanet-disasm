@@ -17,16 +17,16 @@ dll_header_end
 dll_got
 got_import menuSet, 0x10
 got_import D_8008CA24, 0x14
-got_import func_80023914, 0x18
-got_import func_80016298, 0x1C
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceXZ, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_objfsa, 0x24
-got_import func_80032A08, 0x28
-got_import func_80035000, 0x2C
+got_import objBlinkEyes, 0x28
+got_import objDrawModel, 0x2C
 got_import mtxfFromTransform, 0x30
 got_import mtxfTransformPoint, 0x34
-got_import func_8004D844, 0x38
-got_import func_80023D30, 0x3C
+got_import shadowSetPosition, 0x38
+got_import objSetAnim, 0x3C
 dll_gp_relocs
     .word WCQueenEarthWal_func_0
     .word WCQueenEarthWal_ctor
@@ -159,14 +159,14 @@ glabel WCQueenEarthWal_control
 /* 01A0 */ sw     $ra, 0x2C($sp)
 /* 01A4 */ sw     $gp, 0x28($sp)
 /* 01A8 */ sw     $s0, 0x20($sp)
-/* 01AC */ lw     $t9, GOT_func_80023914($gp)
+/* 01AC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01B0 */ lw     $s0, 0xB8($s1)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lw     $gp, 0x28($sp)
 /* 01C0 */ addiu  $a0, $s1, 0x18
 /* 01C4 */ addiu  $a1, $v0, 0x18
-/* 01C8 */ lw     $t9, GOT_func_80016298($gp)
+/* 01C8 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x28($sp)
@@ -201,7 +201,7 @@ glabel WCQueenEarthWal_control
 /* 0248 */ lw     $gp, 0x28($sp)
 /* 024C */ or     $a0, $s1, $zero
 /* 0250 */ addiu  $a1, $s0, 0x804
-/* 0254 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0254 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0258 */ jalr   $t9
 /* 025C */ nop
 /* 0260 */ lw     $gp, 0x28($sp)
@@ -236,7 +236,7 @@ glabel WCQueenEarthWal_print
 /* 02BC */ lw     $t7, 0x40($sp)
 /* 02C0 */ beqz   $t6, .L314
 /* 02C4 */ lui    $at, 0x3F80
-/* 02C8 */ lw     $t9, GOT_func_80035000($gp)
+/* 02C8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02CC */ mtc1   $at, $f4
 /* 02D0 */ sw     $t7, 0x10($sp)
 /* 02D4 */ sw     $v0, 0x2C($sp)
@@ -328,7 +328,7 @@ glabel WCQueenEarthWal_func_358
 /* 03FC */ lw     $gp, 0x28($sp)
 /* 0400 */ or     $a0, $s0, $zero
 /* 0404 */ lw     $a1, 0x3C($sp)
-/* 0408 */ lw     $t9, GOT_func_8004D844($gp)
+/* 0408 */ lw     $t9, GOT_shadowSetPosition($gp)
 /* 040C */ lw     $a2, 0x38($sp)
 /* 0410 */ lw     $a3, 0x34($sp)
 /* 0414 */ jalr   $t9
@@ -361,7 +361,7 @@ glabel WCQueenEarthWal_func_44C
 /* 0470 */ lb     $t7, 0x272($t6)
 /* 0474 */ beql   $t7, $zero, .L4A8
 /* 0478 */ or     $v0, $zero, $zero
-/* 047C */ lw     $t9, GOT_func_80023D30($gp)
+/* 047C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0480 */ addiu  $a1, $zero, 0x1C
 /* 0484 */ addiu  $a2, $zero, 0x0
 /* 0488 */ jalr   $t9

@@ -15,14 +15,14 @@ dll_export CFTreasureDoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_800323C4, 0x1C
-got_import func_80014670, 0x20
+got_import objFindNearestById, 0x1C
+got_import bitTableSet, 0x20
 got_import D_8008C950, 0x24
-got_import func_80010D50, 0x28
-got_import func_80035000, 0x2C
+got_import joyGetPressed, 0x28
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word CFTreasureDoor_setup
     .word CFTreasureDoor_control
@@ -54,7 +54,7 @@ glabel CFTreasureDoor_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ lw     $t6, 0xB8($s0)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ sw     $t6, 0x24($sp)
 /* 0048 */ lh     $a0, 0x1A($a1)
 /* 004C */ jalr   $t9
@@ -102,14 +102,14 @@ glabel CFTreasureDoor_setup
 /* 00E8 */ lwc1   $f8, 0x4($t1)
 /* 00EC */ mul.s  $f6, $f0, $f8
 /* 00F0 */ swc1   $f6, 0x8($s0)
-/* 00F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $t2, 0x24($sp)
 /* 0104 */ lw     $gp, 0x18($sp)
 /* 0108 */ or     $a0, $s0, $zero
 /* 010C */ sb     $v0, 0x0($t2)
-/* 0110 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0110 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0114 */ or     $a1, $zero, $zero
 /* 0118 */ or     $a2, $zero, $zero
 /* 011C */ jalr   $t9
@@ -185,7 +185,7 @@ glabel CFTreasureDoor_control
 /* 021C */ beql   $t6, $zero, .L274
 /* 0220 */ lw     $t8, 0x3C($sp)
 /* 0224 */ lw     $at, GOT_ro($gp)
-/* 0228 */ lw     $t9, GOT_func_800323C4($gp)
+/* 0228 */ lw     $t9, GOT_objFindNearestById($gp)
 /* 022C */ addiu  $a1, $zero, 0xE6
 /* 0230 */ lwc1   $f6, %lo(ro_4)($at)
 /* 0234 */ addiu  $a2, $sp, 0x28
@@ -196,7 +196,7 @@ glabel CFTreasureDoor_control
 /* 0248 */ lw     $t7, 0xE0($v0)
 /* 024C */ beql   $t7, $zero, .L274
 /* 0250 */ lw     $t8, 0x3C($sp)
-/* 0254 */ lw     $t9, GOT_func_80014670($gp)
+/* 0254 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0258 */ addiu  $a0, $zero, 0x477
 /* 025C */ addiu  $a1, $zero, 0x1
 /* 0260 */ jalr   $t9
@@ -212,7 +212,7 @@ glabel CFTreasureDoor_control
 /* 0280 */ lbu    $t1, 0x0($t1)
 /* 0284 */ addu   $t9, $t0, $t1
 /* 0288 */ sw     $t9, 0x4($t8)
-/* 028C */ lw     $t9, GOT_func_800147EC($gp)
+/* 028C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0290 */ sw     $zero, 0x30($sp)
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
@@ -246,7 +246,7 @@ glabel CFTreasureDoor_control
 /* 0304 */ mflo   $t9
 /* 0308 */ sw     $t9, 0x2C($sp)
 /* 030C */ sll    $t8, $t9, 1
-/* 0310 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0310 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0314 */ addu   $t3, $t8, $t2
 /* 0318 */ lh     $a0, 0x0($t3)
 /* 031C */ jalr   $t9
@@ -257,7 +257,7 @@ glabel CFTreasureDoor_control
 /* 0330 */ addiu  $t5, $t4, 0x1
 /* 0334 */ sw     $t5, 0x30($sp)
 .L338:
-/* 0338 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0338 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 033C */ or     $a0, $zero, $zero
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
@@ -271,7 +271,7 @@ glabel CFTreasureDoor_control
 /* 0364 */ addiu  $t1, $t1, %lo(data_0)
 /* 0368 */ addu   $t9, $t0, $t1
 /* 036C */ lh     $a0, 0x0($t9)
-/* 0370 */ lw     $t9, GOT_func_80014670($gp)
+/* 0370 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0374 */ jalr   $t9
 /* 0378 */ nop
 /* 037C */ lw     $gp, 0x18($sp)
@@ -281,7 +281,7 @@ glabel CFTreasureDoor_control
 /* 0388 */ lbu    $t2, 0x1($t8)
 /* 038C */ beql   $t2, $at, .L470
 /* 0390 */ lw     $ra, 0x1C($sp)
-/* 0394 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0394 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0398 */ or     $a0, $s0, $zero
 /* 039C */ or     $a1, $zero, $zero
 /* 03A0 */ jalr   $t9
@@ -292,7 +292,7 @@ glabel CFTreasureDoor_control
 /* 03B4 */ sll    $t4, $t3, 8
 /* 03B8 */ sw     $t4, 0x0($v0)
 .L3BC:
-/* 03BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 03C0 */ addiu  $a0, $zero, 0x30A
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
@@ -309,7 +309,7 @@ glabel CFTreasureDoor_control
 /* 03F0 */ bnel   $t0, $at, .L470
 /* 03F4 */ lw     $ra, 0x1C($sp)
 /* 03F8 */ lw     $at, GOT_ro($gp)
-/* 03FC */ lw     $t9, GOT_func_800323C4($gp)
+/* 03FC */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0400 */ addiu  $a1, $zero, 0xE6
 /* 0404 */ lwc1   $f8, %lo(ro_8)($at)
 /* 0408 */ addiu  $a2, $sp, 0x28
@@ -366,7 +366,7 @@ glabel CFTreasureDoor_print
 /* 04AC */ lui    $at, 0x3F80
 /* 04B0 */ beql   $t6, $zero, .L4D4
 /* 04B4 */ lw     $ra, 0x24($sp)
-/* 04B8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04B8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04BC */ mtc1   $at, $f18
 /* 04C0 */ sw     $t7, 0x10($sp)
 /* 04C4 */ jalr   $t9

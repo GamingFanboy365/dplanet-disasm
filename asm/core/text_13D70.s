@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80013170
+/* gameInit, then one tick after another for ever. */
+glabel mainLoop
     /* 13D70 80013170 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 13D74 80013174 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 13D78 80013178 AFB10018 */  sw         $s1, 0x18($sp)
@@ -20,12 +21,12 @@ glabel func_80013170
     /* 13D98 80013198 26310318 */  addiu      $s1, $s1, %lo(osMemSize)
     /* 13D9C 8001319C 3C100080 */  lui        $s0, (0x800000 >> 16)
   .L800131A0:
-    /* 13DA0 800131A0 0C00516B */  jal        func_800145AC
+    /* 13DA0 800131A0 0C00516B */  jal        mainCheckDevCart
     /* 13DA4 800131A4 00000000 */   nop
     /* 13DA8 800131A8 8E2E0000 */  lw         $t6, 0x0($s1)
     /* 13DAC 800131AC 120E0005 */  beq        $s0, $t6, .L800131C4
     /* 13DB0 800131B0 00000000 */   nop
-    /* 13DB4 800131B4 0C004EC1 */  jal        func_80013B04
+    /* 13DB4 800131B4 0C004EC1 */  jal        mainTickNoExpansion
     /* 13DB8 800131B8 00000000 */   nop
     /* 13DBC 800131BC 10000003 */  b          .L800131CC
     /* 13DC0 800131C0 00000000 */   nop
@@ -33,7 +34,7 @@ glabel func_80013170
     /* 13DC4 800131C4 0C004DED */  jal        mainGameTick
     /* 13DC8 800131C8 00000000 */   nop
   .L800131CC:
-    /* 13DCC 800131CC 0C00044C */  jal        func_80001130
+    /* 13DCC 800131CC 0C00044C */  jal        mainCountFrame
     /* 13DD0 800131D0 00000000 */   nop
     /* 13DD4 800131D4 1000FFF2 */  b          .L800131A0
     /* 13DD8 800131D8 00000000 */   nop
@@ -47,7 +48,7 @@ glabel func_80013170
     /* 13DF8 800131F8 8FB10018 */  lw         $s1, 0x18($sp)
     /* 13DFC 800131FC 03E00008 */  jr         $ra
     /* 13E00 80013200 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_80013170
+endlabel mainLoop
 
 /* One-time set-up of every subsystem, then load the permanent engine DLLs. */
 glabel gameInit
@@ -88,7 +89,7 @@ glabel gameInit
     /* 13E84 80013284 3C04800B */  lui        $a0, %hi(D_800AE6B8)
     /* 13E88 80013288 0C00DFC7 */  jal        rcpInitGfxTask
     /* 13E8C 8001328C 2484E6B8 */   addiu     $a0, $a0, %lo(D_800AE6B8)
-    /* 13E90 80013290 0C005113 */  jal        func_8001444C
+    /* 13E90 80013290 0C005113 */  jal        mainAllocDrawBuffers
     /* 13E94 80013294 00000000 */   nop
     /* 13E98 80013298 3C02800B */  lui        $v0, %hi(D_800B09C1)
     /* 13E9C 8001329C 300F00FF */  andi       $t7, $zero, 0xFF
@@ -99,7 +100,7 @@ glabel gameInit
     /* 13EB0 800132B0 0338C821 */  addu       $t9, $t9, $t8
     /* 13EB4 800132B4 8F39E678 */  lw         $t9, %lo(D_800AE678)($t9)
     /* 13EB8 800132B8 3C01800B */  lui        $at, %hi(D_800AE680)
-    /* 13EBC 800132BC 0C0040A1 */  jal        func_80010284
+    /* 13EBC 800132BC 0C0040A1 */  jal        joyInitPads
     /* 13EC0 800132C0 AC39E680 */   sw        $t9, %lo(D_800AE680)($at)
     /* 13EC4 800132C4 3C018009 */  lui        $at, %hi(D_8008C948)
     /* 13EC8 800132C8 3C04800B */  lui        $a0, %hi(D_800AE6B8)
@@ -107,37 +108,37 @@ glabel gameInit
     /* 13ED0 800132D0 0C00411B */  jal        joyInit
     /* 13ED4 800132D4 2484E6B8 */   addiu     $a0, $a0, %lo(D_800AE6B8)
     /* 13ED8 800132D8 3C04800B */  lui        $a0, %hi(D_800AE6B8)
-    /* 13EDC 800132DC 0C00DD08 */  jal        func_80037420
+    /* 13EDC 800132DC 0C00DD08 */  jal        crashInit
     /* 13EE0 800132E0 2484E6B8 */   addiu     $a0, $a0, %lo(D_800AE6B8)
-    /* 13EE4 800132E4 0C00F324 */  jal        func_8003CC90
+    /* 13EE4 800132E4 0C00F324 */  jal        texInit
     /* 13EE8 800132E8 00000000 */   nop
-    /* 13EEC 800132EC 0C0107A1 */  jal        func_80041E84
+    /* 13EEC 800132EC 0C0107A1 */  jal        trackInit
     /* 13EF0 800132F0 00000000 */   nop
-    /* 13EF4 800132F4 0C007340 */  jal        func_8001CD00
+    /* 13EF4 800132F4 0C007340 */  jal        lightInit
     /* 13EF8 800132F8 00000000 */   nop
-    /* 13EFC 800132FC 0C005F08 */  jal        func_80017C20
+    /* 13EFC 800132FC 0C005F08 */  jal        modelInit
     /* 13F00 80013300 00000000 */   nop
     /* 13F04 80013304 0C002F10 */  jal        dllInit
     /* 13F08 80013308 00000000 */   nop
-    /* 13F0C 8001330C 0C008154 */  jal        func_80020550
+    /* 13F0C 8001330C 0C008154 */  jal        objInit
     /* 13F10 80013310 00000000 */   nop
-    /* 13F14 80013314 0C0182A0 */  jal        func_80060A80
+    /* 13F14 80013314 0C0182A0 */  jal        diPrintfInit
     /* 13F18 80013318 00000000 */   nop
-    /* 13F1C 8001331C 0C014CC0 */  jal        func_80053300
+    /* 13F1C 8001331C 0C014CC0 */  jal        hitTrackInit
     /* 13F20 80013320 00000000 */   nop
-    /* 13F24 80013324 0C01351C */  jal        func_8004D470
+    /* 13F24 80013324 0C01351C */  jal        shadowInit
     /* 13F28 80013328 00000000 */   nop
-    /* 13F2C 8001332C 0C0171E0 */  jal        func_8005C780
+    /* 13F2C 8001332C 0C0171E0 */  jal        footprintInit
     /* 13F30 80013330 00000000 */   nop
     /* 13F34 80013334 0C0031A0 */  jal        fontLoadAll
     /* 13F38 80013338 00000000 */   nop
-    /* 13F3C 8001333C 0C003CE0 */  jal        func_8000F380
+    /* 13F3C 8001333C 0C003CE0 */  jal        menuInit
     /* 13F40 80013340 00000000 */   nop
     /* 13F44 80013344 3C04800B */  lui        $a0, %hi(D_800AE6B8)
     /* 13F48 80013348 2484E6B8 */  addiu      $a0, $a0, %lo(D_800AE6B8)
-    /* 13F4C 8001334C 0C0045C8 */  jal        func_80011720
+    /* 13F4C 8001334C 0C0045C8 */  jal        amInit
     /* 13F50 80013350 2405000E */   addiu     $a1, $zero, 0xE
-    /* 13F54 80013354 0C0119DB */  jal        func_8004676C
+    /* 13F54 80013354 0C0119DB */  jal        mapInitWorld
     /* 13F58 80013358 00000000 */   nop
     /* 13F5C 8001335C 3C088000 */  lui        $t0, %hi(osMemSize)
     /* 13F60 80013360 8D080318 */  lw         $t0, %lo(osMemSize)($t0)
@@ -329,8 +330,8 @@ glabel gameInit
     /* 14244 80013644 24040038 */  addiu      $a0, $zero, 0x38
     /* 14248 80013648 0C002F81 */  jal        dllLoad
     /* 1424C 8001364C 2405000A */   addiu     $a1, $zero, 0xA
-    /* 14250 80013650 3C018009 */  lui        $at, %hi(gDLL_dll56)
-    /* 14254 80013654 AC22C9F8 */  sw         $v0, %lo(gDLL_dll56)($at)
+    /* 14250 80013650 3C018009 */  lui        $at, %hi(gDLL_foodbag)
+    /* 14254 80013654 AC22C9F8 */  sw         $v0, %lo(gDLL_foodbag)($at)
     /* 14258 80013658 2404001E */  addiu      $a0, $zero, 0x1E
     /* 1425C 8001365C 0C002F81 */  jal        dllLoad
     /* 14260 80013660 24050006 */   addiu     $a1, $zero, 0x6
@@ -344,8 +345,8 @@ glabel gameInit
     /* 14280 80013680 24040020 */  addiu      $a0, $zero, 0x20
     /* 14284 80013684 0C002F81 */  jal        dllLoad
     /* 14288 80013688 24050006 */   addiu     $a1, $zero, 0x6
-    /* 1428C 8001368C 3C018009 */  lui        $at, %hi(gDLL_scaledump)
-    /* 14290 80013690 AC22CA08 */  sw         $v0, %lo(gDLL_scaledump)($at)
+    /* 1428C 8001368C 3C018009 */  lui        $at, %hi(gDLL_partpoints)
+    /* 14290 80013690 AC22CA08 */  sw         $v0, %lo(gDLL_partpoints)($at)
     /* 14294 80013694 24040021 */  addiu      $a0, $zero, 0x21
     /* 14298 80013698 0C002F81 */  jal        dllLoad
     /* 1429C 8001369C 24050016 */   addiu     $a1, $zero, 0x16
@@ -354,31 +355,31 @@ glabel gameInit
     /* 142A8 800136A8 2404003B */  addiu      $a0, $zero, 0x3B
     /* 142AC 800136AC 0C002F81 */  jal        dllLoad
     /* 142B0 800136B0 24050002 */   addiu     $a1, $zero, 0x2
-    /* 142B4 800136B4 3C018009 */  lui        $at, %hi(gDLL_dll59)
-    /* 142B8 800136B8 AC22CA10 */  sw         $v0, %lo(gDLL_dll59)($at)
+    /* 142B4 800136B4 3C018009 */  lui        $at, %hi(gDLL_minimap)
+    /* 142B8 800136B8 AC22CA10 */  sw         $v0, %lo(gDLL_minimap)($at)
     /* 142BC 800136BC 24040036 */  addiu      $a0, $zero, 0x36
     /* 142C0 800136C0 0C002F81 */  jal        dllLoad
     /* 142C4 800136C4 2405000C */   addiu     $a1, $zero, 0xC
-    /* 142C8 800136C8 3C018009 */  lui        $at, %hi(gDLL_dll54)
-    /* 142CC 800136CC AC22CA14 */  sw         $v0, %lo(gDLL_dll54)($at)
+    /* 142C8 800136C8 3C018009 */  lui        $at, %hi(gDLL_carryable)
+    /* 142CC 800136CC AC22CA14 */  sw         $v0, %lo(gDLL_carryable)($at)
     /* 142D0 800136D0 24040039 */  addiu      $a0, $zero, 0x39
     /* 142D4 800136D4 0C002F81 */  jal        dllLoad
     /* 142D8 800136D8 24050004 */   addiu     $a1, $zero, 0x4
-    /* 142DC 800136DC 3C018009 */  lui        $at, %hi(gDLL_dll57)
-    /* 142E0 800136E0 AC22C9AC */  sw         $v0, %lo(gDLL_dll57)($at)
+    /* 142DC 800136DC 3C018009 */  lui        $at, %hi(gDLL_flicker)
+    /* 142E0 800136E0 AC22C9AC */  sw         $v0, %lo(gDLL_flicker)($at)
     /* 142E4 800136E4 2404003A */  addiu      $a0, $zero, 0x3A
     /* 142E8 800136E8 0C002F81 */  jal        dllLoad
     /* 142EC 800136EC 24050002 */   addiu     $a1, $zero, 0x2
     /* 142F0 800136F0 3C0B8009 */  lui        $t3, %hi(gDLL_tasktext)
     /* 142F4 800136F4 8D6BC9FC */  lw         $t3, %lo(gDLL_tasktext)($t3)
-    /* 142F8 800136F8 3C018009 */  lui        $at, %hi(gDLL_dll58)
-    /* 142FC 800136FC AC22C9B0 */  sw         $v0, %lo(gDLL_dll58)($at)
+    /* 142F8 800136F8 3C018009 */  lui        $at, %hi(gDLL_lightramp)
+    /* 142FC 800136FC AC22C9B0 */  sw         $v0, %lo(gDLL_lightramp)($at)
     /* 14300 80013700 8D6C0000 */  lw         $t4, 0x0($t3)
     /* 14304 80013704 8D990004 */  lw         $t9, 0x4($t4)
     /* 14308 80013708 0320F809 */  jalr       $t9
     /* 1430C 8001370C 00000000 */   nop
   .L80013710:
-    /* 14310 80013710 0C005185 */  jal        func_80014614
+    /* 14310 80013710 0C005185 */  jal        bitTableInit
     /* 14314 80013714 00000000 */   nop
     /* 14318 80013718 240D0001 */  addiu      $t5, $zero, 0x1
     /* 1431C 8001371C 3C018009 */  lui        $at, %hi(D_8008C96C)
@@ -402,19 +403,19 @@ glabel gameInit
     /* 14364 80013764 AC480000 */  sw         $t0, 0x0($v0)
     /* 14368 80013768 0C018CAC */  jal        func_800632B0
     /* 1436C 8001376C 00000000 */   nop
-    /* 14370 80013770 0C003D01 */  jal        func_8000F404
+    /* 14370 80013770 0C003D01 */  jal        menuRequest
     /* 14374 80013774 24040002 */   addiu     $a0, $zero, 0x2
     /* 14378 80013778 3C098000 */  lui        $t1, %hi(osMemSize)
     /* 1437C 8001377C 8D290318 */  lw         $t1, %lo(osMemSize)($t1)
     /* 14380 80013780 3C010080 */  lui        $at, (0x800000 >> 16)
     /* 14384 80013784 15210003 */  bne        $t1, $at, .L80013794
     /* 14388 80013788 00000000 */   nop
-    /* 1438C 8001378C 0C00501D */  jal        func_80014074
+    /* 1438C 8001378C 0C00501D */  jal        mainChangeMap
     /* 14390 80013790 00000000 */   nop
   .L80013794:
-    /* 14394 80013794 0C010748 */  jal        func_80041D20
+    /* 14394 80013794 0C010748 */  jal        trackSetDepthBuffer
     /* 14398 80013798 00002025 */   or        $a0, $zero, $zero
-    /* 1439C 8001379C 0C01071B */  jal        func_80041C6C
+    /* 1439C 8001379C 0C01071B */  jal        trackSetSky
     /* 143A0 800137A0 00002025 */   or        $a0, $zero, $zero
     /* 143A4 800137A4 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 143A8 800137A8 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -442,7 +443,7 @@ glabel mainGameTick
     /* 143F0 800137F0 008F2021 */  addu       $a0, $a0, $t7
     /* 143F4 800137F4 8C84E678 */  lw         $a0, %lo(D_800AE678)($a0)
     /* 143F8 800137F8 8E050000 */  lw         $a1, 0x0($s0)
-    /* 143FC 800137FC 0C00DDE0 */  jal        func_80037780
+    /* 143FC 800137FC 0C00DDE0 */  jal        rcpSendGfxTask
     /* 14400 80013800 00003025 */   or        $a2, $zero, $zero
     /* 14404 80013804 3C08800B */  lui        $t0, %hi(D_800B09C1)
     /* 14408 80013808 250809C1 */  addiu      $t0, $t0, %lo(D_800B09C1)
@@ -492,9 +493,9 @@ glabel mainGameTick
     /* 144B8 800138B8 24050002 */   addiu     $a1, $zero, 0x2
     /* 144BC 800138BC 3C058009 */  lui        $a1, %hi(D_8008C950)
     /* 144C0 800138C0 90A5C950 */  lbu        $a1, %lo(D_8008C950)($a1)
-    /* 144C4 800138C4 0C00FA7C */  jal        func_8003E9F0
+    /* 144C4 800138C4 0C00FA7C */  jal        pictureEffectRun
     /* 144C8 800138C8 02002025 */   or        $a0, $s0, $zero
-    /* 144CC 800138CC 0C0103F4 */  jal        func_80040FD0
+    /* 144CC 800138CC 0C0103F4 */  jal        dlResetTexture
     /* 144D0 800138D0 00000000 */   nop
     /* 144D4 800138D4 0C00F6D7 */  jal        func_8003DB5C
     /* 144D8 800138D8 00000000 */   nop
@@ -537,13 +538,13 @@ glabel mainGameTick
     /* 14560 80013960 3C05800B */  lui        $a1, %hi(D_800AE690)
     /* 14564 80013964 24A5E690 */  addiu      $a1, $a1, %lo(D_800AE690)
     /* 14568 80013968 02002025 */  or         $a0, $s0, $zero
-    /* 1456C 8001396C 0C00DE85 */  jal        func_80037A14
+    /* 1456C 8001396C 0C00DE85 */  jal        rcpClearBuffers
     /* 14570 80013970 00603025 */   or        $a2, $v1, $zero
-    /* 14574 80013974 0C001C5E */  jal        func_80007178
+    /* 14574 80013974 0C001C5E */  jal        voxAgeCache
     /* 14578 80013978 00000000 */   nop
-    /* 1457C 8001397C 0C004F60 */  jal        func_80013D80
+    /* 1457C 8001397C 0C004F60 */  jal        mainRunFrame
     /* 14580 80013980 00000000 */   nop
-    /* 14584 80013984 0C004877 */  jal        func_800121DC
+    /* 14584 80013984 0C004877 */  jal        amControl
     /* 14588 80013988 00000000 */   nop
     /* 1458C 8001398C 3C0B8009 */  lui        $t3, %hi(gDLL_screenfade)
     /* 14590 80013990 8D6BC974 */  lw         $t3, %lo(gDLL_screenfade)($t3)
@@ -563,11 +564,11 @@ glabel mainGameTick
     /* 145C8 800139C8 8DD9001C */  lw         $t9, 0x1C($t6)
     /* 145CC 800139CC 0320F809 */  jalr       $t9
     /* 145D0 800139D0 00000000 */   nop
-    /* 145D4 800139D4 0C000F2F */  jal        func_80003CBC
+    /* 145D4 800139D4 0C000F2F */  jal        camUpdate
     /* 145D8 800139D8 00000000 */   nop
-    /* 145DC 800139DC 0C004A79 */  jal        func_800129E4
+    /* 145DC 800139DC 0C004A79 */  jal        assetTick
     /* 145E0 800139E0 00000000 */   nop
-    /* 145E4 800139E4 0C0182E5 */  jal        func_80060B94
+    /* 145E4 800139E4 0C0182E5 */  jal        diPrintfFlush
     /* 145E8 800139E8 02002025 */   or        $a0, $s0, $zero
     /* 145EC 800139EC 8E020000 */  lw         $v0, 0x0($s0)
     /* 145F0 800139F0 3C18E900 */  lui        $t8, (0xE9000000 >> 16)
@@ -583,18 +584,18 @@ glabel mainGameTick
     /* 14618 80013A18 AC4A0000 */  sw         $t2, 0x0($v0)
     /* 1461C 80013A1C 0C00DE49 */  jal        rcpWaitGfxTask
     /* 14620 80013A20 00000000 */   nop
-    /* 14624 80013A24 0C0082EE */  jal        func_80020BB8
+    /* 14624 80013A24 0C0082EE */  jal        objFreeQueued
     /* 14628 80013A28 00000000 */   nop
-    /* 1462C 80013A2C 0C005CD1 */  jal        func_80017344
+    /* 1462C 80013A2C 0C005CD1 */  jal        mmTick
     /* 14630 80013A30 00000000 */   nop
     /* 14634 80013A34 3C0B800B */  lui        $t3, %hi(D_800B09C2)
     /* 14638 80013A38 816B09C2 */  lb         $t3, %lo(D_800B09C2)($t3)
     /* 1463C 80013A3C 15600003 */  bnez       $t3, .L80013A4C
     /* 14640 80013A40 00000000 */   nop
-    /* 14644 80013A44 0C00068F */  jal        func_80001A3C
+    /* 14644 80013A44 0C00068F */  jal        camUpdateOverride
     /* 14648 80013A48 00000000 */   nop
   .L80013A4C:
-    /* 1464C 80013A4C 0C017684 */  jal        func_8005DA10
+    /* 1464C 80013A4C 0C017684 */  jal        viSwap
     /* 14650 80013A50 00002025 */   or        $a0, $zero, $zero
     /* 14654 80013A54 3C048009 */  lui        $a0, %hi(D_8008C950)
     /* 14658 80013A58 304300FF */  andi       $v1, $v0, 0xFF
@@ -631,11 +632,11 @@ glabel mainGameTick
     /* 146CC 80013ACC C4900000 */  lwc1       $f16, 0x0($a0)
     /* 146D0 80013AD0 3C018009 */  lui        $at, %hi(D_8008C964)
     /* 146D4 80013AD4 46101483 */  div.s      $f18, $f2, $f16
-    /* 146D8 80013AD8 0C00501D */  jal        func_80014074
+    /* 146D8 80013AD8 0C00501D */  jal        mainChangeMap
     /* 146DC 80013ADC E432C964 */   swc1      $f18, %lo(D_8008C964)($at)
     /* 146E0 80013AE0 3C04800A */  lui        $a0, %hi(D_8009913C)
     /* 146E4 80013AE4 2484913C */  addiu      $a0, $a0, %lo(D_8009913C)
-    /* 146E8 80013AE8 0C018C4B */  jal        func_8006312C
+    /* 146E8 80013AE8 0C018C4B */  jal        diRecordStep
     /* 146EC 80013AEC 2405037C */   addiu     $a1, $zero, 0x37C
     /* 146F0 80013AF0 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 146F4 80013AF4 8FB00018 */  lw         $s0, 0x18($sp)
@@ -644,7 +645,8 @@ glabel mainGameTick
     /* 14700 80013B00 00000000 */   nop
 endlabel mainGameTick
 
-glabel func_80013B04
+/* The tick used without the 8 MB Expansion Pak: only menu, fade and loading. */
+glabel mainTickNoExpansion
     /* 14704 80013B04 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 14708 80013B08 AFB00018 */  sw         $s0, 0x18($sp)
     /* 1470C 80013B0C 3C10800B */  lui        $s0, %hi(D_800AE680)
@@ -658,7 +660,7 @@ glabel func_80013B04
     /* 1472C 80013B2C 000E7880 */  sll        $t7, $t6, 2
     /* 14730 80013B30 008F2021 */  addu       $a0, $a0, $t7
     /* 14734 80013B34 8C84E678 */  lw         $a0, %lo(D_800AE678)($a0)
-    /* 14738 80013B38 0C00DDE0 */  jal        func_80037780
+    /* 14738 80013B38 0C00DDE0 */  jal        rcpSendGfxTask
     /* 1473C 80013B3C 00003025 */   or        $a2, $zero, $zero
     /* 14740 80013B40 3C07800B */  lui        $a3, %hi(D_800B09C1)
     /* 14744 80013B44 24E709C1 */  addiu      $a3, $a3, %lo(D_800B09C1)
@@ -700,7 +702,7 @@ glabel func_80013B04
     /* 147D4 80013BD4 02002025 */  or         $a0, $s0, $zero
     /* 147D8 80013BD8 0C00F314 */  jal        func_8003CC50
     /* 147DC 80013BDC 24050002 */   addiu     $a1, $zero, 0x2
-    /* 147E0 80013BE0 0C0103F4 */  jal        func_80040FD0
+    /* 147E0 80013BE0 0C0103F4 */  jal        dlResetTexture
     /* 147E4 80013BE4 00000000 */   nop
     /* 147E8 80013BE8 0C00F6D7 */  jal        func_8003DB5C
     /* 147EC 80013BEC 00000000 */   nop
@@ -726,7 +728,7 @@ glabel func_80013B04
     /* 14838 80013C38 AC590000 */  sw         $t9, 0x0($v0)
     /* 1483C 80013C3C 0C00DFB2 */  jal        func_80037EC8
     /* 14840 80013C40 02002025 */   or        $a0, $s0, $zero
-    /* 14844 80013C44 0C003D5D */  jal        func_8000F574
+    /* 14844 80013C44 0C003D5D */  jal        menuControl
     /* 14848 80013C48 00000000 */   nop
     /* 1484C 80013C4C 3C05800B */  lui        $a1, %hi(D_800AE690)
     /* 14850 80013C50 3C06800B */  lui        $a2, %hi(D_800AE6A0)
@@ -734,9 +736,9 @@ glabel func_80013B04
     /* 14858 80013C58 24E7E6B0 */  addiu      $a3, $a3, %lo(D_800AE6B0)
     /* 1485C 80013C5C 24C6E6A0 */  addiu      $a2, $a2, %lo(D_800AE6A0)
     /* 14860 80013C60 24A5E690 */  addiu      $a1, $a1, %lo(D_800AE690)
-    /* 14864 80013C64 0C003D81 */  jal        func_8000F604
+    /* 14864 80013C64 0C003D81 */  jal        menuDraw
     /* 14868 80013C68 02002025 */   or        $a0, $s0, $zero
-    /* 1486C 80013C6C 0C004A79 */  jal        func_800129E4
+    /* 1486C 80013C6C 0C004A79 */  jal        assetTick
     /* 14870 80013C70 00000000 */   nop
     /* 14874 80013C74 3C098009 */  lui        $t1, %hi(gDLL_screenfade)
     /* 14878 80013C78 8D29C974 */  lw         $t1, %lo(gDLL_screenfade)($t1)
@@ -763,9 +765,9 @@ glabel func_80013B04
     /* 148CC 80013CCC AC4E0000 */  sw         $t6, 0x0($v0)
     /* 148D0 80013CD0 0C00DE49 */  jal        rcpWaitGfxTask
     /* 148D4 80013CD4 00000000 */   nop
-    /* 148D8 80013CD8 0C005CD1 */  jal        func_80017344
+    /* 148D8 80013CD8 0C005CD1 */  jal        mmTick
     /* 148DC 80013CDC 00000000 */   nop
-    /* 148E0 80013CE0 0C017684 */  jal        func_8005DA10
+    /* 148E0 80013CE0 0C017684 */  jal        viSwap
     /* 148E4 80013CE4 00002025 */   or        $a0, $zero, $zero
     /* 148E8 80013CE8 3C048009 */  lui        $a0, %hi(D_8008C950)
     /* 148EC 80013CEC 304300FF */  andi       $v1, $v0, 0xFF
@@ -807,13 +809,14 @@ glabel func_80013B04
     /* 14974 80013D74 8FB00018 */  lw         $s0, 0x18($sp)
     /* 14978 80013D78 03E00008 */  jr         $ra
     /* 1497C 80013D7C 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_80013B04
+endlabel mainTickNoExpansion
 
-glabel func_80013D80
+/* Game logic and drawing of one frame: camera, menu, objects, track. */
+glabel mainRunFrame
     /* 14980 80013D80 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 14984 80013D84 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 14988 80013D88 00002025 */  or         $a0, $zero, $zero
-    /* 1498C 80013D8C 0C004497 */  jal        func_8001125C
+    /* 1498C 80013D8C 0C004497 */  jal        joyMaskButtons
     /* 14990 80013D90 24050900 */   addiu     $a1, $zero, 0x900
     /* 14994 80013D94 3C0E8009 */  lui        $t6, %hi(gDLL_camcontrol)
     /* 14998 80013D98 8DCEC978 */  lw         $t6, %lo(gDLL_camcontrol)($t6)
@@ -827,18 +830,18 @@ glabel func_80013D80
     /* 149B8 80013DB8 8D190018 */  lw         $t9, 0x18($t0)
     /* 149BC 80013DBC 0320F809 */  jalr       $t9
     /* 149C0 80013DC0 00000000 */   nop
-    /* 149C4 80013DC4 0C003D5D */  jal        func_8000F574
+    /* 149C4 80013DC4 0C003D5D */  jal        menuControl
     /* 149C8 80013DC8 00000000 */   nop
     /* 149CC 80013DCC 54400076 */  bnel       $v0, $zero, .L80013FA8
     /* 149D0 80013DD0 8FBF001C */   lw        $ra, 0x1C($sp)
-    /* 149D4 80013DD4 0C004354 */  jal        func_80010D50
+    /* 149D4 80013DD4 0C004354 */  jal        joyGetPressed
     /* 149D8 80013DD8 00002025 */   or        $a0, $zero, $zero
     /* 149DC 80013DDC 3C03800B */  lui        $v1, %hi(D_800B09C2)
     /* 149E0 80013DE0 806309C2 */  lb         $v1, %lo(D_800B09C2)($v1)
     /* 149E4 80013DE4 AFA20024 */  sw         $v0, 0x24($sp)
     /* 149E8 80013DE8 10600005 */  beqz       $v1, .L80013E00
     /* 149EC 80013DEC 3C04800B */   lui       $a0, %hi(D_800AE680)
-    /* 149F0 80013DF0 0C00E370 */  jal        func_80038DC0
+    /* 149F0 80013DF0 0C00E370 */  jal        rcpDrawBackdrop
     /* 149F4 80013DF4 2484E680 */   addiu     $a0, $a0, %lo(D_800AE680)
     /* 149F8 80013DF8 3C03800B */  lui        $v1, %hi(D_800B09C2)
     /* 149FC 80013DFC 806309C2 */  lb         $v1, %lo(D_800B09C2)($v1)
@@ -847,7 +850,7 @@ glabel func_80013D80
     /* 14A04 80013E04 00000000 */   nop
     /* 14A08 80013E08 0C0081DE */  jal        objUpdateAll
     /* 14A0C 80013E0C 00000000 */   nop
-    /* 14A10 80013E10 0C01085D */  jal        func_80042174
+    /* 14A10 80013E10 0C01085D */  jal        trackUpdateScenery
     /* 14A14 80013E14 00002025 */   or        $a0, $zero, $zero
     /* 14A18 80013E18 0C00068B */  jal        func_80001A2C
     /* 14A1C 80013E1C 00000000 */   nop
@@ -863,16 +866,16 @@ glabel func_80013D80
     /* 14A44 80013E44 314B1000 */  andi       $t3, $t2, 0x1000
     /* 14A48 80013E48 1160000C */  beqz       $t3, .L80013E7C
     /* 14A4C 80013E4C 00000000 */   nop
-    /* 14A50 80013E50 0C0051FB */  jal        func_800147EC
+    /* 14A50 80013E50 0C0051FB */  jal        bitTableGet
     /* 14A54 80013E54 2404044F */   addiu     $a0, $zero, 0x44F
     /* 14A58 80013E58 14400008 */  bnez       $v0, .L80013E7C
     /* 14A5C 80013E5C 240C0001 */   addiu     $t4, $zero, 0x1
     /* 14A60 80013E60 3C01800B */  lui        $at, %hi(D_800B09C2)
     /* 14A64 80013E64 A02C09C2 */  sb         $t4, %lo(D_800B09C2)($at)
     /* 14A68 80013E68 00002025 */  or         $a0, $zero, $zero
-    /* 14A6C 80013E6C 0C004497 */  jal        func_8001125C
+    /* 14A6C 80013E6C 0C004497 */  jal        joyMaskButtons
     /* 14A70 80013E70 24051000 */   addiu     $a1, $zero, 0x1000
-    /* 14A74 80013E74 0C003D01 */  jal        func_8000F404
+    /* 14A74 80013E74 0C003D01 */  jal        menuRequest
     /* 14A78 80013E78 24040008 */   addiu     $a0, $zero, 0x8
   .L80013E7C:
     /* 14A7C 80013E7C 3C0D8009 */  lui        $t5, %hi(gDLL_gameplay)
@@ -884,25 +887,25 @@ glabel func_80013D80
     /* 14A94 80013E94 10000003 */  b          .L80013EA4
     /* 14A98 80013E98 00000000 */   nop
   .L80013E9C:
-    /* 14A9C 80013E9C 0C008292 */  jal        func_80020A48
+    /* 14A9C 80013E9C 0C008292 */  jal        objTickMorphs
     /* 14AA0 80013EA0 00000000 */   nop
   .L80013EA4:
     /* 14AA4 80013EA4 3C0F800B */  lui        $t7, %hi(D_800B09C2)
     /* 14AA8 80013EA8 81EF09C2 */  lb         $t7, %lo(D_800B09C2)($t7)
     /* 14AAC 80013EAC 15E00003 */  bnez       $t7, .L80013EBC
     /* 14AB0 80013EB0 00000000 */   nop
-    /* 14AB4 80013EB4 0C005328 */  jal        func_80014CA0
+    /* 14AB4 80013EB4 0C005328 */  jal        playerTrailRecord
     /* 14AB8 80013EB8 00000000 */   nop
   .L80013EBC:
-    /* 14ABC 80013EBC 0C003D71 */  jal        func_8000F5C4
+    /* 14ABC 80013EBC 0C003D71 */  jal        menuUpdate
     /* 14AC0 80013EC0 00000000 */   nop
-    /* 14AC4 80013EC4 0C01647B */  jal        func_800591EC
+    /* 14AC4 80013EC4 0C01647B */  jal        hitLinesRebuild
     /* 14AC8 80013EC8 00000000 */   nop
-    /* 14ACC 80013ECC 0C01299F */  jal        func_8004A67C
+    /* 14ACC 80013ECC 0C01299F */  jal        trackUpdateViewpoints
     /* 14AD0 80013ED0 00000000 */   nop
-    /* 14AD4 80013ED4 0C011AF2 */  jal        func_80046BC8
+    /* 14AD4 80013ED4 0C011AF2 */  jal        trackUpdateLoaded
     /* 14AD8 80013ED8 00000000 */   nop
-    /* 14ADC 80013EDC 0C008437 */  jal        func_800210DC
+    /* 14ADC 80013EDC 0C008437 */  jal        objApplyHeldParents
     /* 14AE0 80013EE0 00000000 */   nop
     /* 14AE4 80013EE4 3C188009 */  lui        $t8, %hi(gDLL_race)
     /* 14AE8 80013EE8 8F18C998 */  lw         $t8, %lo(gDLL_race)($t8)
@@ -922,7 +925,7 @@ glabel func_80013D80
     /* 14B20 80013F20 24A5E690 */  addiu      $a1, $a1, %lo(D_800AE690)
     /* 14B24 80013F24 2484E680 */  addiu      $a0, $a0, %lo(D_800AE680)
     /* 14B28 80013F28 AFA70014 */  sw         $a3, 0x14($sp)
-    /* 14B2C 80013F2C 0C010897 */  jal        func_8004225C
+    /* 14B2C 80013F2C 0C010897 */  jal        trackDrawStart
     /* 14B30 80013F30 AFA60010 */   sw        $a2, 0x10($sp)
   .L80013F34:
     /* 14B34 80013F34 3C0A8009 */  lui        $t2, %hi(gDLL_screen)
@@ -940,7 +943,7 @@ glabel func_80013D80
     /* 14B64 80013F64 24E7E6B0 */  addiu      $a3, $a3, %lo(D_800AE6B0)
     /* 14B68 80013F68 24C6E6A0 */  addiu      $a2, $a2, %lo(D_800AE6A0)
     /* 14B6C 80013F6C 24A5E690 */  addiu      $a1, $a1, %lo(D_800AE690)
-    /* 14B70 80013F70 0C003D81 */  jal        func_8000F604
+    /* 14B70 80013F70 0C003D81 */  jal        menuDraw
     /* 14B74 80013F74 2484E680 */   addiu     $a0, $a0, %lo(D_800AE680)
     /* 14B78 80013F78 3C028009 */  lui        $v0, %hi(D_8008C94C)
     /* 14B7C 80013F7C 2442C94C */  addiu      $v0, $v0, %lo(D_8008C94C)
@@ -958,18 +961,19 @@ glabel func_80013D80
     /* 14BA8 80013FA8 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 14BAC 80013FAC 03E00008 */  jr         $ra
     /* 14BB0 80013FB0 00000000 */   nop
-endlabel func_80013D80
+endlabel mainRunFrame
 
-glabel func_80013FB4
+/* Sets the screen, stops music and texts and starts map 1. */
+glabel mainReturnToTitle
     /* 14BB4 80013FB4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 14BB8 80013FB8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 14BBC 80013FBC 2404000E */  addiu      $a0, $zero, 0xE
     /* 14BC0 80013FC0 00002825 */  or         $a1, $zero, $zero
     /* 14BC4 80013FC4 0C017504 */  jal        viInit
     /* 14BC8 80013FC8 00003025 */   or        $a2, $zero, $zero
-    /* 14BCC 80013FCC 0C010748 */  jal        func_80041D20
+    /* 14BCC 80013FCC 0C010748 */  jal        trackSetDepthBuffer
     /* 14BD0 80013FD0 00002025 */   or        $a0, $zero, $zero
-    /* 14BD4 80013FD4 0C01071B */  jal        func_80041C6C
+    /* 14BD4 80013FD4 0C01071B */  jal        trackSetSky
     /* 14BD8 80013FD8 00002025 */   or        $a0, $zero, $zero
     /* 14BDC 80013FDC 3C0E8009 */  lui        $t6, %hi(gDLL_amseq)
     /* 14BE0 80013FE0 8DCEC99C */  lw         $t6, %lo(gDLL_amseq)($t6)
@@ -1003,15 +1007,16 @@ glabel func_80013FB4
     /* 14C50 80014050 24040001 */  addiu      $a0, $zero, 0x1
     /* 14C54 80014054 00002825 */  or         $a1, $zero, $zero
     /* 14C58 80014058 24060001 */  addiu      $a2, $zero, 0x1
-    /* 14C5C 8001405C 0C005069 */  jal        func_800141A4
+    /* 14C5C 8001405C 0C005069 */  jal        mainStartMap
     /* 14C60 80014060 2407FFFF */   addiu     $a3, $zero, -0x1
     /* 14C64 80014064 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 14C68 80014068 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 14C6C 8001406C 03E00008 */  jr         $ra
     /* 14C70 80014070 00000000 */   nop
-endlabel func_80013FB4
+endlabel mainReturnToTitle
 
-glabel func_80014074
+/* If a map change was asked for: throws the old map away, loads the new one, opens the next menu. */
+glabel mainChangeMap
     /* 14C74 80014074 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 14C78 80014078 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 14C7C 8001407C 3C0E800B */  lui        $t6, %hi(D_800B09C0)
@@ -1030,7 +1035,7 @@ glabel func_80014074
     /* 14CB0 800140B0 00003025 */   or        $a2, $zero, $zero
     /* 14CB4 800140B4 0C019A29 */  jal        func_800668A4
     /* 14CB8 800140B8 00000000 */   nop
-    /* 14CBC 800140BC 0C01212A */  jal        func_800484A8
+    /* 14CBC 800140BC 0C01212A */  jal        trackFreeAll
     /* 14CC0 800140C0 00000000 */   nop
     /* 14CC4 800140C4 3C18800B */  lui        $t8, %hi(D_800B09C1)
     /* 14CC8 800140C8 931809C1 */  lbu        $t8, %lo(D_800B09C1)($t8)
@@ -1058,19 +1063,19 @@ glabel func_80014074
     /* 14D1C 8001411C A02009C0 */  sb         $zero, %lo(D_800B09C0)($at)
     /* 14D20 80014120 0C005C95 */  jal        mmFreeTimer
     /* 14D24 80014124 00002025 */   or        $a0, $zero, $zero
-    /* 14D28 80014128 0C000488 */  jal        func_80001220
+    /* 14D28 80014128 0C000488 */  jal        camReset
     /* 14D2C 8001412C 00000000 */   nop
     /* 14D30 80014130 3C048009 */  lui        $a0, %hi(D_8008C968)
     /* 14D34 80014134 8C84C968 */  lw         $a0, %lo(D_8008C968)($a0)
     /* 14D38 80014138 04800006 */  bltz       $a0, .L80014154
     /* 14D3C 8001413C 00000000 */   nop
-    /* 14D40 80014140 0C003D01 */  jal        func_8000F404
+    /* 14D40 80014140 0C003D01 */  jal        menuRequest
     /* 14D44 80014144 00000000 */   nop
     /* 14D48 80014148 240DFFFF */  addiu      $t5, $zero, -0x1
     /* 14D4C 8001414C 3C018009 */  lui        $at, %hi(D_8008C968)
     /* 14D50 80014150 AC2DC968 */  sw         $t5, %lo(D_8008C968)($at)
   .L80014154:
-    /* 14D54 80014154 0C011DCF */  jal        func_8004773C
+    /* 14D54 80014154 0C011DCF */  jal        trackStart
     /* 14D58 80014158 00000000 */   nop
     /* 14D5C 8001415C 3C028009 */  lui        $v0, %hi(gDLL_dll23)
     /* 14D60 80014160 8C42C9D8 */  lw         $v0, %lo(gDLL_dll23)($v0)
@@ -1092,9 +1097,10 @@ glabel func_80014074
     /* 14D98 80014198 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 14D9C 8001419C 03E00008 */  jr         $ra
     /* 14DA0 800141A0 00000000 */   nop
-endlabel func_80014074
+endlabel mainChangeMap
 
-glabel func_800141A4
+/* Asks for a change to a map and layer, at the place in the save game, with the menu to open afterwards. */
+glabel mainStartMap
     /* 14DA4 800141A4 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 14DA8 800141A8 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 14DAC 800141AC AFA40028 */  sw         $a0, 0x28($sp)
@@ -1108,7 +1114,7 @@ glabel func_800141A4
     /* 14DCC 800141CC 00000000 */   nop
     /* 14DD0 800141D0 AFA00030 */  sw         $zero, 0x30($sp)
   .L800141D4:
-    /* 14DD4 800141D4 0C00531C */  jal        func_80014C70
+    /* 14DD4 800141D4 0C00531C */  jal        playerTrailClear
     /* 14DD8 800141D8 00000000 */   nop
     /* 14DDC 800141DC 3C0F8009 */  lui        $t7, %hi(gDLL_tasktext)
     /* 14DE0 800141E0 8DEFC9FC */  lw         $t7, %lo(gDLL_tasktext)($t7)
@@ -1137,7 +1143,7 @@ glabel func_800141A4
     /* 14E3C 8001423C 8FA40028 */  lw         $a0, 0x28($sp)
     /* 14E40 80014240 8FA5002C */  lw         $a1, 0x2C($sp)
     /* 14E44 80014244 00403025 */  or         $a2, $v0, $zero
-    /* 14E48 80014248 0C012015 */  jal        func_80048054
+    /* 14E48 80014248 0C012015 */  jal        mapFindStart
     /* 14E4C 8001424C 24470004 */   addiu     $a3, $v0, 0x4
     /* 14E50 80014250 3C0E8009 */  lui        $t6, %hi(gDLL_gameplay)
     /* 14E54 80014254 8DCEC9F4 */  lw         $t6, %lo(gDLL_gameplay)($t6)
@@ -1159,9 +1165,10 @@ glabel func_800141A4
     /* 14E94 80014294 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 14E98 80014298 03E00008 */  jr         $ra
     /* 14E9C 8001429C 00000000 */   nop
-endlabel func_800141A4
+endlabel mainStartMap
 
-glabel func_800142A0
+/* Reads the map type at a position, clears the player trail and asks for a map change. */
+glabel mainLoadMapAt
     /* 14EA0 800142A0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 14EA4 800142A4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 14EA8 800142A8 E7AC0018 */  swc1       $f12, 0x18($sp)
@@ -1171,9 +1178,9 @@ glabel func_800142A0
     /* 14EB8 800142B8 00002025 */   or        $a0, $zero, $zero
     /* 14EBC 800142BC C7AC0018 */  lwc1       $f12, 0x18($sp)
     /* 14EC0 800142C0 C7AE001C */  lwc1       $f14, 0x1C($sp)
-    /* 14EC4 800142C4 0C0120EF */  jal        func_800483BC
+    /* 14EC4 800142C4 0C0120EF */  jal        mapReadType
     /* 14EC8 800142C8 8FA60020 */   lw        $a2, 0x20($sp)
-    /* 14ECC 800142CC 0C00531C */  jal        func_80014C70
+    /* 14ECC 800142CC 0C00531C */  jal        playerTrailClear
     /* 14ED0 800142D0 00000000 */   nop
     /* 14ED4 800142D4 240E0001 */  addiu      $t6, $zero, 0x1
     /* 14ED8 800142D8 3C01800B */  lui        $at, %hi(D_800B09C0)
@@ -1182,9 +1189,10 @@ glabel func_800142A0
     /* 14EE4 800142E4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 14EE8 800142E8 03E00008 */  jr         $ra
     /* 14EEC 800142EC 00000000 */   nop
-endlabel func_800142A0
+endlabel mainLoadMapAt
 
-glabel func_800142F0
+/* Sets map, player and position, saves them and starts. */
+glabel mainStartNewGame
     /* 14EF0 800142F0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 14EF4 800142F4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 14EF8 800142F8 AFA60030 */  sw         $a2, 0x30($sp)
@@ -1230,12 +1238,12 @@ glabel func_800142F0
     /* 14F98 80014398 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 14F9C 8001439C 03E00008 */  jr         $ra
     /* 14FA0 800143A0 00000000 */   nop
-endlabel func_800142F0
+endlabel mainStartNewGame
 
 glabel func_800143A4
     /* 14FA4 800143A4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 14FA8 800143A8 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 14FAC 800143AC 0C01200D */  jal        func_80048034
+    /* 14FAC 800143AC 0C01200D */  jal        mapClearType
     /* 14FB0 800143B0 00000000 */   nop
     /* 14FB4 800143B4 240E0001 */  addiu      $t6, $zero, 0x1
     /* 14FB8 800143B8 3C01800B */  lui        $at, %hi(D_800B09C0)
@@ -1295,7 +1303,8 @@ glabel func_8001443C
     /* 15048 80014448 00000000 */   nop
 endlabel func_8001443C
 
-glabel func_8001444C
+/* Allocates the double-buffered display list, matrix, vertex and triangle buffers. */
+glabel mainAllocDrawBuffers
     /* 1504C 8001444C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 15050 80014450 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 15054 80014454 3C040001 */  lui        $a0, (0x11940 >> 16)
@@ -1343,7 +1352,7 @@ glabel func_8001444C
     /* 150FC 800144FC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 15100 80014500 03E00008 */  jr         $ra
     /* 15104 80014504 00000000 */   nop
-endlabel func_8001444C
+endlabel mainAllocDrawBuffers
 
 glabel func_80014508
     /* 15108 80014508 AFA40000 */  sw         $a0, 0x0($sp)
@@ -1386,7 +1395,7 @@ glabel func_80014558
     /* 15174 80014574 00002825 */  or         $a1, $zero, $zero
     /* 15178 80014578 0C01F8E5 */  jal        osMotorInit
     /* 1517C 8001457C 00003025 */   or        $a2, $zero, $zero
-    /* 15180 80014580 0C01A0F8 */  jal        func_800683E0
+    /* 15180 80014580 0C01A0F8 */  jal        amDepthToCents
     /* 15184 80014584 00002025 */   or        $a0, $zero, $zero
     /* 15188 80014588 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 1518C 8001458C 27BD0018 */  addiu      $sp, $sp, 0x18
@@ -1402,7 +1411,8 @@ glabel func_80014598
     /* 151A8 800145A8 00000000 */   nop
 endlabel func_80014598
 
-glabel func_800145AC
+/* Reads the first words of the cartridge; if they do not say "LSFS" or "MPFS" it wipes RAM. */
+glabel mainCheckDevCart
     /* 151AC 800145AC 3C0EBC00 */  lui        $t6, %hi(D_BC000000)
     /* 151B0 800145B0 85C20000 */  lh         $v0, %lo(D_BC000000)($t6)
     /* 151B4 800145B4 3C18BC00 */  lui        $t8, %hi(D_BC000002)
@@ -1427,7 +1437,7 @@ glabel func_800145AC
   .L800145FC:
     /* 151FC 800145FC 03E00008 */  jr         $ra
     /* 15200 80014600 00000000 */   nop
-endlabel func_800145AC
+endlabel mainCheckDevCart
 
 glabel func_80014604
     /* 15204 80014604 3C02800B */  lui        $v0, %hi(D_800AE6B8)
@@ -1436,14 +1446,15 @@ glabel func_80014604
     /* 15210 80014610 00000000 */   nop
 endlabel func_80014604
 
-glabel func_80014614
+/* Loads BITTABLE.bin (file 0x37), the list of named game bits. */
+glabel bitTableInit
     /* 15214 80014614 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 15218 80014618 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1521C 8001461C 3C04800B */  lui        $a0, %hi(D_800AE2A4)
     /* 15220 80014620 2484E2A4 */  addiu      $a0, $a0, %lo(D_800AE2A4)
     /* 15224 80014624 0C004986 */  jal        queueLoadFile
     /* 15228 80014628 24050037 */   addiu     $a1, $zero, 0x37
-    /* 1522C 8001462C 0C00DCC4 */  jal        func_80037310
+    /* 1522C 8001462C 0C00DCC4 */  jal        romFileSize
     /* 15230 80014630 24040037 */   addiu     $a0, $zero, 0x37
     /* 15234 80014634 3C0F8009 */  lui        $t7, %hi(gDLL_gameplay)
     /* 15238 80014638 8DEFC9F4 */  lw         $t7, %lo(gDLL_gameplay)($t7)
@@ -1460,9 +1471,10 @@ glabel func_80014614
     /* 15264 80014664 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 15268 80014668 03E00008 */  jr         $ra
     /* 1526C 8001466C 00000000 */   nop
-endlabel func_80014614
+endlabel bitTableInit
 
-glabel func_80014670
+/* Sets the value of game bit n: 1 to 32 bits in one of four stores. */
+glabel bitTableSet
     /* 15270 80014670 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 15274 80014674 AFB00018 */  sw         $s0, 0x18($sp)
     /* 15278 80014678 00A08025 */  or         $s0, $a1, $zero
@@ -1568,9 +1580,10 @@ glabel func_80014670
     /* 153E0 800147E0 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 153E4 800147E4 03E00008 */  jr         $ra
     /* 153E8 800147E8 00000000 */   nop
-endlabel func_80014670
+endlabel bitTableSet
 
-glabel func_800147EC
+/* Value of game bit n. */
+glabel bitTableGet
     /* 153EC 800147EC 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 153F0 800147F0 24010095 */  addiu      $at, $zero, 0x95
     /* 153F4 800147F4 54810004 */  bnel       $a0, $at, .L80014808
@@ -1666,14 +1679,15 @@ glabel func_800147EC
   .L80014928:
     /* 15528 80014928 03E00008 */  jr         $ra
     /* 1552C 8001492C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800147EC
+endlabel bitTableGet
 
-glabel func_80014930
+/* Adds 1 to a game bit value if it still fits. */
+glabel bitTableIncrement
     /* 15530 80014930 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 15534 80014934 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 15538 80014938 00803025 */  or         $a2, $a0, $zero
     /* 1553C 8001493C 00C02025 */  or         $a0, $a2, $zero
-    /* 15540 80014940 0C0051FB */  jal        func_800147EC
+    /* 15540 80014940 0C0051FB */  jal        bitTableGet
     /* 15544 80014944 AFA60020 */   sw        $a2, 0x20($sp)
     /* 15548 80014948 8FA60020 */  lw         $a2, 0x20($sp)
     /* 1554C 8001494C 3C0E800B */  lui        $t6, %hi(D_800AE2A4)
@@ -1690,7 +1704,7 @@ glabel func_80014930
     /* 15578 80014978 0064082A */  slt        $at, $v1, $a0
     /* 1557C 8001497C 10200005 */  beqz       $at, .L80014994
     /* 15580 80014980 00C02025 */   or        $a0, $a2, $zero
-    /* 15584 80014984 0C00519C */  jal        func_80014670
+    /* 15584 80014984 0C00519C */  jal        bitTableSet
     /* 15588 80014988 AFA5001C */   sw        $a1, 0x1C($sp)
     /* 1558C 8001498C 10000002 */  b          .L80014998
     /* 15590 80014990 8FA5001C */   lw        $a1, 0x1C($sp)
@@ -1702,18 +1716,19 @@ glabel func_80014930
     /* 155A0 800149A0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 155A4 800149A4 03E00008 */  jr         $ra
     /* 155A8 800149A8 00000000 */   nop
-endlabel func_80014930
+endlabel bitTableIncrement
 
-glabel func_800149AC
+/* Takes 1 off a game bit value if it is not 0. */
+glabel bitTableDecrement
     /* 155AC 800149AC 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 155B0 800149B0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 155B4 800149B4 AFA40020 */  sw         $a0, 0x20($sp)
-    /* 155B8 800149B8 0C0051FB */  jal        func_800147EC
+    /* 155B8 800149B8 0C0051FB */  jal        bitTableGet
     /* 155BC 800149BC 8FA40020 */   lw        $a0, 0x20($sp)
     /* 155C0 800149C0 10400006 */  beqz       $v0, .L800149DC
     /* 155C4 800149C4 8FA40020 */   lw        $a0, 0x20($sp)
     /* 155C8 800149C8 2445FFFF */  addiu      $a1, $v0, -0x1
-    /* 155CC 800149CC 0C00519C */  jal        func_80014670
+    /* 155CC 800149CC 0C00519C */  jal        bitTableSet
     /* 155D0 800149D0 AFA5001C */   sw        $a1, 0x1C($sp)
     /* 155D4 800149D4 10000002 */  b          .L800149E0
     /* 155D8 800149D8 8FA2001C */   lw        $v0, 0x1C($sp)
@@ -1724,9 +1739,9 @@ glabel func_800149AC
     /* 155E4 800149E4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 155E8 800149E8 03E00008 */  jr         $ra
     /* 155EC 800149EC 00000000 */   nop
-endlabel func_800149AC
+endlabel bitTableDecrement
 
-/* Load the menu DLL with this number and make it current. Skips it if already current. */
+/* Loads a menu DLL into one of three spare slots, for objects such as shops. Does not switch menus. */
 glabel menuSet
     /* 155F0 800149F0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 155F4 800149F4 AFBF0014 */  sw         $ra, 0x14($sp)
@@ -1821,8 +1836,8 @@ endlabel func_80014A80
 glabel loadMenuDlls
     /* 1571C 80014B1C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 15720 80014B20 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 15724 80014B24 3C0E8009 */  lui        $t6, %hi(gDLL_dll76)
-    /* 15728 80014B28 8DCECA04 */  lw         $t6, %lo(gDLL_dll76)($t6)
+    /* 15724 80014B24 3C0E8009 */  lui        $t6, %hi(gDLL_wavepic)
+    /* 15728 80014B28 8DCECA04 */  lw         $t6, %lo(gDLL_wavepic)($t6)
     /* 1572C 80014B2C 2404004B */  addiu      $a0, $zero, 0x4B
     /* 15730 80014B30 55C0000B */  bnel       $t6, $zero, .L80014B60
     /* 15734 80014B34 8FBF0014 */   lw        $ra, 0x14($sp)
@@ -1833,8 +1848,8 @@ glabel loadMenuDlls
     /* 15748 80014B48 2404004C */  addiu      $a0, $zero, 0x4C
     /* 1574C 80014B4C 0C002F81 */  jal        dllLoad
     /* 15750 80014B50 24050003 */   addiu     $a1, $zero, 0x3
-    /* 15754 80014B54 3C018009 */  lui        $at, %hi(gDLL_dll76)
-    /* 15758 80014B58 AC22CA04 */  sw         $v0, %lo(gDLL_dll76)($at)
+    /* 15754 80014B54 3C018009 */  lui        $at, %hi(gDLL_wavepic)
+    /* 15758 80014B58 AC22CA04 */  sw         $v0, %lo(gDLL_wavepic)($at)
     /* 1575C 80014B5C 8FBF0014 */  lw         $ra, 0x14($sp)
   .L80014B60:
     /* 15760 80014B60 27BD0018 */  addiu      $sp, $sp, 0x18
@@ -1842,29 +1857,30 @@ glabel loadMenuDlls
     /* 15768 80014B68 00000000 */   nop
 endlabel loadMenuDlls
 
-glabel func_80014B6C
+/* Frees the DLLs that loadMenuDlls loaded. */
+glabel freeMenuDlls
     /* 1576C 80014B6C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 15770 80014B70 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 15774 80014B74 3C0E8009 */  lui        $t6, %hi(gDLL_dll76)
-    /* 15778 80014B78 8DCECA04 */  lw         $t6, %lo(gDLL_dll76)($t6)
+    /* 15774 80014B74 3C0E8009 */  lui        $t6, %hi(gDLL_wavepic)
+    /* 15778 80014B78 8DCECA04 */  lw         $t6, %lo(gDLL_wavepic)($t6)
     /* 1577C 80014B7C 3C048009 */  lui        $a0, %hi(gDLL_cmdmenu)
     /* 15780 80014B80 51C0000B */  beql       $t6, $zero, .L80014BB0
     /* 15784 80014B84 8FBF0014 */   lw        $ra, 0x14($sp)
     /* 15788 80014B88 0C003096 */  jal        dllFree
     /* 1578C 80014B8C 8C84C9EC */   lw        $a0, %lo(gDLL_cmdmenu)($a0)
     /* 15790 80014B90 3C018009 */  lui        $at, %hi(gDLL_cmdmenu)
-    /* 15794 80014B94 3C048009 */  lui        $a0, %hi(gDLL_dll76)
+    /* 15794 80014B94 3C048009 */  lui        $a0, %hi(gDLL_wavepic)
     /* 15798 80014B98 AC20C9EC */  sw         $zero, %lo(gDLL_cmdmenu)($at)
     /* 1579C 80014B9C 0C003096 */  jal        dllFree
-    /* 157A0 80014BA0 8C84CA04 */   lw        $a0, %lo(gDLL_dll76)($a0)
-    /* 157A4 80014BA4 3C018009 */  lui        $at, %hi(gDLL_dll76)
-    /* 157A8 80014BA8 AC20CA04 */  sw         $zero, %lo(gDLL_dll76)($at)
+    /* 157A0 80014BA0 8C84CA04 */   lw        $a0, %lo(gDLL_wavepic)($a0)
+    /* 157A4 80014BA4 3C018009 */  lui        $at, %hi(gDLL_wavepic)
+    /* 157A8 80014BA8 AC20CA04 */  sw         $zero, %lo(gDLL_wavepic)($at)
     /* 157AC 80014BAC 8FBF0014 */  lw         $ra, 0x14($sp)
   .L80014BB0:
     /* 157B0 80014BB0 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 157B4 80014BB4 03E00008 */  jr         $ra
     /* 157B8 80014BB8 00000000 */   nop
-endlabel func_80014B6C
+endlabel freeMenuDlls
 
 glabel func_80014BBC
     /* 157BC 80014BBC 3C01800B */  lui        $at, %hi(D_800B09C3)
@@ -1892,7 +1908,7 @@ glabel func_80014BD4
     /* 15808 80014C08 3C01800B */  lui        $at, %hi(D_800B09C4)
     /* 1580C 80014C0C A03909C4 */  sb         $t9, %lo(D_800B09C4)($at)
   .L80014C10:
-    /* 15810 80014C10 0C0050BC */  jal        func_800142F0
+    /* 15810 80014C10 0C0050BC */  jal        mainStartNewGame
     /* 15814 80014C14 8FA60020 */   lw        $a2, 0x20($sp)
     /* 15818 80014C18 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 1581C 80014C1C 27BD0018 */  addiu      $sp, $sp, 0x18
@@ -1928,7 +1944,8 @@ glabel func_80014C60
     /* 1586C 80014C6C 00000000 */   nop
 endlabel func_80014C60
 
-glabel func_80014C70
+/* Clears the 60 stored player positions. */
+glabel playerTrailClear
     /* 15870 80014C70 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 15874 80014C74 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 15878 80014C78 3C04800B */  lui        $a0, %hi(D_800AE2B0)
@@ -1941,12 +1958,13 @@ glabel func_80014C70
     /* 15894 80014C94 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 15898 80014C98 03E00008 */  jr         $ra
     /* 1589C 80014C9C 00000000 */   nop
-endlabel func_80014C70
+endlabel playerTrailClear
 
-glabel func_80014CA0
+/* Stores the player's position with the time in a ring of 60 entries. */
+glabel playerTrailRecord
     /* 158A0 80014CA0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 158A4 80014CA4 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 158A8 80014CA8 0C008E45 */  jal        func_80023914
+    /* 158A8 80014CA8 0C008E45 */  jal        objGetPlayer
     /* 158AC 80014CAC 00000000 */   nop
     /* 158B0 80014CB0 3C04800B */  lui        $a0, %hi(D_800AE670)
     /* 158B4 80014CB4 3C05800B */  lui        $a1, %hi(D_800AE674)
@@ -1982,9 +2000,10 @@ glabel func_80014CA0
     /* 15928 80014D28 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 1592C 80014D2C 03E00008 */  jr         $ra
     /* 15930 80014D30 00000000 */   nop
-endlabel func_80014CA0
+endlabel playerTrailRecord
 
-glabel func_80014D34
+/* Where was the player n seconds ago? */
+glabel playerTrailGet
     /* 15934 80014D34 3C08800B */  lui        $t0, %hi(D_800AE2B0)
     /* 15938 80014D38 2508E2B0 */  addiu      $t0, $t0, %lo(D_800AE2B0)
     /* 1593C 80014D3C AFA50004 */  sw         $a1, 0x4($sp)
@@ -2069,6 +2088,6 @@ glabel func_80014D34
     /* 15A5C 80014E5C E4E60000 */  swc1       $f6, 0x0($a3)
     /* 15A60 80014E60 03E00008 */  jr         $ra
     /* 15A64 80014E64 00000000 */   nop
-endlabel func_80014D34
+endlabel playerTrailGet
     /* 15A68 80014E68 00000000 */  nop
     /* 15A6C 80014E6C 00000000 */  nop

@@ -15,14 +15,14 @@ dll_export DR_pulley_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80031238, 0x1C
-got_import func_8001621C, 0x20
+got_import objFindNearestInGroup, 0x1C
+got_import vec3fDistance, 0x20
 got_import D_8008C958, 0x24
-got_import func_80035000, 0x28
-got_import func_80031080, 0x2C
+got_import objDrawModel, 0x28
+got_import objRemoveFromGroup, 0x2C
 dll_gp_relocs
     .word DR_pulley_setup
     .word DR_pulley_control
@@ -55,7 +55,7 @@ glabel DR_pulley_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sw     $a3, 0x2C($sp)
 /* 004C */ sw     $a2, 0x28($sp)
@@ -82,7 +82,7 @@ glabel DR_pulley_setup
 /* 00A0 */ swc1   $f8, 0x8($a2)
 /* 00A4 */ lbu    $t2, 0x1B($a3)
 /* 00A8 */ sh     $t2, 0xB0($a2)
-/* 00AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $v1, 0x24($sp)
@@ -126,7 +126,7 @@ glabel DR_pulley_control
 /* 013C */ b      .L470
 /* 0140 */ lw     $ra, 0x2C($sp)
 .L144:
-/* 0144 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0144 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0148 */ addiu  $a0, $zero, 0x65F
 /* 014C */ sw     $a3, 0x50($sp)
 /* 0150 */ jalr   $t9
@@ -162,7 +162,7 @@ glabel DR_pulley_control
 /* 01C0 */ andi   $t1, $t0, 0x2
 /* 01C4 */ bnel   $t1, $zero, .L470
 /* 01C8 */ lw     $ra, 0x2C($sp)
-/* 01CC */ lw     $t9, GOT_func_80031238($gp)
+/* 01CC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 01D0 */ or     $a1, $s0, $zero
 /* 01D4 */ addiu  $a2, $sp, 0x44
 /* 01D8 */ jalr   $t9
@@ -170,7 +170,7 @@ glabel DR_pulley_control
 /* 01E0 */ lw     $gp, 0x28($sp)
 /* 01E4 */ lw     $t2, 0xB8($v0)
 /* 01E8 */ addiu  $a0, $s0, 0x18
-/* 01EC */ lw     $t9, GOT_func_8001621C($gp)
+/* 01EC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01F0 */ addiu  $a1, $v0, 0x18
 /* 01F4 */ sw     $t2, 0x54($sp)
 /* 01F8 */ jalr   $t9
@@ -367,7 +367,7 @@ glabel DR_pulley_print
 /* 04AC */ lui    $at, 0x3F80
 /* 04B0 */ beql   $t6, $zero, .L4D4
 /* 04B4 */ lw     $ra, 0x24($sp)
-/* 04B8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04B8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04BC */ mtc1   $at, $f18
 /* 04C0 */ sw     $t7, 0x10($sp)
 /* 04C4 */ jalr   $t9
@@ -388,7 +388,7 @@ glabel DR_pulley_free
 /* 04F0 */ sw     $ra, 0x1C($sp)
 /* 04F4 */ sw     $gp, 0x18($sp)
 /* 04F8 */ sw     $a1, 0x2C($sp)
-/* 04FC */ lw     $t9, GOT_func_80031080($gp)
+/* 04FC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0500 */ lw     $t6, 0xB8($a0)
 /* 0504 */ addiu  $a1, $zero, 0x1A
 /* 0508 */ jalr   $t9

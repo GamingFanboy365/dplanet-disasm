@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80031238, 0x14
-got_import func_80023914, 0x18
+got_import objFindNearestInGroup, 0x14
+got_import objGetPlayer, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_partfx, 0x20
 got_import D_8008C958, 0x24
 got_import gDLL_amsfx, 0x28
 got_import gDLL_animseq, 0x2C
-got_import func_8001621C, 0x30
-got_import func_80035000, 0x34
+got_import vec3fDistance, 0x30
+got_import objDrawModel, 0x34
 got_import gDLL_expgfx, 0x38
 dll_gp_relocs
     .word ECSH_Cup_setup
@@ -109,7 +109,7 @@ glabel ECSH_Cup_setup
 /* 0100 */ lw     $t8, %lo(data_0)($t8)
 /* 0104 */ bnel   $t8, $zero, .L130
 /* 0108 */ lw     $ra, 0x1C($sp)
-/* 010C */ lw     $t9, GOT_func_80031238($gp)
+/* 010C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0110 */ addiu  $a0, $zero, 0xD
 /* 0114 */ or     $a1, $a3, $zero
 /* 0118 */ jalr   $t9
@@ -145,7 +145,7 @@ glabel ECSH_Cup_control
 /* 0180 */ lw     $at, 0x8($t8)
 /* 0184 */ sw     $t6, 0x4($t7)
 /* 0188 */ sw     $at, 0x8($t7)
-/* 018C */ lw     $t9, GOT_func_80023914($gp)
+/* 018C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0190 */ lui    $at, 0x43FA
 /* 0194 */ mtc1   $at, $f4
 /* 0198 */ sb     $zero, 0x43($sp)
@@ -161,7 +161,7 @@ glabel ECSH_Cup_control
 /* 01C0 */ lw     $v1, 0x0($t2)
 /* 01C4 */ bnez   $v1, .L1F8
 /* 01C8 */ nop
-/* 01CC */ lw     $t9, GOT_func_80031238($gp)
+/* 01CC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 01D0 */ or     $a1, $s0, $zero
 /* 01D4 */ addiu  $a2, $sp, 0x3C
 /* 01D8 */ jalr   $t9
@@ -596,7 +596,7 @@ glabel ECSH_Cup_control
 /* 0834 */ lw     $t6, 0x38($sp)
 /* 0838 */ beql   $t6, $zero, .L8D8
 /* 083C */ lw     $ra, 0x2C($sp)
-/* 0840 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0840 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0844 */ addiu  $a0, $s0, 0x18
 /* 0848 */ addiu  $a1, $t6, 0x18
 /* 084C */ jalr   $t9
@@ -660,7 +660,7 @@ glabel ECSH_Cup_print
 /* 0914 */ lui    $at, 0x3F80
 /* 0918 */ beql   $t6, $zero, .L93C
 /* 091C */ lw     $ra, 0x24($sp)
-/* 0920 */ lw     $t9, GOT_func_80035000($gp)
+/* 0920 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0924 */ mtc1   $at, $f18
 /* 0928 */ sw     $t7, 0x10($sp)
 /* 092C */ jalr   $t9

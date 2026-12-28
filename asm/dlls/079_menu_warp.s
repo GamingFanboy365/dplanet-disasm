@@ -5,32 +5,32 @@
 dll_header 4, 1, 1
 dll_ctor   menu_warp_ctor
 dll_dtor   menu_warp_dtor
-dll_export menu_warp_func_174  # 0
+dll_export menuWarpUpdate  # 0
 dll_export menu_warp_func_230  # 1
-dll_export menu_warp_func_238  # 2
-dll_export menu_warp_func_1340  # 3
+dll_export menuWarpDraw  # 2
+dll_export menuWarpSetPage  # 3
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
 got_import gDLL_gametext, 0x14
-got_import func_8003DA40, 0x18
+got_import texFree, 0x18
 got_import mmFree, 0x1C
 got_import D_8008C958, 0x20
-got_import func_8005D6C8, 0x24
+got_import viGetSize, 0x24
 got_import fontSetWindowCoords, 0x28
-got_import func_8000E7D8, 0x2C
-got_import func_8000DB50, 0x30
+got_import fontClearWindow, 0x2C
+got_import fontSetWindowFont, 0x30
 got_import func_8003825C, 0x34
 got_import fontSetWindowTextColour, 0x38
-got_import func_8000E49C, 0x3C
-got_import func_8000EF18, 0x40
+got_import fontAddText, 0x3C
+got_import fontDrawWindow, 0x40
 dll_gp_relocs
     .word menu_warp_ctor
     .word menu_warp_dtor
-    .word menu_warp_func_174
-    .word menu_warp_func_238
-    .word menu_warp_func_1340
+    .word menuWarpUpdate
+    .word menuWarpDraw
+    .word menuWarpSetPage
 dll_data_relocs
 dll_got_end
 
@@ -108,17 +108,17 @@ glabel menu_warp_dtor
 /* 0108 */ sw     $ra, 0x1C($sp)
 /* 010C */ sw     $gp, 0x18($sp)
 /* 0110 */ sw     $a0, 0x20($sp)
-/* 0114 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0114 */ lw     $t9, GOT_texFree($gp)
 /* 0118 */ lw     $a0, GOT_bss($gp)
 /* 011C */ jalr   $t9
 /* 0120 */ lw     $a0, %lo(bss_4)($a0)
 /* 0124 */ lw     $gp, 0x18($sp)
-/* 0128 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0128 */ lw     $t9, GOT_texFree($gp)
 /* 012C */ lw     $a0, GOT_bss($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ lw     $a0, %lo(bss_8)($a0)
 /* 0138 */ lw     $gp, 0x18($sp)
-/* 013C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 013C */ lw     $t9, GOT_texFree($gp)
 /* 0140 */ lw     $a0, GOT_bss($gp)
 /* 0144 */ jalr   $t9
 /* 0148 */ lw     $a0, %lo(bss_C)($a0)
@@ -133,8 +133,9 @@ glabel menu_warp_dtor
 /* 016C */ jr     $ra
 /* 0170 */ nop
 
+# Per frame: opacity.
 # export 0
-glabel menu_warp_func_174
+glabel menuWarpUpdate
 /* 0174 */ lui    $gp, 0x0
 /* 0178 */ ori    $gp, $gp, 0x0
 /* 017C */ nop
@@ -193,8 +194,9 @@ glabel menu_warp_func_230
 /* 0230 */ jr     $ra
 /* 0234 */ nop
 
+# Draws the hints of the open page.
 # export 2
-glabel menu_warp_func_238
+glabel menuWarpDraw
 /* 0238 */ lui    $gp, 0x0
 /* 023C */ ori    $gp, $gp, 0x0
 /* 0240 */ nop
@@ -205,12 +207,12 @@ glabel menu_warp_func_238
 /* 0254 */ sw     $a0, 0x30($sp)
 /* 0258 */ sw     $a1, 0x34($sp)
 /* 025C */ sw     $a2, 0x38($sp)
-/* 0260 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0260 */ lw     $t9, GOT_viGetSize($gp)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x28($sp)
 /* 0270 */ or     $s0, $v0, $zero
-/* 0274 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0274 */ lw     $t9, GOT_viGetSize($gp)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x28($sp)
@@ -224,13 +226,13 @@ glabel menu_warp_func_238
 /* 02A0 */ andi   $a3, $s0, 0xFFFF
 /* 02A4 */ lw     $gp, 0x28($sp)
 /* 02A8 */ addiu  $a0, $zero, 0x1
-/* 02AC */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 02AC */ lw     $t9, GOT_fontClearWindow($gp)
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ lw     $gp, 0x28($sp)
 /* 02BC */ addiu  $a0, $zero, 0x1
 /* 02C0 */ addiu  $a1, $zero, 0x1
-/* 02C4 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 02C4 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x28($sp)
@@ -405,7 +407,7 @@ glabel menu_warp_func_238
 /* 054C */ addiu  $t3, $zero, 0x1
 /* 0550 */ addiu  $a0, $zero, 0x1
 /* 0554 */ lw     $s0, GOT_bss($gp)
-/* 0558 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0558 */ lw     $t9, GOT_fontAddText($gp)
 /* 055C */ addiu  $a1, $zero, 0x38
 /* 0560 */ addiu  $s0, $s0, %lo(bss_1C)
 /* 0564 */ lw     $t1, 0x0($s0)
@@ -419,7 +421,7 @@ glabel menu_warp_func_238
 /* 0584 */ lw     $gp, 0x28($sp)
 /* 0588 */ addiu  $t6, $zero, 0x1
 /* 058C */ lw     $t5, 0x8($t4)
-/* 0590 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0590 */ lw     $t9, GOT_fontAddText($gp)
 /* 0594 */ addiu  $a0, $zero, 0x1
 /* 0598 */ lw     $a3, 0xC($t5)
 /* 059C */ sw     $zero, 0x14($sp)
@@ -486,7 +488,7 @@ glabel menu_warp_func_238
 /* 0684 */ lw     $gp, 0x28($sp)
 /* 0688 */ addiu  $t5, $zero, 0x2
 /* 068C */ lw     $t4, 0x8($t3)
-/* 0690 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0690 */ lw     $t9, GOT_fontAddText($gp)
 /* 0694 */ addiu  $a0, $zero, 0x1
 /* 0698 */ lw     $a3, 0x10($t4)
 /* 069C */ sw     $zero, 0x14($sp)
@@ -498,7 +500,7 @@ glabel menu_warp_func_238
 /* 06B4 */ lw     $gp, 0x28($sp)
 /* 06B8 */ addiu  $t8, $zero, 0x2
 /* 06BC */ lw     $t7, 0x8($t6)
-/* 06C0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 06C0 */ lw     $t9, GOT_fontAddText($gp)
 /* 06C4 */ addiu  $a0, $zero, 0x1
 /* 06C8 */ lw     $a3, 0xC($t7)
 /* 06CC */ sw     $zero, 0x14($sp)
@@ -660,7 +662,7 @@ glabel menu_warp_func_238
 /* 0914 */ addiu  $t5, $zero, 0x1
 /* 0918 */ addiu  $a0, $zero, 0x1
 /* 091C */ lw     $s0, GOT_bss($gp)
-/* 0920 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0920 */ lw     $t9, GOT_fontAddText($gp)
 /* 0924 */ addiu  $a1, $zero, 0xF4
 /* 0928 */ addiu  $s0, $s0, %lo(bss_1C)
 /* 092C */ lw     $t3, 0x0($s0)
@@ -674,7 +676,7 @@ glabel menu_warp_func_238
 /* 094C */ lw     $gp, 0x28($sp)
 /* 0950 */ addiu  $t8, $zero, 0x1
 /* 0954 */ lw     $t7, 0x8($t6)
-/* 0958 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0958 */ lw     $t9, GOT_fontAddText($gp)
 /* 095C */ addiu  $a0, $zero, 0x1
 /* 0960 */ lw     $a3, 0xC($t7)
 /* 0964 */ sw     $zero, 0x14($sp)
@@ -741,7 +743,7 @@ glabel menu_warp_func_238
 /* 0A4C */ lw     $gp, 0x28($sp)
 /* 0A50 */ addiu  $t7, $zero, 0x2
 /* 0A54 */ lw     $t6, 0x8($t5)
-/* 0A58 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0A58 */ lw     $t9, GOT_fontAddText($gp)
 /* 0A5C */ addiu  $a0, $zero, 0x1
 /* 0A60 */ lw     $a3, 0x10($t6)
 /* 0A64 */ sw     $zero, 0x14($sp)
@@ -756,7 +758,7 @@ glabel menu_warp_func_238
 /* 0A88 */ addiu  $a0, $zero, 0x1
 /* 0A8C */ addiu  $a1, $zero, 0xF3
 /* 0A90 */ lw     $a3, 0xC($t9)
-/* 0A94 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0A94 */ lw     $t9, GOT_fontAddText($gp)
 /* 0A98 */ sw     $zero, 0x14($sp)
 /* 0A9C */ sw     $t0, 0x10($sp)
 /* 0AA0 */ jalr   $t9
@@ -863,7 +865,7 @@ glabel menu_warp_func_238
 /* 0C18 */ addiu  $t2, $zero, 0x1
 /* 0C1C */ addiu  $a0, $zero, 0x1
 /* 0C20 */ lw     $s0, GOT_bss($gp)
-/* 0C24 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0C24 */ lw     $t9, GOT_fontAddText($gp)
 /* 0C28 */ addiu  $a1, $zero, 0xBB
 /* 0C2C */ addiu  $s0, $s0, %lo(bss_1C)
 /* 0C30 */ lw     $t0, 0x0($s0)
@@ -877,7 +879,7 @@ glabel menu_warp_func_238
 /* 0C50 */ lw     $gp, 0x28($sp)
 /* 0C54 */ addiu  $t5, $zero, 0x1
 /* 0C58 */ lw     $t4, 0x8($t3)
-/* 0C5C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0C5C */ lw     $t9, GOT_fontAddText($gp)
 /* 0C60 */ addiu  $t6, $zero, 0x1
 /* 0C64 */ lw     $a3, 0x4($t4)
 /* 0C68 */ sw     $t6, 0x14($sp)
@@ -894,7 +896,7 @@ glabel menu_warp_func_238
 /* 0C94 */ addiu  $a0, $zero, 0x1
 /* 0C98 */ lw     $a3, 0x8($t8)
 /* 0C9C */ sw     $t9, 0x10($sp)
-/* 0CA0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0CA0 */ lw     $t9, GOT_fontAddText($gp)
 /* 0CA4 */ sw     $t0, 0x14($sp)
 /* 0CA8 */ addiu  $a1, $zero, 0x99
 /* 0CAC */ jalr   $t9
@@ -962,7 +964,7 @@ glabel menu_warp_func_238
 /* 0D98 */ addiu  $a1, $zero, 0xBA
 /* 0D9C */ lw     $a3, 0x0($t8)
 /* 0DA0 */ sw     $t9, 0x10($sp)
-/* 0DA4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0DA4 */ lw     $t9, GOT_fontAddText($gp)
 /* 0DA8 */ sw     $zero, 0x14($sp)
 /* 0DAC */ addiu  $a2, $zero, 0x53
 /* 0DB0 */ jalr   $t9
@@ -971,7 +973,7 @@ glabel menu_warp_func_238
 /* 0DBC */ lw     $gp, 0x28($sp)
 /* 0DC0 */ addiu  $t2, $zero, 0x2
 /* 0DC4 */ lw     $t1, 0x8($t0)
-/* 0DC8 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0DC8 */ lw     $t9, GOT_fontAddText($gp)
 /* 0DCC */ addiu  $t3, $zero, 0x1
 /* 0DD0 */ lw     $a3, 0x4($t1)
 /* 0DD4 */ sw     $t3, 0x14($sp)
@@ -984,7 +986,7 @@ glabel menu_warp_func_238
 /* 0DF0 */ lw     $gp, 0x28($sp)
 /* 0DF4 */ addiu  $t6, $zero, 0x2
 /* 0DF8 */ lw     $t5, 0x8($t4)
-/* 0DFC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0DFC */ lw     $t9, GOT_fontAddText($gp)
 /* 0E00 */ addiu  $t7, $zero, -0x8000
 /* 0E04 */ lw     $a3, 0x8($t5)
 /* 0E08 */ sw     $t7, 0x14($sp)
@@ -1205,7 +1207,7 @@ glabel menu_warp_func_238
 /* 1130 */ lw     $t8, 0x8($t7)
 /* 1134 */ lw     $a3, 0x14($t8)
 /* 1138 */ sw     $t9, 0x10($sp)
-/* 113C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 113C */ lw     $t9, GOT_fontAddText($gp)
 /* 1140 */ sw     $zero, 0x14($sp)
 /* 1144 */ jalr   $t9
 /* 1148 */ nop
@@ -1213,7 +1215,7 @@ glabel menu_warp_func_238
 /* 1150 */ lw     $gp, 0x28($sp)
 /* 1154 */ addiu  $t2, $zero, 0x1
 /* 1158 */ lw     $t1, 0x8($t0)
-/* 115C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 115C */ lw     $t9, GOT_fontAddText($gp)
 /* 1160 */ addiu  $a0, $zero, 0x1
 /* 1164 */ lw     $a3, 0x10($t1)
 /* 1168 */ sw     $zero, 0x14($sp)
@@ -1225,7 +1227,7 @@ glabel menu_warp_func_238
 /* 1180 */ lw     $gp, 0x28($sp)
 /* 1184 */ addiu  $t5, $zero, 0x1
 /* 1188 */ lw     $t4, 0x8($t3)
-/* 118C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 118C */ lw     $t9, GOT_fontAddText($gp)
 /* 1190 */ addiu  $a0, $zero, 0x1
 /* 1194 */ lw     $a3, 0xC($t4)
 /* 1198 */ sw     $zero, 0x14($sp)
@@ -1292,7 +1294,7 @@ glabel menu_warp_func_238
 /* 1280 */ lw     $gp, 0x28($sp)
 /* 1284 */ addiu  $t4, $zero, 0x1
 /* 1288 */ lw     $t3, 0x8($t2)
-/* 128C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 128C */ lw     $t9, GOT_fontAddText($gp)
 /* 1290 */ addiu  $a0, $zero, 0x1
 /* 1294 */ lw     $a3, 0x14($t3)
 /* 1298 */ sw     $zero, 0x14($sp)
@@ -1304,7 +1306,7 @@ glabel menu_warp_func_238
 /* 12B0 */ lw     $gp, 0x28($sp)
 /* 12B4 */ addiu  $t7, $zero, 0x2
 /* 12B8 */ lw     $t6, 0x8($t5)
-/* 12BC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 12BC */ lw     $t9, GOT_fontAddText($gp)
 /* 12C0 */ addiu  $a0, $zero, 0x1
 /* 12C4 */ lw     $a3, 0x10($t6)
 /* 12C8 */ sw     $zero, 0x14($sp)
@@ -1319,14 +1321,14 @@ glabel menu_warp_func_238
 /* 12EC */ addiu  $a0, $zero, 0x1
 /* 12F0 */ addiu  $a1, $zero, 0xF3
 /* 12F4 */ lw     $a3, 0xC($t9)
-/* 12F8 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 12F8 */ lw     $t9, GOT_fontAddText($gp)
 /* 12FC */ sw     $zero, 0x14($sp)
 /* 1300 */ sw     $t0, 0x10($sp)
 /* 1304 */ jalr   $t9
 /* 1308 */ addiu  $a2, $zero, 0x63
 /* 130C */ lw     $gp, 0x28($sp)
 .L1310:
-/* 1310 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 1310 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 1314 */ lw     $a0, 0x30($sp)
 /* 1318 */ or     $a1, $zero, $zero
 /* 131C */ or     $a2, $zero, $zero
@@ -1339,8 +1341,9 @@ glabel menu_warp_func_238
 /* 1338 */ jr     $ra
 /* 133C */ nop
 
+# Sets the open page, 0 for none.
 # export 3
-glabel menu_warp_func_1340
+glabel menuWarpSetPage
 /* 1340 */ lui    $gp, 0x0
 /* 1344 */ ori    $gp, $gp, 0x0
 /* 1348 */ nop

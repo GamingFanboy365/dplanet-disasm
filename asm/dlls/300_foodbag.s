@@ -16,13 +16,13 @@ dll_export foodbag_func_884  # 7
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80031620, 0x14
+got_import objGetPlayer, 0x10
+got_import objAllocMessages, 0x14
 got_import gDLL_animseq, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80031980, 0x20
-got_import func_80024108, 0x24
-got_import func_8003168C, 0x28
+got_import objPopMessage, 0x20
+got_import objAdvanceAnim, 0x24
+got_import objSendMessage, 0x28
 dll_gp_relocs
     .word foodbag_setup
     .word foodbag_control
@@ -53,7 +53,7 @@ glabel foodbag_setup
 /* 0034 */ sw     $a2, 0x28($sp)
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ sb     $zero, 0x0($v0)
-/* 0040 */ lw     $t9, GOT_func_80023914($gp)
+/* 0040 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0044 */ sw     $a0, 0x20($sp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
@@ -92,7 +92,7 @@ glabel foodbag_setup
 /* 00CC */ b      .LD4
 /* 00D0 */ nop
 .LD4:
-/* 00D4 */ lw     $t9, GOT_func_80031620($gp)
+/* 00D4 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 00D8 */ addiu  $a1, $zero, 0x1
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
@@ -111,7 +111,7 @@ glabel foodbag_control
 /* 0108 */ sw     $ra, 0x1C($sp)
 /* 010C */ sw     $gp, 0x18($sp)
 /* 0110 */ sw     $a0, 0x38($sp)
-/* 0114 */ lw     $t9, GOT_func_80023914($gp)
+/* 0114 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $t6, 0x38($sp)
@@ -262,7 +262,7 @@ glabel foodbag_control
 /* 033C */ b      .L81C
 /* 0340 */ lw     $gp, 0x18($sp)
 .L344:
-/* 0344 */ lw     $t9, GOT_func_80031980($gp)
+/* 0344 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0348 */ lw     $a0, 0x38($sp)
 /* 034C */ or     $a3, $zero, $zero
 /* 0350 */ jalr   $t9
@@ -536,7 +536,7 @@ glabel foodbag_control
 /* 0714 */ b      .L81C
 /* 0718 */ sb     $t7, 0x1($t6)
 .L71C:
-/* 071C */ lw     $t9, GOT_func_80031980($gp)
+/* 071C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0720 */ lw     $a0, 0x38($sp)
 /* 0724 */ or     $a2, $zero, $zero
 /* 0728 */ jalr   $t9
@@ -578,7 +578,7 @@ glabel foodbag_control
 /* 07AC */ b      .L7DC
 /* 07B0 */ lw     $t1, 0x38($sp)
 .L7B4:
-/* 07B4 */ lw     $t9, GOT_func_80024108($gp)
+/* 07B4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 07B8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 07BC */ lui    $a1, 0x3C23
 /* 07C0 */ ori    $a1, $a1, 0xD70A
@@ -594,13 +594,13 @@ glabel foodbag_control
 /* 07E0 */ andi   $t3, $t2, 0x1
 /* 07E4 */ beql   $t3, $zero, .L820
 /* 07E8 */ lw     $ra, 0x1C($sp)
-/* 07EC */ lw     $t9, GOT_func_80023914($gp)
+/* 07EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ nop
 /* 07F8 */ lw     $gp, 0x18($sp)
 /* 07FC */ lui    $a1, 0x7
 /* 0800 */ ori    $a1, $a1, 0xA
-/* 0804 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0804 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0808 */ or     $a0, $v0, $zero
 /* 080C */ lw     $a2, 0x38($sp)
 /* 0810 */ jalr   $t9

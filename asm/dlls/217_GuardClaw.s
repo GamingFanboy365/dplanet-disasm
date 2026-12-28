@@ -22,28 +22,28 @@ dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
 got_import bzero, 0x18
-got_import func_800147EC, 0x1C
+got_import bitTableGet, 0x1C
 got_import gDLL_animseq, 0x20
 got_import gDLL_hud, 0x24
-got_import func_80014670, 0x28
-got_import func_80035000, 0x2C
-got_import gDLL_scaledump, 0x30
-got_import func_80031080, 0x34
-got_import func_80022338, 0x38
+got_import bitTableSet, 0x28
+got_import objDrawModel, 0x2C
+got_import gDLL_partpoints, 0x30
+got_import objRemoveFromGroup, 0x34
+got_import objDelete, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_objcollide, 0x40
 got_import func_8002394C, 0x44
 got_func   GuardClaw_func_7E0, 0x48
-got_import func_80023914, 0x4C
+got_import objGetPlayer, 0x4C
 got_import sqrtf, 0x50
 got_import gDLL_amseq2, 0x54
-got_import func_800328F0, 0x58
-got_import func_80032A08, 0x5C
+got_import objLookUpdate, 0x58
+got_import objBlinkEyes, 0x5C
 got_import gDLL_amsfx, 0x60
 got_import sinCosF_A, 0x64
 got_import sinCosF_B, 0x68
-got_import func_80023D30, 0x6C
-got_import func_80028D2C, 0x70
+got_import objSetAnim, 0x6C
+got_import hitAddExtraObject, 0x70
 got_import mathRnd, 0x74
 dll_gp_relocs
     .word GuardClaw_func_0
@@ -241,7 +241,7 @@ glabel GuardClaw_setup
 /* 0248 */ lh     $t0, 0x46($s0)
 /* 024C */ bnel   $t0, $at, .L280
 /* 0250 */ lbu    $t1, 0xAF($s0)
-/* 0254 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0254 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0258 */ addiu  $a0, $zero, 0x2B9
 /* 025C */ sw     $a2, 0x38($sp)
 /* 0260 */ jalr   $t9
@@ -326,7 +326,7 @@ glabel GuardClaw_control
 /* 0380 */ addiu  $a0, $zero, 0x2B8
 /* 0384 */ andi   $t7, $t6, 0xFFF7
 /* 0388 */ sb     $t7, 0xAF($s0)
-/* 038C */ lw     $t9, GOT_func_800147EC($gp)
+/* 038C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ beqz   $v0, .L3B0
@@ -365,7 +365,7 @@ glabel GuardClaw_control
 /* 0414 */ lw     $gp, 0x20($sp)
 /* 0418 */ addiu  $a0, $zero, 0x2B9
 /* 041C */ addiu  $a1, $zero, 0x1
-/* 0420 */ lw     $t9, GOT_func_80014670($gp)
+/* 0420 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lw     $gp, 0x20($sp)
@@ -492,7 +492,7 @@ glabel GuardClaw_print
 /* 05D8 */ or     $a0, $s0, $zero
 /* 05DC */ beqz   $t6, .L6F4
 /* 05E0 */ lw     $a1, 0x44($sp)
-/* 05E4 */ lw     $t9, GOT_func_80035000($gp)
+/* 05E4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05E8 */ lui    $at, 0x3F80
 /* 05EC */ mtc1   $at, $f4
 /* 05F0 */ lw     $t7, 0x50($sp)
@@ -512,7 +512,7 @@ glabel GuardClaw_print
 /* 0628 */ andi   $t9, $v1, 0x20
 /* 062C */ beqz   $t9, .L69C
 /* 0630 */ nop
-/* 0634 */ lw     $t0, GOT_gDLL_scaledump($gp)
+/* 0634 */ lw     $t0, GOT_gDLL_partpoints($gp)
 /* 0638 */ addiu  $a2, $s1, 0x10
 /* 063C */ sw     $a2, 0x30($sp)
 /* 0640 */ lw     $t0, 0x0($t0)
@@ -520,17 +520,17 @@ glabel GuardClaw_print
 /* 0648 */ or     $a0, $s0, $zero
 /* 064C */ lw     $t1, 0x0($t0)
 /* 0650 */ addiu  $a1, $zero, 0x330
-/* 0654 */ lw     $t9, 0xC($t1)  # gDLL_scaledump[2]
+/* 0654 */ lw     $t9, 0xC($t1)  # gDLL_partpoints[2]
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ lw     $gp, 0x28($sp)
 /* 0664 */ lw     $a2, 0x30($sp)
 /* 0668 */ or     $a0, $s0, $zero
-/* 066C */ lw     $t2, GOT_gDLL_scaledump($gp)
+/* 066C */ lw     $t2, GOT_gDLL_partpoints($gp)
 /* 0670 */ addiu  $a1, $zero, 0x330
 /* 0674 */ lw     $t2, 0x0($t2)
 /* 0678 */ lw     $t3, 0x0($t2)
-/* 067C */ lw     $t9, 0xC($t3)  # gDLL_scaledump[2]
+/* 067C */ lw     $t9, 0xC($t3)  # gDLL_partpoints[2]
 /* 0680 */ jalr   $t9
 /* 0684 */ nop
 /* 0688 */ lw     $v0, 0x3C($sp)
@@ -539,13 +539,13 @@ glabel GuardClaw_print
 /* 0694 */ andi   $t5, $t4, 0xFFDF
 /* 0698 */ sh     $t5, 0x3B2($v0)
 .L69C:
-/* 069C */ lw     $t6, GOT_gDLL_scaledump($gp)
+/* 069C */ lw     $t6, GOT_gDLL_partpoints($gp)
 /* 06A0 */ or     $a0, $s0, $zero
 /* 06A4 */ addiu  $a1, $zero, 0x32F
 /* 06A8 */ lw     $t6, 0x0($t6)
 /* 06AC */ addiu  $a2, $s1, 0x10
 /* 06B0 */ lw     $t7, 0x0($t6)
-/* 06B4 */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
+/* 06B4 */ lw     $t9, 0xC($t7)  # gDLL_partpoints[2]
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
 /* 06C0 */ lw     $gp, 0x28($sp)
@@ -579,7 +579,7 @@ glabel GuardClaw_free
 /* 071C */ sw     $gp, 0x18($sp)
 /* 0720 */ sw     $a1, 0x2C($sp)
 /* 0724 */ or     $a3, $a0, $zero
-/* 0728 */ lw     $t9, GOT_func_80031080($gp)
+/* 0728 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 072C */ lw     $t6, 0xB8($a3)
 /* 0730 */ sw     $a3, 0x28($sp)
 /* 0734 */ or     $a0, $a3, $zero
@@ -591,7 +591,7 @@ glabel GuardClaw_free
 /* 074C */ lw     $a0, 0xC8($a3)
 /* 0750 */ beqz   $a0, .L774
 /* 0754 */ nop
-/* 0758 */ lw     $t9, GOT_func_80022338($gp)
+/* 0758 */ lw     $t9, GOT_objDelete($gp)
 /* 075C */ sw     $a3, 0x28($sp)
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
@@ -815,7 +815,7 @@ glabel GuardClaw_func_8B4
 /* 0A4C */ addiu  $a3, $zero, 0x2
 /* 0A50 */ beq    $a0, $at, .LAAC
 /* 0A54 */ addiu  $t0, $zero, 0x1
-/* 0A58 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A58 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A5C */ jalr   $t9
 /* 0A60 */ nop
 /* 0A64 */ lw     $gp, 0x28($sp)
@@ -965,7 +965,7 @@ glabel GuardClaw_func_C34
 /* 0C78 */ or     $a1, $zero, $zero
 /* 0C7C */ ori    $t7, $t6, 0x8
 /* 0C80 */ sb     $t7, 0xAF($s1)
-/* 0C84 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C84 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C88 */ lh     $a0, 0x39E($s2)
 /* 0C8C */ jalr   $t9
 /* 0C90 */ nop
@@ -980,7 +980,7 @@ glabel GuardClaw_func_C34
 /* 0CB0 */ addiu  $a1, $zero, 0x1
 /* 0CB4 */ andi   $t9, $t8, 0xFFF7
 /* 0CB8 */ sb     $t9, 0xAF($s1)
-/* 0CBC */ lw     $t9, GOT_func_80014670($gp)
+/* 0CBC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0CC0 */ lh     $a0, 0x39E($s2)
 /* 0CC4 */ jalr   $t9
 /* 0CC8 */ nop
@@ -995,7 +995,7 @@ glabel GuardClaw_func_C34
 /* 0CE8 */ addiu  $a1, $zero, 0x1
 /* 0CEC */ ori    $t1, $t0, 0x8
 /* 0CF0 */ sb     $t1, 0xAF($s1)
-/* 0CF4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0CF4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0CF8 */ lh     $a0, 0x39E($s2)
 /* 0CFC */ jalr   $t9
 /* 0D00 */ nop
@@ -1008,7 +1008,7 @@ glabel GuardClaw_func_C34
 /* 0D18 */ addiu  $a1, $zero, 0x1
 /* 0D1C */ ori    $t4, $t3, 0x8
 /* 0D20 */ sb     $t4, 0xAF($s1)
-/* 0D24 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D24 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D28 */ lh     $a0, 0x39E($s2)
 /* 0D2C */ jalr   $t9
 /* 0D30 */ nop
@@ -1114,7 +1114,7 @@ glabel GuardClaw_func_D80
 /* 0EA0 */ lbu    $t8, 0x3B0($s0)
 /* 0EA4 */ andi   $t0, $t8, 0xFFBF
 /* 0EA8 */ sb     $t0, 0x3B0($s0)
-/* 0EAC */ lw     $t9, GOT_func_80023914($gp)
+/* 0EAC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0EB0 */ jalr   $t9
 /* 0EB4 */ nop
 /* 0EB8 */ lw     $t1, 0x68($v0)
@@ -1142,14 +1142,14 @@ glabel GuardClaw_func_D80
 /* 0F0C */ lw     $gp, 0x30($sp)
 /* 0F10 */ bnez   $v0, .LF44
 /* 0F14 */ sw     $v0, 0x2C8($s1)
-/* 0F18 */ lw     $t9, GOT_func_80023914($gp)
+/* 0F18 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0F1C */ jalr   $t9
 /* 0F20 */ nop
 /* 0F24 */ lw     $gp, 0x30($sp)
 /* 0F28 */ b      .LF44
 /* 0F2C */ sw     $v0, 0x2C8($s1)
 .LF30:
-/* 0F30 */ lw     $t9, GOT_func_80023914($gp)
+/* 0F30 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0F34 */ jalr   $t9
 /* 0F38 */ nop
 /* 0F3C */ lw     $gp, 0x30($sp)
@@ -1263,7 +1263,7 @@ glabel GuardClaw_func_D80
 /* 10D8 */ nop
 /* 10DC */ lw     $gp, 0x30($sp)
 .L10E0:
-/* 10E0 */ lw     $t9, GOT_func_800328F0($gp)
+/* 10E0 */ lw     $t9, GOT_objLookUpdate($gp)
 /* 10E4 */ addiu  $a1, $s0, 0x3BC
 /* 10E8 */ lw     $a2, 0x278($s1)
 /* 10EC */ sw     $a1, 0x3C($sp)
@@ -1272,7 +1272,7 @@ glabel GuardClaw_func_D80
 /* 10F8 */ lw     $gp, 0x30($sp)
 /* 10FC */ lw     $a1, 0x3C($sp)
 /* 1100 */ lw     $a0, 0x60($sp)
-/* 1104 */ lw     $t9, GOT_func_80032A08($gp)
+/* 1104 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 1108 */ jalr   $t9
 /* 110C */ nop
 /* 1110 */ lw     $gp, 0x30($sp)
@@ -1467,7 +1467,7 @@ glabel GuardClaw_func_1128
 /* 13E0 */ mul.s  $f10, $f0, $f6
 /* 13E4 */ sub.s  $f2, $f4, $f10
 .L13E8:
-/* 13E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 13E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 13EC */ swc1   $f2, 0x48($sp)
 /* 13F0 */ jalr   $t9
 /* 13F4 */ nop
@@ -1710,7 +1710,7 @@ glabel GuardClaw_func_1760
 /* 1784 */ lb     $t6, 0x272($s0)
 /* 1788 */ beqz   $t6, .L17AC
 /* 178C */ nop
-/* 1790 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1790 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1794 */ addiu  $a1, $zero, 0x4
 /* 1798 */ addiu  $a2, $zero, 0x0
 /* 179C */ jalr   $t9
@@ -1745,7 +1745,7 @@ glabel GuardClaw_func_17E0
 /* 1804 */ lb     $t6, 0x272($s0)
 /* 1808 */ beqz   $t6, .L182C
 /* 180C */ nop
-/* 1810 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1810 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1814 */ addiu  $a1, $zero, 0x5
 /* 1818 */ addiu  $a2, $zero, 0x0
 /* 181C */ jalr   $t9
@@ -1782,7 +1782,7 @@ glabel GuardClaw_func_1860
 /* 188C */ lw     $a0, 0x28($sp)
 /* 1890 */ beqz   $t6, .L18B4
 /* 1894 */ nop
-/* 1898 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1898 */ lw     $t9, GOT_objSetAnim($gp)
 /* 189C */ addiu  $a1, $zero, 0x6
 /* 18A0 */ addiu  $a2, $zero, 0x0
 /* 18A4 */ jalr   $t9
@@ -1834,7 +1834,7 @@ glabel GuardClaw_func_191C
 /* 1950 */ or     $a0, $s1, $zero
 /* 1954 */ beqz   $t6, .L197C
 /* 1958 */ or     $a1, $zero, $zero
-/* 195C */ lw     $t9, GOT_func_80023D30($gp)
+/* 195C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1960 */ addiu  $a2, $zero, 0x0
 /* 1964 */ or     $a3, $zero, $zero
 /* 1968 */ jalr   $t9
@@ -1951,7 +1951,7 @@ glabel GuardClaw_func_1AD4
 /* 1B08 */ or     $a0, $s1, $zero
 /* 1B0C */ beqz   $t6, .L1B34
 /* 1B10 */ addiu  $a1, $zero, 0x1
-/* 1B14 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1B14 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B18 */ addiu  $a2, $zero, 0x0
 /* 1B1C */ or     $a3, $zero, $zero
 /* 1B20 */ jalr   $t9
@@ -2067,7 +2067,7 @@ glabel GuardClaw_func_1C8C
 /* 1CBC */ or     $a0, $s1, $zero
 /* 1CC0 */ beql   $t6, $zero, .L1CE8
 /* 1CC4 */ lw     $t8, 0x54($s1)
-/* 1CC8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1CC8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1CCC */ addiu  $a1, $zero, 0x2
 /* 1CD0 */ addiu  $a2, $zero, 0x0
 /* 1CD4 */ jalr   $t9
@@ -2082,7 +2082,7 @@ glabel GuardClaw_func_1C8C
 /* 1CF4 */ lw     $t0, 0x54($s1)
 /* 1CF8 */ or     $a0, $s1, $zero
 /* 1CFC */ sb     $t9, 0x60($t0)
-/* 1D00 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1D00 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1D04 */ jalr   $t9
 /* 1D08 */ nop
 /* 1D0C */ lw     $gp, 0x28($sp)
@@ -2153,7 +2153,7 @@ glabel GuardClaw_func_1DD8
 /* 1E08 */ or     $a0, $s1, $zero
 /* 1E0C */ beql   $t6, $zero, .L1E34
 /* 1E10 */ lw     $t8, 0x54($s1)
-/* 1E14 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1E14 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1E18 */ addiu  $a1, $zero, 0x3
 /* 1E1C */ addiu  $a2, $zero, 0x0
 /* 1E20 */ jalr   $t9
@@ -2168,7 +2168,7 @@ glabel GuardClaw_func_1DD8
 /* 1E40 */ lw     $t0, 0x54($s1)
 /* 1E44 */ or     $a0, $s1, $zero
 /* 1E48 */ sb     $t9, 0x60($t0)
-/* 1E4C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1E4C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1E50 */ jalr   $t9
 /* 1E54 */ nop
 /* 1E58 */ lw     $gp, 0x28($sp)
@@ -2238,7 +2238,7 @@ glabel GuardClaw_func_1F24
 /* 1F50 */ lw     $a0, 0x28($sp)
 /* 1F54 */ beqz   $t6, .L1F78
 /* 1F58 */ nop
-/* 1F5C */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F5C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F60 */ addiu  $a1, $zero, 0x7
 /* 1F64 */ addiu  $a2, $zero, 0x0
 /* 1F68 */ jalr   $t9
@@ -2293,7 +2293,7 @@ glabel GuardClaw_func_1FF8
 /* 2020 */ addiu  $a1, $zero, 0x9
 /* 2024 */ beql   $t6, $zero, .L2050
 /* 2028 */ lw     $t8, 0x54($a0)
-/* 202C */ lw     $t9, GOT_func_80023D30($gp)
+/* 202C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2030 */ addiu  $a2, $zero, 0x0
 /* 2034 */ or     $a3, $zero, $zero
 /* 2038 */ jalr   $t9
@@ -2308,7 +2308,7 @@ glabel GuardClaw_func_1FF8
 /* 2058 */ sb     $t7, 0x5F($t8)
 /* 205C */ lw     $t0, 0x54($a0)
 /* 2060 */ sb     $t9, 0x60($t0)
-/* 2064 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 2064 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 2068 */ sw     $a0, 0x28($sp)
 /* 206C */ jalr   $t9
 /* 2070 */ nop
@@ -2354,7 +2354,7 @@ glabel GuardClaw_func_20E0
 /* 2108 */ addiu  $a1, $zero, 0x8
 /* 210C */ beql   $t6, $zero, .L2138
 /* 2110 */ lw     $t8, 0x54($a0)
-/* 2114 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2114 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2118 */ addiu  $a2, $zero, 0x0
 /* 211C */ or     $a3, $zero, $zero
 /* 2120 */ jalr   $t9
@@ -2369,7 +2369,7 @@ glabel GuardClaw_func_20E0
 /* 2140 */ sb     $t7, 0x5F($t8)
 /* 2144 */ lw     $t0, 0x54($a0)
 /* 2148 */ sb     $t9, 0x60($t0)
-/* 214C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 214C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 2150 */ sw     $a0, 0x28($sp)
 /* 2154 */ jalr   $t9
 /* 2158 */ nop
@@ -2552,7 +2552,7 @@ glabel GuardClaw_func_21C8
 /* 2400 */ or     $a0, $s0, $zero
 /* 2404 */ beqz   $t1, .L249C
 /* 2408 */ nop
-/* 240C */ lw     $t9, GOT_func_80023D30($gp)
+/* 240C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2410 */ mfc1   $a2, $f0
 /* 2414 */ or     $a1, $zero, $zero
 /* 2418 */ jalr   $t9
@@ -2568,7 +2568,7 @@ glabel GuardClaw_func_21C8
 /* 243C */ or     $a0, $s0, $zero
 /* 2440 */ beqz   $t3, .L249C
 /* 2444 */ nop
-/* 2448 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2448 */ lw     $t9, GOT_objSetAnim($gp)
 /* 244C */ mfc1   $a2, $f0
 /* 2450 */ addiu  $a1, $zero, 0x1
 /* 2454 */ jalr   $t9
@@ -2582,7 +2582,7 @@ glabel GuardClaw_func_21C8
 /* 2470 */ or     $a0, $s0, $zero
 /* 2474 */ beqz   $t5, .L249C
 /* 2478 */ nop
-/* 247C */ lw     $t9, GOT_func_80023D30($gp)
+/* 247C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2480 */ mfc1   $a2, $f0
 /* 2484 */ addiu  $a1, $zero, 0x5
 /* 2488 */ jalr   $t9
@@ -2656,7 +2656,7 @@ glabel GuardClaw_func_2564
 /* 2588 */ lb     $t6, 0x272($s0)
 /* 258C */ beqz   $t6, .L25B0
 /* 2590 */ nop
-/* 2594 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2594 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2598 */ addiu  $a1, $zero, 0xC
 /* 259C */ addiu  $a2, $zero, 0x0
 /* 25A0 */ jalr   $t9
@@ -2691,7 +2691,7 @@ glabel GuardClaw_func_25E4
 /* 2608 */ lb     $t6, 0x272($s0)
 /* 260C */ beqz   $t6, .L2630
 /* 2610 */ nop
-/* 2614 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2614 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2618 */ addiu  $a1, $zero, 0xB
 /* 261C */ addiu  $a2, $zero, 0x0
 /* 2620 */ jalr   $t9
@@ -2726,7 +2726,7 @@ glabel GuardClaw_func_2664
 /* 2688 */ lb     $t6, 0x272($s0)
 /* 268C */ beqz   $t6, .L26B0
 /* 2690 */ nop
-/* 2694 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2694 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2698 */ addiu  $a1, $zero, 0xC
 /* 269C */ lui    $a2, 0x3F80
 /* 26A0 */ jalr   $t9

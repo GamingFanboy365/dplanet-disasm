@@ -21,12 +21,12 @@ got_import gDLL_objcollide, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
-got_import func_80022338, 0x28
-got_import func_8002674C, 0x2C
-got_import func_800239C0, 0x30
-got_import func_80026128, 0x34
-got_import func_80023914, 0x38
-got_import func_80014930, 0x3C
+got_import objDelete, 0x28
+got_import objHitsOn, 0x2C
+got_import objMove, 0x30
+got_import objSetAttack, 0x34
+got_import objGetPlayer, 0x38
+got_import bitTableIncrement, 0x3C
 got_import gDLL_amsfx, 0x40
 got_import gDLL_expgfx, 0x44
 got_import sinCosF_A, 0x48
@@ -184,7 +184,7 @@ glabel SHspore_control
 /* 0208 */ nop
 /* 020C */ bc1fl  .L738
 /* 0210 */ lw     $ra, 0x3C($sp)
-/* 0214 */ lw     $t9, GOT_func_80022338($gp)
+/* 0214 */ lw     $t9, GOT_objDelete($gp)
 /* 0218 */ or     $a0, $s2, $zero
 /* 021C */ jalr   $t9
 /* 0220 */ nop
@@ -245,7 +245,7 @@ glabel SHspore_control
 /* 02E8 */ nop
 /* 02EC */ bc1f   .L308
 /* 02F0 */ nop
-/* 02F4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 02F4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 02F8 */ or     $a0, $s2, $zero
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
@@ -333,7 +333,7 @@ glabel SHspore_control
 /* 0434 */ swc1   $f10, 0x2C($s2)
 /* 0438 */ lwc1   $f0, 0x0($s1)
 /* 043C */ lwc1   $f16, 0x2C($s2)
-/* 0440 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0440 */ lw     $t9, GOT_objMove($gp)
 /* 0444 */ mul.s  $f6, $f4, $f0
 /* 0448 */ nop
 /* 044C */ mul.s  $f18, $f8, $f0
@@ -374,7 +374,7 @@ glabel SHspore_control
 /* 04D8 */ lw     $gp, 0x38($sp)
 /* 04DC */ or     $a0, $s2, $zero
 /* 04E0 */ addiu  $a1, $zero, 0xA
-/* 04E4 */ lw     $t9, GOT_func_80026128($gp)
+/* 04E4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 04E8 */ or     $a2, $zero, $zero
 /* 04EC */ or     $a3, $zero, $zero
 /* 04F0 */ jalr   $t9
@@ -385,14 +385,14 @@ glabel SHspore_control
 /* 0504 */ lw     $s0, 0x48($t7)
 /* 0508 */ beql   $s0, $zero, .L638
 /* 050C */ lwc1   $f6, 0x260($s3)
-/* 0510 */ lw     $t9, GOT_func_80023914($gp)
+/* 0510 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0514 */ addiu  $t6, $zero, 0x14
 /* 0518 */ sw     $t6, 0x44($sp)
 /* 051C */ jalr   $t9
 /* 0520 */ nop
 /* 0524 */ bne    $v0, $s0, .L544
 /* 0528 */ lw     $gp, 0x38($sp)
-/* 052C */ lw     $t9, GOT_func_80014930($gp)
+/* 052C */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0530 */ addiu  $a0, $zero, 0x66C
 /* 0534 */ jalr   $t9
 /* 0538 */ nop

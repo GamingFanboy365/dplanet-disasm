@@ -19,18 +19,18 @@ dll_export kyteFireFlys_func_4CC  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import func_8002394C, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001625C, 0x20
+got_import objGetPlayer, 0x1C
+got_import vec3fDistanceSquared, 0x20
 got_import gDLL_hud, 0x24
-got_import func_80014670, 0x28
-got_import func_80022338, 0x2C
-got_import func_80031080, 0x30
-got_import func_800233F4, 0x34
+got_import bitTableSet, 0x28
+got_import objDelete, 0x2C
+got_import objRemoveFromGroup, 0x30
+got_import objNewPlacement, 0x34
 got_import mathRnd, 0x38
-got_import func_800213EC, 0x3C
+got_import objCreate, 0x3C
 dll_gp_relocs
     .word kyteFireFlys_setup
     .word kyteFireFlys_control
@@ -92,7 +92,7 @@ glabel kyteFireFlys_setup
 /* 009C */ sb     $v1, 0x34($s4)
 /* 00A0 */ sb     $v1, 0x35($s4)
 /* 00A4 */ sb     $zero, 0x36($s4)
-/* 00A8 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00A8 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00AC */ or     $a0, $s3, $zero
 /* 00B0 */ addiu  $a1, $zero, 0x30
 /* 00B4 */ jalr   $t9
@@ -157,7 +157,7 @@ glabel kyteFireFlys_control
 /* 0190 */ lw     $gp, 0x18($sp)
 /* 0194 */ beqz   $v0, .L25C
 /* 0198 */ lw     $v1, 0x2C($sp)
-/* 019C */ lw     $t9, GOT_func_80023914($gp)
+/* 019C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01A0 */ sw     $v1, 0x2C($sp)
 /* 01A4 */ sw     $v0, 0x24($sp)
 /* 01A8 */ jalr   $t9
@@ -165,7 +165,7 @@ glabel kyteFireFlys_control
 /* 01B0 */ lw     $gp, 0x18($sp)
 /* 01B4 */ lw     $v1, 0x2C($sp)
 /* 01B8 */ addiu  $a0, $v0, 0x18
-/* 01BC */ lw     $t9, GOT_func_8001625C($gp)
+/* 01BC */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 01C0 */ lw     $a1, 0x38($v1)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ addiu  $a1, $a1, 0x8
@@ -199,7 +199,7 @@ glabel kyteFireFlys_control
 /* 0238 */ nop
 /* 023C */ beqz   $v0, .L25C
 /* 0240 */ lw     $gp, 0x18($sp)
-/* 0244 */ lw     $t9, GOT_func_80014670($gp)
+/* 0244 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0248 */ lw     $t2, 0x28($sp)
 /* 024C */ addiu  $a0, $zero, 0x46E
 /* 0250 */ jalr   $t9
@@ -248,7 +248,7 @@ glabel kyteFireFlys_free
 /* 02D0 */ blez   $t7, .L300
 /* 02D4 */ nop
 .L2D8:
-/* 02D8 */ lw     $t9, GOT_func_80022338($gp)
+/* 02D8 */ lw     $t9, GOT_objDelete($gp)
 /* 02DC */ lw     $a0, 0x0($s1)
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
@@ -259,7 +259,7 @@ glabel kyteFireFlys_free
 /* 02F8 */ bnez   $at, .L2D8
 /* 02FC */ lw     $gp, 0x20($sp)
 .L300:
-/* 0300 */ lw     $t9, GOT_func_80031080($gp)
+/* 0300 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0304 */ lw     $a0, 0x28($sp)
 /* 0308 */ addiu  $a1, $zero, 0x30
 /* 030C */ jalr   $t9
@@ -313,7 +313,7 @@ glabel kyteFireFlys_func_354
 /* 03A8 */ lh     $a0, 0x32($t8)
 /* 03AC */ beq    $a0, $at, .L3DC
 /* 03B0 */ nop
-/* 03B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 03B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03B8 */ sw     $v1, 0x40($sp)
 /* 03BC */ sw     $a2, 0x48($sp)
 /* 03C0 */ jalr   $t9
@@ -361,7 +361,7 @@ glabel kyteFireFlys_func_354
 /* 045C */ bnel   $t6, $at, .L48C
 /* 0460 */ or     $v0, $a3, $zero
 /* 0464 */ lbu    $t7, 0x34($v1)
-/* 0468 */ lw     $t9, GOT_func_80022338($gp)
+/* 0468 */ lw     $t9, GOT_objDelete($gp)
 /* 046C */ sll    $t8, $t7, 2
 /* 0470 */ addu   $t0, $v1, $t8
 /* 0474 */ lw     $a0, 0x0($t0)
@@ -414,7 +414,7 @@ glabel kyteFireFlys_func_4DC
 /* 0500 */ sw     $a0, 0x40($sp)
 /* 0504 */ sw     $a1, 0x44($sp)
 /* 0508 */ lw     $t6, 0x40($sp)
-/* 050C */ lw     $t9, GOT_func_800233F4($gp)
+/* 050C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0510 */ addiu  $a0, $zero, 0x24
 /* 0514 */ lw     $v1, 0x4C($t6)
 /* 0518 */ addiu  $a1, $zero, 0x259
@@ -466,7 +466,7 @@ glabel kyteFireFlys_func_4DC
 /* 05D0 */ sh     $s1, 0x1C($s0)
 /* 05D4 */ sb     $s1, 0x18($s0)
 /* 05D8 */ sh     $t2, 0x1A($s0)
-/* 05DC */ lw     $t9, GOT_func_800213EC($gp)
+/* 05DC */ lw     $t9, GOT_objCreate($gp)
 /* 05E0 */ sw     $zero, 0x10($sp)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop

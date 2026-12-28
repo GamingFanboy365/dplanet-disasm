@@ -15,15 +15,15 @@ dll_export CFMagicWall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80023914, 0x14
-got_import func_8001621C, 0x18
+got_import objAddToGroup, 0x10
+got_import objGetPlayer, 0x14
+got_import vec3fDistance, 0x18
 got_import func_8002394C, 0x1C
 got_import camDistanceToActive, 0x20
-got_import func_80035000, 0x24
-got_import func_80031080, 0x28
-got_import func_8004454C, 0x2C
-got_import func_80044BB0, 0x30
+got_import objDrawModel, 0x24
+got_import objRemoveFromGroup, 0x28
+got_import trackFindBlock, 0x2C
+got_import trackGetBlockByIndex, 0x30
 dll_gp_relocs
     .word CFMagicWall_setup
     .word CFMagicWall_control
@@ -55,7 +55,7 @@ glabel CFMagicWall_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 003C */ addiu  $a1, $zero, 0x20
 /* 0040 */ jalr   $t9
 /* 0044 */ nop
@@ -75,7 +75,7 @@ glabel CFMagicWall_control
 /* 0070 */ or     $s0, $a0, $zero
 /* 0074 */ sw     $ra, 0x1C($sp)
 /* 0078 */ sw     $gp, 0x18($sp)
-/* 007C */ lw     $t9, GOT_func_80023914($gp)
+/* 007C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0080 */ lw     $t6, 0x4C($s0)
 /* 0084 */ jalr   $t9
 /* 0088 */ sw     $t6, 0x44($sp)
@@ -92,7 +92,7 @@ glabel CFMagicWall_control
 /* 00B4 */ nop
 /* 00B8 */ add.s  $f6, $f6, $f8
 .LBC:
-/* 00BC */ lw     $t9, GOT_func_8001621C($gp)
+/* 00BC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00C0 */ swc1   $f6, 0x34($sp)
 /* 00C4 */ addiu  $a1, $v0, 0x18
 /* 00C8 */ jalr   $t9
@@ -105,7 +105,7 @@ glabel CFMagicWall_control
 /* 00E4 */ lw     $gp, 0x18($sp)
 /* 00E8 */ lw     $a0, 0x20($sp)
 /* 00EC */ addiu  $a1, $v0, 0x18
-/* 00F0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 00F0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
 /* 00FC */ lwc1   $f10, 0x28($sp)
@@ -114,7 +114,7 @@ glabel CFMagicWall_control
 /* 0108 */ nop
 /* 010C */ bc1f   .L134
 /* 0110 */ nop
-/* 0114 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0114 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0118 */ lw     $a1, 0x40($sp)
 /* 011C */ lw     $a0, 0x20($sp)
 /* 0120 */ jalr   $t9
@@ -129,7 +129,7 @@ glabel CFMagicWall_control
 /* 0140 */ lw     $gp, 0x18($sp)
 /* 0144 */ lw     $a0, 0x20($sp)
 /* 0148 */ addiu  $a1, $v0, 0x18
-/* 014C */ lw     $t9, GOT_func_8001621C($gp)
+/* 014C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x18($sp)
@@ -249,7 +249,7 @@ glabel CFMagicWall_print
 /* 02EC */ lui    $at, 0x3F80
 /* 02F0 */ beql   $t6, $zero, .L314
 /* 02F4 */ lw     $ra, 0x24($sp)
-/* 02F8 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02FC */ mtc1   $at, $f18
 /* 0300 */ sw     $t7, 0x10($sp)
 /* 0304 */ jalr   $t9
@@ -270,7 +270,7 @@ glabel CFMagicWall_free
 /* 0330 */ sw     $ra, 0x1C($sp)
 /* 0334 */ sw     $gp, 0x18($sp)
 /* 0338 */ sw     $a1, 0x24($sp)
-/* 033C */ lw     $t9, GOT_func_80031080($gp)
+/* 033C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0340 */ addiu  $a1, $zero, 0x20
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
@@ -307,7 +307,7 @@ glabel CFMagicWall_func_384
 /* 03A4 */ or     $s0, $a2, $zero
 /* 03A8 */ sw     $ra, 0x1C($sp)
 /* 03AC */ sw     $gp, 0x18($sp)
-/* 03B0 */ lw     $t9, GOT_func_8004454C($gp)
+/* 03B0 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 03B4 */ lwc1   $f12, 0xC($a0)
 /* 03B8 */ lwc1   $f14, 0x10($a0)
 /* 03BC */ lw     $a2, 0x14($a0)
@@ -315,7 +315,7 @@ glabel CFMagicWall_func_384
 /* 03C4 */ sb     $a1, 0x27($sp)
 /* 03C8 */ lw     $gp, 0x18($sp)
 /* 03CC */ or     $a0, $v0, $zero
-/* 03D0 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 03D0 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ lw     $gp, 0x18($sp)

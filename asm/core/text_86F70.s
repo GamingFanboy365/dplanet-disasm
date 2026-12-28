@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80086370
+/* libultra: writes a word after the interface is ready. */
+glabel __rmonWriteWordTo
     /* 86F70 80086370 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 86F74 80086374 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 86F78 80086378 AFA40018 */  sw         $a0, 0x18($sp)
@@ -27,9 +28,10 @@ glabel func_80086370
     /* 86FAC 800863AC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 86FB0 800863B0 03E00008 */  jr         $ra
     /* 86FB4 800863B4 00000000 */   nop
-endlabel func_80086370
+endlabel __rmonWriteWordTo
 
-glabel func_800863B8
+/* libultra: reads a word after the interface is ready. */
+glabel __rmonReadWordAt
     /* 86FB8 800863B8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 86FBC 800863BC AFA40020 */  sw         $a0, 0x20($sp)
     /* 86FC0 800863C0 8FAE0020 */  lw         $t6, 0x20($sp)
@@ -53,9 +55,10 @@ glabel func_800863B8
     /* 87000 80086400 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 87004 80086404 03E00008 */  jr         $ra
     /* 87008 80086408 00000000 */   nop
-endlabel func_800863B8
+endlabel __rmonReadWordAt
 
-glabel func_8008640C
+/* libultra: copies bytes one at a time. */
+glabel __rmonCopyBytes
     /* 8700C 8008640C 00C03825 */  or         $a3, $a2, $zero
     /* 87010 80086410 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 87014 80086414 10E00008 */  beqz       $a3, .L80086438
@@ -71,9 +74,10 @@ glabel func_8008640C
   .L80086438:
     /* 87038 80086438 03E00008 */  jr         $ra
     /* 8703C 8008643C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8008640C
+endlabel __rmonCopyBytes
 
-glabel func_80086440
+/* libultra: copies bytes. */
+glabel __rmonMemcpy
     /* 87040 80086440 00C03825 */  or         $a3, $a2, $zero
     /* 87044 80086444 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 87048 80086448 10E00008 */  beqz       $a3, .L8008646C
@@ -89,9 +93,10 @@ glabel func_80086440
   .L8008646C:
     /* 8706C 8008646C 03E00008 */  jr         $ra
     /* 87070 80086470 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80086440
+endlabel __rmonMemcpy
 
-glabel func_80086474
+/* libultra: copies a text. */
+glabel __rmonStrcpy
     /* 87074 80086474 90A60000 */  lbu        $a2, 0x0($a1)
     /* 87078 80086478 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 8707C 8008647C 24840001 */  addiu      $a0, $a0, 0x1
@@ -109,9 +114,10 @@ glabel func_80086474
   .L800864A8:
     /* 870A8 800864A8 03E00008 */  jr         $ra
     /* 870AC 800864AC 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80086474
+endlabel __rmonStrcpy
 
-glabel func_800864B0
+/* libultra: debugger request, read memory. */
+glabel __rmonReadMem
     /* 870B0 800864B0 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 870B4 800864B4 AFA40040 */  sw         $a0, 0x40($sp)
     /* 870B8 800864B8 8FAE0040 */  lw         $t6, 0x40($sp)
@@ -238,11 +244,11 @@ glabel func_800864B0
     /* 87270 80086670 00000000 */   nop
     /* 87274 80086674 8FA4002C */  lw         $a0, 0x2C($sp)
     /* 87278 80086678 24050010 */  addiu      $a1, $zero, 0x10
-    /* 8727C 8008667C 0C0223D8 */  jal        func_80088F60
+    /* 8727C 8008667C 0C0223D8 */  jal        __rmonSendHeaderData
     /* 87280 80086680 24060001 */   addiu     $a2, $zero, 0x1
     /* 87284 80086684 8FAB0030 */  lw         $t3, 0x30($sp)
     /* 87288 80086688 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 8728C 8008668C 0C022428 */  jal        func_800890A0
+    /* 8728C 8008668C 0C022428 */  jal        __rmonSendData
     /* 87290 80086690 8D650014 */   lw        $a1, 0x14($t3)
     /* 87294 80086694 00001025 */  or         $v0, $zero, $zero
   .L80086698:
@@ -251,9 +257,10 @@ glabel func_800864B0
     /* 872A0 800866A0 8FB10018 */  lw         $s1, 0x18($sp)
     /* 872A4 800866A4 03E00008 */  jr         $ra
     /* 872A8 800866A8 27BD0040 */   addiu     $sp, $sp, 0x40
-endlabel func_800864B0
+endlabel __rmonReadMem
 
-glabel func_800866AC
+/* libultra: debugger request, write memory. */
+glabel __rmonWriteMem
     /* 872AC 800866AC 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 872B0 800866B0 AFA40048 */  sw         $a0, 0x48($sp)
     /* 872B4 800866B4 8FAE0048 */  lw         $t6, 0x48($sp)
@@ -313,7 +320,7 @@ glabel func_800866AC
     /* 87374 80086774 8E040010 */  lw         $a0, 0x10($s0)
     /* 87378 80086778 2401FFFC */  addiu      $at, $zero, -0x4
     /* 8737C 8008677C 00817024 */  and        $t6, $a0, $at
-    /* 87380 80086780 0C0218EE */  jal        func_800863B8
+    /* 87380 80086780 0C0218EE */  jal        __rmonReadWordAt
     /* 87384 80086784 01C02025 */   or        $a0, $t6, $zero
     /* 87388 80086788 8FAF0030 */  lw         $t7, 0x30($sp)
     /* 8738C 8008678C 24010001 */  addiu      $at, $zero, 0x1
@@ -355,7 +362,7 @@ glabel func_800866AC
     /* 87410 80086810 2401FFFC */  addiu      $at, $zero, -0x4
     /* 87414 80086814 8FA5002C */  lw         $a1, 0x2C($sp)
     /* 87418 80086818 00815824 */  and        $t3, $a0, $at
-    /* 8741C 8008681C 0C0218DC */  jal        func_80086370
+    /* 8741C 8008681C 0C0218DC */  jal        __rmonWriteWordTo
     /* 87420 80086820 01602025 */   or        $a0, $t3, $zero
     /* 87424 80086824 10000025 */  b          .L800868BC
     /* 87428 80086828 00000000 */   nop
@@ -382,7 +389,7 @@ glabel func_800866AC
     /* 87470 80086870 8E040010 */  lw         $a0, 0x10($s0)
     /* 87474 80086874 8D250000 */  lw         $a1, 0x0($t1)
     /* 87478 80086878 252A0004 */  addiu      $t2, $t1, 0x4
-    /* 8747C 8008687C 0C0218DC */  jal        func_80086370
+    /* 8747C 8008687C 0C0218DC */  jal        __rmonWriteWordTo
     /* 87480 80086880 AFAA0024 */   sw        $t2, 0x24($sp)
     /* 87484 80086884 8E0B0010 */  lw         $t3, 0x10($s0)
     /* 87488 80086888 256C0004 */  addiu      $t4, $t3, 0x4
@@ -397,7 +404,7 @@ glabel func_800866AC
   .L800868AC:
     /* 874AC 800868AC 8E040010 */  lw         $a0, 0x10($s0)
     /* 874B0 800868B0 26050018 */  addiu      $a1, $s0, 0x18
-    /* 874B4 800868B4 0C021903 */  jal        func_8008640C
+    /* 874B4 800868B4 0C021903 */  jal        __rmonCopyBytes
     /* 874B8 800868B8 8E060014 */   lw        $a2, 0x14($s0)
   .L800868BC:
     /* 874BC 800868BC 920F0004 */  lbu        $t7, 0x4($s0)
@@ -407,7 +414,7 @@ glabel func_800866AC
     /* 874CC 800868CC 8E18000C */  lw         $t8, 0xC($s0)
     /* 874D0 800868D0 24050010 */  addiu      $a1, $zero, 0x10
     /* 874D4 800868D4 24060001 */  addiu      $a2, $zero, 0x1
-    /* 874D8 800868D8 0C0223FE */  jal        func_80088FF8
+    /* 874D8 800868D8 0C0223FE */  jal        __rmonSendReply
     /* 874DC 800868DC AFB80040 */   sw        $t8, 0x40($sp)
     /* 874E0 800868E0 00001025 */  or         $v0, $zero, $zero
   .L800868E4:
@@ -416,9 +423,10 @@ glabel func_800866AC
     /* 874EC 800868EC 8FB10018 */  lw         $s1, 0x18($sp)
     /* 874F0 800868F0 03E00008 */  jr         $ra
     /* 874F4 800868F4 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_800866AC
+endlabel __rmonWriteMem
 
-glabel func_800868F8
+/* libultra: debugger request, answers with 0x3E9 or 0x3EA. */
+glabel __rmonListProcesses
     /* 874F8 800868F8 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 874FC 800868FC AFA40038 */  sw         $a0, 0x38($sp)
     /* 87500 80086900 8FAE0038 */  lw         $t6, 0x38($sp)
@@ -446,14 +454,14 @@ glabel func_800868F8
     /* 87550 80086950 916C0004 */  lbu        $t4, 0x4($t3)
     /* 87554 80086954 A7A00022 */  sh         $zero, 0x22($sp)
     /* 87558 80086958 24060001 */  addiu      $a2, $zero, 0x1
-    /* 8755C 8008695C 0C0223FE */  jal        func_80088FF8
+    /* 8755C 8008695C 0C0223FE */  jal        __rmonSendReply
     /* 87560 80086960 A3AC0020 */   sb        $t4, 0x20($sp)
     /* 87564 80086964 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 87568 80086968 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 8756C 8008696C 00001025 */  or         $v0, $zero, $zero
     /* 87570 80086970 03E00008 */  jr         $ra
     /* 87574 80086974 00000000 */   nop
-endlabel func_800868F8
+endlabel __rmonListProcesses
 
 glabel func_80086978
     /* 87578 80086978 AFA40000 */  sw         $a0, 0x0($sp)
@@ -461,7 +469,8 @@ glabel func_80086978
     /* 87580 80086980 2402FFFF */   addiu     $v0, $zero, -0x1
 endlabel func_80086978
 
-glabel func_80086984
+/* libultra: debugger request, answers "imem" or "rmon". */
+glabel __rmonGetExeName
     /* 87584 80086984 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 87588 80086988 AFA40020 */  sw         $a0, 0x20($sp)
     /* 8758C 8008698C 8FAE0020 */  lw         $t6, 0x20($sp)
@@ -486,7 +495,7 @@ glabel func_80086984
     /* 875D8 800869D8 8FA40018 */  lw         $a0, 0x18($sp)
     /* 875DC 800869DC 3C05800A */  lui        $a1, %hi(D_800A2A68)
     /* 875E0 800869E0 24A52A68 */  addiu      $a1, $a1, %lo(D_800A2A68)
-    /* 875E4 800869E4 0C02191D */  jal        func_80086474
+    /* 875E4 800869E4 0C02191D */  jal        __rmonStrcpy
     /* 875E8 800869E8 24840010 */   addiu     $a0, $a0, 0x10
     /* 875EC 800869EC 10000006 */  b          .L80086A08
     /* 875F0 800869F0 00000000 */   nop
@@ -494,21 +503,22 @@ glabel func_80086984
     /* 875F4 800869F4 8FA40018 */  lw         $a0, 0x18($sp)
     /* 875F8 800869F8 3C05800A */  lui        $a1, %hi(D_800A2A70)
     /* 875FC 800869FC 24A52A70 */  addiu      $a1, $a1, %lo(D_800A2A70)
-    /* 87600 80086A00 0C02191D */  jal        func_80086474
+    /* 87600 80086A00 0C02191D */  jal        __rmonStrcpy
     /* 87604 80086A04 24840010 */   addiu     $a0, $a0, 0x10
   .L80086A08:
     /* 87608 80086A08 8FA40018 */  lw         $a0, 0x18($sp)
     /* 8760C 80086A0C 24050018 */  addiu      $a1, $zero, 0x18
-    /* 87610 80086A10 0C0223FE */  jal        func_80088FF8
+    /* 87610 80086A10 0C0223FE */  jal        __rmonSendReply
     /* 87614 80086A14 24060001 */   addiu     $a2, $zero, 0x1
     /* 87618 80086A18 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 8761C 80086A1C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 87620 80086A20 00001025 */  or         $v0, $zero, $zero
     /* 87624 80086A24 03E00008 */  jr         $ra
     /* 87628 80086A28 00000000 */   nop
-endlabel func_80086984
+endlabel __rmonGetExeName
 
-glabel func_80086A2C
+/* libultra: debugger request, number of memory areas. */
+glabel __rmonGetRegionCount
     /* 8762C 80086A2C 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 87630 80086A30 AFA40030 */  sw         $a0, 0x30($sp)
     /* 87634 80086A34 8FAE0030 */  lw         $t6, 0x30($sp)
@@ -532,16 +542,17 @@ glabel func_80086A2C
   .L80086A78:
     /* 87678 80086A78 27A40018 */  addiu      $a0, $sp, 0x18
     /* 8767C 80086A7C 24050014 */  addiu      $a1, $zero, 0x14
-    /* 87680 80086A80 0C0223FE */  jal        func_80088FF8
+    /* 87680 80086A80 0C0223FE */  jal        __rmonSendReply
     /* 87684 80086A84 24060001 */   addiu     $a2, $zero, 0x1
     /* 87688 80086A88 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 8768C 80086A8C 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 87690 80086A90 00001025 */  or         $v0, $zero, $zero
     /* 87694 80086A94 03E00008 */  jr         $ra
     /* 87698 80086A98 00000000 */   nop
-endlabel func_80086A2C
+endlabel __rmonGetRegionCount
 
-glabel func_80086A9C
+/* libultra: debugger request, list of memory areas. */
+glabel __rmonGetRegions
     /* 8769C 80086A9C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 876A0 80086AA0 AFA40028 */  sw         $a0, 0x28($sp)
     /* 876A4 80086AA4 8FAE0028 */  lw         $t6, 0x28($sp)
@@ -658,12 +669,12 @@ glabel func_80086A9C
     /* 87854 80086C54 8FB90020 */  lw         $t9, 0x20($sp)
     /* 87858 80086C58 24060001 */  addiu      $a2, $zero, 0x1
     /* 8785C 80086C5C 03202025 */  or         $a0, $t9, $zero
-    /* 87860 80086C60 0C0223FE */  jal        func_80088FF8
+    /* 87860 80086C60 0C0223FE */  jal        __rmonSendReply
     /* 87864 80086C64 8F250000 */   lw        $a1, 0x0($t9)
     /* 87868 80086C68 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 8786C 80086C6C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 87870 80086C70 00001025 */  or         $v0, $zero, $zero
     /* 87874 80086C74 03E00008 */  jr         $ra
     /* 87878 80086C78 00000000 */   nop
-endlabel func_80086A9C
+endlabel __rmonGetRegions
     /* 8787C 80086C7C 00000000 */  nop

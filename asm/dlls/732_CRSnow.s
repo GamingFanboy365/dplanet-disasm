@@ -33,45 +33,45 @@ got_import gDLL_race, 0x10
 got_import mathRnd, 0x14
 got_import bzero, 0x18
 got_import gDLL_objcollide, 0x1C
-got_import func_80023D30, 0x20
-got_import func_80030EF0, 0x24
+got_import objSetAnim, 0x20
+got_import objAddToGroup, 0x24
 got_import func_8003CD7C, 0x28
-got_import func_800147EC, 0x2C
-got_import func_80023914, 0x30
-got_import func_8001621C, 0x34
+got_import bitTableGet, 0x2C
+got_import objGetPlayer, 0x30
+got_import vec3fDistance, 0x34
 got_import mtxfTransformPoint, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
 got_func   CRSnow_func_1C38, 0x44
-got_import func_8004454C, 0x48
+got_import trackFindBlock, 0x48
 got_import D_8008C958, 0x4C
 got_import arctan2f, 0x50
-got_import func_80058680, 0x54
+got_import hitTrackHeightNearest, 0x54
 got_import D_8008C950, 0x58
 got_import sqrtf, 0x5C
 got_import func_80060B20, 0x60
 got_import gDLL_hud, 0x64
 got_import gDLL_animseq, 0x68
-got_import func_800013BC, 0x6C
-got_import func_80003B70, 0x70
+got_import camEnableShakeOffset, 0x6C
+got_import camSetShake, 0x70
 got_import gDLL_partfx, 0x74
 got_import mtxfFromInverseTransform, 0x78
 got_import D_8008C960, 0x7C
 got_import gDLL_expgfx, 0x80
-got_import func_80035000, 0x84
-got_import func_80031F6C, 0x88
-got_import func_80031080, 0x8C
-got_import func_8003DA40, 0x90
-got_import func_80010D50, 0x94
-got_import func_80044448, 0x98
-got_import func_80041328, 0x9C
+got_import objDrawModel, 0x84
+got_import objGetAttachPoint, 0x88
+got_import objRemoveFromGroup, 0x8C
+got_import texFree, 0x90
+got_import joyGetPressed, 0x94
+got_import trackFindRecord, 0x98
+got_import dlSetPrimColour, 0x9C
 got_import mtxfFromTransform, 0xA0
-got_import func_800239C0, 0xA4
-got_import func_80010FC8, 0xA8
-got_import func_800110CC, 0xAC
-got_import func_80025F40, 0xB0
-got_import func_80014670, 0xB4
-got_import func_80059C40, 0xB8
+got_import objMove, 0xA4
+got_import joyGetStickXAt, 0xA8
+got_import joyGetStickYAt, 0xAC
+got_import objGetHit, 0xB0
+got_import bitTableSet, 0xB4
+got_import hitLinesMove, 0xB8
 got_import bcopy, 0xBC
 got_import dllLoad, 0xC0
 dll_gp_relocs
@@ -262,7 +262,7 @@ glabel CRSnow_setup
 /* 0240 */ lw     $gp, 0x28($sp)
 /* 0244 */ or     $a0, $s1, $zero
 /* 0248 */ or     $a1, $zero, $zero
-/* 024C */ lw     $t9, GOT_func_80023D30($gp)
+/* 024C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0250 */ addiu  $a2, $zero, 0x0
 /* 0254 */ or     $a3, $zero, $zero
 /* 0258 */ jalr   $t9
@@ -298,7 +298,7 @@ glabel CRSnow_setup
 /* 02C8 */ swc1   $f6, 0x10($s0)
 /* 02CC */ lwc1   $f8, 0x14($s1)
 /* 02D0 */ swc1   $f8, 0x14($s0)
-/* 02D4 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 02D4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x28($sp)
@@ -321,7 +321,7 @@ glabel CRSnow_setup
 /* 0324 */ lw     $gp, 0x28($sp)
 /* 0328 */ lw     $t8, 0x40($sp)
 /* 032C */ lw     $at, GOT_bss($gp)
-/* 0330 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0330 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0334 */ sw     $v0, %lo(bss_8)($at)
 /* 0338 */ jalr   $t9
 /* 033C */ lh     $a0, 0x1E($t8)
@@ -370,7 +370,7 @@ glabel CRSnow_control
 /* 03D4 */ andi   $t7, $t6, 0x1
 /* 03D8 */ bnel   $t7, $zero, .L1228
 /* 03DC */ lw     $ra, 0x34($sp)
-/* 03E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03E4 */ lh     $a0, 0x1E($v0)
 /* 03E8 */ sw     $v0, 0xCC($sp)
 /* 03EC */ jalr   $t9
@@ -382,7 +382,7 @@ glabel CRSnow_control
 /* 0404 */ b      .L1224
 /* 0408 */ sb     $t9, 0x3EF($s1)
 .L40C:
-/* 040C */ lw     $t9, GOT_func_80023914($gp)
+/* 040C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0410 */ jalr   $t9
 /* 0414 */ nop
 /* 0418 */ sw     $v0, 0xC8($sp)
@@ -456,7 +456,7 @@ glabel CRSnow_control
 /* 0520 */ lh     $a0, 0x1A($t5)
 /* 0524 */ beql   $v0, $a0, .L544
 /* 0528 */ lbu    $t6, 0xAF($s2)
-/* 052C */ lw     $t9, GOT_func_800147EC($gp)
+/* 052C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
 /* 0538 */ beqz   $v0, .L550
@@ -474,7 +474,7 @@ glabel CRSnow_control
 /* 055C */ lw     $t1, 0xC8($sp)
 /* 0560 */ beql   $t1, $zero, .L6F0
 /* 0564 */ lw     $a0, 0x3BC($s1)
-/* 0568 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0568 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 056C */ addiu  $a0, $t1, 0x18
 /* 0570 */ addiu  $a1, $s2, 0x18
 /* 0574 */ jalr   $t9
@@ -640,7 +640,7 @@ glabel CRSnow_control
 /* 07D0 */ sw     $v0, 0x2C($s1)
 /* 07D4 */ sw     $v0, 0x30($s1)
 /* 07D8 */ sw     $zero, 0x34($s1)
-/* 07DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 07DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 07E0 */ lw     $t2, 0x2FC($s1)
 /* 07E4 */ jalr   $t9
 /* 07E8 */ lh     $a0, 0x0($t2)
@@ -691,7 +691,7 @@ glabel CRSnow_control
 /* 088C */ b      .L8B8
 /* 0890 */ lw     $gp, 0x30($sp)
 .L894:
-/* 0894 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0894 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0898 */ lw     $t3, 0x2FC($s1)
 /* 089C */ jalr   $t9
 /* 08A0 */ lh     $a0, 0x2($t3)
@@ -714,7 +714,7 @@ glabel CRSnow_control
 /* 08E0 */ andi   $t7, $v1, 0x8
 /* 08E4 */ beql   $t7, $zero, .L1228
 /* 08E8 */ lw     $ra, 0x34($sp)
-/* 08EC */ lw     $t9, GOT_func_8004454C($gp)
+/* 08EC */ lw     $t9, GOT_trackFindBlock($gp)
 /* 08F0 */ lwc1   $f12, 0xC($s2)
 /* 08F4 */ lwc1   $f14, 0x10($s2)
 /* 08F8 */ jalr   $t9
@@ -805,7 +805,7 @@ glabel CRSnow_control
 /* 0A4C */ lw     $gp, 0x30($sp)
 /* 0A50 */ lw     $a1, 0xC($s2)
 /* 0A54 */ lw     $a2, 0x10($s2)
-/* 0A58 */ lw     $t9, GOT_func_80058680($gp)
+/* 0A58 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 0A5C */ lw     $a3, 0x14($s2)
 /* 0A60 */ addiu  $t3, $sp, 0xC0
 /* 0A64 */ sw     $t3, 0x10($sp)
@@ -1361,13 +1361,13 @@ glabel CRSnow_update
 /* 128C */ bnel   $a0, $at, .L13B0
 /* 1290 */ lbu    $t1, 0x3EF($s3)
 .L1294:
-/* 1294 */ lw     $t9, GOT_func_800013BC($gp)
+/* 1294 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 1298 */ jalr   $t9
 /* 129C */ nop
 /* 12A0 */ lw     $gp, 0x38($sp)
 /* 12A4 */ lui    $at, 0x3F80
 /* 12A8 */ mtc1   $at, $f12
-/* 12AC */ lw     $t9, GOT_func_80003B70($gp)
+/* 12AC */ lw     $t9, GOT_camSetShake($gp)
 /* 12B0 */ jalr   $t9
 /* 12B4 */ nop
 /* 12B8 */ lw     $gp, 0x38($sp)
@@ -1581,7 +1581,7 @@ glabel CRSnow_print
 /* 15E0 */ sw     $t3, 0x14($sp)
 /* 15E4 */ lw     $gp, 0x30($sp)
 .L15E8:
-/* 15E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 15E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 15EC */ lui    $at, 0x3F80
 /* 15F0 */ mtc1   $at, $f4
 /* 15F4 */ lw     $t4, 0x50($sp)
@@ -1595,7 +1595,7 @@ glabel CRSnow_print
 /* 1614 */ lw     $gp, 0x30($sp)
 /* 1618 */ addiu  $t5, $s0, 0x390
 /* 161C */ sw     $t5, 0x10($sp)
-/* 1620 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 1620 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 1624 */ or     $a0, $s1, $zero
 /* 1628 */ or     $a1, $zero, $zero
 /* 162C */ addiu  $a2, $s0, 0x388
@@ -1636,7 +1636,7 @@ glabel CRSnow_print
 .L16B4:
 /* 16B4 */ beqz   $v0, .L1710
 /* 16B8 */ or     $a0, $s1, $zero
-/* 16BC */ lw     $t9, GOT_func_80035000($gp)
+/* 16BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 16C0 */ lui    $at, 0x3F80
 /* 16C4 */ mtc1   $at, $f16
 /* 16C8 */ lw     $t1, 0x50($sp)
@@ -1649,7 +1649,7 @@ glabel CRSnow_print
 /* 16E4 */ lw     $gp, 0x30($sp)
 /* 16E8 */ addiu  $t2, $s0, 0x390
 /* 16EC */ sw     $t2, 0x10($sp)
-/* 16F0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 16F0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 16F4 */ or     $a0, $s1, $zero
 /* 16F8 */ or     $a1, $zero, $zero
 /* 16FC */ addiu  $a2, $s0, 0x388
@@ -1745,7 +1745,7 @@ glabel CRSnow_free
 /* 183C */ lw     $gp, 0x18($sp)
 /* 1840 */ sw     $zero, 0x2F8($s0)
 .L1844:
-/* 1844 */ lw     $t9, GOT_func_80031080($gp)
+/* 1844 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 1848 */ lw     $a0, 0x20($sp)
 /* 184C */ addiu  $a1, $zero, 0xB
 /* 1850 */ jalr   $t9
@@ -1763,17 +1763,17 @@ glabel CRSnow_free
 /* 1880 */ nop
 /* 1884 */ lw     $gp, 0x18($sp)
 .L1888:
-/* 1888 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 1888 */ lw     $t9, GOT_texFree($gp)
 /* 188C */ lw     $a0, GOT_bss($gp)
 /* 1890 */ jalr   $t9
 /* 1894 */ lw     $a0, %lo(bss_0)($a0)
 /* 1898 */ lw     $gp, 0x18($sp)
-/* 189C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 189C */ lw     $t9, GOT_texFree($gp)
 /* 18A0 */ lw     $a0, GOT_bss($gp)
 /* 18A4 */ jalr   $t9
 /* 18A8 */ lw     $a0, %lo(bss_4)($a0)
 /* 18AC */ lw     $gp, 0x18($sp)
-/* 18B0 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 18B0 */ lw     $t9, GOT_texFree($gp)
 /* 18B4 */ lw     $a0, GOT_bss($gp)
 /* 18B8 */ jalr   $t9
 /* 18BC */ lw     $a0, %lo(bss_8)($a0)
@@ -1821,7 +1821,7 @@ glabel CRSnow_func_18FC
 /* 193C */ addiu  $at, $zero, -0x1
 /* 1940 */ beql   $a0, $at, .L1970
 /* 1944 */ lbu    $v0, 0x3ED($v1)
-/* 1948 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1948 */ lw     $t9, GOT_bitTableGet($gp)
 /* 194C */ sw     $v1, 0x24($sp)
 /* 1950 */ jalr   $t9
 /* 1954 */ nop
@@ -1874,7 +1874,7 @@ glabel CRSnow_func_19B4
 /* 19E4 */ b      .L1A14
 /* 19E8 */ or     $v0, $zero, $zero
 .L19EC:
-/* 19EC */ lw     $t9, GOT_func_80010D50($gp)
+/* 19EC */ lw     $t9, GOT_joyGetPressed($gp)
 /* 19F0 */ or     $a0, $zero, $zero
 /* 19F4 */ jalr   $t9
 /* 19F8 */ nop
@@ -2102,7 +2102,7 @@ glabel CRSnow_func_1C38
 /* 1CE4 */ addu   $t8, $t6, $t7
 /* 1CE8 */ lw     $a0, 0x8($t8)
 .L1CEC:
-/* 1CEC */ lw     $t9, GOT_func_80044448($gp)
+/* 1CEC */ lw     $t9, GOT_trackFindRecord($gp)
 /* 1CF0 */ or     $a1, $zero, $zero
 /* 1CF4 */ or     $a2, $zero, $zero
 /* 1CF8 */ or     $a3, $zero, $zero
@@ -2218,7 +2218,7 @@ glabel CRSnow_func_1DC8
 /* 1E94 */ nop
 /* 1E98 */ lwc1   $f0, 0xC($v1)
 .L1E9C:
-/* 1E9C */ lw     $t9, GOT_func_80041328($gp)
+/* 1E9C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1EA0 */ swc1   $f0, 0x78($sp)
 /* 1EA4 */ sw     $t8, 0x10($sp)
 /* 1EA8 */ sw     $v1, 0x3C($sp)
@@ -2976,7 +2976,7 @@ glabel CRSnow_func_2340
 /* 2998 */ swc1   $f10, 0x28($a0)
 /* 299C */ lw     $a2, 0x28($a0)
 /* 29A0 */ swc1   $f6, 0x2C($a0)
-/* 29A4 */ lw     $t9, GOT_func_800239C0($gp)
+/* 29A4 */ lw     $t9, GOT_objMove($gp)
 /* 29A8 */ lw     $a3, 0x2C($a0)
 /* 29AC */ jalr   $t9
 /* 29B0 */ nop
@@ -3524,7 +3524,7 @@ glabel CRSnow_func_2E64
 /* 31AC */ swc1   $f10, 0x28($s2)
 /* 31B0 */ lw     $a2, 0x28($s2)
 /* 31B4 */ swc1   $f6, 0x2C($s2)
-/* 31B8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 31B8 */ lw     $t9, GOT_objMove($gp)
 /* 31BC */ lw     $a3, 0x2C($s2)
 /* 31C0 */ jalr   $t9
 /* 31C4 */ nop
@@ -3833,7 +3833,7 @@ glabel CRSnow_func_3618
 /* 363C */ sw     $a0, 0x28($sp)
 /* 3640 */ sw     $a1, 0x2C($sp)
 /* 3644 */ sw     $a3, 0x34($sp)
-/* 3648 */ lw     $t9, GOT_func_80010FC8($gp)
+/* 3648 */ lw     $t9, GOT_joyGetStickXAt($gp)
 /* 364C */ or     $a0, $a2, $zero
 /* 3650 */ lw     $a1, 0x34($sp)
 /* 3654 */ jalr   $t9
@@ -3842,7 +3842,7 @@ glabel CRSnow_func_3618
 /* 3660 */ lw     $gp, 0x18($sp)
 /* 3664 */ lw     $a0, 0x24($sp)
 /* 3668 */ sb     $v0, 0xE($t7)
-/* 366C */ lw     $t9, GOT_func_800110CC($gp)
+/* 366C */ lw     $t9, GOT_joyGetStickYAt($gp)
 /* 3670 */ lw     $a1, 0x34($sp)
 /* 3674 */ jalr   $t9
 /* 3678 */ nop
@@ -3914,7 +3914,7 @@ glabel CRSnow_func_3748
 /* 3760 */ sw     $ra, 0x1C($sp)
 /* 3764 */ sw     $gp, 0x18($sp)
 /* 3768 */ sw     $a0, 0x38($sp)
-/* 376C */ lw     $t9, GOT_func_80025F40($gp)
+/* 376C */ lw     $t9, GOT_objGetHit($gp)
 /* 3770 */ lw     $a0, 0x38($sp)
 /* 3774 */ addiu  $a1, $sp, 0x28
 /* 3778 */ addiu  $a2, $sp, 0x30
@@ -4015,7 +4015,7 @@ glabel CRSnow_func_3860
 /* 38D4 */ b      .L3920
 /* 38D8 */ addu   $v0, $v1, $s1
 .L38DC:
-/* 38DC */ lw     $t9, GOT_func_80014670($gp)
+/* 38DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 38E0 */ addiu  $a0, $zero, 0x499
 /* 38E4 */ addiu  $a1, $zero, 0x1
 /* 38E8 */ jalr   $t9
@@ -4233,7 +4233,7 @@ glabel CRSnow_func_3AF8
 /* 3C14 */ lw     $gp, 0x4C($sp)
 /* 3C18 */ addiu  $t2, $zero, 0x8
 /* 3C1C */ lw     $a2, 0x0($t1)
-/* 3C20 */ lw     $t9, GOT_func_80059C40($gp)
+/* 3C20 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 3C24 */ addiu  $t3, $zero, 0x1
 /* 3C28 */ addiu  $t4, $zero, 0xFF
 /* 3C2C */ sw     $t4, 0x20($sp)

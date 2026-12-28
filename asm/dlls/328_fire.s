@@ -15,17 +15,17 @@ dll_export fire_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
 got_import dllLoad, 0x18
 got_import dllFree, 0x1C
 got_import gDLL_modgfx, 0x20
-got_import func_8003168C, 0x24
-got_import func_80035000, 0x28
+got_import objSendMessage, 0x24
+got_import objDrawModel, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_80031980, 0x30
+got_import objPopMessage, 0x30
 got_import gDLL_animseq, 0x34
-got_import func_80014670, 0x38
+got_import bitTableSet, 0x38
 got_import gDLL_partfx, 0x3C
 dll_gp_relocs
     .word fire_setup
@@ -68,7 +68,7 @@ glabel fire_setup
 /* 0050 */ sw     $t6, 0x28($sp)
 /* 0054 */ addiu  $t7, $t7, %lo(fire_func_87C)
 /* 0058 */ sw     $t7, 0xBC($s0)
-/* 005C */ lw     $t9, GOT_func_80031620($gp)
+/* 005C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0060 */ sw     $a2, 0x34($sp)
 /* 0064 */ addiu  $a1, $zero, 0x2
 /* 0068 */ jalr   $t9
@@ -116,7 +116,7 @@ glabel fire_setup
 /* 0104 */ sw     $t4, 0xE0($s0)
 /* 0108 */ lh     $t5, 0x1E($a2)
 /* 010C */ sh     $t5, 0x0($v0)
-/* 0110 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0110 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0114 */ lh     $a0, 0x0($v0)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
@@ -197,7 +197,7 @@ glabel fire_control
 /* 0234 */ ori    $t2, $t1, 0x8
 /* 0238 */ bnez   $t3, .L268
 /* 023C */ sb     $t2, 0xAF($a0)
-/* 0240 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0240 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0244 */ ori    $a1, $a1, 0x1
 /* 0248 */ or     $a2, $a0, $zero
 /* 024C */ or     $a3, $zero, $zero
@@ -233,7 +233,7 @@ glabel fire_print
 /* 02A4 */ lui    $at, 0x3F80
 /* 02A8 */ beql   $t6, $zero, .L2CC
 /* 02AC */ lw     $ra, 0x24($sp)
-/* 02B0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02B0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02B4 */ mtc1   $at, $f18
 /* 02B8 */ sw     $t7, 0x10($sp)
 /* 02BC */ jalr   $t9
@@ -325,7 +325,7 @@ glabel fire_func_3AC
 /* 03DC */ sw     $s2, 0x34($sp)
 /* 03E0 */ sw     $s0, 0x2C($sp)
 /* 03E4 */ sdc1   $f20, 0x20($sp)
-/* 03E8 */ lw     $t9, GOT_func_80031980($gp)
+/* 03E8 */ lw     $t9, GOT_objPopMessage($gp)
 /* 03EC */ sw     $zero, 0x7C($sp)
 /* 03F0 */ lw     $s2, 0xB8($s1)
 /* 03F4 */ lw     $s5, 0x4C($s1)
@@ -389,7 +389,7 @@ glabel fire_func_3AC
 /* 04D8 */ lw     $gp, 0x48($sp)
 /* 04DC */ sw     $s4, 0xDC($s1)
 /* 04E0 */ lh     $a0, 0x0($s2)
-/* 04E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 04E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04E8 */ addiu  $a1, $zero, 0x1
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
@@ -552,7 +552,7 @@ glabel fire_func_3AC
 .L748:
 /* 0748 */ sb     $s4, 0x5($s2)
 .L74C:
-/* 074C */ lw     $t9, GOT_func_80031980($gp)
+/* 074C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0750 */ or     $a0, $s1, $zero
 /* 0754 */ addiu  $a1, $sp, 0x80
 /* 0758 */ addiu  $a2, $sp, 0x78
@@ -661,7 +661,7 @@ glabel fire_func_87C
 /* 08E0 */ lui    $a1, 0x6
 /* 08E4 */ beqz   $t1, .L90C
 /* 08E8 */ nop
-/* 08EC */ lw     $t9, GOT_func_8003168C($gp)
+/* 08EC */ lw     $t9, GOT_objSendMessage($gp)
 /* 08F0 */ ori    $a1, $a1, 0x1
 /* 08F4 */ or     $a2, $a0, $zero
 /* 08F8 */ jalr   $t9

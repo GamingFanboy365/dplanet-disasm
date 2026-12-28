@@ -15,9 +15,9 @@ dll_export DFP_wallbar_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80021150, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023A18, 0x18
+got_import objGetList, 0x10
+got_import bitTableGet, 0x14
+got_import objSetModelNo, 0x18
 got_import gDLL_expgfx, 0x1C
 dll_gp_relocs
     .word DFP_wallbar_setup
@@ -105,7 +105,7 @@ glabel DFP_wallbar_control
 .LF8:
 /* 00F8 */ bnez   $a2, .L180
 /* 00FC */ addiu  $a0, $sp, 0x2C
-/* 0100 */ lw     $t9, GOT_func_80021150($gp)
+/* 0100 */ lw     $t9, GOT_objGetList($gp)
 /* 0104 */ addiu  $a1, $sp, 0x28
 /* 0108 */ sw     $a3, 0x40($sp)
 /* 010C */ jalr   $t9
@@ -153,7 +153,7 @@ glabel DFP_wallbar_control
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x18($sp)
 /* 01AC */ addiu  $a0, $zero, 0x5E4
-/* 01B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lw     $gp, 0x18($sp)
@@ -185,7 +185,7 @@ glabel DFP_wallbar_control
 /* 0218 */ lb     $t6, 0xAD($a3)
 /* 021C */ beql   $t6, $zero, .L244
 /* 0220 */ lw     $t7, 0x3C($sp)
-/* 0224 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0224 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0228 */ or     $a0, $a3, $zero
 /* 022C */ or     $a1, $zero, $zero
 /* 0230 */ jalr   $t9
@@ -212,7 +212,7 @@ glabel DFP_wallbar_control
 /* 027C */ addiu  $at, $zero, 0x1
 /* 0280 */ beql   $t9, $at, .L2A8
 /* 0284 */ lw     $t8, 0x3C($sp)
-/* 0288 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0288 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 028C */ or     $a0, $a3, $zero
 /* 0290 */ addiu  $a1, $zero, 0x1
 /* 0294 */ jalr   $t9
@@ -244,7 +244,7 @@ glabel DFP_wallbar_control
 /* 02F0 */ addiu  $at, $zero, 0x2
 /* 02F4 */ beql   $t3, $at, .L31C
 /* 02F8 */ lw     $t4, 0x3C($sp)
-/* 02FC */ lw     $t9, GOT_func_80023A18($gp)
+/* 02FC */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0300 */ or     $a0, $a3, $zero
 /* 0304 */ addiu  $a1, $zero, 0x2
 /* 0308 */ jalr   $t9
@@ -276,7 +276,7 @@ glabel DFP_wallbar_control
 /* 0364 */ addiu  $at, $zero, 0x2
 /* 0368 */ beql   $t6, $at, .L390
 /* 036C */ lw     $t7, 0x3C($sp)
-/* 0370 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0370 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0374 */ or     $a0, $a3, $zero
 /* 0378 */ addiu  $a1, $zero, 0x2
 /* 037C */ jalr   $t9
@@ -310,7 +310,7 @@ glabel DFP_wallbar_control
 /* 03E0 */ addiu  $at, $zero, 0x1
 /* 03E4 */ beql   $t2, $at, .L40C
 /* 03E8 */ lw     $t3, 0x3C($sp)
-/* 03EC */ lw     $t9, GOT_func_80023A18($gp)
+/* 03EC */ lw     $t9, GOT_objSetModelNo($gp)
 /* 03F0 */ or     $a0, $a3, $zero
 /* 03F4 */ addiu  $a1, $zero, 0x1
 /* 03F8 */ jalr   $t9
@@ -343,7 +343,7 @@ glabel DFP_wallbar_control
 .L45C:
 /* 045C */ beql   $t6, $zero, .L484
 /* 0460 */ lw     $t7, 0x3C($sp)
-/* 0464 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0464 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0468 */ or     $a0, $a3, $zero
 /* 046C */ or     $a1, $zero, $zero
 /* 0470 */ jalr   $t9

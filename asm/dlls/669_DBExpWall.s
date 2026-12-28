@@ -15,25 +15,25 @@ dll_export DBExpWall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
 got_import mmAlloc, 0x18
 got_import bcopy, 0x1C
-got_import func_80010D50, 0x20
-got_import func_80014670, 0x24
+got_import joyGetPressed, 0x20
+got_import bitTableSet, 0x24
 got_import D_8008C950, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80035000, 0x30
-got_import func_80031080, 0x34
+got_import objDrawModel, 0x30
+got_import objRemoveFromGroup, 0x34
 got_import vec3fRotate, 0x38
 got_import sqrtf, 0x3C
-got_import func_8007F220, 0x40
+got_import guNormalize, 0x40
 got_import mathRnd, 0x44
-got_import func_800032C4, 0x48
-got_import func_80041328, 0x4C
-got_import func_8003E18C, 0x50
-got_import func_800418E8, 0x54
-got_import func_800311E4, 0x58
+got_import camPushTransform, 0x48
+got_import dlSetPrimColour, 0x4C
+got_import texSetup, 0x50
+got_import dlTriangles, 0x54
+got_import objGetGroup, 0x58
 dll_gp_relocs
     .word DBExpWall_setup
     .word DBExpWall_control
@@ -77,7 +77,7 @@ glabel DBExpWall_setup
 /* 0048 */ sw     $s3, 0x24($sp)
 /* 004C */ sw     $s2, 0x20($sp)
 /* 0050 */ sw     $a1, 0x6C($sp)
-/* 0054 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0058 */ or     $a0, $s0, $zero
 /* 005C */ addiu  $a1, $zero, 0x23
 /* 0060 */ jalr   $t9
@@ -93,7 +93,7 @@ glabel DBExpWall_setup
 /* 0088 */ sb     $t6, 0x1F80($s5)
 /* 008C */ sb     $v0, 0x1F80($s5)
 .L90:
-/* 0090 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0090 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0094 */ lh     $a0, 0x3E($v1)
 /* 0098 */ jalr   $t9
 /* 009C */ nop
@@ -223,7 +223,7 @@ glabel DBExpWall_setup
 /* 0270 */ nop
 /* 0274 */ swc1   $f6, 0x1F7C($s5)
 .L278:
-/* 0278 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0278 */ lw     $t9, GOT_bitTableGet($gp)
 /* 027C */ lw     $a3, 0x6C($sp)
 /* 0280 */ jalr   $t9
 /* 0284 */ lh     $a0, 0x3E($a3)
@@ -270,14 +270,14 @@ glabel DBExpWall_control
 /* 0314 */ nop
 /* 0318 */ sb     $zero, 0x1F91($s2)
 .L31C:
-/* 031C */ lw     $t9, GOT_func_80010D50($gp)
+/* 031C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0320 */ or     $a0, $zero, $zero
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ andi   $t6, $v0, 0x4000
 /* 0330 */ beqz   $t6, .L350
 /* 0334 */ lw     $gp, 0x28($sp)
-/* 0338 */ lw     $t9, GOT_func_80014670($gp)
+/* 0338 */ lw     $t9, GOT_bitTableSet($gp)
 /* 033C */ lh     $a0, 0x40($s1)
 /* 0340 */ addiu  $a1, $zero, 0x1
 /* 0344 */ jalr   $t9
@@ -287,7 +287,7 @@ glabel DBExpWall_control
 /* 0350 */ lbu    $v0, 0x1F91($s2)
 /* 0354 */ bnel   $v0, $zero, .L38C
 /* 0358 */ addiu  $at, $zero, 0x1
-/* 035C */ lw     $t9, GOT_func_800147EC($gp)
+/* 035C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0360 */ lh     $a0, 0x40($s1)
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
@@ -327,7 +327,7 @@ glabel DBExpWall_control
 /* 03EC */ addiu  $t1, $v1, 0x1
 /* 03F0 */ bne    $v0, $t1, .L418
 /* 03F4 */ sb     $t0, 0x1F81($s2)
-/* 03F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03FC */ lh     $a0, 0x3E($s1)
 /* 0400 */ addiu  $a1, $zero, 0x1
 /* 0404 */ jalr   $t9
@@ -720,7 +720,7 @@ glabel DBExpWall_print
 /* 0994 */ sh     $t6, 0x0($a0)
 /* 0998 */ lh     $t7, 0x2($s3)
 /* 099C */ sh     $t7, 0x2($a0)
-/* 09A0 */ lw     $t9, GOT_func_80035000($gp)
+/* 09A0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 09A4 */ swc1   $f20, 0x14($sp)
 /* 09A8 */ sw     $s5, 0x10($sp)
 /* 09AC */ jalr   $t9
@@ -811,7 +811,7 @@ glabel DBExpWall_print
 /* 0AEC */ sh     $t3, 0x2($a0)
 /* 0AF0 */ lh     $t4, 0x64($v0)
 /* 0AF4 */ sh     $t4, 0x4($a0)
-/* 0AF8 */ lw     $t9, GOT_func_80035000($gp)
+/* 0AF8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0AFC */ swc1   $f20, 0x14($sp)
 /* 0B00 */ sw     $s5, 0x10($sp)
 /* 0B04 */ jalr   $t9
@@ -897,7 +897,7 @@ glabel DBExpWall_free
 /* 0C1C */ sw     $ra, 0x1C($sp)
 /* 0C20 */ sw     $gp, 0x18($sp)
 /* 0C24 */ sw     $a1, 0x24($sp)
-/* 0C28 */ lw     $t9, GOT_func_80031080($gp)
+/* 0C28 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0C2C */ addiu  $a1, $zero, 0x23
 /* 0C30 */ jalr   $t9
 /* 0C34 */ nop
@@ -1021,7 +1021,7 @@ glabel DBExpWall_func_C70
 /* 0DEC */ bc1tl  .LE18
 /* 0DF0 */ lwc1   $f10, 0x44($sp)
 .LDF4:
-/* 0DF4 */ lw     $t9, GOT_func_8007F220($gp)
+/* 0DF4 */ lw     $t9, GOT_guNormalize($gp)
 /* 0DF8 */ addiu  $a0, $sp, 0x44
 /* 0DFC */ addiu  $a1, $sp, 0x40
 /* 0E00 */ addiu  $a2, $sp, 0x3C
@@ -1403,7 +1403,7 @@ glabel DBExpWall_func_110C
 /* 137C */ lw     $gp, 0x3C($sp)
 /* 1380 */ sb     $s7, 0x6B($s0)
 /* 1384 */ lh     $a0, 0x3E($s5)
-/* 1388 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1388 */ lw     $t9, GOT_bitTableGet($gp)
 /* 138C */ jalr   $t9
 /* 1390 */ nop
 /* 1394 */ beqz   $v0, .L13A4
@@ -1709,7 +1709,7 @@ glabel DBExpWall_func_17D4
 /* 17F8 */ sw     $gp, 0x28($sp)
 /* 17FC */ sw     $a0, 0x30($sp)
 /* 1800 */ sw     $a3, 0x3C($sp)
-/* 1804 */ lw     $t9, GOT_func_800032C4($gp)
+/* 1804 */ lw     $t9, GOT_camPushTransform($gp)
 /* 1808 */ mtc1   $zero, $f4
 /* 180C */ or     $a0, $s0, $zero
 /* 1810 */ lw     $a1, 0x38($sp)
@@ -1720,7 +1720,7 @@ glabel DBExpWall_func_17D4
 /* 1824 */ lw     $gp, 0x28($sp)
 /* 1828 */ addiu  $t6, $zero, 0x7D
 /* 182C */ sw     $t6, 0x10($sp)
-/* 1830 */ lw     $t9, GOT_func_80041328($gp)
+/* 1830 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1834 */ or     $a0, $s0, $zero
 /* 1838 */ addiu  $a1, $zero, 0xFF
 /* 183C */ addiu  $a2, $zero, 0xFF
@@ -1729,7 +1729,7 @@ glabel DBExpWall_func_17D4
 /* 1848 */ lw     $gp, 0x28($sp)
 /* 184C */ lui    $a3, 0x8000
 /* 1850 */ addiu  $t7, $zero, 0x1
-/* 1854 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 1854 */ lw     $t9, GOT_texSetup($gp)
 /* 1858 */ sw     $t7, 0x18($sp)
 /* 185C */ ori    $a3, $a3, 0x12
 /* 1860 */ or     $a0, $s0, $zero
@@ -1756,7 +1756,7 @@ glabel DBExpWall_func_17D4
 /* 18B4 */ lui    $at, 0x8000
 /* 18B8 */ addu   $t7, $t6, $at
 /* 18BC */ sw     $t7, 0x4($v1)
-/* 18C0 */ lw     $t9, GOT_func_800418E8($gp)
+/* 18C0 */ lw     $t9, GOT_dlTriangles($gp)
 /* 18C4 */ or     $a0, $s0, $zero
 /* 18C8 */ addiu  $a1, $t0, 0x8
 /* 18CC */ jalr   $t9
@@ -1777,7 +1777,7 @@ glabel DBExpWall_func_18EC
 /* 1900 */ sw     $gp, 0x18($sp)
 /* 1904 */ sw     $a1, 0x34($sp)
 /* 1908 */ or     $a2, $a0, $zero
-/* 190C */ lw     $t9, GOT_func_800311E4($gp)
+/* 190C */ lw     $t9, GOT_objGetGroup($gp)
 /* 1910 */ addiu  $a0, $zero, 0x29
 /* 1914 */ addiu  $a1, $sp, 0x28
 /* 1918 */ jalr   $t9

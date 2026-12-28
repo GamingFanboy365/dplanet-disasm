@@ -15,14 +15,14 @@ dll_export DIMSnowBall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800211B4, 0x10
-got_import func_80023914, 0x14
-got_import func_80022338, 0x18
+got_import objFindByPlacementId, 0x10
+got_import objGetPlayer, 0x14
+got_import objDelete, 0x18
 got_import D_8008C950, 0x1C
 got_import sqrtf, 0x20
 got_import gDLL_amsfx, 0x24
 got_import D_8008C960, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word DIMSnowBall_setup
     .word DIMSnowBall_control
@@ -58,7 +58,7 @@ glabel DIMSnowBall_setup
 /* 0044 */ addiu  $t7, $zero, -0x1
 /* 0048 */ sw     $t6, 0x4($v1)
 /* 004C */ sw     $t7, 0x14($a1)
-/* 0050 */ lw     $t9, GOT_func_800211B4($gp)
+/* 0050 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 0054 */ lw     $a0, 0x4($v1)
 /* 0058 */ sw     $a2, 0x28($sp)
 /* 005C */ jalr   $t9
@@ -96,7 +96,7 @@ glabel DIMSnowBall_control
 /* 00C8 */ or     $s0, $a0, $zero
 /* 00CC */ sw     $ra, 0x2C($sp)
 /* 00D0 */ sw     $gp, 0x28($sp)
-/* 00D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00D8 */ lw     $t4, 0xB8($s0)
 /* 00DC */ jalr   $t9
 /* 00E0 */ sw     $t4, 0x90($sp)
@@ -106,7 +106,7 @@ glabel DIMSnowBall_control
 /* 00F0 */ lw     $t6, 0x0($t4)
 /* 00F4 */ bnel   $t6, $zero, .L118
 /* 00F8 */ lw     $t7, 0x8($t4)
-/* 00FC */ lw     $t9, GOT_func_80022338($gp)
+/* 00FC */ lw     $t9, GOT_objDelete($gp)
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
@@ -124,7 +124,7 @@ glabel DIMSnowBall_control
 /* 0134 */ slt    $at, $t8, $v1
 /* 0138 */ bnez   $at, .L158
 /* 013C */ lbu    $t5, 0x0($t5)
-/* 0140 */ lw     $t9, GOT_func_80022338($gp)
+/* 0140 */ lw     $t9, GOT_objDelete($gp)
 /* 0144 */ or     $a0, $s0, $zero
 /* 0148 */ jalr   $t9
 /* 014C */ nop
@@ -407,7 +407,7 @@ glabel DIMSnowBall_print
 /* 0558 */ lui    $at, 0x3F80
 /* 055C */ beql   $t6, $zero, .L580
 /* 0560 */ lw     $ra, 0x24($sp)
-/* 0564 */ lw     $t9, GOT_func_80035000($gp)
+/* 0564 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0568 */ mtc1   $at, $f18
 /* 056C */ sw     $t7, 0x10($sp)
 /* 0570 */ jalr   $t9

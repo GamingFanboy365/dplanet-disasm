@@ -15,19 +15,19 @@ dll_export SB_ShipShadow_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_80023A00, 0x14
-got_import func_80059038, 0x18
+got_import hitLinesEnable, 0x18
 got_import gDLL_gameplay, 0x1C
-got_import func_80023914, 0x20
-got_import func_8005B5B8, 0x24
+got_import objGetPlayer, 0x20
+got_import objSetCarrier, 0x24
 got_import gDLL_animseq, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import gDLL_screen, 0x30
 got_import dllFree, 0x34
 got_import D_8008C950, 0x38
-got_import func_80014670, 0x3C
-got_import func_80000450, 0x40
+got_import bitTableSet, 0x3C
+got_import envLightFxStart, 0x40
 got_import gDLL_dll23, 0x44
 dll_gp_relocs
     .word SB_ShipShadow_setup
@@ -65,7 +65,7 @@ glabel SB_ShipShadow_setup
 /* 0040 */ sw     $s3, 0x24($sp)
 /* 0044 */ sw     $s0, 0x18($sp)
 /* 0048 */ sw     $a2, 0x38($sp)
-/* 004C */ lw     $t9, GOT_func_800147EC($gp)
+/* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ lw     $s0, 0xB8($s1)
 /* 0054 */ addiu  $a0, $zero, 0x78
 /* 0058 */ jalr   $t9
@@ -104,7 +104,7 @@ glabel SB_ShipShadow_setup
 /* 00DC */ lhu    $t2, 0xB0($s1)
 /* 00E0 */ ori    $t3, $t2, 0x8
 /* 00E4 */ sh     $t3, 0xB0($s1)
-/* 00E8 */ lw     $t9, GOT_func_80059038($gp)
+/* 00E8 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ lw     $gp, 0x28($sp)
@@ -144,7 +144,7 @@ glabel SB_ShipShadow_control
 /* 0164 */ sw     $ra, 0x1C($sp)
 /* 0168 */ sw     $gp, 0x18($sp)
 /* 016C */ lw     $t6, GOT_data($gp)
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ addiu  $a0, $zero, 0x78
 /* 0178 */ lw     $t6, %lo(data_10)($t6)
 /* 017C */ jalr   $t9
@@ -159,7 +159,7 @@ glabel SB_ShipShadow_control
 /* 01A0 */ b      .L4DC
 /* 01A4 */ sb     $t8, 0x36($s0)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01A8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ sw     $v0, 0x28($sp)
@@ -167,7 +167,7 @@ glabel SB_ShipShadow_control
 /* 01BC */ lw     $gp, 0x18($sp)
 /* 01C0 */ addiu  $a0, $zero, 0x429
 /* 01C4 */ sw     $t9, 0x24($sp)
-/* 01C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ beqz   $v0, .L258
@@ -204,7 +204,7 @@ glabel SB_ShipShadow_control
 /* 0250 */ b      .L2E8
 /* 0254 */ lw     $gp, 0x18($sp)
 .L258:
-/* 0258 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0258 */ lw     $t9, GOT_bitTableGet($gp)
 /* 025C */ addiu  $a0, $zero, 0xD0
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
@@ -241,7 +241,7 @@ glabel SB_ShipShadow_control
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x18($sp)
 .L2E8:
-/* 02E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02EC */ addiu  $a0, $zero, 0xD0
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
@@ -251,7 +251,7 @@ glabel SB_ShipShadow_control
 /* 0304 */ lbu    $t4, 0x10($t3)
 /* 0308 */ bnez   $t4, .L3EC
 /* 030C */ nop
-/* 0310 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0310 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0314 */ addiu  $a0, $zero, 0x429
 /* 0318 */ jalr   $t9
 /* 031C */ nop
@@ -309,7 +309,7 @@ glabel SB_ShipShadow_control
 /* 03E4 */ nop
 /* 03E8 */ sb     $zero, 0x10($t6)
 .L3EC:
-/* 03EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 03F0 */ addiu  $a0, $zero, 0xA4
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
@@ -329,7 +329,7 @@ glabel SB_ShipShadow_control
 /* 042C */ swc1   $f4, 0xC($a0)
 /* 0430 */ swc1   $f6, 0x10($a0)
 /* 0434 */ swc1   $f8, 0x14($a0)
-/* 0438 */ lw     $t9, GOT_func_8005B5B8($gp)
+/* 0438 */ lw     $t9, GOT_objSetCarrier($gp)
 /* 043C */ or     $a1, $s0, $zero
 /* 0440 */ or     $a2, $zero, $zero
 /* 0444 */ jalr   $t9
@@ -397,7 +397,7 @@ glabel SB_ShipShadow_print
 /* 0518 */ sw     $a1, 0x2C($sp)
 /* 051C */ sw     $a2, 0x30($sp)
 /* 0520 */ sw     $a3, 0x34($sp)
-/* 0524 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0524 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0528 */ addiu  $a0, $zero, 0x78
 /* 052C */ jalr   $t9
 /* 0530 */ nop
@@ -418,7 +418,7 @@ glabel SB_ShipShadow_print
 /* 056C */ beql   $at, $zero, .L5CC
 /* 0570 */ lw     $ra, 0x24($sp)
 .L574:
-/* 0574 */ lw     $t9, GOT_func_80035000($gp)
+/* 0574 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0578 */ lui    $at, 0x3F80
 /* 057C */ mtc1   $at, $f4
 /* 0580 */ lw     $t0, 0x38($sp)
@@ -595,14 +595,14 @@ glabel SB_ShipShadow_func_678
 /* 07D8 */ lw     $gp, 0x3C($sp)
 /* 07DC */ addiu  $a0, $zero, 0xD1
 /* 07E0 */ or     $a1, $zero, $zero
-/* 07E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 07E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07E8 */ jalr   $t9
 /* 07EC */ nop
 /* 07F0 */ lw     $gp, 0x3C($sp)
 /* 07F4 */ b      .L8B4
 /* 07F8 */ lbu    $v1, 0x98($s1)
 .L7FC:
-/* 07FC */ lw     $t9, GOT_func_80000450($gp)
+/* 07FC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0800 */ or     $a0, $s0, $zero
 /* 0804 */ or     $a1, $s0, $zero
 /* 0808 */ addiu  $a2, $zero, 0x77
@@ -613,7 +613,7 @@ glabel SB_ShipShadow_func_678
 /* 081C */ lw     $gp, 0x3C($sp)
 /* 0820 */ or     $a0, $s0, $zero
 /* 0824 */ or     $a1, $s0, $zero
-/* 0828 */ lw     $t9, GOT_func_80000450($gp)
+/* 0828 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 082C */ addiu  $a2, $zero, 0x78
 /* 0830 */ or     $a3, $zero, $zero
 /* 0834 */ sw     $zero, 0x10($sp)
@@ -622,7 +622,7 @@ glabel SB_ShipShadow_func_678
 /* 0840 */ lw     $gp, 0x3C($sp)
 /* 0844 */ or     $a0, $s0, $zero
 /* 0848 */ or     $a1, $s0, $zero
-/* 084C */ lw     $t9, GOT_func_80000450($gp)
+/* 084C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0850 */ addiu  $a2, $zero, 0x80
 /* 0854 */ or     $a3, $zero, $zero
 /* 0858 */ sw     $zero, 0x10($sp)
@@ -658,7 +658,7 @@ glabel SB_ShipShadow_func_678
 /* 08BC */ bnez   $at, .L708
 /* 08C0 */ addiu  $s3, $s3, 0x1
 .L8C4:
-/* 08C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 08C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 08C8 */ lw     $s4, GOT_gDLL_gameplay($gp)
 /* 08CC */ addiu  $a0, $zero, 0x429
 /* 08D0 */ jalr   $t9

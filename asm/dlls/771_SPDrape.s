@@ -18,16 +18,16 @@ dll_got
 got_import sinCosF_A, 0x10
 got_import sinCosF_B, 0x14
 got_import mathRnd, 0x18
-got_import func_80023914, 0x1C
+got_import objGetPlayer, 0x1C
 got_import D_8008C950, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_800162C8, 0x28
-got_import func_80023D30, 0x2C
+got_import vec3fDistanceSquaredXZ, 0x28
+got_import objSetAnim, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80024108, 0x34
-got_import func_800037D8, 0x38
-got_import func_800147EC, 0x3C
-got_import func_80014670, 0x40
+got_import objAdvanceAnim, 0x34
+got_import camGetActive, 0x38
+got_import bitTableGet, 0x3C
+got_import bitTableSet, 0x40
 dll_gp_relocs
     .word SPDrape_setup
     .word SPDrape_control
@@ -103,7 +103,7 @@ glabel SPDrape_setup
 /* 00DC */ nop
 /* 00E0 */ lw     $gp, 0x18($sp)
 /* 00E4 */ sh     $v0, 0x18($s0)
-/* 00E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00EC */ jalr   $t9
 /* 00F0 */ nop
 /* 00F4 */ lw     $gp, 0x18($sp)
@@ -131,7 +131,7 @@ glabel SPDrape_control
 /* 0140 */ sw     $ra, 0x34($sp)
 /* 0144 */ sw     $gp, 0x30($sp)
 /* 0148 */ sw     $s0, 0x28($sp)
-/* 014C */ lw     $t9, GOT_func_80023914($gp)
+/* 014C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0150 */ lw     $s0, 0xB8($s1)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
@@ -181,7 +181,7 @@ glabel SPDrape_control
 /* 0204 */ lw     $gp, 0x30($sp)
 /* 0208 */ sh     $v0, 0x18($s0)
 .L20C:
-/* 020C */ lw     $t9, GOT_func_800162C8($gp)
+/* 020C */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0210 */ lw     $a1, 0x40($sp)
 /* 0214 */ addiu  $a0, $s1, 0x18
 /* 0218 */ jalr   $t9
@@ -202,7 +202,7 @@ glabel SPDrape_control
 /* 0254 */ lw     $gp, 0x30($sp)
 /* 0258 */ lw     $t4, 0x14($s0)
 /* 025C */ or     $a0, $s1, $zero
-/* 0260 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0260 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0264 */ addiu  $a2, $zero, 0x0
 /* 0268 */ or     $a3, $zero, $zero
 /* 026C */ jalr   $t9
@@ -237,7 +237,7 @@ glabel SPDrape_control
 /* 02DC */ lbu    $t7, 0x1A($s0)
 /* 02E0 */ beqz   $t7, .L5D4
 /* 02E4 */ nop
-/* 02E8 */ lw     $t9, GOT_func_800162C8($gp)
+/* 02E8 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 02EC */ lw     $a1, 0x40($sp)
 /* 02F0 */ addiu  $a0, $s1, 0x18
 /* 02F4 */ jalr   $t9
@@ -252,7 +252,7 @@ glabel SPDrape_control
 /* 0318 */ nop
 /* 031C */ bc1f   .L388
 /* 0320 */ nop
-/* 0324 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0324 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0328 */ lw     $t8, 0x14($s0)
 /* 032C */ or     $a0, $s1, $zero
 /* 0330 */ addiu  $a2, $zero, 0x0
@@ -278,7 +278,7 @@ glabel SPDrape_control
 /* 0380 */ b      .L5D4
 /* 0384 */ swc1   $f10, 0x0($s0)
 .L388:
-/* 0388 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0388 */ lw     $t9, GOT_objSetAnim($gp)
 /* 038C */ lw     $t2, 0x14($s0)
 /* 0390 */ or     $a3, $zero, $zero
 /* 0394 */ jalr   $t9
@@ -307,7 +307,7 @@ glabel SPDrape_control
 /* 03EC */ nop
 /* 03F0 */ lw     $gp, 0x30($sp)
 .L3F4:
-/* 03F4 */ lw     $t9, GOT_func_800162C8($gp)
+/* 03F4 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 03F8 */ lw     $a1, 0x40($sp)
 /* 03FC */ addiu  $a0, $s1, 0x18
 /* 0400 */ jalr   $t9
@@ -321,7 +321,7 @@ glabel SPDrape_control
 /* 0420 */ nop
 /* 0424 */ bc1f   .L5D4
 /* 0428 */ nop
-/* 042C */ lw     $t9, GOT_func_80023D30($gp)
+/* 042C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0430 */ lw     $t6, 0x14($s0)
 /* 0434 */ or     $a3, $zero, $zero
 /* 0438 */ jalr   $t9
@@ -365,7 +365,7 @@ glabel SPDrape_control
 /* 04C8 */ nop
 /* 04CC */ bc1fl  .L58C
 /* 04D0 */ lbu    $t5, 0x1A($s0)
-/* 04D4 */ lw     $t9, GOT_func_800162C8($gp)
+/* 04D4 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 04D8 */ lw     $a1, 0x40($sp)
 /* 04DC */ addiu  $a0, $s1, 0x18
 /* 04E0 */ jalr   $t9
@@ -386,7 +386,7 @@ glabel SPDrape_control
 /* 051C */ lw     $gp, 0x30($sp)
 /* 0520 */ lw     $t2, 0x14($s0)
 /* 0524 */ or     $a0, $s1, $zero
-/* 0528 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0528 */ lw     $t9, GOT_objSetAnim($gp)
 /* 052C */ addiu  $a2, $zero, 0x0
 /* 0530 */ or     $a3, $zero, $zero
 /* 0534 */ jalr   $t9
@@ -415,7 +415,7 @@ glabel SPDrape_control
 /* 058C */ or     $a0, $s1, $zero
 /* 0590 */ beqz   $t5, .L5D4
 /* 0594 */ nop
-/* 0598 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0598 */ lw     $t9, GOT_objSetAnim($gp)
 /* 059C */ or     $a1, $zero, $zero
 /* 05A0 */ addiu  $a2, $zero, 0x0
 /* 05A4 */ jalr   $t9
@@ -431,7 +431,7 @@ glabel SPDrape_control
 /* 05CC */ lw     $a1, 0x3C($sp)
 /* 05D0 */ lw     $gp, 0x30($sp)
 .L5D4:
-/* 05D4 */ lw     $t9, GOT_func_80024108($gp)
+/* 05D4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 05D8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 05DC */ or     $a0, $s1, $zero
 /* 05E0 */ lw     $a1, 0x0($s0)
@@ -514,7 +514,7 @@ glabel SPDrape_func_6BC
 /* 06CC */ sw     $ra, 0x1C($sp)
 /* 06D0 */ sw     $gp, 0x18($sp)
 /* 06D4 */ or     $a2, $a1, $zero
-/* 06D8 */ lw     $t9, GOT_func_800037D8($gp)
+/* 06D8 */ lw     $t9, GOT_camGetActive($gp)
 /* 06DC */ sw     $a0, 0x20($sp)
 /* 06E0 */ sw     $a2, 0x24($sp)
 /* 06E4 */ jalr   $t9
@@ -540,14 +540,14 @@ glabel SPDrape_func_6BC
 /* 0734 */ addiu  $at, $zero, -0x1
 /* 0738 */ beql   $a0, $at, .L7D0
 /* 073C */ lw     $ra, 0x1C($sp)
-/* 0740 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0740 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0744 */ sw     $a2, 0x24($sp)
 /* 0748 */ jalr   $t9
 /* 074C */ nop
 /* 0750 */ lw     $a2, 0x24($sp)
 /* 0754 */ lw     $gp, 0x18($sp)
 /* 0758 */ lh     $t7, 0x1A($a2)
-/* 075C */ lw     $t9, GOT_func_80014670($gp)
+/* 075C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0760 */ lh     $a0, 0x1E($a2)
 /* 0764 */ xor    $a1, $v0, $t7
 /* 0768 */ andi   $t8, $a1, 0xFF
@@ -560,7 +560,7 @@ glabel SPDrape_func_6BC
 /* 0780 */ addiu  $at, $zero, -0x1
 /* 0784 */ beql   $a0, $at, .L7D0
 /* 0788 */ lw     $ra, 0x1C($sp)
-/* 078C */ lw     $t9, GOT_func_800147EC($gp)
+/* 078C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0790 */ sw     $a2, 0x24($sp)
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
@@ -570,7 +570,7 @@ glabel SPDrape_func_6BC
 /* 07A8 */ lh     $t0, 0x1C($a2)
 /* 07AC */ lh     $a0, 0x20($a2)
 /* 07B0 */ xor    $a1, $t9, $t0
-/* 07B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 07B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07B8 */ andi   $t1, $a1, 0xFF
 /* 07BC */ or     $a1, $t1, $zero
 /* 07C0 */ jalr   $t9

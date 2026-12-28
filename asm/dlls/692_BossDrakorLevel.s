@@ -16,21 +16,21 @@ dll_export BossDrakorLevel_func_2F8  # 7
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
+got_import bitTableSet, 0x10
 got_import gDLL_camcontrol, 0x14
 got_import D_8008C958, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 got_func   BossDrakorLevel_control, 0x20
 got_import vec3fRotate, 0x24
-got_import func_800233F4, 0x28
-got_import func_800213EC, 0x2C
-got_import func_80016620, 0x30
+got_import objNewPlacement, 0x28
+got_import objCreate, 0x2C
+got_import vec3fCross, 0x30
 got_import sqrtf, 0x34
-got_import func_80026940, 0x38
-got_import func_8002674C, 0x3C
-got_import func_80021150, 0x40
-got_import func_80023914, 0x44
-got_import func_80000860, 0x48
+got_import objSetHitRadius, 0x38
+got_import objHitsOn, 0x3C
+got_import objGetList, 0x40
+got_import objGetPlayer, 0x44
+got_import envFxActionStart, 0x48
 got_import mathRnd, 0x4C
 dll_gp_relocs
     .word BossDrakorLevel_setup
@@ -85,7 +85,7 @@ glabel BossDrakorLevel_setup
 /* 006C */ addiu  $a1, $zero, 0x1
 /* 0070 */ ori    $t1, $t0, 0x8
 /* 0074 */ sw     $t1, 0x8($v0)
-/* 0078 */ lw     $t9, GOT_func_80014670($gp)
+/* 0078 */ lw     $t9, GOT_bitTableSet($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x18($sp)
@@ -232,7 +232,7 @@ glabel BossDrakorLevel_print
 /* 0290 */ lui    $at, 0x3F80
 /* 0294 */ beql   $t6, $zero, .L2B8
 /* 0298 */ lw     $ra, 0x24($sp)
-/* 029C */ lw     $t9, GOT_func_80035000($gp)
+/* 029C */ lw     $t9, GOT_objDrawModel($gp)
 /* 02A0 */ mtc1   $at, $f18
 /* 02A4 */ sw     $t7, 0x10($sp)
 /* 02A8 */ jalr   $t9
@@ -283,7 +283,7 @@ glabel BossDrakorLevel_func_2F8
 /* 0328 */ lw     $ra, 0x1C($sp)
 /* 032C */ beqz   $a1, .L360
 /* 0330 */ nop
-/* 0334 */ lw     $t9, GOT_func_80014670($gp)
+/* 0334 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0338 */ addiu  $a0, $zero, 0x7C6
 /* 033C */ addiu  $a1, $zero, 0x1
 /* 0340 */ jalr   $t9
@@ -295,7 +295,7 @@ glabel BossDrakorLevel_func_2F8
 /* 0358 */ b      .L38C
 /* 035C */ sw     $t9, 0x8($v0)
 .L360:
-/* 0360 */ lw     $t9, GOT_func_80014670($gp)
+/* 0360 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0364 */ addiu  $a0, $zero, 0x7C5
 /* 0368 */ addiu  $a1, $zero, 0x1
 /* 036C */ jalr   $t9
@@ -418,7 +418,7 @@ glabel BossDrakorLevel_func_4AC
 /* 0510 */ lw     $gp, 0x20($sp)
 /* 0514 */ addiu  $a0, $zero, 0x24
 /* 0518 */ addiu  $a1, $zero, 0x364
-/* 051C */ lw     $t9, GOT_func_800233F4($gp)
+/* 051C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lw     $t0, 0x48($sp)
@@ -446,7 +446,7 @@ glabel BossDrakorLevel_func_4AC
 /* 0580 */ sb     $v1, 0x6($v0)
 /* 0584 */ sb     $v1, 0x7($v0)
 /* 0588 */ swc1   $f8, 0x10($v0)
-/* 058C */ lw     $t9, GOT_func_800213EC($gp)
+/* 058C */ lw     $t9, GOT_objCreate($gp)
 /* 0590 */ sw     $zero, 0x10($sp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
@@ -518,7 +518,7 @@ glabel BossDrakorLevel_func_600
 /* 0694 */ lw     $gp, 0x28($sp)
 /* 0698 */ addiu  $a0, $zero, 0x24
 /* 069C */ addiu  $a1, $zero, 0x4DB
-/* 06A0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 06A0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lwc1   $f4, 0x5C($sp)
@@ -545,7 +545,7 @@ glabel BossDrakorLevel_func_600
 /* 0700 */ sb     $v1, 0x6($v0)
 /* 0704 */ sb     $v1, 0x7($v0)
 /* 0708 */ swc1   $f8, 0x10($v0)
-/* 070C */ lw     $t9, GOT_func_800213EC($gp)
+/* 070C */ lw     $t9, GOT_objCreate($gp)
 /* 0710 */ sw     $zero, 0x10($sp)
 /* 0714 */ jalr   $t9
 /* 0718 */ nop
@@ -557,7 +557,7 @@ glabel BossDrakorLevel_func_600
 /* 0730 */ addiu  $a0, $sp, 0x48
 /* 0734 */ sb     $t8, 0xAD($v0)
 /* 0738 */ lwc1   $f10, 0xC($s1)
-/* 073C */ lw     $t9, GOT_func_80016620($gp)
+/* 073C */ lw     $t9, GOT_vec3fCross($gp)
 /* 0740 */ addiu  $a1, $sp, 0x3C
 /* 0744 */ sub.s  $f18, $f10, $f16
 /* 0748 */ addiu  $a2, $sp, 0x30
@@ -607,7 +607,7 @@ glabel BossDrakorLevel_func_600
 /* 07F4 */ div.s  $f16, $f8, $f12
 /* 07F8 */ swc1   $f16, 0x2C($s0)
 /* 07FC */ lwc1   $f18, 0x0($t0)
-/* 0800 */ lw     $t9, GOT_func_80026940($gp)
+/* 0800 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0804 */ trunc.w.s $f4, $f18
 /* 0808 */ mfc1   $a1, $f4
 /* 080C */ nop
@@ -616,7 +616,7 @@ glabel BossDrakorLevel_func_600
 /* 0818 */ sra    $a1, $t4, 16
 /* 081C */ lw     $gp, 0x28($sp)
 /* 0820 */ or     $a0, $s0, $zero
-/* 0824 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0824 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0828 */ jalr   $t9
 /* 082C */ nop
 /* 0830 */ lw     $gp, 0x28($sp)
@@ -653,7 +653,7 @@ glabel BossDrakorLevel_func_84C
 /* 089C */ sw     $zero, 0x2C($t8)
 /* 08A0 */ bnez   $at, .L888
 /* 08A4 */ sw     $t9, 0x38($sp)
-/* 08A8 */ lw     $t9, GOT_func_80021150($gp)
+/* 08A8 */ lw     $t9, GOT_objGetList($gp)
 /* 08AC */ addiu  $a1, $sp, 0x34
 /* 08B0 */ sw     $a2, 0x3C($sp)
 /* 08B4 */ jalr   $t9
@@ -723,7 +723,7 @@ glabel BossDrakorLevel_func_84C
 /* 0990 */ bnez   $at, .L8F0
 /* 0994 */ sw     $t6, 0x38($sp)
 .L998:
-/* 0998 */ lw     $t9, GOT_func_80023914($gp)
+/* 0998 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 099C */ sw     $a2, 0x3C($sp)
 /* 09A0 */ jalr   $t9
 /* 09A4 */ nop
@@ -771,13 +771,13 @@ glabel BossDrakorLevel_func_A00
 /* 0A40 */ andi   $t6, $v1, 0x4
 /* 0A44 */ bnel   $t6, $zero, .LAAC
 /* 0A48 */ andi   $t9, $v1, 0x1
-/* 0A4C */ lw     $t9, GOT_func_80023914($gp)
+/* 0A4C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A50 */ jalr   $t9
 /* 0A54 */ nop
 /* 0A58 */ lw     $gp, 0x40($sp)
 /* 0A5C */ or     $s0, $v0, $zero
 /* 0A60 */ or     $a0, $s5, $zero
-/* 0A64 */ lw     $t9, GOT_func_80000860($gp)
+/* 0A64 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0A68 */ or     $a1, $v0, $zero
 /* 0A6C */ addiu  $a2, $zero, 0x23
 /* 0A70 */ jalr   $t9
@@ -785,7 +785,7 @@ glabel BossDrakorLevel_func_A00
 /* 0A78 */ lw     $gp, 0x40($sp)
 /* 0A7C */ or     $a0, $s5, $zero
 /* 0A80 */ or     $a1, $s0, $zero
-/* 0A84 */ lw     $t9, GOT_func_80000860($gp)
+/* 0A84 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0A88 */ addiu  $a2, $zero, 0x28
 /* 0A8C */ or     $a3, $zero, $zero
 /* 0A90 */ jalr   $t9
@@ -1169,7 +1169,7 @@ glabel BossDrakorLevel_func_E34
 /* 1014 */ nop
 /* 1018 */ bc1fl  .L103C
 /* 101C */ lw     $ra, 0x1C($sp)
-/* 1020 */ lw     $t9, GOT_func_80014670($gp)
+/* 1020 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1024 */ addiu  $a0, $zero, 0x7AE
 /* 1028 */ addiu  $a1, $zero, 0x1
 /* 102C */ jalr   $t9

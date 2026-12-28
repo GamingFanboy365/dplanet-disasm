@@ -15,7 +15,7 @@ dll_export DBScaleTile_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 dll_gp_relocs
     .word DBScaleTile_setup
     .word DBScaleTile_print
@@ -140,7 +140,7 @@ glabel DBScaleTile_print
 /* 0178 */ lui    $at, 0x3F80
 /* 017C */ beql   $t6, $zero, .L1A0
 /* 0180 */ lw     $ra, 0x24($sp)
-/* 0184 */ lw     $t9, GOT_func_80035000($gp)
+/* 0184 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0188 */ mtc1   $at, $f18
 /* 018C */ sw     $t7, 0x10($sp)
 /* 0190 */ jalr   $t9

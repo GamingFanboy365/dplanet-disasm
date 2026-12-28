@@ -16,12 +16,12 @@ dll_export DIMIceWall_func_278  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80014670, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableSet, 0x14
 got_import func_8002394C, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001625C, 0x20
-got_import func_80031080, 0x24
+got_import objGetPlayer, 0x1C
+got_import vec3fDistanceSquared, 0x20
+got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
     .word DIMIceWall_setup
     .word DIMIceWall_control
@@ -60,14 +60,14 @@ glabel DIMIceWall_setup
 /* 0050 */ sb     $t7, 0x4($v0)
 /* 0054 */ lh     $t8, 0x1E($a2)
 /* 0058 */ sh     $t8, 0x0($v0)
-/* 005C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 005C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0060 */ sw     $a0, 0x20($sp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
 /* 0070 */ lw     $a0, 0x20($sp)
 /* 0074 */ addiu  $a1, $zero, 0x33
-/* 0078 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0078 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $a0, 0x20($sp)
@@ -102,7 +102,7 @@ glabel DIMIceWall_control
 /* 00EC */ addiu  $at, $zero, -0x1
 /* 00F0 */ beql   $a0, $at, .L1C4
 /* 00F4 */ lw     $ra, 0x1C($sp)
-/* 00F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 00F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00FC */ addiu  $a1, $zero, 0x1
 /* 0100 */ sw     $v1, 0x24($sp)
 /* 0104 */ jalr   $t9
@@ -120,7 +120,7 @@ glabel DIMIceWall_control
 /* 0130 */ lw     $gp, 0x18($sp)
 /* 0134 */ beqz   $v0, .L1C0
 /* 0138 */ lw     $v1, 0x24($sp)
-/* 013C */ lw     $t9, GOT_func_80023914($gp)
+/* 013C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0140 */ sw     $v1, 0x24($sp)
 /* 0144 */ sw     $v0, 0x20($sp)
 /* 0148 */ jalr   $t9
@@ -128,7 +128,7 @@ glabel DIMIceWall_control
 /* 0150 */ lw     $gp, 0x18($sp)
 /* 0154 */ lw     $a0, 0x28($sp)
 /* 0158 */ addiu  $a1, $v0, 0x18
-/* 015C */ lw     $t9, GOT_func_8001625C($gp)
+/* 015C */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0160 */ addiu  $a0, $a0, 0x18
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
@@ -185,7 +185,7 @@ glabel DIMIceWall_free
 /* 0208 */ sw     $gp, 0x18($sp)
 /* 020C */ sw     $a0, 0x20($sp)
 /* 0210 */ sw     $a1, 0x24($sp)
-/* 0214 */ lw     $t9, GOT_func_80031080($gp)
+/* 0214 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0218 */ lw     $a0, 0x20($sp)
 /* 021C */ addiu  $a1, $zero, 0xE
 /* 0220 */ jalr   $t9
@@ -193,7 +193,7 @@ glabel DIMIceWall_free
 /* 0228 */ lw     $gp, 0x18($sp)
 /* 022C */ lw     $a0, 0x20($sp)
 /* 0230 */ addiu  $a1, $zero, 0x33
-/* 0234 */ lw     $t9, GOT_func_80031080($gp)
+/* 0234 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x18($sp)

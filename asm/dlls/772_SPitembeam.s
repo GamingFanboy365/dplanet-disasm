@@ -15,8 +15,8 @@ dll_export SPitembeam_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031238, 0x10
-got_import func_800348A0, 0x14
+got_import objFindNearestInGroup, 0x10
+got_import objFindTexture, 0x14
 dll_gp_relocs
     .word SPitembeam_setup
     .word SPitembeam_control
@@ -55,7 +55,7 @@ glabel SPitembeam_setup
 /* 0054 */ lhu    $t6, 0xB0($a1)
 /* 0058 */ ori    $t7, $t6, 0x6000
 /* 005C */ sh     $t7, 0xB0($a1)
-/* 0060 */ lw     $t9, GOT_func_80031238($gp)
+/* 0060 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0064 */ sw     $a1, 0x28($sp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
@@ -109,7 +109,7 @@ glabel SPitembeam_control
 /* 011C */ sh     $t2, 0x6($a3)
 /* 0120 */ sh     $t4, 0xB0($a3)
 .L124:
-/* 0124 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0124 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0128 */ or     $a0, $a3, $zero
 /* 012C */ or     $a1, $zero, $zero
 /* 0130 */ jalr   $t9

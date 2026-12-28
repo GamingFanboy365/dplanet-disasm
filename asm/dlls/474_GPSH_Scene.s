@@ -15,12 +15,12 @@ dll_export GPSH_Scene_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80031238, 0x14
-got_import func_800147EC, 0x18
+got_import objGetPlayer, 0x10
+got_import objFindNearestInGroup, 0x14
+got_import bitTableGet, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80014670, 0x20
-got_import func_80022338, 0x24
+got_import bitTableSet, 0x20
+got_import objDelete, 0x24
 got_import gDLL_partfx, 0x28
 dll_gp_relocs
     .word GPSH_Scene_control
@@ -90,13 +90,13 @@ glabel GPSH_Scene_control
 /* 00C4 */ swc1   $f6, 0x18($s3)
 /* 00C8 */ swc1   $f8, 0x1C($s3)
 /* 00CC */ swc1   $f10, 0x20($s3)
-/* 00D0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
 /* 00DC */ lw     $gp, 0x38($sp)
 /* 00E0 */ or     $s0, $v0, $zero
 /* 00E4 */ addiu  $a0, $zero, 0x12
-/* 00E8 */ lw     $t9, GOT_func_80031238($gp)
+/* 00E8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 00EC */ or     $a1, $s3, $zero
 /* 00F0 */ addiu  $a2, $sp, 0x50
 /* 00F4 */ jalr   $t9
@@ -126,7 +126,7 @@ glabel GPSH_Scene_control
 /* 0150 */ lb     $t0, 0x5($t9)
 /* 0154 */ bnel   $t0, $zero, .L228
 /* 0158 */ lw     $ra, 0x3C($sp)
-/* 015C */ lw     $t9, GOT_func_800147EC($gp)
+/* 015C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0160 */ addiu  $a0, $v1, 0x149
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
@@ -148,13 +148,13 @@ glabel GPSH_Scene_control
 /* 01A8 */ lw     $gp, 0x38($sp)
 /* 01AC */ lbu    $a0, 0x6($s1)
 /* 01B0 */ addiu  $a1, $zero, 0x1
-/* 01B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01B8 */ addiu  $a0, $a0, 0x149
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x38($sp)
 /* 01C8 */ or     $a0, $s2, $zero
-/* 01CC */ lw     $t9, GOT_func_80022338($gp)
+/* 01CC */ lw     $t9, GOT_objDelete($gp)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x38($sp)

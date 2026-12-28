@@ -15,15 +15,15 @@ dll_export FEseqobject_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 got_import gDLL_partfx, 0x20
-got_import func_80014670, 0x24
-got_import func_80031980, 0x28
-got_import func_800311E4, 0x2C
-got_import func_8003168C, 0x30
+got_import bitTableSet, 0x24
+got_import objPopMessage, 0x28
+got_import objGetGroup, 0x2C
+got_import objSendMessage, 0x30
 dll_gp_relocs
     .word FEseqobject_setup
     .word FEseqobject_control
@@ -59,7 +59,7 @@ glabel FEseqobject_setup
 /* 0040 */ addiu  $a1, $zero, 0xA
 /* 0044 */ addiu  $t6, $t6, %lo(FEseqobject_func_178)
 /* 0048 */ sw     $t6, 0xBC($a0)
-/* 004C */ lw     $t9, GOT_func_80031620($gp)
+/* 004C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -81,7 +81,7 @@ glabel FEseqobject_control
 /* 008C */ addiu  $t6, $zero, 0x2000
 /* 0090 */ addiu  $a0, $zero, 0x75
 /* 0094 */ sh     $t6, 0x0($t7)
-/* 0098 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0098 */ lw     $t9, GOT_bitTableGet($gp)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ bnez   $v0, .LD4
@@ -121,7 +121,7 @@ glabel FEseqobject_print
 /* 0110 */ lui    $at, 0x3F80
 /* 0114 */ beql   $t6, $zero, .L138
 /* 0118 */ lw     $ra, 0x24($sp)
-/* 011C */ lw     $t9, GOT_func_80035000($gp)
+/* 011C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0120 */ mtc1   $at, $f18
 /* 0124 */ sw     $t7, 0x10($sp)
 /* 0128 */ jalr   $t9
@@ -205,7 +205,7 @@ glabel FEseqobject_func_178
 /* 022C */ jr     $t8
 /* 0230 */ nop
 .L234:
-/* 0234 */ lw     $t9, GOT_func_80014670($gp)
+/* 0234 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0238 */ addiu  $a0, $zero, 0x75
 /* 023C */ addiu  $a1, $zero, 0x1
 /* 0240 */ jalr   $t9
@@ -303,7 +303,7 @@ glabel FEseqobject_func_178
 /* 0394 */ bnel   $at, $zero, .L1E4
 /* 0398 */ lui    $at, 0x3F80
 .L39C:
-/* 039C */ lw     $t9, GOT_func_80031980($gp)
+/* 039C */ lw     $t9, GOT_objPopMessage($gp)
 /* 03A0 */ or     $a0, $s5, $zero
 /* 03A4 */ addiu  $a1, $sp, 0x7C
 /* 03A8 */ addiu  $a2, $sp, 0x84
@@ -332,7 +332,7 @@ glabel FEseqobject_func_178
 /* 0400 */ b      .L584
 /* 0404 */ nop
 .L408:
-/* 0408 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0408 */ lw     $t9, GOT_objGetGroup($gp)
 /* 040C */ addiu  $a0, $zero, 0x4
 /* 0410 */ or     $a1, $s3, $zero
 /* 0414 */ jalr   $t9
@@ -360,7 +360,7 @@ glabel FEseqobject_func_178
 .L464:
 /* 0464 */ beqz   $s2, .L584
 /* 0468 */ nop
-/* 046C */ lw     $t9, GOT_func_8003168C($gp)
+/* 046C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0470 */ or     $a0, $s2, $zero
 /* 0474 */ or     $a2, $s5, $zero
 /* 0478 */ jalr   $t9
@@ -368,7 +368,7 @@ glabel FEseqobject_func_178
 /* 0480 */ b      .L584
 /* 0484 */ lw     $gp, 0x40($sp)
 .L488:
-/* 0488 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0488 */ lw     $t9, GOT_objGetGroup($gp)
 /* 048C */ addiu  $a0, $zero, 0x4
 /* 0490 */ or     $a1, $s3, $zero
 /* 0494 */ jalr   $t9
@@ -396,7 +396,7 @@ glabel FEseqobject_func_178
 .L4E4:
 /* 04E4 */ beqz   $s2, .L584
 /* 04E8 */ nop
-/* 04EC */ lw     $t9, GOT_func_8003168C($gp)
+/* 04EC */ lw     $t9, GOT_objSendMessage($gp)
 /* 04F0 */ or     $a0, $s2, $zero
 /* 04F4 */ or     $a2, $s5, $zero
 /* 04F8 */ jalr   $t9
@@ -404,7 +404,7 @@ glabel FEseqobject_func_178
 /* 0500 */ b      .L584
 /* 0504 */ lw     $gp, 0x40($sp)
 .L508:
-/* 0508 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0508 */ lw     $t9, GOT_objGetGroup($gp)
 /* 050C */ addiu  $a0, $zero, 0x4
 /* 0510 */ or     $a1, $s3, $zero
 /* 0514 */ jalr   $t9
@@ -432,14 +432,14 @@ glabel FEseqobject_func_178
 .L564:
 /* 0564 */ beqz   $s2, .L584
 /* 0568 */ nop
-/* 056C */ lw     $t9, GOT_func_8003168C($gp)
+/* 056C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0570 */ or     $a0, $s2, $zero
 /* 0574 */ or     $a2, $s5, $zero
 /* 0578 */ jalr   $t9
 /* 057C */ or     $a3, $zero, $zero
 /* 0580 */ lw     $gp, 0x40($sp)
 .L584:
-/* 0584 */ lw     $t9, GOT_func_80031980($gp)
+/* 0584 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0588 */ or     $a0, $s5, $zero
 /* 058C */ addiu  $a1, $sp, 0x7C
 /* 0590 */ addiu  $a2, $sp, 0x84

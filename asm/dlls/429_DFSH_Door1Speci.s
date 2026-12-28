@@ -15,13 +15,13 @@ dll_export DFSH_Door1Speci_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 got_import D_8008C950, 0x20
 got_import sinCosF_B, 0x24
-got_import func_80014670, 0x28
+got_import bitTableSet, 0x28
 dll_gp_relocs
     .word DFSH_Door1Speci_setup
     .word DFSH_Door1Speci_control
@@ -54,7 +54,7 @@ glabel DFSH_Door1Speci_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ or     $a3, $a0, $zero
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ lw     $v1, 0xB8($a3)
 /* 0048 */ lh     $a0, 0x22($s0)
 /* 004C */ sw     $a3, 0x28($sp)
@@ -70,7 +70,7 @@ glabel DFSH_Door1Speci_setup
 .L74:
 /* 0074 */ sb     $zero, 0x3($v1)
 .L78:
-/* 0078 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0078 */ lw     $t9, GOT_objFindTexture($gp)
 /* 007C */ or     $a0, $a3, $zero
 /* 0080 */ or     $a1, $zero, $zero
 /* 0084 */ or     $a2, $zero, $zero
@@ -137,7 +137,7 @@ glabel DFSH_Door1Speci_setup
 /* 0168 */ lh     $a0, 0x1A($s0)
 /* 016C */ beql   $a0, $at, .L198
 /* 0170 */ sb     $zero, 0x2($v1)
-/* 0174 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0174 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0178 */ sw     $v1, 0x24($sp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
@@ -235,7 +235,7 @@ glabel DFSH_Door1Speci_print
 /* 02BC */ lui    $at, 0x3F80
 /* 02C0 */ beql   $t6, $zero, .L2E4
 /* 02C4 */ lw     $ra, 0x24($sp)
-/* 02C8 */ lw     $t9, GOT_func_80035000($gp)
+/* 02C8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02CC */ mtc1   $at, $f18
 /* 02D0 */ sw     $t7, 0x10($sp)
 /* 02D4 */ jalr   $t9
@@ -298,7 +298,7 @@ glabel DFSH_Door1Speci_func_324
 /* 0388 */ b      .L408
 /* 038C */ nop
 .L390:
-/* 0390 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0390 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0394 */ lh     $a0, 0x22($s4)
 /* 0398 */ jalr   $t9
 /* 039C */ nop
@@ -310,7 +310,7 @@ glabel DFSH_Door1Speci_func_324
 /* 03B0 */ b      .L498
 /* 03B4 */ addiu  $s3, $zero, 0x1
 .L3B8:
-/* 03B8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 03B8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 03BC */ or     $a1, $zero, $zero
 /* 03C0 */ or     $a2, $zero, $zero
 /* 03C4 */ jalr   $t9
@@ -332,7 +332,7 @@ glabel DFSH_Door1Speci_func_324
 /* 0400 */ b      .L498
 /* 0404 */ sw     $v1, 0x0($v0)
 .L408:
-/* 0408 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0408 */ lw     $t9, GOT_objFindTexture($gp)
 /* 040C */ or     $a1, $zero, $zero
 /* 0410 */ or     $a2, $zero, $zero
 /* 0414 */ jalr   $t9
@@ -372,7 +372,7 @@ glabel DFSH_Door1Speci_func_324
 /* 0498 */ lbu    $v1, 0x2($s2)
 /* 049C */ bnez   $v1, .L4C8
 /* 04A0 */ nop
-/* 04A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04A8 */ lh     $a0, 0x18($s4)
 /* 04AC */ jalr   $t9
 /* 04B0 */ nop
@@ -384,7 +384,7 @@ glabel DFSH_Door1Speci_func_324
 .L4C8:
 /* 04C8 */ bnel   $s3, $v1, .L4F4
 /* 04CC */ lbu    $v1, 0x2($s2)
-/* 04D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04D4 */ lh     $a0, 0x18($s4)
 /* 04D8 */ jalr   $t9
 /* 04DC */ nop
@@ -416,7 +416,7 @@ glabel DFSH_Door1Speci_func_324
 /* 0538 */ addiu  $at, $zero, -0x1
 /* 053C */ beql   $a0, $at, .L55C
 /* 0540 */ lbu    $t1, 0x98($s5)
-/* 0544 */ lw     $t9, GOT_func_80014670($gp)
+/* 0544 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0548 */ addiu  $a1, $zero, 0x1
 /* 054C */ jalr   $t9
 /* 0550 */ nop
@@ -448,7 +448,7 @@ glabel DFSH_Door1Speci_func_324
 /* 05AC */ lh     $a0, 0x1A($s4)
 /* 05B0 */ beql   $s3, $a0, .L5D0
 /* 05B4 */ lbu    $t5, 0x98($s5)
-/* 05B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 05B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05BC */ or     $a1, $zero, $zero
 /* 05C0 */ jalr   $t9
 /* 05C4 */ nop

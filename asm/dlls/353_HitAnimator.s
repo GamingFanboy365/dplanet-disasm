@@ -15,12 +15,12 @@ dll_export HitAnimator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_8004454C, 0x14
-got_import func_80044BB0, 0x18
+got_import bitTableGet, 0x10
+got_import trackFindBlock, 0x14
+got_import trackGetBlockByIndex, 0x18
 got_import func_80058F50, 0x1C
-got_import func_80059038, 0x20
-got_import func_80035000, 0x24
+got_import hitLinesEnable, 0x20
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word HitAnimator_setup
     .word HitAnimator_control
@@ -59,7 +59,7 @@ glabel HitAnimator_setup
 /* 0050 */ sb     $zero, 0x1($s0)
 /* 0054 */ andi   $t7, $t6, 0x1
 /* 0058 */ sb     $t7, 0x0($s0)
-/* 005C */ lw     $t9, GOT_func_800147EC($gp)
+/* 005C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0060 */ lh     $a0, 0x18($s1)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
@@ -76,14 +76,14 @@ glabel HitAnimator_setup
 /* 0094 */ ori    $t2, $t1, 0x1
 /* 0098 */ sb     $t2, 0x1($s0)
 .L9C:
-/* 009C */ lw     $t9, GOT_func_8004454C($gp)
+/* 009C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 00A0 */ lwc1   $f12, 0xC($s2)
 /* 00A4 */ lwc1   $f14, 0x10($s2)
 /* 00A8 */ jalr   $t9
 /* 00AC */ lw     $a2, 0x14($s2)
 /* 00B0 */ lw     $gp, 0x20($sp)
 /* 00B4 */ or     $a0, $v0, $zero
-/* 00B8 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 00B8 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x20($sp)
@@ -115,7 +115,7 @@ glabel HitAnimator_setup
 /* 0124 */ nop
 /* 0128 */ sb     $t1, 0x1($s0)
 .L12C:
-/* 012C */ lw     $t9, GOT_func_800147EC($gp)
+/* 012C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0130 */ lh     $a0, 0x18($s1)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
@@ -141,7 +141,7 @@ glabel HitAnimator_control
 /* 017C */ sw     $gp, 0x20($sp)
 /* 0180 */ sw     $s1, 0x18($sp)
 /* 0184 */ sw     $s0, 0x14($sp)
-/* 0188 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0188 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 018C */ lw     $s1, 0x4C($s2)
 /* 0190 */ lw     $s0, 0xB8($s2)
 /* 0194 */ lwc1   $f12, 0xC($s2)
@@ -150,7 +150,7 @@ glabel HitAnimator_control
 /* 01A0 */ lw     $a2, 0x14($s2)
 /* 01A4 */ lw     $gp, 0x20($sp)
 /* 01A8 */ or     $a0, $v0, $zero
-/* 01AC */ lw     $t9, GOT_func_80044BB0($gp)
+/* 01AC */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x20($sp)
@@ -164,7 +164,7 @@ glabel HitAnimator_control
 /* 01D8 */ b      .L33C
 /* 01DC */ sb     $t9, 0x1($s0)
 .L1E0:
-/* 01E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E4 */ lh     $a0, 0x18($s1)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
@@ -225,7 +225,7 @@ glabel HitAnimator_control
 /* 02B4 */ nop
 /* 02B8 */ bnez   $v0, .L2E4
 /* 02BC */ lw     $gp, 0x20($sp)
-/* 02C0 */ lw     $t9, GOT_func_80059038($gp)
+/* 02C0 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 02C4 */ lbu    $a0, 0x1D($s1)
 /* 02C8 */ lw     $a1, 0x30($s2)
 /* 02CC */ jalr   $t9
@@ -286,7 +286,7 @@ glabel HitAnimator_print
 /* 0380 */ lui    $at, 0x3F80
 /* 0384 */ beql   $t6, $zero, .L3A8
 /* 0388 */ lw     $ra, 0x24($sp)
-/* 038C */ lw     $t9, GOT_func_80035000($gp)
+/* 038C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0390 */ mtc1   $at, $f18
 /* 0394 */ sw     $t7, 0x10($sp)
 /* 0398 */ jalr   $t9

@@ -17,15 +17,15 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import mathRnd, 0x14
-got_import func_80035000, 0x18
-got_import func_80031080, 0x1C
-got_import func_80023914, 0x20
-got_import func_80032A08, 0x24
+got_import objDrawModel, 0x18
+got_import objRemoveFromGroup, 0x1C
+got_import objGetPlayer, 0x20
+got_import objBlinkEyes, 0x24
 got_import D_8008C958, 0x28
 got_import gDLL_objfsa, 0x2C
-got_import func_80032C0C, 0x30
-got_import func_80023D30, 0x34
-got_import func_8001125C, 0x38
+got_import objTurnHeadTo, 0x30
+got_import objSetAnim, 0x34
+got_import joyMaskButtons, 0x38
 got_import gDLL_animseq, 0x3C
 dll_gp_relocs
     .word SC_babylightfoo_func_0
@@ -208,7 +208,7 @@ glabel SC_babylightfoo_print
 /* 0234 */ lui    $at, 0x3F80
 /* 0238 */ bnel   $t7, $zero, .L25C
 /* 023C */ lw     $ra, 0x24($sp)
-/* 0240 */ lw     $t9, GOT_func_80035000($gp)
+/* 0240 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0244 */ mtc1   $at, $f18
 /* 0248 */ sw     $t8, 0x10($sp)
 /* 024C */ jalr   $t9
@@ -229,7 +229,7 @@ glabel SC_babylightfoo_free
 /* 0278 */ sw     $ra, 0x1C($sp)
 /* 027C */ sw     $gp, 0x18($sp)
 /* 0280 */ sw     $a1, 0x2C($sp)
-/* 0284 */ lw     $t9, GOT_func_80031080($gp)
+/* 0284 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0288 */ lw     $t6, 0xB8($a0)
 /* 028C */ sw     $a0, 0x28($sp)
 /* 0290 */ addiu  $a1, $zero, 0x4
@@ -295,7 +295,7 @@ glabel SC_babylightfoo_func_334
 /* 0354 */ sw     $a1, 0x34($sp)
 /* 0358 */ sw     $a2, 0x38($sp)
 /* 035C */ lw     $t6, 0x34($sp)
-/* 0360 */ lw     $t9, GOT_func_80023914($gp)
+/* 0360 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0364 */ lw     $a3, 0x3F4($t6)
 /* 0368 */ jalr   $t9
 /* 036C */ sw     $a3, 0x2C($sp)
@@ -327,13 +327,13 @@ glabel SC_babylightfoo_func_334
 /* 03D4 */ add.s  $f6, $f6, $f8
 .L3D8:
 /* 03D8 */ swc1   $f6, 0x2B8($t2)
-/* 03DC */ lw     $t9, GOT_func_80032A08($gp)
+/* 03DC */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 03E0 */ lw     $a1, 0x34($sp)
 /* 03E4 */ or     $a0, $s0, $zero
 /* 03E8 */ jalr   $t9
 /* 03EC */ addiu  $a1, $a1, 0x3BC
 /* 03F0 */ lw     $gp, 0x20($sp)
-/* 03F4 */ lw     $t9, GOT_func_80023914($gp)
+/* 03F4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop
 /* 0400 */ lw     $gp, 0x20($sp)
@@ -398,7 +398,7 @@ glabel SC_babylightfoo_func_4AC
 /* 04E4 */ lw     $t8, 0x2C8($s0)
 /* 04E8 */ beqz   $t8, .L508
 /* 04EC */ sw     $t8, 0x24($sp)
-/* 04F0 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 04F0 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 04F4 */ or     $a1, $t8, $zero
 /* 04F8 */ addiu  $a2, $t7, 0x3BC
 /* 04FC */ jalr   $t9
@@ -423,7 +423,7 @@ glabel SC_babylightfoo_func_4AC
 /* 0540 */ andi   $t3, $v0, 0xFFFF
 /* 0544 */ lw     $t5, GOT_data($gp)
 /* 0548 */ sh     $v0, 0x6($v1)
-/* 054C */ lw     $t9, GOT_func_80023D30($gp)
+/* 054C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0550 */ sll    $t4, $t3, 1
 /* 0554 */ addiu  $t5, $t5, %lo(data_8)
 /* 0558 */ addu   $t8, $t4, $t5
@@ -499,7 +499,7 @@ glabel SC_babylightfoo_func_628
 /* 065C */ or     $a0, $s0, $zero
 /* 0660 */ beqz   $t6, .L688
 /* 0664 */ sw     $t6, 0x2C($sp)
-/* 0668 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 0668 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 066C */ or     $a1, $t6, $zero
 /* 0670 */ addiu  $a2, $v1, 0x3BC
 /* 0674 */ addiu  $a3, $zero, 0x19
@@ -518,7 +518,7 @@ glabel SC_babylightfoo_func_628
 /* 06A0 */ slti   $at, $t0, 0x7FFF
 /* 06A4 */ beqz   $at, .L6D4
 /* 06A8 */ or     $a0, $s0, $zero
-/* 06AC */ lw     $t9, GOT_func_80023D30($gp)
+/* 06AC */ lw     $t9, GOT_objSetAnim($gp)
 /* 06B0 */ or     $a0, $s0, $zero
 /* 06B4 */ addiu  $a1, $zero, 0xE
 /* 06B8 */ addiu  $a2, $zero, 0x0
@@ -529,7 +529,7 @@ glabel SC_babylightfoo_func_628
 /* 06CC */ b      .L6F4
 /* 06D0 */ lh     $t0, 0x36($sp)
 .L6D4:
-/* 06D4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 06D4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 06D8 */ addiu  $a1, $zero, 0xD
 /* 06DC */ addiu  $a2, $zero, 0x0
 /* 06E0 */ or     $a3, $zero, $zero
@@ -626,7 +626,7 @@ glabel SC_babylightfoo_func_7C4
 /* 0834 */ andi   $t0, $t9, 0x1
 /* 0838 */ beql   $t0, $zero, .L8B0
 /* 083C */ lw     $t6, 0x34($sp)
-/* 0840 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0840 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0844 */ sw     $v0, 0x28($sp)
 /* 0848 */ sw     $v1, 0x20($sp)
 /* 084C */ jalr   $t9

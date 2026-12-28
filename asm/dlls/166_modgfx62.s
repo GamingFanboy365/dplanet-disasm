@@ -9,7 +9,7 @@ dll_export modgfx62_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import mathRnd, 0x14
 got_import gDLL_modgfx, 0x18
 dll_gp_relocs
@@ -41,7 +41,7 @@ glabel modgfx62_func_18
 /* 0034 */ sw     $a1, 0x3AC($sp)
 /* 0038 */ sw     $a2, 0x3B0($sp)
 /* 003C */ sw     $a3, 0x3B4($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ addiu  $a0, $zero, 0x63C
 /* 0048 */ jalr   $t9
 /* 004C */ nop
@@ -54,7 +54,7 @@ glabel modgfx62_func_18
 /* 0064 */ lw     $v1, GOT_data($gp)
 /* 0068 */ mtc1   $zero, $f0
 /* 006C */ sw     $t9, 0x60($sp)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ addiu  $t6, $zero, 0x15
 /* 0078 */ addiu  $t7, $zero, 0x4
 /* 007C */ addiu  $t8, $zero, 0x15

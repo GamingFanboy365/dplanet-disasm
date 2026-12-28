@@ -15,13 +15,13 @@ dll_export DR_Bell_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800323C4, 0x10
-got_import func_80034804, 0x14
+got_import objFindNearestById, 0x10
+got_import objFindJoint, 0x14
 got_import sinCosF_A, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80025F40, 0x24
-got_import func_80014670, 0x28
+got_import objGetHit, 0x24
+got_import bitTableSet, 0x28
 dll_gp_relocs
     .word DR_Bell_setup
     .word DR_Bell_control
@@ -68,7 +68,7 @@ glabel DR_Bell_setup
 /* 0070 */ lw     $t2, %lo(data_20)($t2)
 /* 0074 */ bnel   $t2, $zero, .LA0
 /* 0078 */ lw     $ra, 0x1C($sp)
-/* 007C */ lw     $t9, GOT_func_800323C4($gp)
+/* 007C */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0080 */ addiu  $a1, $zero, 0x484
 /* 0084 */ addiu  $a2, $sp, 0x20
 /* 0088 */ jalr   $t9
@@ -126,7 +126,7 @@ glabel DR_Bell_control
 /* 0148 */ b      .L42C
 /* 014C */ sb     $t5, 0xAF($v0)
 .L150:
-/* 0150 */ lw     $t9, GOT_func_80034804($gp)
+/* 0150 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0154 */ lw     $a0, 0x48($sp)
 /* 0158 */ or     $a1, $zero, $zero
 /* 015C */ jalr   $t9
@@ -288,7 +288,7 @@ glabel DR_Bell_control
 /* 03B0 */ addu   $t1, $t8, $t0
 /* 03B4 */ sw     $zero, 0x0($t1)
 .L3B8:
-/* 03B8 */ lw     $t9, GOT_func_80034804($gp)
+/* 03B8 */ lw     $t9, GOT_objFindJoint($gp)
 /* 03BC */ lw     $a0, 0x48($sp)
 /* 03C0 */ or     $a1, $zero, $zero
 /* 03C4 */ jalr   $t9
@@ -311,7 +311,7 @@ glabel DR_Bell_control
 /* 0400 */ lw     $t4, %lo(data_20)($t4)
 /* 0404 */ bnel   $t4, $zero, .L430
 /* 0408 */ lw     $ra, 0x2C($sp)
-/* 040C */ lw     $t9, GOT_func_800323C4($gp)
+/* 040C */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0410 */ lw     $a0, 0x48($sp)
 /* 0414 */ addiu  $a1, $zero, 0x484
 /* 0418 */ jalr   $t9
@@ -338,7 +338,7 @@ glabel DR_Bell_update
 /* 0458 */ sw     $ra, 0x2C($sp)
 /* 045C */ sw     $gp, 0x28($sp)
 /* 0460 */ lw     $t6, 0x4C($s0)
-/* 0464 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0464 */ lw     $t9, GOT_objGetHit($gp)
 /* 0468 */ or     $a0, $s0, $zero
 /* 046C */ sw     $t6, 0x3C($sp)
 /* 0470 */ lw     $t7, 0xB8($s0)
@@ -387,7 +387,7 @@ glabel DR_Bell_update
 /* 0518 */ lbu    $t2, %lo(data_18)($t2)
 /* 051C */ bnel   $t2, $at, .L540
 /* 0520 */ lw     $t4, 0x3C($sp)
-/* 0524 */ lw     $t9, GOT_func_80014670($gp)
+/* 0524 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0528 */ lw     $t3, 0x3C($sp)
 /* 052C */ addiu  $a1, $zero, 0x1
 /* 0530 */ jalr   $t9

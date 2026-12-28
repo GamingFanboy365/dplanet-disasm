@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import gDLL_amsfx, 0x10
 got_import func_8002394C, 0x14
-got_import func_80031700, 0x18
-got_import func_80035000, 0x1C
+got_import objSendMessageToAll, 0x18
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word AnimTest_control
     .word AnimTest_print
@@ -66,7 +66,7 @@ glabel AnimTest_control
 /* 006C */ nop
 /* 0070 */ bnez   $v0, .L98
 /* 0074 */ lw     $gp, 0x20($sp)
-/* 0078 */ lw     $t9, GOT_func_80031700($gp)
+/* 0078 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 007C */ addiu  $a0, $zero, 0x1F
 /* 0080 */ or     $a1, $zero, $zero
 /* 0084 */ lw     $a2, 0x28($sp)
@@ -99,7 +99,7 @@ glabel AnimTest_print
 /* 00D4 */ lui    $at, 0x3F80
 /* 00D8 */ beql   $t6, $zero, .LFC
 /* 00DC */ lw     $ra, 0x24($sp)
-/* 00E0 */ lw     $t9, GOT_func_80035000($gp)
+/* 00E0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00E4 */ mtc1   $at, $f18
 /* 00E8 */ sw     $t7, 0x10($sp)
 /* 00EC */ jalr   $t9

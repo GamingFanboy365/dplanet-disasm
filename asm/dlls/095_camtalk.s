@@ -1,14 +1,14 @@
-# DLL 95 (id 0x5F): unk
+# DLL 95 (id 0x5F): camtalk (camera mode: side view of the player and a second object)
 # text 0x5A0, rodata 0x30, data 0x0, bss 0x10
 .include "dll.inc"
 
 dll_header 4, 1, 0
-dll_ctor   dll95_ctor
-dll_dtor   dll95_dtor
-dll_export dll95_func_18  # 0
-dll_export dll95_func_320  # 1
-dll_export dll95_func_544  # 2
-dll_export dll95_func_584  # 3
+dll_ctor   camtalk_ctor
+dll_dtor   camtalk_dtor
+dll_export camTalkStart  # 0
+dll_export camTalkUpdate  # 1
+dll_export camTalkEnd  # 2
+dll_export camtalk_func_584  # 3
 dll_header_end
 
 dll_got
@@ -21,26 +21,27 @@ got_import sinCosF_A, 0x24
 got_import sinCosF_B, 0x28
 got_import mmFree, 0x2C
 dll_gp_relocs
-    .word dll95_func_18
-    .word dll95_func_320
-    .word dll95_func_544
+    .word camTalkStart
+    .word camTalkUpdate
+    .word camTalkEnd
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll95_ctor
+glabel camtalk_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll95_dtor
+glabel camtalk_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Chooses side and distance for a view of two objects.
 # export 0
-glabel dll95_func_18
+glabel camTalkStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -253,8 +254,9 @@ glabel dll95_func_18
 /* 0318 */ jr     $ra
 /* 031C */ nop
 
+# Per frame: view of the player and the locked object from the side.
 # export 1
-glabel dll95_func_320
+glabel camTalkUpdate
 /* 0320 */ lui    $gp, 0x0
 /* 0324 */ ori    $gp, $gp, 0x0
 /* 0328 */ nop
@@ -395,8 +397,9 @@ glabel dll95_func_320
 /* 053C */ jr     $ra
 /* 0540 */ addiu  $sp, $sp, 0x70
 
+# Frees the record.
 # export 2
-glabel dll95_func_544
+glabel camTalkEnd
 /* 0544 */ lui    $gp, 0x0
 /* 0548 */ ori    $gp, $gp, 0x0
 /* 054C */ nop
@@ -415,7 +418,7 @@ glabel dll95_func_544
 /* 0580 */ nop
 
 # export 3
-glabel dll95_func_584
+glabel camtalk_func_584
 /* 0584 */ sw     $a0, 0x0($sp)
 /* 0588 */ sw     $a1, 0x4($sp)
 /* 058C */ jr     $ra

@@ -15,20 +15,20 @@ dll_export LevelName_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8000CB00, 0x10
+got_import fontLoad, 0x10
 got_import gDLL_gametext, 0x14
-got_import func_800147EC, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001621C, 0x20
-got_import func_80014670, 0x24
+got_import bitTableGet, 0x18
+got_import objGetPlayer, 0x1C
+got_import vec3fDistance, 0x20
+got_import bitTableSet, 0x24
 got_import D_8008C950, 0x28
 got_import sinCosF_A, 0x2C
 got_import fontSetWindowCoords, 0x30
-got_import func_8000DB50, 0x34
-got_import func_8000E7D8, 0x38
+got_import fontSetWindowFont, 0x34
+got_import fontClearWindow, 0x38
 got_import fontSetWindowTextColour, 0x3C
-got_import func_8000E49C, 0x40
-got_import func_8000EF18, 0x44
+got_import fontAddText, 0x40
+got_import fontDrawWindow, 0x44
 got_import fontUnload, 0x48
 got_import mmFree, 0x4C
 dll_gp_relocs
@@ -64,7 +64,7 @@ glabel LevelName_setup
 /* 0034 */ sw     $a1, 0x2C($sp)
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ lw     $t6, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_8000CB00($gp)
+/* 0040 */ lw     $t9, GOT_fontLoad($gp)
 /* 0044 */ addiu  $a0, $zero, 0x4
 /* 0048 */ lw     $v1, 0xB8($t6)
 /* 004C */ jalr   $t9
@@ -104,7 +104,7 @@ glabel LevelName_setup
 /* 00D4 */ sh     $t8, 0x10($v1)
 /* 00D8 */ beql   $a0, $at, .L108
 /* 00DC */ lw     $v0, 0x28($sp)
-/* 00E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E4 */ sw     $v1, 0x24($sp)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
@@ -145,7 +145,7 @@ glabel LevelName_control
 /* 0164 */ jr     $t6
 /* 0168 */ nop
 .L16C:
-/* 016C */ lw     $t9, GOT_func_80023914($gp)
+/* 016C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0170 */ sw     $v1, 0x24($sp)
 /* 0174 */ sw     $a2, 0x28($sp)
 /* 0178 */ jalr   $t9
@@ -153,7 +153,7 @@ glabel LevelName_control
 /* 0180 */ lw     $gp, 0x18($sp)
 /* 0184 */ lw     $a2, 0x28($sp)
 /* 0188 */ addiu  $a1, $v0, 0x18
-/* 018C */ lw     $t9, GOT_func_8001621C($gp)
+/* 018C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0190 */ addiu  $a0, $a2, 0x18
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
@@ -176,7 +176,7 @@ glabel LevelName_control
 /* 01D8 */ addiu  $at, $zero, -0x1
 /* 01DC */ beql   $a0, $at, .L204
 /* 01E0 */ addiu  $t8, $zero, 0x1
-/* 01E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E8 */ addiu  $a1, $zero, 0x1
 /* 01EC */ sw     $v1, 0x24($sp)
 /* 01F0 */ jalr   $t9
@@ -296,12 +296,12 @@ glabel LevelName_print
 /* 0384 */ lw     $gp, 0x38($sp)
 /* 0388 */ addiu  $a0, $zero, 0x6
 /* 038C */ addiu  $a1, $zero, 0x4
-/* 0390 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0390 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x38($sp)
 /* 03A0 */ addiu  $a0, $zero, 0x6
-/* 03A4 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 03A4 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop
 /* 03B0 */ lw     $gp, 0x38($sp)
@@ -321,7 +321,7 @@ glabel LevelName_print
 /* 03E8 */ or     $s1, $zero, $zero
 .L3EC:
 /* 03EC */ lw     $t0, 0x8($s3)
-/* 03F0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 03F0 */ lw     $t9, GOT_fontAddText($gp)
 /* 03F4 */ addiu  $t2, $zero, 0x1
 /* 03F8 */ addu   $t1, $t0, $s1
 /* 03FC */ lw     $a3, 0x0($t1)
@@ -335,7 +335,7 @@ glabel LevelName_print
 /* 041C */ lw     $gp, 0x38($sp)
 /* 0420 */ or     $a0, $s4, $zero
 /* 0424 */ or     $a1, $s5, $zero
-/* 0428 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0428 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 042C */ or     $a2, $s6, $zero
 /* 0430 */ addiu  $a3, $zero, 0x6
 /* 0434 */ jalr   $t9
@@ -427,7 +427,7 @@ glabel LevelName_func_508
 /* 0558 */ addiu  $at, $zero, -0x1
 /* 055C */ beql   $a0, $at, .L584
 /* 0560 */ addiu  $t7, $zero, 0x1
-/* 0564 */ lw     $t9, GOT_func_80014670($gp)
+/* 0564 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0568 */ addiu  $a1, $zero, 0x1
 /* 056C */ sw     $a3, 0x24($sp)
 /* 0570 */ jalr   $t9

@@ -15,9 +15,9 @@ dll_export icebeam_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026128, 0x10
+got_import objSetAttack, 0x10
 got_import func_80026160, 0x14
-got_import func_80022338, 0x18
+got_import objDelete, 0x18
 got_import D_8008C958, 0x1C
 got_import D_8008C950, 0x20
 got_import sinCosF_A, 0x24
@@ -65,7 +65,7 @@ glabel icebeam_setup
 /* 0054 */ b      .L5C
 /* 0058 */ addiu  $a2, $zero, 0x3
 .L5C:
-/* 005C */ lw     $t9, GOT_func_80026128($gp)
+/* 005C */ lw     $t9, GOT_objSetAttack($gp)
 /* 0060 */ or     $a3, $zero, $zero
 /* 0064 */ sw     $v0, 0x24($sp)
 /* 0068 */ jalr   $t9
@@ -138,7 +138,7 @@ glabel icebeam_control
 /* 015C */ lh     $t3, 0x32($a1)
 /* 0160 */ bgtzl  $t3, .L300
 /* 0164 */ lw     $ra, 0x1C($sp)
-/* 0168 */ lw     $t9, GOT_func_80022338($gp)
+/* 0168 */ lw     $t9, GOT_objDelete($gp)
 /* 016C */ or     $a0, $s0, $zero
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -238,7 +238,7 @@ glabel icebeam_control
 /* 02DC */ subu   $t2, $t0, $t1
 /* 02E0 */ bgez   $t2, .L2FC
 /* 02E4 */ sw     $t2, 0xDC($s0)
-/* 02E8 */ lw     $t9, GOT_func_80022338($gp)
+/* 02E8 */ lw     $t9, GOT_objDelete($gp)
 /* 02EC */ or     $a0, $s0, $zero
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop

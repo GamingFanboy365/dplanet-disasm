@@ -19,7 +19,7 @@ dll_got
 got_import mtxfFromTransform, 0x10
 got_import mtxfTransformPoint, 0x14
 got_import mathRnd, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word checkpoint4_setup
     .word checkpoint4_print
@@ -180,7 +180,7 @@ glabel checkpoint4_print
 /* 0210 */ lui    $at, 0x3F80
 /* 0214 */ beql   $t6, $zero, .L238
 /* 0218 */ lw     $ra, 0x24($sp)
-/* 021C */ lw     $t9, GOT_func_80035000($gp)
+/* 021C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0220 */ mtc1   $at, $f18
 /* 0224 */ sw     $t7, 0x10($sp)
 /* 0228 */ jalr   $t9

@@ -15,14 +15,14 @@ dll_export DIMLavaSmash_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80035000, 0x18
-got_import func_80025F40, 0x1C
+got_import objDrawModel, 0x18
+got_import objGetHit, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80014670, 0x24
-got_import func_8004454C, 0x28
-got_import func_80044BB0, 0x2C
+got_import bitTableSet, 0x24
+got_import trackFindBlock, 0x28
+got_import trackGetBlockByIndex, 0x2C
 dll_gp_relocs
     .word DIMLavaSmash_setup
     .word DIMLavaSmash_control
@@ -68,7 +68,7 @@ glabel DIMLavaSmash_setup
 /* 0064 */ sb     $t9, 0x1($a3)
 /* 0068 */ lh     $t0, 0x1C($s0)
 /* 006C */ sb     $t0, 0x0($a3)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ lh     $a0, 0x1E($s0)
 /* 0078 */ sw     $a2, 0x28($sp)
 /* 007C */ jalr   $t9
@@ -172,7 +172,7 @@ glabel DIMLavaSmash_print
 /* 01CC */ lw     $ra, 0x24($sp)
 /* 01D0 */ beqz   $t7, .L1F4
 /* 01D4 */ lw     $t8, 0x38($sp)
-/* 01D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 01D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01DC */ lui    $at, 0x3F80
 /* 01E0 */ mtc1   $at, $f18
 /* 01E4 */ sw     $t8, 0x10($sp)
@@ -226,7 +226,7 @@ glabel DIMLavaSmash_func_238
 /* 0270 */ sltiu  $t6, $v1, 0x1
 /* 0274 */ beqz   $t6, .L348
 /* 0278 */ or     $v1, $t6, $zero
-/* 027C */ lw     $t9, GOT_func_800147EC($gp)
+/* 027C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0280 */ lh     $a0, 0x20($v0)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
@@ -240,7 +240,7 @@ glabel DIMLavaSmash_func_238
 /* 02A8 */ or     $a3, $zero, $zero
 /* 02AC */ ori    $t8, $t7, 0x1
 /* 02B0 */ sh     $t8, 0x58($v0)
-/* 02B4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 02B4 */ lw     $t9, GOT_objGetHit($gp)
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ beqz   $v0, .L338
@@ -284,7 +284,7 @@ glabel DIMLavaSmash_func_238
 /* 034C */ addiu  $at, $zero, 0x1
 /* 0350 */ bnel   $t5, $at, .L388
 /* 0354 */ or     $v0, $v1, $zero
-/* 0358 */ lw     $t9, GOT_func_80014670($gp)
+/* 0358 */ lw     $t9, GOT_bitTableSet($gp)
 /* 035C */ lh     $a0, 0x1E($v0)
 /* 0360 */ addiu  $a1, $zero, 0x1
 /* 0364 */ jalr   $t9
@@ -313,14 +313,14 @@ glabel DIMLavaSmash_func_39C
 /* 03B0 */ or     $s0, $a1, $zero
 /* 03B4 */ sw     $ra, 0x1C($sp)
 /* 03B8 */ sw     $gp, 0x18($sp)
-/* 03BC */ lw     $t9, GOT_func_8004454C($gp)
+/* 03BC */ lw     $t9, GOT_trackFindBlock($gp)
 /* 03C0 */ lwc1   $f12, 0xC($a0)
 /* 03C4 */ lwc1   $f14, 0x10($a0)
 /* 03C8 */ jalr   $t9
 /* 03CC */ lw     $a2, 0x14($a0)
 /* 03D0 */ lw     $gp, 0x18($sp)
 /* 03D4 */ or     $a0, $v0, $zero
-/* 03D8 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 03D8 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
 /* 03E4 */ beqz   $v0, .L464

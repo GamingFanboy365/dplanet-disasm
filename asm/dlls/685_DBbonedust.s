@@ -18,16 +18,16 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80023914, 0x14
-got_import func_800239C0, 0x18
+got_import objGetPlayer, 0x14
+got_import objMove, 0x18
 got_import gDLL_partfx, 0x1C
 got_import sinCosF_A, 0x20
-got_import func_8001621C, 0x24
-got_import func_80016298, 0x28
+got_import vec3fDistance, 0x24
+got_import vec3fDistanceXZ, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_8007F220, 0x30
+got_import guNormalize, 0x30
 got_import D_8008C950, 0x34
-got_import func_80035000, 0x38
+got_import objDrawModel, 0x38
 dll_gp_relocs
     .word DBbonedust_setup
     .word DBbonedust_control
@@ -100,7 +100,7 @@ glabel DBbonedust_control
 /* 00C8 */ sw     $ra, 0x34($sp)
 /* 00CC */ sw     $gp, 0x30($sp)
 /* 00D0 */ sw     $s1, 0x2C($sp)
-/* 00D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00D8 */ lw     $s1, 0xB8($s0)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
@@ -163,7 +163,7 @@ glabel DBbonedust_control
 /* 01B8 */ lw     $a3, 0x2C($s0)
 /* 01BC */ add.s  $f16, $f8, $f10
 /* 01C0 */ swc1   $f16, 0x28($s0)
-/* 01C4 */ lw     $t9, GOT_func_800239C0($gp)
+/* 01C4 */ lw     $t9, GOT_objMove($gp)
 /* 01C8 */ lw     $a2, 0x28($s0)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
@@ -207,14 +207,14 @@ glabel DBbonedust_control
 /* 0264 */ lwc1   $f18, %lo(ro_18)($at)
 /* 0268 */ mul.s  $f2, $f0, $f18
 /* 026C */ swc1   $f2, 0x28($s0)
-/* 0270 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0270 */ lw     $t9, GOT_objMove($gp)
 /* 0274 */ mfc1   $a2, $f2
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ lw     $gp, 0x30($sp)
 /* 0284 */ lw     $a1, 0x78($sp)
 /* 0288 */ addiu  $a0, $s0, 0x18
-/* 028C */ lw     $t9, GOT_func_8001621C($gp)
+/* 028C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0290 */ addiu  $a1, $a1, 0x18
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
@@ -229,7 +229,7 @@ glabel DBbonedust_control
 /* 02BC */ b      .L454
 /* 02C0 */ sb     $t6, 0x8($s1)
 .L2C4:
-/* 02C4 */ lw     $t9, GOT_func_80016298($gp)
+/* 02C4 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 02C8 */ lw     $a1, 0x78($sp)
 /* 02CC */ addiu  $a0, $s0, 0x18
 /* 02D0 */ jalr   $t9
@@ -288,7 +288,7 @@ glabel DBbonedust_control
 /* 03A0 */ swc1   $f4, 0x68($sp)
 /* 03A4 */ mov.s  $f2, $f0
 .L3A8:
-/* 03A8 */ lw     $t9, GOT_func_8007F220($gp)
+/* 03A8 */ lw     $t9, GOT_guNormalize($gp)
 /* 03AC */ addiu  $a1, $sp, 0x6C
 /* 03B0 */ addiu  $a2, $sp, 0x68
 /* 03B4 */ jalr   $t9
@@ -307,7 +307,7 @@ glabel DBbonedust_control
 /* 03E8 */ lw     $a2, 0x28($s0)
 /* 03EC */ mul.s  $f4, $f18, $f2
 /* 03F0 */ swc1   $f4, 0x2C($s0)
-/* 03F4 */ lw     $t9, GOT_func_800239C0($gp)
+/* 03F4 */ lw     $t9, GOT_objMove($gp)
 /* 03F8 */ lw     $a3, 0x2C($s0)
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
@@ -369,7 +369,7 @@ glabel DBbonedust_print
 /* 04C4 */ lui    $at, 0x3F80
 /* 04C8 */ beql   $t7, $zero, .L4EC
 /* 04CC */ lw     $ra, 0x24($sp)
-/* 04D0 */ lw     $t9, GOT_func_80035000($gp)
+/* 04D0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04D4 */ mtc1   $at, $f18
 /* 04D8 */ sw     $t8, 0x10($sp)
 /* 04DC */ jalr   $t9

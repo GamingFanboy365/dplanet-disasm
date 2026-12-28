@@ -15,34 +15,34 @@ dll_export KamerianBoss_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800233F4, 0x10
-got_import func_800213EC, 0x14
+got_import objNewPlacement, 0x10
+got_import objCreate, 0x14
 got_import func_800162F4, 0x18
-got_import func_800162F8, 0x1C
-got_import func_80023D30, 0x20
+got_import sinTable, 0x1C
+got_import objSetAnim, 0x20
 got_import bzero, 0x24
-got_import func_8002674C, 0x28
+got_import objHitsOn, 0x28
 got_import func_8003CD7C, 0x2C
 got_import sqrtf, 0x30
 got_import arctan2f, 0x34
-got_import func_80014D34, 0x38
-got_import func_80016348, 0x3C
+got_import playerTrailGet, 0x38
+got_import arctan2Table, 0x3C
 got_import D_8008C950, 0x40
 got_import mathRnd, 0x44
-got_import func_800348A0, 0x48
-got_import func_80023914, 0x4C
-got_import func_80022338, 0x50
+got_import objFindTexture, 0x48
+got_import objGetPlayer, 0x4C
+got_import objDelete, 0x50
 got_import D_8008C958, 0x54
-got_import func_80024108, 0x58
-got_import func_80034804, 0x5C
+got_import objAdvanceAnim, 0x58
+got_import objFindJoint, 0x5C
 got_import gDLL_amsfx, 0x60
 got_import func_800269CC, 0x64
 got_import menuSet, 0x68
 got_import D_8008CA24, 0x6C
-got_import func_80035000, 0x70
-got_import func_800390A4, 0x74
-got_import func_80031F6C, 0x78
-got_import func_80031080, 0x7C
+got_import objDrawModel, 0x70
+got_import texDrawRectsScaled, 0x74
+got_import objGetAttachPoint, 0x78
+got_import objRemoveFromGroup, 0x7C
 dll_gp_relocs
     .word KamerianBoss_func_18
     .word KamerianBoss_func_84
@@ -130,7 +130,7 @@ glabel KamerianBoss_func_B8
 /* 00D4 */ sw     $a1, 0x2C($sp)
 /* 00D8 */ sw     $a2, 0x30($sp)
 /* 00DC */ sw     $a3, 0x34($sp)
-/* 00E0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 00E0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 00E4 */ addiu  $a0, $zero, 0x2C
 /* 00E8 */ addiu  $a1, $zero, 0xD4
 /* 00EC */ jalr   $t9
@@ -168,7 +168,7 @@ glabel KamerianBoss_func_B8
 /* 016C */ sh     $t8, 0x1C($v0)
 /* 0170 */ sb     $zero, 0x29($v0)
 /* 0174 */ sh     $t7, 0x1A($v0)
-/* 0178 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0178 */ lw     $t9, GOT_objCreate($gp)
 /* 017C */ sw     $zero, 0x10($sp)
 /* 0180 */ addiu  $a1, $zero, 0x5
 /* 0184 */ jalr   $t9
@@ -197,7 +197,7 @@ glabel KamerianBoss_func_1B4
 /* 01D4 */ sw     $a1, 0x3C($sp)
 /* 01D8 */ sw     $a2, 0x40($sp)
 /* 01DC */ sw     $a3, 0x44($sp)
-/* 01E0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 01E0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 01E4 */ addiu  $a0, $zero, 0x24
 /* 01E8 */ lw     $a1, 0x54($sp)
 /* 01EC */ jalr   $t9
@@ -216,7 +216,7 @@ glabel KamerianBoss_func_1B4
 /* 0220 */ sb     $t0, 0x6($v0)
 /* 0224 */ sb     $t0, 0x7($v0)
 /* 0228 */ swc1   $f8, 0x10($v0)
-/* 022C */ lw     $t9, GOT_func_800213EC($gp)
+/* 022C */ lw     $t9, GOT_objCreate($gp)
 /* 0230 */ sw     $zero, 0x10($sp)
 /* 0234 */ addiu  $a1, $zero, 0x5
 /* 0238 */ addiu  $a2, $zero, -0x1
@@ -235,7 +235,7 @@ glabel KamerianBoss_func_1B4
 /* 026C */ lw     $gp, 0x20($sp)
 /* 0270 */ swc1   $f0, 0x2C($sp)
 /* 0274 */ lh     $a0, 0x4A($sp)
-/* 0278 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0278 */ lw     $t9, GOT_sinTable($gp)
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ lwc1   $f10, 0x2C($sp)
@@ -245,7 +245,7 @@ glabel KamerianBoss_func_1B4
 /* 0294 */ nop
 /* 0298 */ mul.s  $f4, $f16, $f18
 /* 029C */ swc1   $f4, 0x24($s0)
-/* 02A0 */ lw     $t9, GOT_func_800162F8($gp)
+/* 02A0 */ lw     $t9, GOT_sinTable($gp)
 /* 02A4 */ lh     $a0, 0x4E($sp)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
@@ -305,7 +305,7 @@ glabel KamerianBoss_setup
 /* 0374 */ lw     $s5, 0xB8($s4)
 /* 0378 */ sll    $t7, $t6, 8
 /* 037C */ sh     $t7, 0x0($s4)
-/* 0380 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0380 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0384 */ or     $a0, $s4, $zero
 /* 0388 */ addiu  $a1, $zero, 0x2
 /* 038C */ jalr   $t9
@@ -325,7 +325,7 @@ glabel KamerianBoss_setup
 /* 03C4 */ srl    $t1, $t0, 15
 /* 03C8 */ xor    $t2, $t1, $v0
 /* 03CC */ sw     $t2, 0x0($s5)
-/* 03D0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 03D0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 03D4 */ or     $a0, $s4, $zero
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
@@ -622,7 +622,7 @@ glabel KamerianBoss_func_7C0
 /* 0820 */ nop
 /* 0824 */ bc1tl  .L9FC
 /* 0828 */ lw     $ra, 0x34($sp)
-/* 082C */ lw     $t9, GOT_func_80014D34($gp)
+/* 082C */ lw     $t9, GOT_playerTrailGet($gp)
 /* 0830 */ mtc1   $at, $f12
 /* 0834 */ addiu  $a2, $sp, 0x4C
 /* 0838 */ jalr   $t9
@@ -633,7 +633,7 @@ glabel KamerianBoss_func_7C0
 /* 084C */ lw     $gp, 0x30($sp)
 /* 0850 */ lwc1   $f18, 0x50($sp)
 /* 0854 */ add.s  $f16, $f6, $f8
-/* 0858 */ lw     $t9, GOT_func_80016348($gp)
+/* 0858 */ lw     $t9, GOT_arctan2Table($gp)
 /* 085C */ lwc1   $f6, 0x54($sp)
 /* 0860 */ lwc1   $f10, 0x5C($sp)
 /* 0864 */ lwc1   $f4, 0x48($sp)
@@ -728,7 +728,7 @@ glabel KamerianBoss_func_7C0
 /* 09C0 */ bc1fl  .L9FC
 /* 09C4 */ lw     $ra, 0x34($sp)
 .L9C8:
-/* 09C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 09C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 09CC */ addiu  $a1, $zero, 0x9
 /* 09D0 */ addiu  $a2, $zero, 0x0
 /* 09D4 */ jalr   $t9
@@ -832,7 +832,7 @@ glabel KamerianBoss_func_A0C
 /* 0B40 */ addiu  $a3, $sp, 0x64
 /* 0B44 */ bc1f   .LB7C
 /* 0B48 */ nop
-/* 0B4C */ lw     $t9, GOT_func_80014D34($gp)
+/* 0B4C */ lw     $t9, GOT_playerTrailGet($gp)
 /* 0B50 */ lw     $at, GOT_ro($gp)
 /* 0B54 */ addiu  $a2, $sp, 0x68
 /* 0B58 */ jalr   $t9
@@ -853,7 +853,7 @@ glabel KamerianBoss_func_A0C
 .LB90:
 /* 0B90 */ sh     $t1, 0x52($sp)
 .LB94:
-/* 0B94 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0B94 */ lw     $t9, GOT_sinTable($gp)
 /* 0B98 */ lh     $a0, 0x52($sp)
 /* 0B9C */ jalr   $t9
 /* 0BA0 */ nop
@@ -878,7 +878,7 @@ glabel KamerianBoss_func_A0C
 /* 0BEC */ add.s  $f18, $f10, $f16
 /* 0BF0 */ swc1   $f18, 0x64($sp)
 .LBF4:
-/* 0BF4 */ lw     $t9, GOT_func_80016348($gp)
+/* 0BF4 */ lw     $t9, GOT_arctan2Table($gp)
 /* 0BF8 */ lwc1   $f4, 0x6C($sp)
 /* 0BFC */ lwc1   $f6, 0x78($sp)
 /* 0C00 */ lwc1   $f8, 0x64($sp)
@@ -959,7 +959,7 @@ glabel KamerianBoss_func_CBC
 /* 0D20 */ addiu  $s3, $zero, 0xFF
 /* 0D24 */ lwc1   $f20, %lo(ro_44)($at)
 .LD28:
-/* 0D28 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0D28 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0D2C */ or     $a0, $s2, $zero
 /* 0D30 */ addiu  $a1, $s0, 0x5
 /* 0D34 */ jalr   $t9
@@ -1002,7 +1002,7 @@ glabel KamerianBoss_func_CBC
 .LDBC:
 /* 0DBC */ sw     $v1, 0x0($v0)
 .LDC0:
-/* 0DC0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0DC0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0DC4 */ or     $a0, $s2, $zero
 /* 0DC8 */ or     $a1, $s0, $zero
 /* 0DCC */ jalr   $t9
@@ -1166,7 +1166,7 @@ glabel KamerianBoss_control
 /* 1014 */ lw     $a2, 0x4($s4)
 /* 1018 */ bnez   $a2, .L1040
 /* 101C */ nop
-/* 1020 */ lw     $t9, GOT_func_80023914($gp)
+/* 1020 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1024 */ jalr   $t9
 /* 1028 */ nop
 /* 102C */ lw     $gp, 0x68($sp)
@@ -1242,7 +1242,7 @@ glabel KamerianBoss_control
 .L1130:
 /* 1130 */ sh     $zero, 0x36($s4)
 .L1134:
-/* 1134 */ lw     $t9, GOT_func_80022338($gp)
+/* 1134 */ lw     $t9, GOT_objDelete($gp)
 /* 1138 */ lw     $a0, 0x10($s0)
 /* 113C */ jalr   $t9
 /* 1140 */ nop
@@ -1309,7 +1309,7 @@ glabel KamerianBoss_control
 .L1220:
 /* 1220 */ sh     $zero, 0x38($s4)
 .L1224:
-/* 1224 */ lw     $t9, GOT_func_80022338($gp)
+/* 1224 */ lw     $t9, GOT_objDelete($gp)
 /* 1228 */ lw     $a0, 0x10($s0)
 /* 122C */ jalr   $t9
 /* 1230 */ nop
@@ -1329,7 +1329,7 @@ glabel KamerianBoss_control
 /* 1264 */ lw     $gp, 0x68($sp)
 /* 1268 */ or     $a0, $s2, $zero
 /* 126C */ lw     $a1, 0x28($s4)
-/* 1270 */ lw     $t9, GOT_func_80024108($gp)
+/* 1270 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1274 */ lw     $a2, GOT_D_8008C958($gp)
 /* 1278 */ or     $a3, $zero, $zero
 /* 127C */ jalr   $t9
@@ -1355,7 +1355,7 @@ glabel KamerianBoss_control
 /* 12CC */ addu   $t8, $v1, $t9
 /* 12D0 */ sh     $t8, 0x2C($s4)
 .L12D4:
-/* 12D4 */ lw     $t9, GOT_func_80034804($gp)
+/* 12D4 */ lw     $t9, GOT_objFindJoint($gp)
 /* 12D8 */ or     $a0, $s2, $zero
 /* 12DC */ addiu  $a1, $zero, 0x4
 /* 12E0 */ jalr   $t9
@@ -1379,7 +1379,7 @@ glabel KamerianBoss_control
 /* 1324 */ addu   $t4, $v0, $t2
 /* 1328 */ sh     $t4, 0x2E($s4)
 .L132C:
-/* 132C */ lw     $t9, GOT_func_80034804($gp)
+/* 132C */ lw     $t9, GOT_objFindJoint($gp)
 /* 1330 */ or     $a0, $s2, $zero
 /* 1334 */ addiu  $a1, $zero, 0x3
 /* 1338 */ jalr   $t9
@@ -1557,7 +1557,7 @@ glabel KamerianBoss_control
 /* 15B0 */ slti   $at, $t0, 0x8
 /* 15B4 */ beqz   $at, .L1624
 /* 15B8 */ nop
-/* 15BC */ lw     $t9, GOT_func_80023D30($gp)
+/* 15BC */ lw     $t9, GOT_objSetAnim($gp)
 /* 15C0 */ mfc1   $a2, $f26
 /* 15C4 */ addiu  $a1, $zero, 0x8
 /* 15C8 */ jalr   $t9
@@ -1692,7 +1692,7 @@ glabel KamerianBoss_control
 /* 17B8 */ b      .L17C0
 /* 17BC */ addiu  $a1, $zero, 0x3
 .L17C0:
-/* 17C0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 17C0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 17C4 */ mfc1   $a2, $f26
 /* 17C8 */ or     $a0, $s2, $zero
 /* 17CC */ jalr   $t9
@@ -1707,7 +1707,7 @@ glabel KamerianBoss_control
 /* 17F0 */ sh     $t6, 0x2C($s4)
 /* 17F4 */ sb     $t0, 0x1($s4)
 /* 17F8 */ swc1   $f16, 0x28($s4)
-/* 17FC */ lw     $t9, GOT_func_80022338($gp)
+/* 17FC */ lw     $t9, GOT_objDelete($gp)
 /* 1800 */ jalr   $t9
 /* 1804 */ nop
 /* 1808 */ lw     $t1, 0x0($s6)
@@ -1793,7 +1793,7 @@ glabel KamerianBoss_control
 /* 193C */ b      .L1944
 /* 1940 */ addiu  $a1, $zero, 0x1
 .L1944:
-/* 1944 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1944 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1948 */ mfc1   $a2, $f26
 /* 194C */ or     $a0, $s2, $zero
 /* 1950 */ jalr   $t9
@@ -1808,7 +1808,7 @@ glabel KamerianBoss_control
 /* 1974 */ sh     $t1, 0x2E($s4)
 /* 1978 */ sb     $t3, 0x1($s4)
 /* 197C */ swc1   $f4, 0x28($s4)
-/* 1980 */ lw     $t9, GOT_func_80022338($gp)
+/* 1980 */ lw     $t9, GOT_objDelete($gp)
 /* 1984 */ jalr   $t9
 /* 1988 */ nop
 /* 198C */ lw     $t5, 0x0($s6)
@@ -1850,7 +1850,7 @@ glabel KamerianBoss_control
 /* 1A18 */ b      .L1A20
 /* 1A1C */ or     $a1, $s5, $zero
 .L1A20:
-/* 1A20 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1A20 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1A24 */ mfc1   $a2, $f26
 /* 1A28 */ or     $a0, $s2, $zero
 /* 1A2C */ jalr   $t9
@@ -1910,7 +1910,7 @@ glabel KamerianBoss_control
 /* 1B00 */ b      .L1B08
 /* 1B04 */ addiu  $a1, $zero, 0x5
 .L1B08:
-/* 1B08 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1B08 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B0C */ mfc1   $a2, $f26
 /* 1B10 */ or     $a0, $s2, $zero
 /* 1B14 */ jalr   $t9
@@ -2155,7 +2155,7 @@ glabel KamerianBoss_print
 /* 1E88 */ or     $a1, $s1, $zero
 /* 1E8C */ bnez   $t1, .L2048
 /* 1E90 */ lw     $t2, 0x68($sp)
-/* 1E94 */ lw     $t9, GOT_func_80035000($gp)
+/* 1E94 */ lw     $t9, GOT_objDrawModel($gp)
 /* 1E98 */ lui    $at, 0x3F80
 /* 1E9C */ mtc1   $at, $f4
 /* 1EA0 */ sw     $t2, 0x10($sp)
@@ -2178,7 +2178,7 @@ glabel KamerianBoss_print
 /* 1EE4 */ lui    $at, 0x4080
 /* 1EE8 */ cvt.s.w $f8, $f6
 /* 1EEC */ mtc1   $at, $f16
-/* 1EF0 */ lw     $t9, GOT_func_800390A4($gp)
+/* 1EF0 */ lw     $t9, GOT_texDrawRectsScaled($gp)
 /* 1EF4 */ lui    $at, 0x3F80
 /* 1EF8 */ mtc1   $at, $f18
 /* 1EFC */ lw     $a1, GOT_bss($gp)
@@ -2208,7 +2208,7 @@ glabel KamerianBoss_print
 /* 1F5C */ mtc1   $at, $f16
 /* 1F60 */ lw     $t0, 0x0($s2)
 /* 1F64 */ sw     $t9, 0x18($sp)
-/* 1F68 */ lw     $t9, GOT_func_800390A4($gp)
+/* 1F68 */ lw     $t9, GOT_texDrawRectsScaled($gp)
 /* 1F6C */ lui    $at, 0x3F80
 /* 1F70 */ mtc1   $at, $f18
 /* 1F74 */ lw     $a1, GOT_bss($gp)
@@ -2235,7 +2235,7 @@ glabel KamerianBoss_print
 /* 1FC4 */ addiu  $s2, $v0, 0x4C
 /* 1FC8 */ addiu  $s3, $v0, 0x50
 .L1FCC:
-/* 1FCC */ lw     $t9, GOT_func_80031F6C($gp)
+/* 1FCC */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 1FD0 */ or     $a0, $s4, $zero
 /* 1FD4 */ or     $a1, $s0, $zero
 /* 1FD8 */ or     $a2, $s1, $zero
@@ -2287,7 +2287,7 @@ glabel KamerianBoss_free
 /* 207C */ sw     $gp, 0x18($sp)
 /* 2080 */ sw     $a0, 0x20($sp)
 /* 2084 */ sw     $a1, 0x24($sp)
-/* 2088 */ lw     $t9, GOT_func_80031080($gp)
+/* 2088 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 208C */ lw     $a0, 0x20($sp)
 /* 2090 */ addiu  $a1, $zero, 0x4
 /* 2094 */ jalr   $t9
@@ -2297,7 +2297,7 @@ glabel KamerianBoss_free
 /* 20A4 */ lw     $a0, 0xC8($t6)
 /* 20A8 */ beql   $a0, $zero, .L20CC
 /* 20AC */ lw     $ra, 0x1C($sp)
-/* 20B0 */ lw     $t9, GOT_func_80022338($gp)
+/* 20B0 */ lw     $t9, GOT_objDelete($gp)
 /* 20B4 */ jalr   $t9
 /* 20B8 */ nop
 /* 20BC */ lw     $t7, 0x20($sp)

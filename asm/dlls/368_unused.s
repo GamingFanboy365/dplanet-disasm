@@ -15,17 +15,17 @@ dll_export dll368_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import D_800B4A5E, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import D_80092A78, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import gDLL_screenfade, 0x30
-got_import func_80031980, 0x34
-got_import func_80000450, 0x38
+got_import objPopMessage, 0x34
+got_import envLightFxStart, 0x38
 dll_gp_relocs
     .word dll368_setup
     .word dll368_control
@@ -61,7 +61,7 @@ glabel dll368_setup
 /* 0040 */ addiu  $a1, $zero, 0x2
 /* 0044 */ addiu  $t6, $t6, %lo(dll368_func_424)
 /* 0048 */ sw     $t6, 0xBC($a0)
-/* 004C */ lw     $t9, GOT_func_80031620($gp)
+/* 004C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -93,7 +93,7 @@ glabel dll368_control
 /* 00B4 */ jr     $t6
 /* 00B8 */ nop
 .LBC:
-/* 00BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C0 */ addiu  $a0, $zero, 0x41
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
@@ -141,7 +141,7 @@ glabel dll368_control
 /* 0164 */ lw     $t4, 0xE0($s0)
 /* 0168 */ bnel   $t4, $zero, .L380
 /* 016C */ lw     $ra, 0x1C($sp)
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ addiu  $a0, $zero, 0x61
 /* 0178 */ jalr   $t9
 /* 017C */ nop
@@ -162,19 +162,19 @@ glabel dll368_control
 /* 01B8 */ b      .L37C
 /* 01BC */ sw     $t7, 0xE0($s0)
 .L1C0:
-/* 01C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C4 */ addiu  $a0, $zero, 0x67
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ bnez   $v0, .L37C
 /* 01D4 */ lw     $gp, 0x18($sp)
-/* 01D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01DC */ addiu  $a0, $zero, 0x66
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ beqz   $v0, .L37C
 /* 01EC */ lw     $gp, 0x18($sp)
-/* 01F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F4 */ addiu  $a0, $zero, 0x67
 /* 01F8 */ addiu  $a1, $zero, 0x1
 /* 01FC */ jalr   $t9
@@ -213,7 +213,7 @@ glabel dll368_control
 /* 0278 */ lw     $t4, 0xDC($s0)
 /* 027C */ bnel   $t4, $zero, .L380
 /* 0280 */ lw     $ra, 0x1C($sp)
-/* 0284 */ lw     $t9, GOT_func_80023914($gp)
+/* 0284 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lwc1   $f4, 0xC($v0)
@@ -254,7 +254,7 @@ glabel dll368_control
 /* 031C */ b      .L37C
 /* 0320 */ sw     $t8, 0xDC($s0)
 .L324:
-/* 0324 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0324 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0328 */ addiu  $a0, $zero, 0x20A
 /* 032C */ jalr   $t9
 /* 0330 */ nop
@@ -272,7 +272,7 @@ glabel dll368_control
 /* 0360 */ lw     $gp, 0x18($sp)
 /* 0364 */ addiu  $a0, $zero, 0x20A
 /* 0368 */ or     $a1, $zero, $zero
-/* 036C */ lw     $t9, GOT_func_80014670($gp)
+/* 036C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0370 */ jalr   $t9
 /* 0374 */ nop
 /* 0378 */ lw     $gp, 0x18($sp)
@@ -303,7 +303,7 @@ glabel dll368_print
 /* 03BC */ lui    $at, 0x3F80
 /* 03C0 */ beql   $t6, $zero, .L3E4
 /* 03C4 */ lw     $ra, 0x24($sp)
-/* 03C8 */ lw     $t9, GOT_func_80035000($gp)
+/* 03C8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03CC */ mtc1   $at, $f18
 /* 03D0 */ sw     $t7, 0x10($sp)
 /* 03D4 */ jalr   $t9
@@ -366,13 +366,13 @@ glabel dll368_func_424
 /* 0484 */ lw     $t7, 0xDC($s0)
 /* 0488 */ bnez   $t7, .L4F0
 /* 048C */ nop
-/* 0490 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0490 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0494 */ addiu  $a0, $zero, 0x41
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ bnez   $v0, .L4F0
 /* 04A4 */ lw     $gp, 0x28($sp)
-/* 04A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04AC */ addiu  $a0, $zero, 0x42
 /* 04B0 */ jalr   $t9
 /* 04B4 */ nop
@@ -391,7 +391,7 @@ glabel dll368_func_424
 /* 04E8 */ sw     $v0, 0xDC($s0)
 /* 04EC */ sw     $v0, 0xE0($s0)
 .L4F0:
-/* 04F0 */ lw     $t9, GOT_func_80031980($gp)
+/* 04F0 */ lw     $t9, GOT_objPopMessage($gp)
 /* 04F4 */ or     $a0, $s0, $zero
 /* 04F8 */ addiu  $a1, $sp, 0x34
 /* 04FC */ addiu  $a2, $sp, 0x38
@@ -405,7 +405,7 @@ glabel dll368_func_424
 /* 0518 */ lw     $t0, 0x34($sp)
 /* 051C */ bne    $t0, $s1, .L560
 /* 0520 */ nop
-/* 0524 */ lw     $t9, GOT_func_80014670($gp)
+/* 0524 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0528 */ addiu  $a0, $zero, 0x41
 /* 052C */ addiu  $a1, $zero, 0x1
 /* 0530 */ jalr   $t9
@@ -413,7 +413,7 @@ glabel dll368_func_424
 /* 0538 */ lw     $gp, 0x28($sp)
 /* 053C */ or     $a0, $s0, $zero
 /* 0540 */ or     $a1, $s0, $zero
-/* 0544 */ lw     $t9, GOT_func_80000450($gp)
+/* 0544 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0548 */ addiu  $a2, $zero, 0x18
 /* 054C */ or     $a3, $zero, $zero
 /* 0550 */ sw     $zero, 0x10($sp)
@@ -421,7 +421,7 @@ glabel dll368_func_424
 /* 0558 */ sw     $zero, 0x14($sp)
 /* 055C */ lw     $gp, 0x28($sp)
 .L560:
-/* 0560 */ lw     $t9, GOT_func_80031980($gp)
+/* 0560 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0564 */ or     $a0, $s0, $zero
 /* 0568 */ addiu  $a1, $sp, 0x34
 /* 056C */ addiu  $a2, $sp, 0x38

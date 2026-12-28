@@ -19,11 +19,11 @@ dll_export MMP_mseedrecept_func_D30  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_80014670, 0x18
+got_import bitTableSet, 0x18
 got_import gDLL_newday, 0x1C
-got_import func_800147EC, 0x20
+got_import bitTableGet, 0x20
 got_import gDLL_hud, 0x24
 got_import gDLL_animseq, 0x28
 got_import func_8002394C, 0x2C
@@ -31,10 +31,10 @@ got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
 got_import D_8008C958, 0x38
 got_import sinCosF_A, 0x3C
-got_import func_800162C8, 0x40
+got_import vec3fDistanceSquaredXZ, 0x40
 got_import func_80036F6C, 0x44
-got_import func_80035000, 0x48
-got_import func_80031080, 0x4C
+got_import objDrawModel, 0x48
+got_import objRemoveFromGroup, 0x4C
 got_import gDLL_walkgroups, 0x50
 dll_gp_relocs
     .word MMP_mseedrecept_setup
@@ -78,7 +78,7 @@ glabel MMP_mseedrecept_setup
 /* 0054 */ sll    $t9, $t8, 8
 /* 0058 */ sh     $t9, 0x0($a0)
 /* 005C */ sb     $zero, 0x0($v0)
-/* 0060 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0064 */ sw     $v0, 0x24($sp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
@@ -168,7 +168,7 @@ glabel MMP_mseedrecept_control
 /* 0198 */ lw     $gp, 0x38($sp)
 /* 019C */ lh     $a0, 0x8($s1)
 /* 01A0 */ addiu  $a1, $zero, 0x1
-/* 01A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01A8 */ jalr   $t9
 /* 01AC */ nop
 /* 01B0 */ lbu    $t1, 0x1($s1)
@@ -222,7 +222,7 @@ glabel MMP_mseedrecept_control
 /* 025C */ nop
 /* 0260 */ sub.s  $f8, $f4, $f6
 /* 0264 */ swc1   $f8, 0x10($s3)
-/* 0268 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0268 */ lw     $t9, GOT_bitTableGet($gp)
 /* 026C */ lh     $a0, 0x8($s1)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
@@ -235,7 +235,7 @@ glabel MMP_mseedrecept_control
 /* 0290 */ sb     $t4, 0x36($s3)
 /* 0294 */ swc1   $f10, 0x10($s3)
 .L298:
-/* 0298 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0298 */ lw     $t9, GOT_bitTableGet($gp)
 /* 029C */ lh     $a0, 0xA($s1)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
@@ -262,7 +262,7 @@ glabel MMP_mseedrecept_control
 /* 02F4 */ nop
 /* 02F8 */ beqz   $v0, .L97C
 /* 02FC */ lw     $gp, 0x38($sp)
-/* 0300 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0300 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0304 */ addiu  $a0, $zero, 0x86A
 /* 0308 */ jalr   $t9
 /* 030C */ nop
@@ -284,7 +284,7 @@ glabel MMP_mseedrecept_control
 /* 034C */ lw     $gp, 0x38($sp)
 /* 0350 */ addiu  $a0, $zero, 0x86A
 /* 0354 */ addiu  $a1, $s0, -0x1
-/* 0358 */ lw     $t9, GOT_func_80014670($gp)
+/* 0358 */ lw     $t9, GOT_bitTableSet($gp)
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ b      .L97C
@@ -519,7 +519,7 @@ glabel MMP_mseedrecept_control
 /* 06D8 */ nop
 /* 06DC */ beqz   $v0, .L97C
 /* 06E0 */ lw     $gp, 0x38($sp)
-/* 06E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 06E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06E8 */ addiu  $a0, $zero, 0x46E
 /* 06EC */ lhu    $a1, 0x1A($s2)
 /* 06F0 */ jalr   $t9
@@ -534,7 +534,7 @@ glabel MMP_mseedrecept_control
 /* 0710 */ lw     $gp, 0x38($sp)
 /* 0714 */ addiu  $a0, $v0, 0x18
 /* 0718 */ swc1   $f16, 0x10($s3)
-/* 071C */ lw     $t9, GOT_func_800162C8($gp)
+/* 071C */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0720 */ addiu  $a1, $s3, 0x18
 /* 0724 */ jalr   $t9
 /* 0728 */ nop
@@ -819,7 +819,7 @@ glabel MMP_mseedrecept_print
 /* 0B40 */ addiu  $a2, $zero, 0xFF
 /* 0B44 */ lw     $gp, 0x20($sp)
 .LB48:
-/* 0B48 */ lw     $t9, GOT_func_80035000($gp)
+/* 0B48 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0B4C */ lui    $at, 0x3F80
 /* 0B50 */ mtc1   $at, $f18
 /* 0B54 */ lw     $t1, 0x40($sp)
@@ -846,7 +846,7 @@ glabel MMP_mseedrecept_free
 /* 0B98 */ sw     $ra, 0x1C($sp)
 /* 0B9C */ sw     $gp, 0x18($sp)
 /* 0BA0 */ sw     $a1, 0x24($sp)
-/* 0BA4 */ lw     $t9, GOT_func_80031080($gp)
+/* 0BA4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0BA8 */ addiu  $a1, $zero, 0x30
 /* 0BAC */ jalr   $t9
 /* 0BB0 */ nop
@@ -904,7 +904,7 @@ glabel MMP_mseedrecept_func_BEC
 /* 0C54 */ addiu  $t2, $zero, 0x1
 /* 0C58 */ bne    $t1, $at, .LCB4
 /* 0C5C */ nop
-/* 0C60 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C60 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C64 */ sw     $t2, 0x30($sp)
 /* 0C68 */ lh     $a0, 0x8($v1)
 /* 0C6C */ jalr   $t9
@@ -912,7 +912,7 @@ glabel MMP_mseedrecept_func_BEC
 /* 0C74 */ lw     $gp, 0x28($sp)
 /* 0C78 */ beqz   $v0, .LCEC
 /* 0C7C */ lw     $v1, 0x34($sp)
-/* 0C80 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C80 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C84 */ lh     $a0, 0xA($v1)
 /* 0C88 */ jalr   $t9
 /* 0C8C */ nop
@@ -985,7 +985,7 @@ glabel MMP_mseedrecept_func_D40
 /* 0D60 */ sw     $s1, 0x2C($sp)
 /* 0D64 */ lw     $t6, 0x4C($s0)
 /* 0D68 */ lw     $s1, 0xB8($s0)
-/* 0D6C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D6C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D70 */ sw     $t6, 0x38($sp)
 /* 0D74 */ lh     $a0, 0x8($s1)
 /* 0D78 */ jalr   $t9
@@ -1011,7 +1011,7 @@ glabel MMP_mseedrecept_func_D40
 /* 0DC8 */ lw     $gp, 0x30($sp)
 /* 0DCC */ lh     $a0, 0xA($s1)
 /* 0DD0 */ addiu  $a1, $zero, 0x1
-/* 0DD4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DD4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DD8 */ jalr   $t9
 /* 0DDC */ nop
 /* 0DE0 */ lw     $gp, 0x30($sp)
@@ -1034,7 +1034,7 @@ glabel MMP_mseedrecept_func_D40
 /* 0E24 */ addiu  $at, $zero, -0x1
 /* 0E28 */ beql   $t4, $at, .LE4C
 /* 0E2C */ lw     $ra, 0x34($sp)
-/* 0E30 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E30 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E34 */ lh     $a0, 0x32($v0)
 /* 0E38 */ addiu  $a1, $zero, 0x1
 /* 0E3C */ jalr   $t9

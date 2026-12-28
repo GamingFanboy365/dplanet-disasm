@@ -18,18 +18,18 @@ dll_export WaveAnimator_func_12A8  # 9
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_8004454C, 0x14
-got_import func_80044BB0, 0x18
-got_import gDLL_dll57, 0x1C
+got_import objAddToGroup, 0x10
+got_import trackFindBlock, 0x14
+got_import trackGetBlockByIndex, 0x18
+got_import gDLL_flicker, 0x1C
 got_import D_8008C958, 0x20
 got_import mathRnd, 0x24
-got_import func_8004A284, 0x28
+got_import blockFindShapeByTag, 0x28
 got_import func_8004A2CC, 0x2C
 got_import D_8008C950, 0x30
-got_import func_80035000, 0x34
+got_import objDrawModel, 0x34
 got_import mmFree, 0x38
-got_import func_80031080, 0x3C
+got_import objRemoveFromGroup, 0x3C
 got_import mmAlloc, 0x40
 got_import sinCosF_A, 0x44
 dll_gp_relocs
@@ -106,7 +106,7 @@ glabel WaveAnimator_setup
 /* 00D4 */ lw     $gp, 0x18($sp)
 /* 00D8 */ lw     $a3, 0x20($sp)
 .LDC:
-/* 00DC */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00DC */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00E0 */ or     $a0, $a3, $zero
 /* 00E4 */ addiu  $a1, $zero, 0x1D
 /* 00E8 */ jalr   $t9
@@ -156,14 +156,14 @@ glabel WaveAnimator_control
 /* 018C */ lw     $t7, 0x18($s2)
 /* 0190 */ beql   $t7, $zero, .L9E4
 /* 0194 */ lw     $ra, 0x74($sp)
-/* 0198 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0198 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 019C */ lwc1   $f12, 0xC($a0)
 /* 01A0 */ lwc1   $f14, 0x10($a0)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ lw     $a2, 0x14($a0)
 /* 01AC */ lw     $gp, 0x6C($sp)
 /* 01B0 */ or     $a0, $v0, $zero
-/* 01B4 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 01B4 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x6C($sp)
@@ -173,7 +173,7 @@ glabel WaveAnimator_control
 /* 01D0 */ andi   $t9, $t8, 0x8
 /* 01D4 */ beql   $t9, $zero, .L9E4
 /* 01D8 */ lw     $ra, 0x74($sp)
-/* 01DC */ lw     $t2, GOT_gDLL_dll57($gp)
+/* 01DC */ lw     $t2, GOT_gDLL_flicker($gp)
 /* 01E0 */ addiu  $t0, $sp, 0xB0
 /* 01E4 */ addiu  $t1, $sp, 0xAC
 /* 01E8 */ lw     $t2, 0x0($t2)
@@ -182,7 +182,7 @@ glabel WaveAnimator_control
 /* 01F4 */ lw     $t3, 0x0($t2)
 /* 01F8 */ addiu  $a0, $sp, 0xC0
 /* 01FC */ addiu  $a1, $sp, 0xBC
-/* 0200 */ lw     $t9, 0xC($t3)  # gDLL_dll57[2]
+/* 0200 */ lw     $t9, 0xC($t3)  # gDLL_flicker[2]
 /* 0204 */ addiu  $a2, $sp, 0xB8
 /* 0208 */ addiu  $a3, $sp, 0xB4
 /* 020C */ jalr   $t9
@@ -356,7 +356,7 @@ glabel WaveAnimator_control
 /* 0484 */ andi   $t3, $t2, 0x2
 /* 0488 */ beql   $t3, $zero, .L500
 /* 048C */ lbu    $t4, 0x34($s2)
-/* 0490 */ lw     $t9, GOT_func_8004A284($gp)
+/* 0490 */ lw     $t9, GOT_blockFindShapeByTag($gp)
 /* 0494 */ or     $a0, $s7, $zero
 /* 0498 */ lbu    $a1, 0x14($s6)
 /* 049C */ jalr   $t9
@@ -850,7 +850,7 @@ glabel WaveAnimator_print
 /* 0B7C */ lui    $at, 0x3F80
 /* 0B80 */ beql   $t6, $zero, .LBA4
 /* 0B84 */ lw     $ra, 0x24($sp)
-/* 0B88 */ lw     $t9, GOT_func_80035000($gp)
+/* 0B88 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0B8C */ mtc1   $at, $f18
 /* 0B90 */ sw     $t7, 0x10($sp)
 /* 0B94 */ jalr   $t9
@@ -906,7 +906,7 @@ glabel WaveAnimator_free
 /* 0C44 */ nop
 /* 0C48 */ lw     $gp, 0x18($sp)
 .LC4C:
-/* 0C4C */ lw     $t9, GOT_func_80031080($gp)
+/* 0C4C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0C50 */ lw     $a0, 0x20($sp)
 /* 0C54 */ addiu  $a1, $zero, 0x1D
 /* 0C58 */ jalr   $t9

@@ -17,32 +17,32 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
+got_import objSetAnim, 0x18
 got_import func_800267A4, 0x1C
 got_import sqrtf, 0x20
 got_import arctan2f, 0x24
-got_import func_80023914, 0x28
+got_import objGetPlayer, 0x28
 got_import gDLL_animseq, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80024108, 0x34
-got_import func_80034804, 0x38
-got_import func_8001621C, 0x3C
+got_import objAdvanceAnim, 0x34
+got_import objFindJoint, 0x38
+got_import vec3fDistance, 0x3C
 got_import func_800162F4, 0x40
-got_import func_800162F8, 0x44
+got_import sinTable, 0x44
 got_import gDLL_amsfx, 0x48
 got_import gDLL_partfx, 0x4C
 got_import gDLL_objfsa, 0x50
-got_import func_80035000, 0x54
-got_import func_80031080, 0x58
-got_import func_80022338, 0x5C
-got_import func_800233F4, 0x60
-got_import func_800213EC, 0x64
-got_import func_8002674C, 0x68
-got_import func_80026128, 0x6C
-got_import func_80028D2C, 0x70
+got_import objDrawModel, 0x54
+got_import objRemoveFromGroup, 0x58
+got_import objDelete, 0x5C
+got_import objNewPlacement, 0x60
+got_import objCreate, 0x64
+got_import objHitsOn, 0x68
+got_import objSetAttack, 0x6C
+got_import hitAddExtraObject, 0x70
 got_import D_8008C950, 0x74
-got_import func_80031700, 0x78
-got_import func_80014670, 0x7C
+got_import objSendMessageToAll, 0x78
+got_import bitTableSet, 0x7C
 dll_gp_relocs
     .word WG_PollenCannon_func_0
     .word WG_PollenCannon_ctor
@@ -169,7 +169,7 @@ glabel WG_PollenCannon_setup
 /* 0178 */ sb     $t6, 0x6($s1)
 /* 017C */ sh     $zero, 0x1E($s1)
 /* 0180 */ swc1   $f0, 0x0($s1)
-/* 0184 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0184 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0188 */ mfc1   $a2, $f0
 /* 018C */ or     $a0, $s2, $zero
 /* 0190 */ or     $a1, $zero, $zero
@@ -385,7 +385,7 @@ glabel WG_PollenCannon_control
 /* 0498 */ sw     $at, 0x0($t6)
 /* 049C */ sw     $t1, 0x4($t6)
 /* 04A0 */ lw     $s1, 0xB8($s0)
-/* 04A4 */ lw     $t9, GOT_func_80023914($gp)
+/* 04A4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04A8 */ lw     $v1, 0x4C($s0)
 /* 04AC */ lw     $t2, 0x3F4($s1)
 /* 04B0 */ sw     $v1, 0xBC($sp)
@@ -431,7 +431,7 @@ glabel WG_PollenCannon_control
 /* 054C */ nop
 /* 0550 */ beqz   $v0, .LCE0
 /* 0554 */ lw     $gp, 0x38($sp)
-/* 0558 */ lw     $t9, GOT_func_80024108($gp)
+/* 0558 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 055C */ lw     $t1, 0xB0($sp)
 /* 0560 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0564 */ or     $a0, $s0, $zero
@@ -442,19 +442,19 @@ glabel WG_PollenCannon_control
 /* 0578 */ lw     $gp, 0x38($sp)
 /* 057C */ or     $a0, $s0, $zero
 /* 0580 */ or     $a1, $zero, $zero
-/* 0584 */ lw     $t9, GOT_func_80034804($gp)
+/* 0584 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0588 */ jalr   $t9
 /* 058C */ nop
 /* 0590 */ lw     $gp, 0x38($sp)
 /* 0594 */ beqz   $v0, .L924
 /* 0598 */ sw     $v0, 0x78($sp)
-/* 059C */ lw     $t9, GOT_func_80023914($gp)
+/* 059C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ nop
 /* 05A8 */ lw     $gp, 0x38($sp)
 /* 05AC */ addiu  $a0, $s0, 0x18
 /* 05B0 */ addiu  $a1, $v0, 0x18
-/* 05B4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 05B4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 05B8 */ jalr   $t9
 /* 05BC */ nop
 /* 05C0 */ lui    $at, 0x4248
@@ -476,7 +476,7 @@ glabel WG_PollenCannon_control
 /* 0600 */ lw     $gp, 0x38($sp)
 /* 0604 */ swc1   $f0, 0x48($sp)
 /* 0608 */ lh     $a0, 0x76($sp)
-/* 060C */ lw     $t9, GOT_func_800162F8($gp)
+/* 060C */ lw     $t9, GOT_sinTable($gp)
 /* 0610 */ jalr   $t9
 /* 0614 */ nop
 /* 0618 */ lwc1   $f4, 0x48($sp)
@@ -486,7 +486,7 @@ glabel WG_PollenCannon_control
 /* 0628 */ lwc1   $f4, 0xC($s0)
 /* 062C */ lw     $gp, 0x38($sp)
 /* 0630 */ lh     $a0, 0x74($sp)
-/* 0634 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0634 */ lw     $t9, GOT_sinTable($gp)
 /* 0638 */ mul.s  $f10, $f6, $f8
 /* 063C */ add.s  $f6, $f10, $f4
 /* 0640 */ jalr   $t9
@@ -640,7 +640,7 @@ glabel WG_PollenCannon_control
 /* 0878 */ lw     $gp, 0x38($sp)
 /* 087C */ lh     $a0, 0x1C($t2)
 /* 0880 */ swc1   $f16, 0x20($t2)
-/* 0884 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0884 */ lw     $t9, GOT_sinTable($gp)
 /* 0888 */ addiu  $a0, $a0, -0x4000
 /* 088C */ sll    $t3, $a0, 16
 /* 0890 */ addiu  $t5, $zero, 0x4000
@@ -959,7 +959,7 @@ glabel WG_PollenCannon_print
 /* 0D2C */ lui    $at, 0x3F80
 /* 0D30 */ bnel   $t7, $zero, .LD54
 /* 0D34 */ lw     $ra, 0x24($sp)
-/* 0D38 */ lw     $t9, GOT_func_80035000($gp)
+/* 0D38 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0D3C */ mtc1   $at, $f18
 /* 0D40 */ sw     $t8, 0x10($sp)
 /* 0D44 */ jalr   $t9
@@ -981,7 +981,7 @@ glabel WG_PollenCannon_free
 /* 0D74 */ sw     $gp, 0x18($sp)
 /* 0D78 */ sw     $a1, 0x2C($sp)
 /* 0D7C */ or     $a3, $a0, $zero
-/* 0D80 */ lw     $t9, GOT_func_80031080($gp)
+/* 0D80 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0D84 */ lw     $t6, 0xB8($a3)
 /* 0D88 */ sw     $a3, 0x28($sp)
 /* 0D8C */ or     $a0, $a3, $zero
@@ -993,7 +993,7 @@ glabel WG_PollenCannon_free
 /* 0DA4 */ lw     $a0, 0xC8($a3)
 /* 0DA8 */ beqz   $a0, .LDCC
 /* 0DAC */ nop
-/* 0DB0 */ lw     $t9, GOT_func_80022338($gp)
+/* 0DB0 */ lw     $t9, GOT_objDelete($gp)
 /* 0DB4 */ sw     $a3, 0x28($sp)
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
@@ -1065,7 +1065,7 @@ glabel WG_PollenCannon_func_E28
 /* 0EA0 */ lh     $s2, 0x1E($s1)
 /* 0EA4 */ sb     $t9, 0x6($s1)
 .LEA8:
-/* 0EA8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0EA8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0EAC */ addiu  $a0, $zero, 0x24
 /* 0EB0 */ addiu  $a1, $zero, 0x47B
 /* 0EB4 */ jalr   $t9
@@ -1079,7 +1079,7 @@ glabel WG_PollenCannon_func_E28
 /* 0ED4 */ lw     $gp, 0x50($sp)
 /* 0ED8 */ mov.s  $f20, $f0
 /* 0EDC */ or     $a0, $s3, $zero
-/* 0EE0 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0EE0 */ lw     $t9, GOT_sinTable($gp)
 /* 0EE4 */ jalr   $t9
 /* 0EE8 */ nop
 /* 0EEC */ mul.s  $f4, $f0, $f20
@@ -1089,7 +1089,7 @@ glabel WG_PollenCannon_func_E28
 /* 0EFC */ mul.s  $f6, $f4, $f22
 /* 0F00 */ add.s  $f10, $f6, $f8
 /* 0F04 */ swc1   $f10, 0x8($s0)
-/* 0F08 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0F08 */ lw     $t9, GOT_sinTable($gp)
 /* 0F0C */ jalr   $t9
 /* 0F10 */ nop
 /* 0F14 */ mul.s  $f16, $f0, $f22
@@ -1121,7 +1121,7 @@ glabel WG_PollenCannon_func_E28
 /* 0F7C */ addiu  $a3, $zero, -0x1
 /* 0F80 */ add.s  $f16, $f8, $f10
 /* 0F84 */ swc1   $f16, 0x10($s0)
-/* 0F88 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0F88 */ lw     $t9, GOT_objCreate($gp)
 /* 0F8C */ sw     $zero, 0x10($sp)
 /* 0F90 */ jalr   $t9
 /* 0F94 */ nop
@@ -1135,7 +1135,7 @@ glabel WG_PollenCannon_func_E28
 /* 0FB4 */ lw     $gp, 0x50($sp)
 /* 0FB8 */ mov.s  $f20, $f0
 /* 0FBC */ or     $a0, $s3, $zero
-/* 0FC0 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0FC0 */ lw     $t9, GOT_sinTable($gp)
 /* 0FC4 */ jalr   $t9
 /* 0FC8 */ nop
 /* 0FCC */ mul.s  $f18, $f0, $f20
@@ -1144,7 +1144,7 @@ glabel WG_PollenCannon_func_E28
 /* 0FD8 */ or     $a0, $s2, $zero
 /* 0FDC */ mul.s  $f6, $f18, $f4
 /* 0FE0 */ swc1   $f6, 0x24($s0)
-/* 0FE4 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0FE4 */ lw     $t9, GOT_sinTable($gp)
 /* 0FE8 */ jalr   $t9
 /* 0FEC */ nop
 /* 0FF0 */ lwc1   $f8, 0x20($s1)
@@ -1224,19 +1224,19 @@ glabel WG_PollenCannon_func_10B4
 /* 110C */ andi   $t1, $t0, 0xFFEF
 /* 1110 */ sb     $t1, 0x6($s1)
 /* 1114 */ swc1   $f0, 0x0($s1)
-/* 1118 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1118 */ lw     $t9, GOT_objSetAnim($gp)
 /* 111C */ mfc1   $a2, $f0
 /* 1120 */ or     $a1, $zero, $zero
 /* 1124 */ jalr   $t9
 /* 1128 */ or     $a3, $zero, $zero
 /* 112C */ lw     $gp, 0x20($sp)
 /* 1130 */ or     $a0, $s0, $zero
-/* 1134 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1134 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1138 */ jalr   $t9
 /* 113C */ nop
 /* 1140 */ lw     $gp, 0x20($sp)
 .L1144:
-/* 1144 */ lw     $t9, GOT_func_80026128($gp)
+/* 1144 */ lw     $t9, GOT_objSetAttack($gp)
 /* 1148 */ or     $a0, $s0, $zero
 /* 114C */ addiu  $a1, $zero, 0xA
 /* 1150 */ addiu  $a2, $zero, 0x1
@@ -1250,7 +1250,7 @@ glabel WG_PollenCannon_func_10B4
 /* 1170 */ addiu  $t4, $zero, 0x1
 /* 1174 */ or     $a0, $s0, $zero
 /* 1178 */ sb     $t4, 0x5E($t5)
-/* 117C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 117C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1180 */ jalr   $t9
 /* 1184 */ nop
 /* 1188 */ lw     $t6, 0x2C($sp)
@@ -1316,13 +1316,13 @@ glabel WG_PollenCannon_func_11F8
 /* 126C */ or     $a1, $zero, $zero
 /* 1270 */ addiu  $a2, $zero, 0x0
 /* 1274 */ swc1   $f4, 0x0($s1)
-/* 1278 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1278 */ lw     $t9, GOT_objSetAnim($gp)
 /* 127C */ or     $a3, $zero, $zero
 /* 1280 */ jalr   $t9
 /* 1284 */ nop
 /* 1288 */ lw     $gp, 0x30($sp)
 /* 128C */ or     $a0, $s0, $zero
-/* 1290 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1290 */ lw     $t9, GOT_objHitsOn($gp)
 /* 1294 */ jalr   $t9
 /* 1298 */ nop
 /* 129C */ lw     $gp, 0x30($sp)
@@ -1350,7 +1350,7 @@ glabel WG_PollenCannon_func_11F8
 /* 12F0 */ mul.s  $f10, $f6, $f8
 /* 12F4 */ addiu  $a3, $zero, -0x1
 /* 12F8 */ swc1   $f10, 0x0($s1)
-/* 12FC */ lw     $t9, GOT_func_80026128($gp)
+/* 12FC */ lw     $t9, GOT_objSetAttack($gp)
 /* 1300 */ jalr   $t9
 /* 1304 */ nop
 /* 1308 */ lw     $t1, 0x54($s0)
@@ -1361,7 +1361,7 @@ glabel WG_PollenCannon_func_11F8
 /* 131C */ addiu  $t2, $zero, 0x1
 /* 1320 */ or     $a0, $s0, $zero
 /* 1324 */ sb     $t2, 0x5E($t3)
-/* 1328 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1328 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 132C */ jalr   $t9
 /* 1330 */ nop
 /* 1334 */ lw     $gp, 0x30($sp)
@@ -1460,19 +1460,19 @@ glabel WG_PollenCannon_func_1438
 /* 1498 */ andi   $t1, $t0, 0xFFEF
 /* 149C */ sb     $t1, 0x6($s1)
 /* 14A0 */ swc1   $f0, 0x0($s1)
-/* 14A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 14A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 14A8 */ mfc1   $a2, $f0
 /* 14AC */ or     $a1, $zero, $zero
 /* 14B0 */ jalr   $t9
 /* 14B4 */ or     $a3, $zero, $zero
 /* 14B8 */ lw     $gp, 0x20($sp)
 /* 14BC */ or     $a0, $s0, $zero
-/* 14C0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 14C0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 14C4 */ jalr   $t9
 /* 14C8 */ nop
 /* 14CC */ lw     $gp, 0x20($sp)
 .L14D0:
-/* 14D0 */ lw     $t9, GOT_func_80026128($gp)
+/* 14D0 */ lw     $t9, GOT_objSetAttack($gp)
 /* 14D4 */ or     $a0, $s0, $zero
 /* 14D8 */ addiu  $a1, $zero, 0xA
 /* 14DC */ addiu  $a2, $zero, 0x1
@@ -1486,7 +1486,7 @@ glabel WG_PollenCannon_func_1438
 /* 14FC */ addiu  $t5, $zero, 0x1
 /* 1500 */ or     $a0, $s0, $zero
 /* 1504 */ sb     $t5, 0x5E($t6)
-/* 1508 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1508 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 150C */ jalr   $t9
 /* 1510 */ nop
 /* 1514 */ lw     $gp, 0x20($sp)
@@ -1550,7 +1550,7 @@ glabel WG_PollenCannon_func_1584
 /* 15EC */ or     $a1, $zero, $zero
 /* 15F0 */ addiu  $a2, $zero, 0x0
 /* 15F4 */ swc1   $f4, 0x0($s1)
-/* 15F8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 15F8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 15FC */ or     $a3, $zero, $zero
 /* 1600 */ jalr   $t9
 /* 1604 */ nop
@@ -1649,7 +1649,7 @@ glabel WG_PollenCannon_func_170C
 /* 1768 */ or     $a2, $s0, $zero
 /* 176C */ andi   $t2, $t1, 0xFFEF
 /* 1770 */ sb     $t2, 0x6($v0)
-/* 1774 */ lw     $t9, GOT_func_80031700($gp)
+/* 1774 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 1778 */ sw     $v1, 0x34($sp)
 /* 177C */ sw     $s0, 0x10($sp)
 /* 1780 */ jalr   $t9
@@ -1695,7 +1695,7 @@ glabel WG_PollenCannon_func_170C
 /* 181C */ sb     $t2, 0x36($s0)
 .L1820:
 /* 1820 */ sb     $zero, 0x36($s0)
-/* 1824 */ lw     $t9, GOT_func_80014670($gp)
+/* 1824 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1828 */ lw     $t3, 0x2C($sp)
 /* 182C */ addiu  $a1, $zero, 0x1
 /* 1830 */ jalr   $t9
@@ -1705,7 +1705,7 @@ glabel WG_PollenCannon_func_170C
 /* 183C */ lbu    $t4, 0x36($s0)
 /* 1840 */ bnel   $t4, $zero, .L1860
 /* 1844 */ or     $v0, $zero, $zero
-/* 1848 */ lw     $t9, GOT_func_80022338($gp)
+/* 1848 */ lw     $t9, GOT_objDelete($gp)
 /* 184C */ or     $a0, $s0, $zero
 /* 1850 */ jalr   $t9
 /* 1854 */ nop

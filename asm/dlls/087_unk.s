@@ -5,9 +5,9 @@
 dll_header 4, 1, 0
 dll_ctor   dll87_ctor
 dll_dtor   dll87_dtor
-dll_export dll87_func_18  # 0
-dll_export dll87_func_98  # 1
-dll_export dll87_func_3CC  # 2
+dll_export cam87Start  # 0
+dll_export cam87Update  # 1
+dll_export cam87End  # 2
 dll_export dll87_func_40C  # 3
 dll_header_end
 
@@ -19,13 +19,13 @@ got_import mmFree, 0x1C
 got_import arctan2f, 0x20
 got_import D_8008C950, 0x24
 dll_gp_relocs
-    .word dll87_func_18
-    .word dll87_func_98
-    .word dll87_func_3CC
-    .word dll87_func_41C
-    .word dll87_func_4E4
-    .word dll87_func_558
-    .word dll87_func_5E8
+    .word cam87Start
+    .word cam87Update
+    .word cam87End
+    .word cam87KeepDistance
+    .word cam87KeepHeight
+    .word cam87AimYaw
+    .word cam87AimPitch
 dll_data_relocs
 dll_got_end
 
@@ -41,8 +41,9 @@ glabel dll87_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Allocates the record with a view angle of 80.
 # export 0
-glabel dll87_func_18
+glabel cam87Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -76,8 +77,9 @@ glabel dll87_func_18
 /* 0090 */ jr     $ra
 /* 0094 */ addiu  $sp, $sp, 0x20
 
+# Per frame: distance 68 and height 48 around the target.
 # export 1
-glabel dll87_func_98
+glabel cam87Update
 /* 0098 */ lui    $gp, 0x0
 /* 009C */ ori    $gp, $gp, 0x0
 /* 00A0 */ nop
@@ -215,14 +217,14 @@ glabel dll87_func_98
 /* 02A8 */ lw     $t9, GOT_text($gp)
 /* 02AC */ or     $a0, $s0, $zero
 /* 02B0 */ lw     $a1, 0x64($sp)
-/* 02B4 */ addiu  $t9, $t9, %lo(dll87_func_41C)
+/* 02B4 */ addiu  $t9, $t9, %lo(cam87KeepDistance)
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ lw     $gp, 0x20($sp)
 /* 02C4 */ or     $a0, $s0, $zero
 /* 02C8 */ lw     $a1, 0x64($sp)
 /* 02CC */ lw     $t9, GOT_text($gp)
-/* 02D0 */ addiu  $t9, $t9, %lo(dll87_func_4E4)
+/* 02D0 */ addiu  $t9, $t9, %lo(cam87KeepHeight)
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
 /* 02DC */ lw     $gp, 0x20($sp)
@@ -245,7 +247,7 @@ glabel dll87_func_98
 /* 0320 */ lw     $a1, 0x60($sp)
 /* 0324 */ lw     $t9, GOT_text($gp)
 /* 0328 */ lw     $a2, 0x58($sp)
-/* 032C */ addiu  $t9, $t9, %lo(dll87_func_558)
+/* 032C */ addiu  $t9, $t9, %lo(cam87AimYaw)
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $gp, 0x20($sp)
@@ -253,7 +255,7 @@ glabel dll87_func_98
 /* 0340 */ lw     $a1, 0x5C($sp)
 /* 0344 */ lw     $t9, GOT_text($gp)
 /* 0348 */ lw     $a2, 0x54($sp)
-/* 034C */ addiu  $t9, $t9, %lo(dll87_func_5E8)
+/* 034C */ addiu  $t9, $t9, %lo(cam87AimPitch)
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $t7, 0x40($sp)
@@ -288,8 +290,9 @@ glabel dll87_func_98
 /* 03C4 */ jr     $ra
 /* 03C8 */ nop
 
+# Frees the record.
 # export 2
-glabel dll87_func_3CC
+glabel cam87End
 /* 03CC */ lui    $gp, 0x0
 /* 03D0 */ ori    $gp, $gp, 0x0
 /* 03D4 */ nop
@@ -314,7 +317,8 @@ glabel dll87_func_40C
 /* 0414 */ jr     $ra
 /* 0418 */ nop
 
-glabel dll87_func_41C
+# Keeps the distance.
+glabel cam87KeepDistance
 /* 041C */ lui    $gp, 0x0
 /* 0420 */ ori    $gp, $gp, 0x0
 /* 0424 */ nop
@@ -367,7 +371,8 @@ glabel dll87_func_41C
 /* 04DC */ jr     $ra
 /* 04E0 */ nop
 
-glabel dll87_func_4E4
+# Keeps the height between two limits.
+glabel cam87KeepHeight
 /* 04E4 */ lui    $gp, 0x0
 /* 04E8 */ ori    $gp, $gp, 0x0
 /* 04EC */ nop
@@ -401,7 +406,8 @@ glabel dll87_func_4E4
 /* 0550 */ jr     $ra
 /* 0554 */ nop
 
-glabel dll87_func_558
+# Turns to the target.
+glabel cam87AimYaw
 /* 0558 */ lui    $gp, 0x0
 /* 055C */ ori    $gp, $gp, 0x0
 /* 0560 */ nop
@@ -441,7 +447,8 @@ glabel dll87_func_558
 /* 05E0 */ jr     $ra
 /* 05E4 */ nop
 
-glabel dll87_func_5E8
+# Turns up or down to the target.
+glabel cam87AimPitch
 /* 05E8 */ lui    $gp, 0x0
 /* 05EC */ ori    $gp, $gp, 0x0
 /* 05F0 */ nop

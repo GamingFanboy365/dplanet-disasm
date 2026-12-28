@@ -17,16 +17,16 @@ dll_export DIMLavaBallGene_func_59C  # 8
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import mmAlloc, 0x14
-got_import func_800126E0, 0x18
-got_import func_800233F4, 0x1C
-got_import func_800213EC, 0x20
+got_import queueReadFilePart, 0x18
+got_import objNewPlacement, 0x1C
+got_import objCreate, 0x20
 got_import D_8008C950, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import gDLL_newlfx, 0x2C
 got_import mmFree, 0x30
-got_import func_80022338, 0x34
+got_import objDelete, 0x34
 dll_gp_relocs
     .word DIMLavaBallGene_setup
     .word DIMLavaBallGene_control
@@ -69,7 +69,7 @@ glabel DIMLavaBallGene_setup
 /* 0054 */ sh     $t8, 0xE($s0)
 /* 0058 */ lbu    $t9, 0x1D($a1)
 /* 005C */ sh     $t9, 0x10($s0)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ lh     $a0, 0x22($a1)
 /* 0068 */ sw     $a3, 0x20($sp)
 /* 006C */ jalr   $t9
@@ -140,7 +140,7 @@ glabel DIMLavaBallGene_control
 /* 0158 */ addu   $a2, $a2, $v0
 /* 015C */ bnez   $t7, .L1B0
 /* 0160 */ addiu  $a1, $zero, 0xC
-/* 0164 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0164 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0168 */ lw     $a0, 0x0($s0)
 /* 016C */ sll    $a2, $a2, 3
 /* 0170 */ jalr   $t9
@@ -148,7 +148,7 @@ glabel DIMLavaBallGene_control
 /* 0178 */ lw     $gp, 0x28($sp)
 /* 017C */ lh     $a2, 0x10($s0)
 /* 0180 */ lw     $a0, 0x4($s0)
-/* 0184 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0184 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0188 */ sll    $t8, $a2, 2
 /* 018C */ addu   $t8, $t8, $a2
 /* 0190 */ sll    $t8, $t8, 3
@@ -160,7 +160,7 @@ glabel DIMLavaBallGene_control
 /* 01A8 */ addiu  $t9, $zero, 0x1
 /* 01AC */ sb     $t9, 0x15($s0)
 .L1B0:
-/* 01B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01B4 */ lh     $a0, 0x24($s1)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
@@ -169,7 +169,7 @@ glabel DIMLavaBallGene_control
 /* 01C8 */ sb     $v0, 0x16($s0)
 /* 01CC */ beql   $t0, $zero, .L208
 /* 01D0 */ lw     $v1, 0x8($s0)
-/* 01D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01D8 */ lh     $a0, 0x1E($s1)
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
@@ -187,7 +187,7 @@ glabel DIMLavaBallGene_control
 .L208:
 /* 0208 */ bnez   $v1, .L2B8
 /* 020C */ nop
-/* 0210 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0210 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0214 */ addiu  $a0, $zero, 0x24
 /* 0218 */ addiu  $a1, $zero, 0x18D
 /* 021C */ jalr   $t9
@@ -221,7 +221,7 @@ glabel DIMLavaBallGene_control
 /* 028C */ sh     $t9, 0x1C($v0)
 /* 0290 */ lw     $t0, 0x14($s1)
 /* 0294 */ sw     $t0, 0x14($v0)
-/* 0298 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0298 */ lw     $t9, GOT_objCreate($gp)
 /* 029C */ lb     $a2, 0xAC($v1)
 /* 02A0 */ sw     $zero, 0x10($sp)
 /* 02A4 */ jalr   $t9
@@ -251,7 +251,7 @@ glabel DIMLavaBallGene_control
 /* 0300 */ lbu    $t7, 0x16($s0)
 /* 0304 */ beql   $t7, $zero, .L370
 /* 0308 */ lh     $t3, 0xE($s0)
-/* 030C */ lw     $t9, GOT_func_800147EC($gp)
+/* 030C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0310 */ lh     $a0, 0x1E($s1)
 /* 0314 */ sw     $a3, 0x30($sp)
 /* 0318 */ jalr   $t9
@@ -307,7 +307,7 @@ glabel DIMLavaBallGene_print
 /* 03B4 */ lui    $at, 0x3F80
 /* 03B8 */ beql   $t6, $zero, .L3DC
 /* 03BC */ lw     $ra, 0x24($sp)
-/* 03C0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03C0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03C4 */ mtc1   $at, $f18
 /* 03C8 */ sw     $t7, 0x10($sp)
 /* 03CC */ jalr   $t9
@@ -375,7 +375,7 @@ glabel DIMLavaBallGene_free
 /* 04AC */ lw     $a0, 0x8($v0)
 /* 04B0 */ beql   $a0, $zero, .L4CC
 /* 04B4 */ lw     $ra, 0x24($sp)
-/* 04B8 */ lw     $t9, GOT_func_80022338($gp)
+/* 04B8 */ lw     $t9, GOT_objDelete($gp)
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
 /* 04C4 */ lw     $gp, 0x20($sp)

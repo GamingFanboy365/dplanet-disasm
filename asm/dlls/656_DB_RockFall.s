@@ -16,18 +16,18 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_800211B4, 0x14
+got_import objFindByPlacementId, 0x14
 got_import dllLoad, 0x18
 got_import D_8008C950, 0x1C
-got_import func_800147EC, 0x20
-got_import func_80014670, 0x24
+got_import bitTableGet, 0x20
+got_import bitTableSet, 0x24
 got_import gDLL_waterfx, 0x28
 got_import gDLL_partfx, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import sqrtf, 0x34
 got_import D_8008C960, 0x38
-got_import func_8004DBAC, 0x3C
-got_import func_80035000, 0x40
+got_import shadowMakeProjected, 0x3C
+got_import objDrawModel, 0x40
 got_import dllFree, 0x44
 got_import gDLL_expgfx, 0x48
 dll_gp_relocs
@@ -109,7 +109,7 @@ glabel DB_RockFall_setup
 /* 00A8 */ lw     $t7, 0x14($a3)
 /* 00AC */ sw     $t7, 0x14($v1)
 /* 00B0 */ sw     $t8, 0x14($a3)
-/* 00B4 */ lw     $t9, GOT_func_800211B4($gp)
+/* 00B4 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 00B8 */ lw     $a0, 0x14($v1)
 /* 00BC */ sw     $v1, 0x24($sp)
 /* 00C0 */ jalr   $t9
@@ -173,7 +173,7 @@ glabel DB_RockFall_control
 /* 0190 */ lh     $t9, 0x1E($v1)
 /* 0194 */ lw     $t5, GOT_data($gp)
 /* 0198 */ sll    $t4, $t9, 2
-/* 019C */ lw     $t9, GOT_func_800147EC($gp)
+/* 019C */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A0 */ addiu  $t5, $t5, %lo(data_4)
 /* 01A4 */ addu   $t6, $t4, $t5
 /* 01A8 */ lw     $a0, 0x0($t6)
@@ -190,7 +190,7 @@ glabel DB_RockFall_control
 /* 01D4 */ sll    $t8, $t7, 2
 /* 01D8 */ addiu  $t9, $t9, %lo(data_4)
 /* 01DC */ addu   $t4, $t8, $t9
-/* 01E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E4 */ lw     $a0, 0x0($t4)
 /* 01E8 */ sw     $t3, 0xA4($sp)
 /* 01EC */ jalr   $t9
@@ -217,7 +217,7 @@ glabel DB_RockFall_control
 /* 0238 */ sll    $t9, $t8, 2
 /* 023C */ addiu  $t4, $t4, %lo(data_4)
 /* 0240 */ addu   $t5, $t9, $t4
-/* 0244 */ lw     $t9, GOT_func_80014670($gp)
+/* 0244 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0248 */ lw     $a0, 0x0($t5)
 /* 024C */ sw     $t3, 0xA4($sp)
 /* 0250 */ jalr   $t9
@@ -646,7 +646,7 @@ glabel DB_RockFall_print
 /* 0894 */ lw     $a0, 0x28($sp)
 /* 0898 */ beql   $t6, $zero, .L8EC
 /* 089C */ lw     $ra, 0x24($sp)
-/* 08A0 */ lw     $t9, GOT_func_8004DBAC($gp)
+/* 08A0 */ lw     $t9, GOT_shadowMakeProjected($gp)
 /* 08A4 */ or     $a1, $zero, $zero
 /* 08A8 */ or     $a2, $zero, $zero
 /* 08AC */ jalr   $t9
@@ -654,7 +654,7 @@ glabel DB_RockFall_print
 /* 08B4 */ lw     $gp, 0x20($sp)
 /* 08B8 */ lui    $at, 0x3F80
 /* 08BC */ mtc1   $at, $f4
-/* 08C0 */ lw     $t9, GOT_func_80035000($gp)
+/* 08C0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 08C4 */ lw     $t7, 0x38($sp)
 /* 08C8 */ lw     $a0, 0x28($sp)
 /* 08CC */ lw     $a1, 0x2C($sp)

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8005EA60
+/* libultra flash: sets the bus timing of the save chip handle. */
+glabel osFlashReInit
     /* 5F660 8005EA60 308400FF */  andi       $a0, $a0, 0xFF
     /* 5F664 8005EA64 30A500FF */  andi       $a1, $a1, 0xFF
     /* 5F668 8005EA68 30C600FF */  andi       $a2, $a2, 0xFF
@@ -41,9 +42,10 @@ glabel func_8005EA60
     /* 5F6DC 8005EADC 00000000 */   nop
     /* 5F6E0 8005EAE0 03E00008 */  jr         $ra
     /* 5F6E4 8005EAE4 00000000 */   nop
-endlabel func_8005EA60
+endlabel osFlashReInit
 
-glabel func_8005EAE8
+/* libultra flash: makes the handle at 0xA8000000 and reads the chip type. */
+glabel osFlashInit
     /* 5F6E8 8005EAE8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5F6EC 8005EAEC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5F6F0 8005EAF0 3C04800C */  lui        $a0, %hi(D_800BE138)
@@ -98,7 +100,7 @@ glabel func_8005EAE8
     /* 5F7B0 8005EBB0 00000000 */   nop
     /* 5F7B4 8005EBB4 27A4001C */  addiu      $a0, $sp, 0x1C
     /* 5F7B8 8005EBB8 27A50018 */  addiu      $a1, $sp, 0x18
-    /* 5F7BC 8005EBBC 0C017B42 */  jal        func_8005ED08
+    /* 5F7BC 8005EBBC 0C017B42 */  jal        osFlashReadId
     /* 5F7C0 8005EBC0 00000000 */   nop
     /* 5F7C4 8005EBC4 8FAC0018 */  lw         $t4, 0x18($sp)
     /* 5F7C8 8005EBC8 3C0100C2 */  lui        $at, (0xC2001E >> 16)
@@ -134,9 +136,10 @@ glabel func_8005EAE8
     /* 5F830 8005EC30 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5F834 8005EC34 03E00008 */  jr         $ra
     /* 5F838 8005EC38 00000000 */   nop
-endlabel func_8005EAE8
+endlabel osFlashInit
 
-glabel func_8005EC3C
+/* libultra flash: command 0xD2, reads the status byte. */
+glabel osFlashReadStatus
     /* 5F83C 8005EC3C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5F840 8005EC40 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5F844 8005EC44 AFA40020 */  sw         $a0, 0x20($sp)
@@ -189,15 +192,16 @@ glabel func_8005EC3C
     /* 5F8FC 8005ECFC 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5F900 8005ED00 03E00008 */  jr         $ra
     /* 5F904 8005ED04 00000000 */   nop
-endlabel func_8005EC3C
+endlabel osFlashReadStatus
 
-glabel func_8005ED08
+/* libultra flash: command 0xE1, reads the 8 byte chip id. */
+glabel osFlashReadId
     /* 5F908 8005ED08 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5F90C 8005ED0C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5F910 8005ED10 AFA40020 */  sw         $a0, 0x20($sp)
     /* 5F914 8005ED14 AFA50024 */  sw         $a1, 0x24($sp)
     /* 5F918 8005ED18 27A4001F */  addiu      $a0, $sp, 0x1F
-    /* 5F91C 8005ED1C 0C017B0F */  jal        func_8005EC3C
+    /* 5F91C 8005ED1C 0C017B0F */  jal        osFlashReadStatus
     /* 5F920 8005ED20 00000000 */   nop
     /* 5F924 8005ED24 3C04800C */  lui        $a0, %hi(D_800BE150)
     /* 5F928 8005ED28 2484E150 */  addiu      $a0, $a0, %lo(D_800BE150)
@@ -263,9 +267,10 @@ glabel func_8005ED08
     /* 5FA14 8005EE14 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5FA18 8005EE18 03E00008 */  jr         $ra
     /* 5FA1C 8005EE1C 00000000 */   nop
-endlabel func_8005ED08
+endlabel osFlashReadId
 
-glabel func_8005EE20
+/* libultra flash: command 0xD2, writes 0 to the status. */
+glabel osFlashClearStatus
     /* 5FA20 8005EE20 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5FA24 8005EE24 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5FA28 8005EE28 3C04800C */  lui        $a0, %hi(D_800BE150)
@@ -294,9 +299,10 @@ glabel func_8005EE20
     /* 5FA80 8005EE80 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 5FA84 8005EE84 03E00008 */  jr         $ra
     /* 5FA88 8005EE88 00000000 */   nop
-endlabel func_8005EE20
+endlabel osFlashClearStatus
 
-glabel func_8005EE8C
+/* libultra flash: commands 0x3C and 0x78, erases the chip. */
+glabel osFlashAllErase
     /* 5FA8C 8005EE8C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5FA90 8005EE90 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5FA94 8005EE94 3C04800C */  lui        $a0, %hi(D_800BE150)
@@ -340,7 +346,7 @@ glabel func_8005EE8C
     /* 5FB28 8005EF28 27A6001C */  addiu      $a2, $sp, 0x1C
     /* 5FB2C 8005EF2C 0C0203A8 */  jal        osEPiReadIo
     /* 5FB30 8005EF30 00000000 */   nop
-    /* 5FB34 8005EF34 0C017B88 */  jal        func_8005EE20
+    /* 5FB34 8005EF34 0C017B88 */  jal        osFlashClearStatus
     /* 5FB38 8005EF38 00000000 */   nop
     /* 5FB3C 8005EF3C 8FA8001C */  lw         $t0, 0x1C($sp)
     /* 5FB40 8005EF40 00000000 */  nop
@@ -373,9 +379,10 @@ glabel func_8005EE8C
     /* 5FB9C 8005EF9C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5FBA0 8005EFA0 03E00008 */  jr         $ra
     /* 5FBA4 8005EFA4 00000000 */   nop
-endlabel func_8005EE8C
+endlabel osFlashAllErase
 
-glabel func_8005EFA8
+/* libultra flash: commands 0x4B and 0x78, erases a sector. */
+glabel osFlashSectorErase
     /* 5FBA8 8005EFA8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5FBAC 8005EFAC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5FBB0 8005EFB0 AFA40020 */  sw         $a0, 0x20($sp)
@@ -423,7 +430,7 @@ glabel func_8005EFA8
     /* 5FC54 8005F054 27A6001C */  addiu      $a2, $sp, 0x1C
     /* 5FC58 8005F058 0C0203A8 */  jal        osEPiReadIo
     /* 5FC5C 8005F05C 00000000 */   nop
-    /* 5FC60 8005F060 0C017B88 */  jal        func_8005EE20
+    /* 5FC60 8005F060 0C017B88 */  jal        osFlashClearStatus
     /* 5FC64 8005F064 00000000 */   nop
     /* 5FC68 8005F068 8FA9001C */  lw         $t1, 0x1C($sp)
     /* 5FC6C 8005F06C 00000000 */  nop
@@ -456,9 +463,10 @@ glabel func_8005EFA8
     /* 5FCC8 8005F0C8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5FCCC 8005F0CC 03E00008 */  jr         $ra
     /* 5FCD0 8005F0D0 00000000 */   nop
-endlabel func_8005EFA8
+endlabel osFlashSectorErase
 
-glabel func_8005F0D4
+/* libultra flash: command 0xB4, sends 128 bytes to the chip. */
+glabel osFlashWriteBuffer
     /* 5FCD4 8005F0D4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5FCD8 8005F0D8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5FCDC 8005F0DC AFA40020 */  sw         $a0, 0x20($sp)
@@ -511,9 +519,10 @@ glabel func_8005F0D4
     /* 5FD94 8005F194 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5FD98 8005F198 03E00008 */  jr         $ra
     /* 5FD9C 8005F19C 00000000 */   nop
-endlabel func_8005F0D4
+endlabel osFlashWriteBuffer
 
-glabel func_8005F1A0
+/* libultra flash: command 0xA5, writes the buffer to a page. */
+glabel osFlashWriteArray
     /* 5FDA0 8005F1A0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5FDA4 8005F1A4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5FDA8 8005F1A8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -551,7 +560,7 @@ glabel func_8005F1A0
     /* 5FE24 8005F224 27A6001C */  addiu      $a2, $sp, 0x1C
     /* 5FE28 8005F228 0C0203A8 */  jal        osEPiReadIo
     /* 5FE2C 8005F22C 00000000 */   nop
-    /* 5FE30 8005F230 0C017B88 */  jal        func_8005EE20
+    /* 5FE30 8005F230 0C017B88 */  jal        osFlashClearStatus
     /* 5FE34 8005F234 00000000 */   nop
     /* 5FE38 8005F238 8FA8001C */  lw         $t0, 0x1C($sp)
     /* 5FE3C 8005F23C 00000000 */  nop
@@ -584,9 +593,10 @@ glabel func_8005F1A0
     /* 5FE98 8005F298 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5FE9C 8005F29C 03E00008 */  jr         $ra
     /* 5FEA0 8005F2A0 00000000 */   nop
-endlabel func_8005F1A0
+endlabel osFlashWriteArray
 
-glabel func_8005F2A4
+/* libultra flash: command 0xF0, reads pages. */
+glabel osFlashReadArray
     /* 5FEA4 8005F2A4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5FEA8 8005F2A8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5FEAC 8005F2AC AFA40020 */  sw         $a0, 0x20($sp)
@@ -654,5 +664,5 @@ glabel func_8005F2A4
     /* 5FFA0 8005F3A0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 5FFA4 8005F3A4 03E00008 */  jr         $ra
     /* 5FFA8 8005F3A8 00000000 */   nop
-endlabel func_8005F2A4
+endlabel osFlashReadArray
     /* 5FFAC 8005F3AC 00000000 */  nop

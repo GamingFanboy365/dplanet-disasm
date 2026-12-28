@@ -18,43 +18,43 @@ dll_got
 got_import gDLL_objfsa, 0x10
 got_import gDLL_baddiecontrol, 0x14
 got_import bzero, 0x18
-got_import func_80023D30, 0x1C
+got_import objSetAnim, 0x1C
 got_import func_800267A4, 0x20
-got_import func_80023914, 0x24
-got_import func_800323C4, 0x28
+got_import objGetPlayer, 0x24
+got_import objFindNearestById, 0x28
 got_import gDLL_animseq, 0x2C
-got_import func_800325C0, 0x30
+got_import objAddContactCallback, 0x30
 got_import D_8008C958, 0x34
-got_import func_80024108, 0x38
+got_import objAdvanceAnim, 0x38
 got_import sqrtf, 0x3C
 got_import gDLL_partfx, 0x40
-got_import func_80059C40, 0x44
+got_import hitLinesMove, 0x44
 got_import mathRnd, 0x48
-got_import func_80016708, 0x4C
-got_import func_80016620, 0x50
+got_import vec3fNormalise, 0x4C
+got_import vec3fCross, 0x50
 got_import mtxfFromScale, 0x54
-got_import func_800150E4, 0x58
+got_import mtxfMulAffine, 0x58
 got_import D_80092A70, 0x5C
 got_import D_80092A74, 0x60
 got_import func_80034FF0, 0x64
-got_import func_80035000, 0x68
-got_import func_80031080, 0x6C
-got_import func_80022338, 0x70
-got_import func_80053438, 0x74
-got_import func_80053750, 0x78
-got_import func_8005509C, 0x7C
-got_import func_800239C0, 0x80
-got_import func_80016348, 0x84
-got_import func_8002674C, 0x88
-got_import func_800162F8, 0x8C
+got_import objDrawModel, 0x68
+got_import objRemoveFromGroup, 0x6C
+got_import objDelete, 0x70
+got_import geomBoxOfSpheres, 0x74
+got_import hitTrackCollect, 0x78
+got_import hitTrackMoveSpheres, 0x7C
+got_import objMove, 0x80
+got_import arctan2Table, 0x84
+got_import objHitsOn, 0x88
+got_import sinTable, 0x8C
 got_import func_800162F4, 0x90
-got_import func_80026128, 0x94
-got_import func_80028D2C, 0x98
+got_import objSetAttack, 0x94
+got_import hitAddExtraObject, 0x98
 got_import gDLL_objcollide, 0x9C
 got_import D_8008C950, 0xA0
-got_import func_800147EC, 0xA4
-got_import func_80031700, 0xA8
-got_import func_80014670, 0xAC
+got_import bitTableGet, 0xA4
+got_import objSendMessageToAll, 0xA8
+got_import bitTableSet, 0xAC
 dll_gp_relocs
     .word Skeetla_func_0
     .word Skeetla_ctor
@@ -224,7 +224,7 @@ glabel Skeetla_setup
 /* 0204 */ swc1   $f16, 0x74($s0)
 /* 0208 */ lwc1   $f18, 0x14($s2)
 /* 020C */ swc1   $f18, 0x78($s0)
-/* 0210 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0210 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $t4, 0x3C($sp)
@@ -279,7 +279,7 @@ glabel Skeetla_control
 /* 02D0 */ sw     $at, 0x0($t6)
 /* 02D4 */ sw     $t2, 0x4($t6)
 /* 02D8 */ lw     $s1, 0xB8($s0)
-/* 02DC */ lw     $t9, GOT_func_80023914($gp)
+/* 02DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02E0 */ lw     $v1, 0x4C($s0)
 /* 02E4 */ lw     $s2, 0x3F4($s1)
 /* 02E8 */ jalr   $t9
@@ -299,7 +299,7 @@ glabel Skeetla_control
 /* 0320 */ srl    $t9, $t5, 12
 /* 0324 */ beqz   $t9, .L3A4
 /* 0328 */ or     $a0, $s0, $zero
-/* 032C */ lw     $t9, GOT_func_800323C4($gp)
+/* 032C */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0330 */ addiu  $a1, $zero, 0x4AD
 /* 0334 */ addiu  $a2, $sp, 0xB8
 /* 0338 */ jalr   $t9
@@ -374,7 +374,7 @@ glabel Skeetla_control
 /* 043C */ sll    $t4, $t2, 22
 /* 0440 */ bltz   $t4, .L470
 /* 0444 */ nop
-/* 0448 */ lw     $t9, GOT_func_800325C0($gp)
+/* 0448 */ lw     $t9, GOT_objAddContactCallback($gp)
 /* 044C */ lw     $a2, GOT_text($gp)
 /* 0450 */ lw     $a1, 0xBC($sp)
 /* 0454 */ jalr   $t9
@@ -385,7 +385,7 @@ glabel Skeetla_control
 /* 0468 */ ori    $t8, $t6, 0x2
 /* 046C */ sb     $t8, 0x92($s2)
 .L470:
-/* 0470 */ lw     $t9, GOT_func_80024108($gp)
+/* 0470 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0474 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0478 */ or     $a0, $s0, $zero
 /* 047C */ lw     $a1, 0x44($s2)
@@ -676,7 +676,7 @@ glabel Skeetla_control
 /* 08D0 */ addiu  $a1, $s0, 0xC
 /* 08D4 */ addiu  $t9, $zero, 0xFF
 /* 08D8 */ sw     $t9, 0x20($sp)
-/* 08DC */ lw     $t9, GOT_func_80059C40($gp)
+/* 08DC */ lw     $t9, GOT_hitLinesMove($gp)
 /* 08E0 */ addiu  $t8, $sp, 0x4C
 /* 08E4 */ addiu  $t7, $zero, -0x7C
 /* 08E8 */ addiu  $t2, $zero, -0x1
@@ -733,7 +733,7 @@ glabel Skeetla_func_97C
 /* 0998 */ sw     $gp, 0x18($sp)
 /* 099C */ sw     $a2, 0x50($sp)
 /* 09A0 */ lwc1   $f4, 0x0($a1)
-/* 09A4 */ lw     $t9, GOT_func_80016708($gp)
+/* 09A4 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 09A8 */ addiu  $a0, $sp, 0x24
 /* 09AC */ swc1   $f4, 0x24($sp)
 /* 09B0 */ lwc1   $f6, 0x4($a1)
@@ -744,25 +744,25 @@ glabel Skeetla_func_97C
 /* 09C4 */ lw     $gp, 0x18($sp)
 /* 09C8 */ lw     $a0, 0x50($sp)
 /* 09CC */ addiu  $a1, $sp, 0x24
-/* 09D0 */ lw     $t9, GOT_func_80016620($gp)
+/* 09D0 */ lw     $t9, GOT_vec3fCross($gp)
 /* 09D4 */ addiu  $a2, $sp, 0x3C
 /* 09D8 */ jalr   $t9
 /* 09DC */ nop
 /* 09E0 */ lw     $gp, 0x18($sp)
 /* 09E4 */ addiu  $a0, $sp, 0x3C
-/* 09E8 */ lw     $t9, GOT_func_80016708($gp)
+/* 09E8 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 09EC */ jalr   $t9
 /* 09F0 */ nop
 /* 09F4 */ lw     $gp, 0x18($sp)
 /* 09F8 */ addiu  $a0, $sp, 0x3C
 /* 09FC */ addiu  $a1, $sp, 0x24
-/* 0A00 */ lw     $t9, GOT_func_80016620($gp)
+/* 0A00 */ lw     $t9, GOT_vec3fCross($gp)
 /* 0A04 */ addiu  $a2, $sp, 0x30
 /* 0A08 */ jalr   $t9
 /* 0A0C */ nop
 /* 0A10 */ lw     $gp, 0x18($sp)
 /* 0A14 */ addiu  $a0, $sp, 0x30
-/* 0A18 */ lw     $t9, GOT_func_80016708($gp)
+/* 0A18 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 0A1C */ jalr   $t9
 /* 0A20 */ nop
 /* 0A24 */ lwc1   $f10, 0x3C($sp)
@@ -850,7 +850,7 @@ glabel Skeetla_print
 /* 0B5C */ lw     $gp, 0x20($sp)
 /* 0B60 */ addiu  $a0, $sp, 0x34
 /* 0B64 */ or     $a2, $a0, $zero
-/* 0B68 */ lw     $t9, GOT_func_800150E4($gp)
+/* 0B68 */ lw     $t9, GOT_mtxfMulAffine($gp)
 /* 0B6C */ lw     $a1, 0x30($sp)
 /* 0B70 */ jalr   $t9
 /* 0B74 */ nop
@@ -873,7 +873,7 @@ glabel Skeetla_print
 /* 0BB8 */ lw     $gp, 0x20($sp)
 /* 0BBC */ lui    $at, 0x3F80
 /* 0BC0 */ mtc1   $at, $f6
-/* 0BC4 */ lw     $t9, GOT_func_80035000($gp)
+/* 0BC4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0BC8 */ lw     $t4, 0x90($sp)
 /* 0BCC */ or     $a0, $s0, $zero
 /* 0BD0 */ lw     $a1, 0x84($sp)
@@ -890,7 +890,7 @@ glabel Skeetla_print
 /* 0BFC */ b      .LC2C
 /* 0C00 */ lw     $gp, 0x20($sp)
 .LC04:
-/* 0C04 */ lw     $t9, GOT_func_80035000($gp)
+/* 0C04 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0C08 */ lui    $at, 0x3F80
 /* 0C0C */ mtc1   $at, $f8
 /* 0C10 */ lw     $t5, 0x90($sp)
@@ -918,7 +918,7 @@ glabel Skeetla_free
 /* 0C54 */ sw     $gp, 0x18($sp)
 /* 0C58 */ sw     $a1, 0x2C($sp)
 /* 0C5C */ or     $a3, $a0, $zero
-/* 0C60 */ lw     $t9, GOT_func_80031080($gp)
+/* 0C60 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0C64 */ lw     $t6, 0xB8($a3)
 /* 0C68 */ sw     $a3, 0x28($sp)
 /* 0C6C */ or     $a0, $a3, $zero
@@ -930,7 +930,7 @@ glabel Skeetla_free
 /* 0C84 */ lw     $a0, 0xC8($a3)
 /* 0C88 */ beqz   $a0, .LCAC
 /* 0C8C */ nop
-/* 0C90 */ lw     $t9, GOT_func_80022338($gp)
+/* 0C90 */ lw     $t9, GOT_objDelete($gp)
 /* 0C94 */ sw     $a3, 0x28($sp)
 /* 0C98 */ jalr   $t9
 /* 0C9C */ nop
@@ -1364,13 +1364,13 @@ glabel Skeetla_func_11F4
 /* 12F4 */ lw     $gp, 0x38($sp)
 /* 12F8 */ addiu  $a0, $sp, 0x44
 /* 12FC */ or     $a1, $s2, $zero
-/* 1300 */ lw     $t9, GOT_func_80016620($gp)
+/* 1300 */ lw     $t9, GOT_vec3fCross($gp)
 /* 1304 */ addiu  $a2, $sp, 0x54
 /* 1308 */ jalr   $t9
 /* 130C */ nop
 /* 1310 */ lw     $gp, 0x38($sp)
 /* 1314 */ addiu  $a0, $sp, 0x54
-/* 1318 */ lw     $t9, GOT_func_80016708($gp)
+/* 1318 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 131C */ jalr   $t9
 /* 1320 */ nop
 /* 1324 */ lw     $gp, 0x38($sp)
@@ -1450,7 +1450,7 @@ glabel Skeetla_func_13C0
 /* 1444 */ lui    $at, 0x42C8
 /* 1448 */ swc1   $f16, 0x108($sp)
 /* 144C */ lwc1   $f18, 0x10($s0)
-/* 1450 */ lw     $t9, GOT_func_80053438($gp)
+/* 1450 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 1454 */ addiu  $s2, $sp, 0x6C
 /* 1458 */ swc1   $f18, 0x10C($sp)
 /* 145C */ lwc1   $f4, 0x14($s0)
@@ -1482,7 +1482,7 @@ glabel Skeetla_func_13C0
 /* 14C4 */ lw     $gp, 0x50($sp)
 /* 14C8 */ or     $a0, $s0, $zero
 /* 14CC */ or     $a1, $s2, $zero
-/* 14D0 */ lw     $t9, GOT_func_80053750($gp)
+/* 14D0 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 14D4 */ or     $a2, $zero, $zero
 /* 14D8 */ jalr   $t9
 /* 14DC */ nop
@@ -1500,7 +1500,7 @@ glabel Skeetla_func_13C0
 /* 150C */ div.s  $f10, $f20, $f22
 .L1510:
 /* 1510 */ lwc1   $f4, 0xC($s0)
-/* 1514 */ lw     $t9, GOT_func_8005509C($gp)
+/* 1514 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 1518 */ addiu  $t8, $zero, 0x20
 /* 151C */ swc1   $f4, 0x108($sp)
 /* 1520 */ lwc1   $f6, 0x10($s0)
@@ -1607,7 +1607,7 @@ glabel Skeetla_func_13C0
 /* 16A4 */ lwc1   $f18, 0x14($s0)
 /* 16A8 */ sb     $t9, 0xD8($sp)
 /* 16AC */ mul.s  $f4, $f16, $f0
-/* 16B0 */ lw     $t9, GOT_func_8005509C($gp)
+/* 16B0 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 16B4 */ sw     $t0, 0x14($sp)
 /* 16B8 */ sw     $s2, 0x10($sp)
 /* 16BC */ swc1   $f8, 0xC4($sp)
@@ -1666,7 +1666,7 @@ glabel Skeetla_func_13C0
 /* 1784 */ swc1   $f10, 0x10C($sp)
 /* 1788 */ swc1   $f16, 0x110($sp)
 /* 178C */ lwc1   $f18, 0x24($s0)
-/* 1790 */ lw     $t9, GOT_func_80016708($gp)
+/* 1790 */ lw     $t9, GOT_vec3fNormalise($gp)
 /* 1794 */ or     $a0, $s3, $zero
 /* 1798 */ neg.s  $f4, $f18
 /* 179C */ swc1   $f4, 0xFC($sp)
@@ -1687,7 +1687,7 @@ glabel Skeetla_func_13C0
 /* 17D8 */ lw     $gp, 0x50($sp)
 /* 17DC */ mul.s  $f16, $f10, $f2
 /* 17E0 */ lwc1   $f10, 0x110($sp)
-/* 17E4 */ lw     $t9, GOT_func_8005509C($gp)
+/* 17E4 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 17E8 */ addiu  $t1, $zero, 0x3
 /* 17EC */ addiu  $t2, $zero, 0x20
 /* 17F0 */ add.s  $f8, $f4, $f6
@@ -1760,7 +1760,7 @@ glabel Skeetla_func_18D8
 /* 18EC */ or     $s0, $a1, $zero
 /* 18F0 */ sw     $ra, 0x1C($sp)
 /* 18F4 */ sw     $gp, 0x18($sp)
-/* 18F8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 18F8 */ lw     $t9, GOT_objMove($gp)
 /* 18FC */ lw     $a1, 0x24($a0)
 /* 1900 */ lw     $a2, 0x28($a0)
 /* 1904 */ lw     $a3, 0x2C($a0)
@@ -2292,7 +2292,7 @@ glabel Skeetla_func_18D8
 /* 2074 */ nop
 .L2078:
 /* 2078 */ sh     $zero, 0x0($a0)
-/* 207C */ lw     $t9, GOT_func_80016348($gp)
+/* 207C */ lw     $t9, GOT_arctan2Table($gp)
 /* 2080 */ lwc1   $f12, 0x2C($a0)
 /* 2084 */ lwc1   $f14, 0x28($a0)
 /* 2088 */ jalr   $t9
@@ -2306,7 +2306,7 @@ glabel Skeetla_func_18D8
 /* 20A8 */ sh     $t7, 0x4($a0)
 .L20AC:
 /* 20AC */ sh     $zero, 0x0($a0)
-/* 20B0 */ lw     $t9, GOT_func_80016348($gp)
+/* 20B0 */ lw     $t9, GOT_arctan2Table($gp)
 /* 20B4 */ lwc1   $f12, 0x2C($a0)
 /* 20B8 */ lwc1   $f14, 0x28($a0)
 /* 20BC */ jalr   $t9
@@ -2321,7 +2321,7 @@ glabel Skeetla_func_18D8
 .L20E0:
 /* 20E0 */ addiu  $s0, $zero, 0x4000
 /* 20E4 */ sh     $s0, 0x0($a0)
-/* 20E8 */ lw     $t9, GOT_func_80016348($gp)
+/* 20E8 */ lw     $t9, GOT_arctan2Table($gp)
 /* 20EC */ lwc1   $f12, 0x24($a0)
 /* 20F0 */ lwc1   $f14, 0x28($a0)
 /* 20F4 */ jalr   $t9
@@ -2336,7 +2336,7 @@ glabel Skeetla_func_18D8
 .L2118:
 /* 2118 */ addiu  $s0, $zero, 0x4000
 /* 211C */ sh     $s0, 0x0($a0)
-/* 2120 */ lw     $t9, GOT_func_80016348($gp)
+/* 2120 */ lw     $t9, GOT_arctan2Table($gp)
 /* 2124 */ lwc1   $f12, 0x24($a0)
 /* 2128 */ lwc1   $f14, 0x28($a0)
 /* 212C */ jalr   $t9
@@ -2348,7 +2348,7 @@ glabel Skeetla_func_18D8
 /* 2144 */ b      .L21B4
 /* 2148 */ sh     $s0, 0x4($a0)
 .L214C:
-/* 214C */ lw     $t9, GOT_func_80016348($gp)
+/* 214C */ lw     $t9, GOT_arctan2Table($gp)
 /* 2150 */ lwc1   $f12, 0x24($a0)
 /* 2154 */ lwc1   $f14, 0x2C($a0)
 /* 2158 */ jalr   $t9
@@ -2362,7 +2362,7 @@ glabel Skeetla_func_18D8
 /* 2178 */ b      .L21B4
 /* 217C */ sh     $zero, 0x4($a0)
 .L2180:
-/* 2180 */ lw     $t9, GOT_func_80016348($gp)
+/* 2180 */ lw     $t9, GOT_arctan2Table($gp)
 /* 2184 */ lwc1   $f12, 0x24($a0)
 /* 2188 */ lwc1   $f14, 0x2C($a0)
 /* 218C */ jalr   $t9
@@ -2421,7 +2421,7 @@ glabel Skeetla_func_21C8
 /* 2250 */ swc1   $f10, 0x2C($s0)
 /* 2254 */ swc1   $f16, 0x38($sp)
 /* 2258 */ lwc1   $f18, 0x10($s0)
-/* 225C */ lw     $t9, GOT_func_80053438($gp)
+/* 225C */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 2260 */ swc1   $f18, 0x3C($sp)
 /* 2264 */ lwc1   $f4, 0x14($s0)
 /* 2268 */ swc1   $f4, 0x40($sp)
@@ -2445,14 +2445,14 @@ glabel Skeetla_func_21C8
 /* 22B0 */ lw     $gp, 0x20($sp)
 /* 22B4 */ or     $a0, $s0, $zero
 /* 22B8 */ addiu  $a1, $sp, 0x44
-/* 22BC */ lw     $t9, GOT_func_80053750($gp)
+/* 22BC */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 22C0 */ or     $a2, $zero, $zero
 /* 22C4 */ jalr   $t9
 /* 22C8 */ nop
 /* 22CC */ lw     $gp, 0x20($sp)
 /* 22D0 */ addiu  $t9, $zero, 0x20
 /* 22D4 */ sw     $t9, 0x14($sp)
-/* 22D8 */ lw     $t9, GOT_func_8005509C($gp)
+/* 22D8 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 22DC */ addiu  $t8, $sp, 0x5C
 /* 22E0 */ sw     $t8, 0x10($sp)
 /* 22E4 */ or     $a0, $s0, $zero
@@ -2551,12 +2551,12 @@ glabel Skeetla_func_23E8
 /* 2434 */ or     $a0, $s0, $zero
 /* 2438 */ lwc1   $f4, %lo(ro_58)($at)
 /* 243C */ swc1   $f4, 0x60($s1)
-/* 2440 */ lw     $t9, GOT_func_8002674C($gp)
+/* 2440 */ lw     $t9, GOT_objHitsOn($gp)
 /* 2444 */ jalr   $t9
 /* 2448 */ nop
 /* 244C */ lw     $gp, 0x20($sp)
 /* 2450 */ lh     $a0, 0x0($s0)
-/* 2454 */ lw     $t9, GOT_func_800162F8($gp)
+/* 2454 */ lw     $t9, GOT_sinTable($gp)
 /* 2458 */ jalr   $t9
 /* 245C */ nop
 /* 2460 */ lwc1   $f6, 0x60($s1)
@@ -2584,14 +2584,14 @@ glabel Skeetla_func_23E8
 /* 24B8 */ lw     $t8, 0x0($s2)
 /* 24BC */ or     $t9, $t8, $at
 /* 24C0 */ sw     $t9, 0x0($s2)
-/* 24C4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 24C4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 24C8 */ jalr   $t9
 /* 24CC */ nop
 /* 24D0 */ mtc1   $zero, $f8
 /* 24D4 */ lw     $gp, 0x20($sp)
 /* 24D8 */ swc1   $f8, 0x44($s1)
 .L24DC:
-/* 24DC */ lw     $t9, GOT_func_80026128($gp)
+/* 24DC */ lw     $t9, GOT_objSetAttack($gp)
 /* 24E0 */ or     $a0, $s0, $zero
 /* 24E4 */ addiu  $a1, $zero, 0x9
 /* 24E8 */ addiu  $a2, $zero, 0x1
@@ -2605,7 +2605,7 @@ glabel Skeetla_func_23E8
 /* 2508 */ addiu  $t2, $zero, 0x1
 /* 250C */ or     $a0, $s0, $zero
 /* 2510 */ sb     $t2, 0x5E($t3)
-/* 2514 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 2514 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 2518 */ jalr   $t9
 /* 251C */ nop
 /* 2520 */ lw     $gp, 0x20($sp)
@@ -2651,7 +2651,7 @@ glabel Skeetla_func_2594
 /* 25B4 */ sw     $s0, 0x20($sp)
 /* 25B8 */ sw     $a1, 0x54($sp)
 /* 25BC */ sw     $a2, 0x58($sp)
-/* 25C0 */ lw     $t9, GOT_func_80023914($gp)
+/* 25C0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 25C4 */ lw     $v0, 0xB8($s1)
 /* 25C8 */ jalr   $t9
 /* 25CC */ lw     $s0, 0x3F4($v0)
@@ -2667,13 +2667,13 @@ glabel Skeetla_func_2594
 /* 25F4 */ or     $a0, $s1, $zero
 /* 25F8 */ lwc1   $f4, %lo(ro_5C)($at)
 /* 25FC */ swc1   $f4, 0x60($s0)
-/* 2600 */ lw     $t9, GOT_func_8002674C($gp)
+/* 2600 */ lw     $t9, GOT_objHitsOn($gp)
 /* 2604 */ sw     $v0, 0x44($sp)
 /* 2608 */ jalr   $t9
 /* 260C */ nop
 /* 2610 */ lw     $gp, 0x28($sp)
 /* 2614 */ lh     $a0, 0x0($s1)
-/* 2618 */ lw     $t9, GOT_func_800162F8($gp)
+/* 2618 */ lw     $t9, GOT_sinTable($gp)
 /* 261C */ jalr   $t9
 /* 2620 */ nop
 /* 2624 */ lwc1   $f6, 0x60($s0)
@@ -2702,7 +2702,7 @@ glabel Skeetla_func_2594
 /* 2680 */ lw     $t9, 0x0($v0)
 /* 2684 */ or     $t1, $t9, $at
 /* 2688 */ sw     $t1, 0x0($v0)
-/* 268C */ lw     $t9, GOT_func_80023D30($gp)
+/* 268C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2690 */ jalr   $t9
 /* 2694 */ nop
 /* 2698 */ lw     $gp, 0x28($sp)
@@ -2711,7 +2711,7 @@ glabel Skeetla_func_2594
 /* 26A4 */ lwc1   $f8, %lo(ro_60)($at)
 /* 26A8 */ swc1   $f8, 0x44($s0)
 .L26AC:
-/* 26AC */ lw     $t9, GOT_func_80026128($gp)
+/* 26AC */ lw     $t9, GOT_objSetAttack($gp)
 /* 26B0 */ or     $a0, $s1, $zero
 /* 26B4 */ addiu  $a1, $zero, 0x9
 /* 26B8 */ addiu  $a2, $zero, 0x1
@@ -2726,7 +2726,7 @@ glabel Skeetla_func_2594
 /* 26DC */ addiu  $t4, $zero, 0x1
 /* 26E0 */ or     $a0, $s1, $zero
 /* 26E4 */ sb     $t4, 0x5E($t5)
-/* 26E8 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 26E8 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 26EC */ jalr   $t9
 /* 26F0 */ nop
 /* 26F4 */ lw     $gp, 0x28($sp)
@@ -2821,7 +2821,7 @@ glabel Skeetla_func_2594
 /* 2844 */ swc1   $f10, 0x40($sp)
 /* 2848 */ lwc1   $f16, 0x10($t0)
 /* 284C */ lw     $at, GOT_ro($gp)
-/* 2850 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2850 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2854 */ sub.s  $f4, $f16, $f18
 /* 2858 */ lwc1   $f8, %lo(ro_64)($at)
 /* 285C */ addiu  $a0, $zero, 0x698
@@ -2950,7 +2950,7 @@ glabel Skeetla_func_2A10
 /* 2A2C */ sw     $a1, 0x4C($sp)
 /* 2A30 */ sw     $a2, 0x50($sp)
 /* 2A34 */ lw     $v0, 0xB8($a0)
-/* 2A38 */ lw     $t9, GOT_func_80023914($gp)
+/* 2A38 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 2A3C */ lw     $s0, 0x3F4($v0)
 /* 2A40 */ jalr   $t9
 /* 2A44 */ sw     $a0, 0x48($sp)
@@ -3124,7 +3124,7 @@ glabel Skeetla_func_2C38
 /* 2CBC */ swc1   $f6, 0x24($s0)
 /* 2CC0 */ swc1   $f16, 0x28($s0)
 /* 2CC4 */ swc1   $f4, 0x2C($s0)
-/* 2CC8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2CC8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2CCC */ addiu  $a1, $zero, 0x3
 /* 2CD0 */ addiu  $a2, $zero, 0x0
 /* 2CD4 */ jalr   $t9
@@ -3161,7 +3161,7 @@ glabel Skeetla_func_2C38
 /* 2D4C */ swc1   $f8, 0x28($s0)
 /* 2D50 */ lw     $a2, 0x28($s0)
 /* 2D54 */ swc1   $f16, 0x2C($s0)
-/* 2D58 */ lw     $t9, GOT_func_800239C0($gp)
+/* 2D58 */ lw     $t9, GOT_objMove($gp)
 /* 2D5C */ lw     $a3, 0x2C($s0)
 /* 2D60 */ sw     $v1, 0x28($sp)
 /* 2D64 */ jalr   $t9
@@ -3253,14 +3253,14 @@ glabel Skeetla_func_2C38
 /* 2EA4 */ nop
 /* 2EA8 */ bc1fl  .L2EE8
 /* 2EAC */ mtc1   $at, $f4
-/* 2EB0 */ lw     $t9, GOT_func_80031700($gp)
+/* 2EB0 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 2EB4 */ or     $a2, $s0, $zero
 /* 2EB8 */ lui    $a3, 0xE
 /* 2EBC */ jalr   $t9
 /* 2EC0 */ sw     $s0, 0x10($sp)
 /* 2EC4 */ lw     $gp, 0x20($sp)
 /* 2EC8 */ or     $a0, $s0, $zero
-/* 2ECC */ lw     $t9, GOT_func_80022338($gp)
+/* 2ECC */ lw     $t9, GOT_objDelete($gp)
 /* 2ED0 */ jalr   $t9
 /* 2ED4 */ nop
 /* 2ED8 */ lw     $gp, 0x20($sp)
@@ -3323,7 +3323,7 @@ glabel Skeetla_func_2F1C
 /* 2FAC */ lw     $gp, 0x20($sp)
 /* 2FB0 */ lw     $t2, 0x2C($sp)
 /* 2FB4 */ addiu  $a1, $zero, 0x1
-/* 2FB8 */ lw     $t9, GOT_func_80014670($gp)
+/* 2FB8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2FBC */ lh     $a0, 0x39C($t2)
 /* 2FC0 */ jalr   $t9
 /* 2FC4 */ nop

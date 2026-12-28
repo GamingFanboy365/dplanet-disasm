@@ -15,8 +15,8 @@ dll_export CClevcontrol_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
 got_import gDLL_gameplay, 0x18
 dll_gp_relocs
     .word CClevcontrol_setup
@@ -48,14 +48,14 @@ glabel CClevcontrol_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ lw     $t6, 0xB8($s0)
 /* 0048 */ addiu  $a0, $zero, 0x2C5
 /* 004C */ jalr   $t9
 /* 0050 */ sw     $t6, 0x24($sp)
 /* 0054 */ bnez   $v0, .L78
 /* 0058 */ lw     $gp, 0x18($sp)
-/* 005C */ lw     $t9, GOT_func_80014670($gp)
+/* 005C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0060 */ addiu  $a0, $zero, 0x46E
 /* 0064 */ addiu  $a1, $zero, 0x2
 /* 0068 */ jalr   $t9
@@ -67,13 +67,13 @@ glabel CClevcontrol_setup
 /* 007C */ addiu  $t7, $zero, 0x1
 /* 0080 */ sb     $t7, 0x0($t8)
 .L84:
-/* 0084 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0084 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0088 */ addiu  $a0, $zero, 0x393
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ beqz   $v0, .L104
 /* 0098 */ lw     $gp, 0x18($sp)
-/* 009C */ lw     $t9, GOT_func_800147EC($gp)
+/* 009C */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A0 */ addiu  $a0, $zero, 0x615
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
@@ -126,7 +126,7 @@ glabel CClevcontrol_control
 /* 0154 */ lbu    $t7, 0x1($s1)
 /* 0158 */ beqz   $t7, .L204
 /* 015C */ nop
-/* 0160 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0160 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0164 */ addiu  $a0, $zero, 0x2C5
 /* 0168 */ jalr   $t9
 /* 016C */ nop

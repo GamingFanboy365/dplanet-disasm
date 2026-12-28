@@ -15,15 +15,15 @@ dll_export CCkrazoaTablet_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80032538, 0x14
-got_import func_80031238, 0x18
+got_import bitTableGet, 0x10
+got_import objIsActivated, 0x14
+got_import objFindNearestInGroup, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80014670, 0x20
-got_import func_800149AC, 0x24
-got_import func_80014930, 0x28
+got_import bitTableSet, 0x20
+got_import bitTableDecrement, 0x24
+got_import bitTableIncrement, 0x28
 got_import D_8008C958, 0x2C
-got_import func_800348A0, 0x30
+got_import objFindTexture, 0x30
 dll_gp_relocs
     .word CCkrazoaTablet_setup
     .word CCkrazoaTablet_control
@@ -66,7 +66,7 @@ glabel CCkrazoaTablet_setup
 /* 0058 */ lb     $t9, 0x18($a1)
 /* 005C */ sll    $t0, $t9, 8
 /* 0060 */ sh     $t0, 0x0($a2)
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ lh     $a0, 0x1E($a1)
 /* 006C */ sw     $a2, 0x28($sp)
 /* 0070 */ jalr   $t9
@@ -113,7 +113,7 @@ glabel CCkrazoaTablet_control
 /* 0100 */ andi   $t8, $t7, 0x2
 /* 0104 */ bnel   $t8, $zero, .L1AC
 /* 0108 */ lw     $ra, 0x1C($sp)
-/* 010C */ lw     $t9, GOT_func_800147EC($gp)
+/* 010C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0110 */ addiu  $a0, $zero, 0x3A9
 /* 0114 */ sw     $a1, 0x20($sp)
 /* 0118 */ jalr   $t9
@@ -129,13 +129,13 @@ glabel CCkrazoaTablet_control
 /* 0140 */ b      .L1A8
 /* 0144 */ sb     $t2, 0xAF($s0)
 .L148:
-/* 0148 */ lw     $t9, GOT_func_80032538($gp)
+/* 0148 */ lw     $t9, GOT_objIsActivated($gp)
 /* 014C */ or     $a0, $s0, $zero
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ beqz   $v0, .L1A8
 /* 015C */ lw     $gp, 0x18($sp)
-/* 0160 */ lw     $t9, GOT_func_80031238($gp)
+/* 0160 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0164 */ addiu  $a0, $zero, 0x11
 /* 0168 */ or     $a1, $s0, $zero
 /* 016C */ jalr   $t9
@@ -247,14 +247,14 @@ glabel CCkrazoaTablet_func_214
 /* 02C4 */ b      .L3AC
 /* 02C8 */ addu   $v1, $a0, $s0
 .L2CC:
-/* 02CC */ lw     $t9, GOT_func_80014670($gp)
+/* 02CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02D0 */ lh     $a0, 0x1E($s4)
 /* 02D4 */ addiu  $a1, $zero, 0x1
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
 /* 02E0 */ lw     $gp, 0x44($sp)
 /* 02E4 */ addiu  $a0, $zero, 0x23B
-/* 02E8 */ lw     $t9, GOT_func_800149AC($gp)
+/* 02E8 */ lw     $t9, GOT_bitTableDecrement($gp)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lbu    $t6, 0xAF($s2)
@@ -276,7 +276,7 @@ glabel CCkrazoaTablet_func_214
 /* 0334 */ addiu  $a1, $zero, 0x1
 /* 0338 */ ori    $t1, $t0, 0x4
 /* 033C */ sb     $t1, 0x9D($s0)
-/* 0340 */ lw     $t9, GOT_func_80014670($gp)
+/* 0340 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0344 */ jalr   $t9
 /* 0348 */ nop
 /* 034C */ lw     $gp, 0x44($sp)
@@ -285,14 +285,14 @@ glabel CCkrazoaTablet_func_214
 /* 0354 */ b      .L3AC
 /* 0358 */ addu   $v1, $a0, $s0
 .L35C:
-/* 035C */ lw     $t9, GOT_func_80014670($gp)
+/* 035C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0360 */ lh     $a0, 0x1E($s4)
 /* 0364 */ or     $a1, $zero, $zero
 /* 0368 */ jalr   $t9
 /* 036C */ nop
 /* 0370 */ lw     $gp, 0x44($sp)
 /* 0374 */ addiu  $a0, $zero, 0x23B
-/* 0378 */ lw     $t9, GOT_func_80014930($gp)
+/* 0378 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lbu    $t2, 0xAF($s2)
@@ -334,25 +334,25 @@ glabel CCkrazoaTablet_func_3F8
 /* 0404 */ addiu  $sp, $sp, -0x20
 /* 0408 */ sw     $ra, 0x1C($sp)
 /* 040C */ sw     $gp, 0x18($sp)
-/* 0410 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0410 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0414 */ addiu  $a0, $zero, 0x3A9
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ bnez   $v0, .L478
 /* 0424 */ lw     $gp, 0x18($sp)
-/* 0428 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0428 */ lw     $t9, GOT_bitTableGet($gp)
 /* 042C */ addiu  $a0, $zero, 0x238
 /* 0430 */ jalr   $t9
 /* 0434 */ nop
 /* 0438 */ beqz   $v0, .L478
 /* 043C */ lw     $gp, 0x18($sp)
-/* 0440 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0440 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0444 */ addiu  $a0, $zero, 0x239
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ beqz   $v0, .L478
 /* 0454 */ lw     $gp, 0x18($sp)
-/* 0458 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0458 */ lw     $t9, GOT_bitTableGet($gp)
 /* 045C */ addiu  $a0, $zero, 0x23A
 /* 0460 */ jalr   $t9
 /* 0464 */ nop
@@ -419,7 +419,7 @@ glabel CCkrazoaTablet_func_48C
 /* 0544 */ nop
 /* 0548 */ swc1   $f0, 0x4($a3)
 .L54C:
-/* 054C */ lw     $t9, GOT_func_800348A0($gp)
+/* 054C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0550 */ or     $a1, $zero, $zero
 /* 0554 */ or     $a2, $zero, $zero
 /* 0558 */ jalr   $t9

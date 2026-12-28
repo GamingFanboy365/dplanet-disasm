@@ -17,11 +17,11 @@ dll_export CFAttractor_func_1B4  # 8
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_8004B984, 0x14
-got_import func_80035000, 0x18
-got_import func_80031080, 0x1C
-got_import func_80023914, 0x20
+got_import objAddToGroup, 0x10
+got_import mapSaveObjectPosition, 0x14
+got_import objDrawModel, 0x18
+got_import objRemoveFromGroup, 0x1C
+got_import objGetPlayer, 0x20
 got_import atan2s, 0x24
 dll_gp_relocs
     .word CFAttractor_setup
@@ -55,7 +55,7 @@ glabel CFAttractor_setup
 /* 0030 */ sw     $a0, 0x20($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0040 */ lw     $a0, 0x20($sp)
 /* 0044 */ addiu  $a1, $zero, 0x20
 /* 0048 */ jalr   $t9
@@ -80,7 +80,7 @@ glabel CFAttractor_control
 /* 0088 */ or     $s0, $a0, $zero
 /* 008C */ sw     $ra, 0x24($sp)
 /* 0090 */ sw     $gp, 0x20($sp)
-/* 0094 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0094 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0098 */ lwc1   $f4, 0x14($s0)
 /* 009C */ lw     $a0, 0x4C($s0)
 /* 00A0 */ lb     $a1, 0xAC($s0)
@@ -114,7 +114,7 @@ glabel CFAttractor_print
 /* 00F8 */ lui    $at, 0x3F80
 /* 00FC */ beql   $t6, $zero, .L120
 /* 0100 */ lw     $ra, 0x24($sp)
-/* 0104 */ lw     $t9, GOT_func_80035000($gp)
+/* 0104 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0108 */ mtc1   $at, $f18
 /* 010C */ sw     $t7, 0x10($sp)
 /* 0110 */ jalr   $t9
@@ -135,7 +135,7 @@ glabel CFAttractor_free
 /* 013C */ sw     $ra, 0x1C($sp)
 /* 0140 */ sw     $gp, 0x18($sp)
 /* 0144 */ sw     $a1, 0x24($sp)
-/* 0148 */ lw     $t9, GOT_func_80031080($gp)
+/* 0148 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 014C */ addiu  $a1, $zero, 0x20
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
@@ -199,7 +199,7 @@ glabel CFAttractor_func_1B4
 /* 0204 */ b      .L26C
 /* 0208 */ or     $a3, $a2, $zero
 .L20C:
-/* 020C */ lw     $t9, GOT_func_80023914($gp)
+/* 020C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0210 */ sw     $a2, 0x20($sp)
 /* 0214 */ jalr   $t9
 /* 0218 */ nop

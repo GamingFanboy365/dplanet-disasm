@@ -15,11 +15,11 @@ dll_export BlownUpTarget_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026940, 0x10
-got_import func_800147EC, 0x14
+got_import objSetHitRadius, 0x10
+got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
-got_import func_80014670, 0x1C
-got_import func_80025F40, 0x20
+got_import bitTableSet, 0x1C
+got_import objGetHit, 0x20
 dll_gp_relocs
     .word BlownUpTarget_setup
     .word BlownUpTarget_control
@@ -79,7 +79,7 @@ glabel BlownUpTarget_setup
 /* 00A0 */ swc1   $f4, 0x8($a0)
 /* 00A4 */ lbu    $t1, 0x90($v0)
 /* 00A8 */ lbu    $t0, 0x1D($a2)
-/* 00AC */ lw     $t9, GOT_func_80026940($gp)
+/* 00AC */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 00B0 */ sw     $a2, 0x2C($sp)
 /* 00B4 */ multu  $t0, $t1
 /* 00B8 */ mflo   $a1
@@ -93,7 +93,7 @@ glabel BlownUpTarget_setup
 /* 00D4 */ sra    $a1, $t3, 16
 /* 00D8 */ lw     $gp, 0x18($sp)
 /* 00DC */ lw     $a2, 0x2C($sp)
-/* 00E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E4 */ lh     $a0, 0x18($a2)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
@@ -121,7 +121,7 @@ glabel BlownUpTarget_control
 /* 0138 */ lbu    $t7, 0x0($s0)
 /* 013C */ beql   $t7, $zero, .L164
 /* 0140 */ lhu    $v0, 0x2($s0)
-/* 0144 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0144 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0148 */ lh     $a0, 0x18($s1)
 /* 014C */ jalr   $t9
 /* 0150 */ nop
@@ -140,7 +140,7 @@ glabel BlownUpTarget_control
 /* 017C */ bnez   $at, .L1A4
 /* 0180 */ subu   $t8, $a0, $v1
 /* 0184 */ sh     $zero, 0x2($s0)
-/* 0188 */ lw     $t9, GOT_func_80014670($gp)
+/* 0188 */ lw     $t9, GOT_bitTableSet($gp)
 /* 018C */ lh     $a0, 0x18($s1)
 /* 0190 */ or     $a1, $zero, $zero
 /* 0194 */ jalr   $t9
@@ -150,7 +150,7 @@ glabel BlownUpTarget_control
 .L1A4:
 /* 01A4 */ sh     $t8, 0x2($s0)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 01A8 */ lw     $t9, GOT_objGetHit($gp)
 /* 01AC */ lw     $a0, 0x28($sp)
 /* 01B0 */ or     $a1, $zero, $zero
 /* 01B4 */ or     $a2, $zero, $zero
@@ -168,7 +168,7 @@ glabel BlownUpTarget_control
 /* 01E4 */ bnel   $t0, $at, .L2F0
 /* 01E8 */ lw     $ra, 0x24($sp)
 /* 01EC */ sb     $zero, 0x0($s0)
-/* 01F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F4 */ lh     $a0, 0x18($s1)
 /* 01F8 */ or     $a1, $zero, $zero
 /* 01FC */ jalr   $t9
@@ -177,7 +177,7 @@ glabel BlownUpTarget_control
 /* 0208 */ lw     $gp, 0x20($sp)
 /* 020C */ sb     $t1, 0x0($s0)
 .L210:
-/* 0210 */ lw     $t9, GOT_func_80014670($gp)
+/* 0210 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0214 */ lh     $a0, 0x18($s1)
 /* 0218 */ addiu  $a1, $zero, 0x1
 /* 021C */ jalr   $t9

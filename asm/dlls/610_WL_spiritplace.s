@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
 got_import mathRnd, 0x1C
-got_import func_80023914, 0x20
-got_import func_8001621C, 0x24
-got_import func_80035000, 0x28
+got_import objGetPlayer, 0x20
+got_import vec3fDistance, 0x24
+got_import objDrawModel, 0x28
 got_import dllFree, 0x2C
 dll_gp_relocs
     .word WL_spiritplace_setup
@@ -130,7 +130,7 @@ glabel WL_spiritplace_control
 /* 0148 */ sw     $ra, 0x2C($sp)
 /* 014C */ sw     $gp, 0x28($sp)
 /* 0150 */ sw     $s0, 0x20($sp)
-/* 0154 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0154 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0158 */ lw     $s0, 0xB8($s1)
 /* 015C */ addiu  $a0, $zero, 0x227
 /* 0160 */ jalr   $t9
@@ -247,7 +247,7 @@ glabel WL_spiritplace_control
 /* 030C */ b      .L478
 /* 0310 */ sh     $t2, 0x4($s0)
 .L314:
-/* 0314 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0314 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0318 */ addiu  $a0, $zero, 0x227
 /* 031C */ jalr   $t9
 /* 0320 */ nop
@@ -291,7 +291,7 @@ glabel WL_spiritplace_control
 /* 03B4 */ b      .L478
 /* 03B8 */ sh     $t0, 0x4($s0)
 .L3BC:
-/* 03BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 03C0 */ lh     $a0, 0xA($s0)
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
@@ -308,13 +308,13 @@ glabel WL_spiritplace_control
 /* 03F4 */ addiu  $at, $zero, 0x2
 /* 03F8 */ bne    $v0, $at, .L478
 /* 03FC */ lw     $gp, 0x28($sp)
-/* 0400 */ lw     $t9, GOT_func_80023914($gp)
+/* 0400 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x28($sp)
 /* 0410 */ addiu  $a0, $v0, 0x18
 /* 0414 */ addiu  $a1, $s1, 0x18
-/* 0418 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0418 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 041C */ jalr   $t9
 /* 0420 */ nop
 /* 0424 */ lui    $at, 0x42B4
@@ -339,7 +339,7 @@ glabel WL_spiritplace_control
 /* 0470 */ nop
 /* 0474 */ lw     $gp, 0x28($sp)
 .L478:
-/* 0478 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0478 */ lw     $t9, GOT_bitTableGet($gp)
 /* 047C */ lh     $a0, 0x8($s0)
 /* 0480 */ jalr   $t9
 /* 0484 */ nop
@@ -378,7 +378,7 @@ glabel WL_spiritplace_print
 /* 04E8 */ lui    $at, 0x3F80
 /* 04EC */ beql   $t6, $zero, .L510
 /* 04F0 */ lw     $ra, 0x24($sp)
-/* 04F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 04F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04F8 */ mtc1   $at, $f18
 /* 04FC */ sw     $t7, 0x10($sp)
 /* 0500 */ jalr   $t9

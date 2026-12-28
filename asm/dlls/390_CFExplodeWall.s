@@ -15,18 +15,18 @@ dll_export CFExplodeWall_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80014670, 0x1C
-got_import func_80022338, 0x20
-got_import func_80031080, 0x24
+got_import bitTableSet, 0x1C
+got_import objDelete, 0x20
+got_import objRemoveFromGroup, 0x24
 got_import vec3fRotate, 0x28
 got_import sqrtf, 0x2C
-got_import func_8007F220, 0x30
+got_import guNormalize, 0x30
 got_import mathRnd, 0x34
-got_import func_800233F4, 0x38
-got_import func_800213EC, 0x3C
+got_import objNewPlacement, 0x38
+got_import objCreate, 0x3C
 dll_gp_relocs
     .word CFExplodeWall_setup
     .word CFExplodeWall_control
@@ -61,7 +61,7 @@ glabel CFExplodeWall_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ or     $a0, $a2, $zero
 /* 0048 */ addiu  $a1, $zero, 0x23
 /* 004C */ sw     $a2, 0x28($sp)
@@ -100,7 +100,7 @@ glabel CFExplodeWall_setup
 /* 00C4 */ sh     $t8, 0x2($a2)
 /* 00C8 */ lh     $t9, 0x1E($a3)
 /* 00CC */ sh     $t9, 0x4($a2)
-/* 00D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D4 */ lh     $a0, 0x3E($a3)
 /* 00D8 */ sw     $a1, 0x24($sp)
 /* 00DC */ jalr   $t9
@@ -142,7 +142,7 @@ glabel CFExplodeWall_control
 /* 015C */ lw     $ra, 0x4C($sp)
 /* 0160 */ bnez   $v0, .L1F8
 /* 0164 */ or     $s2, $zero, $zero
-/* 0168 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0168 */ lw     $t9, GOT_bitTableGet($gp)
 /* 016C */ lh     $a0, 0x40($s4)
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -196,21 +196,21 @@ glabel CFExplodeWall_control
 /* 0228 */ lw     $gp, 0x44($sp)
 /* 022C */ bnel   $v0, $s6, .L2D8
 /* 0230 */ addiu  $s2, $s2, 0x1
-/* 0234 */ lw     $t9, GOT_func_80014670($gp)
+/* 0234 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0238 */ lh     $a0, 0x3E($s4)
 /* 023C */ addiu  $a1, $zero, 0x1
 /* 0240 */ jalr   $t9
 /* 0244 */ nop
 /* 0248 */ lw     $gp, 0x44($sp)
 /* 024C */ lw     $a0, 0x690($s1)
-/* 0250 */ lw     $t9, GOT_func_80022338($gp)
+/* 0250 */ lw     $t9, GOT_objDelete($gp)
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $gp, 0x44($sp)
 /* 0260 */ b      .L2D4
 /* 0264 */ sw     $zero, 0x690($s1)
 .L268:
-/* 0268 */ lw     $t9, GOT_func_80014670($gp)
+/* 0268 */ lw     $t9, GOT_bitTableSet($gp)
 /* 026C */ lh     $a0, 0x3E($s4)
 /* 0270 */ addiu  $a1, $zero, 0x1
 /* 0274 */ jalr   $t9
@@ -283,7 +283,7 @@ glabel CFExplodeWall_free
 /* 034C */ sw     $ra, 0x24($sp)
 /* 0350 */ sw     $gp, 0x20($sp)
 /* 0354 */ sw     $s1, 0x1C($sp)
-/* 0358 */ lw     $t9, GOT_func_80031080($gp)
+/* 0358 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 035C */ lw     $t6, 0xB8($a0)
 /* 0360 */ addiu  $a1, $zero, 0x23
 /* 0364 */ jalr   $t9
@@ -298,7 +298,7 @@ glabel CFExplodeWall_free
 /* 0384 */ lw     $a0, 0x690($s1)
 /* 0388 */ beql   $a0, $zero, .L3A4
 /* 038C */ addiu  $s0, $s0, 0x4
-/* 0390 */ lw     $t9, GOT_func_80022338($gp)
+/* 0390 */ lw     $t9, GOT_objDelete($gp)
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x20($sp)
@@ -428,7 +428,7 @@ glabel CFExplodeWall_func_3E8
 /* 0564 */ bc1tl  .L590
 /* 0568 */ lwc1   $f10, 0x44($sp)
 .L56C:
-/* 056C */ lw     $t9, GOT_func_8007F220($gp)
+/* 056C */ lw     $t9, GOT_guNormalize($gp)
 /* 0570 */ addiu  $a0, $sp, 0x44
 /* 0574 */ addiu  $a1, $sp, 0x40
 /* 0578 */ addiu  $a2, $sp, 0x3C
@@ -852,7 +852,7 @@ glabel CFExplodeWall_func_884
 /* 0B8C */ lw     $gp, 0x3C($sp)
 /* 0B90 */ addiu  $t1, $zero, 0xFF
 /* 0B94 */ sb     $t1, 0x6B($s0)
-/* 0B98 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B98 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B9C */ lw     $t2, 0x4C($sp)
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ lh     $a0, 0x3E($t2)
@@ -882,7 +882,7 @@ glabel CFExplodeWall_func_884
 /* 0BFC */ bnez   $at, .LA34
 /* 0C00 */ addiu  $s5, $s5, 0x4
 .LC04:
-/* 0C04 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C04 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C08 */ lw     $t5, 0x4C($sp)
 /* 0C0C */ jalr   $t9
 /* 0C10 */ lh     $a0, 0x3E($t5)
@@ -921,7 +921,7 @@ glabel CFExplodeWall_func_C60
 /* 0C80 */ sw     $a0, 0x28($sp)
 /* 0C84 */ sw     $a1, 0x2C($sp)
 /* 0C88 */ sw     $a3, 0x34($sp)
-/* 0C8C */ lw     $t9, GOT_func_800233F4($gp)
+/* 0C8C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0C90 */ addiu  $a0, $zero, 0x44
 /* 0C94 */ lw     $a1, 0x2C($sp)
 /* 0C98 */ jalr   $t9
@@ -1067,7 +1067,7 @@ glabel CFExplodeWall_func_C60
 /* 0EBC */ mfc1   $t2, $f4
 /* 0EC0 */ nop
 /* 0EC4 */ sh     $t2, 0x3A($a0)
-/* 0EC8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0EC8 */ lw     $t9, GOT_objCreate($gp)
 /* 0ECC */ sw     $zero, 0x10($sp)
 /* 0ED0 */ jalr   $t9
 /* 0ED4 */ nop

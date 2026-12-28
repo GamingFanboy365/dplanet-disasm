@@ -19,19 +19,19 @@ got_import func_800267A4, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80022338, 0x20
+got_import objDelete, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
-got_import func_800239C0, 0x2C
-got_import func_800588D4, 0x30
-got_import func_80026128, 0x34
-got_import func_8002674C, 0x38
-got_import func_80023914, 0x3C
+got_import objMove, 0x2C
+got_import hitTrackHeightBelow, 0x30
+got_import objSetAttack, 0x34
+got_import objHitsOn, 0x38
+got_import objGetPlayer, 0x3C
 got_import func_8002394C, 0x40
-got_import func_800013BC, 0x44
-got_import func_80003B70, 0x48
+got_import camEnableShakeOffset, 0x44
+got_import camSetShake, 0x48
 got_import gDLL_partfx, 0x4C
-got_import func_80035000, 0x50
+got_import objDrawModel, 0x50
 got_import func_800013D0, 0x54
 dll_gp_relocs
     .word KamerianAcid_setup
@@ -133,7 +133,7 @@ glabel KamerianAcid_control
 /* 0130 */ nop
 .L134:
 /* 0134 */ sb     $zero, 0x36($s2)
-/* 0138 */ lw     $t9, GOT_func_80022338($gp)
+/* 0138 */ lw     $t9, GOT_objDelete($gp)
 /* 013C */ or     $a0, $s2, $zero
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
@@ -182,7 +182,7 @@ glabel KamerianAcid_control
 /* 01E8 */ lwc1   $f6, 0x28($s2)
 /* 01EC */ lwc1   $f16, 0x2C($s2)
 /* 01F0 */ mul.s  $f8, $f4, $f0
-/* 01F4 */ lw     $t9, GOT_func_800239C0($gp)
+/* 01F4 */ lw     $t9, GOT_objMove($gp)
 /* 01F8 */ or     $a0, $s2, $zero
 /* 01FC */ mul.s  $f10, $f6, $f0
 /* 0200 */ nop
@@ -199,7 +199,7 @@ glabel KamerianAcid_control
 /* 022C */ lwc1   $f8, 0x14($s2)
 /* 0230 */ or     $a0, $s2, $zero
 /* 0234 */ swc1   $f8, 0x28($s0)
-/* 0238 */ lw     $t9, GOT_func_800588D4($gp)
+/* 0238 */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 023C */ lw     $a3, 0x14($s2)
 /* 0240 */ lw     $a2, 0x10($s2)
 /* 0244 */ lw     $a1, 0xC($s2)
@@ -213,7 +213,7 @@ glabel KamerianAcid_control
 /* 0264 */ sub.s  $f16, $f6, $f10
 /* 0268 */ swc1   $f16, 0x24($s0)
 .L26C:
-/* 026C */ lw     $t9, GOT_func_80026128($gp)
+/* 026C */ lw     $t9, GOT_objSetAttack($gp)
 /* 0270 */ or     $a0, $s2, $zero
 /* 0274 */ addiu  $a1, $zero, 0xA
 /* 0278 */ addiu  $a2, $zero, 0x1
@@ -221,7 +221,7 @@ glabel KamerianAcid_control
 /* 0280 */ or     $a3, $zero, $zero
 /* 0284 */ lw     $gp, 0x30($sp)
 /* 0288 */ or     $a0, $s2, $zero
-/* 028C */ lw     $t9, GOT_func_8002674C($gp)
+/* 028C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $t3, 0x54($s2)
@@ -229,7 +229,7 @@ glabel KamerianAcid_control
 /* 02A0 */ lw     $t4, 0x48($t3)
 /* 02A4 */ beqz   $t4, .L3B8
 /* 02A8 */ nop
-/* 02AC */ lw     $t9, GOT_func_80023914($gp)
+/* 02AC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ lw     $t5, 0x54($s2)
@@ -246,13 +246,13 @@ glabel KamerianAcid_control
 /* 02E4 */ bne    $v0, $t8, .L3B8
 /* 02E8 */ nop
 .L2EC:
-/* 02EC */ lw     $t9, GOT_func_800013BC($gp)
+/* 02EC */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x30($sp)
 /* 02FC */ lui    $at, 0x3F80
 /* 0300 */ mtc1   $at, $f12
-/* 0304 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0304 */ lw     $t9, GOT_camSetShake($gp)
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ lw     $gp, 0x30($sp)
@@ -402,7 +402,7 @@ glabel KamerianAcid_print
 /* 0524 */ lui    $at, 0x3F80
 /* 0528 */ beql   $t6, $zero, .L54C
 /* 052C */ lw     $ra, 0x24($sp)
-/* 0530 */ lw     $t9, GOT_func_80035000($gp)
+/* 0530 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0534 */ mtc1   $at, $f18
 /* 0538 */ sw     $t7, 0x10($sp)
 /* 053C */ jalr   $t9

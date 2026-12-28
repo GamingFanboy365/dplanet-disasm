@@ -15,26 +15,26 @@ dll_export CRSnowClaw_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80022274, 0x10
-got_import func_800311E4, 0x14
-got_import func_800147EC, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001621C, 0x20
-got_import func_80025F40, 0x24
+got_import objListRemove, 0x10
+got_import objGetGroup, 0x14
+got_import bitTableGet, 0x18
+got_import objGetPlayer, 0x1C
+got_import vec3fDistance, 0x20
+got_import objGetHit, 0x24
 got_import gDLL_amsfx, 0x28
 got_import func_800267A4, 0x2C
-got_import func_80031238, 0x30
+got_import objFindNearestInGroup, 0x30
 got_import gDLL_animseq, 0x34
 got_import sinCosF_A, 0x38
 got_import mathRnd, 0x3C
 got_import sinCosF_B, 0x40
 got_import D_8008C950, 0x44
-got_import func_800456AC, 0x48
-got_import func_80035000, 0x4C
-got_import func_80031F6C, 0x50
-got_import func_80023D30, 0x54
-got_import func_80025540, 0x58
-got_import func_80024108, 0x5C
+got_import objCalcOpacity, 0x48
+got_import objDrawModel, 0x4C
+got_import objGetAttachPoint, 0x50
+got_import objSetAnim, 0x54
+got_import objSetBlendAnim, 0x58
+got_import objAdvanceAnim, 0x5C
 dll_gp_relocs
     .word CRSnowClaw_setup
     .word CRSnowClaw_control
@@ -118,7 +118,7 @@ glabel CRSnowClaw_control
 /* 00E0 */ slti   $at, $v0, -0x2
 /* 00E4 */ beqz   $at, .L138
 /* 00E8 */ addiu  $t2, $v0, -0x1
-/* 00EC */ lw     $t9, GOT_func_80022274($gp)
+/* 00EC */ lw     $t9, GOT_objListRemove($gp)
 /* 00F0 */ sw     $a0, 0x48($sp)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
@@ -127,7 +127,7 @@ glabel CRSnowClaw_control
 /* 0104 */ lh     $t8, 0x6($v0)
 /* 0108 */ ori    $t9, $t8, 0x4000
 /* 010C */ sh     $t9, 0x6($v0)
-/* 0110 */ lw     $t9, GOT_func_80022274($gp)
+/* 0110 */ lw     $t9, GOT_objListRemove($gp)
 /* 0114 */ lw     $a0, 0x0($s0)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
@@ -151,7 +151,7 @@ glabel CRSnowClaw_control
 /* 015C */ lw     $gp, 0x18($sp)
 /* 0160 */ bnez   $t3, .L1FC
 /* 0164 */ nop
-/* 0168 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0168 */ lw     $t9, GOT_objGetGroup($gp)
 /* 016C */ addiu  $a0, $zero, 0xB
 /* 0170 */ addiu  $a1, $sp, 0x38
 /* 0174 */ jalr   $t9
@@ -194,7 +194,7 @@ glabel CRSnowClaw_control
 /* 01F4 */ bnel   $at, $zero, .L1CC
 /* 01F8 */ sll    $t6, $v1, 2
 .L1FC:
-/* 01FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0200 */ lw     $t0, 0x4($s0)
 /* 0204 */ jalr   $t9
 /* 0208 */ lh     $a0, 0x0($t0)
@@ -213,13 +213,13 @@ glabel CRSnowClaw_control
 .L23C:
 /* 023C */ beqz   $a1, .L38C
 /* 0240 */ addiu  $t7, $zero, 0xFF
-/* 0244 */ lw     $t9, GOT_func_80023914($gp)
+/* 0244 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x18($sp)
 /* 0254 */ lw     $a0, 0x0($s0)
 /* 0258 */ addiu  $a1, $v0, 0x18
-/* 025C */ lw     $t9, GOT_func_8001621C($gp)
+/* 025C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0260 */ addiu  $a0, $a0, 0x18
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
@@ -333,7 +333,7 @@ glabel CRSnowClaw_update
 /* 03E4 */ sw     $ra, 0x3C($sp)
 /* 03E8 */ sw     $gp, 0x38($sp)
 /* 03EC */ sw     $s0, 0x30($sp)
-/* 03F0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 03F0 */ lw     $t9, GOT_objGetHit($gp)
 /* 03F4 */ lui    $at, 0x43FA
 /* 03F8 */ mtc1   $at, $f4
 /* 03FC */ lw     $s0, 0xB8($s1)
@@ -404,7 +404,7 @@ glabel CRSnowClaw_update
 /* 04FC */ addiu  $at, $zero, 0x389
 /* 0500 */ bne    $t7, $at, .L544
 /* 0504 */ nop
-/* 0508 */ lw     $t9, GOT_func_80031238($gp)
+/* 0508 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 050C */ addiu  $a0, $zero, 0x20
 /* 0510 */ or     $a1, $s1, $zero
 /* 0514 */ jalr   $t9
@@ -546,7 +546,7 @@ glabel CRSnowClaw_print
 /* 070C */ lh     $t1, 0x6($s0)
 /* 0710 */ ori    $t2, $t1, 0x8
 /* 0714 */ sh     $t2, 0x6($s0)
-/* 0718 */ lw     $t9, GOT_func_800456AC($gp)
+/* 0718 */ lw     $t9, GOT_objCalcOpacity($gp)
 /* 071C */ sw     $v1, 0x50($sp)
 /* 0720 */ lw     $a0, 0x58($sp)
 /* 0724 */ jalr   $t9
@@ -593,13 +593,13 @@ glabel CRSnowClaw_print
 /* 07BC */ addiu  $at, $zero, 0x389
 /* 07C0 */ bne    $t1, $at, .L850
 /* 07C4 */ nop
-/* 07C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 07C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 07CC */ lw     $t2, 0x4($s1)
 /* 07D0 */ jalr   $t9
 /* 07D4 */ lh     $a0, 0x0($t2)
 /* 07D8 */ beqz   $v0, .L850
 /* 07DC */ lw     $gp, 0x38($sp)
-/* 07E0 */ lw     $t9, GOT_func_80031238($gp)
+/* 07E0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 07E4 */ addiu  $a0, $zero, 0x20
 /* 07E8 */ or     $a1, $s0, $zero
 /* 07EC */ jalr   $t9
@@ -628,7 +628,7 @@ glabel CRSnowClaw_print
 /* 0848 */ lw     $a0, 0x54($sp)
 /* 084C */ sw     $a0, 0xC8($s0)
 .L850:
-/* 0850 */ lw     $t9, GOT_func_80035000($gp)
+/* 0850 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0854 */ lui    $at, 0x3F80
 /* 0858 */ mtc1   $at, $f6
 /* 085C */ lw     $t7, 0x70($sp)
@@ -642,7 +642,7 @@ glabel CRSnowClaw_print
 /* 087C */ lw     $gp, 0x38($sp)
 /* 0880 */ addiu  $t8, $s1, 0x20
 /* 0884 */ sw     $t8, 0x10($sp)
-/* 0888 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0888 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 088C */ or     $a0, $s0, $zero
 /* 0890 */ addiu  $a1, $zero, 0x1
 /* 0894 */ addiu  $a2, $s1, 0x18
@@ -739,7 +739,7 @@ glabel CRSnowClaw_func_8F8
 /* 09C4 */ b      .LB58
 /* 09C8 */ sb     $t4, 0x32($s0)
 .L9CC:
-/* 09CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 09CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 09D0 */ lw     $t5, 0x4($s0)
 /* 09D4 */ jalr   $t9
 /* 09D8 */ lh     $a0, 0x2($t5)
@@ -750,7 +750,7 @@ glabel CRSnowClaw_func_8F8
 /* 09EC */ b      .LB58
 /* 09F0 */ sb     $t7, 0x9D($s2)
 .L9F4:
-/* 09F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09F8 */ lw     $t8, 0x4($s0)
 /* 09FC */ jalr   $t9
 /* 0A00 */ lh     $a0, 0x0($t8)
@@ -781,7 +781,7 @@ glabel CRSnowClaw_func_8F8
 /* 0A60 */ lw     $gp, 0x30($sp)
 /* 0A64 */ or     $a0, $s4, $zero
 /* 0A68 */ addiu  $a1, $zero, 0x1A
-/* 0A6C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A6C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A70 */ addiu  $a2, $zero, 0x0
 /* 0A74 */ addiu  $a3, $zero, 0x1
 /* 0A78 */ jalr   $t9
@@ -812,7 +812,7 @@ glabel CRSnowClaw_func_8F8
 /* 0AD4 */ b      .LB58
 /* 0AD8 */ lw     $gp, 0x30($sp)
 .LADC:
-/* 0ADC */ lw     $t9, GOT_func_80031238($gp)
+/* 0ADC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0AE0 */ addiu  $a0, $zero, 0x20
 /* 0AE4 */ or     $a1, $s4, $zero
 /* 0AE8 */ jalr   $t9
@@ -829,7 +829,7 @@ glabel CRSnowClaw_func_8F8
 /* 0B14 */ b      .LB58
 /* 0B18 */ lw     $gp, 0x30($sp)
 .LB1C:
-/* 0B1C */ lw     $t9, GOT_func_80031238($gp)
+/* 0B1C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0B20 */ addiu  $a0, $zero, 0x20
 /* 0B24 */ or     $a1, $s4, $zero
 /* 0B28 */ jalr   $t9
@@ -996,7 +996,7 @@ glabel CRSnowClaw_func_D58
 /* 0D84 */ or     $a0, $s0, $zero
 /* 0D88 */ beql   $t6, $at, .LDAC
 /* 0D8C */ lw     $a0, 0x3C($sp)
-/* 0D90 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D90 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D94 */ addiu  $a1, $zero, 0x1A
 /* 0D98 */ addiu  $a2, $zero, 0x0
 /* 0D9C */ jalr   $t9
@@ -1041,7 +1041,7 @@ glabel CRSnowClaw_func_D58
 .LE34:
 /* 0E34 */ beqz   $t4, .LE58
 /* 0E38 */ nop
-/* 0E3C */ lw     $t9, GOT_func_80025540($gp)
+/* 0E3C */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 0E40 */ or     $a0, $s0, $zero
 /* 0E44 */ addiu  $a1, $zero, 0x1B
 /* 0E48 */ jalr   $t9
@@ -1049,7 +1049,7 @@ glabel CRSnowClaw_func_D58
 /* 0E50 */ b      .LE70
 /* 0E54 */ lw     $gp, 0x18($sp)
 .LE58:
-/* 0E58 */ lw     $t9, GOT_func_80025540($gp)
+/* 0E58 */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 0E5C */ or     $a0, $s0, $zero
 /* 0E60 */ addiu  $a1, $zero, 0x1C
 /* 0E64 */ jalr   $t9
@@ -1068,7 +1068,7 @@ glabel CRSnowClaw_func_D58
 /* 0E94 */ nop
 /* 0E98 */ add.s  $f8, $f8, $f10
 .LE9C:
-/* 0E9C */ lw     $t9, GOT_func_80024108($gp)
+/* 0E9C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0EA0 */ mfc1   $a2, $f8
 /* 0EA4 */ or     $a3, $zero, $zero
 /* 0EA8 */ jalr   $t9

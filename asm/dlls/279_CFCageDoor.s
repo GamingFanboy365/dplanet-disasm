@@ -15,22 +15,22 @@ dll_export CFCageDoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_80030EF0, 0x14
+got_import objAllocMessages, 0x10
+got_import objAddToGroup, 0x14
 got_import sinCosF_A, 0x18
 got_import sinCosF_B, 0x1C
-got_import func_800147EC, 0x20
+got_import bitTableGet, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_80035000, 0x28
-got_import func_80021150, 0x2C
-got_import func_80023914, 0x30
+got_import objDrawModel, 0x28
+got_import objGetList, 0x2C
+got_import objGetPlayer, 0x30
 got_import sqrtf, 0x34
-got_import func_80031A2C, 0x38
-got_import func_80014670, 0x3C
-got_import func_80031980, 0x40
-got_import func_8003168C, 0x44
-got_import func_80031864, 0x48
-got_import func_800037D8, 0x4C
+got_import objPeekMessage, 0x38
+got_import bitTableSet, 0x3C
+got_import objPopMessage, 0x40
+got_import objSendMessage, 0x44
+got_import objSendMessageInRange, 0x48
+got_import camGetActive, 0x4C
 dll_gp_relocs
     .word CFCageDoor_setup
     .word CFCageDoor_control
@@ -66,7 +66,7 @@ glabel CFCageDoor_setup
 /* 003C */ sw     $gp, 0x20($sp)
 /* 0040 */ sw     $s1, 0x1C($sp)
 /* 0044 */ sw     $a1, 0x2C($sp)
-/* 0048 */ lw     $t9, GOT_func_80031620($gp)
+/* 0048 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 004C */ lw     $s1, 0xB8($s0)
 /* 0050 */ sw     $a2, 0x2C($sp)
 /* 0054 */ or     $a0, $s0, $zero
@@ -110,7 +110,7 @@ glabel CFCageDoor_setup
 .LE8:
 /* 00E8 */ sw     $t7, 0x10($s1)
 .LEC:
-/* 00EC */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00EC */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00F0 */ or     $a0, $s0, $zero
 /* 00F4 */ addiu  $a1, $zero, 0x10
 /* 00F8 */ jalr   $t9
@@ -172,7 +172,7 @@ glabel CFCageDoor_control
 /* 01CC */ sll    $t8, $t7, 8
 /* 01D0 */ bne    $v1, $at, .L248
 /* 01D4 */ sh     $t8, 0x0($s0)
-/* 01D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01DC */ lw     $a0, 0xC($s1)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
@@ -205,7 +205,7 @@ glabel CFCageDoor_control
 /* 0248 */ addiu  $at, $zero, 0x151
 /* 024C */ bne    $v1, $at, .L2C4
 /* 0250 */ nop
-/* 0254 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0254 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0258 */ lw     $a0, 0xC($s1)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
@@ -274,7 +274,7 @@ glabel CFCageDoor_print
 /* 0334 */ lui    $at, 0x3F80
 /* 0338 */ beql   $t6, $zero, .L35C
 /* 033C */ lw     $ra, 0x24($sp)
-/* 0340 */ lw     $t9, GOT_func_80035000($gp)
+/* 0340 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0344 */ mtc1   $at, $f18
 /* 0348 */ sw     $t7, 0x10($sp)
 /* 034C */ jalr   $t9
@@ -326,7 +326,7 @@ glabel CFCageDoor_func_39C
 /* 03D4 */ sw     $a1, 0xAC($sp)
 /* 03D8 */ sw     $a2, 0xB0($sp)
 /* 03DC */ sw     $a3, 0xB4($sp)
-/* 03E0 */ lw     $t9, GOT_func_80021150($gp)
+/* 03E0 */ lw     $t9, GOT_objGetList($gp)
 /* 03E4 */ lw     $t6, 0xB8($s2)
 /* 03E8 */ lw     $s4, 0x4C($s2)
 /* 03EC */ mtc1   $zero, $f22
@@ -338,7 +338,7 @@ glabel CFCageDoor_func_39C
 /* 0404 */ lw     $gp, 0x40($sp)
 /* 0408 */ sw     $v0, 0x5C($sp)
 /* 040C */ sb     $zero, 0x62($t7)
-/* 0410 */ lw     $t9, GOT_func_80023914($gp)
+/* 0410 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ lwc1   $f4, 0xC($v0)
@@ -364,13 +364,13 @@ glabel CFCageDoor_func_39C
 /* 046C */ b      .L488
 /* 0470 */ addiu  $s0, $zero, 0x1
 .L474:
-/* 0474 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0474 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0478 */ jalr   $t9
 /* 047C */ nop
 /* 0480 */ lw     $gp, 0x40($sp)
 /* 0484 */ or     $s0, $v0, $zero
 .L488:
-/* 0488 */ lw     $t9, GOT_func_80031A2C($gp)
+/* 0488 */ lw     $t9, GOT_objPeekMessage($gp)
 /* 048C */ or     $a0, $s2, $zero
 /* 0490 */ addiu  $a1, $sp, 0x68
 /* 0494 */ or     $a2, $zero, $zero
@@ -552,7 +552,7 @@ glabel CFCageDoor_func_39C
 /* 0724 */ andi   $t5, $t4, 0x8
 /* 0728 */ beql   $t5, $zero, .L758
 /* 072C */ lbu    $v0, 0xAF($s2)
-/* 0730 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0730 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0734 */ addiu  $a0, $zero, 0x2C
 /* 0738 */ jalr   $t9
 /* 073C */ nop
@@ -568,7 +568,7 @@ glabel CFCageDoor_func_39C
 /* 075C */ beqz   $t8, .L780
 /* 0760 */ ori    $t9, $v0, 0x8
 /* 0764 */ sb     $t9, 0xAF($s2)
-/* 0768 */ lw     $t9, GOT_func_80014670($gp)
+/* 0768 */ lw     $t9, GOT_bitTableSet($gp)
 /* 076C */ lw     $t0, 0xA0($sp)
 /* 0770 */ addiu  $a1, $zero, 0x1
 /* 0774 */ jalr   $t9
@@ -689,7 +689,7 @@ glabel CFCageDoor_func_39C
 /* 091C */ or     $a0, $s2, $zero
 /* 0920 */ beql   $t4, $zero, .L9B0
 /* 0924 */ lw     $t9, 0xE0($s2)
-/* 0928 */ lw     $t9, GOT_func_80031980($gp)
+/* 0928 */ lw     $t9, GOT_objPopMessage($gp)
 /* 092C */ addiu  $a1, $sp, 0x68
 /* 0930 */ or     $a2, $zero, $zero
 /* 0934 */ jalr   $t9
@@ -703,7 +703,7 @@ glabel CFCageDoor_func_39C
 /* 0954 */ bnel   $a1, $at, .L978
 /* 0958 */ mtc1   $zero, $f8
 .L95C:
-/* 095C */ lw     $t9, GOT_func_8003168C($gp)
+/* 095C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0960 */ or     $a0, $s0, $zero
 /* 0964 */ or     $a2, $s2, $zero
 /* 0968 */ jalr   $t9
@@ -793,7 +793,7 @@ glabel CFCageDoor_func_39C
 /* 0AA0 */ b      .LB50
 /* 0AA4 */ lw     $v0, 0xE0($s2)
 .LAA8:
-/* 0AA8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0AA8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0AAC */ lw     $t7, 0xA0($sp)
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ lw     $a0, 0x10($t7)
@@ -810,7 +810,7 @@ glabel CFCageDoor_func_39C
 /* 0AE0 */ sb     $t6, 0xAF($s2)
 /* 0AE4 */ ori    $t1, $v0, 0x8
 /* 0AE8 */ sb     $t1, 0xAF($s2)
-/* 0AEC */ lw     $t9, GOT_func_80014670($gp)
+/* 0AEC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AF0 */ lw     $t2, 0xA0($sp)
 /* 0AF4 */ addiu  $s0, $zero, 0x1
 /* 0AF8 */ jalr   $t9
@@ -876,7 +876,7 @@ glabel CFCageDoor_func_39C
 /* 0BCC */ ori    $t6, $t8, 0x1
 /* 0BD0 */ sb     $t6, 0x9D($v1)
 .LBD4:
-/* 0BD4 */ lw     $t9, GOT_func_80031980($gp)
+/* 0BD4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0BD8 */ or     $a0, $s2, $zero
 /* 0BDC */ addiu  $a1, $sp, 0x68
 /* 0BE0 */ or     $a2, $zero, $zero
@@ -885,7 +885,7 @@ glabel CFCageDoor_func_39C
 /* 0BEC */ beqz   $v0, .LC14
 /* 0BF0 */ lw     $gp, 0x40($sp)
 .LBF4:
-/* 0BF4 */ lw     $t9, GOT_func_80031980($gp)
+/* 0BF4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0BF8 */ or     $a0, $s2, $zero
 /* 0BFC */ addiu  $a1, $sp, 0x68
 /* 0C00 */ or     $a2, $zero, $zero
@@ -958,7 +958,7 @@ glabel CFCageDoor_func_39C
 /* 0D00 */ b      .LE24
 /* 0D04 */ lw     $a3, 0xB0($sp)
 .LD08:
-/* 0D08 */ lw     $t9, GOT_func_80031864($gp)
+/* 0D08 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0D0C */ mfc1   $a1, $f20
 /* 0D10 */ or     $a3, $s2, $zero
 /* 0D14 */ sw     $s1, 0x10($sp)
@@ -967,7 +967,7 @@ glabel CFCageDoor_func_39C
 /* 0D20 */ b      .LE20
 /* 0D24 */ lw     $gp, 0x40($sp)
 .LD28:
-/* 0D28 */ lw     $t9, GOT_func_80031864($gp)
+/* 0D28 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0D2C */ mfc1   $a1, $f20
 /* 0D30 */ or     $a2, $zero, $zero
 /* 0D34 */ or     $a3, $s2, $zero
@@ -977,7 +977,7 @@ glabel CFCageDoor_func_39C
 /* 0D44 */ b      .LE20
 /* 0D48 */ lw     $gp, 0x40($sp)
 .LD4C:
-/* 0D4C */ lw     $t9, GOT_func_80031864($gp)
+/* 0D4C */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0D50 */ mfc1   $a1, $f20
 /* 0D54 */ or     $a2, $zero, $zero
 /* 0D58 */ or     $a3, $s2, $zero
@@ -987,7 +987,7 @@ glabel CFCageDoor_func_39C
 /* 0D68 */ b      .LE20
 /* 0D6C */ lw     $gp, 0x40($sp)
 .LD70:
-/* 0D70 */ lw     $t9, GOT_func_80031864($gp)
+/* 0D70 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0D74 */ mfc1   $a1, $f20
 /* 0D78 */ or     $a2, $zero, $zero
 /* 0D7C */ or     $a3, $s2, $zero
@@ -997,7 +997,7 @@ glabel CFCageDoor_func_39C
 /* 0D8C */ b      .LE20
 /* 0D90 */ lw     $gp, 0x40($sp)
 .LD94:
-/* 0D94 */ lw     $t9, GOT_func_80031864($gp)
+/* 0D94 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0D98 */ mfc1   $a1, $f20
 /* 0D9C */ or     $a2, $zero, $zero
 /* 0DA0 */ or     $a3, $s2, $zero
@@ -1007,7 +1007,7 @@ glabel CFCageDoor_func_39C
 /* 0DB0 */ b      .LE20
 /* 0DB4 */ lw     $gp, 0x40($sp)
 .LDB8:
-/* 0DB8 */ lw     $t9, GOT_func_80031864($gp)
+/* 0DB8 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0DBC */ mfc1   $a1, $f20
 /* 0DC0 */ or     $a2, $zero, $zero
 /* 0DC4 */ or     $a3, $s2, $zero
@@ -1017,7 +1017,7 @@ glabel CFCageDoor_func_39C
 /* 0DD4 */ b      .LE20
 /* 0DD8 */ lw     $gp, 0x40($sp)
 .LDDC:
-/* 0DDC */ lw     $t9, GOT_func_80031864($gp)
+/* 0DDC */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0DE0 */ mfc1   $a1, $f20
 /* 0DE4 */ or     $a2, $zero, $zero
 /* 0DE8 */ or     $a3, $s2, $zero
@@ -1027,7 +1027,7 @@ glabel CFCageDoor_func_39C
 /* 0DF8 */ b      .LE20
 /* 0DFC */ lw     $gp, 0x40($sp)
 .LE00:
-/* 0E00 */ lw     $t9, GOT_func_80031864($gp)
+/* 0E00 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0E04 */ mfc1   $a1, $f20
 /* 0E08 */ or     $a2, $zero, $zero
 /* 0E0C */ or     $a3, $s2, $zero
@@ -1076,7 +1076,7 @@ glabel CFCageDoor_func_39C
 /* 0EAC */ b      .LFD4
 /* 0EB0 */ lw     $a3, 0xB0($sp)
 .LEB4:
-/* 0EB4 */ lw     $t9, GOT_func_80031864($gp)
+/* 0EB4 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0EB8 */ mfc1   $a1, $f20
 /* 0EBC */ or     $a2, $zero, $zero
 /* 0EC0 */ or     $a3, $s2, $zero
@@ -1086,7 +1086,7 @@ glabel CFCageDoor_func_39C
 /* 0ED0 */ b      .LFD0
 /* 0ED4 */ lw     $gp, 0x40($sp)
 .LED8:
-/* 0ED8 */ lw     $t9, GOT_func_80031864($gp)
+/* 0ED8 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0EDC */ mfc1   $a1, $f20
 /* 0EE0 */ or     $a2, $zero, $zero
 /* 0EE4 */ or     $a3, $s2, $zero
@@ -1096,7 +1096,7 @@ glabel CFCageDoor_func_39C
 /* 0EF4 */ b      .LFD0
 /* 0EF8 */ lw     $gp, 0x40($sp)
 .LEFC:
-/* 0EFC */ lw     $t9, GOT_func_80031864($gp)
+/* 0EFC */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0F00 */ mfc1   $a1, $f20
 /* 0F04 */ or     $a2, $zero, $zero
 /* 0F08 */ or     $a3, $s2, $zero
@@ -1106,7 +1106,7 @@ glabel CFCageDoor_func_39C
 /* 0F18 */ b      .LFD0
 /* 0F1C */ lw     $gp, 0x40($sp)
 .LF20:
-/* 0F20 */ lw     $t9, GOT_func_80031864($gp)
+/* 0F20 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0F24 */ mfc1   $a1, $f20
 /* 0F28 */ or     $a2, $zero, $zero
 /* 0F2C */ or     $a3, $s2, $zero
@@ -1116,7 +1116,7 @@ glabel CFCageDoor_func_39C
 /* 0F3C */ b      .LFD0
 /* 0F40 */ lw     $gp, 0x40($sp)
 .LF44:
-/* 0F44 */ lw     $t9, GOT_func_80031864($gp)
+/* 0F44 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0F48 */ mfc1   $a1, $f20
 /* 0F4C */ or     $a2, $zero, $zero
 /* 0F50 */ or     $a3, $s2, $zero
@@ -1126,7 +1126,7 @@ glabel CFCageDoor_func_39C
 /* 0F60 */ b      .LFD0
 /* 0F64 */ lw     $gp, 0x40($sp)
 .LF68:
-/* 0F68 */ lw     $t9, GOT_func_80031864($gp)
+/* 0F68 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0F6C */ mfc1   $a1, $f20
 /* 0F70 */ or     $a2, $zero, $zero
 /* 0F74 */ or     $a3, $s2, $zero
@@ -1136,7 +1136,7 @@ glabel CFCageDoor_func_39C
 /* 0F84 */ b      .LFD0
 /* 0F88 */ lw     $gp, 0x40($sp)
 .LF8C:
-/* 0F8C */ lw     $t9, GOT_func_80031864($gp)
+/* 0F8C */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0F90 */ mfc1   $a1, $f20
 /* 0F94 */ or     $a2, $zero, $zero
 /* 0F98 */ or     $a3, $s2, $zero
@@ -1146,7 +1146,7 @@ glabel CFCageDoor_func_39C
 /* 0FA8 */ b      .LFD0
 /* 0FAC */ lw     $gp, 0x40($sp)
 .LFB0:
-/* 0FB0 */ lw     $t9, GOT_func_80031864($gp)
+/* 0FB0 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0FB4 */ mfc1   $a1, $f20
 /* 0FB8 */ or     $a2, $zero, $zero
 /* 0FBC */ or     $a3, $s2, $zero
@@ -1195,7 +1195,7 @@ glabel CFCageDoor_func_1034
 /* 1044 */ sw     $ra, 0x1C($sp)
 /* 1048 */ sw     $gp, 0x18($sp)
 /* 104C */ or     $a2, $a1, $zero
-/* 1050 */ lw     $t9, GOT_func_800037D8($gp)
+/* 1050 */ lw     $t9, GOT_camGetActive($gp)
 /* 1054 */ sw     $a0, 0x20($sp)
 /* 1058 */ sw     $a2, 0x24($sp)
 /* 105C */ jalr   $t9
@@ -1221,14 +1221,14 @@ glabel CFCageDoor_func_1034
 /* 10AC */ addiu  $at, $zero, -0x1
 /* 10B0 */ beql   $a0, $at, .L1148
 /* 10B4 */ lw     $ra, 0x1C($sp)
-/* 10B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 10B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 10BC */ sw     $a2, 0x24($sp)
 /* 10C0 */ jalr   $t9
 /* 10C4 */ nop
 /* 10C8 */ lw     $a2, 0x24($sp)
 /* 10CC */ lw     $gp, 0x18($sp)
 /* 10D0 */ lbu    $v1, 0x1D($a2)
-/* 10D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 10D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 10D8 */ lh     $a0, 0x20($a2)
 /* 10DC */ xor    $a1, $v0, $v1
 /* 10E0 */ andi   $t7, $a1, 0xFF
@@ -1241,7 +1241,7 @@ glabel CFCageDoor_func_1034
 /* 10F8 */ addiu  $at, $zero, -0x1
 /* 10FC */ beql   $a0, $at, .L1148
 /* 1100 */ lw     $ra, 0x1C($sp)
-/* 1104 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1104 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1108 */ sw     $a2, 0x24($sp)
 /* 110C */ jalr   $t9
 /* 1110 */ nop
@@ -1251,7 +1251,7 @@ glabel CFCageDoor_func_1034
 /* 1120 */ lh     $a0, 0x1A($a2)
 /* 1124 */ sra    $t9, $v1, 8
 /* 1128 */ xor    $a1, $v0, $t9
-/* 112C */ lw     $t9, GOT_func_80014670($gp)
+/* 112C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1130 */ andi   $t1, $a1, 0xFF
 /* 1134 */ or     $a1, $t1, $zero
 /* 1138 */ jalr   $t9

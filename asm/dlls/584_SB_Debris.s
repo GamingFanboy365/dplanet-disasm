@@ -20,9 +20,9 @@ got_import vec3fRotate, 0x14
 got_import D_8008C958, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80022338, 0x24
+got_import objDelete, 0x24
 got_import func_8003E9B4, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import func_8003E9D0, 0x30
 got_import gDLL_expgfx, 0x34
 dll_gp_relocs
@@ -274,7 +274,7 @@ glabel SB_Debris_control
 /* 038C */ subu   $t7, $t5, $t9
 /* 0390 */ bgez   $t7, .L3AC
 /* 0394 */ sw     $t7, 0xDC($s0)
-/* 0398 */ lw     $t9, GOT_func_80022338($gp)
+/* 0398 */ lw     $t9, GOT_objDelete($gp)
 /* 039C */ or     $a0, $s0, $zero
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
@@ -342,7 +342,7 @@ glabel SB_Debris_print
 /* 0474 */ lw     $gp, 0x20($sp)
 /* 0478 */ lui    $at, 0x3F80
 /* 047C */ mtc1   $at, $f6
-/* 0480 */ lw     $t9, GOT_func_80035000($gp)
+/* 0480 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0484 */ lw     $t1, 0x38($sp)
 /* 0488 */ or     $a0, $s0, $zero
 /* 048C */ lw     $a1, 0x2C($sp)

@@ -16,19 +16,19 @@ dll_export TumbleWeedBush_func_5DC  # 7
 dll_header_end
 
 dll_got
-got_import func_8002683C, 0x10
+got_import objSetHitCylinder, 0x10
 got_import bcopy, 0x14
 got_import vec3fRotate, 0x18
-got_import func_80023914, 0x1C
-got_import func_80025F40, 0x20
+got_import objGetPlayer, 0x1C
+got_import objGetHit, 0x20
 got_import gDLL_newday, 0x24
 got_import gDLL_amsfx, 0x28
 got_import sqrtf, 0x2C
 got_import func_80036F6C, 0x30
-got_import func_80035000, 0x34
-got_import func_80021150, 0x38
-got_import func_800233F4, 0x3C
-got_import func_800213EC, 0x40
+got_import objDrawModel, 0x34
+got_import objGetList, 0x38
+got_import objNewPlacement, 0x3C
+got_import objCreate, 0x40
 dll_gp_relocs
     .word TumbleWeedBush_setup
     .word TumbleWeedBush_control
@@ -95,7 +95,7 @@ glabel TumbleWeedBush_setup
 /* 00BC */ lwc1   $f6, 0x1C($s0)
 /* 00C0 */ swc1   $f6, 0x8($s5)
 /* 00C4 */ lwc1   $f0, 0x8($s5)
-/* 00C8 */ lw     $t9, GOT_func_8002683C($gp)
+/* 00C8 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 00CC */ mul.s  $f10, $f0, $f8
 /* 00D0 */ mtc1   $at, $f8
 /* 00D4 */ mul.s  $f4, $f0, $f18
@@ -216,14 +216,14 @@ glabel TumbleWeedBush_control
 /* 0278 */ sw     $s2, 0x2C($sp)
 /* 027C */ sw     $s1, 0x28($sp)
 /* 0280 */ sw     $s0, 0x24($sp)
-/* 0284 */ lw     $t9, GOT_func_80023914($gp)
+/* 0284 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0288 */ lw     $s2, 0xB8($s3)
 /* 028C */ jalr   $t9
 /* 0290 */ nop
 /* 0294 */ lw     $gp, 0x40($sp)
 /* 0298 */ sw     $v0, 0x70($sp)
 /* 029C */ or     $a0, $s3, $zero
-/* 02A0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 02A0 */ lw     $t9, GOT_objGetHit($gp)
 /* 02A4 */ addiu  $a1, $sp, 0x6C
 /* 02A8 */ addiu  $a2, $sp, 0x68
 /* 02AC */ jalr   $t9
@@ -425,7 +425,7 @@ glabel TumbleWeedBush_print
 /* 0564 */ lw     $gp, 0x20($sp)
 /* 0568 */ lui    $at, 0x3F80
 /* 056C */ mtc1   $at, $f4
-/* 0570 */ lw     $t9, GOT_func_80035000($gp)
+/* 0570 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0574 */ lw     $t8, 0x38($sp)
 /* 0578 */ lw     $a0, 0x28($sp)
 /* 057C */ lw     $a1, 0x2C($sp)
@@ -560,7 +560,7 @@ glabel TumbleWeedBush_func_620
 /* 0718 */ b      .L9B8
 /* 071C */ addiu  $v0, $zero, -0x1
 .L720:
-/* 0720 */ lw     $t9, GOT_func_80021150($gp)
+/* 0720 */ lw     $t9, GOT_objGetList($gp)
 /* 0724 */ addiu  $a1, $sp, 0x3C
 /* 0728 */ sw     $a2, 0x50($sp)
 /* 072C */ sw     $t0, 0x44($sp)
@@ -599,7 +599,7 @@ glabel TumbleWeedBush_func_620
 /* 07A4 */ b      .L9B8
 /* 07A8 */ addiu  $v0, $zero, -0x1
 .L7AC:
-/* 07AC */ lw     $t9, GOT_func_800233F4($gp)
+/* 07AC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 07B0 */ or     $a1, $s0, $zero
 /* 07B4 */ sw     $a2, 0x50($sp)
 /* 07B8 */ sw     $t0, 0x44($sp)
@@ -653,7 +653,7 @@ glabel TumbleWeedBush_func_620
 /* 0878 */ bne    $t4, $at, .L930
 /* 087C */ addiu  $a0, $sp, 0x40
 /* 0880 */ sb     $t5, 0x1B($v0)
-/* 0884 */ lw     $t9, GOT_func_80021150($gp)
+/* 0884 */ lw     $t9, GOT_objGetList($gp)
 /* 0888 */ sw     $t1, 0x54($sp)
 /* 088C */ sw     $t0, 0x44($sp)
 /* 0890 */ jalr   $t9
@@ -699,7 +699,7 @@ glabel TumbleWeedBush_func_620
 /* 0928 */ bnez   $at, .L8BC
 /* 092C */ sw     $t9, 0x40($sp)
 .L930:
-/* 0930 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0930 */ lw     $t9, GOT_objCreate($gp)
 /* 0934 */ lw     $t3, 0x30($t2)
 /* 0938 */ lb     $a2, 0xAC($t2)
 /* 093C */ sw     $t1, 0x54($sp)

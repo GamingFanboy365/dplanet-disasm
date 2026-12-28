@@ -15,14 +15,14 @@ dll_export TDtextureCreato_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8004454C, 0x10
-got_import func_80044BB0, 0x14
+got_import trackFindBlock, 0x10
+got_import trackGetBlockByIndex, 0x14
 got_import D_80092A70, 0x18
 got_import D_80092A74, 0x1C
-got_import func_80044B18, 0x20
-got_import func_80035000, 0x24
-got_import func_800036A4, 0x28
-got_import func_8007F220, 0x2C
+got_import trackGetBlock, 0x20
+got_import objDrawModel, 0x24
+got_import camGetDirectionFrom, 0x28
+got_import guNormalize, 0x2C
 dll_gp_relocs
     .word TDtextureCreato_setup
     .word TDtextureCreato_control
@@ -85,7 +85,7 @@ glabel TDtextureCreato_control
 /* 0090 */ sw     $s0, 0x3C($sp)
 /* 0094 */ sdc1   $f22, 0x30($sp)
 /* 0098 */ sdc1   $f20, 0x28($sp)
-/* 009C */ lw     $t9, GOT_func_8004454C($gp)
+/* 009C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 00A0 */ lw     $s3, 0xB8($s6)
 /* 00A4 */ lw     $s1, 0x4C($s6)
 /* 00A8 */ addiu  $t6, $zero, -0x1
@@ -96,7 +96,7 @@ glabel TDtextureCreato_control
 /* 00BC */ lwc1   $f12, 0xC($s6)
 /* 00C0 */ lw     $gp, 0x58($sp)
 /* 00C4 */ or     $a0, $v0, $zero
-/* 00C8 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 00C8 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x58($sp)
@@ -121,7 +121,7 @@ glabel TDtextureCreato_control
 /* 011C */ addiu  $v0, $zero, 0x280
 /* 0120 */ lwc1   $f0, 0x0($at)
 /* 0124 */ lwc1   $f10, 0x14($s6)
-/* 0128 */ lw     $t9, GOT_func_80044B18($gp)
+/* 0128 */ lw     $t9, GOT_trackGetBlock($gp)
 /* 012C */ sub.s  $f6, $f4, $f0
 /* 0130 */ or     $a2, $zero, $zero
 /* 0134 */ trunc.w.s $f8, $f6
@@ -280,7 +280,7 @@ glabel TDtextureCreato_print
 /* 0364 */ lui    $at, 0x3F80
 /* 0368 */ beql   $t6, $zero, .L38C
 /* 036C */ lw     $ra, 0x24($sp)
-/* 0370 */ lw     $t9, GOT_func_80035000($gp)
+/* 0370 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0374 */ mtc1   $at, $f18
 /* 0378 */ sw     $t7, 0x10($sp)
 /* 037C */ jalr   $t9
@@ -324,7 +324,7 @@ glabel TDtextureCreato_func_3CC
 /* 03E4 */ sw     $a0, 0x58($sp)
 /* 03E8 */ sw     $a2, 0x60($sp)
 /* 03EC */ sw     $a3, 0x64($sp)
-/* 03F0 */ lw     $t9, GOT_func_800036A4($gp)
+/* 03F0 */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 03F4 */ lwc1   $f12, 0x0($a1)
 /* 03F8 */ lwc1   $f14, 0x4($a1)
 /* 03FC */ lw     $a2, 0x8($a1)
@@ -518,7 +518,7 @@ glabel TDtextureCreato_func_610
 /* 06C8 */ bc1tl  .L6EC
 /* 06CC */ lw     $ra, 0x1C($sp)
 .L6D0:
-/* 06D0 */ lw     $t9, GOT_func_8007F220($gp)
+/* 06D0 */ lw     $t9, GOT_guNormalize($gp)
 /* 06D4 */ addiu  $a1, $a0, 0x4
 /* 06D8 */ addiu  $a2, $a0, 0x8
 /* 06DC */ jalr   $t9
@@ -541,7 +541,7 @@ glabel TDtextureCreato_func_6F8
 /* 0714 */ or     $s1, $a2, $zero
 /* 0718 */ sw     $ra, 0x24($sp)
 /* 071C */ sw     $gp, 0x20($sp)
-/* 0720 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0720 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0724 */ lwc1   $f12, 0xC($a0)
 /* 0728 */ lwc1   $f14, 0x10($a0)
 /* 072C */ lw     $a2, 0x14($a0)
@@ -549,7 +549,7 @@ glabel TDtextureCreato_func_6F8
 /* 0734 */ sw     $a3, 0x34($sp)
 /* 0738 */ lw     $gp, 0x20($sp)
 /* 073C */ or     $a0, $v0, $zero
-/* 0740 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0740 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0744 */ jalr   $t9
 /* 0748 */ nop
 /* 074C */ lw     $gp, 0x20($sp)
@@ -600,14 +600,14 @@ glabel TDtextureCreato_func_7D8
 /* 07E8 */ sw     $ra, 0x1C($sp)
 /* 07EC */ sw     $gp, 0x18($sp)
 /* 07F0 */ sw     $a1, 0x24($sp)
-/* 07F4 */ lw     $t9, GOT_func_8004454C($gp)
+/* 07F4 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 07F8 */ lwc1   $f12, 0xC($a0)
 /* 07FC */ lwc1   $f14, 0x10($a0)
 /* 0800 */ jalr   $t9
 /* 0804 */ lw     $a2, 0x14($a0)
 /* 0808 */ lw     $gp, 0x18($sp)
 /* 080C */ or     $a0, $v0, $zero
-/* 0810 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0810 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0814 */ jalr   $t9
 /* 0818 */ nop
 /* 081C */ lw     $gp, 0x18($sp)

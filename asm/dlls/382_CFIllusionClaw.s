@@ -15,9 +15,9 @@ dll_export CFIllusionClaw_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import D_8008C958, 0x14
-got_import func_80024108, 0x18
+got_import objAdvanceAnim, 0x18
 got_import D_8008C950, 0x1C
 dll_gp_relocs
     .word CFIllusionClaw_control
@@ -53,7 +53,7 @@ glabel CFIllusionClaw_control
 /* 003C */ sw     $ra, 0x1C($sp)
 /* 0040 */ sw     $gp, 0x18($sp)
 /* 0044 */ sw     $a0, 0x28($sp)
-/* 0048 */ lw     $t9, GOT_func_80023914($gp)
+/* 0048 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
 /* 0054 */ lw     $a0, 0x28($sp)
@@ -64,7 +64,7 @@ glabel CFIllusionClaw_control
 /* 0068 */ ori    $a1, $a1, 0xD70A
 /* 006C */ bnez   $t6, .L94
 /* 0070 */ or     $a3, $zero, $zero
-/* 0074 */ lw     $t9, GOT_func_80024108($gp)
+/* 0074 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0078 */ lw     $a2, GOT_D_8008C958($gp)
 /* 007C */ sw     $v0, 0x20($sp)
 /* 0080 */ jalr   $t9

@@ -15,8 +15,8 @@ dll_export DIMBikeDoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80035000, 0x14
+got_import bitTableGet, 0x10
+got_import objDrawModel, 0x14
 dll_gp_relocs
     .word DIMBikeDoor_setup
     .word DIMBikeDoor_print
@@ -48,7 +48,7 @@ glabel DIMBikeDoor_setup
 /* 0038 */ sw     $a0, 0x20($sp)
 /* 003C */ sw     $a1, 0x24($sp)
 /* 0040 */ lw     $t6, 0x24($sp)
-/* 0044 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0044 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0048 */ lh     $a0, 0x1E($t6)
 /* 004C */ jalr   $t9
 /* 0050 */ sw     $a2, 0x20($sp)
@@ -96,7 +96,7 @@ glabel DIMBikeDoor_print
 /* 00D0 */ lui    $at, 0x3F80
 /* 00D4 */ beql   $t6, $zero, .LF8
 /* 00D8 */ lw     $ra, 0x24($sp)
-/* 00DC */ lw     $t9, GOT_func_80035000($gp)
+/* 00DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 00E0 */ mtc1   $at, $f18
 /* 00E4 */ sw     $t7, 0x10($sp)
 /* 00E8 */ jalr   $t9

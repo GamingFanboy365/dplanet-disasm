@@ -15,14 +15,14 @@ dll_export GPSH_ObjCreator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import dllLoad, 0x14
 got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
-got_import func_800233F4, 0x24
-got_import func_800213EC, 0x28
-got_import func_80035000, 0x2C
+got_import objNewPlacement, 0x24
+got_import objCreate, 0x28
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word GPSH_ObjCreator_control
     .word GPSH_ObjCreator_print
@@ -73,7 +73,7 @@ glabel GPSH_ObjCreator_control
 /* 0078 */ sw     $gp, 0x30($sp)
 /* 007C */ sw     $s1, 0x2C($sp)
 /* 0080 */ lw     $t6, 0x4C($s0)
-/* 0084 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0084 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0088 */ addiu  $a0, $zero, 0x5AF
 /* 008C */ sw     $t6, 0x4C($sp)
 /* 0090 */ jalr   $t9
@@ -100,7 +100,7 @@ glabel GPSH_ObjCreator_control
 /* 00E0 */ lw     $t2, 0xE0($s0)
 /* 00E4 */ bnel   $t2, $zero, .L1DC
 /* 00E8 */ lw     $t1, 0xE0($s0)
-/* 00EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F0 */ addiu  $a0, $zero, 0x5AC
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
@@ -164,7 +164,7 @@ glabel GPSH_ObjCreator_control
 .L1DC:
 /* 01DC */ bnel   $t1, $zero, .L2D0
 /* 01E0 */ lh     $v0, 0x2($s1)
-/* 01E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E8 */ addiu  $a0, $zero, 0x148
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
@@ -242,7 +242,7 @@ glabel GPSH_ObjCreator_control
 /* 0304 */ lh     $t4, 0x0($s1)
 /* 0308 */ bgtzl  $t4, .L484
 /* 030C */ lw     $ra, 0x34($sp)
-/* 0310 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0310 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0314 */ addiu  $a0, $zero, 0x24
 /* 0318 */ addiu  $a1, $v0, 0x1F4
 /* 031C */ jalr   $t9
@@ -278,7 +278,7 @@ glabel GPSH_ObjCreator_control
 /* 0394 */ addu   $t6, $t4, $t5
 /* 0398 */ lh     $t7, 0x0($t6)
 /* 039C */ sh     $t7, 0x1A($v0)
-/* 03A0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 03A0 */ lw     $t9, GOT_objCreate($gp)
 /* 03A4 */ lw     $t8, 0x30($s0)
 /* 03A8 */ lb     $a2, 0xAC($s0)
 /* 03AC */ jalr   $t9
@@ -293,7 +293,7 @@ glabel GPSH_ObjCreator_control
 .L3D0:
 /* 03D0 */ bgtzl  $t1, .L484
 /* 03D4 */ lw     $ra, 0x34($sp)
-/* 03D8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03D8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03DC */ addiu  $a0, $zero, 0x24
 /* 03E0 */ addiu  $a1, $zero, 0x404
 /* 03E4 */ jalr   $t9
@@ -326,7 +326,7 @@ glabel GPSH_ObjCreator_control
 /* 0450 */ lbu    $t6, 0x7($v1)
 /* 0454 */ sh     $t7, 0x1A($v0)
 /* 0458 */ sb     $t6, 0x7($v0)
-/* 045C */ lw     $t9, GOT_func_800213EC($gp)
+/* 045C */ lw     $t9, GOT_objCreate($gp)
 /* 0460 */ lw     $t8, 0x30($s0)
 /* 0464 */ lb     $a2, 0xAC($s0)
 /* 0468 */ jalr   $t9
@@ -362,7 +362,7 @@ glabel GPSH_ObjCreator_print
 /* 04C0 */ lui    $at, 0x3F80
 /* 04C4 */ beql   $t6, $zero, .L4E8
 /* 04C8 */ lw     $ra, 0x24($sp)
-/* 04CC */ lw     $t9, GOT_func_80035000($gp)
+/* 04CC */ lw     $t9, GOT_objDrawModel($gp)
 /* 04D0 */ mtc1   $at, $f18
 /* 04D4 */ sw     $t7, 0x10($sp)
 /* 04D8 */ jalr   $t9

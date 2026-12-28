@@ -5,123 +5,123 @@
 dll_header 24, 1, 1
 dll_ctor   newday_ctor
 dll_dtor   newday_dtor
-dll_export newday_func_18  # 0
-dll_export newday_func_910  # 1
-dll_export newday_func_A10  # 2
-dll_export newday_func_C58  # 3
-dll_export newday_func_CDC  # 4
-dll_export newday_func_D08  # 5
-dll_export newday_func_D50  # 6
+dll_export newdayStart  # 0
+dll_export newdayReset  # 1
+dll_export newdayUpdate  # 2
+dll_export newdayDrawSun  # 3
+dll_export newdayGetTime  # 4
+dll_export newdayGetSpeed  # 5
+dll_export newdaySetSpeed  # 6
 dll_export newday_func_DAC  # 7
-dll_export newday_func_DF4  # 8
-dll_export newday_func_EA0  # 9
+dll_export newdayIsNight  # 8
+dll_export newdaySetTime  # 9
 dll_export newday_func_F24  # 10
-dll_export newday_func_F40  # 11
+dll_export newdaySplitTime  # 11
 dll_export newday_func_FFC  # 12
-dll_export newday_func_102C  # 13
-dll_export newday_func_20D4  # 14
-dll_export newday_func_2130  # 15
-dll_export newday_func_5D20  # 16
-dll_export newday_func_5D6C  # 17
-dll_export newday_func_5D90  # 18
-dll_export newday_func_5DBC  # 19
-dll_export newday_func_5E00  # 20
-dll_export newday_func_5E5C  # 21
-dll_export newday_func_5EB4  # 22
-dll_export newday_func_5ED0  # 23
+dll_export newdayDrawSky  # 13
+dll_export newdayGetSkyColour  # 14
+dll_export newdayGetSkyColours  # 15
+dll_export newdaySetCycleFlags  # 16
+dll_export newdayGetCycleFlags  # 17
+dll_export newdaySetCycleEffects  # 18
+dll_export newdaySetCycleLights  # 19
+dll_export newdaySetCycleMusic  # 20
+dll_export newdaySetDay  # 21
+dll_export newdayGetDay  # 22
+dll_export newdaySetGlareFogRange  # 23
 dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
-got_import func_80000860, 0x14
+got_import envFxActionStart, 0x14
 got_import func_8001EBD0, 0x18
-got_import func_8001CDE4, 0x1C
+got_import lightFadeColour, 0x1C
 got_import D_8008C958, 0x20
-got_func   newday_func_DF4, 0x24
-got_import func_80023914, 0x28
+got_func   newdayIsNight, 0x24
+got_import objGetPlayer, 0x28
 got_import func_8001EBE0, 0x2C
 got_import func_8003DB5C, 0x30
-got_import func_8003DA40, 0x34
+got_import texFree, 0x34
 got_import func_8003CD7C, 0x38
-got_import func_80003800, 0x3C
+got_import camGetView, 0x3C
 got_import func_800013F0, 0x40
 got_import sinCosF_B, 0x44
-got_import func_80041210, 0x48
+got_import dlSetGeometryMode, 0x48
 got_import gDLL_newfog, 0x4C
-got_import func_80041480, 0x50
-got_import func_80041040, 0x54
-got_import func_80041118, 0x58
-got_import func_8005D6C8, 0x5C
+got_import dlSetEnvColour, 0x50
+got_import dlSetCombine, 0x54
+got_import dlSetOtherMode, 0x58
+got_import viGetSize, 0x5C
 got_import D_80092A90, 0x60
 got_import mmAlloc, 0x64
 got_import mathRnd, 0x68
 got_import mmFree, 0x6C
 got_import gDLL_newday, 0x70
 got_import func_800016A8, 0x74
-got_import func_80001660, 0x78
+got_import camSetFar, 0x78
 got_import vec3fRotate, 0x7C
 got_import func_80041E68, 0x80
-got_import func_80022338, 0x84
-got_import func_800032C4, 0x88
-got_import func_8003E18C, 0x8C
-got_import func_800418E8, 0x90
-got_import func_80041328, 0x94
+got_import objDelete, 0x84
+got_import camPushTransform, 0x88
+got_import texSetup, 0x8C
+got_import dlTriangles, 0x90
+got_import dlSetPrimColour, 0x94
 got_import sqrtf, 0x98
-got_import func_80004E90, 0x9C
-got_import func_800147EC, 0xA0
-got_import func_8001EBF0, 0xA4
-got_import func_8004D698, 0xA8
+got_import curveEvalCatmullRom, 0x9C
+got_import bitTableGet, 0xA0
+got_import lightSetSky, 0xA4
+got_import shadowSetLight, 0xA8
 got_import gDLL_minic, 0xAC
 got_import D_80090CAC, 0xB0
-got_import func_800233F4, 0xB4
-got_import func_800213EC, 0xB8
+got_import objNewPlacement, 0xB4
+got_import objCreate, 0xB8
 got_import D_80092A70, 0xBC
 got_import D_80092A74, 0xC0
-got_import func_80002D14, 0xC4
-got_import func_80002E94, 0xC8
-got_import func_8005DD4C, 0xCC
-got_import func_800036A4, 0xD0
-got_import func_80014670, 0xD4
-got_import func_8005DE94, 0xD8
+got_import camProject, 0xC4
+got_import camToScreen, 0xC8
+got_import viReadDepth, 0xCC
+got_import camGetDirectionFrom, 0xD0
+got_import bitTableSet, 0xD4
+got_import viIsOnScreen, 0xD8
 got_import gDLL_partfx, 0xDC
 got_import arctan2f, 0xE0
-got_import func_800417C8, 0xE4
+got_import dlSetFogColour, 0xE4
 got_import bzero, 0xE8
-got_import func_80000450, 0xEC
+got_import envLightFxStart, 0xEC
 got_import gDLL_amseq2, 0xF0
 dll_gp_relocs
-    .word newday_func_18
-    .word newday_func_910
-    .word newday_func_A10
-    .word newday_func_C58
-    .word newday_func_CDC
-    .word newday_func_D08
-    .word newday_func_D50
+    .word newdayStart
+    .word newdayReset
+    .word newdayUpdate
+    .word newdayDrawSun
+    .word newdayGetTime
+    .word newdayGetSpeed
+    .word newdaySetSpeed
     .word newday_func_DAC
-    .word newday_func_DF4
-    .word newday_func_EA0
+    .word newdayIsNight
+    .word newdaySetTime
     .word newday_func_F24
     .word newday_func_FFC
-    .word newday_func_102C
-    .word newday_func_20D4
-    .word newday_func_2130
-    .word newday_func_21CC
-    .word newday_func_2464
-    .word newday_func_30FC
-    .word newday_func_3294
-    .word newday_func_4484
-    .word newday_func_5124
-    .word newday_func_56F8
-    .word newday_func_57C0
-    .word newday_func_5818
-    .word newday_func_5D20
-    .word newday_func_5D6C
-    .word newday_func_5D90
-    .word newday_func_5DBC
-    .word newday_func_5E00
-    .word newday_func_5E5C
-    .word newday_func_5EB4
-    .word newday_func_5ED0
+    .word newdayDrawSky
+    .word newdayGetSkyColour
+    .word newdayGetSkyColours
+    .word newdayUpdateFade
+    .word newdayCreate
+    .word newdayFree
+    .word newdayDrawSunMoon
+    .word newdayUpdateLight
+    .word newdayUpdateGlare
+    .word newdaySetGlareFog
+    .word newdayInitCycle
+    .word newdayUpdateCycle
+    .word newdaySetCycleFlags
+    .word newdayGetCycleFlags
+    .word newdaySetCycleEffects
+    .word newdaySetCycleLights
+    .word newdaySetCycleMusic
+    .word newdaySetDay
+    .word newdayGetDay
+    .word newdaySetGlareFogRange
 dll_data_relocs
 dll_got_end
 
@@ -137,8 +137,9 @@ glabel newday_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Starts a sky record of ENVFXACT: day length, colours, sun and moon.
 # export 0
-glabel newday_func_18
+glabel newdayStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -181,7 +182,7 @@ glabel newday_func_18
 /* 00B4 */ lw     $t9, GOT_text($gp)
 /* 00B8 */ or     $a0, $s0, $zero
 /* 00BC */ lw     $a1, 0xC($t0)
-/* 00C0 */ addiu  $t9, $t9, %lo(newday_func_2464)
+/* 00C0 */ addiu  $t9, $t9, %lo(newdayCreate)
 /* 00C4 */ lw     $a2, 0x10($t0)
 /* 00C8 */ jalr   $t9
 /* 00CC */ lw     $a3, 0x14($t0)
@@ -192,7 +193,7 @@ glabel newday_func_18
 /* 00DC */ lw     $t9, GOT_text($gp)
 /* 00E0 */ or     $a0, $s0, $zero
 /* 00E4 */ mfc1   $a1, $f0
-/* 00E8 */ addiu  $t9, $t9, %lo(newday_func_2464)
+/* 00E8 */ addiu  $t9, $t9, %lo(newdayCreate)
 /* 00EC */ mfc1   $a2, $f0
 /* 00F0 */ mfc1   $a3, $f0
 /* 00F4 */ jalr   $t9
@@ -752,8 +753,9 @@ glabel newday_func_18
 /* 0908 */ jr     $ra
 /* 090C */ nop
 
+# Ends the sky and sets the light back to white.
 # export 1
-glabel newday_func_910
+glabel newdayReset
 /* 0910 */ lui    $gp, 0x0
 /* 0914 */ ori    $gp, $gp, 0x0
 /* 0918 */ nop
@@ -765,12 +767,12 @@ glabel newday_func_910
 /* 0930 */ beqz   $t6, .L94C
 /* 0934 */ nop
 /* 0938 */ lw     $t9, GOT_text($gp)
-/* 093C */ addiu  $t9, $t9, %lo(newday_func_30FC)
+/* 093C */ addiu  $t9, $t9, %lo(newdayFree)
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x20($sp)
 .L94C:
-/* 094C */ lw     $t9, GOT_func_80000860($gp)
+/* 094C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0950 */ or     $a0, $zero, $zero
 /* 0954 */ or     $a1, $zero, $zero
 /* 0958 */ addiu  $a2, $zero, 0x4
@@ -785,7 +787,7 @@ glabel newday_func_910
 /* 097C */ addiu  $t7, $zero, -0x1
 /* 0980 */ lw     $t9, GOT_text($gp)
 /* 0984 */ lw     $at, GOT_data($gp)
-/* 0988 */ addiu  $t9, $t9, %lo(newday_func_4484)
+/* 0988 */ addiu  $t9, $t9, %lo(newdayUpdateLight)
 /* 098C */ jalr   $t9
 /* 0990 */ sw     $t7, %lo(data_30)($at)
 /* 0994 */ lw     $gp, 0x20($sp)
@@ -802,7 +804,7 @@ glabel newday_func_910
 /* 09C0 */ swc1   $f0, 0x8($v1)
 /* 09C4 */ swc1   $f2, 0x4($v0)
 /* 09C8 */ swc1   $f2, 0x4($v1)
-/* 09CC */ lw     $t9, GOT_func_8001CDE4($gp)
+/* 09CC */ lw     $t9, GOT_lightFadeColour($gp)
 /* 09D0 */ addiu  $a0, $zero, 0xFF
 /* 09D4 */ addiu  $a1, $zero, 0xFF
 /* 09D8 */ addiu  $a2, $zero, 0xFF
@@ -811,7 +813,7 @@ glabel newday_func_910
 /* 09E4 */ sw     $zero, 0x10($sp)
 /* 09E8 */ lw     $gp, 0x20($sp)
 /* 09EC */ lw     $t9, GOT_text($gp)
-/* 09F0 */ addiu  $t9, $t9, %lo(newday_func_57C0)
+/* 09F0 */ addiu  $t9, $t9, %lo(newdayInitCycle)
 /* 09F4 */ jalr   $t9
 /* 09F8 */ nop
 /* 09FC */ lw     $gp, 0x20($sp)
@@ -820,8 +822,9 @@ glabel newday_func_910
 /* 0A08 */ jr     $ra
 /* 0A0C */ nop
 
+# Per frame: moves the time of day (86400 = one day) and all that follows from it.
 # export 2
-glabel newday_func_A10
+glabel newdayUpdate
 /* 0A10 */ lui    $gp, 0x0
 /* 0A14 */ ori    $gp, $gp, 0x0
 /* 0A18 */ nop
@@ -882,7 +885,7 @@ glabel newday_func_A10
 /* 0AEC */ add.s  $f12, $f12, $f2
 /* 0AF0 */ swc1   $f8, 0xC0($v1)
 .LAF4:
-/* 0AF4 */ lw     $t9, GOT_newday_func_DF4($gp)
+/* 0AF4 */ lw     $t9, GOT_newdayIsNight($gp)
 /* 0AF8 */ addiu  $a0, $sp, 0x2C
 /* 0AFC */ swc1   $f12, 0x34($sp)
 /* 0B00 */ jalr   $t9
@@ -927,7 +930,7 @@ glabel newday_func_A10
 /* 0B90 */ nop
 /* 0B94 */ lw     $t9, GOT_text($gp)
 /* 0B98 */ swc1   $f12, 0x34($sp)
-/* 0B9C */ addiu  $t9, $t9, %lo(newday_func_21CC)
+/* 0B9C */ addiu  $t9, $t9, %lo(newdayUpdateFade)
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ lw     $gp, 0x18($sp)
@@ -937,7 +940,7 @@ glabel newday_func_A10
 .LBB8:
 /* 0BB8 */ beqz   $v1, .LBF0
 /* 0BBC */ nop
-/* 0BC0 */ lw     $t9, GOT_func_80023914($gp)
+/* 0BC0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BC4 */ lw     $at, GOT_data($gp)
 /* 0BC8 */ jalr   $t9
 /* 0BCC */ swc1   $f12, %lo(data_5C)($at)
@@ -955,7 +958,7 @@ glabel newday_func_A10
 /* 0BF8 */ lw     $at, GOT_data($gp)
 /* 0BFC */ swc1   $f10, %lo(data_5C)($at)
 .LC00:
-/* 0C00 */ lw     $t9, GOT_func_80023914($gp)
+/* 0C00 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C04 */ jalr   $t9
 /* 0C08 */ nop
 /* 0C0C */ beqz   $v0, .LC30
@@ -970,7 +973,7 @@ glabel newday_func_A10
 .LC30:
 /* 0C30 */ lw     $t9, GOT_text($gp)
 /* 0C34 */ lw     $at, GOT_data($gp)
-/* 0C38 */ addiu  $t9, $t9, %lo(newday_func_5818)
+/* 0C38 */ addiu  $t9, $t9, %lo(newdayUpdateCycle)
 /* 0C3C */ jalr   $t9
 /* 0C40 */ sb     $zero, %lo(data_58)($at)
 /* 0C44 */ lw     $gp, 0x18($sp)
@@ -979,8 +982,9 @@ glabel newday_func_A10
 /* 0C50 */ jr     $ra
 /* 0C54 */ nop
 
+# Draws sun and moon if asked and then sets the light.
 # export 3
-glabel newday_func_C58
+glabel newdayDrawSun
 /* 0C58 */ lui    $gp, 0x0
 /* 0C5C */ ori    $gp, $gp, 0x0
 /* 0C60 */ nop
@@ -1001,13 +1005,13 @@ glabel newday_func_C58
 /* 0C9C */ lw     $t9, GOT_text($gp)
 /* 0CA0 */ lw     $a0, 0x20($sp)
 /* 0CA4 */ lw     $a1, 0x24($sp)
-/* 0CA8 */ addiu  $t9, $t9, %lo(newday_func_3294)
+/* 0CA8 */ addiu  $t9, $t9, %lo(newdayDrawSunMoon)
 /* 0CAC */ jalr   $t9
 /* 0CB0 */ nop
 /* 0CB4 */ lw     $gp, 0x18($sp)
 .LCB8:
 /* 0CB8 */ lw     $t9, GOT_text($gp)
-/* 0CBC */ addiu  $t9, $t9, %lo(newday_func_4484)
+/* 0CBC */ addiu  $t9, $t9, %lo(newdayUpdateLight)
 /* 0CC0 */ jalr   $t9
 /* 0CC4 */ nop
 /* 0CC8 */ lw     $gp, 0x18($sp)
@@ -1016,8 +1020,9 @@ glabel newday_func_C58
 /* 0CD4 */ jr     $ra
 /* 0CD8 */ nop
 
+# Time of day.
 # export 4
-glabel newday_func_CDC
+glabel newdayGetTime
 /* 0CDC */ lui    $gp, 0x0
 /* 0CE0 */ ori    $gp, $gp, 0x0
 /* 0CE4 */ nop
@@ -1031,8 +1036,9 @@ glabel newday_func_CDC
 /* 0D00 */ jr     $ra
 /* 0D04 */ nop
 
+# Speed of the clock.
 # export 5
-glabel newday_func_D08
+glabel newdayGetSpeed
 /* 0D08 */ lui    $gp, 0x0
 /* 0D0C */ ori    $gp, $gp, 0x0
 /* 0D10 */ nop
@@ -1053,8 +1059,9 @@ glabel newday_func_D08
 /* 0D48 */ jr     $ra
 /* 0D4C */ nop
 
+# Sets the speed of the clock.
 # export 6
-glabel newday_func_D50
+glabel newdaySetSpeed
 /* 0D50 */ lui    $gp, 0x0
 /* 0D54 */ ori    $gp, $gp, 0x0
 /* 0D58 */ nop
@@ -1102,8 +1109,9 @@ glabel newday_func_DAC
 /* 0DEC */ jr     $ra
 /* 0DF0 */ nop
 
+# Is it before 5:00 or after 21:00, and how far into this part of the day.
 # export 8
-glabel newday_func_DF4
+glabel newdayIsNight
 /* 0DF4 */ lui    $gp, 0x0
 /* 0DF8 */ ori    $gp, $gp, 0x0
 /* 0DFC */ nop
@@ -1152,8 +1160,9 @@ glabel newday_func_DF4
 /* 0E98 */ jr     $ra
 /* 0E9C */ nop
 
+# Sets the time of day, taken modulo one day.
 # export 9
-glabel newday_func_EA0
+glabel newdaySetTime
 /* 0EA0 */ lui    $gp, 0x0
 /* 0EA4 */ ori    $gp, $gp, 0x0
 /* 0EA8 */ nop
@@ -1201,8 +1210,9 @@ glabel newday_func_F24
 /* 0F38 */ jr     $ra
 /* 0F3C */ nop
 
+# Splits a number of frames into hours, minutes and seconds (60 frames).
 # export 11
-glabel newday_func_F40
+glabel newdaySplitTime
 /* 0F40 */ lui    $a0, 0x3
 /* 0F44 */ ori    $a0, $a0, 0x4BC0
 /* 0F48 */ addiu  $t0, $zero, 0xE10
@@ -1271,8 +1281,9 @@ glabel newday_func_FFC
 /* 1024 */ jr     $ra
 /* 1028 */ nop
 
+# Draws the sky with colours between the 8 parts of the day.
 # export 13
-glabel newday_func_102C
+glabel newdayDrawSky
 /* 102C */ lui    $gp, 0x0
 /* 1030 */ ori    $gp, $gp, 0x0
 /* 1034 */ nop
@@ -1501,7 +1512,7 @@ glabel newday_func_102C
 .L1384:
 /* 1384 */ beql   $a0, $zero, .L13A4
 /* 1388 */ sw     $zero, 0x18($v1)
-/* 138C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 138C */ lw     $t9, GOT_texFree($gp)
 /* 1390 */ jalr   $t9
 /* 1394 */ nop
 /* 1398 */ lw     $gp, 0x28($sp)
@@ -1512,7 +1523,7 @@ glabel newday_func_102C
 /* 13A8 */ lw     $a0, 0x1C($v1)
 /* 13AC */ beql   $a0, $zero, .L13CC
 /* 13B0 */ sw     $zero, 0x1C($v1)
-/* 13B4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 13B4 */ lw     $t9, GOT_texFree($gp)
 /* 13B8 */ jalr   $t9
 /* 13BC */ nop
 /* 13C0 */ lw     $gp, 0x28($sp)
@@ -1797,7 +1808,7 @@ glabel newday_func_102C
 /* 17D0 */ lw     $a0, 0x1C($v1)
 /* 17D4 */ beql   $a0, $zero, .L17F4
 /* 17D8 */ lw     $a0, 0x18($v1)
-/* 17DC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 17DC */ lw     $t9, GOT_texFree($gp)
 /* 17E0 */ jalr   $t9
 /* 17E4 */ nop
 /* 17E8 */ lw     $gp, 0x28($sp)
@@ -1806,7 +1817,7 @@ glabel newday_func_102C
 .L17F4:
 /* 17F4 */ beql   $a0, $zero, .L1814
 /* 17F8 */ lw     $v0, 0x10C($v1)
-/* 17FC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 17FC */ lw     $t9, GOT_texFree($gp)
 /* 1800 */ jalr   $t9
 /* 1804 */ nop
 /* 1808 */ lw     $gp, 0x28($sp)
@@ -2053,7 +2064,7 @@ glabel newday_func_102C
 /* 1B98 */ lw     $t8, 0x1C($v1)
 /* 1B9C */ sw     $t8, 0x38($sp)
 .L1BA0:
-/* 1BA0 */ lw     $t9, GOT_func_80003800($gp)
+/* 1BA0 */ lw     $t9, GOT_camGetView($gp)
 /* 1BA4 */ jalr   $t9
 /* 1BA8 */ nop
 /* 1BAC */ lw     $gp, 0x28($sp)
@@ -2122,7 +2133,7 @@ glabel newday_func_102C
 /* 1CA8 */ lui    $t6, 0xD900
 /* 1CAC */ sw     $t6, 0x0($v0)
 /* 1CB0 */ sw     $zero, 0x4($v0)
-/* 1CB4 */ lw     $t9, GOT_func_80041210($gp)
+/* 1CB4 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 1CB8 */ or     $a0, $s1, $zero
 /* 1CBC */ jalr   $t9
 /* 1CC0 */ nop
@@ -2238,7 +2249,7 @@ glabel newday_func_102C
 /* 1E78 */ nop
 /* 1E7C */ lw     $t9, GOT_text($gp)
 /* 1E80 */ or     $a0, $s1, $zero
-/* 1E84 */ addiu  $t9, $t9, %lo(newday_func_56F8)
+/* 1E84 */ addiu  $t9, $t9, %lo(newdaySetGlareFog)
 /* 1E88 */ jalr   $t9
 /* 1E8C */ nop
 /* 1E90 */ bnez   $v0, .L1EDC
@@ -2276,7 +2287,7 @@ glabel newday_func_102C
 /* 1F08 */ sll    $t7, $t8, 16
 /* 1F0C */ sra    $t9, $t7, 16
 /* 1F10 */ sw     $t9, 0x10($sp)
-/* 1F14 */ lw     $t9, GOT_func_80041480($gp)
+/* 1F14 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 1F18 */ jalr   $t9
 /* 1F1C */ nop
 /* 1F20 */ lw     $gp, 0x28($sp)
@@ -2287,7 +2298,7 @@ glabel newday_func_102C
 /* 1F34 */ ori    $t6, $t6, 0x2A6A
 /* 1F38 */ sw     $t6, 0x0($v0)
 /* 1F3C */ sw     $t8, 0x4($v0)
-/* 1F40 */ lw     $t9, GOT_func_80041040($gp)
+/* 1F40 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 1F44 */ or     $a0, $s1, $zero
 /* 1F48 */ jalr   $t9
 /* 1F4C */ nop
@@ -2299,12 +2310,12 @@ glabel newday_func_102C
 /* 1F64 */ ori    $t7, $t7, 0x2C00
 /* 1F68 */ sw     $t7, 0x0($v0)
 /* 1F6C */ sw     $t9, 0x4($v0)
-/* 1F70 */ lw     $t9, GOT_func_80041118($gp)
+/* 1F70 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1F74 */ or     $a0, $s1, $zero
 /* 1F78 */ jalr   $t9
 /* 1F7C */ nop
 /* 1F80 */ lw     $gp, 0x28($sp)
-/* 1F84 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 1F84 */ lw     $t9, GOT_viGetSize($gp)
 /* 1F88 */ jalr   $t9
 /* 1F8C */ nop
 /* 1F90 */ sra    $a0, $v0, 16
@@ -2366,7 +2377,7 @@ glabel newday_func_102C
 /* 2070 */ nop
 /* 2074 */ beql   $t7, $zero, .L2094
 /* 2078 */ lw     $t6, 0x38($sp)
-/* 207C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 207C */ lw     $t9, GOT_texFree($gp)
 /* 2080 */ or     $a0, $t7, $zero
 /* 2084 */ jalr   $t9
 /* 2088 */ nop
@@ -2375,7 +2386,7 @@ glabel newday_func_102C
 .L2094:
 /* 2094 */ beqz   $t6, .L20B0
 /* 2098 */ nop
-/* 209C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 209C */ lw     $t9, GOT_texFree($gp)
 /* 20A0 */ or     $a0, $t6, $zero
 /* 20A4 */ jalr   $t9
 /* 20A8 */ nop
@@ -2391,8 +2402,9 @@ glabel newday_func_102C
 /* 20CC */ jr     $ra
 /* 20D0 */ addiu  $sp, $sp, 0x68
 
+# One colour of the current sky, or white.
 # export 14
-glabel newday_func_20D4
+glabel newdayGetSkyColour
 /* 20D4 */ lui    $gp, 0x0
 /* 20D8 */ ori    $gp, $gp, 0x0
 /* 20DC */ nop
@@ -2418,8 +2430,9 @@ glabel newday_func_20D4
 /* 2128 */ jr     $ra
 /* 212C */ nop
 
+# Two colours of the current sky, or white.
 # export 15
-glabel newday_func_2130
+glabel newdayGetSkyColours
 /* 2130 */ lui    $gp, 0x0
 /* 2134 */ ori    $gp, $gp, 0x0
 /* 2138 */ nop
@@ -2461,7 +2474,8 @@ glabel newday_func_2130
 /* 21C4 */ jr     $ra
 /* 21C8 */ nop
 
-glabel newday_func_21CC
+# Blends the time and the colours after a new sky record was started.
+glabel newdayUpdateFade
 /* 21CC */ lui    $gp, 0x0
 /* 21D0 */ ori    $gp, $gp, 0x0
 /* 21D4 */ nop
@@ -2626,7 +2640,7 @@ glabel newday_func_21CC
 /* 2438 */ beql   $t9, $zero, .L2458
 /* 243C */ lw     $ra, 0x1C($sp)
 /* 2440 */ lw     $t9, GOT_text($gp)
-/* 2444 */ addiu  $t9, $t9, %lo(newday_func_30FC)
+/* 2444 */ addiu  $t9, $t9, %lo(newdayFree)
 /* 2448 */ jalr   $t9
 /* 244C */ nop
 /* 2450 */ lw     $gp, 0x18($sp)
@@ -2636,7 +2650,8 @@ glabel newday_func_21CC
 /* 245C */ jr     $ra
 /* 2460 */ nop
 
-glabel newday_func_2464
+# Allocates the sky record and loads its textures.
+glabel newdayCreate
 /* 2464 */ lui    $gp, 0x0
 /* 2468 */ ori    $gp, $gp, 0x0
 /* 246C */ nop
@@ -3484,7 +3499,8 @@ glabel newday_func_2464
 /* 30F4 */ jr     $ra
 /* 30F8 */ nop
 
-glabel newday_func_30FC
+# Frees the sky record and its textures.
+glabel newdayFree
 /* 30FC */ lui    $gp, 0x0
 /* 3100 */ ori    $gp, $gp, 0x0
 /* 3104 */ nop
@@ -3500,7 +3516,7 @@ glabel newday_func_30FC
 /* 312C */ lw     $a1, 0x8($a0)
 /* 3130 */ beql   $a1, $zero, .L3158
 /* 3134 */ lw     $a1, 0xC($a0)
-/* 3138 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3138 */ lw     $t9, GOT_texFree($gp)
 /* 313C */ or     $a0, $a1, $zero
 /* 3140 */ jalr   $t9
 /* 3144 */ nop
@@ -3511,7 +3527,7 @@ glabel newday_func_30FC
 .L3158:
 /* 3158 */ beql   $a1, $zero, .L3180
 /* 315C */ lw     $a1, 0x10($a0)
-/* 3160 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3160 */ lw     $t9, GOT_texFree($gp)
 /* 3164 */ or     $a0, $a1, $zero
 /* 3168 */ jalr   $t9
 /* 316C */ nop
@@ -3522,7 +3538,7 @@ glabel newday_func_30FC
 .L3180:
 /* 3180 */ beql   $a1, $zero, .L31A8
 /* 3184 */ lw     $a1, 0x14($a0)
-/* 3188 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3188 */ lw     $t9, GOT_texFree($gp)
 /* 318C */ or     $a0, $a1, $zero
 /* 3190 */ jalr   $t9
 /* 3194 */ nop
@@ -3533,7 +3549,7 @@ glabel newday_func_30FC
 .L31A8:
 /* 31A8 */ beql   $a1, $zero, .L31D0
 /* 31AC */ lw     $a1, 0x18($a0)
-/* 31B0 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 31B0 */ lw     $t9, GOT_texFree($gp)
 /* 31B4 */ or     $a0, $a1, $zero
 /* 31B8 */ jalr   $t9
 /* 31BC */ nop
@@ -3544,7 +3560,7 @@ glabel newday_func_30FC
 .L31D0:
 /* 31D0 */ beql   $a1, $zero, .L31F8
 /* 31D4 */ lw     $a1, 0x1C($a0)
-/* 31D8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 31D8 */ lw     $t9, GOT_texFree($gp)
 /* 31DC */ or     $a0, $a1, $zero
 /* 31E0 */ jalr   $t9
 /* 31E4 */ nop
@@ -3555,7 +3571,7 @@ glabel newday_func_30FC
 .L31F8:
 /* 31F8 */ beql   $a1, $zero, .L3220
 /* 31FC */ lw     $a1, 0x0($a0)
-/* 3200 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3200 */ lw     $t9, GOT_texFree($gp)
 /* 3204 */ or     $a0, $a1, $zero
 /* 3208 */ jalr   $t9
 /* 320C */ nop
@@ -3597,7 +3613,8 @@ glabel newday_func_30FC
 /* 328C */ jr     $ra
 /* 3290 */ nop
 
-glabel newday_func_3294
+# Moves sun and moon along the sky and draws them with their glow.
+glabel newdayDrawSunMoon
 /* 3294 */ lui    $gp, 0x0
 /* 3298 */ ori    $gp, $gp, 0x0
 /* 329C */ nop
@@ -3608,7 +3625,7 @@ glabel newday_func_3294
 /* 32B0 */ sw     $gp, 0x30($sp)
 /* 32B4 */ sw     $s0, 0x28($sp)
 /* 32B8 */ sw     $a1, 0xF4($sp)
-/* 32BC */ lw     $t9, GOT_func_80003800($gp)
+/* 32BC */ lw     $t9, GOT_camGetView($gp)
 /* 32C0 */ jalr   $t9
 /* 32C4 */ nop
 /* 32C8 */ lw     $gp, 0x30($sp)
@@ -3671,7 +3688,7 @@ glabel newday_func_3294
 /* 33AC */ lw     $gp, 0x30($sp)
 /* 33B0 */ swc1   $f0, 0xA0($sp)
 /* 33B4 */ or     $a1, $zero, $zero
-/* 33B8 */ lw     $t9, GOT_func_80001660($gp)
+/* 33B8 */ lw     $t9, GOT_camSetFar($gp)
 /* 33BC */ lw     $at, GOT_ro($gp)
 /* 33C0 */ jalr   $t9
 /* 33C4 */ lwc1   $f12, %lo(ro_50)($at)
@@ -3884,7 +3901,7 @@ glabel newday_func_3294
 /* 36DC */ lw     $t9, GOT_text($gp)
 /* 36E0 */ lwc1   $f12, 0xDC($sp)
 /* 36E4 */ lwc1   $f14, 0xE0($sp)
-/* 36E8 */ addiu  $t9, $t9, %lo(newday_func_5124)
+/* 36E8 */ addiu  $t9, $t9, %lo(newdayUpdateGlare)
 /* 36EC */ jalr   $t9
 /* 36F0 */ lw     $a2, 0xE4($sp)
 /* 36F4 */ mtc1   $zero, $f16
@@ -3895,7 +3912,7 @@ glabel newday_func_3294
 /* 3704 */ lw     $a0, %lo(data_C0)($a0)
 /* 3708 */ beqz   $a0, .L372C
 /* 370C */ nop
-/* 3710 */ lw     $t9, GOT_func_80022338($gp)
+/* 3710 */ lw     $t9, GOT_objDelete($gp)
 /* 3714 */ jalr   $t9
 /* 3718 */ nop
 /* 371C */ lw     $gp, 0x30($sp)
@@ -4408,7 +4425,7 @@ glabel newday_func_3294
 /* 3EA0 */ lui    $t1, 0xD900
 /* 3EA4 */ sw     $t1, 0x0($v0)
 /* 3EA8 */ sw     $t5, 0x4($v0)
-/* 3EAC */ lw     $t9, GOT_func_80041210($gp)
+/* 3EAC */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 3EB0 */ or     $a0, $s1, $zero
 /* 3EB4 */ jalr   $t9
 /* 3EB8 */ nop
@@ -4420,7 +4437,7 @@ glabel newday_func_3294
 /* 3ED0 */ ori    $t8, $t8, 0x186A
 /* 3ED4 */ sw     $t8, 0x0($v0)
 /* 3ED8 */ sw     $t7, 0x4($v0)
-/* 3EDC */ lw     $t9, GOT_func_80041040($gp)
+/* 3EDC */ lw     $t9, GOT_dlSetCombine($gp)
 /* 3EE0 */ or     $a0, $s1, $zero
 /* 3EE4 */ jalr   $t9
 /* 3EE8 */ nop
@@ -4432,7 +4449,7 @@ glabel newday_func_3294
 /* 3F00 */ ori    $t4, $t4, 0x2C80
 /* 3F04 */ sw     $t4, 0x0($v0)
 /* 3F08 */ sw     $t6, 0x4($v0)
-/* 3F0C */ lw     $t9, GOT_func_80041118($gp)
+/* 3F0C */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 3F10 */ or     $a0, $s1, $zero
 /* 3F14 */ jalr   $t9
 /* 3F18 */ nop
@@ -4447,7 +4464,7 @@ glabel newday_func_3294
 /* 3F3C */ nop
 /* 3F40 */ lw     $v0, 0x0($s0)
 /* 3F44 */ swc1   $f8, 0xD8($sp)
-/* 3F48 */ lw     $t9, GOT_func_800032C4($gp)
+/* 3F48 */ lw     $t9, GOT_camPushTransform($gp)
 /* 3F4C */ lw     $t3, 0x0($v0)
 /* 3F50 */ mtc1   $zero, $f10
 /* 3F54 */ lw     $a1, 0xF4($sp)
@@ -4461,7 +4478,7 @@ glabel newday_func_3294
 /* 3F74 */ lw     $gp, 0x30($sp)
 /* 3F78 */ or     $a0, $s1, $zero
 /* 3F7C */ lw     $a1, 0x8($t9)
-/* 3F80 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 3F80 */ lw     $t9, GOT_texSetup($gp)
 /* 3F84 */ sw     $zero, 0x18($sp)
 /* 3F88 */ sw     $zero, 0x14($sp)
 /* 3F8C */ sw     $zero, 0x10($sp)
@@ -4472,7 +4489,7 @@ glabel newday_func_3294
 /* 3FA0 */ or     $a0, $s1, $zero
 /* 3FA4 */ addiu  $a1, $zero, 0xFF
 /* 3FA8 */ lw     $t1, GOT_data($gp)
-/* 3FAC */ lw     $t9, GOT_func_80041480($gp)
+/* 3FAC */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 3FB0 */ addiu  $a2, $zero, 0xFF
 /* 3FB4 */ lh     $t1, %lo(data_64)($t1)
 /* 3FB8 */ addiu  $a3, $zero, 0xFF
@@ -4489,7 +4506,7 @@ glabel newday_func_3294
 /* 3FE4 */ lui    $at, 0x8000
 /* 3FE8 */ addu   $t4, $t7, $at
 /* 3FEC */ sw     $t4, 0x4($v0)
-/* 3FF0 */ lw     $t9, GOT_func_800418E8($gp)
+/* 3FF0 */ lw     $t9, GOT_dlTriangles($gp)
 /* 3FF4 */ or     $a0, $s1, $zero
 /* 3FF8 */ lw     $a1, 0xEC($sp)
 /* 3FFC */ jalr   $t9
@@ -4498,7 +4515,7 @@ glabel newday_func_3294
 /* 4008 */ lw     $v0, 0x0($s0)
 /* 400C */ mtc1   $zero, $f6
 /* 4010 */ lw     $at, GOT_ro($gp)
-/* 4014 */ lw     $t9, GOT_func_800032C4($gp)
+/* 4014 */ lw     $t9, GOT_camPushTransform($gp)
 /* 4018 */ or     $a0, $s1, $zero
 /* 401C */ lwc1   $f4, %lo(ro_A0)($at)
 /* 4020 */ lw     $a1, 0xF4($sp)
@@ -4516,7 +4533,7 @@ glabel newday_func_3294
 /* 4050 */ lw     $gp, 0x30($sp)
 /* 4054 */ lw     $t2, 0x0($s0)
 /* 4058 */ or     $a0, $s1, $zero
-/* 405C */ lw     $t9, GOT_func_8003E18C($gp)
+/* 405C */ lw     $t9, GOT_texSetup($gp)
 /* 4060 */ lw     $a1, 0x14($t2)
 /* 4064 */ sw     $zero, 0x18($sp)
 /* 4068 */ sw     $zero, 0x14($sp)
@@ -4583,7 +4600,7 @@ glabel newday_func_3294
 /* 4150 */ nop
 .L4154:
 /* 4154 */ lw     $t6, GOT_data($gp)
-/* 4158 */ lw     $t9, GOT_func_80041328($gp)
+/* 4158 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 415C */ ctc1   $t7, $31
 /* 4160 */ lh     $t6, %lo(data_64)($t6)
 /* 4164 */ andi   $t4, $a2, 0xFF
@@ -4601,7 +4618,7 @@ glabel newday_func_3294
 /* 4194 */ lui    $at, 0x8000
 /* 4198 */ addu   $t9, $t2, $at
 /* 419C */ sw     $t9, 0x4($v0)
-/* 41A0 */ lw     $t9, GOT_func_800418E8($gp)
+/* 41A0 */ lw     $t9, GOT_dlTriangles($gp)
 /* 41A4 */ or     $a0, $s1, $zero
 /* 41A8 */ lw     $a1, 0xEC($sp)
 /* 41AC */ jalr   $t9
@@ -4624,7 +4641,7 @@ glabel newday_func_3294
 /* 41EC */ lwc1   $f8, 0x70($sp)
 /* 41F0 */ lw     $v0, 0x0($s0)
 /* 41F4 */ lwc1   $f6, %lo(ro_A4)($at)
-/* 41F8 */ lw     $t9, GOT_func_800032C4($gp)
+/* 41F8 */ lw     $t9, GOT_camPushTransform($gp)
 /* 41FC */ mtc1   $zero, $f4
 /* 4200 */ mul.s  $f10, $f6, $f8
 /* 4204 */ or     $a0, $s1, $zero
@@ -4643,7 +4660,7 @@ glabel newday_func_3294
 /* 4238 */ lw     $gp, 0x30($sp)
 /* 423C */ lw     $t0, 0x0($s0)
 /* 4240 */ or     $a0, $s1, $zero
-/* 4244 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 4244 */ lw     $t9, GOT_texSetup($gp)
 /* 4248 */ lw     $a1, 0x10($t0)
 /* 424C */ sw     $zero, 0x18($sp)
 /* 4250 */ sw     $zero, 0x14($sp)
@@ -4655,7 +4672,7 @@ glabel newday_func_3294
 /* 4268 */ or     $a0, $s1, $zero
 /* 426C */ addiu  $a1, $zero, 0xFF
 /* 4270 */ lw     $t3, GOT_data($gp)
-/* 4274 */ lw     $t9, GOT_func_80041480($gp)
+/* 4274 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 4278 */ addiu  $a2, $zero, 0xFF
 /* 427C */ lh     $t3, %lo(data_68)($t3)
 /* 4280 */ addiu  $a3, $zero, 0xFF
@@ -4672,7 +4689,7 @@ glabel newday_func_3294
 /* 42AC */ lui    $at, 0x8000
 /* 42B0 */ addu   $t9, $t5, $at
 /* 42B4 */ sw     $t9, 0x4($v0)
-/* 42B8 */ lw     $t9, GOT_func_800418E8($gp)
+/* 42B8 */ lw     $t9, GOT_dlTriangles($gp)
 /* 42BC */ or     $a0, $s1, $zero
 /* 42C0 */ lw     $a1, 0xEC($sp)
 /* 42C4 */ jalr   $t9
@@ -4681,7 +4698,7 @@ glabel newday_func_3294
 /* 42D0 */ mtc1   $zero, $f8
 /* 42D4 */ or     $a0, $s1, $zero
 /* 42D8 */ lw     $at, GOT_ro($gp)
-/* 42DC */ lw     $t9, GOT_func_800032C4($gp)
+/* 42DC */ lw     $t9, GOT_camPushTransform($gp)
 /* 42E0 */ lw     $a1, 0xF4($sp)
 /* 42E4 */ lwc1   $f6, %lo(ro_A8)($at)
 /* 42E8 */ addiu  $a2, $sp, 0xB8
@@ -4704,7 +4721,7 @@ glabel newday_func_3294
 /* 432C */ addiu  $v1, $zero, 0xFF
 .L4330:
 /* 4330 */ lw     $t0, 0x0($s0)
-/* 4334 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 4334 */ lw     $t9, GOT_texSetup($gp)
 /* 4338 */ or     $a2, $zero, $zero
 /* 433C */ lw     $a1, 0x14($t0)
 /* 4340 */ sh     $v1, 0x9E($sp)
@@ -4777,12 +4794,12 @@ glabel newday_func_3294
 /* 4440 */ sra    $t9, $at, 1
 .L4444:
 /* 4444 */ sw     $t9, 0x10($sp)
-/* 4448 */ lw     $t9, GOT_func_80041328($gp)
+/* 4448 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 444C */ jalr   $t9
 /* 4450 */ nop
 /* 4454 */ lw     $gp, 0x30($sp)
 .L4458:
-/* 4458 */ lw     $t9, GOT_func_80001660($gp)
+/* 4458 */ lw     $t9, GOT_camSetFar($gp)
 /* 445C */ lwc1   $f12, 0xA0($sp)
 /* 4460 */ or     $a1, $zero, $zero
 /* 4464 */ jalr   $t9
@@ -4795,7 +4812,8 @@ glabel newday_func_3294
 /* 447C */ jr     $ra
 /* 4480 */ addiu  $sp, $sp, 0xF0
 
-glabel newday_func_4484
+# Direction and colour of the main light from the place of sun or moon.
+glabel newdayUpdateLight
 /* 4484 */ lui    $gp, 0x0
 /* 4488 */ ori    $gp, $gp, 0x0
 /* 448C */ nop
@@ -4972,7 +4990,7 @@ glabel newday_func_4484
 /* 4708 */ swc1   $f6, 0x88($sp)
 .L470C:
 /* 470C */ lw     $t2, GOT_bss($gp)
-/* 4710 */ lw     $t9, GOT_func_80004E90($gp)
+/* 4710 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 4714 */ sll    $v1, $v0, 2
 /* 4718 */ lw     $t2, %lo(bss_30)($t2)
 /* 471C */ sw     $v1, 0x4C($sp)
@@ -4985,7 +5003,7 @@ glabel newday_func_4484
 /* 4738 */ trunc.w.s $f8, $f0
 /* 473C */ lw     $t5, 0x4C($sp)
 /* 4740 */ lw     $t4, GOT_bss($gp)
-/* 4744 */ lw     $t9, GOT_func_80004E90($gp)
+/* 4744 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 4748 */ mfc1   $t0, $f8
 /* 474C */ lw     $t4, %lo(bss_30)($t4)
 /* 4750 */ lw     $a1, 0x88($sp)
@@ -4998,7 +5016,7 @@ glabel newday_func_4484
 /* 476C */ trunc.w.s $f4, $f0
 /* 4770 */ lw     $t8, 0x4C($sp)
 /* 4774 */ lw     $t7, GOT_bss($gp)
-/* 4778 */ lw     $t9, GOT_func_80004E90($gp)
+/* 4778 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 477C */ mfc1   $t1, $f4
 /* 4780 */ lw     $t7, %lo(bss_30)($t7)
 /* 4784 */ lw     $a1, 0x88($sp)
@@ -5018,7 +5036,7 @@ glabel newday_func_4484
 /* 47BC */ nop
 /* 47C0 */ lw     $t4, GOT_data($gp)
 /* 47C4 */ lw     $t3, 0x4C($sp)
-/* 47C8 */ lw     $t9, GOT_func_80004E90($gp)
+/* 47C8 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 47CC */ addiu  $t4, $t4, %lo(data_6C)
 /* 47D0 */ addu   $a0, $t3, $t4
 /* 47D4 */ sw     $a0, 0x48($sp)
@@ -5029,7 +5047,7 @@ glabel newday_func_4484
 /* 47E8 */ lw     $gp, 0x30($sp)
 /* 47EC */ lw     $a0, 0x48($sp)
 /* 47F0 */ lw     $a1, 0x88($sp)
-/* 47F4 */ lw     $t9, GOT_func_80004E90($gp)
+/* 47F4 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 47F8 */ mfc1   $t6, $f6
 /* 47FC */ or     $a2, $zero, $zero
 /* 4800 */ addiu  $a0, $a0, 0x1C
@@ -5039,7 +5057,7 @@ glabel newday_func_4484
 /* 4810 */ lw     $gp, 0x30($sp)
 /* 4814 */ lw     $a0, 0x48($sp)
 /* 4818 */ lw     $a1, 0x88($sp)
-/* 481C */ lw     $t9, GOT_func_80004E90($gp)
+/* 481C */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 4820 */ mfc1   $v1, $f8
 /* 4824 */ or     $a2, $zero, $zero
 /* 4828 */ addiu  $a0, $a0, 0x38
@@ -5088,7 +5106,7 @@ glabel newday_func_4484
 /* 48D4 */ nop
 /* 48D8 */ sw     $a0, 0x68($sp)
 .L48DC:
-/* 48DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 48DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 48E0 */ addiu  $a0, $zero, 0x77A
 /* 48E4 */ jalr   $t9
 /* 48E8 */ nop
@@ -5124,7 +5142,7 @@ glabel newday_func_4484
 /* 4960 */ b      .L49F0
 /* 4964 */ sw     $a0, 0x68($sp)
 .L4968:
-/* 4968 */ lw     $t9, GOT_func_800147EC($gp)
+/* 4968 */ lw     $t9, GOT_bitTableGet($gp)
 /* 496C */ addiu  $a0, $zero, 0x77B
 /* 4970 */ jalr   $t9
 /* 4974 */ nop
@@ -5159,7 +5177,7 @@ glabel newday_func_4484
 /* 49E8 */ addiu  $a0, $a0, 0x50
 /* 49EC */ sw     $a0, 0x68($sp)
 .L49F0:
-/* 49F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 49F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 49F4 */ addiu  $a0, $zero, 0x77C
 /* 49F8 */ jalr   $t9
 /* 49FC */ nop
@@ -5194,7 +5212,7 @@ glabel newday_func_4484
 /* 4A70 */ addiu  $a0, $a0, 0xB4
 /* 4A74 */ sw     $a0, 0x68($sp)
 .L4A78:
-/* 4A78 */ lw     $t9, GOT_func_800147EC($gp)
+/* 4A78 */ lw     $t9, GOT_bitTableGet($gp)
 /* 4A7C */ addiu  $a0, $zero, 0x77D
 /* 4A80 */ jalr   $t9
 /* 4A84 */ nop
@@ -5371,7 +5389,7 @@ glabel newday_func_4484
 /* 4CF4 */ bltz   $a3, .L4CE4
 /* 4CF8 */ nop
 .L4CFC:
-/* 4CFC */ lw     $t9, GOT_func_8001EBF0($gp)
+/* 4CFC */ lw     $t9, GOT_lightSetSky($gp)
 /* 4D00 */ ctc1   $t2, $31
 /* 4D04 */ andi   $t3, $a3, 0xFF
 /* 4D08 */ or     $a3, $t3, $zero
@@ -5388,7 +5406,7 @@ glabel newday_func_4484
 /* 4D34 */ lw     $gp, 0x30($sp)
 /* 4D38 */ addiu  $a3, $zero, 0x64
 /* 4D3C */ lw     $v0, GOT_data($gp)
-/* 4D40 */ lw     $t9, GOT_func_8004D698($gp)
+/* 4D40 */ lw     $t9, GOT_shadowSetLight($gp)
 /* 4D44 */ addiu  $v0, $v0, %lo(data_18)
 /* 4D48 */ lwc1   $f12, 0x0($v0)
 /* 4D4C */ lwc1   $f14, 0x4($v0)
@@ -5499,7 +5517,7 @@ glabel newday_func_4484
 /* 4EE4 */ bltz   $a3, .L4ED4
 /* 4EE8 */ nop
 .L4EEC:
-/* 4EEC */ lw     $t9, GOT_func_8001EBF0($gp)
+/* 4EEC */ lw     $t9, GOT_lightSetSky($gp)
 /* 4EF0 */ ctc1   $t3, $31
 /* 4EF4 */ andi   $t4, $a3, 0xFF
 /* 4EF8 */ addiu  $t5, $zero, 0xFF
@@ -5520,7 +5538,7 @@ glabel newday_func_4484
 /* 4F34 */ lw     $gp, 0x30($sp)
 /* 4F38 */ lwc1   $f12, 0x78($sp)
 /* 4F3C */ lwc1   $f14, 0x7C($sp)
-/* 4F40 */ lw     $t9, GOT_func_8004D698($gp)
+/* 4F40 */ lw     $t9, GOT_shadowSetLight($gp)
 /* 4F44 */ lw     $a2, 0x80($sp)
 /* 4F48 */ addiu  $a3, $zero, 0x64
 /* 4F4C */ jalr   $t9
@@ -5585,7 +5603,7 @@ glabel newday_func_4484
 /* 502C */ bltz   $a3, .L501C
 /* 5030 */ nop
 .L5034:
-/* 5034 */ lw     $t9, GOT_func_8001EBF0($gp)
+/* 5034 */ lw     $t9, GOT_lightSetSky($gp)
 /* 5038 */ ctc1   $t2, $31
 /* 503C */ andi   $t3, $a3, 0xFF
 /* 5040 */ or     $a3, $t3, $zero
@@ -5602,7 +5620,7 @@ glabel newday_func_4484
 /* 506C */ lw     $gp, 0x30($sp)
 /* 5070 */ addiu  $a3, $zero, 0x64
 /* 5074 */ lw     $v0, GOT_data($gp)
-/* 5078 */ lw     $t9, GOT_func_8004D698($gp)
+/* 5078 */ lw     $t9, GOT_shadowSetLight($gp)
 /* 507C */ addiu  $v0, $v0, %lo(data_24)
 /* 5080 */ lwc1   $f12, 0x0($v0)
 /* 5084 */ lwc1   $f14, 0x4($v0)
@@ -5650,7 +5668,8 @@ glabel newday_func_4484
 /* 511C */ jr     $ra
 /* 5120 */ nop
 
-glabel newday_func_5124
+# Is the sun on the screen and not covered? Sets the strength of the glare.
+glabel newdayUpdateGlare
 /* 5124 */ lui    $gp, 0x0
 /* 5128 */ ori    $gp, $gp, 0x0
 /* 512C */ nop
@@ -5670,12 +5689,12 @@ glabel newday_func_5124
 /* 5164 */ lw     $at, 0x8($t7)
 /* 5168 */ sw     $t2, 0x4($t6)
 /* 516C */ sw     $at, 0x8($t6)
-/* 5170 */ lw     $t9, GOT_func_80003800($gp)
+/* 5170 */ lw     $t9, GOT_camGetView($gp)
 /* 5174 */ jalr   $t9
 /* 5178 */ nop
 /* 517C */ lw     $gp, 0x20($sp)
 /* 5180 */ or     $s0, $v0, $zero
-/* 5184 */ lw     $t9, GOT_func_80023914($gp)
+/* 5184 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 5188 */ jalr   $t9
 /* 518C */ nop
 /* 5190 */ lw     $gp, 0x20($sp)
@@ -5685,7 +5704,7 @@ glabel newday_func_5124
 /* 51A0 */ lw     $v1, %lo(data_C0)($v1)
 /* 51A4 */ bnez   $v1, .L5278
 /* 51A8 */ nop
-/* 51AC */ lw     $t9, GOT_func_800233F4($gp)
+/* 51AC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 51B0 */ addiu  $a0, $zero, 0x2C
 /* 51B4 */ addiu  $a1, $zero, 0xD4
 /* 51B8 */ jalr   $t9
@@ -5722,7 +5741,7 @@ glabel newday_func_5124
 /* 5234 */ sh     $t9, 0x1A($v0)
 /* 5238 */ sh     $t8, 0x1C($v0)
 /* 523C */ swc1   $f10, 0x10($v0)
-/* 5240 */ lw     $t9, GOT_func_800213EC($gp)
+/* 5240 */ lw     $t9, GOT_objCreate($gp)
 /* 5244 */ lw     $t6, 0x30($t0)
 /* 5248 */ lb     $a2, 0xAC($t0)
 /* 524C */ or     $a0, $v0, $zero
@@ -5744,7 +5763,7 @@ glabel newday_func_5124
 /* 5288 */ lwc1   $f16, 0xC8($sp)
 /* 528C */ lwc1   $f4, 0x0($at)
 /* 5290 */ lw     $at, GOT_D_80092A74($gp)
-/* 5294 */ lw     $t9, GOT_func_80002D14($gp)
+/* 5294 */ lw     $t9, GOT_camProject($gp)
 /* 5298 */ sub.s  $f12, $f16, $f4
 /* 529C */ lwc1   $f6, 0x0($at)
 /* 52A0 */ lui    $at, 0x3F80
@@ -5769,7 +5788,7 @@ glabel newday_func_5124
 /* 52EC */ lw     $gp, 0x20($sp)
 /* 52F0 */ addiu  $t3, $sp, 0x90
 /* 52F4 */ sw     $t3, 0x10($sp)
-/* 52F8 */ lw     $t9, GOT_func_80002E94($gp)
+/* 52F8 */ lw     $t9, GOT_camToScreen($gp)
 /* 52FC */ lwc1   $f12, 0x7C($sp)
 /* 5300 */ lwc1   $f14, 0x78($sp)
 /* 5304 */ lw     $a2, 0x74($sp)
@@ -5821,7 +5840,7 @@ glabel newday_func_5124
 /* 53B4 */ lw     $at, GOT_data($gp)
 /* 53B8 */ swc1   $f8, %lo(data_C4)($at)
 .L53BC:
-/* 53BC */ lw     $t9, GOT_func_8005DD4C($gp)
+/* 53BC */ lw     $t9, GOT_viReadDepth($gp)
 /* 53C0 */ lw     $a1, 0x90($sp)
 /* 53C4 */ addiu  $a2, $zero, 0x3039
 /* 53C8 */ jalr   $t9
@@ -5829,7 +5848,7 @@ glabel newday_func_5124
 /* 53D0 */ lw     $gp, 0x20($sp)
 /* 53D4 */ addiu  $t6, $sp, 0x6C
 /* 53D8 */ addiu  $t7, $sp, 0x68
-/* 53DC */ lw     $t9, GOT_func_800036A4($gp)
+/* 53DC */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 53E0 */ sw     $v0, 0x88($sp)
 /* 53E4 */ sw     $t7, 0x14($sp)
 /* 53E8 */ sw     $t6, 0x10($sp)
@@ -5845,7 +5864,7 @@ glabel newday_func_5124
 /* 5410 */ lw     $gp, 0x20($sp)
 /* 5414 */ mul.s  $f6, $f4, $f0
 /* 5418 */ lwc1   $f4, 0xCC($sp)
-/* 541C */ lw     $t9, GOT_func_80002D14($gp)
+/* 541C */ lw     $t9, GOT_camProject($gp)
 /* 5420 */ addiu  $t2, $sp, 0x78
 /* 5424 */ addiu  $t3, $sp, 0x74
 /* 5428 */ sw     $t3, 0x14($sp)
@@ -5866,7 +5885,7 @@ glabel newday_func_5124
 /* 5464 */ lw     $gp, 0x20($sp)
 /* 5468 */ addiu  $t4, $sp, 0x8C
 /* 546C */ sw     $t4, 0x14($sp)
-/* 5470 */ lw     $t9, GOT_func_80002E94($gp)
+/* 5470 */ lw     $t9, GOT_camToScreen($gp)
 /* 5474 */ lwc1   $f12, 0x7C($sp)
 /* 5478 */ lwc1   $f14, 0x78($sp)
 /* 547C */ lw     $a2, 0x74($sp)
@@ -5876,13 +5895,13 @@ glabel newday_func_5124
 /* 548C */ lw     $gp, 0x20($sp)
 /* 5490 */ addiu  $a0, $zero, 0x7DC
 /* 5494 */ or     $a1, $zero, $zero
-/* 5498 */ lw     $t9, GOT_func_80014670($gp)
+/* 5498 */ lw     $t9, GOT_bitTableSet($gp)
 /* 549C */ jalr   $t9
 /* 54A0 */ nop
 /* 54A4 */ lw     $gp, 0x20($sp)
 /* 54A8 */ lw     $a0, 0x94($sp)
 /* 54AC */ lw     $a1, 0x90($sp)
-/* 54B0 */ lw     $t9, GOT_func_8005DE94($gp)
+/* 54B0 */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 54B4 */ jalr   $t9
 /* 54B8 */ nop
 /* 54BC */ beqz   $v0, .L56E4
@@ -5911,7 +5930,7 @@ glabel newday_func_5124
 /* 5514 */ nop
 /* 5518 */ swc1   $f4, 0x34($sp)
 .L551C:
-/* 551C */ lw     $t9, GOT_func_80023914($gp)
+/* 551C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 5520 */ jalr   $t9
 /* 5524 */ nop
 /* 5528 */ lw     $gp, 0x20($sp)
@@ -6021,7 +6040,7 @@ glabel newday_func_5124
 /* 56C8 */ lh     $t2, 0x4($s0)
 /* 56CC */ lw     $t3, %lo(data_C0)($t3)
 /* 56D0 */ sh     $t2, 0x4($t3)
-/* 56D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 56D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 56D8 */ jalr   $t9
 /* 56DC */ nop
 /* 56E0 */ lw     $gp, 0x20($sp)
@@ -6033,7 +6052,8 @@ glabel newday_func_5124
 /* 56F0 */ jr     $ra
 /* 56F4 */ nop
 
-glabel newday_func_56F8
+# Fog colour from the strength of the glare.
+glabel newdaySetGlareFog
 /* 56F8 */ lui    $gp, 0x0
 /* 56FC */ ori    $gp, $gp, 0x0
 /* 5700 */ nop
@@ -6075,7 +6095,7 @@ glabel newday_func_56F8
 /* 5788 */ mfc1   $t9, $f16
 /* 578C */ nop
 /* 5790 */ sll    $t0, $t9, 16
-/* 5794 */ lw     $t9, GOT_func_800417C8($gp)
+/* 5794 */ lw     $t9, GOT_dlSetFogColour($gp)
 /* 5798 */ sra    $t1, $t0, 16
 /* 579C */ subu   $t3, $t2, $t1
 /* 57A0 */ jalr   $t9
@@ -6088,7 +6108,8 @@ glabel newday_func_56F8
 /* 57B8 */ jr     $ra
 /* 57BC */ nop
 
-glabel newday_func_57C0
+# Clears the day-cycle lists and reads the number of the day from game bit 0x2BA.
+glabel newdayInitCycle
 /* 57C0 */ lui    $gp, 0x0
 /* 57C4 */ ori    $gp, $gp, 0x0
 /* 57C8 */ nop
@@ -6102,7 +6123,7 @@ glabel newday_func_57C0
 /* 57E8 */ addiu  $a0, $a0, %lo(bss_0)
 /* 57EC */ lw     $gp, 0x18($sp)
 /* 57F0 */ addiu  $a0, $zero, 0x2BA
-/* 57F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 57F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 57F8 */ jalr   $t9
 /* 57FC */ nop
 /* 5800 */ lw     $gp, 0x18($sp)
@@ -6112,7 +6133,8 @@ glabel newday_func_57C0
 /* 5810 */ jr     $ra
 /* 5814 */ addiu  $sp, $sp, 0x20
 
-glabel newday_func_5818
+# At each change of day and night: starts the next effects, lights and music in steps.
+glabel newdayUpdateCycle
 /* 5818 */ lui    $gp, 0x0
 /* 581C */ ori    $gp, $gp, 0x0
 /* 5820 */ nop
@@ -6193,7 +6215,7 @@ glabel newday_func_5818
 /* 5938 */ lw     $gp, 0x20($sp)
 /* 593C */ lbu    $t4, 0x26($s0)
 /* 5940 */ lw     $t3, 0xC($s0)
-/* 5944 */ lw     $t9, GOT_func_80000860($gp)
+/* 5944 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 5948 */ sll    $t5, $t4, 1
 /* 594C */ addu   $t6, $t3, $t5
 /* 5950 */ lhu    $a2, 0x0($t6)
@@ -6203,7 +6225,7 @@ glabel newday_func_5818
 /* 5960 */ or     $a3, $zero, $zero
 /* 5964 */ lw     $gp, 0x20($sp)
 .L5968:
-/* 5968 */ lw     $t9, GOT_func_80014670($gp)
+/* 5968 */ lw     $t9, GOT_bitTableSet($gp)
 /* 596C */ addiu  $a0, $zero, 0x2BA
 /* 5970 */ lbu    $a1, 0x26($s0)
 /* 5974 */ jalr   $t9
@@ -6227,13 +6249,13 @@ glabel newday_func_5818
 /* 59B8 */ nop
 /* 59BC */ bnez   $v0, .L5B60
 /* 59C0 */ lw     $gp, 0x20($sp)
-/* 59C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 59C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 59C8 */ jalr   $t9
 /* 59CC */ nop
 /* 59D0 */ lw     $gp, 0x20($sp)
 /* 59D4 */ lbu    $t5, 0x26($s0)
 /* 59D8 */ lw     $t3, 0x4($s0)
-/* 59DC */ lw     $t9, GOT_func_80000860($gp)
+/* 59DC */ lw     $t9, GOT_envFxActionStart($gp)
 /* 59E0 */ sll    $t6, $t5, 1
 /* 59E4 */ addu   $t7, $t3, $t6
 /* 59E8 */ lhu    $a2, 0x0($t7)
@@ -6258,7 +6280,7 @@ glabel newday_func_5818
 /* 5A30 */ or     $a0, $zero, $zero
 /* 5A34 */ sll    $t2, $t1, 1
 /* 5A38 */ addu   $t4, $t9, $t2
-/* 5A3C */ lw     $t9, GOT_func_80000860($gp)
+/* 5A3C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 5A40 */ lhu    $a2, 0x0($t4)
 /* 5A44 */ or     $a1, $zero, $zero
 /* 5A48 */ jalr   $t9
@@ -6277,7 +6299,7 @@ glabel newday_func_5818
 /* 5A78 */ lw     $gp, 0x20($sp)
 /* 5A7C */ lbu    $t7, 0x26($s0)
 /* 5A80 */ lw     $t6, 0x8($s0)
-/* 5A84 */ lw     $t9, GOT_func_80000860($gp)
+/* 5A84 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 5A88 */ sll    $t8, $t7, 1
 /* 5A8C */ addu   $t0, $t6, $t8
 /* 5A90 */ lhu    $a2, 0x0($t0)
@@ -6299,7 +6321,7 @@ glabel newday_func_5818
 /* 5ACC */ lw     $gp, 0x20($sp)
 /* 5AD0 */ lbu    $t4, 0x26($s0)
 /* 5AD4 */ lw     $t2, 0x10($s0)
-/* 5AD8 */ lw     $t9, GOT_func_80000450($gp)
+/* 5AD8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 5ADC */ sll    $t5, $t4, 1
 /* 5AE0 */ addu   $t3, $t2, $t5
 /* 5AE4 */ lhu    $a2, 0x0($t3)
@@ -6327,7 +6349,7 @@ glabel newday_func_5818
 /* 5B38 */ sll    $t1, $t0, 1
 /* 5B3C */ addu   $t9, $t8, $t1
 /* 5B40 */ lhu    $a2, 0x0($t9)
-/* 5B44 */ lw     $t9, GOT_func_80000450($gp)
+/* 5B44 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 5B48 */ sw     $zero, 0x14($sp)
 /* 5B4C */ sw     $zero, 0x10($sp)
 /* 5B50 */ or     $a1, $zero, $zero
@@ -6344,7 +6366,7 @@ glabel newday_func_5818
 /* 5B74 */ nop
 /* 5B78 */ bnez   $v0, .L5D04
 /* 5B7C */ lw     $gp, 0x20($sp)
-/* 5B80 */ lw     $t9, GOT_func_80023914($gp)
+/* 5B80 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 5B84 */ jalr   $t9
 /* 5B88 */ nop
 /* 5B8C */ lbu    $t2, 0x3F($sp)
@@ -6392,7 +6414,7 @@ glabel newday_func_5818
 /* 5C2C */ andi   $t4, $t1, 0x8
 /* 5C30 */ beqz   $t4, .L5D04
 /* 5C34 */ or     $a3, $zero, $zero
-/* 5C38 */ lw     $t9, GOT_func_80000450($gp)
+/* 5C38 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 5C3C */ lhu    $a2, 0x1A($s0)
 /* 5C40 */ sw     $zero, 0x10($sp)
 /* 5C44 */ jalr   $t9
@@ -6440,7 +6462,7 @@ glabel newday_func_5818
 /* 5CE0 */ andi   $t1, $t8, 0x8
 /* 5CE4 */ beqz   $t1, .L5D04
 /* 5CE8 */ or     $a3, $zero, $zero
-/* 5CEC */ lw     $t9, GOT_func_80000450($gp)
+/* 5CEC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 5CF0 */ lhu    $a2, 0x18($s0)
 /* 5CF4 */ sw     $zero, 0x10($sp)
 /* 5CF8 */ jalr   $t9
@@ -6457,8 +6479,9 @@ glabel newday_func_5818
 /* 5D18 */ jr     $ra
 /* 5D1C */ addiu  $sp, $sp, 0x40
 
+# Which of effects, lights and music the day cycle may change.
 # export 16
-glabel newday_func_5D20
+glabel newdaySetCycleFlags
 /* 5D20 */ lui    $gp, 0x0
 /* 5D24 */ ori    $gp, $gp, 0x0
 /* 5D28 */ nop
@@ -6479,8 +6502,9 @@ glabel newday_func_5D20
 /* 5D64 */ jr     $ra
 /* 5D68 */ nop
 
+# Reads these four bits.
 # export 17
-glabel newday_func_5D6C
+glabel newdayGetCycleFlags
 /* 5D6C */ lui    $gp, 0x0
 /* 5D70 */ ori    $gp, $gp, 0x0
 /* 5D74 */ nop
@@ -6491,8 +6515,9 @@ glabel newday_func_5D6C
 /* 5D88 */ jr     $ra
 /* 5D8C */ nop
 
+# Four lists with the effect numbers for the 28 days.
 # export 18
-glabel newday_func_5D90
+glabel newdaySetCycleEffects
 /* 5D90 */ lui    $gp, 0x0
 /* 5D94 */ ori    $gp, $gp, 0x0
 /* 5D98 */ nop
@@ -6505,8 +6530,9 @@ glabel newday_func_5D90
 /* 5DB4 */ jr     $ra
 /* 5DB8 */ nop
 
+# Two lists of light effects for the 28 days and two single ones.
 # export 19
-glabel newday_func_5DBC
+glabel newdaySetCycleLights
 /* 5DBC */ lui    $gp, 0x0
 /* 5DC0 */ ori    $gp, $gp, 0x0
 /* 5DC4 */ nop
@@ -6525,8 +6551,9 @@ glabel newday_func_5DBC
 /* 5DF8 */ jr     $ra
 /* 5DFC */ nop
 
+# Four music actions for day and night.
 # export 20
-glabel newday_func_5E00
+glabel newdaySetCycleMusic
 /* 5E00 */ lui    $gp, 0x0
 /* 5E04 */ ori    $gp, $gp, 0x0
 /* 5E08 */ nop
@@ -6551,8 +6578,9 @@ glabel newday_func_5E00
 /* 5E54 */ jr     $ra
 /* 5E58 */ nop
 
+# Sets the number of the day (0 to 27) and game bit 0x2BA.
 # export 21
-glabel newday_func_5E5C
+glabel newdaySetDay
 /* 5E5C */ lui    $gp, 0x0
 /* 5E60 */ ori    $gp, $gp, 0x0
 /* 5E64 */ nop
@@ -6566,7 +6594,7 @@ glabel newday_func_5E5C
 /* 5E84 */ nop
 /* 5E88 */ or     $a1, $zero, $zero
 .L5E8C:
-/* 5E8C */ lw     $t9, GOT_func_80014670($gp)
+/* 5E8C */ lw     $t9, GOT_bitTableSet($gp)
 /* 5E90 */ lw     $at, GOT_bss($gp)
 /* 5E94 */ addiu  $a0, $zero, 0x2BA
 /* 5E98 */ jalr   $t9
@@ -6577,8 +6605,9 @@ glabel newday_func_5E5C
 /* 5EAC */ jr     $ra
 /* 5EB0 */ nop
 
+# Number of the day.
 # export 22
-glabel newday_func_5EB4
+glabel newdayGetDay
 /* 5EB4 */ lui    $gp, 0x0
 /* 5EB8 */ ori    $gp, $gp, 0x0
 /* 5EBC */ nop
@@ -6587,8 +6616,9 @@ glabel newday_func_5EB4
 /* 5EC8 */ jr     $ra
 /* 5ECC */ nop
 
+# Fog colour and fog range from the strength of the glare.
 # export 23
-glabel newday_func_5ED0
+glabel newdaySetGlareFogRange
 /* 5ED0 */ lui    $gp, 0x0
 /* 5ED4 */ ori    $gp, $gp, 0x0
 /* 5ED8 */ nop
@@ -6625,7 +6655,7 @@ glabel newday_func_5ED0
 /* 5F50 */ b      .L6048
 /* 5F54 */ or     $v0, $zero, $zero
 .L5F58:
-/* 5F58 */ lw     $t9, GOT_func_800417C8($gp)
+/* 5F58 */ lw     $t9, GOT_dlSetFogColour($gp)
 /* 5F5C */ addiu  $t8, $zero, 0xFF
 /* 5F60 */ sw     $t8, 0x10($sp)
 /* 5F64 */ jalr   $t9

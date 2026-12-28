@@ -1,2 +1,852 @@
 6:text:1174 amSfxControl # "Software bug in object (controlfunc %d)"
 6:text:1320 amSfxSetPitch # named by its own warning
+1:text:2B8 hudBlockButtons # Mask of buttons that the HUD takes away from the game.
+1:text:308 hudUpdateMenus # Runs the C button menu and the message box.
+1:text:35C hudControl # Reads the pad, opens and closes the C button menu and the info box, updates the status values.
+1:text:BB8 hudDraw # Draws status, C button menu, info box, message box and item icons.
+1:text:DC4 hudIsItemChosen # Is there an item chosen in the C button menu this frame?
+1:text:DF4 hudWasItemUsed # Was this item chosen? Then no refusal sound is played.
+1:text:E2C hudWasOneOfUsed # As hudWasItemUsed for a list of items.
+1:text:F5C hudFindTargets # Lists the objects near and in front of the camera that can be targeted.
+1:text:1290 hudResetMenu # Forgets the chosen item and the place in every page.
+1:text:12EC hudResetStatus # Status values are taken over without animation in the next frame.
+1:text:1338 hudShowMessage # Opens the message box with a line of game text at a position.
+1:text:13F4 hudHideMessage # Closes the message box.
+1:text:1410 hudUpdateMessage # Fades the message box and reveals its text.
+1:text:1614 hudDrawMessage # Draws the frame and the text of the message box.
+1:text:1FEC hudUpdateItemMenu # Moves through the items of the open page and uses one with A.
+1:text:26D8 hudGetSpellIcon # Texture number for the number that the player's current-spell export returns.
+1:text:27D8 hudDrawActionIcons # Draws the icon of the current spell and of the sidekick's command, the pickup icon and the bar.
+1:text:325C hudBuildItemList # Lists the items of a page whose game bit is set, and loads their icons.
+1:text:3718 hudCountItems # Number of items of a page whose game bit is set.
+1:text:3880 hudCopyItemInfo # Copies text number and two bytes of an item to the page list.
+1:text:38E4 hudLoadTextureFrame # Finds frame n of an animated texture and loads it.
+1:text:39FC hudMenuIsOpen # Is the C button menu fully open?
+1:text:3A4C hudMenuIsClosed # Is the C button menu fully closed?
+1:text:3A94 hudCloseMenu # Starts to close the C button menu.
+1:text:3AB0 hudOpenMenu # Starts to open the C button menu.
+1:text:3AD0 hudAnimateMenu # Height, opacity and scroll steps of the C button menu.
+1:text:3D28 hudDrawItemMenu # Draws the pages of the C button menu with the items.
+1:text:4630 hudSetMenuScissor # Cuts the picture off at the edge of the opening menu.
+1:text:474C hudResetScissor # Sets the drawing area back to the whole screen.
+1:text:47E8 hudInfoIsClosed # Is the info box fully closed?
+1:text:4830 hudCloseInfo # Starts to close the info box.
+1:text:484C hudOpenInfo # Starts to open the info box.
+1:text:486C hudAnimateInfo # Height and opacity of the info box.
+1:text:4AD4 hudDrawInfo # Draws the info box.
+1:text:5608 hudUpdateStatus # Reads 10 values from player and sidekick, shows a changed one for 90 frames, plays sounds.
+1:text:5BBC hudDrawStatus # Draws health, magic and counters.
+1:text:6984 hudForceButtons # Buttons from a sequence replace the pad for the HUD; -1 ends it.
+1:text:69CC hudClearPickupIcon # Clears the record of the pickup icon.
+1:text:69F8 hudShowItemIcon # Shows the icon of an item, found by its game bit, for some time.
+1:text:6B00 hudShowTextureIcon # Shows a texture as the pickup icon for some time.
+1:text:6B74 hudDrawPickupIcon # Draws the pickup icon, fades it and frees it at the end.
+1:text:70C8 hudBarCreate # Makes a bar with a lowest and highest value and two textures.
+1:text:7208 hudBarSetValue # Sets how full the bar is.
+1:text:7298 hudBarDraw # Draws the bar and fades it.
+1:text:7550 hudBarFree # Frees the bar and its textures.
+1:text:75CC hudBarFadeOut # Sets the flag that fades the bar out and frees it.
+2:text:E4 camcontrolInit # Clears the camera record and sets position and the object that the camera follows.
+2:text:1A4 camcontrolUpdate # Main function: takes the followed object, runs the camera DLL, sets the camera.
+2:text:57C camcontrolGetState # Address of the camera record.
+2:text:598 camcontrolGetMode # Number of the current camera DLL.
+2:text:5B4 camcontrolGetEntry # List entry of the current camera DLL.
+2:text:5D0 camcontrolFindNormal # List entry of the normal camera, DLL 0x54, or 0.
+2:text:630 camcontrolSetMode # Asks for another camera DLL with its settings and a time for the change.
+2:text:738 camcontrolRestoreMode # Asks for the camera DLL that was kept before.
+2:text:7B4 camcontrolCallExport3 # Calls export 3 of the current camera DLL.
+2:text:804 camcontrolLoadAction # Reads a 16 byte record from CAMACTIONS (file 0xB).
+2:text:888 camcontrolStartAction # Starts a camera by type and number, or by a record of file 0xB.
+2:text:B08 camcontrolSetFocus # Sets the object that the camera follows.
+2:text:B38 camcontrolSetFocusPos # Position used in place of that of the followed object in the next frame.
+2:text:B80 camcontrolMove # Adds to the camera position.
+2:text:BD4 camcontrolStartSpeedCurve # Fills a speed record from a distance and the smallest and largest speed.
+2:text:C28 camcontrolGetOffset # Distance of the camera from the followed object on each axis and on the ground.
+2:text:D10 camcontrolGetLocked # Object that the player is locked on to.
+2:text:D30 camcontrolGetTarget # Object that the target marker is on.
+2:text:D50 camcontrolSetTarget # Sets both the lock and the target object.
+2:text:D7C camcontrolIsBlending # Is a change between two cameras still running?
+2:text:DB8 camcontrolUpdateTarget # Chooses, locks and releases the target and moves its marker.
+2:text:1408 camcontrolDrawTarget # Draws the target marker, unless menu 4 is open.
+2:text:14A8 camcontrolSetBars # Asks for the black bars above and below the picture.
+2:text:1520 camcontrolAddFlags # Sets bits in the flags for the next frame.
+2:text:15C4 camcontrolFindMode # Place of a camera DLL in the list, or -1.
+2:text:1630 camcontrolFreeMode # Frees a camera DLL and its place in the list.
+2:text:16C8 camcontrolLoadMode # Loads a camera DLL and adds it to the list.
+2:text:1770 camcontrolApply # Copies the camera record to the real camera, with a blend after a change.
+2:text:1BD0 camcontrolChangeMode # Ends the old camera DLL and starts the new one.
+2:text:1D94 camcontrolSaveFocusPos # Keeps the two positions of the followed object.
+2:text:1DF0 camcontrolRestoreFocusPos # Gives the followed object its two positions back.
+2:text:1E64 camcontrolAverageSpeed # Mean of the last five speeds of the followed object.
+2:text:1F8C camcontrolChooseTarget # Looks through the objects near the camera and picks the best one as target.
+2:text:236C camcontrolCreateMarker # Creates the target marker, object 0x1FE.
+2:text:23D0 camcontrolDrawMarker # Sets colour and size of the target marker by the target's settings and draws it.
+3:text:98 animseqReset # Clears the tables of the 45 sequence slots.
+3:text:2C0 animseqQueueStart # Remembers a slot, a value and a time in a list of 16.
+3:text:324 animseqSetFlag # Sets a byte of a slot.
+3:text:358 animseqGetFlag # Reads the byte of a slot.
+3:text:394 animseqSetTime # Asks for a jump of a slot to a frame.
+3:text:3D0 animseqUpdateActor # Runs one actor of a sequence: events, conditions, curves, position, sounds.
+3:text:15FC animseqRunEvents # Runs all events of an actor up to the current frame.
+3:text:1A04 animseqPlaceObject # Gives position and turn of the actor to the object it plays.
+3:text:1C04 animseqApplyCurves # Position, turn, opacity, scale, head and light values from the curves at the current frame.
+3:text:2760 animseqSkipTo # Goes through all events from the start to the wanted frame.
+3:text:2EB4 animseqFindEvent # Sets the event position to the current frame.
+3:text:2FE8 animseqToggleObject # Event 3: takes an object into the sequence or gives it back.
+3:text:3170 animseqApplyRequests # Turns request bits of an actor into settings of its slot.
+3:text:3268 animseqTakeJump # If a jump was asked for, sets the frame.
+3:text:32B0 animseqUpdateSounds # Stops sounds that have ended or whose time is over (4 places).
+3:text:3414 animseqStart # First frame of an actor: curves, events and position.
+3:text:3614 animseqDoEvent # Carries out one event: animation, sound, face, music, effects and others.
+3:text:4158 animseqFreeSoundSlot # Finds a free sound place or stops the oldest sound.
+3:text:422C animseqRunQueued # Carries out the collected events: effects, warps, fades and others.
+3:text:4698 animseqAnimateObject # Calls the object's own sequence function and advances its animation.
+3:text:4924 animseqGetActor # Object that an actor controls, and its current model.
+3:text:495C animseqFindCondition # Frame of the first event that checks a condition that is met.
+3:text:4A7C animseqFindLabel # Frame of the event with a given label number.
+3:text:4B20 animseqSnapToGround # Moves the actor to the ground below.
+3:text:4BAC animseqFindGround # Height of the best ground near a point.
+3:text:4FC4 animseqFollowPath # Turns the actor's way by the sequence's angle, or lays it along a curve.
+3:text:51E0 animseqPathPosition # Position and angle at a distance along a curve.
+3:text:5698 animseqPathInit # Sets up the first piece of a curve from its first point.
+3:text:57A4 animseqPathSeek # Steps to the piece of the curve that has the wanted distance.
+3:text:5A48 animseqPathMeasure # Lengths of the 8 parts of a curve piece between two points.
+3:text:5D78 animseqCheckButton # Was the button of this condition pressed?
+3:text:5E50 animseqCheckCondition # Is a condition of a sequence met?
+3:text:60AC animseqRunCommands # Carries out the commands of an event: labels, jumps, conditions, bits and others.
+3:text:65EC animseqSetCamera # Sets four values for the camera of the sequence.
+3:text:6620 animseqDoAction # Command 6 of an event: a long list of actions by number.
+3:text:6EBC animseqGetCurve # Value of curve n of an actor at a frame.
+3:text:6F3C animseqEvalCurve # Value of a list of key frames: step, line or curve.
+3:text:71C0 animseqEndActor # End of an actor: calls its end function, stops sounds, frees the object.
+3:text:72E0 animseqSetCameraActor # Actor that is the camera in this frame.
+3:text:730C animseqUpdateCamera # Gives the camera actor's place to camera DLL 0x5E, and ends it after the sequence.
+3:text:7974 animseqLoadActor # Loads the events and key frames of a sequence from files 0xF, 0xE and 0xD.
+3:text:7B64 animseqIndexCurves # Finds the start and number of key frames of each of the 19 curves.
+3:text:7C6C animseqFreeActor # Frees the event data and the path of an actor.
+3:text:7CF0 animseqUpdateAll # Per frame: advances all slots and starts the queued ones.
+3:text:81F8 animseqFindObject # Finds the object an actor should play.
+3:text:8598 animseqAttachObject # Links an actor to its object: none, player, sidekick or by number.
+3:text:8900 animseqPlay # Starts sequence n of an object: takes a free slot and creates the actors.
+3:text:906C animseqStop # Ends the sequence in a slot and removes its actors.
+3:text:9358 animseqSetReplacement # Remembers an object in a list of 4.
+3:text:93A0 animseqTakeReplacement # Looks up and removes an entry of that list.
+3:text:9440 animseqJumpTo # Asks an actor to jump to a frame.
+3:text:9524 animseqTurnToPlayer # Stops the object's way and turns it or its head to the player.
+3:text:9B70 animseqResetHead # Sets the head joint back to 0.
+3:text:9BC0 animseqClearObjects # Clears the object pairs of a slot.
+3:text:9C08 animseqGetPartner # Second object of a pair in a slot.
+3:text:9C94 animseqAddObject # Adds a pair of object and actor to a slot.
+3:text:9CE8 animseqStartTalkCamera # Starts camera 0x5F at the target object.
+3:text:9DD4 animseqEndTalkCamera # From camera 0x5F back to camera 0x54.
+3:text:9EC8 animseqTurnSpine # Gives several joints of the actor the same angle.
+4:text:64 raceClear # No race points.
+4:text:80 raceAddPoint # Adds a race point, sorted by its number.
+4:text:150 raceRemovePoint # Takes a race point out of the list.
+4:text:200 raceFindSection # Finds between which race points an object is.
+4:text:9B0 raceUpdateProgress # Moves an object's progress over the next race points and counts it.
+4:text:EA4 raceAddRacer # Adds a racer to the list of this frame.
+4:text:EF0 raceCountPoints # Counts the race points up to the end and resets the position.
+4:text:FB4 raceGetRacers # List and number of racers of the last frame.
+4:text:FDC raceSwapLists # Swaps the two lists of racers.
+4:text:1028 raceGetLeader # Racer that has a given place.
+4:text:1100 raceGetPosition # Place of a racer in the race.
+4:text:119C raceMoveAlong # Moves a racer a distance along the points.
+4:text:15D0 raceChooseNext # Random side offset and next point for a racer.
+4:text:1758 raceEvalSection # Position and speed on the curve between two race points.
+4:text:1F60 raceFindPoint # Finds a race point by its number (binary search).
+5:text:930 amSeqPlay # Starts a music action of file 0xA for an object.
+5:text:B0C amSeqStopObject # Takes a music action of an object out of the list.
+5:text:C00 amSeqIsPlaying # Is this music action in the list for the object?
+5:text:C6C amSeqPlaySong # Plays a sequence with normal tempo and volume.
+5:text:CC8 amSeqPlaySongEx # Asks for a sequence on one of 4 players with tempo, volume and channels.
+5:text:E14 amSeqStop # Stops one of the 4 music players at once.
+5:text:EE4 amSeqGetSong # Number of the sequence that plays or will play.
+5:text:F58 amSeqGetVolume # Music volume of the options.
+5:text:F74 amSeqSetVolume # Sets the music volume of the options for the players.
+5:text:10A8 amSeqGetPlayerVolume # Volume of one player.
+5:text:10FC amSeqFadeTo # Volume that a player moves to.
+5:text:1180 amSeqControl # Per frame: starts, fades and mixes the 4 players.
+5:text:1228 amSeqSetListener # Object whose place decides which music actions are near; else the camera.
+5:text:135C amSeqNewPlayer # Allocates one sequence player with its oscillators.
+5:text:14A0 amSeqFreePlayer # Frees a sequence player.
+5:text:1514 amSeqStartQueued # Loads the waiting sequence from the music file and starts it.
+5:text:1924 amSeqUpdatePlayer # Fades volume, tempo and channels of one player.
+5:text:1C08 amSeqFindPlayer # Is the sequence already on one of the two players of its kind?
+5:text:1D60 amSeqChoosePlayer # Chooses between the two players of a kind.
+5:text:1E8C amSeqRunAction # Carries out a music action: sequence, volumes, channels, reverb.
+5:text:26D0 amSeqUpdateObjects # Compares the distances to all objects with music and starts the right actions.
+5:text:2AE0 amSeqSetChannels # Volume of each channel from three bit masks.
+5:text:2C44 amSeqInitOscillator # libultra: start of a tremolo or vibrato oscillator.
+5:text:3038 amSeqUpdateOscillator # libultra: next value of a tremolo or vibrato oscillator.
+5:text:3434 amSeqStopOscillator # libultra: gives an oscillator back to the free list.
+6:text:338 amSfxUpdate # Per frame: distance and panning, frees finished sounds.
+6:text:48C amSfxPlay # Plays a sound of the table for an object with a volume; returns or stores a handle.
+6:text:7E4 amSfxSetGroupVolume # Volume of the sound group from the options.
+6:text:860 amSfxSetVolume # Volume of a playing sound.
+6:text:954 amSfxSetSpeed # Pitch of a playing sound times the pitch of the table.
+6:text:A1C amSfxStop # Stops a sound by its handle.
+6:text:A6C amSfxStopObject # Stops all sounds of an object.
+6:text:B48 amSfxIsPlaying # Is this handle a sound that still plays?
+6:text:BBC amSfxFindObjects # Lists objects with sounds of at least a given volume within a distance.
+6:text:DE8 amSfxGetDef # Reads the 14 byte record of a sound through a cache, with default values.
+6:text:EE4 amSfxFlushCache # Empties the cache of the sound table.
+6:text:F2C amSfxPlayRaw # Plays a sound of the bank by its own number, past the table.
+6:text:10D0 amSfxPlayFromTrigger # amSfxPlay with volume 0x7F, at an object or not.
+6:text:1218 amSfxFreeObject # Frees all sound places of an object, also those kept for reuse.
+6:text:1504 amSfxDoppler # Pitch from the change of the distance between two objects.
+6:text:16E0 amSfxUpdateWater # Volume of two endless sounds from a list of sources of the current map.
+6:text:1C10 amSfxSetWaterMute # Four bits that halve the volumes of these two sounds.
+6:text:1C38 amSfxFindWater # Lists up to 16 sources of the endless sounds in the map files.
+6:text:1D58 amSfxNewHandle # Finds a free sound place, or frees the one that is reused.
+6:text:1E64 amSfxFreeHandle # Stops a sound and frees its place.
+6:text:1F78 amSfxUpdate3d # Volume, panning and reverb of all sounds that belong to an object.
+6:text:2240 amSfxGetOffset # Distance from the object to the camera on each axis, and the camera angle.
+6:text:22FC amSfxCalcVolume # Volume from the distance and the near and far limit.
+6:text:2438 amSfxCalcPan # Left-right and front-back position from the angle to the camera.
+7:text:18 newdayStart # Starts a sky record of ENVFXACT: day length, colours, sun and moon.
+7:text:910 newdayReset # Ends the sky and sets the light back to white.
+7:text:A10 newdayUpdate # Per frame: moves the time of day (86400 = one day) and all that follows from it.
+7:text:C58 newdayDrawSun # Draws sun and moon if asked and then sets the light.
+7:text:CDC newdayGetTime # Time of day.
+7:text:D08 newdayGetSpeed # Speed of the clock.
+7:text:D50 newdaySetSpeed # Sets the speed of the clock.
+7:text:DF4 newdayIsNight # Is it before 5:00 or after 21:00, and how far into this part of the day.
+7:text:EA0 newdaySetTime # Sets the time of day, taken modulo one day.
+7:text:F40 newdaySplitTime # Splits a number of frames into hours, minutes and seconds (60 frames).
+7:text:102C newdayDrawSky # Draws the sky with colours between the 8 parts of the day.
+7:text:20D4 newdayGetSkyColour # One colour of the current sky, or white.
+7:text:2130 newdayGetSkyColours # Two colours of the current sky, or white.
+7:text:21CC newdayUpdateFade # Blends the time and the colours after a new sky record was started.
+7:text:2464 newdayCreate # Allocates the sky record and loads its textures.
+7:text:30FC newdayFree # Frees the sky record and its textures.
+7:text:3294 newdayDrawSunMoon # Moves sun and moon along the sky and draws them with their glow.
+7:text:4484 newdayUpdateLight # Direction and colour of the main light from the place of sun or moon.
+7:text:5124 newdayUpdateGlare # Is the sun on the screen and not covered? Sets the strength of the glare.
+7:text:56F8 newdaySetGlareFog # Fog colour from the strength of the glare.
+7:text:57C0 newdayInitCycle # Clears the day-cycle lists and reads the number of the day from game bit 0x2BA.
+7:text:5818 newdayUpdateCycle # At each change of day and night: starts the next effects, lights and music in steps.
+7:text:5D20 newdaySetCycleFlags # Which of effects, lights and music the day cycle may change.
+7:text:5D6C newdayGetCycleFlags # Reads these four bits.
+7:text:5D90 newdaySetCycleEffects # Four lists with the effect numbers for the 28 days.
+7:text:5DBC newdaySetCycleLights # Two lists of light effects for the 28 days and two single ones.
+7:text:5E00 newdaySetCycleMusic # Four music actions for day and night.
+7:text:5E5C newdaySetDay # Sets the number of the day (0 to 27) and game bit 0x2BA.
+7:text:5EB4 newdayGetDay # Number of the day.
+7:text:5ED0 newdaySetGlareFogRange # Fog colour and fog range from the strength of the glare.
+8:text:A0 newfogStart # Starts a fog record of ENVFXACT in one of two places.
+8:text:464 newfogReset # Clears both fog records.
+8:text:5AC newfogUpdate # Per frame: blends the fog colour and range, by time of day and view.
+8:text:1234 newfogSetForSnow # Fog for clouds and rain: near limit a little nearer, opacity 0x37.
+8:text:13AC newfogSetSkyColour # Colour that is mixed into the sky, stronger with near fog.
+8:text:14B0 newfogSetMain # Writes colour and range of the main fog to the display list.
+8:text:1608 newfogSetSecond # Writes colour and range of the second fog to the display list.
+8:text:1764 newfogTintLight # Mixes a quarter of the fog colour into a light colour.
+8:text:18C8 newfogGetSkyOpacity # 0 to 255 from the near limit of the fog.
+8:text:1964 newfogBlend # Steps all values of a fog record from the old to the new ones.
+8:text:1F58 newfogLoadRecord # Fills the target values of a fog record.
+8:text:22FC newfogGetColour # Colour of the main fog and how far it is blended in.
+8:text:2350 newfogGetRange # Near and far limit of the main fog.
+9:text:178 newcloudsStart # Starts, changes or ends a cloud or snow record of ENVFXACT in one of 8 places.
+9:text:B18 newcloudsReset # Frees all clouds.
+9:text:BB8 newcloudsStop # Frees one cloud or all.
+9:text:CD4 newcloudsUpdate # Per frame: fades, moves and updates all clouds.
+9:text:1388 newcloudsDraw # Draws all clouds that are not hidden.
+9:text:1434 newcloudsFlash # Lightning: 1 starts a flash, else draws it over the whole screen.
+9:text:1B98 newcloudsCreate # Allocates a cloud and fills in its record.
+9:text:2DF8 newcloudsUpdateOne # Moves the flakes of one cloud and starts lightning.
+9:text:3844 newcloudsDrawOne # Draws the flakes of one cloud.
+9:text:44D4 newcloudsFree # Frees one cloud.
+9:text:464C newcloudsMakePlaces # Fills the table of 1024 places of the flakes, in a spiral.
+9:text:48F8 newcloudsMakeBox # Corner points of the shape around a cloud.
+10:text:18 newstarsCreate # Makes the points of the stars and loads the two star textures.
+10:text:A1C newstarsDraw # Draws the stars, fading with the time of day.
+10:text:1118 newstarsFree # Frees the star data.
+10:text:119C newstarsAngle # Cosine of the angle between two vectors, and its sign.
+11:text:18 newlfxStart # Starts, changes or ends a light effect by its record.
+11:text:384 newlfxReset # Frees all 30 lights.
+11:text:488 newlfxUpdate # Per frame: updates the lights and copies them to the list of the core.
+11:text:9D8 newlfxGetPulse # Brightness of a pulsing light by its number.
+11:text:BB8 newlfxSetRange # Sets two brightness values of a light by its number.
+11:text:D44 newlfxUpdateLights # Fades, pulses and moves all 30 lights.
+11:text:1890 newlfxCreate # Allocates a light in a free place and fills in its record.
+11:text:1EB0 newlfxAllocColour # Finds a place for a light colour, or one with a like colour to share.
+11:text:2184 newlfxFind # Place of a light by its number, or -1.
+11:text:21FC newlfxFree # Frees a light by its number.
+12:text:34 minicStart # Starts, changes or ends a rain or snow record of ENVFXACT.
+12:text:DA4 minicReset # Allocates and clears the data of the two layers.
+12:text:1824 minicUpdate # Per frame: fades both layers in and out.
+12:text:1F70 minicDraw # Draws both layers with the light of sky and fog.
+12:text:33C8 minicFree # Frees textures and data.
+12:text:3658 minicSetActive # Switches a flag here and in the saved environment.
+12:text:36D4 minicSetSun # Direction and strength of the sun, from newdayUpdateLight.
+12:text:3778 minicSetWind # Two speeds from -50 to 50.
+12:text:3844 minicLoadSet1 # Loads one of 5 sets of 16 textures.
+12:text:3930 minicLoadSet2 # Loads one of 4 sets of 8 textures.
+12:text:3A1C minicFreeTextures # Frees the textures at the end of the effect.
+12:text:3C38 minicAngle # Cosine of the angle between two vectors, and its sign.
+13:text:158 expgfxReset # Clears the 30 particle groups and the texture list.
+13:text:228 expgfxAdd # Adds one particle from a settings record.
+13:text:C18 expgfxUpdateAll # Moves all particles, unless the game is paused.
+13:text:CEC expgfxClear # Removes all particles.
+13:text:ED4 expgfxFreeObject # Removes the particles of an object.
+13:text:1080 expgfxDraw # Draws the particle groups of an object, or all.
+13:text:1F44 expgfxObjectOrder # Does an object have particles that are drawn before (1), after (2) or both (3)?
+13:text:2060 expgfxFindSource # Finds or adds the entry for texture and object that several particles share.
+13:text:2254 expgfxFreeSource # Takes one user off such an entry.
+13:text:2298 expgfxUpdate # Moves all particles: speed, pull, bounce, following, life time and end effects.
+13:text:4684 expgfxMoveFirst # First step of a new particle: pull and speed limits.
+13:text:4A18 expgfxAllocSlot # Finds a group for the object and a free place among its 30.
+13:text:4DCC expgfxFreeAll # Frees every particle without its end effect.
+13:text:4F2C expgfxFree # Frees one particle.
+13:text:5068 expgfxFindTexture # Finds or loads a particle texture in a list of 8.
+13:text:52B4 expgfxAgeTextures # Frees textures that were not used for 1000 frames.
+13:text:5358 expgfxNormal # Normal of a triangle.
+14:text:88 modgfxReset # Clears the list of effects.
+14:text:F4 modgfxCreate # Copies points and triangles of an effect and adds it to the list of 496.
+14:text:C90 modgfxUpdate # Per frame: runs the steps of all effects.
+14:text:21F0 modgfxFreeAll # Ends all effects.
+14:text:2234 modgfxFreeObject # Ends all effects of an object.
+14:text:2474 modgfxReleaseObject # Effects of an object stay where they are, or end if they must.
+14:text:2618 modgfxDraw # Draws all effects, or those of one object.
+14:text:4854 modgfxFinish # Tells the effect with a number to end.
+14:text:4938 modgfxSetObjectValue # Sets a byte in all effects of an object.
+14:text:49E4 modgfxFinishObject # Tells the effects of an object to end.
+14:text:4A88 modgfxCheckObjects # Ends effects whose object does not exist any more.
+14:text:4BA4 modgfxFindFree # First free place in the list, or -1.
+14:text:4C0C modgfxFree # Ends an effect by its number, or all.
+14:text:4E58 modgfxCopyPoints # Copies the original points to the ones that are drawn.
+14:text:4EDC modgfxRotatePoints # Turns the points with the object.
+14:text:4FF4 modgfxStepScale # Step: scales points over a time.
+14:text:538C modgfxStepOpacity # Step: fades points over a time.
+14:text:56A0 modgfxStepObjectOpacity # Step: fades the object over a time.
+14:text:584C modgfxStepRotate # Step: turns the effect over a time.
+14:text:59B4 modgfxStepLight # Step: changes the colour of the light over a time.
+14:text:5E50 modgfxStepMove # Step: moves the effect over a time.
+14:text:5FFC modgfxStepAccelerate # Step: adds to the speed.
+9:text:2B44 newcloudsWindAt # Direction at a place from 6 wind sources, weighted by distance.
+11:text:828 newlfxGetList # List and number that newlfxUpdateLights collects, or 0.
+11:text:874 newlfxGetNearestDistance # Distance on the ground to the nearest light within a range, or -1.
+14:text:6068 modgfxStepSpin # Step: adds to the turning angles each frame.
+14:text:6100 modgfxStepColour # Step: changes the colour of points over a time.
+14:text:6424 modgfxKeepPoints # The points as they are now become the original points; scales are reset.
+14:text:64F0 modgfxStepScroll # Step: moves the texture coordinates and wraps them at the texture size.
+14:text:6758 modgfxStepNewLight # Step: starts or ends the light of an effect.
+14:text:6BE8 modgfxBegin # Clears the shared record and sets object, sizes and position.
+14:text:6CA0 modgfxBeginSteps # Sets the step list of the shared record to its start.
+14:text:6CD8 modgfxAddStep # Adds a step with type, three numbers and a list of points.
+14:text:6D58 modgfxNextPhase # Steps that follow belong to the next phase.
+14:text:6D80 modgfxSetPhase # Steps that follow belong to this phase.
+14:text:6DA8 modgfxSetPhaseTime # Length of the current phase.
+14:text:6DE4 modgfxSetPhaseTimes # Copies the lengths of all 7 phases.
+14:text:6E24 modgfxCreateShared # Creates an effect from the shared record.
+14:text:6F88 modgfxAddFlags # Sets bits in the flags of the shared record.
+14:text:6FB0 modgfxGetLast # Number of the effect that was created last.
+15:text:98 projgfxReset # Clears the list of 30 effects.
+15:text:114 projgfxCreate # Allocates an effect and works out its curve through the given points.
+15:text:1464 projgfxUpdate # Per frame: runs along the curve, scrolls, moves and ends the effects.
+15:text:2BEC projgfxFreeObject # Ends the effects of an object.
+15:text:2C7C projgfxDraw # Draws the effects of one of four layers.
+15:text:344C projgfxFree # Ends an effect by its number, or all.
+15:text:3774 projgfxUpdateLight # Starts, moves or ends the light of an effect.
+15:text:3B60 projgfxFindFree # First free place in the list, or -1.
+15:text:3BC8 projgfxStraightLine # Points on a straight line, with speeds of 0.
+17:text:3A0 partfxUpdate # Per frame: shared swinging values, and frees particle DLLs that were not used for a time.
+17:text:D74 partfxStart # Starts particle effect n: passes ranges of numbers to DLLs 34-52, else fills in the settings itself.
+18:text:18 objfsaInit # Clears the state record and sets the number of states.
+18:text:90 objfsaUpdate # Per frame: pad, both state machines, movement and collision.
+18:text:5E0 objfsaRerun # Runs the movement state a second time with the speed after collision.
+18:text:778 objfsaSetState # Changes the movement state and calls the end function of the old one.
+18:text:81C objfsaRunMoveStates # Calls the state functions of the movement; the result picks the next state.
+18:text:B34 objfsaRunLogicStates # Calls the state functions of the second machine; the result picks the next state.
+18:text:C84 objfsaAnimate # Advances the animation, collects its events and moves the object with it.
+18:text:E60 objfsaTurnByStick # Turns the object while the stick is pushed.
+18:text:ED4 objfsaMoveToTarget # Moves the object a part of the way to a target.
+18:text:F78 objfsaTurnToTarget # Turns the object a part of the way to a target angle.
+18:text:1008 objfsaTurnToEnemy # Turns the object to its target object.
+18:text:1120 objfsaEventSound # Plays a sound when an animation event has happened.
+18:text:11BC objfsaEventSoundEx # As objfsaEventSound with volume and pitch.
+18:text:1280 objfsaFindCurve # Finds the nearest curve point of a type.
+18:text:12F4 objfsaFollowCurve # Pushes the stick to the curve point; goes on to the next one when near.
+18:text:13F4 objfsaStickToSpeed # Speed of the object from the direction and strength of the stick.
+18:text:162C objfsaWalkAnim # Forward or backward animation by the speed, blended with a side one.
+18:text:1824 objfsaPlayModgfx # Plays an effect of a DLL several times.
+18:text:1978 objfsaPlayPartfx # Starts a particle effect several times.
+18:text:1AC4 objfsaReadStick # Strength and angle of the stick, and the angle to the object.
+18:text:1C70 objfsaMove # Pull to the ground, speed from the local axes, then moves the object.
+18:text:1E30 objfsaMakeAxes # Three axes of the object in the world.
+18:text:1F64 objfsaStickToPoint # Stick values that lead to a point.
+18:text:20CC objfsaStickToPointRange # As objfsaStickToPoint, but stops within a range.
+20:text:48 screenLoad # Loads and unpacks a full-screen picture from SCREENS.bin.
+20:text:1B0 screenFree # Frees the picture.
+20:text:21C screenDraw # Draws the picture in strips.
+21:text:198 gametextSetLanguage # Loads the table of the language from GAMETEXT.tab.
+21:text:240 gametextLoad # Loads all lines of a text and makes a table of their addresses.
+21:text:420 gametextLoadLine # Loads one line of a text into its own memory.
+22:text:32C subtitlesSetPosition # Height above the lower edge and a second value.
+22:text:368 subtitlesStart # Loads a text and starts to show it, or goes on with it if it is the same.
+22:text:448 subtitlesStop # Ends and frees the text.
+22:text:4C0 subtitlesUpdate # R button changes a setting while held.
+22:text:578 subtitlesDraw # Per frame: times, movement and drawing of the lines.
+22:text:8F4 subtitlesCalcPosition # Height on the screen from the screen size.
+22:text:94C subtitlesFadeStart # Opacity of the three lines at the start of a text.
+22:text:AA8 subtitlesFadeChange # Opacity and movement at the change to the next line.
+22:text:D9C subtitlesDrawWindow # Sets font and window and draws the three parts of the text.
+22:text:10C8 subtitlesDrawPart # Draws up to two lines of a part.
+22:text:1164 subtitlesDrawLine # Draws the words, colours and pictures of a line.
+22:text:16A0 subtitlesNextPart # Turns the three parts round and prepares the next one.
+22:text:1798 subtitlesParse # Splits a line into pieces with time, colour, picture and line breaks.
+22:text:1F44 subtitlesAddWord # Adds a piece of text to a line and adds up the width.
+22:text:2000 subtitlesDecodeColour # Colour from a number: 2 bits for each part.
+22:text:20CC subtitlesColourPart # 0, 0x3F, 0x7F or 0xFF from a 2-bit value.
+24:text:24C waterfxInit # Fills the points and triangles of all water effects.
+24:text:564 waterfxStep # Splash and ring at each foot that touches the water, and a wake when moving.
+24:text:6E8 waterfxUpdate # Per frame: grows, fades and moves rings, splashes, drops and wakes.
+24:text:C7C waterfxDraw # Draws rings, splashes, drops and wakes.
+24:text:135C waterfxAddDrops # Adds some drops to a splash.
+24:text:174C waterfxAddSplash # Adds a splash with drops, one of 10.
+24:text:1B28 waterfxAddWake # Adds a wake, one of 30.
+24:text:1CC8 waterfxAddRing # Adds a ring on the water, one of 30.
+25:text:D8 walkgroupsBuild # Makes four-sided areas and the passages between them from curve points of type 0x26.
+25:text:D00 walkgroupsEdge # Direction and distance of the line through two points on the ground.
+25:text:DF8 walkgroupsIsInside # Is a point on the inner side of all four lines?
+25:text:EAC walkgroupsFindGroup # Number of the area that holds a point, starting with the last one found.
+25:text:1158 walkgroupsGetLinks # Area at a point and the numbers of its passages.
+25:text:12FC walkgroupsIsWalkable # Is a point in any area or passage?
+25:text:1474 walkgroupsFindLink # Passage of an area that holds a point.
+25:text:15B0 walkgroupsIsInLink # Is a point in the given passage of an area?
+25:text:16D4 walkgroupsLinkEnd # The nearer of the two ends of a passage.
+25:text:1864 walkgroupsFindPoint # Nearest curve point of type 0x24 whose game bits allow it.
+25:text:1A2C walkgroupsFindAnyPoint # Nearest curve point of type 0x24, without the game bits.
+25:text:1D30 walkgroupsCurveStart # Sets up a curve between two points, forward or backward.
+25:text:21F4 walkgroupsCurveNext # Goes on to the next point of a curve.
+25:text:27A8 walkgroupsCurveSetNext # Changes the point that follows.
+25:text:29FC walkgroupsCurveTurn # Swaps the point before and the point after.
+25:text:2A50 walkgroupsFindSpot # Nearest curve point of type 0x22 by its number, whose game bits allow it.
+25:text:2BC4 walkgroupsFindAnySpot # As walkgroupsFindSpot without the game bits.
+25:text:2CF8 walkgroupsFindSpotByKind # As walkgroupsFindSpot, by the kind byte 0x1A.
+27:text:18 objcollideInit # Clears the record and sets type and flags.
+27:text:84 objcollideSetLinePoints # Points that are checked as lines from the old to the new place.
+27:text:C0 objcollideSetSpheres # Centres and radii of the spheres.
+27:text:1E8 objcollideFindBounds # Box around all spheres, old and new, for the triangle search.
+27:text:5A8 objcollideCollect # Collects the triangles in the box.
+27:text:624 objcollideRun # Tests lines and spheres, moves the object out and lays it on the ground.
+27:text:A74 objcollideMoveLinePoints # Puts the line points at the object's place.
+27:text:B68 objcollideMoveSpheres # Puts the spheres at the object's place.
+27:text:C7C objcollideGetHeights # Heights of the ground at a point, kept until the next object.
+26:text:34 curvesAdd # Puts a curve point into the list, sorted by its number.
+26:text:10C curvesRemove # Takes a curve point out of the list.
+26:text:1E4 curvesFindNearest # Nearest curve point of some types, with preference for one kind.
+26:text:39C curvesFind # Finds a curve point by its number (binary search).
+26:text:438 curvesGetNext # Number of a random point linked forwards.
+26:text:4F0 curvesGetLinks # Lists the linked points except one.
+26:text:590 curvesGetPrevious # Number of a random point linked backwards.
+26:text:648 curvesSegmentDistance # Squared distance of a place to a line between two points, and the nearest place on it.
+26:text:854 curvesFarthestLink # Of the links of a point, the one whose line is farthest from a place.
+26:text:A34 curvesGetNeighbours # Numbers of the points before, at and after, and one more after.
+26:text:B8C curvesGetPositions # Positions of four points; a missing end is worked out from the others.
+26:text:D8C curvesCountPoints # Counts the points up to the end of a line.
+26:text:E40 curvesMakeSpline # Fills arrays with positions and directions of all pieces of a line.
+26:text:1420 curvesFindIndex # As curvesFind, and gives the place in the list.
+26:text:14F4 curvesNearestPlace # Nearest place on all lines of a type and kind.
+26:text:174C curvesObjectDistance # Distance of an object to a point, or -1.
+26:text:17F4 curvesGroundDistance # Distance on the ground of a place to a point, or -1.
+26:text:1880 curvesIsStart # Has the point no link backwards?
+26:text:1924 curvesIsEnd # Has the point no link forwards?
+26:text:19C8 curvesGetLinkOfType # Random linked point of some types, but not the one before if there is a choice.
+26:text:1B90 curvesFindRouteToType # Searches through the links for a type and kind; gives the first link of the shortest way.
+26:text:21FC curvesFindRouteToTag # The same with a type and one of the values 0x31-0x33.
+26:text:218C curvesFindTag # Number of the point of type 0x15 with a value.
+26:text:277C curvesFindNearestObject # Point number of the nearest object of group 0x2E made from a point of type 0x16.
+26:text:291C curvesIsInsideLoop # Is a place inside a closed line? Counts the crossings.
+26:text:2AE8 curvesCrossesRay # Does a piece of a line cross the ray from a place?
+26:text:2C20 curvesProject # Part, side distance and height of a place against the piece between two points.
+26:text:3018 curvesFindPiece # Goes along a line to the piece a place belongs to.
+26:text:31E0 curvesLerp # Position between a point and the next.
+26:text:32D8 curvesDistanceAlong # Distance along a line between two places on it, with sign.
+26:text:35AC curvesFindLoop # Closed line of type 0x17 that holds a place.
+26:text:374C curvesNearestLink # Of the links of a point, the one whose line is nearest to a place.
+26:text:3F00 curvesFindNearestVisible # Nearest point of some types with a free line of sight.
+26:text:4288 curvesMoveStart # Starts a movement at the nearest visible point and fills in the curves.
+26:text:4704 curvesMoveNext # Goes on to the next point of a movement.
+26:text:4CB4 curvesMoveTurn # Changes the direction of a movement.
+26:text:4FA8 curvesMoveSetNext # Replaces the point after the next one.
+26:text:50E4 curvesMoveNextChoice # As curvesMoveNext, but takes the given one of the links.
+26:text:5698 curvesGetNextChoice # The given forward link, or a random one with -1.
+26:text:577C curvesGetPreviousChoice # The given backward link, or a random one with -1.
+26:text:5860 curvesMoveStartAt # Starts a movement at a given point.
+27:text:DF4 objcollideFindFloor # First upward surface below a height.
+27:text:FB8 objcollideReset # Puts all points at the object, so that a jump is not tested as a movement.
+27:text:1148 objcollideMakeWorldMatrix # Matrix from the angles and world position of the object.
+27:text:11E0 objcollideMakeLocalMatrix # Matrix from the angles and own position of the object.
+27:text:1278 objcollideTestLines # Tests the line points with hitLinesMove and takes the mean as new place.
+27:text:151C objcollideTestSpheres # Tests the spheres with hitTrackMoveSpheres.
+27:text:15C0 objcollideScanHeights # Nearest surfaces below and above each sphere.
+27:text:1AA0 objcollideSnapToFloor # Lays the object on the ground a short way below.
+27:text:1BA8 objcollideFollowSlope # Turns two tilt angles to the slope of the ground a part each frame.
+27:text:1D60 objcollidePlaceFromSpheres # Position and angles of the object from 2 or 4 spheres.
+27:text:214C objcollidePlaceOnFloor # Position from the first sphere, laid on the ground.
+27:text:2394 objcollideTiltFromFeet # Height and tilt from the ground below four spheres.
+28:text:58 screenfadeUpdate # Per frame: changes the opacity and draws one of four kinds. Fades back after 180 frames of a dark screen.
+28:text:294 screenfadeOut # Starts to cover the screen in n frames.
+28:text:320 screenfadeIn # Starts to uncover the screen in n frames.
+28:text:3AC screenfadeInFrom # As screenfadeIn, from a given opacity.
+28:text:41C screenfadeGetOpacity # Returns the opacity.
+28:text:438 screenfadeIsFinished # Is the fade at its end?
+28:text:454 screenfadeDrawBlack # Black rectangle over the view.
+28:text:6DC screenfadeDrawColour # Rectangle in a colour over the view.
+28:text:968 screenfadeDrawCross # Kind 3: white bars that grow from the middle across and up the screen.
+29:text:110 gameplayEraseSlot # Clears the state, marks the slot as empty and saves it twice.
+29:text:198 gameplayNewGame # Fills in the start values of a new game and the player name.
+29:text:3E4 gameplayLoadSlot # Loads a slot; of the two copies takes the newer good one. Numbers from 4 come from file 0x3D.
+29:text:638 gameplayCopySlot # Loads one slot and saves it as another.
+29:text:6AC gameplaySave # Saves the state to the flash, to the two copies in turn.
+29:text:79C gameplayLoadOptions # Loads the options; sets start values if they are not good.
+29:text:8D8 gameplaySaveOptions # Saves the options.
+29:text:930 gameplayGetOptions # Returns the options.
+29:text:958 gameplaySavePoint # Keeps position, angle and map of the player as the place to go on from.
+29:text:AE0 gameplayGoToSavePoint # Goes back to the last save point.
+29:text:B3C gameplaySetRestartPoint # Keeps a copy of the state with position, angle and map.
+29:text:CBC gameplayGoToRestartPoint # Goes back to the restart point if there is one.
+29:text:D20 gameplayClearRestartPoint # Frees the restart point.
+29:text:D70 gameplayHasRestartPoint # Is there a restart point?
+29:text:D94 gameplayRestart # Loads the map at the saved position and uncovers the screen.
+29:text:E74 gameplayGetState # Returns the saved state.
+29:text:E90 gameplayGetPlayerNumber # Returns which of the two players is played.
+29:text:EAC gameplaySetPlayerNumber # Sets which of the two players is played.
+29:text:ED4 gameplayGetPlayerStats # Record of 12 bytes for the player played (life and magic).
+29:text:F04 gameplayGetPlayerPosition # Saved position of the player played.
+29:text:F30 gameplayGetHelperStats # Record of 3 bytes for Tricky or Kyte.
+29:text:F60 gameplayGetLightState # Saved numbers of light effects.
+29:text:FA8 gameplayGetEnvironmentState # Saved numbers of day, fog, cloud and weather effects.
+29:text:FE8 gameplayGetMusicState # Saved numbers of music effects.
+29:text:1014 gameplayAddTimer # Stores the time at which an object comes back.
+29:text:109C gameplayIsTimerDone # Is there no timer for this object?
+29:text:10F4 gameplayGetTimerLeft # Time left until an object comes back.
+29:text:115C gameplayUpdateTimers # Per frame: adds to the play time and drops timers that have run out.
+29:text:121C gameplayGetPositionCount # Number of saved object positions.
+29:text:1238 gameplaySetPositionCount # Sets the number of saved object positions.
+29:text:1254 gameplayGetPositions # List of saved object positions.
+29:text:1270 gameplayGetPlayTime # Play time as a whole number.
+29:text:1314 gameplayClear # Clears the state; no slot is chosen.
+29:text:1378 gameplaySetMapAlias # Sets which map a number from 0x50 stands for.
+29:text:139C gameplaySetAct # Sets the act of a map in its game bits.
+29:text:143C gameplayGetAct # Act of a map.
+29:text:14F0 gameplayIsGroupOn # Is an object group of a map switched on?
+29:text:1590 gameplayGetGroupBit # Number of the game bit with the object groups of a map.
+29:text:15B8 gameplayReadGroups # Copies the object groups of a map from its game bits.
+29:text:163C gameplayGetNewGroups # Copy of the object groups of a map.
+29:text:1680 gameplayClearNewGroups # Clears that copy.
+29:text:16C4 gameplaySetGroup # Switches an object group of a map on or off.
+29:text:1974 gameplayGetFoodbag # Saved contents of the food bag of the player played.
+29:text:19B8 gameplayGetSideFoodbag # Saved contents of the food bag for Tricky or Kyte.
+29:text:19FC gameplayIsCheatFound # Is the cheat found?
+29:text:1A48 gameplaySetCheatFound # Marks the cheat as found.
+29:text:1A90 gameplayIsCheatOn # Is the cheat found and switched on?
+29:text:1AF8 gameplaySetCheat # Switches a cheat on or off if it was found.
+30:text:18 tasktextLoad # Reads the last five tasks and the next task from the game bits.
+30:text:DC tasktextAdd # Adds a finished task and finds the next one that is not done.
+30:text:368 tasktextGetCount # Number of last tasks.
+30:text:390 tasktextGetDone # Text of one of the last tasks.
+30:text:3F8 tasktextGetNext # Text of the next task.
+30:text:454 tasktextGetPercent # Next task number as a part of 206 in percent.
+31:text:6C savegameRead # Reads a part of the flash; checks the sums if asked, up to three tries.
+31:text:224 savegameWrite # Erases and writes a part of the flash.
+31:text:404 savegameChecksum # Writes an exclusive or and a sum to the end of a slot.
+31:text:4DC savegameFlashInit # Sets up the flash and finds its kind.
+31:text:640 savegameFlashGetStatus # Command 0xD2, then reads the status.
+31:text:70C savegameFlashReadId # Command 0xE1, then reads the 8 byte number of the chip.
+31:text:820 savegameFlashClearStatus # Command 0xD2, then writes 0.
+31:text:88C savegameFlashErase # Commands 0x4B and 0x78, then waits for the end.
+31:text:9A4 savegameFlashWriteBuffer # Command 0xB4, then sends 128 bytes.
+31:text:A50 savegameFlashWritePage # Command 0xA5 with the page, then waits for the end.
+31:text:B48 savegameFlashRead # Command 0xF0, then reads pages.
+32:text:2DC partpointsPartfxAtJoints # Starts a particle effect at each joint of an object.
+32:text:4B0 partpointsPartfxAtHeight # Starts particles at points of a model above, below or near a height.
+32:text:92C partpointsDrawJointSheets # Draws scrolling textured squares around the joints of an object.
+32:text:1314 partpointsPartfxOnParts # Starts particles on some parts of the model.
+32:text:1D3C partpointsIsFacing # Compares two directions against a limit angle.
+33:text:18 baddiecontrolCheckSides # Which of the four sides of an object are free for a distance: one bit each.
+33:text:278 baddiecontrolGetTargetAngle # Angle to the target, against the direction of the object, and distance.
+33:text:4EC baddiecontrolBlockPassage # Keeps an object from going past a line through another.
+33:text:768 baddiecontrolTurnAndSpeed # Turns the object and brings its speed to the wanted one.
+33:text:8B4 baddiecontrolSequenceApproach # Moves the object to its start place for a sequence.
+33:text:C88 baddiecontrolMoveTo # Moves the object to a place; clears its target when there.
+33:text:E30 baddiecontrolStop # Clears stick, speeds and attack.
+33:text:ED0 baddiecontrolCanRun # Has it life left, and is there a track block below it?
+33:text:F60 baddiecontrolIsTargetLost # Is the target out of range, hidden, dead or behind a wall?
+33:text:10F4 baddiecontrolFindTarget # Player if near, in front or loud, and visible.
+33:text:148C baddiecontrolSetState # Sets state, target mode, animation and events together.
+33:text:15CC baddiecontrolDropItem # Creates the object that is left behind, by a number.
+33:text:18E4 baddiecontrolHandleHit # Takes damage from a hit; at 0 starts the end and the timer for the return.
+33:text:1D88 baddiecontrolHandleMessages # Reads the messages to the object and sets target and state.
+33:text:2000 baddiecontrolSetup # Common start of an enemy from its placement.
+33:text:24FC baddiecontrolFree # Stops sounds and frees path and curve.
+33:text:2624 baddiecontrolUpdateHeldObject # Creates the held object that belongs to a number.
+33:text:2718 baddiecontrolGetLifePart # Life left as a part of the full value.
+53:text:18 movelibTurnToTalk # Turns head and then body to an object, with left and right turning animations.
+53:text:3B4 movelibTurnToTalkStep # Steps of the turn: start, turn, end.
+53:text:4B8 movelibLookAround # Turns the head to the nearest object of group 9 or a set one, and back.
+53:text:BA4 movelibLookInit # Clears the record and sets limits and number of joints.
+53:text:CDC movelibLookUpdatePlace # Works out the place the head looks from, from two attach points.
+53:text:E9C movelibSequenceTurnToPlayer # In a sequence: turns the object to the player before it goes on.
+53:text:106C movelibSequenceEnd # End of that sequence: lets the head go back.
+53:text:1130 movelibMoveTo # Moves an object to another at a speed; can follow ground and angles.
+53:text:14F4 movelibMoveAlongCurve # Goes to a line of curve points and then along it.
+53:text:16B0 movelibStartCurve # curvesMoveStart with fixed types.
+53:text:173C movelibAdvanceCurve # Goes on along the curve and sets the position.
+53:text:17F4 movelibMoveOnHermite # Sets up a curve to a place, or goes on along it.
+53:text:1A1C movelibHermiteLength # Length of a curve from n pieces.
+53:text:1C0C movelibPlaceAtTag # Puts an object at the curve point with a value.
+53:text:1CC8 movelibPlaceAtTagFacing # The same, turned to the nearest object of group 9.
+53:text:1DEC movelibGetTagDistance # Distance to the curve point with a value.
+53:text:1E70 movelibSetJointLimits # Copies two lists with a value for each joint.
+53:text:1F1C movelibGetVertex # World position of a point of the model.
+54:text:18 carryableInit # Adds the object to group 0x12 and sets a value.
+54:text:64 carryableUpdate # Pick up, fall to the ground, carry and drop with the A button.
+54:text:5DC carryableIsDrawn # Is the object to be drawn while carried?
+54:text:664 carryableFree # Takes the object out of group 0x12.
+54:text:798 carryableDrop # Makes the player let go of the object.
+54:text:838 carryableCheckPickup # Was the A button pressed next to the object?
+56:text:18 foodbagThrow # Creates a food object at the player, up to 20.
+56:text:1B4 foodbagFindNearest # Nearest food object of some kinds that is free and visible.
+56:text:3F0 foodbagRemoveThrown # Deletes a food object and its place in the list.
+56:text:47C foodbagUpdate # Per frame: ages the contents; what is too old turns into something else.
+56:text:5E8 foodbagAdd # Puts food in, if there is room.
+56:text:730 foodbagTake # Takes out the food that belongs to a game bit.
+56:text:80C foodbagRemoveAt # Takes out what is at a place and moves the rest up.
+56:text:900 foodbagGetSize # 10, 20 or 30 places by the bags found.
+56:text:9E0 foodbagUpdateBits # Counts each food and writes the numbers to game bits.
+55:text:18 projlibAim # Speed for a shot at a place, if there is a free line of sight; can turn the object.
+55:text:304 projlibGetAngle # Angle of a shot that reaches a place, from speed and pull to the ground.
+55:text:580 projlibBrakeSpeed # Next speed for a way that is left, with a fixed change of speed per frame.
+57:text:18 flickerInit # Clears both colours.
+57:text:74 flickerStart # Starts, changes or ends a flickering colour from an effect record.
+57:text:190 flickerGetColours # Returns the two colours.
+57:text:1E4 flickerUpdate # Per frame: moves both colours between two values, or blends to a new one.
+57:text:9A0 flickerSet # Fills in a colour that was not in use.
+57:text:BB0 flickerChange # Starts the blend from the present colour to a new one.
+58:text:18 lightrampInit # Sets the start colours of four light ramps and makes them.
+58:text:264 lightrampStart # Starts to blend a ramp to the two colours of an effect record.
+58:text:8A4 lightrampUpdate # Per frame: blends the four ramps and makes them again.
+59:text:E4 minimapCheckItem # Switches the map on or off when item 0x57D was used.
+59:text:148 minimapDraw # Finds the map piece at the player and draws it with marks for player and helper.
+60:text:2F0 menuStartupUpdate # Per frame: times, fades and the change to the next screen.
+60:text:504 menuStartupDraw # Draws the first screens.
+61:text:164 menu61Update # Per frame: waits 621 frames, then goes to menu 5.
+61:text:2D8 menu61Draw # Draws the moving pictures of this screen.
+62:text:31C menuStartpageUpdate # Per frame: language list and start button.
+62:text:76C menuStartpageDraw # Draws the list.
+62:text:8AC menuStartpageFree # Frees texture, list and text.
+63:text:220 menuGameselectUpdate # Per frame: reads the list and calls the function of the open page.
+63:text:5A8 menuGameselectDraw # Draws the open page.
+63:text:E28 menuGameselectFree # Frees text, list and textures.
+63:text:FD4 menuGameselectOpenSlots # Page 0: the three slots, copy and erase.
+63:text:10F4 menuGameselectReadSlots # Loads each slot and keeps player, name and play time.
+63:text:12C4 menuGameselectOpenPlay # Page 1: PLAY THIS GAME?
+63:text:13C0 menuGameselectOpenCopyFrom # Page 2: which slot to copy.
+63:text:1528 menuGameselectOpenCopyTo # Page 3: where to copy it; leaves out the source.
+63:text:16D8 menuGameselectOpenCopyConfirm # Page 4: copy, yes or no.
+63:text:17D4 menuGameselectOpenErase # Page 5: which slot to erase.
+63:text:1938 menuGameselectOpenEraseConfirm # Page 6: erase, yes or no.
+63:text:1A34 menuGameselectOpenTasks # Page 7: the last tasks, before the game goes on.
+63:text:1B34 menuGameselectSetTexts # Texts and slot names of a page.
+63:text:1C9C menuGameselectSlotsChosen # Answer on page 0.
+63:text:1DC0 menuGameselectPlayChosen # Answer on page 1: loads the slot.
+63:text:1F4C menuGameselectTasksChosen # Answer on page 7: fades out and starts.
+63:text:2074 menuGameselectCopyFromChosen # Answer on page 2.
+63:text:20F0 menuGameselectCopyToChosen # Answer on page 3.
+63:text:2160 menuGameselectCopyConfirmed # Answer on page 4: copies the slot.
+63:text:21F4 menuGameselectEraseChosen # Answer on page 5.
+63:text:2270 menuGameselectEraseConfirmed # Answer on page 6: erases the slot.
+63:text:22FC menuGameselectDrawSlot # Draws the panel of a slot with name and play time.
+64:text:224 menuCharselectUpdate # Per frame: adds or deletes letters; the last entry starts the game.
+64:text:434 menuCharselectDraw # Draws background, letters and name.
+64:text:85C menuCharselectFree # Frees list, text and textures.
+64:text:8DC menuCharselectDrawName # Draws five fields and the letters typed.
+65:text:1FC menuOptionsUpdate # Per frame: reads the list and calls the function of the open page.
+65:text:B8C menuOptionsDraw # Draws the open page.
+65:text:16A4 menuOptionsSetTexts # Texts of a page.
+65:text:1718 menuOptionsOpenMain # Page 0: list of pages.
+65:text:1898 menuOptionsOpenDisplay # Page 3, DISPLAY: subtitles and instruments.
+65:text:1AE4 menuOptionsOpenControl # Page 4, CONTROL: Z button by tap or hold, and VIEW LAYOUT.
+65:text:1CF4 menuOptionsOpenCheats # Page 5, CHEATS: four cheats at a time (text 502).
+65:text:2088 menuOptionsOpenVideo # Page 1, VIDEO: screen size, ratio and screen position.
+65:text:2438 menuOptionsOpenAudio # Page 2, AUDIO: kind of speakers, music and effects volume.
+65:text:26D8 menuOptionsOpenLayout # Page 7: picture of the controller with labels (text 501).
+65:text:2888 menuOptionsOpenPosition # Page 8: move the picture on the television.
+65:text:2A1C menuOptionsMainChosen # Answer on page 0: opens the page.
+65:text:2B50 menuOptionsDisplayChanged # Answer on page 3.
+65:text:2C58 menuOptionsControlChanged # Answer on page 4.
+65:text:2D50 menuOptionsCheatsChanged # Answer on page 5.
+65:text:320C menuOptionsVideoChanged # Answer on page 1.
+65:text:32B8 menuOptionsAudioChanged # Answer on page 2: speakers, music and effects volume.
+65:text:3414 menuOptionsFree # Frees texts, list and textures.
+65:text:35D0 menuOptionsDrawPanel # Draws a panel from square pieces.
+66:text:1F8 menuPauseUpdate # Per frame: go on, or save the game with a wait of 120 frames.
+66:text:52C menuPauseDraw # Darkens the view and draws the list, percent done and play time.
+67:text:200 menuGameoverUpdate # Per frame: use a Duster, go on from the save point, save or end.
+67:text:870 menuGameoverDraw # Darkens the view and draws the open page.
+70:text:2C menuLevelselectDraw # Draws the list of places and starts the chosen one.
+70:text:B58 menuLevelselectStart # Makes a new game and starts at a place.
+71:text:48 menu71Draw # Draws CONTINUE, SWAP and TO WARLOCK and does what is chosen.
+73:text:6C textlistBegin # Starts a list of lines at a height, over the whole screen.
+73:text:118 textlistBeginNarrow # The same with a width.
+73:text:204 textlistAddPulsing # Adds a line; the chosen one pulses.
+73:text:46C textlistAdd # Adds a line; the chosen one has another font.
+73:text:55C textlistUpdate # Moves the choice with the stick, with wrap, and reads the buttons.
+73:text:6D0 textlistSetFont # Font for a chosen or a normal line.
+74:text:D8 picmenuOpen # Copies the items, loads their pictures and sets the colours.
+74:text:354 picmenuClose # Frees the pictures; no items are left.
+74:text:3E0 picmenuUpdate # Per frame: moves the choice with the stick; returns 1 for yes, 0 for back, -1 for nothing.
+74:text:ACC picmenuDraw # Draws the items that have changed.
+74:text:1164 picmenuSetTexts # Takes over new texts and marks all items as changed.
+74:text:11DC picmenuSetFlags # Takes over new flags.
+74:text:1230 picmenuRedraw # Marks all items as changed.
+74:text:15E0 picmenuGetPanelWidth # Width of a text and its edges as a multiple of 20.
+74:text:1660 picmenuMakePanel # Chooses the pieces of a panel by chance until its width is filled.
+75:text:E0 cmdmenuCreateSlider # Creates a slider with limits and a value.
+75:text:1C4 cmdmenuCreateTickBox # Creates a box with two states.
+75:text:284 cmdmenuCreateChoice # Creates a list of texts of which one is shown.
+75:text:38C cmdmenuUpdate # Changes the value with the stick or the A button.
+75:text:6A0 cmdmenuDraw # Draws an element by its kind.
+75:text:820 cmdmenuDrawSlider # Draws bar and knob.
+75:text:938 cmdmenuDrawTickBox # Draws one of four pictures of a box.
+75:text:A00 cmdmenuDrawChoice # Draws the text between two arrows.
+76:text:148 wavepicCreate # Creates an effect of pictures cut into waving pieces, in one of 8 places.
+76:text:DA4 wavepicUpdate # Per frame: colours and opacity of all points; frees effects that have ended.
+76:text:18A8 wavepicDraw # Draws all effects with a view of their own.
+77:text:98 menu77Draw # Draws a number that it gets from the nearest object of group 0xA.
+78:text:D4 menuCreditsUpdate # Per frame: times and opacity of ten pages.
+78:text:570 menuCreditsDraw # Draws the open page.
+79:text:174 menuWarpUpdate # Per frame: opacity.
+79:text:238 menuWarpDraw # Draws the hints of the open page.
+84:text:A8 camNormalStart # Sets position and values by the way the mode was entered.
+84:text:860 camNormalUpdate # Per frame: distance, walls, height, angles and buttons.
+84:text:B70 camNormalEnd # Keeps position and angles of the camera.
+84:text:BD4 camNormalSetValues # Starts the change to other distances, heights and view angle.
+84:text:ED4 camNormalKeepDistance # Keeps the camera between the smallest and the largest distance.
+84:text:11F0 camNormalAimPitch # Turns up or down to the player.
+84:text:12E8 camNormalKeepHeight # Keeps the height, with slope of the ground, floor and ceiling.
+84:text:19E8 camNormalGetValues # Returns distances, heights and height of the target.
+84:text:1A58 camNormalCollide # Tests the camera against the track; gives floor and ceiling.
+84:text:1DEC camNormalBlendValues # Per frame: step of the change to other values.
+84:text:1FFC camNormalAvoidWalls # Goes round or above when something hides the player.
+84:text:22D0 camNormalAimYaw # Turns to the player.
+84:text:2388 camNormalTurnAside # Adds speed to one side to get a free line of sight.
+84:text:250C camNormalFindHeight # Searches up or down for a height with a free line of sight.
+84:text:26E4 camNormalCheckButtons # Changes to target, look or attention mode by the buttons.
+84:text:29B4 camNormalRotate # Turns the place of the camera around the player.
+84:text:2A5C camNormalPlaceBehind # Puts the camera behind the player, with a test against walls.
+85:text:18 camAttentionStart # Works out an arc from the camera to behind the player.
+85:text:848 camAttentionUpdate # Per frame: follows the arc, then goes back to the normal mode.
+85:text:AC4 camAttentionEnd # Frees the record.
+85:text:B14 camAttentionCheckButtons # Changes to target or look mode by the buttons.
+85:text:D70 camAttentionMakeArc # Points of an arc between two places.
+85:text:F84 camAttentionSplitAngle # Splits an angle into ever smaller steps.
+85:text:109C camAttentionAimYaw # Turns to the player.
+85:text:112C camAttentionFollowArc # Next place on the arc.
+85:text:1374 camAttentionPlaceBehind # Puts the camera behind the player, with a test against walls.
+86:text:18 camLookStart # Works out a flight to the eyes of the player.
+86:text:4F8 camLookUpdate # Per frame: fly in, look around with the stick, fly back.
+86:text:A04 camLookEnd # Makes the player visible and frees the record.
+86:text:A74 camLookFlyIn # Flight to the eyes; the player fades out.
+86:text:D90 camLookTurn # Turns camera and player with the stick.
+86:text:1008 camLookStartReturn # Works out the turn and the flight back.
+86:text:1524 camLookStartFlyBack # Starts the flight back; the player fades in.
+87:text:18 cam87Start # Allocates the record with a view angle of 80.
+87:text:98 cam87Update # Per frame: distance 68 and height 48 around the target.
+87:text:3CC cam87End # Frees the record.
+87:text:41C cam87KeepDistance # Keeps the distance.
+87:text:4E4 cam87KeepHeight # Keeps the height between two limits.
+87:text:558 cam87AimYaw # Turns to the target.
+87:text:5E8 cam87AimPitch # Turns up or down to the target.
+88:text:18 camOrbitStart # Allocates the record; distance 50.
+88:text:78 camOrbitUpdate # Per frame: the C buttons turn and the D-pad changes the distance (20 to 2000).
+88:text:340 camOrbitEnd # Frees the record.
+89:text:18 camPathStart # Finds the point on the path next to the player.
+89:text:588 camPathUpdate # Per frame: place and angles on the camera path for the player's place on the other path.
+89:text:DF0 camPathEnd # Frees the record.
+89:text:E40 camPathStartFlight # Starts a flight from the present place to the path.
+89:text:1004 camPathFly # Step of this flight.
+89:text:14D8 camPathProject # Part of the way between two points for a place.
+89:text:17A0 camPathGetNeighbours # Points before and after with the same value 0x31-0x33.
+89:text:19AC camPathGetSplines # Positions, angles and view angle of four points.
+89:text:1E5C camPathFindStart # Goes back to the first point of a path and counts the steps.
+89:text:1F9C camPathFindPoints # Point of the player's path and the matching one of the camera path.
+90:text:18 camStaticStart # Finds the camera object with a number.
+90:text:278 camStaticUpdate # Per frame: stands at the camera object; can turn to the player.
+90:text:584 camStaticEnd # Frees the record.
+90:text:5D4 camStaticStartFlight # Starts a flight to the camera object.
+90:text:798 camStaticFly # Step of this flight.
+90:text:C04 camStaticFind # Nearest camera object with a number.
+91:text:18 camTargetStart # Takes the target and measures the distance.
+91:text:1B8 camTargetUpdate # Per frame: keeps player and target in view; the Z button ends it.
+91:text:B64 camTargetEnd # Lets the target go and frees the record.
+91:text:BC0 camTargetRelease # Lets the target go and goes back to the normal mode.
+91:text:C58 camTargetCollide # Moves the camera to its place with a test against the track.
+91:text:D34 camTargetGetOffset # From player to target; blends when another part of it is aimed at.
+92:text:18 cam92Start # Allocates the record and starts environment effect 0x84.
+92:text:F4 cam92Update # Per frame: view from a fixed side with a view angle of 40.
+92:text:4CC cam92End # Frees the record.
+93:text:18 cam93Start # Takes the values of the normal camera, or new ones with a time.
+93:text:340 cam93Update # Per frame: stands in the direction of the player at a distance and height.
+93:text:5E8 cam93End # Frees the record.
+93:text:63C cam93BlendValues # Step of the change to new values.
+94:text:18 camCopyStart # Takes position, angles and view angle from a record.
+95:text:18 camTalkStart # Chooses side and distance for a view of two objects.
+95:text:320 camTalkUpdate # Per frame: view of the player and the locked object from the side.
+95:text:544 camTalkEnd # Frees the record.
+96:text:18 cam96Start # Works out a flight to the eyes of the player.
+96:text:4BC cam96Update # Per frame: like camLookUpdate.
+96:text:93C cam96End # Frees the record.
+96:text:9C4 cam96FlyIn # Like camLookFlyIn.
+96:text:CE0 cam96Turn # Turns camera and player with the stick.
+96:text:E60 cam96StartReturn # Like camLookStartReturn.
+96:text:137C cam96StartFlyBack # Like camLookStartFlyBack.
+97:text:18 cam97Start # Allocates the record.
+97:text:74 cam97Update # Per frame: moves round close to the player along a fixed curve.
+97:text:250 cam97End # Frees the record.
+98:text:18 cam98Start # Allocates the record.
+98:text:68 cam98Update # Per frame: 13 units in front of the player, 20 up.
+98:text:1A8 cam98End # Frees the record.
+99:text:18 cam99Start # Keeps the object to follow.
+99:text:94 cam99Update # Per frame: 60 units from the object, 80 up.
+100:text:18 cam100Start # Measures the free distance.
+100:text:64 cam100Update # Per frame: turns with the aim angles of the player.
+100:text:2E4 cam100MeasureDistance # Free distance from the player, up to 60.
+101:text:18 camFrontStart # Keeps a place and a distance.
+101:text:17C camFrontUpdate # Per frame: stands before the player and looks at him.
+101:text:2C4 camFrontEnd # Frees the record.
+102:text:18 cam102Start # Takes a start view and keeps it.
+102:text:138 cam102Update # Per frame: view along the line between objects 0x2AB and 0x4DC.
+102:text:61C cam102End # Frees the record.
+103:text:18 cam103Start # Allocates the record; height 200 below the player.
+103:text:98 cam103Update # Per frame: looks straight up or down with a fixed angle.
+103:text:1A4 cam103End # Frees the record.
+1:text:2E0 hudSetInstrumentsMode # Setting INSTRUMENTS of the options menu.
+2:text:1594 camcontrolSetTargetButton # Setting of the options menu for the Z button, as two bits.
+18:text:15D0 objfsaClearSpeed # Sets speeds of object and state record to 0.
+19:text:18 instrumentsUpdate # Calls hudUpdateMenus.
+19:text:5C instrumentsControl # Calls hudControl.
+21:text:224 gametextGetLanguage # Number of the language in use.
+22:text:2D0 subtitlesSetOn # Setting SUBTITLES; returns the old value.
+22:text:2118 subtitlesGetFrameTime # Length of this frame in milliseconds.
+26:text:18 curvesClear # Empties the list.
+26:text:1BC curvesGetList # Returns the list and the number of points.
+26:text:3930 curvesFindRouteToMarked # As curvesFindRouteToType, to a point with 1 at 0x34.
+54:text:6CC carryableSetFalls # Does it fall to the ground?
+56:text:AFC foodbagKindIndex # Number of the highest bit: place of a kind in the table.
+73:text:780 textlistGetCount # Number of lines.
+74:text:10A4 picmenuGetSelected # Number of the chosen item.
+74:text:10C0 picmenuSetSelected # Sets the chosen item.
+74:text:10DC picmenuSetOpacity # Opacity of the whole list.
+74:text:127C picmenuGrowBounds # Adds the lines of the changed items to the part of the screen to draw again.
+74:text:13E0 picmenuMarkOverlaps # Marks the chosen item, and all at the same height, as changed.
+75:text:354 cmdmenuFree # Frees an element.
+75:text:790 cmdmenuSetSelected # Is this the element that takes the stick?
+75:text:7C0 cmdmenuGetValue # Value of an element.
+75:text:7CC cmdmenuSetValue # Sets the value.
+75:text:7E0 cmdmenuHasChanged # Was the value changed in this frame?
+75:text:7F4 cmdmenuSetEnabled # Can the value be changed?
+79:text:1340 menuWarpSetPage # Sets the open page, 0 for none.

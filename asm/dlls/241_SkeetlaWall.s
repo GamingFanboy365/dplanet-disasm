@@ -16,7 +16,7 @@ dll_export SkeetlaWall_func_10C  # 7
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 dll_gp_relocs
     .word SkeetlaWall_print
     .word SkeetlaWall_func_10C
@@ -84,7 +84,7 @@ glabel SkeetlaWall_print
 /* 00A4 */ lui    $at, 0x3F80
 /* 00A8 */ bnel   $t7, $zero, .LCC
 /* 00AC */ lw     $ra, 0x24($sp)
-/* 00B0 */ lw     $t9, GOT_func_80035000($gp)
+/* 00B0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00B4 */ mtc1   $at, $f18
 /* 00B8 */ sw     $t8, 0x10($sp)
 /* 00BC */ jalr   $t9

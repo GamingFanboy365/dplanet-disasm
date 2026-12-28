@@ -17,16 +17,16 @@ dll_export DR_Shackle_func_7D4  # 8
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_800311E4, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import objGetGroup, 0x18
 got_import gDLL_animseq, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import sqrtf, 0x24
 got_import mathRnd, 0x28
-got_import func_80035000, 0x2C
-got_import func_80031F6C, 0x30
-got_import func_80031080, 0x34
+got_import objDrawModel, 0x2C
+got_import objGetAttachPoint, 0x30
+got_import objRemoveFromGroup, 0x34
 got_import arctan2f, 0x38
 dll_gp_relocs
     .word DR_Shackle_setup
@@ -60,7 +60,7 @@ glabel DR_Shackle_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x2C($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
-/* 0038 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 003C */ lw     $v1, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x28($sp)
 /* 0044 */ addiu  $a1, $zero, 0x39
@@ -68,7 +68,7 @@ glabel DR_Shackle_setup
 /* 004C */ sw     $v1, 0x24($sp)
 /* 0050 */ lw     $gp, 0x18($sp)
 /* 0054 */ lw     $t6, 0x2C($sp)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ lh     $a0, 0x1E($t6)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
@@ -136,7 +136,7 @@ glabel DR_Shackle_control
 /* 0148 */ lw     $t7, 0x0($s4)
 /* 014C */ bnel   $t7, $zero, .L228
 /* 0150 */ lh     $t3, 0x1E($s4)
-/* 0154 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0154 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0158 */ addiu  $a0, $zero, 0x19
 /* 015C */ addiu  $a1, $sp, 0x58
 /* 0160 */ jalr   $t9
@@ -197,7 +197,7 @@ glabel DR_Shackle_control
 .L228:
 /* 0228 */ bgezl  $t3, .L260
 /* 022C */ lw     $ra, 0x3C($sp)
-/* 0230 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0230 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0234 */ lh     $a0, 0x1E($s7)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
@@ -363,7 +363,7 @@ glabel DR_Shackle_print
 /* 0484 */ lui    $at, 0x3F80
 /* 0488 */ mtc1   $at, $f4
 /* 048C */ sw     $t9, 0x10($sp)
-/* 0490 */ lw     $t9, GOT_func_80035000($gp)
+/* 0490 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0494 */ or     $a0, $s3, $zero
 /* 0498 */ swc1   $f4, 0x14($sp)
 /* 049C */ jalr   $t9
@@ -379,7 +379,7 @@ glabel DR_Shackle_print
 /* 04C0 */ addu   $t0, $s2, $s1
 /* 04C4 */ beqz   $v0, .L4F0
 /* 04C8 */ addiu  $a2, $v0, 0xC
-/* 04CC */ lw     $t9, GOT_func_80031F6C($gp)
+/* 04CC */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 04D0 */ lbu    $a1, 0x1F($t0)
 /* 04D4 */ addiu  $t1, $v0, 0x14
 /* 04D8 */ sw     $t1, 0x10($sp)
@@ -412,7 +412,7 @@ glabel DR_Shackle_free
 /* 052C */ sw     $ra, 0x1C($sp)
 /* 0530 */ sw     $gp, 0x18($sp)
 /* 0534 */ sw     $a1, 0x24($sp)
-/* 0538 */ lw     $t9, GOT_func_80031080($gp)
+/* 0538 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 053C */ addiu  $a1, $zero, 0x39
 /* 0540 */ jalr   $t9
 /* 0544 */ nop
@@ -539,7 +539,7 @@ glabel DR_Shackle_func_580
 /* 0700 */ sh     $v0, 0x2($s3)
 /* 0704 */ addiu  $t9, $s3, 0x14
 /* 0708 */ sw     $t9, 0x10($sp)
-/* 070C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 070C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0710 */ sw     $zero, 0x14($sp)
 /* 0714 */ lw     $a1, 0x60($sp)
 /* 0718 */ or     $a0, $s0, $zero
@@ -549,7 +549,7 @@ glabel DR_Shackle_func_580
 /* 0728 */ lw     $gp, 0x30($sp)
 /* 072C */ lui    $at, 0x3F80
 /* 0730 */ mtc1   $at, $f10
-/* 0734 */ lw     $t9, GOT_func_80035000($gp)
+/* 0734 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0738 */ lw     $t2, 0x70($sp)
 /* 073C */ or     $a0, $s3, $zero
 /* 0740 */ lw     $a1, 0x64($sp)
@@ -569,7 +569,7 @@ glabel DR_Shackle_func_580
 /* 0774 */ addu   $t4, $s2, $s1
 /* 0778 */ beqz   $v0, .L7A4
 /* 077C */ addiu  $a2, $v0, 0xC
-/* 0780 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0780 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0784 */ lbu    $a1, 0x1F($t4)
 /* 0788 */ addiu  $t3, $v0, 0x14
 /* 078C */ sw     $t3, 0x10($sp)

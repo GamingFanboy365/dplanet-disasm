@@ -15,7 +15,7 @@ dll_export animator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 dll_gp_relocs
     .word animator_print
 dll_data_relocs
@@ -66,7 +66,7 @@ glabel animator_print
 /* 0064 */ lui    $at, 0x3F80
 /* 0068 */ beql   $t6, $zero, .L8C
 /* 006C */ lw     $ra, 0x24($sp)
-/* 0070 */ lw     $t9, GOT_func_80035000($gp)
+/* 0070 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0074 */ mtc1   $at, $f18
 /* 0078 */ sw     $t7, 0x10($sp)
 /* 007C */ jalr   $t9

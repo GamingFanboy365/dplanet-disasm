@@ -15,19 +15,19 @@ dll_export PortalSpellDoor_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_80058F50, 0x14
-got_import func_80059038, 0x18
-got_import func_80023914, 0x1C
-got_import func_80022338, 0x20
-got_import func_80014670, 0x24
+got_import hitLinesEnable, 0x18
+got_import objGetPlayer, 0x1C
+got_import objDelete, 0x20
+got_import bitTableSet, 0x24
 got_import D_8008C950, 0x28
 got_import sinCosF_A, 0x2C
 got_import sinCosF_B, 0x30
 got_import gDLL_animseq, 0x34
-got_import func_80035000, 0x38
-got_import func_800233F4, 0x3C
-got_import func_800213EC, 0x40
+got_import objDrawModel, 0x38
+got_import objNewPlacement, 0x3C
+got_import objCreate, 0x40
 dll_gp_relocs
     .word PortalSpellDoor_setup
     .word PortalSpellDoor_control
@@ -117,7 +117,7 @@ glabel PortalSpellDoor_setup
 /* 0108 */ lwc1   $f6, 0xA8($s0)
 /* 010C */ mul.s  $f10, $f6, $f8
 /* 0110 */ swc1   $f10, 0x4($t0)
-/* 0114 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0114 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0118 */ lh     $a0, 0x1E($a3)
 /* 011C */ sw     $t0, 0x24($sp)
 /* 0120 */ jalr   $t9
@@ -135,7 +135,7 @@ glabel PortalSpellDoor_setup
 /* 0150 */ lw     $gp, 0x18($sp)
 /* 0154 */ bnez   $v0, .L174
 /* 0158 */ lw     $a3, 0x2C($sp)
-/* 015C */ lw     $t9, GOT_func_80059038($gp)
+/* 015C */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 0160 */ lb     $a0, 0x19($a3)
 /* 0164 */ lw     $a1, 0x30($s0)
 /* 0168 */ jalr   $t9
@@ -169,7 +169,7 @@ glabel PortalSpellDoor_control
 /* 01C0 */ sw     $ra, 0x24($sp)
 /* 01C4 */ sw     $gp, 0x20($sp)
 /* 01C8 */ sw     $s0, 0x18($sp)
-/* 01CC */ lw     $t9, GOT_func_80023914($gp)
+/* 01CC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $t6, 0x4C($s1)
@@ -187,7 +187,7 @@ glabel PortalSpellDoor_control
 /* 0208 */ lw     $a0, 0x0($s0)
 /* 020C */ beql   $a0, $zero, .L234
 /* 0210 */ lw     $t1, 0x68($a2)
-/* 0214 */ lw     $t9, GOT_func_80022338($gp)
+/* 0214 */ lw     $t9, GOT_objDelete($gp)
 /* 0218 */ sw     $v0, 0x3C($sp)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
@@ -205,7 +205,7 @@ glabel PortalSpellDoor_control
 /* 024C */ lw     $gp, 0x20($sp)
 /* 0250 */ lw     $t3, 0x34($sp)
 /* 0254 */ addiu  $a1, $zero, 0x1
-/* 0258 */ lw     $t9, GOT_func_80014670($gp)
+/* 0258 */ lw     $t9, GOT_bitTableSet($gp)
 /* 025C */ lh     $a0, 0x1E($t3)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
@@ -219,7 +219,7 @@ glabel PortalSpellDoor_control
 /* 0284 */ nop
 /* 0288 */ bnez   $v0, .L2EC
 /* 028C */ lw     $gp, 0x20($sp)
-/* 0290 */ lw     $t9, GOT_func_80059038($gp)
+/* 0290 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 0294 */ lw     $t6, 0x34($sp)
 /* 0298 */ lw     $a1, 0x30($s1)
 /* 029C */ or     $a2, $zero, $zero
@@ -335,7 +335,7 @@ glabel PortalSpellDoor_print
 /* 0428 */ lui    $at, 0x3F80
 /* 042C */ beql   $t6, $zero, .L450
 /* 0430 */ lw     $ra, 0x24($sp)
-/* 0434 */ lw     $t9, GOT_func_80035000($gp)
+/* 0434 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0438 */ mtc1   $at, $f18
 /* 043C */ sw     $t7, 0x10($sp)
 /* 0440 */ jalr   $t9
@@ -361,7 +361,7 @@ glabel PortalSpellDoor_free
 /* 0480 */ lw     $ra, 0x1C($sp)
 /* 0484 */ bnel   $a1, $zero, .L4A4
 /* 0488 */ lw     $ra, 0x1C($sp)
-/* 048C */ lw     $t9, GOT_func_80022338($gp)
+/* 048C */ lw     $t9, GOT_objDelete($gp)
 /* 0490 */ or     $a0, $a2, $zero
 /* 0494 */ jalr   $t9
 /* 0498 */ nop
@@ -396,7 +396,7 @@ glabel PortalSpellDoor_func_4D4
 /* 04E8 */ or     $s0, $a0, $zero
 /* 04EC */ sw     $ra, 0x24($sp)
 /* 04F0 */ sw     $gp, 0x20($sp)
-/* 04F4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 04F4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 04F8 */ addiu  $a0, $zero, 0x18
 /* 04FC */ addiu  $a1, $zero, 0x479
 /* 0500 */ jalr   $t9
@@ -416,7 +416,7 @@ glabel PortalSpellDoor_func_4D4
 /* 0538 */ swc1   $f6, 0xC($v0)
 /* 053C */ lwc1   $f8, 0x14($s0)
 /* 0540 */ swc1   $f8, 0x10($v0)
-/* 0544 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0544 */ lw     $t9, GOT_objCreate($gp)
 /* 0548 */ lw     $t8, 0x30($s0)
 /* 054C */ jalr   $t9
 /* 0550 */ sw     $t8, 0x10($sp)

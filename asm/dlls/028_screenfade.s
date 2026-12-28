@@ -5,35 +5,35 @@
 dll_header 6, 1, 0
 dll_ctor   screenfade_ctor
 dll_dtor   screenfade_dtor
-dll_export screenfade_func_58  # 0
-dll_export screenfade_func_294  # 1
-dll_export screenfade_func_320  # 2
-dll_export screenfade_func_3AC  # 3
-dll_export screenfade_func_438  # 4
-dll_export screenfade_func_41C  # 5
+dll_export screenfadeUpdate  # 0
+dll_export screenfadeOut  # 1
+dll_export screenfadeIn  # 2
+dll_export screenfadeInFrom  # 3
+dll_export screenfadeIsFinished  # 4
+dll_export screenfadeGetOpacity  # 5
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import gDLL_screenfade, 0x14
 got_import D_8008C958, 0x18
-got_import func_80002130, 0x1C
-got_import func_80041040, 0x20
-got_import func_80041118, 0x24
-got_import func_80041328, 0x28
+got_import camGetViewArea, 0x1C
+got_import dlSetCombine, 0x20
+got_import dlSetOtherMode, 0x24
+got_import dlSetPrimColour, 0x28
 got_import D_80092A90, 0x2C
-got_import func_80002490, 0x30
+got_import camSetScissor, 0x30
 dll_gp_relocs
     .word screenfade_ctor
-    .word screenfade_func_58
-    .word screenfade_func_294
-    .word screenfade_func_320
-    .word screenfade_func_3AC
-    .word screenfade_func_41C
-    .word screenfade_func_438
-    .word screenfade_func_454
-    .word screenfade_func_6DC
-    .word screenfade_func_968
+    .word screenfadeUpdate
+    .word screenfadeOut
+    .word screenfadeIn
+    .word screenfadeInFrom
+    .word screenfadeGetOpacity
+    .word screenfadeIsFinished
+    .word screenfadeDrawBlack
+    .word screenfadeDrawColour
+    .word screenfadeDrawCross
 dll_data_relocs
 dll_got_end
 
@@ -65,8 +65,9 @@ glabel screenfade_dtor
 /* 0050 */ jr     $ra
 /* 0054 */ nop
 
+# Per frame: changes the opacity and draws one of four kinds. Fades back after 180 frames of a dark screen.
 # export 0
-glabel screenfade_func_58
+glabel screenfadeUpdate
 /* 0058 */ lui    $gp, 0x0
 /* 005C */ ori    $gp, $gp, 0x0
 /* 0060 */ nop
@@ -92,7 +93,7 @@ glabel screenfade_func_58
 /* 00AC */ nop
 /* 00B0 */ bc1f   .L12C
 /* 00B4 */ nop
-/* 00B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00BC */ sw     $a0, 0x28($sp)
 /* 00C0 */ sw     $a1, 0x2C($sp)
 /* 00C4 */ jalr   $t9
@@ -183,7 +184,7 @@ glabel screenfade_func_58
 /* 0204 */ lw     $ra, 0x24($sp)
 .L208:
 /* 0208 */ lw     $t9, GOT_text($gp)
-/* 020C */ addiu  $t9, $t9, %lo(screenfade_func_454)
+/* 020C */ addiu  $t9, $t9, %lo(screenfadeDrawBlack)
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ b      .L284
@@ -192,7 +193,7 @@ glabel screenfade_func_58
 /* 0220 */ lw     $t9, GOT_text($gp)
 /* 0224 */ addiu  $t3, $zero, 0xFF
 /* 0228 */ addiu  $t4, $zero, 0xFF
-/* 022C */ addiu  $t9, $t9, %lo(screenfade_func_6DC)
+/* 022C */ addiu  $t9, $t9, %lo(screenfadeDrawColour)
 /* 0230 */ sw     $t4, 0x14($sp)
 /* 0234 */ jalr   $t9
 /* 0238 */ sw     $t3, 0x10($sp)
@@ -202,7 +203,7 @@ glabel screenfade_func_58
 /* 0244 */ lw     $t9, GOT_text($gp)
 /* 0248 */ addiu  $t5, $zero, 0xFF
 /* 024C */ addiu  $t6, $zero, 0xFF
-/* 0250 */ addiu  $t9, $t9, %lo(screenfade_func_968)
+/* 0250 */ addiu  $t9, $t9, %lo(screenfadeDrawCross)
 /* 0254 */ sw     $t6, 0x14($sp)
 /* 0258 */ jalr   $t9
 /* 025C */ sw     $t5, 0x10($sp)
@@ -212,7 +213,7 @@ glabel screenfade_func_58
 /* 0268 */ lw     $t9, GOT_text($gp)
 /* 026C */ addiu  $a3, $zero, 0xFF
 /* 0270 */ sw     $zero, 0x10($sp)
-/* 0274 */ addiu  $t9, $t9, %lo(screenfade_func_6DC)
+/* 0274 */ addiu  $t9, $t9, %lo(screenfadeDrawColour)
 /* 0278 */ jalr   $t9
 /* 027C */ sw     $zero, 0x14($sp)
 /* 0280 */ lw     $gp, 0x20($sp)
@@ -223,8 +224,9 @@ glabel screenfade_func_58
 /* 028C */ jr     $ra
 /* 0290 */ nop
 
+# Starts to cover the screen in n frames.
 # export 1
-glabel screenfade_func_294
+glabel screenfadeOut
 /* 0294 */ lui    $gp, 0x0
 /* 0298 */ ori    $gp, $gp, 0x0
 /* 029C */ nop
@@ -263,8 +265,9 @@ glabel screenfade_func_294
 /* 0318 */ jr     $ra
 /* 031C */ nop
 
+# Starts to uncover the screen in n frames.
 # export 2
-glabel screenfade_func_320
+glabel screenfadeIn
 /* 0320 */ lui    $gp, 0x0
 /* 0324 */ ori    $gp, $gp, 0x0
 /* 0328 */ nop
@@ -303,8 +306,9 @@ glabel screenfade_func_320
 /* 03A4 */ jr     $ra
 /* 03A8 */ nop
 
+# As screenfadeIn, from a given opacity.
 # export 3
-glabel screenfade_func_3AC
+glabel screenfadeInFrom
 /* 03AC */ lui    $gp, 0x0
 /* 03B0 */ ori    $gp, $gp, 0x0
 /* 03B4 */ nop
@@ -334,8 +338,9 @@ glabel screenfade_func_3AC
 /* 0414 */ jr     $ra
 /* 0418 */ nop
 
+# Returns the opacity.
 # export 5
-glabel screenfade_func_41C
+glabel screenfadeGetOpacity
 /* 041C */ lui    $gp, 0x0
 /* 0420 */ ori    $gp, $gp, 0x0
 /* 0424 */ nop
@@ -344,8 +349,9 @@ glabel screenfade_func_41C
 /* 0430 */ jr     $ra
 /* 0434 */ nop
 
+# Is the fade at its end?
 # export 4
-glabel screenfade_func_438
+glabel screenfadeIsFinished
 /* 0438 */ lui    $gp, 0x0
 /* 043C */ ori    $gp, $gp, 0x0
 /* 0440 */ nop
@@ -354,7 +360,8 @@ glabel screenfade_func_438
 /* 044C */ jr     $ra
 /* 0450 */ nop
 
-glabel screenfade_func_454
+# Black rectangle over the view.
+glabel screenfadeDrawBlack
 /* 0454 */ lui    $gp, 0x0
 /* 0458 */ ori    $gp, $gp, 0x0
 /* 045C */ nop
@@ -365,7 +372,7 @@ glabel screenfade_func_454
 /* 0470 */ sw     $gp, 0x20($sp)
 /* 0474 */ sw     $a1, 0x4C($sp)
 /* 0478 */ sw     $a2, 0x50($sp)
-/* 047C */ lw     $t9, GOT_func_80002130($gp)
+/* 047C */ lw     $t9, GOT_camGetViewArea($gp)
 /* 0480 */ addiu  $a0, $sp, 0x44
 /* 0484 */ addiu  $a1, $sp, 0x40
 /* 0488 */ addiu  $a2, $sp, 0x3C
@@ -422,7 +429,7 @@ glabel screenfade_func_454
 /* 0554 */ ori    $t9, $t9, 0xF6FB
 /* 0558 */ sw     $t9, 0x4($a1)
 /* 055C */ sw     $t8, 0x0($a1)
-/* 0560 */ lw     $t9, GOT_func_80041040($gp)
+/* 0560 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0564 */ or     $a0, $s0, $zero
 /* 0568 */ jalr   $t9
 /* 056C */ nop
@@ -434,7 +441,7 @@ glabel screenfade_func_454
 /* 0584 */ ori    $t0, $t0, 0x2C00
 /* 0588 */ sw     $t0, 0x0($v0)
 /* 058C */ sw     $t1, 0x4($v0)
-/* 0590 */ lw     $t9, GOT_func_80041118($gp)
+/* 0590 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 0594 */ or     $a0, $s0, $zero
 /* 0598 */ jalr   $t9
 /* 059C */ nop
@@ -479,7 +486,7 @@ glabel screenfade_func_454
 /* 0630 */ bltz   $t5, .L620
 /* 0634 */ nop
 .L638:
-/* 0638 */ lw     $t9, GOT_func_80041328($gp)
+/* 0638 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 063C */ ctc1   $t4, $31
 /* 0640 */ sw     $t5, 0x10($sp)
 /* 0644 */ jalr   $t9
@@ -511,7 +518,7 @@ glabel screenfade_func_454
 /* 06AC */ or     $a0, $s0, $zero
 /* 06B0 */ lw     $t1, 0x0($t1)
 /* 06B4 */ sb     $t8, 0x28($t1)
-/* 06B8 */ lw     $t9, GOT_func_80002490($gp)
+/* 06B8 */ lw     $t9, GOT_camSetScissor($gp)
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
 /* 06C4 */ lw     $gp, 0x20($sp)
@@ -521,7 +528,8 @@ glabel screenfade_func_454
 /* 06D4 */ jr     $ra
 /* 06D8 */ nop
 
-glabel screenfade_func_6DC
+# Rectangle in a colour over the view.
+glabel screenfadeDrawColour
 /* 06DC */ lui    $gp, 0x0
 /* 06E0 */ ori    $gp, $gp, 0x0
 /* 06E4 */ nop
@@ -533,7 +541,7 @@ glabel screenfade_func_6DC
 /* 06FC */ sw     $a1, 0x4C($sp)
 /* 0700 */ sw     $a2, 0x50($sp)
 /* 0704 */ sw     $a3, 0x54($sp)
-/* 0708 */ lw     $t9, GOT_func_80002130($gp)
+/* 0708 */ lw     $t9, GOT_camGetViewArea($gp)
 /* 070C */ addiu  $a0, $sp, 0x44
 /* 0710 */ addiu  $a1, $sp, 0x40
 /* 0714 */ addiu  $a2, $sp, 0x3C
@@ -590,7 +598,7 @@ glabel screenfade_func_6DC
 /* 07E0 */ ori    $t9, $t9, 0xF6FB
 /* 07E4 */ sw     $t9, 0x4($a1)
 /* 07E8 */ sw     $t8, 0x0($a1)
-/* 07EC */ lw     $t9, GOT_func_80041040($gp)
+/* 07EC */ lw     $t9, GOT_dlSetCombine($gp)
 /* 07F0 */ or     $a0, $s0, $zero
 /* 07F4 */ jalr   $t9
 /* 07F8 */ nop
@@ -602,7 +610,7 @@ glabel screenfade_func_6DC
 /* 0810 */ ori    $t0, $t0, 0x2C00
 /* 0814 */ sw     $t0, 0x0($v0)
 /* 0818 */ sw     $t1, 0x4($v0)
-/* 081C */ lw     $t9, GOT_func_80041118($gp)
+/* 081C */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 0820 */ or     $a0, $s0, $zero
 /* 0824 */ jalr   $t9
 /* 0828 */ nop
@@ -647,7 +655,7 @@ glabel screenfade_func_6DC
 /* 08BC */ bltz   $t5, .L8AC
 /* 08C0 */ nop
 .L8C4:
-/* 08C4 */ lw     $t9, GOT_func_80041328($gp)
+/* 08C4 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 08C8 */ ctc1   $t4, $31
 /* 08CC */ sw     $t5, 0x10($sp)
 /* 08D0 */ jalr   $t9
@@ -679,7 +687,7 @@ glabel screenfade_func_6DC
 /* 0938 */ or     $a0, $s0, $zero
 /* 093C */ lw     $t1, 0x0($t1)
 /* 0940 */ sb     $t8, 0x28($t1)
-/* 0944 */ lw     $t9, GOT_func_80002490($gp)
+/* 0944 */ lw     $t9, GOT_camSetScissor($gp)
 /* 0948 */ jalr   $t9
 /* 094C */ nop
 /* 0950 */ lw     $gp, 0x20($sp)
@@ -689,7 +697,8 @@ glabel screenfade_func_6DC
 /* 0960 */ jr     $ra
 /* 0964 */ nop
 
-glabel screenfade_func_968
+# Kind 3: white bars that grow from the middle across and up the screen.
+glabel screenfadeDrawCross
 /* 0968 */ lui    $gp, 0x0
 /* 096C */ ori    $gp, $gp, 0x0
 /* 0970 */ nop
@@ -710,7 +719,7 @@ glabel screenfade_func_968
 /* 09AC */ sw     $s5, 0x30($sp)
 /* 09B0 */ sw     $s4, 0x2C($sp)
 /* 09B4 */ sw     $a3, 0xD4($sp)
-/* 09B8 */ lw     $t9, GOT_func_80002130($gp)
+/* 09B8 */ lw     $t9, GOT_camGetViewArea($gp)
 /* 09BC */ addiu  $a0, $sp, 0xC4
 /* 09C0 */ addiu  $a1, $sp, 0xC0
 /* 09C4 */ addiu  $a2, $sp, 0xBC
@@ -880,7 +889,7 @@ glabel screenfade_func_968
 /* 0C24 */ lw     $t9, GOT_text($gp)
 /* 0C28 */ or     $a1, $s0, $zero
 /* 0C2C */ or     $a2, $s1, $zero
-/* 0C30 */ addiu  $t9, $t9, %lo(screenfade_func_6DC)
+/* 0C30 */ addiu  $t9, $t9, %lo(screenfadeDrawColour)
 /* 0C34 */ andi   $a3, $s3, 0xFF
 /* 0C38 */ jalr   $t9
 /* 0C3C */ sw     $t8, 0x10($sp)
@@ -990,7 +999,7 @@ glabel screenfade_func_968
 /* 0DC8 */ ori    $t3, $t3, 0xFFFF
 /* 0DCC */ sw     $t3, 0x0($a3)
 /* 0DD0 */ sw     $t4, 0x4($a3)
-/* 0DD4 */ lw     $t9, GOT_func_80041040($gp)
+/* 0DD4 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0DD8 */ or     $a0, $s2, $zero
 /* 0DDC */ sh     $t1, 0xAE($sp)
 /* 0DE0 */ jalr   $t9
@@ -1003,14 +1012,14 @@ glabel screenfade_func_968
 /* 0DFC */ ori    $t5, $t5, 0x2C00
 /* 0E00 */ sw     $t5, 0x0($v0)
 /* 0E04 */ sw     $t6, 0x4($v0)
-/* 0E08 */ lw     $t9, GOT_func_80041118($gp)
+/* 0E08 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 0E0C */ or     $a0, $s2, $zero
 /* 0E10 */ jalr   $t9
 /* 0E14 */ nop
 /* 0E18 */ lw     $gp, 0x3C($sp)
 /* 0E1C */ lbu    $t7, 0xA4($sp)
 /* 0E20 */ or     $a0, $s2, $zero
-/* 0E24 */ lw     $t9, GOT_func_80041328($gp)
+/* 0E24 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0E28 */ addiu  $a1, $zero, 0xFF
 /* 0E2C */ addiu  $a2, $zero, 0xFF
 /* 0E30 */ addiu  $a3, $zero, 0xFF
@@ -1095,7 +1104,7 @@ glabel screenfade_func_968
 /* 0F5C */ div    $zero, $t8, $s5
 /* 0F60 */ mflo   $t9
 /* 0F64 */ sw     $t9, 0x10($sp)
-/* 0F68 */ lw     $t9, GOT_func_80041328($gp)
+/* 0F68 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0F6C */ bnez   $s5, .LF78
 /* 0F70 */ nop
 /* 0F74 */ break  7
@@ -1195,7 +1204,7 @@ glabel screenfade_func_968
 /* 10E0 */ div    $zero, $t7, $s5
 /* 10E4 */ mflo   $t9
 /* 10E8 */ sw     $t9, 0x10($sp)
-/* 10EC */ lw     $t9, GOT_func_80041328($gp)
+/* 10EC */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 10F0 */ bnez   $s5, .L10FC
 /* 10F4 */ nop
 /* 10F8 */ break  7
@@ -1316,7 +1325,7 @@ glabel screenfade_func_968
 /* 12AC */ andi   $t9, $v0, 0xFFFF
 /* 12B0 */ subu   $s0, $s5, $t9
 /* 12B4 */ addu   $s1, $s5, $t9
-/* 12B8 */ lw     $t9, GOT_func_80041328($gp)
+/* 12B8 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 12BC */ lbu    $t4, 0xA4($sp)
 /* 12C0 */ ctc1   $t8, $31
 /* 12C4 */ addiu  $s4, $s0, -0x1
@@ -1392,7 +1401,7 @@ glabel screenfade_func_968
 /* 13C8 */ subu   $t9, $s5, $s0
 /* 13CC */ or     $a0, $s2, $zero
 /* 13D0 */ multu  $t9, $t3
-/* 13D4 */ lw     $t9, GOT_func_80041328($gp)
+/* 13D4 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 13D8 */ addiu  $a1, $zero, 0xFF
 /* 13DC */ addiu  $a2, $zero, 0xFF
 /* 13E0 */ addiu  $a3, $zero, 0xFF
@@ -1499,7 +1508,7 @@ glabel screenfade_func_968
 /* 1568 */ div    $zero, $t3, $s5
 /* 156C */ mflo   $t9
 /* 1570 */ sw     $t9, 0x10($sp)
-/* 1574 */ lw     $t9, GOT_func_80041328($gp)
+/* 1574 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1578 */ bnez   $s5, .L1584
 /* 157C */ nop
 /* 1580 */ break  7
@@ -1563,7 +1572,7 @@ glabel screenfade_func_968
 /* 1660 */ lw     $t5, 0x0($s6)
 /* 1664 */ or     $a0, $s2, $zero
 /* 1668 */ sb     $s7, 0x28($t5)
-/* 166C */ lw     $t9, GOT_func_80002490($gp)
+/* 166C */ lw     $t9, GOT_camSetScissor($gp)
 /* 1670 */ jalr   $t9
 /* 1674 */ nop
 /* 1678 */ lw     $gp, 0x3C($sp)

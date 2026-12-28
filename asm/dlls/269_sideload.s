@@ -15,11 +15,11 @@ dll_export sideload_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import func_8002394C, 0x14
-got_import func_800147EC, 0x18
-got_import func_80023894, 0x1C
-got_import func_80035000, 0x20
+got_import bitTableGet, 0x18
+got_import objCreateSidekick, 0x1C
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word sideload_control
     .word sideload_print
@@ -75,7 +75,7 @@ glabel sideload_control
 /* 0084 */ sw     $gp, 0x18($sp)
 /* 0088 */ lw     $t6, 0xB8($a0)
 /* 008C */ lw     $t8, GOT_data($gp)
-/* 0090 */ lw     $t9, GOT_func_80023914($gp)
+/* 0090 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0094 */ sw     $t6, 0x2C($sp)
 /* 0098 */ lw     $t7, 0x4C($a0)
 /* 009C */ lw     $t8, %lo(data_0)($t8)
@@ -99,7 +99,7 @@ glabel sideload_control
 /* 00E4 */ addiu  $at, $zero, -0x1
 /* 00E8 */ beql   $a0, $at, .L108
 /* 00EC */ lw     $t3, 0x2C($sp)
-/* 00F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
 /* 00FC */ beqz   $v0, .L138
@@ -110,7 +110,7 @@ glabel sideload_control
 /* 010C */ addiu  $t7, $sp, 0x24
 /* 0110 */ sb     $t2, 0x0($t3)
 /* 0114 */ lw     $t4, 0x28($sp)
-/* 0118 */ lw     $t9, GOT_func_80023894($gp)
+/* 0118 */ lw     $t9, GOT_objCreateSidekick($gp)
 /* 011C */ lw     $a0, 0x30($sp)
 /* 0120 */ lbu    $t5, 0x1A($t4)
 /* 0124 */ sll    $t6, $t5, 1
@@ -144,7 +144,7 @@ glabel sideload_print
 /* 0174 */ lui    $at, 0x3F80
 /* 0178 */ beql   $t6, $zero, .L19C
 /* 017C */ lw     $ra, 0x24($sp)
-/* 0180 */ lw     $t9, GOT_func_80035000($gp)
+/* 0180 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0184 */ mtc1   $at, $f18
 /* 0188 */ sw     $t7, 0x10($sp)
 /* 018C */ jalr   $t9

@@ -5,21 +5,21 @@
 dll_header 15, 1, 1
 dll_ctor   walkgroups_ctor
 dll_dtor   walkgroups_dtor
-dll_export walkgroups_func_D8  # 0
-dll_export walkgroups_func_1158  # 1
-dll_export walkgroups_func_12FC  # 2
-dll_export walkgroups_func_1474  # 3
-dll_export walkgroups_func_15B0  # 4
-dll_export walkgroups_func_1864  # 5
-dll_export walkgroups_func_1A2C  # 6
-dll_export walkgroups_func_16D4  # 7
-dll_export walkgroups_func_1D30  # 8
-dll_export walkgroups_func_21F4  # 9
-dll_export walkgroups_func_27A8  # 10
-dll_export walkgroups_func_29FC  # 11
-dll_export walkgroups_func_2A50  # 12
-dll_export walkgroups_func_2BC4  # 13
-dll_export walkgroups_func_2CF8  # 14
+dll_export walkgroupsBuild  # 0
+dll_export walkgroupsGetLinks  # 1
+dll_export walkgroupsIsWalkable  # 2
+dll_export walkgroupsFindLink  # 3
+dll_export walkgroupsIsInLink  # 4
+dll_export walkgroupsFindPoint  # 5
+dll_export walkgroupsFindAnyPoint  # 6
+dll_export walkgroupsLinkEnd  # 7
+dll_export walkgroupsCurveStart  # 8
+dll_export walkgroupsCurveNext  # 9
+dll_export walkgroupsCurveSetNext  # 10
+dll_export walkgroupsCurveTurn  # 11
+dll_export walkgroupsFindSpot  # 12
+dll_export walkgroupsFindAnySpot  # 13
+dll_export walkgroupsFindSpotByKind  # 14
 dll_header_end
 
 dll_got
@@ -28,37 +28,37 @@ got_import mmAlloc, 0x14
 got_import mmFree, 0x18
 got_import gDLL_curves, 0x1C
 got_import sqrtf, 0x20
-got_import func_8001625C, 0x24
-got_import func_800147EC, 0x28
+got_import vec3fDistanceSquared, 0x24
+got_import bitTableGet, 0x28
 got_import sinCosF_A, 0x2C
 got_import sinCosF_B, 0x30
 got_import gDLL_walkgroups, 0x34
-got_import func_80004C5C, 0x38
-got_import func_80004CE8, 0x3C
-got_import func_80005094, 0x40
+got_import curveEvalHermite, 0x38
+got_import curveCoefHermite, 0x3C
+got_import curveMoveInit, 0x40
 got_import memcpy, 0x44
-got_import func_8000523C, 0x48
+got_import curveMoveMeasure, 0x48
 dll_gp_relocs
     .word walkgroups_ctor
     .word walkgroups_dtor
-    .word walkgroups_func_D8
-    .word walkgroups_func_D00
-    .word walkgroups_func_DF8
-    .word walkgroups_func_EAC
-    .word walkgroups_func_1158
-    .word walkgroups_func_12FC
-    .word walkgroups_func_1474
-    .word walkgroups_func_15B0
-    .word walkgroups_func_16D4
-    .word walkgroups_func_1864
-    .word walkgroups_func_1A2C
-    .word walkgroups_func_1D30
-    .word walkgroups_func_21F4
-    .word walkgroups_func_27A8
-    .word walkgroups_func_29FC
-    .word walkgroups_func_2A50
-    .word walkgroups_func_2BC4
-    .word walkgroups_func_2CF8
+    .word walkgroupsBuild
+    .word walkgroupsEdge
+    .word walkgroupsIsInside
+    .word walkgroupsFindGroup
+    .word walkgroupsGetLinks
+    .word walkgroupsIsWalkable
+    .word walkgroupsFindLink
+    .word walkgroupsIsInLink
+    .word walkgroupsLinkEnd
+    .word walkgroupsFindPoint
+    .word walkgroupsFindAnyPoint
+    .word walkgroupsCurveStart
+    .word walkgroupsCurveNext
+    .word walkgroupsCurveSetNext
+    .word walkgroupsCurveTurn
+    .word walkgroupsFindSpot
+    .word walkgroupsFindAnySpot
+    .word walkgroupsFindSpotByKind
 dll_data_relocs
 dll_got_end
 
@@ -122,8 +122,9 @@ glabel walkgroups_dtor
 /* 00D0 */ jr     $ra
 /* 00D4 */ nop
 
+# Makes four-sided areas and the passages between them from curve points of type 0x26.
 # export 0
-glabel walkgroups_func_D8
+glabel walkgroupsBuild
 /* 00D8 */ lui    $gp, 0x0
 /* 00DC */ ori    $gp, $gp, 0x0
 /* 00E0 */ nop
@@ -227,7 +228,7 @@ glabel walkgroups_func_D8
 /* 025C */ mtc1   $t9, $f4
 /* 0260 */ lw     $t9, GOT_text($gp)
 /* 0264 */ cvt.s.w $f6, $f4
-/* 0268 */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 0268 */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 026C */ mul.s  $f8, $f6, $f20
 /* 0270 */ add.s  $f18, $f8, $f10
 /* 0274 */ swc1   $f18, 0x254($sp)
@@ -257,7 +258,7 @@ glabel walkgroups_func_D8
 /* 02D4 */ lw     $t9, GOT_text($gp)
 /* 02D8 */ cvt.s.w $f6, $f4
 /* 02DC */ addiu  $a1, $sp, 0x24C
-/* 02E0 */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 02E0 */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 02E4 */ addiu  $a2, $s0, 0x2
 /* 02E8 */ addiu  $a3, $s0, 0xC
 /* 02EC */ mul.s  $f8, $f6, $f20
@@ -289,7 +290,7 @@ glabel walkgroups_func_D8
 /* 0354 */ mtc1   $t9, $f4
 /* 0358 */ lw     $t9, GOT_text($gp)
 /* 035C */ cvt.s.w $f6, $f4
-/* 0360 */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 0360 */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 0364 */ mul.s  $f8, $f6, $f20
 /* 0368 */ add.s  $f18, $f8, $f10
 /* 036C */ jalr   $t9
@@ -302,7 +303,7 @@ glabel walkgroups_func_D8
 /* 0388 */ lw     $t9, GOT_text($gp)
 /* 038C */ cvt.s.w $f6, $f4
 /* 0390 */ addiu  $a1, $sp, 0x24C
-/* 0394 */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 0394 */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 0398 */ addiu  $a2, $s0, 0x6
 /* 039C */ addiu  $a3, $s0, 0x14
 /* 03A0 */ mul.s  $f8, $f6, $f20
@@ -465,7 +466,7 @@ glabel walkgroups_func_D8
 /* 05F8 */ mflo   $t9
 /* 05FC */ addu   $t4, $t8, $t9
 /* 0600 */ lw     $t9, GOT_text($gp)
-/* 0604 */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 0604 */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 0608 */ trunc.w.s $f10, $f8
 /* 060C */ mfc1   $t5, $f10
 /* 0610 */ nop
@@ -491,7 +492,7 @@ glabel walkgroups_func_D8
 /* 0660 */ lw     $t9, GOT_text($gp)
 /* 0664 */ addiu  $a0, $sp, 0x240
 /* 0668 */ addiu  $a1, $sp, 0x24C
-/* 066C */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 066C */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 0670 */ mul.s  $f4, $f18, $f20
 /* 0674 */ mflo   $t6
 /* 0678 */ addu   $s0, $t6, $t7
@@ -554,7 +555,7 @@ glabel walkgroups_func_D8
 /* 075C */ lw     $t6, 0x0($s6)
 /* 0760 */ lw     $t9, GOT_text($gp)
 /* 0764 */ multu  $t5, $s5
-/* 0768 */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 0768 */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 076C */ mflo   $t8
 /* 0770 */ addu   $s0, $t8, $t6
 /* 0774 */ addiu  $a2, $s0, 0x4
@@ -571,7 +572,7 @@ glabel walkgroups_func_D8
 /* 07A0 */ lw     $t9, GOT_text($gp)
 /* 07A4 */ addiu  $a0, $sp, 0x240
 /* 07A8 */ addiu  $a1, $sp, 0x24C
-/* 07AC */ addiu  $t9, $t9, %lo(walkgroups_func_D00)
+/* 07AC */ addiu  $t9, $t9, %lo(walkgroupsEdge)
 /* 07B0 */ mul.s  $f4, $f18, $f20
 /* 07B4 */ mflo   $t5
 /* 07B8 */ addu   $s0, $t5, $t8
@@ -720,7 +721,7 @@ glabel walkgroups_func_D8
 /* 09D4 */ mtc1   $t9, $f10
 /* 09D8 */ lw     $t9, GOT_text($gp)
 /* 09DC */ cvt.s.w $f18, $f18
-/* 09E0 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 09E0 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 09E4 */ cvt.s.w $f10, $f10
 /* 09E8 */ mfc1   $a2, $f18
 /* 09EC */ mfc1   $a1, $f10
@@ -734,7 +735,7 @@ glabel walkgroups_func_D8
 /* 0A0C */ addu   $v0, $t6, $s0
 /* 0A10 */ lh     $t5, 0x1E($v0)
 /* 0A14 */ lh     $t7, 0x20($v0)
-/* 0A18 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0A18 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0A1C */ mtc1   $t5, $f4
 /* 0A20 */ mtc1   $t7, $f8
 /* 0A24 */ cvt.s.w $f4, $f4
@@ -778,7 +779,7 @@ glabel walkgroups_func_D8
 /* 0AB8 */ addu   $v0, $t4, $s0
 /* 0ABC */ lh     $t6, 0x1E($v0)
 /* 0AC0 */ lh     $t5, 0x20($v0)
-/* 0AC4 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0AC4 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0AC8 */ mtc1   $t6, $f4
 /* 0ACC */ mtc1   $t5, $f10
 /* 0AD0 */ cvt.s.w $f4, $f4
@@ -798,7 +799,7 @@ glabel walkgroups_func_D8
 /* 0B08 */ mtc1   $t9, $f6
 /* 0B0C */ lw     $t9, GOT_text($gp)
 /* 0B10 */ cvt.s.w $f8, $f8
-/* 0B14 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0B14 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0B18 */ cvt.s.w $f6, $f6
 /* 0B1C */ mfc1   $a1, $f8
 /* 0B20 */ mfc1   $a2, $f6
@@ -813,7 +814,7 @@ glabel walkgroups_func_D8
 /* 0B40 */ addu   $v0, $t4, $s0
 /* 0B44 */ lh     $t6, 0x22($v0)
 /* 0B48 */ lh     $t5, 0x24($v0)
-/* 0B4C */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0B4C */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0B50 */ mtc1   $t6, $f18
 /* 0B54 */ mtc1   $t5, $f4
 /* 0B58 */ cvt.s.w $f18, $f18
@@ -833,7 +834,7 @@ glabel walkgroups_func_D8
 /* 0B90 */ mtc1   $t9, $f8
 /* 0B94 */ lw     $t9, GOT_text($gp)
 /* 0B98 */ cvt.s.w $f10, $f10
-/* 0B9C */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0B9C */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0BA0 */ cvt.s.w $f8, $f8
 /* 0BA4 */ mfc1   $a1, $f10
 /* 0BA8 */ mfc1   $a2, $f8
@@ -864,7 +865,7 @@ glabel walkgroups_func_D8
 /* 0C08 */ mtc1   $t9, $f4
 /* 0C0C */ lw     $t9, GOT_text($gp)
 /* 0C10 */ cvt.s.w $f18, $f4
-/* 0C14 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0C14 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0C18 */ sub.s  $f6, $f18, $f8
 /* 0C1C */ trunc.w.s $f4, $f6
 /* 0C20 */ mfc1   $t6, $f4
@@ -892,7 +893,7 @@ glabel walkgroups_func_D8
 /* 0C78 */ lw     $t9, GOT_text($gp)
 /* 0C7C */ mtc1   $t4, $f8
 /* 0C80 */ mtc1   $t6, $f6
-/* 0C84 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0C84 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0C88 */ cvt.s.w $f8, $f8
 /* 0C8C */ cvt.s.w $f6, $f6
 /* 0C90 */ mfc1   $a1, $f8
@@ -926,7 +927,8 @@ glabel walkgroups_func_D8
 /* 0CF8 */ jr     $ra
 /* 0CFC */ addiu  $sp, $sp, 0x678
 
-glabel walkgroups_func_D00
+# Direction and distance of the line through two points on the ground.
+glabel walkgroupsEdge
 /* 0D00 */ lui    $gp, 0x0
 /* 0D04 */ ori    $gp, $gp, 0x0
 /* 0D08 */ nop
@@ -991,7 +993,8 @@ glabel walkgroups_func_D00
 /* 0DF0 */ jr     $ra
 /* 0DF4 */ addiu  $sp, $sp, 0x30
 
-glabel walkgroups_func_DF8
+# Is a point on the inner side of all four lines?
+glabel walkgroupsIsInside
 /* 0DF8 */ lui    $gp, 0x0
 /* 0DFC */ ori    $gp, $gp, 0x0
 /* 0E00 */ nop
@@ -1042,7 +1045,8 @@ glabel walkgroups_func_DF8
 /* 0EA4 */ jr     $ra
 /* 0EA8 */ nop
 
-glabel walkgroups_func_EAC
+# Number of the area that holds a point, starting with the last one found.
+glabel walkgroupsFindGroup
 /* 0EAC */ lui    $gp, 0x0
 /* 0EB0 */ ori    $gp, $gp, 0x0
 /* 0EB4 */ nop
@@ -1108,7 +1112,7 @@ glabel walkgroups_func_EAC
 /* 0F98 */ lw     $t9, GOT_text($gp)
 /* 0F9C */ lw     $a1, 0x0($s2)
 /* 0FA0 */ lw     $a2, 0x8($s2)
-/* 0FA4 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 0FA4 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 0FA8 */ jalr   $t9
 /* 0FAC */ nop
 /* 0FB0 */ beqz   $v0, .LFC8
@@ -1146,7 +1150,7 @@ glabel walkgroups_func_EAC
 /* 1028 */ lw     $t9, GOT_text($gp)
 /* 102C */ lw     $a1, 0x0($s2)
 /* 1030 */ lw     $a2, 0x8($s2)
-/* 1034 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 1034 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 1038 */ jalr   $t9
 /* 103C */ nop
 /* 1040 */ beqz   $v0, .L1058
@@ -1204,7 +1208,7 @@ glabel walkgroups_func_EAC
 /* 10FC */ lw     $t9, GOT_text($gp)
 /* 1100 */ lw     $a1, 0x0($s2)
 /* 1104 */ lw     $a2, 0x8($s2)
-/* 1108 */ addiu  $t9, $t9, %lo(walkgroups_func_DF8)
+/* 1108 */ addiu  $t9, $t9, %lo(walkgroupsIsInside)
 /* 110C */ jalr   $t9
 /* 1110 */ nop
 /* 1114 */ beqz   $v0, .L112C
@@ -1227,8 +1231,9 @@ glabel walkgroups_func_EAC
 /* 1150 */ jr     $ra
 /* 1154 */ addiu  $sp, $sp, 0x38
 
+# Area at a point and the numbers of its passages.
 # export 1
-glabel walkgroups_func_1158
+glabel walkgroupsGetLinks
 /* 1158 */ lui    $gp, 0x0
 /* 115C */ ori    $gp, $gp, 0x0
 /* 1160 */ nop
@@ -1241,7 +1246,7 @@ glabel walkgroups_func_1158
 /* 117C */ sw     $gp, 0x20($sp)
 /* 1180 */ lw     $t9, GOT_text($gp)
 /* 1184 */ or     $a0, $s1, $zero
-/* 1188 */ addiu  $t9, $t9, %lo(walkgroups_func_EAC)
+/* 1188 */ addiu  $t9, $t9, %lo(walkgroupsFindGroup)
 /* 118C */ jalr   $t9
 /* 1190 */ nop
 /* 1194 */ lw     $gp, 0x20($sp)
@@ -1342,8 +1347,9 @@ glabel walkgroups_func_1158
 /* 12F4 */ jr     $ra
 /* 12F8 */ addiu  $sp, $sp, 0x28
 
+# Is a point in any area or passage?
 # export 2
-glabel walkgroups_func_12FC
+glabel walkgroupsIsWalkable
 /* 12FC */ lui    $gp, 0x0
 /* 1300 */ ori    $gp, $gp, 0x0
 /* 1304 */ nop
@@ -1354,7 +1360,7 @@ glabel walkgroups_func_12FC
 /* 1318 */ lw     $t9, GOT_text($gp)
 /* 131C */ or     $a0, $a3, $zero
 /* 1320 */ sw     $a3, 0x20($sp)
-/* 1324 */ addiu  $t9, $t9, %lo(walkgroups_func_EAC)
+/* 1324 */ addiu  $t9, $t9, %lo(walkgroupsFindGroup)
 /* 1328 */ jalr   $t9
 /* 132C */ nop
 /* 1330 */ lw     $gp, 0x18($sp)
@@ -1445,8 +1451,9 @@ glabel walkgroups_func_12FC
 /* 146C */ jr     $ra
 /* 1470 */ nop
 
+# Passage of an area that holds a point.
 # export 3
-glabel walkgroups_func_1474
+glabel walkgroupsFindLink
 /* 1474 */ lui    $gp, 0x0
 /* 1478 */ ori    $gp, $gp, 0x0
 /* 147C */ nop
@@ -1533,8 +1540,9 @@ glabel walkgroups_func_1474
 /* 15A8 */ jr     $ra
 /* 15AC */ addiu  $sp, $sp, 0x8
 
+# Is a point in the given passage of an area?
 # export 4
-glabel walkgroups_func_15B0
+glabel walkgroupsIsInLink
 /* 15B0 */ lui    $gp, 0x0
 /* 15B4 */ ori    $gp, $gp, 0x0
 /* 15B8 */ nop
@@ -1615,8 +1623,9 @@ glabel walkgroups_func_15B0
 /* 16CC */ jr     $ra
 /* 16D0 */ nop
 
+# The nearer of the two ends of a passage.
 # export 7
-glabel walkgroups_func_16D4
+glabel walkgroupsLinkEnd
 /* 16D4 */ lui    $gp, 0x0
 /* 16D8 */ ori    $gp, $gp, 0x0
 /* 16DC */ nop
@@ -1663,7 +1672,7 @@ glabel walkgroups_func_16D4
 /* 1778 */ nop
 /* 177C */ cvt.s.w $f16, $f10
 /* 1780 */ swc1   $f16, 0x8($a1)
-/* 1784 */ lw     $t9, GOT_func_8001625C($gp)
+/* 1784 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1788 */ sw     $a2, 0x24($sp)
 /* 178C */ sw     $a1, 0x3C($sp)
 /* 1790 */ jalr   $t9
@@ -1686,7 +1695,7 @@ glabel walkgroups_func_16D4
 /* 17D4 */ nop
 /* 17D8 */ cvt.s.w $f8, $f6
 /* 17DC */ swc1   $f8, 0x8($a1)
-/* 17E0 */ lw     $t9, GOT_func_8001625C($gp)
+/* 17E0 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 17E4 */ lw     $a0, 0x38($sp)
 /* 17E8 */ jalr   $t9
 /* 17EC */ nop
@@ -1722,8 +1731,9 @@ glabel walkgroups_func_16D4
 /* 185C */ jr     $ra
 /* 1860 */ nop
 
+# Nearest curve point of type 0x24 whose game bits allow it.
 # export 5
-glabel walkgroups_func_1864
+glabel walkgroupsFindPoint
 /* 1864 */ lui    $gp, 0x0
 /* 1868 */ ori    $gp, $gp, 0x0
 /* 186C */ nop
@@ -1789,7 +1799,7 @@ glabel walkgroups_func_1864
 .L1950:
 /* 1950 */ beql   $s1, $a0, .L1970
 /* 1954 */ lh     $a0, 0x32($s0)
-/* 1958 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1958 */ lw     $t9, GOT_bitTableGet($gp)
 /* 195C */ jalr   $t9
 /* 1960 */ nop
 /* 1964 */ beqz   $v0, .L19DC
@@ -1798,7 +1808,7 @@ glabel walkgroups_func_1864
 .L1970:
 /* 1970 */ beql   $s1, $a0, .L1990
 /* 1974 */ lwc1   $f4, 0x0($s4)
-/* 1978 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1978 */ lw     $t9, GOT_bitTableGet($gp)
 /* 197C */ jalr   $t9
 /* 1980 */ nop
 /* 1984 */ bnez   $v0, .L19DC
@@ -1848,8 +1858,9 @@ glabel walkgroups_func_1864
 /* 1A24 */ jr     $ra
 /* 1A28 */ addiu  $sp, $sp, 0x78
 
+# Nearest curve point of type 0x24, without the game bits.
 # export 6
-glabel walkgroups_func_1A2C
+glabel walkgroupsFindAnyPoint
 /* 1A2C */ lui    $gp, 0x0
 /* 1A30 */ ori    $gp, $gp, 0x0
 /* 1A34 */ nop
@@ -2060,8 +2071,9 @@ glabel walkgroups_func_1A2C
 /* 1D28 */ jr     $ra
 /* 1D2C */ addiu  $sp, $sp, 0x78
 
+# Sets up a curve between two points, forward or backward.
 # export 8
-glabel walkgroups_func_1D30
+glabel walkgroupsCurveStart
 /* 1D30 */ lui    $gp, 0x0
 /* 1D34 */ ori    $gp, $gp, 0x0
 /* 1D38 */ nop
@@ -2359,8 +2371,8 @@ glabel walkgroups_func_1D30
 /* 2190 */ b      .L21E0
 /* 2194 */ addiu  $v0, $zero, 0x1
 .L2198:
-/* 2198 */ lw     $t1, GOT_func_80004C5C($gp)
-/* 219C */ lw     $t2, GOT_func_80004CE8($gp)
+/* 2198 */ lw     $t1, GOT_curveEvalHermite($gp)
+/* 219C */ lw     $t2, GOT_curveCoefHermite($gp)
 /* 21A0 */ addiu  $t3, $s0, 0xA8
 /* 21A4 */ addiu  $t4, $s0, 0xC8
 /* 21A8 */ addiu  $t5, $s0, 0xE8
@@ -2371,7 +2383,7 @@ glabel walkgroups_func_1D30
 /* 21BC */ sw     $t6, 0x90($s0)
 /* 21C0 */ sw     $t1, 0x94($s0)
 /* 21C4 */ sw     $t2, 0x98($s0)
-/* 21C8 */ lw     $t9, GOT_func_80005094($gp)
+/* 21C8 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 21CC */ or     $a0, $s0, $zero
 /* 21D0 */ jalr   $t9
 /* 21D4 */ nop
@@ -2384,8 +2396,9 @@ glabel walkgroups_func_1D30
 /* 21EC */ jr     $ra
 /* 21F0 */ nop
 
+# Goes on to the next point of a curve.
 # export 9
-glabel walkgroups_func_21F4
+glabel walkgroupsCurveNext
 /* 21F4 */ lui    $gp, 0x0
 /* 21F8 */ ori    $gp, $gp, 0x0
 /* 21FC */ nop
@@ -2571,7 +2584,7 @@ glabel walkgroups_func_21F4
 /* 24AC */ add.s  $f18, $f2, $f2
 /* 24B0 */ beqz   $t9, .L2790
 /* 24B4 */ swc1   $f18, 0xF4($s0)
-/* 24B8 */ lw     $t9, GOT_func_8000523C($gp)
+/* 24B8 */ lw     $t9, GOT_curveMoveMeasure($gp)
 /* 24BC */ or     $a0, $s0, $zero
 /* 24C0 */ jalr   $t9
 /* 24C4 */ nop
@@ -2745,7 +2758,7 @@ glabel walkgroups_func_21F4
 /* 2748 */ add.s  $f8, $f2, $f2
 /* 274C */ beqz   $t2, .L2790
 /* 2750 */ swc1   $f8, 0x104($s0)
-/* 2754 */ lw     $t9, GOT_func_8000523C($gp)
+/* 2754 */ lw     $t9, GOT_curveMoveMeasure($gp)
 /* 2758 */ or     $a0, $s0, $zero
 /* 275C */ jalr   $t9
 /* 2760 */ nop
@@ -2769,8 +2782,9 @@ glabel walkgroups_func_21F4
 /* 27A0 */ jr     $ra
 /* 27A4 */ nop
 
+# Changes the point that follows.
 # export 10
-glabel walkgroups_func_27A8
+glabel walkgroupsCurveSetNext
 /* 27A8 */ lui    $gp, 0x0
 /* 27AC */ ori    $gp, $gp, 0x0
 /* 27B0 */ nop
@@ -2932,8 +2946,9 @@ glabel walkgroups_func_27A8
 /* 29F4 */ jr     $ra
 /* 29F8 */ addiu  $sp, $sp, 0x30
 
+# Swaps the point before and the point after.
 # export 11
-glabel walkgroups_func_29FC
+glabel walkgroupsCurveTurn
 /* 29FC */ lui    $gp, 0x0
 /* 2A00 */ ori    $gp, $gp, 0x0
 /* 2A04 */ nop
@@ -2957,8 +2972,9 @@ glabel walkgroups_func_29FC
 /* 2A48 */ jr     $ra
 /* 2A4C */ nop
 
+# Nearest curve point of type 0x22 by its number, whose game bits allow it.
 # export 12
-glabel walkgroups_func_2A50
+glabel walkgroupsFindSpot
 /* 2A50 */ lui    $gp, 0x0
 /* 2A54 */ ori    $gp, $gp, 0x0
 /* 2A58 */ nop
@@ -3011,7 +3027,7 @@ glabel walkgroups_func_2A50
 .L2B10:
 /* 2B10 */ beql   $s1, $a0, .L2B30
 /* 2B14 */ lh     $a0, 0x32($s0)
-/* 2B18 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2B18 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2B1C */ jalr   $t9
 /* 2B20 */ nop
 /* 2B24 */ beqz   $v0, .L2B78
@@ -3020,13 +3036,13 @@ glabel walkgroups_func_2A50
 .L2B30:
 /* 2B30 */ beq    $s1, $a0, .L2B4C
 /* 2B34 */ nop
-/* 2B38 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2B38 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2B3C */ jalr   $t9
 /* 2B40 */ nop
 /* 2B44 */ bnez   $v0, .L2B78
 /* 2B48 */ lw     $gp, 0x40($sp)
 .L2B4C:
-/* 2B4C */ lw     $t9, GOT_func_8001625C($gp)
+/* 2B4C */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 2B50 */ addiu  $a0, $s7, 0x18
 /* 2B54 */ addiu  $a1, $s0, 0x8
 /* 2B58 */ jalr   $t9
@@ -3060,8 +3076,9 @@ glabel walkgroups_func_2A50
 /* 2BBC */ jr     $ra
 /* 2BC0 */ addiu  $sp, $sp, 0x70
 
+# As walkgroupsFindSpot without the game bits.
 # export 13
-glabel walkgroups_func_2BC4
+glabel walkgroupsFindAnySpot
 /* 2BC4 */ lui    $gp, 0x0
 /* 2BC8 */ ori    $gp, $gp, 0x0
 /* 2BCC */ nop
@@ -3111,7 +3128,7 @@ glabel walkgroups_func_2BC4
 /* 2C78 */ bnel   $s3, $s5, .L2CB0
 /* 2C7C */ lw     $t3, 0x58($sp)
 .L2C80:
-/* 2C80 */ lw     $t9, GOT_func_8001625C($gp)
+/* 2C80 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 2C84 */ addiu  $a0, $s7, 0x18
 /* 2C88 */ addiu  $a1, $s0, 0x8
 /* 2C8C */ jalr   $t9
@@ -3144,8 +3161,9 @@ glabel walkgroups_func_2BC4
 /* 2CF0 */ jr     $ra
 /* 2CF4 */ addiu  $sp, $sp, 0x68
 
+# As walkgroupsFindSpot, by the kind byte 0x1A.
 # export 14
-glabel walkgroups_func_2CF8
+glabel walkgroupsFindSpotByKind
 /* 2CF8 */ lui    $gp, 0x0
 /* 2CFC */ ori    $gp, $gp, 0x0
 /* 2D00 */ nop
@@ -3191,7 +3209,7 @@ glabel walkgroups_func_2CF8
 /* 2D9C */ lh     $a0, 0x30($s0)
 /* 2DA0 */ beql   $s3, $a0, .L2DC0
 /* 2DA4 */ lh     $a0, 0x32($s0)
-/* 2DA8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2DA8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2DAC */ jalr   $t9
 /* 2DB0 */ nop
 /* 2DB4 */ beqz   $v0, .L2E08
@@ -3200,13 +3218,13 @@ glabel walkgroups_func_2CF8
 .L2DC0:
 /* 2DC0 */ beq    $s3, $a0, .L2DDC
 /* 2DC4 */ nop
-/* 2DC8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 2DC8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 2DCC */ jalr   $t9
 /* 2DD0 */ nop
 /* 2DD4 */ bnez   $v0, .L2E08
 /* 2DD8 */ lw     $gp, 0x40($sp)
 .L2DDC:
-/* 2DDC */ lw     $t9, GOT_func_8001625C($gp)
+/* 2DDC */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 2DE0 */ addiu  $a0, $s6, 0x18
 /* 2DE4 */ addiu  $a1, $s0, 0x8
 /* 2DE8 */ jalr   $t9

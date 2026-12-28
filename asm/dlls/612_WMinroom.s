@@ -16,25 +16,25 @@ dll_header_end
 
 dll_got
 got_import gDLL_gameplay, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
 got_import dllLoad, 0x1C
 got_import mathRnd, 0x20
 got_import mmAlloc, 0x24
-got_import func_80022338, 0x28
-got_import func_800348A0, 0x2C
+got_import objDelete, 0x28
+got_import objFindTexture, 0x2C
 got_import D_8008C958, 0x30
 got_import D_8008C950, 0x34
-got_import func_80003B70, 0x38
+got_import camSetShake, 0x38
 got_import gDLL_partfx, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import func_80000860, 0x44
-got_import func_800412E4, 0x48
-got_import func_80035000, 0x4C
-got_import func_800412A4, 0x50
+got_import envFxActionStart, 0x44
+got_import dlClearGeometryFlags, 0x48
+got_import objDrawModel, 0x4C
+got_import dlSetGeometryFlags, 0x50
 got_import dllFree, 0x54
 got_import mmFree, 0x58
-got_import func_80003800, 0x5C
+got_import camGetView, 0x5C
 got_import vec3fRotate, 0x60
 got_import sqrtf, 0x64
 got_import sinCosF_A, 0x68
@@ -87,13 +87,13 @@ glabel WMinroom_setup
 /* 0070 */ addiu  $at, $zero, 0x3
 /* 0074 */ bne    $v0, $at, .LAC
 /* 0078 */ lw     $gp, 0x28($sp)
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ addiu  $a0, $zero, 0x21B
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ bnez   $v0, .LAC
 /* 0090 */ lw     $gp, 0x28($sp)
-/* 0094 */ lw     $t9, GOT_func_80014670($gp)
+/* 0094 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0098 */ addiu  $a0, $zero, 0x21B
 /* 009C */ addiu  $a1, $zero, 0x1
 /* 00A0 */ jalr   $t9
@@ -382,19 +382,19 @@ glabel WMinroom_control
 /* 04C0 */ or     $s0, $zero, $zero
 /* 04C4 */ bnel   $v0, $at, .L7A4
 /* 04C8 */ addiu  $at, $zero, 0x2C2
-/* 04CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 04CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 04D0 */ addiu  $a0, $zero, 0x38F
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ beqz   $v0, .L4F8
 /* 04E0 */ lw     $gp, 0x30($sp)
-/* 04E4 */ lw     $t9, GOT_func_80022338($gp)
+/* 04E4 */ lw     $t9, GOT_objDelete($gp)
 /* 04E8 */ or     $a0, $s1, $zero
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ lw     $gp, 0x30($sp)
 .L4F8:
-/* 04F8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 04F8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 04FC */ or     $a0, $s1, $zero
 /* 0500 */ addiu  $a1, $zero, 0x1
 /* 0504 */ jalr   $t9
@@ -410,7 +410,7 @@ glabel WMinroom_control
 /* 052C */ nop
 /* 0530 */ sh     $zero, 0xA($v0)
 .L534:
-/* 0534 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0534 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0538 */ addiu  $a0, $zero, 0x21B
 /* 053C */ jalr   $t9
 /* 0540 */ nop
@@ -418,7 +418,7 @@ glabel WMinroom_control
 /* 0548 */ lw     $gp, 0x30($sp)
 /* 054C */ addiu  $s0, $zero, 0x64
 .L550:
-/* 0550 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0550 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0554 */ addiu  $a0, $zero, 0x21C
 /* 0558 */ jalr   $t9
 /* 055C */ nop
@@ -426,7 +426,7 @@ glabel WMinroom_control
 /* 0564 */ lw     $gp, 0x30($sp)
 /* 0568 */ addiu  $s0, $zero, 0xC8
 .L56C:
-/* 056C */ lw     $t9, GOT_func_800147EC($gp)
+/* 056C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0570 */ addiu  $a0, $zero, 0x21D
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
@@ -434,7 +434,7 @@ glabel WMinroom_control
 /* 0580 */ lw     $gp, 0x30($sp)
 /* 0584 */ addiu  $s0, $zero, 0x190
 .L588:
-/* 0588 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0588 */ lw     $t9, GOT_bitTableGet($gp)
 /* 058C */ addiu  $a0, $zero, 0x21F
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
@@ -442,7 +442,7 @@ glabel WMinroom_control
 /* 059C */ lw     $gp, 0x30($sp)
 /* 05A0 */ addiu  $s0, $zero, 0x320
 .L5A4:
-/* 05A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05A8 */ addiu  $a0, $zero, 0x221
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
@@ -450,7 +450,7 @@ glabel WMinroom_control
 /* 05B8 */ lw     $gp, 0x30($sp)
 /* 05BC */ addiu  $s0, $zero, 0x640
 .L5C0:
-/* 05C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05C4 */ addiu  $a0, $zero, 0x222
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
@@ -493,19 +493,19 @@ glabel WMinroom_control
 /* 065C */ b      .L6CC
 /* 0660 */ swc1   $f16, 0x10($s1)
 .L664:
-/* 0664 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0664 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0668 */ addiu  $a0, $zero, 0x222
 /* 066C */ jalr   $t9
 /* 0670 */ nop
 /* 0674 */ beqz   $v0, .L6CC
 /* 0678 */ lw     $gp, 0x30($sp)
-/* 067C */ lw     $t9, GOT_func_800147EC($gp)
+/* 067C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0680 */ addiu  $a0, $zero, 0x38D
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
 /* 068C */ bnez   $v0, .L6CC
 /* 0690 */ lw     $gp, 0x30($sp)
-/* 0694 */ lw     $t9, GOT_func_80014670($gp)
+/* 0694 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0698 */ addiu  $a0, $zero, 0x38D
 /* 069C */ addiu  $a1, $zero, 0x1
 /* 06A0 */ jalr   $t9
@@ -513,14 +513,14 @@ glabel WMinroom_control
 /* 06A8 */ lw     $gp, 0x30($sp)
 /* 06AC */ addiu  $a0, $zero, 0x370
 /* 06B0 */ or     $a1, $zero, $zero
-/* 06B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 06B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
 /* 06C0 */ lw     $t7, 0x6C($sp)
 /* 06C4 */ lw     $gp, 0x30($sp)
 /* 06C8 */ sb     $zero, 0x11($t7)
 .L6CC:
-/* 06CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 06CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 06D0 */ addiu  $a0, $zero, 0x38D
 /* 06D4 */ jalr   $t9
 /* 06D8 */ nop
@@ -543,7 +543,7 @@ glabel WMinroom_control
 /* 071C */ mtc1   $at, $f8
 /* 0720 */ lh     $t0, 0x2($t9)
 /* 0724 */ lw     $at, GOT_ro($gp)
-/* 0728 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0728 */ lw     $t9, GOT_camSetShake($gp)
 /* 072C */ addiu  $t1, $t0, -0x960
 /* 0730 */ mtc1   $t1, $f18
 /* 0734 */ lwc1   $f6, %lo(ro_4)($at)
@@ -555,7 +555,7 @@ glabel WMinroom_control
 /* 074C */ lw     $gp, 0x30($sp)
 /* 0750 */ addiu  $a0, $zero, 0x370
 /* 0754 */ addiu  $a1, $zero, 0x1
-/* 0758 */ lw     $t9, GOT_func_80014670($gp)
+/* 0758 */ lw     $t9, GOT_bitTableSet($gp)
 /* 075C */ jalr   $t9
 /* 0760 */ nop
 /* 0764 */ lw     $gp, 0x30($sp)
@@ -569,7 +569,7 @@ glabel WMinroom_control
 /* 077C */ lbu    $t6, 0x11($v0)
 /* 0780 */ bnel   $t6, $zero, .L15F4
 /* 0784 */ lw     $ra, 0x34($sp)
-/* 0788 */ lw     $t9, GOT_func_80022338($gp)
+/* 0788 */ lw     $t9, GOT_objDelete($gp)
 /* 078C */ or     $a0, $s1, $zero
 /* 0790 */ jalr   $t9
 /* 0794 */ nop
@@ -579,7 +579,7 @@ glabel WMinroom_control
 .L7A4:
 /* 07A4 */ bne    $v0, $at, .L848
 /* 07A8 */ nop
-/* 07AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 07AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 07B0 */ addiu  $a0, $zero, 0x38F
 /* 07B4 */ jalr   $t9
 /* 07B8 */ nop
@@ -601,7 +601,7 @@ glabel WMinroom_control
 /* 07F4 */ addiu  $a3, $zero, 0xFA
 /* 07F8 */ sb     $a3, 0x36($s1)
 .L7FC:
-/* 07FC */ lw     $t9, GOT_func_800348A0($gp)
+/* 07FC */ lw     $t9, GOT_objFindTexture($gp)
 /* 0800 */ or     $a0, $s1, $zero
 /* 0804 */ or     $a1, $zero, $zero
 /* 0808 */ jalr   $t9
@@ -621,7 +621,7 @@ glabel WMinroom_control
 /* 0840 */ b      .L15F0
 /* 0844 */ sh     $zero, 0x8($v0)
 .L848:
-/* 0848 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0848 */ lw     $t9, GOT_bitTableGet($gp)
 /* 084C */ addiu  $a0, $zero, 0x38F
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
@@ -839,7 +839,7 @@ glabel WMinroom_control
 /* 0B68 */ lh     $t7, 0x2($t2)
 /* 0B6C */ addu   $t8, $t6, $t7
 /* 0B70 */ sh     $t8, 0x0($s1)
-/* 0B74 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B74 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B78 */ jalr   $t9
 /* 0B7C */ nop
 /* 0B80 */ beqz   $v0, .L15F0
@@ -864,7 +864,7 @@ glabel WMinroom_control
 /* 0BCC */ nop
 /* 0BD0 */ bnez   $v0, .LBEC
 /* 0BD4 */ lw     $gp, 0x30($sp)
-/* 0BD8 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0BD8 */ lw     $t9, GOT_camSetShake($gp)
 /* 0BDC */ lw     $at, GOT_ro($gp)
 /* 0BE0 */ jalr   $t9
 /* 0BE4 */ lwc1   $f12, %lo(ro_8)($at)
@@ -971,7 +971,7 @@ glabel WMinroom_control
 /* 0D68 */ lui    $a3, 0x1
 /* 0D6C */ bnez   $s0, .LD30
 /* 0D70 */ lw     $gp, 0x30($sp)
-/* 0D74 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D74 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D78 */ addiu  $a0, $zero, 0x38D
 /* 0D7C */ or     $a1, $zero, $zero
 /* 0D80 */ jalr   $t9
@@ -979,19 +979,19 @@ glabel WMinroom_control
 /* 0D88 */ lw     $gp, 0x30($sp)
 /* 0D8C */ addiu  $a0, $zero, 0x38F
 /* 0D90 */ addiu  $a1, $zero, 0x1
-/* 0D94 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D94 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D98 */ jalr   $t9
 /* 0D9C */ nop
 /* 0DA0 */ lw     $gp, 0x30($sp)
 /* 0DA4 */ or     $a0, $s1, $zero
 /* 0DA8 */ or     $a1, $s1, $zero
-/* 0DAC */ lw     $t9, GOT_func_80000860($gp)
+/* 0DAC */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0DB0 */ addiu  $a2, $zero, 0x31
 /* 0DB4 */ or     $a3, $zero, $zero
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
 /* 0DC0 */ lw     $gp, 0x30($sp)
-/* 0DC4 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0DC4 */ lw     $t9, GOT_camSetShake($gp)
 /* 0DC8 */ lw     $at, GOT_ro($gp)
 /* 0DCC */ jalr   $t9
 /* 0DD0 */ lwc1   $f12, %lo(ro_10)($at)
@@ -1339,7 +1339,7 @@ glabel WMinroom_control
 /* 12D4 */ bgtz   $t2, .L1318
 /* 12D8 */ nop
 /* 12DC */ sh     $zero, 0x0($v1)
-/* 12E0 */ lw     $t9, GOT_func_80000860($gp)
+/* 12E0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 12E4 */ or     $a1, $s1, $zero
 /* 12E8 */ addiu  $a2, $zero, 0x30
 /* 12EC */ jalr   $t9
@@ -1347,7 +1347,7 @@ glabel WMinroom_control
 /* 12F4 */ lw     $gp, 0x30($sp)
 /* 12F8 */ or     $a0, $s1, $zero
 /* 12FC */ or     $a1, $s1, $zero
-/* 1300 */ lw     $t9, GOT_func_80000860($gp)
+/* 1300 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 1304 */ addiu  $a2, $zero, 0x34
 /* 1308 */ or     $a3, $zero, $zero
 /* 130C */ jalr   $t9
@@ -1361,7 +1361,7 @@ glabel WMinroom_control
 /* 1328 */ nop
 /* 132C */ bnez   $v0, .L1348
 /* 1330 */ lw     $gp, 0x30($sp)
-/* 1334 */ lw     $t9, GOT_func_80003B70($gp)
+/* 1334 */ lw     $t9, GOT_camSetShake($gp)
 /* 1338 */ lw     $at, GOT_ro($gp)
 /* 133C */ jalr   $t9
 /* 1340 */ lwc1   $f12, %lo(ro_20)($at)
@@ -1577,7 +1577,7 @@ glabel WMinroom_print
 /* 1648 */ lbu    $t8, 0x11($v0)
 /* 164C */ beql   $t8, $zero, .L16B8
 /* 1650 */ lw     $ra, 0x24($sp)
-/* 1654 */ lw     $t9, GOT_func_800412E4($gp)
+/* 1654 */ lw     $t9, GOT_dlClearGeometryFlags($gp)
 /* 1658 */ lw     $a0, 0x2C($sp)
 /* 165C */ lui    $a1, 0x1
 /* 1660 */ jalr   $t9
@@ -1586,7 +1586,7 @@ glabel WMinroom_print
 /* 166C */ lw     $gp, 0x20($sp)
 /* 1670 */ lui    $at, 0x3F80
 /* 1674 */ sw     $t9, 0x10($sp)
-/* 1678 */ lw     $t9, GOT_func_80035000($gp)
+/* 1678 */ lw     $t9, GOT_objDrawModel($gp)
 /* 167C */ mtc1   $at, $f4
 /* 1680 */ lw     $a0, 0x28($sp)
 /* 1684 */ lw     $a1, 0x2C($sp)
@@ -1597,7 +1597,7 @@ glabel WMinroom_print
 /* 1698 */ lw     $gp, 0x20($sp)
 /* 169C */ lw     $a0, 0x2C($sp)
 /* 16A0 */ lui    $a1, 0x1
-/* 16A4 */ lw     $t9, GOT_func_800412A4($gp)
+/* 16A4 */ lw     $t9, GOT_dlSetGeometryFlags($gp)
 /* 16A8 */ jalr   $t9
 /* 16AC */ nop
 /* 16B0 */ lw     $gp, 0x20($sp)
@@ -1712,7 +1712,7 @@ glabel WMinroom_func_17B8
 /* 1824 */ mtc1   $at, $f4
 /* 1828 */ addiu  $t8, $t9, 0x190
 /* 182C */ sh     $t8, 0x0($a0)
-/* 1830 */ lw     $t9, GOT_func_80003800($gp)
+/* 1830 */ lw     $t9, GOT_camGetView($gp)
 /* 1834 */ swc1   $f0, 0x4C($sp)
 /* 1838 */ swc1   $f0, 0x48($sp)
 /* 183C */ swc1   $f0, 0x44($sp)

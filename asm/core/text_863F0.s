@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800857F0
+/* libultra: checksum of a Controller Pak page. */
+glabel __osSumcalc
     /* 863F0 800857F0 00001825 */  or         $v1, $zero, $zero
     /* 863F4 800857F4 00801025 */  or         $v0, $a0, $zero
     /* 863F8 800857F8 18A00016 */  blez       $a1, .L80085854
@@ -40,9 +41,10 @@ glabel func_800857F0
     /* 86458 80085858 3049FFFF */  andi       $t1, $v0, 0xFFFF
     /* 8645C 8008585C 03E00008 */  jr         $ra
     /* 86460 80085860 01201025 */   or        $v0, $t1, $zero
-endlabel func_800857F0
+endlabel __osSumcalc
 
-glabel func_80085864
+/* libultra: checksum pair of a Controller Pak label. */
+glabel __osIdCheckSum
     /* 86464 80085864 A4C00000 */  sh         $zero, 0x0($a2)
     /* 86468 80085868 A4A00000 */  sh         $zero, 0x0($a1)
     /* 8646C 8008586C 94820000 */  lhu        $v0, 0x0($a0)
@@ -107,9 +109,10 @@ glabel func_80085864
     /* 86554 80085954 A4CE0000 */   sh        $t6, 0x0($a2)
     /* 86558 80085958 03E00008 */  jr         $ra
     /* 8655C 8008595C 00001025 */   or        $v0, $zero, $zero
-endlabel func_80085864
+endlabel __osIdCheckSum
 
-glabel func_80085960
+/* libultra: writes a new label to a damaged Controller Pak. */
+glabel __osRepairPackId
     /* 86560 80085960 27BDFF60 */  addiu      $sp, $sp, -0xA0
     /* 86564 80085964 AFBF003C */  sw         $ra, 0x3C($sp)
     /* 86568 80085968 AFB60038 */  sw         $s6, 0x38($sp)
@@ -264,7 +267,7 @@ glabel func_80085960
     /* 86778 80085B78 A68B0018 */  sh         $t3, 0x18($s4)
     /* 8677C 80085B7C 92CC001B */  lbu        $t4, 0x1B($s6)
     /* 86780 80085B80 2686001E */  addiu      $a2, $s4, 0x1E
-    /* 86784 80085B84 0C021619 */  jal        func_80085864
+    /* 86784 80085B84 0C021619 */  jal        __osIdCheckSum
     /* 86788 80085B88 A28C001B */   sb        $t4, 0x1B($s4)
     /* 8678C 80085B8C 240D0001 */  addiu      $t5, $zero, 0x1
     /* 86790 80085B90 240E0003 */  addiu      $t6, $zero, 0x3
@@ -349,9 +352,10 @@ glabel func_80085960
     /* 868A4 80085CA4 8FB60038 */  lw         $s6, 0x38($sp)
     /* 868A8 80085CA8 03E00008 */  jr         $ra
     /* 868AC 80085CAC 27BD00A0 */   addiu     $sp, $sp, 0xA0
-endlabel func_80085960
+endlabel __osRepairPackId
 
-glabel func_80085CB0
+/* libultra: looks for a good copy of the label. */
+glabel __osCheckPackId
     /* 868B0 80085CB0 27BDFFA0 */  addiu      $sp, $sp, -0x60
     /* 868B4 80085CB4 AFBF003C */  sw         $ra, 0x3C($sp)
     /* 868B8 80085CB8 AFB60038 */  sw         $s6, 0x38($sp)
@@ -398,7 +402,7 @@ glabel func_80085CB0
     /* 86954 80085D54 8FBF003C */   lw        $ra, 0x3C($sp)
   .L80085D58:
     /* 86958 80085D58 02802825 */  or         $a1, $s4, $zero
-    /* 8695C 80085D5C 0C021619 */  jal        func_80085864
+    /* 8695C 80085D5C 0C021619 */  jal        __osIdCheckSum
     /* 86960 80085D60 02C03025 */   or        $a2, $s6, $zero
     /* 86964 80085D64 97A90052 */  lhu        $t1, 0x52($sp)
     /* 86968 80085D68 964A001C */  lhu        $t2, 0x1C($s2)
@@ -452,9 +456,10 @@ glabel func_80085CB0
     /* 86A08 80085E08 8FB60038 */  lw         $s6, 0x38($sp)
     /* 86A0C 80085E0C 03E00008 */  jr         $ra
     /* 86A10 80085E10 27BD0060 */   addiu     $sp, $sp, 0x60
-endlabel func_80085CB0
+endlabel __osCheckPackId
 
-glabel func_80085E14
+/* libultra: reads and checks the label of a Controller Pak. */
+glabel __osGetId
     /* 86A14 80085E14 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 86A18 80085E18 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 86A1C 80085E1C AFB10018 */  sw         $s1, 0x18($sp)
@@ -481,7 +486,7 @@ glabel func_80085E14
     /* 86A6C 80085E6C 8FBF001C */   lw        $ra, 0x1C($sp)
   .L80085E70:
     /* 86A70 80085E70 27A5006E */  addiu      $a1, $sp, 0x6E
-    /* 86A74 80085E74 0C021619 */  jal        func_80085864
+    /* 86A74 80085E74 0C021619 */  jal        __osIdCheckSum
     /* 86A78 80085E78 27A6006C */   addiu     $a2, $sp, 0x6C
     /* 86A7C 80085E7C 97AF006E */  lhu        $t7, 0x6E($sp)
     /* 86A80 80085E80 97B80068 */  lhu        $t8, 0x68($sp)
@@ -493,14 +498,14 @@ glabel func_80085E14
     /* 86A98 80085E98 53290015 */  beql       $t9, $t1, .L80085EF0
     /* 86A9C 80085E9C 962A0018 */   lhu       $t2, 0x18($s1)
   .L80085EA0:
-    /* 86AA0 80085EA0 0C02172C */  jal        func_80085CB0
+    /* 86AA0 80085EA0 0C02172C */  jal        __osCheckPackId
     /* 86AA4 80085EA4 02002025 */   or        $a0, $s0, $zero
     /* 86AA8 80085EA8 2401000A */  addiu      $at, $zero, 0xA
     /* 86AAC 80085EAC 1441000B */  bne        $v0, $at, .L80085EDC
     /* 86AB0 80085EB0 00401825 */   or        $v1, $v0, $zero
     /* 86AB4 80085EB4 02002025 */  or         $a0, $s0, $zero
     /* 86AB8 80085EB8 27A5004C */  addiu      $a1, $sp, 0x4C
-    /* 86ABC 80085EBC 0C021658 */  jal        func_80085960
+    /* 86ABC 80085EBC 0C021658 */  jal        __osRepairPackId
     /* 86AC0 80085EC0 27A60028 */   addiu     $a2, $sp, 0x28
     /* 86AC4 80085EC4 10400003 */  beqz       $v0, .L80085ED4
     /* 86AC8 80085EC8 00000000 */   nop
@@ -522,7 +527,7 @@ glabel func_80085E14
     /* 86AF8 80085EF8 314B0001 */  andi       $t3, $t2, 0x1
     /* 86AFC 80085EFC 5560000D */  bnel       $t3, $zero, .L80085F34
     /* 86B00 80085F00 02202025 */   or        $a0, $s1, $zero
-    /* 86B04 80085F04 0C021658 */  jal        func_80085960
+    /* 86B04 80085F04 0C021658 */  jal        __osRepairPackId
     /* 86B08 80085F08 27A60028 */   addiu     $a2, $sp, 0x28
     /* 86B0C 80085F0C 10400003 */  beqz       $v0, .L80085F1C
     /* 86B10 80085F10 97AC0040 */   lhu       $t4, 0x40($sp)
@@ -574,9 +579,10 @@ glabel func_80085E14
     /* 86BB4 80085FB4 8FB10018 */  lw         $s1, 0x18($sp)
     /* 86BB8 80085FB8 03E00008 */  jr         $ra
     /* 86BBC 80085FBC 27BD0070 */   addiu     $sp, $sp, 0x70
-endlabel func_80085E14
+endlabel __osGetId
 
-glabel func_80085FC0
+/* libultra: is it still the same Controller Pak? */
+glabel __osCheckId
     /* 86BC0 80085FC0 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 86BC4 80085FC4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 86BC8 80085FC8 AFB00018 */  sw         $s0, 0x18($sp)
@@ -637,9 +643,10 @@ glabel func_80085FC0
     /* 86C88 80086088 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 86C8C 8008608C 03E00008 */  jr         $ra
     /* 86C90 80086090 00000000 */   nop
-endlabel func_80085FC0
+endlabel __osCheckId
 
-glabel func_80086094
+/* libultra: reads or writes the page table of a Controller Pak. */
+glabel __osPfsRWInode
     /* 86C94 80086094 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 86C98 80086098 AFB40030 */  sw         $s4, 0x30($sp)
     /* 86C9C 8008609C 30D400FF */  andi       $s4, $a2, 0xFF
@@ -701,7 +708,7 @@ glabel func_80086094
     /* 86D68 80086168 000D7040 */  sll        $t6, $t5, 1
     /* 86D6C 8008616C 25E50100 */  addiu      $a1, $t7, 0x100
     /* 86D70 80086170 AFA3003C */  sw         $v1, 0x3C($sp)
-    /* 86D74 80086174 0C0215FC */  jal        func_800857F0
+    /* 86D74 80086174 0C0215FC */  jal        __osSumcalc
     /* 86D78 80086178 018E2021 */   addu      $a0, $t4, $t6
     /* 86D7C 8008617C 8FB8005C */  lw         $t8, 0x5C($sp)
     /* 86D80 80086180 8FA3003C */  lw         $v1, 0x3C($sp)
@@ -763,7 +770,7 @@ glabel func_80086094
     /* 86E4C 8008624C 25250100 */  addiu      $a1, $t1, 0x100
     /* 86E50 80086250 0308A021 */  addu       $s4, $t8, $t0
     /* 86E54 80086254 02802025 */  or         $a0, $s4, $zero
-    /* 86E58 80086258 0C0215FC */  jal        func_800857F0
+    /* 86E58 80086258 0C0215FC */  jal        __osSumcalc
     /* 86E5C 8008625C AFA5003C */   sw        $a1, 0x3C($sp)
     /* 86E60 80086260 8FAB005C */  lw         $t3, 0x5C($sp)
     /* 86E64 80086264 304A00FF */  andi       $t2, $v0, 0xFF
@@ -787,7 +794,7 @@ glabel func_80086094
     /* 86EA8 800862A8 1420FFF4 */  bnez       $at, .L8008627C
     /* 86EAC 800862AC 26310020 */   addiu     $s1, $s1, 0x20
     /* 86EB0 800862B0 02802025 */  or         $a0, $s4, $zero
-    /* 86EB4 800862B4 0C0215FC */  jal        func_800857F0
+    /* 86EB4 800862B4 0C0215FC */  jal        __osSumcalc
     /* 86EB8 800862B8 8FA5003C */   lw        $a1, 0x3C($sp)
     /* 86EBC 800862BC 8FA8005C */  lw         $t0, 0x5C($sp)
     /* 86EC0 800862C0 305800FF */  andi       $t8, $v0, 0xFF
@@ -837,6 +844,6 @@ glabel func_80086094
     /* 86F5C 8008635C 8FB40030 */  lw         $s4, 0x30($sp)
     /* 86F60 80086360 03E00008 */  jr         $ra
     /* 86F64 80086364 27BD0058 */   addiu     $sp, $sp, 0x58
-endlabel func_80086094
+endlabel __osPfsRWInode
     /* 86F68 80086368 00000000 */  nop
     /* 86F6C 8008636C 00000000 */  nop

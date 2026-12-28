@@ -19,8 +19,8 @@ got_import D_8008C950, 0x20
 got_import gDLL_screen, 0x24
 got_import func_80014508, 0x28
 got_import dllMissingImport_321, 0x2C
-got_import func_8000F404, 0x30
-got_import func_8000EF18, 0x34
+got_import menuRequest, 0x30
+got_import fontDrawWindow, 0x34
 dll_gp_relocs
     .word dll68_ctor
     .word dll68_dtor
@@ -175,7 +175,7 @@ glabel dll68_func_D8
 /* 0204 */ nop
 /* 0208 */ bnez   $v0, .L224
 /* 020C */ lw     $gp, 0x18($sp)
-/* 0210 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0210 */ lw     $t9, GOT_menuRequest($gp)
 /* 0214 */ addiu  $a0, $zero, 0xD
 /* 0218 */ jalr   $t9
 /* 021C */ nop
@@ -187,7 +187,7 @@ glabel dll68_func_D8
 /* 0230 */ slti   $at, $v0, 0x15
 /* 0234 */ bnez   $at, .L25C
 /* 0238 */ nop
-/* 023C */ lw     $t9, GOT_func_8000EF18($gp)
+/* 023C */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0240 */ or     $a1, $zero, $zero
 /* 0244 */ or     $a2, $zero, $zero
 /* 0248 */ jalr   $t9

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8007E120
+/* libultra: switches the Rumble Pak motor on or off. */
+glabel __osMotorAccess
     /* 7ED20 8007E120 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 7ED24 8007E124 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 7ED28 8007E128 AFB00018 */  sw         $s0, 0x18($sp)
@@ -102,9 +103,10 @@ glabel func_8007E120
     /* 7EE7C 8007E27C 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 7EE80 8007E280 03E00008 */  jr         $ra
     /* 7EE84 8007E284 00000000 */   nop
-endlabel func_8007E120
+endlabel __osMotorAccess
 
-glabel func_8007E288
+/* libultra: prepares the controller command for the Rumble Pak. */
+glabel _MakeMotorData
     /* 7EE88 8007E288 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 7EE8C 8007E28C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7EE90 8007E290 00803025 */  or         $a2, $a0, $zero
@@ -176,7 +178,7 @@ glabel func_8007E288
     /* 7EF88 8007E388 27BD0050 */  addiu      $sp, $sp, 0x50
     /* 7EF8C 8007E38C 03E00008 */  jr         $ra
     /* 7EF90 8007E390 00000000 */   nop
-endlabel func_8007E288
+endlabel _MakeMotorData
 
 glabel osMotorInit
     /* 7EF94 8007E394 27BDFFB8 */  addiu      $sp, $sp, -0x48
@@ -266,7 +268,7 @@ glabel osMotorInit
     /* 7F0BC 8007E4BC 15400004 */  bnez       $t2, .L8007E4D0
     /* 7F0C0 8007E4C0 00046180 */   sll       $t4, $a0, 6
     /* 7F0C4 8007E4C4 25ADD4A0 */  addiu      $t5, $t5, %lo(D_800CD4A0)
-    /* 7F0C8 8007E4C8 0C01F8A2 */  jal        func_8007E288
+    /* 7F0C8 8007E4C8 0C01F8A2 */  jal        _MakeMotorData
     /* 7F0CC 8007E4CC 018D2821 */   addu      $a1, $t4, $t5
   .L8007E4D0:
     /* 7F0D0 8007E4D0 240E0008 */  addiu      $t6, $zero, 0x8
@@ -366,10 +368,10 @@ glabel osCreatePiManager
     /* 7F230 8007E630 3C18800D */  lui        $t8, %hi(D_800CEDF0)
     /* 7F234 8007E634 2610E840 */  addiu      $s0, $s0, %lo(D_800CE840)
     /* 7F238 8007E638 2718EDF0 */  addiu      $t8, $t8, %lo(D_800CEDF0)
-    /* 7F23C 8007E63C 3C068008 */  lui        $a2, %hi(func_8007E6A0)
+    /* 7F23C 8007E63C 3C068008 */  lui        $a2, %hi(ramromMain)
     /* 7F240 8007E640 2728FFFF */  addiu      $t0, $t9, -0x1
     /* 7F244 8007E644 AFA80014 */  sw         $t0, 0x14($sp)
-    /* 7F248 8007E648 24C6E6A0 */  addiu      $a2, $a2, %lo(func_8007E6A0)
+    /* 7F248 8007E648 24C6E6A0 */  addiu      $a2, $a2, %lo(ramromMain)
     /* 7F24C 8007E64C AFB80010 */  sw         $t8, 0x10($sp)
     /* 7F250 8007E650 02002025 */  or         $a0, $s0, $zero
     /* 7F254 8007E654 00002825 */  or         $a1, $zero, $zero
@@ -395,7 +397,8 @@ glabel osCreatePiManager
     /* 7F29C 8007E69C 00000000 */   nop
 endlabel osCreatePiManager
 
-glabel func_8007E6A0
+/* libultra: thread that hands the cartridge bus to the debugger. */
+glabel ramromMain
     /* 7F2A0 8007E6A0 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 7F2A4 8007E6A4 AFB30020 */  sw         $s3, 0x20($sp)
     /* 7F2A8 8007E6A8 3C13800D */  lui        $s3, %hi(D_800CEDF0)
@@ -457,5 +460,5 @@ glabel func_8007E6A0
     /* 7F380 8007E780 8FB30020 */  lw         $s3, 0x20($sp)
     /* 7F384 8007E784 03E00008 */  jr         $ra
     /* 7F388 8007E788 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_8007E6A0
+endlabel ramromMain
     /* 7F38C 8007E78C 00000000 */  nop

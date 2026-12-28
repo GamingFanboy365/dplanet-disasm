@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import gDLL_amsfx, 0x10
-got_import func_800348A0, 0x14
+got_import objFindTexture, 0x14
 got_import D_8008C958, 0x18
-got_import func_80022338, 0x1C
+got_import objDelete, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DIMExplosion_setup
     .word DIMExplosion_control
@@ -85,7 +85,7 @@ glabel DIMExplosion_control
 /* 00AC */ addiu  $sp, $sp, -0x20
 /* 00B0 */ sw     $ra, 0x1C($sp)
 /* 00B4 */ sw     $gp, 0x18($sp)
-/* 00B8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00B8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00BC */ or     $a1, $zero, $zero
 /* 00C0 */ or     $a2, $zero, $zero
 /* 00C4 */ jalr   $t9
@@ -117,7 +117,7 @@ glabel DIMExplosion_control
 /* 0128 */ nop
 /* 012C */ bc1f   .L14C
 /* 0130 */ nop
-/* 0134 */ lw     $t9, GOT_func_80022338($gp)
+/* 0134 */ lw     $t9, GOT_objDelete($gp)
 /* 0138 */ sw     $a0, 0x20($sp)
 /* 013C */ jalr   $t9
 /* 0140 */ nop
@@ -205,7 +205,7 @@ glabel DIMExplosion_print
 .L264:
 /* 0264 */ sb     $t7, 0x37($s0)
 .L268:
-/* 0268 */ lw     $t9, GOT_func_80035000($gp)
+/* 0268 */ lw     $t9, GOT_objDrawModel($gp)
 /* 026C */ lui    $at, 0x3F80
 /* 0270 */ mtc1   $at, $f18
 /* 0274 */ lw     $t8, 0x60($sp)
@@ -249,7 +249,7 @@ glabel DIMExplosion_print
 /* 0308 */ bnez   $at, .L2E4
 /* 030C */ sw     $t2, 0x4($t9)
 .L310:
-/* 0310 */ lw     $t9, GOT_func_80035000($gp)
+/* 0310 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0314 */ lui    $at, 0x3F80
 /* 0318 */ mtc1   $at, $f4
 /* 031C */ lw     $t3, 0x60($sp)

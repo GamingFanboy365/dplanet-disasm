@@ -15,16 +15,16 @@ dll_export WM_Wizard_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80026DF4, 0x14
+got_import bitTableGet, 0x10
+got_import objReactToHit, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80035000, 0x1C
-got_import func_80023914, 0x20
-got_import func_80014670, 0x24
-got_import func_80023D30, 0x28
+got_import objDrawModel, 0x1C
+got_import objGetPlayer, 0x20
+got_import bitTableSet, 0x24
+got_import objSetAnim, 0x28
 got_import D_8008C950, 0x2C
-got_import func_80024108, 0x30
-got_import func_8001125C, 0x34
+got_import objAdvanceAnim, 0x30
+got_import joyMaskButtons, 0x34
 got_import D_8008C958, 0x38
 got_import mathRnd, 0x3C
 got_import gDLL_amsfx, 0x40
@@ -33,7 +33,7 @@ got_import gDLL_hud, 0x48
 got_import arctan2f, 0x4C
 got_import func_80060B20, 0x50
 got_import sqrtf, 0x54
-got_import func_8002493C, 0x58
+got_import objCalcAnimSpeed, 0x58
 dll_gp_relocs
     .word WM_Wizard_setup
     .word WM_Wizard_control
@@ -90,7 +90,7 @@ glabel WM_Wizard_setup
 /* 007C */ swc1   $f6, 0x4($v1)
 /* 0080 */ lwc1   $f8, 0x10($a1)
 /* 0084 */ swc1   $f8, 0x8($v1)
-/* 0088 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0088 */ lw     $t9, GOT_bitTableGet($gp)
 /* 008C */ sw     $v1, 0x24($sp)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop
@@ -136,7 +136,7 @@ glabel WM_Wizard_control
 /* 0128 */ b      .L130
 /* 012C */ addiu  $v0, $zero, 0x1
 .L130:
-/* 0130 */ lw     $t9, GOT_func_80026DF4($gp)
+/* 0130 */ lw     $t9, GOT_objReactToHit($gp)
 /* 0134 */ lw     $a1, GOT_data($gp)
 /* 0138 */ andi   $a3, $v0, 0xFF
 /* 013C */ sw     $t8, 0x10($sp)
@@ -241,13 +241,13 @@ glabel WM_Wizard_print
 /* 0298 */ addiu  $at, $zero, 0x4
 /* 029C */ bne    $v0, $at, .L2F0
 /* 02A0 */ lw     $gp, 0x20($sp)
-/* 02A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02A8 */ addiu  $a0, $zero, 0x2BD
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
 /* 02B4 */ beqz   $v0, .L320
 /* 02B8 */ lw     $gp, 0x20($sp)
-/* 02BC */ lw     $t9, GOT_func_80035000($gp)
+/* 02BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 02C0 */ lui    $at, 0x3F80
 /* 02C4 */ mtc1   $at, $f4
 /* 02C8 */ lw     $t0, 0x38($sp)
@@ -261,7 +261,7 @@ glabel WM_Wizard_print
 /* 02E8 */ b      .L320
 /* 02EC */ lw     $gp, 0x20($sp)
 .L2F0:
-/* 02F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02F4 */ lui    $at, 0x3F80
 /* 02F8 */ mtc1   $at, $f6
 /* 02FC */ lw     $t1, 0x38($sp)
@@ -396,7 +396,7 @@ glabel WM_Wizard_func_470
 /* 04B0 */ sw     $s0, 0x14($sp)
 /* 04B4 */ sw     $a1, 0x44($sp)
 /* 04B8 */ sw     $a3, 0x4C($sp)
-/* 04BC */ lw     $t9, GOT_func_80023914($gp)
+/* 04BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lbu    $t6, 0xAF($s3)
@@ -437,7 +437,7 @@ glabel WM_Wizard_func_470
 /* 054C */ lbu    $v0, 0x8E($t2)
 /* 0550 */ bne    $s3, $v0, .L57C
 /* 0554 */ nop
-/* 0558 */ lw     $t9, GOT_func_80014670($gp)
+/* 0558 */ lw     $t9, GOT_bitTableSet($gp)
 /* 055C */ addiu  $a0, $zero, 0xD0
 /* 0560 */ or     $a1, $s7, $zero
 /* 0564 */ jalr   $t9
@@ -547,7 +547,7 @@ glabel WM_Wizard_func_650
 /* 06D0 */ slti   $at, $t8, 0x2
 /* 06D4 */ bnel   $at, $zero, .L6FC
 /* 06D8 */ addu   $v0, $v1, $s0
-/* 06DC */ lw     $t9, GOT_func_80014670($gp)
+/* 06DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 06E0 */ addiu  $a0, $zero, 0x314
 /* 06E4 */ addiu  $a1, $zero, 0x1
 /* 06E8 */ jalr   $t9
@@ -585,7 +585,7 @@ glabel WM_Wizard_func_72C
 /* 0758 */ lw     $s1, 0xB8($s0)
 /* 075C */ beq    $t6, $at, .L77C
 /* 0760 */ or     $a0, $s0, $zero
-/* 0764 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0764 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0768 */ addiu  $a1, $zero, 0x2
 /* 076C */ addiu  $a2, $zero, 0x0
 /* 0770 */ jalr   $t9
@@ -605,7 +605,7 @@ glabel WM_Wizard_func_72C
 /* 07A4 */ nop
 /* 07A8 */ add.s  $f4, $f4, $f6
 .L7AC:
-/* 07AC */ lw     $t9, GOT_func_80024108($gp)
+/* 07AC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 07B0 */ mfc1   $a2, $f4
 /* 07B4 */ or     $a3, $zero, $zero
 /* 07B8 */ jalr   $t9
@@ -618,7 +618,7 @@ glabel WM_Wizard_func_72C
 /* 07D4 */ andi   $t0, $t9, 0x1
 /* 07D8 */ beqz   $t0, .L818
 /* 07DC */ nop
-/* 07E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 07E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07E4 */ addiu  $a0, $zero, 0xD0
 /* 07E8 */ addiu  $a1, $zero, 0x1
 /* 07EC */ jalr   $t9
@@ -626,7 +626,7 @@ glabel WM_Wizard_func_72C
 /* 07F4 */ lw     $gp, 0x30($sp)
 /* 07F8 */ addiu  $t1, $zero, 0x1
 /* 07FC */ sb     $t1, 0x26($s1)
-/* 0800 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0800 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0804 */ or     $a0, $zero, $zero
 /* 0808 */ ori    $a1, $zero, 0x8000
 /* 080C */ jalr   $t9
@@ -692,7 +692,7 @@ glabel WM_Wizard_func_72C
 /* 08F4 */ andi   $t8, $t7, 0x1
 /* 08F8 */ beqz   $t8, .LA0C
 /* 08FC */ sb     $t7, 0xAF($s0)
-/* 0900 */ lw     $t9, GOT_func_80023914($gp)
+/* 0900 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0904 */ jalr   $t9
 /* 0908 */ nop
 /* 090C */ lw     $t0, 0x68($v0)
@@ -718,25 +718,25 @@ glabel WM_Wizard_func_72C
 /* 095C */ lw     $gp, 0x30($sp)
 /* 0960 */ or     $a0, $zero, $zero
 /* 0964 */ ori    $a1, $zero, 0x8000
-/* 0968 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0968 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 096C */ jalr   $t9
 /* 0970 */ nop
 /* 0974 */ b      .LA0C
 /* 0978 */ lw     $gp, 0x30($sp)
 .L97C:
-/* 097C */ lw     $t9, GOT_func_800147EC($gp)
+/* 097C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0980 */ addiu  $a0, $zero, 0xB1
 /* 0984 */ jalr   $t9
 /* 0988 */ nop
 /* 098C */ beqz   $v0, .L9C4
 /* 0990 */ lw     $gp, 0x30($sp)
-/* 0994 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0994 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0998 */ addiu  $a0, $zero, 0xB2
 /* 099C */ jalr   $t9
 /* 09A0 */ nop
 /* 09A4 */ beqz   $v0, .L9C4
 /* 09A8 */ lw     $gp, 0x30($sp)
-/* 09AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 09AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 09B0 */ addiu  $a0, $zero, 0xB3
 /* 09B4 */ jalr   $t9
 /* 09B8 */ nop
@@ -757,7 +757,7 @@ glabel WM_Wizard_func_72C
 /* 09F0 */ lw     $gp, 0x30($sp)
 /* 09F4 */ or     $a0, $zero, $zero
 /* 09F8 */ ori    $a1, $zero, 0x8000
-/* 09FC */ lw     $t9, GOT_func_8001125C($gp)
+/* 09FC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0A00 */ jalr   $t9
 /* 0A04 */ nop
 /* 0A08 */ lw     $gp, 0x30($sp)
@@ -779,7 +779,7 @@ glabel WM_Wizard_func_A20
 /* 0A38 */ sw     $ra, 0x24($sp)
 /* 0A3C */ sw     $gp, 0x20($sp)
 /* 0A40 */ sw     $s1, 0x1C($sp)
-/* 0A44 */ lw     $t9, GOT_func_80023914($gp)
+/* 0A44 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A48 */ lw     $s1, 0xB8($s0)
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
@@ -797,7 +797,7 @@ glabel WM_Wizard_func_A20
 /* 0A80 */ sw     $at, 0x8($t6)
 /* 0A84 */ lwc1   $f4, 0x4($s1)
 /* 0A88 */ swc1   $f4, 0x10($s0)
-/* 0A8C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A8C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A90 */ jalr   $t9
 /* 0A94 */ nop
 /* 0A98 */ beqz   $v0, .LBA0
@@ -826,7 +826,7 @@ glabel WM_Wizard_func_A20
 /* 0AF4 */ lw     $gp, 0x20($sp)
 /* 0AF8 */ bltz   $v0, .L1110
 /* 0AFC */ or     $s0, $v0, $zero
-/* 0B00 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B00 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B04 */ addiu  $a0, $zero, 0x4D1
 /* 0B08 */ addiu  $a1, $zero, 0x1
 /* 0B0C */ jalr   $t9
@@ -836,7 +836,7 @@ glabel WM_Wizard_func_A20
 /* 0B1C */ addiu  $a0, $zero, 0x310
 /* 0B20 */ addiu  $t2, $t1, 0x1
 /* 0B24 */ sb     $t2, 0x29($s1)
-/* 0B28 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B28 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B2C */ addiu  $a1, $zero, 0x1
 /* 0B30 */ jalr   $t9
 /* 0B34 */ nop
@@ -861,7 +861,7 @@ glabel WM_Wizard_func_A20
 /* 0B80 */ lw     $gp, 0x20($sp)
 /* 0B84 */ or     $a0, $zero, $zero
 /* 0B88 */ ori    $a1, $zero, 0x8000
-/* 0B8C */ lw     $t9, GOT_func_8001125C($gp)
+/* 0B8C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0B90 */ jalr   $t9
 /* 0B94 */ nop
 /* 0B98 */ b      .L1110
@@ -991,7 +991,7 @@ glabel WM_Wizard_func_A20
 /* 0D64 */ lbu    $t7, 0x25($s1)
 .LD68:
 /* 0D68 */ lw     $t3, GOT_data($gp)
-/* 0D6C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D6C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D70 */ sll    $t2, $t7, 2
 /* 0D74 */ addu   $t2, $t2, $t7
 /* 0D78 */ sll    $t1, $t2, 2
@@ -1022,7 +1022,7 @@ glabel WM_Wizard_func_A20
 .LDDC:
 /* 0DDC */ bne    $v1, $at, .LEB8
 /* 0DE0 */ sll    $t7, $v1, 2
-/* 0DE4 */ lw     $t9, GOT_func_80024108($gp)
+/* 0DE4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0DE8 */ lw     $v0, GOT_D_8008C958($gp)
 /* 0DEC */ or     $a0, $s0, $zero
 /* 0DF0 */ lw     $a1, 0xC($s1)
@@ -1047,7 +1047,7 @@ glabel WM_Wizard_func_A20
 /* 0E3C */ bc1f   .LE90
 /* 0E40 */ nop
 /* 0E44 */ lwc1   $f6, 0xC($v0)
-/* 0E48 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E48 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E4C */ or     $a0, $s0, $zero
 /* 0E50 */ trunc.w.s $f8, $f6
 /* 0E54 */ addiu  $a2, $zero, 0x0
@@ -1122,7 +1122,7 @@ glabel WM_Wizard_func_A20
 /* 0F60 */ or     $a0, $s0, $zero
 /* 0F64 */ beql   $t6, $at, .LF94
 /* 0F68 */ lwc1   $f2, 0x50($sp)
-/* 0F6C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0F6C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0F70 */ addiu  $a1, $zero, 0x3B
 /* 0F74 */ addiu  $a2, $zero, 0x0
 /* 0F78 */ jalr   $t9
@@ -1146,7 +1146,7 @@ glabel WM_Wizard_func_A20
 /* 0FBC */ div.s  $f4, $f6, $f2
 /* 0FC0 */ mul.s  $f8, $f4, $f0
 /* 0FC4 */ swc1   $f8, 0x2C($s0)
-/* 0FC8 */ lw     $t9, GOT_func_8002493C($gp)
+/* 0FC8 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 0FCC */ jalr   $t9
 /* 0FD0 */ nop
 /* 0FD4 */ b      .L1080
@@ -1158,7 +1158,7 @@ glabel WM_Wizard_func_A20
 /* 0FE4 */ or     $a0, $s0, $zero
 /* 0FE8 */ beq    $t9, $at, .L101C
 /* 0FEC */ addiu  $a1, $zero, 0xC
-/* 0FF0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0FF0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0FF4 */ addiu  $a2, $zero, 0x0
 /* 0FF8 */ or     $a3, $zero, $zero
 /* 0FFC */ jalr   $t9
@@ -1228,7 +1228,7 @@ glabel WM_Wizard_func_A20
 /* 10EC */ mul.s  $f10, $f4, $f8
 /* 10F0 */ add.s  $f18, $f16, $f10
 /* 10F4 */ swc1   $f18, 0x14($s0)
-/* 10F8 */ lw     $t9, GOT_func_80024108($gp)
+/* 10F8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 10FC */ lw     $a1, 0xC($s1)
 /* 1100 */ lw     $a2, 0x0($v0)
 /* 1104 */ jalr   $t9
@@ -1255,7 +1255,7 @@ glabel WM_Wizard_func_1124
 /* 1148 */ ori    $t7, $t6, 0x8
 /* 114C */ beq    $t8, $at, .L1174
 /* 1150 */ sb     $t7, 0xAF($a0)
-/* 1154 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1154 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1158 */ addiu  $a1, $zero, 0x2
 /* 115C */ addiu  $a2, $zero, 0x0
 /* 1160 */ or     $a3, $zero, $zero
@@ -1276,7 +1276,7 @@ glabel WM_Wizard_func_1124
 /* 1198 */ nop
 /* 119C */ add.s  $f4, $f4, $f6
 .L11A0:
-/* 11A0 */ lw     $t9, GOT_func_80024108($gp)
+/* 11A0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 11A4 */ mfc1   $a2, $f4
 /* 11A8 */ or     $a3, $zero, $zero
 /* 11AC */ jalr   $t9
@@ -1296,7 +1296,7 @@ glabel WM_Wizard_func_11C8
 /* 11DC */ or     $s0, $a0, $zero
 /* 11E0 */ sw     $ra, 0x1C($sp)
 /* 11E4 */ sw     $gp, 0x18($sp)
-/* 11E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 11E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 11EC */ lw     $t6, 0xB8($s0)
 /* 11F0 */ jalr   $t9
 /* 11F4 */ sw     $t6, 0x3C($sp)
@@ -1317,7 +1317,7 @@ glabel WM_Wizard_func_11C8
 /* 1230 */ xori   $t3, $v1, 0x8
 /* 1234 */ sb     $t3, 0xAF($s0)
 .L1238:
-/* 1238 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1238 */ lw     $t9, GOT_bitTableGet($gp)
 /* 123C */ addiu  $a0, $zero, 0x2FB
 /* 1240 */ jalr   $t9
 /* 1244 */ nop
@@ -1328,7 +1328,7 @@ glabel WM_Wizard_func_11C8
 /* 1258 */ or     $a0, $s0, $zero
 /* 125C */ beq    $t4, $at, .L127C
 /* 1260 */ nop
-/* 1264 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1264 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1268 */ addiu  $a1, $zero, 0x7
 /* 126C */ addiu  $a2, $zero, 0x0
 /* 1270 */ jalr   $t9
@@ -1348,7 +1348,7 @@ glabel WM_Wizard_func_11C8
 /* 12A4 */ nop
 /* 12A8 */ add.s  $f4, $f4, $f6
 .L12AC:
-/* 12AC */ lw     $t9, GOT_func_80024108($gp)
+/* 12AC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 12B0 */ mfc1   $a2, $f4
 /* 12B4 */ or     $a3, $zero, $zero
 /* 12B8 */ jalr   $t9
@@ -1361,7 +1361,7 @@ glabel WM_Wizard_func_11C8
 /* 12D0 */ or     $a0, $s0, $zero
 /* 12D4 */ beq    $t6, $at, .L12F4
 /* 12D8 */ nop
-/* 12DC */ lw     $t9, GOT_func_80023D30($gp)
+/* 12DC */ lw     $t9, GOT_objSetAnim($gp)
 /* 12E0 */ addiu  $a1, $zero, 0x2
 /* 12E4 */ addiu  $a2, $zero, 0x0
 /* 12E8 */ jalr   $t9
@@ -1381,7 +1381,7 @@ glabel WM_Wizard_func_11C8
 /* 131C */ nop
 /* 1320 */ add.s  $f8, $f8, $f10
 .L1324:
-/* 1324 */ lw     $t9, GOT_func_80024108($gp)
+/* 1324 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1328 */ mfc1   $a2, $f8
 /* 132C */ or     $a3, $zero, $zero
 /* 1330 */ jalr   $t9
@@ -1392,13 +1392,13 @@ glabel WM_Wizard_func_11C8
 /* 1340 */ andi   $t7, $t9, 0x1
 /* 1344 */ beql   $t7, $zero, .L13A4
 /* 1348 */ lbu    $t1, 0xAF($s0)
-/* 134C */ lw     $t9, GOT_func_800147EC($gp)
+/* 134C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1350 */ addiu  $a0, $zero, 0x2FB
 /* 1354 */ jalr   $t9
 /* 1358 */ nop
 /* 135C */ bnez   $v0, .L13A0
 /* 1360 */ lw     $gp, 0x18($sp)
-/* 1364 */ lw     $t9, GOT_func_80014670($gp)
+/* 1364 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1368 */ addiu  $a0, $zero, 0x2FB
 /* 136C */ addiu  $a1, $zero, 0x1
 /* 1370 */ jalr   $t9
@@ -1407,7 +1407,7 @@ glabel WM_Wizard_func_11C8
 /* 137C */ lw     $gp, 0x18($sp)
 /* 1380 */ or     $a0, $zero, $zero
 /* 1384 */ sb     $zero, 0x29($t8)
-/* 1388 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1388 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 138C */ ori    $a1, $zero, 0x8000
 /* 1390 */ jalr   $t9
 /* 1394 */ nop
@@ -1438,7 +1438,7 @@ glabel WM_Wizard_func_11C8
 /* 13F0 */ lw     $gp, 0x18($sp)
 /* 13F4 */ bltz   $v0, .L1484
 /* 13F8 */ or     $s0, $v0, $zero
-/* 13FC */ lw     $t9, GOT_func_80014670($gp)
+/* 13FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 1400 */ addiu  $a0, $zero, 0x310
 /* 1404 */ addiu  $a1, $zero, 0x1
 /* 1408 */ jalr   $t9
@@ -1468,7 +1468,7 @@ glabel WM_Wizard_func_11C8
 /* 1468 */ lw     $gp, 0x18($sp)
 /* 146C */ or     $a0, $zero, $zero
 /* 1470 */ ori    $a1, $zero, 0x8000
-/* 1474 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1474 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 1478 */ jalr   $t9
 /* 147C */ nop
 /* 1480 */ lw     $gp, 0x18($sp)

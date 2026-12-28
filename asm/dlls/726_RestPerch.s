@@ -19,17 +19,17 @@ dll_export RestPerch_func_4F4  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import D_8008C950, 0x18
-got_import func_800147EC, 0x1C
+got_import bitTableGet, 0x1C
 got_import func_8002394C, 0x20
-got_import func_80014670, 0x24
-got_import func_80035000, 0x28
-got_import func_80031080, 0x2C
+got_import bitTableSet, 0x24
+got_import objDrawModel, 0x28
+got_import objRemoveFromGroup, 0x2C
 got_import mathRnd, 0x30
 got_import D_8008C958, 0x34
-got_import func_80023914, 0x38
+got_import objGetPlayer, 0x38
 got_import sqrtf, 0x3C
 got_import func_80060B20, 0x40
 dll_gp_relocs
@@ -68,7 +68,7 @@ glabel RestPerch_setup
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ addiu  $a1, $zero, 0x30
 /* 0040 */ sb     $zero, 0x18($v0)
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ sw     $v0, 0x24($sp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
@@ -160,7 +160,7 @@ glabel RestPerch_control
 /* 018C */ b      .L278
 /* 0190 */ swc1   $f4, 0x8($v1)
 .L194:
-/* 0194 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0194 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0198 */ addiu  $a0, $zero, 0x46E
 /* 019C */ sw     $v1, 0x24($sp)
 /* 01A0 */ jalr   $t9
@@ -205,7 +205,7 @@ glabel RestPerch_control
 /* 0238 */ lw     $v1, 0x24($sp)
 /* 023C */ bnez   $v0, .L278
 /* 0240 */ lw     $a2, 0x20($sp)
-/* 0244 */ lw     $t9, GOT_func_80014670($gp)
+/* 0244 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0248 */ lhu    $a1, 0x1A($a2)
 /* 024C */ sw     $a2, 0x20($sp)
 /* 0250 */ sw     $v1, 0x24($sp)
@@ -249,7 +249,7 @@ glabel RestPerch_print
 /* 02CC */ lui    $at, 0x3F80
 /* 02D0 */ beql   $t6, $zero, .L2F4
 /* 02D4 */ lw     $ra, 0x24($sp)
-/* 02D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 02D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02DC */ mtc1   $at, $f18
 /* 02E0 */ sw     $t7, 0x10($sp)
 /* 02E4 */ jalr   $t9
@@ -270,7 +270,7 @@ glabel RestPerch_free
 /* 0310 */ sw     $ra, 0x1C($sp)
 /* 0314 */ sw     $gp, 0x18($sp)
 /* 0318 */ sw     $a1, 0x24($sp)
-/* 031C */ lw     $t9, GOT_func_80031080($gp)
+/* 031C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0320 */ addiu  $a1, $zero, 0x30
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
@@ -323,7 +323,7 @@ glabel RestPerch_func_364
 /* 03C0 */ addiu  $at, $zero, -0x1
 /* 03C4 */ beql   $a0, $at, .L3E4
 /* 03C8 */ addiu  $a2, $zero, 0x1
-/* 03CC */ lw     $t9, GOT_func_80014670($gp)
+/* 03CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 03D0 */ addiu  $a1, $zero, 0x1
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
@@ -429,7 +429,7 @@ glabel RestPerch_func_504
 /* 051C */ sw     $a0, 0x38($sp)
 /* 0520 */ lw     $at, GOT_D_8008C958($gp)
 /* 0524 */ lw     $t6, 0x38($sp)
-/* 0528 */ lw     $t9, GOT_func_80023914($gp)
+/* 0528 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 052C */ lwc1   $f4, 0x0($at)
 /* 0530 */ lui    $at, 0x42F0
 /* 0534 */ mtc1   $at, $f6

@@ -15,16 +15,16 @@ No game data is stored here: you need your own dump.
 ## Progress
 
 <!-- progress -->
-**Overall: 70.19%** `█████████████████░░░░░░░░`
+**Overall: 82.94%** `████████████████████░░░░░`
 
 | Part | Progress | | Done |
 |---|---|---:|---:|
 | Code disassembled | `█████████████████████████` | 100.00% | 3,214,540 / 3,214,540 bytes |
-| Functions named | `█████████████░░░░░░░░░░░░` | 54.89% | 6,026 / 10,978 functions |
-| Functions named (by size) | `███████░░░░░░░░░░░░░░░░░░` | 30.68% | 986,200 / 3,214,540 bytes |
-| Core functions named | `████░░░░░░░░░░░░░░░░░░░░░` | 18.83% | 323 / 1,715 functions |
-| DLL functions named | `███████████████░░░░░░░░░░` | 61.57% | 5,703 / 9,263 functions |
-| DLLs identified | `███████████████████████░░` | 94.22% | 750 / 796 DLLs |
+| Functions named | `██████████████████░░░░░░░` | 72.09% | 7,914 / 10,978 functions |
+| Functions named (by size) | `███████████████░░░░░░░░░░` | 61.91% | 1,990,088 / 3,214,540 bytes |
+| Core functions named | `███████████████████░░░░░░` | 79.36% | 1,361 / 1,715 functions |
+| DLL functions named | `█████████████████░░░░░░░░` | 70.74% | 6,553 / 9,263 functions |
+| DLLs identified | `███████████████████████░░` | 95.98% | 764 / 796 DLLs |
 | Asset files documented | `██████████████████████░░░` | 91.89% | 68 / 74 files |
 
 Overall is a weighted average: code disassembled 30%, functions named (by size) 40%, DLLs identified 15%, asset files documented 15%. Run `make progress` to refresh.

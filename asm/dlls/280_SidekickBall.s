@@ -19,22 +19,22 @@ dll_header_end
 
 dll_got
 got_import bzero, 0x10
-got_import func_80023914, 0x14
+got_import objGetPlayer, 0x14
 got_import gDLL_objcollide, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80031620, 0x20
-got_import func_80014670, 0x24
+got_import objAllocMessages, 0x20
+got_import bitTableSet, 0x24
 got_import D_8008C958, 0x28
-got_import func_800239C0, 0x2C
+got_import objMove, 0x2C
 got_import sqrtf, 0x30
 got_import gDLL_amsfx, 0x34
 got_import gDLL_walkgroups, 0x38
-got_import func_8002674C, 0x3C
-got_import func_80031980, 0x40
+got_import objHitsOn, 0x3C
+got_import objPopMessage, 0x40
 got_import gDLL_animseq, 0x44
-got_import func_8003168C, 0x48
-got_import func_80022338, 0x4C
-got_import func_80035000, 0x50
+got_import objSendMessage, 0x48
+got_import objDelete, 0x4C
+got_import objDrawModel, 0x50
 dll_gp_relocs
     .word SidekickBall_setup
     .word SidekickBall_func_1A4
@@ -80,7 +80,7 @@ glabel SidekickBall_setup
 /* 0058 */ jalr   $t9
 /* 005C */ or     $a0, $s1, $zero
 /* 0060 */ lw     $gp, 0x28($sp)
-/* 0064 */ lw     $t9, GOT_func_80023914($gp)
+/* 0064 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ mtc1   $zero, $f0
@@ -145,14 +145,14 @@ glabel SidekickBall_setup
 /* 0158 */ lw     $gp, 0x28($sp)
 /* 015C */ sb     $zero, 0x257($s1)
 /* 0160 */ or     $a0, $s0, $zero
-/* 0164 */ lw     $t9, GOT_func_80031620($gp)
+/* 0164 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0168 */ addiu  $a1, $zero, 0x1
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x28($sp)
 /* 0178 */ addiu  $a0, $zero, 0x3F8
 /* 017C */ or     $a1, $zero, $zero
-/* 0180 */ lw     $t9, GOT_func_80014670($gp)
+/* 0180 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x28($sp)
@@ -231,7 +231,7 @@ glabel SidekickBall_func_250
 /* 02A0 */ swc1   $f16, 0x28($s0)
 /* 02A4 */ lwc1   $f0, 0x0($v0)
 /* 02A8 */ lwc1   $f6, 0x28($s0)
-/* 02AC */ lw     $t9, GOT_func_800239C0($gp)
+/* 02AC */ lw     $t9, GOT_objMove($gp)
 /* 02B0 */ mul.s  $f4, $f18, $f0
 /* 02B4 */ nop
 /* 02B8 */ mul.s  $f10, $f6, $f0
@@ -516,14 +516,14 @@ glabel SidekickBall_control
 /* 06E0 */ or     $a0, $s4, $zero
 /* 06E4 */ andi   $t7, $t6, 0xFFF7
 /* 06E8 */ sb     $t7, 0xAF($s4)
-/* 06EC */ lw     $t9, GOT_func_8002674C($gp)
+/* 06EC */ lw     $t9, GOT_objHitsOn($gp)
 /* 06F0 */ jalr   $t9
 /* 06F4 */ nop
 /* 06F8 */ lw     $gp, 0x30($sp)
 /* 06FC */ addiu  $t8, $zero, 0x1
 /* 0700 */ sb     $t8, 0x257($s1)
 .L704:
-/* 0704 */ lw     $t9, GOT_func_80031980($gp)
+/* 0704 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0708 */ addiu  $s2, $sp, 0x44
 /* 070C */ or     $a1, $s2, $zero
 /* 0710 */ or     $a0, $s4, $zero
@@ -543,7 +543,7 @@ glabel SidekickBall_control
 /* 0744 */ swc1   $f20, 0x264($s1)
 /* 0748 */ sb     $s3, 0x26C($s1)
 .L74C:
-/* 074C */ lw     $t9, GOT_func_80031980($gp)
+/* 074C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0750 */ or     $a1, $s2, $zero
 /* 0754 */ or     $a2, $zero, $zero
 /* 0758 */ jalr   $t9
@@ -619,13 +619,13 @@ glabel SidekickBall_control
 /* 085C */ jalr   $t9
 /* 0860 */ nop
 /* 0864 */ lw     $gp, 0x30($sp)
-/* 0868 */ lw     $t9, GOT_func_80023914($gp)
+/* 0868 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 086C */ jalr   $t9
 /* 0870 */ nop
 /* 0874 */ lw     $gp, 0x30($sp)
 /* 0878 */ lui    $a1, 0x7
 /* 087C */ ori    $a1, $a1, 0xA
-/* 0880 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0880 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0884 */ or     $a0, $v0, $zero
 /* 0888 */ or     $a2, $s4, $zero
 /* 088C */ jalr   $t9
@@ -648,7 +648,7 @@ glabel SidekickBall_control
 /* 08CC */ nop
 /* 08D0 */ bc1fl  .L8F4
 /* 08D4 */ mtc1   $at, $f16
-/* 08D8 */ lw     $t9, GOT_func_80022338($gp)
+/* 08D8 */ lw     $t9, GOT_objDelete($gp)
 /* 08DC */ or     $a0, $s4, $zero
 /* 08E0 */ jalr   $t9
 /* 08E4 */ nop
@@ -702,7 +702,7 @@ glabel SidekickBall_print
 /* 0980 */ lui    $at, 0x3F80
 /* 0984 */ beql   $t6, $zero, .L9A8
 /* 0988 */ lw     $ra, 0x24($sp)
-/* 098C */ lw     $t9, GOT_func_80035000($gp)
+/* 098C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0990 */ mtc1   $at, $f18
 /* 0994 */ sw     $t7, 0x10($sp)
 /* 0998 */ jalr   $t9
@@ -724,7 +724,7 @@ glabel SidekickBall_free
 /* 09C8 */ sw     $gp, 0x18($sp)
 /* 09CC */ sw     $a0, 0x28($sp)
 /* 09D0 */ sw     $a1, 0x2C($sp)
-/* 09D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 09D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 09D8 */ jalr   $t9
 /* 09DC */ nop
 /* 09E0 */ lw     $gp, 0x18($sp)
@@ -751,7 +751,7 @@ glabel SidekickBall_free
 /* 0A34 */ nop
 /* 0A38 */ lw     $gp, 0x18($sp)
 .LA3C:
-/* 0A3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0A3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A40 */ addiu  $a0, $zero, 0x3F8
 /* 0A44 */ addiu  $a1, $zero, 0x1
 /* 0A48 */ jalr   $t9

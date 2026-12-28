@@ -15,25 +15,25 @@ dll_export SC_totembond_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import func_8002394C, 0x14
-got_import func_800147EC, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableGet, 0x18
+got_import bitTableSet, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import D_8008C958, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import gDLL_animseq, 0x2C
-got_import func_800233F4, 0x30
+got_import objNewPlacement, 0x30
 got_import sinCosF_A, 0x34
 got_import sinCosF_B, 0x38
-got_import func_800213EC, 0x3C
+got_import objCreate, 0x3C
 got_import func_800267A4, 0x40
 got_import func_80048498, 0x44
 got_import gDLL_gameplay, 0x48
 got_import gDLL_camcontrol, 0x4C
-got_import func_8002674C, 0x50
+got_import objHitsOn, 0x50
 got_import mathRnd, 0x54
-got_import func_80021150, 0x58
+got_import objGetList, 0x58
 dll_gp_relocs
     .word SC_totembond_setup
     .word SC_totembond_control
@@ -95,7 +95,7 @@ glabel SC_totembond_control
 /* 0080 */ sw     $ra, 0x34($sp)
 /* 0084 */ sw     $gp, 0x30($sp)
 /* 0088 */ sw     $s0, 0x28($sp)
-/* 008C */ lw     $t9, GOT_func_80023914($gp)
+/* 008C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0090 */ lw     $s0, 0xB8($s1)
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
@@ -145,12 +145,12 @@ glabel SC_totembond_control
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x30($sp)
 /* 0148 */ addiu  $a0, $zero, 0x64C
-/* 014C */ lw     $t9, GOT_func_800147EC($gp)
+/* 014C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ beqz   $v0, .L1E0
 /* 015C */ lw     $gp, 0x30($sp)
-/* 0160 */ lw     $t9, GOT_func_80014670($gp)
+/* 0160 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0164 */ addiu  $a0, $zero, 0x64C
 /* 0168 */ or     $a1, $zero, $zero
 /* 016C */ jalr   $t9
@@ -220,7 +220,7 @@ glabel SC_totembond_control
 /* 025C */ addiu  $t5, $t5, %lo(data_0)
 /* 0260 */ addu   $t9, $t4, $t5
 /* 0264 */ lhu    $a0, 0x0($t9)
-/* 0268 */ lw     $t9, GOT_func_80014670($gp)
+/* 0268 */ lw     $t9, GOT_bitTableSet($gp)
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x30($sp)
@@ -263,7 +263,7 @@ glabel SC_totembond_print
 /* 02E4 */ lui    $at, 0x3F80
 /* 02E8 */ beql   $t6, $zero, .L30C
 /* 02EC */ lw     $ra, 0x24($sp)
-/* 02F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02F4 */ mtc1   $at, $f18
 /* 02F8 */ sw     $t7, 0x10($sp)
 /* 02FC */ jalr   $t9
@@ -443,7 +443,7 @@ glabel SC_totembond_func_510
 /* 0560 */ addiu  $s6, $zero, 0x1
 /* 0564 */ ori    $fp, $zero, 0x8000
 .L568:
-/* 0568 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0568 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 056C */ lw     $s2, 0x4C($s3)
 /* 0570 */ addiu  $a0, $zero, 0x38
 /* 0574 */ jalr   $t9
@@ -508,7 +508,7 @@ glabel SC_totembond_func_510
 /* 0660 */ addu   $t6, $t5, $fp
 /* 0664 */ sra    $t7, $t6, 8
 /* 0668 */ sb     $t7, 0x2A($s1)
-/* 066C */ lw     $t9, GOT_func_800233F4($gp)
+/* 066C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
 /* 0678 */ lh     $t9, 0x0($s3)
@@ -568,14 +568,14 @@ glabel SC_totembond_func_510
 /* 0750 */ addu   $t6, $t5, $fp
 /* 0754 */ sra    $t7, $t6, 8
 /* 0758 */ sb     $t7, 0x1F($s0)
-/* 075C */ lw     $t9, GOT_func_800213EC($gp)
+/* 075C */ lw     $t9, GOT_objCreate($gp)
 /* 0760 */ sw     $zero, 0x10($sp)
 /* 0764 */ jalr   $t9
 /* 0768 */ nop
 /* 076C */ lw     $gp, 0x44($sp)
 /* 0770 */ or     $a0, $s0, $zero
 /* 0774 */ addiu  $a1, $zero, 0x5
-/* 0778 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0778 */ lw     $t9, GOT_objCreate($gp)
 /* 077C */ addiu  $a2, $zero, -0x1
 /* 0780 */ addiu  $a3, $zero, -0x1
 /* 0784 */ jalr   $t9
@@ -658,7 +658,7 @@ glabel SC_totembond_func_7F8
 /* 08A4 */ lh     $t2, 0x2($s0)
 /* 08A8 */ addiu  $a1, $zero, 0x1
 /* 08AC */ lw     $t4, GOT_data($gp)
-/* 08B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 08B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08B4 */ sll    $t3, $t2, 1
 /* 08B8 */ addiu  $t4, $t4, %lo(data_0)
 /* 08BC */ addu   $t5, $t3, $t4
@@ -674,11 +674,11 @@ glabel SC_totembond_func_7F8
 /* 08E4 */ sb     $t8, 0x0($s0)
 /* 08E8 */ ori    $t0, $t8, 0x2
 /* 08EC */ sb     $t0, 0x0($s0)
-/* 08F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 08F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08F4 */ jalr   $t9
 /* 08F8 */ nop
 /* 08FC */ lw     $gp, 0x18($sp)
-/* 0900 */ lw     $t9, GOT_func_80023914($gp)
+/* 0900 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0904 */ jalr   $t9
 /* 0908 */ nop
 /* 090C */ lw     $gp, 0x18($sp)
@@ -712,7 +712,7 @@ glabel SC_totembond_func_960
 /* 0974 */ sw     $gp, 0x28($sp)
 /* 0978 */ sw     $a0, 0x38($sp)
 /* 097C */ sw     $a1, 0x3C($sp)
-/* 0980 */ lw     $t9, GOT_func_80023914($gp)
+/* 0980 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0984 */ jalr   $t9
 /* 0988 */ nop
 /* 098C */ lw     $gp, 0x28($sp)
@@ -752,7 +752,7 @@ glabel SC_totembond_func_960
 /* 0A14 */ nop
 /* 0A18 */ lw     $gp, 0x28($sp)
 /* 0A1C */ lw     $a0, 0x38($sp)
-/* 0A20 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0A20 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop
 /* 0A2C */ lw     $t5, 0x3C($sp)
@@ -761,7 +761,7 @@ glabel SC_totembond_func_960
 /* 0A38 */ andi   $t7, $t6, 0x4
 /* 0A3C */ beql   $t7, $zero, .LA60
 /* 0A40 */ lw     $t8, 0x3C($sp)
-/* 0A44 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A44 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A48 */ addiu  $a0, $zero, 0x2BC
 /* 0A4C */ addiu  $a1, $zero, 0x1
 /* 0A50 */ jalr   $t9
@@ -793,7 +793,7 @@ glabel SC_totembond_func_A70
 /* 0AAC */ addiu  $s3, $sp, 0x44
 /* 0AB0 */ addiu  $s2, $s2, %lo(data_8)
 .LAB4:
-/* 0AB4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0AB4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0AB8 */ sll    $t6, $s0, 1
 /* 0ABC */ addu   $t7, $s2, $t6
 /* 0AC0 */ jalr   $t9
@@ -829,7 +829,7 @@ glabel SC_totembond_func_A70
 /* 0B30 */ bne    $s0, $a2, .LB58
 /* 0B34 */ sll    $t3, $a2, 1
 /* 0B38 */ lw     $t4, GOT_data($gp)
-/* 0B3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B40 */ addiu  $a1, $zero, 0x1
 /* 0B44 */ addiu  $t4, $t4, %lo(data_0)
 /* 0B48 */ addu   $t5, $t3, $t4
@@ -858,7 +858,7 @@ glabel SC_totembond_func_B80
 /* 0B94 */ sw     $gp, 0x18($sp)
 /* 0B98 */ sw     $a1, 0x3C($sp)
 /* 0B9C */ or     $a3, $a0, $zero
-/* 0BA0 */ lw     $t9, GOT_func_80021150($gp)
+/* 0BA0 */ lw     $t9, GOT_objGetList($gp)
 /* 0BA4 */ addiu  $a0, $sp, 0x30
 /* 0BA8 */ addiu  $a1, $sp, 0x2C
 /* 0BAC */ jalr   $t9

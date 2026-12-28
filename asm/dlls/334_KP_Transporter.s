@@ -15,29 +15,29 @@ dll_export KP_Transporter_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80014670, 0x18
-got_import func_800013BC, 0x1C
-got_import func_80023914, 0x20
-got_import func_80016298, 0x24
+got_import bitTableSet, 0x18
+got_import camEnableShakeOffset, 0x1C
+got_import objGetPlayer, 0x20
+got_import vec3fDistanceXZ, 0x24
 got_import dllLoad, 0x28
 got_import D_800B4A5E, 0x2C
 got_import D_80092A78, 0x30
-got_import func_8001125C, 0x34
-got_import func_80000860, 0x38
+got_import joyMaskButtons, 0x34
+got_import envFxActionStart, 0x38
 got_import mathRnd, 0x3C
 got_import D_8008C950, 0x40
-got_import func_80003800, 0x44
+got_import camGetView, 0x44
 got_import sqrtf, 0x48
 got_import gDLL_partfx, 0x4C
-got_import func_80003B70, 0x50
+got_import camSetShake, 0x50
 got_import D_8008C958, 0x54
 got_import gDLL_amsfx, 0x58
 got_import dllFree, 0x5C
 got_import D_80092A7C, 0x60
-got_import func_8004D1D4, 0x64
-got_import func_80036438, 0x68
+got_import mapWarp, 0x64
+got_import objUpdateDefPoints, 0x68
 got_import gDLL_expgfx, 0x6C
 dll_gp_relocs
     .word KP_Transporter_setup
@@ -122,7 +122,7 @@ glabel KP_Transporter_control
 /* 00F4 */ andi   $t8, $t7, 0x4
 /* 00F8 */ beqz   $t8, .L15C
 /* 00FC */ nop
-/* 0100 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0100 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0104 */ addiu  $a0, $zero, 0x912
 /* 0108 */ jalr   $t9
 /* 010C */ nop
@@ -140,23 +140,23 @@ glabel KP_Transporter_control
 /* 013C */ lw     $gp, 0x30($sp)
 /* 0140 */ addiu  $a0, $zero, 0x912
 /* 0144 */ addiu  $a1, $zero, 0x1
-/* 0148 */ lw     $t9, GOT_func_80014670($gp)
+/* 0148 */ lw     $t9, GOT_bitTableSet($gp)
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ b      .LBE8
 /* 0158 */ lw     $gp, 0x30($sp)
 .L15C:
-/* 015C */ lw     $t9, GOT_func_800013BC($gp)
+/* 015C */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 0160 */ jalr   $t9
 /* 0164 */ nop
 /* 0168 */ lw     $gp, 0x30($sp)
-/* 016C */ lw     $t9, GOT_func_80023914($gp)
+/* 016C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
 /* 0178 */ lw     $gp, 0x30($sp)
 /* 017C */ beqz   $v0, .LBE8
 /* 0180 */ or     $s2, $v0, $zero
-/* 0184 */ lw     $t9, GOT_func_80016298($gp)
+/* 0184 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0188 */ addiu  $a0, $v0, 0x18
 /* 018C */ addiu  $a1, $s1, 0x18
 /* 0190 */ jalr   $t9
@@ -239,7 +239,7 @@ glabel KP_Transporter_control
 /* 02B4 */ addiu  $at, $zero, -0x1
 /* 02B8 */ beql   $a0, $at, .L2D8
 /* 02BC */ lbu    $t4, 0xAF($s1)
-/* 02C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ beqz   $v0, .L3B4
@@ -249,7 +249,7 @@ glabel KP_Transporter_control
 /* 02D8 */ andi   $t5, $t4, 0x1
 /* 02DC */ beql   $t5, $zero, .L3B8
 /* 02E0 */ lw     $t4, 0x44($sp)
-/* 02E4 */ lw     $t9, GOT_func_8001125C($gp)
+/* 02E4 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 02E8 */ or     $a0, $zero, $zero
 /* 02EC */ ori    $a1, $zero, 0x8000
 /* 02F0 */ jalr   $t9
@@ -257,7 +257,7 @@ glabel KP_Transporter_control
 /* 02F8 */ lw     $gp, 0x30($sp)
 /* 02FC */ or     $a0, $s1, $zero
 /* 0300 */ or     $a1, $s1, $zero
-/* 0304 */ lw     $t9, GOT_func_80000860($gp)
+/* 0304 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0308 */ addiu  $a2, $zero, 0xBB
 /* 030C */ or     $a3, $zero, $zero
 /* 0310 */ jalr   $t9
@@ -310,7 +310,7 @@ glabel KP_Transporter_control
 /* 03BC */ lh     $a0, 0x20($t4)
 /* 03C0 */ beq    $a0, $at, .L3DC
 /* 03C4 */ nop
-/* 03C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ beqz   $v0, .L444
@@ -400,7 +400,7 @@ glabel KP_Transporter_control
 /* 0514 */ lw     $gp, 0x30($sp)
 /* 0518 */ sh     $t5, 0x18($s0)
 .L51C:
-/* 051C */ lw     $t9, GOT_func_80003800($gp)
+/* 051C */ lw     $t9, GOT_camGetView($gp)
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ lwc1   $f6, 0x18($s1)
@@ -503,7 +503,7 @@ glabel KP_Transporter_control
 /* 06A0 */ mtc1   $v0, $f18
 /* 06A4 */ lw     $at, GOT_ro($gp)
 /* 06A8 */ cvt.s.w $f6, $f18
-/* 06AC */ lw     $t9, GOT_func_80003B70($gp)
+/* 06AC */ lw     $t9, GOT_camSetShake($gp)
 /* 06B0 */ lwc1   $f10, %lo(ro_4)($at)
 /* 06B4 */ mul.s  $f12, $f6, $f10
 /* 06B8 */ jalr   $t9
@@ -526,7 +526,7 @@ glabel KP_Transporter_control
 /* 06F8 */ mtc1   $v0, $f4
 /* 06FC */ lw     $at, GOT_ro($gp)
 /* 0700 */ cvt.s.w $f8, $f4
-/* 0704 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0704 */ lw     $t9, GOT_camSetShake($gp)
 /* 0708 */ lwc1   $f18, %lo(ro_8)($at)
 /* 070C */ mul.s  $f12, $f8, $f18
 /* 0710 */ jalr   $t9
@@ -586,7 +586,7 @@ glabel KP_Transporter_control
 /* 07DC */ bnez   $t8, .L890
 /* 07E0 */ nop
 /* 07E4 */ lwc1   $f10, 0x18($s2)
-/* 07E8 */ lw     $t9, GOT_func_80003B70($gp)
+/* 07E8 */ lw     $t9, GOT_camSetShake($gp)
 /* 07EC */ lui    $at, 0x4100
 /* 07F0 */ swc1   $f10, 0x54($sp)
 /* 07F4 */ lwc1   $f4, 0x1C($s2)
@@ -656,7 +656,7 @@ glabel KP_Transporter_control
 /* 08EC */ lbu    $t0, 0x25($s0)
 /* 08F0 */ beqz   $t0, .L9E4
 /* 08F4 */ nop
-/* 08F8 */ lw     $t9, GOT_func_80003B70($gp)
+/* 08F8 */ lw     $t9, GOT_camSetShake($gp)
 /* 08FC */ lui    $at, 0x4100
 /* 0900 */ mtc1   $at, $f12
 /* 0904 */ jalr   $t9
@@ -801,7 +801,7 @@ glabel KP_Transporter_control
 /* 0B18 */ lh     $t5, 0x22($s0)
 /* 0B1C */ bgtzl  $t5, .LB44
 /* 0B20 */ lh     $v0, 0x20($s0)
-/* 0B24 */ lw     $t9, GOT_func_80000860($gp)
+/* 0B24 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0B28 */ lw     $a2, GOT_D_80092A7C($gp)
 /* 0B2C */ or     $a3, $zero, $zero
 /* 0B30 */ jalr   $t9
@@ -822,7 +822,7 @@ glabel KP_Transporter_control
 /* 0B68 */ lh     $t0, 0x20($s0)
 /* 0B6C */ bgtz   $t0, .LB94
 /* 0B70 */ nop
-/* 0B74 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0B74 */ lw     $t9, GOT_mapWarp($gp)
 /* 0B78 */ lw     $t6, 0x44($sp)
 /* 0B7C */ or     $a1, $zero, $zero
 /* 0B80 */ jalr   $t9
@@ -877,7 +877,7 @@ glabel KP_Transporter_update
 /* 0C24 */ lh     $a2, 0x20($v0)
 /* 0C28 */ beql   $a2, $at, .LC64
 /* 0C2C */ lbu    $t8, 0xAF($a1)
-/* 0C30 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C30 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C34 */ or     $a0, $a2, $zero
 /* 0C38 */ sw     $a1, 0x20($sp)
 /* 0C3C */ jalr   $t9
@@ -899,7 +899,7 @@ glabel KP_Transporter_update
 /* 0C70 */ lw     $t0, 0x74($a1)
 /* 0C74 */ beql   $t0, $zero, .LC94
 /* 0C78 */ lw     $ra, 0x1C($sp)
-/* 0C7C */ lw     $t9, GOT_func_80036438($gp)
+/* 0C7C */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 0C80 */ or     $a0, $a1, $zero
 /* 0C84 */ jalr   $t9
 /* 0C88 */ nop

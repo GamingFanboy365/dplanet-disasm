@@ -15,13 +15,13 @@ dll_export DR_Platform_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80014670, 0x24
-got_import func_800037D8, 0x28
+got_import objDrawModel, 0x20
+got_import bitTableSet, 0x24
+got_import camGetActive, 0x28
 dll_gp_relocs
     .word DR_Platform_setup
     .word DR_Platform_control
@@ -99,7 +99,7 @@ glabel DR_Platform_setup
 /* 00DC */ lh     $a0, 0x1A($a1)
 /* 00E0 */ beql   $a0, $at, .L10C
 /* 00E4 */ sb     $zero, 0xC($v1)
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ sw     $v1, 0x24($sp)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -219,7 +219,7 @@ glabel DR_Platform_print
 /* 0288 */ lui    $at, 0x3F80
 /* 028C */ beql   $t6, $zero, .L2B0
 /* 0290 */ lw     $ra, 0x24($sp)
-/* 0294 */ lw     $t9, GOT_func_80035000($gp)
+/* 0294 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0298 */ mtc1   $at, $f18
 /* 029C */ sw     $t7, 0x10($sp)
 /* 02A0 */ jalr   $t9
@@ -270,7 +270,7 @@ glabel DR_Platform_func_2F0
 /* 0324 */ sw     $s1, 0x1C($sp)
 /* 0328 */ sw     $a1, 0x3C($sp)
 /* 032C */ sw     $a3, 0x44($sp)
-/* 0330 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0330 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0334 */ lw     $s2, 0xB8($s0)
 /* 0338 */ lw     $s3, 0x4C($s0)
 /* 033C */ jalr   $t9
@@ -302,7 +302,7 @@ glabel DR_Platform_func_2F0
 /* 0398 */ addiu  $at, $zero, 0x1
 /* 039C */ bnez   $v1, .L40C
 /* 03A0 */ nop
-/* 03A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03A8 */ lh     $a0, 0x18($s3)
 /* 03AC */ jalr   $t9
 /* 03B0 */ nop
@@ -312,7 +312,7 @@ glabel DR_Platform_func_2F0
 /* 03C0 */ addiu  $s4, $zero, -0x1
 /* 03C4 */ beq    $s4, $a0, .L3E0
 /* 03C8 */ nop
-/* 03CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ beqz   $v0, .L404
@@ -333,7 +333,7 @@ glabel DR_Platform_func_2F0
 .L40C:
 /* 040C */ bnel   $v1, $at, .L438
 /* 0410 */ lbu    $v1, 0xC($s2)
-/* 0414 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0414 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0418 */ lh     $a0, 0x18($s3)
 /* 041C */ jalr   $t9
 /* 0420 */ nop
@@ -365,7 +365,7 @@ glabel DR_Platform_func_2F0
 /* 047C */ lh     $a0, 0x1A($s3)
 /* 0480 */ beql   $s4, $a0, .L4A0
 /* 0484 */ lbu    $t8, 0x98($s5)
-/* 0488 */ lw     $t9, GOT_func_80014670($gp)
+/* 0488 */ lw     $t9, GOT_bitTableSet($gp)
 /* 048C */ addiu  $a1, $zero, 0x1
 /* 0490 */ jalr   $t9
 /* 0494 */ nop
@@ -405,7 +405,7 @@ glabel DR_Platform_func_2F0
 /* 0510 */ lh     $a0, 0x1A($s3)
 /* 0514 */ beql   $s4, $a0, .L534
 /* 0518 */ lbu    $t1, 0x98($s5)
-/* 051C */ lw     $t9, GOT_func_80014670($gp)
+/* 051C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0520 */ or     $a1, $zero, $zero
 /* 0524 */ jalr   $t9
 /* 0528 */ nop
@@ -448,7 +448,7 @@ glabel DR_Platform_func_590
 /* 05A0 */ sw     $ra, 0x1C($sp)
 /* 05A4 */ sw     $gp, 0x18($sp)
 /* 05A8 */ or     $a2, $a1, $zero
-/* 05AC */ lw     $t9, GOT_func_800037D8($gp)
+/* 05AC */ lw     $t9, GOT_camGetActive($gp)
 /* 05B0 */ sw     $a0, 0x20($sp)
 /* 05B4 */ sw     $a2, 0x24($sp)
 /* 05B8 */ jalr   $t9
@@ -474,14 +474,14 @@ glabel DR_Platform_func_590
 /* 0608 */ addiu  $at, $zero, -0x1
 /* 060C */ beql   $a0, $at, .L6A4
 /* 0610 */ lw     $ra, 0x1C($sp)
-/* 0614 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0614 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0618 */ sw     $a2, 0x24($sp)
 /* 061C */ jalr   $t9
 /* 0620 */ nop
 /* 0624 */ lw     $a2, 0x24($sp)
 /* 0628 */ lw     $gp, 0x18($sp)
 /* 062C */ lbu    $t7, 0x29($a2)
-/* 0630 */ lw     $t9, GOT_func_80014670($gp)
+/* 0630 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0634 */ lh     $a0, 0x24($a2)
 /* 0638 */ xor    $a1, $v0, $t7
 /* 063C */ andi   $t8, $a1, 0xFF
@@ -494,7 +494,7 @@ glabel DR_Platform_func_590
 /* 0654 */ addiu  $at, $zero, -0x1
 /* 0658 */ beql   $a0, $at, .L6A4
 /* 065C */ lw     $ra, 0x1C($sp)
-/* 0660 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0660 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0664 */ sw     $a2, 0x24($sp)
 /* 0668 */ jalr   $t9
 /* 066C */ nop
@@ -504,7 +504,7 @@ glabel DR_Platform_func_590
 /* 067C */ lbu    $t0, 0x29($a2)
 /* 0680 */ lh     $a0, 0x26($a2)
 /* 0684 */ xor    $a1, $t9, $t0
-/* 0688 */ lw     $t9, GOT_func_80014670($gp)
+/* 0688 */ lw     $t9, GOT_bitTableSet($gp)
 /* 068C */ andi   $t1, $a1, 0xFF
 /* 0690 */ or     $a1, $t1, $zero
 /* 0694 */ jalr   $t9

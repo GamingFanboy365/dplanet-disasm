@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8007BA70
+/* Arc cosine as a float, from the integer table. */
+glabel amAcos
     /* 7C670 8007BA70 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7C674 8007BA74 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7C678 8007BA78 E7AC0020 */  swc1       $f12, 0x20($sp)
@@ -41,7 +42,7 @@ glabel func_8007BA70
     /* 7C6E4 8007BAE4 00000000 */  nop
     /* 7C6E8 8007BAE8 A7B9001E */  sh         $t9, 0x1E($sp)
   .L8007BAEC:
-    /* 7C6EC 8007BAEC 0C01F0FC */  jal        func_8007C3F0
+    /* 7C6EC 8007BAEC 0C01F0FC */  jal        acoss
     /* 7C6F0 8007BAF0 87A4001E */   lh        $a0, 0x1E($sp)
     /* 7C6F4 8007BAF4 A7A2001C */  sh         $v0, 0x1C($sp)
     /* 7C6F8 8007BAF8 97A8001C */  lhu        $t0, 0x1C($sp)
@@ -67,9 +68,10 @@ glabel func_8007BA70
     /* 7C740 8007BB40 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7C744 8007BB44 03E00008 */  jr         $ra
     /* 7C748 8007BB48 00000000 */   nop
-endlabel func_8007BA70
+endlabel amAcos
 
-glabel func_8007BB4C
+/* Arc sine as a float, from the integer table. */
+glabel amAsin
     /* 7C74C 8007BB4C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 7C750 8007BB50 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7C754 8007BB54 E7AC0020 */  swc1       $f12, 0x20($sp)
@@ -104,7 +106,7 @@ glabel func_8007BB4C
     /* 7C7C0 8007BBC0 00000000 */  nop
     /* 7C7C4 8007BBC4 A7B9001E */  sh         $t9, 0x1E($sp)
   .L8007BBC8:
-    /* 7C7C8 8007BBC8 0C01F11A */  jal        func_8007C468
+    /* 7C7C8 8007BBC8 0C01F11A */  jal        asins
     /* 7C7CC 8007BBCC 87A4001E */   lh        $a0, 0x1E($sp)
     /* 7C7D0 8007BBD0 A7A2001C */  sh         $v0, 0x1C($sp)
     /* 7C7D4 8007BBD4 87A8001C */  lh         $t0, 0x1C($sp)
@@ -124,7 +126,7 @@ glabel func_8007BB4C
     /* 7C808 8007BC08 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 7C80C 8007BC0C 03E00008 */  jr         $ra
     /* 7C810 8007BC10 00000000 */   nop
-endlabel func_8007BB4C
+endlabel amAsin
     /* 7C814 8007BC14 00000000 */  nop
     /* 7C818 8007BC18 00000000 */  nop
     /* 7C81C 8007BC1C 00000000 */  nop

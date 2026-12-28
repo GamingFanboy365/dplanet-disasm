@@ -18,9 +18,9 @@ dll_got
 got_import func_80023A00, 0x10
 got_import gDLL_animseq, 0x14
 got_import D_8008C954, 0x18
-got_import func_80021150, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031F6C, 0x24
+got_import objGetList, 0x1C
+got_import objDrawModel, 0x20
+got_import objGetAttachPoint, 0x24
 got_import gDLL_partfx, 0x28
 got_import gDLL_waterfx, 0x2C
 got_import mathRnd, 0x30
@@ -192,7 +192,7 @@ glabel SC_animlightfoo_control
 /* 0228 */ addiu  $a0, $sp, 0x4C
 /* 022C */ bne    $t3, $t4, .L330
 /* 0230 */ addiu  $a1, $sp, 0x30
-/* 0234 */ lw     $t9, GOT_func_80021150($gp)
+/* 0234 */ lw     $t9, GOT_objGetList($gp)
 /* 0238 */ lb     $s0, 0x63($a3)
 /* 023C */ sw     $zero, 0x38($sp)
 /* 0240 */ sw     $a3, 0x34($sp)
@@ -350,7 +350,7 @@ glabel SC_animlightfoo_print
 /* 0448 */ lui    $at, 0x3F80
 /* 044C */ beql   $t6, $zero, .L7FC
 /* 0450 */ lw     $ra, 0x54($sp)
-/* 0454 */ lw     $t9, GOT_func_80035000($gp)
+/* 0454 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0458 */ mtc1   $at, $f4
 /* 045C */ or     $a0, $s2, $zero
 /* 0460 */ sw     $t7, 0x10($sp)
@@ -367,7 +367,7 @@ glabel SC_animlightfoo_print
 /* 048C */ lw     $a3, GOT_bss($gp)
 /* 0490 */ addiu  $t9, $t9, %lo(bss_14)
 /* 0494 */ sw     $t9, 0x10($sp)
-/* 0498 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0498 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 049C */ sw     $zero, 0x14($sp)
 /* 04A0 */ addiu  $a2, $a2, %lo(bss_C)
 /* 04A4 */ jalr   $t9

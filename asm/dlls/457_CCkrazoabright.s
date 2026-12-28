@@ -15,14 +15,14 @@ dll_export CCkrazoabright_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
 got_import D_8008C958, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_8004454C, 0x24
-got_import func_80044BB0, 0x28
-got_import func_8004A284, 0x2C
+got_import trackFindBlock, 0x24
+got_import trackGetBlockByIndex, 0x28
+got_import blockFindShapeByTag, 0x2C
 got_import func_8004A2CC, 0x30
 dll_gp_relocs
     .word CCkrazoabright_setup
@@ -74,7 +74,7 @@ glabel CCkrazoabright_setup
 /* 0060 */ sw     $t6, 0xBC($a1)
 /* 0064 */ ori    $t8, $t7, 0x2000
 /* 0068 */ sh     $t8, 0xB0($a1)
-/* 006C */ lw     $t9, GOT_func_800147EC($gp)
+/* 006C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0070 */ sw     $v1, 0x24($sp)
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
@@ -110,7 +110,7 @@ glabel CCkrazoabright_control
 /* 00DC */ lbu    $v1, 0x9($s0)
 /* 00E0 */ bnel   $v1, $zero, .L1C4
 /* 00E4 */ addiu  $at, $zero, 0x1
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ addiu  $a0, $zero, 0x3AC
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -126,7 +126,7 @@ glabel CCkrazoabright_control
 /* 011C */ b      .L1C0
 /* 0120 */ lbu    $v1, 0x9($s0)
 .L124:
-/* 0124 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0124 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0128 */ addiu  $a0, $zero, 0x4D6
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -142,7 +142,7 @@ glabel CCkrazoabright_control
 /* 0158 */ b      .L1C0
 /* 015C */ lbu    $v1, 0x9($s0)
 .L160:
-/* 0160 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0160 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0164 */ addiu  $a0, $zero, 0x393
 /* 0168 */ jalr   $t9
 /* 016C */ nop
@@ -296,7 +296,7 @@ glabel CCkrazoabright_func_2F8
 /* 0388 */ addiu  $s1, $sp, 0x3C
 /* 038C */ addiu  $s2, $s2, %lo(data_38)
 .L390:
-/* 0390 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0390 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0394 */ sll    $t1, $s0, 1
 /* 0398 */ addu   $t2, $s2, $t1
 /* 039C */ jalr   $t9
@@ -360,7 +360,7 @@ glabel CCkrazoabright_func_420
 /* 0474 */ nop
 /* 0478 */ bc1fl  .L718
 /* 047C */ lw     $ra, 0x1C($sp)
-/* 0480 */ lw     $t9, GOT_func_80014670($gp)
+/* 0480 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0484 */ addiu  $a0, $zero, 0x636
 /* 0488 */ or     $a1, $zero, $zero
 /* 048C */ jalr   $t9
@@ -368,50 +368,50 @@ glabel CCkrazoabright_func_420
 /* 0494 */ lw     $gp, 0x18($sp)
 /* 0498 */ addiu  $a0, $zero, 0x4D7
 /* 049C */ or     $a1, $zero, $zero
-/* 04A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 04A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
 /* 04AC */ lw     $gp, 0x18($sp)
 /* 04B0 */ addiu  $a0, $zero, 0x638
 /* 04B4 */ or     $a1, $zero, $zero
-/* 04B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 04B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
 /* 04C4 */ lw     $gp, 0x18($sp)
 /* 04C8 */ addiu  $a0, $zero, 0x3F4
 /* 04CC */ or     $a1, $zero, $zero
-/* 04D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 04D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ lw     $gp, 0x18($sp)
 /* 04E0 */ addiu  $a0, $zero, 0x4D5
 /* 04E4 */ or     $a1, $zero, $zero
-/* 04E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 04E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ lw     $gp, 0x18($sp)
 /* 04F8 */ addiu  $a0, $zero, 0x3F5
 /* 04FC */ or     $a1, $zero, $zero
-/* 0500 */ lw     $t9, GOT_func_80014670($gp)
+/* 0500 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0504 */ jalr   $t9
 /* 0508 */ nop
 /* 050C */ lw     $gp, 0x18($sp)
 /* 0510 */ addiu  $a0, $zero, 0x637
 /* 0514 */ or     $a1, $zero, $zero
-/* 0518 */ lw     $t9, GOT_func_80014670($gp)
+/* 0518 */ lw     $t9, GOT_bitTableSet($gp)
 /* 051C */ jalr   $t9
 /* 0520 */ nop
 /* 0524 */ lw     $gp, 0x18($sp)
 /* 0528 */ addiu  $a0, $zero, 0x4D8
 /* 052C */ or     $a1, $zero, $zero
-/* 0530 */ lw     $t9, GOT_func_80014670($gp)
+/* 0530 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0534 */ jalr   $t9
 /* 0538 */ nop
 /* 053C */ lw     $gp, 0x18($sp)
 /* 0540 */ b      .L714
 /* 0544 */ sb     $zero, 0x8($s0)
 .L548:
-/* 0548 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0548 */ lw     $t9, GOT_bitTableGet($gp)
 /* 054C */ addiu  $a0, $zero, 0x4D7
 /* 0550 */ jalr   $t9
 /* 0554 */ nop
@@ -430,7 +430,7 @@ glabel CCkrazoabright_func_420
 /* 0588 */ b      .L64C
 /* 058C */ sb     $t3, 0x8($s0)
 .L590:
-/* 0590 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0590 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0594 */ addiu  $a0, $zero, 0x3F4
 /* 0598 */ jalr   $t9
 /* 059C */ nop
@@ -449,7 +449,7 @@ glabel CCkrazoabright_func_420
 /* 05D0 */ b      .L64C
 /* 05D4 */ sb     $t0, 0x8($s0)
 .L5D8:
-/* 05D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05DC */ addiu  $a0, $zero, 0x3F5
 /* 05E0 */ jalr   $t9
 /* 05E4 */ nop
@@ -465,7 +465,7 @@ glabel CCkrazoabright_func_420
 /* 060C */ b      .L64C
 /* 0610 */ sb     $t5, 0x8($s0)
 .L614:
-/* 0614 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0614 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0618 */ addiu  $a0, $zero, 0x4D8
 /* 061C */ jalr   $t9
 /* 0620 */ nop
@@ -561,19 +561,19 @@ glabel CCkrazoabright_func_728
 /* 0768 */ nop
 /* 076C */ beqz   $v0, .L7F8
 /* 0770 */ lw     $gp, 0x18($sp)
-/* 0774 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0774 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0778 */ addiu  $a0, $zero, 0x41E
 /* 077C */ jalr   $t9
 /* 0780 */ nop
 /* 0784 */ beqz   $v0, .L7F8
 /* 0788 */ lw     $gp, 0x18($sp)
-/* 078C */ lw     $t9, GOT_func_800147EC($gp)
+/* 078C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0790 */ addiu  $a0, $zero, 0x604
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
 /* 079C */ beqz   $v0, .L7F8
 /* 07A0 */ lw     $gp, 0x18($sp)
-/* 07A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 07A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07A8 */ addiu  $a0, $zero, 0x4D6
 /* 07AC */ addiu  $a1, $zero, 0x1
 /* 07B0 */ jalr   $t9
@@ -663,7 +663,7 @@ glabel CCkrazoabright_func_808
 /* 08EC */ lbu    $t2, 0x10($s0)
 /* 08F0 */ beql   $t2, $zero, .L954
 /* 08F4 */ lbu    $v0, 0xA($s0)
-/* 08F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 08F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 08FC */ sll    $t3, $s1, 1
 /* 0900 */ addu   $t4, $s4, $t3
 /* 0904 */ jalr   $t9
@@ -677,7 +677,7 @@ glabel CCkrazoabright_func_808
 .L924:
 /* 0924 */ bnel   $t5, $zero, .L954
 /* 0928 */ lbu    $v0, 0xA($s0)
-/* 092C */ lw     $t9, GOT_func_800147EC($gp)
+/* 092C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0930 */ sll    $t6, $s1, 1
 /* 0934 */ addu   $t7, $s4, $t6
 /* 0938 */ jalr   $t9
@@ -813,7 +813,7 @@ glabel CCkrazoabright_func_AAC
 /* 0B00 */ nop
 /* 0B04 */ bc1fl  .LDD4
 /* 0B08 */ lw     $ra, 0x1C($sp)
-/* 0B0C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B0C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B10 */ addiu  $a0, $zero, 0x636
 /* 0B14 */ or     $a1, $zero, $zero
 /* 0B18 */ jalr   $t9
@@ -821,50 +821,50 @@ glabel CCkrazoabright_func_AAC
 /* 0B20 */ lw     $gp, 0x18($sp)
 /* 0B24 */ addiu  $a0, $zero, 0x4D7
 /* 0B28 */ or     $a1, $zero, $zero
-/* 0B2C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B2C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B30 */ jalr   $t9
 /* 0B34 */ nop
 /* 0B38 */ lw     $gp, 0x18($sp)
 /* 0B3C */ addiu  $a0, $zero, 0x638
 /* 0B40 */ or     $a1, $zero, $zero
-/* 0B44 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B44 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B48 */ jalr   $t9
 /* 0B4C */ nop
 /* 0B50 */ lw     $gp, 0x18($sp)
 /* 0B54 */ addiu  $a0, $zero, 0x3F4
 /* 0B58 */ or     $a1, $zero, $zero
-/* 0B5C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B5C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B60 */ jalr   $t9
 /* 0B64 */ nop
 /* 0B68 */ lw     $gp, 0x18($sp)
 /* 0B6C */ addiu  $a0, $zero, 0x4D5
 /* 0B70 */ or     $a1, $zero, $zero
-/* 0B74 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B74 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B78 */ jalr   $t9
 /* 0B7C */ nop
 /* 0B80 */ lw     $gp, 0x18($sp)
 /* 0B84 */ addiu  $a0, $zero, 0x3F5
 /* 0B88 */ or     $a1, $zero, $zero
-/* 0B8C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B8C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B90 */ jalr   $t9
 /* 0B94 */ nop
 /* 0B98 */ lw     $gp, 0x18($sp)
 /* 0B9C */ addiu  $a0, $zero, 0x637
 /* 0BA0 */ or     $a1, $zero, $zero
-/* 0BA4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0BA4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BA8 */ jalr   $t9
 /* 0BAC */ nop
 /* 0BB0 */ lw     $gp, 0x18($sp)
 /* 0BB4 */ addiu  $a0, $zero, 0x4D8
 /* 0BB8 */ or     $a1, $zero, $zero
-/* 0BBC */ lw     $t9, GOT_func_80014670($gp)
+/* 0BBC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BC0 */ jalr   $t9
 /* 0BC4 */ nop
 /* 0BC8 */ lw     $gp, 0x18($sp)
 /* 0BCC */ b      .LDD0
 /* 0BD0 */ sb     $zero, 0x8($s0)
 .LBD4:
-/* 0BD4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0BD4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0BD8 */ addiu  $a0, $zero, 0x4D7
 /* 0BDC */ jalr   $t9
 /* 0BE0 */ nop
@@ -883,7 +883,7 @@ glabel CCkrazoabright_func_AAC
 /* 0C14 */ b      .LD08
 /* 0C18 */ sb     $t3, 0x8($s0)
 .LC1C:
-/* 0C1C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C1C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C20 */ addiu  $a0, $zero, 0x3F4
 /* 0C24 */ jalr   $t9
 /* 0C28 */ nop
@@ -902,7 +902,7 @@ glabel CCkrazoabright_func_AAC
 /* 0C5C */ b      .LD08
 /* 0C60 */ sb     $t0, 0x8($s0)
 .LC64:
-/* 0C64 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C64 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C68 */ addiu  $a0, $zero, 0x3F5
 /* 0C6C */ jalr   $t9
 /* 0C70 */ nop
@@ -924,7 +924,7 @@ glabel CCkrazoabright_func_AAC
 /* 0CB0 */ b      .LD08
 /* 0CB4 */ sb     $t9, 0x8($s0)
 .LCB8:
-/* 0CB8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0CB8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0CBC */ addiu  $a0, $zero, 0x4D8
 /* 0CC0 */ jalr   $t9
 /* 0CC4 */ nop
@@ -1384,14 +1384,14 @@ glabel CCkrazoabright_func_12AC
 /* 12F4 */ addiu  $s6, $s6, %lo(data_0)
 /* 12F8 */ addiu  $s7, $s7, %lo(data_18)
 .L12FC:
-/* 12FC */ lw     $t9, GOT_func_8004454C($gp)
+/* 12FC */ lw     $t9, GOT_trackFindBlock($gp)
 /* 1300 */ lwc1   $f12, 0x0($s6)
 /* 1304 */ lwc1   $f14, 0x4($s6)
 /* 1308 */ jalr   $t9
 /* 130C */ lw     $a2, 0x8($s6)
 /* 1310 */ lw     $gp, 0x38($sp)
 /* 1314 */ or     $a0, $v0, $zero
-/* 1318 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 1318 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 131C */ jalr   $t9
 /* 1320 */ nop
 /* 1324 */ lw     $gp, 0x38($sp)
@@ -1411,7 +1411,7 @@ glabel CCkrazoabright_func_12AC
 /* 1354 */ lbu    $t7, 0x0($v0)
 /* 1358 */ bnel   $t7, $a1, .L13AC
 /* 135C */ addiu  $s0, $s0, 0x1
-/* 1360 */ lw     $t9, GOT_func_8004A284($gp)
+/* 1360 */ lw     $t9, GOT_blockFindShapeByTag($gp)
 /* 1364 */ or     $a0, $s4, $zero
 /* 1368 */ jalr   $t9
 /* 136C */ nop
@@ -1482,7 +1482,7 @@ glabel CCkrazoabright_func_140C
 /* 145C */ nop
 /* 1460 */ bc1fl  .L149C
 /* 1464 */ mtc1   $at, $f12
-/* 1468 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1468 */ lw     $t9, GOT_bitTableGet($gp)
 /* 146C */ addiu  $a0, $zero, 0x3AC
 /* 1470 */ jalr   $t9
 /* 1474 */ nop
@@ -1554,14 +1554,14 @@ glabel CCkrazoabright_func_140C
 /* 1560 */ addiu  $s6, $s6, %lo(data_18)
 /* 1564 */ addiu  $s7, $s7, %lo(data_30)
 .L1568:
-/* 1568 */ lw     $t9, GOT_func_8004454C($gp)
+/* 1568 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 156C */ lwc1   $f12, 0x0($s6)
 /* 1570 */ lwc1   $f14, 0x4($s6)
 /* 1574 */ jalr   $t9
 /* 1578 */ lw     $a2, 0x8($s6)
 /* 157C */ lw     $gp, 0x38($sp)
 /* 1580 */ or     $a0, $v0, $zero
-/* 1584 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 1584 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 1588 */ jalr   $t9
 /* 158C */ nop
 /* 1590 */ lw     $gp, 0x38($sp)
@@ -1576,7 +1576,7 @@ glabel CCkrazoabright_func_140C
 .L15B4:
 /* 15B4 */ bnel   $s5, $a1, .L15F0
 /* 15B8 */ lh     $t9, 0x36($s3)
-/* 15BC */ lw     $t9, GOT_func_8004A284($gp)
+/* 15BC */ lw     $t9, GOT_blockFindShapeByTag($gp)
 /* 15C0 */ or     $a0, $s3, $zero
 /* 15C4 */ or     $s2, $s4, $zero
 /* 15C8 */ jalr   $t9

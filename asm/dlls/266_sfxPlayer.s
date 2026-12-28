@@ -15,12 +15,12 @@ dll_export sfxPlayer_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_80023914, 0x18
-got_import func_8001625C, 0x1C
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceSquared, 0x1C
 got_import mathRnd, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word sfxPlayer_setup
     .word sfxPlayer_control
@@ -56,7 +56,7 @@ glabel sfxPlayer_setup
 /* 0040 */ lw     $t6, 0x4C($a2)
 /* 0044 */ lw     $t7, 0x2C($sp)
 /* 0048 */ lw     $v1, 0xB8($a2)
-/* 004C */ lw     $t9, GOT_func_800147EC($gp)
+/* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ sw     $t6, 0x20($sp)
 /* 0054 */ lh     $a0, 0x18($t7)
 /* 0058 */ sw     $a2, 0x28($sp)
@@ -120,7 +120,7 @@ glabel sfxPlayer_control
 /* 012C */ lh     $a1, 0x18($t0)
 /* 0130 */ beql   $a1, $zero, .L15C
 /* 0134 */ lbu    $v1, 0x1C($t0)
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ or     $a0, $a1, $zero
 /* 0140 */ sw     $t0, 0x38($sp)
 /* 0144 */ jalr   $t9
@@ -180,14 +180,14 @@ glabel sfxPlayer_control
 .L214:
 /* 0214 */ beql   $t1, $zero, .L444
 /* 0218 */ lbu    $t8, 0x37($sp)
-/* 021C */ lw     $t9, GOT_func_80023914($gp)
+/* 021C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0220 */ sw     $t0, 0x38($sp)
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x28($sp)
 /* 0230 */ lw     $a0, 0x40($sp)
 /* 0234 */ addiu  $a1, $v0, 0x18
-/* 0238 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0238 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 023C */ addiu  $a0, $a0, 0x18
 /* 0240 */ jalr   $t9
 /* 0244 */ nop
@@ -236,14 +236,14 @@ glabel sfxPlayer_control
 .L2EC:
 /* 02EC */ beqz   $t6, .L39C
 /* 02F0 */ lbu    $v0, 0x37($sp)
-/* 02F4 */ lw     $t9, GOT_func_80023914($gp)
+/* 02F4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02F8 */ sw     $t0, 0x38($sp)
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ lw     $gp, 0x28($sp)
 /* 0308 */ lw     $a0, 0x40($sp)
 /* 030C */ addiu  $a1, $v0, 0x18
-/* 0310 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0310 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0314 */ addiu  $a0, $a0, 0x18
 /* 0318 */ jalr   $t9
 /* 031C */ nop
@@ -350,7 +350,7 @@ glabel sfxPlayer_print
 /* 0488 */ lui    $at, 0x3F80
 /* 048C */ beql   $t6, $zero, .L4B4
 /* 0490 */ lw     $ra, 0x24($sp)
-/* 0494 */ lw     $t9, GOT_func_80035000($gp)
+/* 0494 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0498 */ mtc1   $at, $f4
 /* 049C */ lw     $a0, 0x28($sp)
 /* 04A0 */ sw     $t7, 0x10($sp)

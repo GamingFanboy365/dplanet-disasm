@@ -15,15 +15,15 @@ dll_export TexFrameAnimato_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_8004454C, 0x14
-got_import func_80044BB0, 0x18
-got_import func_8004A284, 0x1C
+got_import bitTableGet, 0x10
+got_import trackFindBlock, 0x14
+got_import trackGetBlockByIndex, 0x18
+got_import blockFindShapeByTag, 0x1C
 got_import func_8004A2CC, 0x20
 got_import D_8008C950, 0x24
 got_import func_80060B20, 0x28
-got_import func_80014670, 0x2C
-got_import func_80035000, 0x30
+got_import bitTableSet, 0x2C
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word TexFrameAnimato_setup
     .word TexFrameAnimato_control
@@ -65,7 +65,7 @@ glabel TexFrameAnimato_setup
 /* 005C */ lb     $t0, 0x18($a1)
 /* 0060 */ sll    $t1, $t0, 8
 /* 0064 */ sw     $t1, 0xC($v1)
-/* 0068 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0068 */ lw     $t9, GOT_bitTableGet($gp)
 /* 006C */ lh     $a0, 0x1E($a1)
 /* 0070 */ sw     $a2, 0x28($sp)
 /* 0074 */ jalr   $t9
@@ -113,7 +113,7 @@ glabel TexFrameAnimato_control
 /* 010C */ sll    $t9, $t7, 2
 /* 0110 */ bltzl  $t9, .L15C
 /* 0114 */ lw     $t7, 0x14($s0)
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ lh     $a0, 0x20($t6)
 /* 0120 */ sw     $a1, 0x38($sp)
 /* 0124 */ jalr   $t9
@@ -139,14 +139,14 @@ glabel TexFrameAnimato_control
 /* 016C */ lw     $t0, 0x0($s0)
 /* 0170 */ beql   $t0, $zero, .L2A8
 /* 0174 */ lw     $ra, 0x1C($sp)
-/* 0178 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0178 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 017C */ lwc1   $f12, 0xC($a1)
 /* 0180 */ lwc1   $f14, 0x10($a1)
 /* 0184 */ jalr   $t9
 /* 0188 */ lw     $a2, 0x14($a1)
 /* 018C */ lw     $gp, 0x18($sp)
 /* 0190 */ or     $a0, $v0, $zero
-/* 0194 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0194 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0198 */ jalr   $t9
 /* 019C */ nop
 /* 01A0 */ lw     $gp, 0x18($sp)
@@ -156,7 +156,7 @@ glabel TexFrameAnimato_control
 /* 01B0 */ andi   $t2, $t1, 0x8
 /* 01B4 */ beql   $t2, $zero, .L2A8
 /* 01B8 */ lw     $ra, 0x1C($sp)
-/* 01BC */ lw     $t9, GOT_func_8004A284($gp)
+/* 01BC */ lw     $t9, GOT_blockFindShapeByTag($gp)
 /* 01C0 */ lw     $a1, 0x0($s0)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
@@ -198,7 +198,7 @@ glabel TexFrameAnimato_control
 /* 0254 */ lh     $a0, 0x1E($t9)
 /* 0258 */ beql   $a0, $at, .L298
 /* 025C */ lw     $v1, 0xC($s0)
-/* 0260 */ lw     $t9, GOT_func_80014670($gp)
+/* 0260 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0264 */ addiu  $a1, $zero, 0x1
 /* 0268 */ jalr   $t9
 /* 026C */ nop
@@ -245,7 +245,7 @@ glabel TexFrameAnimato_print
 /* 02E4 */ lui    $at, 0x3F80
 /* 02E8 */ beql   $t6, $zero, .L30C
 /* 02EC */ lw     $ra, 0x24($sp)
-/* 02F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02F4 */ mtc1   $at, $f18
 /* 02F8 */ sw     $t7, 0x10($sp)
 /* 02FC */ jalr   $t9

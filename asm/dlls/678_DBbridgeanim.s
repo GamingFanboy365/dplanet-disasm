@@ -15,13 +15,13 @@ dll_export DBbridgeanim_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80010D50, 0x10
-got_import func_80014670, 0x14
-got_import func_800147EC, 0x18
+got_import joyGetPressed, 0x10
+got_import bitTableSet, 0x14
+got_import bitTableGet, 0x18
 got_import func_80060B20, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80035000, 0x24
-got_import func_800311E4, 0x28
+got_import objDrawModel, 0x24
+got_import objGetGroup, 0x28
 dll_gp_relocs
     .word DBbridgeanim_control
     .word DBbridgeanim_print
@@ -64,7 +64,7 @@ glabel DBbridgeanim_control
 /* 0050 */ sw     $s0, 0x14($sp)
 /* 0054 */ or     $a1, $a0, $zero
 /* 0058 */ lw     $t6, 0x4C($a1)
-/* 005C */ lw     $t9, GOT_func_80010D50($gp)
+/* 005C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0060 */ or     $a0, $zero, $zero
 /* 0064 */ sw     $t6, 0x2C($sp)
 /* 0068 */ jalr   $t9
@@ -72,7 +72,7 @@ glabel DBbridgeanim_control
 /* 0070 */ andi   $t7, $v0, 0x4000
 /* 0074 */ beqz   $t7, .L94
 /* 0078 */ lw     $gp, 0x18($sp)
-/* 007C */ lw     $t9, GOT_func_80014670($gp)
+/* 007C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0080 */ lw     $t8, 0x2C($sp)
 /* 0084 */ addiu  $a1, $zero, 0x1
 /* 0088 */ jalr   $t9
@@ -90,7 +90,7 @@ glabel DBbridgeanim_control
 /* 00B4 */ lw     $t9, 0x2C($sp)
 .LB8:
 /* 00B8 */ lh     $a0, 0x20($t9)
-/* 00BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ beqz   $v0, .L210
@@ -105,7 +105,7 @@ glabel DBbridgeanim_control
 /* 00EC */ addiu  $t1, $zero, 0x1
 /* 00F0 */ sw     $zero, 0x4($s0)
 /* 00F4 */ sb     $t1, 0x8($s0)
-/* 00F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 00F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00FC */ lw     $t2, 0x2C($sp)
 /* 0100 */ or     $a1, $zero, $zero
 /* 0104 */ jalr   $t9
@@ -119,7 +119,7 @@ glabel DBbridgeanim_control
 /* 0120 */ addiu  $a0, $a0, %lo(ro_0)
 /* 0124 */ lw     $gp, 0x18($sp)
 /* 0128 */ addiu  $a0, $zero, 0x82B
-/* 012C */ lw     $t9, GOT_func_800147EC($gp)
+/* 012C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ beqz   $v0, .L1A8
@@ -137,7 +137,7 @@ glabel DBbridgeanim_control
 /* 0168 */ lw     $gp, 0x18($sp)
 /* 016C */ addiu  $a0, $zero, 0x82B
 /* 0170 */ or     $a1, $zero, $zero
-/* 0174 */ lw     $t9, GOT_func_80014670($gp)
+/* 0174 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lw     $a2, 0x24($sp)
@@ -204,7 +204,7 @@ glabel DBbridgeanim_print
 /* 0250 */ lui    $at, 0x3F80
 /* 0254 */ beql   $t6, $zero, .L278
 /* 0258 */ lw     $ra, 0x24($sp)
-/* 025C */ lw     $t9, GOT_func_80035000($gp)
+/* 025C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0260 */ mtc1   $at, $f18
 /* 0264 */ sw     $t7, 0x10($sp)
 /* 0268 */ jalr   $t9
@@ -250,7 +250,7 @@ glabel DBbridgeanim_func_2B8
 /* 02D8 */ sw     $s2, 0x20($sp)
 /* 02DC */ sw     $s1, 0x1C($sp)
 /* 02E0 */ sw     $s0, 0x18($sp)
-/* 02E4 */ lw     $t9, GOT_func_800311E4($gp)
+/* 02E4 */ lw     $t9, GOT_objGetGroup($gp)
 /* 02E8 */ addiu  $a0, $zero, 0x2A
 /* 02EC */ addiu  $a1, $sp, 0x34
 /* 02F0 */ jalr   $t9
@@ -308,7 +308,7 @@ glabel DBbridgeanim_func_38C
 /* 03AC */ sw     $s2, 0x20($sp)
 /* 03B0 */ sw     $s1, 0x1C($sp)
 /* 03B4 */ sw     $s0, 0x18($sp)
-/* 03B8 */ lw     $t9, GOT_func_800311E4($gp)
+/* 03B8 */ lw     $t9, GOT_objGetGroup($gp)
 /* 03BC */ addiu  $a0, $zero, 0x2A
 /* 03C0 */ addiu  $a1, $sp, 0x34
 /* 03C4 */ jalr   $t9

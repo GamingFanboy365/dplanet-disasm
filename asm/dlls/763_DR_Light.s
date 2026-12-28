@@ -15,21 +15,21 @@ dll_export DR_Light_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80031238, 0x14
+got_import bitTableGet, 0x10
+got_import objFindNearestInGroup, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 got_import D_80092A70, 0x20
 got_import D_80092A74, 0x24
-got_import func_80002D14, 0x28
-got_import func_80002E94, 0x2C
-got_import func_8005DD4C, 0x30
-got_import func_800036A4, 0x34
+got_import camProject, 0x28
+got_import camToScreen, 0x2C
+got_import viReadDepth, 0x30
+got_import camGetDirectionFrom, 0x34
 got_import D_8008C950, 0x38
-got_import func_8005DE94, 0x3C
+got_import viIsOnScreen, 0x3C
 got_import gDLL_partfx, 0x40
 got_import mathRnd, 0x44
-got_import func_80022338, 0x48
+got_import objDelete, 0x48
 got_import gDLL_expgfx, 0x4C
 dll_gp_relocs
     .word DR_Light_setup
@@ -124,7 +124,7 @@ glabel DR_Light_control
 /* 0110 */ lh     $a1, 0x20($v0)
 /* 0114 */ beql   $a1, $at, .L140
 /* 0118 */ lw     $a0, 0x18($v1)
-/* 011C */ lw     $t9, GOT_func_800147EC($gp)
+/* 011C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0120 */ or     $a0, $a1, $zero
 /* 0124 */ sw     $v1, 0x4C($sp)
 /* 0128 */ jalr   $t9
@@ -137,7 +137,7 @@ glabel DR_Light_control
 /* 0140 */ addiu  $at, $zero, -0x1
 /* 0144 */ beql   $a0, $at, .L16C
 /* 0148 */ lw     $t8, 0x44($sp)
-/* 014C */ lw     $t9, GOT_func_800147EC($gp)
+/* 014C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0150 */ sw     $v1, 0x4C($sp)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
@@ -146,7 +146,7 @@ glabel DR_Light_control
 /* 0164 */ lw     $v1, 0x4C($sp)
 /* 0168 */ lw     $t8, 0x44($sp)
 .L16C:
-/* 016C */ lw     $t9, GOT_func_80031238($gp)
+/* 016C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0170 */ addiu  $a0, $zero, 0x38
 /* 0174 */ lwc1   $f4, 0x8($t8)
 /* 0178 */ sw     $v1, 0x4C($sp)
@@ -239,7 +239,7 @@ glabel DR_Light_print
 /* 02AC */ lw     $t8, 0x98($sp)
 /* 02B0 */ bnez   $t7, .L2D8
 /* 02B4 */ lui    $at, 0x3F80
-/* 02B8 */ lw     $t9, GOT_func_80035000($gp)
+/* 02B8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02BC */ mtc1   $at, $f4
 /* 02C0 */ sw     $t8, 0x10($sp)
 /* 02C4 */ sw     $v0, 0x34($sp)
@@ -252,7 +252,7 @@ glabel DR_Light_print
 /* 02DC */ addiu  $at, $zero, -0x1
 /* 02E0 */ beql   $a0, $at, .L300
 /* 02E4 */ lw     $a0, 0x18($s1)
-/* 02E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ bnez   $v0, .L53C
@@ -262,7 +262,7 @@ glabel DR_Light_print
 /* 0300 */ addiu  $at, $zero, -0x1
 /* 0304 */ beql   $a0, $at, .L324
 /* 0308 */ lbu    $t9, 0x13($s1)
-/* 030C */ lw     $t9, GOT_func_800147EC($gp)
+/* 030C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
 /* 0318 */ beqz   $v0, .L53C
@@ -281,7 +281,7 @@ glabel DR_Light_print
 /* 0348 */ lwc1   $f14, 0x10($s0)
 /* 034C */ sub.s  $f12, $f6, $f8
 /* 0350 */ lwc1   $f16, 0x0($at)
-/* 0354 */ lw     $t9, GOT_func_80002D14($gp)
+/* 0354 */ lw     $t9, GOT_camProject($gp)
 /* 0358 */ sw     $t1, 0x14($sp)
 /* 035C */ sub.s  $f0, $f10, $f16
 /* 0360 */ swc1   $f12, 0x80($sp)
@@ -293,7 +293,7 @@ glabel DR_Light_print
 /* 0378 */ lw     $gp, 0x28($sp)
 /* 037C */ addiu  $t2, $sp, 0x58
 /* 0380 */ sw     $t2, 0x10($sp)
-/* 0384 */ lw     $t9, GOT_func_80002E94($gp)
+/* 0384 */ lw     $t9, GOT_camToScreen($gp)
 /* 0388 */ lwc1   $f12, 0x74($sp)
 /* 038C */ lwc1   $f14, 0x70($sp)
 /* 0390 */ lw     $a2, 0x6C($sp)
@@ -303,14 +303,14 @@ glabel DR_Light_print
 /* 03A0 */ lw     $gp, 0x28($sp)
 /* 03A4 */ lw     $a0, 0x5C($sp)
 /* 03A8 */ lw     $a1, 0x58($sp)
-/* 03AC */ lw     $t9, GOT_func_8005DD4C($gp)
+/* 03AC */ lw     $t9, GOT_viReadDepth($gp)
 /* 03B0 */ or     $a2, $s0, $zero
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ lw     $gp, 0x28($sp)
 /* 03C0 */ sw     $v0, 0x50($sp)
 /* 03C4 */ lw     $a2, 0x14($s0)
-/* 03C8 */ lw     $t9, GOT_func_800036A4($gp)
+/* 03C8 */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 03CC */ lwc1   $f14, 0x10($s0)
 /* 03D0 */ lwc1   $f12, 0xC($s0)
 /* 03D4 */ addiu  $t3, $sp, 0x64
@@ -329,7 +329,7 @@ glabel DR_Light_print
 /* 0408 */ lw     $gp, 0x28($sp)
 /* 040C */ mul.s  $f8, $f6, $f0
 /* 0410 */ lwc1   $f12, 0x80($sp)
-/* 0414 */ lw     $t9, GOT_func_80002D14($gp)
+/* 0414 */ lw     $t9, GOT_camProject($gp)
 /* 0418 */ mul.s  $f16, $f10, $f0
 /* 041C */ lwc1   $f14, 0x7C($sp)
 /* 0420 */ addiu  $t5, $sp, 0x70
@@ -345,7 +345,7 @@ glabel DR_Light_print
 /* 0448 */ lw     $gp, 0x28($sp)
 /* 044C */ addiu  $t7, $sp, 0x54
 /* 0450 */ sw     $t7, 0x14($sp)
-/* 0454 */ lw     $t9, GOT_func_80002E94($gp)
+/* 0454 */ lw     $t9, GOT_camToScreen($gp)
 /* 0458 */ lwc1   $f12, 0x74($sp)
 /* 045C */ lwc1   $f14, 0x70($sp)
 /* 0460 */ lw     $a2, 0x6C($sp)
@@ -362,7 +362,7 @@ glabel DR_Light_print
 /* 048C */ b      .L53C
 /* 0490 */ sh     $t9, 0x10($s1)
 .L494:
-/* 0494 */ lw     $t9, GOT_func_8005DE94($gp)
+/* 0494 */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 0498 */ lw     $a0, 0x5C($sp)
 /* 049C */ lw     $a1, 0x58($sp)
 /* 04A0 */ jalr   $t9
@@ -444,7 +444,7 @@ glabel DR_Light_free
 /* 05B8 */ lw     $a0, 0x0($v0)
 /* 05BC */ beqz   $a0, .L5D4
 /* 05C0 */ nop
-/* 05C4 */ lw     $t9, GOT_func_80022338($gp)
+/* 05C4 */ lw     $t9, GOT_objDelete($gp)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
 /* 05D0 */ lw     $gp, 0x18($sp)

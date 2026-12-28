@@ -15,40 +15,40 @@ dll_export DIMCannon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
+got_import objAllocMessages, 0x10
 got_import func_80023A00, 0x14
 got_import dllLoad, 0x18
-got_import func_800147EC, 0x1C
-got_import func_80030EF0, 0x20
+got_import bitTableGet, 0x1C
+got_import objAddToGroup, 0x20
 got_import func_8002394C, 0x24
-got_import func_80023914, 0x28
-got_import func_80023D30, 0x2C
+got_import objGetPlayer, 0x28
+got_import objSetAnim, 0x2C
 got_import D_8008C950, 0x30
 got_import gDLL_camcontrol, 0x34
 got_import gDLL_animseq, 0x38
-got_import func_800162C8, 0x3C
-got_import func_80014670, 0x40
+got_import vec3fDistanceSquaredXZ, 0x3C
+got_import bitTableSet, 0x40
 got_import D_8008C958, 0x44
-got_import func_80024108, 0x48
-got_import func_80035000, 0x4C
-got_import func_80031F6C, 0x50
+got_import objAdvanceAnim, 0x48
+got_import objDrawModel, 0x4C
+got_import objGetAttachPoint, 0x50
 got_import dllFree, 0x54
-got_import func_80031080, 0x58
-got_import func_80034804, 0x5C
+got_import objRemoveFromGroup, 0x58
+got_import objFindJoint, 0x5C
 got_import joyClampStickX, 0x60
-got_import func_80010C44, 0x64
-got_import func_80010E7C, 0x68
-got_import func_80010D50, 0x6C
+got_import joyGetButtons, 0x64
+got_import joyGetReleased, 0x68
+got_import joyGetPressed, 0x6C
 got_import sqrtf, 0x70
 got_import arctan2f, 0x74
 got_import sinCosF_A, 0x78
 got_import sinCosF_B, 0x7C
-got_import func_800233F4, 0x80
-got_import func_800213EC, 0x84
+got_import objNewPlacement, 0x80
+got_import objCreate, 0x84
 got_import mathRnd, 0x88
-got_import func_800239C0, 0x8C
-got_import func_80026128, 0x90
-got_import func_80022338, 0x94
+got_import objMove, 0x8C
+got_import objSetAttack, 0x90
+got_import objDelete, 0x94
 got_import gDLL_modgfx, 0x98
 got_import gDLL_expgfx, 0x9C
 dll_gp_relocs
@@ -90,7 +90,7 @@ glabel DIMCannon_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_80031620($gp)
+/* 0040 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0x4
 /* 004C */ jalr   $t9
@@ -135,7 +135,7 @@ glabel DIMCannon_setup
 /* 00E4 */ lw     $gp, 0x18($sp)
 /* 00E8 */ lw     $t4, 0x2C($sp)
 /* 00EC */ lw     $at, GOT_data($gp)
-/* 00F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F4 */ sw     $v0, %lo(data_0)($at)
 /* 00F8 */ jalr   $t9
 /* 00FC */ lh     $a0, 0x1A($t4)
@@ -148,7 +148,7 @@ glabel DIMCannon_setup
 /* 0118 */ b      .L144
 /* 011C */ sb     $t6, 0x24($v0)
 .L120:
-/* 0120 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0120 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0124 */ lw     $t7, 0x2C($sp)
 /* 0128 */ jalr   $t9
 /* 012C */ lh     $a0, 0x1C($t7)
@@ -158,7 +158,7 @@ glabel DIMCannon_setup
 /* 013C */ addiu  $t8, $zero, 0x4
 /* 0140 */ sb     $t8, 0x24($t9)
 .L144:
-/* 0144 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0144 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0148 */ or     $a0, $s0, $zero
 /* 014C */ addiu  $a1, $zero, 0x4
 /* 0150 */ jalr   $t9
@@ -208,7 +208,7 @@ glabel DIMCannon_control
 /* 01F0 */ andi   $t2, $t1, 0x8
 /* 01F4 */ beql   $t2, $zero, .L230
 /* 01F8 */ lw     $t7, 0x58($sp)
-/* 01FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0200 */ lh     $a0, 0x1A($t3)
 /* 0204 */ sw     $a3, 0x48($sp)
 /* 0208 */ jalr   $t9
@@ -277,7 +277,7 @@ glabel DIMCannon_control
 /* 02F0 */ b      .L33C
 /* 02F4 */ sw     $a3, 0x0($s0)
 .L2F8:
-/* 02F8 */ lw     $t9, GOT_func_80023914($gp)
+/* 02F8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ sw     $v0, 0x4C($sp)
@@ -308,7 +308,7 @@ glabel DIMCannon_control
 /* 0360 */ nop
 /* 0364 */ bc1fl  .L388
 /* 0368 */ lw     $t1, 0x58($sp)
-/* 036C */ lw     $t9, GOT_func_80023D30($gp)
+/* 036C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0370 */ or     $a1, $zero, $zero
 /* 0374 */ addiu  $a2, $zero, 0x0
 /* 0378 */ jalr   $t9
@@ -399,7 +399,7 @@ glabel DIMCannon_control
 /* 04B4 */ swc1   $f8, 0x10($sp)
 /* 04B8 */ lw     $gp, 0x28($sp)
 /* 04BC */ lw     $t5, 0x50($sp)
-/* 04C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04C4 */ lh     $a0, 0x1A($t5)
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
@@ -412,13 +412,13 @@ glabel DIMCannon_control
 /* 04E4 */ lw     $t4, 0x0($s0)
 /* 04E8 */ beql   $t4, $zero, .L568
 /* 04EC */ sb     $zero, 0x25($s0)
-/* 04F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04F4 */ lw     $t0, 0x50($sp)
 /* 04F8 */ jalr   $t9
 /* 04FC */ lh     $a0, 0x1E($t0)
 /* 0500 */ bnez   $v0, .L564
 /* 0504 */ lw     $gp, 0x28($sp)
-/* 0508 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0508 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 050C */ lw     $a0, 0x58($sp)
 /* 0510 */ lw     $a1, 0x0($s0)
 /* 0514 */ addiu  $a0, $a0, 0x18
@@ -448,7 +448,7 @@ glabel DIMCannon_control
 /* 056C */ b      .L88C
 /* 0570 */ sh     $zero, 0x22($s0)
 .L574:
-/* 0574 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0574 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0578 */ lw     $t3, 0x50($sp)
 /* 057C */ jalr   $t9
 /* 0580 */ lh     $a0, 0x1A($t3)
@@ -458,7 +458,7 @@ glabel DIMCannon_control
 /* 0590 */ b      .L88C
 /* 0594 */ sb     $t1, 0x24($s0)
 .L598:
-/* 0598 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0598 */ lw     $t9, GOT_bitTableGet($gp)
 /* 059C */ lw     $t2, 0x50($sp)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ lh     $a0, 0x1E($t2)
@@ -493,7 +493,7 @@ glabel DIMCannon_control
 /* 0610 */ subu   $t8, $v0, $t0
 /* 0614 */ sh     $t8, 0x22($s0)
 .L618:
-/* 0618 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0618 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 061C */ lw     $a0, 0x58($sp)
 /* 0620 */ lw     $a1, 0x0($s0)
 /* 0624 */ addiu  $a0, $a0, 0x18
@@ -531,7 +531,7 @@ glabel DIMCannon_control
 /* 06A4 */ nop
 /* 06A8 */ lw     $gp, 0x28($sp)
 .L6AC:
-/* 06AC */ lw     $t9, GOT_func_80014670($gp)
+/* 06AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 06B0 */ lw     $t5, 0x50($sp)
 /* 06B4 */ addiu  $a1, $zero, 0x1
 /* 06B8 */ jalr   $t9
@@ -588,7 +588,7 @@ glabel DIMCannon_control
 /* 0778 */ swc1   $f18, 0x8($s0)
 /* 077C */ lwc1   $f4, 0x14($v0)
 /* 0780 */ swc1   $f4, 0xC($s0)
-/* 0784 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0784 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0788 */ lw     $a0, 0x58($sp)
 /* 078C */ jalr   $t9
 /* 0790 */ addiu  $a0, $a0, 0x18
@@ -608,7 +608,7 @@ glabel DIMCannon_control
 /* 07C8 */ nop
 /* 07CC */ bc1fl  .L890
 /* 07D0 */ lw     $t7, 0x58($sp)
-/* 07D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 07D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07D8 */ lh     $a0, 0x22($v0)
 /* 07DC */ addiu  $a1, $zero, 0x1
 /* 07E0 */ jalr   $t9
@@ -648,7 +648,7 @@ glabel DIMCannon_control
 /* 0864 */ nop
 /* 0868 */ lw     $gp, 0x28($sp)
 .L86C:
-/* 086C */ lw     $t9, GOT_func_80014670($gp)
+/* 086C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0870 */ lw     $t0, 0x50($sp)
 /* 0874 */ addiu  $a1, $zero, 0x1
 /* 0878 */ jalr   $t9
@@ -675,7 +675,7 @@ glabel DIMCannon_control
 /* 08BC */ lw     $at, GOT_ro($gp)
 /* 08C0 */ lwc1   $f0, %lo(ro_28)($at)
 .L8C4:
-/* 08C4 */ lw     $t9, GOT_func_80024108($gp)
+/* 08C4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 08C8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 08CC */ mfc1   $a1, $f0
 /* 08D0 */ jalr   $t9
@@ -709,7 +709,7 @@ glabel DIMCannon_print
 /* 0924 */ lb     $t0, 0x47($sp)
 /* 0928 */ beqz   $t7, .L9AC
 /* 092C */ lw     $v0, 0xB8($a0)
-/* 0930 */ lw     $t9, GOT_func_80035000($gp)
+/* 0930 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0934 */ lui    $at, 0x3F80
 /* 0938 */ mtc1   $at, $f4
 /* 093C */ lw     $t8, 0x40($sp)
@@ -723,7 +723,7 @@ glabel DIMCannon_print
 /* 095C */ lw     $a0, 0x30($sp)
 /* 0960 */ addiu  $t9, $v0, 0x1C
 /* 0964 */ sw     $t9, 0x10($sp)
-/* 0968 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0968 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 096C */ addiu  $a1, $zero, 0x1
 /* 0970 */ sw     $zero, 0x14($sp)
 /* 0974 */ addiu  $a2, $v0, 0x14
@@ -734,7 +734,7 @@ glabel DIMCannon_print
 .L988:
 /* 0988 */ beqz   $t0, .L9AC
 /* 098C */ lw     $t1, 0x40($sp)
-/* 0990 */ lw     $t9, GOT_func_80035000($gp)
+/* 0990 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0994 */ lui    $at, 0x3F80
 /* 0998 */ mtc1   $at, $f18
 /* 099C */ sw     $t1, 0x10($sp)
@@ -776,7 +776,7 @@ glabel DIMCannon_free
 /* 0A18 */ lw     $a0, %lo(data_0)($a0)
 /* 0A1C */ lw     $gp, 0x18($sp)
 .LA20:
-/* 0A20 */ lw     $t9, GOT_func_80031080($gp)
+/* 0A20 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0A24 */ lw     $a0, 0x20($sp)
 /* 0A28 */ addiu  $a1, $zero, 0x4
 /* 0A2C */ jalr   $t9
@@ -845,7 +845,7 @@ glabel DIMCannon_func_A94
 /* 0B00 */ b      .LD98
 /* 0B04 */ sb     $t1, 0x27($t0)
 .LB08:
-/* 0B08 */ lw     $t9, GOT_func_80034804($gp)
+/* 0B08 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0B0C */ sw     $a2, 0x50($sp)
 /* 0B10 */ sw     $a3, 0x48($sp)
 /* 0B14 */ jalr   $t9
@@ -882,7 +882,7 @@ glabel DIMCannon_func_A94
 /* 0B8C */ subu   $t8, $v0, $t7
 /* 0B90 */ sh     $t8, 0x22($t0)
 .LB94:
-/* 0B94 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0B94 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 0B98 */ or     $a0, $zero, $zero
 /* 0B9C */ sw     $v1, 0x34($sp)
 /* 0BA0 */ jalr   $t9
@@ -909,7 +909,7 @@ glabel DIMCannon_func_A94
 /* 0BE8 */ nop
 /* 0BEC */ or     $v1, $zero, $zero
 .LBF0:
-/* 0BF0 */ lw     $t9, GOT_func_80010E7C($gp)
+/* 0BF0 */ lw     $t9, GOT_joyGetReleased($gp)
 /* 0BF4 */ or     $a0, $zero, $zero
 /* 0BF8 */ sw     $v1, 0x34($sp)
 /* 0BFC */ jalr   $t9
@@ -933,7 +933,7 @@ glabel DIMCannon_func_A94
 /* 0C40 */ sw     $t0, 0x44($sp)
 /* 0C44 */ lw     $gp, 0x28($sp)
 /* 0C48 */ or     $a0, $zero, $zero
-/* 0C4C */ lw     $t9, GOT_func_80010D50($gp)
+/* 0C4C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0C50 */ jalr   $t9
 /* 0C54 */ nop
 /* 0C58 */ andi   $t5, $v0, 0x2000
@@ -1004,7 +1004,7 @@ glabel DIMCannon_func_A94
 /* 0D4C */ bnel   $t3, $at, .LD80
 /* 0D50 */ sb     $zero, 0x8D($a2)
 /* 0D54 */ lw     $v0, 0x4C($a3)
-/* 0D58 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D58 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D5C */ addiu  $a1, $zero, 0x1
 /* 0D60 */ lh     $a0, 0x18($v0)
 /* 0D64 */ sw     $t0, 0x44($sp)
@@ -1052,7 +1052,7 @@ glabel DIMCannon_func_DAC
 /* 0DF8 */ lh     $t6, 0x22($v0)
 /* 0DFC */ bgtzl  $t6, .L1124
 /* 0E00 */ lw     $ra, 0x54($sp)
-/* 0E04 */ lw     $t9, GOT_func_80034804($gp)
+/* 0E04 */ lw     $t9, GOT_objFindJoint($gp)
 /* 0E08 */ or     $a1, $zero, $zero
 /* 0E0C */ sw     $v0, 0x58($sp)
 /* 0E10 */ jalr   $t9
@@ -1302,7 +1302,7 @@ glabel DIMCannon_func_1150
 /* 118C */ lh     $t7, 0x20($s0)
 /* 1190 */ bgtzl  $t7, .L1300
 /* 1194 */ lw     $ra, 0x2C($sp)
-/* 1198 */ lw     $t9, GOT_func_80034804($gp)
+/* 1198 */ lw     $t9, GOT_objFindJoint($gp)
 /* 119C */ or     $a0, $s2, $zero
 /* 11A0 */ or     $a1, $zero, $zero
 /* 11A4 */ jalr   $t9
@@ -1310,7 +1310,7 @@ glabel DIMCannon_func_1150
 /* 11AC */ lw     $gp, 0x28($sp)
 /* 11B0 */ sw     $v0, 0x34($sp)
 /* 11B4 */ addiu  $a0, $zero, 0x24
-/* 11B8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 11B8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 11BC */ addiu  $a1, $zero, 0x1D6
 /* 11C0 */ jalr   $t9
 /* 11C4 */ nop
@@ -1361,7 +1361,7 @@ glabel DIMCannon_func_1150
 /* 1278 */ mfc1   $t0, $f8
 /* 127C */ nop
 /* 1280 */ sh     $t0, 0x1C($a0)
-/* 1284 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1284 */ lw     $t9, GOT_objCreate($gp)
 /* 1288 */ lb     $a2, 0xAC($s2)
 /* 128C */ sw     $zero, 0x10($sp)
 /* 1290 */ jalr   $t9
@@ -1386,7 +1386,7 @@ glabel DIMCannon_func_1150
 /* 12D8 */ lw     $gp, 0x28($sp)
 /* 12DC */ sh     $v0, 0x20($s0)
 .L12E0:
-/* 12E0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 12E0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 12E4 */ or     $a0, $s2, $zero
 /* 12E8 */ addiu  $a1, $zero, 0x1
 /* 12EC */ addiu  $a2, $zero, 0x0
@@ -1498,7 +1498,7 @@ glabel DIMCannon_func_1430
 /* 1478 */ swc1   $f16, 0x28($s0)
 /* 147C */ lwc1   $f0, 0x0($v0)
 /* 1480 */ lwc1   $f6, 0x28($s0)
-/* 1484 */ lw     $t9, GOT_func_800239C0($gp)
+/* 1484 */ lw     $t9, GOT_objMove($gp)
 /* 1488 */ mul.s  $f4, $f18, $f0
 /* 148C */ nop
 /* 1490 */ mul.s  $f10, $f6, $f0
@@ -1514,7 +1514,7 @@ glabel DIMCannon_func_1430
 /* 14B8 */ or     $a0, $s0, $zero
 /* 14BC */ beqz   $v1, .L1524
 /* 14C0 */ addiu  $a1, $zero, 0x5
-/* 14C4 */ lw     $t9, GOT_func_80026128($gp)
+/* 14C4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 14C8 */ addiu  $a2, $zero, 0x1
 /* 14CC */ or     $a3, $zero, $zero
 /* 14D0 */ jalr   $t9
@@ -1534,7 +1534,7 @@ glabel DIMCannon_func_1430
 /* 1508 */ nop
 /* 150C */ lw     $gp, 0x20($sp)
 /* 1510 */ or     $a0, $s0, $zero
-/* 1514 */ lw     $t9, GOT_func_80022338($gp)
+/* 1514 */ lw     $t9, GOT_objDelete($gp)
 /* 1518 */ jalr   $t9
 /* 151C */ nop
 /* 1520 */ lw     $gp, 0x20($sp)
@@ -1551,7 +1551,7 @@ glabel DIMCannon_func_1430
 /* 1544 */ nop
 /* 1548 */ lw     $gp, 0x20($sp)
 /* 154C */ or     $a0, $s0, $zero
-/* 1550 */ lw     $t9, GOT_func_80022338($gp)
+/* 1550 */ lw     $t9, GOT_objDelete($gp)
 /* 1554 */ jalr   $t9
 /* 1558 */ nop
 /* 155C */ lw     $gp, 0x20($sp)
@@ -1563,7 +1563,7 @@ glabel DIMCannon_func_1430
 /* 1570 */ slti   $at, $t1, 0x4B1
 /* 1574 */ bnez   $at, .L1590
 /* 1578 */ sw     $t1, 0xDC($s0)
-/* 157C */ lw     $t9, GOT_func_80022338($gp)
+/* 157C */ lw     $t9, GOT_objDelete($gp)
 /* 1580 */ or     $a0, $s0, $zero
 /* 1584 */ jalr   $t9
 /* 1588 */ nop
@@ -1653,7 +1653,7 @@ glabel DIMCannon_func_16AC
 /* 16C0 */ or     $s0, $a0, $zero
 /* 16C4 */ sw     $ra, 0x24($sp)
 /* 16C8 */ sw     $gp, 0x20($sp)
-/* 16CC */ lw     $t9, GOT_func_800233F4($gp)
+/* 16CC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 16D0 */ lw     $v1, 0xB8($s0)
 /* 16D4 */ addiu  $a0, $zero, 0x24
 /* 16D8 */ addiu  $a1, $zero, 0x253
@@ -1678,7 +1678,7 @@ glabel DIMCannon_func_16AC
 /* 1724 */ swc1   $f6, 0xC($v0)
 /* 1728 */ lwc1   $f8, 0x14($s0)
 /* 172C */ swc1   $f8, 0x10($v0)
-/* 1730 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1730 */ lw     $t9, GOT_objCreate($gp)
 /* 1734 */ lw     $t0, 0x30($s0)
 /* 1738 */ lb     $a2, 0xAC($s0)
 /* 173C */ jalr   $t9

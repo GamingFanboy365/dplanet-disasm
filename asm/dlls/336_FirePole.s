@@ -15,13 +15,13 @@ dll_export FirePole_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import dllLoad, 0x14
 got_import dllFree, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 got_import gDLL_modgfx, 0x20
 got_import gDLL_expgfx, 0x24
-got_import func_80031080, 0x28
+got_import objRemoveFromGroup, 0x28
 dll_gp_relocs
     .word FirePole_setup
     .word FirePole_print
@@ -54,7 +54,7 @@ glabel FirePole_setup
 /* 0038 */ sw     $ra, 0x24($sp)
 /* 003C */ sw     $gp, 0x20($sp)
 /* 0040 */ sw     $a1, 0x54($sp)
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ lh     $t6, 0x0($a2)
 /* 004C */ sw     $a2, 0x54($sp)
 /* 0050 */ or     $a0, $s0, $zero
@@ -144,7 +144,7 @@ glabel FirePole_print
 /* 0170 */ lui    $at, 0x3F80
 /* 0174 */ beql   $t6, $zero, .L198
 /* 0178 */ lw     $ra, 0x24($sp)
-/* 017C */ lw     $t9, GOT_func_80035000($gp)
+/* 017C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0180 */ mtc1   $at, $f18
 /* 0184 */ sw     $t7, 0x10($sp)
 /* 0188 */ jalr   $t9
@@ -184,7 +184,7 @@ glabel FirePole_free
 /* 0200 */ lw     $gp, 0x18($sp)
 /* 0204 */ lw     $a0, 0x20($sp)
 /* 0208 */ addiu  $a1, $zero, 0x37
-/* 020C */ lw     $t9, GOT_func_80031080($gp)
+/* 020C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ lw     $gp, 0x18($sp)

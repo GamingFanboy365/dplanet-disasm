@@ -16,20 +16,20 @@ dll_export EneryCoil_func_11C8  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import dllLoad, 0x14
-got_import func_80023914, 0x18
-got_import func_80016298, 0x1C
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceXZ, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800147EC, 0x24
+got_import bitTableGet, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_8002635C, 0x2C
-got_import func_80031238, 0x30
-got_import func_800311E4, 0x34
+got_import objAddHit, 0x2C
+got_import objFindNearestInGroup, 0x30
+got_import objGetGroup, 0x34
 got_import mathRnd, 0x38
-got_import func_80035000, 0x3C
+got_import objDrawModel, 0x3C
 got_import dllFree, 0x40
-got_import func_80031080, 0x44
+got_import objRemoveFromGroup, 0x44
 dll_gp_relocs
     .word EneryCoil_setup
     .word EneryCoil_control
@@ -86,7 +86,7 @@ glabel EneryCoil_setup
 /* 008C */ sub.s  $f18, $f6, $f10
 /* 0090 */ addiu  $a1, $zero, 0x3
 /* 0094 */ swc1   $f18, 0x10($a0)
-/* 0098 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0098 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ lw     $gp, 0x18($sp)
@@ -137,13 +137,13 @@ glabel EneryCoil_control
 /* 0148 */ beqz   $v0, .LFF4
 /* 014C */ sw     $v0, 0x4($s4)
 .L150:
-/* 0150 */ lw     $t9, GOT_func_80023914($gp)
+/* 0150 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
 /* 015C */ lw     $gp, 0x40($sp)
 /* 0160 */ or     $s1, $v0, $zero
 /* 0164 */ addiu  $a0, $v0, 0x18
-/* 0168 */ lw     $t9, GOT_func_80016298($gp)
+/* 0168 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 016C */ addiu  $a1, $s3, 0x18
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -209,7 +209,7 @@ glabel EneryCoil_control
 /* 0258 */ addiu  $at, $zero, -0x1
 /* 025C */ beql   $a0, $at, .L2E4
 /* 0260 */ lwc1   $f18, 0xC($s5)
-/* 0264 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0264 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ bnez   $v0, .L2E0
@@ -325,7 +325,7 @@ glabel EneryCoil_control
 /* 0410 */ addiu  $at, $zero, -0x1
 /* 0414 */ beq    $a0, $at, .L430
 /* 0418 */ nop
-/* 041C */ lw     $t9, GOT_func_800147EC($gp)
+/* 041C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0420 */ jalr   $t9
 /* 0424 */ nop
 /* 0428 */ beqz   $v0, .L494
@@ -403,7 +403,7 @@ glabel EneryCoil_control
 /* 0530 */ addiu  $at, $zero, -0x1
 /* 0534 */ beq    $a0, $at, .L550
 /* 0538 */ nop
-/* 053C */ lw     $t9, GOT_func_800147EC($gp)
+/* 053C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0540 */ jalr   $t9
 /* 0544 */ nop
 /* 0548 */ beqz   $v0, .LFF4
@@ -598,7 +598,7 @@ glabel EneryCoil_control
 /* 0804 */ bc1fl  .L840
 /* 0808 */ lbu    $t3, 0x1B($s5)
 /* 080C */ sh     $zero, 0xC($s4)
-/* 0810 */ lw     $t9, GOT_func_8002635C($gp)
+/* 0810 */ lw     $t9, GOT_objAddHit($gp)
 /* 0814 */ sw     $zero, 0x10($sp)
 /* 0818 */ addiu  $a2, $zero, 0x1
 /* 081C */ jalr   $t9
@@ -690,7 +690,7 @@ glabel EneryCoil_control
 /* 0960 */ nop
 /* 0964 */ add.s  $f16, $f16, $f4
 .L968:
-/* 0968 */ lw     $t9, GOT_func_80031238($gp)
+/* 0968 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 096C */ swc1   $f16, 0x64($sp)
 /* 0970 */ or     $a1, $s3, $zero
 /* 0974 */ jalr   $t9
@@ -720,7 +720,7 @@ glabel EneryCoil_control
 /* 09CC */ or     $a1, $s3, $zero
 /* 09D0 */ bc1fl  .LA48
 /* 09D4 */ lbu    $v1, 0xA($s4)
-/* 09D8 */ lw     $t9, GOT_func_8002635C($gp)
+/* 09D8 */ lw     $t9, GOT_objAddHit($gp)
 /* 09DC */ lb     $a3, 0x21($s5)
 /* 09E0 */ sw     $zero, 0x10($sp)
 /* 09E4 */ jalr   $t9
@@ -743,7 +743,7 @@ glabel EneryCoil_control
 /* 0A20 */ or     $a1, $s3, $zero
 /* 0A24 */ bc1fl  .LA48
 /* 0A28 */ lbu    $v1, 0xA($s4)
-/* 0A2C */ lw     $t9, GOT_func_8002635C($gp)
+/* 0A2C */ lw     $t9, GOT_objAddHit($gp)
 /* 0A30 */ lb     $a3, 0x21($s5)
 /* 0A34 */ sw     $zero, 0x10($sp)
 /* 0A38 */ jalr   $t9
@@ -765,7 +765,7 @@ glabel EneryCoil_control
 /* 0A70 */ nop
 /* 0A74 */ add.s  $f4, $f4, $f6
 .LA78:
-/* 0A78 */ lw     $t9, GOT_func_80031238($gp)
+/* 0A78 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0A7C */ swc1   $f4, 0x64($sp)
 /* 0A80 */ or     $a1, $s3, $zero
 /* 0A84 */ jalr   $t9
@@ -876,7 +876,7 @@ glabel EneryCoil_control
 /* 0C14 */ b      .LCEC
 /* 0C18 */ lw     $gp, 0x40($sp)
 .LC1C:
-/* 0C1C */ lw     $t9, GOT_func_800311E4($gp)
+/* 0C1C */ lw     $t9, GOT_objGetGroup($gp)
 /* 0C20 */ addiu  $a0, $zero, 0x3
 /* 0C24 */ addiu  $a1, $sp, 0x54
 /* 0C28 */ jalr   $t9
@@ -950,7 +950,7 @@ glabel EneryCoil_control
 /* 0D24 */ addiu  $at, $zero, -0x1
 /* 0D28 */ beql   $a0, $at, .LFF8
 /* 0D2C */ lw     $ra, 0x44($sp)
-/* 0D30 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D30 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D34 */ jalr   $t9
 /* 0D38 */ nop
 /* 0D3C */ bnez   $v0, .LFF4
@@ -1087,7 +1087,7 @@ glabel EneryCoil_control
 /* 0F24 */ nop
 .LF28:
 /* 0F28 */ sh     $t6, 0xC($s4)
-/* 0F2C */ lw     $t9, GOT_func_8002635C($gp)
+/* 0F2C */ lw     $t9, GOT_objAddHit($gp)
 /* 0F30 */ ctc1   $t4, $31
 /* 0F34 */ sw     $zero, 0x10($sp)
 /* 0F38 */ jalr   $t9
@@ -1174,7 +1174,7 @@ glabel EneryCoil_print
 /* 1054 */ lw     $t8, 0x38($sp)
 /* 1058 */ beql   $t7, $at, .L1080
 /* 105C */ lw     $ra, 0x24($sp)
-/* 1060 */ lw     $t9, GOT_func_80035000($gp)
+/* 1060 */ lw     $t9, GOT_objDrawModel($gp)
 /* 1064 */ lui    $at, 0x3F80
 /* 1068 */ mtc1   $at, $f18
 /* 106C */ sw     $t8, 0x10($sp)
@@ -1218,7 +1218,7 @@ glabel EneryCoil_free
 /* 10F0 */ nop
 /* 10F4 */ lw     $gp, 0x18($sp)
 .L10F8:
-/* 10F8 */ lw     $t9, GOT_func_80031080($gp)
+/* 10F8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 10FC */ lw     $a0, 0x28($sp)
 /* 1100 */ addiu  $a1, $zero, 0x3
 /* 1104 */ jalr   $t9

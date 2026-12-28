@@ -17,12 +17,12 @@ dll_header_end
 dll_got
 got_import gDLL_amsfx, 0x10
 got_import D_8008C950, 0x14
-got_import func_80025F40, 0x18
-got_import func_80023914, 0x1C
+got_import objGetHit, 0x18
+got_import objGetPlayer, 0x1C
 got_import gDLL_partfx, 0x20
 got_import sinCosF_A, 0x24
 got_import func_80036F6C, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word SB_Propeller_setup
     .word SB_Propeller_control
@@ -214,7 +214,7 @@ glabel SB_Propeller_control
 /* 0280 */ sw     $t4, 0xDC($s0)
 /* 0284 */ sw     $zero, 0xDC($s0)
 .L288:
-/* 0288 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0288 */ lw     $t9, GOT_objGetHit($gp)
 /* 028C */ addiu  $a1, $sp, 0x48
 /* 0290 */ or     $a2, $zero, $zero
 /* 0294 */ jalr   $t9
@@ -237,7 +237,7 @@ glabel SB_Propeller_control
 /* 02D4 */ lw     $t4, 0xDC($s0)
 /* 02D8 */ beql   $t8, $zero, .L3F4
 /* 02DC */ lw     $t4, 0xDC($s0)
-/* 02E0 */ lw     $t9, GOT_func_80023914($gp)
+/* 02E0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
 /* 02EC */ lw     $t0, 0x48($sp)
@@ -486,7 +486,7 @@ glabel SB_Propeller_print
 /* 066C */ or     $a1, $t2, $zero
 /* 0670 */ lw     $gp, 0x20($sp)
 .L674:
-/* 0674 */ lw     $t9, GOT_func_80035000($gp)
+/* 0674 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0678 */ lui    $at, 0x3F80
 /* 067C */ mtc1   $at, $f6
 /* 0680 */ lw     $t4, 0x48($sp)

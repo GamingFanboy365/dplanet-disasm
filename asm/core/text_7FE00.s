@@ -17,7 +17,8 @@ glabel osSpTaskYield
     /* 7FE1C 8007F21C 00000000 */   nop
 endlabel osSpTaskYield
 
-glabel func_8007F220
+/* libultra: normalises a vector. */
+glabel guNormalize
     /* 7FE20 8007F220 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 7FE24 8007F224 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 7FE28 8007F228 C4820000 */  lwc1       $f2, 0x0($a0)
@@ -51,7 +52,7 @@ glabel func_8007F220
     /* 7FE98 8007F298 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 7FE9C 8007F29C 03E00008 */  jr         $ra
     /* 7FEA0 8007F2A0 00000000 */   nop
-endlabel func_8007F220
+endlabel guNormalize
     /* 7FEA4 8007F2A4 00000000 */  nop
     /* 7FEA8 8007F2A8 00000000 */  nop
     /* 7FEAC 8007F2AC 00000000 */  nop

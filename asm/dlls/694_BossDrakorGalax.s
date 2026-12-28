@@ -17,8 +17,8 @@ dll_export BossDrakorGalax_func_4E8  # 8
 dll_header_end
 
 dll_got
-got_import func_8001AF04, 0x10
-got_import func_8001AFCC, 0x14
+got_import modelSetMorph, 0x10
+got_import modelSetMorphAmount, 0x14
 got_import D_8008C958, 0x18
 got_func   BossDrakorGalax_func_47C, 0x1C
 got_func   BossDrakorGalax_control, 0x20
@@ -81,7 +81,7 @@ glabel BossDrakorGalax_setup
 /* 00A4 */ sll    $t9, $t8, 2
 /* 00A8 */ addu   $t0, $t7, $t9
 /* 00AC */ lw     $a0, 0x0($t0)
-/* 00B0 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 00B0 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 00B4 */ sw     $zero, 0x14($sp)
 /* 00B8 */ sw     $zero, 0x10($sp)
 /* 00BC */ or     $a2, $zero, $zero
@@ -91,7 +91,7 @@ glabel BossDrakorGalax_setup
 /* 00CC */ lw     $gp, 0x20($sp)
 /* 00D0 */ lw     $v0, 0x2C($sp)
 /* 00D4 */ lw     $a0, 0x28($sp)
-/* 00D8 */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 00D8 */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 00DC */ or     $a1, $zero, $zero
 /* 00E0 */ lw     $a2, 0x4($v0)
 /* 00E4 */ jalr   $t9
@@ -224,7 +224,7 @@ glabel BossDrakorGalax_control
 /* 02BC */ ori    $t6, $t5, 0x4
 /* 02C0 */ sb     $t6, 0x18($v0)
 .L2C4:
-/* 02C4 */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 02C4 */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 02C8 */ mfc1   $a2, $f0
 /* 02CC */ sw     $v0, 0x24($sp)
 /* 02D0 */ jalr   $t9
@@ -300,7 +300,7 @@ glabel BossDrakorGalax_control
 /* 03D8 */ ori    $t9, $t7, 0x1
 /* 03DC */ sb     $t9, 0x18($v0)
 .L3E0:
-/* 03E0 */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 03E0 */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 03E4 */ mfc1   $a2, $f0
 /* 03E8 */ sw     $v0, 0x24($sp)
 /* 03EC */ jalr   $t9
@@ -458,7 +458,7 @@ glabel BossDrakorGalax_func_4F8
 /* 05DC */ swc1   $f20, 0x0($s0)
 /* 05E0 */ swc1   $f22, 0x4($s0)
 /* 05E4 */ sb     $t4, 0x18($s0)
-/* 05E8 */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 05E8 */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 05EC */ mfc1   $a2, $f22
 /* 05F0 */ or     $a1, $zero, $zero
 /* 05F4 */ jalr   $t9
@@ -484,7 +484,7 @@ glabel BossDrakorGalax_func_4F8
 /* 0640 */ swc1   $f24, 0x0($s0)
 /* 0644 */ swc1   $f20, 0x4($s0)
 /* 0648 */ sb     $t4, 0x18($s0)
-/* 064C */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 064C */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 0650 */ mfc1   $a2, $f20
 /* 0654 */ or     $a1, $zero, $zero
 /* 0658 */ jalr   $t9

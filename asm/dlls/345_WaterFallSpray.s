@@ -15,7 +15,7 @@ dll_export WaterFallSpray_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import sqrtf, 0x14
 got_import gDLL_partfx, 0x18
 got_import mathRnd, 0x1C
@@ -72,7 +72,7 @@ glabel WaterFallSpray_control
 /* 007C */ sw     $s2, 0x24($sp)
 /* 0080 */ sw     $s1, 0x20($sp)
 /* 0084 */ sw     $s0, 0x1C($sp)
-/* 0088 */ lw     $t9, GOT_func_80023914($gp)
+/* 0088 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 008C */ lw     $s0, 0x4C($s3)
 /* 0090 */ jalr   $t9
 /* 0094 */ nop

@@ -15,15 +15,15 @@ dll_export EffectBox_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023B34, 0x10
-got_import func_800147EC, 0x14
+got_import effectBoxAdd, 0x10
+got_import bitTableGet, 0x14
 got_import sinCosF_B, 0x18
 got_import sinCosF_A, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import func_8002394C, 0x24
-got_import func_800311E4, 0x28
-got_import func_80035000, 0x2C
-got_import func_80023B60, 0x30
+got_import objGetGroup, 0x28
+got_import objDrawModel, 0x2C
+got_import effectBoxRemove, 0x30
 dll_gp_relocs
     .word EffectBox_setup
     .word EffectBox_control
@@ -57,7 +57,7 @@ glabel EffectBox_setup
 /* 0038 */ lw     $t6, 0xDC($a0)
 /* 003C */ bnel   $t6, $zero, .L60
 /* 0040 */ addiu  $t7, $zero, 0x1
-/* 0044 */ lw     $t9, GOT_func_80023B34($gp)
+/* 0044 */ lw     $t9, GOT_effectBoxAdd($gp)
 /* 0048 */ sw     $a0, 0x20($sp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
@@ -106,7 +106,7 @@ glabel EffectBox_control
 /* 00E4 */ lw     $s2, 0x4C($s3)
 /* 00E8 */ bltzl  $a1, .L114
 /* 00EC */ lbu    $a0, 0x18($s2)
-/* 00F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F4 */ or     $a0, $a1, $zero
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
@@ -186,7 +186,7 @@ glabel EffectBox_control
 /* 0218 */ b      .L29C
 /* 021C */ lw     $t7, 0xA4($sp)
 .L220:
-/* 0220 */ lw     $t9, GOT_func_80023914($gp)
+/* 0220 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x58($sp)
@@ -210,7 +210,7 @@ glabel EffectBox_control
 /* 0270 */ b      .L298
 /* 0274 */ sw     $t6, 0xA4($sp)
 .L278:
-/* 0278 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0278 */ lw     $t9, GOT_objGetGroup($gp)
 /* 027C */ addiu  $a0, $zero, 0x6
 /* 0280 */ addiu  $a1, $sp, 0xA4
 /* 0284 */ jalr   $t9
@@ -361,7 +361,7 @@ glabel EffectBox_print
 /* 0488 */ lui    $at, 0x3F80
 /* 048C */ beql   $t6, $zero, .L4B0
 /* 0490 */ lw     $ra, 0x24($sp)
-/* 0494 */ lw     $t9, GOT_func_80035000($gp)
+/* 0494 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0498 */ mtc1   $at, $f18
 /* 049C */ sw     $t7, 0x10($sp)
 /* 04A0 */ jalr   $t9
@@ -382,7 +382,7 @@ glabel EffectBox_free
 /* 04CC */ sw     $ra, 0x1C($sp)
 /* 04D0 */ sw     $gp, 0x18($sp)
 /* 04D4 */ sw     $a1, 0x24($sp)
-/* 04D8 */ lw     $t9, GOT_func_80023B60($gp)
+/* 04D8 */ lw     $t9, GOT_effectBoxRemove($gp)
 /* 04DC */ jalr   $t9
 /* 04E0 */ nop
 /* 04E4 */ lw     $gp, 0x18($sp)

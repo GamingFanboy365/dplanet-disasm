@@ -15,11 +15,11 @@ dll_export VFPLavaBlock_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableSet, 0x10
+got_import bitTableGet, 0x14
 got_import D_8008C958, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80035000, 0x20
+got_import objDrawModel, 0x20
 got_import gDLL_expgfx, 0x24
 dll_gp_relocs
     .word VFPLavaBlock_setup
@@ -66,7 +66,7 @@ glabel VFPLavaBlock_setup
 /* 0064 */ lh     $t0, 0x46($a2)
 /* 0068 */ bnel   $t0, $at, .L90
 /* 006C */ lhu    $t1, 0xB0($a2)
-/* 0070 */ lw     $t9, GOT_func_80014670($gp)
+/* 0070 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0074 */ lh     $a0, 0x0($v0)
 /* 0078 */ sw     $a2, 0x20($sp)
 /* 007C */ jalr   $t9
@@ -118,7 +118,7 @@ glabel VFPLavaBlock_control
 /* 0120 */ jr     $t7
 /* 0124 */ nop
 .L128:
-/* 0128 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0128 */ lw     $t9, GOT_bitTableGet($gp)
 /* 012C */ lh     $a0, 0x0($t0)
 /* 0130 */ sw     $t0, 0x30($sp)
 /* 0134 */ jalr   $t9
@@ -540,7 +540,7 @@ glabel VFPLavaBlock_print
 /* 0750 */ lw     $t8, 0x38($sp)
 /* 0754 */ beql   $t7, $at, .L77C
 /* 0758 */ lw     $ra, 0x24($sp)
-/* 075C */ lw     $t9, GOT_func_80035000($gp)
+/* 075C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0760 */ lui    $at, 0x3F80
 /* 0764 */ mtc1   $at, $f18
 /* 0768 */ sw     $t8, 0x10($sp)
@@ -598,7 +598,7 @@ glabel VFPLavaBlock_func_7F4
 /* 0808 */ sw     $gp, 0x18($sp)
 /* 080C */ or     $a1, $a0, $zero
 /* 0810 */ lw     $v1, 0xB8($a1)
-/* 0814 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0814 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0818 */ lw     $a2, 0x4C($a1)
 /* 081C */ lh     $a0, 0x0($v1)
 /* 0820 */ sw     $a1, 0x28($sp)
@@ -661,7 +661,7 @@ glabel VFPLavaBlock_func_7F4
 /* 08F8 */ b      .LB14
 /* 08FC */ swc1   $f0, 0x14($a1)
 .L900:
-/* 0900 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0900 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0904 */ lh     $a0, 0x0($v1)
 /* 0908 */ sw     $v1, 0x20($sp)
 /* 090C */ jalr   $t9
@@ -673,7 +673,7 @@ glabel VFPLavaBlock_func_7F4
 /* 0924 */ b      .LB14
 /* 0928 */ sb     $t8, 0x2($v1)
 .L92C:
-/* 092C */ lw     $t9, GOT_func_800147EC($gp)
+/* 092C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0930 */ lh     $a0, 0x0($v1)
 /* 0934 */ sw     $v1, 0x20($sp)
 /* 0938 */ jalr   $t9

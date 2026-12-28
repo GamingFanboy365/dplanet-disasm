@@ -15,7 +15,7 @@ dll_export VFP_statue_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_expgfx, 0x14
 dll_gp_relocs
     .word VFP_statue_control
@@ -72,7 +72,7 @@ glabel VFP_statue_control
 /* 008C */ b      .L184
 /* 0090 */ lw     $ra, 0x1C($sp)
 .L94:
-/* 0094 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0094 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0098 */ lh     $a0, 0x0($a2)
 /* 009C */ sw     $a2, 0x20($sp)
 /* 00A0 */ sw     $a1, 0x28($sp)
@@ -106,7 +106,7 @@ glabel VFP_statue_control
 /* 0110 */ b      .L180
 /* 0114 */ swc1   $f2, 0xC($a1)
 .L118:
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ lh     $a0, 0x0($a2)
 /* 0120 */ sw     $a1, 0x28($sp)
 /* 0124 */ jalr   $t9

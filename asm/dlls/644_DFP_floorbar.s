@@ -15,15 +15,15 @@ dll_export DFP_floorbar_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_80060B20, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80021150, 0x1C
+got_import objGetList, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80014670, 0x2C
-got_import func_80035000, 0x30
+got_import bitTableSet, 0x2C
+got_import objDrawModel, 0x30
 got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word DFP_floorbar_setup
@@ -83,7 +83,7 @@ glabel DFP_floorbar_setup
 /* 0098 */ div.s  $f18, $f16, $f10
 /* 009C */ swc1   $f18, 0x8($a2)
 .LA0:
-/* 00A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A4 */ lh     $a0, 0x2($v1)
 /* 00A8 */ sw     $a2, 0x28($sp)
 /* 00AC */ sw     $a1, 0x2C($sp)
@@ -117,7 +117,7 @@ glabel DFP_floorbar_control
 /* 010C */ sw     $gp, 0x28($sp)
 /* 0110 */ or     $a1, $a0, $zero
 /* 0114 */ lw     $t6, 0x4C($a1)
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ addiu  $t7, $zero, -0x1
 /* 0120 */ sw     $t6, 0x64($sp)
 /* 0124 */ lw     $t0, 0xB8($a1)
@@ -175,7 +175,7 @@ glabel DFP_floorbar_control
 /* 01EC */ b      .L550
 /* 01F0 */ swc1   $f0, 0x10($t7)
 .L1F4:
-/* 01F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F8 */ addiu  $a0, $zero, 0x5E5
 /* 01FC */ sw     $t0, 0x60($sp)
 /* 0200 */ jalr   $t9
@@ -183,7 +183,7 @@ glabel DFP_floorbar_control
 /* 0208 */ lw     $gp, 0x28($sp)
 /* 020C */ bnez   $v0, .L234
 /* 0210 */ lw     $t0, 0x60($sp)
-/* 0214 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0214 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0218 */ addiu  $a0, $zero, 0x635
 /* 021C */ sw     $t0, 0x60($sp)
 /* 0220 */ jalr   $t9
@@ -198,7 +198,7 @@ glabel DFP_floorbar_control
 /* 023C */ lw     $a0, %lo(data_0)($a0)
 /* 0240 */ bnel   $a0, $zero, .L2C4
 /* 0244 */ sw     $t0, 0x60($sp)
-/* 0248 */ lw     $t9, GOT_func_80021150($gp)
+/* 0248 */ lw     $t9, GOT_objGetList($gp)
 /* 024C */ addiu  $a0, $sp, 0x54
 /* 0250 */ addiu  $a1, $sp, 0x50
 /* 0254 */ jalr   $t9
@@ -293,7 +293,7 @@ glabel DFP_floorbar_control
 .L3A0:
 /* 03A0 */ bnel   $v0, $zero, .L554
 /* 03A4 */ lw     $ra, 0x2C($sp)
-/* 03A8 */ lw     $t9, GOT_func_80023914($gp)
+/* 03A8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03AC */ sw     $t0, 0x60($sp)
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
@@ -401,7 +401,7 @@ glabel DFP_floorbar_control
 /* 0530 */ b      .L550
 /* 0534 */ sb     $t2, 0x4($t0)
 .L538:
-/* 0538 */ lw     $t9, GOT_func_80014670($gp)
+/* 0538 */ lw     $t9, GOT_bitTableSet($gp)
 /* 053C */ addiu  $a0, $zero, 0x5E5
 /* 0540 */ addiu  $a1, $zero, 0x1
 /* 0544 */ jalr   $t9
@@ -446,13 +446,13 @@ glabel DFP_floorbar_print
 /* 05BC */ sw     $a1, 0x2C($sp)
 /* 05C0 */ sw     $a2, 0x30($sp)
 /* 05C4 */ sw     $a3, 0x34($sp)
-/* 05C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05CC */ addiu  $a0, $zero, 0x635
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
 /* 05D8 */ beqz   $v0, .L5F8
 /* 05DC */ lw     $gp, 0x20($sp)
-/* 05E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 05E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05E4 */ addiu  $a0, $zero, 0x635
 /* 05E8 */ or     $a1, $zero, $zero
 /* 05EC */ jalr   $t9
@@ -464,7 +464,7 @@ glabel DFP_floorbar_print
 /* 0600 */ lw     $a1, 0x2C($sp)
 /* 0604 */ beqz   $t6, .L630
 /* 0608 */ lw     $a2, 0x30($sp)
-/* 060C */ lw     $t9, GOT_func_80035000($gp)
+/* 060C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0610 */ lui    $at, 0x3F80
 /* 0614 */ mtc1   $at, $f4
 /* 0618 */ lw     $t7, 0x38($sp)

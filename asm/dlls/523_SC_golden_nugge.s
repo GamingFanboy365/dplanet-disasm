@@ -17,25 +17,25 @@ dll_export SC_golden_nugge_func_B10  # 8
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80031620, 0x14
-got_import func_800147EC, 0x18
+got_import objAddToGroup, 0x10
+got_import objAllocMessages, 0x14
+got_import bitTableGet, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80031980, 0x20
-got_import func_80023914, 0x24
-got_import func_8001621C, 0x28
-got_import func_8003168C, 0x2C
-got_import func_80025F40, 0x30
+got_import objPopMessage, 0x20
+got_import objGetPlayer, 0x24
+got_import vec3fDistance, 0x28
+got_import objSendMessage, 0x2C
+got_import objGetHit, 0x30
 got_import gDLL_partfx, 0x34
 got_import gDLL_amsfx, 0x38
-got_import func_80035000, 0x3C
+got_import objDrawModel, 0x3C
 got_import mathRnd, 0x40
 got_import D_8008C958, 0x44
-got_import func_80031080, 0x48
-got_import func_80057F1C, 0x4C
+got_import objRemoveFromGroup, 0x48
+got_import hitTrackGetHeights, 0x4C
 got_import sqrtf, 0x50
-got_import func_800239C0, 0x54
-got_import func_80014670, 0x58
+got_import objMove, 0x54
+got_import bitTableSet, 0x58
 dll_gp_relocs
     .word SC_golden_nugge_setup
     .word SC_golden_nugge_control
@@ -72,7 +72,7 @@ glabel SC_golden_nugge_setup
 /* 003C */ sw     $gp, 0x20($sp)
 /* 0040 */ sw     $s1, 0x1C($sp)
 /* 0044 */ sw     $a1, 0x2C($sp)
-/* 0048 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 004C */ lw     $s1, 0xB8($s0)
 /* 0050 */ sw     $a2, 0x2C($sp)
 /* 0054 */ or     $a0, $s0, $zero
@@ -81,7 +81,7 @@ glabel SC_golden_nugge_setup
 /* 0060 */ lw     $gp, 0x20($sp)
 /* 0064 */ or     $a0, $s0, $zero
 /* 0068 */ addiu  $a1, $zero, 0x2
-/* 006C */ lw     $t9, GOT_func_80031620($gp)
+/* 006C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0070 */ jalr   $t9
 /* 0074 */ nop
 /* 0078 */ lw     $a2, 0x2C($sp)
@@ -117,7 +117,7 @@ glabel SC_golden_nugge_setup
 /* 00EC */ lh     $a0, 0xC($s1)
 /* 00F0 */ beq    $a0, $at, .L138
 /* 00F4 */ nop
-/* 00F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00FC */ sw     $a2, 0x2C($sp)
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
@@ -149,7 +149,7 @@ glabel SC_golden_nugge_setup
 /* 0164 */ lh     $a0, 0x8($s1)
 /* 0168 */ beql   $a0, $at, .L18C
 /* 016C */ sw     $zero, 0xDC($s0)
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lw     $gp, 0x20($sp)
@@ -219,7 +219,7 @@ glabel SC_golden_nugge_control
 /* 025C */ lh     $a1, 0xC($s1)
 /* 0260 */ beq    $a1, $at, .L28C
 /* 0264 */ nop
-/* 0268 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0268 */ lw     $t9, GOT_bitTableGet($gp)
 /* 026C */ or     $a0, $a1, $zero
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
@@ -240,7 +240,7 @@ glabel SC_golden_nugge_control
 /* 02AC */ nop
 /* 02B0 */ sb     $zero, 0xF($s1)
 .L2B4:
-/* 02B4 */ lw     $t9, GOT_func_80031980($gp)
+/* 02B4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 02B8 */ addiu  $a1, $sp, 0x44
 /* 02BC */ addiu  $a2, $sp, 0x58
 /* 02C0 */ jalr   $t9
@@ -260,7 +260,7 @@ glabel SC_golden_nugge_control
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x30($sp)
 .L2FC:
-/* 02FC */ lw     $t9, GOT_func_80031980($gp)
+/* 02FC */ lw     $t9, GOT_objPopMessage($gp)
 /* 0300 */ or     $a0, $s0, $zero
 /* 0304 */ addiu  $a1, $sp, 0x44
 /* 0308 */ addiu  $a2, $sp, 0x58
@@ -287,7 +287,7 @@ glabel SC_golden_nugge_control
 /* 0354 */ addiu  $at, $zero, -0x1
 /* 0358 */ beql   $a0, $at, .L538
 /* 035C */ lw     $ra, 0x34($sp)
-/* 0360 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0360 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ bnez   $v0, .L534
@@ -322,7 +322,7 @@ glabel SC_golden_nugge_control
 /* 03D4 */ nop
 /* 03D8 */ lw     $gp, 0x30($sp)
 .L3DC:
-/* 03DC */ lw     $t9, GOT_func_80023914($gp)
+/* 03DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x30($sp)
@@ -333,7 +333,7 @@ glabel SC_golden_nugge_control
 /* 03FC */ lw     $v0, 0x18($t8)
 /* 0400 */ beql   $v0, $zero, .L538
 /* 0404 */ lw     $ra, 0x34($sp)
-/* 0408 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0408 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 040C */ addiu  $a1, $v1, 0x18
 /* 0410 */ sw     $v0, 0x4C($sp)
 /* 0414 */ jalr   $t9
@@ -358,7 +358,7 @@ glabel SC_golden_nugge_control
 /* 0460 */ andi   $t3, $t2, 0x1
 /* 0464 */ beql   $t3, $zero, .L48C
 /* 0468 */ swc1   $f2, 0x0($s1)
-/* 046C */ lw     $t9, GOT_func_8003168C($gp)
+/* 046C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0470 */ or     $a2, $s0, $zero
 /* 0474 */ or     $a3, $t1, $zero
 /* 0478 */ jalr   $t9
@@ -367,7 +367,7 @@ glabel SC_golden_nugge_control
 /* 0484 */ lwc1   $f2, 0x48($sp)
 /* 0488 */ swc1   $f2, 0x0($s1)
 .L48C:
-/* 048C */ lw     $t9, GOT_func_80025F40($gp)
+/* 048C */ lw     $t9, GOT_objGetHit($gp)
 /* 0490 */ or     $a0, $s0, $zero
 /* 0494 */ addiu  $a1, $sp, 0x50
 /* 0498 */ addiu  $a2, $sp, 0x60
@@ -443,7 +443,7 @@ glabel SC_golden_nugge_print
 /* 058C */ lw     $t8, 0x40($sp)
 /* 0590 */ bnez   $t7, .L670
 /* 0594 */ lui    $at, 0x3F80
-/* 0598 */ lw     $t9, GOT_func_80035000($gp)
+/* 0598 */ lw     $t9, GOT_objDrawModel($gp)
 /* 059C */ mtc1   $at, $f4
 /* 05A0 */ sw     $t8, 0x10($sp)
 /* 05A4 */ sw     $v0, 0x2C($sp)
@@ -515,7 +515,7 @@ glabel SC_golden_nugge_free
 /* 0694 */ sw     $ra, 0x1C($sp)
 /* 0698 */ sw     $gp, 0x18($sp)
 /* 069C */ sw     $a1, 0x24($sp)
-/* 06A0 */ lw     $t9, GOT_func_80031080($gp)
+/* 06A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 06A4 */ addiu  $a1, $zero, 0x5
 /* 06A8 */ jalr   $t9
 /* 06AC */ nop
@@ -556,7 +556,7 @@ glabel SC_golden_nugge_func_6E8
 /* 0718 */ lw     $a3, 0x14($s0)
 /* 071C */ lw     $a2, 0x10($s0)
 /* 0720 */ lw     $a1, 0xC($s0)
-/* 0724 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0724 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0728 */ lwc1   $f2, %lo(ro_0)($at)
 /* 072C */ addiu  $t6, $sp, 0x58
 /* 0730 */ sw     $t6, 0x10($sp)
@@ -747,7 +747,7 @@ glabel SC_golden_nugge_func_6E8
 .L9E8:
 /* 09E8 */ lw     $at, GOT_D_8008C958($gp)
 /* 09EC */ lwc1   $f10, 0x28($s0)
-/* 09F0 */ lw     $t9, GOT_func_800239C0($gp)
+/* 09F0 */ lw     $t9, GOT_objMove($gp)
 /* 09F4 */ lwc1   $f18, 0x0($at)
 /* 09F8 */ mfc1   $a1, $f16
 /* 09FC */ mfc1   $a3, $f16
@@ -781,7 +781,7 @@ glabel SC_golden_nugge_func_A2C
 /* 0A64 */ addiu  $at, $zero, -0x1
 /* 0A68 */ beql   $a0, $at, .LA94
 /* 0A6C */ lh     $a0, 0x2C($v1)
-/* 0A70 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A70 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A74 */ addiu  $a1, $zero, 0x1
 /* 0A78 */ sw     $v1, 0x20($sp)
 /* 0A7C */ jalr   $t9
@@ -793,7 +793,7 @@ glabel SC_golden_nugge_func_A2C
 .LA94:
 /* 0A94 */ blezl  $a0, .LAD8
 /* 0A98 */ lw     $t8, 0x50($a2)
-/* 0A9C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A9C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0AA0 */ sw     $v1, 0x20($sp)
 /* 0AA4 */ sw     $a2, 0x28($sp)
 /* 0AA8 */ jalr   $t9
@@ -801,7 +801,7 @@ glabel SC_golden_nugge_func_A2C
 /* 0AB0 */ lw     $gp, 0x18($sp)
 /* 0AB4 */ lw     $v1, 0x20($sp)
 /* 0AB8 */ addiu  $a1, $v0, 0x1
-/* 0ABC */ lw     $t9, GOT_func_80014670($gp)
+/* 0ABC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AC0 */ lh     $a0, 0x2C($v1)
 /* 0AC4 */ jalr   $t9
 /* 0AC8 */ nop

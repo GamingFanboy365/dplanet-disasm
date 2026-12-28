@@ -24,7 +24,8 @@ glabel func_800672A0
     /* 67EAC 800672AC 00000000 */   nop
 endlabel func_800672A0
 
-glabel func_800672B0
+/* libultra audio: posts controller 7 (volume) for a channel. */
+glabel n_alSeqpSetChlVol
     /* 67EB0 800672B0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67EB4 800672B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67EB8 800672B8 AFA40028 */  sw         $a0, 0x28($sp)
@@ -44,7 +45,7 @@ glabel func_800672B0
     /* 67EF0 800672F0 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67EF4 800672F4 00003025 */  or         $a2, $zero, $zero
     /* 67EF8 800672F8 00003825 */  or         $a3, $zero, $zero
-    /* 67EFC 800672FC 0C01AE9C */  jal        func_8006BA70
+    /* 67EFC 800672FC 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67F00 80067300 24840048 */   addiu     $a0, $a0, 0x48
     /* 67F04 80067304 10000001 */  b          .L8006730C
     /* 67F08 80067308 00000000 */   nop
@@ -53,5 +54,5 @@ glabel func_800672B0
     /* 67F10 80067310 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67F14 80067314 03E00008 */  jr         $ra
     /* 67F18 80067318 00000000 */   nop
-endlabel func_800672B0
+endlabel n_alSeqpSetChlVol
     /* 67F1C 8006731C 00000000 */  nop

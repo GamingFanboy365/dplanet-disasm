@@ -16,21 +16,21 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import func_800267A4, 0x18
-got_import func_80023914, 0x1C
+got_import objGetPlayer, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80057F1C, 0x24
-got_import func_80024108, 0x28
+got_import hitTrackGetHeights, 0x24
+got_import objAdvanceAnim, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import gDLL_partfx, 0x30
 got_import vec3fRotate, 0x34
-got_import func_80025F40, 0x38
-got_import func_80016298, 0x3C
-got_import func_80014670, 0x40
+got_import objGetHit, 0x38
+got_import vec3fDistanceXZ, 0x3C
+got_import bitTableSet, 0x40
 got_import gDLL_gameplay, 0x44
-got_import func_80059C40, 0x48
-got_import func_80035000, 0x4C
+got_import hitLinesMove, 0x48
+got_import objDrawModel, 0x4C
 dll_gp_relocs
     .word Duster_setup
     .word Duster_control
@@ -86,7 +86,7 @@ glabel Duster_setup
 /* 0090 */ b      .LB8
 /* 0094 */ sh     $a0, 0x8($s0)
 .L98:
-/* 0098 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0098 */ lw     $t9, GOT_bitTableGet($gp)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ lh     $t0, 0xA($s0)
@@ -95,7 +95,7 @@ glabel Duster_setup
 /* 00B0 */ addiu  $t1, $t0, 0x64
 /* 00B4 */ sh     $t1, 0x8($s0)
 .LB8:
-/* 00B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00BC */ lh     $a0, 0x8($s0)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
@@ -144,7 +144,7 @@ glabel Duster_control
 /* 0158 */ sw     $ra, 0x34($sp)
 /* 015C */ sw     $gp, 0x30($sp)
 /* 0160 */ sw     $s1, 0x2C($sp)
-/* 0164 */ lw     $t9, GOT_func_80023914($gp)
+/* 0164 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0168 */ lw     $s1, 0xB8($s0)
 /* 016C */ jalr   $t9
 /* 0170 */ nop
@@ -161,7 +161,7 @@ glabel Duster_control
 .L19C:
 /* 019C */ bnel   $v1, $zero, .L744
 /* 01A0 */ lw     $ra, 0x34($sp)
-/* 01A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A8 */ lh     $a0, 0xA($s1)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
@@ -186,7 +186,7 @@ glabel Duster_control
 /* 01F8 */ swc1   $f16, 0x28($s0)
 /* 01FC */ sb     $zero, 0xE($s1)
 .L200:
-/* 0200 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0200 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0204 */ lw     $a3, 0x14($s0)
 /* 0208 */ lw     $a2, 0x10($s0)
 /* 020C */ lw     $a1, 0xC($s0)
@@ -226,7 +226,7 @@ glabel Duster_control
 /* 0288 */ or     $a3, $zero, $zero
 /* 028C */ bnez   $t9, .L4EC
 /* 0290 */ nop
-/* 0294 */ lw     $t9, GOT_func_80024108($gp)
+/* 0294 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0298 */ lw     $a2, GOT_D_8008C958($gp)
 /* 029C */ lw     $a1, 0x0($s1)
 /* 02A0 */ jalr   $t9
@@ -356,7 +356,7 @@ glabel Duster_control
 /* 047C */ add.s  $f18, $f4, $f16
 /* 0480 */ swc1   $f18, 0x14($s0)
 .L484:
-/* 0484 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0484 */ lw     $t9, GOT_objGetHit($gp)
 /* 0488 */ or     $a0, $s0, $zero
 /* 048C */ or     $a1, $zero, $zero
 /* 0490 */ or     $a2, $zero, $zero
@@ -442,7 +442,7 @@ glabel Duster_control
 /* 05BC */ addu   $t3, $t7, $t2
 /* 05C0 */ sh     $t3, 0x0($s0)
 .L5C4:
-/* 05C4 */ lw     $t9, GOT_func_80016298($gp)
+/* 05C4 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 05C8 */ lw     $a0, 0x70($sp)
 /* 05CC */ addiu  $a1, $s0, 0x18
 /* 05D0 */ jalr   $t9
@@ -512,7 +512,7 @@ glabel Duster_control
 /* 06D0 */ lw     $gp, 0x30($sp)
 /* 06D4 */ lh     $a0, 0x8($s1)
 /* 06D8 */ addiu  $a1, $zero, 0x1
-/* 06DC */ lw     $t9, GOT_func_80014670($gp)
+/* 06DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ lw     $gp, 0x30($sp)
@@ -559,7 +559,7 @@ glabel Duster_update
 /* 0774 */ lw     $t6, 0xB8($s0)
 /* 0778 */ addiu  $t9, $zero, -0x1
 /* 077C */ sw     $t9, 0x1C($sp)
-/* 0780 */ lw     $t9, GOT_func_80059C40($gp)
+/* 0780 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0784 */ addiu  $t7, $sp, 0x3C
 /* 0788 */ addiu  $t8, $zero, 0x8
 /* 078C */ addiu  $t0, $zero, 0xFF
@@ -614,7 +614,7 @@ glabel Duster_print
 /* 0840 */ lui    $at, 0x3F80
 /* 0844 */ mtc1   $at, $f4
 /* 0848 */ sw     $t9, 0x10($sp)
-/* 084C */ lw     $t9, GOT_func_80035000($gp)
+/* 084C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0850 */ swc1   $f4, 0x14($sp)
 /* 0854 */ jalr   $t9
 /* 0858 */ nop

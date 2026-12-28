@@ -15,15 +15,15 @@ dll_export DBSpike_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8002674C, 0x10
+got_import objHitsOn, 0x10
 got_import D_8008C950, 0x14
-got_import func_80023A18, 0x18
-got_import func_800147EC, 0x1C
+got_import objSetModelNo, 0x18
+got_import bitTableGet, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80026128, 0x24
-got_import func_80014670, 0x28
-got_import func_80025F40, 0x2C
-got_import func_80035000, 0x30
+got_import objSetAttack, 0x24
+got_import bitTableSet, 0x28
+got_import objGetHit, 0x2C
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word DBSpike_setup
     .word DBSpike_control
@@ -65,7 +65,7 @@ glabel DBSpike_setup
 /* 0058 */ sb     $zero, 0x6($v0)
 /* 005C */ sb     $zero, 0x7($v0)
 /* 0060 */ sh     $t0, 0x4($v0)
-/* 0064 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0064 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x18($sp)
@@ -111,14 +111,14 @@ glabel DBSpike_control
 /* 0100 */ lb     $t5, 0x8($s0)
 /* 0104 */ bgez   $t5, .L124
 /* 0108 */ nop
-/* 010C */ lw     $t9, GOT_func_80023A18($gp)
+/* 010C */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0110 */ or     $a0, $s1, $zero
 /* 0114 */ or     $a1, $zero, $zero
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $gp, 0x30($sp)
 .L124:
-/* 0124 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0124 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0128 */ lw     $t6, 0x38($sp)
 /* 012C */ jalr   $t9
 /* 0130 */ lh     $a0, 0x1E($t6)
@@ -126,7 +126,7 @@ glabel DBSpike_control
 /* 0138 */ lw     $gp, 0x30($sp)
 /* 013C */ beql   $v0, $t7, .L318
 /* 0140 */ lw     $ra, 0x34($sp)
-/* 0144 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0144 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0148 */ lw     $t8, 0x38($sp)
 /* 014C */ jalr   $t9
 /* 0150 */ lh     $a0, 0x1E($t8)
@@ -145,7 +145,7 @@ glabel DBSpike_control
 /* 0184 */ addu   $t6, $t4, $t5
 /* 0188 */ beqz   $a1, .L1EC
 /* 018C */ sh     $t6, 0x4($s0)
-/* 0190 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0190 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0194 */ or     $a0, $s1, $zero
 /* 0198 */ addiu  $a1, $zero, 0x1
 /* 019C */ jalr   $t9
@@ -185,7 +185,7 @@ glabel DBSpike_control
 /* 0220 */ b      .L314
 /* 0224 */ lw     $gp, 0x30($sp)
 .L228:
-/* 0228 */ lw     $t9, GOT_func_80026128($gp)
+/* 0228 */ lw     $t9, GOT_objSetAttack($gp)
 /* 022C */ addiu  $a1, $zero, 0x8
 /* 0230 */ addiu  $a2, $zero, 0x1
 /* 0234 */ jalr   $t9
@@ -193,7 +193,7 @@ glabel DBSpike_control
 /* 023C */ lw     $gp, 0x30($sp)
 /* 0240 */ or     $a0, $s1, $zero
 /* 0244 */ addiu  $a1, $zero, 0x8
-/* 0248 */ lw     $t9, GOT_func_80026128($gp)
+/* 0248 */ lw     $t9, GOT_objSetAttack($gp)
 /* 024C */ addiu  $a2, $zero, 0x1
 /* 0250 */ addiu  $a3, $zero, 0x1
 /* 0254 */ jalr   $t9
@@ -233,7 +233,7 @@ glabel DBSpike_control
 /* 02D8 */ andi   $t5, $t4, 0xFFFE
 /* 02DC */ sb     $t5, 0x7($s0)
 .L2E0:
-/* 02E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02E4 */ lw     $t6, 0x38($sp)
 /* 02E8 */ jalr   $t9
 /* 02EC */ lh     $a0, 0x1E($t6)
@@ -241,7 +241,7 @@ glabel DBSpike_control
 /* 02F4 */ lw     $gp, 0x30($sp)
 /* 02F8 */ beql   $v0, $a1, .L318
 /* 02FC */ lw     $ra, 0x34($sp)
-/* 0300 */ lw     $t9, GOT_func_80014670($gp)
+/* 0300 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0304 */ lw     $t2, 0x38($sp)
 /* 0308 */ jalr   $t9
 /* 030C */ lh     $a0, 0x1E($t2)
@@ -263,7 +263,7 @@ glabel DBSpike_update
 /* 0338 */ sw     $ra, 0x2C($sp)
 /* 033C */ sw     $gp, 0x28($sp)
 /* 0340 */ sw     $a0, 0x30($sp)
-/* 0344 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0344 */ lw     $t9, GOT_objGetHit($gp)
 /* 0348 */ lw     $a0, 0x30($sp)
 /* 034C */ or     $a1, $zero, $zero
 /* 0350 */ or     $a2, $zero, $zero
@@ -304,7 +304,7 @@ glabel DBSpike_print
 /* 03CC */ lui    $at, 0x3F80
 /* 03D0 */ beql   $t6, $zero, .L3F4
 /* 03D4 */ lw     $ra, 0x24($sp)
-/* 03D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 03D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03DC */ mtc1   $at, $f18
 /* 03E0 */ sw     $t7, 0x10($sp)
 /* 03E4 */ jalr   $t9

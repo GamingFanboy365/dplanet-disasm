@@ -16,37 +16,37 @@ dll_export DR_PushCart_func_C34  # 7
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
-got_import func_80023914, 0x18
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
+got_import objGetPlayer, 0x18
 got_import func_80060B20, 0x1C
 got_import sqrtf, 0x20
 got_import arctan2f, 0x24
 got_import sinCosF_B, 0x28
 got_import sinCosF_A, 0x2C
 got_import gDLL_curves, 0x30
-got_import func_80026128, 0x34
-got_import func_80059038, 0x38
-got_import func_800053B0, 0x3C
+got_import objSetAttack, 0x34
+got_import hitLinesEnable, 0x38
+got_import curveMoveAdvance, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import func_8004B984, 0x44
+got_import mapSaveObjectPosition, 0x44
 got_import func_80026160, 0x48
-got_import func_80025F40, 0x4C
-got_import func_80035000, 0x50
+got_import objGetHit, 0x4C
+got_import objDrawModel, 0x50
 got_import gDLL_partfx, 0x54
 got_import mathRnd, 0x58
-got_import func_80031F6C, 0x5C
-got_import func_80022338, 0x60
-got_import func_800233F4, 0x64
-got_import func_800213EC, 0x68
-got_import func_800013BC, 0x6C
-got_import func_80003B70, 0x70
-got_import func_800311E4, 0x74
+got_import objGetAttachPoint, 0x5C
+got_import objDelete, 0x60
+got_import objNewPlacement, 0x64
+got_import objCreate, 0x68
+got_import camEnableShakeOffset, 0x6C
+got_import camSetShake, 0x70
+got_import objGetGroup, 0x74
 got_import memcpy, 0x78
-got_import func_8000523C, 0x7C
-got_import func_80004C5C, 0x80
-got_import func_80004CE8, 0x84
-got_import func_80005094, 0x88
+got_import curveMoveMeasure, 0x7C
+got_import curveEvalHermite, 0x80
+got_import curveCoefHermite, 0x84
+got_import curveMoveInit, 0x88
 dll_gp_relocs
     .word DR_PushCart_setup
     .word DR_PushCart_control
@@ -102,7 +102,7 @@ glabel DR_PushCart_setup
 /* 0058 */ nop
 /* 005C */ cvt.s.w $f6, $f4
 /* 0060 */ swc1   $f6, 0x114($v1)
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ lh     $a0, 0x20($a1)
 /* 006C */ sw     $a3, 0x28($sp)
 /* 0070 */ jalr   $t9
@@ -121,7 +121,7 @@ glabel DR_PushCart_setup
 /* 00A4 */ ori    $t0, $t9, 0x20
 /* 00A8 */ sb     $t7, 0x15C($v1)
 /* 00AC */ sb     $t0, 0x15D($v1)
-/* 00B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 00B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00B4 */ addiu  $a0, $zero, 0x649
 /* 00B8 */ addiu  $a1, $zero, 0x1
 /* 00BC */ jalr   $t9
@@ -130,7 +130,7 @@ glabel DR_PushCart_setup
 /* 00C8 */ lw     $gp, 0x18($sp)
 /* 00CC */ bnel   $t2, $zero, .L108
 /* 00D0 */ lw     $ra, 0x1C($sp)
-/* 00D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D8 */ addiu  $a0, $zero, 0x683
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
@@ -159,7 +159,7 @@ glabel DR_PushCart_control
 /* 012C */ sw     $ra, 0x34($sp)
 /* 0130 */ sw     $gp, 0x30($sp)
 /* 0134 */ sw     $s0, 0x28($sp)
-/* 0138 */ lw     $t9, GOT_func_80023914($gp)
+/* 0138 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 013C */ lw     $t6, 0x4C($s1)
 /* 0140 */ lw     $s0, 0xB8($s1)
 /* 0144 */ jalr   $t9
@@ -225,7 +225,7 @@ glabel DR_PushCart_control
 /* 022C */ sll    $t1, $t9, 2
 /* 0230 */ bltzl  $t1, .L274
 /* 0234 */ lwc1   $f0, 0x74($s0)
-/* 0238 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0238 */ lw     $t9, GOT_bitTableGet($gp)
 /* 023C */ lw     $t2, 0x70($sp)
 /* 0240 */ jalr   $t9
 /* 0244 */ lh     $a0, 0x20($t2)
@@ -399,7 +399,7 @@ glabel DR_PushCart_control
 /* 04B8 */ sll    $t3, $t1, 1
 /* 04BC */ bgez   $t3, .L530
 /* 04C0 */ nop
-/* 04C4 */ lw     $t9, GOT_func_80026128($gp)
+/* 04C4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 04C8 */ addiu  $a1, $zero, 0xB
 /* 04CC */ addiu  $a2, $zero, 0x1
 /* 04D0 */ jalr   $t9
@@ -407,7 +407,7 @@ glabel DR_PushCart_control
 /* 04D8 */ lw     $gp, 0x30($sp)
 /* 04DC */ addiu  $a0, $zero, 0x14
 /* 04E0 */ lw     $a1, 0x30($s1)
-/* 04E4 */ lw     $t9, GOT_func_80059038($gp)
+/* 04E4 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 04E8 */ or     $a2, $zero, $zero
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
@@ -420,7 +420,7 @@ glabel DR_PushCart_control
 /* 050C */ b      .L530
 /* 0510 */ lwc1   $f2, 0x10C($s0)
 .L514:
-/* 0514 */ lw     $t9, GOT_func_80059038($gp)
+/* 0514 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 0518 */ addiu  $a0, $zero, 0x14
 /* 051C */ lw     $a1, 0x30($s1)
 /* 0520 */ jalr   $t9
@@ -428,7 +428,7 @@ glabel DR_PushCart_control
 /* 0528 */ lw     $gp, 0x30($sp)
 /* 052C */ lwc1   $f2, 0x10C($s0)
 .L530:
-/* 0530 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0530 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0534 */ mfc1   $a1, $f2
 /* 0538 */ or     $a0, $s0, $zero
 /* 053C */ jalr   $t9
@@ -573,7 +573,7 @@ glabel DR_PushCart_control
 /* 0744 */ lw     $gp, 0x30($sp)
 /* 0748 */ lwc1   $f4, 0x14($s1)
 /* 074C */ lw     $a0, 0x4C($s1)
-/* 0750 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0750 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0754 */ lb     $a1, 0xAC($s1)
 /* 0758 */ lw     $a2, 0xC($s1)
 /* 075C */ lw     $a3, 0x10($s1)
@@ -621,7 +621,7 @@ glabel DR_PushCart_update
 /* 07EC */ addiu  $sp, $sp, -0x20
 /* 07F0 */ sw     $ra, 0x1C($sp)
 /* 07F4 */ sw     $gp, 0x18($sp)
-/* 07F8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 07F8 */ lw     $t9, GOT_objGetHit($gp)
 /* 07FC */ or     $a1, $zero, $zero
 /* 0800 */ or     $a2, $zero, $zero
 /* 0804 */ jalr   $t9
@@ -629,7 +629,7 @@ glabel DR_PushCart_update
 /* 080C */ addiu  $at, $zero, 0x5
 /* 0810 */ bne    $v0, $at, .L8A8
 /* 0814 */ lw     $gp, 0x18($sp)
-/* 0818 */ lw     $t9, GOT_func_80014670($gp)
+/* 0818 */ lw     $t9, GOT_bitTableSet($gp)
 /* 081C */ addiu  $a0, $zero, 0x822
 /* 0820 */ or     $a1, $zero, $zero
 /* 0824 */ jalr   $t9
@@ -637,31 +637,31 @@ glabel DR_PushCart_update
 /* 082C */ lw     $gp, 0x18($sp)
 /* 0830 */ addiu  $a0, $zero, 0x823
 /* 0834 */ or     $a1, $zero, $zero
-/* 0838 */ lw     $t9, GOT_func_80014670($gp)
+/* 0838 */ lw     $t9, GOT_bitTableSet($gp)
 /* 083C */ jalr   $t9
 /* 0840 */ nop
 /* 0844 */ lw     $gp, 0x18($sp)
 /* 0848 */ addiu  $a0, $zero, 0x824
 /* 084C */ or     $a1, $zero, $zero
-/* 0850 */ lw     $t9, GOT_func_80014670($gp)
+/* 0850 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0854 */ jalr   $t9
 /* 0858 */ nop
 /* 085C */ lw     $gp, 0x18($sp)
 /* 0860 */ addiu  $a0, $zero, 0x825
 /* 0864 */ or     $a1, $zero, $zero
-/* 0868 */ lw     $t9, GOT_func_80014670($gp)
+/* 0868 */ lw     $t9, GOT_bitTableSet($gp)
 /* 086C */ jalr   $t9
 /* 0870 */ nop
 /* 0874 */ lw     $gp, 0x18($sp)
 /* 0878 */ addiu  $a0, $zero, 0x826
 /* 087C */ or     $a1, $zero, $zero
-/* 0880 */ lw     $t9, GOT_func_80014670($gp)
+/* 0880 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ lw     $gp, 0x18($sp)
 /* 0890 */ addiu  $a0, $zero, 0x827
 /* 0894 */ or     $a1, $zero, $zero
-/* 0898 */ lw     $t9, GOT_func_80014670($gp)
+/* 0898 */ lw     $t9, GOT_bitTableSet($gp)
 /* 089C */ jalr   $t9
 /* 08A0 */ nop
 /* 08A4 */ lw     $gp, 0x18($sp)
@@ -694,7 +694,7 @@ glabel DR_PushCart_print
 /* 0900 */ lw     $t7, 0x88($sp)
 /* 0904 */ beqz   $t6, .LB30
 /* 0908 */ lui    $at, 0x3F80
-/* 090C */ lw     $t9, GOT_func_80035000($gp)
+/* 090C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0910 */ mtc1   $at, $f4
 /* 0914 */ or     $a0, $s1, $zero
 /* 0918 */ sw     $t7, 0x10($sp)
@@ -755,7 +755,7 @@ glabel DR_PushCart_print
 /* 09DC */ lw     $gp, 0x3C($sp)
 /* 09E0 */ or     $a0, $s1, $zero
 /* 09E4 */ or     $a1, $v0, $zero
-/* 09E8 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 09E8 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 09EC */ or     $a2, $s2, $zero
 /* 09F0 */ or     $a3, $s3, $zero
 /* 09F4 */ sw     $s4, 0x10($sp)
@@ -877,7 +877,7 @@ glabel DR_PushCart_free
 /* 0BA4 */ sw     $a1, 0x2C($sp)
 /* 0BA8 */ or     $a2, $a0, $zero
 /* 0BAC */ lw     $v0, 0xB8($a2)
-/* 0BB0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0BB0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BB4 */ addiu  $a0, $zero, 0x683
 /* 0BB8 */ lbu    $a1, 0x14C($v0)
 /* 0BBC */ jalr   $t9
@@ -890,7 +890,7 @@ glabel DR_PushCart_free
 /* 0BD8 */ lw     $a0, 0x108($v0)
 /* 0BDC */ beql   $a0, $zero, .LC04
 /* 0BE0 */ lw     $ra, 0x1C($sp)
-/* 0BE4 */ lw     $t9, GOT_func_80022338($gp)
+/* 0BE4 */ lw     $t9, GOT_objDelete($gp)
 /* 0BE8 */ sw     $v0, 0x24($sp)
 /* 0BEC */ jalr   $t9
 /* 0BF0 */ nop
@@ -999,7 +999,7 @@ glabel DR_PushCart_func_D30
 /* 0D48 */ sw     $ra, 0x24($sp)
 /* 0D4C */ sw     $gp, 0x20($sp)
 /* 0D50 */ sw     $a1, 0x2C($sp)
-/* 0D54 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0D54 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0D58 */ addiu  $a0, $zero, 0x28
 /* 0D5C */ addiu  $a1, $zero, 0x263
 /* 0D60 */ jalr   $t9
@@ -1023,7 +1023,7 @@ glabel DR_PushCart_func_D30
 /* 0DA8 */ lw     $t9, 0x30($s0)
 /* 0DAC */ lb     $a2, 0xAC($s0)
 /* 0DB0 */ sw     $t9, 0x10($sp)
-/* 0DB4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0DB4 */ lw     $t9, GOT_objCreate($gp)
 /* 0DB8 */ jalr   $t9
 /* 0DBC */ nop
 /* 0DC0 */ lw     $gp, 0x20($sp)
@@ -1045,7 +1045,7 @@ glabel DR_PushCart_func_DD8
 /* 0DF8 */ sw     $a1, 0x24($sp)
 /* 0DFC */ sw     $a2, 0x28($sp)
 /* 0E00 */ sw     $a3, 0x2C($sp)
-/* 0E04 */ lw     $t9, GOT_func_80023914($gp)
+/* 0E04 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0E08 */ lw     $t6, 0x20($sp)
 /* 0E0C */ jalr   $t9
 /* 0E10 */ lw     $s0, 0xB8($t6)
@@ -1109,7 +1109,7 @@ glabel DR_PushCart_func_DD8
 /* 0EEC */ sll    $t6, $t4, 1
 /* 0EF0 */ bgez   $t6, .LF14
 /* 0EF4 */ nop
-/* 0EF8 */ lw     $t9, GOT_func_80014670($gp)
+/* 0EF8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0EFC */ addiu  $a0, $zero, 0x660
 /* 0F00 */ addiu  $a1, $zero, 0x1
 /* 0F04 */ jalr   $t9
@@ -1117,19 +1117,19 @@ glabel DR_PushCart_func_DD8
 /* 0F0C */ b      .L12C0
 /* 0F10 */ lw     $gp, 0x18($sp)
 .LF14:
-/* 0F14 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F14 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F18 */ addiu  $a0, $zero, 0x661
 /* 0F1C */ jalr   $t9
 /* 0F20 */ nop
 /* 0F24 */ lw     $gp, 0x18($sp)
 /* 0F28 */ addiu  $a0, $zero, 0x661
-/* 0F2C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F2C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F30 */ jalr   $t9
 /* 0F34 */ nop
 /* 0F38 */ mtc1   $zero, $f0
 /* 0F3C */ bnez   $v0, .LF78
 /* 0F40 */ lw     $gp, 0x18($sp)
-/* 0F44 */ lw     $t9, GOT_func_80014670($gp)
+/* 0F44 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F48 */ addiu  $a0, $zero, 0x788
 /* 0F4C */ addiu  $a1, $zero, 0x1
 /* 0F50 */ jalr   $t9
@@ -1168,7 +1168,7 @@ glabel DR_PushCart_func_DD8
 /* 0FC4 */ nop
 /* 0FC8 */ bc1tl  .L12C4
 /* 0FCC */ lbu    $v0, 0x2B($sp)
-/* 0FD0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0FD0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0FD4 */ addiu  $a0, $zero, 0x661
 /* 0FD8 */ jalr   $t9
 /* 0FDC */ nop
@@ -1252,13 +1252,13 @@ glabel DR_PushCart_func_DD8
 /* 10F0 */ sll    $t7, $t5, 9
 /* 10F4 */ bgezl  $t7, .L12C4
 /* 10F8 */ lbu    $v0, 0x2B($sp)
-/* 10FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 10FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 1100 */ addiu  $a0, $zero, 0x689
 /* 1104 */ jalr   $t9
 /* 1108 */ nop
 /* 110C */ bnez   $v0, .L12C0
 /* 1110 */ lw     $gp, 0x18($sp)
-/* 1114 */ lw     $t9, GOT_func_80014670($gp)
+/* 1114 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1118 */ addiu  $a0, $zero, 0x689
 /* 111C */ addiu  $a1, $zero, 0x1
 /* 1120 */ jalr   $t9
@@ -1273,7 +1273,7 @@ glabel DR_PushCart_func_DD8
 /* 1140 */ lw     $t1, 0x30($v0)
 /* 1144 */ bnel   $a2, $t1, .L12C4
 /* 1148 */ lbu    $v0, 0x2B($sp)
-/* 114C */ lw     $t9, GOT_func_80014670($gp)
+/* 114C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1150 */ addiu  $a0, $zero, 0x68A
 /* 1154 */ addiu  $a1, $zero, 0x1
 /* 1158 */ jalr   $t9
@@ -1288,7 +1288,7 @@ glabel DR_PushCart_func_DD8
 /* 1178 */ lw     $t5, 0x30($v0)
 /* 117C */ bnel   $a2, $t5, .L12C4
 /* 1180 */ lbu    $v0, 0x2B($sp)
-/* 1184 */ lw     $t9, GOT_func_80014670($gp)
+/* 1184 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1188 */ addiu  $a0, $zero, 0x68B
 /* 118C */ addiu  $a1, $zero, 0x1
 /* 1190 */ jalr   $t9
@@ -1296,7 +1296,7 @@ glabel DR_PushCart_func_DD8
 /* 1198 */ b      .L12C0
 /* 119C */ lw     $gp, 0x18($sp)
 .L11A0:
-/* 11A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 11A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 11A4 */ addiu  $a0, $zero, 0x68A
 /* 11A8 */ jalr   $t9
 /* 11AC */ nop
@@ -1341,7 +1341,7 @@ glabel DR_PushCart_func_DD8
 /* 1240 */ sll    $t1, $t9, 1
 /* 1244 */ bltzl  $t1, .L12C4
 /* 1248 */ lbu    $v0, 0x2B($sp)
-/* 124C */ lw     $t9, GOT_func_80014670($gp)
+/* 124C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1250 */ addiu  $a0, $zero, 0x788
 /* 1254 */ addiu  $a1, $zero, 0x1
 /* 1258 */ jalr   $t9
@@ -1381,7 +1381,7 @@ glabel DR_PushCart_func_DD8
 /* 12CC */ addiu  $at, $zero, 0x8
 /* 12D0 */ bnel   $v0, $at, .L1328
 /* 12D4 */ addiu  $v0, $zero, 0x1
-/* 12D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 12D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 12DC */ addiu  $a0, $zero, 0x67F
 /* 12E0 */ jalr   $t9
 /* 12E4 */ nop
@@ -1396,7 +1396,7 @@ glabel DR_PushCart_func_DD8
 /* 1304 */ b      .L1324
 /* 1308 */ sw     $t3, 0x0($t4)
 .L130C:
-/* 130C */ lw     $t9, GOT_func_80014670($gp)
+/* 130C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1310 */ addiu  $a0, $zero, 0x7BA
 /* 1314 */ addiu  $a1, $zero, 0x1
 /* 1318 */ jalr   $t9
@@ -1419,7 +1419,7 @@ glabel DR_PushCart_func_133C
 /* 134C */ sw     $ra, 0x2C($sp)
 /* 1350 */ sw     $gp, 0x28($sp)
 /* 1354 */ sw     $a0, 0x30($sp)
-/* 1358 */ lw     $t9, GOT_func_80023914($gp)
+/* 1358 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 135C */ sw     $a1, 0x34($sp)
 /* 1360 */ jalr   $t9
 /* 1364 */ nop
@@ -1437,7 +1437,7 @@ glabel DR_PushCart_func_133C
 /* 1394 */ lw     $t6, 0x30($sp)
 /* 1398 */ bne    $t6, $t7, .L13EC
 /* 139C */ nop
-/* 13A0 */ lw     $t9, GOT_func_800013BC($gp)
+/* 13A0 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 13A4 */ sw     $a1, 0x34($sp)
 /* 13A8 */ jalr   $t9
 /* 13AC */ nop
@@ -1453,7 +1453,7 @@ glabel DR_PushCart_func_133C
 /* 13D4 */ mov.s  $f12, $f0
 /* 13D8 */ neg.s  $f12, $f0
 .L13DC:
-/* 13DC */ lw     $t9, GOT_func_80003B70($gp)
+/* 13DC */ lw     $t9, GOT_camSetShake($gp)
 /* 13E0 */ jalr   $t9
 /* 13E4 */ nop
 /* 13E8 */ lw     $gp, 0x28($sp)
@@ -1486,7 +1486,7 @@ glabel DR_PushCart_func_1434
 /* 1448 */ sw     $gp, 0x18($sp)
 /* 144C */ sw     $a1, 0x4C($sp)
 /* 1450 */ or     $a3, $a0, $zero
-/* 1454 */ lw     $t9, GOT_func_800311E4($gp)
+/* 1454 */ lw     $t9, GOT_objGetGroup($gp)
 /* 1458 */ addiu  $a0, $zero, 0x1B
 /* 145C */ addiu  $a1, $sp, 0x44
 /* 1460 */ sw     $zero, 0x3C($sp)
@@ -1631,7 +1631,7 @@ glabel DR_PushCart_func_1624
 /* 163C */ sw     $a0, 0x30($sp)
 /* 1640 */ sw     $a1, 0x34($sp)
 /* 1644 */ lw     $t6, 0x30($sp)
-/* 1648 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1648 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 164C */ addiu  $a0, $zero, 0x24
 /* 1650 */ lw     $v1, 0x4C($t6)
 /* 1654 */ addiu  $a1, $zero, 0x6D
@@ -1662,7 +1662,7 @@ glabel DR_PushCart_func_1624
 /* 16B8 */ lh     $t3, 0x0($t0)
 /* 16BC */ sb     $t4, 0x19($v0)
 /* 16C0 */ sb     $t3, 0x18($v0)
-/* 16C4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 16C4 */ lw     $t9, GOT_objCreate($gp)
 /* 16C8 */ lb     $a2, 0xAC($t0)
 /* 16CC */ sw     $t0, 0x10($sp)
 /* 16D0 */ jalr   $t9
@@ -1689,7 +1689,7 @@ glabel DR_PushCart_func_16EC
 /* 171C */ srl    $t9, $t8, 28
 /* 1720 */ bnel   $t9, $at, .L17DC
 /* 1724 */ lw     $t7, 0x15C($a3)
-/* 1728 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1728 */ lw     $t9, GOT_bitTableGet($gp)
 /* 172C */ addiu  $a0, $zero, 0x661
 /* 1730 */ sw     $a3, 0x24($sp)
 /* 1734 */ jalr   $t9
@@ -1697,7 +1697,7 @@ glabel DR_PushCart_func_16EC
 /* 173C */ lw     $gp, 0x18($sp)
 /* 1740 */ beqz   $v0, .L17D8
 /* 1744 */ lw     $a3, 0x24($sp)
-/* 1748 */ lw     $t9, GOT_func_80014670($gp)
+/* 1748 */ lw     $t9, GOT_bitTableSet($gp)
 /* 174C */ addiu  $a0, $zero, 0x661
 /* 1750 */ or     $a1, $zero, $zero
 /* 1754 */ jalr   $t9
@@ -1705,7 +1705,7 @@ glabel DR_PushCart_func_16EC
 /* 175C */ lw     $gp, 0x18($sp)
 /* 1760 */ addiu  $a0, $zero, 0x788
 /* 1764 */ or     $a1, $zero, $zero
-/* 1768 */ lw     $t9, GOT_func_80014670($gp)
+/* 1768 */ lw     $t9, GOT_bitTableSet($gp)
 /* 176C */ jalr   $t9
 /* 1770 */ nop
 /* 1774 */ lw     $a3, 0x24($sp)
@@ -1742,7 +1742,7 @@ glabel DR_PushCart_func_16EC
 /* 17DC */ sll    $t9, $t7, 1
 /* 17E0 */ bltzl  $t9, .L1860
 /* 17E4 */ lw     $v0, 0x15C($a3)
-/* 17E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 17E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 17EC */ addiu  $a0, $zero, 0x649
 /* 17F0 */ sw     $a3, 0x24($sp)
 /* 17F4 */ jalr   $t9
@@ -1792,7 +1792,7 @@ glabel DR_PushCart_func_16EC
 /* 1898 */ andi   $t8, $t7, 0xFFE1
 /* 189C */ sb     $t8, 0x15C($a3)
 .L18A0:
-/* 18A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 18A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 18A4 */ addiu  $a0, $zero, 0x676
 /* 18A8 */ sw     $a3, 0x24($sp)
 /* 18AC */ jalr   $t9
@@ -1851,7 +1851,7 @@ glabel DR_PushCart_func_16EC
 /* 1970 */ sll    $t4, $t1, 9
 /* 1974 */ bltzl  $t4, .L1A00
 /* 1978 */ or     $v0, $zero, $zero
-/* 197C */ lw     $t9, GOT_func_800147EC($gp)
+/* 197C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1980 */ addiu  $a0, $zero, 0x690
 /* 1984 */ sw     $a3, 0x24($sp)
 /* 1988 */ jalr   $t9
@@ -2250,7 +2250,7 @@ glabel DR_PushCart_func_1A10
 /* 1F50 */ lw     $t5, 0x90($s0)
 /* 1F54 */ beql   $t5, $zero, .L1F74
 /* 1F58 */ lw     $t6, 0x80($s0)
-/* 1F5C */ lw     $t9, GOT_func_8000523C($gp)
+/* 1F5C */ lw     $t9, GOT_curveMoveMeasure($gp)
 /* 1F60 */ or     $a0, $s0, $zero
 /* 1F64 */ jalr   $t9
 /* 1F68 */ nop
@@ -2259,7 +2259,7 @@ glabel DR_PushCart_func_1A10
 .L1F74:
 /* 1F74 */ beqz   $t6, .L1F9C
 /* 1F78 */ nop
-/* 1F7C */ lw     $t9, GOT_func_800053B0($gp)
+/* 1F7C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1F80 */ or     $a0, $s0, $zero
 /* 1F84 */ lui    $a1, 0xBF80
 /* 1F88 */ jalr   $t9
@@ -2268,7 +2268,7 @@ glabel DR_PushCart_func_1A10
 /* 1F94 */ b      .L1FC4
 /* 1F98 */ or     $v0, $zero, $zero
 .L1F9C:
-/* 1F9C */ lw     $t9, GOT_func_800053B0($gp)
+/* 1F9C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1FA0 */ or     $a0, $s0, $zero
 /* 1FA4 */ lui    $a1, 0x3F80
 /* 1FA8 */ jalr   $t9
@@ -2664,8 +2664,8 @@ glabel DR_PushCart_func_21A0
 /* 253C */ b      .L2590
 /* 2540 */ addiu  $v0, $zero, 0x1
 .L2544:
-/* 2544 */ lw     $t6, GOT_func_80004C5C($gp)
-/* 2548 */ lw     $t7, GOT_func_80004CE8($gp)
+/* 2544 */ lw     $t6, GOT_curveEvalHermite($gp)
+/* 2548 */ lw     $t7, GOT_curveCoefHermite($gp)
 /* 254C */ addiu  $t8, $s0, 0xA8
 /* 2550 */ addiu  $t0, $s0, 0xC8
 /* 2554 */ addiu  $t1, $s0, 0xE8
@@ -2676,7 +2676,7 @@ glabel DR_PushCart_func_21A0
 /* 2568 */ sw     $t2, 0x90($s0)
 /* 256C */ sw     $t6, 0x94($s0)
 /* 2570 */ sw     $t7, 0x98($s0)
-/* 2574 */ lw     $t9, GOT_func_80005094($gp)
+/* 2574 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 2578 */ or     $a0, $s0, $zero
 /* 257C */ jalr   $t9
 /* 2580 */ nop
@@ -2701,7 +2701,7 @@ glabel DR_PushCart_func_25A4
 /* 25C0 */ or     $s1, $a0, $zero
 /* 25C4 */ sw     $ra, 0x2C($sp)
 /* 25C8 */ sw     $gp, 0x28($sp)
-/* 25CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 25CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 25D0 */ addiu  $t6, $zero, 0x1
 /* 25D4 */ sw     $t6, 0x34($sp)
 /* 25D8 */ jalr   $t9
@@ -2750,7 +2750,7 @@ glabel DR_PushCart_func_25A4
 /* 267C */ nop
 /* 2680 */ lw     $gp, 0x28($sp)
 .L2684:
-/* 2684 */ lw     $t9, GOT_func_800053B0($gp)
+/* 2684 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 2688 */ lui    $a1, 0x3C23
 /* 268C */ ori    $a1, $a1, 0xD70A
 /* 2690 */ jalr   $t9

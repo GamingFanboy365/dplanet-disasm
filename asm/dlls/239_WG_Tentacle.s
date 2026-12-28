@@ -17,23 +17,23 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
+got_import objSetAnim, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
-got_import func_80024108, 0x2C
+got_import objAdvanceAnim, 0x2C
 got_import sqrtf, 0x30
 got_import gDLL_partfx, 0x34
 got_import gDLL_amsfx, 0x38
 got_import gDLL_objfsa, 0x3C
-got_import func_80035000, 0x40
-got_import func_80031080, 0x44
-got_import func_80022338, 0x48
-got_import func_8002674C, 0x4C
-got_import func_80026128, 0x50
-got_import func_80028D2C, 0x54
-got_import func_80031700, 0x58
+got_import objDrawModel, 0x40
+got_import objRemoveFromGroup, 0x44
+got_import objDelete, 0x48
+got_import objHitsOn, 0x4C
+got_import objSetAttack, 0x50
+got_import hitAddExtraObject, 0x54
+got_import objSendMessageToAll, 0x58
 got_import D_8008C950, 0x5C
 dll_gp_relocs
     .word WG_Tentacle_func_0
@@ -152,7 +152,7 @@ glabel WG_Tentacle_setup
 /* 0160 */ addiu  $t4, $zero, 0x1
 /* 0164 */ sb     $t4, 0x4($v0)
 /* 0168 */ swc1   $f0, 0x0($v0)
-/* 016C */ lw     $t9, GOT_func_80023D30($gp)
+/* 016C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0170 */ mfc1   $a2, $f0
 /* 0174 */ or     $a0, $s1, $zero
 /* 0178 */ or     $a1, $zero, $zero
@@ -200,7 +200,7 @@ glabel WG_Tentacle_control
 /* 0214 */ sw     $at, 0x0($t6)
 /* 0218 */ sw     $t2, 0x4($t6)
 /* 021C */ lw     $s1, 0xB8($s0)
-/* 0220 */ lw     $t9, GOT_func_80023914($gp)
+/* 0220 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0224 */ lw     $v1, 0x4C($s0)
 /* 0228 */ lw     $t3, 0x3F4($s1)
 /* 022C */ sw     $v1, 0x8C($sp)
@@ -246,7 +246,7 @@ glabel WG_Tentacle_control
 /* 02C8 */ nop
 /* 02CC */ beqz   $v0, .L6E8
 /* 02D0 */ lw     $gp, 0x38($sp)
-/* 02D4 */ lw     $t9, GOT_func_80024108($gp)
+/* 02D4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 02D8 */ lw     $t3, 0x80($sp)
 /* 02DC */ lw     $a2, GOT_D_8008C958($gp)
 /* 02E0 */ or     $a0, $s0, $zero
@@ -545,7 +545,7 @@ glabel WG_Tentacle_print
 /* 0734 */ lui    $at, 0x3F80
 /* 0738 */ bnel   $t7, $zero, .L75C
 /* 073C */ lw     $ra, 0x24($sp)
-/* 0740 */ lw     $t9, GOT_func_80035000($gp)
+/* 0740 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0744 */ mtc1   $at, $f18
 /* 0748 */ sw     $t8, 0x10($sp)
 /* 074C */ jalr   $t9
@@ -567,7 +567,7 @@ glabel WG_Tentacle_free
 /* 077C */ sw     $gp, 0x18($sp)
 /* 0780 */ sw     $a1, 0x2C($sp)
 /* 0784 */ or     $a3, $a0, $zero
-/* 0788 */ lw     $t9, GOT_func_80031080($gp)
+/* 0788 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 078C */ lw     $t6, 0xB8($a3)
 /* 0790 */ sw     $a3, 0x28($sp)
 /* 0794 */ or     $a0, $a3, $zero
@@ -579,7 +579,7 @@ glabel WG_Tentacle_free
 /* 07AC */ lw     $a0, 0xC8($a3)
 /* 07B0 */ beqz   $a0, .L7D4
 /* 07B4 */ nop
-/* 07B8 */ lw     $t9, GOT_func_80022338($gp)
+/* 07B8 */ lw     $t9, GOT_objDelete($gp)
 /* 07BC */ sw     $a3, 0x28($sp)
 /* 07C0 */ jalr   $t9
 /* 07C4 */ nop
@@ -640,19 +640,19 @@ glabel WG_Tentacle_func_830
 /* 087C */ sb     $zero, 0x4($s1)
 /* 0880 */ or     $a0, $s0, $zero
 /* 0884 */ swc1   $f0, 0x0($s1)
-/* 0888 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0888 */ lw     $t9, GOT_objSetAnim($gp)
 /* 088C */ mfc1   $a2, $f0
 /* 0890 */ or     $a1, $zero, $zero
 /* 0894 */ jalr   $t9
 /* 0898 */ or     $a3, $zero, $zero
 /* 089C */ lw     $gp, 0x20($sp)
 /* 08A0 */ or     $a0, $s0, $zero
-/* 08A4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 08A4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 08A8 */ jalr   $t9
 /* 08AC */ nop
 /* 08B0 */ lw     $gp, 0x20($sp)
 .L8B4:
-/* 08B4 */ lw     $t9, GOT_func_80026128($gp)
+/* 08B4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 08B8 */ or     $a0, $s0, $zero
 /* 08BC */ addiu  $a1, $zero, 0xA
 /* 08C0 */ addiu  $a2, $zero, 0x1
@@ -666,7 +666,7 @@ glabel WG_Tentacle_func_830
 /* 08E0 */ addiu  $t0, $zero, 0x1
 /* 08E4 */ or     $a0, $s0, $zero
 /* 08E8 */ sb     $t0, 0x5E($t1)
-/* 08EC */ lw     $t9, GOT_func_80028D2C($gp)
+/* 08EC */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 08F0 */ jalr   $t9
 /* 08F4 */ nop
 /* 08F8 */ lw     $t2, 0x2C($sp)
@@ -720,7 +720,7 @@ glabel WG_Tentacle_func_954
 /* 09AC */ or     $a1, $zero, $zero
 /* 09B0 */ addiu  $a2, $zero, 0x0
 /* 09B4 */ swc1   $f4, 0x0($s1)
-/* 09B8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 09B8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 09BC */ or     $a3, $zero, $zero
 /* 09C0 */ jalr   $t9
 /* 09C4 */ nop
@@ -740,12 +740,12 @@ glabel WG_Tentacle_func_954
 /* 09FC */ nop
 /* 0A00 */ lw     $gp, 0x30($sp)
 /* 0A04 */ or     $a0, $s0, $zero
-/* 0A08 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0A08 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0A0C */ jalr   $t9
 /* 0A10 */ nop
 /* 0A14 */ lw     $gp, 0x30($sp)
 .LA18:
-/* 0A18 */ lw     $t9, GOT_func_80026128($gp)
+/* 0A18 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0A1C */ or     $a0, $s0, $zero
 /* 0A20 */ addiu  $a1, $zero, 0xA
 /* 0A24 */ addiu  $a2, $zero, 0x1
@@ -759,7 +759,7 @@ glabel WG_Tentacle_func_954
 /* 0A44 */ addiu  $t2, $zero, 0x1
 /* 0A48 */ or     $a0, $s0, $zero
 /* 0A4C */ sb     $t2, 0x5E($t3)
-/* 0A50 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0A50 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
 /* 0A5C */ lh     $t4, 0xA0($s0)
@@ -816,7 +816,7 @@ glabel WG_Tentacle_func_AD0
 /* 0B1C */ addiu  $a2, $zero, 0x0
 /* 0B20 */ or     $a3, $zero, $zero
 /* 0B24 */ swc1   $f4, 0x0($v1)
-/* 0B28 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B28 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B2C */ sw     $a0, 0x28($sp)
 /* 0B30 */ sw     $v1, 0x20($sp)
 /* 0B34 */ jalr   $t9
@@ -884,7 +884,7 @@ glabel WG_Tentacle_func_BD4
 /* 0C1C */ beql   $t7, $zero, .LCAC
 /* 0C20 */ lw     $t4, 0x54($s0)
 /* 0C24 */ sb     $zero, 0x4($v0)
-/* 0C28 */ lw     $t9, GOT_func_80031700($gp)
+/* 0C28 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0C2C */ sw     $v1, 0x2C($sp)
 /* 0C30 */ sw     $s0, 0x10($sp)
 /* 0C34 */ jalr   $t9
@@ -934,7 +934,7 @@ glabel WG_Tentacle_func_BD4
 /* 0CD8 */ lbu    $t7, 0x36($s0)
 /* 0CDC */ bnel   $t7, $zero, .LCFC
 /* 0CE0 */ or     $v0, $zero, $zero
-/* 0CE4 */ lw     $t9, GOT_func_80022338($gp)
+/* 0CE4 */ lw     $t9, GOT_objDelete($gp)
 /* 0CE8 */ or     $a0, $s0, $zero
 /* 0CEC */ jalr   $t9
 /* 0CF0 */ nop

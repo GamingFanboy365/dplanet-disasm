@@ -15,14 +15,14 @@ dll_export DFSH_ObjCreator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import dllLoad, 0x14
 got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800233F4, 0x24
-got_import func_800213EC, 0x28
-got_import func_80035000, 0x2C
+got_import objNewPlacement, 0x24
+got_import objCreate, 0x28
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word DFSH_ObjCreator_control
     .word DFSH_ObjCreator_print
@@ -69,7 +69,7 @@ glabel DFSH_ObjCreator_control
 /* 0068 */ sw     $s0, 0x24($sp)
 /* 006C */ or     $a1, $a0, $zero
 /* 0070 */ lw     $t6, 0x4C($a1)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ addiu  $a0, $zero, 0x589
 /* 007C */ sw     $t6, 0x34($sp)
 /* 0080 */ lw     $t7, 0xB8($a1)
@@ -87,7 +87,7 @@ glabel DFSH_ObjCreator_control
 /* 00AC */ lw     $t0, 0xE0($t9)
 /* 00B0 */ bnel   $t0, $zero, .L1AC
 /* 00B4 */ lw     $v1, 0x30($sp)
-/* 00B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00BC */ lb     $a0, 0x1F($t1)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ addiu  $a0, $a0, 0xF6
@@ -169,7 +169,7 @@ glabel DFSH_ObjCreator_control
 .L1EC:
 /* 01EC */ bgtzl  $t8, .L3C8
 /* 01F0 */ lw     $ra, 0x2C($sp)
-/* 01F4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 01F4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 01F8 */ addiu  $a0, $zero, 0x38
 /* 01FC */ addiu  $a1, $zero, 0x11
 /* 0200 */ jalr   $t9
@@ -204,7 +204,7 @@ glabel DFSH_ObjCreator_control
 /* 0274 */ sb     $t0, 0x2B($v0)
 /* 0278 */ sra    $t8, $t9, 8
 /* 027C */ sb     $t8, 0x2A($v0)
-/* 0280 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0280 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lw     $gp, 0x28($sp)
@@ -253,7 +253,7 @@ glabel DFSH_ObjCreator_control
 /* 0320 */ sb     $t8, 0x32($s0)
 .L324:
 /* 0324 */ lw     $t0, 0x38($sp)
-/* 0328 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0328 */ lw     $t9, GOT_objCreate($gp)
 /* 032C */ addiu  $a3, $zero, -0x1
 /* 0330 */ lw     $t1, 0x30($t0)
 /* 0334 */ lb     $a2, 0xAC($t0)
@@ -325,7 +325,7 @@ glabel DFSH_ObjCreator_print
 /* 0404 */ lui    $at, 0x3F80
 /* 0408 */ beql   $t6, $zero, .L42C
 /* 040C */ lw     $ra, 0x24($sp)
-/* 0410 */ lw     $t9, GOT_func_80035000($gp)
+/* 0410 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0414 */ mtc1   $at, $f18
 /* 0418 */ sw     $t7, 0x10($sp)
 /* 041C */ jalr   $t9

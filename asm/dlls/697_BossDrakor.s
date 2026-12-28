@@ -16,21 +16,21 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import func_80035000, 0x14
-got_import func_80031F6C, 0x18
+got_import objDrawModel, 0x14
+got_import objGetAttachPoint, 0x18
 got_import arctan2f, 0x1C
 got_import sqrtf, 0x20
-got_import func_80031080, 0x24
-got_import func_800233F4, 0x28
-got_import func_800213EC, 0x2C
-got_import func_80023914, 0x30
+got_import objRemoveFromGroup, 0x24
+got_import objNewPlacement, 0x28
+got_import objCreate, 0x2C
+got_import objGetPlayer, 0x30
 got_import gDLL_animseq, 0x34
 got_import D_8008C958, 0x38
 got_import gDLL_objfsa, 0x3C
-got_import func_80025F40, 0x40
-got_import func_80021150, 0x44
-got_import func_80032C0C, 0x48
-got_import func_80023D30, 0x4C
+got_import objGetHit, 0x40
+got_import objGetList, 0x44
+got_import objTurnHeadTo, 0x48
+got_import objSetAnim, 0x4C
 dll_gp_relocs
     .word BossDrakor_func_0
     .word BossDrakor_ctor
@@ -241,7 +241,7 @@ glabel BossDrakor_print
 /* 028C */ lui    $at, 0x3F80
 /* 0290 */ bnel   $t7, $zero, .L3E0
 /* 0294 */ lw     $ra, 0x24($sp)
-/* 0298 */ lw     $t9, GOT_func_80035000($gp)
+/* 0298 */ lw     $t9, GOT_objDrawModel($gp)
 /* 029C */ mtc1   $at, $f4
 /* 02A0 */ sw     $t8, 0x10($sp)
 /* 02A4 */ sw     $v0, 0x54($sp)
@@ -259,7 +259,7 @@ glabel BossDrakor_print
 /* 02D4 */ addiu  $t0, $sp, 0x44
 /* 02D8 */ beql   $t9, $zero, .L3E0
 /* 02DC */ lw     $ra, 0x24($sp)
-/* 02E0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 02E0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 02E4 */ sw     $t0, 0x10($sp)
 /* 02E8 */ sw     $zero, 0x14($sp)
 /* 02EC */ jalr   $t9
@@ -267,7 +267,7 @@ glabel BossDrakor_print
 /* 02F4 */ lw     $gp, 0x20($sp)
 /* 02F8 */ addiu  $t1, $sp, 0x38
 /* 02FC */ lw     $a0, 0x58($sp)
-/* 0300 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0300 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0304 */ sw     $t1, 0x10($sp)
 /* 0308 */ addiu  $a1, $zero, 0x1
 /* 030C */ addiu  $a2, $sp, 0x40
@@ -338,7 +338,7 @@ glabel BossDrakor_free
 /* 0400 */ sw     $ra, 0x1C($sp)
 /* 0404 */ sw     $gp, 0x18($sp)
 /* 0408 */ sw     $a1, 0x24($sp)
-/* 040C */ lw     $t9, GOT_func_80031080($gp)
+/* 040C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0410 */ addiu  $a1, $zero, 0x4
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
@@ -373,7 +373,7 @@ glabel BossDrakor_func_454
 /* 046C */ sw     $a0, 0x30($sp)
 /* 0470 */ sw     $a1, 0x34($sp)
 /* 0474 */ lw     $t6, 0x30($sp)
-/* 0478 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0478 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 047C */ addiu  $a0, $zero, 0x24
 /* 0480 */ lw     $v1, 0x4C($t6)
 /* 0484 */ addiu  $a1, $zero, 0x4ED
@@ -400,7 +400,7 @@ glabel BossDrakor_func_454
 /* 04D8 */ sb     $t9, 0x6($v0)
 /* 04DC */ lbu    $t1, 0x7($v1)
 /* 04E0 */ sb     $t1, 0x7($v0)
-/* 04E4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 04E4 */ lw     $t9, GOT_objCreate($gp)
 /* 04E8 */ sw     $zero, 0x10($sp)
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
@@ -449,7 +449,7 @@ glabel BossDrakor_func_55C
 /* 0584 */ sw     $s2, 0x24($sp)
 /* 0588 */ sw     $a1, 0x3C($sp)
 /* 058C */ lw     $t6, 0x3C($sp)
-/* 0590 */ lw     $t9, GOT_func_80023914($gp)
+/* 0590 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0594 */ lw     $t7, 0x4C($s0)
 /* 0598 */ lw     $s2, 0x3F4($t6)
 /* 059C */ jalr   $t9
@@ -498,7 +498,7 @@ glabel BossDrakor_func_55C
 /* 0644 */ b      .L750
 /* 0648 */ sw     $t7, 0xE0($s0)
 .L64C:
-/* 064C */ lw     $t9, GOT_func_80023914($gp)
+/* 064C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0650 */ jalr   $t9
 /* 0654 */ nop
 /* 0658 */ lh     $t8, 0x268($s1)
@@ -640,7 +640,7 @@ glabel BossDrakor_func_838
 /* 0850 */ sw     $a1, 0x3C($sp)
 /* 0854 */ sw     $a2, 0x40($sp)
 /* 0858 */ lw     $t6, 0x3C($sp)
-/* 085C */ lw     $t9, GOT_func_80025F40($gp)
+/* 085C */ lw     $t9, GOT_objGetHit($gp)
 /* 0860 */ addiu  $a1, $sp, 0x30
 /* 0864 */ lw     $t7, 0x3F4($t6)
 /* 0868 */ addiu  $a2, $sp, 0x28
@@ -684,7 +684,7 @@ glabel BossDrakor_func_8E0
 /* 08F0 */ sw     $ra, 0x1C($sp)
 /* 08F4 */ sw     $gp, 0x18($sp)
 /* 08F8 */ sw     $a0, 0x38($sp)
-/* 08FC */ lw     $t9, GOT_func_80021150($gp)
+/* 08FC */ lw     $t9, GOT_objGetList($gp)
 /* 0900 */ addiu  $a0, $sp, 0x30
 /* 0904 */ addiu  $a1, $sp, 0x2C
 /* 0908 */ jalr   $t9
@@ -744,7 +744,7 @@ glabel BossDrakor_func_99C
 /* 09CC */ lw     $v1, 0x3F4($v0)
 /* 09D0 */ beqz   $t6, .L9FC
 /* 09D4 */ sw     $t6, 0x24($sp)
-/* 09D8 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 09D8 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 09DC */ or     $a1, $t6, $zero
 /* 09E0 */ addiu  $a2, $v0, 0x3BC
 /* 09E4 */ sw     $v1, 0x28($sp)
@@ -765,7 +765,7 @@ glabel BossDrakor_func_99C
 /* 0A1C */ lhu    $t0, 0x6($v1)
 .LA20:
 /* 0A20 */ lw     $t2, GOT_data($gp)
-/* 0A24 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A24 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A28 */ sll    $t1, $t0, 1
 /* 0A2C */ addiu  $t2, $t2, %lo(data_50)
 /* 0A30 */ addu   $t3, $t1, $t2
@@ -824,7 +824,7 @@ glabel BossDrakor_func_ABC
 /* 0AF8 */ lw     $t8, 0x2C8($s0)
 /* 0AFC */ beqz   $t8, .LB1C
 /* 0B00 */ sw     $t8, 0x24($sp)
-/* 0B04 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 0B04 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 0B08 */ or     $a1, $t8, $zero
 /* 0B0C */ addiu  $a2, $v0, 0x3BC
 /* 0B10 */ jalr   $t9
@@ -842,7 +842,7 @@ glabel BossDrakor_func_ABC
 .LB3C:
 /* 0B3C */ lhu    $t3, 0x6($t2)
 /* 0B40 */ lw     $t5, GOT_data($gp)
-/* 0B44 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B44 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B48 */ sll    $t4, $t3, 1
 /* 0B4C */ addiu  $t5, $t5, %lo(data_0)
 /* 0B50 */ addu   $t7, $t4, $t5

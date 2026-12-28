@@ -15,26 +15,26 @@ dll_export dll335_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800013BC, 0x10
-got_import func_80023914, 0x14
-got_import func_80016298, 0x18
+got_import camEnableShakeOffset, 0x10
+got_import objGetPlayer, 0x14
+got_import vec3fDistanceXZ, 0x18
 got_import dllLoad, 0x1C
 got_import D_800B4A5E, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_80092A78, 0x28
-got_import func_800147EC, 0x2C
-got_import func_80014670, 0x30
-got_import func_80000860, 0x34
+got_import bitTableGet, 0x2C
+got_import bitTableSet, 0x30
+got_import envFxActionStart, 0x34
 got_import mathRnd, 0x38
 got_import D_8008C950, 0x3C
-got_import func_80003800, 0x40
+got_import camGetView, 0x40
 got_import sqrtf, 0x44
 got_import gDLL_partfx, 0x48
-got_import func_80003B70, 0x4C
+got_import camSetShake, 0x4C
 got_import gDLL_amsfx, 0x50
 got_import dllFree, 0x54
 got_import D_80092A7C, 0x58
-got_import func_8004D1D4, 0x5C
+got_import mapWarp, 0x5C
 got_import gDLL_expgfx, 0x60
 dll_gp_relocs
     .word dll335_setup
@@ -112,18 +112,18 @@ glabel dll335_control
 /* 00DC */ sw     $s2, 0x30($sp)
 /* 00E0 */ sw     $s1, 0x2C($sp)
 /* 00E4 */ sw     $s0, 0x28($sp)
-/* 00E8 */ lw     $t9, GOT_func_800013BC($gp)
+/* 00E8 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 00EC */ lw     $t6, 0x4C($s3)
 /* 00F0 */ lw     $s2, 0xB8($s3)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ sw     $t6, 0x4C($sp)
 /* 00FC */ lw     $gp, 0x38($sp)
-/* 0100 */ lw     $t9, GOT_func_80023914($gp)
+/* 0100 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ beqz   $v0, .LA34
 /* 0110 */ lw     $gp, 0x38($sp)
-/* 0114 */ lw     $t9, GOT_func_80016298($gp)
+/* 0114 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0118 */ addiu  $a0, $v0, 0x18
 /* 011C */ addiu  $a1, $s3, 0x18
 /* 0120 */ jalr   $t9
@@ -202,13 +202,13 @@ glabel dll335_control
 /* 0238 */ b      .L320
 /* 023C */ sb     $zero, 0x26($s2)
 .L240:
-/* 0240 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0240 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0244 */ addiu  $a0, $zero, 0xFD
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ beqz   $v0, .L320
 /* 0254 */ lw     $gp, 0x38($sp)
-/* 0258 */ lw     $t9, GOT_func_80014670($gp)
+/* 0258 */ lw     $t9, GOT_bitTableSet($gp)
 /* 025C */ addiu  $a0, $zero, 0xFD
 /* 0260 */ or     $a1, $zero, $zero
 /* 0264 */ jalr   $t9
@@ -216,7 +216,7 @@ glabel dll335_control
 /* 026C */ lw     $gp, 0x38($sp)
 /* 0270 */ or     $a0, $s3, $zero
 /* 0274 */ or     $a1, $s3, $zero
-/* 0278 */ lw     $t9, GOT_func_80000860($gp)
+/* 0278 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 027C */ addiu  $a2, $zero, 0xBB
 /* 0280 */ or     $a3, $zero, $zero
 /* 0284 */ jalr   $t9
@@ -345,7 +345,7 @@ glabel dll335_control
 /* 0458 */ lw     $gp, 0x38($sp)
 /* 045C */ sh     $t5, 0x18($s2)
 .L460:
-/* 0460 */ lw     $t9, GOT_func_80003800($gp)
+/* 0460 */ lw     $t9, GOT_camGetView($gp)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lwc1   $f6, 0x18($s3)
@@ -446,7 +446,7 @@ glabel dll335_control
 /* 05DC */ mtc1   $v0, $f18
 /* 05E0 */ lw     $at, GOT_ro($gp)
 /* 05E4 */ cvt.s.w $f6, $f18
-/* 05E8 */ lw     $t9, GOT_func_80003B70($gp)
+/* 05E8 */ lw     $t9, GOT_camSetShake($gp)
 /* 05EC */ lwc1   $f10, %lo(ro_4)($at)
 /* 05F0 */ mul.s  $f12, $f6, $f10
 /* 05F4 */ jalr   $t9
@@ -469,7 +469,7 @@ glabel dll335_control
 /* 0634 */ mtc1   $v0, $f4
 /* 0638 */ lw     $at, GOT_ro($gp)
 /* 063C */ cvt.s.w $f8, $f4
-/* 0640 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0640 */ lw     $t9, GOT_camSetShake($gp)
 /* 0644 */ lwc1   $f18, %lo(ro_8)($at)
 /* 0648 */ mul.s  $f12, $f8, $f18
 /* 064C */ jalr   $t9
@@ -500,7 +500,7 @@ glabel dll335_control
 /* 06A4 */ bnez   $t8, .L720
 /* 06A8 */ nop
 /* 06AC */ lwc1   $f18, 0x18($v1)
-/* 06B0 */ lw     $t9, GOT_func_80003B70($gp)
+/* 06B0 */ lw     $t9, GOT_camSetShake($gp)
 /* 06B4 */ lui    $at, 0x4100
 /* 06B8 */ swc1   $f18, 0x5C($sp)
 /* 06BC */ lwc1   $f6, 0x1C($v1)
@@ -557,7 +557,7 @@ glabel dll335_control
 /* 0780 */ lbu    $t7, 0x25($s2)
 /* 0784 */ beqz   $t7, .L830
 /* 0788 */ nop
-/* 078C */ lw     $t9, GOT_func_80003B70($gp)
+/* 078C */ lw     $t9, GOT_camSetShake($gp)
 /* 0790 */ lui    $at, 0x4100
 /* 0794 */ mtc1   $at, $f12
 /* 0798 */ jalr   $t9
@@ -682,7 +682,7 @@ glabel dll335_control
 /* 095C */ lh     $t2, 0x22($s2)
 /* 0960 */ bgtzl  $t2, .L98C
 /* 0964 */ lh     $v0, 0x20($s2)
-/* 0968 */ lw     $t9, GOT_func_80000860($gp)
+/* 0968 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 096C */ lw     $a2, GOT_D_80092A7C($gp)
 /* 0970 */ or     $a3, $zero, $zero
 /* 0974 */ jalr   $t9
@@ -704,7 +704,7 @@ glabel dll335_control
 /* 09B0 */ lh     $t5, 0x20($s2)
 /* 09B4 */ bgtz   $t5, .L9E0
 /* 09B8 */ nop
-/* 09BC */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 09BC */ lw     $t9, GOT_mapWarp($gp)
 /* 09C0 */ lw     $t6, 0x4C($sp)
 /* 09C4 */ or     $a1, $zero, $zero
 /* 09C8 */ jalr   $t9

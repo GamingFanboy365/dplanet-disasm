@@ -17,13 +17,13 @@ dll_header_end
 dll_got
 got_import func_80060B20, 0x10
 got_import gDLL_curves, 0x14
-got_import func_800053B0, 0x18
-got_import func_80035000, 0x1C
+got_import curveMoveAdvance, 0x18
+got_import objDrawModel, 0x1C
 got_import D_8008C958, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
-got_import func_800239C0, 0x2C
-got_import func_80057F1C, 0x30
+got_import objMove, 0x2C
+got_import hitTrackGetHeights, 0x30
 dll_gp_relocs
     .word WGboulder_control
     .word WGboulder_print
@@ -127,7 +127,7 @@ glabel WGboulder_control
 /* 0140 */ b      .L1B0
 /* 0144 */ sb     $t5, 0x108($s0)
 .L148:
-/* 0148 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0148 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 014C */ or     $a0, $s0, $zero
 /* 0150 */ lui    $a1, 0x4000
 /* 0154 */ jalr   $t9
@@ -182,7 +182,7 @@ glabel WGboulder_print
 /* 01F0 */ lui    $at, 0x3F80
 /* 01F4 */ beql   $t6, $zero, .L218
 /* 01F8 */ lw     $ra, 0x24($sp)
-/* 01FC */ lw     $t9, GOT_func_80035000($gp)
+/* 01FC */ lw     $t9, GOT_objDrawModel($gp)
 /* 0200 */ mtc1   $at, $f18
 /* 0204 */ sw     $t7, 0x10($sp)
 /* 0208 */ jalr   $t9
@@ -321,7 +321,7 @@ glabel WGboulder_func_258
 /* 03E8 */ nop
 /* 03EC */ sh     $t3, 0x0($s0)
 /* 03F0 */ lwc1   $f0, 0x0($at)
-/* 03F4 */ lw     $t9, GOT_func_800239C0($gp)
+/* 03F4 */ lw     $t9, GOT_objMove($gp)
 /* 03F8 */ mul.s  $f18, $f12, $f0
 /* 03FC */ nop
 /* 0400 */ mul.s  $f4, $f6, $f0
@@ -335,7 +335,7 @@ glabel WGboulder_func_258
 /* 0420 */ lw     $gp, 0x30($sp)
 /* 0424 */ lw     $a1, 0xC($s0)
 /* 0428 */ lw     $a2, 0x10($s0)
-/* 042C */ lw     $t9, GOT_func_80057F1C($gp)
+/* 042C */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0430 */ lw     $a3, 0x14($s0)
 /* 0434 */ addiu  $t4, $sp, 0x60
 /* 0438 */ sw     $t4, 0x10($sp)

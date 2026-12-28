@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80000450
+/* Reads one 0x28-byte record of LACTIONS.bin (file 0xC) and hands it to newlfx, DLL 57 or DLL 58 by its type byte. */
+glabel envLightFxStart
     /* 1050 80000450 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 1054 80000454 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 1058 80000458 AFB00020 */  sw         $s0, 0x20($sp)
@@ -25,7 +26,7 @@ glabel func_80000450
     /* 108C 8000048C 01C67021 */  addu       $t6, $t6, $a2
     /* 1090 80000490 000E30C0 */  sll        $a2, $t6, 3
     /* 1094 80000494 2405000C */  addiu      $a1, $zero, 0xC
-    /* 1098 80000498 0C0049B8 */  jal        func_800126E0
+    /* 1098 80000498 0C0049B8 */  jal        queueReadFilePart
     /* 109C 8000049C 24070028 */   addiu     $a3, $zero, 0x28
     /* 10A0 800004A0 12000051 */  beqz       $s0, .L800005E8
     /* 10A4 800004A4 8FA3003C */   lw        $v1, 0x3C($sp)
@@ -37,8 +38,8 @@ glabel func_80000450
     /* 10BC 800004BC 35F80040 */  ori        $t8, $t7, 0x40
     /* 10C0 800004C0 1441000A */  bne        $v0, $at, .L800004EC
     /* 10C4 800004C4 A2180012 */   sb        $t8, 0x12($s0)
-    /* 10C8 800004C8 3C198009 */  lui        $t9, %hi(gDLL_dll57)
-    /* 10CC 800004CC 8F39C9AC */  lw         $t9, %lo(gDLL_dll57)($t9)
+    /* 10C8 800004C8 3C198009 */  lui        $t9, %hi(gDLL_flicker)
+    /* 10CC 800004CC 8F39C9AC */  lw         $t9, %lo(gDLL_flicker)($t9)
     /* 10D0 800004D0 02002025 */  or         $a0, $s0, $zero
     /* 10D4 800004D4 8F280000 */  lw         $t0, 0x0($t9)
     /* 10D8 800004D8 8D190008 */  lw         $t9, 0x8($t0)
@@ -50,8 +51,8 @@ glabel func_80000450
     /* 10EC 800004EC 24010005 */  addiu      $at, $zero, 0x5
     /* 10F0 800004F0 1441000A */  bne        $v0, $at, .L8000051C
     /* 10F4 800004F4 8FAB0038 */   lw        $t3, 0x38($sp)
-    /* 10F8 800004F8 3C098009 */  lui        $t1, %hi(gDLL_dll58)
-    /* 10FC 800004FC 8D29C9B0 */  lw         $t1, %lo(gDLL_dll58)($t1)
+    /* 10F8 800004F8 3C098009 */  lui        $t1, %hi(gDLL_lightramp)
+    /* 10FC 800004FC 8D29C9B0 */  lw         $t1, %lo(gDLL_lightramp)($t1)
     /* 1100 80000500 02002025 */  or         $a0, $s0, $zero
     /* 1104 80000504 8D2A0000 */  lw         $t2, 0x0($t1)
     /* 1108 80000508 8D590008 */  lw         $t9, 0x8($t2)
@@ -77,10 +78,10 @@ glabel func_80000450
     /* 1154 80000554 9202001B */  lbu        $v0, 0x1B($s0)
   .L80000558:
     /* 1158 80000558 24010002 */  addiu      $at, $zero, 0x2
-    /* 115C 8000055C 3C0E8009 */  lui        $t6, %hi(gDLL_dll57)
+    /* 115C 8000055C 3C0E8009 */  lui        $t6, %hi(gDLL_flicker)
     /* 1160 80000560 5441000A */  bnel       $v0, $at, .L8000058C
     /* 1164 80000564 24010005 */   addiu     $at, $zero, 0x5
-    /* 1168 80000568 8DCEC9AC */  lw         $t6, %lo(gDLL_dll57)($t6)
+    /* 1168 80000568 8DCEC9AC */  lw         $t6, %lo(gDLL_flicker)($t6)
     /* 116C 8000056C 02002025 */  or         $a0, $s0, $zero
     /* 1170 80000570 8DCF0000 */  lw         $t7, 0x0($t6)
     /* 1174 80000574 8DF90008 */  lw         $t9, 0x8($t7)
@@ -92,8 +93,8 @@ glabel func_80000450
   .L8000058C:
     /* 118C 8000058C 1441000A */  bne        $v0, $at, .L800005B8
     /* 1190 80000590 8FA90038 */   lw        $t1, 0x38($sp)
-    /* 1194 80000594 3C188009 */  lui        $t8, %hi(gDLL_dll58)
-    /* 1198 80000598 8F18C9B0 */  lw         $t8, %lo(gDLL_dll58)($t8)
+    /* 1194 80000594 3C188009 */  lui        $t8, %hi(gDLL_lightramp)
+    /* 1198 80000598 8F18C9B0 */  lw         $t8, %lo(gDLL_lightramp)($t8)
     /* 119C 8000059C 02002025 */  or         $a0, $s0, $zero
     /* 11A0 800005A0 8F080000 */  lw         $t0, 0x0($t8)
     /* 11A4 800005A4 8D190008 */  lw         $t9, 0x8($t0)
@@ -123,9 +124,10 @@ glabel func_80000450
     /* 11FC 800005FC 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 1200 80000600 03E00008 */  jr         $ra
     /* 1204 80000604 00000000 */   nop
-endlabel func_80000450
+endlabel envLightFxStart
 
-glabel func_80000608
+/* Same as envLightFxStart, but overwrites field 0 of the record with 0xC first. */
+glabel envLightFxStartForced
     /* 1208 80000608 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 120C 8000060C AFBF0024 */  sw         $ra, 0x24($sp)
     /* 1210 80000610 AFB00020 */  sw         $s0, 0x20($sp)
@@ -144,7 +146,7 @@ glabel func_80000608
     /* 1244 80000644 01C67021 */  addu       $t6, $t6, $a2
     /* 1248 80000648 000E30C0 */  sll        $a2, $t6, 3
     /* 124C 8000064C 2405000C */  addiu      $a1, $zero, 0xC
-    /* 1250 80000650 0C0049B8 */  jal        func_800126E0
+    /* 1250 80000650 0C0049B8 */  jal        queueReadFilePart
     /* 1254 80000654 24070028 */   addiu     $a3, $zero, 0x28
     /* 1258 80000658 12000052 */  beqz       $s0, .L800007A4
     /* 125C 8000065C 8FA3003C */   lw        $v1, 0x3C($sp)
@@ -157,8 +159,8 @@ glabel func_80000608
     /* 1278 80000678 37190040 */  ori        $t9, $t8, 0x40
     /* 127C 8000067C 1441000A */  bne        $v0, $at, .L800006A8
     /* 1280 80000680 A2190012 */   sb        $t9, 0x12($s0)
-    /* 1284 80000684 3C088009 */  lui        $t0, %hi(gDLL_dll57)
-    /* 1288 80000688 8D08C9AC */  lw         $t0, %lo(gDLL_dll57)($t0)
+    /* 1284 80000684 3C088009 */  lui        $t0, %hi(gDLL_flicker)
+    /* 1288 80000688 8D08C9AC */  lw         $t0, %lo(gDLL_flicker)($t0)
     /* 128C 8000068C 02002025 */  or         $a0, $s0, $zero
     /* 1290 80000690 8D090000 */  lw         $t1, 0x0($t0)
     /* 1294 80000694 8D390008 */  lw         $t9, 0x8($t1)
@@ -170,8 +172,8 @@ glabel func_80000608
     /* 12A8 800006A8 24010005 */  addiu      $at, $zero, 0x5
     /* 12AC 800006AC 1441000A */  bne        $v0, $at, .L800006D8
     /* 12B0 800006B0 8FAC0038 */   lw        $t4, 0x38($sp)
-    /* 12B4 800006B4 3C0A8009 */  lui        $t2, %hi(gDLL_dll58)
-    /* 12B8 800006B8 8D4AC9B0 */  lw         $t2, %lo(gDLL_dll58)($t2)
+    /* 12B4 800006B4 3C0A8009 */  lui        $t2, %hi(gDLL_lightramp)
+    /* 12B8 800006B8 8D4AC9B0 */  lw         $t2, %lo(gDLL_lightramp)($t2)
     /* 12BC 800006BC 02002025 */  or         $a0, $s0, $zero
     /* 12C0 800006C0 8D4B0000 */  lw         $t3, 0x0($t2)
     /* 12C4 800006C4 8D790008 */  lw         $t9, 0x8($t3)
@@ -197,10 +199,10 @@ glabel func_80000608
   .L80000710:
     /* 1310 80000710 9202001B */  lbu        $v0, 0x1B($s0)
     /* 1314 80000714 24010002 */  addiu      $at, $zero, 0x2
-    /* 1318 80000718 3C0F8009 */  lui        $t7, %hi(gDLL_dll57)
+    /* 1318 80000718 3C0F8009 */  lui        $t7, %hi(gDLL_flicker)
     /* 131C 8000071C 5441000A */  bnel       $v0, $at, .L80000748
     /* 1320 80000720 24010005 */   addiu     $at, $zero, 0x5
-    /* 1324 80000724 8DEFC9AC */  lw         $t7, %lo(gDLL_dll57)($t7)
+    /* 1324 80000724 8DEFC9AC */  lw         $t7, %lo(gDLL_flicker)($t7)
     /* 1328 80000728 02002025 */  or         $a0, $s0, $zero
     /* 132C 8000072C 8DF80000 */  lw         $t8, 0x0($t7)
     /* 1330 80000730 8F190008 */  lw         $t9, 0x8($t8)
@@ -212,8 +214,8 @@ glabel func_80000608
   .L80000748:
     /* 1348 80000748 1441000A */  bne        $v0, $at, .L80000774
     /* 134C 8000074C 8FAA0038 */   lw        $t2, 0x38($sp)
-    /* 1350 80000750 3C088009 */  lui        $t0, %hi(gDLL_dll58)
-    /* 1354 80000754 8D08C9B0 */  lw         $t0, %lo(gDLL_dll58)($t0)
+    /* 1350 80000750 3C088009 */  lui        $t0, %hi(gDLL_lightramp)
+    /* 1354 80000754 8D08C9B0 */  lw         $t0, %lo(gDLL_lightramp)($t0)
     /* 1358 80000758 02002025 */  or         $a0, $s0, $zero
     /* 135C 8000075C 8D090000 */  lw         $t1, 0x0($t0)
     /* 1360 80000760 8D390008 */  lw         $t9, 0x8($t1)
@@ -243,7 +245,7 @@ glabel func_80000608
     /* 13B8 800007B8 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 13BC 800007BC 03E00008 */  jr         $ra
     /* 13C0 800007C0 00000000 */   nop
-endlabel func_80000608
+endlabel envLightFxStartForced
     /* 13C4 800007C4 00000000 */  nop
     /* 13C8 800007C8 00000000 */  nop
     /* 13CC 800007CC 00000000 */  nop

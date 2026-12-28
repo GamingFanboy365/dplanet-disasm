@@ -15,15 +15,15 @@ dll_export WCBeacon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80025F40, 0x1C
+got_import objGetHit, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import gDLL_partfx, 0x24
 got_import D_8008C958, 0x28
-got_import func_80014670, 0x2C
-got_import func_80035000, 0x30
+got_import bitTableSet, 0x2C
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word WCBeacon_setup
     .word WCBeacon_control
@@ -67,7 +67,7 @@ glabel WCBeacon_setup
 /* 0064 */ nop
 /* 0068 */ sb     $zero, 0xAD($a3)
 .L6C:
-/* 006C */ lw     $t9, GOT_func_800147EC($gp)
+/* 006C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0070 */ lh     $a0, 0x20($a1)
 /* 0074 */ sw     $a3, 0x28($sp)
 /* 0078 */ sw     $a1, 0x2C($sp)
@@ -78,7 +78,7 @@ glabel WCBeacon_setup
 /* 008C */ lw     $a1, 0x2C($sp)
 /* 0090 */ beqz   $v0, .LD0
 /* 0094 */ lw     $a3, 0x28($sp)
-/* 0098 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0098 */ lw     $t9, GOT_bitTableGet($gp)
 /* 009C */ lh     $a0, 0x1E($a1)
 /* 00A0 */ sw     $a3, 0x28($sp)
 /* 00A4 */ jalr   $t9
@@ -94,7 +94,7 @@ glabel WCBeacon_setup
 /* 00C8 */ addiu  $t3, $zero, 0x1
 /* 00CC */ sb     $t3, 0x4($v1)
 .LD0:
-/* 00D0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00D0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00D4 */ or     $a0, $a3, $zero
 /* 00D8 */ or     $a1, $zero, $zero
 /* 00DC */ or     $a2, $zero, $zero
@@ -132,7 +132,7 @@ glabel WCBeacon_control
 /* 0148 */ lbu    $v0, 0x4($v1)
 /* 014C */ bne    $v0, $at, .L25C
 /* 0150 */ nop
-/* 0154 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0154 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0158 */ lh     $a0, 0x20($t0)
 /* 015C */ sw     $v1, 0x38($sp)
 /* 0160 */ jalr   $t9
@@ -154,7 +154,7 @@ glabel WCBeacon_control
 /* 01A0 */ lw     $gp, 0x28($sp)
 /* 01A4 */ sb     $zero, 0x4($v1)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 01A8 */ lw     $t9, GOT_objGetHit($gp)
 /* 01AC */ or     $a0, $s0, $zero
 /* 01B0 */ or     $a1, $zero, $zero
 /* 01B4 */ or     $a2, $zero, $zero
@@ -202,7 +202,7 @@ glabel WCBeacon_control
 .L25C:
 /* 025C */ bnez   $v0, .L2C0
 /* 0260 */ addiu  $at, $zero, 0x2
-/* 0264 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0264 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0268 */ lh     $a0, 0x20($t0)
 /* 026C */ sw     $v1, 0x38($sp)
 /* 0270 */ jalr   $t9
@@ -292,7 +292,7 @@ glabel WCBeacon_control
 /* 03B8 */ nop
 /* 03BC */ addiu  $v1, $zero, 0x100
 .L3C0:
-/* 03C0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 03C0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 03C4 */ or     $a1, $zero, $zero
 /* 03C8 */ or     $a2, $zero, $zero
 /* 03CC */ jalr   $t9
@@ -323,14 +323,14 @@ glabel WCBeacon_control
 /* 042C */ lw     $gp, 0x28($sp)
 /* 0430 */ lw     $t0, 0x3C($sp)
 /* 0434 */ addiu  $a1, $zero, 0x1
-/* 0438 */ lw     $t9, GOT_func_80014670($gp)
+/* 0438 */ lw     $t9, GOT_bitTableSet($gp)
 /* 043C */ lh     $a0, 0x1E($t0)
 /* 0440 */ jalr   $t9
 /* 0444 */ nop
 /* 0448 */ lw     $gp, 0x28($sp)
 /* 044C */ or     $a0, $s0, $zero
 /* 0450 */ or     $a1, $zero, $zero
-/* 0454 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0454 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0458 */ or     $a2, $zero, $zero
 /* 045C */ jalr   $t9
 /* 0460 */ nop
@@ -390,7 +390,7 @@ glabel WCBeacon_print
 /* 0514 */ lui    $at, 0x3F80
 /* 0518 */ beql   $t6, $zero, .L53C
 /* 051C */ lw     $ra, 0x24($sp)
-/* 0520 */ lw     $t9, GOT_func_80035000($gp)
+/* 0520 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0524 */ mtc1   $at, $f18
 /* 0528 */ sw     $t7, 0x10($sp)
 /* 052C */ jalr   $t9

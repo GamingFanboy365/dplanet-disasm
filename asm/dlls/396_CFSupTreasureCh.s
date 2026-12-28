@@ -18,20 +18,20 @@ dll_export CFSupTreasureCh_func_7B8  # 9
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
 got_import gDLL_gameplay, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80031238, 0x20
-got_import func_8004B984, 0x24
-got_import func_80035000, 0x28
-got_import func_80031080, 0x2C
+got_import objFindNearestInGroup, 0x20
+got_import mapSaveObjectPosition, 0x24
+got_import objDrawModel, 0x28
+got_import objRemoveFromGroup, 0x2C
 got_import gDLL_hud, 0x30
-got_import func_80014670, 0x34
-got_import func_80023A18, 0x38
+got_import bitTableSet, 0x34
+got_import objSetModelNo, 0x38
 got_import func_800267A4, 0x3C
-got_import func_8002674C, 0x40
-got_import func_800348A0, 0x44
+got_import objHitsOn, 0x40
+got_import objFindTexture, 0x44
 got_import D_8008C950, 0x48
 got_import sinCosF_A, 0x4C
 got_import gDLL_curves, 0x50
@@ -73,7 +73,7 @@ glabel CFSupTreasureCh_setup
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
 /* 003C */ or     $a3, $a0, $zero
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ lw     $s0, 0xB8($a3)
 /* 0048 */ sw     $a3, 0x20($sp)
 /* 004C */ or     $a0, $a3, $zero
@@ -91,7 +91,7 @@ glabel CFSupTreasureCh_setup
 /* 007C */ lbu    $t9, 0x18($v0)
 /* 0080 */ beql   $t9, $zero, .LEC
 /* 0084 */ sw     $zero, 0x4($s0)
-/* 0088 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0088 */ lw     $t9, GOT_bitTableGet($gp)
 /* 008C */ addiu  $a0, $zero, 0x337
 /* 0090 */ sw     $a3, 0x20($sp)
 /* 0094 */ jalr   $t9
@@ -118,7 +118,7 @@ glabel CFSupTreasureCh_setup
 /* 00E4 */ sw     $t3, 0x4($s0)
 /* 00E8 */ sw     $zero, 0x4($s0)
 .LEC:
-/* 00EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F0 */ addiu  $a0, $zero, 0x529
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
@@ -177,7 +177,7 @@ glabel CFSupTreasureCh_control
 /* 01B8 */ addiu  $a0, $zero, 0x22
 /* 01BC */ bnel   $t2, $at, .L20C
 /* 01C0 */ lbu    $v0, 0x8($v1)
-/* 01C4 */ lw     $t9, GOT_func_80031238($gp)
+/* 01C4 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 01C8 */ or     $a1, $s0, $zero
 /* 01CC */ addiu  $a2, $sp, 0x2C
 /* 01D0 */ jalr   $t9
@@ -202,7 +202,7 @@ glabel CFSupTreasureCh_control
 /* 0214 */ andi   $t4, $v0, 0x4
 /* 0218 */ beql   $t4, $zero, .L250
 /* 021C */ lbu    $t7, 0x8($v1)
-/* 0220 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0220 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0224 */ addiu  $a0, $zero, 0x253
 /* 0228 */ sw     $v1, 0x34($sp)
 /* 022C */ jalr   $t9
@@ -247,13 +247,13 @@ glabel CFSupTreasureCh_control
 /* 02BC */ andi   $t2, $t1, 0xFFEF
 /* 02C0 */ sb     $t2, 0x8($v1)
 .L2C4:
-/* 02C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02C8 */ addiu  $a0, $zero, 0x526
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ beqz   $v0, .L300
 /* 02D8 */ lw     $gp, 0x20($sp)
-/* 02DC */ lw     $t9, GOT_func_8004B984($gp)
+/* 02DC */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 02E0 */ lwc1   $f6, 0x14($s0)
 /* 02E4 */ lw     $a0, 0x4C($s0)
 /* 02E8 */ lb     $a1, 0xAC($s0)
@@ -289,7 +289,7 @@ glabel CFSupTreasureCh_print
 /* 0340 */ lui    $at, 0x3F80
 /* 0344 */ beql   $t6, $zero, .L368
 /* 0348 */ lw     $ra, 0x24($sp)
-/* 034C */ lw     $t9, GOT_func_80035000($gp)
+/* 034C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0350 */ mtc1   $at, $f18
 /* 0354 */ sw     $t7, 0x10($sp)
 /* 0358 */ jalr   $t9
@@ -311,7 +311,7 @@ glabel CFSupTreasureCh_free
 /* 0388 */ sw     $gp, 0x18($sp)
 /* 038C */ sw     $a1, 0x2C($sp)
 /* 0390 */ or     $a3, $a0, $zero
-/* 0394 */ lw     $t9, GOT_func_80031080($gp)
+/* 0394 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0398 */ lw     $t6, 0x4C($a3)
 /* 039C */ sw     $a3, 0x28($sp)
 /* 03A0 */ or     $a0, $a3, $zero
@@ -366,7 +366,7 @@ glabel CFSupTreasureCh_func_424
 /* 0440 */ sw     $gp, 0x20($sp)
 /* 0444 */ sw     $a1, 0x3C($sp)
 /* 0448 */ sw     $a3, 0x44($sp)
-/* 044C */ lw     $t9, GOT_func_800147EC($gp)
+/* 044C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0450 */ lui    $at, 0x43FA
 /* 0454 */ lw     $v1, 0xB8($s0)
 /* 0458 */ mtc1   $at, $f4
@@ -405,7 +405,7 @@ glabel CFSupTreasureCh_func_424
 /* 04D4 */ lw     $t3, 0x4($v1)
 /* 04D8 */ bnel   $t3, $at, .L63C
 /* 04DC */ lbu    $t9, 0xAF($s0)
-/* 04E0 */ lw     $t9, GOT_func_80031238($gp)
+/* 04E0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 04E4 */ or     $a1, $s0, $zero
 /* 04E8 */ addiu  $a2, $sp, 0x2C
 /* 04EC */ jalr   $t9
@@ -451,7 +451,7 @@ glabel CFSupTreasureCh_func_424
 /* 0588 */ lw     $v1, 0x34($sp)
 /* 058C */ beqz   $v0, .L64C
 /* 0590 */ lw     $a2, 0x30($sp)
-/* 0594 */ lw     $t9, GOT_func_80014670($gp)
+/* 0594 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0598 */ addiu  $a0, $zero, 0x337
 /* 059C */ addiu  $a1, $zero, 0x1
 /* 05A0 */ sw     $v1, 0x34($sp)
@@ -460,7 +460,7 @@ glabel CFSupTreasureCh_func_424
 /* 05AC */ lw     $gp, 0x20($sp)
 /* 05B0 */ addiu  $a0, $zero, 0x336
 /* 05B4 */ or     $a1, $zero, $zero
-/* 05B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 05B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05BC */ jalr   $t9
 /* 05C0 */ nop
 /* 05C4 */ lw     $a2, 0x30($sp)
@@ -505,7 +505,7 @@ glabel CFSupTreasureCh_func_424
 /* 0654 */ addiu  $a0, $zero, 0x22
 /* 0658 */ bnel   $t0, $at, .L6A8
 /* 065C */ lbu    $v0, 0x8($v1)
-/* 0660 */ lw     $t9, GOT_func_80031238($gp)
+/* 0660 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0664 */ or     $a1, $s0, $zero
 /* 0668 */ addiu  $a2, $sp, 0x2C
 /* 066C */ jalr   $t9
@@ -533,7 +533,7 @@ glabel CFSupTreasureCh_func_424
 .L6BC:
 /* 06BC */ beql   $t2, $zero, .L6EC
 /* 06C0 */ or     $v0, $zero, $zero
-/* 06C4 */ lw     $t9, GOT_func_8004B984($gp)
+/* 06C4 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 06C8 */ lwc1   $f6, 0x14($s0)
 /* 06CC */ lw     $a0, 0x4C($s0)
 /* 06D0 */ lb     $a1, 0xAC($s0)
@@ -575,7 +575,7 @@ glabel CFSupTreasureCh_func_718
 /* 0744 */ andi   $t7, $v1, 0x8
 /* 0748 */ bnez   $t7, .L784
 /* 074C */ nop
-/* 0750 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0750 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0754 */ or     $a0, $t6, $zero
 /* 0758 */ addiu  $a1, $zero, 0x1
 /* 075C */ jalr   $t9
@@ -718,14 +718,14 @@ glabel CFSupTreasureCh_func_7B8
 /* 0960 */ lh     $t1, 0x28($sp)
 /* 0964 */ sh     $t1, 0x0($s0)
 .L968:
-/* 0968 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0968 */ lw     $t9, GOT_objHitsOn($gp)
 /* 096C */ or     $a0, $s0, $zero
 /* 0970 */ jalr   $t9
 /* 0974 */ nop
 /* 0978 */ lw     $gp, 0x18($sp)
 /* 097C */ or     $a0, $s0, $zero
 /* 0980 */ or     $a1, $zero, $zero
-/* 0984 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0984 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0988 */ jalr   $t9
 /* 098C */ nop
 /* 0990 */ mtc1   $zero, $f6
@@ -787,7 +787,7 @@ glabel CFSupTreasureCh_func_9B8
 /* 0A60 */ nop
 /* 0A64 */ swc1   $f2, 0x8($a3)
 .LA68:
-/* 0A68 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0A68 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0A6C */ or     $a1, $zero, $zero
 /* 0A70 */ or     $a2, $zero, $zero
 /* 0A74 */ jalr   $t9

@@ -15,16 +15,16 @@ dll_export DIM2Icicle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
 got_import mathRnd, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80057F1C, 0x20
+got_import hitTrackGetHeights, 0x20
 got_import D_8008C950, 0x24
 got_import D_8008C958, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 got_import gDLL_waterfx, 0x30
-got_import func_80035000, 0x34
+got_import objDrawModel, 0x34
 dll_gp_relocs
     .word DIM2Icicle_setup
     .word DIM2Icicle_control
@@ -57,7 +57,7 @@ glabel DIM2Icicle_setup
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ sw     $a1, 0x2C($sp)
 /* 0040 */ lw     $t6, 0x2C($sp)
-/* 0044 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0044 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0048 */ lw     $v1, 0xB8($a2)
 /* 004C */ lh     $a0, 0x1E($t6)
 /* 0050 */ sw     $a2, 0x28($sp)
@@ -116,7 +116,7 @@ glabel DIM2Icicle_control
 /* 0110 */ b      .L474
 /* 0114 */ lh     $v0, 0xC($t0)
 .L118:
-/* 0118 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0118 */ lw     $t9, GOT_objGetHit($gp)
 /* 011C */ or     $a2, $zero, $zero
 /* 0120 */ or     $a3, $zero, $zero
 /* 0124 */ jalr   $t9
@@ -188,7 +188,7 @@ glabel DIM2Icicle_control
 /* 0224 */ lw     $a3, 0x14($s0)
 /* 0228 */ addiu  $t9, $sp, 0x3C
 /* 022C */ sw     $t9, 0x10($sp)
-/* 0230 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0230 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0234 */ sw     $t0, 0x4C($sp)
 /* 0238 */ sw     $zero, 0x18($sp)
 /* 023C */ jalr   $t9
@@ -284,7 +284,7 @@ glabel DIM2Icicle_control
 /* 038C */ nop
 /* 0390 */ bc1fl  .L528
 /* 0394 */ lw     $ra, 0x2C($sp)
-/* 0398 */ lw     $t9, GOT_func_80014670($gp)
+/* 0398 */ lw     $t9, GOT_bitTableSet($gp)
 /* 039C */ lh     $a0, 0x1E($t4)
 /* 03A0 */ sw     $t0, 0x4C($sp)
 /* 03A4 */ jalr   $t9
@@ -413,7 +413,7 @@ glabel DIM2Icicle_print
 /* 0564 */ lui    $at, 0x3F80
 /* 0568 */ beql   $t6, $zero, .L58C
 /* 056C */ lw     $ra, 0x24($sp)
-/* 0570 */ lw     $t9, GOT_func_80035000($gp)
+/* 0570 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0574 */ mtc1   $at, $f18
 /* 0578 */ sw     $t7, 0x10($sp)
 /* 057C */ jalr   $t9

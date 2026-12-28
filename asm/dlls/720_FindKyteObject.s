@@ -19,17 +19,17 @@ dll_export FindKyteObject_func_478  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import func_800147EC, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableGet, 0x18
+got_import bitTableSet, 0x1C
 got_import func_8002394C, 0x20
-got_import func_80023914, 0x24
-got_import func_800162C8, 0x28
-got_import func_8001625C, 0x2C
+got_import objGetPlayer, 0x24
+got_import vec3fDistanceSquaredXZ, 0x28
+got_import vec3fDistanceSquared, 0x2C
 got_import gDLL_hud, 0x30
 got_import D_8008C958, 0x34
-got_import func_80031080, 0x38
+got_import objRemoveFromGroup, 0x38
 dll_gp_relocs
     .word FindKyteObject_setup
     .word FindKyteObject_control
@@ -62,7 +62,7 @@ glabel FindKyteObject_setup
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ addiu  $a1, $zero, 0x30
 /* 0040 */ sb     $zero, 0x8($v0)
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ jalr   $t9
 /* 004C */ nop
 /* 0050 */ lw     $gp, 0x18($sp)
@@ -118,14 +118,14 @@ glabel FindKyteObject_control
 /* 0104 */ lh     $a0, 0x32($t1)
 /* 0108 */ beq    $a0, $at, .L14C
 /* 010C */ nop
-/* 0110 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0110 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0114 */ sw     $a2, 0x30($sp)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ lw     $gp, 0x18($sp)
 /* 0124 */ beqz   $v0, .L14C
 /* 0128 */ lw     $a2, 0x30($sp)
-/* 012C */ lw     $t9, GOT_func_80014670($gp)
+/* 012C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0130 */ addiu  $a0, $zero, 0x46E
 /* 0134 */ lw     $a1, 0x4($s0)
 /* 0138 */ jalr   $t9
@@ -142,7 +142,7 @@ glabel FindKyteObject_control
 /* 0160 */ lw     $a2, 0x30($sp)
 /* 0164 */ beqz   $v0, .L398
 /* 0168 */ sw     $v0, 0x24($sp)
-/* 016C */ lw     $t9, GOT_func_80023914($gp)
+/* 016C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0170 */ sw     $a2, 0x30($sp)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
@@ -153,7 +153,7 @@ glabel FindKyteObject_control
 /* 018C */ or     $v1, $v0, $zero
 /* 0190 */ beqz   $t3, .L1B4
 /* 0194 */ nop
-/* 0198 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0198 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 019C */ addiu  $a0, $v0, 0x18
 /* 01A0 */ addiu  $a1, $a2, 0x18
 /* 01A4 */ jalr   $t9
@@ -161,7 +161,7 @@ glabel FindKyteObject_control
 /* 01AC */ b      .L1CC
 /* 01B0 */ lw     $gp, 0x18($sp)
 .L1B4:
-/* 01B4 */ lw     $t9, GOT_func_8001625C($gp)
+/* 01B4 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 01B8 */ addiu  $a0, $v1, 0x18
 /* 01BC */ addiu  $a1, $a2, 0x18
 /* 01C0 */ jalr   $t9
@@ -197,14 +197,14 @@ glabel FindKyteObject_control
 /* 0234 */ nop
 /* 0238 */ beqz   $v0, .L398
 /* 023C */ lw     $gp, 0x18($sp)
-/* 0240 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0240 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0244 */ addiu  $a0, $zero, 0x46E
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x18($sp)
 /* 0254 */ sw     $v0, 0x4($s0)
 /* 0258 */ lw     $t2, 0x28($sp)
-/* 025C */ lw     $t9, GOT_func_80014670($gp)
+/* 025C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0260 */ addiu  $a0, $zero, 0x46E
 /* 0264 */ lhu    $a1, 0x1A($t2)
 /* 0268 */ jalr   $t9
@@ -214,7 +214,7 @@ glabel FindKyteObject_control
 /* 0278 */ lbu    $a1, 0x1C($t3)
 /* 027C */ beql   $a1, $zero, .L29C
 /* 0280 */ lw     $t4, 0x28($sp)
-/* 0284 */ lw     $t9, GOT_func_80014670($gp)
+/* 0284 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0288 */ addiu  $a0, $zero, 0x488
 /* 028C */ jalr   $t9
 /* 0290 */ nop
@@ -254,7 +254,7 @@ glabel FindKyteObject_control
 /* 030C */ lh     $a0, 0x32($t7)
 /* 0310 */ beql   $a0, $at, .L39C
 /* 0314 */ lw     $ra, 0x1C($sp)
-/* 0318 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0318 */ lw     $t9, GOT_bitTableGet($gp)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ beqz   $v0, .L398
@@ -264,7 +264,7 @@ glabel FindKyteObject_control
 /* 0330 */ lbu    $t0, 0x1C($t8)
 /* 0334 */ beql   $t0, $zero, .L358
 /* 0338 */ addiu  $t1, $zero, 0x1
-/* 033C */ lw     $t9, GOT_func_80014670($gp)
+/* 033C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0340 */ addiu  $a0, $zero, 0x488
 /* 0344 */ addiu  $a1, $zero, -0x1
 /* 0348 */ jalr   $t9
@@ -273,7 +273,7 @@ glabel FindKyteObject_control
 /* 0354 */ addiu  $t1, $zero, 0x1
 .L358:
 /* 0358 */ sb     $t1, 0x8($s0)
-/* 035C */ lw     $t9, GOT_func_800147EC($gp)
+/* 035C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0360 */ addiu  $a0, $zero, 0x46E
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
@@ -282,7 +282,7 @@ glabel FindKyteObject_control
 /* 0374 */ lhu    $t2, 0x1A($t9)
 /* 0378 */ bnel   $v0, $t2, .L39C
 /* 037C */ lw     $ra, 0x1C($sp)
-/* 0380 */ lw     $t9, GOT_func_80014670($gp)
+/* 0380 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0384 */ addiu  $a0, $zero, 0x46E
 /* 0388 */ lw     $a1, 0x4($s0)
 /* 038C */ jalr   $t9
@@ -337,7 +337,7 @@ glabel FindKyteObject_free
 /* 040C */ sw     $ra, 0x1C($sp)
 /* 0410 */ sw     $gp, 0x18($sp)
 /* 0414 */ sw     $a1, 0x24($sp)
-/* 0418 */ lw     $t9, GOT_func_80031080($gp)
+/* 0418 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 041C */ addiu  $a1, $zero, 0x30
 /* 0420 */ jalr   $t9
 /* 0424 */ nop

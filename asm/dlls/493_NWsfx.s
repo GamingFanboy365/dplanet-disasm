@@ -17,9 +17,9 @@ dll_header_end
 dll_got
 got_import D_8008C950, 0x10
 got_import mathRnd, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80035000, 0x20
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word NWsfx_setup
     .word NWsfx_control
@@ -107,7 +107,7 @@ glabel NWsfx_control
 /* 0104 */ addu   $t3, $t2, $v0
 /* 0108 */ beq    $a0, $at, .L12C
 /* 010C */ sh     $t3, 0xA($v1)
-/* 0110 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0110 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0114 */ sw     $v1, 0x34($sp)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
@@ -185,7 +185,7 @@ glabel NWsfx_print
 /* 0214 */ lui    $at, 0x3F80
 /* 0218 */ beql   $t6, $zero, .L23C
 /* 021C */ lw     $ra, 0x24($sp)
-/* 0220 */ lw     $t9, GOT_func_80035000($gp)
+/* 0220 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0224 */ mtc1   $at, $f18
 /* 0228 */ sw     $t7, 0x10($sp)
 /* 022C */ jalr   $t9

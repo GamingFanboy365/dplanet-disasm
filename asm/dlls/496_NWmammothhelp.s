@@ -15,47 +15,47 @@ dll_export NWmammothhelp_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_objcollide, 0x14
-got_import func_80023914, 0x18
-got_import func_800162C8, 0x1C
-got_import func_800328F0, 0x20
-got_import func_80032A08, 0x24
-got_import func_80026DF4, 0x28
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceSquaredXZ, 0x1C
+got_import objLookUpdate, 0x20
+got_import objBlinkEyes, 0x24
+got_import objReactToHit, 0x28
 got_import gDLL_gameplay, 0x2C
 got_import gDLL_newday, 0x30
-got_import func_8001621C, 0x34
+got_import vec3fDistance, 0x34
 got_import D_8008C958, 0x38
-got_import func_80023D30, 0x3C
-got_import func_80024108, 0x40
-got_import func_80025780, 0x44
+got_import objSetAnim, 0x3C
+got_import objAdvanceAnim, 0x40
+got_import objHandleAnimEvents, 0x44
 got_import mathRnd, 0x48
 got_import gDLL_animseq, 0x4C
-got_import func_8001125C, 0x50
-got_import func_80035000, 0x54
-got_import func_80031F6C, 0x58
-got_import func_80014670, 0x5C
-got_import func_800348A0, 0x60
+got_import joyMaskButtons, 0x50
+got_import objDrawModel, 0x54
+got_import objGetAttachPoint, 0x58
+got_import bitTableSet, 0x5C
+got_import objFindTexture, 0x60
 got_import gDLL_amsfx, 0x64
 got_import D_8008C950, 0x68
-got_import func_8001625C, 0x6C
-got_import func_800147EC, 0x70
+got_import vec3fDistanceSquared, 0x6C
+got_import bitTableGet, 0x70
 got_import gDLL_hud, 0x74
-got_import func_800149AC, 0x78
+got_import bitTableDecrement, 0x78
 got_import vec3fRotate, 0x7C
-got_import func_80034804, 0x80
+got_import objFindJoint, 0x80
 got_import arctan2f, 0x84
 got_import sinCosF_A, 0x88
 got_import sinCosF_B, 0x8C
 got_import gDLL_curves, 0x90
-got_import func_80031BBC, 0x94
-got_import func_800053B0, 0x98
+got_import hitsFindZone, 0x94
+got_import curveMoveAdvance, 0x98
 got_import sqrtf, 0x9C
 got_import D_8008C960, 0xA0
-got_import func_8002493C, 0xA4
+got_import objCalcAnimSpeed, 0xA4
 got_import gDLL_subtitles, 0xA8
-got_import func_80032538, 0xAC
-got_import func_80031238, 0xB0
+got_import objIsActivated, 0xAC
+got_import objFindNearestInGroup, 0xB0
 got_import func_80060B20, 0xB4
 dll_gp_relocs
     .word NWmammothhelp_setup
@@ -110,7 +110,7 @@ glabel NWmammothhelp_setup
 /* 0060 */ sll    $t8, $t7, 8
 /* 0064 */ bnez   $a2, .L238
 /* 0068 */ sh     $t8, 0x0($s1)
-/* 006C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0070 */ or     $a0, $s1, $zero
 /* 0074 */ addiu  $a1, $zero, 0xC
 /* 0078 */ jalr   $t9
@@ -251,7 +251,7 @@ glabel NWmammothhelp_control
 /* 0264 */ sw     $ra, 0x2C($sp)
 /* 0268 */ sw     $gp, 0x28($sp)
 /* 026C */ sw     $s0, 0x20($sp)
-/* 0270 */ lw     $t9, GOT_func_80023914($gp)
+/* 0270 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0274 */ lw     $t6, 0x4C($s1)
 /* 0278 */ lw     $s0, 0xB8($s1)
 /* 027C */ jalr   $t9
@@ -259,7 +259,7 @@ glabel NWmammothhelp_control
 /* 0284 */ lw     $gp, 0x28($sp)
 /* 0288 */ addiu  $a0, $s1, 0x18
 /* 028C */ sw     $v0, 0x60($sp)
-/* 0290 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0290 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0294 */ sw     $a0, 0x34($sp)
 /* 0298 */ addiu  $a1, $v0, 0x18
 /* 029C */ jalr   $t9
@@ -303,13 +303,13 @@ glabel NWmammothhelp_control
 /* 032C */ lw     $gp, 0x28($sp)
 /* 0330 */ or     $a0, $s1, $zero
 /* 0334 */ addiu  $a1, $s0, 0x400
-/* 0338 */ lw     $t9, GOT_func_800328F0($gp)
+/* 0338 */ lw     $t9, GOT_objLookUpdate($gp)
 /* 033C */ lw     $a2, 0x58($s0)
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
 /* 0348 */ lw     $gp, 0x28($sp)
 .L34C:
-/* 034C */ lw     $t9, GOT_func_80032A08($gp)
+/* 034C */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0350 */ or     $a0, $s1, $zero
 /* 0354 */ addiu  $a1, $s0, 0x400
 /* 0358 */ jalr   $t9
@@ -325,7 +325,7 @@ glabel NWmammothhelp_control
 .L380:
 /* 0380 */ or     $v0, $zero, $zero
 .L384:
-/* 0384 */ lw     $t9, GOT_func_80026DF4($gp)
+/* 0384 */ lw     $t9, GOT_objReactToHit($gp)
 /* 0388 */ lw     $a1, GOT_data($gp)
 /* 038C */ addiu  $t5, $s0, 0x54
 /* 0390 */ sw     $t5, 0x10($sp)
@@ -373,7 +373,7 @@ glabel NWmammothhelp_control
 /* 0434 */ bnez   $v0, .L75C
 /* 0438 */ lw     $gp, 0x28($sp)
 .L43C:
-/* 043C */ lw     $t9, GOT_func_8001621C($gp)
+/* 043C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0440 */ lw     $a1, 0x60($sp)
 /* 0444 */ lw     $a0, 0x34($sp)
 /* 0448 */ jalr   $t9
@@ -489,7 +489,7 @@ glabel NWmammothhelp_control
 /* 05E0 */ or     $a0, $s1, $zero
 /* 05E4 */ beq    $t0, $a1, .L63C
 /* 05E8 */ nop
-/* 05EC */ lw     $t9, GOT_func_80023D30($gp)
+/* 05EC */ lw     $t9, GOT_objSetAnim($gp)
 /* 05F0 */ addiu  $a2, $zero, 0x0
 /* 05F4 */ or     $a3, $zero, $zero
 /* 05F8 */ jalr   $t9
@@ -511,7 +511,7 @@ glabel NWmammothhelp_control
 /* 0634 */ andi   $t5, $t4, 0xFFF7
 /* 0638 */ sb     $t5, 0x424($s0)
 .L63C:
-/* 063C */ lw     $t9, GOT_func_80024108($gp)
+/* 063C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0640 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0644 */ or     $a0, $s1, $zero
 /* 0648 */ lw     $a1, 0x50($s0)
@@ -529,7 +529,7 @@ glabel NWmammothhelp_control
 /* 0674 */ andi   $t8, $t7, 0xFFF7
 /* 0678 */ sb     $t8, 0x424($s0)
 .L67C:
-/* 067C */ lw     $t9, GOT_func_80025780($gp)
+/* 067C */ lw     $t9, GOT_objHandleAnimEvents($gp)
 /* 0680 */ lw     $a1, GOT_D_8008C958($gp)
 /* 0684 */ or     $a0, $s1, $zero
 /* 0688 */ addiu  $a2, $sp, 0x44
@@ -585,7 +585,7 @@ glabel NWmammothhelp_control
 /* 0740 */ lw     $gp, 0x28($sp)
 /* 0744 */ or     $a0, $zero, $zero
 /* 0748 */ ori    $a1, $zero, 0x8000
-/* 074C */ lw     $t9, GOT_func_8001125C($gp)
+/* 074C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0750 */ jalr   $t9
 /* 0754 */ nop
 /* 0758 */ lw     $gp, 0x28($sp)
@@ -616,7 +616,7 @@ glabel NWmammothhelp_print
 /* 079C */ lw     $t7, 0x40($sp)
 /* 07A0 */ beqz   $t6, .L7F4
 /* 07A4 */ lui    $at, 0x3F80
-/* 07A8 */ lw     $t9, GOT_func_80035000($gp)
+/* 07A8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 07AC */ mtc1   $at, $f4
 /* 07B0 */ sw     $t7, 0x10($sp)
 /* 07B4 */ sw     $v0, 0x2C($sp)
@@ -626,7 +626,7 @@ glabel NWmammothhelp_print
 /* 07C4 */ lw     $gp, 0x20($sp)
 /* 07C8 */ lw     $v0, 0x2C($sp)
 /* 07CC */ lw     $a0, 0x30($sp)
-/* 07D0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 07D0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 07D4 */ addiu  $t8, $v0, 0x1C
 /* 07D8 */ sw     $t8, 0x10($sp)
 /* 07DC */ addiu  $a1, $zero, 0x1
@@ -688,7 +688,7 @@ glabel NWmammothhelp_func_84C
 /* 088C */ or     $a0, $s0, $zero
 /* 0890 */ beqz   $a3, .L8B8
 /* 0894 */ sw     $t8, 0x2C($sp)
-/* 0898 */ lw     $t9, GOT_func_80024108($gp)
+/* 0898 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 089C */ lw     $a2, GOT_D_8008C958($gp)
 /* 08A0 */ lui    $a1, 0x3BA3
 /* 08A4 */ ori    $a1, $a1, 0xD70A
@@ -726,7 +726,7 @@ glabel NWmammothhelp_func_84C
 /* 0918 */ addu   $v0, $v1, $s1
 /* 091C */ bne    $s2, $t6, .L948
 /* 0920 */ nop
-/* 0924 */ lw     $t9, GOT_func_80014670($gp)
+/* 0924 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0928 */ addiu  $a0, $zero, 0x5A0
 /* 092C */ addiu  $a1, $zero, 0x1
 /* 0930 */ jalr   $t9
@@ -761,7 +761,7 @@ glabel NWmammothhelp_func_980
 /* 0994 */ or     $s0, $a0, $zero
 /* 0998 */ sw     $ra, 0x2C($sp)
 /* 099C */ sw     $gp, 0x28($sp)
-/* 09A0 */ lw     $t9, GOT_func_80024108($gp)
+/* 09A0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 09A4 */ lw     $t6, 0xB8($s0)
 /* 09A8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 09AC */ lui    $a1, 0x3BC4
@@ -783,7 +783,7 @@ glabel NWmammothhelp_func_980
 .L9EC:
 /* 09EC */ or     $a3, $zero, $zero
 .L9F0:
-/* 09F0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 09F0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 09F4 */ addiu  $a1, $zero, 0x5
 /* 09F8 */ or     $a2, $zero, $zero
 /* 09FC */ jalr   $t9
@@ -791,7 +791,7 @@ glabel NWmammothhelp_func_980
 /* 0A04 */ lw     $gp, 0x28($sp)
 /* 0A08 */ sw     $v0, 0x44($sp)
 /* 0A0C */ or     $a0, $s0, $zero
-/* 0A10 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0A10 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0A14 */ addiu  $a1, $zero, 0x4
 /* 0A18 */ or     $a2, $zero, $zero
 /* 0A1C */ jalr   $t9
@@ -837,7 +837,7 @@ glabel NWmammothhelp_func_980
 /* 0AB4 */ addiu  $a1, $zero, 0x5
 /* 0AB8 */ beql   $t4, $zero, .LCB0
 /* 0ABC */ addiu  $v0, $zero, 0x1
-/* 0AC0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0AC0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0AC4 */ addiu  $a2, $zero, 0x0
 /* 0AC8 */ or     $a3, $zero, $zero
 /* 0ACC */ jalr   $t9
@@ -897,7 +897,7 @@ glabel NWmammothhelp_func_980
 /* 0B94 */ addiu  $a1, $zero, 0x6
 /* 0B98 */ bgtzl  $t6, .LCB0
 /* 0B9C */ addiu  $v0, $zero, 0x1
-/* 0BA0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0BA0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0BA4 */ addiu  $a2, $zero, 0x0
 /* 0BA8 */ or     $a3, $zero, $zero
 /* 0BAC */ jalr   $t9
@@ -935,7 +935,7 @@ glabel NWmammothhelp_func_980
 /* 0C20 */ or     $a0, $s0, $zero
 /* 0C24 */ beql   $t1, $zero, .LCB0
 /* 0C28 */ addiu  $v0, $zero, 0x1
-/* 0C2C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C2C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C30 */ or     $a1, $zero, $zero
 /* 0C34 */ addiu  $a2, $zero, 0x0
 /* 0C38 */ jalr   $t9
@@ -959,7 +959,7 @@ glabel NWmammothhelp_func_980
 /* 0C7C */ lh     $t9, 0xA($v0)
 /* 0C80 */ bgtzl  $t9, .LCB0
 /* 0C84 */ addiu  $v0, $zero, 0x1
-/* 0C88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C8C */ addiu  $a1, $zero, 0x4
 /* 0C90 */ addiu  $a2, $zero, 0x0
 /* 0C94 */ jalr   $t9
@@ -985,7 +985,7 @@ glabel NWmammothhelp_func_CC4
 /* 0CD4 */ sw     $ra, 0x1C($sp)
 /* 0CD8 */ sw     $gp, 0x18($sp)
 /* 0CDC */ sw     $a1, 0x2C($sp)
-/* 0CE0 */ lw     $t9, GOT_func_80023914($gp)
+/* 0CE0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0CE4 */ lw     $v1, 0xB8($a0)
 /* 0CE8 */ jalr   $t9
 /* 0CEC */ sw     $v1, 0x24($sp)
@@ -1070,7 +1070,7 @@ glabel NWmammothhelp_func_D80
 /* 0E0C */ lh     $t5, 0xA0($s0)
 /* 0E10 */ beqz   $t5, .LE30
 /* 0E14 */ nop
-/* 0E18 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E18 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E1C */ or     $a1, $zero, $zero
 /* 0E20 */ addiu  $a2, $zero, 0x0
 /* 0E24 */ jalr   $t9
@@ -1089,18 +1089,18 @@ glabel NWmammothhelp_func_D80
 /* 0E54 */ nop
 /* 0E58 */ add.s  $f4, $f4, $f6
 .LE5C:
-/* 0E5C */ lw     $t9, GOT_func_80024108($gp)
+/* 0E5C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0E60 */ mfc1   $a2, $f4
 /* 0E64 */ or     $a3, $zero, $zero
 /* 0E68 */ jalr   $t9
 /* 0E6C */ nop
 /* 0E70 */ lw     $gp, 0x20($sp)
-/* 0E74 */ lw     $t9, GOT_func_80023914($gp)
+/* 0E74 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0E78 */ jalr   $t9
 /* 0E7C */ nop
 /* 0E80 */ beqz   $v0, .L11B0
 /* 0E84 */ lw     $gp, 0x20($sp)
-/* 0E88 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0E88 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0E8C */ addiu  $a0, $s0, 0x18
 /* 0E90 */ addiu  $a1, $v0, 0x18
 /* 0E94 */ jalr   $t9
@@ -1160,7 +1160,7 @@ glabel NWmammothhelp_func_D80
 /* 0F68 */ jr     $t7
 /* 0F6C */ nop
 .LF70:
-/* 0F70 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F70 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F74 */ addiu  $a0, $zero, 0xD3
 /* 0F78 */ jalr   $t9
 /* 0F7C */ nop
@@ -1172,7 +1172,7 @@ glabel NWmammothhelp_func_D80
 /* 0F90 */ b      .L1154
 /* 0F94 */ lbu    $v0, 0xAF($s0)
 .LF98:
-/* 0F98 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F98 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F9C */ addiu  $a0, $zero, 0x578
 /* 0FA0 */ jalr   $t9
 /* 0FA4 */ nop
@@ -1185,13 +1185,13 @@ glabel NWmammothhelp_func_D80
 /* 0FC0 */ b      .L1008
 /* 0FC4 */ sh     $t0, 0xC($s1)
 .LFC8:
-/* 0FC8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0FC8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0FCC */ addiu  $a0, $zero, 0x8E
 /* 0FD0 */ jalr   $t9
 /* 0FD4 */ nop
 /* 0FD8 */ bnez   $v0, .LFF8
 /* 0FDC */ lw     $gp, 0x20($sp)
-/* 0FE0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0FE0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0FE4 */ addiu  $a0, $zero, 0x116
 /* 0FE8 */ jalr   $t9
 /* 0FEC */ nop
@@ -1220,14 +1220,14 @@ glabel NWmammothhelp_func_D80
 /* 1038 */ nop
 /* 103C */ beqz   $v0, .L10A4
 /* 1040 */ lw     $gp, 0x20($sp)
-/* 1044 */ lw     $t9, GOT_func_80014670($gp)
+/* 1044 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1048 */ addiu  $a0, $zero, 0x578
 /* 104C */ addiu  $a1, $zero, 0x1
 /* 1050 */ jalr   $t9
 /* 1054 */ nop
 /* 1058 */ lw     $gp, 0x20($sp)
 /* 105C */ addiu  $a0, $zero, 0x576
-/* 1060 */ lw     $t9, GOT_func_800149AC($gp)
+/* 1060 */ lw     $t9, GOT_bitTableDecrement($gp)
 /* 1064 */ jalr   $t9
 /* 1068 */ nop
 /* 106C */ lw     $gp, 0x20($sp)
@@ -1261,14 +1261,14 @@ glabel NWmammothhelp_func_D80
 /* 10D4 */ nop
 /* 10D8 */ beqz   $v0, .L1140
 /* 10DC */ lw     $gp, 0x20($sp)
-/* 10E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 10E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 10E4 */ addiu  $a0, $zero, 0x578
 /* 10E8 */ addiu  $a1, $zero, 0x2
 /* 10EC */ jalr   $t9
 /* 10F0 */ nop
 /* 10F4 */ lw     $gp, 0x20($sp)
 /* 10F8 */ addiu  $a0, $zero, 0x576
-/* 10FC */ lw     $t9, GOT_func_800149AC($gp)
+/* 10FC */ lw     $t9, GOT_bitTableDecrement($gp)
 /* 1100 */ jalr   $t9
 /* 1104 */ nop
 /* 1108 */ lw     $gp, 0x20($sp)
@@ -1313,7 +1313,7 @@ glabel NWmammothhelp_func_D80
 /* 1194 */ lw     $gp, 0x20($sp)
 /* 1198 */ or     $a0, $zero, $zero
 /* 119C */ ori    $a1, $zero, 0x8000
-/* 11A0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 11A0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 11A4 */ jalr   $t9
 /* 11A8 */ nop
 /* 11AC */ lw     $gp, 0x20($sp)
@@ -1360,7 +1360,7 @@ glabel NWmammothhelp_func_11E0
 /* 1238 */ nop
 /* 123C */ add.s  $f4, $f4, $f6
 .L1240:
-/* 1240 */ lw     $t9, GOT_func_80024108($gp)
+/* 1240 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1244 */ mfc1   $a2, $f4
 /* 1248 */ or     $a3, $zero, $zero
 /* 124C */ jalr   $t9
@@ -1544,7 +1544,7 @@ glabel NWmammothhelp_func_11E0
 /* 1500 */ beqz   $v0, .L1738
 /* 1504 */ or     $a0, $s0, $zero
 /* 1508 */ mtc1   $zero, $f0
-/* 150C */ lw     $t9, GOT_func_80023D30($gp)
+/* 150C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1510 */ or     $a1, $zero, $zero
 /* 1514 */ mfc1   $a2, $f0
 /* 1518 */ jalr   $t9
@@ -1578,7 +1578,7 @@ glabel NWmammothhelp_func_11E0
 /* 1580 */ beql   $at, $zero, .L173C
 /* 1584 */ lw     $ra, 0x24($sp)
 /* 1588 */ sh     $zero, 0x8($s1)
-/* 158C */ lw     $t9, GOT_func_80034804($gp)
+/* 158C */ lw     $t9, GOT_objFindJoint($gp)
 /* 1590 */ or     $a0, $s0, $zero
 /* 1594 */ or     $a1, $zero, $zero
 /* 1598 */ jalr   $t9
@@ -1589,7 +1589,7 @@ glabel NWmammothhelp_func_11E0
 /* 15AC */ ori    $t2, $zero, 0x8000
 /* 15B0 */ subu   $t3, $t2, $t1
 /* 15B4 */ sh     $t3, 0xE($s1)
-/* 15B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 15B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 15BC */ jalr   $t9
 /* 15C0 */ nop
 /* 15C4 */ lui    $at, 0x4270
@@ -1631,7 +1631,7 @@ glabel NWmammothhelp_func_11E0
 /* 1650 */ addu   $v1, $v1, $at
 .L1654:
 /* 1654 */ mtc1   $zero, $f0
-/* 1658 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1658 */ lw     $t9, GOT_objSetAnim($gp)
 /* 165C */ addiu  $a1, $zero, 0x1
 /* 1660 */ mfc1   $a2, $f0
 /* 1664 */ or     $a3, $zero, $zero
@@ -1754,7 +1754,7 @@ glabel NWmammothhelp_func_174C
 /* 1814 */ lb     $t6, 0x1D($t5)
 /* 1818 */ bne    $v0, $t6, .L18C8
 /* 181C */ nop
-/* 1820 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1820 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1824 */ addiu  $a0, $zero, 0x22B
 /* 1828 */ jalr   $t9
 /* 182C */ nop
@@ -1767,7 +1767,7 @@ glabel NWmammothhelp_func_174C
 /* 1848 */ b      .L196C
 /* 184C */ sw     $t7, 0x4C($s0)
 .L1850:
-/* 1850 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1850 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1854 */ addiu  $a0, $zero, 0x123
 /* 1858 */ jalr   $t9
 /* 185C */ nop
@@ -1780,7 +1780,7 @@ glabel NWmammothhelp_func_174C
 /* 1878 */ b      .L196C
 /* 187C */ sw     $t0, 0x4C($s0)
 .L1880:
-/* 1880 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1880 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1884 */ addiu  $a0, $zero, 0x9E
 /* 1888 */ jalr   $t9
 /* 188C */ nop
@@ -1800,7 +1800,7 @@ glabel NWmammothhelp_func_174C
 /* 18C0 */ b      .L196C
 /* 18C4 */ sw     $t9, 0x4C($s0)
 .L18C8:
-/* 18C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 18C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 18CC */ addiu  $a0, $zero, 0x22B
 /* 18D0 */ jalr   $t9
 /* 18D4 */ nop
@@ -1813,7 +1813,7 @@ glabel NWmammothhelp_func_174C
 /* 18F0 */ b      .L196C
 /* 18F4 */ sw     $t5, 0x4C($s0)
 .L18F8:
-/* 18F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 18F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 18FC */ addiu  $a0, $zero, 0x123
 /* 1900 */ jalr   $t9
 /* 1904 */ nop
@@ -1826,7 +1826,7 @@ glabel NWmammothhelp_func_174C
 /* 1920 */ b      .L196C
 /* 1924 */ sw     $t7, 0x4C($s0)
 .L1928:
-/* 1928 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1928 */ lw     $t9, GOT_bitTableGet($gp)
 /* 192C */ addiu  $a0, $zero, 0x9E
 /* 1930 */ jalr   $t9
 /* 1934 */ nop
@@ -1940,7 +1940,7 @@ glabel NWmammothhelp_func_1980
 /* 1AC0 */ lbu    $t1, %lo(data_274)($t1)
 /* 1AC4 */ beql   $t1, $zero, .L1B1C
 /* 1AC8 */ lbu    $t4, 0xAF($s1)
-/* 1ACC */ lw     $t9, GOT_func_80031BBC($gp)
+/* 1ACC */ lw     $t9, GOT_hitsFindZone($gp)
 /* 1AD0 */ lwc1   $f12, 0x18($s1)
 /* 1AD4 */ lwc1   $f14, 0x1C($s1)
 /* 1AD8 */ jalr   $t9
@@ -1973,7 +1973,7 @@ glabel NWmammothhelp_func_1980
 /* 1B3C */ b      .L1C8C
 /* 1B40 */ sh     $zero, 0xC($s0)
 .L1B44:
-/* 1B44 */ lw     $t9, GOT_func_800053B0($gp)
+/* 1B44 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1B48 */ lw     $a1, 0x58($s0)
 /* 1B4C */ sw     $a3, 0x28($sp)
 /* 1B50 */ jalr   $t9
@@ -2013,7 +2013,7 @@ glabel NWmammothhelp_func_1980
 /* 1BD0 */ or     $a0, $s1, $zero
 /* 1BD4 */ addiu  $a2, $s0, 0x50
 /* 1BD8 */ lw     $at, GOT_D_8008C960($gp)
-/* 1BDC */ lw     $t9, GOT_func_8002493C($gp)
+/* 1BDC */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 1BE0 */ lwc1   $f16, 0x0($at)
 /* 1BE4 */ mul.s  $f2, $f0, $f16
 /* 1BE8 */ mfc1   $a1, $f2
@@ -2077,7 +2077,7 @@ glabel NWmammothhelp_func_1CA0
 /* 1CBC */ sw     $gp, 0x18($sp)
 /* 1CC0 */ sw     $a0, 0x20($sp)
 /* 1CC4 */ sw     $a2, 0x28($sp)
-/* 1CC8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1CC8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1CCC */ addiu  $a0, $zero, 0x115
 /* 1CD0 */ jalr   $t9
 /* 1CD4 */ nop
@@ -2086,7 +2086,7 @@ glabel NWmammothhelp_func_1CA0
 /* 1CE0 */ slti   $at, $t6, 0x6
 /* 1CE4 */ beqz   $at, .L1D24
 /* 1CE8 */ sh     $v0, 0xC($s0)
-/* 1CEC */ lw     $t9, GOT_func_800147EC($gp)
+/* 1CEC */ lw     $t9, GOT_bitTableGet($gp)
 /* 1CF0 */ addiu  $a0, $zero, 0x123
 /* 1CF4 */ jalr   $t9
 /* 1CF8 */ nop
@@ -2094,7 +2094,7 @@ glabel NWmammothhelp_func_1CA0
 /* 1D00 */ lw     $gp, 0x18($sp)
 /* 1D04 */ addiu  $t7, $zero, 0x6
 /* 1D08 */ sh     $t7, 0xC($s0)
-/* 1D0C */ lw     $t9, GOT_func_80014670($gp)
+/* 1D0C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1D10 */ andi   $a1, $t7, 0xFFFF
 /* 1D14 */ addiu  $a0, $zero, 0x115
 /* 1D18 */ jalr   $t9
@@ -2108,7 +2108,7 @@ glabel NWmammothhelp_func_1CA0
 /* 1D34 */ addiu  $t9, $t9, %lo(data_298)
 /* 1D38 */ sw     $t8, 0x44($s0)
 /* 1D3C */ sw     $t9, 0x48($s0)
-/* 1D40 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1D40 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1D44 */ jalr   $t9
 /* 1D48 */ nop
 /* 1D4C */ lw     $gp, 0x18($sp)
@@ -2188,7 +2188,7 @@ glabel NWmammothhelp_func_1D68
 /* 1E60 */ b      .L22A4
 /* 1E64 */ lhu    $v0, 0xC($s0)
 .L1E68:
-/* 1E68 */ lw     $t9, GOT_func_80032538($gp)
+/* 1E68 */ lw     $t9, GOT_objIsActivated($gp)
 /* 1E6C */ sw     $a0, 0x38($sp)
 /* 1E70 */ jalr   $t9
 /* 1E74 */ nop
@@ -2206,7 +2206,7 @@ glabel NWmammothhelp_func_1D68
 /* 1EA4 */ lw     $gp, 0x28($sp)
 /* 1EA8 */ addiu  $t3, $zero, 0x2
 /* 1EAC */ sh     $t3, 0xC($s0)
-/* 1EB0 */ lw     $t9, GOT_func_80014670($gp)
+/* 1EB0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1EB4 */ andi   $a1, $t3, 0xFFFF
 /* 1EB8 */ addiu  $a0, $zero, 0x115
 /* 1EBC */ jalr   $t9
@@ -2216,7 +2216,7 @@ glabel NWmammothhelp_func_1D68
 /* 1EC8 */ b      .L22A4
 /* 1ECC */ lhu    $v0, 0xC($s0)
 .L1ED0:
-/* 1ED0 */ lw     $t9, GOT_func_80032538($gp)
+/* 1ED0 */ lw     $t9, GOT_objIsActivated($gp)
 /* 1ED4 */ sw     $a0, 0x38($sp)
 /* 1ED8 */ jalr   $t9
 /* 1EDC */ nop
@@ -2233,7 +2233,7 @@ glabel NWmammothhelp_func_1D68
 /* 1F08 */ nop
 /* 1F0C */ lw     $gp, 0x28($sp)
 .L1F10:
-/* 1F10 */ lw     $t9, GOT_func_80031238($gp)
+/* 1F10 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 1F14 */ addiu  $a0, $zero, 0x4
 /* 1F18 */ lw     $a1, 0x38($sp)
 /* 1F1C */ jalr   $t9
@@ -2247,7 +2247,7 @@ glabel NWmammothhelp_func_1D68
 /* 1F3C */ addiu  $a0, $t6, 0x18
 /* 1F40 */ bne    $t7, $at, .L202C
 /* 1F44 */ nop
-/* 1F48 */ lw     $t9, GOT_func_800162C8($gp)
+/* 1F48 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 1F4C */ addiu  $a1, $v0, 0x18
 /* 1F50 */ sw     $v1, 0x40($sp)
 /* 1F54 */ jalr   $t9
@@ -2297,7 +2297,7 @@ glabel NWmammothhelp_func_1D68
 /* 2004 */ sb     $t7, 0x428($s0)
 /* 2008 */ lb     $v0, 0x428($s0)
 .L200C:
-/* 200C */ lw     $t9, GOT_func_80014670($gp)
+/* 200C */ lw     $t9, GOT_bitTableSet($gp)
 /* 2010 */ addiu  $a0, $zero, 0x48B
 /* 2014 */ or     $a1, $v0, $zero
 /* 2018 */ jalr   $t9
@@ -2309,7 +2309,7 @@ glabel NWmammothhelp_func_1D68
 /* 202C */ b      .L22A4
 /* 2030 */ lhu    $v0, 0xC($s0)
 .L2034:
-/* 2034 */ lw     $t9, GOT_func_800162C8($gp)
+/* 2034 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 2038 */ lw     $a1, 0x28($s0)
 /* 203C */ addiu  $a0, $s0, 0x14
 /* 2040 */ jalr   $t9
@@ -2335,7 +2335,7 @@ glabel NWmammothhelp_func_1D68
 /* 2088 */ slti   $at, $v0, 0xC
 /* 208C */ bnel   $at, $zero, .L20D8
 /* 2090 */ addiu  $at, $zero, 0x3
-/* 2094 */ lw     $t9, GOT_func_80014670($gp)
+/* 2094 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2098 */ addiu  $a0, $zero, 0x102
 /* 209C */ addiu  $a1, $zero, 0x1
 /* 20A0 */ jalr   $t9
@@ -2343,7 +2343,7 @@ glabel NWmammothhelp_func_1D68
 /* 20A8 */ lw     $gp, 0x28($sp)
 /* 20AC */ addiu  $t2, $zero, 0x5
 /* 20B0 */ sh     $t2, 0xC($s0)
-/* 20B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 20B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 20B8 */ andi   $a1, $t2, 0xFFFF
 /* 20BC */ addiu  $a0, $zero, 0x115
 /* 20C0 */ jalr   $t9
@@ -2384,7 +2384,7 @@ glabel NWmammothhelp_func_1D68
 /* 2144 */ b      .L22A4
 /* 2148 */ andi   $v0, $t6, 0xFFFF
 .L214C:
-/* 214C */ lw     $t9, GOT_func_80032538($gp)
+/* 214C */ lw     $t9, GOT_objIsActivated($gp)
 /* 2150 */ sw     $a0, 0x38($sp)
 /* 2154 */ jalr   $t9
 /* 2158 */ nop
@@ -2429,7 +2429,7 @@ glabel NWmammothhelp_func_1D68
 /* 21E4 */ b      .L22A4
 /* 21E8 */ lhu    $v0, 0xC($s0)
 .L21EC:
-/* 21EC */ lw     $t9, GOT_func_80032538($gp)
+/* 21EC */ lw     $t9, GOT_objIsActivated($gp)
 /* 21F0 */ sw     $a0, 0x38($sp)
 /* 21F4 */ jalr   $t9
 /* 21F8 */ nop
@@ -2456,7 +2456,7 @@ glabel NWmammothhelp_func_1D68
 /* 2248 */ nop
 /* 224C */ beqz   $v0, .L228C
 /* 2250 */ lw     $gp, 0x28($sp)
-/* 2254 */ lw     $t9, GOT_func_80014670($gp)
+/* 2254 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2258 */ addiu  $a0, $zero, 0x22B
 /* 225C */ addiu  $a1, $zero, 0x1
 /* 2260 */ jalr   $t9
@@ -2464,7 +2464,7 @@ glabel NWmammothhelp_func_1D68
 /* 2268 */ lw     $gp, 0x28($sp)
 /* 226C */ addiu  $t2, $zero, 0x7
 /* 2270 */ sh     $t2, 0xC($s0)
-/* 2274 */ lw     $t9, GOT_func_80014670($gp)
+/* 2274 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2278 */ andi   $a1, $t2, 0xFFFF
 /* 227C */ addiu  $a0, $zero, 0x115
 /* 2280 */ jalr   $t9

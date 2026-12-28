@@ -17,22 +17,22 @@ dll_export SC_levelcontrol_func_8A4  # 8
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
-got_import func_80014670, 0x18
-got_import func_80044810, 0x1C
-got_import func_8000FB1C, 0x20
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
+got_import bitTableSet, 0x18
+got_import trackGetMapAt, 0x1C
+got_import timerIsFinished, 0x20
 got_import gDLL_amseq2, 0x24
-got_import func_80035000, 0x28
-got_import func_80000860, 0x2C
-got_import func_8000FA2C, 0x30
-got_import func_8000F64C, 0x34
-got_import func_8000F6CC, 0x38
+got_import objDrawModel, 0x28
+got_import envFxActionStart, 0x2C
+got_import timerStop, 0x30
+got_import timerStart, 0x34
+got_import timerPlaySound, 0x38
 got_import gDLL_newday, 0x3C
 got_import mathRnd, 0x40
 got_import gDLL_gameplay, 0x44
-got_import func_80000450, 0x48
-got_import func_8004D1D4, 0x4C
+got_import envLightFxStart, 0x48
+got_import mapWarp, 0x4C
 got_func   SC_levelcontrol_func_660, 0x50
 got_func   SC_levelcontrol_control, 0x54
 dll_gp_relocs
@@ -78,7 +78,7 @@ glabel SC_levelcontrol_setup
 /* 004C */ sb     $t7, 0x4($v1)
 /* 0050 */ sb     $zero, 0x0($v1)
 /* 0054 */ sb     $zero, 0x2($v1)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ sw     $v1, 0x24($sp)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
@@ -103,20 +103,20 @@ glabel SC_levelcontrol_control
 /* 00A4 */ sw     $gp, 0x20($sp)
 /* 00A8 */ sw     $s0, 0x1C($sp)
 /* 00AC */ sw     $a0, 0x38($sp)
-/* 00B0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00B0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00B4 */ lw     $t6, 0x38($sp)
 /* 00B8 */ jalr   $t9
 /* 00BC */ lw     $s0, 0xB8($t6)
 /* 00C0 */ lw     $gp, 0x20($sp)
 /* 00C4 */ sw     $v0, 0x30($sp)
 /* 00C8 */ sb     $zero, 0x2F($sp)
-/* 00CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D0 */ addiu  $a0, $zero, 0x4BD
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
 /* 00DC */ beqz   $v0, .L10C
 /* 00E0 */ lw     $gp, 0x20($sp)
-/* 00E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 00E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00E8 */ addiu  $a0, $zero, 0x4BD
 /* 00EC */ or     $a1, $zero, $zero
 /* 00F0 */ jalr   $t9
@@ -132,7 +132,7 @@ glabel SC_levelcontrol_control
 /* 0114 */ lw     $v0, 0x30($sp)
 /* 0118 */ beql   $t9, $at, .L160
 /* 011C */ lw     $t0, 0x30($sp)
-/* 0120 */ lw     $t9, GOT_func_80044810($gp)
+/* 0120 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 0124 */ lwc1   $f12, 0xC($v0)
 /* 0128 */ lwc1   $f14, 0x14($v0)
 /* 012C */ jalr   $t9
@@ -149,19 +149,19 @@ glabel SC_levelcontrol_control
 /* 0158 */ lw     $gp, 0x20($sp)
 /* 015C */ lw     $t0, 0x30($sp)
 .L160:
-/* 0160 */ lw     $t9, GOT_func_80044810($gp)
+/* 0160 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 0164 */ lwc1   $f12, 0xC($t0)
 /* 0168 */ jalr   $t9
 /* 016C */ lwc1   $f14, 0x14($t0)
 /* 0170 */ lw     $gp, 0x20($sp)
 /* 0174 */ sb     $v0, 0x4($s0)
 /* 0178 */ addiu  $a0, $zero, 0x7D
-/* 017C */ lw     $t9, GOT_func_800147EC($gp)
+/* 017C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ beqz   $v0, .L1E0
 /* 018C */ lw     $gp, 0x20($sp)
-/* 0190 */ lw     $t9, GOT_func_80014670($gp)
+/* 0190 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0194 */ addiu  $a0, $zero, 0x7D
 /* 0198 */ or     $a1, $zero, $zero
 /* 019C */ jalr   $t9
@@ -183,13 +183,13 @@ glabel SC_levelcontrol_control
 /* 01D8 */ b      .L2AC
 /* 01DC */ sb     $zero, 0x1($s0)
 .L1E0:
-/* 01E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E4 */ addiu  $a0, $zero, 0x7E
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ beqz   $v0, .L248
 /* 01F4 */ lw     $gp, 0x20($sp)
-/* 01F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01FC */ addiu  $a0, $zero, 0x7E
 /* 0200 */ or     $a1, $zero, $zero
 /* 0204 */ jalr   $t9
@@ -211,13 +211,13 @@ glabel SC_levelcontrol_control
 /* 0240 */ b      .L2AC
 /* 0244 */ sb     $zero, 0x1($s0)
 .L248:
-/* 0248 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0248 */ lw     $t9, GOT_bitTableGet($gp)
 /* 024C */ addiu  $a0, $zero, 0x7F
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ beqz   $v0, .L2AC
 /* 025C */ lw     $gp, 0x20($sp)
-/* 0260 */ lw     $t9, GOT_func_80014670($gp)
+/* 0260 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0264 */ addiu  $a0, $zero, 0x7F
 /* 0268 */ or     $a1, $zero, $zero
 /* 026C */ jalr   $t9
@@ -241,7 +241,7 @@ glabel SC_levelcontrol_control
 /* 02B0 */ slti   $at, $t6, 0x3
 /* 02B4 */ bnel   $at, $zero, .L2DC
 /* 02B8 */ lbu    $v0, 0x2($s0)
-/* 02BC */ lw     $t9, GOT_func_80014670($gp)
+/* 02BC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02C0 */ addiu  $a0, $zero, 0x80
 /* 02C4 */ addiu  $a1, $zero, 0x1
 /* 02C8 */ jalr   $t9
@@ -255,12 +255,12 @@ glabel SC_levelcontrol_control
 /* 02E4 */ nop
 /* 02E8 */ bne    $v0, $at, .L320
 /* 02EC */ nop
-/* 02F0 */ lw     $t9, GOT_func_8000FB1C($gp)
+/* 02F0 */ lw     $t9, GOT_timerIsFinished($gp)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ beqz   $v0, .L3D8
 /* 0300 */ lw     $gp, 0x20($sp)
-/* 0304 */ lw     $t9, GOT_func_80014670($gp)
+/* 0304 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0308 */ addiu  $a0, $zero, 0x7CF
 /* 030C */ addiu  $a1, $zero, 0x1
 /* 0310 */ jalr   $t9
@@ -268,18 +268,18 @@ glabel SC_levelcontrol_control
 /* 0318 */ b      .L3D8
 /* 031C */ lw     $gp, 0x20($sp)
 .L320:
-/* 0320 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0320 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0324 */ addiu  $a0, $zero, 0x89
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ beqz   $v0, .L3D8
 /* 0334 */ lw     $gp, 0x20($sp)
-/* 0338 */ lw     $t9, GOT_func_8000FB1C($gp)
+/* 0338 */ lw     $t9, GOT_timerIsFinished($gp)
 /* 033C */ jalr   $t9
 /* 0340 */ nop
 /* 0344 */ beqz   $v0, .L3D8
 /* 0348 */ lw     $gp, 0x20($sp)
-/* 034C */ lw     $t9, GOT_func_80014670($gp)
+/* 034C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0350 */ addiu  $a0, $zero, 0x87
 /* 0354 */ or     $a1, $zero, $zero
 /* 0358 */ jalr   $t9
@@ -356,7 +356,7 @@ glabel SC_levelcontrol_print
 /* 044C */ lui    $at, 0x3F80
 /* 0450 */ beql   $t6, $zero, .L474
 /* 0454 */ lw     $ra, 0x24($sp)
-/* 0458 */ lw     $t9, GOT_func_80035000($gp)
+/* 0458 */ lw     $t9, GOT_objDrawModel($gp)
 /* 045C */ mtc1   $at, $f18
 /* 0460 */ sw     $t7, 0x10($sp)
 /* 0464 */ jalr   $t9
@@ -382,26 +382,26 @@ glabel SC_levelcontrol_free
 /* 04A4 */ lw     $t6, 0xB8($s0)
 /* 04A8 */ bnez   $a1, .L4E0
 /* 04AC */ sw     $t6, 0x34($sp)
-/* 04B0 */ lw     $t9, GOT_func_80023914($gp)
+/* 04B0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
 /* 04BC */ lw     $gp, 0x28($sp)
 /* 04C0 */ or     $a0, $s0, $zero
 /* 04C4 */ or     $a1, $v0, $zero
-/* 04C8 */ lw     $t9, GOT_func_80000860($gp)
+/* 04C8 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 04CC */ addiu  $a2, $zero, 0x1C3
 /* 04D0 */ or     $a3, $zero, $zero
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ lw     $gp, 0x28($sp)
 .L4E0:
-/* 04E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 04E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04E4 */ lw     $t7, 0x34($sp)
 /* 04E8 */ addiu  $a0, $zero, 0x2BA
 /* 04EC */ jalr   $t9
 /* 04F0 */ lbu    $a1, 0xC($t7)
 /* 04F4 */ lw     $gp, 0x28($sp)
-/* 04F8 */ lw     $t9, GOT_func_8000FA2C($gp)
+/* 04F8 */ lw     $t9, GOT_timerStop($gp)
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
 /* 0504 */ lw     $gp, 0x28($sp)
@@ -519,7 +519,7 @@ glabel SC_levelcontrol_func_660
 /* 0698 */ lw     $s0, 0xB8($t7)
 /* 069C */ bne    $v0, $at, .L730
 /* 06A0 */ sb     $a1, 0x2($s0)
-/* 06A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 06A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06A8 */ addiu  $a0, $zero, 0x87
 /* 06AC */ addiu  $a1, $zero, 0x1
 /* 06B0 */ jalr   $t9
@@ -527,7 +527,7 @@ glabel SC_levelcontrol_func_660
 /* 06B8 */ lw     $gp, 0x20($sp)
 /* 06BC */ addiu  $a0, $zero, 0x2B8
 /* 06C0 */ addiu  $a1, $zero, 0x1
-/* 06C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 06C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $gp, 0x20($sp)
@@ -545,11 +545,11 @@ glabel SC_levelcontrol_func_660
 /* 0700 */ lw     $gp, 0x20($sp)
 /* 0704 */ addiu  $a0, $zero, 0x1D
 /* 0708 */ addiu  $a1, $zero, 0x2D
-/* 070C */ lw     $t9, GOT_func_8000F64C($gp)
+/* 070C */ lw     $t9, GOT_timerStart($gp)
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
 /* 0718 */ lw     $gp, 0x20($sp)
-/* 071C */ lw     $t9, GOT_func_8000F6CC($gp)
+/* 071C */ lw     $t9, GOT_timerPlaySound($gp)
 /* 0720 */ jalr   $t9
 /* 0724 */ nop
 /* 0728 */ b      .L890
@@ -633,7 +633,7 @@ glabel SC_levelcontrol_func_660
 /* 0850 */ sb     $v0, 0xD($s0)
 /* 0854 */ andi   $t1, $v0, 0xFF
 /* 0858 */ lw     $t3, GOT_data($gp)
-/* 085C */ lw     $t9, GOT_func_8000F64C($gp)
+/* 085C */ lw     $t9, GOT_timerStart($gp)
 /* 0860 */ sll    $t2, $t1, 2
 /* 0864 */ addu   $t2, $t2, $t1
 /* 0868 */ addiu  $t3, $t3, %lo(data_158)
@@ -642,7 +642,7 @@ glabel SC_levelcontrol_func_660
 /* 0874 */ jalr   $t9
 /* 0878 */ addiu  $a0, $zero, 0x1D
 /* 087C */ lw     $gp, 0x20($sp)
-/* 0880 */ lw     $t9, GOT_func_8000F6CC($gp)
+/* 0880 */ lw     $t9, GOT_timerPlaySound($gp)
 /* 0884 */ jalr   $t9
 /* 0888 */ nop
 /* 088C */ lw     $gp, 0x20($sp)
@@ -681,7 +681,7 @@ glabel SC_levelcontrol_func_8B4
 /* 08F4 */ nop
 /* 08F8 */ lw     $gp, 0x20($sp)
 /* 08FC */ sw     $v0, 0x28($sp)
-/* 0900 */ lw     $t9, GOT_func_80023914($gp)
+/* 0900 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0904 */ jalr   $t9
 /* 0908 */ nop
 /* 090C */ lw     $v1, 0x28($sp)
@@ -690,7 +690,7 @@ glabel SC_levelcontrol_func_8B4
 /* 0918 */ slti   $at, $v1, 0x3
 /* 091C */ beqz   $at, .L964
 /* 0920 */ addiu  $t2, $v1, -0x3
-/* 0924 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0924 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0928 */ addiu  $a0, $zero, 0x2C5
 /* 092C */ jalr   $t9
 /* 0930 */ nop
@@ -737,7 +737,7 @@ glabel SC_levelcontrol_func_8B4
 /* 09CC */ b      .LAD8
 /* 09D0 */ lw     $gp, 0x20($sp)
 .L9D4:
-/* 09D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09D8 */ addiu  $a0, $zero, 0x316
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
@@ -754,7 +754,7 @@ glabel SC_levelcontrol_func_8B4
 /* 0A0C */ b      .LAD8
 /* 0A10 */ lw     $gp, 0x20($sp)
 .LA14:
-/* 0A14 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A14 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A18 */ addiu  $a0, $zero, 0x4B8
 /* 0A1C */ jalr   $t9
 /* 0A20 */ nop
@@ -771,7 +771,7 @@ glabel SC_levelcontrol_func_8B4
 /* 0A4C */ b      .LAD8
 /* 0A50 */ lw     $gp, 0x20($sp)
 .LA54:
-/* 0A54 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A54 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A58 */ addiu  $a0, $zero, 0x317
 /* 0A5C */ jalr   $t9
 /* 0A60 */ nop
@@ -849,7 +849,7 @@ glabel SC_levelcontrol_func_8B4
 /* 0B74 */ b      .LBAC
 /* 0B78 */ sb     $t4, 0x2($t5)
 .LB7C:
-/* 0B7C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B7C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B80 */ addiu  $a0, $zero, 0x2C8
 /* 0B84 */ or     $a1, $zero, $zero
 /* 0B88 */ jalr   $t9
@@ -857,7 +857,7 @@ glabel SC_levelcontrol_func_8B4
 /* 0B90 */ lw     $gp, 0x20($sp)
 /* 0B94 */ addiu  $a0, $zero, 0x2C9
 /* 0B98 */ or     $a1, $zero, $zero
-/* 0B9C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B9C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ lw     $gp, 0x20($sp)
@@ -879,7 +879,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0BD8 */ sw     $gp, 0x28($sp)
 /* 0BDC */ sw     $s0, 0x20($sp)
 /* 0BE0 */ sw     $a1, 0x4C($sp)
-/* 0BE4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0BE4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BE8 */ lw     $s0, 0xB8($s1)
 /* 0BEC */ jalr   $t9
 /* 0BF0 */ nop
@@ -906,7 +906,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0C44 */ andi   $v0, $zero, 0xFF
 .LC48:
 /* 0C48 */ lw     $t1, GOT_data($gp)
-/* 0C4C */ lw     $t9, GOT_func_80000860($gp)
+/* 0C4C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0C50 */ sll    $t0, $v0, 1
 /* 0C54 */ addiu  $t1, $t1, %lo(data_40)
 /* 0C58 */ addu   $t2, $t0, $t1
@@ -917,7 +917,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0C6C */ lbu    $t3, 0xC($s0)
 /* 0C70 */ or     $a0, $s1, $zero
 /* 0C74 */ lw     $t5, GOT_data($gp)
-/* 0C78 */ lw     $t9, GOT_func_80000860($gp)
+/* 0C78 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0C7C */ sll    $t4, $t3, 1
 /* 0C80 */ addiu  $t5, $t5, %lo(data_8)
 /* 0C84 */ addu   $t6, $t4, $t5
@@ -933,7 +933,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0CAC */ lw     $a1, 0x38($sp)
 /* 0CB0 */ addiu  $t8, $t8, %lo(data_78)
 /* 0CB4 */ addu   $t0, $t9, $t8
-/* 0CB8 */ lw     $t9, GOT_func_80000860($gp)
+/* 0CB8 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0CBC */ lhu    $a2, 0x0($t0)
 /* 0CC0 */ or     $a3, $zero, $zero
 /* 0CC4 */ jalr   $t9
@@ -948,7 +948,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0CE8 */ lhu    $a2, 0x0($t3)
 /* 0CEC */ beqz   $a2, .LD18
 /* 0CF0 */ nop
-/* 0CF4 */ lw     $t9, GOT_func_80000860($gp)
+/* 0CF4 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0CF8 */ or     $a0, $s1, $zero
 /* 0CFC */ lw     $a1, 0x38($sp)
 /* 0D00 */ jalr   $t9
@@ -959,7 +959,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0D14 */ or     $v1, $t4, $zero
 .LD18:
 /* 0D18 */ lw     $t5, GOT_data($gp)
-/* 0D1C */ lw     $t9, GOT_func_80000450($gp)
+/* 0D1C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0D20 */ or     $a0, $s1, $zero
 /* 0D24 */ addiu  $t5, $t5, %lo(data_E8)
 /* 0D28 */ addu   $t6, $v1, $t5
@@ -977,7 +977,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0D58 */ lw     $a1, 0x38($sp)
 /* 0D5C */ addiu  $t8, $t8, %lo(data_120)
 /* 0D60 */ addu   $t0, $t9, $t8
-/* 0D64 */ lw     $t9, GOT_func_80000450($gp)
+/* 0D64 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0D68 */ lhu    $a2, 0x0($t0)
 /* 0D6C */ sw     $zero, 0x14($sp)
 /* 0D70 */ sw     $zero, 0x10($sp)
@@ -1013,7 +1013,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0DE8 */ lw     $gp, 0x28($sp)
 /* 0DEC */ or     $a0, $s1, $zero
 /* 0DF0 */ lw     $a1, 0x38($sp)
-/* 0DF4 */ lw     $t9, GOT_func_80000450($gp)
+/* 0DF4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0DF8 */ addiu  $a2, $zero, 0x1E3
 /* 0DFC */ or     $a3, $zero, $zero
 /* 0E00 */ sw     $zero, 0x10($sp)
@@ -1048,7 +1048,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0E70 */ lw     $gp, 0x28($sp)
 /* 0E74 */ or     $a0, $s1, $zero
 /* 0E78 */ lw     $a1, 0x38($sp)
-/* 0E7C */ lw     $t9, GOT_func_80000450($gp)
+/* 0E7C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0E80 */ addiu  $a2, $zero, 0x1E4
 /* 0E84 */ or     $a3, $zero, $zero
 /* 0E88 */ sw     $zero, 0x10($sp)
@@ -1056,7 +1056,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0E90 */ sw     $zero, 0x14($sp)
 /* 0E94 */ lw     $gp, 0x28($sp)
 .LE98:
-/* 0E98 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E98 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E9C */ addiu  $a0, $zero, 0x2BA
 /* 0EA0 */ lbu    $a1, 0xC($s0)
 /* 0EA4 */ jalr   $t9
@@ -1091,7 +1091,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0F10 */ andi   $v0, $zero, 0xFF
 .LF14:
 /* 0F14 */ lw     $t7, GOT_data($gp)
-/* 0F18 */ lw     $t9, GOT_func_80000860($gp)
+/* 0F18 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0F1C */ sll    $t6, $v0, 1
 /* 0F20 */ addiu  $t7, $t7, %lo(data_40)
 /* 0F24 */ addu   $t8, $t6, $t7
@@ -1101,7 +1101,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0F34 */ lw     $gp, 0x28($sp)
 /* 0F38 */ addiu  $a0, $zero, 0x2BA
 /* 0F3C */ lbu    $a1, 0xC($s0)
-/* 0F40 */ lw     $t9, GOT_func_80014670($gp)
+/* 0F40 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F44 */ jalr   $t9
 /* 0F48 */ nop
 /* 0F4C */ lw     $gp, 0x28($sp)
@@ -1118,7 +1118,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0F74 */ lhu    $a2, 0x0($t2)
 /* 0F78 */ beql   $a2, $zero, .LFA0
 /* 0F7C */ addiu  $at, $zero, 0x27
-/* 0F80 */ lw     $t9, GOT_func_80000860($gp)
+/* 0F80 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0F84 */ or     $a0, $s1, $zero
 /* 0F88 */ lw     $a1, 0x38($sp)
 /* 0F8C */ jalr   $t9
@@ -1131,7 +1131,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0FA4 */ or     $a0, $s1, $zero
 /* 0FA8 */ lbu    $t3, 0xC($s0)
 /* 0FAC */ lw     $t5, GOT_data($gp)
-/* 0FB0 */ lw     $t9, GOT_func_80000860($gp)
+/* 0FB0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0FB4 */ sll    $t4, $t3, 1
 /* 0FB8 */ addiu  $t5, $t5, %lo(data_8)
 /* 0FBC */ addu   $t6, $t4, $t5
@@ -1152,7 +1152,7 @@ glabel SC_levelcontrol_func_BBC
 /* 0FF4 */ addiu  $t0, $t0, %lo(data_78)
 /* 0FF8 */ addu   $t9, $t8, $t0
 /* 0FFC */ lhu    $a2, 0x0($t9)
-/* 1000 */ lw     $t9, GOT_func_80000860($gp)
+/* 1000 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 1004 */ lw     $a1, 0x38($sp)
 /* 1008 */ or     $a3, $zero, $zero
 /* 100C */ jalr   $t9
@@ -1165,7 +1165,7 @@ glabel SC_levelcontrol_func_BBC
 /* 1024 */ or     $a0, $s1, $zero
 /* 1028 */ lbu    $t1, 0xC($s0)
 /* 102C */ lw     $t3, GOT_data($gp)
-/* 1030 */ lw     $t9, GOT_func_80000450($gp)
+/* 1030 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1034 */ sll    $t2, $t1, 1
 /* 1038 */ addiu  $t3, $t3, %lo(data_E8)
 /* 103C */ addu   $t4, $t2, $t3
@@ -1183,7 +1183,7 @@ glabel SC_levelcontrol_func_BBC
 /* 1068 */ or     $a0, $s1, $zero
 /* 106C */ lbu    $t5, 0xC($s0)
 /* 1070 */ lw     $t7, GOT_data($gp)
-/* 1074 */ lw     $t9, GOT_func_80000450($gp)
+/* 1074 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1078 */ sll    $t6, $t5, 1
 /* 107C */ addiu  $t7, $t7, %lo(data_120)
 /* 1080 */ addu   $t8, $t6, $t7
@@ -1229,7 +1229,7 @@ glabel SC_levelcontrol_func_BBC
 /* 111C */ nop
 /* 1120 */ lw     $gp, 0x28($sp)
 .L1124:
-/* 1124 */ lw     $t9, GOT_func_80000450($gp)
+/* 1124 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1128 */ or     $a0, $s1, $zero
 /* 112C */ lw     $a1, 0x38($sp)
 /* 1130 */ addiu  $a2, $zero, 0x1E3
@@ -1268,7 +1268,7 @@ glabel SC_levelcontrol_func_BBC
 /* 11B0 */ nop
 /* 11B4 */ lw     $gp, 0x28($sp)
 .L11B8:
-/* 11B8 */ lw     $t9, GOT_func_80000450($gp)
+/* 11B8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 11BC */ or     $a0, $s1, $zero
 /* 11C0 */ lw     $a1, 0x38($sp)
 /* 11C4 */ addiu  $a2, $zero, 0x1E4
@@ -1298,19 +1298,19 @@ glabel SC_levelcontrol_func_11FC
 /* 120C */ sw     $ra, 0x1C($sp)
 /* 1210 */ sw     $gp, 0x18($sp)
 /* 1214 */ sw     $a0, 0x20($sp)
-/* 1218 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1218 */ lw     $t9, GOT_bitTableGet($gp)
 /* 121C */ addiu  $a0, $zero, 0x4D0
 /* 1220 */ jalr   $t9
 /* 1224 */ nop
 /* 1228 */ bnez   $v0, .L12C8
 /* 122C */ lw     $gp, 0x18($sp)
-/* 1230 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1230 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1234 */ addiu  $a0, $zero, 0x2B5
 /* 1238 */ jalr   $t9
 /* 123C */ nop
 /* 1240 */ beqz   $v0, .L12C8
 /* 1244 */ lw     $gp, 0x18($sp)
-/* 1248 */ lw     $t9, GOT_func_80014670($gp)
+/* 1248 */ lw     $t9, GOT_bitTableSet($gp)
 /* 124C */ addiu  $a0, $zero, 0x4D0
 /* 1250 */ addiu  $a1, $zero, 0x1
 /* 1254 */ jalr   $t9
@@ -1328,7 +1328,7 @@ glabel SC_levelcontrol_func_11FC
 /* 1284 */ lw     $gp, 0x18($sp)
 /* 1288 */ addiu  $a0, $zero, 0x50
 /* 128C */ or     $a1, $zero, $zero
-/* 1290 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 1290 */ lw     $t9, GOT_mapWarp($gp)
 /* 1294 */ jalr   $t9
 /* 1298 */ nop
 /* 129C */ lw     $gp, 0x18($sp)

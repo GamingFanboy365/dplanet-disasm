@@ -19,29 +19,29 @@ dll_export GPbonfire_func_A38  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80023914, 0x14
-got_import func_800162C8, 0x18
-got_import func_80014670, 0x1C
+got_import objAddToGroup, 0x10
+got_import objGetPlayer, 0x14
+got_import vec3fDistanceSquaredXZ, 0x18
+got_import bitTableSet, 0x1C
 got_import gDLL_modgfx, 0x20
 got_import dllLoad, 0x24
 got_import dllFree, 0x28
-got_import func_800147EC, 0x2C
+got_import bitTableGet, 0x2C
 got_import gDLL_animseq, 0x30
 got_import func_8002394C, 0x34
 got_import gDLL_hud, 0x38
 got_import gDLL_partfx, 0x3C
-got_import func_80000450, 0x40
-got_import func_800311E4, 0x44
-got_import func_8001621C, 0x48
-got_import func_80022338, 0x4C
+got_import envLightFxStart, 0x40
+got_import objGetGroup, 0x44
+got_import vec3fDistance, 0x48
+got_import objDelete, 0x4C
 got_import gDLL_expgfx, 0x50
-got_import func_8000F64C, 0x54
-got_import func_8000F6CC, 0x58
+got_import timerStart, 0x54
+got_import timerPlaySound, 0x58
 got_import D_8008C950, 0x5C
 got_import gDLL_amsfx, 0x60
-got_import func_80035000, 0x64
-got_import func_80031080, 0x68
+got_import objDrawModel, 0x64
+got_import objRemoveFromGroup, 0x68
 got_import gDLL_walkgroups, 0x6C
 dll_gp_relocs
     .word GPbonfire_setup
@@ -88,7 +88,7 @@ glabel GPbonfire_setup
 /* 0060 */ sb     $zero, 0x1($v0)
 /* 0064 */ sw     $zero, 0x18($v0)
 /* 0068 */ sw     $zero, 0x1C($v0)
-/* 006C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0070 */ sw     $v0, 0x24($sp)
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
@@ -121,7 +121,7 @@ glabel GPbonfire_control
 /* 00D8 */ sw     $s2, 0x28($sp)
 /* 00DC */ sw     $s1, 0x24($sp)
 /* 00E0 */ sw     $s0, 0x20($sp)
-/* 00E4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00E4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00E8 */ lw     $t6, 0x4C($s3)
 /* 00EC */ lw     $s2, 0xB8($s3)
 /* 00F0 */ jalr   $t9
@@ -129,7 +129,7 @@ glabel GPbonfire_control
 /* 00F8 */ lw     $gp, 0x30($sp)
 /* 00FC */ addiu  $a1, $s3, 0x18
 /* 0100 */ sw     $v0, 0x60($sp)
-/* 0104 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0104 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0108 */ sw     $a1, 0x40($sp)
 /* 010C */ addiu  $a0, $v0, 0x18
 /* 0110 */ jalr   $t9
@@ -156,7 +156,7 @@ glabel GPbonfire_control
 /* 0160 */ andi   $t3, $t2, 0x1
 /* 0164 */ beqz   $t3, .L1A0
 /* 0168 */ sb     $t2, 0x1($s2)
-/* 016C */ lw     $t9, GOT_func_80014670($gp)
+/* 016C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0170 */ lh     $a0, 0x10($s2)
 /* 0174 */ addiu  $a1, $zero, 0x1
 /* 0178 */ jalr   $t9
@@ -236,7 +236,7 @@ glabel GPbonfire_control
 /* 0294 */ sb     $zero, 0xAD($s3)
 /* 0298 */ addiu  $t4, $zero, 0x1
 /* 029C */ sb     $t4, 0x0($s2)
-/* 02A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02A4 */ lh     $a0, 0x10($s2)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
@@ -247,7 +247,7 @@ glabel GPbonfire_control
 /* 02C0 */ addiu  $t6, $zero, 0x2
 /* 02C4 */ sb     $t6, 0x0($s2)
 .L2C8:
-/* 02C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02CC */ lh     $a0, 0x12($s2)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
@@ -308,7 +308,7 @@ glabel GPbonfire_control
 /* 03A8 */ nop
 /* 03AC */ beqz   $v0, .L7D0
 /* 03B0 */ lw     $gp, 0x30($sp)
-/* 03B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 03B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03B8 */ lw     $t7, 0x68($sp)
 /* 03BC */ addiu  $a0, $zero, 0x46E
 /* 03C0 */ jalr   $t9
@@ -322,7 +322,7 @@ glabel GPbonfire_control
 /* 03DC */ lw     $gp, 0x30($sp)
 /* 03E0 */ addiu  $a0, $v0, 0x18
 /* 03E4 */ lw     $a1, 0x40($sp)
-/* 03E8 */ lw     $t9, GOT_func_800162C8($gp)
+/* 03E8 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 03EC */ jalr   $t9
 /* 03F0 */ nop
 /* 03F4 */ lw     $gp, 0x30($sp)
@@ -375,7 +375,7 @@ glabel GPbonfire_control
 /* 04A8 */ andi   $t7, $t6, 0x2
 /* 04AC */ bnez   $t7, .L4D0
 /* 04B0 */ addiu  $a2, $zero, 0x59
-/* 04B4 */ lw     $t9, GOT_func_80000450($gp)
+/* 04B4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 04B8 */ or     $a3, $zero, $zero
 /* 04BC */ sw     $zero, 0x10($sp)
 /* 04C0 */ jalr   $t9
@@ -391,7 +391,7 @@ glabel GPbonfire_control
 /* 04E4 */ andi   $t0, $t8, 0x2
 /* 04E8 */ beqz   $t0, .L508
 /* 04EC */ addiu  $a2, $zero, 0x5A
-/* 04F0 */ lw     $t9, GOT_func_80000450($gp)
+/* 04F0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 04F4 */ or     $a3, $zero, $zero
 /* 04F8 */ sw     $zero, 0x10($sp)
 /* 04FC */ jalr   $t9
@@ -414,7 +414,7 @@ glabel GPbonfire_control
 /* 053C */ lw     $gp, 0x30($sp)
 /* 0540 */ addiu  $a0, $zero, 0x4
 /* 0544 */ addiu  $a1, $sp, 0x54
-/* 0548 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0548 */ lw     $t9, GOT_objGetGroup($gp)
 /* 054C */ jalr   $t9
 /* 0550 */ nop
 /* 0554 */ lw     $t4, 0x54($sp)
@@ -428,7 +428,7 @@ glabel GPbonfire_control
 /* 0570 */ lh     $t5, 0x46($a2)
 /* 0574 */ bnel   $t5, $at, .L6BC
 /* 0578 */ lw     $t7, 0x54($sp)
-/* 057C */ lw     $t9, GOT_func_8001621C($gp)
+/* 057C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0580 */ lw     $a0, 0x40($sp)
 /* 0584 */ addiu  $a1, $a2, 0x18
 /* 0588 */ jalr   $t9
@@ -441,7 +441,7 @@ glabel GPbonfire_control
 /* 05A4 */ nop
 /* 05A8 */ bc1fl  .L680
 /* 05AC */ mtc1   $at, $f6
-/* 05B0 */ lw     $t9, GOT_func_80022338($gp)
+/* 05B0 */ lw     $t9, GOT_objDelete($gp)
 /* 05B4 */ lw     $a0, 0x0($s0)
 /* 05B8 */ jalr   $t9
 /* 05BC */ nop
@@ -473,7 +473,7 @@ glabel GPbonfire_control
 /* 0624 */ addiu  $at, $zero, 0x4
 /* 0628 */ bne    $t3, $at, .L670
 /* 062C */ sb     $t2, 0x23($s2)
-/* 0630 */ lw     $t9, GOT_func_80014670($gp)
+/* 0630 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0634 */ addiu  $a0, $zero, 0x7D5
 /* 0638 */ addiu  $a1, $zero, 0x1
 /* 063C */ jalr   $t9
@@ -481,11 +481,11 @@ glabel GPbonfire_control
 /* 0644 */ lw     $gp, 0x30($sp)
 /* 0648 */ addiu  $a0, $zero, 0x15
 /* 064C */ addiu  $a1, $zero, 0x3C
-/* 0650 */ lw     $t9, GOT_func_8000F64C($gp)
+/* 0650 */ lw     $t9, GOT_timerStart($gp)
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ lw     $gp, 0x30($sp)
-/* 0660 */ lw     $t9, GOT_func_8000F6CC($gp)
+/* 0660 */ lw     $t9, GOT_timerPlaySound($gp)
 /* 0664 */ jalr   $t9
 /* 0668 */ nop
 /* 066C */ lw     $gp, 0x30($sp)
@@ -619,7 +619,7 @@ glabel GPbonfire_print
 /* 082C */ lw     $t8, 0x38($sp)
 /* 0830 */ bnel   $t7, $at, .L858
 /* 0834 */ lw     $ra, 0x24($sp)
-/* 0838 */ lw     $t9, GOT_func_80035000($gp)
+/* 0838 */ lw     $t9, GOT_objDrawModel($gp)
 /* 083C */ lui    $at, 0x3F80
 /* 0840 */ mtc1   $at, $f18
 /* 0844 */ sw     $t8, 0x10($sp)
@@ -660,7 +660,7 @@ glabel GPbonfire_free
 /* 08C0 */ lw     $gp, 0x18($sp)
 /* 08C4 */ lw     $a0, 0x20($sp)
 /* 08C8 */ addiu  $a1, $zero, 0x30
-/* 08CC */ lw     $t9, GOT_func_80031080($gp)
+/* 08CC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 08D0 */ jalr   $t9
 /* 08D4 */ nop
 /* 08D8 */ lw     $gp, 0x18($sp)
@@ -722,7 +722,7 @@ glabel GPbonfire_func_910
 /* 0990 */ nop
 /* 0994 */ addiu  $a2, $zero, 0x1
 .L998:
-/* 0998 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0998 */ lw     $t9, GOT_bitTableGet($gp)
 /* 099C */ lh     $a0, 0x10($v1)
 /* 09A0 */ sw     $a3, 0x28($sp)
 /* 09A4 */ sw     $a2, 0x20($sp)
@@ -790,7 +790,7 @@ glabel GPbonfire_func_A44
 /* 0A64 */ sw     $s1, 0x2C($sp)
 /* 0A68 */ lw     $t6, 0x4C($s0)
 /* 0A6C */ lw     $s1, 0xB8($s0)
-/* 0A70 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A70 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A74 */ sw     $t6, 0x40($sp)
 /* 0A78 */ lh     $a0, 0x10($s1)
 /* 0A7C */ jalr   $t9
@@ -866,7 +866,7 @@ glabel GPbonfire_func_A44
 /* 0B94 */ addiu  $a1, $zero, 0x1
 /* 0B98 */ ori    $t0, $t8, 0x8
 /* 0B9C */ sb     $t0, 0xAF($s0)
-/* 0BA0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0BA0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BA4 */ lh     $a0, 0x12($s1)
 /* 0BA8 */ jalr   $t9
 /* 0BAC */ nop
@@ -888,7 +888,7 @@ glabel GPbonfire_func_A44
 /* 0BEC */ addiu  $at, $zero, -0x1
 /* 0BF0 */ beql   $t5, $at, .LC14
 /* 0BF4 */ lw     $ra, 0x34($sp)
-/* 0BF8 */ lw     $t9, GOT_func_80014670($gp)
+/* 0BF8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BFC */ lh     $a0, 0x32($v0)
 /* 0C00 */ addiu  $a1, $zero, 0x1
 /* 0C04 */ jalr   $t9

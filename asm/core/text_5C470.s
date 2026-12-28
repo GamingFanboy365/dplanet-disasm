@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8005B870
+/* Allocates the picture buffers for drawn shadows. */
+glabel shadowPictureInit
     /* 5C470 8005B870 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5C474 8005B874 AFB2001C */  sw         $s2, 0x1C($sp)
     /* 5C478 8005B878 AFB10018 */  sw         $s1, 0x18($sp)
@@ -231,7 +232,7 @@ glabel func_8005B870
     /* 5C7E4 8005BBE4 8FB30020 */  lw         $s3, 0x20($sp)
     /* 5C7E8 8005BBE8 03E00008 */  jr         $ra
     /* 5C7EC 8005BBEC 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8005B870
+endlabel shadowPictureInit
 
 glabel func_8005BBF0
     /* 5C7F0 8005BBF0 3C0E8009 */  lui        $t6, %hi(D_80092E90)
@@ -266,7 +267,8 @@ glabel func_8005BC38
     /* 5C854 8005BC54 00000000 */   nop
 endlabel func_8005BC38
 
-glabel func_8005BC58
+/* Turns the picture just drawn into the shadow texture and swaps the buffers. */
+glabel shadowPictureFinish
     /* 5C858 8005BC58 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5C85C 8005BC5C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5C860 8005BC60 AFA40018 */  sw         $a0, 0x18($sp)
@@ -282,7 +284,7 @@ glabel func_8005BC58
     /* 5C888 8005BC88 00822021 */  addu       $a0, $a0, $v0
     /* 5C88C 8005BC8C 8C84B550 */  lw         $a0, %lo(D_800BB550)($a0)
     /* 5C890 8005BC90 8CA5B558 */  lw         $a1, %lo(D_800BB558)($a1)
-    /* 5C894 8005BC94 0C014B70 */  jal        func_80052DC0
+    /* 5C894 8005BC94 0C014B70 */  jal        shadowSoftenPicture
     /* 5C898 8005BC98 8CC6B570 */   lw        $a2, %lo(D_800BB570)($a2)
     /* 5C89C 8005BC9C 10000009 */  b          .L8005BCC4
     /* 5C8A0 8005BCA0 8FAE0018 */   lw        $t6, 0x18($sp)
@@ -292,7 +294,7 @@ glabel func_8005BC58
     /* 5C8AC 8005BCAC 00A22821 */  addu       $a1, $a1, $v0
     /* 5C8B0 8005BCB0 00822021 */  addu       $a0, $a0, $v0
     /* 5C8B4 8005BCB4 8C84B550 */  lw         $a0, %lo(D_800BB550)($a0)
-    /* 5C8B8 8005BCB8 0C014A70 */  jal        func_800529C0
+    /* 5C8B8 8005BCB8 0C014A70 */  jal        shadowPackPicture
     /* 5C8BC 8005BCBC 8CA5B558 */   lw        $a1, %lo(D_800BB558)($a1)
     /* 5C8C0 8005BCC0 8FAE0018 */  lw         $t6, 0x18($sp)
   .L8005BCC4:
@@ -303,9 +305,10 @@ glabel func_8005BC58
     /* 5C8D4 8005BCD4 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 5C8D8 8005BCD8 03E00008 */  jr         $ra
     /* 5C8DC 8005BCDC 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8005BC58
+endlabel shadowPictureFinish
 
-glabel func_8005BCE0
+/* Draws an object from the side of the light into a small picture. */
+glabel shadowPictureDraw
     /* 5C8E0 8005BCE0 27BDFF30 */  addiu      $sp, $sp, -0xD0
     /* 5C8E4 8005BCE4 AFB10020 */  sw         $s1, 0x20($sp)
     /* 5C8E8 8005BCE8 AFB0001C */  sw         $s0, 0x1C($sp)
@@ -350,17 +353,17 @@ glabel func_8005BCE0
     /* 5C984 8005BD84 8D6BB578 */  lw         $t3, %lo(D_800BB578)($t3)
     /* 5C988 8005BD88 0C0006C6 */  jal        camSetActive
     /* 5C98C 8005BD8C AC2BB570 */   sw        $t3, %lo(D_800BB570)($at)
-    /* 5C990 8005BD90 0C000E00 */  jal        func_80003800
+    /* 5C990 8005BD90 0C000E00 */  jal        camGetView
     /* 5C994 8005BD94 00000000 */   nop
     /* 5C998 8005BD98 0C0004FC */  jal        func_800013F0
     /* 5C99C 8005BD9C 00408025 */   or        $s0, $v0, $zero
     /* 5C9A0 8005BDA0 3C01428C */  lui        $at, (0x428C0000 >> 16)
     /* 5C9A4 8005BDA4 44816000 */  mtc1       $at, $f12
-    /* 5C9A8 8005BDA8 0C000500 */  jal        func_80001400
+    /* 5C9A8 8005BDA8 0C000500 */  jal        camSetFov
     /* 5C9AC 8005BDAC E7A00088 */   swc1      $f0, 0x88($sp)
     /* 5C9B0 8005BDB0 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* 5C9B4 8005BDB4 44816000 */  mtc1       $at, $f12
-    /* 5C9B8 8005BDB8 0C000548 */  jal        func_80001520
+    /* 5C9B8 8005BDB8 0C000548 */  jal        camSetAspect
     /* 5C9BC 8005BDBC 00000000 */   nop
     /* 5C9C0 8005BDC0 C604000C */  lwc1       $f4, 0xC($s0)
     /* 5C9C4 8005BDC4 8FAF00E8 */  lw         $t7, 0xE8($sp)
@@ -378,7 +381,7 @@ glabel func_8005BCE0
     /* 5C9F4 8005BDF4 AFAE00A8 */   sw        $t6, 0xA8($sp)
     /* 5C9F8 8005BDF8 0C0006C6 */  jal        camSetActive
     /* 5C9FC 8005BDFC 00002025 */   or        $a0, $zero, $zero
-    /* 5CA00 8005BE00 0C000E00 */  jal        func_80003800
+    /* 5CA00 8005BE00 0C000E00 */  jal        camGetView
     /* 5CA04 8005BE04 00000000 */   nop
     /* 5CA08 8005BE08 8FA300D0 */  lw         $v1, 0xD0($sp)
     /* 5CA0C 8005BE0C C44A0044 */  lwc1       $f10, 0x44($v0)
@@ -488,7 +491,7 @@ glabel func_8005BCE0
     /* 5CB9C 8005BF9C 3C01419C */  lui        $at, (0x419C0000 >> 16)
     /* 5CBA0 8005BFA0 44817000 */  mtc1       $at, $f14
     /* 5CBA4 8005BFA4 44070000 */  mfc1       $a3, $f0
-    /* 5CBA8 8005BFA8 0C000530 */  jal        func_800014C0
+    /* 5CBA8 8005BFA8 0C000530 */  jal        camSetOrtho
     /* 5CBAC 8005BFAC 24060000 */   addiu     $a2, $zero, 0x0
     /* 5CBB0 8005BFB0 10000083 */  b          .L8005C1C0
     /* 5CBB4 8005BFB4 8FAA00D0 */   lw        $t2, 0xD0($sp)
@@ -617,7 +620,7 @@ glabel func_8005BCE0
     /* 5CD88 8005C188 44816000 */  mtc1       $at, $f12
     /* 5CD8C 8005C18C 3C01425C */  lui        $at, (0x425C0000 >> 16)
     /* 5CD90 8005C190 44817000 */  mtc1       $at, $f14
-    /* 5CD94 8005C194 0C000530 */  jal        func_800014C0
+    /* 5CD94 8005C194 0C000530 */  jal        camSetOrtho
     /* 5CD98 8005C198 3C06C248 */   lui       $a2, (0xC2480000 >> 16)
     /* 5CD9C 8005C19C 10000008 */  b          .L8005C1C0
     /* 5CDA0 8005C1A0 8FAA00D0 */   lw        $t2, 0xD0($sp)
@@ -626,7 +629,7 @@ glabel func_8005BCE0
     /* 5CDA8 8005C1A8 44816000 */  mtc1       $at, $f12
     /* 5CDAC 8005C1AC 3C0141D0 */  lui        $at, (0x41D00000 >> 16)
     /* 5CDB0 8005C1B0 44817000 */  mtc1       $at, $f14
-    /* 5CDB4 8005C1B4 0C000530 */  jal        func_800014C0
+    /* 5CDB4 8005C1B4 0C000530 */  jal        camSetOrtho
     /* 5CDB8 8005C1B8 3C0741B8 */   lui       $a3, (0x41B80000 >> 16)
     /* 5CDBC 8005C1BC 8FAA00D0 */  lw         $t2, 0xD0($sp)
   .L8005C1C0:
@@ -651,12 +654,12 @@ glabel func_8005BCE0
     /* 5CE04 8005C204 00000000 */   nop
   .L8005C208:
     /* 5CE08 8005C208 02202025 */  or         $a0, $s1, $zero
-    /* 5CE0C 8005C20C 0C000868 */  jal        func_800021A0
+    /* 5CE0C 8005C20C 0C000868 */  jal        camApply
     /* 5CE10 8005C210 27A50084 */   addiu     $a1, $sp, 0x84
     /* 5CE14 8005C214 8FAC00A4 */  lw         $t4, 0xA4($sp)
     /* 5CE18 8005C218 51800004 */  beql       $t4, $zero, .L8005C22C
     /* 5CE1C 8005C21C 3C014080 */   lui       $at, (0x40800000 >> 16)
-    /* 5CE20 8005C220 0C0004EF */  jal        func_800013BC
+    /* 5CE20 8005C220 0C0004EF */  jal        camEnableShakeOffset
     /* 5CE24 8005C224 00000000 */   nop
     /* 5CE28 8005C228 3C014080 */  lui        $at, (0x40800000 >> 16)
   .L8005C22C:
@@ -709,7 +712,7 @@ glabel func_8005BCE0
     /* 5CEE4 8005C2E4 35292C00 */  ori        $t1, $t1, (0xEF302C00 & 0xFFFF)
     /* 5CEE8 8005C2E8 AC490000 */  sw         $t1, 0x0($v0)
     /* 5CEEC 8005C2EC AC4B0004 */  sw         $t3, 0x4($v0)
-    /* 5CEF0 8005C2F0 0C010446 */  jal        func_80041118
+    /* 5CEF0 8005C2F0 0C010446 */  jal        dlSetOtherMode
     /* 5CEF4 8005C2F4 02202025 */   or        $a0, $s1, $zero
     /* 5CEF8 8005C2F8 24070003 */  addiu      $a3, $zero, 0x3
     /* 5CEFC 8005C2FC 3408FFFD */  ori        $t0, $zero, 0xFFFD
@@ -769,7 +772,7 @@ glabel func_8005BCE0
     /* 5CFD0 8005C3D0 31F90FFF */  andi       $t9, $t7, 0xFFF
     /* 5CFD4 8005C3D4 03214825 */  or         $t1, $t9, $at
     /* 5CFD8 8005C3D8 AC490000 */  sw         $t1, 0x0($v0)
-    /* 5CFDC 8005C3DC 0C0105CA */  jal        func_80041728
+    /* 5CFDC 8005C3DC 0C0105CA */  jal        dlSetFillColour
     /* 5CFE0 8005C3E0 00002825 */   or        $a1, $zero, $zero
     /* 5CFE4 8005C3E4 10000023 */  b          .L8005C474
     /* 5CFE8 8005C3E8 8E220000 */   lw        $v0, 0x0($s1)
@@ -800,7 +803,7 @@ glabel func_8005BCE0
     /* 5D044 8005C444 31F90FFF */  andi       $t9, $t7, 0xFFF
     /* 5D048 8005C448 03214825 */  or         $t1, $t9, $at
     /* 5D04C 8005C44C AC490000 */  sw         $t1, 0x0($v0)
-    /* 5D050 8005C450 0C0105CA */  jal        func_80041728
+    /* 5D050 8005C450 0C0105CA */  jal        dlSetFillColour
     /* 5D054 8005C454 2405FFFF */   addiu     $a1, $zero, -0x1
     /* 5D058 8005C458 8E220000 */  lw         $v0, 0x0($s1)
     /* 5D05C 8005C45C 3C0DD700 */  lui        $t5, (0xD7000000 >> 16)
@@ -841,7 +844,7 @@ glabel func_8005BCE0
     /* 5D0E4 8005C4E4 356BFFFF */  ori        $t3, $t3, (0xFCFFFFFF & 0xFFFF)
     /* 5D0E8 8005C4E8 AC4B0000 */  sw         $t3, 0x0($v0)
     /* 5D0EC 8005C4EC AC4C0004 */  sw         $t4, 0x4($v0)
-    /* 5D0F0 8005C4F0 0C010410 */  jal        func_80041040
+    /* 5D0F0 8005C4F0 0C010410 */  jal        dlSetCombine
     /* 5D0F4 8005C4F4 02202025 */   or        $a0, $s1, $zero
     /* 5D0F8 8005C4F8 8E220000 */  lw         $v0, 0x0($s1)
     /* 5D0FC 8005C4FC 3C0DEF00 */  lui        $t5, (0xEF002CF0 >> 16)
@@ -850,14 +853,14 @@ glabel func_8005BCE0
     /* 5D108 8005C508 35AD2CF0 */  ori        $t5, $t5, (0xEF002CF0 & 0xFFFF)
     /* 5D10C 8005C50C AC4D0000 */  sw         $t5, 0x0($v0)
     /* 5D110 8005C510 AC490004 */  sw         $t1, 0x4($v0)
-    /* 5D114 8005C514 0C010446 */  jal        func_80041118
+    /* 5D114 8005C514 0C010446 */  jal        dlSetOtherMode
     /* 5D118 8005C518 02202025 */   or        $a0, $s1, $zero
     /* 5D11C 8005C51C 240A007D */  addiu      $t2, $zero, 0x7D
     /* 5D120 8005C520 AFAA0010 */  sw         $t2, 0x10($sp)
     /* 5D124 8005C524 02202025 */  or         $a0, $s1, $zero
     /* 5D128 8005C528 00002825 */  or         $a1, $zero, $zero
     /* 5D12C 8005C52C 00003025 */  or         $a2, $zero, $zero
-    /* 5D130 8005C530 0C0104CA */  jal        func_80041328
+    /* 5D130 8005C530 0C0104CA */  jal        dlSetPrimColour
     /* 5D134 8005C534 240700FF */   addiu     $a3, $zero, 0xFF
     /* 5D138 8005C538 8FAE00E4 */  lw         $t6, 0xE4($sp)
   .L8005C53C:
@@ -867,7 +870,7 @@ glabel func_8005BCE0
     /* 5D148 8005C548 27A60084 */  addiu      $a2, $sp, 0x84
     /* 5D14C 8005C54C 8FA700E0 */  lw         $a3, 0xE0($sp)
     /* 5D150 8005C550 AFAE0010 */  sw         $t6, 0x10($sp)
-    /* 5D154 8005C554 0C00D674 */  jal        func_800359D0
+    /* 5D154 8005C554 0C00D674 */  jal        objDrawModelAgain
     /* 5D158 8005C558 AFB80014 */   sw        $t8, 0x14($sp)
     /* 5D15C 8005C55C 8E220000 */  lw         $v0, 0x0($s1)
     /* 5D160 8005C560 3C19D700 */  lui        $t9, (0xD7001802 >> 16)
@@ -896,54 +899,54 @@ glabel func_8005BCE0
     /* 5D1BC 8005C5BC 00000000 */   nop
     /* 5D1C0 8005C5C0 0C0006C6 */  jal        camSetActive
     /* 5D1C4 8005C5C4 00002025 */   or        $a0, $zero, $zero
-    /* 5D1C8 8005C5C8 0C000500 */  jal        func_80001400
+    /* 5D1C8 8005C5C8 0C000500 */  jal        camSetFov
     /* 5D1CC 8005C5CC C7AC0088 */   lwc1      $f12, 0x88($sp)
-    /* 5D1D0 8005C5D0 0C01076F */  jal        func_80041DBC
+    /* 5D1D0 8005C5D0 0C01076F */  jal        trackIsWidescreen
     /* 5D1D4 8005C5D4 00000000 */   nop
     /* 5D1D8 8005C5D8 10400007 */  beqz       $v0, .L8005C5F8
     /* 5D1DC 8005C5DC 3C01800A */   lui       $at, %hi(D_8009ACB0)
     /* 5D1E0 8005C5E0 3C014010 */  lui        $at, (0x40100000 >> 16)
     /* 5D1E4 8005C5E4 44816000 */  mtc1       $at, $f12
-    /* 5D1E8 8005C5E8 0C000548 */  jal        func_80001520
+    /* 5D1E8 8005C5E8 0C000548 */  jal        camSetAspect
     /* 5D1EC 8005C5EC 00000000 */   nop
     /* 5D1F0 8005C5F0 10000004 */  b          .L8005C604
     /* 5D1F4 8005C5F4 02202025 */   or        $a0, $s1, $zero
   .L8005C5F8:
-    /* 5D1F8 8005C5F8 0C000548 */  jal        func_80001520
+    /* 5D1F8 8005C5F8 0C000548 */  jal        camSetAspect
     /* 5D1FC 8005C5FC C42CACB0 */   lwc1      $f12, %lo(D_8009ACB0)($at)
     /* 5D200 8005C600 02202025 */  or         $a0, $s1, $zero
   .L8005C604:
-    /* 5D204 8005C604 0C000868 */  jal        func_800021A0
+    /* 5D204 8005C604 0C000868 */  jal        camApply
     /* 5D208 8005C608 27A50084 */   addiu     $a1, $sp, 0x84
     /* 5D20C 8005C60C 1000001B */  b          .L8005C67C
     /* 5D210 8005C610 00000000 */   nop
   .L8005C614:
-    /* 5D214 8005C614 0C01076F */  jal        func_80041DBC
+    /* 5D214 8005C614 0C01076F */  jal        trackIsWidescreen
     /* 5D218 8005C618 00000000 */   nop
     /* 5D21C 8005C61C 1040000D */  beqz       $v0, .L8005C654
     /* 5D220 8005C620 00000000 */   nop
     /* 5D224 8005C624 0C0006C6 */  jal        camSetActive
     /* 5D228 8005C628 00002025 */   or        $a0, $zero, $zero
-    /* 5D22C 8005C62C 0C000500 */  jal        func_80001400
+    /* 5D22C 8005C62C 0C000500 */  jal        camSetFov
     /* 5D230 8005C630 C7AC0088 */   lwc1      $f12, 0x88($sp)
     /* 5D234 8005C634 3C01800A */  lui        $at, %hi(D_8009ACB4)
-    /* 5D238 8005C638 0C000548 */  jal        func_80001520
+    /* 5D238 8005C638 0C000548 */  jal        camSetAspect
     /* 5D23C 8005C63C C42CACB4 */   lwc1      $f12, %lo(D_8009ACB4)($at)
     /* 5D240 8005C640 02202025 */  or         $a0, $s1, $zero
-    /* 5D244 8005C644 0C000868 */  jal        func_800021A0
+    /* 5D244 8005C644 0C000868 */  jal        camApply
     /* 5D248 8005C648 27A50084 */   addiu     $a1, $sp, 0x84
     /* 5D24C 8005C64C 1000000B */  b          .L8005C67C
     /* 5D250 8005C650 00000000 */   nop
   .L8005C654:
     /* 5D254 8005C654 0C0006C6 */  jal        camSetActive
     /* 5D258 8005C658 00002025 */   or        $a0, $zero, $zero
-    /* 5D25C 8005C65C 0C000500 */  jal        func_80001400
+    /* 5D25C 8005C65C 0C000500 */  jal        camSetFov
     /* 5D260 8005C660 C7AC0088 */   lwc1      $f12, 0x88($sp)
     /* 5D264 8005C664 3C01800C */  lui        $at, %hi(D_800BCE30)
-    /* 5D268 8005C668 0C000548 */  jal        func_80001520
+    /* 5D268 8005C668 0C000548 */  jal        camSetAspect
     /* 5D26C 8005C66C C42CCE30 */   lwc1      $f12, %lo(D_800BCE30)($at)
     /* 5D270 8005C670 02202025 */  or         $a0, $s1, $zero
-    /* 5D274 8005C674 0C000868 */  jal        func_800021A0
+    /* 5D274 8005C674 0C000868 */  jal        camApply
     /* 5D278 8005C678 27A50084 */   addiu     $a1, $sp, 0x84
   .L8005C67C:
     /* 5D27C 8005C67C 3C10800C */  lui        $s0, %hi(D_800BCCAC)
@@ -973,7 +976,7 @@ glabel func_8005BCE0
   .L8005C6DC:
     /* 5D2DC 8005C6DC 244F0008 */  addiu      $t7, $v0, 0x8
     /* 5D2E0 8005C6E0 AE2F0000 */  sw         $t7, 0x0($s1)
-    /* 5D2E4 8005C6E4 0C0175B2 */  jal        func_8005D6C8
+    /* 5D2E4 8005C6E4 0C0175B2 */  jal        viGetSize
     /* 5D2E8 8005C6E8 00408025 */   or        $s0, $v0, $zero
     /* 5D2EC 8005C6EC 244BFFFF */  addiu      $t3, $v0, -0x1
     /* 5D2F0 8005C6F0 316C0FFF */  andi       $t4, $t3, 0xFFF
@@ -984,7 +987,7 @@ glabel func_8005BCE0
     /* 5D304 8005C704 AE0D0000 */  sw         $t5, 0x0($s0)
     /* 5D308 8005C708 8FA400D0 */  lw         $a0, 0xD0($sp)
     /* 5D30C 8005C70C 8FA500E8 */  lw         $a1, 0xE8($sp)
-    /* 5D310 8005C710 0C016F16 */  jal        func_8005BC58
+    /* 5D310 8005C710 0C016F16 */  jal        shadowPictureFinish
     /* 5D314 8005C714 8FA600F0 */   lw        $a2, 0xF0($sp)
     /* 5D318 8005C718 0C016EFC */  jal        func_8005BBF0
     /* 5D31C 8005C71C 8FA400F0 */   lw        $a0, 0xF0($sp)
@@ -996,7 +999,7 @@ glabel func_8005BCE0
     /* 5D334 8005C734 8FB10020 */  lw         $s1, 0x20($sp)
     /* 5D338 8005C738 03E00008 */  jr         $ra
     /* 5D33C 8005C73C 27BD00D0 */   addiu     $sp, $sp, 0xD0
-endlabel func_8005BCE0
+endlabel shadowPictureDraw
 
 glabel func_8005C740
     /* 5D340 8005C740 00077040 */  sll        $t6, $a3, 1

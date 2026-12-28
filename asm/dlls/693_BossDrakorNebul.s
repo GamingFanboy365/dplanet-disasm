@@ -18,8 +18,8 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_80035000, 0x14
-got_import func_80031F6C, 0x18
+got_import objDrawModel, 0x14
+got_import objGetAttachPoint, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_partfx, 0x20
 dll_gp_relocs
@@ -232,7 +232,7 @@ glabel BossDrakorNebul_print
 /* 02A8 */ lw     $t7, 0x58($sp)
 /* 02AC */ beqz   $t6, .L36C
 /* 02B0 */ lui    $at, 0x3F80
-/* 02B4 */ lw     $t9, GOT_func_80035000($gp)
+/* 02B4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02B8 */ mtc1   $at, $f4
 /* 02BC */ or     $a0, $s5, $zero
 /* 02C0 */ sw     $t7, 0x10($sp)
@@ -249,7 +249,7 @@ glabel BossDrakorNebul_print
 /* 02EC */ addiu  $s4, $s7, 0x20
 /* 02F0 */ addiu  $s6, $zero, 0xD
 .L2F4:
-/* 02F4 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 02F4 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 02F8 */ or     $a0, $s5, $zero
 /* 02FC */ or     $a1, $s1, $zero
 /* 0300 */ or     $a2, $s2, $zero

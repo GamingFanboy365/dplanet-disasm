@@ -15,16 +15,16 @@ dll_export AlphaAnimator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8004454C, 0x10
-got_import func_80044BB0, 0x14
-got_import func_8004A528, 0x18
-got_import func_800147EC, 0x1C
+got_import trackFindBlock, 0x10
+got_import trackGetBlockByIndex, 0x14
+got_import blockCountVertices, 0x18
+got_import bitTableGet, 0x1C
 got_import mmAlloc, 0x20
 got_import gDLL_amsfx, 0x24
 got_import D_8008C950, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80035000, 0x34
+got_import objDrawModel, 0x34
 got_import mmFree, 0x38
 got_import D_80092A70, 0x3C
 got_import func_8001647C, 0x40
@@ -73,7 +73,7 @@ glabel AlphaAnimator_control
 /* 0050 */ sw     $s0, 0x28($sp)
 /* 0054 */ lw     $s1, 0x4C($a0)
 /* 0058 */ lw     $s0, 0xB8($a0)
-/* 005C */ lw     $t9, GOT_func_8004454C($gp)
+/* 005C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0060 */ lbu    $t6, 0x20($s1)
 /* 0064 */ andi   $t7, $t6, 0x3
 /* 0068 */ sw     $t7, 0x3C($sp)
@@ -84,7 +84,7 @@ glabel AlphaAnimator_control
 /* 007C */ sw     $a0, 0x58($sp)
 /* 0080 */ lw     $gp, 0x30($sp)
 /* 0084 */ or     $a0, $v0, $zero
-/* 0088 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0088 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x30($sp)
@@ -102,7 +102,7 @@ glabel AlphaAnimator_control
 /* 00C0 */ lb     $t6, 0x16($s0)
 /* 00C4 */ lb     $t1, 0x1E($s1)
 /* 00C8 */ sb     $t1, 0x16($s0)
-/* 00CC */ lw     $t9, GOT_func_8004A528($gp)
+/* 00CC */ lw     $t9, GOT_blockCountVertices($gp)
 /* 00D0 */ lw     $a0, 0x58($sp)
 /* 00D4 */ andi   $a1, $t1, 0xFF
 /* 00D8 */ jalr   $t9
@@ -136,7 +136,7 @@ glabel AlphaAnimator_control
 /* 0140 */ b      .L15C
 /* 0144 */ sb     $t4, 0x17($s0)
 .L148:
-/* 0148 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0148 */ lw     $t9, GOT_bitTableGet($gp)
 /* 014C */ jalr   $t9
 /* 0150 */ nop
 /* 0154 */ lw     $gp, 0x30($sp)
@@ -148,7 +148,7 @@ glabel AlphaAnimator_control
 /* 0168 */ lh     $a0, 0x1A($s1)
 /* 016C */ beql   $a0, $at, .L1B0
 /* 0170 */ lw     $t8, 0x3C($sp)
-/* 0174 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0174 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ beqz   $v0, .L1AC
@@ -215,7 +215,7 @@ glabel AlphaAnimator_control
 /* 0264 */ lw     $ra, 0x34($sp)
 /* 0268 */ bnel   $v0, $at, .L318
 /* 026C */ lb     $t0, 0x18($s0)
-/* 0270 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0270 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0274 */ lh     $a0, 0x18($s1)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
@@ -266,7 +266,7 @@ glabel AlphaAnimator_control
 /* 0324 */ lb     $t4, 0x17($s0)
 /* 0328 */ bnel   $t4, $zero, .L3A0
 /* 032C */ lw     $v0, 0x3C($sp)
-/* 0330 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0330 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0334 */ lh     $a0, 0x18($s1)
 /* 0338 */ jalr   $t9
 /* 033C */ nop
@@ -330,7 +330,7 @@ glabel AlphaAnimator_control
 /* 041C */ addiu  $at, $zero, -0x1
 /* 0420 */ beql   $a0, $at, .L440
 /* 0424 */ lb     $t8, 0x18($s0)
-/* 0428 */ lw     $t9, GOT_func_80014670($gp)
+/* 0428 */ lw     $t9, GOT_bitTableSet($gp)
 /* 042C */ addiu  $a1, $zero, 0x1
 /* 0430 */ jalr   $t9
 /* 0434 */ nop
@@ -359,7 +359,7 @@ glabel AlphaAnimator_control
 /* 0488 */ addiu  $at, $zero, -0x1
 /* 048C */ beql   $a0, $at, .L4AC
 /* 0490 */ lb     $t6, 0x18($s0)
-/* 0494 */ lw     $t9, GOT_func_80014670($gp)
+/* 0494 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0498 */ addiu  $a1, $zero, 0x1
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
@@ -439,7 +439,7 @@ glabel AlphaAnimator_control
 /* 05B8 */ addiu  $at, $zero, -0x1
 /* 05BC */ beql   $a0, $at, .L5DC
 /* 05C0 */ lb     $t4, 0x18($s0)
-/* 05C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 05C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05C8 */ addiu  $a1, $zero, 0x1
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
@@ -468,7 +468,7 @@ glabel AlphaAnimator_control
 /* 0624 */ addiu  $at, $zero, -0x1
 /* 0628 */ beql   $a0, $at, .L648
 /* 062C */ lb     $t2, 0x18($s0)
-/* 0630 */ lw     $t9, GOT_func_80014670($gp)
+/* 0630 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0634 */ addiu  $a1, $zero, 0x1
 /* 0638 */ jalr   $t9
 /* 063C */ nop
@@ -502,7 +502,7 @@ glabel AlphaAnimator_control
 /* 06A4 */ addiu  $at, $zero, -0x1
 /* 06A8 */ beql   $a0, $at, .L6C8
 /* 06AC */ lb     $t2, 0x18($s0)
-/* 06B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 06B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06B4 */ or     $a1, $zero, $zero
 /* 06B8 */ jalr   $t9
 /* 06BC */ nop
@@ -531,7 +531,7 @@ glabel AlphaAnimator_control
 /* 0710 */ addiu  $at, $zero, -0x1
 /* 0714 */ beql   $a0, $at, .L734
 /* 0718 */ lb     $t9, 0x18($s0)
-/* 071C */ lw     $t9, GOT_func_80014670($gp)
+/* 071C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0720 */ or     $a1, $zero, $zero
 /* 0724 */ jalr   $t9
 /* 0728 */ nop
@@ -566,7 +566,7 @@ glabel AlphaAnimator_control
 /* 0790 */ bc1fl  .L7C8
 /* 0794 */ lui    $at, 0x4248
 /* 0798 */ swc1   $f2, 0x4($s0)
-/* 079C */ lw     $t9, GOT_func_80014670($gp)
+/* 079C */ lw     $t9, GOT_bitTableSet($gp)
 /* 07A0 */ lh     $a0, 0x1A($s1)
 /* 07A4 */ addiu  $a1, $zero, 0x1
 /* 07A8 */ jalr   $t9
@@ -878,7 +878,7 @@ glabel AlphaAnimator_print
 /* 0BE4 */ lui    $at, 0x3F80
 /* 0BE8 */ beql   $t6, $zero, .LC0C
 /* 0BEC */ lw     $ra, 0x24($sp)
-/* 0BF0 */ lw     $t9, GOT_func_80035000($gp)
+/* 0BF0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0BF4 */ mtc1   $at, $f18
 /* 0BF8 */ sw     $t7, 0x10($sp)
 /* 0BFC */ jalr   $t9
@@ -948,14 +948,14 @@ glabel AlphaAnimator_func_C8C
 /* 0CC8 */ sw     $s1, 0x2C($sp)
 /* 0CCC */ sdc1   $f22, 0x20($sp)
 /* 0CD0 */ sdc1   $f20, 0x18($sp)
-/* 0CD4 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0CD4 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0CD8 */ lwc1   $f12, 0xC($s0)
 /* 0CDC */ lwc1   $f14, 0x10($s0)
 /* 0CE0 */ jalr   $t9
 /* 0CE4 */ lw     $a2, 0x14($s0)
 /* 0CE8 */ lw     $gp, 0x48($sp)
 /* 0CEC */ or     $a0, $v0, $zero
-/* 0CF0 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0CF0 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0CF4 */ jalr   $t9
 /* 0CF8 */ nop
 /* 0CFC */ lw     $gp, 0x48($sp)

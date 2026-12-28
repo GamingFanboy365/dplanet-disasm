@@ -16,15 +16,15 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80023914, 0x1C
-got_import func_80014670, 0x20
+got_import objGetPlayer, 0x1C
+got_import bitTableSet, 0x20
 got_import D_8008C958, 0x24
-got_import func_80025F40, 0x28
+got_import objGetHit, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_80035000, 0x30
-got_import func_80021150, 0x34
+got_import objDrawModel, 0x30
+got_import objGetList, 0x34
 dll_gp_relocs
     .word SC_totempuzzle_setup
     .word SC_totempuzzle_control
@@ -133,7 +133,7 @@ glabel SC_totempuzzle_control
 /* 0140 */ lw     $s0, 0xB8($t6)
 /* 0144 */ bne    $t7, $at, .L1FC
 /* 0148 */ nop
-/* 014C */ lw     $t9, GOT_func_800147EC($gp)
+/* 014C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0150 */ addiu  $a0, $zero, 0x639
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
@@ -151,7 +151,7 @@ glabel SC_totempuzzle_control
 /* 0188 */ b      .L584
 /* 018C */ lw     $gp, 0x28($sp)
 .L190:
-/* 0190 */ lw     $t9, GOT_func_80023914($gp)
+/* 0190 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ sw     $v0, 0x40($sp)
@@ -164,7 +164,7 @@ glabel SC_totempuzzle_control
 /* 01B8 */ nop
 /* 01BC */ beqz   $v0, .L1E0
 /* 01C0 */ lw     $gp, 0x28($sp)
-/* 01C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C8 */ addiu  $a0, $zero, 0x63B
 /* 01CC */ addiu  $a1, $zero, 0x1
 /* 01D0 */ jalr   $t9
@@ -172,7 +172,7 @@ glabel SC_totempuzzle_control
 /* 01D8 */ b      .L584
 /* 01DC */ lw     $gp, 0x28($sp)
 .L1E0:
-/* 01E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E4 */ addiu  $a0, $zero, 0x63B
 /* 01E8 */ or     $a1, $zero, $zero
 /* 01EC */ jalr   $t9
@@ -180,7 +180,7 @@ glabel SC_totempuzzle_control
 /* 01F4 */ b      .L584
 /* 01F8 */ lw     $gp, 0x28($sp)
 .L1FC:
-/* 01FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0200 */ addiu  $a0, $zero, 0x639
 /* 0204 */ jalr   $t9
 /* 0208 */ nop
@@ -194,7 +194,7 @@ glabel SC_totempuzzle_control
 /* 0228 */ addiu  $a3, $sp, 0x44
 /* 022C */ sub.s  $f8, $f4, $f6
 /* 0230 */ swc1   $f8, 0x4($s0)
-/* 0234 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0234 */ lw     $t9, GOT_objGetHit($gp)
 /* 0238 */ lw     $a0, 0x50($sp)
 /* 023C */ jalr   $t9
 /* 0240 */ nop
@@ -230,7 +230,7 @@ glabel SC_totempuzzle_control
 /* 02B8 */ lw     $gp, 0x28($sp)
 /* 02BC */ addiu  $a0, $zero, 0x639
 /* 02C0 */ or     $a1, $v0, $zero
-/* 02C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 02C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x28($sp)
@@ -441,7 +441,7 @@ glabel SC_totempuzzle_print
 /* 05C4 */ lui    $at, 0x3F80
 /* 05C8 */ beql   $t6, $zero, .L5EC
 /* 05CC */ lw     $ra, 0x24($sp)
-/* 05D0 */ lw     $t9, GOT_func_80035000($gp)
+/* 05D0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05D4 */ mtc1   $at, $f18
 /* 05D8 */ sw     $t7, 0x10($sp)
 /* 05DC */ jalr   $t9
@@ -514,7 +514,7 @@ glabel SC_totempuzzle_func_684
 /* 06B4 */ sw     $s2, 0x2C($sp)
 /* 06B8 */ sw     $s1, 0x28($sp)
 /* 06BC */ sw     $a1, 0x6C($sp)
-/* 06C0 */ lw     $t9, GOT_func_80021150($gp)
+/* 06C0 */ lw     $t9, GOT_objGetList($gp)
 /* 06C4 */ or     $s1, $zero, $zero
 /* 06C8 */ addiu  $a0, $sp, 0x5C
 /* 06CC */ jalr   $t9
@@ -620,7 +620,7 @@ glabel SC_totempuzzle_func_81C
 /* 0838 */ sw     $a1, 0x24($sp)
 /* 083C */ sw     $a2, 0x28($sp)
 /* 0840 */ sw     $a3, 0x2C($sp)
-/* 0844 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0844 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0848 */ addiu  $a0, $zero, 0x639
 /* 084C */ jalr   $t9
 /* 0850 */ nop

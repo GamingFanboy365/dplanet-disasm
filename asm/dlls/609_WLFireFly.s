@@ -16,20 +16,20 @@ dll_export WLFireFly_func_ADC  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import mathRnd, 0x14
-got_import func_80023914, 0x18
+got_import objGetPlayer, 0x18
 got_import func_8002394C, 0x1C
-got_import func_80004A60, 0x20
+got_import curveEvalBSpline, 0x20
 got_import D_8008C958, 0x24
 got_import arctan2f, 0x28
-got_import func_80016298, 0x2C
-got_import func_800233F4, 0x30
-got_import func_800213EC, 0x34
-got_import func_80022338, 0x38
+got_import vec3fDistanceXZ, 0x2C
+got_import objNewPlacement, 0x30
+got_import objCreate, 0x34
+got_import objDelete, 0x38
 got_import gDLL_partfx, 0x3C
-got_import func_80035000, 0x40
-got_import func_80031080, 0x44
+got_import objDrawModel, 0x40
+got_import objRemoveFromGroup, 0x44
 got_import gDLL_expgfx, 0x48
 got_import vec3fRotate, 0x4C
 dll_gp_relocs
@@ -66,7 +66,7 @@ glabel WLFireFly_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $s0, 0x14($sp)
 /* 003C */ sw     $a1, 0x34($sp)
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ lw     $s0, 0xB8($a0)
 /* 0048 */ sw     $a2, 0x34($sp)
 /* 004C */ sw     $a0, 0x30($sp)
@@ -171,7 +171,7 @@ glabel WLFireFly_control
 /* 01CC */ sw     $ra, 0x2C($sp)
 /* 01D0 */ sw     $gp, 0x28($sp)
 /* 01D4 */ sw     $s0, 0x20($sp)
-/* 01D8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01D8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01DC */ lw     $s0, 0xB8($s1)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
@@ -213,7 +213,7 @@ glabel WLFireFly_control
 /* 026C */ lw     $gp, 0x28($sp)
 /* 0270 */ lwc1   $f0, 0x40($s0)
 .L274:
-/* 0274 */ lw     $t9, GOT_func_80004A60($gp)
+/* 0274 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0278 */ mfc1   $a1, $f0
 /* 027C */ addiu  $a0, $s0, 0x4
 /* 0280 */ jalr   $t9
@@ -221,7 +221,7 @@ glabel WLFireFly_control
 /* 0288 */ lw     $gp, 0x28($sp)
 /* 028C */ swc1   $f0, 0xC($s1)
 /* 0290 */ lw     $a1, 0x40($s0)
-/* 0294 */ lw     $t9, GOT_func_80004A60($gp)
+/* 0294 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0298 */ addiu  $a0, $s0, 0x14
 /* 029C */ or     $a2, $zero, $zero
 /* 02A0 */ jalr   $t9
@@ -229,7 +229,7 @@ glabel WLFireFly_control
 /* 02A8 */ lw     $gp, 0x28($sp)
 /* 02AC */ swc1   $f0, 0x10($s1)
 /* 02B0 */ lw     $a1, 0x40($s0)
-/* 02B4 */ lw     $t9, GOT_func_80004A60($gp)
+/* 02B4 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 02B8 */ addiu  $a0, $s0, 0x24
 /* 02BC */ or     $a2, $zero, $zero
 /* 02C0 */ jalr   $t9
@@ -271,7 +271,7 @@ glabel WLFireFly_control
 /* 034C */ bnel   $v0, $at, .L4DC
 /* 0350 */ lw     $t0, 0x40($sp)
 .L354:
-/* 0354 */ lw     $t9, GOT_func_80016298($gp)
+/* 0354 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0358 */ lw     $a1, 0x4C($s1)
 /* 035C */ addiu  $a0, $a0, 0x18
 /* 0360 */ jalr   $t9
@@ -286,7 +286,7 @@ glabel WLFireFly_control
 /* 0384 */ lbu    $t0, 0x6A($s0)
 /* 0388 */ beqz   $t9, .L488
 /* 038C */ addiu  $a0, $t9, 0x18
-/* 0390 */ lw     $t9, GOT_func_80016298($gp)
+/* 0390 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0394 */ lw     $a1, 0x4C($s1)
 /* 0398 */ jalr   $t9
 /* 039C */ addiu  $a1, $a1, 0x8
@@ -303,7 +303,7 @@ glabel WLFireFly_control
 /* 03C4 */ bnel   $t0, $zero, .L460
 /* 03C8 */ lwc1   $f16, 0xC($s1)
 /* 03CC */ sb     $t1, 0x6A($s0)
-/* 03D0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03D0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03D4 */ addiu  $a0, $zero, 0x28
 /* 03D8 */ addiu  $a1, $zero, 0x263
 /* 03DC */ jalr   $t9
@@ -329,7 +329,7 @@ glabel WLFireFly_control
 /* 042C */ addiu  $t4, $zero, -0x1
 /* 0430 */ sh     $t3, 0x1E($a0)
 /* 0434 */ sh     $t4, 0x22($a0)
-/* 0438 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0438 */ lw     $t9, GOT_objCreate($gp)
 /* 043C */ lw     $t5, 0x30($s1)
 /* 0440 */ lb     $a2, 0xAC($s1)
 /* 0444 */ addiu  $a1, $zero, 0x5
@@ -366,7 +366,7 @@ glabel WLFireFly_control
 /* 04B0 */ lw     $a0, 0x0($s0)
 /* 04B4 */ beql   $a0, $zero, .L4DC
 /* 04B8 */ lw     $t0, 0x40($sp)
-/* 04BC */ lw     $t9, GOT_func_80022338($gp)
+/* 04BC */ lw     $t9, GOT_objDelete($gp)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lw     $gp, 0x28($sp)
@@ -443,7 +443,7 @@ glabel WLFireFly_control
 /* 05D4 */ nop
 /* 05D8 */ lw     $gp, 0x28($sp)
 .L5DC:
-/* 05DC */ lw     $t9, GOT_func_80016298($gp)
+/* 05DC */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 05E0 */ lw     $a1, 0x4C($s1)
 /* 05E4 */ lw     $a0, 0x34($sp)
 /* 05E8 */ jalr   $t9
@@ -457,7 +457,7 @@ glabel WLFireFly_control
 /* 0608 */ lbu    $v0, 0x66($s0)
 /* 060C */ beqz   $t5, .L760
 /* 0610 */ nop
-/* 0614 */ lw     $t9, GOT_func_80016298($gp)
+/* 0614 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0618 */ lw     $a1, 0x4C($s1)
 /* 061C */ addiu  $a0, $t5, 0x18
 /* 0620 */ jalr   $t9
@@ -589,7 +589,7 @@ glabel WLFireFly_print
 /* 07E4 */ lui    $at, 0x3F80
 /* 07E8 */ beql   $t6, $zero, .L80C
 /* 07EC */ lw     $ra, 0x24($sp)
-/* 07F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 07F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 07F4 */ mtc1   $at, $f18
 /* 07F8 */ sw     $t7, 0x10($sp)
 /* 07FC */ jalr   $t9
@@ -616,12 +616,12 @@ glabel WLFireFly_free
 /* 0840 */ lw     $a0, 0x0($v0)
 /* 0844 */ beqz   $a0, .L85C
 /* 0848 */ nop
-/* 084C */ lw     $t9, GOT_func_80022338($gp)
+/* 084C */ lw     $t9, GOT_objDelete($gp)
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
 /* 0858 */ lw     $gp, 0x18($sp)
 .L85C:
-/* 085C */ lw     $t9, GOT_func_80031080($gp)
+/* 085C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0860 */ lw     $a0, 0x20($sp)
 /* 0864 */ addiu  $a1, $zero, 0x32
 /* 0868 */ jalr   $t9

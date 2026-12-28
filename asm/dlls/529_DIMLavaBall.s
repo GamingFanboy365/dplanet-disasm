@@ -19,21 +19,21 @@ dll_header_end
 dll_got
 got_import sinCosF_A, 0x10
 got_import sinCosF_B, 0x14
-got_import func_800211B4, 0x18
+got_import objFindByPlacementId, 0x18
 got_import func_800267A4, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
-got_import func_800239C0, 0x28
+got_import objMove, 0x28
 got_import gDLL_partfx, 0x2C
 got_import gDLL_amsfx, 0x30
-got_import func_80035000, 0x34
+got_import objDrawModel, 0x34
 got_import gDLL_expgfx, 0x38
-got_import func_8002674C, 0x3C
-got_import func_800233F4, 0x40
-got_import func_800213EC, 0x44
+got_import objHitsOn, 0x3C
+got_import objNewPlacement, 0x40
+got_import objCreate, 0x44
 got_import mathRnd, 0x48
 got_import vec3fRotate, 0x4C
-got_import func_80022338, 0x50
+got_import objDelete, 0x50
 dll_gp_relocs
     .word DIMLavaBall_setup
     .word DIMLavaBall_control
@@ -137,7 +137,7 @@ glabel DIMLavaBall_setup
 /* 0138 */ ori    $t4, $t3, 0x810
 /* 013C */ sw     $t4, 0x30($v0)
 .L140:
-/* 0140 */ lw     $t9, GOT_func_800211B4($gp)
+/* 0140 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 0144 */ lw     $a0, 0x8($s1)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
@@ -218,7 +218,7 @@ glabel DIMLavaBall_control
 /* 0260 */ lwc1   $f8, 0x2C($s0)
 /* 0264 */ swc1   $f10, 0x28($s0)
 /* 0268 */ lwc1   $f6, 0x28($s0)
-/* 026C */ lw     $t9, GOT_func_800239C0($gp)
+/* 026C */ lw     $t9, GOT_objMove($gp)
 /* 0270 */ sw     $t0, 0x30($sp)
 /* 0274 */ mul.s  $f4, $f6, $f0
 /* 0278 */ mfc1   $a1, $f18
@@ -396,7 +396,7 @@ glabel DIMLavaBall_print
 /* 04F0 */ lw     $v0, 0xB8($a0)
 /* 04F4 */ beqz   $t0, .L580
 /* 04F8 */ lw     $t7, 0x38($sp)
-/* 04FC */ lw     $t9, GOT_func_80035000($gp)
+/* 04FC */ lw     $t9, GOT_objDrawModel($gp)
 /* 0500 */ lui    $at, 0x3F80
 /* 0504 */ mtc1   $at, $f18
 /* 0508 */ sw     $t7, 0x10($sp)
@@ -426,7 +426,7 @@ glabel DIMLavaBall_print
 .L55C:
 /* 055C */ beqz   $t0, .L580
 /* 0560 */ lw     $t3, 0x38($sp)
-/* 0564 */ lw     $t9, GOT_func_80035000($gp)
+/* 0564 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0568 */ lui    $at, 0x3F80
 /* 056C */ mtc1   $at, $f18
 /* 0570 */ sw     $t3, 0x10($sp)
@@ -471,7 +471,7 @@ glabel DIMLavaBall_free
 /* 05FC */ andi   $t1, $t0, 0x2
 /* 0600 */ beql   $t1, $zero, .L648
 /* 0604 */ lw     $ra, 0x1C($sp)
-/* 0608 */ lw     $t9, GOT_func_800211B4($gp)
+/* 0608 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 060C */ lw     $a0, 0x8($v0)
 /* 0610 */ sw     $a1, 0x28($sp)
 /* 0614 */ jalr   $t9
@@ -600,7 +600,7 @@ glabel DIMLavaBall_func_6B8
 /* 07C0 */ mul.s  $f6, $f18, $f4
 /* 07C4 */ lw     $gp, 0x18($sp)
 /* 07C8 */ swc1   $f6, 0x2C($a0)
-/* 07CC */ lw     $t9, GOT_func_8002674C($gp)
+/* 07CC */ lw     $t9, GOT_objHitsOn($gp)
 /* 07D0 */ jalr   $t9
 /* 07D4 */ nop
 /* 07D8 */ lw     $v0, 0x24($sp)
@@ -632,7 +632,7 @@ glabel DIMLavaBall_func_7F8
 /* 0838 */ addiu  $s3, $zero, 0x2
 /* 083C */ addiu  $s2, $zero, 0xFF
 .L840:
-/* 0840 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0840 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0844 */ addiu  $a0, $zero, 0x24
 /* 0848 */ addiu  $a1, $zero, 0x1FA
 /* 084C */ jalr   $t9
@@ -651,7 +651,7 @@ glabel DIMLavaBall_func_7F8
 /* 0880 */ sb     $s2, 0x6($v0)
 /* 0884 */ sb     $s2, 0x7($v0)
 /* 0888 */ swc1   $f8, 0x10($v0)
-/* 088C */ lw     $t9, GOT_func_800213EC($gp)
+/* 088C */ lw     $t9, GOT_objCreate($gp)
 /* 0890 */ lb     $a2, 0xAC($s0)
 /* 0894 */ sw     $zero, 0x10($sp)
 /* 0898 */ jalr   $t9
@@ -803,7 +803,7 @@ glabel DIMLavaBall_func_9AC
 /* 0AD0 */ subu   $t1, $t8, $t9
 /* 0AD4 */ bgez   $t1, .LAEC
 /* 0AD8 */ sw     $t1, 0xDC($a0)
-/* 0ADC */ lw     $t9, GOT_func_80022338($gp)
+/* 0ADC */ lw     $t9, GOT_objDelete($gp)
 /* 0AE0 */ jalr   $t9
 /* 0AE4 */ nop
 /* 0AE8 */ lw     $gp, 0x20($sp)

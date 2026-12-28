@@ -18,12 +18,12 @@ dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
 got_import gDLL_expgfx, 0x18
-got_import func_800147EC, 0x1C
-got_import func_800348A0, 0x20
+got_import bitTableGet, 0x1C
+got_import objFindTexture, 0x20
 got_import D_8008C958, 0x24
 got_import gDLL_hud, 0x28
 got_import gDLL_animseq, 0x2C
-got_import func_80014670, 0x30
+got_import bitTableSet, 0x30
 got_import gDLL_subtitles, 0x34
 dll_gp_relocs
     .word KP_textblock_fi_setup
@@ -194,7 +194,7 @@ glabel KP_textblock_fi_func_1D0
 /* 0200 */ lh     $a1, 0x6($s0)
 /* 0204 */ beq    $a1, $at, .L22C
 /* 0208 */ nop
-/* 020C */ lw     $t9, GOT_func_800147EC($gp)
+/* 020C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0210 */ or     $a0, $a1, $zero
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
@@ -203,7 +203,7 @@ glabel KP_textblock_fi_func_1D0
 /* 0224 */ or     $v1, $t7, $zero
 /* 0228 */ lw     $gp, 0x18($sp)
 .L22C:
-/* 022C */ lw     $t9, GOT_func_800147EC($gp)
+/* 022C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0230 */ lh     $a0, 0x4($s0)
 /* 0234 */ sh     $v1, 0x22($sp)
 /* 0238 */ jalr   $t9
@@ -220,7 +220,7 @@ glabel KP_textblock_fi_func_1D0
 /* 0264 */ or     $a2, $zero, $zero
 /* 0268 */ andi   $t1, $t0, 0xFFF7
 /* 026C */ sb     $t1, 0xAF($a0)
-/* 0270 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0270 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ beqz   $v0, .L2F8
@@ -283,13 +283,13 @@ glabel KP_textblock_fi_func_1D0
 /* 0350 */ lbu    $t7, 0xC($s0)
 /* 0354 */ beql   $t7, $zero, .L390
 /* 0358 */ lw     $ra, 0x1C($sp)
-/* 035C */ lw     $t9, GOT_func_800147EC($gp)
+/* 035C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0360 */ lh     $a0, 0x4($s0)
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
 /* 036C */ bnez   $v0, .L38C
 /* 0370 */ lw     $gp, 0x18($sp)
-/* 0374 */ lw     $t9, GOT_func_80014670($gp)
+/* 0374 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0378 */ lh     $a0, 0x4($s0)
 /* 037C */ addiu  $a1, $zero, 0x1
 /* 0380 */ jalr   $t9

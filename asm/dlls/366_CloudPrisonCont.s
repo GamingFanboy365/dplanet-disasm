@@ -15,11 +15,11 @@ dll_export CloudPrisonCont_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
+got_import objAllocMessages, 0x10
 got_import gDLL_curves, 0x14
-got_import func_80031980, 0x18
-got_import func_8003168C, 0x1C
-got_import func_80035000, 0x20
+got_import objPopMessage, 0x18
+got_import objSendMessage, 0x1C
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word CloudPrisonCont_ctor
     .word CloudPrisonCont_setup
@@ -56,7 +56,7 @@ glabel CloudPrisonCont_setup
 /* 0044 */ sw     $gp, 0x18($sp)
 /* 0048 */ sw     $a1, 0x24($sp)
 /* 004C */ sw     $a2, 0x28($sp)
-/* 0050 */ lw     $t9, GOT_func_80031620($gp)
+/* 0050 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0054 */ addiu  $a1, $zero, 0xA
 /* 0058 */ jalr   $t9
 /* 005C */ nop
@@ -112,7 +112,7 @@ glabel CloudPrisonCont_control
 /* 0110 */ addiu  $a1, $sp, 0x5C
 /* 0114 */ addiu  $s3, $s3, %lo(data_4)
 /* 0118 */ sb     $zero, 0x0($s3)
-/* 011C */ lw     $t9, GOT_func_80031980($gp)
+/* 011C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0120 */ addiu  $a2, $sp, 0x58
 /* 0124 */ addiu  $a3, $sp, 0x50
 /* 0128 */ jalr   $t9
@@ -177,7 +177,7 @@ glabel CloudPrisonCont_control
 /* 0200 */ sb     $t3, 0x0($s1)
 /* 0204 */ sh     $t2, 0x4($v0)
 .L208:
-/* 0208 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0208 */ lw     $t9, GOT_objSendMessage($gp)
 /* 020C */ lui    $a1, 0xF
 /* 0210 */ ori    $a1, $a1, 0x3
 /* 0214 */ jalr   $t9
@@ -242,7 +242,7 @@ glabel CloudPrisonCont_control
 /* 02E8 */ sb     $t6, 0x0($s3)
 /* 02EC */ sw     $t7, 0x8($v0)
 .L2F0:
-/* 02F0 */ lw     $t9, GOT_func_80031980($gp)
+/* 02F0 */ lw     $t9, GOT_objPopMessage($gp)
 /* 02F4 */ or     $a0, $s2, $zero
 /* 02F8 */ addiu  $a1, $sp, 0x5C
 /* 02FC */ addiu  $a2, $sp, 0x58
@@ -278,7 +278,7 @@ glabel CloudPrisonCont_print
 /* 0358 */ lui    $at, 0x3F80
 /* 035C */ beql   $t6, $zero, .L380
 /* 0360 */ lw     $ra, 0x24($sp)
-/* 0364 */ lw     $t9, GOT_func_80035000($gp)
+/* 0364 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0368 */ mtc1   $at, $f18
 /* 036C */ sw     $t7, 0x10($sp)
 /* 0370 */ jalr   $t9

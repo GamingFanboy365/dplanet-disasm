@@ -15,11 +15,11 @@ dll_export DFbarrelcreator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80031238, 0x14
-got_import func_800233F4, 0x18
-got_import func_800213EC, 0x1C
-got_import func_80035000, 0x20
+got_import bitTableGet, 0x10
+got_import objFindNearestInGroup, 0x14
+got_import objNewPlacement, 0x18
+got_import objCreate, 0x1C
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word DFbarrelcreator_control
     .word DFbarrelcreator_print
@@ -61,7 +61,7 @@ glabel DFbarrelcreator_control
 /* 0054 */ lh     $a1, 0x1A($v1)
 /* 0058 */ beql   $a1, $at, .L84
 /* 005C */ lbu    $t6, 0x18($v1)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ or     $a0, $a1, $zero
 /* 0068 */ sw     $v1, 0x34($sp)
 /* 006C */ jalr   $t9
@@ -71,7 +71,7 @@ glabel DFbarrelcreator_control
 /* 007C */ lw     $v1, 0x34($sp)
 /* 0080 */ lbu    $t6, 0x18($v1)
 .L84:
-/* 0084 */ lw     $t9, GOT_func_80031238($gp)
+/* 0084 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0088 */ addiu  $a0, $zero, 0x1B
 /* 008C */ sll    $t7, $t6, 2
 /* 0090 */ mtc1   $t7, $f4
@@ -82,7 +82,7 @@ glabel DFbarrelcreator_control
 /* 00A4 */ swc1   $f6, 0x2C($sp)
 /* 00A8 */ bnez   $v0, .L12C
 /* 00AC */ lw     $gp, 0x20($sp)
-/* 00B0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 00B0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 00B4 */ addiu  $a0, $zero, 0x20
 /* 00B8 */ addiu  $a1, $zero, 0x94
 /* 00BC */ jalr   $t9
@@ -107,7 +107,7 @@ glabel DFbarrelcreator_control
 /* 0108 */ swc1   $f18, 0xC($v0)
 /* 010C */ lwc1   $f4, 0x14($s0)
 /* 0110 */ swc1   $f4, 0x10($v0)
-/* 0114 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0114 */ lw     $t9, GOT_objCreate($gp)
 /* 0118 */ lb     $a2, 0xAC($s0)
 /* 011C */ sw     $zero, 0x10($sp)
 /* 0120 */ jalr   $t9
@@ -139,7 +139,7 @@ glabel DFbarrelcreator_print
 /* 016C */ lui    $at, 0x3F80
 /* 0170 */ beql   $t6, $zero, .L194
 /* 0174 */ lw     $ra, 0x24($sp)
-/* 0178 */ lw     $t9, GOT_func_80035000($gp)
+/* 0178 */ lw     $t9, GOT_objDrawModel($gp)
 /* 017C */ mtc1   $at, $f18
 /* 0180 */ sw     $t7, 0x10($sp)
 /* 0184 */ jalr   $t9

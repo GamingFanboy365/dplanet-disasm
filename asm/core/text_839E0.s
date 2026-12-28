@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80082DE0
+/* libultra: sends the state of the thread that crashed (0x1B0 bytes). */
+glabel __rmonSendFault
     /* 839E0 80082DE0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 839E4 80082DE4 AFA40030 */  sw         $a0, 0x30($sp)
     /* 839E8 80082DE8 44802000 */  mtc1       $zero, $f4
@@ -37,9 +38,10 @@ glabel func_80082DE0
     /* 83A48 80082E48 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 83A4C 80082E4C 03E00008 */  jr         $ra
     /* 83A50 80082E50 00000000 */   nop
-endlabel func_80082DE0
+endlabel __rmonSendFault
 
-glabel func_80082E54
+/* libultra: sends one byte to the debugger until it is taken. */
+glabel __rmonSendHeader
     /* 83A54 80082E54 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 83A58 80082E58 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 83A5C 80082E5C AFB00018 */  sw         $s0, 0x18($sp)
@@ -61,9 +63,10 @@ glabel func_80082E54
     /* 83A98 80082E98 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 83A9C 80082E9C 03E00008 */  jr         $ra
     /* 83AA0 80082EA0 00000000 */   nop
-endlabel func_80082E54
+endlabel __rmonSendHeader
 
-glabel func_80082EA4
+/* libultra: sends one word to the debugger until it is taken. */
+glabel __rmonSendWord
     /* 83AA4 80082EA4 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 83AA8 80082EA8 27AE0030 */  addiu      $t6, $sp, 0x30
     /* 83AAC 80082EAC AFBF001C */  sw         $ra, 0x1C($sp)
@@ -92,9 +95,10 @@ glabel func_80082EA4
     /* 83B04 80082F04 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 83B08 80082F08 03E00008 */  jr         $ra
     /* 83B0C 80082F0C 00000000 */   nop
-endlabel func_80082EA4
+endlabel __rmonSendWord
 
-glabel func_80082F10
+/* libultra: receives debugger requests and executes them. */
+glabel __rmonIOhandler
     /* 83B10 80082F10 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 83B14 80082F14 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 83B18 80082F18 3C04800D */  lui        $a0, %hi(D_800CF120)
@@ -120,7 +124,7 @@ glabel func_80082F10
     /* 83B64 80082F64 0C01F4C0 */  jal        osRecvMesg
     /* 83B68 80082F68 24060001 */   addiu     $a2, $zero, 0x1
     /* 83B6C 80082F6C 3C04800D */  lui        $a0, %hi(D_800CF140)
-    /* 83B70 80082F70 0C02127F */  jal        func_800849FC
+    /* 83B70 80082F70 0C02127F */  jal        __rmonExecute
     /* 83B74 80082F74 2484F140 */   addiu     $a0, $a0, %lo(D_800CF140)
     /* 83B78 80082F78 3C0F800D */  lui        $t7, %hi(D_800CF140)
     /* 83B7C 80082F7C 25EFF140 */  addiu      $t7, $t7, %lo(D_800CF140)
@@ -146,7 +150,7 @@ glabel func_80082F10
     /* 83BC8 80082FC8 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 83BCC 80082FCC 03E00008 */  jr         $ra
     /* 83BD0 80082FD0 00000000 */   nop
-endlabel func_80082F10
+endlabel __rmonIOhandler
     /* 83BD4 80082FD4 00000000 */  nop
     /* 83BD8 80082FD8 00000000 */  nop
     /* 83BDC 80082FDC 00000000 */  nop

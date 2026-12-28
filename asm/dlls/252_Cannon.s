@@ -19,16 +19,16 @@ got_import func_80060B20, 0x10
 got_import gDLL_animseq, 0x14
 got_import gDLL_partfx, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80031700, 0x20
-got_import func_80022338, 0x24
-got_import func_80004464, 0x28
-got_import func_800233F4, 0x2C
-got_import func_800213EC, 0x30
+got_import objSendMessageToAll, 0x20
+got_import objDelete, 0x24
+got_import objGetWorldPosition, 0x28
+got_import objNewPlacement, 0x2C
+got_import objCreate, 0x30
 got_import sinCosF_A, 0x34
 got_import sinCosF_B, 0x38
-got_import func_800013BC, 0x3C
-got_import func_80003B70, 0x40
-got_import func_80035000, 0x44
+got_import camEnableShakeOffset, 0x3C
+got_import camSetShake, 0x40
+got_import objDrawModel, 0x44
 got_import gDLL_expgfx, 0x48
 dll_gp_relocs
     .word Cannon_setup
@@ -278,19 +278,19 @@ glabel Cannon_control
 /* 0368 */ lw     $gp, 0x28($sp)
 /* 036C */ addiu  $a0, $zero, 0x36
 /* 0370 */ or     $a1, $zero, $zero
-/* 0374 */ lw     $t9, GOT_func_80031700($gp)
+/* 0374 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0378 */ or     $a2, $zero, $zero
 /* 037C */ lui    $a3, 0xE
 /* 0380 */ jalr   $t9
 /* 0384 */ sw     $s0, 0x10($sp)
 /* 0388 */ lw     $gp, 0x28($sp)
 /* 038C */ lw     $a0, 0x5C($sp)
-/* 0390 */ lw     $t9, GOT_func_80022338($gp)
+/* 0390 */ lw     $t9, GOT_objDelete($gp)
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $gp, 0x28($sp)
 /* 03A0 */ or     $a0, $s0, $zero
-/* 03A4 */ lw     $t9, GOT_func_80022338($gp)
+/* 03A4 */ lw     $t9, GOT_objDelete($gp)
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop
 /* 03B0 */ b      .L874
@@ -300,7 +300,7 @@ glabel Cannon_control
 /* 03BC */ b      .L874
 /* 03C0 */ sh     $t3, 0x16($v1)
 .L3C4:
-/* 03C4 */ lw     $t9, GOT_func_80004464($gp)
+/* 03C4 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 03C8 */ or     $a0, $s0, $zero
 /* 03CC */ addiu  $a1, $sp, 0x50
 /* 03D0 */ addiu  $a2, $sp, 0x4C
@@ -310,7 +310,7 @@ glabel Cannon_control
 /* 03E0 */ lw     $gp, 0x28($sp)
 /* 03E4 */ addiu  $a0, $zero, 0x18
 /* 03E8 */ addiu  $a1, $zero, 0x2B
-/* 03EC */ lw     $t9, GOT_func_800233F4($gp)
+/* 03EC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lwc1   $f16, 0x50($sp)
@@ -327,7 +327,7 @@ glabel Cannon_control
 /* 0424 */ swc1   $f6, 0xC($v0)
 /* 0428 */ lwc1   $f8, 0x48($sp)
 /* 042C */ swc1   $f8, 0x10($v0)
-/* 0430 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0430 */ lw     $t9, GOT_objCreate($gp)
 /* 0434 */ sw     $zero, 0x10($sp)
 /* 0438 */ jalr   $t9
 /* 043C */ nop
@@ -391,11 +391,11 @@ glabel Cannon_control
 /* 0520 */ sw     $t9, 0xDC($t2)
 /* 0524 */ add.s  $f6, $f18, $f8
 /* 0528 */ swc1   $f6, 0x14($t2)
-/* 052C */ lw     $t9, GOT_func_800013BC($gp)
+/* 052C */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
 /* 0538 */ lw     $gp, 0x28($sp)
-/* 053C */ lw     $t9, GOT_func_80003B70($gp)
+/* 053C */ lw     $t9, GOT_camSetShake($gp)
 /* 0540 */ lw     $at, GOT_ro($gp)
 /* 0544 */ jalr   $t9
 /* 0548 */ lwc1   $f12, %lo(ro_20)($at)
@@ -562,7 +562,7 @@ glabel Cannon_control
 /* 07C0 */ lw     $gp, 0x28($sp)
 /* 07C4 */ lw     $t3, 0x5C($sp)
 /* 07C8 */ addiu  $a0, $zero, 0x36
-/* 07CC */ lw     $t9, GOT_func_80031700($gp)
+/* 07CC */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 07D0 */ lw     $at, GOT_data($gp)
 /* 07D4 */ or     $a1, $zero, $zero
 /* 07D8 */ or     $a2, $zero, $zero
@@ -572,12 +572,12 @@ glabel Cannon_control
 /* 07E8 */ sw     $t3, %lo(data_4)($at)
 /* 07EC */ lw     $gp, 0x28($sp)
 /* 07F0 */ lw     $a0, 0x5C($sp)
-/* 07F4 */ lw     $t9, GOT_func_80022338($gp)
+/* 07F4 */ lw     $t9, GOT_objDelete($gp)
 /* 07F8 */ jalr   $t9
 /* 07FC */ nop
 /* 0800 */ lw     $gp, 0x28($sp)
 /* 0804 */ or     $a0, $s0, $zero
-/* 0808 */ lw     $t9, GOT_func_80022338($gp)
+/* 0808 */ lw     $t9, GOT_objDelete($gp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ b      .L874
@@ -633,7 +633,7 @@ glabel Cannon_print
 /* 08B4 */ lui    $at, 0x3F80
 /* 08B8 */ beql   $t6, $zero, .L8DC
 /* 08BC */ lw     $ra, 0x24($sp)
-/* 08C0 */ lw     $t9, GOT_func_80035000($gp)
+/* 08C0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 08C4 */ mtc1   $at, $f18
 /* 08C8 */ sw     $t7, 0x10($sp)
 /* 08CC */ jalr   $t9

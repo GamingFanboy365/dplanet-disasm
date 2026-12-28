@@ -23,31 +23,31 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_objcollide, 0x14
-got_import func_80021150, 0x18
-got_import func_800147EC, 0x1C
-got_import func_80030EF0, 0x20
+got_import objGetList, 0x18
+got_import bitTableGet, 0x1C
+got_import objAddToGroup, 0x20
 got_import func_800267A4, 0x24
 got_import gDLL_partfx, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import gDLL_newday, 0x30
 got_import D_8008C958, 0x34
-got_import func_80023914, 0x38
+got_import objGetPlayer, 0x38
 got_import sqrtf, 0x3C
-got_import func_8002674C, 0x40
-got_import func_80025F40, 0x44
-got_import func_80014670, 0x48
-got_import func_80022338, 0x4C
+got_import objHitsOn, 0x40
+got_import objGetHit, 0x44
+got_import bitTableSet, 0x48
+got_import objDelete, 0x4C
 got_import func_8002394C, 0x50
-got_import func_800162C8, 0x54
-got_import func_800239C0, 0x58
-got_import func_80035000, 0x5C
-got_import func_80031080, 0x60
-got_import func_80057F1C, 0x64
-got_import func_80010D50, 0x68
-got_import func_8001125C, 0x6C
-got_import func_8003168C, 0x70
-got_import func_800233F4, 0x74
-got_import func_800213EC, 0x78
+got_import vec3fDistanceSquaredXZ, 0x54
+got_import objMove, 0x58
+got_import objDrawModel, 0x5C
+got_import objRemoveFromGroup, 0x60
+got_import hitTrackGetHeights, 0x64
+got_import joyGetPressed, 0x68
+got_import joyMaskButtons, 0x6C
+got_import objSendMessage, 0x70
+got_import objNewPlacement, 0x74
+got_import objCreate, 0x78
 dll_gp_relocs
     .word Tumbleweed_setup
     .word Tumbleweed_control
@@ -230,7 +230,7 @@ glabel Tumbleweed_setup
 /* 0250 */ andi   $t6, $t5, 0x1
 /* 0254 */ beqz   $t6, .L2F4
 /* 0258 */ nop
-/* 025C */ lw     $t9, GOT_func_80021150($gp)
+/* 025C */ lw     $t9, GOT_objGetList($gp)
 /* 0260 */ addiu  $a0, $sp, 0x40
 /* 0264 */ addiu  $a1, $sp, 0x3C
 /* 0268 */ jalr   $t9
@@ -254,7 +254,7 @@ glabel Tumbleweed_setup
 /* 02AC */ lw     $v0, 0x4C($v1)
 /* 02B0 */ lh     $t3, 0x24($v0)
 /* 02B4 */ sh     $t3, 0x284($s0)
-/* 02B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02BC */ lh     $a0, 0x284($s0)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
@@ -272,7 +272,7 @@ glabel Tumbleweed_setup
 /* 02EC */ bnez   $at, .L28C
 /* 02F0 */ sw     $v1, 0x40($sp)
 .L2F4:
-/* 02F4 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 02F4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 02F8 */ or     $a0, $s3, $zero
 /* 02FC */ addiu  $a1, $zero, 0x4
 /* 0300 */ jalr   $t9
@@ -280,7 +280,7 @@ glabel Tumbleweed_setup
 /* 0308 */ lw     $gp, 0x30($sp)
 /* 030C */ or     $a0, $s3, $zero
 /* 0310 */ addiu  $a1, $zero, 0x33
-/* 0314 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0314 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x30($sp)
@@ -568,7 +568,7 @@ glabel Tumbleweed_func_658
 /* 072C */ b      .L748
 /* 0730 */ or     $v1, $v0, $zero
 .L734:
-/* 0734 */ lw     $t9, GOT_func_80023914($gp)
+/* 0734 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0738 */ jalr   $t9
 /* 073C */ nop
 /* 0740 */ lw     $gp, 0x20($sp)
@@ -633,7 +633,7 @@ glabel Tumbleweed_func_658
 /* 081C */ or     $a0, $s0, $zero
 /* 0820 */ andi   $t8, $t7, 0xFFF7
 /* 0824 */ sb     $t8, 0xAF($s0)
-/* 0828 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0828 */ lw     $t9, GOT_objHitsOn($gp)
 /* 082C */ jalr   $t9
 /* 0830 */ nop
 /* 0834 */ b      .LBF0
@@ -648,7 +648,7 @@ glabel Tumbleweed_func_658
 /* 0854 */ b      .L870
 /* 0858 */ or     $v1, $v0, $zero
 .L85C:
-/* 085C */ lw     $t9, GOT_func_80023914($gp)
+/* 085C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0860 */ jalr   $t9
 /* 0864 */ nop
 /* 0868 */ lw     $gp, 0x20($sp)
@@ -787,14 +787,14 @@ glabel Tumbleweed_func_658
 /* 0A5C */ lw     $gp, 0x20($sp)
 /* 0A60 */ or     $a0, $s0, $zero
 /* 0A64 */ addiu  $a1, $sp, 0x3C
-/* 0A68 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0A68 */ lw     $t9, GOT_objGetHit($gp)
 /* 0A6C */ addiu  $a2, $sp, 0x48
 /* 0A70 */ addiu  $a3, $sp, 0x44
 /* 0A74 */ jalr   $t9
 /* 0A78 */ nop
 /* 0A7C */ beqz   $v0, .LBF0
 /* 0A80 */ lw     $gp, 0x20($sp)
-/* 0A84 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A84 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A88 */ addiu  $a0, $zero, 0x642
 /* 0A8C */ addiu  $a1, $zero, 0x1
 /* 0A90 */ jalr   $t9
@@ -805,7 +805,7 @@ glabel Tumbleweed_func_658
 /* 0AA4 */ ori    $t1, $t0, 0x7
 /* 0AA8 */ beqz   $t2, .LAD0
 /* 0AAC */ sb     $t1, 0x272($s1)
-/* 0AB0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AB0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AB4 */ lh     $a0, 0x284($s1)
 /* 0AB8 */ addiu  $a1, $zero, 0x1
 /* 0ABC */ jalr   $t9
@@ -832,7 +832,7 @@ glabel Tumbleweed_func_658
 /* 0B08 */ nop
 /* 0B0C */ beqz   $v0, .LBF0
 /* 0B10 */ lw     $gp, 0x20($sp)
-/* 0B14 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0B14 */ lw     $t9, GOT_objGetHit($gp)
 /* 0B18 */ or     $a0, $s0, $zero
 /* 0B1C */ addiu  $a1, $sp, 0x3C
 /* 0B20 */ addiu  $a2, $sp, 0x48
@@ -881,7 +881,7 @@ glabel Tumbleweed_func_658
 /* 0BBC */ nop
 /* 0BC0 */ bc1f   .LBE0
 /* 0BC4 */ nop
-/* 0BC8 */ lw     $t9, GOT_func_80022338($gp)
+/* 0BC8 */ lw     $t9, GOT_objDelete($gp)
 /* 0BCC */ or     $a0, $s0, $zero
 /* 0BD0 */ jalr   $t9
 /* 0BD4 */ nop
@@ -934,14 +934,14 @@ glabel Tumbleweed_func_C04
 .LC7C:
 /* 0C7C */ bne    $v0, $at, .LCDC
 /* 0C80 */ or     $a0, $s0, $zero
-/* 0C84 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0C84 */ lw     $t9, GOT_objGetHit($gp)
 /* 0C88 */ addiu  $a1, $sp, 0x5C
 /* 0C8C */ addiu  $a2, $sp, 0x68
 /* 0C90 */ jalr   $t9
 /* 0C94 */ addiu  $a3, $sp, 0x64
 /* 0C98 */ beqz   $v0, .L1504
 /* 0C9C */ lw     $gp, 0x20($sp)
-/* 0CA0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0CA0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0CA4 */ or     $a0, $s0, $zero
 /* 0CA8 */ jalr   $t9
 /* 0CAC */ nop
@@ -960,7 +960,7 @@ glabel Tumbleweed_func_C04
 /* 0CDC */ addiu  $at, $zero, 0x2
 /* 0CE0 */ bnel   $v0, $at, .L1248
 /* 0CE4 */ addiu  $at, $zero, 0x3
-/* 0CE8 */ lw     $t9, GOT_func_80023914($gp)
+/* 0CE8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0CEC */ jalr   $t9
 /* 0CF0 */ nop
 /* 0CF4 */ lwc1   $f6, 0xC($s0)
@@ -1291,14 +1291,14 @@ glabel Tumbleweed_func_C04
 /* 11B4 */ lw     $gp, 0x20($sp)
 /* 11B8 */ or     $a0, $s0, $zero
 /* 11BC */ addiu  $a1, $sp, 0x5C
-/* 11C0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 11C0 */ lw     $t9, GOT_objGetHit($gp)
 /* 11C4 */ addiu  $a2, $sp, 0x68
 /* 11C8 */ addiu  $a3, $sp, 0x64
 /* 11CC */ jalr   $t9
 /* 11D0 */ nop
 /* 11D4 */ beqz   $v0, .L1504
 /* 11D8 */ lw     $gp, 0x20($sp)
-/* 11DC */ lw     $t9, GOT_func_80014670($gp)
+/* 11DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 11E0 */ addiu  $a0, $zero, 0x642
 /* 11E4 */ addiu  $a1, $zero, 0x1
 /* 11E8 */ jalr   $t9
@@ -1309,7 +1309,7 @@ glabel Tumbleweed_func_C04
 /* 11FC */ ori    $t2, $t1, 0x7
 /* 1200 */ beqz   $t3, .L1228
 /* 1204 */ sb     $t2, 0x272($s1)
-/* 1208 */ lw     $t9, GOT_func_80014670($gp)
+/* 1208 */ lw     $t9, GOT_bitTableSet($gp)
 /* 120C */ lh     $a0, 0x284($s1)
 /* 1210 */ addiu  $a1, $zero, 0x1
 /* 1214 */ jalr   $t9
@@ -1336,7 +1336,7 @@ glabel Tumbleweed_func_C04
 /* 1260 */ nop
 /* 1264 */ beqz   $v0, .L1504
 /* 1268 */ lw     $gp, 0x20($sp)
-/* 126C */ lw     $t9, GOT_func_80025F40($gp)
+/* 126C */ lw     $t9, GOT_objGetHit($gp)
 /* 1270 */ or     $a0, $s0, $zero
 /* 1274 */ addiu  $a1, $sp, 0x5C
 /* 1278 */ addiu  $a2, $sp, 0x68
@@ -1382,7 +1382,7 @@ glabel Tumbleweed_func_C04
 .L130C:
 /* 130C */ bnel   $v0, $at, .L1408
 /* 1310 */ addiu  $at, $zero, 0x6
-/* 1314 */ lw     $t9, GOT_func_800162C8($gp)
+/* 1314 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 1318 */ addiu  $a0, $s0, 0xC
 /* 131C */ lw     $a1, 0x290($s1)
 /* 1320 */ jalr   $t9
@@ -1392,7 +1392,7 @@ glabel Tumbleweed_func_C04
 /* 1330 */ lwc1   $f6, 0x24($s0)
 /* 1334 */ lw     $v1, GOT_D_8008C958($gp)
 /* 1338 */ lwc1   $f10, 0x28($s0)
-/* 133C */ lw     $t9, GOT_func_800239C0($gp)
+/* 133C */ lw     $t9, GOT_objMove($gp)
 /* 1340 */ lwc1   $f2, 0x0($v1)
 /* 1344 */ or     $a0, $s0, $zero
 /* 1348 */ mul.s  $f8, $f6, $f2
@@ -1407,7 +1407,7 @@ glabel Tumbleweed_func_C04
 /* 136C */ lw     $gp, 0x20($sp)
 /* 1370 */ lw     $a0, 0x2C($sp)
 /* 1374 */ lw     $a1, 0x290($s1)
-/* 1378 */ lw     $t9, GOT_func_800162C8($gp)
+/* 1378 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 137C */ jalr   $t9
 /* 1380 */ nop
 /* 1384 */ lwc1   $f10, 0x40($sp)
@@ -1478,7 +1478,7 @@ glabel Tumbleweed_func_C04
 /* 147C */ nop
 /* 1480 */ bc1fl  .L14A0
 /* 1484 */ lw     $t5, 0x290($s1)
-/* 1488 */ lw     $t9, GOT_func_80022338($gp)
+/* 1488 */ lw     $t9, GOT_objDelete($gp)
 /* 148C */ or     $a0, $s0, $zero
 /* 1490 */ jalr   $t9
 /* 1494 */ nop
@@ -1501,7 +1501,7 @@ glabel Tumbleweed_func_C04
 /* 14D0 */ nop
 /* 14D4 */ bc1f   .L14F4
 /* 14D8 */ nop
-/* 14DC */ lw     $t9, GOT_func_80022338($gp)
+/* 14DC */ lw     $t9, GOT_objDelete($gp)
 /* 14E0 */ or     $a0, $s0, $zero
 /* 14E4 */ jalr   $t9
 /* 14E8 */ nop
@@ -1539,7 +1539,7 @@ glabel Tumbleweed_print
 /* 1544 */ lui    $at, 0x3F80
 /* 1548 */ blezl  $t6, .L156C
 /* 154C */ lw     $ra, 0x24($sp)
-/* 1550 */ lw     $t9, GOT_func_80035000($gp)
+/* 1550 */ lw     $t9, GOT_objDrawModel($gp)
 /* 1554 */ mtc1   $at, $f18
 /* 1558 */ sw     $t7, 0x10($sp)
 /* 155C */ jalr   $t9
@@ -1590,7 +1590,7 @@ glabel Tumbleweed_free
 /* 15F8 */ b      .L1600
 /* 15FC */ addiu  $s1, $zero, 0x3FD
 .L1600:
-/* 1600 */ lw     $t9, GOT_func_80021150($gp)
+/* 1600 */ lw     $t9, GOT_objGetList($gp)
 /* 1604 */ addiu  $a0, $sp, 0x3C
 /* 1608 */ addiu  $a1, $sp, 0x38
 /* 160C */ jalr   $t9
@@ -1629,7 +1629,7 @@ glabel Tumbleweed_free
 /* 1684 */ lw     $t5, 0x27C($v0)
 /* 1688 */ beqz   $t5, .L16B0
 /* 168C */ nop
-/* 1690 */ lw     $t9, GOT_func_80014670($gp)
+/* 1690 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1694 */ lh     $a0, 0x284($v0)
 /* 1698 */ addiu  $a1, $zero, 0x1
 /* 169C */ jalr   $t9
@@ -1638,7 +1638,7 @@ glabel Tumbleweed_free
 /* 16A8 */ lw     $gp, 0x20($sp)
 /* 16AC */ sw     $zero, 0x27C($t6)
 .L16B0:
-/* 16B0 */ lw     $t9, GOT_func_80031080($gp)
+/* 16B0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 16B4 */ or     $a0, $s2, $zero
 /* 16B8 */ addiu  $a1, $zero, 0x4
 /* 16BC */ jalr   $t9
@@ -1646,7 +1646,7 @@ glabel Tumbleweed_free
 /* 16C4 */ lw     $gp, 0x20($sp)
 /* 16C8 */ or     $a0, $s2, $zero
 /* 16CC */ addiu  $a1, $zero, 0x33
-/* 16D0 */ lw     $t9, GOT_func_80031080($gp)
+/* 16D0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 16D4 */ jalr   $t9
 /* 16D8 */ nop
 /* 16DC */ lw     $gp, 0x20($sp)
@@ -1703,7 +1703,7 @@ glabel Tumbleweed_func_174C
 /* 176C */ lbu    $t6, 0x270($v0)
 /* 1770 */ bnel   $t6, $at, .L17B4
 /* 1774 */ lw     $ra, 0x1C($sp)
-/* 1778 */ lw     $t9, GOT_func_8002674C($gp)
+/* 1778 */ lw     $t9, GOT_objHitsOn($gp)
 /* 177C */ sw     $v0, 0x24($sp)
 /* 1780 */ sw     $a0, 0x28($sp)
 /* 1784 */ jalr   $t9
@@ -1780,7 +1780,7 @@ glabel Tumbleweed_func_1850
 /* 1870 */ sw     $a1, 0x5C($sp)
 /* 1874 */ sw     $zero, 0x48($sp)
 /* 1878 */ lw     $at, GOT_ro($gp)
-/* 187C */ lw     $t9, GOT_func_80057F1C($gp)
+/* 187C */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 1880 */ lw     $a3, 0x14($s0)
 /* 1884 */ lw     $a2, 0x10($s0)
 /* 1888 */ lw     $a1, 0xC($s0)
@@ -2128,7 +2128,7 @@ glabel Tumbleweed_func_1D64
 /* 1D7C */ sw     $ra, 0x34($sp)
 /* 1D80 */ sw     $gp, 0x30($sp)
 /* 1D84 */ sw     $s0, 0x28($sp)
-/* 1D88 */ lw     $t9, GOT_func_80023914($gp)
+/* 1D88 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1D8C */ lw     $s0, 0xB8($s1)
 /* 1D90 */ jalr   $t9
 /* 1D94 */ nop
@@ -2217,13 +2217,13 @@ glabel Tumbleweed_func_1D64
 /* 1ED0 */ ori    $t4, $t3, 0x8
 /* 1ED4 */ sb     $t4, 0xAF($s1)
 /* 1ED8 */ swc1   $f10, 0x268($s0)
-/* 1EDC */ lw     $t9, GOT_func_80010D50($gp)
+/* 1EDC */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1EE0 */ jalr   $t9
 /* 1EE4 */ nop
 /* 1EE8 */ andi   $t5, $v0, 0x8000
 /* 1EEC */ beqz   $t5, .L1F10
 /* 1EF0 */ lw     $gp, 0x30($sp)
-/* 1EF4 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1EF4 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 1EF8 */ or     $a0, $zero, $zero
 /* 1EFC */ ori    $a1, $zero, 0x8000
 /* 1F00 */ jalr   $t9
@@ -2257,7 +2257,7 @@ glabel Tumbleweed_func_1D64
 /* 1F64 */ sll    $t9, $t2, 16
 /* 1F68 */ andi   $t4, $t3, 0xFFFF
 /* 1F6C */ or     $a3, $t9, $t4
-/* 1F70 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1F70 */ lw     $t9, GOT_objSendMessage($gp)
 /* 1F74 */ ori    $a1, $a1, 0x8
 /* 1F78 */ lw     $a0, 0x48($sp)
 /* 1F7C */ jalr   $t9
@@ -2288,7 +2288,7 @@ glabel Tumbleweed_func_1FA0
 /* 1FD4 */ bnel   $t8, $zero, .L2028
 /* 1FD8 */ or     $v0, $v1, $zero
 /* 1FDC */ sh     $zero, 0x294($v0)
-/* 1FE0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1FE0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 1FE4 */ sw     $v0, 0x24($sp)
 /* 1FE8 */ or     $a0, $zero, $zero
 /* 1FEC */ jalr   $t9
@@ -2332,7 +2332,7 @@ glabel Tumbleweed_func_2038
 /* 2078 */ b      .L20DC
 /* 207C */ lw     $a0, 0x2C($sp)
 .L2080:
-/* 2080 */ lw     $t9, GOT_func_800233F4($gp)
+/* 2080 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 2084 */ addiu  $a0, $zero, 0x20
 /* 2088 */ addiu  $a1, $zero, 0x40A
 /* 208C */ jalr   $t9
@@ -2341,7 +2341,7 @@ glabel Tumbleweed_func_2038
 /* 2098 */ b      .L20DC
 /* 209C */ or     $a0, $v0, $zero
 .L20A0:
-/* 20A0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 20A0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 20A4 */ addiu  $a0, $zero, 0x20
 /* 20A8 */ addiu  $a1, $zero, 0x40B
 /* 20AC */ jalr   $t9
@@ -2350,7 +2350,7 @@ glabel Tumbleweed_func_2038
 /* 20B8 */ b      .L20DC
 /* 20BC */ or     $a0, $v0, $zero
 .L20C0:
-/* 20C0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 20C0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 20C4 */ addiu  $a0, $zero, 0x20
 /* 20C8 */ addiu  $a1, $zero, 0x4BB
 /* 20CC */ jalr   $t9
@@ -2382,7 +2382,7 @@ glabel Tumbleweed_func_2038
 /* 2130 */ sb     $zero, 0x1B($a0)
 /* 2134 */ swc1   $f10, 0x1C($a0)
 /* 2138 */ sb     $t1, 0x1A($a0)
-/* 213C */ lw     $t9, GOT_func_800213EC($gp)
+/* 213C */ lw     $t9, GOT_objCreate($gp)
 /* 2140 */ lw     $t2, 0x30($s0)
 /* 2144 */ lb     $a2, 0xAC($s0)
 /* 2148 */ jalr   $t9

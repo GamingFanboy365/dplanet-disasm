@@ -15,18 +15,18 @@ dll_export DBNatShield_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_8002683C, 0x14
-got_import func_80023D30, 0x18
-got_import func_80025F40, 0x1C
+got_import bitTableGet, 0x10
+got_import objSetHitCylinder, 0x14
+got_import objSetAnim, 0x18
+got_import objGetHit, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80024108, 0x24
+got_import objAdvanceAnim, 0x24
 got_import dllLoad, 0x28
 got_import dllFree, 0x2C
 got_import gDLL_amsfx, 0x30
-got_import func_80014670, 0x34
-got_import func_80022274, 0x38
-got_import func_80035000, 0x3C
+got_import bitTableSet, 0x34
+got_import objListRemove, 0x38
+got_import objDrawModel, 0x3C
 dll_gp_relocs
     .word DBNatShield_setup
     .word DBNatShield_update
@@ -58,7 +58,7 @@ glabel DBNatShield_setup
 /* 0030 */ sw     $a0, 0x28($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
 /* 0038 */ lw     $t6, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_800147EC($gp)
+/* 003C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0040 */ lh     $a0, 0x1E($a1)
 /* 0044 */ lw     $v1, 0xB8($t6)
 /* 0048 */ jalr   $t9
@@ -79,7 +79,7 @@ glabel DBNatShield_setup
 /* 007C */ sb     $zero, 0x5($v1)
 /* 0080 */ addu   $t1, $t9, $t0
 /* 0084 */ lwc1   $f4, 0x0($t1)
-/* 0088 */ lw     $t9, GOT_func_8002683C($gp)
+/* 0088 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 008C */ sw     $v1, 0x24($sp)
 /* 0090 */ trunc.w.s $f6, $f4
 /* 0094 */ lw     $a0, 0x28($sp)
@@ -101,7 +101,7 @@ glabel DBNatShield_setup
 /* 00D4 */ ori    $t7, $t6, 0x1
 /* 00D8 */ sh     $t7, 0x58($v0)
 /* 00DC */ sw     $zero, 0x0($v1)
-/* 00E0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 00E0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 00E4 */ lw     $a0, 0x28($sp)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
@@ -141,7 +141,7 @@ glabel DBNatShield_update
 /* 015C */ addiu  $a1, $sp, 0x6C
 /* 0160 */ or     $a2, $zero, $zero
 /* 0164 */ sh     $at, 0x4($t7)
-/* 0168 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0168 */ lw     $t9, GOT_objGetHit($gp)
 /* 016C */ or     $a3, $zero, $zero
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -173,7 +173,7 @@ glabel DBNatShield_update
 /* 01D8 */ sb     $t8, 0x5($s1)
 /* 01DC */ lw     $t1, 0x78($sp)
 /* 01E0 */ lw     $at, GOT_D_8008C958($gp)
-/* 01E4 */ lw     $t9, GOT_func_80024108($gp)
+/* 01E4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 01E8 */ lh     $t2, 0x1A($t1)
 /* 01EC */ lwc1   $f0, 0x0($at)
 /* 01F0 */ lw     $at, GOT_ro($gp)
@@ -241,7 +241,7 @@ glabel DBNatShield_update
 /* 02E8 */ addiu  $t1, $t1, %lo(data_0)
 /* 02EC */ addu   $t2, $t8, $t1
 /* 02F0 */ lwc1   $f6, 0x0($t2)
-/* 02F4 */ lw     $t9, GOT_func_8002683C($gp)
+/* 02F4 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 02F8 */ sw     $t7, 0x70($sp)
 /* 02FC */ trunc.w.s $f4, $f6
 /* 0300 */ or     $a0, $s0, $zero
@@ -268,13 +268,13 @@ glabel DBNatShield_update
 /* 0354 */ lh     $t1, 0x6($s0)
 /* 0358 */ ori    $t2, $t1, 0x4000
 /* 035C */ sh     $t2, 0x6($s0)
-/* 0360 */ lw     $t9, GOT_func_80014670($gp)
+/* 0360 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0364 */ lw     $t3, 0x78($sp)
 /* 0368 */ jalr   $t9
 /* 036C */ lh     $a0, 0x1E($t3)
 /* 0370 */ lw     $gp, 0x30($sp)
 /* 0374 */ or     $a0, $s0, $zero
-/* 0378 */ lw     $t9, GOT_func_80022274($gp)
+/* 0378 */ lw     $t9, GOT_objListRemove($gp)
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ lw     $gp, 0x30($sp)
@@ -303,7 +303,7 @@ glabel DBNatShield_print
 /* 03CC */ lw     $t8, 0x38($sp)
 /* 03D0 */ beql   $t7, $at, .L3F8
 /* 03D4 */ lw     $ra, 0x24($sp)
-/* 03D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 03D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03DC */ lui    $at, 0x3F80
 /* 03E0 */ mtc1   $at, $f18
 /* 03E4 */ sw     $t8, 0x10($sp)

@@ -15,22 +15,22 @@ dll_export DIM2FlameBurst_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8001AF04, 0x10
-got_import func_8001AFCC, 0x14
-got_import func_800147EC, 0x18
+got_import modelSetMorph, 0x10
+got_import modelSetMorphAmount, 0x14
+got_import bitTableGet, 0x18
 got_import mmAlloc, 0x1C
-got_import func_800126E0, 0x20
+got_import queueReadFilePart, 0x20
 got_import mathRnd, 0x24
 got_import gDLL_newlfx, 0x28
 got_import D_8008C950, 0x2C
 got_import gDLL_amsfx, 0x30
-got_import func_800348A0, 0x34
-got_import func_80023914, 0x38
+got_import objFindTexture, 0x34
+got_import objGetPlayer, 0x38
 got_import mtxfFromInverseTransform, 0x3C
 got_import mtxfTransformPoint, 0x40
-got_import func_8002635C, 0x44
+got_import objAddHit, 0x44
 got_import D_8008C958, 0x48
-got_import func_80035000, 0x4C
+got_import objDrawModel, 0x4C
 got_import mmFree, 0x50
 dll_gp_relocs
     .word DIM2FlameBurst_setup
@@ -75,7 +75,7 @@ glabel DIM2FlameBurst_setup
 /* 005C */ sll    $t8, $t7, 8
 /* 0060 */ sh     $t8, 0x0($s1)
 /* 0064 */ lw     $a0, 0x0($t4)
-/* 0068 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 0068 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 006C */ lw     $s0, 0xB8($s1)
 /* 0070 */ lw     $t1, 0x0($a0)
 /* 0074 */ sw     $zero, 0x14($sp)
@@ -89,7 +89,7 @@ glabel DIM2FlameBurst_setup
 /* 0094 */ lw     $gp, 0x28($sp)
 /* 0098 */ lw     $a0, 0x44($sp)
 /* 009C */ or     $a1, $zero, $zero
-/* 00A0 */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 00A0 */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 00A4 */ lui    $a2, 0x3F80
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
@@ -160,7 +160,7 @@ glabel DIM2FlameBurst_setup
 /* 0198 */ lwc1   $f12, 0xC($s0)
 /* 019C */ mul.s  $f8, $f12, $f12
 /* 01A0 */ swc1   $f8, 0xC($s0)
-/* 01A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A8 */ sw     $v1, 0x30($sp)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
@@ -208,7 +208,7 @@ glabel DIM2FlameBurst_setup
 /* 0248 */ sll    $t9, $a2, 2
 /* 024C */ addu   $t9, $t9, $a2
 /* 0250 */ sll    $a2, $t9, 3
-/* 0254 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0254 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0258 */ jalr   $t9
 /* 025C */ nop
 /* 0260 */ lw     $gp, 0x28($sp)
@@ -223,7 +223,7 @@ glabel DIM2FlameBurst_setup
 /* 0284 */ sw     $v0, 0x4($s0)
 /* 0288 */ lw     $t5, GOT_data($gp)
 /* 028C */ sll    $t4, $t3, 1
-/* 0290 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0290 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0294 */ addiu  $t5, $t5, %lo(data_0)
 /* 0298 */ addu   $t6, $t4, $t5
 /* 029C */ lh     $a2, 0x0($t6)
@@ -338,7 +338,7 @@ glabel DIM2FlameBurst_control
 /* 043C */ lui    $a3, 0x3DCC
 /* 0440 */ lb     $t4, 0xAD($s1)
 /* 0444 */ lw     $t3, 0x7C($s1)
-/* 0448 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 0448 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 044C */ sll    $t5, $t4, 2
 /* 0450 */ addu   $t6, $t3, $t5
 /* 0454 */ lw     $a0, 0x0($t6)
@@ -433,7 +433,7 @@ glabel DIM2FlameBurst_control
 /* 05A8 */ or     $a2, $zero, $zero
 /* 05AC */ bgtz   $t2, .L63C
 /* 05B0 */ nop
-/* 05B4 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 05B4 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 05B8 */ addiu  $t4, $zero, 0x10
 /* 05BC */ sw     $t4, 0x14($sp)
 /* 05C0 */ jalr   $t9
@@ -469,7 +469,7 @@ glabel DIM2FlameBurst_control
 /* 0634 */ addiu  $t2, $zero, 0x14
 /* 0638 */ sb     $t2, 0x20($s0)
 .L63C:
-/* 063C */ lw     $t9, GOT_func_800348A0($gp)
+/* 063C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0640 */ or     $a0, $s1, $zero
 /* 0644 */ or     $a1, $zero, $zero
 /* 0648 */ jalr   $t9
@@ -490,7 +490,7 @@ glabel DIM2FlameBurst_control
 .L684:
 /* 0684 */ negu   $t8, $v1
 /* 0688 */ sh     $t8, 0xA($a3)
-/* 068C */ lw     $t9, GOT_func_800348A0($gp)
+/* 068C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0690 */ or     $a0, $s1, $zero
 /* 0694 */ addiu  $a1, $zero, 0x1
 /* 0698 */ jalr   $t9
@@ -511,7 +511,7 @@ glabel DIM2FlameBurst_control
 .L6D4:
 /* 06D4 */ negu   $t6, $v1
 /* 06D8 */ sh     $t6, 0xA($a3)
-/* 06DC */ lw     $t9, GOT_func_80023914($gp)
+/* 06DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ sw     $v0, 0xA8($sp)
@@ -607,7 +607,7 @@ glabel DIM2FlameBurst_control
 /* 084C */ nop
 /* 0850 */ bc1fl  .L874
 /* 0854 */ lbu    $t7, 0x21($s0)
-/* 0858 */ lw     $t9, GOT_func_8002635C($gp)
+/* 0858 */ lw     $t9, GOT_objAddHit($gp)
 /* 085C */ addiu  $a2, $zero, 0xB
 /* 0860 */ addiu  $a3, $zero, 0x4
 /* 0864 */ jalr   $t9
@@ -683,7 +683,7 @@ glabel DIM2FlameBurst_control
 /* 096C */ lw     $a1, 0x0($s0)
 /* 0970 */ lw     $gp, 0x30($sp)
 .L974:
-/* 0974 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0974 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0978 */ addiu  $a0, $zero, 0x1F0
 /* 097C */ jalr   $t9
 /* 0980 */ nop
@@ -723,7 +723,7 @@ glabel DIM2FlameBurst_print
 /* 09E8 */ lui    $at, 0x3F80
 /* 09EC */ beql   $t6, $zero, .LA10
 /* 09F0 */ lw     $ra, 0x24($sp)
-/* 09F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 09F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 09F8 */ mtc1   $at, $f18
 /* 09FC */ sw     $t7, 0x10($sp)
 /* 0A00 */ jalr   $t9

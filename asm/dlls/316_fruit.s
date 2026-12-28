@@ -19,30 +19,30 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80023A18, 0x14
-got_import func_800147EC, 0x18
-got_import func_800588D4, 0x1C
-got_import func_80031620, 0x20
-got_import func_80031980, 0x24
-got_import func_80023914, 0x28
+got_import objSetModelNo, 0x14
+got_import bitTableGet, 0x18
+got_import hitTrackHeightBelow, 0x1C
+got_import objAllocMessages, 0x20
+got_import objPopMessage, 0x24
+got_import objGetPlayer, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80025F40, 0x30
+got_import objGetHit, 0x30
 got_import gDLL_newday, 0x34
-got_import func_80024108, 0x38
-got_import func_800348A0, 0x3C
+got_import objAdvanceAnim, 0x38
+got_import objFindTexture, 0x3C
 got_import gDLL_waterfx, 0x40
 got_import sqrtf, 0x44
-got_import func_80035000, 0x48
+got_import objDrawModel, 0x48
 got_import gDLL_expgfx, 0x4C
-got_import func_80016298, 0x50
-got_import func_8001621C, 0x54
+got_import vec3fDistanceXZ, 0x50
+got_import vec3fDistance, 0x54
 got_import gDLL_animseq, 0x58
-got_import func_8003168C, 0x5C
-got_import func_80014670, 0x60
+got_import objSendMessage, 0x5C
+got_import bitTableSet, 0x60
 got_import func_800267A4, 0x64
 got_import gDLL_amsfx, 0x68
 got_import D_8008C950, 0x6C
-got_import func_80022338, 0x70
+got_import objDelete, 0x70
 got_import gDLL_partfx, 0x74
 dll_gp_relocs
     .word fruit_setup
@@ -224,7 +224,7 @@ glabel fruit_setup
 /* 022C */ or     $a1, $zero, $zero
 /* 0230 */ lwc1   $f8, %lo(ro_88)($at)
 /* 0234 */ swc1   $f8, 0x8($s1)
-/* 0238 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0238 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 023C */ jalr   $t9
 /* 0240 */ nop
 /* 0244 */ lw     $a2, 0x44($sp)
@@ -233,7 +233,7 @@ glabel fruit_setup
 /* 0250 */ lh     $a0, 0x26($a2)
 /* 0254 */ beql   $a0, $at, .L294
 /* 0258 */ lwc1   $f10, 0x8($s0)
-/* 025C */ lw     $t9, GOT_func_800147EC($gp)
+/* 025C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0260 */ sw     $a2, 0x44($sp)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
@@ -308,7 +308,7 @@ glabel fruit_setup
 /* 0364 */ b      .L3DC
 /* 0368 */ sw     $t3, 0x30($v1)
 .L36C:
-/* 036C */ lw     $t9, GOT_func_800588D4($gp)
+/* 036C */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 0370 */ lw     $a1, 0xC($s1)
 /* 0374 */ lw     $a2, 0x10($s1)
 /* 0378 */ lw     $a3, 0x14($s1)
@@ -338,7 +338,7 @@ glabel fruit_setup
 /* 03D4 */ sb     $zero, 0x40($v1)
 /* 03D8 */ swc1   $f4, 0x28($v1)
 .L3DC:
-/* 03DC */ lw     $t9, GOT_func_80031620($gp)
+/* 03DC */ lw     $t9, GOT_objAllocMessages($gp)
 /* 03E0 */ or     $a0, $s1, $zero
 /* 03E4 */ addiu  $a1, $zero, 0x2
 /* 03E8 */ jalr   $t9
@@ -370,7 +370,7 @@ glabel fruit_control
 /* 0444 */ andi   $t7, $v0, 0x4
 /* 0448 */ beql   $t7, $zero, .L4EC
 /* 044C */ andi   $t2, $v0, 0x2
-/* 0450 */ lw     $t9, GOT_func_80031980($gp)
+/* 0450 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0454 */ addiu  $a1, $sp, 0x40
 /* 0458 */ or     $a2, $zero, $zero
 /* 045C */ jalr   $t9
@@ -383,7 +383,7 @@ glabel fruit_control
 /* 0474 */ ori    $at, $at, 0xB
 /* 0478 */ bne    $t8, $at, .L4BC
 /* 047C */ nop
-/* 0480 */ lw     $t9, GOT_func_80023914($gp)
+/* 0480 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0484 */ jalr   $t9
 /* 0488 */ nop
 /* 048C */ lw     $gp, 0x20($sp)
@@ -399,7 +399,7 @@ glabel fruit_control
 /* 04B4 */ andi   $t0, $t9, 0xFFFB
 /* 04B8 */ sb     $t0, 0x56($s0)
 .L4BC:
-/* 04BC */ lw     $t9, GOT_func_80031980($gp)
+/* 04BC */ lw     $t9, GOT_objPopMessage($gp)
 /* 04C0 */ or     $a0, $s1, $zero
 /* 04C4 */ addiu  $a1, $sp, 0x40
 /* 04C8 */ or     $a2, $zero, $zero
@@ -462,7 +462,7 @@ glabel fruit_control
 /* 059C */ jr     $t7
 /* 05A0 */ nop
 .L5A4:
-/* 05A4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 05A4 */ lw     $t9, GOT_objGetHit($gp)
 /* 05A8 */ or     $a0, $s1, $zero
 /* 05AC */ or     $a1, $zero, $zero
 /* 05B0 */ or     $a2, $zero, $zero
@@ -475,7 +475,7 @@ glabel fruit_control
 /* 05CC */ lh     $a0, 0x26($t8)
 /* 05D0 */ beql   $a0, $at, .L60C
 /* 05D4 */ lwc1   $f8, 0x10($s0)
-/* 05D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05DC */ jalr   $t9
 /* 05E0 */ nop
 /* 05E4 */ beqz   $v0, .L608
@@ -514,7 +514,7 @@ glabel fruit_control
 /* 0658 */ b      .LB38
 /* 065C */ lw     $gp, 0x20($sp)
 .L660:
-/* 0660 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0660 */ lw     $t9, GOT_objGetHit($gp)
 /* 0664 */ or     $a0, $s1, $zero
 /* 0668 */ or     $a1, $zero, $zero
 /* 066C */ or     $a2, $zero, $zero
@@ -527,7 +527,7 @@ glabel fruit_control
 /* 0688 */ lh     $a0, 0x26($t0)
 /* 068C */ beql   $a0, $at, .L6C8
 /* 0690 */ lwc1   $f16, 0x14($s0)
-/* 0694 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0694 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0698 */ jalr   $t9
 /* 069C */ nop
 /* 06A0 */ beqz   $v0, .L6C4
@@ -569,7 +569,7 @@ glabel fruit_control
 /* 0720 */ or     $a0, $s1, $zero
 /* 0724 */ beqz   $v0, .L750
 /* 0728 */ lw     $v1, GOT_D_8008C958($gp)
-/* 072C */ lw     $t9, GOT_func_80024108($gp)
+/* 072C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0730 */ lui    $a1, 0xBBC4
 /* 0734 */ ori    $a1, $a1, 0x9BA6
 /* 0738 */ or     $a0, $s1, $zero
@@ -579,7 +579,7 @@ glabel fruit_control
 /* 0748 */ b      .LB38
 /* 074C */ lw     $gp, 0x20($sp)
 .L750:
-/* 0750 */ lw     $t9, GOT_func_80024108($gp)
+/* 0750 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0754 */ lui    $a1, 0x3BC4
 /* 0758 */ ori    $a1, $a1, 0x9BA6
 /* 075C */ lw     $a2, 0x0($v1)
@@ -611,7 +611,7 @@ glabel fruit_control
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x20($sp)
 .L7C4:
-/* 07C4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 07C4 */ lw     $t9, GOT_objGetHit($gp)
 /* 07C8 */ or     $a0, $s1, $zero
 /* 07CC */ or     $a1, $zero, $zero
 /* 07D0 */ or     $a2, $zero, $zero
@@ -624,7 +624,7 @@ glabel fruit_control
 /* 07EC */ lh     $a0, 0x26($t5)
 /* 07F0 */ beql   $a0, $at, .LB3C
 /* 07F4 */ lw     $ra, 0x24($sp)
-/* 07F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 07F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 07FC */ jalr   $t9
 /* 0800 */ nop
 /* 0804 */ beqz   $v0, .LB38
@@ -655,7 +655,7 @@ glabel fruit_control
 /* 0860 */ b      .LB38
 /* 0864 */ lw     $gp, 0x20($sp)
 .L868:
-/* 0868 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0868 */ lw     $t9, GOT_objGetHit($gp)
 /* 086C */ or     $a1, $zero, $zero
 /* 0870 */ or     $a2, $zero, $zero
 /* 0874 */ jalr   $t9
@@ -667,7 +667,7 @@ glabel fruit_control
 /* 088C */ lh     $a0, 0x26($t6)
 /* 0890 */ beql   $a0, $at, .LB3C
 /* 0894 */ lw     $ra, 0x24($sp)
-/* 0898 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0898 */ lw     $t9, GOT_bitTableGet($gp)
 /* 089C */ jalr   $t9
 /* 08A0 */ nop
 /* 08A4 */ beqz   $v0, .LB38
@@ -782,7 +782,7 @@ glabel fruit_control
 /* 0A38 */ nop
 /* 0A3C */ sh     $t6, 0x4($s1)
 .LA40:
-/* 0A40 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0A40 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0A44 */ or     $a0, $s1, $zero
 /* 0A48 */ or     $a1, $zero, $zero
 /* 0A4C */ jalr   $t9
@@ -1179,7 +1179,7 @@ glabel fruit_print
 /* 0FEC */ andi   $t4, $t3, 0xEFFF
 /* 0FF0 */ sh     $t4, 0x6($a0)
 .LFF4:
-/* 0FF4 */ lw     $t9, GOT_func_80035000($gp)
+/* 0FF4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0FF8 */ lw     $t5, 0x38($sp)
 /* 0FFC */ lui    $at, 0x3F80
 /* 1000 */ mtc1   $at, $f18
@@ -1269,14 +1269,14 @@ glabel fruit_func_10F0
 /* 1104 */ sw     $gp, 0x18($sp)
 /* 1108 */ sw     $a0, 0x30($sp)
 /* 110C */ lw     $t6, 0x30($sp)
-/* 1110 */ lw     $t9, GOT_func_80023914($gp)
+/* 1110 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1114 */ lw     $t7, 0xB8($t6)
 /* 1118 */ jalr   $t9
 /* 111C */ sw     $t7, 0x2C($sp)
 /* 1120 */ lw     $gp, 0x18($sp)
 /* 1124 */ lw     $a1, 0x30($sp)
 /* 1128 */ sw     $v0, 0x28($sp)
-/* 112C */ lw     $t9, GOT_func_80016298($gp)
+/* 112C */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 1130 */ addiu  $a1, $a1, 0x18
 /* 1134 */ sw     $a1, 0x20($sp)
 /* 1138 */ jalr   $t9
@@ -1289,7 +1289,7 @@ glabel fruit_func_10F0
 /* 1154 */ nop
 /* 1158 */ bc1fl  .L1238
 /* 115C */ lw     $ra, 0x1C($sp)
-/* 1160 */ lw     $t9, GOT_func_8001621C($gp)
+/* 1160 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 1164 */ lw     $a0, 0x28($sp)
 /* 1168 */ jalr   $t9
 /* 116C */ addiu  $a0, $a0, 0x18
@@ -1300,7 +1300,7 @@ glabel fruit_func_10F0
 /* 1180 */ nop
 /* 1184 */ bc1fl  .L1238
 /* 1188 */ lw     $ra, 0x1C($sp)
-/* 118C */ lw     $t9, GOT_func_800147EC($gp)
+/* 118C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1190 */ addiu  $a0, $zero, 0x90F
 /* 1194 */ jalr   $t9
 /* 1198 */ nop
@@ -1318,7 +1318,7 @@ glabel fruit_func_10F0
 /* 11C8 */ lw     $gp, 0x18($sp)
 /* 11CC */ lui    $a1, 0x7
 /* 11D0 */ ori    $a1, $a1, 0xA
-/* 11D4 */ lw     $t9, GOT_func_8003168C($gp)
+/* 11D4 */ lw     $t9, GOT_objSendMessage($gp)
 /* 11D8 */ lw     $a0, 0x28($sp)
 /* 11DC */ lw     $a2, 0x30($sp)
 /* 11E0 */ jalr   $t9
@@ -1326,7 +1326,7 @@ glabel fruit_func_10F0
 /* 11E8 */ lw     $gp, 0x18($sp)
 /* 11EC */ addiu  $a0, $zero, 0x90F
 /* 11F0 */ addiu  $a1, $zero, 0x1
-/* 11F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 11F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 11F8 */ jalr   $t9
 /* 11FC */ nop
 /* 1200 */ lw     $v0, 0x2C($sp)
@@ -1449,7 +1449,7 @@ glabel fruit_func_12D4
 /* 13B4 */ andi   $t3, $t2, 0x1
 /* 13B8 */ beql   $t3, $zero, .L140C
 /* 13BC */ lwc1   $f0, 0x24($s0)
-/* 13C0 */ lw     $t9, GOT_func_800588D4($gp)
+/* 13C0 */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 13C4 */ lw     $a1, 0xC($s1)
 /* 13C8 */ lw     $a2, 0x10($s1)
 /* 13CC */ lw     $a3, 0x14($s1)
@@ -1606,7 +1606,7 @@ glabel fruit_func_157C
 /* 15F4 */ mfc1   $t8, $f10
 /* 15F8 */ nop
 /* 15FC */ subu   $t0, $t9, $t8
-/* 1600 */ lw     $t9, GOT_func_800348A0($gp)
+/* 1600 */ lw     $t9, GOT_objFindTexture($gp)
 /* 1604 */ sw     $t0, 0x24($sp)
 /* 1608 */ jalr   $t9
 /* 160C */ nop
@@ -1638,7 +1638,7 @@ glabel fruit_func_157C
 /* 1674 */ lwc1   $f4, 0xC($t3)
 /* 1678 */ sub.s  $f8, $f4, $f18
 /* 167C */ swc1   $f8, 0x10($a0)
-/* 1680 */ lw     $t9, GOT_func_80023A18($gp)
+/* 1680 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 1684 */ jalr   $t9
 /* 1688 */ nop
 /* 168C */ lw     $gp, 0x18($sp)
@@ -1655,7 +1655,7 @@ glabel fruit_func_16A0
 /* 16B0 */ sw     $ra, 0x1C($sp)
 /* 16B4 */ sw     $gp, 0x18($sp)
 /* 16B8 */ lw     $t6, 0xB8($a0)
-/* 16BC */ lw     $t9, GOT_func_800348A0($gp)
+/* 16BC */ lw     $t9, GOT_objFindTexture($gp)
 /* 16C0 */ or     $a1, $zero, $zero
 /* 16C4 */ sw     $t6, 0x24($sp)
 /* 16C8 */ lw     $t7, 0x4C($a0)
@@ -1680,7 +1680,7 @@ glabel fruit_func_16A0
 /* 1714 */ lwc1   $f8, 0xC($t0)
 /* 1718 */ sub.s  $f16, $f8, $f10
 /* 171C */ swc1   $f16, 0x10($a0)
-/* 1720 */ lw     $t9, GOT_func_80023A18($gp)
+/* 1720 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 1724 */ jalr   $t9
 /* 1728 */ nop
 /* 172C */ lw     $gp, 0x18($sp)
@@ -1811,7 +1811,7 @@ glabel fruit_func_18C8
 /* 18E8 */ andi   $t7, $t6, 0x2000
 /* 18EC */ beqz   $t7, .L1908
 /* 18F0 */ nop
-/* 18F4 */ lw     $t9, GOT_func_80022338($gp)
+/* 18F4 */ lw     $t9, GOT_objDelete($gp)
 /* 18F8 */ jalr   $t9
 /* 18FC */ nop
 /* 1900 */ b      .L192C

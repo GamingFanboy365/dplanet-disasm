@@ -17,14 +17,14 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import D_8008C950, 0x14
-got_import func_80022338, 0x18
-got_import func_80026128, 0x1C
+got_import objDelete, 0x18
+got_import objSetAttack, 0x1C
 got_import gDLL_partfx, 0x20
 got_import gDLL_amsfx, 0x24
 got_import D_80092A70, 0x28
 got_import D_80092A74, 0x2C
-got_import func_80031700, 0x30
-got_import func_80035000, 0x34
+got_import objSendMessageToAll, 0x30
+got_import objDrawModel, 0x34
 got_import gDLL_expgfx, 0x38
 dll_gp_relocs
     .word CannonBall_control
@@ -114,7 +114,7 @@ glabel CannonBall_control
 /* 0108 */ subu   $t2, $t0, $t1
 /* 010C */ bgez   $t2, .L128
 /* 0110 */ sw     $t2, 0xDC($s0)
-/* 0114 */ lw     $t9, GOT_func_80022338($gp)
+/* 0114 */ lw     $t9, GOT_objDelete($gp)
 /* 0118 */ or     $a0, $s0, $zero
 /* 011C */ jalr   $t9
 /* 0120 */ nop
@@ -126,7 +126,7 @@ glabel CannonBall_control
 /* 0134 */ slti   $at, $t5, 0x10
 /* 0138 */ bnel   $at, $zero, .L15C
 /* 013C */ lw     $t6, 0xE0($s0)
-/* 0140 */ lw     $t9, GOT_func_80026128($gp)
+/* 0140 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0144 */ addiu  $a1, $zero, 0x5
 /* 0148 */ addiu  $a2, $zero, 0x1
 /* 014C */ jalr   $t9
@@ -170,7 +170,7 @@ glabel CannonBall_control
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x28($sp)
 /* 01E8 */ or     $a0, $s0, $zero
-/* 01EC */ lw     $t9, GOT_func_80022338($gp)
+/* 01EC */ lw     $t9, GOT_objDelete($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $t4, 0xE0($s0)
@@ -202,7 +202,7 @@ glabel CannonBall_control
 /* 0260 */ slti   $at, $v1, -0x7FFF
 /* 0264 */ bnez   $at, .L29C
 /* 0268 */ or     $t7, $v0, $zero
-/* 026C */ lw     $t9, GOT_func_80031700($gp)
+/* 026C */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0270 */ sll    $t8, $t7, 16
 /* 0274 */ andi   $t0, $v1, 0xFFFF
 /* 0278 */ or     $v0, $t8, $t0
@@ -246,7 +246,7 @@ glabel CannonBall_print
 /* 02F0 */ lui    $at, 0x3F80
 /* 02F4 */ beql   $t6, $zero, .L318
 /* 02F8 */ lw     $ra, 0x24($sp)
-/* 02FC */ lw     $t9, GOT_func_80035000($gp)
+/* 02FC */ lw     $t9, GOT_objDrawModel($gp)
 /* 0300 */ mtc1   $at, $f18
 /* 0304 */ sw     $t7, 0x10($sp)
 /* 0308 */ jalr   $t9

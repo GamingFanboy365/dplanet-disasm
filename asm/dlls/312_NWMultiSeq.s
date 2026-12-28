@@ -15,12 +15,12 @@ dll_export NWMultiSeq_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031080, 0x24
+got_import objDrawModel, 0x20
+got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
     .word NWMultiSeq_setup
     .word NWMultiSeq_control
@@ -67,7 +67,7 @@ glabel NWMultiSeq_setup
 /* 0068 */ sh     $t8, 0x0($a0)
 /* 006C */ sw     $t9, 0xBC($a0)
 /* 0070 */ sh     $t1, 0xB0($a0)
-/* 0074 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0074 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0078 */ lw     $s4, 0xB8($a0)
 /* 007C */ addiu  $a1, $zero, 0x11
 /* 0080 */ jalr   $t9
@@ -81,7 +81,7 @@ glabel NWMultiSeq_setup
 /* 009C */ lh     $a0, 0x18($s1)
 /* 00A0 */ beql   $s2, $a0, .LCC
 /* 00A4 */ slti   $at, $s0, 0x8
-/* 00A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ beqz   $v0, .LC8
@@ -148,7 +148,7 @@ glabel NWMultiSeq_control
 /* 018C */ lh     $a0, 0x18($t8)
 /* 0190 */ beql   $s3, $a0, .L1C0
 /* 0194 */ addiu  $at, $zero, -0x2
-/* 0198 */ lw     $t9, GOT_func_80014670($gp)
+/* 0198 */ lw     $t9, GOT_bitTableSet($gp)
 /* 019C */ addiu  $a1, $zero, 0x1
 /* 01A0 */ sw     $a3, 0x30($sp)
 /* 01A4 */ jalr   $t9
@@ -208,7 +208,7 @@ glabel NWMultiSeq_control
 /* 026C */ b      .L2D0
 /* 0270 */ sb     $t7, 0x0($s2)
 .L274:
-/* 0274 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0274 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0278 */ sw     $a3, 0x30($sp)
 /* 027C */ jalr   $t9
 /* 0280 */ nop
@@ -242,7 +242,7 @@ glabel NWMultiSeq_control
 /* 02E4 */ lh     $a0, 0x18($s1)
 /* 02E8 */ beql   $s3, $a0, .L320
 /* 02EC */ lw     $ra, 0x2C($sp)
-/* 02F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ bnez   $v0, .L31C
@@ -282,7 +282,7 @@ glabel NWMultiSeq_print
 /* 0364 */ lui    $at, 0x3F80
 /* 0368 */ beql   $t6, $zero, .L38C
 /* 036C */ lw     $ra, 0x24($sp)
-/* 0370 */ lw     $t9, GOT_func_80035000($gp)
+/* 0370 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0374 */ mtc1   $at, $f18
 /* 0378 */ sw     $t7, 0x10($sp)
 /* 037C */ jalr   $t9
@@ -303,7 +303,7 @@ glabel NWMultiSeq_free
 /* 03A8 */ sw     $ra, 0x1C($sp)
 /* 03AC */ sw     $gp, 0x18($sp)
 /* 03B0 */ sw     $a1, 0x24($sp)
-/* 03B4 */ lw     $t9, GOT_func_80031080($gp)
+/* 03B4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03B8 */ addiu  $a1, $zero, 0x11
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
@@ -369,7 +369,7 @@ glabel NWMultiSeq_func_3FC
 /* 048C */ lh     $t4, 0x28($t3)
 /* 0490 */ beql   $a0, $t4, .L4E8
 /* 0494 */ lbu    $t7, 0x1($t0)
-/* 0498 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0498 */ lw     $t9, GOT_bitTableGet($gp)
 /* 049C */ sw     $a1, 0x28($sp)
 /* 04A0 */ sw     $t0, 0x20($sp)
 /* 04A4 */ jalr   $t9

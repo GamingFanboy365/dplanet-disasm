@@ -15,10 +15,10 @@ dll_export ExplodeAnimator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80014670, 0x18
-got_import func_80031080, 0x1C
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import bitTableSet, 0x18
+got_import objRemoveFromGroup, 0x1C
 got_import gDLL_partfx, 0x20
 got_import mathRnd, 0x24
 dll_gp_relocs
@@ -52,7 +52,7 @@ glabel ExplodeAnimator_setup
 /* 0030 */ sw     $a0, 0x28($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
 /* 0038 */ lw     $t6, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_800147EC($gp)
+/* 003C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0040 */ lh     $a0, 0x32($a1)
 /* 0044 */ lw     $v1, 0xB8($t6)
 /* 0048 */ jalr   $t9
@@ -66,7 +66,7 @@ glabel ExplodeAnimator_setup
 .L68:
 /* 0068 */ sb     $zero, 0x2($v1)
 .L6C:
-/* 006C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 006C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0070 */ lw     $a0, 0x28($sp)
 /* 0074 */ addiu  $a1, $zero, 0x1C
 /* 0078 */ jalr   $t9
@@ -92,7 +92,7 @@ glabel ExplodeAnimator_control
 /* 00BC */ bnel   $t7, $zero, .L134
 /* 00C0 */ lw     $ra, 0x1C($sp)
 /* 00C4 */ lw     $v0, 0x4C($a1)
-/* 00C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00CC */ lh     $a0, 0x34($v0)
 /* 00D0 */ sw     $a1, 0x28($sp)
 /* 00D4 */ sw     $v1, 0x24($sp)
@@ -102,7 +102,7 @@ glabel ExplodeAnimator_control
 /* 00E4 */ beqz   $v0, .L130
 /* 00E8 */ lw     $v1, 0x24($sp)
 /* 00EC */ lw     $t8, 0x20($sp)
-/* 00F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 00F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00F4 */ addiu  $a1, $zero, 0x1
 /* 00F8 */ lh     $a0, 0x32($t8)
 /* 00FC */ jalr   $t9
@@ -149,7 +149,7 @@ glabel ExplodeAnimator_free
 /* 0174 */ sw     $ra, 0x1C($sp)
 /* 0178 */ sw     $gp, 0x18($sp)
 /* 017C */ sw     $a1, 0x24($sp)
-/* 0180 */ lw     $t9, GOT_func_80031080($gp)
+/* 0180 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0184 */ addiu  $a1, $zero, 0x1C
 /* 0188 */ jalr   $t9
 /* 018C */ nop

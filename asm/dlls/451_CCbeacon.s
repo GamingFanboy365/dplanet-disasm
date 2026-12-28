@@ -15,12 +15,12 @@ dll_export CCbeacon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
 got_import gDLL_hud, 0x18
-got_import func_80014670, 0x1C
-got_import func_800149AC, 0x20
-got_import func_800348A0, 0x24
+got_import bitTableSet, 0x1C
+got_import bitTableDecrement, 0x20
+got_import objFindTexture, 0x24
 got_import D_8008C958, 0x28
 dll_gp_relocs
     .word CCbeacon_setup
@@ -62,7 +62,7 @@ glabel CCbeacon_setup
 /* 0054 */ sh     $t7, 0x0($a2)
 /* 0058 */ sw     $t8, 0xBC($a2)
 /* 005C */ sh     $t0, 0xB0($a2)
-/* 0060 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0060 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0064 */ lw     $v1, 0xB8($a2)
 /* 0068 */ lh     $a0, 0x1E($a1)
 /* 006C */ jalr   $t9
@@ -231,14 +231,14 @@ glabel CCbeacon_func_234
 /* 0298 */ lbu    $t6, 0x8E($s1)
 /* 029C */ bnel   $s4, $t6, .L2D8
 /* 02A0 */ addiu  $s0, $s0, 0x1
-/* 02A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 02A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A8 */ lh     $a0, 0x1E($s3)
 /* 02AC */ addiu  $a1, $zero, 0x1
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
 /* 02B8 */ lw     $gp, 0x28($sp)
 /* 02BC */ addiu  $a0, $zero, 0x3D5
-/* 02C0 */ lw     $t9, GOT_func_800149AC($gp)
+/* 02C0 */ lw     $t9, GOT_bitTableDecrement($gp)
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x28($sp)
@@ -266,7 +266,7 @@ glabel CCbeacon_func_308
 /* 0314 */ addiu  $sp, $sp, -0x30
 /* 0318 */ sw     $ra, 0x1C($sp)
 /* 031C */ sw     $gp, 0x18($sp)
-/* 0320 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0320 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0324 */ lw     $t6, 0xB8($a0)
 /* 0328 */ or     $a1, $zero, $zero
 /* 032C */ or     $a2, $zero, $zero

@@ -5,13 +5,13 @@
 dll_header 7, 1, 1
 dll_ctor   newlfx_ctor
 dll_dtor   newlfx_dtor
-dll_export newlfx_func_18  # 0
-dll_export newlfx_func_384  # 1
-dll_export newlfx_func_488  # 2
-dll_export newlfx_func_828  # 3
-dll_export newlfx_func_874  # 4
-dll_export newlfx_func_9D8  # 5
-dll_export newlfx_func_BB8  # 6
+dll_export newlfxStart  # 0
+dll_export newlfxReset  # 1
+dll_export newlfxUpdate  # 2
+dll_export newlfxGetList  # 3
+dll_export newlfxGetNearestDistance  # 4
+dll_export newlfxGetPulse  # 5
+dll_export newlfxSetRange  # 6
 dll_header_end
 
 dll_got
@@ -34,21 +34,21 @@ got_import D_80092A70, 0x4C
 got_import D_80092A74, 0x50
 got_import func_80060B20, 0x54
 got_import mmAlloc, 0x58
-got_import func_8001D548, 0x5C
+got_import lightMakeRamp2, 0x5C
 got_import D_80090CA8, 0x60
 dll_gp_relocs
-    .word newlfx_func_18
-    .word newlfx_func_384
-    .word newlfx_func_488
-    .word newlfx_func_828
-    .word newlfx_func_874
-    .word newlfx_func_9D8
-    .word newlfx_func_BB8
-    .word newlfx_func_D44
-    .word newlfx_func_1890
-    .word newlfx_func_1EB0
-    .word newlfx_func_2184
-    .word newlfx_func_21FC
+    .word newlfxStart
+    .word newlfxReset
+    .word newlfxUpdate
+    .word newlfxGetList
+    .word newlfxGetNearestDistance
+    .word newlfxGetPulse
+    .word newlfxSetRange
+    .word newlfxUpdateLights
+    .word newlfxCreate
+    .word newlfxAllocColour
+    .word newlfxFind
+    .word newlfxFree
 dll_data_relocs
 dll_got_end
 
@@ -64,8 +64,9 @@ glabel newlfx_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Starts, changes or ends a light effect by its record.
 # export 0
-glabel newlfx_func_18
+glabel newlfxStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -96,7 +97,7 @@ glabel newlfx_func_18
 /* 0084 */ beql   $a0, $at, .LAC
 /* 0088 */ addiu  $at, $zero, -0x1
 /* 008C */ lw     $t9, GOT_text($gp)
-/* 0090 */ addiu  $t9, $t9, %lo(newlfx_func_2184)
+/* 0090 */ addiu  $t9, $t9, %lo(newlfxFind)
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x28($sp)
@@ -139,7 +140,7 @@ glabel newlfx_func_18
 /* 0128 */ lw     $a2, 0x10($s0)
 /* 012C */ lw     $a3, 0x14($s0)
 /* 0130 */ sb     $t1, 0xD6($s0)
-/* 0134 */ addiu  $t9, $t9, %lo(newlfx_func_1890)
+/* 0134 */ addiu  $t9, $t9, %lo(newlfxCreate)
 /* 0138 */ sw     $s0, 0x14($sp)
 /* 013C */ jalr   $t9
 /* 0140 */ sw     $t0, 0x10($sp)
@@ -176,7 +177,7 @@ glabel newlfx_func_18
 /* 01B4 */ lw     $a2, 0x10($s0)
 /* 01B8 */ lw     $a3, 0x14($s0)
 /* 01BC */ sb     $t1, 0xD6($s0)
-/* 01C0 */ addiu  $t9, $t9, %lo(newlfx_func_1890)
+/* 01C0 */ addiu  $t9, $t9, %lo(newlfxCreate)
 /* 01C4 */ sw     $s0, 0x14($sp)
 /* 01C8 */ jalr   $t9
 /* 01CC */ sw     $t0, 0x10($sp)
@@ -187,7 +188,7 @@ glabel newlfx_func_18
 /* 01DC */ lw     $a1, 0xC($v0)
 /* 01E0 */ lw     $a2, 0x10($v0)
 /* 01E4 */ lw     $a3, 0x14($v0)
-/* 01E8 */ addiu  $t9, $t9, %lo(newlfx_func_1890)
+/* 01E8 */ addiu  $t9, $t9, %lo(newlfxCreate)
 /* 01EC */ sw     $s0, 0x14($sp)
 /* 01F0 */ sw     $t0, 0x10($sp)
 /* 01F4 */ jalr   $t9
@@ -203,7 +204,7 @@ glabel newlfx_func_18
 /* 0218 */ lw     $a1, 0xC($v0)
 /* 021C */ lw     $a2, 0x10($v0)
 /* 0220 */ lw     $a3, 0x14($v0)
-/* 0224 */ addiu  $t9, $t9, %lo(newlfx_func_1890)
+/* 0224 */ addiu  $t9, $t9, %lo(newlfxCreate)
 /* 0228 */ sw     $s0, 0x14($sp)
 /* 022C */ jalr   $t9
 /* 0230 */ sw     $t0, 0x10($sp)
@@ -219,7 +220,7 @@ glabel newlfx_func_18
 /* 0250 */ lw     $a1, 0xC($s0)
 /* 0254 */ lw     $a2, 0x10($s0)
 /* 0258 */ lw     $a3, 0x14($s0)
-/* 025C */ addiu  $t9, $t9, %lo(newlfx_func_1890)
+/* 025C */ addiu  $t9, $t9, %lo(newlfxCreate)
 /* 0260 */ sw     $s0, 0x14($sp)
 /* 0264 */ sw     $t0, 0x10($sp)
 /* 0268 */ jalr   $t9
@@ -231,7 +232,7 @@ glabel newlfx_func_18
 /* 027C */ lw     $a1, 0x18($s0)
 /* 0280 */ lw     $a2, 0x1C($s0)
 /* 0284 */ lw     $a3, 0x20($s0)
-/* 0288 */ addiu  $t9, $t9, %lo(newlfx_func_1890)
+/* 0288 */ addiu  $t9, $t9, %lo(newlfxCreate)
 /* 028C */ sw     $s0, 0x14($sp)
 /* 0290 */ jalr   $t9
 /* 0294 */ sw     $t0, 0x10($sp)
@@ -281,7 +282,7 @@ glabel newlfx_func_18
 /* 0338 */ lw     $ra, 0x2C($sp)
 /* 033C */ lw     $t9, GOT_text($gp)
 /* 0340 */ lhu    $a0, 0x10($s1)
-/* 0344 */ addiu  $t9, $t9, %lo(newlfx_func_21FC)
+/* 0344 */ addiu  $t9, $t9, %lo(newlfxFree)
 /* 0348 */ jalr   $t9
 /* 034C */ nop
 /* 0350 */ lbu    $t1, 0x1B($s1)
@@ -300,8 +301,9 @@ glabel newlfx_func_18
 /* 037C */ jr     $ra
 /* 0380 */ addiu  $sp, $sp, 0x38
 
+# Frees all 30 lights.
 # export 1
-glabel newlfx_func_384
+glabel newlfxReset
 /* 0384 */ lui    $gp, 0x0
 /* 0388 */ ori    $gp, $gp, 0x0
 /* 038C */ nop
@@ -372,8 +374,9 @@ glabel newlfx_func_384
 /* 0480 */ jr     $ra
 /* 0484 */ addiu  $sp, $sp, 0x28
 
+# Per frame: updates the lights and copies them to the list of the core.
 # export 2
-glabel newlfx_func_488
+glabel newlfxUpdate
 /* 0488 */ lui    $gp, 0x0
 /* 048C */ ori    $gp, $gp, 0x0
 /* 0490 */ nop
@@ -391,7 +394,7 @@ glabel newlfx_func_488
 /* 04C0 */ sw     $s0, 0x1C($sp)
 /* 04C4 */ sdc1   $f20, 0x10($sp)
 /* 04C8 */ lw     $t9, GOT_text($gp)
-/* 04CC */ addiu  $t9, $t9, %lo(newlfx_func_D44)
+/* 04CC */ addiu  $t9, $t9, %lo(newlfxUpdateLights)
 /* 04D0 */ jalr   $t9
 /* 04D4 */ nop
 /* 04D8 */ lw     $gp, 0x3C($sp)
@@ -616,8 +619,9 @@ glabel newlfx_func_488
 /* 0820 */ jr     $ra
 /* 0824 */ addiu  $sp, $sp, 0x48
 
+# List and number that newlfxUpdateLights collects, or 0.
 # export 3
-glabel newlfx_func_828
+glabel newlfxGetList
 /* 0828 */ lui    $gp, 0x0
 /* 082C */ ori    $gp, $gp, 0x0
 /* 0830 */ nop
@@ -641,8 +645,9 @@ glabel newlfx_func_828
 /* 086C */ jr     $ra
 /* 0870 */ nop
 
+# Distance on the ground to the nearest light within a range, or -1.
 # export 4
-glabel newlfx_func_874
+glabel newlfxGetNearestDistance
 /* 0874 */ lui    $gp, 0x0
 /* 0878 */ ori    $gp, $gp, 0x0
 /* 087C */ nop
@@ -741,8 +746,9 @@ glabel newlfx_func_874
 /* 09D0 */ jr     $ra
 /* 09D4 */ addiu  $sp, $sp, 0x48
 
+# Brightness of a pulsing light by its number.
 # export 5
-glabel newlfx_func_9D8
+glabel newlfxGetPulse
 /* 09D8 */ lui    $gp, 0x0
 /* 09DC */ ori    $gp, $gp, 0x0
 /* 09E0 */ nop
@@ -879,8 +885,9 @@ glabel newlfx_func_9D8
 /* 0BB0 */ jr     $ra
 /* 0BB4 */ nop
 
+# Sets two brightness values of a light by its number.
 # export 6
-glabel newlfx_func_BB8
+glabel newlfxSetRange
 /* 0BB8 */ lui    $gp, 0x0
 /* 0BBC */ ori    $gp, $gp, 0x0
 /* 0BC0 */ nop
@@ -990,7 +997,8 @@ glabel newlfx_func_BB8
 /* 0D3C */ jr     $ra
 /* 0D40 */ nop
 
-glabel newlfx_func_D44
+# Fades, pulses and moves all 30 lights.
+glabel newlfxUpdateLights
 /* 0D44 */ lui    $gp, 0x0
 /* 0D48 */ ori    $gp, $gp, 0x0
 /* 0D4C */ nop
@@ -1770,7 +1778,8 @@ glabel newlfx_func_D44
 /* 1888 */ jr     $ra
 /* 188C */ addiu  $sp, $sp, 0xA8
 
-glabel newlfx_func_1890
+# Allocates a light in a free place and fills in its record.
+glabel newlfxCreate
 /* 1890 */ lui    $gp, 0x0
 /* 1894 */ ori    $gp, $gp, 0x0
 /* 1898 */ nop
@@ -2119,7 +2128,7 @@ glabel newlfx_func_1890
 /* 1DB8 */ lbu    $a1, 0x16($s0)
 /* 1DBC */ lbu    $a2, 0x17($s0)
 /* 1DC0 */ lbu    $a3, 0x18($s0)
-/* 1DC4 */ lw     $t9, GOT_func_8001D548($gp)
+/* 1DC4 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 1DC8 */ sw     $t0, 0x10($sp)
 /* 1DCC */ lbu    $t1, 0x1A($s0)
 /* 1DD0 */ sw     $zero, 0x1C($sp)
@@ -2141,7 +2150,7 @@ glabel newlfx_func_1890
 /* 1E0C */ lw     $t9, GOT_text($gp)
 /* 1E10 */ addiu  $a1, $s0, 0x15
 /* 1E14 */ addiu  $a2, $zero, 0x2
-/* 1E18 */ addiu  $t9, $t9, %lo(newlfx_func_1EB0)
+/* 1E18 */ addiu  $t9, $t9, %lo(newlfxAllocColour)
 /* 1E1C */ jalr   $t9
 /* 1E20 */ sw     $v1, 0x38($sp)
 /* 1E24 */ lw     $gp, 0x28($sp)
@@ -2156,7 +2165,7 @@ glabel newlfx_func_1890
 /* 1E48 */ sw     $t7, 0x10($sp)
 /* 1E4C */ lbu    $t8, 0x1A($s0)
 /* 1E50 */ sw     $t9, 0x18($sp)
-/* 1E54 */ lw     $t9, GOT_func_8001D548($gp)
+/* 1E54 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 1E58 */ sw     $v1, 0x38($sp)
 /* 1E5C */ sw     $zero, 0x1C($sp)
 /* 1E60 */ jalr   $t9
@@ -2182,7 +2191,8 @@ glabel newlfx_func_1890
 /* 1EA8 */ jr     $ra
 /* 1EAC */ nop
 
-glabel newlfx_func_1EB0
+# Finds a place for a light colour, or one with a like colour to share.
+glabel newlfxAllocColour
 /* 1EB0 */ lui    $gp, 0x0
 /* 1EB4 */ ori    $gp, $gp, 0x0
 /* 1EB8 */ nop
@@ -2377,7 +2387,8 @@ glabel newlfx_func_1EB0
 /* 217C */ jr     $ra
 /* 2180 */ addiu  $sp, $sp, 0x10
 
-glabel newlfx_func_2184
+# Place of a light by its number, or -1.
+glabel newlfxFind
 /* 2184 */ lui    $gp, 0x0
 /* 2188 */ ori    $gp, $gp, 0x0
 /* 218C */ nop
@@ -2413,7 +2424,8 @@ glabel newlfx_func_2184
 /* 21F4 */ jr     $ra
 /* 21F8 */ nop
 
-glabel newlfx_func_21FC
+# Frees a light by its number.
+glabel newlfxFree
 /* 21FC */ lui    $gp, 0x0
 /* 2200 */ ori    $gp, $gp, 0x0
 /* 2204 */ nop

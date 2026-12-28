@@ -17,27 +17,27 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import func_800267A4, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import mathRnd, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031F6C, 0x24
+got_import objDrawModel, 0x20
+got_import objGetAttachPoint, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_80031080, 0x2C
+got_import objRemoveFromGroup, 0x2C
 got_import gDLL_expgfx, 0x30
-got_import func_80023914, 0x34
-got_import func_80032A08, 0x38
+got_import objGetPlayer, 0x34
+got_import objBlinkEyes, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_objfsa, 0x40
 got_import gDLL_amsfx, 0x44
-got_import func_8002635C, 0x48
-got_import func_800233F4, 0x4C
-got_import func_800213EC, 0x50
+got_import objAddHit, 0x48
+got_import objNewPlacement, 0x4C
+got_import objCreate, 0x50
 got_import osTvType, 0x54
-got_import func_80032C0C, 0x58
-got_import func_80023D30, 0x5C
-got_import func_80022338, 0x60
-got_import func_80014670, 0x64
-got_import func_8001125C, 0x68
+got_import objTurnHeadTo, 0x58
+got_import objSetAnim, 0x5C
+got_import objDelete, 0x60
+got_import bitTableSet, 0x64
+got_import joyMaskButtons, 0x68
 got_import gDLL_animseq, 0x6C
 got_import func_8002394C, 0x70
 dll_gp_relocs
@@ -177,7 +177,7 @@ glabel SC_lightfoot_setup
 /* 0194 */ lw     $gp, 0x30($sp)
 .L198:
 /* 0198 */ sh     $zero, 0x26C($s0)
-/* 019C */ lw     $t9, GOT_func_800147EC($gp)
+/* 019C */ lw     $t9, GOT_bitTableGet($gp)
 /* 01A0 */ addiu  $a0, $zero, 0x61C
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
@@ -300,7 +300,7 @@ glabel SC_lightfoot_print
 /* 0340 */ lw     $t8, 0x40($sp)
 /* 0344 */ bnez   $t7, .L470
 /* 0348 */ lui    $at, 0x3F80
-/* 034C */ lw     $t9, GOT_func_80035000($gp)
+/* 034C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0350 */ mtc1   $at, $f4
 /* 0354 */ sw     $t8, 0x10($sp)
 /* 0358 */ sw     $v0, 0x2C($sp)
@@ -315,7 +315,7 @@ glabel SC_lightfoot_print
 /* 037C */ beql   $t0, $zero, .L474
 /* 0380 */ lw     $ra, 0x24($sp)
 /* 0384 */ lw     $t1, GOT_bss($gp)
-/* 0388 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0388 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 038C */ lw     $a2, GOT_bss($gp)
 /* 0390 */ lw     $a3, GOT_bss($gp)
 /* 0394 */ addiu  $t1, $t1, %lo(bss_3C)
@@ -390,7 +390,7 @@ glabel SC_lightfoot_free
 /* 0494 */ sw     $ra, 0x1C($sp)
 /* 0498 */ sw     $gp, 0x18($sp)
 /* 049C */ sw     $a1, 0x2C($sp)
-/* 04A0 */ lw     $t9, GOT_func_80031080($gp)
+/* 04A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 04A4 */ lw     $t6, 0xB8($a0)
 /* 04A8 */ sw     $a0, 0x28($sp)
 /* 04AC */ addiu  $a1, $zero, 0x4
@@ -464,7 +464,7 @@ glabel SC_lightfoot_func_570
 /* 0590 */ sw     $ra, 0x2C($sp)
 /* 0594 */ sw     $gp, 0x28($sp)
 /* 0598 */ sw     $a2, 0x40($sp)
-/* 059C */ lw     $t9, GOT_func_80023914($gp)
+/* 059C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 05A0 */ lw     $a3, 0x3F4($s1)
 /* 05A4 */ jalr   $t9
 /* 05A8 */ sw     $a3, 0x34($sp)
@@ -496,13 +496,13 @@ glabel SC_lightfoot_func_570
 /* 0610 */ add.s  $f6, $f6, $f8
 .L614:
 /* 0614 */ swc1   $f6, 0x2B8($t1)
-/* 0618 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0618 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 061C */ or     $a0, $s0, $zero
 /* 0620 */ addiu  $a1, $s1, 0x3BC
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
 /* 062C */ lw     $gp, 0x28($sp)
-/* 0630 */ lw     $t9, GOT_func_80023914($gp)
+/* 0630 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
 /* 063C */ lw     $gp, 0x28($sp)
@@ -753,13 +753,13 @@ glabel SC_lightfoot_func_704
 /* 09E4 */ addiu  $at, $zero, -0x801
 /* 09E8 */ and    $t3, $s0, $at
 /* 09EC */ sw     $t3, 0x308($s1)
-/* 09F0 */ lw     $t9, GOT_func_80023914($gp)
+/* 09F0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 09F4 */ jalr   $t9
 /* 09F8 */ nop
 /* 09FC */ lw     $gp, 0x30($sp)
 /* 0A00 */ addiu  $t4, $zero, 0x1
 /* 0A04 */ sw     $t4, 0x10($sp)
-/* 0A08 */ lw     $t9, GOT_func_8002635C($gp)
+/* 0A08 */ lw     $t9, GOT_objAddHit($gp)
 /* 0A0C */ or     $a0, $v0, $zero
 /* 0A10 */ or     $a1, $s2, $zero
 /* 0A14 */ addiu  $a2, $zero, 0x18
@@ -806,7 +806,7 @@ glabel SC_lightfoot_func_A74
 /* 0AAC */ sll    $t6, $v0, 1
 /* 0AB0 */ addiu  $a0, $zero, 0x30
 /* 0AB4 */ lw     $t7, GOT_data($gp)
-/* 0AB8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0AB8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0ABC */ addiu  $t7, $t7, %lo(data_BC)
 /* 0AC0 */ addu   $t8, $t6, $t7
 /* 0AC4 */ jalr   $t9
@@ -831,7 +831,7 @@ glabel SC_lightfoot_func_A74
 /* 0B10 */ swc1   $f10, 0xC($v0)
 /* 0B14 */ lwc1   $f16, 0x14($s0)
 /* 0B18 */ swc1   $f16, 0x10($v0)
-/* 0B1C */ lw     $t9, GOT_func_800213EC($gp)
+/* 0B1C */ lw     $t9, GOT_objCreate($gp)
 /* 0B20 */ lw     $t0, 0x30($s0)
 /* 0B24 */ lb     $a2, 0xAC($s0)
 /* 0B28 */ jalr   $t9
@@ -853,7 +853,7 @@ glabel SC_lightfoot_func_A74
 /* 0B64 */ mtc1   $at, $f0
 /* 0B68 */ nop
 .LB6C:
-/* 0B6C */ lw     $t9, GOT_func_80023914($gp)
+/* 0B6C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B70 */ swc1   $f0, 0x2C($sp)
 /* 0B74 */ jalr   $t9
 /* 0B78 */ nop
@@ -912,7 +912,7 @@ glabel SC_lightfoot_func_C08
 /* 0C40 */ lw     $t8, 0x2C8($s0)
 /* 0C44 */ beqz   $t8, .LC64
 /* 0C48 */ sw     $t8, 0x24($sp)
-/* 0C4C */ lw     $t9, GOT_func_80032C0C($gp)
+/* 0C4C */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 0C50 */ or     $a1, $t8, $zero
 /* 0C54 */ addiu  $a2, $t7, 0x3BC
 /* 0C58 */ jalr   $t9
@@ -938,7 +938,7 @@ glabel SC_lightfoot_func_C08
 /* 0CA0 */ andi   $t3, $v0, 0xFFFF
 /* 0CA4 */ lw     $t5, GOT_data($gp)
 /* 0CA8 */ sh     $v0, 0x6($v1)
-/* 0CAC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0CAC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0CB0 */ sll    $t4, $t3, 1
 /* 0CB4 */ addiu  $t5, $t5, %lo(data_8)
 /* 0CB8 */ addu   $t8, $t4, $t5
@@ -1020,7 +1020,7 @@ glabel SC_lightfoot_func_DA0
 /* 0DD4 */ or     $a0, $s0, $zero
 /* 0DD8 */ beqz   $t6, .LE00
 /* 0DDC */ sw     $t6, 0x2C($sp)
-/* 0DE0 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 0DE0 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 0DE4 */ or     $a1, $t6, $zero
 /* 0DE8 */ addiu  $a2, $v0, 0x3BC
 /* 0DEC */ addiu  $a3, $zero, 0x19
@@ -1039,7 +1039,7 @@ glabel SC_lightfoot_func_DA0
 /* 0E18 */ slti   $at, $t0, 0x7FFF
 /* 0E1C */ beqz   $at, .LE54
 /* 0E20 */ sb     $zero, 0x8($v1)
-/* 0E24 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E24 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E28 */ or     $a0, $s0, $zero
 /* 0E2C */ addiu  $a1, $zero, 0x11
 /* 0E30 */ addiu  $a2, $zero, 0x0
@@ -1052,7 +1052,7 @@ glabel SC_lightfoot_func_DA0
 /* 0E4C */ b      .LE80
 /* 0E50 */ lh     $t0, 0x36($sp)
 .LE54:
-/* 0E54 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E54 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E58 */ or     $a0, $s0, $zero
 /* 0E5C */ addiu  $a1, $zero, 0x10
 /* 0E60 */ addiu  $a2, $zero, 0x0
@@ -1189,7 +1189,7 @@ glabel SC_lightfoot_func_F6C
 /* 104C */ nop
 /* 1050 */ bc1f   .L1078
 /* 1054 */ nop
-/* 1058 */ lw     $t9, GOT_func_80022338($gp)
+/* 1058 */ lw     $t9, GOT_objDelete($gp)
 /* 105C */ or     $a0, $s0, $zero
 /* 1060 */ sw     $t0, 0x30($sp)
 /* 1064 */ jalr   $t9
@@ -1360,7 +1360,7 @@ glabel SC_lightfoot_func_F6C
 /* 12C8 */ addiu  $a1, $zero, 0x22
 /* 12CC */ bc1f   .L12F4
 /* 12D0 */ nop
-/* 12D4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 12D4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 12D8 */ or     $a0, $s0, $zero
 /* 12DC */ addiu  $a1, $zero, 0x23
 /* 12E0 */ jalr   $t9
@@ -1369,7 +1369,7 @@ glabel SC_lightfoot_func_F6C
 /* 12EC */ b      .L1310
 /* 12F0 */ lw     $t0, 0x30($sp)
 .L12F4:
-/* 12F4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 12F4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 12F8 */ addiu  $a2, $zero, 0x0
 /* 12FC */ or     $a3, $zero, $zero
 /* 1300 */ jalr   $t9
@@ -1435,7 +1435,7 @@ glabel SC_lightfoot_func_13A4
 /* 13DC */ lw     $v1, 0x3F4($v0)
 /* 13E0 */ beqz   $t6, .L1408
 /* 13E4 */ sw     $t6, 0x28($sp)
-/* 13E8 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 13E8 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 13EC */ or     $a1, $t6, $zero
 /* 13F0 */ addiu  $a2, $v0, 0x3BC
 /* 13F4 */ addiu  $a3, $zero, 0x19
@@ -1477,7 +1477,7 @@ glabel SC_lightfoot_func_13A4
 /* 1474 */ swc1   $f8, 0xC($s0)
 /* 1478 */ lwc1   $f10, 0x10($v0)
 /* 147C */ swc1   $f10, 0x14($s0)
-/* 1480 */ lw     $t9, GOT_func_80014670($gp)
+/* 1480 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1484 */ lh     $a0, 0x1A($v0)
 /* 1488 */ sw     $v0, 0x2C($sp)
 /* 148C */ jalr   $t9
@@ -1485,7 +1485,7 @@ glabel SC_lightfoot_func_13A4
 /* 1494 */ lw     $gp, 0x20($sp)
 /* 1498 */ lw     $v0, 0x2C($sp)
 /* 149C */ or     $a1, $zero, $zero
-/* 14A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 14A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 14A4 */ lh     $a0, 0x30($v0)
 /* 14A8 */ jalr   $t9
 /* 14AC */ nop
@@ -1494,7 +1494,7 @@ glabel SC_lightfoot_func_13A4
 /* 14B8 */ addiu  $v0, $zero, 0x5
 .L14BC:
 /* 14BC */ lw     $t5, GOT_data($gp)
-/* 14C0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 14C0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 14C4 */ or     $a3, $zero, $zero
 /* 14C8 */ addiu  $t5, $t5, %lo(data_34)
 /* 14CC */ addu   $t6, $t4, $t5
@@ -1550,7 +1550,7 @@ glabel SC_lightfoot_func_154C
 /* 1584 */ lw     $t0, 0x3F4($v0)
 /* 1588 */ beqz   $t6, .L15B0
 /* 158C */ sw     $t6, 0x28($sp)
-/* 1590 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 1590 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 1594 */ or     $a1, $t6, $zero
 /* 1598 */ addiu  $a2, $v0, 0x3BC
 /* 159C */ addiu  $a3, $zero, 0x19
@@ -1586,7 +1586,7 @@ glabel SC_lightfoot_func_154C
 /* 160C */ addiu  $a2, $zero, 0x0
 /* 1610 */ swc1   $f6, 0x14($s0)
 /* 1614 */ lhu    $t1, 0x6($t0)
-/* 1618 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1618 */ lw     $t9, GOT_objSetAnim($gp)
 /* 161C */ or     $a3, $zero, $zero
 /* 1620 */ sll    $t2, $t1, 1
 /* 1624 */ addu   $t4, $t2, $t3
@@ -1723,7 +1723,7 @@ glabel SC_lightfoot_func_16A0
 /* 1814 */ addu   $t3, $t2, $at
 /* 1818 */ sh     $t3, 0x0($s0)
 .L181C:
-/* 181C */ lw     $t9, GOT_func_80023D30($gp)
+/* 181C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1820 */ or     $a0, $s0, $zero
 /* 1824 */ addiu  $a1, $zero, 0x23
 /* 1828 */ addiu  $a2, $zero, 0x0
@@ -1773,7 +1773,7 @@ glabel SC_lightfoot_func_1888
 /* 18CC */ beql   $t8, $zero, .L19DC
 /* 18D0 */ or     $v0, $zero, $zero
 .L18D4:
-/* 18D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 18D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 18D8 */ sw     $a1, 0x2C($sp)
 /* 18DC */ sw     $a2, 0x24($sp)
 /* 18E0 */ jalr   $t9
@@ -1883,7 +1883,7 @@ glabel SC_lightfoot_func_19EC
 /* 1A5C */ andi   $t0, $t9, 0x1
 /* 1A60 */ beql   $t0, $zero, .L1B00
 /* 1A64 */ lw     $t6, 0x34($sp)
-/* 1A68 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1A68 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 1A6C */ sw     $v0, 0x28($sp)
 /* 1A70 */ sw     $v1, 0x20($sp)
 /* 1A74 */ jalr   $t9
@@ -1980,7 +1980,7 @@ glabel SC_lightfoot_func_1B8C
 /* 1BBC */ beqz   $t6, .L1D74
 /* 1BC0 */ lw     $a3, 0x3F4($v1)
 /* 1BC4 */ lh     $a0, 0x1C($v0)
-/* 1BC8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1BC8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1BCC */ sw     $a3, 0x24($sp)
 /* 1BD0 */ sw     $a2, 0x30($sp)
 /* 1BD4 */ sw     $a1, 0x34($sp)
@@ -2027,7 +2027,7 @@ glabel SC_lightfoot_func_1B8C
 /* 1C70 */ bnez   $a0, .L1CE0
 /* 1C74 */ sb     $t5, 0x8($a3)
 /* 1C78 */ lw     $t6, 0x2C($sp)
-/* 1C7C */ lw     $t9, GOT_func_80014670($gp)
+/* 1C7C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1C80 */ addiu  $a1, $zero, 0x1
 /* 1C84 */ lh     $a0, 0x1A($t6)
 /* 1C88 */ sw     $a3, 0x24($sp)
@@ -2036,7 +2036,7 @@ glabel SC_lightfoot_func_1B8C
 /* 1C94 */ lw     $gp, 0x18($sp)
 /* 1C98 */ lw     $t7, 0x2C($sp)
 /* 1C9C */ or     $a1, $zero, $zero
-/* 1CA0 */ lw     $t9, GOT_func_80014670($gp)
+/* 1CA0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1CA4 */ lh     $a0, 0x30($t7)
 /* 1CA8 */ jalr   $t9
 /* 1CAC */ nop
@@ -2074,7 +2074,7 @@ glabel SC_lightfoot_func_1B8C
 /* 1D24 */ lw     $t5, 0x2C($sp)
 /* 1D28 */ beql   $t4, $at, .L1D78
 /* 1D2C */ or     $v0, $zero, $zero
-/* 1D30 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1D30 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1D34 */ lh     $a0, 0x30($t5)
 /* 1D38 */ sw     $a1, 0x34($sp)
 /* 1D3C */ jalr   $t9

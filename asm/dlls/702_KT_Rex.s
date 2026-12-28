@@ -19,47 +19,47 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
-got_import func_8002674C, 0x18
-got_import func_8000B030, 0x1C
+got_import objHitsOn, 0x18
+got_import stackAlloc, 0x1C
 got_import gDLL_curves, 0x20
 got_import dllLoad, 0x24
-got_import func_80028D2C, 0x28
-got_import func_80023914, 0x2C
+got_import hitAddExtraObject, 0x28
+got_import objGetPlayer, 0x2C
 got_import sqrtf, 0x30
-got_import func_80032A08, 0x34
-got_import func_80026128, 0x38
+got_import objBlinkEyes, 0x34
+got_import objSetAttack, 0x38
 got_import D_8008C958, 0x3C
-got_import func_80036FBC, 0x40
-got_import func_80035000, 0x44
-got_import func_80031F6C, 0x48
-got_import func_80032170, 0x4C
+got_import objSetNextColour, 0x40
+got_import objDrawModel, 0x44
+got_import objGetAttachPoint, 0x48
+got_import objGetAttachMatrix, 0x4C
 got_import memcpy, 0x50
 got_import mathRnd, 0x54
 got_import mtxfTransformPoint, 0x58
-got_import func_80031080, 0x5C
+got_import objRemoveFromGroup, 0x5C
 got_import func_8000B090, 0x60
 got_import dllFree, 0x64
-got_import func_800147EC, 0x68
+got_import bitTableGet, 0x68
 got_import func_8000B29C, 0x6C
-got_import func_8000B0B0, 0x70
+got_import stackPush, 0x70
 got_import func_8000B2B8, 0x74
-got_import func_8000B124, 0x78
+got_import stackPop, 0x78
 got_import gDLL_amsfx, 0x7C
-got_import func_800013BC, 0x80
-got_import func_80003B70, 0x84
-got_import func_80014670, 0x88
+got_import camEnableShakeOffset, 0x80
+got_import camSetShake, 0x84
+got_import bitTableSet, 0x88
 got_import gDLL_partfx, 0x8C
-got_import func_80025F40, 0x90
+got_import objGetHit, 0x90
 got_import D_80092A70, 0x94
 got_import D_80092A74, 0x98
 got_import gDLL_camcontrol, 0x9C
-got_import func_8003168C, 0xA0
-got_import func_80023D30, 0xA4
+got_import objSendMessage, 0xA0
+got_import objSetAnim, 0xA4
 got_import D_8008C960, 0xA8
-got_import func_8002493C, 0xAC
+got_import objCalcAnimSpeed, 0xAC
 got_import mtxfFromTransform, 0xB0
 got_import gDLL_screenfade, 0xB4
-got_import func_80013FB4, 0xB8
+got_import mainReturnToTitle, 0xB8
 dll_gp_relocs
     .word KT_Rex_func_0
     .word KT_Rex_ctor
@@ -265,7 +265,7 @@ glabel KT_Rex_setup
 /* 0250 */ or     $a0, $s1, $zero
 /* 0254 */ ori    $t5, $t4, 0x88
 /* 0258 */ sb     $t5, 0xAF($s1)
-/* 025C */ lw     $t9, GOT_func_8002674C($gp)
+/* 025C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $v0, 0x64($s1)
@@ -276,7 +276,7 @@ glabel KT_Rex_setup
 /* 027C */ ori    $t7, $t6, 0x810
 /* 0280 */ sw     $t7, 0x30($v0)
 .L284:
-/* 0284 */ lw     $t9, GOT_func_8000B030($gp)
+/* 0284 */ lw     $t9, GOT_stackAlloc($gp)
 /* 0288 */ lw     $s6, 0x3F4($s0)
 /* 028C */ addiu  $a0, $zero, 0x4
 /* 0290 */ jalr   $t9
@@ -416,11 +416,11 @@ glabel KT_Rex_control
 /* 0494 */ addiu  $s2, $s2, %lo(bss_5C)
 /* 0498 */ or     $a0, $s0, $zero
 /* 049C */ sw     $t8, 0x0($s2)
-/* 04A0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 04A0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
 /* 04AC */ lw     $gp, 0x30($sp)
-/* 04B0 */ lw     $t9, GOT_func_80023914($gp)
+/* 04B0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
 /* 04BC */ lw     $gp, 0x30($sp)
@@ -454,7 +454,7 @@ glabel KT_Rex_control
 /* 052C */ swc1   $f0, 0x2B8($s1)
 .L530:
 /* 0530 */ lw     $a1, GOT_bss($gp)
-/* 0534 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0534 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0538 */ or     $a0, $s0, $zero
 /* 053C */ lw     $a1, %lo(bss_58)($a1)
 /* 0540 */ jalr   $t9
@@ -547,7 +547,7 @@ glabel KT_Rex_control
 /* 0698 */ lw     $gp, 0x30($sp)
 /* 069C */ or     $a0, $s0, $zero
 /* 06A0 */ addiu  $a1, $zero, 0x17
-/* 06A4 */ lw     $t9, GOT_func_80026128($gp)
+/* 06A4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 06A8 */ addiu  $a2, $zero, 0x1
 /* 06AC */ addiu  $a3, $zero, -0x1
 /* 06B0 */ jalr   $t9
@@ -657,14 +657,14 @@ glabel KT_Rex_print
 /* 082C */ bltz   $a3, .L81C
 /* 0830 */ nop
 .L834:
-/* 0834 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 0834 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 0838 */ ctc1   $t0, $31
 /* 083C */ andi   $t1, $a3, 0xFF
 /* 0840 */ jalr   $t9
 /* 0844 */ or     $a3, $t1, $zero
 /* 0848 */ lw     $gp, 0x30($sp)
 .L84C:
-/* 084C */ lw     $t9, GOT_func_80035000($gp)
+/* 084C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0850 */ lui    $at, 0x3F80
 /* 0854 */ mtc1   $at, $f8
 /* 0858 */ lw     $t2, 0x98($sp)
@@ -679,7 +679,7 @@ glabel KT_Rex_print
 /* 087C */ or     $a0, $s1, $zero
 /* 0880 */ addiu  $a1, $zero, 0x1
 /* 0884 */ lw     $s2, GOT_bss($gp)
-/* 0888 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0888 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 088C */ sw     $zero, 0x14($sp)
 /* 0890 */ addiu  $s2, $s2, %lo(bss_5C)
 /* 0894 */ lw     $s0, 0x0($s2)
@@ -691,7 +691,7 @@ glabel KT_Rex_print
 /* 08AC */ lw     $gp, 0x30($sp)
 /* 08B0 */ lw     $s0, 0x0($s2)
 /* 08B4 */ or     $a0, $s1, $zero
-/* 08B8 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 08B8 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 08BC */ addiu  $t4, $s0, 0x150
 /* 08C0 */ sw     $t4, 0x10($sp)
 /* 08C4 */ addiu  $a1, $zero, 0x2
@@ -702,7 +702,7 @@ glabel KT_Rex_print
 /* 08D8 */ lw     $gp, 0x30($sp)
 /* 08DC */ lw     $s0, 0x0($s2)
 /* 08E0 */ or     $a0, $s1, $zero
-/* 08E4 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 08E4 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 08E8 */ addiu  $t5, $s0, 0x168
 /* 08EC */ sw     $t5, 0x10($sp)
 /* 08F0 */ addiu  $a1, $zero, 0x3
@@ -713,7 +713,7 @@ glabel KT_Rex_print
 /* 0904 */ lw     $gp, 0x30($sp)
 /* 0908 */ lw     $s0, 0x0($s2)
 /* 090C */ or     $a0, $s1, $zero
-/* 0910 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0910 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0914 */ addiu  $t6, $s0, 0x120
 /* 0918 */ sw     $t6, 0x10($sp)
 /* 091C */ or     $a1, $zero, $zero
@@ -724,7 +724,7 @@ glabel KT_Rex_print
 /* 0930 */ lw     $gp, 0x30($sp)
 /* 0934 */ or     $a0, $s1, $zero
 /* 0938 */ addiu  $a1, $zero, 0x4
-/* 093C */ lw     $t9, GOT_func_80032170($gp)
+/* 093C */ lw     $t9, GOT_objGetAttachMatrix($gp)
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ lw     $gp, 0x30($sp)
@@ -821,7 +821,7 @@ glabel KT_Rex_free
 /* 0AA0 */ lw     $at, GOT_bss($gp)
 /* 0AA4 */ addiu  $a1, $zero, 0x4
 /* 0AA8 */ sw     $t6, 0x0($v0)
-/* 0AAC */ lw     $t9, GOT_func_80031080($gp)
+/* 0AAC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0AB0 */ lw     $t8, 0x3F4($t6)
 /* 0AB4 */ sw     $a0, 0x20($sp)
 /* 0AB8 */ jalr   $t9
@@ -911,7 +911,7 @@ glabel KT_Rex_func_B98
 /* 0BCC */ addiu  $s3, $zero, 0x4
 /* 0BD0 */ addiu  $s1, $s1, %lo(data_D4)
 .LBD4:
-/* 0BD4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0BD4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0BD8 */ lh     $a0, 0x0($s1)
 /* 0BDC */ jalr   $t9
 /* 0BE0 */ nop
@@ -1045,7 +1045,7 @@ glabel KT_Rex_func_D5C
 /* 0DC0 */ addiu  $s0, $s0, 0x1
 /* 0DC4 */ sll    $t9, $s0, 1
 /* 0DC8 */ addu   $t0, $s3, $t9
-/* 0DCC */ lw     $t9, GOT_func_800147EC($gp)
+/* 0DCC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0DD0 */ lh     $a0, 0x0($t0)
 /* 0DD4 */ jalr   $t9
 /* 0DD8 */ nop
@@ -1086,7 +1086,7 @@ glabel KT_Rex_func_E24
 /* 0E54 */ bnez   $v0, .LE78
 /* 0E58 */ lw     $gp, 0x18($sp)
 /* 0E5C */ lw     $t7, GOT_bss($gp)
-/* 0E60 */ lw     $t9, GOT_func_8000B0B0($gp)
+/* 0E60 */ lw     $t9, GOT_stackPush($gp)
 /* 0E64 */ addiu  $a1, $sp, 0x20
 /* 0E68 */ lw     $t7, %lo(bss_5C)($t7)
 /* 0E6C */ jalr   $t9
@@ -1114,7 +1114,7 @@ glabel KT_Rex_func_E88
 /* 0EB8 */ bnez   $v0, .LEDC
 /* 0EBC */ lw     $gp, 0x18($sp)
 /* 0EC0 */ lw     $t7, GOT_bss($gp)
-/* 0EC4 */ lw     $t9, GOT_func_8000B124($gp)
+/* 0EC4 */ lw     $t9, GOT_stackPop($gp)
 /* 0EC8 */ addiu  $a1, $sp, 0x24
 /* 0ECC */ lw     $t7, %lo(bss_5C)($t7)
 /* 0ED0 */ jalr   $t9
@@ -1653,12 +1653,12 @@ glabel KT_Rex_func_12DC
 /* 166C */ jalr   $t9
 /* 1670 */ nop
 /* 1674 */ lw     $gp, 0x38($sp)
-/* 1678 */ lw     $t9, GOT_func_800013BC($gp)
+/* 1678 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 167C */ jalr   $t9
 /* 1680 */ nop
 /* 1684 */ lw     $gp, 0x38($sp)
 /* 1688 */ lwc1   $f10, 0x48($sp)
-/* 168C */ lw     $t9, GOT_func_80003B70($gp)
+/* 168C */ lw     $t9, GOT_camSetShake($gp)
 /* 1690 */ add.s  $f12, $f10, $f10
 /* 1694 */ jalr   $t9
 /* 1698 */ nop
@@ -1735,18 +1735,18 @@ glabel KT_Rex_func_12DC
 /* 17A8 */ nop
 /* 17AC */ bc1fl  .L17F4
 /* 17B0 */ lw     $t4, 0x0($s4)
-/* 17B4 */ lw     $t9, GOT_func_800013BC($gp)
+/* 17B4 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 17B8 */ jalr   $t9
 /* 17BC */ nop
 /* 17C0 */ lw     $gp, 0x38($sp)
 /* 17C4 */ lwc1   $f12, 0x48($sp)
-/* 17C8 */ lw     $t9, GOT_func_80003B70($gp)
+/* 17C8 */ lw     $t9, GOT_camSetShake($gp)
 /* 17CC */ jalr   $t9
 /* 17D0 */ nop
 /* 17D4 */ lw     $gp, 0x38($sp)
 /* 17D8 */ addiu  $a0, $zero, 0x554
 /* 17DC */ addiu  $a1, $zero, 0x1
-/* 17E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 17E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 17E4 */ jalr   $t9
 /* 17E8 */ nop
 /* 17EC */ lw     $gp, 0x38($sp)
@@ -1777,18 +1777,18 @@ glabel KT_Rex_func_12DC
 /* 184C */ bc1fl  .L1898
 /* 1850 */ lw     $t0, 0x0($s4)
 /* 1854 */ add.s  $f6, $f4, $f4
-/* 1858 */ lw     $t9, GOT_func_800013BC($gp)
+/* 1858 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 185C */ jalr   $t9
 /* 1860 */ swc1   $f6, 0x40($sp)
 /* 1864 */ lw     $gp, 0x38($sp)
 /* 1868 */ lwc1   $f12, 0x40($sp)
-/* 186C */ lw     $t9, GOT_func_80003B70($gp)
+/* 186C */ lw     $t9, GOT_camSetShake($gp)
 /* 1870 */ jalr   $t9
 /* 1874 */ nop
 /* 1878 */ lw     $gp, 0x38($sp)
 /* 187C */ addiu  $a0, $zero, 0x554
 /* 1880 */ addiu  $a1, $zero, 0x1
-/* 1884 */ lw     $t9, GOT_func_80014670($gp)
+/* 1884 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1888 */ jalr   $t9
 /* 188C */ nop
 /* 1890 */ lw     $gp, 0x38($sp)
@@ -1818,21 +1818,21 @@ glabel KT_Rex_func_12DC
 /* 18EC */ nop
 /* 18F0 */ bc1fl  .L1944
 /* 18F4 */ lw     $v1, 0x0($s4)
-/* 18F8 */ lw     $t9, GOT_func_800013BC($gp)
+/* 18F8 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 18FC */ jalr   $t9
 /* 1900 */ nop
 /* 1904 */ lw     $gp, 0x38($sp)
 /* 1908 */ lui    $at, 0x4040
 /* 190C */ mtc1   $at, $f16
 /* 1910 */ lwc1   $f18, 0x48($sp)
-/* 1914 */ lw     $t9, GOT_func_80003B70($gp)
+/* 1914 */ lw     $t9, GOT_camSetShake($gp)
 /* 1918 */ mul.s  $f12, $f16, $f18
 /* 191C */ jalr   $t9
 /* 1920 */ nop
 /* 1924 */ lw     $gp, 0x38($sp)
 /* 1928 */ addiu  $a0, $zero, 0x554
 /* 192C */ addiu  $a1, $zero, 0x1
-/* 1930 */ lw     $t9, GOT_func_80014670($gp)
+/* 1930 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1934 */ jalr   $t9
 /* 1938 */ nop
 /* 193C */ lw     $gp, 0x38($sp)
@@ -2276,7 +2276,7 @@ glabel KT_Rex_func_1EF0
 /* 1FBC */ swc1   $f18, 0x3EC($v0)
 /* 1FC0 */ swc1   $f16, 0x3E8($v0)
 .L1FC4:
-/* 1FC4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 1FC4 */ lw     $t9, GOT_objGetHit($gp)
 /* 1FC8 */ addiu  $a1, $sp, 0x54
 /* 1FCC */ addiu  $a2, $sp, 0x5C
 /* 1FD0 */ jalr   $t9
@@ -2535,7 +2535,7 @@ glabel KT_Rex_func_1EF0
 /* 23B8 */ nop
 /* 23BC */ sb     $zero, 0x348($a1)
 .L23C0:
-/* 23C0 */ lw     $t9, GOT_func_8003168C($gp)
+/* 23C0 */ lw     $t9, GOT_objSendMessage($gp)
 /* 23C4 */ lui    $a1, 0xE
 /* 23C8 */ ori    $a1, $a1, 0x1
 /* 23CC */ jalr   $t9
@@ -2561,7 +2561,7 @@ glabel KT_Rex_func_23EC
 /* 2410 */ lb     $t7, 0x272($t6)
 /* 2414 */ beqz   $t7, .L2434
 /* 2418 */ nop
-/* 241C */ lw     $t9, GOT_func_80023D30($gp)
+/* 241C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2420 */ or     $a1, $zero, $zero
 /* 2424 */ addiu  $a2, $zero, 0x0
 /* 2428 */ jalr   $t9
@@ -2603,7 +2603,7 @@ glabel KT_Rex_func_2454
 /* 24AC */ lbu    $t9, 0xFC($t8)
 /* 24B0 */ or     $a3, $zero, $zero
 /* 24B4 */ sll    $t0, $t9, 1
-/* 24B8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 24B8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 24BC */ addu   $t2, $t0, $t1
 /* 24C0 */ lh     $a1, 0x0($t2)
 /* 24C4 */ jalr   $t9
@@ -2687,7 +2687,7 @@ glabel KT_Rex_func_2454
 /* 25F0 */ lw     $gp, 0x20($sp)
 /* 25F4 */ lw     $a2, 0x2C($sp)
 /* 25F8 */ mfc1   $a1, $f0
-/* 25FC */ lw     $t9, GOT_func_8002493C($gp)
+/* 25FC */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 2600 */ or     $a0, $s0, $zero
 /* 2604 */ addiu  $a2, $a2, 0x298
 /* 2608 */ jalr   $t9
@@ -2735,7 +2735,7 @@ glabel KT_Rex_func_2644
 /* 26A8 */ nop
 /* 26AC */ lbu    $t0, 0xFC($v0)
 /* 26B0 */ lw     $t5, GOT_data($gp)
-/* 26B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 26B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 26B8 */ sll    $t1, $t0, 2
 /* 26BC */ addu   $t4, $t1, $t3
 /* 26C0 */ addiu  $t5, $t5, %lo(data_20)
@@ -2888,7 +2888,7 @@ glabel KT_Rex_func_28BC
 /* 28F8 */ andi   $t7, $t6, 0x1
 /* 28FC */ beqz   $t9, .L2958
 /* 2900 */ or     $t0, $t7, $zero
-/* 2904 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2904 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2908 */ or     $a3, $zero, $zero
 /* 290C */ sw     $a0, 0x28($sp)
 /* 2910 */ jalr   $t9
@@ -2964,7 +2964,7 @@ glabel KT_Rex_func_29D0
 /* 2A14 */ or     $a3, $zero, $zero
 /* 2A18 */ lbu    $t9, 0xFD($t8)
 /* 2A1C */ sll    $t0, $t9, 1
-/* 2A20 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2A20 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2A24 */ addu   $t2, $t0, $t1
 /* 2A28 */ lh     $a1, 0x0($t2)
 /* 2A2C */ jalr   $t9
@@ -3039,7 +3039,7 @@ glabel KT_Rex_func_2AF0
 /* 2B34 */ or     $a3, $zero, $zero
 /* 2B38 */ lbu    $t9, 0xFC($t8)
 /* 2B3C */ sll    $t0, $t9, 1
-/* 2B40 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2B40 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2B44 */ addu   $t2, $t0, $t1
 /* 2B48 */ lh     $a1, 0x0($t2)
 /* 2B4C */ jalr   $t9
@@ -3079,7 +3079,7 @@ glabel KT_Rex_func_2BA4
 /* 2BC8 */ lb     $t7, 0x272($t6)
 /* 2BCC */ beqz   $t7, .L2C08
 /* 2BD0 */ nop
-/* 2BD4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2BD4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2BD8 */ addiu  $a1, $zero, 0xB
 /* 2BDC */ addiu  $a2, $zero, 0x0
 /* 2BE0 */ jalr   $t9
@@ -3126,7 +3126,7 @@ glabel KT_Rex_func_2C54
 /* 2C78 */ lb     $t7, 0x272($t6)
 /* 2C7C */ beqz   $t7, .L2CAC
 /* 2C80 */ nop
-/* 2C84 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2C84 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2C88 */ addiu  $a1, $zero, 0xC
 /* 2C8C */ addiu  $a2, $zero, 0x0
 /* 2C90 */ jalr   $t9
@@ -3170,7 +3170,7 @@ glabel KT_Rex_func_2CF8
 /* 2D1C */ lb     $t7, 0x272($t6)
 /* 2D20 */ beqz   $t7, .L2D50
 /* 2D24 */ nop
-/* 2D28 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D28 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D2C */ addiu  $a1, $zero, 0xD
 /* 2D30 */ addiu  $a2, $zero, 0x0
 /* 2D34 */ jalr   $t9
@@ -3226,7 +3226,7 @@ glabel KT_Rex_func_2D98
 /* 2DE8 */ jalr   $t9
 /* 2DEC */ nop
 /* 2DF0 */ lw     $gp, 0x18($sp)
-/* 2DF4 */ lw     $t9, GOT_func_80013FB4($gp)
+/* 2DF4 */ lw     $t9, GOT_mainReturnToTitle($gp)
 /* 2DF8 */ jalr   $t9
 /* 2DFC */ nop
 /* 2E00 */ lw     $v0, 0x20($sp)
@@ -3237,13 +3237,13 @@ glabel KT_Rex_func_2D98
 /* 2E14 */ sb     $t1, 0xAF($v0)
 /* 2E18 */ sb     $zero, 0x33D($a2)
 /* 2E1C */ sb     $zero, 0x25B($a2)
-/* 2E20 */ lw     $t9, GOT_func_80023914($gp)
+/* 2E20 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 2E24 */ jalr   $t9
 /* 2E28 */ nop
 /* 2E2C */ lw     $gp, 0x18($sp)
 /* 2E30 */ or     $a0, $v0, $zero
 /* 2E34 */ lui    $a1, 0xE
-/* 2E38 */ lw     $t9, GOT_func_8003168C($gp)
+/* 2E38 */ lw     $t9, GOT_objSendMessage($gp)
 /* 2E3C */ lw     $a2, 0x20($sp)
 /* 2E40 */ or     $a3, $zero, $zero
 /* 2E44 */ jalr   $t9
@@ -3901,7 +3901,7 @@ glabel KT_Rex_func_3720
 /* 3798 */ addiu  $a0, $zero, 0x572
 /* 379C */ addiu  $t3, $t2, 0x1
 /* 37A0 */ sb     $t3, 0x101($v0)
-/* 37A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 37A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 37A8 */ lw     $t4, 0x0($a3)
 /* 37AC */ jalr   $t9
 /* 37B0 */ lbu    $a1, 0x101($t4)
@@ -4092,7 +4092,7 @@ glabel KT_Rex_func_3828
 /* 3A64 */ lw     $gp, 0x18($sp)
 /* 3A68 */ addiu  $a0, $zero, 0x572
 /* 3A6C */ lw     $t8, GOT_bss($gp)
-/* 3A70 */ lw     $t9, GOT_func_80014670($gp)
+/* 3A70 */ lw     $t9, GOT_bitTableSet($gp)
 /* 3A74 */ lw     $t8, %lo(bss_5C)($t8)
 /* 3A78 */ jalr   $t9
 /* 3A7C */ lbu    $a1, 0x101($t8)

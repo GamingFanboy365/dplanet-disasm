@@ -5,8 +5,8 @@
 dll_header 4, 1, 0
 dll_ctor   dll99_ctor
 dll_dtor   dll99_dtor
-dll_export dll99_func_18  # 0
-dll_export dll99_func_94  # 1
+dll_export cam99Start  # 0
+dll_export cam99Update  # 1
 dll_export dll99_func_1CC  # 2
 dll_export dll99_func_1D8  # 3
 dll_header_end
@@ -16,8 +16,8 @@ got_import mmAlloc, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
 dll_gp_relocs
-    .word dll99_func_18
-    .word dll99_func_94
+    .word cam99Start
+    .word cam99Update
 dll_data_relocs
 dll_got_end
 
@@ -33,8 +33,9 @@ glabel dll99_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Keeps the object to follow.
 # export 0
-glabel dll99_func_18
+glabel cam99Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -69,8 +70,9 @@ glabel dll99_func_18
 /* 008C */ jr     $ra
 /* 0090 */ addiu  $sp, $sp, 0x20
 
+# Per frame: 60 units from the object, 80 up.
 # export 1
-glabel dll99_func_94
+glabel cam99Update
 /* 0094 */ lui    $gp, 0x0
 /* 0098 */ ori    $gp, $gp, 0x0
 /* 009C */ nop

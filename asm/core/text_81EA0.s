@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800812A0
+/* libultra: reads data from the host computer. */
+glabel osReadHost
     /* 81EA0 800812A0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 81EA4 800812A4 3C0E8009 */  lui        $t6, %hi(D_80097F40)
     /* 81EA8 800812A8 8DCE7F40 */  lw         $t6, %lo(D_80097F40)($t6)
@@ -62,7 +63,7 @@ glabel func_800812A0
     /* 81F64 80081364 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 81F68 80081368 03E00008 */  jr         $ra
     /* 81F6C 8008136C 00000000 */   nop
-endlabel func_800812A0
+endlabel osReadHost
 
 /* DKR 73%. */
 glabel rmonPrintf
@@ -75,8 +76,8 @@ glabel rmonPrintf
     /* 81F88 80081388 AFA60028 */  sw         $a2, 0x28($sp)
     /* 81F8C 8008138C 11C00007 */  beqz       $t6, .L800813AC
     /* 81F90 80081390 AFA7002C */   sw        $a3, 0x2C($sp)
-    /* 81F94 80081394 3C048008 */  lui        $a0, %hi(func_80081488)
-    /* 81F98 80081398 24841488 */  addiu      $a0, $a0, %lo(func_80081488)
+    /* 81F94 80081394 3C048008 */  lui        $a0, %hi(isPutString)
+    /* 81F98 80081398 24841488 */  addiu      $a0, $a0, %lo(isPutString)
     /* 81F9C 8008139C 00002825 */  or         $a1, $zero, $zero
     /* 81FA0 800813A0 8FA60020 */  lw         $a2, 0x20($sp)
     /* 81FA4 800813A4 0C020EAC */  jal        _Printf
@@ -88,7 +89,8 @@ glabel rmonPrintf
     /* 81FB8 800813B8 00000000 */   nop
 endlabel rmonPrintf
 
-glabel func_800813BC
+/* libultra: sends a text over the debug port. */
+glabel rdbPutString
     /* 81FBC 800813BC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 81FC0 800813C0 AFB20020 */  sw         $s2, 0x20($sp)
     /* 81FC4 800813C4 AFB1001C */  sw         $s1, 0x1C($sp)
@@ -116,9 +118,10 @@ glabel func_800813BC
     /* 82014 80081414 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 82018 80081418 03E00008 */  jr         $ra
     /* 8201C 8008141C 24020001 */   addiu     $v0, $zero, 0x1
-endlabel func_800813BC
+endlabel rdbPutString
 
-glabel func_80081420
+/* libultra: waits and sends one letter to the debug hardware. */
+glabel isPutChar
     /* 82020 80081420 3C028009 */  lui        $v0, %hi(D_80097F58)
     /* 82024 80081424 8C427F58 */  lw         $v0, %lo(D_80097F58)($v0)
     /* 82028 80081428 AFA40000 */  sw         $a0, 0x0($sp)
@@ -149,9 +152,10 @@ glabel func_80081420
     /* 8207C 8008147C 8DEF7F54 */  lw         $t7, %lo(D_80097F54)($t7)
     /* 82080 80081480 03E00008 */  jr         $ra
     /* 82084 80081484 ADE40000 */   sw        $a0, 0x0($t7)
-endlabel func_80081420
+endlabel isPutChar
 
-glabel func_80081488
+/* libultra: sends a text with tabs to the debug hardware. */
+glabel isPutString
     /* 82088 80081488 27BDFF48 */  addiu      $sp, $sp, -0xB8
     /* 8208C 8008148C 27A90028 */  addiu      $t1, $sp, 0x28
     /* 82090 80081490 AFBF001C */  sw         $ra, 0x1C($sp)
@@ -207,13 +211,13 @@ glabel func_80081488
     /* 8213C 8008153C 00E92023 */   subu      $a0, $a3, $t1
     /* 82140 80081540 2484FFFF */  addiu      $a0, $a0, -0x1
     /* 82144 80081544 309800FF */  andi       $t8, $a0, 0xFF
-    /* 82148 80081548 0C020508 */  jal        func_80081420
+    /* 82148 80081548 0C020508 */  jal        isPutChar
     /* 8214C 8008154C 03002025 */   or        $a0, $t8, $zero
     /* 82150 80081550 50E90007 */  beql       $a3, $t1, .L80081570
     /* 82154 80081554 01203825 */   or        $a3, $t1, $zero
     /* 82158 80081558 90A40000 */  lbu        $a0, 0x0($a1)
   .L8008155C:
-    /* 8215C 8008155C 0C020508 */  jal        func_80081420
+    /* 8215C 8008155C 0C020508 */  jal        isPutChar
     /* 82160 80081560 24A50001 */   addiu     $a1, $a1, 0x1
     /* 82164 80081564 54A7FFFD */  bnel       $a1, $a3, .L8008155C
     /* 82168 80081568 90A40000 */   lbu       $a0, 0x0($a1)
@@ -230,13 +234,13 @@ glabel func_80081488
     /* 8218C 8008158C 2484FFFF */  addiu      $a0, $a0, -0x1
     /* 82190 80081590 309900FF */  andi       $t9, $a0, 0xFF
     /* 82194 80081594 03202025 */  or         $a0, $t9, $zero
-    /* 82198 80081598 0C020508 */  jal        func_80081420
+    /* 82198 80081598 0C020508 */  jal        isPutChar
     /* 8219C 8008159C 01202825 */   or        $a1, $t1, $zero
     /* 821A0 800815A0 50E90007 */  beql       $a3, $t1, .L800815C0
     /* 821A4 800815A4 8FBF001C */   lw        $ra, 0x1C($sp)
     /* 821A8 800815A8 90A40000 */  lbu        $a0, 0x0($a1)
   .L800815AC:
-    /* 821AC 800815AC 0C020508 */  jal        func_80081420
+    /* 821AC 800815AC 0C020508 */  jal        isPutChar
     /* 821B0 800815B0 24A50001 */   addiu     $a1, $a1, 0x1
     /* 821B4 800815B4 54A7FFFD */  bnel       $a1, $a3, .L800815AC
     /* 821B8 800815B8 90A40000 */   lbu       $a0, 0x0($a1)
@@ -248,9 +252,10 @@ glabel func_80081488
     /* 821C8 800815C8 27BD00B8 */  addiu      $sp, $sp, 0xB8
     /* 821CC 800815CC 03E00008 */  jr         $ra
     /* 821D0 800815D0 24020001 */   addiu     $v0, $zero, 0x1
-endlabel func_80081488
+endlabel isPutString
 
-glabel func_800815D4
+/* libultra: formatted debug text; most calls in the game are for sounds. */
+glabel osSyncPrintf
     /* 821D4 800815D4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 821D8 800815D8 3C0E800D */  lui        $t6, %hi(D_800CD320)
     /* 821DC 800815DC 8DCED320 */  lw         $t6, %lo(D_800CD320)($t6)
@@ -260,8 +265,8 @@ glabel func_800815D4
     /* 821EC 800815EC AFA60028 */  sw         $a2, 0x28($sp)
     /* 821F0 800815F0 11C00009 */  beqz       $t6, .L80081618
     /* 821F4 800815F4 AFA7002C */   sw        $a3, 0x2C($sp)
-    /* 821F8 800815F8 3C048008 */  lui        $a0, %hi(func_80081488)
-    /* 821FC 800815FC 24841488 */  addiu      $a0, $a0, %lo(func_80081488)
+    /* 821F8 800815F8 3C048008 */  lui        $a0, %hi(isPutString)
+    /* 821FC 800815FC 24841488 */  addiu      $a0, $a0, %lo(isPutString)
     /* 82200 80081600 00002825 */  or         $a1, $zero, $zero
     /* 82204 80081604 8FA60020 */  lw         $a2, 0x20($sp)
     /* 82208 80081608 0C020EAC */  jal        _Printf
@@ -269,8 +274,8 @@ glabel func_800815D4
     /* 82210 80081610 10000008 */  b          .L80081634
     /* 82214 80081614 8FBF0014 */   lw        $ra, 0x14($sp)
   .L80081618:
-    /* 82218 80081618 3C048008 */  lui        $a0, %hi(func_800813BC)
-    /* 8221C 8008161C 248413BC */  addiu      $a0, $a0, %lo(func_800813BC)
+    /* 82218 80081618 3C048008 */  lui        $a0, %hi(rdbPutString)
+    /* 8221C 8008161C 248413BC */  addiu      $a0, $a0, %lo(rdbPutString)
     /* 82220 80081620 00002825 */  or         $a1, $zero, $zero
     /* 82224 80081624 8FA60020 */  lw         $a2, 0x20($sp)
     /* 82228 80081628 0C020EAC */  jal        _Printf
@@ -280,7 +285,7 @@ glabel func_800815D4
     /* 82234 80081634 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 82238 80081638 03E00008 */  jr         $ra
     /* 8223C 8008163C 00000000 */   nop
-endlabel func_800815D4
+endlabel osSyncPrintf
 
 /* Handwritten function */
 

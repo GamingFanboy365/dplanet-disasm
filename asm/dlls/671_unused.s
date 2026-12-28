@@ -15,17 +15,17 @@ dll_export dll671_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableSet, 0x10
+got_import bitTableGet, 0x14
 got_import mmAlloc, 0x18
 got_import bcopy, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 got_import mmFree, 0x28
-got_import func_800032C4, 0x2C
-got_import func_80041328, 0x30
-got_import func_8003E18C, 0x34
-got_import func_800418E8, 0x38
+got_import camPushTransform, 0x2C
+got_import dlSetPrimColour, 0x30
+got_import texSetup, 0x34
+got_import dlTriangles, 0x38
 dll_gp_relocs
     .word dll671_setup
     .word dll671_control
@@ -97,14 +97,14 @@ glabel dll671_setup
 /* 00B8 */ bnez   $at, .L8C
 /* 00BC */ addiu  $a2, $a2, 0x4
 .LC0:
-/* 00C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 00C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00C4 */ lh     $a0, 0x3E($s1)
 /* 00C8 */ addiu  $a1, $zero, 0x1
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x28($sp)
 .LD8:
-/* 00D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00DC */ lh     $a0, 0x3E($s1)
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
@@ -190,7 +190,7 @@ glabel dll671_control
 /* 0208 */ lw     $ra, 0x24($sp)
 /* 020C */ bnel   $v0, $zero, .L250
 /* 0210 */ addiu  $at, $zero, 0x1
-/* 0214 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0214 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0218 */ lh     $a0, 0x40($t0)
 /* 021C */ sw     $t0, 0x38($sp)
 /* 0220 */ jalr   $t9
@@ -318,7 +318,7 @@ glabel dll671_print
 /* 03D8 */ or     $a0, $s2, $zero
 /* 03DC */ beqz   $t6, .L408
 /* 03E0 */ or     $a1, $s4, $zero
-/* 03E4 */ lw     $t9, GOT_func_80035000($gp)
+/* 03E4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03E8 */ lui    $at, 0x3F80
 /* 03EC */ mtc1   $at, $f4
 /* 03F0 */ lw     $t7, 0x50($sp)
@@ -705,7 +705,7 @@ glabel dll671_func_93C
 /* 0960 */ sw     $gp, 0x28($sp)
 /* 0964 */ sw     $a0, 0x30($sp)
 /* 0968 */ sw     $a3, 0x3C($sp)
-/* 096C */ lw     $t9, GOT_func_800032C4($gp)
+/* 096C */ lw     $t9, GOT_camPushTransform($gp)
 /* 0970 */ mtc1   $zero, $f4
 /* 0974 */ or     $a0, $s0, $zero
 /* 0978 */ lw     $a1, 0x38($sp)
@@ -716,7 +716,7 @@ glabel dll671_func_93C
 /* 098C */ lw     $gp, 0x28($sp)
 /* 0990 */ lbu    $t6, 0x43($sp)
 /* 0994 */ or     $a0, $s0, $zero
-/* 0998 */ lw     $t9, GOT_func_80041328($gp)
+/* 0998 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 099C */ addiu  $a1, $zero, 0xFF
 /* 09A0 */ addiu  $a2, $zero, 0xFF
 /* 09A4 */ addiu  $a3, $zero, 0xFF
@@ -725,7 +725,7 @@ glabel dll671_func_93C
 /* 09B0 */ lw     $gp, 0x28($sp)
 /* 09B4 */ lui    $a3, 0x8000
 /* 09B8 */ addiu  $t7, $zero, 0x1
-/* 09BC */ lw     $t9, GOT_func_8003E18C($gp)
+/* 09BC */ lw     $t9, GOT_texSetup($gp)
 /* 09C0 */ sw     $t7, 0x18($sp)
 /* 09C4 */ ori    $a3, $a3, 0x12
 /* 09C8 */ or     $a0, $s0, $zero
@@ -752,7 +752,7 @@ glabel dll671_func_93C
 /* 0A1C */ lui    $at, 0x8000
 /* 0A20 */ addu   $t7, $t6, $at
 /* 0A24 */ sw     $t7, 0x4($v1)
-/* 0A28 */ lw     $t9, GOT_func_800418E8($gp)
+/* 0A28 */ lw     $t9, GOT_dlTriangles($gp)
 /* 0A2C */ or     $a0, $s0, $zero
 /* 0A30 */ addiu  $a1, $t0, 0x8
 /* 0A34 */ jalr   $t9

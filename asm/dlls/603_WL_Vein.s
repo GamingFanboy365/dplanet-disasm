@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80023914, 0x14
+got_import objGetPlayer, 0x14
 got_import sqrtf, 0x18
 got_import dllLoad, 0x1C
 got_import dllFree, 0x20
@@ -109,7 +109,7 @@ glabel WL_Vein_control
 /* 0104 */ sw     $ra, 0x2C($sp)
 /* 0108 */ sw     $gp, 0x28($sp)
 /* 010C */ sw     $s0, 0x20($sp)
-/* 0110 */ lw     $t9, GOT_func_80023914($gp)
+/* 0110 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0114 */ lw     $s0, 0xB8($s1)
 /* 0118 */ jalr   $t9
 /* 011C */ nop

@@ -15,15 +15,15 @@ dll_export WCFloorTile_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
 got_import D_8008C958, 0x18
 got_import mathRnd, 0x1C
 got_import func_800267A4, 0x20
-got_import func_8002674C, 0x24
-got_import func_80035000, 0x28
+got_import objHitsOn, 0x24
+got_import objDrawModel, 0x28
 got_import func_80058F50, 0x2C
-got_import func_80059038, 0x30
+got_import hitLinesEnable, 0x30
 dll_gp_relocs
     .word WCFloorTile_control
     .word WCFloorTile_print
@@ -71,7 +71,7 @@ glabel WCFloorTile_control
 /* 0068 */ sw     $ra, 0x34($sp)
 /* 006C */ sw     $gp, 0x30($sp)
 /* 0070 */ sw     $s1, 0x2C($sp)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ lw     $t6, 0x4C($s0)
 /* 007C */ lw     $s1, 0xB8($s0)
 /* 0080 */ addiu  $a0, $zero, 0x338
@@ -146,7 +146,7 @@ glabel WCFloorTile_control
 /* 0184 */ b      .L480
 /* 0188 */ nop
 .L18C:
-/* 018C */ lw     $t9, GOT_func_800147EC($gp)
+/* 018C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0190 */ addiu  $a0, $zero, 0x265
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
@@ -344,7 +344,7 @@ glabel WCFloorTile_control
 /* 0460 */ nop
 .L464:
 /* 0464 */ sb     $t5, 0x36($s0)
-/* 0468 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0468 */ lw     $t9, GOT_objHitsOn($gp)
 /* 046C */ ctc1   $t4, $31
 /* 0470 */ or     $a0, $s0, $zero
 /* 0474 */ jalr   $t9
@@ -383,7 +383,7 @@ glabel WCFloorTile_print
 /* 04DC */ lui    $at, 0x3F80
 /* 04E0 */ beql   $t6, $zero, .L504
 /* 04E4 */ lw     $ra, 0x24($sp)
-/* 04E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04EC */ mtc1   $at, $f18
 /* 04F0 */ sw     $t7, 0x10($sp)
 /* 04F4 */ jalr   $t9
@@ -448,7 +448,7 @@ glabel WCFloorTile_func_544
 /* 05AC */ bnez   $v0, .L5E8
 /* 05B0 */ lw     $gp, 0x18($sp)
 /* 05B4 */ lbu    $a2, 0x7($s0)
-/* 05B8 */ lw     $t9, GOT_func_80059038($gp)
+/* 05B8 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 05BC */ lw     $t2, 0x24($sp)
 /* 05C0 */ lw     $t3, 0x28($sp)
 /* 05C4 */ andi   $t4, $a2, 0x1

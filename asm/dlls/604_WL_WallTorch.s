@@ -17,27 +17,27 @@ dll_header_end
 dll_got
 got_import dllLoad, 0x10
 got_import dllFree, 0x14
-got_import func_80023914, 0x18
-got_import func_8001621C, 0x1C
+got_import objGetPlayer, 0x18
+got_import vec3fDistance, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_800233F4, 0x24
-got_import func_800213EC, 0x28
-got_import func_80022338, 0x2C
-got_import func_80025F40, 0x30
+got_import objNewPlacement, 0x24
+got_import objCreate, 0x28
+got_import objDelete, 0x2C
+got_import objGetHit, 0x30
 got_import gDLL_partfx, 0x34
-got_import func_800147EC, 0x38
-got_import func_80014670, 0x3C
+got_import bitTableGet, 0x38
+got_import bitTableSet, 0x3C
 got_import gDLL_modgfx, 0x40
 got_import gDLL_expgfx, 0x44
-got_import func_80035000, 0x48
+got_import objDrawModel, 0x48
 got_import D_80092A70, 0x4C
 got_import D_80092A74, 0x50
-got_import func_80002D14, 0x54
-got_import func_80002E94, 0x58
-got_import func_8005DD4C, 0x5C
-got_import func_800036A4, 0x60
+got_import camProject, 0x54
+got_import camToScreen, 0x58
+got_import viReadDepth, 0x5C
+got_import camGetDirectionFrom, 0x60
 got_import D_8008C950, 0x64
-got_import func_8005DE94, 0x68
+got_import viIsOnScreen, 0x68
 got_import mathRnd, 0x6C
 dll_gp_relocs
     .word WL_WallTorch_setup
@@ -165,14 +165,14 @@ glabel WL_WallTorch_control
 /* 018C */ sw     $ra, 0x34($sp)
 /* 0190 */ sw     $gp, 0x30($sp)
 /* 0194 */ sw     $s1, 0x2C($sp)
-/* 0198 */ lw     $t9, GOT_func_80023914($gp)
+/* 0198 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 019C */ lw     $s1, 0xB8($s0)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x30($sp)
 /* 01AC */ addiu  $a0, $v0, 0x18
 /* 01B0 */ addiu  $a1, $s0, 0x18
-/* 01B4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 01B4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $a0, 0x4($s1)
@@ -257,7 +257,7 @@ glabel WL_WallTorch_control
 /* 02E8 */ lw     $t5, 0x0($s1)
 /* 02EC */ bnel   $t5, $zero, .L36C
 /* 02F0 */ mtc1   $at, $f4
-/* 02F4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 02F4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 02F8 */ addiu  $a0, $zero, 0x28
 /* 02FC */ addiu  $a1, $zero, 0x263
 /* 0300 */ jalr   $t9
@@ -277,7 +277,7 @@ glabel WL_WallTorch_control
 /* 0338 */ sh     $t7, 0x1E($v0)
 /* 033C */ sh     $t8, 0x22($v0)
 /* 0340 */ swc1   $f18, 0x10($v0)
-/* 0344 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0344 */ lw     $t9, GOT_objCreate($gp)
 /* 0348 */ lw     $t0, 0x30($s0)
 /* 034C */ lb     $a2, 0xAC($s0)
 /* 0350 */ addiu  $a3, $zero, -0x1
@@ -296,7 +296,7 @@ glabel WL_WallTorch_control
 /* 0380 */ lw     $a0, 0x0($s1)
 /* 0384 */ beql   $a0, $zero, .L6AC
 /* 0388 */ lw     $ra, 0x34($sp)
-/* 038C */ lw     $t9, GOT_func_80022338($gp)
+/* 038C */ lw     $t9, GOT_objDelete($gp)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x30($sp)
@@ -312,7 +312,7 @@ glabel WL_WallTorch_control
 /* 03BC */ or     $a2, $zero, $zero
 /* 03C0 */ or     $a3, $zero, $zero
 /* 03C4 */ sb     $t1, 0xD($s1)
-/* 03C8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 03C8 */ lw     $t9, GOT_objGetHit($gp)
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
 /* 03D4 */ beqz   $v0, .L3EC
@@ -403,12 +403,12 @@ glabel WL_WallTorch_control
 /* 051C */ addiu  $at, $zero, -0x1
 /* 0520 */ beql   $a0, $at, .L558
 /* 0524 */ lw     $t7, 0x0($s1)
-/* 0528 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0528 */ lw     $t9, GOT_bitTableGet($gp)
 /* 052C */ jalr   $t9
 /* 0530 */ nop
 /* 0534 */ bnez   $v0, .L554
 /* 0538 */ lw     $gp, 0x30($sp)
-/* 053C */ lw     $t9, GOT_func_80014670($gp)
+/* 053C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0540 */ lw     $a0, 0x10($s1)
 /* 0544 */ addiu  $a1, $zero, 0x1
 /* 0548 */ jalr   $t9
@@ -422,7 +422,7 @@ glabel WL_WallTorch_control
 /* 0560 */ sb     $t5, 0xC($s1)
 /* 0564 */ bnez   $t7, .L6A8
 /* 0568 */ sh     $t6, 0x8($s1)
-/* 056C */ lw     $t9, GOT_func_800233F4($gp)
+/* 056C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0570 */ addiu  $a0, $zero, 0x28
 /* 0574 */ addiu  $a1, $zero, 0x263
 /* 0578 */ jalr   $t9
@@ -442,7 +442,7 @@ glabel WL_WallTorch_control
 /* 05B0 */ sh     $t0, 0x1E($v0)
 /* 05B4 */ sh     $t1, 0x22($v0)
 /* 05B8 */ swc1   $f16, 0x10($v0)
-/* 05BC */ lw     $t9, GOT_func_800213EC($gp)
+/* 05BC */ lw     $t9, GOT_objCreate($gp)
 /* 05C0 */ lw     $t2, 0x30($s0)
 /* 05C4 */ lb     $a2, 0xAC($s0)
 /* 05C8 */ addiu  $a3, $zero, -0x1
@@ -484,12 +484,12 @@ glabel WL_WallTorch_control
 /* 0650 */ lw     $gp, 0x30($sp)
 /* 0654 */ beql   $a0, $at, .L68C
 /* 0658 */ lw     $a0, 0x0($s1)
-/* 065C */ lw     $t9, GOT_func_800147EC($gp)
+/* 065C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ beqz   $v0, .L688
 /* 066C */ lw     $gp, 0x30($sp)
-/* 0670 */ lw     $t9, GOT_func_80014670($gp)
+/* 0670 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0674 */ lw     $a0, 0x10($s1)
 /* 0678 */ or     $a1, $zero, $zero
 /* 067C */ jalr   $t9
@@ -500,7 +500,7 @@ glabel WL_WallTorch_control
 .L68C:
 /* 068C */ beql   $a0, $zero, .L6AC
 /* 0690 */ lw     $ra, 0x34($sp)
-/* 0694 */ lw     $t9, GOT_func_80022338($gp)
+/* 0694 */ lw     $t9, GOT_objDelete($gp)
 /* 0698 */ jalr   $t9
 /* 069C */ nop
 /* 06A0 */ lw     $gp, 0x30($sp)
@@ -538,7 +538,7 @@ glabel WL_WallTorch_print
 /* 0700 */ b      .L93C
 /* 0704 */ sh     $zero, 0x8($s1)
 .L708:
-/* 0708 */ lw     $t9, GOT_func_80035000($gp)
+/* 0708 */ lw     $t9, GOT_objDrawModel($gp)
 /* 070C */ mtc1   $at, $f4
 /* 0710 */ or     $a0, $s0, $zero
 /* 0714 */ sw     $t7, 0x10($sp)
@@ -559,7 +559,7 @@ glabel WL_WallTorch_print
 /* 0750 */ lwc1   $f16, 0x0($at)
 /* 0754 */ sw     $t9, 0x10($sp)
 /* 0758 */ sub.s  $f12, $f6, $f8
-/* 075C */ lw     $t9, GOT_func_80002D14($gp)
+/* 075C */ lw     $t9, GOT_camProject($gp)
 /* 0760 */ addiu  $t0, $sp, 0x6C
 /* 0764 */ sub.s  $f0, $f10, $f16
 /* 0768 */ sw     $t0, 0x14($sp)
@@ -571,7 +571,7 @@ glabel WL_WallTorch_print
 /* 0780 */ lw     $gp, 0x28($sp)
 /* 0784 */ addiu  $t1, $sp, 0x58
 /* 0788 */ sw     $t1, 0x10($sp)
-/* 078C */ lw     $t9, GOT_func_80002E94($gp)
+/* 078C */ lw     $t9, GOT_camToScreen($gp)
 /* 0790 */ lwc1   $f12, 0x74($sp)
 /* 0794 */ lwc1   $f14, 0x70($sp)
 /* 0798 */ lw     $a2, 0x6C($sp)
@@ -581,14 +581,14 @@ glabel WL_WallTorch_print
 /* 07A8 */ lw     $gp, 0x28($sp)
 /* 07AC */ lw     $a0, 0x5C($sp)
 /* 07B0 */ lw     $a1, 0x58($sp)
-/* 07B4 */ lw     $t9, GOT_func_8005DD4C($gp)
+/* 07B4 */ lw     $t9, GOT_viReadDepth($gp)
 /* 07B8 */ or     $a2, $s0, $zero
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
 /* 07C4 */ lw     $gp, 0x28($sp)
 /* 07C8 */ sw     $v0, 0x50($sp)
 /* 07CC */ lw     $a2, 0x14($s0)
-/* 07D0 */ lw     $t9, GOT_func_800036A4($gp)
+/* 07D0 */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 07D4 */ lwc1   $f14, 0x10($s0)
 /* 07D8 */ lwc1   $f12, 0xC($s0)
 /* 07DC */ addiu  $t2, $sp, 0x64
@@ -607,7 +607,7 @@ glabel WL_WallTorch_print
 /* 0810 */ lw     $gp, 0x28($sp)
 /* 0814 */ mul.s  $f8, $f6, $f0
 /* 0818 */ lwc1   $f12, 0x80($sp)
-/* 081C */ lw     $t9, GOT_func_80002D14($gp)
+/* 081C */ lw     $t9, GOT_camProject($gp)
 /* 0820 */ mul.s  $f16, $f10, $f0
 /* 0824 */ lwc1   $f14, 0x7C($sp)
 /* 0828 */ addiu  $t4, $sp, 0x70
@@ -623,7 +623,7 @@ glabel WL_WallTorch_print
 /* 0850 */ lw     $gp, 0x28($sp)
 /* 0854 */ addiu  $t6, $sp, 0x54
 /* 0858 */ sw     $t6, 0x14($sp)
-/* 085C */ lw     $t9, GOT_func_80002E94($gp)
+/* 085C */ lw     $t9, GOT_camToScreen($gp)
 /* 0860 */ lwc1   $f12, 0x74($sp)
 /* 0864 */ lwc1   $f14, 0x70($sp)
 /* 0868 */ lw     $a2, 0x6C($sp)
@@ -640,7 +640,7 @@ glabel WL_WallTorch_print
 /* 0894 */ b      .L93C
 /* 0898 */ sh     $t8, 0x8($s1)
 .L89C:
-/* 089C */ lw     $t9, GOT_func_8005DE94($gp)
+/* 089C */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 08A0 */ lw     $a0, 0x5C($sp)
 /* 08A4 */ lw     $a1, 0x58($sp)
 /* 08A8 */ jalr   $t9
@@ -721,7 +721,7 @@ glabel WL_WallTorch_free
 /* 09B8 */ lw     $a0, 0x0($v0)
 /* 09BC */ beql   $a0, $zero, .L9E0
 /* 09C0 */ lbu    $t1, 0xA($v0)
-/* 09C4 */ lw     $t9, GOT_func_80022338($gp)
+/* 09C4 */ lw     $t9, GOT_objDelete($gp)
 /* 09C8 */ sw     $v0, 0x24($sp)
 /* 09CC */ jalr   $t9
 /* 09D0 */ nop

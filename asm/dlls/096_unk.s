@@ -5,40 +5,40 @@
 dll_header 4, 1, 0
 dll_ctor   dll96_ctor
 dll_dtor   dll96_dtor
-dll_export dll96_func_18  # 0
-dll_export dll96_func_4BC  # 1
-dll_export dll96_func_93C  # 2
+dll_export cam96Start  # 0
+dll_export cam96Update  # 1
+dll_export cam96End  # 2
 dll_export dll96_func_990  # 3
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
 got_import gDLL_camcontrol, 0x14
-got_import func_80004C5C, 0x18
-got_import func_80004CE8, 0x1C
+got_import curveEvalHermite, 0x18
+got_import curveCoefHermite, 0x1C
 got_import sqrtf, 0x20
 got_import sinCosF_A, 0x24
 got_import sinCosF_B, 0x28
-got_import func_80005094, 0x2C
+got_import curveMoveInit, 0x2C
 got_import arctan2f, 0x30
-got_import func_800053B0, 0x34
-got_import func_80023914, 0x38
+got_import curveMoveAdvance, 0x34
+got_import objGetPlayer, 0x38
 got_import mmFree, 0x3C
 got_import joyClampStickX, 0x40
 got_import joyClampStickY, 0x44
 got_import D_8008C950, 0x48
-got_import func_80053438, 0x4C
-got_import func_80053750, 0x50
-got_import func_8005509C, 0x54
+got_import geomBoxOfSpheres, 0x4C
+got_import hitTrackCollect, 0x50
+got_import hitTrackMoveSpheres, 0x54
 dll_gp_relocs
-    .word dll96_func_18
-    .word dll96_func_4BC
-    .word dll96_func_93C
+    .word cam96Start
+    .word cam96Update
+    .word cam96End
     .word dll96_func_990
-    .word dll96_func_9C4
-    .word dll96_func_CE0
-    .word dll96_func_E60
-    .word dll96_func_137C
+    .word cam96FlyIn
+    .word cam96Turn
+    .word cam96StartReturn
+    .word cam96StartFlyBack
 dll_data_relocs
 dll_got_end
 
@@ -54,8 +54,9 @@ glabel dll96_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Works out a flight to the eyes of the player.
 # export 0
-glabel dll96_func_18
+glabel cam96Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -119,9 +120,9 @@ glabel dll96_func_18
 /* 0100 */ cvt.s.w $f6, $f4
 /* 0104 */ lw     $a1, 0x0($s0)
 /* 0108 */ addiu  $t9, $zero, 0x4
-/* 010C */ lw     $t4, GOT_func_80004C5C($gp)
+/* 010C */ lw     $t4, GOT_curveEvalHermite($gp)
 /* 0110 */ addiu  $t8, $a1, 0x10
-/* 0114 */ lw     $t6, GOT_func_80004CE8($gp)
+/* 0114 */ lw     $t6, GOT_curveCoefHermite($gp)
 /* 0118 */ div.s  $f10, $f6, $f8
 /* 011C */ swc1   $f10, 0x58($sp)
 /* 0120 */ sw     $t8, 0xFC($a1)
@@ -249,7 +250,7 @@ glabel dll96_func_18
 /* 0308 */ lwc1   $f6, 0x34($a1)
 /* 030C */ add.s  $f4, $f6, $f10
 /* 0310 */ swc1   $f4, 0x34($a1)
-/* 0314 */ lw     $t9, GOT_func_80005094($gp)
+/* 0314 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 0318 */ lw     $a0, 0x0($s0)
 /* 031C */ jalr   $t9
 /* 0320 */ addiu  $a0, $a0, 0x78
@@ -362,8 +363,9 @@ glabel dll96_func_18
 /* 04B4 */ jr     $ra
 /* 04B8 */ addiu  $sp, $sp, 0x70
 
+# Per frame: like camLookUpdate.
 # export 1
-glabel dll96_func_4BC
+glabel cam96Update
 /* 04BC */ lui    $gp, 0x0
 /* 04C0 */ ori    $gp, $gp, 0x0
 /* 04C4 */ nop
@@ -391,7 +393,7 @@ glabel dll96_func_4BC
 /* 0518 */ lw     $t9, GOT_text($gp)
 /* 051C */ or     $a0, $s0, $zero
 /* 0520 */ lw     $a1, 0xA0($s0)
-/* 0524 */ addiu  $t9, $t9, %lo(dll96_func_9C4)
+/* 0524 */ addiu  $t9, $t9, %lo(cam96FlyIn)
 /* 0528 */ jalr   $t9
 /* 052C */ nop
 /* 0530 */ lw     $t7, 0x0($s1)
@@ -401,7 +403,7 @@ glabel dll96_func_4BC
 /* 0540 */ b      .L870
 /* 0544 */ sb     $t8, 0x118($s0)
 .L548:
-/* 0548 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0548 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 054C */ addiu  $a0, $v1, 0x78
 /* 0550 */ lui    $a1, 0x447A
 /* 0554 */ jalr   $t9
@@ -435,7 +437,7 @@ glabel dll96_func_4BC
 .L5C0:
 /* 05C0 */ lw     $t9, GOT_text($gp)
 /* 05C4 */ or     $a0, $s0, $zero
-/* 05C8 */ addiu  $t9, $t9, %lo(dll96_func_CE0)
+/* 05C8 */ addiu  $t9, $t9, %lo(cam96Turn)
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ lw     $gp, 0x30($sp)
@@ -445,7 +447,7 @@ glabel dll96_func_4BC
 /* 05E4 */ nop
 /* 05E8 */ lw     $t9, GOT_text($gp)
 /* 05EC */ or     $a0, $s0, $zero
-/* 05F0 */ addiu  $t9, $t9, %lo(dll96_func_E60)
+/* 05F0 */ addiu  $t9, $t9, %lo(cam96StartReturn)
 /* 05F4 */ jalr   $t9
 /* 05F8 */ nop
 /* 05FC */ lw     $t1, 0x0($s1)
@@ -456,7 +458,7 @@ glabel dll96_func_4BC
 /* 060C */ b      .L870
 /* 0610 */ sb     $zero, 0x118($s0)
 .L614:
-/* 0614 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0614 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0618 */ addiu  $a0, $v1, 0x78
 /* 061C */ lui    $a1, 0x447A
 /* 0620 */ jalr   $t9
@@ -477,7 +479,7 @@ glabel dll96_func_4BC
 /* 065C */ lw     $t9, GOT_text($gp)
 /* 0660 */ or     $a0, $s0, $zero
 /* 0664 */ lw     $a1, 0xA0($s0)
-/* 0668 */ addiu  $t9, $t9, %lo(dll96_func_137C)
+/* 0668 */ addiu  $t9, $t9, %lo(cam96StartFlyBack)
 /* 066C */ jalr   $t9
 /* 0670 */ nop
 /* 0674 */ lw     $t9, 0x0($s1)
@@ -511,7 +513,7 @@ glabel dll96_func_4BC
 /* 06D8 */ mfc1   $t1, $f18
 /* 06DC */ nop
 /* 06E0 */ sb     $t1, 0x36($t2)
-/* 06E4 */ lw     $t9, GOT_func_800053B0($gp)
+/* 06E4 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 06E8 */ lw     $a0, 0x0($s1)
 /* 06EC */ jalr   $t9
 /* 06F0 */ addiu  $a0, $a0, 0x78
@@ -614,7 +616,7 @@ glabel dll96_func_4BC
 /* 0868 */ addiu  $t4, $zero, 0x1
 /* 086C */ sb     $t4, 0x118($s0)
 .L870:
-/* 0870 */ lw     $t9, GOT_func_80023914($gp)
+/* 0870 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0874 */ jalr   $t9
 /* 0878 */ nop
 /* 087C */ lw     $t5, 0x68($v0)
@@ -672,8 +674,9 @@ glabel dll96_func_4BC
 /* 0934 */ jr     $ra
 /* 0938 */ addiu  $sp, $sp, 0x60
 
+# Frees the record.
 # export 2
-glabel dll96_func_93C
+glabel cam96End
 /* 093C */ lui    $gp, 0x0
 /* 0940 */ ori    $gp, $gp, 0x0
 /* 0944 */ nop
@@ -713,7 +716,8 @@ glabel dll96_func_990
 /* 09BC */ jr     $ra
 /* 09C0 */ nop
 
-glabel dll96_func_9C4
+# Like camLookFlyIn.
+glabel cam96FlyIn
 /* 09C4 */ lui    $gp, 0x0
 /* 09C8 */ ori    $gp, $gp, 0x0
 /* 09CC */ nop
@@ -726,7 +730,7 @@ glabel dll96_func_9C4
 /* 09E8 */ sw     $gp, 0x20($sp)
 /* 09EC */ sw     $a1, 0x34($sp)
 /* 09F0 */ addiu  $s0, $s0, %lo(bss_0)
-/* 09F4 */ lw     $t9, GOT_func_800053B0($gp)
+/* 09F4 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 09F8 */ lw     $a0, 0x0($s0)
 /* 09FC */ lui    $a1, 0x40A0
 /* 0A00 */ jalr   $t9
@@ -744,7 +748,7 @@ glabel dll96_func_9C4
 /* 0A30 */ lwc1   $f8, 0xE8($t8)
 /* 0A34 */ swc1   $f8, 0x14($s1)
 /* 0A38 */ lw     $v1, 0x0($s0)
-/* 0A3C */ lw     $t9, GOT_func_80004C5C($gp)
+/* 0A3C */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 0A40 */ addiu  $a0, $v1, 0x50
 /* 0A44 */ jalr   $t9
 /* 0A48 */ lw     $a1, 0x78($v1)
@@ -755,7 +759,7 @@ glabel dll96_func_9C4
 /* 0A5C */ nop
 /* 0A60 */ sh     $t0, 0x2($s1)
 /* 0A64 */ lw     $v1, 0x0($s0)
-/* 0A68 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 0A68 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 0A6C */ addiu  $a0, $v1, 0x40
 /* 0A70 */ jalr   $t9
 /* 0A74 */ lw     $a1, 0x78($v1)
@@ -794,11 +798,11 @@ glabel dll96_func_9C4
 /* 0AF4 */ lw     $v1, 0x0($s0)
 /* 0AF8 */ lw     $v1, 0x0($s0)
 /* 0AFC */ addiu  $t4, $zero, 0x4
-/* 0B00 */ lw     $t7, GOT_func_80004C5C($gp)
+/* 0B00 */ lw     $t7, GOT_curveEvalHermite($gp)
 /* 0B04 */ addiu  $t1, $v1, 0x40
 /* 0B08 */ sw     $t1, 0xFC($v1)
 /* 0B0C */ lw     $t2, 0x0($s0)
-/* 0B10 */ lw     $t8, GOT_func_80004CE8($gp)
+/* 0B10 */ lw     $t8, GOT_curveCoefHermite($gp)
 /* 0B14 */ lw     $at, GOT_ro($gp)
 /* 0B18 */ sw     $zero, 0x100($t2)
 /* 0B1C */ lw     $t3, 0x0($s0)
@@ -886,7 +890,7 @@ glabel dll96_func_9C4
 .LC54:
 /* 0C54 */ lw     $t0, 0x0($s0)
 /* 0C58 */ swc1   $f16, 0x4C($t0)
-/* 0C5C */ lw     $t9, GOT_func_80005094($gp)
+/* 0C5C */ lw     $t9, GOT_curveMoveInit($gp)
 /* 0C60 */ lw     $a0, 0x0($s0)
 /* 0C64 */ jalr   $t9
 /* 0C68 */ addiu  $a0, $a0, 0x78
@@ -922,7 +926,8 @@ glabel dll96_func_9C4
 /* 0CD8 */ jr     $ra
 /* 0CDC */ addiu  $sp, $sp, 0x30
 
-glabel dll96_func_CE0
+# Turns camera and player with the stick.
+glabel cam96Turn
 /* 0CE0 */ lui    $gp, 0x0
 /* 0CE4 */ ori    $gp, $gp, 0x0
 /* 0CE8 */ nop
@@ -1025,7 +1030,8 @@ glabel dll96_func_CE0
 /* 0E58 */ jr     $ra
 /* 0E5C */ addiu  $sp, $sp, 0x28
 
-glabel dll96_func_E60
+# Like camLookStartReturn.
+glabel cam96StartReturn
 /* 0E60 */ lui    $gp, 0x0
 /* 0E64 */ ori    $gp, $gp, 0x0
 /* 0E68 */ nop
@@ -1163,7 +1169,7 @@ glabel dll96_func_E60
 /* 1074 */ swc1   $f18, 0xDC($sp)
 /* 1078 */ lwc1   $f4, 0x30($v1)
 /* 107C */ sw     $t9, 0x10($sp)
-/* 1080 */ lw     $t9, GOT_func_80053438($gp)
+/* 1080 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 1084 */ sub.s  $f10, $f4, $f8
 /* 1088 */ sb     $t7, 0xB0($sp)
 /* 108C */ sb     $t8, 0xB4($sp)
@@ -1173,14 +1179,14 @@ glabel dll96_func_E60
 /* 109C */ lw     $gp, 0x30($sp)
 /* 10A0 */ or     $a0, $s1, $zero
 /* 10A4 */ addiu  $a1, $sp, 0x48
-/* 10A8 */ lw     $t9, GOT_func_80053750($gp)
+/* 10A8 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 10AC */ or     $a2, $zero, $zero
 /* 10B0 */ jalr   $t9
 /* 10B4 */ nop
 /* 10B8 */ lw     $gp, 0x30($sp)
 /* 10BC */ addiu  $t0, $sp, 0x60
 /* 10C0 */ sw     $t0, 0x10($sp)
-/* 10C4 */ lw     $t9, GOT_func_8005509C($gp)
+/* 10C4 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 10C8 */ or     $a0, $s1, $zero
 /* 10CC */ addiu  $a1, $sp, 0xD8
 /* 10D0 */ addiu  $a2, $sp, 0xCC
@@ -1215,8 +1221,8 @@ glabel dll96_func_E60
 /* 1144 */ addiu  $t8, $zero, 0x4
 /* 1148 */ swc1   $f0, 0x118($t4)
 /* 114C */ lw     $v1, 0x0($s0)
-/* 1150 */ lw     $t1, GOT_func_80004C5C($gp)
-/* 1154 */ lw     $t3, GOT_func_80004CE8($gp)
+/* 1150 */ lw     $t1, GOT_curveEvalHermite($gp)
+/* 1154 */ lw     $t3, GOT_curveCoefHermite($gp)
 /* 1158 */ addiu  $t5, $v1, 0x40
 /* 115C */ sw     $t5, 0xFC($v1)
 /* 1160 */ lw     $v1, 0x0($s0)
@@ -1350,7 +1356,7 @@ glabel dll96_func_E60
 /* 1348 */ lw     $v1, GOT_bss($gp)
 /* 134C */ lw     $v1, %lo(bss_0)($v1)
 .L1350:
-/* 1350 */ lw     $t9, GOT_func_80005094($gp)
+/* 1350 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 1354 */ addiu  $a0, $v1, 0x78
 /* 1358 */ jalr   $t9
 /* 135C */ nop
@@ -1362,7 +1368,8 @@ glabel dll96_func_E60
 /* 1374 */ jr     $ra
 /* 1378 */ addiu  $sp, $sp, 0x100
 
-glabel dll96_func_137C
+# Like camLookStartFlyBack.
+glabel cam96StartFlyBack
 /* 137C */ lui    $gp, 0x0
 /* 1380 */ ori    $gp, $gp, 0x0
 /* 1384 */ nop
@@ -1375,11 +1382,11 @@ glabel dll96_func_137C
 /* 13A0 */ addiu  $v1, $v1, %lo(bss_0)
 /* 13A4 */ lw     $v0, 0x0($v1)
 /* 13A8 */ addiu  $t9, $zero, 0x4
-/* 13AC */ lw     $t2, GOT_func_80004C5C($gp)
+/* 13AC */ lw     $t2, GOT_curveEvalHermite($gp)
 /* 13B0 */ addiu  $t6, $v0, 0x10
 /* 13B4 */ sw     $t6, 0xFC($v0)
 /* 13B8 */ lw     $v0, 0x0($v1)
-/* 13BC */ lw     $t4, GOT_func_80004CE8($gp)
+/* 13BC */ lw     $t4, GOT_curveCoefHermite($gp)
 /* 13C0 */ addiu  $t7, $v0, 0x20
 /* 13C4 */ sw     $t7, 0x100($v0)
 /* 13C8 */ lw     $v0, 0x0($v1)
@@ -1393,7 +1400,7 @@ glabel dll96_func_137C
 /* 13E8 */ sw     $t2, 0x10C($t3)
 /* 13EC */ lw     $t5, 0x0($v1)
 /* 13F0 */ sw     $t4, 0x110($t5)
-/* 13F4 */ lw     $t9, GOT_func_80005094($gp)
+/* 13F4 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 13F8 */ lw     $a0, 0x0($v1)
 /* 13FC */ jalr   $t9
 /* 1400 */ addiu  $a0, $a0, 0x78

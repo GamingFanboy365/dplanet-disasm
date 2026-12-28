@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80004A60
+/* Value and slope of a uniform cubic B-spline at t (weights 1/6). */
+glabel curveEvalBSpline
     /* 5660 80004A60 3C014040 */  lui        $at, (0x40400000 >> 16)
     /* 5664 80004A64 44810000 */  mtc1       $at, $f0
     /* 5668 80004A68 3C01C040 */  lui        $at, (0xC0400000 >> 16)
@@ -78,9 +79,10 @@ glabel func_80004A60
     /* 576C 80004B6C 00000000 */  nop
     /* 5770 80004B70 03E00008 */  jr         $ra
     /* 5774 80004B74 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_80004A60
+endlabel curveEvalBSpline
 
-glabel func_80004B78
+/* Polynomial coefficients of a uniform cubic B-spline segment. */
+glabel curveCoefBSpline
     /* 5778 80004B78 3C014040 */  lui        $at, (0x40400000 >> 16)
     /* 577C 80004B7C 44810000 */  mtc1       $at, $f0
     /* 5780 80004B80 3C01C040 */  lui        $at, (0xC0400000 >> 16)
@@ -138,15 +140,16 @@ glabel func_80004B78
     /* 5850 80004C50 E4B2000C */  swc1       $f18, 0xC($a1)
     /* 5854 80004C54 03E00008 */  jr         $ra
     /* 5858 80004C58 00000000 */   nop
-endlabel func_80004B78
+endlabel curveCoefBSpline
 
-glabel func_80004C5C
+/* Value and slope of a cubic Hermite segment at t. */
+glabel curveEvalHermite
     /* 585C 80004C5C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5860 80004C60 44856000 */  mtc1       $a1, $f12
     /* 5864 80004C64 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5868 80004C68 AFA60030 */  sw         $a2, 0x30($sp)
     /* 586C 80004C6C 27A50018 */  addiu      $a1, $sp, 0x18
-    /* 5870 80004C70 0C00133A */  jal        func_80004CE8
+    /* 5870 80004C70 0C00133A */  jal        curveCoefHermite
     /* 5874 80004C74 E7AC002C */   swc1      $f12, 0x2C($sp)
     /* 5878 80004C78 8FA20030 */  lw         $v0, 0x30($sp)
     /* 587C 80004C7C C7AC002C */  lwc1       $f12, 0x2C($sp)
@@ -177,9 +180,10 @@ glabel func_80004C5C
     /* 58DC 80004CDC 46122000 */  add.s      $f0, $f4, $f18
     /* 58E0 80004CE0 03E00008 */  jr         $ra
     /* 58E4 80004CE4 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80004C5C
+endlabel curveEvalHermite
 
-glabel func_80004CE8
+/* Polynomial coefficients of a cubic Hermite segment. */
+glabel curveCoefHermite
     /* 58E8 80004CE8 3C01C000 */  lui        $at, (0xC0000000 >> 16)
     /* 58EC 80004CEC 44811000 */  mtc1       $at, $f2
     /* 58F0 80004CF0 00000000 */  nop
@@ -214,15 +218,16 @@ glabel func_80004CE8
     /* 5964 80004D64 E4A8000C */  swc1       $f8, 0xC($a1)
     /* 5968 80004D68 03E00008 */  jr         $ra
     /* 596C 80004D6C 00000000 */   nop
-endlabel func_80004CE8
+endlabel curveCoefHermite
 
-glabel func_80004D70
+/* Value and slope of a cubic Bezier segment at t. */
+glabel curveEvalBezier
     /* 5970 80004D70 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5974 80004D74 44856000 */  mtc1       $a1, $f12
     /* 5978 80004D78 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 597C 80004D7C AFA60030 */  sw         $a2, 0x30($sp)
     /* 5980 80004D80 27A50018 */  addiu      $a1, $sp, 0x18
-    /* 5984 80004D84 0C00137F */  jal        func_80004DFC
+    /* 5984 80004D84 0C00137F */  jal        curveCoefBezier
     /* 5988 80004D88 E7AC002C */   swc1      $f12, 0x2C($sp)
     /* 598C 80004D8C 8FA20030 */  lw         $v0, 0x30($sp)
     /* 5990 80004D90 C7AC002C */  lwc1       $f12, 0x2C($sp)
@@ -253,9 +258,10 @@ glabel func_80004D70
     /* 59F0 80004DF0 46122000 */  add.s      $f0, $f4, $f18
     /* 59F4 80004DF4 03E00008 */  jr         $ra
     /* 59F8 80004DF8 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80004D70
+endlabel curveEvalBezier
 
-glabel func_80004DFC
+/* Polynomial coefficients of a cubic Bezier segment. */
+glabel curveCoefBezier
     /* 59FC 80004DFC 3C014040 */  lui        $at, (0x40400000 >> 16)
     /* 5A00 80004E00 44810000 */  mtc1       $at, $f0
     /* 5A04 80004E04 3C01C040 */  lui        $at, (0xC0400000 >> 16)
@@ -293,9 +299,10 @@ glabel func_80004DFC
     /* 5A84 80004E84 E4A6000C */  swc1       $f6, 0xC($a1)
     /* 5A88 80004E88 03E00008 */  jr         $ra
     /* 5A8C 80004E8C 00000000 */   nop
-endlabel func_80004DFC
+endlabel curveCoefBezier
 
-glabel func_80004E90
+/* Value and slope of a Catmull-Rom segment at t (weights 1/2). */
+glabel curveEvalCatmullRom
     /* 5A90 80004E90 3C014040 */  lui        $at, (0x40400000 >> 16)
     /* 5A94 80004E94 44817000 */  mtc1       $at, $f14
     /* 5A98 80004E98 44856000 */  mtc1       $a1, $f12
@@ -361,9 +368,10 @@ glabel func_80004E90
     /* 5B84 80004F84 00000000 */  nop
     /* 5B88 80004F88 03E00008 */  jr         $ra
     /* 5B8C 80004F8C 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_80004E90
+endlabel curveEvalCatmullRom
 
-glabel func_80004F90
+/* Polynomial coefficients of a Catmull-Rom segment. */
+glabel curveCoefCatmullRom
     /* 5B90 80004F90 3C013F00 */  lui        $at, (0x3F000000 >> 16)
     /* 5B94 80004F94 44816000 */  mtc1       $at, $f12
     /* 5B98 80004F98 3C014040 */  lui        $at, (0x40400000 >> 16)
@@ -416,9 +424,10 @@ glabel func_80004F90
     /* 5C54 80005054 E4B2000C */  swc1       $f18, 0xC($a1)
     /* 5C58 80005058 03E00008 */  jr         $ra
     /* 5C5C 8000505C 00000000 */   nop
-endlabel func_80004F90
+endlabel curveCoefCatmullRom
 
-glabel func_80005060
+/* Straight interpolation between two values. */
+glabel curveEvalLinear
     /* 5C60 80005060 44856000 */  mtc1       $a1, $f12
     /* 5C64 80005064 AFA60008 */  sw         $a2, 0x8($sp)
     /* 5C68 80005068 C4820000 */  lwc1       $f2, 0x0($a0)
@@ -428,7 +437,7 @@ glabel func_80005060
     /* 5C78 80005078 46024000 */  add.s      $f0, $f8, $f2
     /* 5C7C 8000507C 03E00008 */  jr         $ra
     /* 5C80 80005080 00000000 */   nop
-endlabel func_80005060
+endlabel curveEvalLinear
 
 glabel func_80005084
     /* 5C84 80005084 AFA40000 */  sw         $a0, 0x0($sp)
@@ -437,7 +446,8 @@ glabel func_80005084
     /* 5C90 80005090 00000000 */   nop
 endlabel func_80005084
 
-glabel func_80005094
+/* Measures a path of control points and places the follower at its start or end. */
+glabel curveMoveInit
     /* 5C94 80005094 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5C98 80005098 AFB00018 */  sw         $s0, 0x18($sp)
     /* 5C9C 8000509C 00808025 */  or         $s0, $a0, $zero
@@ -445,17 +455,17 @@ glabel func_80005094
     /* 5CA4 800050A4 AFB20020 */  sw         $s2, 0x20($sp)
     /* 5CA8 800050A8 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 5CAC 800050AC 8E020094 */  lw         $v0, 0x94($s0)
-    /* 5CB0 800050B0 3C118000 */  lui        $s1, %hi(func_80004D70)
-    /* 5CB4 800050B4 26314D70 */  addiu      $s1, $s1, %lo(func_80004D70)
+    /* 5CB0 800050B0 3C118000 */  lui        $s1, %hi(curveEvalBezier)
+    /* 5CB4 800050B4 26314D70 */  addiu      $s1, $s1, %lo(curveEvalBezier)
     /* 5CB8 800050B8 12220005 */  beq        $s1, $v0, .L800050D0
     /* 5CBC 800050BC 8E030090 */   lw        $v1, 0x90($s0)
-    /* 5CC0 800050C0 3C128000 */  lui        $s2, %hi(func_80004C5C)
-    /* 5CC4 800050C4 26524C5C */  addiu      $s2, $s2, %lo(func_80004C5C)
+    /* 5CC0 800050C0 3C128000 */  lui        $s2, %hi(curveEvalHermite)
+    /* 5CC4 800050C4 26524C5C */  addiu      $s2, $s2, %lo(curveEvalHermite)
     /* 5CC8 800050C8 56420004 */  bnel       $s2, $v0, .L800050DC
     /* 5CCC 800050CC 44802000 */   mtc1      $zero, $f4
   .L800050D0:
-    /* 5CD0 800050D0 3C128000 */  lui        $s2, %hi(func_80004C5C)
-    /* 5CD4 800050D4 26524C5C */  addiu      $s2, $s2, %lo(func_80004C5C)
+    /* 5CD0 800050D0 3C128000 */  lui        $s2, %hi(curveEvalHermite)
+    /* 5CD4 800050D4 26524C5C */  addiu      $s2, $s2, %lo(curveEvalHermite)
     /* 5CD8 800050D8 44802000 */  mtc1       $zero, $f4
   .L800050DC:
     /* 5CDC 800050DC 246EFFFD */  addiu      $t6, $v1, -0x3
@@ -464,7 +474,7 @@ glabel func_80005094
     /* 5CE8 800050E8 E604000C */   swc1      $f4, 0xC($s0)
     /* 5CEC 800050EC 02002025 */  or         $a0, $s0, $zero
   .L800050F0:
-    /* 5CF0 800050F0 0C001970 */  jal        func_800065C0
+    /* 5CF0 800050F0 0C001970 */  jal        curveSegmentLengths
     /* 5CF4 800050F4 24050005 */   addiu     $a1, $zero, 0x5
     /* 5CF8 800050F8 C606000C */  lwc1       $f6, 0xC($s0)
     /* 5CFC 800050FC C6080014 */  lwc1       $f8, 0x14($s0)
@@ -500,7 +510,7 @@ glabel func_80005094
     /* 5D64 80005164 AE0C0010 */   sw        $t4, 0x10($s0)
     /* 5D68 80005168 AE000010 */  sw         $zero, 0x10($s0)
   .L8000516C:
-    /* 5D6C 8000516C 0C001970 */  jal        func_800065C0
+    /* 5D6C 8000516C 0C001970 */  jal        curveSegmentLengths
     /* 5D70 80005170 24050014 */   addiu     $a1, $zero, 0x14
     /* 5D74 80005174 8E0D0080 */  lw         $t5, 0x80($s0)
     /* 5D78 80005178 3C013F80 */  lui        $at, (0x3F800000 >> 16)
@@ -557,9 +567,10 @@ glabel func_80005094
     /* 5E30 80005230 8FB20020 */  lw         $s2, 0x20($sp)
     /* 5E34 80005234 03E00008 */  jr         $ra
     /* 5E38 80005238 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80005094
+endlabel curveMoveInit
 
-glabel func_8000523C
+/* Measures a path again without moving the follower. */
+glabel curveMoveMeasure
     /* 5E3C 8000523C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5E40 80005240 AFB00018 */  sw         $s0, 0x18($sp)
     /* 5E44 80005244 00808025 */  or         $s0, $a0, $zero
@@ -567,17 +578,17 @@ glabel func_8000523C
     /* 5E4C 8000524C AFB20020 */  sw         $s2, 0x20($sp)
     /* 5E50 80005250 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 5E54 80005254 8E020094 */  lw         $v0, 0x94($s0)
-    /* 5E58 80005258 3C118000 */  lui        $s1, %hi(func_80004D70)
-    /* 5E5C 8000525C 26314D70 */  addiu      $s1, $s1, %lo(func_80004D70)
+    /* 5E58 80005258 3C118000 */  lui        $s1, %hi(curveEvalBezier)
+    /* 5E5C 8000525C 26314D70 */  addiu      $s1, $s1, %lo(curveEvalBezier)
     /* 5E60 80005260 12220005 */  beq        $s1, $v0, .L80005278
     /* 5E64 80005264 8E030090 */   lw        $v1, 0x90($s0)
-    /* 5E68 80005268 3C128000 */  lui        $s2, %hi(func_80004C5C)
-    /* 5E6C 8000526C 26524C5C */  addiu      $s2, $s2, %lo(func_80004C5C)
+    /* 5E68 80005268 3C128000 */  lui        $s2, %hi(curveEvalHermite)
+    /* 5E6C 8000526C 26524C5C */  addiu      $s2, $s2, %lo(curveEvalHermite)
     /* 5E70 80005270 56420004 */  bnel       $s2, $v0, .L80005284
     /* 5E74 80005274 44802000 */   mtc1      $zero, $f4
   .L80005278:
-    /* 5E78 80005278 3C128000 */  lui        $s2, %hi(func_80004C5C)
-    /* 5E7C 8000527C 26524C5C */  addiu      $s2, $s2, %lo(func_80004C5C)
+    /* 5E78 80005278 3C128000 */  lui        $s2, %hi(curveEvalHermite)
+    /* 5E7C 8000527C 26524C5C */  addiu      $s2, $s2, %lo(curveEvalHermite)
     /* 5E80 80005280 44802000 */  mtc1       $zero, $f4
   .L80005284:
     /* 5E84 80005284 246EFFFD */  addiu      $t6, $v1, -0x3
@@ -586,7 +597,7 @@ glabel func_8000523C
     /* 5E90 80005290 E604000C */   swc1      $f4, 0xC($s0)
     /* 5E94 80005294 02002025 */  or         $a0, $s0, $zero
   .L80005298:
-    /* 5E98 80005298 0C001970 */  jal        func_800065C0
+    /* 5E98 80005298 0C001970 */  jal        curveSegmentLengths
     /* 5E9C 8000529C 24050005 */   addiu     $a1, $zero, 0x5
     /* 5EA0 800052A0 C606000C */  lwc1       $f6, 0xC($s0)
     /* 5EA4 800052A4 C6080014 */  lwc1       $f8, 0x14($s0)
@@ -622,7 +633,7 @@ glabel func_8000523C
     /* 5F0C 8000530C AE0C0010 */   sw        $t4, 0x10($s0)
     /* 5F10 80005310 AE000010 */  sw         $zero, 0x10($s0)
   .L80005314:
-    /* 5F14 80005314 0C001970 */  jal        func_800065C0
+    /* 5F14 80005314 0C001970 */  jal        curveSegmentLengths
     /* 5F18 80005318 24050014 */   addiu     $a1, $zero, 0x14
     /* 5F1C 8000531C 8E0D0080 */  lw         $t5, 0x80($s0)
     /* 5F20 80005320 51A00007 */  beql       $t5, $zero, .L80005340
@@ -642,9 +653,10 @@ glabel func_8000523C
     /* 5F50 80005350 8FB20020 */  lw         $s2, 0x20($sp)
     /* 5F54 80005354 03E00008 */  jr         $ra
     /* 5F58 80005358 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8000523C
+endlabel curveMoveMeasure
 
-glabel func_8000535C
+/* Puts the follower at the start or the end of the path, depending on its direction. */
+glabel curveMoveReset
     /* 5F5C 8000535C 8C8E0080 */  lw         $t6, 0x80($a0)
     /* 5F60 80005360 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* 5F64 80005364 51C0000C */  beql       $t6, $zero, .L80005398
@@ -667,9 +679,10 @@ glabel func_8000535C
     /* 5FA4 800053A4 E4800008 */  swc1       $f0, 0x8($a0)
     /* 5FA8 800053A8 03E00008 */  jr         $ra
     /* 5FAC 800053AC 00000000 */   nop
-endlabel func_8000535C
+endlabel curveMoveReset
 
-glabel func_800053B0
+/* Moves the follower along the path by a distance, in either direction; returns 1 at the end. */
+glabel curveMoveAdvance
     /* 5FB0 800053B0 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 5FB4 800053B4 F7B60018 */  sdc1       $f22, 0x18($sp)
     /* 5FB8 800053B8 AFB00024 */  sw         $s0, 0x24($sp)
@@ -744,12 +757,12 @@ glabel func_800053B0
     /* 60B8 800054B8 24420004 */   addiu     $v0, $v0, 0x4
     /* 60BC 800054BC 8E020094 */  lw         $v0, 0x94($s0)
     /* 60C0 800054C0 8E030010 */  lw         $v1, 0x10($s0)
-    /* 60C4 800054C4 3C0A8000 */  lui        $t2, %hi(func_80004D70)
-    /* 60C8 800054C8 254A4D70 */  addiu      $t2, $t2, %lo(func_80004D70)
+    /* 60C4 800054C4 3C0A8000 */  lui        $t2, %hi(curveEvalBezier)
+    /* 60C8 800054C8 254A4D70 */  addiu      $t2, $t2, %lo(curveEvalBezier)
     /* 60CC 800054CC 11420004 */  beq        $t2, $v0, .L800054E0
     /* 60D0 800054D0 00604025 */   or        $t0, $v1, $zero
-    /* 60D4 800054D4 3C0B8000 */  lui        $t3, %hi(func_80004C5C)
-    /* 60D8 800054D8 256B4C5C */  addiu      $t3, $t3, %lo(func_80004C5C)
+    /* 60D4 800054D4 3C0B8000 */  lui        $t3, %hi(curveEvalHermite)
+    /* 60D8 800054D8 256B4C5C */  addiu      $t3, $t3, %lo(curveEvalHermite)
     /* 60DC 800054DC 15620003 */  bne        $t3, $v0, .L800054EC
   .L800054E0:
     /* 60E0 800054E0 246C0003 */   addiu     $t4, $v1, 0x3
@@ -812,7 +825,7 @@ glabel func_800053B0
     /* 61B4 800055B4 100000EE */  b          .L80005970
     /* 61B8 800055B8 E6060008 */   swc1      $f6, 0x8($s0)
   .L800055BC:
-    /* 61BC 800055BC 0C001970 */  jal        func_800065C0
+    /* 61BC 800055BC 0C001970 */  jal        curveSegmentLengths
     /* 61C0 800055C0 24050014 */   addiu     $a1, $zero, 0x14
     /* 61C4 800055C4 00001825 */  or         $v1, $zero, $zero
     /* 61C8 800055C8 02201025 */  or         $v0, $s1, $zero
@@ -937,12 +950,12 @@ glabel func_800053B0
     /* 6374 80005774 2442FFFC */   addiu     $v0, $v0, -0x4
     /* 6378 80005778 8E020094 */  lw         $v0, 0x94($s0)
     /* 637C 8000577C 8E030010 */  lw         $v1, 0x10($s0)
-    /* 6380 80005780 3C098000 */  lui        $t1, %hi(func_80004D70)
-    /* 6384 80005784 25294D70 */  addiu      $t1, $t1, %lo(func_80004D70)
+    /* 6380 80005780 3C098000 */  lui        $t1, %hi(curveEvalBezier)
+    /* 6384 80005784 25294D70 */  addiu      $t1, $t1, %lo(curveEvalBezier)
     /* 6388 80005788 11220004 */  beq        $t1, $v0, .L8000579C
     /* 638C 8000578C 00604025 */   or        $t0, $v1, $zero
-    /* 6390 80005790 3C0A8000 */  lui        $t2, %hi(func_80004C5C)
-    /* 6394 80005794 254A4C5C */  addiu      $t2, $t2, %lo(func_80004C5C)
+    /* 6390 80005790 3C0A8000 */  lui        $t2, %hi(curveEvalHermite)
+    /* 6394 80005794 254A4C5C */  addiu      $t2, $t2, %lo(curveEvalHermite)
     /* 6398 80005798 15420003 */  bne        $t2, $v0, .L800057A8
   .L8000579C:
     /* 639C 8000579C 246BFFFD */   addiu     $t3, $v1, -0x3
@@ -999,7 +1012,7 @@ glabel func_800053B0
     /* 6458 80005858 E6120004 */   swc1      $f18, 0x4($s0)
   .L8000585C:
     /* 645C 8000585C 02002025 */  or         $a0, $s0, $zero
-    /* 6460 80005860 0C001970 */  jal        func_800065C0
+    /* 6460 80005860 0C001970 */  jal        curveSegmentLengths
     /* 6464 80005864 24050014 */   addiu     $a1, $zero, 0x14
     /* 6468 80005868 24030013 */  addiu      $v1, $zero, 0x13
     /* 646C 8000586C 2622004C */  addiu      $v0, $s1, 0x4C
@@ -1082,9 +1095,10 @@ glabel func_800053B0
     /* 6580 80005980 8FB10028 */  lw         $s1, 0x28($sp)
     /* 6584 80005984 03E00008 */  jr         $ra
     /* 6588 80005988 27BD0058 */   addiu     $sp, $sp, 0x58
-endlabel func_800053B0
+endlabel curveMoveAdvance
 
-glabel func_8000598C
+/* Fills arrays with points on up to three curves by forward differences. */
+glabel curveSample3
     /* 658C 8000598C 27BDFF30 */  addiu      $sp, $sp, -0xD0
     /* 6590 80005990 AFB20050 */  sw         $s2, 0x50($sp)
     /* 6594 80005994 AFB1004C */  sw         $s1, 0x4C($sp)
@@ -1418,9 +1432,10 @@ glabel func_8000598C
     /* 6A54 80005E54 8FB20050 */  lw         $s2, 0x50($sp)
     /* 6A58 80005E58 03E00008 */  jr         $ra
     /* 6A5C 80005E5C 27BD00D0 */   addiu     $sp, $sp, 0xD0
-endlabel func_8000598C
+endlabel curveSample3
 
-glabel func_80005E60
+/* As the three-axis curve sample, also with the second derivative. */
+glabel curveSample3Accel
     /* 6A60 80005E60 27BDFF30 */  addiu      $sp, $sp, -0xD0
     /* 6A64 80005E64 AFB20050 */  sw         $s2, 0x50($sp)
     /* 6A68 80005E68 AFB1004C */  sw         $s1, 0x4C($sp)
@@ -1939,9 +1954,10 @@ glabel func_80005E60
     /* 71B4 800065B4 8FB20050 */  lw         $s2, 0x50($sp)
     /* 71B8 800065B8 03E00008 */  jr         $ra
     /* 71BC 800065BC 27BD00D0 */   addiu     $sp, $sp, 0xD0
-endlabel func_80005E60
+endlabel curveSample3Accel
 
-glabel func_800065C0
+/* Splits a segment into steps and stores the length of each and the total. */
+glabel curveSegmentLengths
     /* 71C0 800065C0 27BDFE80 */  addiu      $sp, $sp, -0x180
     /* 71C4 800065C4 AFB3003C */  sw         $s3, 0x3C($sp)
     /* 71C8 800065C8 00809825 */  or         $s3, $a0, $zero
@@ -1994,7 +2010,7 @@ glabel func_800065C0
     /* 7278 80006678 02E03825 */  or         $a3, $s7, $zero
     /* 727C 8000667C AFAA0014 */  sw         $t2, 0x14($sp)
     /* 7280 80006680 AFA2001C */  sw         $v0, 0x1C($sp)
-    /* 7284 80006684 0C001663 */  jal        func_8000598C
+    /* 7284 80006684 0C001663 */  jal        curveSample3
     /* 7288 80006688 AFAB0018 */   sw        $t3, 0x18($sp)
     /* 728C 8000668C 10000002 */  b          .L80006698
     /* 7290 80006690 4480A000 */   mtc1      $zero, $f20
@@ -2068,9 +2084,10 @@ glabel func_800065C0
     /* 7378 80006778 8FBE0050 */  lw         $fp, 0x50($sp)
     /* 737C 8000677C 03E00008 */  jr         $ra
     /* 7380 80006780 27BD0180 */   addiu     $sp, $sp, 0x180
-endlabel func_800065C0
+endlabel curveSegmentLengths
 
-glabel func_80006784
+/* Finds the parameter where the arc length reaches a share of the segment, by bisection. */
+glabel curveFindDistance
     /* 7384 80006784 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 7388 80006788 44866000 */  mtc1       $a2, $f12
     /* 738C 8000678C 44877000 */  mtc1       $a3, $f14
@@ -2138,7 +2155,7 @@ glabel func_80006784
     /* 7470 80006870 02002025 */  or         $a0, $s0, $zero
     /* 7474 80006874 461E8002 */  mul.s      $f0, $f16, $f30
     /* 7478 80006878 44060000 */  mfc1       $a2, $f0
-    /* 747C 8000687C 0C001B3F */  jal        func_80006CFC
+    /* 747C 8000687C 0C001B3F */  jal        curveArcLength
     /* 7480 80006880 46000686 */   mov.s     $f26, $f0
     /* 7484 80006884 461C0080 */  add.s      $f2, $f0, $f28
     /* 7488 80006888 4602A03C */  c.lt.s     $f20, $f2
@@ -2178,9 +2195,10 @@ glabel func_80006784
     /* 74FC 800068FC 8FB00048 */  lw         $s0, 0x48($sp)
     /* 7500 80006900 03E00008 */  jr         $ra
     /* 7504 80006904 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_80006784
+endlabel curveFindDistance
 
-glabel func_80006908
+/* Finds by bisection where a cubic time curve reaches a given time, then evaluates the value curve there. */
+glabel curveSolveTime
     /* 7508 80006908 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 750C 8000690C F7B60010 */  sdc1       $f22, 0x10($sp)
     /* 7510 80006910 4486B000 */  mtc1       $a2, $f22
@@ -2334,9 +2352,10 @@ glabel func_80006908
     /* 771C 80006B1C D7BE0030 */  ldc1       $f30, 0x30($sp)
     /* 7720 80006B20 03E00008 */  jr         $ra
     /* 7724 80006B24 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel func_80006908
+endlabel curveSolveTime
 
-glabel func_80006B28
+/* Turns a list of (time, value) keys into B-spline coefficient records for curveSolveTime. */
+glabel curveBuildFromKeys
     /* 7728 80006B28 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 772C 80006B2C AFBE0040 */  sw         $fp, 0x40($sp)
     /* 7730 80006B30 AFB20028 */  sw         $s2, 0x28($sp)
@@ -2407,7 +2426,7 @@ glabel func_80006B28
     /* 7820 80006C20 1471FFDE */  bne        $v1, $s1, .L80006B9C
     /* 7824 80006C24 24420008 */   addiu     $v0, $v0, 0x8
     /* 7828 80006C28 02C02025 */  or         $a0, $s6, $zero
-    /* 782C 80006C2C 0C0012DE */  jal        func_80004B78
+    /* 782C 80006C2C 0C0012DE */  jal        curveCoefBSpline
     /* 7830 80006C30 02802825 */   or        $a1, $s4, $zero
     /* 7834 80006C34 C7A80068 */  lwc1       $f8, 0x68($sp)
     /* 7838 80006C38 02A02025 */  or         $a0, $s5, $zero
@@ -2418,7 +2437,7 @@ glabel func_80006B28
     /* 784C 80006C4C C7B00070 */  lwc1       $f16, 0x70($sp)
     /* 7850 80006C50 E6100008 */  swc1       $f16, 0x8($s0)
     /* 7854 80006C54 C7B20074 */  lwc1       $f18, 0x74($sp)
-    /* 7858 80006C58 0C0012DE */  jal        func_80004B78
+    /* 7858 80006C58 0C0012DE */  jal        curveCoefBSpline
     /* 785C 80006C5C E612000C */   swc1      $f18, 0xC($s0)
     /* 7860 80006C60 C7A40068 */  lwc1       $f4, 0x68($sp)
     /* 7864 80006C64 4405A000 */  mfc1       $a1, $f20
@@ -2430,7 +2449,7 @@ glabel func_80006B28
     /* 787C 80006C7C C7A80070 */  lwc1       $f8, 0x70($sp)
     /* 7880 80006C80 E6080018 */  swc1       $f8, 0x18($s0)
     /* 7884 80006C84 C7AA0074 */  lwc1       $f10, 0x74($sp)
-    /* 7888 80006C88 0C001298 */  jal        func_80004A60
+    /* 7888 80006C88 0C001298 */  jal        curveEvalBSpline
     /* 788C 80006C8C E60A001C */   swc1      $f10, 0x1C($s0)
     /* 7890 80006C90 26730001 */  addiu      $s3, $s3, 0x1
     /* 7894 80006C94 26100024 */  addiu      $s0, $s0, 0x24
@@ -2460,9 +2479,10 @@ glabel func_80006B28
     /* 78F0 80006CF0 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 78F4 80006CF4 03E00008 */  jr         $ra
     /* 78F8 80006CF8 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_80006B28
+endlabel curveBuildFromKeys
 
-glabel func_80006CFC
+/* Arc length between two parameters by Simpson's rule in 25 steps. */
+glabel curveArcLength
     /* 78FC 80006CFC 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 7900 80006D00 AFB1003C */  sw         $s1, 0x3C($sp)
     /* 7904 80006D04 00808825 */  or         $s1, $a0, $zero
@@ -2493,14 +2513,14 @@ glabel func_80006CFC
     /* 7964 80006D64 55C00008 */  bnel       $t6, $zero, .L80006D88
     /* 7968 80006D68 4405A000 */   mfc1      $a1, $f20
     /* 796C 80006D6C 4405A000 */  mfc1       $a1, $f20
-    /* 7970 80006D70 0C001B81 */  jal        func_80006E04
+    /* 7970 80006D70 0C001B81 */  jal        curveSpeed
     /* 7974 80006D74 02202025 */   or        $a0, $s1, $zero
     /* 7978 80006D78 4600D402 */  mul.s      $f16, $f26, $f0
     /* 797C 80006D7C 10000006 */  b          .L80006D98
     /* 7980 80006D80 4610B580 */   add.s     $f22, $f22, $f16
     /* 7984 80006D84 4405A000 */  mfc1       $a1, $f20
   .L80006D88:
-    /* 7988 80006D88 0C001B81 */  jal        func_80006E04
+    /* 7988 80006D88 0C001B81 */  jal        curveSpeed
     /* 798C 80006D8C 02202025 */   or        $a0, $s1, $zero
     /* 7990 80006D90 46000480 */  add.s      $f18, $f0, $f0
     /* 7994 80006D94 4612B580 */  add.s      $f22, $f22, $f18
@@ -2509,11 +2529,11 @@ glabel func_80006CFC
     /* 799C 80006D9C 1612FFF0 */  bne        $s0, $s2, .L80006D60
     /* 79A0 80006DA0 4618A500 */   add.s     $f20, $f20, $f24
     /* 79A4 80006DA4 02202025 */  or         $a0, $s1, $zero
-    /* 79A8 80006DA8 0C001B81 */  jal        func_80006E04
+    /* 79A8 80006DA8 0C001B81 */  jal        curveSpeed
     /* 79AC 80006DAC 8FA50054 */   lw        $a1, 0x54($sp)
     /* 79B0 80006DB0 46000506 */  mov.s      $f20, $f0
     /* 79B4 80006DB4 02202025 */  or         $a0, $s1, $zero
-    /* 79B8 80006DB8 0C001B81 */  jal        func_80006E04
+    /* 79B8 80006DB8 0C001B81 */  jal        curveSpeed
     /* 79BC 80006DBC 8FA50058 */   lw        $a1, 0x58($sp)
     /* 79C0 80006DC0 4616A100 */  add.s      $f4, $f20, $f22
     /* 79C4 80006DC4 C7AA0048 */  lwc1       $f10, 0x48($sp)
@@ -2532,9 +2552,10 @@ glabel func_80006CFC
     /* 79F8 80006DF8 8FB20040 */  lw         $s2, 0x40($sp)
     /* 79FC 80006DFC 03E00008 */  jr         $ra
     /* 7A00 80006E00 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_80006CFC
+endlabel curveArcLength
 
-glabel func_80006E04
+/* Square root of the speed polynomial; the integrand of curveArcLength. */
+glabel curveSpeed
     /* 7A04 80006E04 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 7A08 80006E08 44857000 */  mtc1       $a1, $f14
     /* 7A0C 80006E0C AFBF0014 */  sw         $ra, 0x14($sp)
@@ -2556,9 +2577,10 @@ glabel func_80006E04
     /* 7A4C 80006E4C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 7A50 80006E50 03E00008 */  jr         $ra
     /* 7A54 80006E54 00000000 */   nop
-endlabel func_80006E04
+endlabel curveSpeed
 
-glabel func_80006E58
+/* Sets the follower to the control point nearest to a position. */
+glabel curveMoveFindNearest
     /* 7A58 80006E58 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 7A5C 80006E5C F7B60018 */  sdc1       $f22, 0x18($sp)
     /* 7A60 80006E60 F7B40010 */  sdc1       $f20, 0x10($sp)
@@ -2620,12 +2642,12 @@ glabel func_80006E58
     /* 7B28 80006F28 8CC30084 */   lw        $v1, 0x84($a2)
   .L80006F2C:
     /* 7B2C 80006F2C 00C02025 */  or         $a0, $a2, $zero
-    /* 7B30 80006F30 0C001970 */  jal        func_800065C0
+    /* 7B30 80006F30 0C001970 */  jal        curveSegmentLengths
     /* 7B34 80006F34 24050014 */   addiu     $a1, $zero, 0x14
     /* 7B38 80006F38 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 7B3C 80006F3C D7B40010 */  ldc1       $f20, 0x10($sp)
     /* 7B40 80006F40 D7B60018 */  ldc1       $f22, 0x18($sp)
     /* 7B44 80006F44 03E00008 */  jr         $ra
     /* 7B48 80006F48 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80006E58
+endlabel curveMoveFindNearest
     /* 7B4C 80006F4C 00000000 */  nop

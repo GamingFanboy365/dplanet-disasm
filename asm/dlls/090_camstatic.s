@@ -1,14 +1,14 @@
-# DLL 90 (id 0x5A): unk
+# DLL 90 (id 0x5A): camstatic (camera mode: stands at a camera object)
 # text 0xD50, rodata 0x20, data 0x0, bss 0x10
 .include "dll.inc"
 
 dll_header 4, 1, 0
-dll_ctor   dll90_ctor
-dll_dtor   dll90_dtor
-dll_export dll90_func_18  # 0
-dll_export dll90_func_278  # 1
-dll_export dll90_func_584  # 2
-dll_export dll90_func_5C4  # 3
+dll_ctor   camstatic_ctor
+dll_dtor   camstatic_dtor
+dll_export camStaticStart  # 0
+dll_export camStaticUpdate  # 1
+dll_export camStaticEnd  # 2
+dll_export camstatic_func_5C4  # 3
 dll_header_end
 
 dll_got
@@ -18,34 +18,35 @@ got_import sqrtf, 0x18
 got_import gDLL_camcontrol, 0x1C
 got_import D_8008C950, 0x20
 got_import mmFree, 0x24
-got_import func_80004C5C, 0x28
+got_import curveEvalHermite, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80005060, 0x30
-got_import func_800311E4, 0x34
+got_import curveEvalLinear, 0x30
+got_import objGetGroup, 0x34
 dll_gp_relocs
-    .word dll90_func_18
-    .word dll90_func_278
-    .word dll90_func_584
-    .word dll90_func_5D4
-    .word dll90_func_798
-    .word dll90_func_C04
+    .word camStaticStart
+    .word camStaticUpdate
+    .word camStaticEnd
+    .word camStaticStartFlight
+    .word camStaticFly
+    .word camStaticFind
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll90_ctor
+glabel camstatic_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll90_dtor
+glabel camstatic_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Finds the camera object with a number.
 # export 0
-glabel dll90_func_18
+glabel camStaticStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -79,7 +80,7 @@ glabel dll90_func_18
 /* 0090 */ lw     $t9, GOT_text($gp)
 /* 0094 */ lwc1   $f12, 0xC($s0)
 /* 0098 */ sw     $t1, 0x10($sp)
-/* 009C */ addiu  $t9, $t9, %lo(dll90_func_C04)
+/* 009C */ addiu  $t9, $t9, %lo(camStaticFind)
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
 /* 00A8 */ lw     $gp, 0x28($sp)
@@ -186,7 +187,7 @@ glabel dll90_func_18
 /* 021C */ lw     $t9, GOT_text($gp)
 /* 0220 */ addiu  $a1, $t0, 0x18
 /* 0224 */ sw     $v0, 0x10($sp)
-/* 0228 */ addiu  $t9, $t9, %lo(dll90_func_5D4)
+/* 0228 */ addiu  $t9, $t9, %lo(camStaticStartFlight)
 /* 022C */ jalr   $t9
 /* 0230 */ swc1   $f0, 0x14($sp)
 /* 0234 */ b      .L264
@@ -209,8 +210,9 @@ glabel dll90_func_18
 /* 0270 */ jr     $ra
 /* 0274 */ addiu  $sp, $sp, 0x50
 
+# Per frame: stands at the camera object; can turn to the player.
 # export 1
-glabel dll90_func_278
+glabel camStaticUpdate
 /* 0278 */ lui    $gp, 0x0
 /* 027C */ ori    $gp, $gp, 0x0
 /* 0280 */ nop
@@ -295,7 +297,7 @@ glabel dll90_func_278
 /* 03A8 */ lw     $t9, GOT_text($gp)
 /* 03AC */ lbu    $a1, 0x1B($a2)
 /* 03B0 */ sw     $t0, 0x34($sp)
-/* 03B4 */ addiu  $t9, $t9, %lo(dll90_func_798)
+/* 03B4 */ addiu  $t9, $t9, %lo(camStaticFly)
 /* 03B8 */ sw     $a3, 0x50($sp)
 /* 03BC */ jalr   $t9
 /* 03C0 */ sw     $a2, 0x4C($sp)
@@ -422,8 +424,9 @@ glabel dll90_func_278
 /* 057C */ jr     $ra
 /* 0580 */ nop
 
+# Frees the record.
 # export 2
-glabel dll90_func_584
+glabel camStaticEnd
 /* 0584 */ lui    $gp, 0x0
 /* 0588 */ ori    $gp, $gp, 0x0
 /* 058C */ nop
@@ -442,13 +445,14 @@ glabel dll90_func_584
 /* 05C0 */ nop
 
 # export 3
-glabel dll90_func_5C4
+glabel camstatic_func_5C4
 /* 05C4 */ sw     $a0, 0x0($sp)
 /* 05C8 */ sw     $a1, 0x4($sp)
 /* 05CC */ jr     $ra
 /* 05D0 */ nop
 
-glabel dll90_func_5D4
+# Starts a flight to the camera object.
+glabel camStaticStartFlight
 /* 05D4 */ lui    $gp, 0x0
 /* 05D8 */ ori    $gp, $gp, 0x0
 /* 05DC */ nop
@@ -563,7 +567,8 @@ glabel dll90_func_5D4
 /* 0790 */ jr     $ra
 /* 0794 */ nop
 
-glabel dll90_func_798
+# Step of this flight.
+glabel camStaticFly
 /* 0798 */ lui    $gp, 0x0
 /* 079C */ ori    $gp, $gp, 0x0
 /* 07A0 */ nop
@@ -618,7 +623,7 @@ glabel dll90_func_798
 /* 0864 */ nop
 /* 0868 */ mov.s  $f20, $f0
 .L86C:
-/* 086C */ lw     $t9, GOT_func_80004C5C($gp)
+/* 086C */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 0870 */ mfc1   $a1, $f20
 /* 0874 */ or     $a2, $zero, $zero
 /* 0878 */ jalr   $t9
@@ -655,7 +660,7 @@ glabel dll90_func_798
 /* 08F0 */ nop
 /* 08F4 */ mov.s  $f20, $f0
 .L8F8:
-/* 08F8 */ lw     $t9, GOT_func_80005060($gp)
+/* 08F8 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 08FC */ mfc1   $a1, $f20
 /* 0900 */ addiu  $a0, $v0, 0x8
 /* 0904 */ jalr   $t9
@@ -665,7 +670,7 @@ glabel dll90_func_798
 /* 0914 */ mfc1   $a1, $f20
 /* 0918 */ lw     $v1, GOT_bss($gp)
 /* 091C */ swc1   $f0, 0xC($a3)
-/* 0920 */ lw     $t9, GOT_func_80005060($gp)
+/* 0920 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 0924 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0928 */ lw     $a0, 0x0($v1)
 /* 092C */ or     $a2, $zero, $zero
@@ -676,7 +681,7 @@ glabel dll90_func_798
 /* 0940 */ mfc1   $a1, $f20
 /* 0944 */ lw     $v1, GOT_bss($gp)
 /* 0948 */ swc1   $f0, 0x10($a3)
-/* 094C */ lw     $t9, GOT_func_80005060($gp)
+/* 094C */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 0950 */ addiu  $v1, $v1, %lo(bss_0)
 /* 0954 */ lw     $a0, 0x0($v1)
 /* 0958 */ or     $a2, $zero, $zero
@@ -802,7 +807,7 @@ glabel dll90_func_798
 /* 0B08 */ andi   $t6, $v0, 0x1
 /* 0B0C */ bnel   $t6, $zero, .LB54
 /* 0B10 */ andi   $t9, $v0, 0x2
-/* 0B14 */ lw     $t9, GOT_func_80005060($gp)
+/* 0B14 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 0B18 */ lw     $a0, 0x0($v1)
 /* 0B1C */ mfc1   $a1, $f20
 /* 0B20 */ sw     $v0, 0x2C($sp)
@@ -821,7 +826,7 @@ glabel dll90_func_798
 .LB54:
 /* 0B54 */ bnez   $t9, .LB98
 /* 0B58 */ or     $a2, $zero, $zero
-/* 0B5C */ lw     $t9, GOT_func_80005060($gp)
+/* 0B5C */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 0B60 */ lw     $a0, 0x0($v1)
 /* 0B64 */ mfc1   $a1, $f20
 /* 0B68 */ sw     $v0, 0x2C($sp)
@@ -840,7 +845,7 @@ glabel dll90_func_798
 /* 0B98 */ andi   $t2, $v0, 0x4
 /* 0B9C */ bnez   $t2, .LBD4
 /* 0BA0 */ or     $a2, $zero, $zero
-/* 0BA4 */ lw     $t9, GOT_func_80005060($gp)
+/* 0BA4 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 0BA8 */ lw     $a0, 0x0($v1)
 /* 0BAC */ mfc1   $a1, $f20
 /* 0BB0 */ sw     $a3, 0x38($sp)
@@ -867,7 +872,8 @@ glabel dll90_func_798
 /* 0BFC */ jr     $ra
 /* 0C00 */ addiu  $sp, $sp, 0x38
 
-glabel dll90_func_C04
+# Nearest camera object with a number.
+glabel camStaticFind
 /* 0C04 */ lui    $gp, 0x0
 /* 0C08 */ ori    $gp, $gp, 0x0
 /* 0C0C */ nop
@@ -888,7 +894,7 @@ glabel dll90_func_C04
 /* 0C48 */ sw     $s1, 0x3C($sp)
 /* 0C4C */ sw     $s0, 0x38($sp)
 /* 0C50 */ sdc1   $f20, 0x18($sp)
-/* 0C54 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0C54 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0C58 */ lw     $at, GOT_ro($gp)
 /* 0C5C */ or     $s5, $zero, $zero
 /* 0C60 */ addiu  $a0, $zero, 0x8

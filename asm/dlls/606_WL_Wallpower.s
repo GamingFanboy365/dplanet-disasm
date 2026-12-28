@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_80023914, 0x14
+got_import objGetPlayer, 0x14
 got_import sqrtf, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_projgfx, 0x20
@@ -127,7 +127,7 @@ glabel WL_Wallpower_control
 /* 014C */ sw     $s3, 0x34($sp)
 /* 0150 */ sw     $s1, 0x2C($sp)
 /* 0154 */ sw     $s0, 0x28($sp)
-/* 0158 */ lw     $t9, GOT_func_80023914($gp)
+/* 0158 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 015C */ lw     $s3, 0xB8($s2)
 /* 0160 */ jalr   $t9
 /* 0164 */ nop

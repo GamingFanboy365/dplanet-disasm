@@ -15,12 +15,12 @@ dll_export DB_FakeHorizon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800037D8, 0x10
+got_import camGetActive, 0x10
 got_import mtxfFromScale, 0x14
 got_import D_80092A70, 0x18
 got_import D_80092A74, 0x1C
 got_import func_80034FF0, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DB_FakeHorizon_print
 dll_data_relocs
@@ -106,7 +106,7 @@ glabel DB_FakeHorizon_print
 /* 00E4 */ lb     $t6, 0x97($sp)
 /* 00E8 */ beql   $t6, $zero, .L1F0
 /* 00EC */ lw     $ra, 0x24($sp)
-/* 00F0 */ lw     $t9, GOT_func_800037D8($gp)
+/* 00F0 */ lw     $t9, GOT_camGetActive($gp)
 /* 00F4 */ lw     $t7, 0x4C($s0)
 /* 00F8 */ jalr   $t9
 /* 00FC */ sw     $t7, 0x34($sp)
@@ -155,7 +155,7 @@ glabel DB_FakeHorizon_print
 /* 01A8 */ lw     $gp, 0x20($sp)
 /* 01AC */ lui    $at, 0x3F80
 /* 01B0 */ sw     $t9, 0x10($sp)
-/* 01B4 */ lw     $t9, GOT_func_80035000($gp)
+/* 01B4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01B8 */ mtc1   $at, $f6
 /* 01BC */ or     $a0, $s0, $zero
 /* 01C0 */ lw     $a1, 0x84($sp)

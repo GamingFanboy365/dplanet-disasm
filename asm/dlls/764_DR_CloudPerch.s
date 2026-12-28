@@ -17,13 +17,13 @@ dll_export DR_CloudPerch_func_218  # 8
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
-got_import func_800147EC, 0x1C
+got_import bitTableGet, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_80031080, 0x24
-got_import func_80014670, 0x28
+got_import objRemoveFromGroup, 0x24
+got_import bitTableSet, 0x28
 got_import gDLL_animseq, 0x2C
 dll_gp_relocs
     .word DR_CloudPerch_setup
@@ -57,7 +57,7 @@ glabel DR_CloudPerch_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0x15
 /* 004C */ jalr   $t9
@@ -65,7 +65,7 @@ glabel DR_CloudPerch_setup
 /* 0054 */ lw     $gp, 0x18($sp)
 /* 0058 */ or     $a0, $s0, $zero
 /* 005C */ addiu  $a1, $zero, 0x3B
-/* 0060 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $t6, 0x2C($sp)
@@ -107,7 +107,7 @@ glabel DR_CloudPerch_setup
 /* 00FC */ lhu    $t9, 0xB0($s0)
 /* 0100 */ ori    $t0, $t9, 0xE000
 /* 0104 */ sh     $t0, 0xB0($s0)
-/* 0108 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0108 */ lw     $t9, GOT_bitTableGet($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $t1, 0x2C($sp)
@@ -163,7 +163,7 @@ glabel DR_CloudPerch_free
 /* 01A8 */ sw     $gp, 0x18($sp)
 /* 01AC */ sw     $a0, 0x20($sp)
 /* 01B0 */ sw     $a1, 0x24($sp)
-/* 01B4 */ lw     $t9, GOT_func_80031080($gp)
+/* 01B4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 01B8 */ lw     $a0, 0x20($sp)
 /* 01BC */ addiu  $a1, $zero, 0x15
 /* 01C0 */ jalr   $t9
@@ -171,7 +171,7 @@ glabel DR_CloudPerch_free
 /* 01C8 */ lw     $gp, 0x18($sp)
 /* 01CC */ lw     $a0, 0x20($sp)
 /* 01D0 */ addiu  $a1, $zero, 0x3B
-/* 01D4 */ lw     $t9, GOT_func_80031080($gp)
+/* 01D4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)
@@ -205,7 +205,7 @@ glabel DR_CloudPerch_func_218
 /* 022C */ sw     $gp, 0x18($sp)
 /* 0230 */ sw     $a0, 0x20($sp)
 /* 0234 */ lw     $t6, 0x20($sp)
-/* 0238 */ lw     $t9, GOT_func_80014670($gp)
+/* 0238 */ lw     $t9, GOT_bitTableSet($gp)
 /* 023C */ addiu  $a0, $zero, 0x7A9
 /* 0240 */ lw     $v0, 0x4C($t6)
 /* 0244 */ jalr   $t9
@@ -237,7 +237,7 @@ glabel DR_CloudPerch_func_28C
 /* 02A0 */ sw     $gp, 0x18($sp)
 /* 02A4 */ sw     $a0, 0x28($sp)
 /* 02A8 */ lw     $t6, 0x28($sp)
-/* 02AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B0 */ lw     $v1, 0x4C($t6)
 /* 02B4 */ lh     $a0, 0x1E($v1)
 /* 02B8 */ jalr   $t9
@@ -248,7 +248,7 @@ glabel DR_CloudPerch_func_28C
 /* 02CC */ b      .L344
 /* 02D0 */ or     $v0, $zero, $zero
 .L2D4:
-/* 02D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 02D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02D8 */ addiu  $a0, $zero, 0x7A9
 /* 02DC */ lb     $a1, 0x19($v1)
 /* 02E0 */ jalr   $t9

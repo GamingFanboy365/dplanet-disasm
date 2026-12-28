@@ -21,17 +21,17 @@ got_import mtxfTransformPoint, 0x14
 got_import D_8008C958, 0x18
 got_import gDLL_modgfx, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80003800, 0x24
-got_import func_8001621C, 0x28
-got_import func_80016298, 0x2C
+got_import camGetView, 0x24
+got_import vec3fDistance, 0x28
+got_import vec3fDistanceXZ, 0x2C
 got_import gDLL_expgfx, 0x30
 got_import dllLoad, 0x34
 got_import dllFree, 0x38
-got_import func_80021150, 0x3C
+got_import objGetList, 0x3C
 got_import gDLL_partfx, 0x40
-got_import func_800528AC, 0x44
-got_import func_80056BCC, 0x48
-got_import func_8002635C, 0x4C
+got_import geomLinePlane, 0x44
+got_import geomLineSphere, 0x48
+got_import objAddHit, 0x4C
 dll_gp_relocs
     .word BossDrakor_Lase_control
     .word BossDrakor_Lase_free
@@ -200,13 +200,13 @@ glabel BossDrakor_Lase_control
 /* 023C */ beql   $t7, $zero, .L49C
 /* 0240 */ lw     $ra, 0x2C($sp)
 .L244:
-/* 0244 */ lw     $t9, GOT_func_80003800($gp)
+/* 0244 */ lw     $t9, GOT_camGetView($gp)
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ lw     $gp, 0x28($sp)
 /* 0254 */ mtc1   $zero, $f12
 /* 0258 */ lw     $a0, 0x90($sp)
-/* 025C */ lw     $t9, GOT_func_8001621C($gp)
+/* 025C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0260 */ sw     $v0, 0x3C($sp)
 /* 0264 */ addiu  $a1, $v0, 0x44
 /* 0268 */ addiu  $a0, $a0, 0xC
@@ -233,7 +233,7 @@ glabel BossDrakor_Lase_control
 /* 02BC */ lw     $gp, 0x28($sp)
 /* 02C0 */ lw     $a1, 0x3C($sp)
 /* 02C4 */ addiu  $a0, $sp, 0x40
-/* 02C8 */ lw     $t9, GOT_func_80016298($gp)
+/* 02C8 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 02CC */ addiu  $a1, $a1, 0xC
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
@@ -547,7 +547,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 0730 */ sdc1   $f24, 0x28($sp)
 /* 0734 */ sdc1   $f22, 0x20($sp)
 /* 0738 */ sdc1   $f20, 0x18($sp)
-/* 073C */ lw     $t9, GOT_func_80021150($gp)
+/* 073C */ lw     $t9, GOT_objGetList($gp)
 /* 0740 */ addiu  $a0, $sp, 0xDC
 /* 0744 */ addiu  $a1, $sp, 0xD8
 /* 0748 */ jalr   $t9
@@ -590,7 +590,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 07D8 */ swc1   $f22, 0xC4($sp)
 /* 07DC */ swc1   $f20, 0xC8($sp)
 /* 07E0 */ lw     $t0, 0x0($v1)
-/* 07E4 */ lw     $t9, GOT_func_800528AC($gp)
+/* 07E4 */ lw     $t9, GOT_geomLinePlane($gp)
 /* 07E8 */ addiu  $a0, $s1, 0xC
 /* 07EC */ lwc1   $f4, 0x10($t0)
 /* 07F0 */ or     $a2, $fp, $zero
@@ -615,7 +615,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 0838 */ nop
 /* 083C */ bc1fl  .L940
 /* 0840 */ lw     $t5, 0xDC($sp)
-/* 0844 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0844 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0848 */ addiu  $a0, $v0, 0xC
 /* 084C */ or     $a1, $fp, $zero
 /* 0850 */ jalr   $t9
@@ -685,7 +685,7 @@ glabel BossDrakor_Lase_func_6E4
 .L948:
 /* 0948 */ lwc1   $f4, 0x0($s7)
 /* 094C */ lwc1   $f6, 0xC($s1)
-/* 0950 */ lw     $t9, GOT_func_80056BCC($gp)
+/* 0950 */ lw     $t9, GOT_geomLineSphere($gp)
 /* 0954 */ addiu  $a0, $s1, 0xC
 /* 0958 */ sub.s  $f8, $f4, $f6
 /* 095C */ addiu  $a1, $sp, 0xA8
@@ -722,7 +722,7 @@ glabel BossDrakor_Lase_func_6E4
 /* 09D8 */ addu   $t3, $s6, $t2
 /* 09DC */ lw     $a0, 0x0($t3)
 /* 09E0 */ sw     $t9, 0x10($sp)
-/* 09E4 */ lw     $t9, GOT_func_8002635C($gp)
+/* 09E4 */ lw     $t9, GOT_objAddHit($gp)
 /* 09E8 */ sra    $t4, $a2, 24
 /* 09EC */ or     $a2, $t4, $zero
 /* 09F0 */ or     $a1, $s1, $zero

@@ -18,11 +18,11 @@ dll_got
 got_import func_8002394C, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
-got_import func_80023914, 0x1C
-got_import func_800147EC, 0x20
-got_import func_80014670, 0x24
+got_import objGetPlayer, 0x1C
+got_import bitTableGet, 0x20
+got_import bitTableSet, 0x24
 got_import gDLL_animseq, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
 dll_gp_relocs
@@ -152,7 +152,7 @@ glabel DBTrigger_control
 /* 0194 */ nop
 /* 0198 */ sw     $t9, 0x38($sp)
 .L19C:
-/* 019C */ lw     $t9, GOT_func_80023914($gp)
+/* 019C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lw     $gp, 0x18($sp)
@@ -226,7 +226,7 @@ glabel DBTrigger_control
 /* 02A0 */ lw     $v1, 0x4C($s0)
 /* 02A4 */ beqz   $t4, .L2E4
 /* 02A8 */ nop
-/* 02AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B0 */ lh     $a0, 0x1E($v1)
 /* 02B4 */ sw     $v1, 0x44($sp)
 /* 02B8 */ jalr   $t9
@@ -234,7 +234,7 @@ glabel DBTrigger_control
 /* 02C0 */ lw     $gp, 0x18($sp)
 /* 02C4 */ lw     $v1, 0x44($sp)
 /* 02C8 */ xori   $a1, $v0, 0x1
-/* 02CC */ lw     $t9, GOT_func_80014670($gp)
+/* 02CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02D0 */ lh     $a0, 0x1E($v1)
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
@@ -281,7 +281,7 @@ glabel DBTrigger_print
 /* 035C */ lui    $at, 0x3F80
 /* 0360 */ beql   $t6, $zero, .L384
 /* 0364 */ lw     $ra, 0x24($sp)
-/* 0368 */ lw     $t9, GOT_func_80035000($gp)
+/* 0368 */ lw     $t9, GOT_objDrawModel($gp)
 /* 036C */ mtc1   $at, $f18
 /* 0370 */ sw     $t7, 0x10($sp)
 /* 0374 */ jalr   $t9

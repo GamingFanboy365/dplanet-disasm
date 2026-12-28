@@ -29,18 +29,18 @@ dll_export SPShop_func_8C0  # 20
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80014670, 0x14
-got_import func_80023914, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableSet, 0x14
+got_import objGetPlayer, 0x18
 got_import gDLL_gameplay, 0x1C
-got_import func_80000860, 0x20
-got_import func_80000450, 0x24
+got_import envFxActionStart, 0x20
+got_import envLightFxStart, 0x24
 got_import gDLL_amseq2, 0x28
 got_import func_8001EBD0, 0x2C
-got_import func_800147EC, 0x30
-got_import func_8004D1D4, 0x34
-got_import func_80035000, 0x38
-got_import func_80031080, 0x3C
+got_import bitTableGet, 0x30
+got_import mapWarp, 0x34
+got_import objDrawModel, 0x38
+got_import objRemoveFromGroup, 0x3C
 got_import gDLL_animseq, 0x40
 got_import mathRnd, 0x44
 dll_gp_relocs
@@ -82,14 +82,14 @@ glabel SPShop_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x24($sp)
 /* 0034 */ sw     $a2, 0x28($sp)
-/* 0038 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 003C */ addiu  $a1, $zero, 0xA
 /* 0040 */ jalr   $t9
 /* 0044 */ nop
 /* 0048 */ lw     $gp, 0x18($sp)
 /* 004C */ addiu  $a0, $zero, 0x29
 /* 0050 */ or     $a1, $zero, $zero
-/* 0054 */ lw     $t9, GOT_func_80014670($gp)
+/* 0054 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -113,7 +113,7 @@ glabel SPShop_control
 /* 009C */ or     $s0, $a0, $zero
 /* 00A0 */ sw     $ra, 0x24($sp)
 /* 00A4 */ sw     $gp, 0x20($sp)
-/* 00A8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00A8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ sw     $v0, 0x2C($sp)
@@ -168,7 +168,7 @@ glabel SPShop_control
 /* 0174 */ nop
 /* 0178 */ lw     $gp, 0x20($sp)
 .L17C:
-/* 017C */ lw     $t9, GOT_func_80000860($gp)
+/* 017C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0180 */ or     $a0, $s0, $zero
 /* 0184 */ or     $a1, $s0, $zero
 /* 0188 */ addiu  $a2, $zero, 0x1C8
@@ -177,7 +177,7 @@ glabel SPShop_control
 /* 0194 */ lw     $gp, 0x20($sp)
 /* 0198 */ or     $a0, $s0, $zero
 /* 019C */ or     $a1, $s0, $zero
-/* 01A0 */ lw     $t9, GOT_func_80000860($gp)
+/* 01A0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 01A4 */ addiu  $a2, $zero, 0x1CB
 /* 01A8 */ or     $a3, $zero, $zero
 /* 01AC */ jalr   $t9
@@ -185,7 +185,7 @@ glabel SPShop_control
 /* 01B4 */ lw     $gp, 0x20($sp)
 /* 01B8 */ or     $a0, $s0, $zero
 /* 01BC */ or     $a1, $s0, $zero
-/* 01C0 */ lw     $t9, GOT_func_80000450($gp)
+/* 01C0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 01C4 */ addiu  $a2, $zero, 0x22F
 /* 01C8 */ or     $a3, $zero, $zero
 /* 01CC */ sw     $zero, 0x10($sp)
@@ -194,7 +194,7 @@ glabel SPShop_control
 /* 01D8 */ lw     $gp, 0x20($sp)
 /* 01DC */ or     $a0, $s0, $zero
 /* 01E0 */ or     $a1, $s0, $zero
-/* 01E4 */ lw     $t9, GOT_func_80000450($gp)
+/* 01E4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 01E8 */ addiu  $a2, $zero, 0x231
 /* 01EC */ or     $a3, $zero, $zero
 /* 01F0 */ sw     $zero, 0x10($sp)
@@ -203,7 +203,7 @@ glabel SPShop_control
 /* 01FC */ lw     $gp, 0x20($sp)
 /* 0200 */ addiu  $a0, $zero, 0x617
 /* 0204 */ addiu  $a1, $zero, 0x1
-/* 0208 */ lw     $t9, GOT_func_80014670($gp)
+/* 0208 */ lw     $t9, GOT_bitTableSet($gp)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $gp, 0x20($sp)
@@ -227,7 +227,7 @@ glabel SPShop_control
 /* 025C */ addiu  $t1, $zero, 0x1
 /* 0260 */ sw     $t1, 0xDC($s0)
 .L264:
-/* 0264 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0264 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0268 */ addiu  $a0, $zero, 0x29
 /* 026C */ jalr   $t9
 /* 0270 */ nop
@@ -237,7 +237,7 @@ glabel SPShop_control
 /* 0280 */ lh     $t3, 0x46($t2)
 /* 0284 */ bnez   $t3, .L2A8
 /* 0288 */ nop
-/* 028C */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 028C */ lw     $t9, GOT_mapWarp($gp)
 /* 0290 */ addiu  $a0, $zero, 0xF
 /* 0294 */ or     $a1, $zero, $zero
 /* 0298 */ jalr   $t9
@@ -245,7 +245,7 @@ glabel SPShop_control
 /* 02A0 */ b      .L2C0
 /* 02A4 */ lw     $gp, 0x20($sp)
 .L2A8:
-/* 02A8 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 02A8 */ lw     $t9, GOT_mapWarp($gp)
 /* 02AC */ addiu  $a0, $zero, 0xE
 /* 02B0 */ or     $a1, $zero, $zero
 /* 02B4 */ jalr   $t9
@@ -277,7 +277,7 @@ glabel SPShop_print
 /* 0300 */ lui    $at, 0x3F80
 /* 0304 */ beql   $t6, $zero, .L328
 /* 0308 */ lw     $ra, 0x24($sp)
-/* 030C */ lw     $t9, GOT_func_80035000($gp)
+/* 030C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0310 */ mtc1   $at, $f18
 /* 0314 */ sw     $t7, 0x10($sp)
 /* 0318 */ jalr   $t9
@@ -298,7 +298,7 @@ glabel SPShop_free
 /* 0344 */ sw     $ra, 0x1C($sp)
 /* 0348 */ sw     $gp, 0x18($sp)
 /* 034C */ sw     $a1, 0x24($sp)
-/* 0350 */ lw     $t9, GOT_func_80031080($gp)
+/* 0350 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0354 */ addiu  $a1, $zero, 0xA
 /* 0358 */ jalr   $t9
 /* 035C */ nop
@@ -369,7 +369,7 @@ glabel SPShop_func_40C
 /* 0420 */ sw     $gp, 0x18($sp)
 /* 0424 */ sw     $a0, 0x20($sp)
 /* 0428 */ sw     $a1, 0x24($sp)
-/* 042C */ lw     $t9, GOT_func_80023914($gp)
+/* 042C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0430 */ jalr   $t9
 /* 0434 */ nop
 /* 0438 */ lh     $t6, 0x46($v0)
@@ -386,7 +386,7 @@ glabel SPShop_func_40C
 /* 0464 */ sltiu  $v0, $v0, 0x1
 /* 0468 */ bnel   $v0, $zero, .L4CC
 /* 046C */ lw     $ra, 0x1C($sp)
-/* 0470 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0470 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0474 */ jalr   $t9
 /* 0478 */ nop
 /* 047C */ sltu   $t0, $zero, $v0
@@ -403,7 +403,7 @@ glabel SPShop_func_40C
 /* 04A4 */ sltiu  $v0, $v0, 0x1
 /* 04A8 */ bnel   $v0, $zero, .L4CC
 /* 04AC */ lw     $ra, 0x1C($sp)
-/* 04B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
 /* 04BC */ sltu   $t4, $zero, $v0
@@ -426,7 +426,7 @@ glabel SPShop_func_4D8
 /* 04EC */ sw     $gp, 0x18($sp)
 /* 04F0 */ sw     $a0, 0x20($sp)
 /* 04F4 */ sw     $a1, 0x24($sp)
-/* 04F8 */ lw     $t9, GOT_func_80023914($gp)
+/* 04F8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
 /* 0504 */ lh     $t6, 0x46($v0)
@@ -443,7 +443,7 @@ glabel SPShop_func_4D8
 /* 0530 */ sltu   $v0, $zero, $v0
 /* 0534 */ beql   $v0, $zero, .L598
 /* 0538 */ lw     $ra, 0x1C($sp)
-/* 053C */ lw     $t9, GOT_func_800147EC($gp)
+/* 053C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0540 */ jalr   $t9
 /* 0544 */ nop
 /* 0548 */ sltu   $t0, $zero, $v0
@@ -460,7 +460,7 @@ glabel SPShop_func_4D8
 /* 0570 */ sltu   $v0, $zero, $v0
 /* 0574 */ beql   $v0, $zero, .L598
 /* 0578 */ lw     $ra, 0x1C($sp)
-/* 057C */ lw     $t9, GOT_func_800147EC($gp)
+/* 057C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ sltu   $t4, $zero, $v0
@@ -586,7 +586,7 @@ glabel SPShop_func_6D4
 /* 06EC */ sw     $s0, 0x14($sp)
 /* 06F0 */ sw     $a0, 0x28($sp)
 /* 06F4 */ sw     $a1, 0x2C($sp)
-/* 06F8 */ lw     $t9, GOT_func_80023914($gp)
+/* 06F8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 06FC */ jalr   $t9
 /* 0700 */ nop
 /* 0704 */ lw     $t6, 0x28($sp)
@@ -683,7 +683,7 @@ glabel SPShop_func_6D4
 .L854:
 /* 0854 */ beql   $a0, $at, .L874
 /* 0858 */ lw     $ra, 0x1C($sp)
-/* 085C */ lw     $t9, GOT_func_80014670($gp)
+/* 085C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0860 */ addiu  $a1, $zero, 0x1
 /* 0864 */ jalr   $t9
 /* 0868 */ nop

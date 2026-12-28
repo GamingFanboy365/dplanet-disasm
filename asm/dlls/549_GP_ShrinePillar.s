@@ -15,13 +15,13 @@ dll_export GP_ShrinePillar_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
 got_import func_80060B20, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80014670, 0x24
-got_import func_80025F40, 0x28
+got_import objDrawModel, 0x20
+got_import bitTableSet, 0x24
+got_import objGetHit, 0x28
 got_import D_8008C958, 0x2C
 got_import D_8008C950, 0x30
 dll_gp_relocs
@@ -61,7 +61,7 @@ glabel GP_ShrinePillar_setup
 /* 0048 */ lh     $a2, 0x1A($t6)
 /* 004C */ beql   $a2, $at, .L88
 /* 0050 */ sb     $zero, 0x0($v1)
-/* 0054 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0054 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0058 */ or     $a0, $a2, $zero
 /* 005C */ sw     $v1, 0x20($sp)
 /* 0060 */ jalr   $t9
@@ -85,7 +85,7 @@ glabel GP_ShrinePillar_setup
 /* 00A4 */ sw     $t2, 0xBC($a3)
 /* 00A8 */ sll    $t1, $t0, 8
 /* 00AC */ sh     $t1, 0x0($a3)
-/* 00B0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00B0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00B4 */ or     $a1, $zero, $zero
 /* 00B8 */ or     $a2, $zero, $zero
 /* 00BC */ jalr   $t9
@@ -184,7 +184,7 @@ glabel GP_ShrinePillar_print
 /* 01FC */ lui    $at, 0x3F80
 /* 0200 */ beql   $t6, $zero, .L224
 /* 0204 */ lw     $ra, 0x24($sp)
-/* 0208 */ lw     $t9, GOT_func_80035000($gp)
+/* 0208 */ lw     $t9, GOT_objDrawModel($gp)
 /* 020C */ mtc1   $at, $f18
 /* 0210 */ sw     $t7, 0x10($sp)
 /* 0214 */ jalr   $t9
@@ -256,7 +256,7 @@ glabel GP_ShrinePillar_func_264
 /* 02EC */ jr     $t7
 /* 02F0 */ nop
 .L2F4:
-/* 02F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02F8 */ lh     $a0, 0x18($t0)
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
@@ -285,7 +285,7 @@ glabel GP_ShrinePillar_func_264
 /* 0350 */ addiu  $a1, $zero, 0x1
 /* 0354 */ beql   $a0, $at, .L38C
 /* 0358 */ lbu    $t3, 0x98($a3)
-/* 035C */ lw     $t9, GOT_func_80014670($gp)
+/* 035C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0360 */ sw     $v0, 0x28($sp)
 /* 0364 */ sw     $v1, 0x20($sp)
 /* 0368 */ sw     $a3, 0x48($sp)
@@ -306,7 +306,7 @@ glabel GP_ShrinePillar_func_264
 /* 03A0 */ b      .L528
 /* 03A4 */ lbu    $v1, 0x0($s0)
 .L3A8:
-/* 03A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03AC */ lh     $a0, 0x22($t0)
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
@@ -338,7 +338,7 @@ glabel GP_ShrinePillar_func_264
 /* 040C */ b      .L528
 /* 0410 */ lbu    $v1, 0x0($s0)
 .L414:
-/* 0414 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0414 */ lw     $t9, GOT_objGetHit($gp)
 /* 0418 */ or     $a1, $zero, $zero
 /* 041C */ or     $a2, $zero, $zero
 /* 0420 */ jalr   $t9
@@ -369,7 +369,7 @@ glabel GP_ShrinePillar_func_264
 /* 0478 */ b      .L528
 /* 047C */ lbu    $v1, 0x0($s0)
 .L480:
-/* 0480 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0480 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0484 */ or     $a1, $zero, $zero
 /* 0488 */ or     $a2, $zero, $zero
 /* 048C */ jalr   $t9
@@ -395,7 +395,7 @@ glabel GP_ShrinePillar_func_264
 /* 04D4 */ b      .L528
 /* 04D8 */ lbu    $v1, 0x0($s0)
 .L4DC:
-/* 04DC */ lw     $t9, GOT_func_800348A0($gp)
+/* 04DC */ lw     $t9, GOT_objFindTexture($gp)
 /* 04E0 */ or     $a1, $zero, $zero
 /* 04E4 */ or     $a2, $zero, $zero
 /* 04E8 */ jalr   $t9

@@ -15,24 +15,24 @@ dll_export CCfirecrystal_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import mmAlloc, 0x14
-got_import func_800126E0, 0x18
+got_import queueReadFilePart, 0x18
 got_import gDLL_newlfx, 0x1C
-got_import func_80031620, 0x20
+got_import objAllocMessages, 0x20
 got_import mathRnd, 0x24
-got_import func_80031980, 0x28
+got_import objPopMessage, 0x28
 got_func   CCfirecrystal_free, 0x2C
-got_import func_80032538, 0x30
-got_import func_80014670, 0x34
-got_import func_80014930, 0x38
-got_import func_80023914, 0x3C
-got_import func_8003168C, 0x40
-got_import func_80035000, 0x44
-got_import func_80022338, 0x48
+got_import objIsActivated, 0x30
+got_import bitTableSet, 0x34
+got_import bitTableIncrement, 0x38
+got_import objGetPlayer, 0x3C
+got_import objSendMessage, 0x40
+got_import objDrawModel, 0x44
+got_import objDelete, 0x48
 got_import mmFree, 0x4C
-got_import func_800233F4, 0x50
-got_import func_800213EC, 0x54
+got_import objNewPlacement, 0x50
+got_import objCreate, 0x54
 dll_gp_relocs
     .word CCfirecrystal_setup
     .word CCfirecrystal_control
@@ -83,7 +83,7 @@ glabel CCfirecrystal_setup
 /* 0074 */ b      .L94
 /* 0078 */ sh     $t9, 0x58($t0)
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ or     $a0, $a2, $zero
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
@@ -113,7 +113,7 @@ glabel CCfirecrystal_setup
 /* 00E0 */ lw     $gp, 0x28($sp)
 /* 00E4 */ sw     $v0, 0x14($s0)
 /* 00E8 */ or     $a0, $v0, $zero
-/* 00EC */ lw     $t9, GOT_func_800126E0($gp)
+/* 00EC */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 00F0 */ addiu  $a1, $zero, 0xC
 /* 00F4 */ addiu  $a2, $zero, 0x6158
 /* 00F8 */ jalr   $t9
@@ -173,7 +173,7 @@ glabel CCfirecrystal_setup
 /* 01D0 */ lw     $gp, 0x28($sp)
 /* 01D4 */ sw     $v0, 0x10($s0)
 .L1D8:
-/* 01D8 */ lw     $t9, GOT_func_80031620($gp)
+/* 01D8 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 01DC */ or     $a0, $s1, $zero
 /* 01E0 */ addiu  $a1, $zero, 0x1
 /* 01E4 */ jalr   $t9
@@ -217,7 +217,7 @@ glabel CCfirecrystal_control
 /* 0270 */ nop
 /* 0274 */ bne    $v1, $at, .L388
 /* 0278 */ addiu  $s3, $sp, 0x34
-/* 027C */ lw     $t9, GOT_func_80031980($gp)
+/* 027C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0280 */ or     $a0, $s0, $zero
 /* 0284 */ or     $a1, $s3, $zero
 /* 0288 */ or     $a2, $zero, $zero
@@ -240,7 +240,7 @@ glabel CCfirecrystal_control
 /* 02C8 */ nop
 /* 02CC */ lw     $gp, 0x28($sp)
 .L2D0:
-/* 02D0 */ lw     $t9, GOT_func_80031980($gp)
+/* 02D0 */ lw     $t9, GOT_objPopMessage($gp)
 /* 02D4 */ or     $a0, $s0, $zero
 /* 02D8 */ or     $a1, $s3, $zero
 /* 02DC */ or     $a2, $zero, $zero
@@ -251,20 +251,20 @@ glabel CCfirecrystal_control
 /* 02F0 */ b      .L38C
 /* 02F4 */ lw     $ra, 0x2C($sp)
 .L2F8:
-/* 02F8 */ lw     $t9, GOT_func_80032538($gp)
+/* 02F8 */ lw     $t9, GOT_objIsActivated($gp)
 /* 02FC */ or     $a0, $s0, $zero
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
 /* 0308 */ beqz   $v0, .L388
 /* 030C */ lw     $gp, 0x28($sp)
-/* 0310 */ lw     $t9, GOT_func_80014670($gp)
+/* 0310 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0314 */ lh     $a0, 0x18($s1)
 /* 0318 */ addiu  $a1, $zero, 0x1
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x28($sp)
 /* 0328 */ addiu  $a0, $zero, 0x3D5
-/* 032C */ lw     $t9, GOT_func_80014930($gp)
+/* 032C */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0330 */ jalr   $t9
 /* 0334 */ nop
 /* 0338 */ lw     $gp, 0x28($sp)
@@ -275,13 +275,13 @@ glabel CCfirecrystal_control
 /* 034C */ sb     $t9, 0xAF($s0)
 /* 0350 */ addiu  $t0, $zero, 0x100
 /* 0354 */ sh     $t0, 0x58($t1)
-/* 0358 */ lw     $t9, GOT_func_80023914($gp)
+/* 0358 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ lw     $gp, 0x28($sp)
 /* 0368 */ lui    $a1, 0x7
 /* 036C */ ori    $a1, $a1, 0xA
-/* 0370 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0370 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0374 */ or     $a0, $v0, $zero
 /* 0378 */ or     $a2, $s0, $zero
 /* 037C */ jalr   $t9
@@ -321,7 +321,7 @@ glabel CCfirecrystal_print
 /* 03E4 */ lw     $t8, 0x38($sp)
 /* 03E8 */ beql   $t7, $at, .L410
 /* 03EC */ lw     $ra, 0x24($sp)
-/* 03F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 03F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03F4 */ lui    $at, 0x3F80
 /* 03F8 */ mtc1   $at, $f18
 /* 03FC */ sw     $t8, 0x10($sp)
@@ -357,7 +357,7 @@ glabel CCfirecrystal_free
 /* 0460 */ lw     $a0, 0x4($s0)
 /* 0464 */ beql   $a0, $zero, .L484
 /* 0468 */ addiu  $s1, $s1, 0x4
-/* 046C */ lw     $t9, GOT_func_80022338($gp)
+/* 046C */ lw     $t9, GOT_objDelete($gp)
 /* 0470 */ jalr   $t9
 /* 0474 */ nop
 /* 0478 */ lw     $gp, 0x30($sp)
@@ -431,7 +431,7 @@ glabel CCfirecrystal_func_53C
 /* 055C */ sw     $a2, 0x38($sp)
 /* 0560 */ sw     $a3, 0x3C($sp)
 /* 0564 */ lw     $t6, 0x30($sp)
-/* 0568 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0568 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 056C */ addiu  $a0, $zero, 0x20
 /* 0570 */ lw     $v1, 0x4C($t6)
 /* 0574 */ addiu  $a1, $zero, 0x2E8
@@ -465,7 +465,7 @@ glabel CCfirecrystal_func_53C
 /* 05E4 */ sb     $t3, 0x1D($v0)
 /* 05E8 */ lbu    $t4, 0x3F($sp)
 /* 05EC */ sb     $t4, 0x1E($v0)
-/* 05F0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 05F0 */ lw     $t9, GOT_objCreate($gp)
 /* 05F4 */ lw     $t5, 0x30($t0)
 /* 05F8 */ jalr   $t9
 /* 05FC */ sw     $t5, 0x10($sp)

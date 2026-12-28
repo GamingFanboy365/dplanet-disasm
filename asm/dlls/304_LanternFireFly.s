@@ -18,31 +18,31 @@ dll_export LanternFireFly_func_E54  # 9
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import mathRnd, 0x14
-got_import func_80023914, 0x18
-got_import func_80004A60, 0x1C
-got_import func_8001621C, 0x20
+got_import objGetPlayer, 0x18
+got_import curveEvalBSpline, 0x1C
+got_import vec3fDistance, 0x20
 got_import D_8008C958, 0x24
-got_import func_800233F4, 0x28
-got_import func_800213EC, 0x2C
+got_import objNewPlacement, 0x28
+got_import objCreate, 0x2C
 got_import sqrtf, 0x30
 got_import gDLL_amsfx, 0x34
 got_import func_80060B20, 0x38
 got_import gDLL_partfx, 0x3C
 got_import D_8008C950, 0x40
-got_import func_800149AC, 0x44
-got_import func_80022338, 0x48
+got_import bitTableDecrement, 0x44
+got_import objDelete, 0x48
 got_func   LanternFireFly_func_E54, 0x4C
 got_import sinCosF_A, 0x50
 got_import gDLL_newlfx, 0x54
-got_import func_80035000, 0x58
-got_import func_80031080, 0x5C
+got_import objDrawModel, 0x58
+got_import objRemoveFromGroup, 0x5C
 got_import gDLL_expgfx, 0x60
 got_import vec3fRotate, 0x64
-got_import func_8005B5B8, 0x68
+got_import objSetCarrier, 0x68
 got_func   LanternFireFly_func_BE0, 0x6C
-got_import func_80014930, 0x70
+got_import bitTableIncrement, 0x70
 dll_gp_relocs
     .word LanternFireFly_setup
     .word LanternFireFly_control
@@ -77,7 +77,7 @@ glabel LanternFireFly_setup
 /* 0030 */ sw     $s0, 0x14($sp)
 /* 0034 */ sw     $a1, 0x34($sp)
 /* 0038 */ sw     $a2, 0x38($sp)
-/* 003C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0040 */ lw     $s0, 0xB8($a0)
 /* 0044 */ addiu  $a1, $zero, 0x32
 /* 0048 */ jalr   $t9
@@ -176,7 +176,7 @@ glabel LanternFireFly_control
 /* 01B0 */ sw     $s3, 0x2C($sp)
 /* 01B4 */ sw     $s1, 0x24($sp)
 /* 01B8 */ sw     $s0, 0x20($sp)
-/* 01BC */ lw     $t9, GOT_func_80023914($gp)
+/* 01BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01C0 */ lw     $s3, 0xB8($s2)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
@@ -226,7 +226,7 @@ glabel LanternFireFly_control
 /* 026C */ lw     $gp, 0x30($sp)
 /* 0270 */ lwc1   $f0, 0x40($s3)
 .L274:
-/* 0274 */ lw     $t9, GOT_func_80004A60($gp)
+/* 0274 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0278 */ mfc1   $a1, $f0
 /* 027C */ addiu  $a0, $s3, 0x4
 /* 0280 */ jalr   $t9
@@ -237,7 +237,7 @@ glabel LanternFireFly_control
 /* 0294 */ add.s  $f6, $f0, $f4
 /* 0298 */ or     $a2, $zero, $zero
 /* 029C */ swc1   $f6, 0xC($s2)
-/* 02A0 */ lw     $t9, GOT_func_80004A60($gp)
+/* 02A0 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 02A4 */ lw     $a1, 0x40($s3)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
@@ -247,7 +247,7 @@ glabel LanternFireFly_control
 /* 02BC */ add.s  $f10, $f0, $f8
 /* 02C0 */ or     $a2, $zero, $zero
 /* 02C4 */ swc1   $f10, 0x10($s2)
-/* 02C8 */ lw     $t9, GOT_func_80004A60($gp)
+/* 02C8 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 02CC */ lw     $a1, 0x40($s3)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
@@ -260,13 +260,13 @@ glabel LanternFireFly_control
 /* 02F0 */ srl    $t8, $t7, 30
 /* 02F4 */ bne    $s1, $t8, .L340
 /* 02F8 */ nop
-/* 02FC */ lw     $t9, GOT_func_80023914($gp)
+/* 02FC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
 /* 0308 */ lw     $gp, 0x30($sp)
 /* 030C */ addiu  $a0, $s2, 0x18
 /* 0310 */ addiu  $a1, $v0, 0x18
-/* 0314 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0314 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x30($sp)
@@ -316,7 +316,7 @@ glabel LanternFireFly_control
 /* 03BC */ addiu  $t5, $zero, 0x1
 .L3C0:
 /* 03C0 */ sb     $t5, 0x72($s3)
-/* 03C4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03C4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03C8 */ addiu  $a0, $zero, 0x28
 /* 03CC */ addiu  $a1, $zero, 0x263
 /* 03D0 */ jalr   $t9
@@ -345,7 +345,7 @@ glabel LanternFireFly_control
 /* 042C */ lb     $a2, 0xAC($s2)
 /* 0430 */ or     $a0, $s0, $zero
 /* 0434 */ sw     $t9, 0x10($sp)
-/* 0438 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0438 */ lw     $t9, GOT_objCreate($gp)
 /* 043C */ addiu  $a1, $zero, 0x5
 /* 0440 */ addiu  $a3, $zero, -0x1
 /* 0444 */ jalr   $t9
@@ -556,13 +556,13 @@ glabel LanternFireFly_control
 /* 074C */ subu   $t8, $t6, $t7
 /* 0750 */ bgez   $t8, .L780
 /* 0754 */ sw     $t8, 0x60($s3)
-/* 0758 */ lw     $t9, GOT_func_800149AC($gp)
+/* 0758 */ lw     $t9, GOT_bitTableDecrement($gp)
 /* 075C */ addiu  $a0, $zero, 0x698
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
 /* 0768 */ lw     $gp, 0x30($sp)
 /* 076C */ or     $a0, $s2, $zero
-/* 0770 */ lw     $t9, GOT_func_80022338($gp)
+/* 0770 */ lw     $t9, GOT_objDelete($gp)
 /* 0774 */ jalr   $t9
 /* 0778 */ nop
 /* 077C */ lw     $gp, 0x30($sp)
@@ -640,7 +640,7 @@ glabel LanternFireFly_print
 /* 0878 */ lui    $at, 0x3F80
 /* 087C */ beql   $t6, $zero, .L8A0
 /* 0880 */ lw     $ra, 0x24($sp)
-/* 0884 */ lw     $t9, GOT_func_80035000($gp)
+/* 0884 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0888 */ mtc1   $at, $f18
 /* 088C */ sw     $t7, 0x10($sp)
 /* 0890 */ jalr   $t9
@@ -667,7 +667,7 @@ glabel LanternFireFly_free
 /* 08D4 */ lw     $a0, 0x0($v0)
 /* 08D8 */ beqz   $a0, .L918
 /* 08DC */ nop
-/* 08E0 */ lw     $t9, GOT_func_80022338($gp)
+/* 08E0 */ lw     $t9, GOT_objDelete($gp)
 /* 08E4 */ sw     $v0, 0x24($sp)
 /* 08E8 */ jalr   $t9
 /* 08EC */ nop
@@ -682,7 +682,7 @@ glabel LanternFireFly_free
 /* 0910 */ lw     $at, GOT_data($gp)
 /* 0914 */ sb     $zero, %lo(data_4)($at)
 .L918:
-/* 0918 */ lw     $t9, GOT_func_80031080($gp)
+/* 0918 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 091C */ lw     $a0, 0x28($sp)
 /* 0920 */ addiu  $a1, $zero, 0x32
 /* 0924 */ jalr   $t9
@@ -747,7 +747,7 @@ glabel LanternFireFly_func_984
 /* 09F0 */ swc1   $f6, 0x1C($v1)
 /* 09F4 */ bne    $t7, $at, .LA54
 /* 09F8 */ swc1   $f8, 0x2C($v1)
-/* 09FC */ lw     $t9, GOT_func_80023914($gp)
+/* 09FC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A00 */ sw     $v1, 0x24($sp)
 /* 0A04 */ sw     $a2, 0x28($sp)
 /* 0A08 */ jalr   $t9
@@ -755,7 +755,7 @@ glabel LanternFireFly_func_984
 /* 0A10 */ lw     $gp, 0x18($sp)
 /* 0A14 */ lw     $a2, 0x28($sp)
 /* 0A18 */ addiu  $a1, $v0, 0x18
-/* 0A1C */ lw     $t9, GOT_func_8001621C($gp)
+/* 0A1C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0A20 */ addiu  $a0, $a2, 0x18
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop
@@ -931,11 +931,11 @@ glabel LanternFireFly_func_C3C
 /* 0CA0 */ nop
 /* 0CA4 */ cvt.s.w $f8, $f6
 /* 0CA8 */ swc1   $f8, 0x50($s1)
-/* 0CAC */ lw     $t9, GOT_func_8005B5B8($gp)
+/* 0CAC */ lw     $t9, GOT_objSetCarrier($gp)
 /* 0CB0 */ jalr   $t9
 /* 0CB4 */ nop
 /* 0CB8 */ lw     $gp, 0x30($sp)
-/* 0CBC */ lw     $t9, GOT_func_80023914($gp)
+/* 0CBC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0CC0 */ jalr   $t9
 /* 0CC4 */ nop
 /* 0CC8 */ lwc1   $f10, 0x18($v0)
@@ -1028,7 +1028,7 @@ glabel LanternFireFly_func_C3C
 /* 0E20 */ lh     $t5, 0x1A($s2)
 /* 0E24 */ addiu  $a0, $zero, 0x698
 /* 0E28 */ sw     $t5, 0x60($s1)
-/* 0E2C */ lw     $t9, GOT_func_80014930($gp)
+/* 0E2C */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0E30 */ jalr   $t9
 /* 0E34 */ nop
 /* 0E38 */ lw     $gp, 0x30($sp)

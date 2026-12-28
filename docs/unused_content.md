@@ -22,7 +22,7 @@ name in quotes is in the data, any other description is ours.
 
 ### Menus
 
-Menus are opened with `func_8000F404(n)`. `n` is looked up in the table `D_8008C840`
+Menus are opened with `menuRequest(n)`. `n` is looked up in the table `D_8008C840`
 (ROM 0x8D440). Every call in the core and in all DLLs was followed, also those that go through
 the map loader (0x800141A4, last argument). Five numbers are never asked for by the running game:
 
@@ -113,11 +113,45 @@ The 12 functions: `savegame_func_638`, `menu_startup_func_D0C`, `dll82_func_30`,
 
 ### Scarab counter
 
-The HUD (DLL 1, `hud_func_5BBC`) can draw a scarab icon with ten frames and a number at
+The HUD (DLL 1, `hudDrawStatus`) can draw a scarab icon with ten frames and a number at
 screen position 252, 198. It does so only while game bit 0x919 is set. No code
 sets this bit, no map object has it, and it is 0 in the new-game save, so the counter
 never shows. (A cutscene or curve event that sets it was not found, but those lists
 are not fully understood yet.)
+
+### GameCube controller code
+
+The core can talk to a GameCube controller. Four functions do it, and nothing in the core or in any
+DLL calls or points to them from outside:
+
+| Function | Address | What it does |
+|---|---|---|
+| `gcJoyDetect` | 0x80011370 | Asks each port what is plugged in; notes 1 for a Nintendo 64 controller (0x0500), 2 for a GameCube controller (0x0900), otherwise 0 |
+| `gcJoySend` | 0x80011490 | Sends each port the 3-byte command 0x40, with the rumble bit, and waits for 8 bytes |
+| `gcJoyTransfer` | 0x800112F0 | Does the transfer |
+| `gcJoyRead` | 0x80011588 | Splits the answer into buttons, both sticks and the two analogue triggers. A trigger counts as pressed from 211 (0xD3) of 255 |
+
+0x0900 is the number of the standard GameCube controller, and 0x40 the command with which that console reads it
+([Yet Another GameCube Documentation](https://www.gc-forever.com/yagcd/chap9.html)). The console was
+shown to the public in August 2000 ([PC Watch, in Japanese](https://pc.watch.impress.co.jp/docs/article/20000824/nintendo.htm)),
+about three months before this build. So the team was already trying the new controller on
+the Nintendo 64. Why is not known; preparing the move to the GameCube is a guess.
+
+### Debug camera
+
+DLL 88 (`camorbit`) is a camera mode that circles the player: the C buttons turn it, the D-pad
+changes the distance from 20 to 2000, and L leaves it. All other camera modes from 84 to 103 are
+asked for by number somewhere except this one and mode 97. Three calls take the number from a variable,
+so this is not a full proof.
+
+### Cinema page and cheat shortcut
+
+* The list of the options menu shows "CINEMA", and the menu loads the names "CINEMA 1" to "CINEMA 5". But
+  there are functions for five pages only (`menuOptionsMainChosen`): choosing the sixth line does nothing.
+* On the cheats page the right C button unlocks the chosen cheat (`menuOptionsCheatsChanged`). It is
+  probably a shortcut for the developers; nothing on the screen mentions it. Tried in an emulator: "BIG HEAD" is
+  there from the start, the other lines are blank, and C right on line 2 brings up "GIANT HEAD" the next time the
+  page is opened. The sixth line of the menu, CINEMA, did nothing.
 
 ### Textures and models
 
@@ -426,7 +460,7 @@ code of this build has none of this. It gives us real names:
 | `SCREENS.bin`: "SABRE'S ADVENTURE..." and "KRYSTAL'S ADVENTURE..." | Shown by DLL 515 (the Swapstone in SwapStone Hollow) and DLL 590 (`SB_ShipShadow`) |
 | DLL 56 | Loaded at boot into a variable nobody reads. But the food bags (DLLs 314 and 315) load it themselves and use it |
 | `MODELIND.bin` | Only DLL 325 needs it. Object definitions name models directly |
-| "GIANT HEAD", "CINEMA 1" to "CINEMA 5" | The options menu uses these texts |
+| "GIANT HEAD" | The options menu shows it as the second cheat |
 
 ## Not settled
 

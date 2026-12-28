@@ -18,21 +18,21 @@ dll_export DBlgtbeam_func_98C  # 9
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80023A18, 0x14
+got_import objAddToGroup, 0x10
+got_import objSetModelNo, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_8002674C, 0x20
-got_import func_80014670, 0x24
+got_import objHitsOn, 0x20
+got_import bitTableSet, 0x24
 got_import sinCosF_B, 0x28
 got_import func_800267A4, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
-got_import func_80035000, 0x38
-got_import func_80031080, 0x3C
-got_import func_800348A0, 0x40
+got_import objDrawModel, 0x38
+got_import objRemoveFromGroup, 0x3C
+got_import objFindTexture, 0x40
 got_import bcopy, 0x44
-got_import func_80023914, 0x48
+got_import objGetPlayer, 0x48
 got_import sinCosF_A, 0x4C
 dll_gp_relocs
     .word DBlgtbeam_setup
@@ -73,7 +73,7 @@ glabel DBlgtbeam_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a2, 0x50($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0x2A
 /* 004C */ jalr   $t9
@@ -159,7 +159,7 @@ glabel DBlgtbeam_setup
 /* 017C */ div.s  $f18, $f10, $f16
 /* 0180 */ or     $a1, $zero, $zero
 /* 0184 */ swc1   $f18, 0x10($v0)
-/* 0188 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0188 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $t2, 0x50($sp)
@@ -275,7 +275,7 @@ glabel DBlgtbeam_control
 /* 032C */ or     $a0, $s3, $zero
 /* 0330 */ sll    $t0, $t7, 8
 /* 0334 */ sh     $t0, 0x2($s3)
-/* 0338 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0338 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 033C */ or     $a1, $zero, $zero
 /* 0340 */ jalr   $t9
 /* 0344 */ nop
@@ -384,14 +384,14 @@ glabel DBlgtbeam_control
 /* 04D4 */ lw     $gp, 0x38($sp)
 /* 04D8 */ addiu  $t5, $zero, 0x4
 /* 04DC */ sb     $t5, 0x0($s0)
-/* 04E0 */ lw     $t9, GOT_func_80023A18($gp)
+/* 04E0 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 04E4 */ or     $a0, $s3, $zero
 /* 04E8 */ addiu  $a1, $zero, 0x1
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ lw     $gp, 0x38($sp)
 /* 04F8 */ or     $a0, $s3, $zero
-/* 04FC */ lw     $t9, GOT_func_8002674C($gp)
+/* 04FC */ lw     $t9, GOT_objHitsOn($gp)
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ lwc1   $f18, 0x10($s3)
@@ -431,7 +431,7 @@ glabel DBlgtbeam_control
 /* 058C */ srl    $t0, $v0, 7
 /* 0590 */ bnel   $t0, $zero, .L5B8
 /* 0594 */ ori    $t3, $v0, 0x80
-/* 0598 */ lw     $t9, GOT_func_80014670($gp)
+/* 0598 */ lw     $t9, GOT_bitTableSet($gp)
 /* 059C */ addiu  $a0, $zero, 0x82B
 /* 05A0 */ lbu    $a1, 0x18($s1)
 /* 05A4 */ jalr   $t9
@@ -498,7 +498,7 @@ glabel DBlgtbeam_control
 /* 0688 */ lw     $gp, 0x38($sp)
 /* 068C */ or     $a0, $s3, $zero
 /* 0690 */ or     $a1, $zero, $zero
-/* 0694 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0694 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0698 */ jalr   $t9
 /* 069C */ nop
 /* 06A0 */ lwc1   $f8, 0x8($s1)
@@ -611,7 +611,7 @@ glabel DBlgtbeam_print
 /* 081C */ lui    $at, 0x3F80
 /* 0820 */ beql   $t7, $zero, .L844
 /* 0824 */ lw     $ra, 0x24($sp)
-/* 0828 */ lw     $t9, GOT_func_80035000($gp)
+/* 0828 */ lw     $t9, GOT_objDrawModel($gp)
 /* 082C */ mtc1   $at, $f18
 /* 0830 */ sw     $t8, 0x10($sp)
 /* 0834 */ jalr   $t9
@@ -632,7 +632,7 @@ glabel DBlgtbeam_free
 /* 0860 */ sw     $ra, 0x1C($sp)
 /* 0864 */ sw     $gp, 0x18($sp)
 /* 0868 */ sw     $a1, 0x24($sp)
-/* 086C */ lw     $t9, GOT_func_80031080($gp)
+/* 086C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0870 */ addiu  $a1, $zero, 0x2A
 /* 0874 */ jalr   $t9
 /* 0878 */ nop
@@ -741,7 +741,7 @@ glabel DBlgtbeam_func_9A4
 /* 09B4 */ sw     $ra, 0x1C($sp)
 /* 09B8 */ sw     $gp, 0x18($sp)
 /* 09BC */ sw     $a1, 0x24($sp)
-/* 09C0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 09C0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 09C4 */ or     $a1, $zero, $zero
 /* 09C8 */ or     $a2, $zero, $zero
 /* 09CC */ jalr   $t9
@@ -1280,7 +1280,7 @@ glabel DBlgtbeam_func_1164
 /* 117C */ sw     $ra, 0x1C($sp)
 /* 1180 */ sw     $gp, 0x18($sp)
 /* 1184 */ sw     $a1, 0x3C($sp)
-/* 1188 */ lw     $t9, GOT_func_80023914($gp)
+/* 1188 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 118C */ jalr   $t9
 /* 1190 */ nop
 /* 1194 */ lwc1   $f0, 0xC($v0)
@@ -1374,7 +1374,7 @@ glabel DBlgtbeam_func_12C4
 /* 12D0 */ addiu  $sp, $sp, -0x20
 /* 12D4 */ sw     $ra, 0x1C($sp)
 /* 12D8 */ sw     $gp, 0x18($sp)
-/* 12DC */ lw     $t9, GOT_func_800348A0($gp)
+/* 12DC */ lw     $t9, GOT_objFindTexture($gp)
 /* 12E0 */ or     $a1, $zero, $zero
 /* 12E4 */ or     $a2, $zero, $zero
 /* 12E8 */ jalr   $t9

@@ -15,13 +15,13 @@ dll_export DBlevelControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_80023914, 0x24
-got_import func_80031080, 0x28
+got_import objGetPlayer, 0x24
+got_import objRemoveFromGroup, 0x28
 dll_gp_relocs
     .word DBlevelControl_setup
     .word DBlevelControl_control
@@ -68,7 +68,7 @@ glabel DBlevelControl_setup
 /* 0070 */ sb     $t7, 0x3($s1)
 /* 0074 */ sb     $t8, 0x0($s1)
 .L78:
-/* 0078 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0078 */ lw     $t9, GOT_bitTableGet($gp)
 /* 007C */ lh     $a0, 0x0($s0)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
@@ -86,7 +86,7 @@ glabel DBlevelControl_setup
 /* 00B0 */ lhu    $t2, 0xB0($a0)
 /* 00B4 */ ori    $t3, $t2, 0x6000
 /* 00B8 */ sh     $t3, 0xB0($a0)
-/* 00BC */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00BC */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x20($sp)
@@ -110,7 +110,7 @@ glabel DBlevelControl_control
 /* 0104 */ sw     $s1, 0x1C($sp)
 /* 0108 */ sw     $s0, 0x18($sp)
 /* 010C */ sw     $a0, 0x30($sp)
-/* 0110 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0110 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0114 */ lw     $t6, 0x30($sp)
 /* 0118 */ addiu  $a0, $zero, 0x3C4
 /* 011C */ jalr   $t9
@@ -123,7 +123,7 @@ glabel DBlevelControl_control
 /* 0138 */ addiu  $s0, $s0, %lo(data_18)
 /* 013C */ addiu  $s3, $s3, %lo(data_1C+2)
 .L140:
-/* 0140 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0140 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0144 */ lh     $a0, 0x0($s0)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
@@ -141,13 +141,13 @@ glabel DBlevelControl_control
 /* 017C */ addiu  $t8, $t8, %lo(data_0)
 /* 0180 */ addu   $t9, $t7, $t8
 /* 0184 */ lh     $a0, 0x0($t9)
-/* 0188 */ lw     $t9, GOT_func_80014670($gp)
+/* 0188 */ lw     $t9, GOT_bitTableSet($gp)
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ lw     $gp, 0x28($sp)
 /* 0198 */ addiu  $a0, $zero, 0x3C4
 /* 019C */ or     $a1, $zero, $zero
-/* 01A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lbu    $t0, 0x1($s2)
@@ -155,13 +155,13 @@ glabel DBlevelControl_control
 /* 01B4 */ addiu  $a0, $zero, 0x4B2
 /* 01B8 */ addiu  $t1, $t0, 0x1
 /* 01BC */ sb     $t1, 0x1($s2)
-/* 01C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C4 */ andi   $a1, $t1, 0xFF
 /* 01C8 */ jalr   $t9
 /* 01CC */ nop
 /* 01D0 */ lw     $gp, 0x28($sp)
 .L1D4:
-/* 01D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01D8 */ addiu  $a0, $zero, 0x412
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
@@ -169,7 +169,7 @@ glabel DBlevelControl_control
 /* 01E8 */ lw     $gp, 0x28($sp)
 /* 01EC */ lbu    $t2, 0x2($s2)
 /* 01F0 */ lw     $t4, GOT_data($gp)
-/* 01F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F8 */ sll    $t3, $t2, 1
 /* 01FC */ addiu  $t4, $t4, %lo(data_10)
 /* 0200 */ addu   $t5, $t3, $t4
@@ -179,7 +179,7 @@ glabel DBlevelControl_control
 /* 0210 */ lw     $gp, 0x28($sp)
 /* 0214 */ addiu  $a0, $zero, 0x412
 /* 0218 */ or     $a1, $zero, $zero
-/* 021C */ lw     $t9, GOT_func_80014670($gp)
+/* 021C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ lbu    $t6, 0x2($s2)
@@ -196,7 +196,7 @@ glabel DBlevelControl_control
 /* 0250 */ lw     $gp, 0x28($sp)
 /* 0254 */ lbu    $t0, 0x0($s2)
 /* 0258 */ lw     $s0, GOT_data($gp)
-/* 025C */ lw     $t9, GOT_func_800147EC($gp)
+/* 025C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0260 */ sll    $t1, $t0, 1
 /* 0264 */ addiu  $s0, $s0, %lo(data_20)
 /* 0268 */ addu   $t2, $s0, $t1
@@ -208,7 +208,7 @@ glabel DBlevelControl_control
 /* 027C */ lbu    $t3, 0x0($s2)
 /* 0280 */ addiu  $t4, $t3, 0x1
 /* 0284 */ sb     $t4, 0x0($s2)
-/* 0288 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0288 */ lw     $t9, GOT_bitTableGet($gp)
 /* 028C */ andi   $t5, $t4, 0xFF
 /* 0290 */ sll    $t6, $t5, 1
 /* 0294 */ addu   $t7, $s0, $t6
@@ -238,7 +238,7 @@ glabel DBlevelControl_control
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x28($sp)
 .L2F8:
-/* 02F8 */ lw     $t9, GOT_func_80023914($gp)
+/* 02F8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ lw     $t4, 0x68($v0)
@@ -251,7 +251,7 @@ glabel DBlevelControl_control
 /* 0320 */ nop
 /* 0324 */ beqz   $v0, .L344
 /* 0328 */ lw     $gp, 0x28($sp)
-/* 032C */ lw     $t9, GOT_func_80014670($gp)
+/* 032C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0330 */ addiu  $a0, $zero, 0x21F
 /* 0334 */ addiu  $a1, $zero, 0x1
 /* 0338 */ jalr   $t9
@@ -290,7 +290,7 @@ glabel DBlevelControl_free
 /* 0394 */ sw     $ra, 0x1C($sp)
 /* 0398 */ sw     $gp, 0x18($sp)
 /* 039C */ sw     $a1, 0x24($sp)
-/* 03A0 */ lw     $t9, GOT_func_80031080($gp)
+/* 03A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03A4 */ addiu  $a1, $zero, 0x34
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop

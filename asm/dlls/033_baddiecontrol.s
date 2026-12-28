@@ -7,93 +7,93 @@ dll_ctor   baddiecontrol_ctor
 dll_dtor   baddiecontrol_dtor
 dll_export baddiecontrol_ctor  # 0
 dll_export baddiecontrol_dtor  # 1
-dll_export baddiecontrol_func_4EC  # 2
-dll_export baddiecontrol_func_768  # 3
-dll_export baddiecontrol_func_278  # 4
-dll_export baddiecontrol_func_18  # 5
+dll_export baddiecontrolBlockPassage  # 2
+dll_export baddiecontrolTurnAndSpeed  # 3
+dll_export baddiecontrolGetTargetAngle  # 4
+dll_export baddiecontrolCheckSides  # 5
 dll_export baddiecontrol_func_264  # 6
 dll_export baddiecontrol_func_884  # 7
 dll_export baddiecontrol_func_8A4  # 8
-dll_export baddiecontrol_func_148C  # 9
-dll_export baddiecontrol_func_E30  # 10
-dll_export baddiecontrol_func_ED0  # 11
-dll_export baddiecontrol_func_8B4  # 12
-dll_export baddiecontrol_func_C88  # 13
+dll_export baddiecontrolSetState  # 9
+dll_export baddiecontrolStop  # 10
+dll_export baddiecontrolCanRun  # 11
+dll_export baddiecontrolSequenceApproach  # 12
+dll_export baddiecontrolMoveTo  # 13
 dll_export baddiecontrol_func_1FAC  # 14
-dll_export baddiecontrol_func_24FC  # 15
-dll_export baddiecontrol_func_F60  # 16
-dll_export baddiecontrol_func_10F4  # 17
-dll_export baddiecontrol_func_15CC  # 18
-dll_export baddiecontrol_func_18E4  # 19
-dll_export baddiecontrol_func_1D88  # 20
-dll_export baddiecontrol_func_2000  # 21
-dll_export baddiecontrol_func_2624  # 22
-dll_export baddiecontrol_func_2718  # 23
+dll_export baddiecontrolFree  # 15
+dll_export baddiecontrolIsTargetLost  # 16
+dll_export baddiecontrolFindTarget  # 17
+dll_export baddiecontrolDropItem  # 18
+dll_export baddiecontrolHandleHit  # 19
+dll_export baddiecontrolHandleMessages  # 20
+dll_export baddiecontrolSetup  # 21
+dll_export baddiecontrolUpdateHeldObject  # 22
+dll_export baddiecontrolGetLifePart  # 23
 dll_header_end
 
 dll_got
-got_import func_80007EE0, 0x10
+got_import voxWorldToCell, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
-got_import func_80008048, 0x1C
-got_import func_80059C40, 0x20
+got_import voxLineOfSight, 0x1C
+got_import hitLinesMove, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
-got_import func_80004588, 0x2C
+got_import carrierFromWorld, 0x2C
 got_import D_8008C958, 0x30
 got_import D_8008C950, 0x34
 got_import gDLL_objfsa, 0x38
-got_import func_80014670, 0x3C
-got_import func_80026128, 0x40
-got_import func_8004454C, 0x44
-got_import func_80023914, 0x48
-got_import func_80023D30, 0x4C
+got_import bitTableSet, 0x3C
+got_import objSetAttack, 0x40
+got_import trackFindBlock, 0x44
+got_import objGetPlayer, 0x48
+got_import objSetAnim, 0x4C
 got_import gDLL_objcollide, 0x50
-got_import func_800233F4, 0x54
-got_import func_80031238, 0x58
-got_import func_800213EC, 0x5C
+got_import objNewPlacement, 0x54
+got_import objFindNearestInGroup, 0x58
+got_import objCreate, 0x5C
 got_import gDLL_gameplay, 0x60
-got_import func_8002601C, 0x64
+got_import objGetHitAt, 0x64
 got_import D_80092A70, 0x68
 got_import D_80092A74, 0x6C
 got_import gDLL_amsfx, 0x70
-got_import func_8003168C, 0x74
-got_import func_80031980, 0x78
-got_func   baddiecontrol_func_148C, 0x7C
+got_import objSendMessage, 0x74
+got_import objPopMessage, 0x78
+got_func   baddiecontrolSetState, 0x7C
 got_import gDLL_camcontrol, 0x80
-got_import func_80030EF0, 0x84
-got_import func_80031620, 0x88
-got_import func_800147EC, 0x8C
+got_import objAddToGroup, 0x84
+got_import objAllocMessages, 0x88
+got_import bitTableGet, 0x8C
 got_import func_800267A4, 0x90
-got_import func_8002674C, 0x94
-got_import func_80008DC0, 0x98
+got_import objHitsOn, 0x94
+got_import voxPathAlloc, 0x98
 got_import mmAlloc, 0x9C
 got_import bzero, 0xA0
 got_import gDLL_curves, 0xA4
 got_import gDLL_amseq2, 0xA8
 got_import func_80008E08, 0xAC
 got_import mmFree, 0xB0
-got_import func_80022338, 0xB4
+got_import objDelete, 0xB4
 dll_gp_relocs
-    .word baddiecontrol_func_18
-    .word baddiecontrol_func_278
-    .word baddiecontrol_func_4EC
-    .word baddiecontrol_func_768
-    .word baddiecontrol_func_8B4
-    .word baddiecontrol_func_C88
-    .word baddiecontrol_func_E30
-    .word baddiecontrol_func_ED0
-    .word baddiecontrol_func_F60
-    .word baddiecontrol_func_10F4
-    .word baddiecontrol_func_148C
-    .word baddiecontrol_func_15CC
-    .word baddiecontrol_func_18E4
-    .word baddiecontrol_func_1D88
+    .word baddiecontrolCheckSides
+    .word baddiecontrolGetTargetAngle
+    .word baddiecontrolBlockPassage
+    .word baddiecontrolTurnAndSpeed
+    .word baddiecontrolSequenceApproach
+    .word baddiecontrolMoveTo
+    .word baddiecontrolStop
+    .word baddiecontrolCanRun
+    .word baddiecontrolIsTargetLost
+    .word baddiecontrolFindTarget
+    .word baddiecontrolSetState
+    .word baddiecontrolDropItem
+    .word baddiecontrolHandleHit
+    .word baddiecontrolHandleMessages
     .word baddiecontrol_func_1FAC
-    .word baddiecontrol_func_2000
-    .word baddiecontrol_func_24FC
-    .word baddiecontrol_func_2624
-    .word baddiecontrol_func_2718
+    .word baddiecontrolSetup
+    .word baddiecontrolFree
+    .word baddiecontrolUpdateHeldObject
+    .word baddiecontrolGetLifePart
 dll_data_relocs
 dll_got_end
 
@@ -111,8 +111,9 @@ glabel baddiecontrol_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Which of the four sides of an object are free for a distance: one bit each.
 # export 5
-glabel baddiecontrol_func_18
+glabel baddiecontrolCheckSides
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -138,7 +139,7 @@ glabel baddiecontrol_func_18
 /* 0070 */ sdc1   $f22, 0x30($sp)
 /* 0074 */ sw     $a1, 0xFC($sp)
 /* 0078 */ lwc1   $f4, 0xC($s1)
-/* 007C */ lw     $t9, GOT_func_80007EE0($gp)
+/* 007C */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 0080 */ or     $s5, $zero, $zero
 /* 0084 */ swc1   $f4, 0xD8($sp)
 /* 0088 */ lwc1   $f6, 0x10($s1)
@@ -196,7 +197,7 @@ glabel baddiecontrol_func_18
 /* 014C */ lw     $gp, 0x64($sp)
 /* 0150 */ lwc1   $f10, 0x14($s1)
 /* 0154 */ or     $a0, $s6, $zero
-/* 0158 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 0158 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 015C */ or     $a1, $s4, $zero
 /* 0160 */ sub.s  $f18, $f10, $f16
 /* 0164 */ jalr   $t9
@@ -209,7 +210,7 @@ glabel baddiecontrol_func_18
 /* 0180 */ b      .L1B4
 /* 0184 */ addiu  $s0, $zero, 0x1
 .L188:
-/* 0188 */ lw     $t9, GOT_func_80008048($gp)
+/* 0188 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 018C */ or     $a2, $zero, $zero
 /* 0190 */ or     $a3, $fp, $zero
 /* 0194 */ jalr   $t9
@@ -230,7 +231,7 @@ glabel baddiecontrol_func_18
 /* 01CC */ mfc1   $a2, $f22
 /* 01D0 */ addiu  $t0, $zero, -0x1
 /* 01D4 */ sw     $t9, 0x18($sp)
-/* 01D8 */ lw     $t9, GOT_func_80059C40($gp)
+/* 01D8 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 01DC */ sw     $t0, 0x1C($sp)
 /* 01E0 */ sw     $zero, 0x24($sp)
 /* 01E4 */ sw     $zero, 0x20($sp)
@@ -275,8 +276,9 @@ glabel baddiecontrol_func_264
 /* 0270 */ jr     $ra
 /* 0274 */ nop
 
+# Angle to the target, against the direction of the object, and distance.
 # export 4
-glabel baddiecontrol_func_278
+glabel baddiecontrolGetTargetAngle
 /* 0278 */ lui    $gp, 0x0
 /* 027C */ ori    $gp, $gp, 0x0
 /* 0280 */ nop
@@ -452,8 +454,9 @@ glabel baddiecontrol_func_278
 /* 04E4 */ jr     $ra
 /* 04E8 */ nop
 
+# Keeps an object from going past a line through another.
 # export 2
-glabel baddiecontrol_func_4EC
+glabel baddiecontrolBlockPassage
 /* 04EC */ lui    $gp, 0x0
 /* 04F0 */ ori    $gp, $gp, 0x0
 /* 04F4 */ nop
@@ -547,7 +550,7 @@ glabel baddiecontrol_func_4EC
 /* 0654 */ sub.s  $f4, $f8, $f6
 /* 0658 */ swc1   $f4, 0x20($s0)
 /* 065C */ lw     $a2, 0x20($s0)
-/* 0660 */ lw     $t9, GOT_func_80004588($gp)
+/* 0660 */ lw     $t9, GOT_carrierFromWorld($gp)
 /* 0664 */ sw     $t7, 0x14($sp)
 /* 0668 */ sw     $t6, 0x10($sp)
 /* 066C */ lw     $t8, 0x30($s0)
@@ -619,8 +622,9 @@ glabel baddiecontrol_func_4EC
 /* 0760 */ jr     $ra
 /* 0764 */ addiu  $sp, $sp, 0x60
 
+# Turns the object and brings its speed to the wanted one.
 # export 3
-glabel baddiecontrol_func_768
+glabel baddiecontrolTurnAndSpeed
 /* 0768 */ lui    $gp, 0x0
 /* 076C */ ori    $gp, $gp, 0x0
 /* 0770 */ nop
@@ -715,8 +719,9 @@ glabel baddiecontrol_func_8A4
 /* 08AC */ jr     $ra
 /* 08B0 */ nop
 
+# Moves the object to its start place for a sequence.
 # export 12
-glabel baddiecontrol_func_8B4
+glabel baddiecontrolSequenceApproach
 /* 08B4 */ lui    $gp, 0x0
 /* 08B8 */ ori    $gp, $gp, 0x0
 /* 08BC */ nop
@@ -965,7 +970,7 @@ glabel baddiecontrol_func_8B4
 /* 0C50 */ andi   $t6, $t5, 0xFFBF
 /* 0C54 */ sh     $t6, 0x7A($s0)
 /* 0C58 */ sb     $zero, 0x25B($s1)
-/* 0C5C */ lw     $t9, GOT_func_80014670($gp)
+/* 0C5C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C60 */ lh     $a0, 0x39E($s1)
 /* 0C64 */ jalr   $t9
 /* 0C68 */ nop
@@ -978,8 +983,9 @@ glabel baddiecontrol_func_8B4
 /* 0C80 */ jr     $ra
 /* 0C84 */ addiu  $sp, $sp, 0x48
 
+# Moves the object to a place; clears its target when there.
 # export 13
-glabel baddiecontrol_func_C88
+glabel baddiecontrolMoveTo
 /* 0C88 */ lui    $gp, 0x0
 /* 0C8C */ ori    $gp, $gp, 0x0
 /* 0C90 */ nop
@@ -1075,7 +1081,7 @@ glabel baddiecontrol_func_C88
 /* 0DF0 */ sw     $zero, 0x2C8($s0)
 /* 0DF4 */ sb     $zero, 0x25B($s0)
 /* 0DF8 */ sh     $t8, 0x26C($s0)
-/* 0DFC */ lw     $t9, GOT_func_80014670($gp)
+/* 0DFC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E00 */ lh     $a0, 0x39E($s0)
 /* 0E04 */ or     $a1, $zero, $zero
 /* 0E08 */ jalr   $t9
@@ -1091,8 +1097,9 @@ glabel baddiecontrol_func_C88
 /* 0E28 */ jr     $ra
 /* 0E2C */ nop
 
+# Clears stick, speeds and attack.
 # export 10
-glabel baddiecontrol_func_E30
+glabel baddiecontrolStop
 /* 0E30 */ lui    $gp, 0x0
 /* 0E34 */ ori    $gp, $gp, 0x0
 /* 0E38 */ nop
@@ -1110,7 +1117,7 @@ glabel baddiecontrol_func_E30
 /* 0E68 */ lw     $t8, 0x54($a0)
 /* 0E6C */ beql   $t8, $zero, .LE90
 /* 0E70 */ lb     $t9, 0x2F($sp)
-/* 0E74 */ lw     $t9, GOT_func_80026128($gp)
+/* 0E74 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0E78 */ or     $a1, $zero, $zero
 /* 0E7C */ or     $a2, $zero, $zero
 /* 0E80 */ jalr   $t9
@@ -1136,8 +1143,9 @@ glabel baddiecontrol_func_E30
 /* 0EC8 */ jr     $ra
 /* 0ECC */ nop
 
+# Has it life left, and is there a track block below it?
 # export 11
-glabel baddiecontrol_func_ED0
+glabel baddiecontrolCanRun
 /* 0ED0 */ lui    $gp, 0x0
 /* 0ED4 */ ori    $gp, $gp, 0x0
 /* 0ED8 */ nop
@@ -1161,7 +1169,7 @@ glabel baddiecontrol_func_ED0
 .LF20:
 /* 0F20 */ bnel   $t9, $zero, .LF50
 /* 0F24 */ addiu  $v0, $zero, 0x1
-/* 0F28 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0F28 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0F2C */ lwc1   $f12, 0xC($a0)
 /* 0F30 */ lwc1   $f14, 0x10($a0)
 /* 0F34 */ jalr   $t9
@@ -1178,8 +1186,9 @@ glabel baddiecontrol_func_ED0
 /* 0F58 */ jr     $ra
 /* 0F5C */ nop
 
+# Is the target out of range, hidden, dead or behind a wall?
 # export 16
-glabel baddiecontrol_func_F60
+glabel baddiecontrolIsTargetLost
 /* 0F60 */ lui    $gp, 0x0
 /* 0F64 */ ori    $gp, $gp, 0x0
 /* 0F68 */ nop
@@ -1190,7 +1199,7 @@ glabel baddiecontrol_func_F60
 /* 0F7C */ sw     $a0, 0xA0($sp)
 /* 0F80 */ sw     $a2, 0xA8($sp)
 /* 0F84 */ sw     $a3, 0xAC($sp)
-/* 0F88 */ lw     $t9, GOT_func_80023914($gp)
+/* 0F88 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0F8C */ sw     $a1, 0xA4($sp)
 /* 0F90 */ jalr   $t9
 /* 0F94 */ nop
@@ -1252,7 +1261,7 @@ glabel baddiecontrol_func_F60
 /* 1068 */ swc1   $f8, 0x3C($sp)
 /* 106C */ lwc1   $f10, 0x10($s0)
 /* 1070 */ lw     $v0, 0xA0($sp)
-/* 1074 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1074 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1078 */ add.s  $f18, $f10, $f16
 /* 107C */ addiu  $t4, $sp, 0x48
 /* 1080 */ addiu  $t5, $zero, 0x4
@@ -1287,8 +1296,9 @@ glabel baddiecontrol_func_F60
 /* 10EC */ jr     $ra
 /* 10F0 */ nop
 
+# Player if near, in front or loud, and visible.
 # export 17
-glabel baddiecontrol_func_10F4
+glabel baddiecontrolFindTarget
 /* 10F4 */ lui    $gp, 0x0
 /* 10F8 */ ori    $gp, $gp, 0x0
 /* 10FC */ nop
@@ -1309,7 +1319,7 @@ glabel baddiecontrol_func_10F4
 /* 1138 */ sw     $a1, 0x10C($sp)
 /* 113C */ sw     $a2, 0x110($sp)
 /* 1140 */ sw     $a3, 0x114($sp)
-/* 1144 */ lw     $t9, GOT_func_80023914($gp)
+/* 1144 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1148 */ or     $s2, $zero, $zero
 /* 114C */ jalr   $t9
 /* 1150 */ nop
@@ -1449,7 +1459,7 @@ glabel baddiecontrol_func_10F4
 /* 1340 */ or     $s2, $zero, $zero
 .L1344:
 /* 1344 */ lwc1   $f4, 0xC($s1)
-/* 1348 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 1348 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 134C */ or     $a0, $s3, $zero
 /* 1350 */ swc1   $f4, 0xBC($sp)
 /* 1354 */ lwc1   $f8, 0x10($s1)
@@ -1464,7 +1474,7 @@ glabel baddiecontrol_func_10F4
 /* 1378 */ or     $a0, $s3, $zero
 /* 137C */ swc1   $f18, 0xBC($sp)
 /* 1380 */ lwc1   $f16, 0x10($s0)
-/* 1384 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 1384 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 1388 */ addiu  $a1, $sp, 0xD0
 /* 138C */ add.s  $f4, $f16, $f20
 /* 1390 */ swc1   $f4, 0xC0($sp)
@@ -1474,7 +1484,7 @@ glabel baddiecontrol_func_10F4
 /* 13A0 */ lw     $gp, 0x54($sp)
 /* 13A4 */ addiu  $a0, $sp, 0xD0
 /* 13A8 */ or     $a1, $fp, $zero
-/* 13AC */ lw     $t9, GOT_func_80008048($gp)
+/* 13AC */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 13B0 */ or     $a2, $zero, $zero
 /* 13B4 */ addiu  $a3, $sp, 0x66
 /* 13B8 */ jalr   $t9
@@ -1487,7 +1497,7 @@ glabel baddiecontrol_func_10F4
 /* 13D4 */ beql   $t3, $zero, .L142C
 /* 13D8 */ or     $s2, $zero, $zero
 .L13DC:
-/* 13DC */ lw     $t9, GOT_func_80059C40($gp)
+/* 13DC */ lw     $t9, GOT_hitLinesMove($gp)
 /* 13E0 */ addiu  $t4, $sp, 0x68
 /* 13E4 */ addiu  $t5, $zero, 0x4
 /* 13E8 */ addiu  $t6, $zero, -0x1
@@ -1535,8 +1545,9 @@ glabel baddiecontrol_func_10F4
 /* 1484 */ jr     $ra
 /* 1488 */ addiu  $sp, $sp, 0x108
 
+# Sets state, target mode, animation and events together.
 # export 9
-glabel baddiecontrol_func_148C
+glabel baddiecontrolSetState
 /* 148C */ lui    $gp, 0x0
 /* 1490 */ ori    $gp, $gp, 0x0
 /* 1494 */ nop
@@ -1586,7 +1597,7 @@ glabel baddiecontrol_func_148C
 .L1538:
 /* 1538 */ beqz   $a1, .L1558
 /* 153C */ nop
-/* 1540 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1540 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1544 */ lw     $a0, 0x20($sp)
 /* 1548 */ addiu  $a2, $zero, 0x0
 /* 154C */ jalr   $t9
@@ -1612,7 +1623,7 @@ glabel baddiecontrol_func_148C
 /* 1594 */ addiu  $at, $zero, -0x1
 /* 1598 */ beql   $t4, $at, .L15BC
 /* 159C */ lw     $ra, 0x1C($sp)
-/* 15A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 15A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 15A4 */ or     $a0, $t4, $zero
 /* 15A8 */ addiu  $a1, $zero, 0x1
 /* 15AC */ jalr   $t9
@@ -1625,8 +1636,9 @@ glabel baddiecontrol_func_148C
 /* 15C4 */ jr     $ra
 /* 15C8 */ nop
 
+# Creates the object that is left behind, by a number.
 # export 18
-glabel baddiecontrol_func_15CC
+glabel baddiecontrolDropItem
 /* 15CC */ lui    $gp, 0x0
 /* 15D0 */ ori    $gp, $gp, 0x0
 /* 15D4 */ nop
@@ -1654,7 +1666,7 @@ glabel baddiecontrol_func_15CC
 /* 1628 */ jr     $t6
 /* 162C */ nop
 .L1630:
-/* 1630 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1630 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1634 */ addiu  $a0, $zero, 0x30
 /* 1638 */ addiu  $a1, $zero, 0x2CD
 /* 163C */ jalr   $t9
@@ -1664,7 +1676,7 @@ glabel baddiecontrol_func_15CC
 /* 164C */ b      .L181C
 /* 1650 */ addiu  $v1, $zero, -0x1
 .L1654:
-/* 1654 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1654 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1658 */ addiu  $a0, $zero, 0x30
 /* 165C */ addiu  $a1, $zero, 0x9
 /* 1660 */ jalr   $t9
@@ -1674,7 +1686,7 @@ glabel baddiecontrol_func_15CC
 /* 1670 */ b      .L181C
 /* 1674 */ addiu  $v1, $zero, -0x1
 .L1678:
-/* 1678 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1678 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 167C */ addiu  $a0, $zero, 0x30
 /* 1680 */ addiu  $a1, $zero, 0xB
 /* 1684 */ jalr   $t9
@@ -1684,7 +1696,7 @@ glabel baddiecontrol_func_15CC
 /* 1694 */ b      .L181C
 /* 1698 */ addiu  $v1, $zero, -0x1
 .L169C:
-/* 169C */ lw     $t9, GOT_func_800233F4($gp)
+/* 169C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 16A0 */ addiu  $a0, $zero, 0x30
 /* 16A4 */ addiu  $a1, $zero, 0x2CD
 /* 16A8 */ jalr   $t9
@@ -1709,7 +1721,7 @@ glabel baddiecontrol_func_15CC
 /* 16F0 */ swc1   $f8, 0x20($s0)
 .L16F4:
 /* 16F4 */ lw     $at, GOT_ro($gp)
-/* 16F8 */ lw     $t9, GOT_func_80031238($gp)
+/* 16F8 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 16FC */ addiu  $a0, $zero, 0x5
 /* 1700 */ lwc1   $f10, %lo(ro_2C)($at)
 /* 1704 */ or     $a1, $s0, $zero
@@ -1746,7 +1758,7 @@ glabel baddiecontrol_func_15CC
 /* 177C */ b      .L18D0
 /* 1780 */ sw     $v1, %lo(bss_0)($at)
 .L1784:
-/* 1784 */ lw     $t9, GOT_func_800233F4($gp)
+/* 1784 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 1788 */ addiu  $a0, $zero, 0x30
 /* 178C */ addiu  $a1, $zero, 0x2C4
 /* 1790 */ jalr   $t9
@@ -1756,7 +1768,7 @@ glabel baddiecontrol_func_15CC
 /* 17A0 */ b      .L181C
 /* 17A4 */ addiu  $v1, $zero, -0x1
 .L17A8:
-/* 17A8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 17A8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 17AC */ addiu  $a0, $zero, 0x30
 /* 17B0 */ addiu  $a1, $zero, 0x2CD
 /* 17B4 */ jalr   $t9
@@ -1766,7 +1778,7 @@ glabel baddiecontrol_func_15CC
 /* 17C4 */ b      .L181C
 /* 17C8 */ addiu  $v1, $zero, -0x1
 .L17CC:
-/* 17CC */ lw     $t9, GOT_func_800233F4($gp)
+/* 17CC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 17D0 */ addiu  $a0, $zero, 0x30
 /* 17D4 */ addiu  $a1, $zero, 0x2CE
 /* 17D8 */ jalr   $t9
@@ -1776,7 +1788,7 @@ glabel baddiecontrol_func_15CC
 /* 17E8 */ b      .L181C
 /* 17EC */ addiu  $v1, $zero, -0x1
 .L17F0:
-/* 17F0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 17F0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 17F4 */ addiu  $a0, $zero, 0x30
 /* 17F8 */ addiu  $a1, $zero, 0x2CF
 /* 17FC */ jalr   $t9
@@ -1829,7 +1841,7 @@ glabel baddiecontrol_func_15CC
 /* 18AC */ lw     $t9, 0x30($s0)
 /* 18B0 */ lb     $a2, 0xAC($s0)
 /* 18B4 */ sw     $t9, 0x10($sp)
-/* 18B8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 18B8 */ lw     $t9, GOT_objCreate($gp)
 /* 18BC */ jalr   $t9
 /* 18C0 */ nop
 /* 18C4 */ lw     $gp, 0x20($sp)
@@ -1842,8 +1854,9 @@ glabel baddiecontrol_func_15CC
 /* 18DC */ jr     $ra
 /* 18E0 */ nop
 
+# Takes damage from a hit; at 0 starts the end and the timer for the return.
 # export 19
-glabel baddiecontrol_func_18E4
+glabel baddiecontrolHandleHit
 /* 18E4 */ lui    $gp, 0x0
 /* 18E8 */ ori    $gp, $gp, 0x0
 /* 18EC */ nop
@@ -1855,7 +1868,7 @@ glabel baddiecontrol_func_18E4
 /* 1904 */ sw     $a2, 0x70($sp)
 /* 1908 */ sw     $a3, 0x74($sp)
 /* 190C */ lw     $t6, 0x68($sp)
-/* 1910 */ lw     $t9, GOT_func_80023914($gp)
+/* 1910 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1914 */ lw     $t0, 0xB8($t6)
 /* 1918 */ jalr   $t9
 /* 191C */ sw     $t0, 0x64($sp)
@@ -1965,7 +1978,7 @@ glabel baddiecontrol_func_18E4
 /* 1AA8 */ b      .L1D78
 /* 1AAC */ or     $v0, $zero, $zero
 .L1AB0:
-/* 1AB0 */ lw     $t9, GOT_func_8002601C($gp)
+/* 1AB0 */ lw     $t9, GOT_objGetHitAt($gp)
 /* 1AB4 */ addiu  $t8, $sp, 0x48
 /* 1AB8 */ addiu  $t7, $sp, 0x44
 /* 1ABC */ sw     $t7, 0x18($sp)
@@ -2151,7 +2164,7 @@ glabel baddiecontrol_func_18E4
 /* 1D4C */ lw     $gp, 0x28($sp)
 /* 1D50 */ sw     $zero, 0x0($t8)
 .L1D54:
-/* 1D54 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1D54 */ lw     $t9, GOT_objSendMessage($gp)
 /* 1D58 */ lui    $a1, 0xE
 /* 1D5C */ ori    $a1, $a1, 0x1
 /* 1D60 */ lw     $a0, 0x50($sp)
@@ -2167,8 +2180,9 @@ glabel baddiecontrol_func_18E4
 /* 1D80 */ jr     $ra
 /* 1D84 */ nop
 
+# Reads the messages to the object and sets target and state.
 # export 20
-glabel baddiecontrol_func_1D88
+glabel baddiecontrolHandleMessages
 /* 1D88 */ lui    $gp, 0x0
 /* 1D8C */ ori    $gp, $gp, 0x0
 /* 1D90 */ nop
@@ -2188,7 +2202,7 @@ glabel baddiecontrol_func_1D88
 /* 1DC8 */ sw     $s2, 0x34($sp)
 /* 1DCC */ sw     $a2, 0x70($sp)
 /* 1DD0 */ sw     $a3, 0x74($sp)
-/* 1DD4 */ lw     $t9, GOT_func_80031980($gp)
+/* 1DD4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 1DD8 */ sw     $zero, 0x5C($sp)
 /* 1DDC */ or     $a0, $s1, $zero
 /* 1DE0 */ addiu  $a1, $sp, 0x60
@@ -2239,7 +2253,7 @@ glabel baddiecontrol_func_1D88
 /* 1E90 */ b      .L1F58
 /* 1E94 */ lw     $gp, 0x4C($sp)
 .L1E98:
-/* 1E98 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1E98 */ lw     $t9, GOT_objSendMessage($gp)
 /* 1E9C */ addiu  $a1, $zero, 0x5
 /* 1EA0 */ or     $a2, $s1, $zero
 /* 1EA4 */ jalr   $t9
@@ -2262,7 +2276,7 @@ glabel baddiecontrol_func_1D88
 .L1EDC:
 /* 1EDC */ beq    $s2, $t2, .L1F58
 /* 1EE0 */ nop
-/* 1EE4 */ lw     $t9, GOT_baddiecontrol_func_148C($gp)
+/* 1EE4 */ lw     $t9, GOT_baddiecontrolSetState($gp)
 /* 1EE8 */ lw     $t3, 0x78($sp)
 /* 1EEC */ lh     $t4, 0x86($sp)
 /* 1EF0 */ addiu  $t5, $zero, 0x1
@@ -2293,7 +2307,7 @@ glabel baddiecontrol_func_1D88
 /* 1F50 */ b      .L1F7C
 /* 1F54 */ addiu  $v0, $zero, 0x2
 .L1F58:
-/* 1F58 */ lw     $t9, GOT_func_80031980($gp)
+/* 1F58 */ lw     $t9, GOT_objPopMessage($gp)
 /* 1F5C */ or     $a0, $s1, $zero
 /* 1F60 */ addiu  $a1, $sp, 0x60
 /* 1F64 */ addiu  $a2, $sp, 0x64
@@ -2341,8 +2355,9 @@ glabel baddiecontrol_func_1FAC
 /* 1FF8 */ jr     $ra
 /* 1FFC */ nop
 
+# Common start of an enemy from its placement.
 # export 21
-glabel baddiecontrol_func_2000
+glabel baddiecontrolSetup
 /* 2000 */ lui    $gp, 0x0
 /* 2004 */ ori    $gp, $gp, 0x0
 /* 2008 */ nop
@@ -2372,7 +2387,7 @@ glabel baddiecontrol_func_2000
 /* 2068 */ andi   $t1, $t9, 0x20
 /* 206C */ bnez   $t1, .L20A4
 /* 2070 */ nop
-/* 2074 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 2074 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 2078 */ or     $a0, $s2, $zero
 /* 207C */ addiu  $a1, $zero, 0x4
 /* 2080 */ jalr   $t9
@@ -2380,7 +2395,7 @@ glabel baddiecontrol_func_2000
 /* 2088 */ lw     $gp, 0x28($sp)
 /* 208C */ or     $a0, $s2, $zero
 /* 2090 */ addiu  $a1, $zero, 0x4
-/* 2094 */ lw     $t9, GOT_func_80031620($gp)
+/* 2094 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 2098 */ jalr   $t9
 /* 209C */ nop
 /* 20A0 */ lw     $gp, 0x28($sp)
@@ -2419,7 +2434,7 @@ glabel baddiecontrol_func_2000
 /* 2118 */ lh     $t8, 0x1C($s1)
 /* 211C */ beq    $a0, $at, .L2138
 /* 2120 */ sh     $t8, 0x3A2($s0)
-/* 2124 */ lw     $t9, GOT_func_80014670($gp)
+/* 2124 */ lw     $t9, GOT_bitTableSet($gp)
 /* 2128 */ or     $a1, $zero, $zero
 /* 212C */ jalr   $t9
 /* 2130 */ nop
@@ -2559,7 +2574,7 @@ glabel baddiecontrol_func_2000
 /* 2330 */ lh     $a0, 0x39C($s0)
 /* 2334 */ beql   $a0, $at, .L2358
 /* 2338 */ sw     $zero, 0xDC($s2)
-/* 233C */ lw     $t9, GOT_func_800147EC($gp)
+/* 233C */ lw     $t9, GOT_bitTableGet($gp)
 /* 2340 */ jalr   $t9
 /* 2344 */ nop
 /* 2348 */ lw     $gp, 0x28($sp)
@@ -2589,7 +2604,7 @@ glabel baddiecontrol_func_2000
 /* 23A0 */ b      .L24E4
 /* 23A4 */ lw     $gp, 0x28($sp)
 .L23A8:
-/* 23A8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 23A8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 23AC */ or     $a0, $s2, $zero
 /* 23B0 */ jalr   $t9
 /* 23B4 */ nop
@@ -2609,7 +2624,7 @@ glabel baddiecontrol_func_2000
 /* 23E4 */ andi   $t7, $t6, 0x20
 /* 23E8 */ bnel   $t7, $zero, .L2418
 /* 23EC */ lw     $t9, 0x3C($sp)
-/* 23F0 */ lw     $t9, GOT_func_80008DC0($gp)
+/* 23F0 */ lw     $t9, GOT_voxPathAlloc($gp)
 /* 23F4 */ addiu  $a0, $s0, 0x374
 /* 23F8 */ jalr   $t9
 /* 23FC */ nop
@@ -2683,8 +2698,9 @@ glabel baddiecontrol_func_2000
 /* 24F4 */ jr     $ra
 /* 24F8 */ addiu  $sp, $sp, 0x50
 
+# Stops sounds and frees path and curve.
 # export 15
-glabel baddiecontrol_func_24FC
+glabel baddiecontrolFree
 /* 24FC */ lui    $gp, 0x0
 /* 2500 */ ori    $gp, $gp, 0x0
 /* 2504 */ nop
@@ -2764,8 +2780,9 @@ glabel baddiecontrol_func_24FC
 /* 261C */ jr     $ra
 /* 2620 */ nop
 
+# Creates the held object that belongs to a number.
 # export 22
-glabel baddiecontrol_func_2624
+glabel baddiecontrolUpdateHeldObject
 /* 2624 */ lui    $gp, 0x0
 /* 2628 */ ori    $gp, $gp, 0x0
 /* 262C */ nop
@@ -2795,7 +2812,7 @@ glabel baddiecontrol_func_2624
 /* 268C */ lw     $a0, 0xC8($s0)
 /* 2690 */ beqz   $a0, .L26B0
 /* 2694 */ nop
-/* 2698 */ lw     $t9, GOT_func_80022338($gp)
+/* 2698 */ lw     $t9, GOT_objDelete($gp)
 /* 269C */ jalr   $t9
 /* 26A0 */ nop
 /* 26A4 */ lw     $gp, 0x28($sp)
@@ -2804,7 +2821,7 @@ glabel baddiecontrol_func_2624
 .L26B0:
 /* 26B0 */ blez   $v1, .L2700
 /* 26B4 */ addiu  $a0, $zero, 0x18
-/* 26B8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 26B8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 26BC */ sll    $t3, $v1, 1
 /* 26C0 */ addiu  $t4, $sp, 0x3C
 /* 26C4 */ addu   $t5, $t3, $t4
@@ -2814,7 +2831,7 @@ glabel baddiecontrol_func_2624
 /* 26D4 */ lw     $gp, 0x28($sp)
 /* 26D8 */ or     $a0, $v0, $zero
 /* 26DC */ sw     $t9, 0x10($sp)
-/* 26E0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 26E0 */ lw     $t9, GOT_objCreate($gp)
 /* 26E4 */ addiu  $a1, $zero, 0x4
 /* 26E8 */ addiu  $a2, $zero, -0x1
 /* 26EC */ jalr   $t9
@@ -2831,8 +2848,9 @@ glabel baddiecontrol_func_2624
 /* 2710 */ jr     $ra
 /* 2714 */ addiu  $sp, $sp, 0x48
 
+# Life left as a part of the full value.
 # export 23
-glabel baddiecontrol_func_2718
+glabel baddiecontrolGetLifePart
 /* 2718 */ lui    $gp, 0x0
 /* 271C */ ori    $gp, $gp, 0x0
 /* 2720 */ nop

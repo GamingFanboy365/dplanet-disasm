@@ -15,15 +15,15 @@ dll_export WCPressureSwitc_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
 got_import func_80060B20, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80014670, 0x24
-got_import func_800348A0, 0x28
-got_import func_80035000, 0x2C
-got_import func_80031080, 0x30
+got_import bitTableSet, 0x24
+got_import objFindTexture, 0x28
+got_import objDrawModel, 0x2C
+got_import objRemoveFromGroup, 0x30
 dll_gp_relocs
     .word WCPressureSwitc_setup
     .word WCPressureSwitc_control
@@ -73,7 +73,7 @@ glabel WCPressureSwitc_setup
 /* 0074 */ nop
 /* 0078 */ sb     $zero, 0xAD($a2)
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ lh     $a0, 0x1A($a1)
 /* 0084 */ sw     $a3, 0x24($sp)
 /* 0088 */ sw     $a2, 0x28($sp)
@@ -101,7 +101,7 @@ glabel WCPressureSwitc_setup
 /* 00DC */ sb     $t5, 0x4($a3)
 /* 00E0 */ sb     $t6, 0x5($a3)
 .LE4:
-/* 00E4 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00E4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00E8 */ or     $a0, $a2, $zero
 /* 00EC */ addiu  $a1, $zero, 0x33
 /* 00F0 */ sw     $a2, 0x28($sp)
@@ -147,7 +147,7 @@ glabel WCPressureSwitc_control
 /* 0180 */ lh     $a1, 0x20($s1)
 /* 0184 */ blezl  $a1, .L1C4
 /* 0188 */ lb     $t6, 0x4($s2)
-/* 018C */ lw     $t9, GOT_func_800147EC($gp)
+/* 018C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0190 */ or     $a0, $a1, $zero
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
@@ -286,7 +286,7 @@ glabel WCPressureSwitc_control
 /* 0380 */ nop
 /* 0384 */ bc1f   .L454
 /* 0388 */ nop
-/* 038C */ lw     $t9, GOT_func_80014670($gp)
+/* 038C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0390 */ lh     $a0, 0x1A($s1)
 /* 0394 */ swc1   $f0, 0x58($sp)
 /* 0398 */ jalr   $t9
@@ -298,7 +298,7 @@ glabel WCPressureSwitc_control
 /* 03B0 */ b      .L454
 /* 03B4 */ swc1   $f0, 0x10($s0)
 .L3B8:
-/* 03B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03BC */ lh     $a0, 0x1A($s1)
 /* 03C0 */ jalr   $t9
 /* 03C4 */ nop
@@ -339,7 +339,7 @@ glabel WCPressureSwitc_control
 /* 044C */ swc1   $f0, 0x10($s0)
 /* 0450 */ sb     $zero, 0x5($s2)
 .L454:
-/* 0454 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0454 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0458 */ or     $a0, $s0, $zero
 /* 045C */ or     $a1, $zero, $zero
 /* 0460 */ jalr   $t9
@@ -385,7 +385,7 @@ glabel WCPressureSwitc_print
 /* 04E0 */ lui    $at, 0x3F80
 /* 04E4 */ beql   $t6, $zero, .L508
 /* 04E8 */ lw     $ra, 0x24($sp)
-/* 04EC */ lw     $t9, GOT_func_80035000($gp)
+/* 04EC */ lw     $t9, GOT_objDrawModel($gp)
 /* 04F0 */ mtc1   $at, $f18
 /* 04F4 */ sw     $t7, 0x10($sp)
 /* 04F8 */ jalr   $t9
@@ -422,7 +422,7 @@ glabel WCPressureSwitc_free
 /* 0564 */ lw     $gp, 0x18($sp)
 /* 0568 */ lw     $a2, 0x20($sp)
 .L56C:
-/* 056C */ lw     $t9, GOT_func_80031080($gp)
+/* 056C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0570 */ or     $a0, $a2, $zero
 /* 0574 */ addiu  $a1, $zero, 0x33
 /* 0578 */ jalr   $t9
@@ -582,7 +582,7 @@ glabel WCPressureSwitc_func_6CC
 /* 0788 */ swc1   $f10, 0x10($s0)
 /* 078C */ lwc1   $f16, 0x10($v0)
 /* 0790 */ swc1   $f16, 0x14($s0)
-/* 0794 */ lw     $t9, GOT_func_80014670($gp)
+/* 0794 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0798 */ lh     $a0, 0x1A($v0)
 /* 079C */ sw     $a2, 0x28($sp)
 /* 07A0 */ jalr   $t9

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80082FE0
+/* libultra: sets up a log buffer. */
+glabel osCreateLog
     /* 83BE0 80082FE0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 83BE4 80082FE4 AFA40020 */  sw         $a0, 0x20($sp)
     /* 83BE8 80082FE8 AFA50024 */  sw         $a1, 0x24($sp)
@@ -43,5 +44,5 @@ glabel func_80082FE0
     /* 83C60 80083060 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 83C64 80083064 03E00008 */  jr         $ra
     /* 83C68 80083068 00000000 */   nop
-endlabel func_80082FE0
+endlabel osCreateLog
     /* 83C6C 8008306C 00000000 */  nop

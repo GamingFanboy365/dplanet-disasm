@@ -15,12 +15,12 @@ dll_export DBplatform_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C950, 0x14
-got_import func_80023914, 0x18
-got_import func_80016298, 0x1C
-got_import func_80014670, 0x20
-got_import func_80035000, 0x24
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceXZ, 0x1C
+got_import bitTableSet, 0x20
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word DBplatform_setup
     .word DBplatform_control
@@ -51,7 +51,7 @@ glabel DBplatform_setup
 /* 0030 */ sw     $ra, 0x1C($sp)
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_800147EC($gp)
+/* 003C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0040 */ lw     $v1, 0xB8($a2)
 /* 0044 */ lh     $a0, 0x1E($a1)
 /* 0048 */ sw     $a2, 0x28($sp)
@@ -130,7 +130,7 @@ glabel DBplatform_control
 /* 0158 */ lbu    $t6, 0x5A($v0)
 /* 015C */ ori    $t7, $t6, 0x2
 /* 0160 */ sb     $t7, 0x5A($v0)
-/* 0164 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0164 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0168 */ lh     $a0, 0x20($a2)
 /* 016C */ sw     $a2, 0x2C($sp)
 /* 0170 */ jalr   $t9
@@ -184,7 +184,7 @@ glabel DBplatform_control
 /* 0228 */ b      .L3F4
 /* 022C */ sb     $t8, 0x8($v1)
 .L230:
-/* 0230 */ lw     $t9, GOT_func_80023914($gp)
+/* 0230 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0234 */ sw     $v1, 0x28($sp)
 /* 0238 */ sw     $a2, 0x2C($sp)
 /* 023C */ jalr   $t9
@@ -192,7 +192,7 @@ glabel DBplatform_control
 /* 0244 */ lw     $gp, 0x18($sp)
 /* 0248 */ sw     $v0, 0x24($sp)
 /* 024C */ addiu  $a0, $v0, 0x18
-/* 0250 */ lw     $t9, GOT_func_80016298($gp)
+/* 0250 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0254 */ addiu  $a1, $s0, 0x18
 /* 0258 */ jalr   $t9
 /* 025C */ nop
@@ -226,7 +226,7 @@ glabel DBplatform_control
 /* 02CC */ nop
 /* 02D0 */ bc1fl  .L3F8
 /* 02D4 */ lw     $ra, 0x1C($sp)
-/* 02D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02DC */ lh     $a0, 0x1E($a2)
 /* 02E0 */ sw     $v1, 0x28($sp)
 /* 02E4 */ jalr   $t9
@@ -288,7 +288,7 @@ glabel DBplatform_control
 /* 03B4 */ bc1fl  .L3F8
 /* 03B8 */ lw     $ra, 0x1C($sp)
 /* 03BC */ swc1   $f0, 0x10($s0)
-/* 03C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 03C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03C4 */ lh     $a0, 0x1E($a2)
 /* 03C8 */ sw     $v1, 0x28($sp)
 /* 03CC */ jalr   $t9
@@ -328,7 +328,7 @@ glabel DBplatform_print
 /* 0434 */ lui    $at, 0x3F80
 /* 0438 */ beql   $t6, $zero, .L45C
 /* 043C */ lw     $ra, 0x24($sp)
-/* 0440 */ lw     $t9, GOT_func_80035000($gp)
+/* 0440 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0444 */ mtc1   $at, $f18
 /* 0448 */ sw     $t7, 0x10($sp)
 /* 044C */ jalr   $t9

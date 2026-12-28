@@ -15,10 +15,10 @@ dll_export SHswaplift_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80044810, 0x10
-got_import func_80014670, 0x14
-got_import func_8001125C, 0x18
-got_import func_80035000, 0x1C
+got_import trackGetMapAt, 0x10
+got_import bitTableSet, 0x14
+got_import joyMaskButtons, 0x18
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word SHswaplift_setup
     .word SHswaplift_control
@@ -52,7 +52,7 @@ glabel SHswaplift_setup
 /* 003C */ lwc1   $f14, 0x14($a0)
 /* 0040 */ sll    $t7, $t6, 8
 /* 0044 */ sh     $t7, 0x0($a0)
-/* 0048 */ lw     $t9, GOT_func_80044810($gp)
+/* 0048 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 004C */ sw     $a0, 0x20($sp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
@@ -111,7 +111,7 @@ glabel SHswaplift_control
 /* 010C */ addiu  $at, $zero, 0xE
 /* 0110 */ bne    $t1, $at, .L134
 /* 0114 */ nop
-/* 0118 */ lw     $t9, GOT_func_80014670($gp)
+/* 0118 */ lw     $t9, GOT_bitTableSet($gp)
 /* 011C */ addiu  $a0, $zero, 0x3EB
 /* 0120 */ addiu  $a1, $zero, 0x1
 /* 0124 */ jalr   $t9
@@ -119,14 +119,14 @@ glabel SHswaplift_control
 /* 012C */ b      .L14C
 /* 0130 */ lw     $gp, 0x18($sp)
 .L134:
-/* 0134 */ lw     $t9, GOT_func_80014670($gp)
+/* 0134 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0138 */ addiu  $a0, $zero, 0x886
 /* 013C */ addiu  $a1, $zero, 0x1
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ lw     $gp, 0x18($sp)
 .L14C:
-/* 014C */ lw     $t9, GOT_func_8001125C($gp)
+/* 014C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0150 */ or     $a0, $zero, $zero
 /* 0154 */ ori    $a1, $zero, 0x8000
 /* 0158 */ jalr   $t9
@@ -163,7 +163,7 @@ glabel SHswaplift_print
 /* 01B4 */ lui    $at, 0x3F80
 /* 01B8 */ beql   $t6, $zero, .L1DC
 /* 01BC */ lw     $ra, 0x24($sp)
-/* 01C0 */ lw     $t9, GOT_func_80035000($gp)
+/* 01C0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01C4 */ mtc1   $at, $f18
 /* 01C8 */ sw     $t7, 0x10($sp)
 /* 01CC */ jalr   $t9

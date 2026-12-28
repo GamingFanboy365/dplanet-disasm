@@ -15,12 +15,12 @@ dll_export IMMultiSeq_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031080, 0x24
+got_import objDrawModel, 0x20
+got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
     .word IMMultiSeq_setup
     .word IMMultiSeq_control
@@ -77,7 +77,7 @@ glabel IMMultiSeq_setup
 /* 0090 */ nop
 /* 0094 */ sb     $zero, 0xAD($a0)
 .L98:
-/* 0098 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0098 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 009C */ addiu  $a1, $zero, 0x11
 /* 00A0 */ jalr   $t9
 /* 00A4 */ nop
@@ -86,7 +86,7 @@ glabel IMMultiSeq_setup
 /* 00B0 */ or     $s0, $s3, $zero
 /* 00B4 */ addiu  $s2, $zero, 0x4
 .LB8:
-/* 00B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00BC */ lh     $a0, 0x18($s0)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
@@ -135,7 +135,7 @@ glabel IMMultiSeq_control
 /* 0160 */ lbu    $t8, 0x30($s3)
 /* 0164 */ addiu  $t9, $v0, 0x4
 /* 0168 */ srav   $s0, $t8, $t9
-/* 016C */ lw     $t9, GOT_func_80014670($gp)
+/* 016C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0170 */ sll    $t2, $v0, 1
 /* 0174 */ addu   $t3, $s3, $t2
 /* 0178 */ andi   $t0, $s0, 0x1
@@ -168,7 +168,7 @@ glabel IMMultiSeq_control
 /* 01DC */ sb     $t0, 0x0($s2)
 /* 01E0 */ lbu    $t1, 0x30($s3)
 .L1E4:
-/* 01E4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E8 */ srav   $s0, $t1, $v1
 /* 01EC */ andi   $t2, $s0, 0x1
 /* 01F0 */ jalr   $t9
@@ -200,7 +200,7 @@ glabel IMMultiSeq_control
 /* 024C */ lh     $a0, 0x18($s1)
 /* 0250 */ beql   $s4, $a0, .L29C
 /* 0254 */ lw     $ra, 0x2C($sp)
-/* 0258 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0258 */ lw     $t9, GOT_bitTableGet($gp)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lbu    $t0, 0x30($s3)
@@ -246,7 +246,7 @@ glabel IMMultiSeq_print
 /* 02E4 */ lui    $at, 0x3F80
 /* 02E8 */ beql   $t6, $zero, .L30C
 /* 02EC */ lw     $ra, 0x24($sp)
-/* 02F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02F4 */ mtc1   $at, $f18
 /* 02F8 */ sw     $t7, 0x10($sp)
 /* 02FC */ jalr   $t9
@@ -267,7 +267,7 @@ glabel IMMultiSeq_free
 /* 0328 */ sw     $ra, 0x1C($sp)
 /* 032C */ sw     $gp, 0x18($sp)
 /* 0330 */ sw     $a1, 0x24($sp)
-/* 0334 */ lw     $t9, GOT_func_80031080($gp)
+/* 0334 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0338 */ addiu  $a1, $zero, 0x11
 /* 033C */ jalr   $t9
 /* 0340 */ nop
@@ -327,7 +327,7 @@ glabel IMMultiSeq_func_37C
 /* 03F4 */ beql   $t0, $a0, .L460
 /* 03F8 */ lbu    $t8, 0x1($a3)
 /* 03FC */ lbu    $t1, 0x30($v1)
-/* 0400 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0400 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0404 */ sw     $a3, 0x28($sp)
 /* 0408 */ srav   $t2, $t1, $v0
 /* 040C */ andi   $t3, $t2, 0x1

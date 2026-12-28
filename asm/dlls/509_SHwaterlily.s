@@ -16,9 +16,9 @@ dll_header_end
 
 dll_got
 got_import gDLL_curves, 0x10
-got_import func_800053B0, 0x14
+got_import curveMoveAdvance, 0x14
 got_import D_8008C958, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word SHwaterlily_setup
     .word SHwaterlily_control
@@ -120,7 +120,7 @@ glabel SHwaterlily_control
 /* 013C */ or     $a0, $a3, $zero
 /* 0140 */ bnel   $t6, $at, .L1CC
 /* 0144 */ mtc1   $zero, $f2
-/* 0148 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0148 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 014C */ lw     $a1, 0x108($a3)
 /* 0150 */ sw     $a3, 0x2C($sp)
 /* 0154 */ sw     $a2, 0x30($sp)
@@ -241,7 +241,7 @@ glabel SHwaterlily_print
 /* 02F4 */ lui    $at, 0x3F80
 /* 02F8 */ beql   $t6, $zero, .L31C
 /* 02FC */ lw     $ra, 0x24($sp)
-/* 0300 */ lw     $t9, GOT_func_80035000($gp)
+/* 0300 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0304 */ mtc1   $at, $f18
 /* 0308 */ sw     $t7, 0x10($sp)
 /* 030C */ jalr   $t9

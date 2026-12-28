@@ -15,35 +15,35 @@ dll_export CFRemovalSharpy_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023914, 0x18
+got_import objAllocMessages, 0x10
+got_import bitTableGet, 0x14
+got_import objGetPlayer, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_8001621C, 0x20
-got_import func_80014670, 0x24
+got_import vec3fDistance, 0x20
+got_import bitTableSet, 0x24
 got_import func_800267A4, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80022274, 0x30
+got_import objListRemove, 0x30
 got_import D_8008C950, 0x34
-got_import func_80024108, 0x38
-got_import func_80025F40, 0x3C
+got_import objAdvanceAnim, 0x38
+got_import objGetHit, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import func_80023D30, 0x44
-got_import func_8003168C, 0x48
-got_import func_80035000, 0x4C
+got_import objSetAnim, 0x44
+got_import objSendMessage, 0x48
+got_import objDrawModel, 0x4C
 got_import D_80092A74, 0x50
 got_import D_80092A70, 0x54
-got_import gDLL_scaledump, 0x58
-got_import func_80031238, 0x5C
-got_import func_8002493C, 0x60
+got_import gDLL_partpoints, 0x58
+got_import objFindNearestInGroup, 0x5C
+got_import objCalcAnimSpeed, 0x60
 got_import arctan2f, 0x64
-got_import func_80016298, 0x68
+got_import vec3fDistanceXZ, 0x68
 got_import sinCosF_A, 0x6C
 got_import sinCosF_B, 0x70
 got_import sqrtf, 0x74
 got_import gDLL_curves, 0x78
-got_import func_800053B0, 0x7C
-got_import func_8007F220, 0x80
+got_import curveMoveAdvance, 0x7C
+got_import guNormalize, 0x80
 dll_gp_relocs
     .word CFRemovalSharpy_setup
     .word CFRemovalSharpy_control
@@ -85,7 +85,7 @@ glabel CFRemovalSharpy_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x28($sp)
 /* 003C */ or     $a3, $a1, $zero
-/* 0040 */ lw     $t9, GOT_func_80031620($gp)
+/* 0040 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sw     $a3, 0x2C($sp)
 /* 004C */ sw     $a2, 0x28($sp)
@@ -104,7 +104,7 @@ glabel CFRemovalSharpy_setup
 /* 0080 */ lh     $a0, 0x1E($a3)
 /* 0084 */ beql   $a0, $at, .LC4
 /* 0088 */ sb     $zero, 0x13A($v1)
-/* 008C */ lw     $t9, GOT_func_800147EC($gp)
+/* 008C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0090 */ sw     $v1, 0x24($sp)
 /* 0094 */ sw     $a2, 0x28($sp)
 /* 0098 */ jalr   $t9
@@ -161,7 +161,7 @@ glabel CFRemovalSharpy_control
 /* 0148 */ sw     $gp, 0x28($sp)
 /* 014C */ sw     $s0, 0x20($sp)
 /* 0150 */ lw     $t6, 0x4C($s1)
-/* 0154 */ lw     $t9, GOT_func_80023914($gp)
+/* 0154 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0158 */ sw     $t6, 0x44($sp)
 /* 015C */ jalr   $t9
 /* 0160 */ lw     $s0, 0xB8($s1)
@@ -193,7 +193,7 @@ glabel CFRemovalSharpy_control
 /* 01C4 */ b      .L450
 /* 01C8 */ sb     $t0, 0x13A($s0)
 .L1CC:
-/* 01CC */ lw     $t9, GOT_func_8001621C($gp)
+/* 01CC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01D0 */ addiu  $a0, $s1, 0x18
 /* 01D4 */ addiu  $a1, $v1, 0x18
 /* 01D8 */ sw     $a1, 0x30($sp)
@@ -212,7 +212,7 @@ glabel CFRemovalSharpy_control
 /* 020C */ nop
 /* 0210 */ bc1t   .L230
 /* 0214 */ nop
-/* 0218 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0218 */ lw     $t9, GOT_bitTableGet($gp)
 /* 021C */ lh     $a0, 0x20($t1)
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
@@ -222,7 +222,7 @@ glabel CFRemovalSharpy_control
 /* 0230 */ b      .L450
 /* 0234 */ sb     $zero, 0x13A($s0)
 .L238:
-/* 0238 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0238 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 023C */ lw     $a0, 0x34($sp)
 /* 0240 */ lw     $a1, 0x30($sp)
 /* 0244 */ jalr   $t9
@@ -293,7 +293,7 @@ glabel CFRemovalSharpy_control
 /* 033C */ lh     $a0, 0x1E($t0)
 /* 0340 */ beql   $a0, $at, .L360
 /* 0344 */ lw     $v0, 0xCC($s0)
-/* 0348 */ lw     $t9, GOT_func_80014670($gp)
+/* 0348 */ lw     $t9, GOT_bitTableSet($gp)
 /* 034C */ addiu  $a1, $zero, 0x1
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
@@ -306,7 +306,7 @@ glabel CFRemovalSharpy_control
 /* 0368 */ lbu    $t2, 0x31($v0)
 /* 036C */ beqz   $t2, .L450
 /* 0370 */ nop
-/* 0374 */ lw     $t9, GOT_func_80014670($gp)
+/* 0374 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0378 */ lw     $t1, 0x44($sp)
 /* 037C */ addiu  $a1, $zero, 0x1
 /* 0380 */ jalr   $t9
@@ -339,7 +339,7 @@ glabel CFRemovalSharpy_control
 /* 03E8 */ lh     $a0, 0x1E($t5)
 /* 03EC */ beq    $a0, $at, .L450
 /* 03F0 */ nop
-/* 03F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 03F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03F8 */ addiu  $a1, $zero, 0x1
 /* 03FC */ jalr   $t9
 /* 0400 */ nop
@@ -349,7 +349,7 @@ glabel CFRemovalSharpy_control
 /* 040C */ mtc1   $zero, $f18
 /* 0410 */ or     $a0, $s1, $zero
 /* 0414 */ swc1   $f18, 0x4($s0)
-/* 0418 */ lw     $t9, GOT_func_80022274($gp)
+/* 0418 */ lw     $t9, GOT_objListRemove($gp)
 /* 041C */ jalr   $t9
 /* 0420 */ nop
 /* 0424 */ lw     $v0, 0x54($s1)
@@ -376,7 +376,7 @@ glabel CFRemovalSharpy_control
 /* 0474 */ nop
 /* 0478 */ add.s  $f4, $f4, $f8
 .L47C:
-/* 047C */ lw     $t9, GOT_func_80024108($gp)
+/* 047C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0480 */ mfc1   $a2, $f4
 /* 0484 */ or     $a3, $zero, $zero
 /* 0488 */ jalr   $t9
@@ -398,7 +398,7 @@ glabel CFRemovalSharpy_update
 /* 04BC */ sw     $ra, 0x2C($sp)
 /* 04C0 */ sw     $gp, 0x28($sp)
 /* 04C4 */ sw     $s0, 0x24($sp)
-/* 04C8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 04C8 */ lw     $t9, GOT_objGetHit($gp)
 /* 04CC */ lw     $s0, 0xB8($a0)
 /* 04D0 */ sw     $a0, 0x48($sp)
 /* 04D4 */ addiu  $a1, $sp, 0x40
@@ -437,7 +437,7 @@ glabel CFRemovalSharpy_update
 /* 0554 */ lw     $gp, 0x28($sp)
 /* 0558 */ lw     $a0, 0x48($sp)
 /* 055C */ addiu  $a1, $zero, 0x101
-/* 0560 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0560 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0564 */ addiu  $a2, $zero, 0x0
 /* 0568 */ or     $a3, $zero, $zero
 /* 056C */ jalr   $t9
@@ -447,7 +447,7 @@ glabel CFRemovalSharpy_update
 /* 057C */ beql   $a0, $zero, .L5AC
 /* 0580 */ lw     $ra, 0x2C($sp)
 /* 0584 */ lwc1   $f4, 0x8($s0)
-/* 0588 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0588 */ lw     $t9, GOT_objSendMessage($gp)
 /* 058C */ addiu  $a1, $zero, 0x11
 /* 0590 */ trunc.w.s $f6, $f4
 /* 0594 */ or     $a2, $a0, $zero
@@ -482,7 +482,7 @@ glabel CFRemovalSharpy_print
 /* 05F4 */ or     $a0, $s0, $zero
 /* 05F8 */ beq    $t7, $at, .L7D4
 /* 05FC */ lw     $t8, 0x58($sp)
-/* 0600 */ lw     $t9, GOT_func_80035000($gp)
+/* 0600 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0604 */ lui    $at, 0x3F80
 /* 0608 */ mtc1   $at, $f4
 /* 060C */ sw     $t8, 0x10($sp)
@@ -560,14 +560,14 @@ glabel CFRemovalSharpy_print
 /* 0728 */ nop
 /* 072C */ bc1f   .L768
 /* 0730 */ nop
-/* 0734 */ lw     $t8, GOT_gDLL_scaledump($gp)
+/* 0734 */ lw     $t8, GOT_gDLL_partpoints($gp)
 /* 0738 */ sw     $t0, 0x44($sp)
 /* 073C */ or     $a0, $s0, $zero
 /* 0740 */ lw     $t8, 0x0($t8)
 /* 0744 */ addiu  $a1, $zero, 0x32F
 /* 0748 */ addiu  $a2, $t0, 0x4
 /* 074C */ lw     $t9, 0x0($t8)
-/* 0750 */ lw     $t9, 0xC($t9)  # gDLL_scaledump[2]
+/* 0750 */ lw     $t9, 0xC($t9)  # gDLL_partpoints[2]
 /* 0754 */ jalr   $t9
 /* 0758 */ nop
 /* 075C */ lw     $t0, 0x44($sp)
@@ -580,24 +580,24 @@ glabel CFRemovalSharpy_print
 /* 0774 */ nop
 /* 0778 */ bc1fl  .L7D8
 /* 077C */ lw     $ra, 0x24($sp)
-/* 0780 */ lw     $t3, GOT_gDLL_scaledump($gp)
+/* 0780 */ lw     $t3, GOT_gDLL_partpoints($gp)
 /* 0784 */ addiu  $a2, $t0, 0x4
 /* 0788 */ sw     $a2, 0x28($sp)
 /* 078C */ lw     $t3, 0x0($t3)
 /* 0790 */ or     $a0, $s0, $zero
 /* 0794 */ addiu  $a1, $zero, 0x330
 /* 0798 */ lw     $t4, 0x0($t3)
-/* 079C */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
+/* 079C */ lw     $t9, 0xC($t4)  # gDLL_partpoints[2]
 /* 07A0 */ jalr   $t9
 /* 07A4 */ nop
 /* 07A8 */ lw     $gp, 0x20($sp)
 /* 07AC */ lw     $a2, 0x28($sp)
 /* 07B0 */ or     $a0, $s0, $zero
-/* 07B4 */ lw     $t5, GOT_gDLL_scaledump($gp)
+/* 07B4 */ lw     $t5, GOT_gDLL_partpoints($gp)
 /* 07B8 */ addiu  $a1, $zero, 0x330
 /* 07BC */ lw     $t5, 0x0($t5)
 /* 07C0 */ lw     $t6, 0x0($t5)
-/* 07C4 */ lw     $t9, 0xC($t6)  # gDLL_scaledump[2]
+/* 07C4 */ lw     $t9, 0xC($t6)  # gDLL_partpoints[2]
 /* 07C8 */ jalr   $t9
 /* 07CC */ nop
 /* 07D0 */ lw     $gp, 0x20($sp)
@@ -643,7 +643,7 @@ glabel CFRemovalSharpy_func_81C
 /* 083C */ sw     $a0, 0x30($sp)
 /* 0840 */ sw     $a1, 0x34($sp)
 /* 0844 */ sw     $a3, 0x3C($sp)
-/* 0848 */ lw     $t9, GOT_func_80023914($gp)
+/* 0848 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 084C */ lw     $t6, 0x4C($a2)
 /* 0850 */ sw     $a2, 0x30($sp)
 /* 0854 */ jalr   $t9
@@ -651,7 +651,7 @@ glabel CFRemovalSharpy_func_81C
 /* 085C */ lw     $gp, 0x18($sp)
 /* 0860 */ lw     $a2, 0x30($sp)
 /* 0864 */ addiu  $a1, $v0, 0x18
-/* 0868 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0868 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 086C */ lw     $t7, 0xB8($a2)
 /* 0870 */ addiu  $a0, $a2, 0x18
 /* 0874 */ jalr   $t9
@@ -666,7 +666,7 @@ glabel CFRemovalSharpy_func_81C
 /* 0898 */ nop
 /* 089C */ bc1fl  .L8C8
 /* 08A0 */ lw     $t9, 0x24($sp)
-/* 08A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 08A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 08A8 */ lh     $a0, 0x20($v0)
 /* 08AC */ jalr   $t9
 /* 08B0 */ nop
@@ -697,7 +697,7 @@ glabel CFRemovalSharpy_func_8E4
 /* 0900 */ sw     $gp, 0x18($sp)
 /* 0904 */ sw     $a1, 0x34($sp)
 /* 0908 */ sw     $a2, 0x38($sp)
-/* 090C */ lw     $t9, GOT_func_80031238($gp)
+/* 090C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0910 */ lw     $v1, 0xB8($s0)
 /* 0914 */ sw     $zero, 0x24($sp)
 /* 0918 */ addiu  $a0, $zero, 0x24
@@ -721,7 +721,7 @@ glabel CFRemovalSharpy_func_8E4
 /* 0960 */ lw     $gp, 0x18($sp)
 /* 0964 */ beq    $t6, $at, .L98C
 /* 0968 */ lw     $v1, 0x28($sp)
-/* 096C */ lw     $t9, GOT_func_80023D30($gp)
+/* 096C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0970 */ or     $a0, $s0, $zero
 /* 0974 */ addiu  $a1, $zero, 0x1
 /* 0978 */ addiu  $a2, $zero, 0x0
@@ -730,7 +730,7 @@ glabel CFRemovalSharpy_func_8E4
 /* 0984 */ b      .L9D0
 /* 0988 */ lw     $gp, 0x18($sp)
 .L98C:
-/* 098C */ lw     $t9, GOT_func_8002493C($gp)
+/* 098C */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 0990 */ or     $a0, $s0, $zero
 /* 0994 */ lw     $a1, 0x38($sp)
 /* 0998 */ jalr   $t9
@@ -781,7 +781,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0A3C */ addiu  $at, $zero, 0x302
 /* 0A40 */ beql   $t7, $at, .LA9C
 /* 0A44 */ lh     $v0, 0xA0($s1)
-/* 0A48 */ lw     $t9, GOT_func_80031238($gp)
+/* 0A48 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0A4C */ addiu  $a0, $zero, 0x24
 /* 0A50 */ or     $a1, $s1, $zero
 /* 0A54 */ jalr   $t9
@@ -814,7 +814,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0AB8 */ b      .L102C
 /* 0ABC */ or     $v0, $zero, $zero
 .LAC0:
-/* 0AC0 */ lw     $t9, GOT_func_80023914($gp)
+/* 0AC0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0AC4 */ jalr   $t9
 /* 0AC8 */ nop
 /* 0ACC */ lwc1   $f0, 0xC($v0)
@@ -866,7 +866,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0B7C */ or     $a0, $s1, $zero
 /* 0B80 */ addiu  $a1, $zero, 0x2B
 /* 0B84 */ sh     $t0, 0x0($t1)
-/* 0B88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B8C */ addiu  $a2, $zero, 0x0
 /* 0B90 */ or     $a3, $zero, $zero
 /* 0B94 */ jalr   $t9
@@ -910,7 +910,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0C1C */ lh     $t6, 0xA0($s1)
 /* 0C20 */ beq    $t6, $at, .LC98
 /* 0C24 */ nop
-/* 0C28 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C28 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C2C */ lw     $a2, 0x98($s1)
 /* 0C30 */ sh     $v1, 0x46($sp)
 /* 0C34 */ jalr   $t9
@@ -924,7 +924,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0C50 */ or     $a0, $s1, $zero
 /* 0C54 */ beq    $t7, $at, .LC7C
 /* 0C58 */ addiu  $a1, $zero, 0x1
-/* 0C5C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C5C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C60 */ lw     $a2, 0x98($s1)
 /* 0C64 */ sh     $v1, 0x46($sp)
 /* 0C68 */ jalr   $t9
@@ -941,7 +941,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0C90 */ subu   $t4, $t0, $t3
 /* 0C94 */ sh     $t4, 0x138($s0)
 .LC98:
-/* 0C98 */ lw     $t9, GOT_func_80016298($gp)
+/* 0C98 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0C9C */ lw     $a1, 0x0($s0)
 /* 0CA0 */ sh     $v1, 0x46($sp)
 /* 0CA4 */ addiu  $a0, $s1, 0x18
@@ -992,7 +992,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0D58 */ lw     $gp, 0x20($sp)
 /* 0D5C */ or     $a0, $s1, $zero
 /* 0D60 */ div.s  $f10, $f0, $f8
-/* 0D64 */ lw     $t9, GOT_func_8002493C($gp)
+/* 0D64 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 0D68 */ addiu  $a2, $s0, 0x2C
 /* 0D6C */ mfc1   $a1, $f10
 /* 0D70 */ jalr   $t9
@@ -1124,7 +1124,7 @@ glabel CFRemovalSharpy_func_9E8
 .LF40:
 /* 0F40 */ beql   $t7, $zero, .L102C
 /* 0F44 */ or     $v0, $zero, $zero
-/* 0F48 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0F48 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0F4C */ addiu  $a1, $zero, 0x302
 /* 0F50 */ addiu  $a2, $zero, 0x0
 /* 0F54 */ jalr   $t9
@@ -1155,7 +1155,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0FB0 */ beql   $v1, $zero, .LFFC
 /* 0FB4 */ lbu    $t3, 0x13B($s0)
 /* 0FB8 */ lwc1   $f8, 0x8($s0)
-/* 0FBC */ lw     $t9, GOT_func_80023914($gp)
+/* 0FBC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0FC0 */ trunc.w.s $f10, $f8
 /* 0FC4 */ mfc1   $t6, $f10
 /* 0FC8 */ jalr   $t9
@@ -1163,7 +1163,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 0FD0 */ lw     $gp, 0x20($sp)
 /* 0FD4 */ lw     $a0, 0x0($s0)
 /* 0FD8 */ addiu  $a1, $zero, 0x11
-/* 0FDC */ lw     $t9, GOT_func_8003168C($gp)
+/* 0FDC */ lw     $t9, GOT_objSendMessage($gp)
 /* 0FE0 */ or     $a2, $v0, $zero
 /* 0FE4 */ lw     $a3, 0x38($sp)
 /* 0FE8 */ jalr   $t9
@@ -1178,7 +1178,7 @@ glabel CFRemovalSharpy_func_9E8
 /* 1004 */ beql   $t3, $zero, .L102C
 /* 1008 */ or     $v0, $zero, $zero
 /* 100C */ sb     $t4, 0x13A($s0)
-/* 1010 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1010 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1014 */ addiu  $a1, $zero, 0x1
 /* 1018 */ addiu  $a2, $zero, 0x0
 /* 101C */ jalr   $t9
@@ -1245,7 +1245,7 @@ glabel CFRemovalSharpy_func_10D4
 /* 10F0 */ sw     $gp, 0x18($sp)
 /* 10F4 */ sw     $a0, 0x28($sp)
 /* 10F8 */ sw     $a1, 0x2C($sp)
-/* 10FC */ lw     $t9, GOT_func_800053B0($gp)
+/* 10FC */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1100 */ mfc1   $a1, $f12
 /* 1104 */ or     $a0, $a2, $zero
 /* 1108 */ sw     $zero, 0x24($sp)
@@ -1348,7 +1348,7 @@ glabel CFRemovalSharpy_func_118C
 /* 1274 */ b      .L1328
 /* 1278 */ addiu  $v0, $zero, 0x1
 .L127C:
-/* 127C */ lw     $t9, GOT_func_8007F220($gp)
+/* 127C */ lw     $t9, GOT_guNormalize($gp)
 /* 1280 */ addiu  $a1, $sp, 0x40
 /* 1284 */ addiu  $a2, $sp, 0x3C
 /* 1288 */ jalr   $t9
@@ -1436,7 +1436,7 @@ glabel CFRemovalSharpy_func_1338
 /* 13C4 */ b      .L1450
 /* 13C8 */ addiu  $v0, $zero, 0x1
 .L13CC:
-/* 13CC */ lw     $t9, GOT_func_8007F220($gp)
+/* 13CC */ lw     $t9, GOT_guNormalize($gp)
 /* 13D0 */ addiu  $a1, $sp, 0x28
 /* 13D4 */ addiu  $a2, $sp, 0x24
 /* 13D8 */ jalr   $t9
@@ -1604,7 +1604,7 @@ glabel CFRemovalSharpy_func_1530
 /* 1634 */ ori    $at, $zero, 0x8000
 /* 1638 */ addu   $t8, $v0, $at
 /* 163C */ sh     $t8, 0x0($s0)
-/* 1640 */ lw     $t9, GOT_func_8002493C($gp)
+/* 1640 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 1644 */ lw     $a2, 0x44($sp)
 /* 1648 */ lw     $a1, 0x38($sp)
 /* 164C */ jalr   $t9

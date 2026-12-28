@@ -5,28 +5,28 @@
 dll_header 22, 1, 1
 dll_ctor   modgfx_ctor
 dll_dtor   modgfx_dtor
-dll_export modgfx_func_88  # 0
-dll_export modgfx_func_F4  # 1
-dll_export modgfx_func_C90  # 2
-dll_export modgfx_func_21F0  # 3
-dll_export modgfx_func_2234  # 4
-dll_export modgfx_func_2474  # 5
-dll_export modgfx_func_2618  # 6
-dll_export modgfx_func_4854  # 7
+dll_export modgfxReset  # 0
+dll_export modgfxCreate  # 1
+dll_export modgfxUpdate  # 2
+dll_export modgfxFreeAll  # 3
+dll_export modgfxFreeObject  # 4
+dll_export modgfxReleaseObject  # 5
+dll_export modgfxDraw  # 6
+dll_export modgfxFinish  # 7
 dll_export modgfx_func_4910  # 8
-dll_export modgfx_func_4938  # 9
-dll_export modgfx_func_49E4  # 10
-dll_export modgfx_func_4A88  # 11
-dll_export modgfx_func_6BE8  # 12
-dll_export modgfx_func_6CA0  # 13
-dll_export modgfx_func_6CD8  # 14
-dll_export modgfx_func_6D58  # 15
-dll_export modgfx_func_6D80  # 16
-dll_export modgfx_func_6DA8  # 17
-dll_export modgfx_func_6DE4  # 18
-dll_export modgfx_func_6E24  # 19
-dll_export modgfx_func_6F88  # 20
-dll_export modgfx_func_6FB0  # 21
+dll_export modgfxSetObjectValue  # 9
+dll_export modgfxFinishObject  # 10
+dll_export modgfxCheckObjects  # 11
+dll_export modgfxBegin  # 12
+dll_export modgfxBeginSteps  # 13
+dll_export modgfxAddStep  # 14
+dll_export modgfxNextPhase  # 15
+dll_export modgfxSetPhase  # 16
+dll_export modgfxSetPhaseTime  # 17
+dll_export modgfxSetPhaseTimes  # 18
+dll_export modgfxCreateShared  # 19
+dll_export modgfxAddFlags  # 20
+dll_export modgfxGetLast  # 21
 dll_header_end
 
 dll_got
@@ -37,35 +37,35 @@ got_import func_80000824, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_partfx, 0x24
 got_import vec3fRotate, 0x28
-got_import func_800233F4, 0x2C
-got_import func_800213EC, 0x30
-got_import func_80022338, 0x34
-got_import func_80021150, 0x38
-got_import func_800126E0, 0x3C
+got_import objNewPlacement, 0x2C
+got_import objCreate, 0x30
+got_import objDelete, 0x34
+got_import objGetList, 0x38
+got_import queueReadFilePart, 0x3C
 got_import gDLL_newlfx, 0x40
 got_import sqrtf, 0x44
-got_import func_80000450, 0x48
+got_import envLightFxStart, 0x48
 got_import mathRnd, 0x4C
 got_import gDLL_amsfx, 0x50
 got_import dllLoad, 0x54
 got_import dllFree, 0x58
 got_import D_8008C950, 0x5C
 got_import mmFree, 0x60
-got_import func_8003DA40, 0x64
-got_import func_8001F81C, 0x68
-got_import func_80003800, 0x6C
-got_import func_800049A4, 0x70
+got_import texFree, 0x64
+got_import lightGetAmbient, 0x68
+got_import camGetView, 0x6C
+got_import carrierSlotToWorld, 0x70
 got_import D_80092A70, 0x74
 got_import D_80092A74, 0x78
 got_import arctan2f, 0x7C
-got_import func_800032C4, 0x80
-got_import func_80041210, 0x84
-got_import func_80041328, 0x88
-got_import func_80041480, 0x8C
-got_import func_80041040, 0x90
-got_import func_8003E18C, 0x94
-got_import func_80041118, 0x98
-got_import func_800418E8, 0x9C
+got_import camPushTransform, 0x80
+got_import dlSetGeometryMode, 0x84
+got_import dlSetPrimColour, 0x88
+got_import dlSetEnvColour, 0x8C
+got_import dlSetCombine, 0x90
+got_import texSetup, 0x94
+got_import dlSetOtherMode, 0x98
+got_import dlTriangles, 0x9C
 got_import func_8003DB5C, 0xA0
 got_import func_800212D8, 0xA4
 got_import objGet, 0xA8
@@ -74,46 +74,46 @@ got_import D_80092C3C, 0xB0
 got_import D_800BB198, 0xB4
 got_import bzero, 0xB8
 got_import bcopy, 0xBC
-got_func   modgfx_func_F4, 0xC0
+got_func   modgfxCreate, 0xC0
 dll_gp_relocs
     .word modgfx_ctor
     .word modgfx_dtor
-    .word modgfx_func_88
-    .word modgfx_func_F4
-    .word modgfx_func_C90
-    .word modgfx_func_21F0
-    .word modgfx_func_2234
-    .word modgfx_func_2474
-    .word modgfx_func_2618
-    .word modgfx_func_4854
+    .word modgfxReset
+    .word modgfxCreate
+    .word modgfxUpdate
+    .word modgfxFreeAll
+    .word modgfxFreeObject
+    .word modgfxReleaseObject
+    .word modgfxDraw
+    .word modgfxFinish
     .word modgfx_func_4910
-    .word modgfx_func_4938
-    .word modgfx_func_49E4
-    .word modgfx_func_4A88
-    .word modgfx_func_4BA4
-    .word modgfx_func_4C0C
-    .word modgfx_func_4EDC
-    .word modgfx_func_4FF4
-    .word modgfx_func_538C
-    .word modgfx_func_56A0
-    .word modgfx_func_59B4
-    .word modgfx_func_5E50
-    .word modgfx_func_5FFC
-    .word modgfx_func_6068
-    .word modgfx_func_6100
-    .word modgfx_func_6424
-    .word modgfx_func_64F0
-    .word modgfx_func_6758
-    .word modgfx_func_6BE8
-    .word modgfx_func_6CA0
-    .word modgfx_func_6CD8
-    .word modgfx_func_6D58
-    .word modgfx_func_6D80
-    .word modgfx_func_6DA8
-    .word modgfx_func_6DE4
-    .word modgfx_func_6E24
-    .word modgfx_func_6F88
-    .word modgfx_func_6FB0
+    .word modgfxSetObjectValue
+    .word modgfxFinishObject
+    .word modgfxCheckObjects
+    .word modgfxFindFree
+    .word modgfxFree
+    .word modgfxRotatePoints
+    .word modgfxStepScale
+    .word modgfxStepOpacity
+    .word modgfxStepObjectOpacity
+    .word modgfxStepLight
+    .word modgfxStepMove
+    .word modgfxStepAccelerate
+    .word modgfxStepSpin
+    .word modgfxStepColour
+    .word modgfxKeepPoints
+    .word modgfxStepScroll
+    .word modgfxStepNewLight
+    .word modgfxBegin
+    .word modgfxBeginSteps
+    .word modgfxAddStep
+    .word modgfxNextPhase
+    .word modgfxSetPhase
+    .word modgfxSetPhaseTime
+    .word modgfxSetPhaseTimes
+    .word modgfxCreateShared
+    .word modgfxAddFlags
+    .word modgfxGetLast
 dll_data_relocs
 dll_got_end
 
@@ -149,7 +149,7 @@ glabel modgfx_dtor
 /* 005C */ lw     $t9, GOT_text($gp)
 /* 0060 */ or     $a0, $zero, $zero
 /* 0064 */ addiu  $a1, $zero, 0x1
-/* 0068 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 0068 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 006C */ jalr   $t9
 /* 0070 */ nop
 /* 0074 */ lw     $gp, 0x18($sp)
@@ -158,8 +158,9 @@ glabel modgfx_dtor
 /* 0080 */ jr     $ra
 /* 0084 */ nop
 
+# Clears the list of effects.
 # export 0
-glabel modgfx_func_88
+glabel modgfxReset
 /* 0088 */ lui    $gp, 0x0
 /* 008C */ ori    $gp, $gp, 0x0
 /* 0090 */ nop
@@ -169,7 +170,7 @@ glabel modgfx_func_88
 /* 00A0 */ lw     $t9, GOT_text($gp)
 /* 00A4 */ or     $a0, $zero, $zero
 /* 00A8 */ addiu  $a1, $zero, 0x1
-/* 00AC */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 00AC */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x18($sp)
@@ -189,8 +190,9 @@ glabel modgfx_func_88
 /* 00EC */ jr     $ra
 /* 00F0 */ nop
 
+# Copies points and triangles of an effect and adds it to the list of 496.
 # export 1
-glabel modgfx_func_F4
+glabel modgfxCreate
 /* 00F4 */ lui    $gp, 0x0
 /* 00F8 */ ori    $gp, $gp, 0x0
 /* 00FC */ nop
@@ -206,7 +208,7 @@ glabel modgfx_func_F4
 /* 0124 */ sw     $a3, 0x64($sp)
 /* 0128 */ lw     $t9, GOT_text($gp)
 /* 012C */ sw     $zero, 0x28($sp)
-/* 0130 */ addiu  $t9, $t9, %lo(modgfx_func_4BA4)
+/* 0130 */ addiu  $t9, $t9, %lo(modgfxFindFree)
 /* 0134 */ jalr   $t9
 /* 0138 */ nop
 /* 013C */ addiu  $at, $zero, -0x1
@@ -266,7 +268,7 @@ glabel modgfx_func_F4
 /* 0208 */ lw     $t9, GOT_text($gp)
 /* 020C */ or     $a0, $zero, $zero
 /* 0210 */ or     $a1, $zero, $zero
-/* 0214 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 0214 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 0218 */ jalr   $t9
 /* 021C */ nop
 /* 0220 */ lw     $gp, 0x20($sp)
@@ -555,7 +557,7 @@ glabel modgfx_func_F4
 /* 0638 */ lw     $t9, GOT_text($gp)
 /* 063C */ or     $a0, $zero, $zero
 /* 0640 */ or     $a1, $zero, $zero
-/* 0644 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 0644 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ lw     $gp, 0x20($sp)
@@ -665,7 +667,7 @@ glabel modgfx_func_F4
 /* 07D8 */ lw     $t9, GOT_text($gp)
 /* 07DC */ or     $a0, $zero, $zero
 /* 07E0 */ or     $a1, $zero, $zero
-/* 07E4 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 07E4 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 07E8 */ jalr   $t9
 /* 07EC */ nop
 /* 07F0 */ lw     $gp, 0x20($sp)
@@ -915,7 +917,7 @@ glabel modgfx_func_F4
 /* 0B94 */ lw     $t9, GOT_text($gp)
 /* 0B98 */ or     $a0, $s1, $zero
 /* 0B9C */ addiu  $a1, $zero, 0x1
-/* 0BA0 */ addiu  $t9, $t9, %lo(modgfx_func_4EDC)
+/* 0BA0 */ addiu  $t9, $t9, %lo(modgfxRotatePoints)
 /* 0BA4 */ jalr   $t9
 /* 0BA8 */ nop
 /* 0BAC */ lw     $gp, 0x20($sp)
@@ -986,8 +988,9 @@ glabel modgfx_func_F4
 /* 0C88 */ jr     $ra
 /* 0C8C */ addiu  $sp, $sp, 0x58
 
+# Per frame: runs the steps of all effects.
 # export 2
-glabel modgfx_func_C90
+glabel modgfxUpdate
 /* 0C90 */ lui    $gp, 0x0
 /* 0C94 */ ori    $gp, $gp, 0x0
 /* 0C98 */ nop
@@ -1068,7 +1071,7 @@ glabel modgfx_func_C90
 /* 0DB8 */ lw     $t9, GOT_text($gp)
 /* 0DBC */ lh     $a0, 0x10C($s1)
 /* 0DC0 */ or     $a1, $zero, $zero
-/* 0DC4 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 0DC4 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 0DC8 */ jalr   $t9
 /* 0DCC */ nop
 /* 0DD0 */ b      .L219C
@@ -1079,7 +1082,7 @@ glabel modgfx_func_C90
 /* 0DE0 */ lw     $t9, GOT_text($gp)
 /* 0DE4 */ or     $a1, $zero, $zero
 /* 0DE8 */ sh     $t5, 0xFE($s1)
-/* 0DEC */ addiu  $t9, $t9, %lo(modgfx_func_6424)
+/* 0DEC */ addiu  $t9, $t9, %lo(modgfxKeepPoints)
 /* 0DF0 */ sw     $t6, 0xFC($sp)
 /* 0DF4 */ jalr   $t9
 /* 0DF8 */ lw     $a0, 0x0($s6)
@@ -1102,7 +1105,7 @@ glabel modgfx_func_C90
 /* 0E38 */ lw     $t9, GOT_text($gp)
 /* 0E3C */ lh     $a0, 0x10C($s1)
 /* 0E40 */ or     $a1, $zero, $zero
-/* 0E44 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 0E44 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 0E48 */ jalr   $t9
 /* 0E4C */ nop
 /* 0E50 */ b      .L219C
@@ -1113,7 +1116,7 @@ glabel modgfx_func_C90
 /* 0E60 */ lw     $t9, GOT_text($gp)
 /* 0E64 */ or     $a1, $zero, $zero
 /* 0E68 */ sh     $t1, 0xFE($s1)
-/* 0E6C */ addiu  $t9, $t9, %lo(modgfx_func_6424)
+/* 0E6C */ addiu  $t9, $t9, %lo(modgfxKeepPoints)
 /* 0E70 */ sw     $t2, 0xFC($sp)
 /* 0E74 */ jalr   $t9
 /* 0E78 */ lw     $a0, 0x0($s6)
@@ -1129,7 +1132,7 @@ glabel modgfx_func_C90
 /* 0E98 */ lw     $t3, 0x9C($s1)
 /* 0E9C */ subu   $t5, $t5, $t4
 /* 0EA0 */ sll    $t5, $t5, 3
-/* 0EA4 */ addiu  $t9, $t9, %lo(modgfx_func_4E58)
+/* 0EA4 */ addiu  $t9, $t9, %lo(modgfxCopyPoints)
 /* 0EA8 */ sw     $zero, 0xF0($sp)
 /* 0EAC */ sw     $zero, 0x104($sp)
 /* 0EB0 */ or     $a0, $s1, $zero
@@ -1276,7 +1279,7 @@ glabel modgfx_func_C90
 /* 10C8 */ add.s  $f4, $f16, $f18
 /* 10CC */ swc1   $f4, 0xE0($sp)
 .L10D0:
-/* 10D0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 10D0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 10D4 */ addiu  $a0, $zero, 0x20
 /* 10D8 */ addiu  $a1, $zero, 0x66
 /* 10DC */ jalr   $t9
@@ -1298,7 +1301,7 @@ glabel modgfx_func_C90
 /* 111C */ swc1   $f8, 0xC($v0)
 /* 1120 */ lwc1   $f10, 0xE0($sp)
 /* 1124 */ swc1   $f10, 0x10($v0)
-/* 1128 */ lw     $t9, GOT_func_800213EC($gp)
+/* 1128 */ lw     $t9, GOT_objCreate($gp)
 /* 112C */ sw     $zero, 0x10($sp)
 /* 1130 */ jalr   $t9
 /* 1134 */ nop
@@ -1378,7 +1381,7 @@ glabel modgfx_func_C90
 /* 124C */ nop
 /* 1250 */ bne    $t8, $t5, .L1384
 /* 1254 */ nop
-/* 1258 */ lw     $t9, GOT_func_80022338($gp)
+/* 1258 */ lw     $t9, GOT_objDelete($gp)
 /* 125C */ jalr   $t9
 /* 1260 */ nop
 /* 1264 */ lw     $t3, 0x0($s6)
@@ -1458,7 +1461,7 @@ glabel modgfx_func_C90
 /* 137C */ b      .L216C
 /* 1380 */ sb     $t7, 0x13C($s1)
 .L1384:
-/* 1384 */ lw     $t9, GOT_func_80021150($gp)
+/* 1384 */ lw     $t9, GOT_objGetList($gp)
 /* 1388 */ addiu  $a0, $sp, 0x94
 /* 138C */ addiu  $a1, $sp, 0x98
 /* 1390 */ jalr   $t9
@@ -1547,7 +1550,7 @@ glabel modgfx_func_C90
 /* 14D0 */ addiu  $a1, $zero, 0xC
 /* 14D4 */ sw     $v0, 0xA0($t8)
 /* 14D8 */ lw     $s1, 0x0($s6)
-/* 14DC */ lw     $t9, GOT_func_800126E0($gp)
+/* 14DC */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 14E0 */ addiu  $a3, $zero, 0x28
 /* 14E4 */ lw     $t5, 0x9C($s1)
 /* 14E8 */ lw     $a0, 0xA0($s1)
@@ -1643,7 +1646,7 @@ glabel modgfx_func_C90
 /* 1644 */ bc1fl  .L169C
 /* 1648 */ lw     $s0, 0x9C($s1)
 /* 164C */ lwc1   $f8, 0x8($s3)
-/* 1650 */ lw     $t9, GOT_func_80000450($gp)
+/* 1650 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1654 */ lw     $a0, 0x4($s1)
 /* 1658 */ trunc.w.s $f16, $f8
 /* 165C */ lw     $a1, 0x0($s2)
@@ -1675,7 +1678,7 @@ glabel modgfx_func_C90
 /* 16C0 */ bc1f   .L1724
 /* 16C4 */ nop
 /* 16C8 */ lwc1   $f6, 0xC($s3)
-/* 16CC */ lw     $t9, GOT_func_80000450($gp)
+/* 16CC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 16D0 */ lw     $a0, 0x4($s1)
 /* 16D4 */ trunc.w.s $f4, $f6
 /* 16D8 */ lw     $a1, 0x0($s2)
@@ -1713,7 +1716,7 @@ glabel modgfx_func_C90
 /* 174C */ andi   $t8, $v1, 0x2
 /* 1750 */ lwc1   $f8, 0xC($s3)
 /* 1754 */ addu   $t8, $t0, $t9
-/* 1758 */ lw     $t9, GOT_func_80000450($gp)
+/* 1758 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 175C */ trunc.w.s $f16, $f8
 /* 1760 */ lw     $a1, 0x0($t8)
 /* 1764 */ sw     $zero, 0x14($sp)
@@ -1742,7 +1745,7 @@ glabel modgfx_func_C90
 /* 17B8 */ lw     $t9, GOT_text($gp)
 /* 17BC */ addu   $a1, $s0, $s5
 /* 17C0 */ lw     $a2, 0xFC($sp)
-/* 17C4 */ addiu  $t9, $t9, %lo(modgfx_func_4FF4)
+/* 17C4 */ addiu  $t9, $t9, %lo(modgfxStepScale)
 /* 17C8 */ jalr   $t9
 /* 17CC */ lbu    $a3, 0xFB($sp)
 /* 17D0 */ lw     $t5, 0xF8($sp)
@@ -1760,7 +1763,7 @@ glabel modgfx_func_C90
 /* 17FC */ lw     $t9, GOT_text($gp)
 /* 1800 */ addu   $a1, $s0, $s5
 /* 1804 */ lw     $a2, 0xFC($sp)
-/* 1808 */ addiu  $t9, $t9, %lo(modgfx_func_538C)
+/* 1808 */ addiu  $t9, $t9, %lo(modgfxStepOpacity)
 /* 180C */ jalr   $t9
 /* 1810 */ lbu    $a3, 0xF7($sp)
 /* 1814 */ lw     $t6, 0xF4($sp)
@@ -1778,7 +1781,7 @@ glabel modgfx_func_C90
 /* 1840 */ lw     $t9, GOT_text($gp)
 /* 1844 */ addu   $a1, $s0, $s5
 /* 1848 */ lw     $a2, 0xFC($sp)
-/* 184C */ addiu  $t9, $t9, %lo(modgfx_func_6100)
+/* 184C */ addiu  $t9, $t9, %lo(modgfxStepColour)
 /* 1850 */ jalr   $t9
 /* 1854 */ or     $a3, $zero, $zero
 /* 1858 */ lw     $s1, 0x0($s6)
@@ -1793,7 +1796,7 @@ glabel modgfx_func_C90
 /* 1878 */ lw     $t9, GOT_text($gp)
 /* 187C */ addu   $a1, $s0, $s5
 /* 1880 */ lw     $a2, 0xFC($sp)
-/* 1884 */ addiu  $t9, $t9, %lo(modgfx_func_6068)
+/* 1884 */ addiu  $t9, $t9, %lo(modgfxStepSpin)
 /* 1888 */ jalr   $t9
 /* 188C */ or     $a3, $zero, $zero
 /* 1890 */ lw     $s1, 0x0($s6)
@@ -1808,7 +1811,7 @@ glabel modgfx_func_C90
 /* 18B0 */ lw     $t9, GOT_text($gp)
 /* 18B4 */ addu   $a1, $s0, $s5
 /* 18B8 */ lw     $a2, 0xFC($sp)
-/* 18BC */ addiu  $t9, $t9, %lo(modgfx_func_584C)
+/* 18BC */ addiu  $t9, $t9, %lo(modgfxStepRotate)
 /* 18C0 */ jalr   $t9
 /* 18C4 */ or     $a3, $zero, $zero
 /* 18C8 */ lw     $s1, 0x0($s6)
@@ -1833,7 +1836,7 @@ glabel modgfx_func_C90
 /* 1910 */ lw     $t9, GOT_text($gp)
 /* 1914 */ or     $a3, $zero, $zero
 /* 1918 */ addu   $t4, $t3, $s5
-/* 191C */ addiu  $t9, $t9, %lo(modgfx_func_584C)
+/* 191C */ addiu  $t9, $t9, %lo(modgfxStepRotate)
 /* 1920 */ swc1   $f10, 0xC($t4)
 /* 1924 */ lw     $s1, 0x0($s6)
 /* 1928 */ lw     $a2, 0xFC($sp)
@@ -1853,7 +1856,7 @@ glabel modgfx_func_C90
 /* 195C */ lw     $t9, GOT_text($gp)
 /* 1960 */ addu   $a1, $s0, $s5
 /* 1964 */ lw     $a2, 0xFC($sp)
-/* 1968 */ addiu  $t9, $t9, %lo(modgfx_func_64F0)
+/* 1968 */ addiu  $t9, $t9, %lo(modgfxStepScroll)
 /* 196C */ jalr   $t9
 /* 1970 */ or     $a3, $zero, $zero
 /* 1974 */ lw     $s1, 0x0($s6)
@@ -1952,7 +1955,7 @@ glabel modgfx_func_C90
 /* 1AD0 */ lw     $t9, GOT_text($gp)
 /* 1AD4 */ addu   $a1, $s0, $s5
 /* 1AD8 */ lh     $a2, 0x14($s3)
-/* 1ADC */ addiu  $t9, $t9, %lo(modgfx_func_6758)
+/* 1ADC */ addiu  $t9, $t9, %lo(modgfxStepNewLight)
 /* 1AE0 */ jalr   $t9
 /* 1AE4 */ lw     $a3, 0xFC($sp)
 /* 1AE8 */ lw     $s1, 0x0($s6)
@@ -1967,7 +1970,7 @@ glabel modgfx_func_C90
 /* 1B08 */ lw     $t9, GOT_text($gp)
 /* 1B0C */ addu   $a1, $s0, $s5
 /* 1B10 */ lw     $a2, 0xFC($sp)
-/* 1B14 */ addiu  $t9, $t9, %lo(modgfx_func_56A0)
+/* 1B14 */ addiu  $t9, $t9, %lo(modgfxStepObjectOpacity)
 /* 1B18 */ jalr   $t9
 /* 1B1C */ or     $a3, $zero, $zero
 /* 1B20 */ lw     $s1, 0x0($s6)
@@ -1982,7 +1985,7 @@ glabel modgfx_func_C90
 /* 1B40 */ lw     $t9, GOT_text($gp)
 /* 1B44 */ addu   $a1, $s0, $s5
 /* 1B48 */ lw     $a2, 0xFC($sp)
-/* 1B4C */ addiu  $t9, $t9, %lo(modgfx_func_5E50)
+/* 1B4C */ addiu  $t9, $t9, %lo(modgfxStepMove)
 /* 1B50 */ jalr   $t9
 /* 1B54 */ or     $a3, $zero, $zero
 /* 1B58 */ lw     $s1, 0x0($s6)
@@ -1997,7 +2000,7 @@ glabel modgfx_func_C90
 /* 1B78 */ lw     $t9, GOT_text($gp)
 /* 1B7C */ addu   $a1, $s0, $s5
 /* 1B80 */ lw     $a2, 0xFC($sp)
-/* 1B84 */ addiu  $t9, $t9, %lo(modgfx_func_5FFC)
+/* 1B84 */ addiu  $t9, $t9, %lo(modgfxStepAccelerate)
 /* 1B88 */ jalr   $t9
 /* 1B8C */ or     $a3, $zero, $zero
 /* 1B90 */ lw     $s1, 0x0($s6)
@@ -2435,8 +2438,9 @@ glabel modgfx_func_C90
 /* 21E8 */ jr     $ra
 /* 21EC */ addiu  $sp, $sp, 0x110
 
+# Ends all effects.
 # export 3
-glabel modgfx_func_21F0
+glabel modgfxFreeAll
 /* 21F0 */ lui    $gp, 0x0
 /* 21F4 */ ori    $gp, $gp, 0x0
 /* 21F8 */ nop
@@ -2446,7 +2450,7 @@ glabel modgfx_func_21F0
 /* 2208 */ lw     $t9, GOT_text($gp)
 /* 220C */ or     $a0, $zero, $zero
 /* 2210 */ addiu  $a1, $zero, 0x1
-/* 2214 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 2214 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 2218 */ jalr   $t9
 /* 221C */ nop
 /* 2220 */ lw     $gp, 0x18($sp)
@@ -2455,8 +2459,9 @@ glabel modgfx_func_21F0
 /* 222C */ jr     $ra
 /* 2230 */ nop
 
+# Ends all effects of an object.
 # export 4
-glabel modgfx_func_2234
+glabel modgfxFreeObject
 /* 2234 */ lui    $gp, 0x0
 /* 2238 */ ori    $gp, $gp, 0x0
 /* 223C */ nop
@@ -2528,7 +2533,7 @@ glabel modgfx_func_2234
 /* 233C */ or     $a3, $zero, $zero
 /* 2340 */ beq    $s6, $v0, .L2364
 /* 2344 */ andi   $a2, $v0, 0xFFFF
-/* 2348 */ lw     $t9, GOT_func_80000450($gp)
+/* 2348 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 234C */ lw     $a0, 0x4($s0)
 /* 2350 */ sw     $zero, 0x14($sp)
 /* 2354 */ jalr   $t9
@@ -2539,7 +2544,7 @@ glabel modgfx_func_2234
 /* 2364 */ lw     $a0, 0x0($s0)
 /* 2368 */ beqz   $a0, .L2384
 /* 236C */ nop
-/* 2370 */ lw     $t9, GOT_func_80022338($gp)
+/* 2370 */ lw     $t9, GOT_objDelete($gp)
 /* 2374 */ jalr   $t9
 /* 2378 */ nop
 /* 237C */ lw     $gp, 0x40($sp)
@@ -2559,7 +2564,7 @@ glabel modgfx_func_2234
 /* 23B0 */ lw     $a0, 0x98($s0)
 /* 23B4 */ beqz   $a0, .L23D4
 /* 23B8 */ nop
-/* 23BC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 23BC */ lw     $t9, GOT_texFree($gp)
 /* 23C0 */ jalr   $t9
 /* 23C4 */ nop
 /* 23C8 */ lw     $s0, 0x0($s1)
@@ -2611,8 +2616,9 @@ glabel modgfx_func_2234
 /* 246C */ jr     $ra
 /* 2470 */ addiu  $sp, $sp, 0x78
 
+# Effects of an object stay where they are, or end if they must.
 # export 5
-glabel modgfx_func_2474
+glabel modgfxReleaseObject
 /* 2474 */ lui    $gp, 0x0
 /* 2478 */ ori    $gp, $gp, 0x0
 /* 247C */ nop
@@ -2646,7 +2652,7 @@ glabel modgfx_func_2474
 /* 24E8 */ lw     $t9, GOT_text($gp)
 /* 24EC */ lh     $a0, 0x10C($v0)
 /* 24F0 */ or     $a1, $zero, $zero
-/* 24F4 */ addiu  $t9, $t9, %lo(modgfx_func_4C0C)
+/* 24F4 */ addiu  $t9, $t9, %lo(modgfxFree)
 /* 24F8 */ jalr   $t9
 /* 24FC */ nop
 /* 2500 */ b      .L25E8
@@ -2725,8 +2731,9 @@ glabel modgfx_func_2474
 /* 2610 */ jr     $ra
 /* 2614 */ addiu  $sp, $sp, 0x38
 
+# Draws all effects, or those of one object.
 # export 6
-glabel modgfx_func_2618
+glabel modgfxDraw
 /* 2618 */ lui    $gp, 0x0
 /* 261C */ ori    $gp, $gp, 0x0
 /* 2620 */ nop
@@ -2767,7 +2774,7 @@ glabel modgfx_func_2618
 /* 26AC */ sw     $t4, 0xC($t6)
 /* 26B0 */ addiu  $a0, $sp, 0x233
 /* 26B4 */ sh     $at, 0x10($t6)
-/* 26B8 */ lw     $t9, GOT_func_8001F81C($gp)
+/* 26B8 */ lw     $t9, GOT_lightGetAmbient($gp)
 /* 26BC */ addiu  $a1, $sp, 0x232
 /* 26C0 */ addiu  $a2, $sp, 0x231
 /* 26C4 */ jalr   $t9
@@ -2783,7 +2790,7 @@ glabel modgfx_func_2618
 /* 26EC */ b      .L4820
 /* 26F0 */ addiu  $v0, $zero, 0x1
 .L26F4:
-/* 26F4 */ lw     $t9, GOT_func_80003800($gp)
+/* 26F4 */ lw     $t9, GOT_camGetView($gp)
 /* 26F8 */ jalr   $t9
 /* 26FC */ nop
 /* 2700 */ lw     $gp, 0x4C($sp)
@@ -2840,7 +2847,7 @@ glabel modgfx_func_2618
 /* 27B8 */ lw     $t9, GOT_text($gp)
 /* 27BC */ or     $a0, $s1, $zero
 /* 27C0 */ or     $a1, $zero, $zero
-/* 27C4 */ addiu  $t9, $t9, %lo(modgfx_func_4EDC)
+/* 27C4 */ addiu  $t9, $t9, %lo(modgfxRotatePoints)
 /* 27C8 */ jalr   $t9
 /* 27CC */ nop
 /* 27D0 */ lw     $s1, 0x0($s5)
@@ -2923,7 +2930,7 @@ glabel modgfx_func_2618
 /* 28F8 */ swc1   $f18, 0x264($sp)
 /* 28FC */ lwc1   $f6, 0x18($s1)
 .L2900:
-/* 2900 */ lw     $t9, GOT_func_800049A4($gp)
+/* 2900 */ lw     $t9, GOT_carrierSlotToWorld($gp)
 /* 2904 */ addiu  $a0, $s1, 0x18
 /* 2908 */ swc1   $f6, 0x25C($sp)
 /* 290C */ lwc1   $f4, 0x1C($s1)
@@ -3148,7 +3155,7 @@ glabel modgfx_func_2618
 /* 2C44 */ addu   $t8, $t6, $t9
 /* 2C48 */ sh     $t8, 0x290($sp)
 .L2C4C:
-/* 2C4C */ lw     $t9, GOT_func_800032C4($gp)
+/* 2C4C */ lw     $t9, GOT_camPushTransform($gp)
 /* 2C50 */ mtc1   $zero, $f18
 /* 2C54 */ or     $a0, $s2, $zero
 /* 2C58 */ lw     $a1, 0x2D4($sp)
@@ -3219,7 +3226,7 @@ glabel modgfx_func_2618
 /* 2D4C */ ori    $t8, $t8, 0x5
 /* 2D50 */ sw     $t8, 0x4($v0)
 /* 2D54 */ sw     $t7, 0x0($v0)
-/* 2D58 */ lw     $t9, GOT_func_80041210($gp)
+/* 2D58 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 2D5C */ or     $a0, $s2, $zero
 /* 2D60 */ jalr   $t9
 /* 2D64 */ nop
@@ -3232,7 +3239,7 @@ glabel modgfx_func_2618
 /* 2D80 */ sll    $t9, $v1, 3
 /* 2D84 */ bgezl  $t9, .L2DAC
 /* 2D88 */ lw     $v0, 0x4($s1)
-/* 2D8C */ lw     $t9, GOT_func_80041328($gp)
+/* 2D8C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 2D90 */ addiu  $t4, $zero, 0xFF
 /* 2D94 */ sw     $t4, 0x10($sp)
 /* 2D98 */ jalr   $t9
@@ -3247,7 +3254,7 @@ glabel modgfx_func_2618
 /* 2DB8 */ addiu  $a1, $zero, 0xFF
 /* 2DBC */ beqz   $t5, .L2DE8
 /* 2DC0 */ addiu  $a2, $zero, 0xFF
-/* 2DC4 */ lw     $t9, GOT_func_80041328($gp)
+/* 2DC4 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 2DC8 */ lbu    $t6, 0x37($v0)
 /* 2DCC */ or     $a0, $s2, $zero
 /* 2DD0 */ addiu  $a1, $zero, 0xFF
@@ -3257,7 +3264,7 @@ glabel modgfx_func_2618
 /* 2DE0 */ b      .L2E04
 /* 2DE4 */ lw     $gp, 0x4C($sp)
 .L2DE8:
-/* 2DE8 */ lw     $t9, GOT_func_80041328($gp)
+/* 2DE8 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 2DEC */ addiu  $t7, $zero, 0xFF
 /* 2DF0 */ sw     $t7, 0x10($sp)
 /* 2DF4 */ addiu  $a2, $zero, 0xFF
@@ -3412,7 +3419,7 @@ glabel modgfx_func_2618
 /* 2FF8 */ addiu  $a3, $zero, 0xFF
 /* 2FFC */ mflo   $t4
 /* 3000 */ subu   $t5, $t9, $t4
-/* 3004 */ lw     $t9, GOT_func_80041480($gp)
+/* 3004 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 3008 */ sw     $t5, 0x10($sp)
 /* 300C */ jalr   $t9
 /* 3010 */ nop
@@ -3424,7 +3431,7 @@ glabel modgfx_func_2618
 /* 3028 */ ori    $t6, $t6, 0x2A04
 /* 302C */ sw     $t6, 0x0($v0)
 /* 3030 */ sw     $t7, 0x4($v0)
-/* 3034 */ lw     $t9, GOT_func_80041040($gp)
+/* 3034 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 3038 */ or     $a0, $s2, $zero
 /* 303C */ jalr   $t9
 /* 3040 */ nop
@@ -4116,7 +4123,7 @@ glabel modgfx_func_2618
 /* 3AB4 */ ori    $t9, $t9, 0x6803
 /* 3AB8 */ sw     $t9, 0x0($v0)
 /* 3ABC */ sw     $t4, 0x4($v0)
-/* 3AC0 */ lw     $t9, GOT_func_80041040($gp)
+/* 3AC0 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 3AC4 */ or     $a0, $s2, $zero
 /* 3AC8 */ jalr   $t9
 /* 3ACC */ nop
@@ -4133,7 +4140,7 @@ glabel modgfx_func_2618
 /* 3AF4 */ ori    $t5, $t5, 0x1803
 /* 3AF8 */ sw     $t5, 0x0($v0)
 /* 3AFC */ sw     $t6, 0x4($v0)
-/* 3B00 */ lw     $t9, GOT_func_80041040($gp)
+/* 3B00 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 3B04 */ or     $a0, $s2, $zero
 /* 3B08 */ jalr   $t9
 /* 3B0C */ nop
@@ -4794,7 +4801,7 @@ glabel modgfx_func_2618
 /* 44F8 */ b      .L452C
 /* 44FC */ lw     $s1, 0x0($s5)
 .L4500:
-/* 4500 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 4500 */ lw     $t9, GOT_texSetup($gp)
 /* 4504 */ addiu  $t6, $zero, 0x1
 /* 4508 */ sw     $t6, 0x18($sp)
 /* 450C */ or     $a2, $zero, $zero
@@ -4819,7 +4826,7 @@ glabel modgfx_func_2618
 /* 4554 */ ori    $t5, $t5, 0x45D8
 /* 4558 */ sw     $t5, 0x4($v0)
 /* 455C */ sw     $t7, 0x0($v0)
-/* 4560 */ lw     $t9, GOT_func_80041118($gp)
+/* 4560 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 4564 */ or     $a0, $s2, $zero
 /* 4568 */ jalr   $t9
 /* 456C */ nop
@@ -4837,7 +4844,7 @@ glabel modgfx_func_2618
 /* 4598 */ ori    $t4, $t4, 0x2C80
 /* 459C */ sw     $t4, 0x0($v0)
 /* 45A0 */ sw     $t6, 0x4($v0)
-/* 45A4 */ lw     $t9, GOT_func_80041118($gp)
+/* 45A4 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 45A8 */ or     $a0, $s2, $zero
 /* 45AC */ jalr   $t9
 /* 45B0 */ nop
@@ -4854,7 +4861,7 @@ glabel modgfx_func_2618
 /* 45D8 */ ori    $t7, $t7, 0x2C80
 /* 45DC */ sw     $t7, 0x0($v0)
 /* 45E0 */ sw     $t5, 0x4($v0)
-/* 45E4 */ lw     $t9, GOT_func_80041118($gp)
+/* 45E4 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 45E8 */ or     $a0, $s2, $zero
 /* 45EC */ jalr   $t9
 /* 45F0 */ nop
@@ -4871,7 +4878,7 @@ glabel modgfx_func_2618
 /* 4618 */ ori    $t9, $t9, 0x2C80
 /* 461C */ sw     $t9, 0x0($v0)
 /* 4620 */ sw     $t4, 0x4($v0)
-/* 4624 */ lw     $t9, GOT_func_80041118($gp)
+/* 4624 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 4628 */ or     $a0, $s2, $zero
 /* 462C */ jalr   $t9
 /* 4630 */ nop
@@ -4885,7 +4892,7 @@ glabel modgfx_func_2618
 /* 464C */ ori    $t6, $t6, 0x2C80
 /* 4650 */ sw     $t6, 0x0($v0)
 /* 4654 */ sw     $t8, 0x4($v0)
-/* 4658 */ lw     $t9, GOT_func_80041118($gp)
+/* 4658 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 465C */ or     $a0, $s2, $zero
 /* 4660 */ jalr   $t9
 /* 4664 */ nop
@@ -4936,7 +4943,7 @@ glabel modgfx_func_2618
 /* 4708 */ nop
 /* 470C */ lh     $t8, 0xEC($s1)
 /* 4710 */ lbu    $t5, 0x136($s1)
-/* 4714 */ lw     $t9, GOT_func_800418E8($gp)
+/* 4714 */ lw     $t9, GOT_dlTriangles($gp)
 /* 4718 */ or     $a0, $s2, $zero
 /* 471C */ div    $zero, $t8, $t5
 /* 4720 */ mflo   $a2
@@ -4957,7 +4964,7 @@ glabel modgfx_func_2618
 /* 4754 */ b      .L4774
 /* 4758 */ lw     $gp, 0x4C($sp)
 .L475C:
-/* 475C */ lw     $t9, GOT_func_800418E8($gp)
+/* 475C */ lw     $t9, GOT_dlTriangles($gp)
 /* 4760 */ or     $a0, $s2, $zero
 /* 4764 */ or     $a1, $s6, $zero
 /* 4768 */ jalr   $t9
@@ -5027,8 +5034,9 @@ glabel modgfx_func_2618
 /* 484C */ jr     $ra
 /* 4850 */ addiu  $sp, $sp, 0x2D0
 
+# Tells the effect with a number to end.
 # export 7
-glabel modgfx_func_4854
+glabel modgfxFinish
 /* 4854 */ lui    $gp, 0x0
 /* 4858 */ ori    $gp, $gp, 0x0
 /* 485C */ nop
@@ -5095,8 +5103,9 @@ glabel modgfx_func_4910
 /* 4930 */ jr     $ra
 /* 4934 */ nop
 
+# Sets a byte in all effects of an object.
 # export 9
-glabel modgfx_func_4938
+glabel modgfxSetObjectValue
 /* 4938 */ lui    $gp, 0x0
 /* 493C */ ori    $gp, $gp, 0x0
 /* 4940 */ nop
@@ -5146,8 +5155,9 @@ glabel modgfx_func_4938
 /* 49DC */ jr     $ra
 /* 49E0 */ nop
 
+# Tells the effects of an object to end.
 # export 10
-glabel modgfx_func_49E4
+glabel modgfxFinishObject
 /* 49E4 */ lui    $gp, 0x0
 /* 49E8 */ ori    $gp, $gp, 0x0
 /* 49EC */ nop
@@ -5195,8 +5205,9 @@ glabel modgfx_func_49E4
 /* 4A80 */ jr     $ra
 /* 4A84 */ nop
 
+# Ends effects whose object does not exist any more.
 # export 11
-glabel modgfx_func_4A88
+glabel modgfxCheckObjects
 /* 4A88 */ lui    $gp, 0x0
 /* 4A8C */ ori    $gp, $gp, 0x0
 /* 4A90 */ nop
@@ -5275,7 +5286,8 @@ glabel modgfx_func_4A88
 /* 4B9C */ jr     $ra
 /* 4BA0 */ addiu  $sp, $sp, 0x40
 
-glabel modgfx_func_4BA4
+# First free place in the list, or -1.
+glabel modgfxFindFree
 /* 4BA4 */ lui    $gp, 0x0
 /* 4BA8 */ ori    $gp, $gp, 0x0
 /* 4BAC */ nop
@@ -5307,7 +5319,8 @@ glabel modgfx_func_4BA4
 /* 4C04 */ jr     $ra
 /* 4C08 */ nop
 
-glabel modgfx_func_4C0C
+# Ends an effect by its number, or all.
+glabel modgfxFree
 /* 4C0C */ lui    $gp, 0x0
 /* 4C10 */ ori    $gp, $gp, 0x0
 /* 4C14 */ nop
@@ -5382,7 +5395,7 @@ glabel modgfx_func_4C0C
 /* 4D1C */ or     $a3, $zero, $zero
 /* 4D20 */ beq    $s7, $v0, .L4D44
 /* 4D24 */ andi   $a2, $v0, 0xFFFF
-/* 4D28 */ lw     $t9, GOT_func_80000450($gp)
+/* 4D28 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 4D2C */ lw     $a0, 0x4($s0)
 /* 4D30 */ sw     $zero, 0x14($sp)
 /* 4D34 */ jalr   $t9
@@ -5393,7 +5406,7 @@ glabel modgfx_func_4C0C
 /* 4D44 */ lw     $a0, 0x0($s0)
 /* 4D48 */ beqz   $a0, .L4D64
 /* 4D4C */ nop
-/* 4D50 */ lw     $t9, GOT_func_80022338($gp)
+/* 4D50 */ lw     $t9, GOT_objDelete($gp)
 /* 4D54 */ jalr   $t9
 /* 4D58 */ nop
 /* 4D5C */ lw     $gp, 0x3C($sp)
@@ -5413,7 +5426,7 @@ glabel modgfx_func_4C0C
 /* 4D90 */ lw     $a0, 0x98($s0)
 /* 4D94 */ beqz   $a0, .L4DB4
 /* 4D98 */ nop
-/* 4D9C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 4D9C */ lw     $t9, GOT_texFree($gp)
 /* 4DA0 */ jalr   $t9
 /* 4DA4 */ nop
 /* 4DA8 */ lw     $s0, 0x0($s1)
@@ -5466,7 +5479,8 @@ glabel modgfx_func_4C0C
 /* 4E50 */ jr     $ra
 /* 4E54 */ addiu  $sp, $sp, 0x78
 
-glabel modgfx_func_4E58
+# Copies the original points to the ones that are drawn.
+glabel modgfxCopyPoints
 /* 4E58 */ sw     $a1, 0x4($sp)
 /* 4E5C */ sw     $a2, 0x8($sp)
 /* 4E60 */ lbu    $t6, 0x130($a0)
@@ -5503,7 +5517,8 @@ glabel modgfx_func_4E58
 /* 4ED4 */ jr     $ra
 /* 4ED8 */ nop
 
-glabel modgfx_func_4EDC
+# Turns the points with the object.
+glabel modgfxRotatePoints
 /* 4EDC */ lui    $gp, 0x0
 /* 4EE0 */ ori    $gp, $gp, 0x0
 /* 4EE4 */ nop
@@ -5581,7 +5596,8 @@ glabel modgfx_func_4EDC
 /* 4FEC */ jr     $ra
 /* 4FF0 */ addiu  $sp, $sp, 0x58
 
-glabel modgfx_func_4FF4
+# Step: scales points over a time.
+glabel modgfxStepScale
 /* 4FF4 */ lui    $gp, 0x0
 /* 4FF8 */ ori    $gp, $gp, 0x0
 /* 4FFC */ nop
@@ -5822,7 +5838,8 @@ glabel modgfx_func_4FF4
 /* 5384 */ jr     $ra
 /* 5388 */ nop
 
-glabel modgfx_func_538C
+# Step: fades points over a time.
+glabel modgfxStepOpacity
 /* 538C */ lui    $gp, 0x0
 /* 5390 */ ori    $gp, $gp, 0x0
 /* 5394 */ nop
@@ -6037,7 +6054,8 @@ glabel modgfx_func_538C
 /* 5698 */ jr     $ra
 /* 569C */ nop
 
-glabel modgfx_func_56A0
+# Step: fades the object over a time.
+glabel modgfxStepObjectOpacity
 /* 56A0 */ lui    $gp, 0x0
 /* 56A4 */ ori    $gp, $gp, 0x0
 /* 56A8 */ nop
@@ -6157,7 +6175,8 @@ glabel modgfx_func_56A0
 /* 5844 */ jr     $ra
 /* 5848 */ nop
 
-glabel modgfx_func_584C
+# Step: turns the effect over a time.
+glabel modgfxStepRotate
 /* 584C */ sw     $a3, 0xC($sp)
 /* 5850 */ or     $a3, $a0, $zero
 /* 5854 */ sw     $a0, 0x0($sp)
@@ -6257,7 +6276,8 @@ glabel modgfx_func_584C
 /* 59AC */ jr     $ra
 /* 59B0 */ nop
 
-glabel modgfx_func_59B4
+# Step: changes the colour of the light over a time.
+glabel modgfxStepLight
 /* 59B4 */ lui    $gp, 0x0
 /* 59B8 */ ori    $gp, $gp, 0x0
 /* 59BC */ nop
@@ -6562,7 +6582,8 @@ glabel modgfx_func_59B4
 /* 5E48 */ jr     $ra
 /* 5E4C */ nop
 
-glabel modgfx_func_5E50
+# Step: moves the effect over a time.
+glabel modgfxStepMove
 /* 5E50 */ lui    $gp, 0x0
 /* 5E54 */ ori    $gp, $gp, 0x0
 /* 5E58 */ nop
@@ -6677,7 +6698,8 @@ glabel modgfx_func_5E50
 /* 5FF4 */ jr     $ra
 /* 5FF8 */ nop
 
-glabel modgfx_func_5FFC
+# Step: adds to the speed.
+glabel modgfxStepAccelerate
 /* 5FFC */ lui    $gp, 0x0
 /* 6000 */ ori    $gp, $gp, 0x0
 /* 6004 */ nop
@@ -6706,7 +6728,8 @@ glabel modgfx_func_5FFC
 /* 6060 */ jr     $ra
 /* 6064 */ nop
 
-glabel modgfx_func_6068
+# Step: adds to the turning angles each frame.
+glabel modgfxStepSpin
 /* 6068 */ lui    $gp, 0x0
 /* 606C */ ori    $gp, $gp, 0x0
 /* 6070 */ nop
@@ -6746,7 +6769,8 @@ glabel modgfx_func_6068
 /* 60F8 */ jr     $ra
 /* 60FC */ nop
 
-glabel modgfx_func_6100
+# Step: changes the colour of points over a time.
+glabel modgfxStepColour
 /* 6100 */ lui    $gp, 0x0
 /* 6104 */ ori    $gp, $gp, 0x0
 /* 6108 */ nop
@@ -6968,7 +6992,8 @@ glabel modgfx_func_6100
 /* 641C */ jr     $ra
 /* 6420 */ nop
 
-glabel modgfx_func_6424
+# The points as they are now become the original points; scales are reset.
+glabel modgfxKeepPoints
 /* 6424 */ lui    $gp, 0x0
 /* 6428 */ ori    $gp, $gp, 0x0
 /* 642C */ nop
@@ -7023,7 +7048,8 @@ glabel modgfx_func_6424
 /* 64E8 */ jr     $ra
 /* 64EC */ nop
 
-glabel modgfx_func_64F0
+# Step: moves the texture coordinates and wraps them at the texture size.
+glabel modgfxStepScroll
 /* 64F0 */ lui    $gp, 0x0
 /* 64F4 */ ori    $gp, $gp, 0x0
 /* 64F8 */ nop
@@ -7192,7 +7218,8 @@ glabel modgfx_func_64F0
 /* 6750 */ jr     $ra
 /* 6754 */ addiu  $sp, $sp, 0x58
 
-glabel modgfx_func_6758
+# Step: starts or ends the light of an effect.
+glabel modgfxStepNewLight
 /* 6758 */ lui    $gp, 0x0
 /* 675C */ ori    $gp, $gp, 0x0
 /* 6760 */ nop
@@ -7358,7 +7385,7 @@ glabel modgfx_func_6758
 /* 69C8 */ lw     $t9, GOT_text($gp)
 /* 69CC */ lw     $a1, 0x54($sp)
 /* 69D0 */ lw     $a2, 0x5C($sp)
-/* 69D4 */ addiu  $t9, $t9, %lo(modgfx_func_59B4)
+/* 69D4 */ addiu  $t9, $t9, %lo(modgfxStepLight)
 /* 69D8 */ jalr   $t9
 /* 69DC */ or     $a3, $zero, $zero
 /* 69E0 */ lw     $t4, 0xA0($s0)
@@ -7408,7 +7435,7 @@ glabel modgfx_func_6758
 /* 6A8C */ lw     $t9, GOT_text($gp)
 /* 6A90 */ lw     $a1, 0x54($sp)
 /* 6A94 */ lw     $a2, 0x5C($sp)
-/* 6A98 */ addiu  $t9, $t9, %lo(modgfx_func_59B4)
+/* 6A98 */ addiu  $t9, $t9, %lo(modgfxStepLight)
 /* 6A9C */ jalr   $t9
 /* 6AA0 */ or     $a3, $zero, $zero
 /* 6AA4 */ lw     $t0, 0xA0($s0)
@@ -7496,8 +7523,9 @@ glabel modgfx_func_6758
 /* 6BE0 */ jr     $ra
 /* 6BE4 */ addiu  $sp, $sp, 0x50
 
+# Clears the shared record and sets object, sizes and position.
 # export 12
-glabel modgfx_func_6BE8
+glabel modgfxBegin
 /* 6BE8 */ lui    $gp, 0x0
 /* 6BEC */ ori    $gp, $gp, 0x0
 /* 6BF0 */ nop
@@ -7545,8 +7573,9 @@ glabel modgfx_func_6BE8
 /* 6C98 */ jr     $ra
 /* 6C9C */ nop
 
+# Sets the step list of the shared record to its start.
 # export 13
-glabel modgfx_func_6CA0
+glabel modgfxBeginSteps
 /* 6CA0 */ lui    $gp, 0x0
 /* 6CA4 */ ori    $gp, $gp, 0x0
 /* 6CA8 */ nop
@@ -7562,8 +7591,9 @@ glabel modgfx_func_6CA0
 /* 6CD0 */ jr     $ra
 /* 6CD4 */ nop
 
+# Adds a step with type, three numbers and a list of points.
 # export 14
-glabel modgfx_func_6CD8
+glabel modgfxAddStep
 /* 6CD8 */ lui    $gp, 0x0
 /* 6CDC */ ori    $gp, $gp, 0x0
 /* 6CE0 */ nop
@@ -7597,8 +7627,9 @@ glabel modgfx_func_6CD8
 /* 6D50 */ jr     $ra
 /* 6D54 */ nop
 
+# Steps that follow belong to the next phase.
 # export 15
-glabel modgfx_func_6D58
+glabel modgfxNextPhase
 /* 6D58 */ lui    $gp, 0x0
 /* 6D5C */ ori    $gp, $gp, 0x0
 /* 6D60 */ nop
@@ -7610,8 +7641,9 @@ glabel modgfx_func_6D58
 /* 6D78 */ jr     $ra
 /* 6D7C */ nop
 
+# Steps that follow belong to this phase.
 # export 16
-glabel modgfx_func_6D80
+glabel modgfxSetPhase
 /* 6D80 */ lui    $gp, 0x0
 /* 6D84 */ ori    $gp, $gp, 0x0
 /* 6D88 */ nop
@@ -7623,8 +7655,9 @@ glabel modgfx_func_6D80
 /* 6DA0 */ jr     $ra
 /* 6DA4 */ nop
 
+# Length of the current phase.
 # export 17
-glabel modgfx_func_6DA8
+glabel modgfxSetPhaseTime
 /* 6DA8 */ lui    $gp, 0x0
 /* 6DAC */ ori    $gp, $gp, 0x0
 /* 6DB0 */ nop
@@ -7641,8 +7674,9 @@ glabel modgfx_func_6DA8
 /* 6DDC */ jr     $ra
 /* 6DE0 */ nop
 
+# Copies the lengths of all 7 phases.
 # export 18
-glabel modgfx_func_6DE4
+glabel modgfxSetPhaseTimes
 /* 6DE4 */ lui    $gp, 0x0
 /* 6DE8 */ ori    $gp, $gp, 0x0
 /* 6DEC */ nop
@@ -7660,8 +7694,9 @@ glabel modgfx_func_6DE4
 /* 6E1C */ jr     $ra
 /* 6E20 */ nop
 
+# Creates an effect from the shared record.
 # export 19
-glabel modgfx_func_6E24
+glabel modgfxCreateShared
 /* 6E24 */ lui    $gp, 0x0
 /* 6E28 */ ori    $gp, $gp, 0x0
 /* 6E2C */ nop
@@ -7742,7 +7777,7 @@ glabel modgfx_func_6E24
 /* 6F40 */ lw     $t0, 0x3C($sp)
 /* 6F44 */ lw     $t1, 0x44($sp)
 /* 6F48 */ sw     $t9, 0x10($sp)
-/* 6F4C */ lw     $t9, GOT_modgfx_func_F4($gp)
+/* 6F4C */ lw     $t9, GOT_modgfxCreate($gp)
 /* 6F50 */ lw     $t2, 0x48($sp)
 /* 6F54 */ or     $a0, $s0, $zero
 /* 6F58 */ lw     $a3, 0x34($sp)
@@ -7758,8 +7793,9 @@ glabel modgfx_func_6E24
 /* 6F80 */ jr     $ra
 /* 6F84 */ addiu  $sp, $sp, 0x30
 
+# Sets bits in the flags of the shared record.
 # export 20
-glabel modgfx_func_6F88
+glabel modgfxAddFlags
 /* 6F88 */ lui    $gp, 0x0
 /* 6F8C */ ori    $gp, $gp, 0x0
 /* 6F90 */ nop
@@ -7771,8 +7807,9 @@ glabel modgfx_func_6F88
 /* 6FA8 */ jr     $ra
 /* 6FAC */ nop
 
+# Number of the effect that was created last.
 # export 21
-glabel modgfx_func_6FB0
+glabel modgfxGetLast
 /* 6FB0 */ lui    $gp, 0x0
 /* 6FB4 */ ori    $gp, $gp, 0x0
 /* 6FB8 */ nop

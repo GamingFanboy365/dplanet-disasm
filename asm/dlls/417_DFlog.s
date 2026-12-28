@@ -30,25 +30,25 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_80030EF0, 0x14
+got_import objAddToGroup, 0x14
 got_import gDLL_objcollide, 0x18
-got_import func_8002674C, 0x1C
-got_import func_80035000, 0x20
+got_import objHitsOn, 0x1C
+got_import objDrawModel, 0x20
 got_import dllFree, 0x24
-got_import func_80031080, 0x28
+got_import objRemoveFromGroup, 0x28
 got_import func_800267A4, 0x2C
-got_import func_8001621C, 0x30
-got_import func_80023914, 0x34
+got_import vec3fDistance, 0x30
+got_import objGetPlayer, 0x34
 got_import mtxfFromTransform, 0x38
 got_import mtxfTransformPoint, 0x3C
 got_import gDLL_camcontrol, 0x40
 got_import gDLL_hud, 0x44
-got_import func_80010D50, 0x48
+got_import joyGetPressed, 0x48
 got_import sqrtf, 0x4C
 got_import sinCosF_A, 0x50
-got_import func_800311E4, 0x54
+got_import objGetGroup, 0x54
 got_import sinCosF_B, 0x58
-got_import func_80031238, 0x5C
+got_import objFindNearestInGroup, 0x5C
 got_import joyClampStickX, 0x60
 got_import D_8008C958, 0x64
 got_import D_8008C950, 0x68
@@ -56,7 +56,7 @@ got_import arctan2f, 0x6C
 got_import gDLL_amsfx, 0x70
 got_import gDLL_partfx, 0x74
 got_import mathRnd, 0x78
-got_import func_80057F1C, 0x7C
+got_import hitTrackGetHeights, 0x7C
 dll_gp_relocs
     .word DFlog_setup
     .word DFlog_control
@@ -111,7 +111,7 @@ glabel DFlog_setup
 /* 005C */ lw     $gp, 0x28($sp)
 /* 0060 */ or     $a0, $s0, $zero
 /* 0064 */ addiu  $a1, $zero, 0xB
-/* 0068 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0068 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 006C */ lw     $at, GOT_data($gp)
 /* 0070 */ jalr   $t9
 /* 0074 */ sw     $v0, %lo(data_0)($at)
@@ -228,7 +228,7 @@ glabel DFlog_control
 /* 0220 */ sw     $ra, 0x24($sp)
 /* 0224 */ sw     $gp, 0x20($sp)
 /* 0228 */ sw     $s0, 0x18($sp)
-/* 022C */ lw     $t9, GOT_func_8002674C($gp)
+/* 022C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0230 */ lw     $s0, 0xB8($s1)
 /* 0234 */ or     $a0, $s1, $zero
 /* 0238 */ jalr   $t9
@@ -291,7 +291,7 @@ glabel DFlog_print
 /* 0304 */ lui    $at, 0x3F80
 /* 0308 */ beql   $t6, $zero, .L32C
 /* 030C */ lw     $ra, 0x24($sp)
-/* 0310 */ lw     $t9, GOT_func_80035000($gp)
+/* 0310 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0314 */ mtc1   $at, $f18
 /* 0318 */ sw     $t7, 0x10($sp)
 /* 031C */ jalr   $t9
@@ -320,7 +320,7 @@ glabel DFlog_free
 /* 0368 */ lw     $gp, 0x18($sp)
 /* 036C */ lw     $a0, 0x20($sp)
 /* 0370 */ addiu  $a1, $zero, 0xB
-/* 0374 */ lw     $t9, GOT_func_80031080($gp)
+/* 0374 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x18($sp)
@@ -381,7 +381,7 @@ glabel DFlog_func_400
 /* 0430 */ lw     $t7, 0x4F4($v0)
 /* 0434 */ beql   $t7, $zero, .L480
 /* 0438 */ or     $v0, $zero, $zero
-/* 043C */ lw     $t9, GOT_func_8001621C($gp)
+/* 043C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0440 */ addiu  $a0, $a3, 0x18
 /* 0444 */ addiu  $a1, $a2, 0x18
 /* 0448 */ jalr   $t9
@@ -415,7 +415,7 @@ glabel DFlog_func_490
 /* 04A4 */ or     $s0, $a0, $zero
 /* 04A8 */ sw     $ra, 0x2C($sp)
 /* 04AC */ sw     $gp, 0x28($sp)
-/* 04B0 */ lw     $t9, GOT_func_80023914($gp)
+/* 04B0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
 /* 04BC */ beqz   $v0, .L5C0
@@ -544,7 +544,7 @@ glabel DFlog_func_5F8
 /* 0688 */ nop
 /* 068C */ bnez   $v0, .L71C
 /* 0690 */ lw     $gp, 0x28($sp)
-/* 0694 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0694 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0698 */ or     $a0, $zero, $zero
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
@@ -685,7 +685,7 @@ glabel DFlog_func_86C
 /* 087C */ sw     $ra, 0x1C($sp)
 /* 0880 */ sw     $gp, 0x18($sp)
 /* 0884 */ sw     $a1, 0x2C($sp)
-/* 0888 */ lw     $t9, GOT_func_80023914($gp)
+/* 0888 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 088C */ lw     $t6, 0xB8($a0)
 /* 0890 */ jalr   $t9
 /* 0894 */ sw     $t6, 0x24($sp)
@@ -957,7 +957,7 @@ glabel DFlog_func_BC8
 /* 0C40 */ addiu  $v0, $v0, 0x4
 /* 0C44 */ bnez   $at, .LC30
 /* 0C48 */ sw     $zero, -0x4($v1)
-/* 0C4C */ lw     $t9, GOT_func_800311E4($gp)
+/* 0C4C */ lw     $t9, GOT_objGetGroup($gp)
 /* 0C50 */ addiu  $a0, $zero, 0x16
 /* 0C54 */ addiu  $a1, $sp, 0x98
 /* 0C58 */ jalr   $t9
@@ -1127,7 +1127,7 @@ glabel DFlog_func_E8C
 /* 0EC0 */ sdc1   $f22, 0x30($sp)
 /* 0EC4 */ sdc1   $f20, 0x28($sp)
 /* 0EC8 */ lw     $at, GOT_ro($gp)
-/* 0ECC */ lw     $t9, GOT_func_80031238($gp)
+/* 0ECC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0ED0 */ lw     $s4, 0xB8($s5)
 /* 0ED4 */ lwc1   $f4, %lo(ro_8)($at)
 /* 0ED8 */ sb     $zero, 0x8D($sp)
@@ -1139,7 +1139,7 @@ glabel DFlog_func_E8C
 /* 0EF0 */ lw     $gp, 0x50($sp)
 /* 0EF4 */ beqz   $v0, .LFBC
 /* 0EF8 */ sw     $v0, 0x4F4($s4)
-/* 0EFC */ lw     $t9, GOT_func_8001621C($gp)
+/* 0EFC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0F00 */ lw     $s0, 0x4C($v0)
 /* 0F04 */ addiu  $a0, $s5, 0x18
 /* 0F08 */ jalr   $t9
@@ -1219,7 +1219,7 @@ glabel DFlog_func_E8C
 /* 1018 */ lwc1   $f6, %lo(ro_18)($at)
 /* 101C */ mul.s  $f8, $f4, $f6
 /* 1020 */ swc1   $f8, 0x280($s4)
-/* 1024 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1024 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1028 */ jalr   $t9
 /* 102C */ nop
 /* 1030 */ andi   $t5, $v0, 0x8000
@@ -1245,7 +1245,7 @@ glabel DFlog_func_E8C
 .L107C:
 /* 107C */ or     $a0, $zero, $zero
 /* 1080 */ swc1   $f4, 0x288($s4)
-/* 1084 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1084 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1088 */ jalr   $t9
 /* 108C */ nop
 /* 1090 */ andi   $t6, $v0, 0x8000
@@ -1262,7 +1262,7 @@ glabel DFlog_func_E8C
 /* 10BC */ sub.s  $f8, $f4, $f6
 /* 10C0 */ swc1   $f8, 0x268($s4)
 .L10C4:
-/* 10C4 */ lw     $t9, GOT_func_80010D50($gp)
+/* 10C4 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 10C8 */ or     $a0, $zero, $zero
 /* 10CC */ jalr   $t9
 /* 10D0 */ nop
@@ -1912,7 +1912,7 @@ glabel DFlog_func_E8C
 /* 1A58 */ lw     $t5, 0x94($sp)
 /* 1A5C */ beql   $t5, $zero, .L1CD0
 /* 1A60 */ lui    $at, 0x3F80
-/* 1A64 */ lw     $t9, GOT_func_80023914($gp)
+/* 1A64 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1A68 */ jalr   $t9
 /* 1A6C */ nop
 /* 1A70 */ lw     $a0, 0xC8($v0)
@@ -2221,7 +2221,7 @@ glabel DFlog_func_1E9C
 /* 1EF0 */ neg.s  $f8, $f6
 /* 1EF4 */ swc1   $f8, 0x68($sp)
 .L1EF8:
-/* 1EF8 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 1EF8 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 1EFC */ lw     $a2, 0x10($a0)
 /* 1F00 */ swc1   $f12, 0x7C($sp)
 /* 1F04 */ sw     $zero, 0x18($sp)

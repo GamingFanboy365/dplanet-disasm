@@ -5,33 +5,33 @@
 dll_header 8, 1, 0
 dll_ctor   waterfx_ctor
 dll_dtor   waterfx_dtor
-dll_export waterfx_func_6E8  # 0
-dll_export waterfx_func_564  # 1
-dll_export waterfx_func_C7C  # 2
-dll_export waterfx_func_174C  # 3
-dll_export waterfx_func_1CC8  # 4
-dll_export waterfx_func_1B28  # 5
-dll_export waterfx_func_24C  # 6
+dll_export waterfxUpdate  # 0
+dll_export waterfxStep  # 1
+dll_export waterfxDraw  # 2
+dll_export waterfxAddSplash  # 3
+dll_export waterfxAddRing  # 4
+dll_export waterfxAddWake  # 5
+dll_export waterfxInit  # 6
 dll_export waterfx_func_1C88  # 7
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
 got_import func_8003CD7C, 0x14
-got_func   waterfx_func_24C, 0x18
+got_func   waterfxInit, 0x18
 got_import mmFree, 0x1C
-got_import func_8003DA40, 0x20
-got_func   waterfx_func_174C, 0x24
-got_func   waterfx_func_1CC8, 0x28
-got_func   waterfx_func_1B28, 0x2C
+got_import texFree, 0x20
+got_func   waterfxAddSplash, 0x24
+got_func   waterfxAddRing, 0x28
+got_func   waterfxAddWake, 0x2C
 got_import D_8008C950, 0x30
 got_import D_8008C958, 0x34
-got_import func_80041210, 0x38
-got_import func_80041040, 0x3C
-got_import func_80041118, 0x40
-got_import func_80041328, 0x44
-got_import func_800032C4, 0x48
-got_import func_800418E8, 0x4C
+got_import dlSetGeometryMode, 0x38
+got_import dlSetCombine, 0x3C
+got_import dlSetOtherMode, 0x40
+got_import dlSetPrimColour, 0x44
+got_import camPushTransform, 0x48
+got_import dlTriangles, 0x4C
 got_import func_8003DB5C, 0x50
 got_import mathRnd, 0x54
 got_import sinCosF_A, 0x58
@@ -39,15 +39,15 @@ got_import sinCosF_B, 0x5C
 dll_gp_relocs
     .word waterfx_ctor
     .word waterfx_dtor
-    .word waterfx_func_24C
-    .word waterfx_func_564
-    .word waterfx_func_6E8
-    .word waterfx_func_C7C
-    .word waterfx_func_135C
-    .word waterfx_func_174C
-    .word waterfx_func_1B28
+    .word waterfxInit
+    .word waterfxStep
+    .word waterfxUpdate
+    .word waterfxDraw
+    .word waterfxAddDrops
+    .word waterfxAddSplash
+    .word waterfxAddWake
     .word waterfx_func_1C88
-    .word waterfx_func_1CC8
+    .word waterfxAddRing
 dll_data_relocs
 dll_got_end
 
@@ -133,7 +133,7 @@ glabel waterfx_ctor
 /* 0130 */ jalr   $t9
 /* 0134 */ sw     $v0, %lo(bss_48)($at)
 /* 0138 */ lw     $gp, 0x18($sp)
-/* 013C */ lw     $t9, GOT_waterfx_func_24C($gp)
+/* 013C */ lw     $t9, GOT_waterfxInit($gp)
 /* 0140 */ lw     $at, GOT_bss($gp)
 /* 0144 */ jalr   $t9
 /* 0148 */ sw     $v0, %lo(bss_4C)($at)
@@ -165,7 +165,7 @@ glabel waterfx_dtor
 /* 01A0 */ lw     $a0, %lo(bss_40)($a0)
 /* 01A4 */ beqz   $a0, .L1C4
 /* 01A8 */ nop
-/* 01AC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 01AC */ lw     $t9, GOT_texFree($gp)
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
 /* 01B8 */ lw     $gp, 0x18($sp)
@@ -176,7 +176,7 @@ glabel waterfx_dtor
 /* 01C8 */ lw     $a0, %lo(bss_44)($a0)
 /* 01CC */ beqz   $a0, .L1EC
 /* 01D0 */ nop
-/* 01D4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 01D4 */ lw     $t9, GOT_texFree($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x18($sp)
@@ -187,7 +187,7 @@ glabel waterfx_dtor
 /* 01F0 */ lw     $a0, %lo(bss_48)($a0)
 /* 01F4 */ beqz   $a0, .L214
 /* 01F8 */ nop
-/* 01FC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 01FC */ lw     $t9, GOT_texFree($gp)
 /* 0200 */ jalr   $t9
 /* 0204 */ nop
 /* 0208 */ lw     $gp, 0x18($sp)
@@ -198,7 +198,7 @@ glabel waterfx_dtor
 /* 0218 */ lw     $a0, %lo(bss_4C)($a0)
 /* 021C */ beql   $a0, $zero, .L240
 /* 0220 */ lw     $ra, 0x1C($sp)
-/* 0224 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0224 */ lw     $t9, GOT_texFree($gp)
 /* 0228 */ jalr   $t9
 /* 022C */ nop
 /* 0230 */ lw     $gp, 0x18($sp)
@@ -210,8 +210,9 @@ glabel waterfx_dtor
 /* 0244 */ jr     $ra
 /* 0248 */ nop
 
+# Fills the points and triangles of all water effects.
 # export 6
-glabel waterfx_func_24C
+glabel waterfxInit
 /* 024C */ lui    $gp, 0x0
 /* 0250 */ ori    $gp, $gp, 0x0
 /* 0254 */ nop
@@ -417,8 +418,9 @@ glabel waterfx_func_24C
 /* 055C */ jr     $ra
 /* 0560 */ addiu  $sp, $sp, 0x8
 
+# Splash and ring at each foot that touches the water, and a wake when moving.
 # export 1
-glabel waterfx_func_564
+glabel waterfxStep
 /* 0564 */ lui    $gp, 0x0
 /* 0568 */ ori    $gp, $gp, 0x0
 /* 056C */ nop
@@ -460,7 +462,7 @@ glabel waterfx_func_564
 /* 05F8 */ lwc1   $f22, 0x0($v0)
 /* 05FC */ bc1f   .L628
 /* 0600 */ lwc1   $f24, 0x8($v0)
-/* 0604 */ lw     $t9, GOT_waterfx_func_174C($gp)
+/* 0604 */ lw     $t9, GOT_waterfxAddSplash($gp)
 /* 0608 */ lwc1   $f4, 0x10($s2)
 /* 060C */ mfc1   $a2, $f24
 /* 0610 */ mfc1   $a3, $f26
@@ -474,7 +476,7 @@ glabel waterfx_func_564
 /* 062C */ lh     $a3, 0x0($s2)
 /* 0630 */ addiu  $t9, $zero, 0x3
 /* 0634 */ sw     $t9, 0x14($sp)
-/* 0638 */ lw     $t9, GOT_waterfx_func_1CC8($gp)
+/* 0638 */ lw     $t9, GOT_waterfxAddRing($gp)
 /* 063C */ mfc1   $a2, $f24
 /* 0640 */ swc1   $f26, 0x10($sp)
 /* 0644 */ mov.s  $f12, $f22
@@ -496,7 +498,7 @@ glabel waterfx_func_564
 /* 067C */ nop
 /* 0680 */ bc1fl  .L6B4
 /* 0684 */ lw     $ra, 0x64($sp)
-/* 0688 */ lw     $t9, GOT_waterfx_func_1B28($gp)
+/* 0688 */ lw     $t9, GOT_waterfxAddWake($gp)
 /* 068C */ lwc1   $f16, 0x10($s2)
 /* 0690 */ lwc1   $f18, 0x1B0($s3)
 /* 0694 */ lwc1   $f12, 0xC($s2)
@@ -522,8 +524,9 @@ glabel waterfx_func_564
 /* 06E0 */ jr     $ra
 /* 06E4 */ addiu  $sp, $sp, 0x68
 
+# Per frame: grows, fades and moves rings, splashes, drops and wakes.
 # export 0
-glabel waterfx_func_6E8
+glabel waterfxUpdate
 /* 06E8 */ lui    $gp, 0x0
 /* 06EC */ ori    $gp, $gp, 0x0
 /* 06F0 */ nop
@@ -848,7 +851,7 @@ glabel waterfx_func_6E8
 /* 0BB4 */ sb     $t9, 0x58($t0)
 /* 0BB8 */ lh     $t8, 0x0($a1)
 /* 0BBC */ lh     $t6, 0x4($a1)
-/* 0BC0 */ lw     $t9, GOT_waterfx_func_1CC8($gp)
+/* 0BC0 */ lw     $t9, GOT_waterfxAddRing($gp)
 /* 0BC4 */ mtc1   $t8, $f16
 /* 0BC8 */ mtc1   $t6, $f6
 /* 0BCC */ addiu  $t7, $zero, 0x4
@@ -899,8 +902,9 @@ glabel waterfx_func_6E8
 /* 0C74 */ jr     $ra
 /* 0C78 */ addiu  $sp, $sp, 0x88
 
+# Draws rings, splashes, drops and wakes.
 # export 2
-glabel waterfx_func_C7C
+glabel waterfxDraw
 /* 0C7C */ lui    $gp, 0x0
 /* 0C80 */ ori    $gp, $gp, 0x0
 /* 0C84 */ nop
@@ -945,7 +949,7 @@ glabel waterfx_func_C7C
 /* 0D1C */ ori    $t2, $t2, 0x5
 /* 0D20 */ sw     $t2, 0x4($v0)
 /* 0D24 */ sw     $t1, 0x0($v0)
-/* 0D28 */ lw     $t9, GOT_func_80041210($gp)
+/* 0D28 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 0D2C */ or     $a0, $s3, $zero
 /* 0D30 */ jalr   $t9
 /* 0D34 */ nop
@@ -957,7 +961,7 @@ glabel waterfx_func_C7C
 /* 0D4C */ ori    $t3, $t3, 0x97FF
 /* 0D50 */ sw     $t3, 0x0($v0)
 /* 0D54 */ sw     $t4, 0x4($v0)
-/* 0D58 */ lw     $t9, GOT_func_80041040($gp)
+/* 0D58 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0D5C */ or     $a0, $s3, $zero
 /* 0D60 */ jalr   $t9
 /* 0D64 */ nop
@@ -969,7 +973,7 @@ glabel waterfx_func_C7C
 /* 0D7C */ ori    $t5, $t5, 0x2C00
 /* 0D80 */ sw     $t5, 0x0($v0)
 /* 0D84 */ sw     $t6, 0x4($v0)
-/* 0D88 */ lw     $t9, GOT_func_80041118($gp)
+/* 0D88 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 0D8C */ or     $a0, $s3, $zero
 /* 0D90 */ jalr   $t9
 /* 0D94 */ nop
@@ -1011,7 +1015,7 @@ glabel waterfx_func_C7C
 /* 0E1C */ addu   $s0, $s2, $v0
 /* 0E20 */ beql   $t5, $zero, .LEE4
 /* 0E24 */ addiu  $s1, $s1, 0x1
-/* 0E28 */ lw     $t9, GOT_func_80041328($gp)
+/* 0E28 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0E2C */ lh     $t6, 0x16($s0)
 /* 0E30 */ addiu  $a3, $zero, 0xFF
 /* 0E34 */ jalr   $t9
@@ -1021,7 +1025,7 @@ glabel waterfx_func_C7C
 /* 0E44 */ mfc1   $a3, $f22
 /* 0E48 */ swc1   $f4, 0xB8($sp)
 /* 0E4C */ lwc1   $f6, 0x4($s0)
-/* 0E50 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0E50 */ lw     $t9, GOT_camPushTransform($gp)
 /* 0E54 */ or     $a0, $s3, $zero
 /* 0E58 */ swc1   $f6, 0xBC($sp)
 /* 0E5C */ lwc1   $f8, 0x8($s0)
@@ -1050,7 +1054,7 @@ glabel waterfx_func_C7C
 /* 0EB8 */ addu   $t4, $t2, $t3
 /* 0EBC */ addu   $t5, $t4, $s7
 /* 0EC0 */ sw     $t5, 0x4($v0)
-/* 0EC4 */ lw     $t9, GOT_func_800418E8($gp)
+/* 0EC4 */ lw     $t9, GOT_dlTriangles($gp)
 /* 0EC8 */ lw     $t8, 0x0($s6)
 /* 0ECC */ sll    $t7, $s1, 5
 /* 0ED0 */ addiu  $a2, $zero, 0x2
@@ -1093,7 +1097,7 @@ glabel waterfx_func_C7C
 /* 0F58 */ addiu  $a3, $zero, 0xFF
 /* 0F5C */ beqz   $t7, .L1030
 /* 0F60 */ addu   $s0, $s2, $v1
-/* 0F64 */ lw     $t9, GOT_func_80041328($gp)
+/* 0F64 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0F68 */ lh     $t8, 0x54($s0)
 /* 0F6C */ sll    $s4, $s1, 3
 /* 0F70 */ sll    $s5, $s1, 2
@@ -1108,7 +1112,7 @@ glabel waterfx_func_C7C
 /* 0F94 */ mfc1   $a3, $f22
 /* 0F98 */ swc1   $f16, 0xB8($sp)
 /* 0F9C */ lwc1   $f18, 0x4($s0)
-/* 0FA0 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0FA0 */ lw     $t9, GOT_camPushTransform($gp)
 /* 0FA4 */ or     $a0, $s3, $zero
 /* 0FA8 */ swc1   $f18, 0xBC($sp)
 /* 0FAC */ lwc1   $f4, 0x8($s0)
@@ -1137,7 +1141,7 @@ glabel waterfx_func_C7C
 /* 1008 */ addu   $t5, $t4, $s7
 /* 100C */ sw     $t5, 0x4($v0)
 /* 1010 */ lw     $t7, GOT_bss($gp)
-/* 1014 */ lw     $t9, GOT_func_800418E8($gp)
+/* 1014 */ lw     $t9, GOT_dlTriangles($gp)
 /* 1018 */ sll    $t6, $s5, 4
 /* 101C */ lw     $t7, %lo(bss_C)($t7)
 /* 1020 */ addiu  $a2, $zero, 0xC
@@ -1166,7 +1170,7 @@ glabel waterfx_func_C7C
 /* 1078 */ lw     $t3, 0x8($t2)
 /* 107C */ addu   $t4, $t3, $s7
 /* 1080 */ sw     $t4, 0x4($v0)
-/* 1084 */ lw     $t9, GOT_func_80041328($gp)
+/* 1084 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1088 */ addiu  $t5, $zero, 0xB4
 /* 108C */ sw     $t5, 0x10($sp)
 /* 1090 */ jalr   $t9
@@ -1199,7 +1203,7 @@ glabel waterfx_func_C7C
 /* 10F4 */ mflo   $t9
 /* 10F8 */ addu   $t1, $v1, $t9
 /* 10FC */ lwc1   $f6, 0x0($t1)
-/* 1100 */ lw     $t9, GOT_func_800032C4($gp)
+/* 1100 */ lw     $t9, GOT_camPushTransform($gp)
 /* 1104 */ swc1   $f6, 0xB8($sp)
 /* 1108 */ lb     $t2, 0x12($v0)
 /* 110C */ multu  $t2, $s2
@@ -1235,7 +1239,7 @@ glabel waterfx_func_C7C
 /* 1184 */ addu   $t5, $t4, $s7
 /* 1188 */ sw     $t5, 0x4($v0)
 /* 118C */ lw     $t8, GOT_bss($gp)
-/* 1190 */ lw     $t9, GOT_func_800418E8($gp)
+/* 1190 */ lw     $t9, GOT_dlTriangles($gp)
 /* 1194 */ sll    $t7, $s1, 5
 /* 1198 */ lw     $t8, %lo(bss_14)($t8)
 /* 119C */ addiu  $a2, $zero, 0x2
@@ -1281,7 +1285,7 @@ glabel waterfx_func_C7C
 /* 1230 */ or     $a0, $s3, $zero
 /* 1234 */ bnez   $t7, .L1300
 /* 1238 */ addiu  $a1, $zero, 0xFF
-/* 123C */ lw     $t9, GOT_func_80041328($gp)
+/* 123C */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1240 */ lh     $t8, 0x14($s0)
 /* 1244 */ addiu  $a2, $zero, 0xFF
 /* 1248 */ addiu  $a3, $zero, 0xFF
@@ -1304,7 +1308,7 @@ glabel waterfx_func_C7C
 /* 128C */ sh     $zero, 0xB0($sp)
 /* 1290 */ sh     $zero, 0xAE($sp)
 /* 1294 */ sh     $t9, 0xAC($sp)
-/* 1298 */ lw     $t9, GOT_func_800032C4($gp)
+/* 1298 */ lw     $t9, GOT_camPushTransform($gp)
 /* 129C */ sw     $zero, 0x14($sp)
 /* 12A0 */ swc1   $f24, 0x10($sp)
 /* 12A4 */ jalr   $t9
@@ -1325,7 +1329,7 @@ glabel waterfx_func_C7C
 /* 12E0 */ sll    $t9, $s1, 5
 /* 12E4 */ or     $a0, $s3, $zero
 /* 12E8 */ addu   $a1, $t9, $t1
-/* 12EC */ lw     $t9, GOT_func_800418E8($gp)
+/* 12EC */ lw     $t9, GOT_dlTriangles($gp)
 /* 12F0 */ addiu  $a2, $zero, 0x2
 /* 12F4 */ jalr   $t9
 /* 12F8 */ nop
@@ -1357,7 +1361,8 @@ glabel waterfx_func_C7C
 /* 1354 */ jr     $ra
 /* 1358 */ addiu  $sp, $sp, 0xC8
 
-glabel waterfx_func_135C
+# Adds some drops to a splash.
+glabel waterfxAddDrops
 /* 135C */ lui    $gp, 0x0
 /* 1360 */ ori    $gp, $gp, 0x0
 /* 1364 */ nop
@@ -1621,8 +1626,9 @@ glabel waterfx_func_135C
 /* 1744 */ jr     $ra
 /* 1748 */ addiu  $sp, $sp, 0xA0
 
+# Adds a splash with drops, one of 10.
 # export 3
-glabel waterfx_func_174C
+glabel waterfxAddSplash
 /* 174C */ lui    $gp, 0x0
 /* 1750 */ ori    $gp, $gp, 0x0
 /* 1754 */ nop
@@ -1846,7 +1852,7 @@ glabel waterfx_func_174C
 /* 1AA0 */ lw     $t9, GOT_text($gp)
 /* 1AA4 */ swc1   $f4, 0x4($fp)
 /* 1AA8 */ lwc1   $f8, 0xB0($sp)
-/* 1AAC */ addiu  $t9, $t9, %lo(waterfx_func_135C)
+/* 1AAC */ addiu  $t9, $t9, %lo(waterfxAddDrops)
 /* 1AB0 */ addiu  $s0, $s0, 0x10
 /* 1AB4 */ swc1   $f8, 0x8($fp)
 /* 1AB8 */ lw     $t2, 0x0($v0)
@@ -1879,8 +1885,9 @@ glabel waterfx_func_174C
 /* 1B20 */ jr     $ra
 /* 1B24 */ addiu  $sp, $sp, 0xA8
 
+# Adds a wake, one of 30.
 # export 5
-glabel waterfx_func_1B28
+glabel waterfxAddWake
 /* 1B28 */ lui    $gp, 0x0
 /* 1B2C */ ori    $gp, $gp, 0x0
 /* 1B30 */ nop
@@ -1994,8 +2001,9 @@ glabel waterfx_func_1C88
 /* 1CC0 */ jr     $ra
 /* 1CC4 */ nop
 
+# Adds a ring on the water, one of 30.
 # export 4
-glabel waterfx_func_1CC8
+glabel waterfxAddRing
 /* 1CC8 */ lui    $gp, 0x0
 /* 1CCC */ ori    $gp, $gp, 0x0
 /* 1CD0 */ nop

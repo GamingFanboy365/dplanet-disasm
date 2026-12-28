@@ -19,22 +19,22 @@ dll_export SC_beacon_func_804  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80023914, 0x14
-got_import func_800162C8, 0x18
-got_import func_80014670, 0x1C
-got_import func_800147EC, 0x20
+got_import objAddToGroup, 0x10
+got_import objGetPlayer, 0x14
+got_import vec3fDistanceSquaredXZ, 0x18
+got_import bitTableSet, 0x1C
+got_import bitTableGet, 0x20
 got_import gDLL_animseq, 0x24
 got_import func_8002394C, 0x28
 got_import gDLL_hud, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_80000450, 0x34
-got_import func_80035000, 0x38
+got_import envLightFxStart, 0x34
+got_import objDrawModel, 0x38
 got_import gDLL_modgfx, 0x3C
 got_import gDLL_expgfx, 0x40
-got_import func_80031080, 0x44
+got_import objRemoveFromGroup, 0x44
 got_import gDLL_gameplay, 0x48
-got_import func_8004D1D4, 0x4C
+got_import mapWarp, 0x4C
 got_import gDLL_amsfx, 0x50
 got_import dllLoad, 0x54
 got_import dllFree, 0x58
@@ -82,7 +82,7 @@ glabel SC_beacon_setup
 /* 0054 */ sll    $t9, $t8, 8
 /* 0058 */ sh     $t9, 0x0($a0)
 /* 005C */ sb     $zero, 0x0($v0)
-/* 0060 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0060 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0064 */ sw     $v0, 0x24($sp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
@@ -143,7 +143,7 @@ glabel SC_beacon_control
 /* 0128 */ sw     $ra, 0x2C($sp)
 /* 012C */ sw     $gp, 0x28($sp)
 /* 0130 */ sw     $s0, 0x20($sp)
-/* 0134 */ lw     $t9, GOT_func_80023914($gp)
+/* 0134 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0138 */ lw     $t6, 0x4C($s1)
 /* 013C */ lw     $s0, 0xB8($s1)
 /* 0140 */ jalr   $t9
@@ -151,7 +151,7 @@ glabel SC_beacon_control
 /* 0148 */ lw     $gp, 0x28($sp)
 /* 014C */ addiu  $a1, $s1, 0x18
 /* 0150 */ sw     $v0, 0x38($sp)
-/* 0154 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0154 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0158 */ sw     $a1, 0x30($sp)
 /* 015C */ addiu  $a0, $v0, 0x18
 /* 0160 */ jalr   $t9
@@ -182,7 +182,7 @@ glabel SC_beacon_control
 /* 01C0 */ sb     $t2, 0x1($s0)
 /* 01C4 */ sb     $t4, 0x0($s0)
 /* 01C8 */ sb     $t5, 0xAD($s1)
-/* 01CC */ lw     $t9, GOT_func_80014670($gp)
+/* 01CC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01D0 */ lh     $a0, 0x10($s0)
 /* 01D4 */ sb     $v1, 0x37($sp)
 /* 01D8 */ jalr   $t9
@@ -208,7 +208,7 @@ glabel SC_beacon_control
 /* 0220 */ sb     $zero, 0xAD($s1)
 /* 0224 */ addiu  $t9, $zero, 0x1
 /* 0228 */ sb     $t9, 0x0($s0)
-/* 022C */ lw     $t9, GOT_func_800147EC($gp)
+/* 022C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0230 */ lh     $a0, 0x10($s0)
 /* 0234 */ jalr   $t9
 /* 0238 */ nop
@@ -219,7 +219,7 @@ glabel SC_beacon_control
 /* 024C */ addiu  $t1, $zero, 0x2
 /* 0250 */ sb     $t1, 0x0($s0)
 .L254:
-/* 0254 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0254 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0258 */ lh     $a0, 0x12($s0)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
@@ -280,7 +280,7 @@ glabel SC_beacon_control
 /* 0334 */ nop
 /* 0338 */ beqz   $v0, .L4D4
 /* 033C */ lw     $gp, 0x28($sp)
-/* 0340 */ lw     $t9, GOT_func_80014670($gp)
+/* 0340 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0344 */ lw     $t3, 0x40($sp)
 /* 0348 */ addiu  $a0, $zero, 0x46E
 /* 034C */ jalr   $t9
@@ -294,7 +294,7 @@ glabel SC_beacon_control
 /* 0368 */ lw     $gp, 0x28($sp)
 /* 036C */ addiu  $a0, $v0, 0x18
 /* 0370 */ lw     $a1, 0x30($sp)
-/* 0374 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0374 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x28($sp)
@@ -349,7 +349,7 @@ glabel SC_beacon_control
 /* 043C */ andi   $t3, $t2, 0x2
 /* 0440 */ bnez   $t3, .L464
 /* 0444 */ addiu  $a2, $zero, 0x59
-/* 0448 */ lw     $t9, GOT_func_80000450($gp)
+/* 0448 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 044C */ or     $a3, $zero, $zero
 /* 0450 */ sw     $zero, 0x10($sp)
 /* 0454 */ jalr   $t9
@@ -365,7 +365,7 @@ glabel SC_beacon_control
 /* 0478 */ andi   $t5, $t4, 0x2
 /* 047C */ beqz   $t5, .L49C
 /* 0480 */ addiu  $a2, $zero, 0x5A
-/* 0484 */ lw     $t9, GOT_func_80000450($gp)
+/* 0484 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0488 */ or     $a3, $zero, $zero
 /* 048C */ sw     $zero, 0x10($sp)
 /* 0490 */ jalr   $t9
@@ -415,7 +415,7 @@ glabel SC_beacon_print
 /* 051C */ lui    $at, 0x3F80
 /* 0520 */ beql   $t6, $zero, .L544
 /* 0524 */ lw     $ra, 0x24($sp)
-/* 0528 */ lw     $t9, GOT_func_80035000($gp)
+/* 0528 */ lw     $t9, GOT_objDrawModel($gp)
 /* 052C */ mtc1   $at, $f18
 /* 0530 */ sw     $t7, 0x10($sp)
 /* 0534 */ jalr   $t9
@@ -455,7 +455,7 @@ glabel SC_beacon_free
 /* 05AC */ lw     $gp, 0x18($sp)
 /* 05B0 */ lw     $a0, 0x20($sp)
 /* 05B4 */ addiu  $a1, $zero, 0x30
-/* 05B8 */ lw     $t9, GOT_func_80031080($gp)
+/* 05B8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 05BC */ jalr   $t9
 /* 05C0 */ nop
 /* 05C4 */ lw     $gp, 0x18($sp)
@@ -519,7 +519,7 @@ glabel SC_beacon_func_5FC
 /* 0684 */ nop
 /* 0688 */ sw     $t2, 0x20($sp)
 .L68C:
-/* 068C */ lw     $t9, GOT_func_800147EC($gp)
+/* 068C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0690 */ lh     $a0, 0x10($v1)
 /* 0694 */ sw     $a3, 0x28($sp)
 /* 0698 */ jalr   $t9
@@ -528,7 +528,7 @@ glabel SC_beacon_func_5FC
 /* 06A4 */ lw     $v1, 0x24($sp)
 /* 06A8 */ beqz   $v0, .L7B8
 /* 06AC */ lw     $a3, 0x28($sp)
-/* 06B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06B4 */ lh     $a0, 0x12($v1)
 /* 06B8 */ sw     $a3, 0x28($sp)
 /* 06BC */ jalr   $t9
@@ -544,24 +544,24 @@ glabel SC_beacon_func_5FC
 /* 06E4 */ nop
 /* 06E8 */ lw     $gp, 0x18($sp)
 /* 06EC */ addiu  $a0, $zero, 0x82
-/* 06F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06F4 */ jalr   $t9
 /* 06F8 */ nop
 /* 06FC */ beqz   $v0, .L7C0
 /* 0700 */ lw     $gp, 0x18($sp)
-/* 0704 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0704 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0708 */ addiu  $a0, $zero, 0x83
 /* 070C */ jalr   $t9
 /* 0710 */ nop
 /* 0714 */ beqz   $v0, .L7C0
 /* 0718 */ lw     $gp, 0x18($sp)
-/* 071C */ lw     $t9, GOT_func_800147EC($gp)
+/* 071C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0720 */ addiu  $a0, $zero, 0x84
 /* 0724 */ jalr   $t9
 /* 0728 */ nop
 /* 072C */ beqz   $v0, .L7C0
 /* 0730 */ lw     $gp, 0x18($sp)
-/* 0734 */ lw     $t9, GOT_func_80014670($gp)
+/* 0734 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0738 */ addiu  $a0, $zero, 0x2D7
 /* 073C */ addiu  $a1, $zero, 0x1
 /* 0740 */ jalr   $t9
@@ -579,7 +579,7 @@ glabel SC_beacon_func_5FC
 /* 0770 */ lw     $gp, 0x18($sp)
 /* 0774 */ addiu  $a0, $zero, 0x55
 /* 0778 */ addiu  $a1, $zero, 0x1
-/* 077C */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 077C */ lw     $t9, GOT_mapWarp($gp)
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
 /* 0788 */ lw     $gp, 0x18($sp)
@@ -642,7 +642,7 @@ glabel SC_beacon_func_814
 /* 0834 */ sw     $s1, 0x2C($sp)
 /* 0838 */ lw     $t6, 0x4C($s0)
 /* 083C */ lw     $s1, 0xB8($s0)
-/* 0840 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0840 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0844 */ sw     $t6, 0x40($sp)
 /* 0848 */ lh     $a0, 0x10($s1)
 /* 084C */ jalr   $t9
@@ -713,7 +713,7 @@ glabel SC_beacon_func_814
 /* 0950 */ addiu  $a1, $zero, 0x1
 /* 0954 */ ori    $t7, $t6, 0x8
 /* 0958 */ sb     $t7, 0xAF($s0)
-/* 095C */ lw     $t9, GOT_func_80014670($gp)
+/* 095C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0960 */ lh     $a0, 0x12($s1)
 /* 0964 */ jalr   $t9
 /* 0968 */ nop
@@ -735,7 +735,7 @@ glabel SC_beacon_func_814
 /* 09A8 */ addiu  $at, $zero, -0x1
 /* 09AC */ beql   $t3, $at, .L9D0
 /* 09B0 */ lw     $ra, 0x34($sp)
-/* 09B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 09B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09B8 */ lh     $a0, 0x32($v0)
 /* 09BC */ addiu  $a1, $zero, 0x1
 /* 09C0 */ jalr   $t9
@@ -762,7 +762,7 @@ glabel SC_beacon_func_9E0
 /* 0A04 */ sw     $a1, 0x54($sp)
 /* 0A08 */ sw     $a2, 0x58($sp)
 /* 0A0C */ sw     $a3, 0x5C($sp)
-/* 0A10 */ lw     $t9, GOT_func_80023914($gp)
+/* 0A10 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A14 */ jalr   $t9
 /* 0A18 */ nop
 /* 0A1C */ lw     $t6, 0x4C($s0)
@@ -774,7 +774,7 @@ glabel SC_beacon_func_9E0
 /* 0A34 */ addiu  $a0, $v0, 0x18
 /* 0A38 */ ori    $t8, $t7, 0x1
 /* 0A3C */ sb     $t8, 0x1($s1)
-/* 0A40 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0A40 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0A44 */ sw     $a1, 0x34($sp)
 /* 0A48 */ jalr   $t9
 /* 0A4C */ nop
@@ -810,7 +810,7 @@ glabel SC_beacon_func_9E0
 /* 0ABC */ lw     $gp, 0x28($sp)
 /* 0AC0 */ addiu  $a0, $v0, 0x18
 /* 0AC4 */ lw     $a1, 0x34($sp)
-/* 0AC8 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0AC8 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0ACC */ jalr   $t9
 /* 0AD0 */ nop
 /* 0AD4 */ lw     $gp, 0x28($sp)
@@ -866,7 +866,7 @@ glabel SC_beacon_func_9E0
 /* 0B94 */ andi   $t3, $t2, 0x2
 /* 0B98 */ bnez   $t3, .LBBC
 /* 0B9C */ addiu  $a2, $zero, 0x59
-/* 0BA0 */ lw     $t9, GOT_func_80000450($gp)
+/* 0BA0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0BA4 */ or     $a3, $zero, $zero
 /* 0BA8 */ sw     $zero, 0x10($sp)
 /* 0BAC */ jalr   $t9
@@ -882,7 +882,7 @@ glabel SC_beacon_func_9E0
 /* 0BD0 */ andi   $t5, $t4, 0x2
 /* 0BD4 */ beqz   $t5, .LBF4
 /* 0BD8 */ addiu  $a2, $zero, 0x5A
-/* 0BDC */ lw     $t9, GOT_func_80000450($gp)
+/* 0BDC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0BE0 */ or     $a3, $zero, $zero
 /* 0BE4 */ sw     $zero, 0x10($sp)
 /* 0BE8 */ jalr   $t9

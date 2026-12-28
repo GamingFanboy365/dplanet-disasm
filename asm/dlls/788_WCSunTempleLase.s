@@ -15,23 +15,23 @@ dll_export WCSunTempleLase_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80031620, 0x10
+got_import objAllocMessages, 0x10
 got_import mathRnd, 0x14
 got_import dllLoad, 0x18
 got_import func_8003CD7C, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800147EC, 0x24
-got_import func_80014670, 0x28
+got_import bitTableGet, 0x24
+got_import bitTableSet, 0x28
 got_import gDLL_amsfx, 0x2C
 got_import gDLL_modgfx, 0x30
 got_import sinCosF_A, 0x34
 got_import sinCosF_B, 0x38
-got_import func_80023914, 0x3C
+got_import objGetPlayer, 0x3C
 got_import D_8008C950, 0x40
 got_import gDLL_partfx, 0x44
-got_import func_8003168C, 0x48
+got_import objSendMessage, 0x48
 got_import dllFree, 0x4C
-got_import func_8003DA40, 0x50
+got_import texFree, 0x50
 dll_gp_relocs
     .word WCSunTempleLase_setup
     .word WCSunTempleLase_control
@@ -64,7 +64,7 @@ glabel WCSunTempleLase_setup
 /* 0038 */ sw     $s0, 0x14($sp)
 /* 003C */ sw     $a0, 0x20($sp)
 /* 0040 */ sw     $a1, 0x24($sp)
-/* 0044 */ lw     $t9, GOT_func_80031620($gp)
+/* 0044 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0048 */ lw     $s0, 0xB8($a2)
 /* 004C */ sw     $a2, 0x20($sp)
 /* 0050 */ or     $a0, $a2, $zero
@@ -152,20 +152,20 @@ glabel WCSunTempleLase_control
 /* 0188 */ lb     $t9, 0x19($t8)
 /* 018C */ beqz   $t9, .L1C4
 /* 0190 */ nop
-/* 0194 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0194 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0198 */ addiu  $a0, $zero, 0x338
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ beqz   $v0, .L1C4
 /* 01A8 */ lw     $gp, 0x28($sp)
-/* 01AC */ lw     $t9, GOT_func_80014670($gp)
+/* 01AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01B0 */ lw     $t0, 0x8C($sp)
 /* 01B4 */ or     $a1, $zero, $zero
 /* 01B8 */ jalr   $t9
 /* 01BC */ lh     $a0, 0x1E($t0)
 /* 01C0 */ lw     $gp, 0x28($sp)
 .L1C4:
-/* 01C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C8 */ lw     $t1, 0x8C($sp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ lh     $a0, 0x1E($t1)
@@ -464,7 +464,7 @@ glabel WCSunTempleLase_control
 /* 0624 */ lwc1   $f4, 0x14($v0)
 /* 0628 */ lw     $gp, 0x28($sp)
 /* 062C */ mul.s  $f10, $f6, $f8
-/* 0630 */ lw     $t9, GOT_func_80023914($gp)
+/* 0630 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0634 */ mul.s  $f6, $f4, $f0
 /* 0638 */ add.s  $f8, $f10, $f6
 /* 063C */ neg.s  $f4, $f8
@@ -508,7 +508,7 @@ glabel WCSunTempleLase_control
 /* 06CC */ sb     $t6, 0x34($s0)
 /* 06D0 */ sb     $t8, 0x34($s0)
 .L6D4:
-/* 06D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06D8 */ lw     $t0, 0x8C($sp)
 /* 06DC */ jalr   $t9
 /* 06E0 */ lh     $a0, 0x1E($t0)
@@ -621,7 +621,7 @@ glabel WCSunTempleLase_control
 /* 0884 */ lw     $gp, 0x28($sp)
 /* 0888 */ or     $v1, $zero, $zero
 .L88C:
-/* 088C */ lw     $t9, GOT_func_80023914($gp)
+/* 088C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0890 */ sw     $v1, 0x54($sp)
 /* 0894 */ jalr   $t9
 /* 0898 */ nop
@@ -686,7 +686,7 @@ glabel WCSunTempleLase_control
 /* 097C */ bnel   $v0, $at, .L9A0
 /* 0980 */ addiu  $t3, $zero, 0x14
 .L984:
-/* 0984 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0984 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0988 */ ori    $a1, $a1, 0x3
 /* 098C */ addiu  $a2, $s0, 0x3C
 /* 0990 */ jalr   $t9
@@ -697,7 +697,7 @@ glabel WCSunTempleLase_control
 /* 09A0 */ b      .L9C0
 /* 09A4 */ sb     $t3, 0x37($s0)
 .L9A8:
-/* 09A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 09A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09AC */ addiu  $a0, $zero, 0x468
 /* 09B0 */ addiu  $a1, $zero, 0x1
 /* 09B4 */ jalr   $t9
@@ -769,7 +769,7 @@ glabel WCSunTempleLase_free
 /* 0A8C */ lw     $a0, 0x0($t2)
 /* 0A90 */ beql   $a0, $zero, .LAAC
 /* 0A94 */ lw     $t3, 0x24($sp)
-/* 0A98 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0A98 */ lw     $t9, GOT_texFree($gp)
 /* 0A9C */ jalr   $t9
 /* 0AA0 */ nop
 /* 0AA4 */ lw     $gp, 0x18($sp)

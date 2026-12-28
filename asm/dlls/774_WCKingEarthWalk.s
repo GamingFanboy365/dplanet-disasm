@@ -17,15 +17,15 @@ dll_header_end
 dll_got
 got_import menuSet, 0x10
 got_import D_8008CA24, 0x14
-got_import func_80032A08, 0x18
-got_import func_8001125C, 0x1C
-got_import func_80014670, 0x20
+got_import objBlinkEyes, 0x18
+got_import joyMaskButtons, 0x1C
+got_import bitTableSet, 0x20
 got_import D_8008C958, 0x24
-got_import func_80024108, 0x28
-got_import func_80035000, 0x2C
+got_import objAdvanceAnim, 0x28
+got_import objDrawModel, 0x2C
 got_import mtxfFromTransform, 0x30
 got_import mtxfTransformPoint, 0x34
-got_import func_8004D844, 0x38
+got_import shadowSetPosition, 0x38
 dll_gp_relocs
     .word WCKingEarthWalk_setup
     .word WCKingEarthWalk_control
@@ -135,7 +135,7 @@ glabel WCKingEarthWalk_control
 /* 015C */ lw     $gp, 0x20($sp)
 /* 0160 */ or     $a0, $s1, $zero
 /* 0164 */ addiu  $a1, $s0, 0x4B8
-/* 0168 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0168 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lbu    $t8, 0x4DD($s0)
@@ -158,7 +158,7 @@ glabel WCKingEarthWalk_control
 /* 01B4 */ andi   $t2, $t1, 0x1
 /* 01B8 */ beqz   $t2, .L204
 /* 01BC */ nop
-/* 01C0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 01C0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 01C4 */ or     $a0, $zero, $zero
 /* 01C8 */ ori    $a1, $zero, 0x8000
 /* 01CC */ jalr   $t9
@@ -166,7 +166,7 @@ glabel WCKingEarthWalk_control
 /* 01D4 */ lw     $gp, 0x20($sp)
 /* 01D8 */ addiu  $a0, $zero, 0x7FB
 /* 01DC */ addiu  $a1, $zero, 0x1
-/* 01E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E4 */ jalr   $t9
 /* 01E8 */ nop
 /* 01EC */ lbu    $t4, 0x4DD($s0)
@@ -176,7 +176,7 @@ glabel WCKingEarthWalk_control
 /* 01FC */ sb     $t3, 0x4DC($s0)
 /* 0200 */ sb     $t5, 0x4DD($s0)
 .L204:
-/* 0204 */ lw     $t9, GOT_func_80024108($gp)
+/* 0204 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0208 */ lw     $a2, GOT_D_8008C958($gp)
 /* 020C */ lui    $a1, 0x3BA3
 /* 0210 */ ori    $a1, $a1, 0xD70A
@@ -217,7 +217,7 @@ glabel WCKingEarthWalk_print
 /* 0280 */ lw     $t8, 0x40($sp)
 /* 0284 */ beqz   $t7, .L2D4
 /* 0288 */ sw     $t6, 0x2C($sp)
-/* 028C */ lw     $t9, GOT_func_80035000($gp)
+/* 028C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0290 */ lui    $at, 0x3F80
 /* 0294 */ mtc1   $at, $f4
 /* 0298 */ sw     $t8, 0x10($sp)
@@ -308,7 +308,7 @@ glabel WCKingEarthWalk_func_318
 /* 03BC */ lw     $gp, 0x28($sp)
 /* 03C0 */ or     $a0, $s0, $zero
 /* 03C4 */ lw     $a1, 0x3C($sp)
-/* 03C8 */ lw     $t9, GOT_func_8004D844($gp)
+/* 03C8 */ lw     $t9, GOT_shadowSetPosition($gp)
 /* 03CC */ lw     $a2, 0x38($sp)
 /* 03D0 */ lw     $a3, 0x34($sp)
 /* 03D4 */ jalr   $t9

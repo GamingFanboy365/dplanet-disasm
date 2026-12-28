@@ -16,23 +16,23 @@ dll_export DIMLogFire_func_5D8  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
 got_import func_800267A4, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import func_8002394C, 0x20
-got_import func_80023914, 0x24
-got_import func_8001625C, 0x28
+got_import objGetPlayer, 0x24
+got_import vec3fDistanceSquared, 0x28
 got_import gDLL_modgfx, 0x2C
 got_import dllLoad, 0x30
 got_import dllFree, 0x34
-got_import func_80035000, 0x38
+got_import objDrawModel, 0x38
 got_import gDLL_expgfx, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import func_80022338, 0x44
-got_import func_80031080, 0x48
+got_import objDelete, 0x44
+got_import objRemoveFromGroup, 0x48
 got_import gDLL_partfx, 0x4C
-got_import func_8001621C, 0x50
+got_import vec3fDistance, 0x50
 dll_gp_relocs
     .word DIMLogFire_setup
     .word DIMLogFire_control
@@ -72,7 +72,7 @@ glabel DIMLogFire_setup
 /* 0048 */ addiu  $a1, $zero, 0x33
 /* 004C */ addiu  $t6, $t6, %lo(DIMLogFire_func_608)
 /* 0050 */ sw     $t6, 0xBC($a2)
-/* 0054 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0054 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0058 */ sw     $a3, 0x2C($sp)
 /* 005C */ sw     $a2, 0x28($sp)
 /* 0060 */ jalr   $t9
@@ -88,7 +88,7 @@ glabel DIMLogFire_setup
 /* 0088 */ sb     $t8, 0x18($v1)
 /* 008C */ lb     $t9, 0x18($v1)
 /* 0090 */ sb     $t9, 0x1A($v1)
-/* 0094 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0094 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0098 */ lh     $a0, 0x1E($a3)
 /* 009C */ sw     $v1, 0x24($sp)
 /* 00A0 */ jalr   $t9
@@ -157,7 +157,7 @@ glabel DIMLogFire_control
 /* 0184 */ addiu  $t8, $zero, 0x1
 /* 0188 */ sb     $t8, 0x16($s0)
 /* 018C */ sb     $a2, 0x19($s0)
-/* 0190 */ lw     $t9, GOT_func_80014670($gp)
+/* 0190 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0194 */ addiu  $a1, $zero, 0x1
 /* 0198 */ lh     $a0, 0x1E($v1)
 /* 019C */ jalr   $t9
@@ -169,14 +169,14 @@ glabel DIMLogFire_control
 /* 01B0 */ nop
 /* 01B4 */ beqz   $v0, .L24C
 /* 01B8 */ lw     $gp, 0x20($sp)
-/* 01BC */ lw     $t9, GOT_func_80023914($gp)
+/* 01BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01C0 */ sw     $v0, 0x2C($sp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x20($sp)
 /* 01D0 */ lw     $a0, 0x38($sp)
 /* 01D4 */ addiu  $a1, $v0, 0x18
-/* 01D8 */ lw     $t9, GOT_func_8001625C($gp)
+/* 01D8 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 01DC */ addiu  $a0, $a0, 0x18
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
@@ -343,14 +343,14 @@ glabel DIMLogFire_print
 /* 0440 */ lw     $a0, 0x0($v1)
 /* 0444 */ lw     $a3, 0x34($sp)
 /* 0448 */ sw     $t9, 0x10($sp)
-/* 044C */ lw     $t9, GOT_func_80035000($gp)
+/* 044C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0450 */ lw     $a2, 0x30($sp)
 /* 0454 */ lw     $a1, 0x2C($sp)
 /* 0458 */ jalr   $t9
 /* 045C */ swc1   $f4, 0x14($sp)
 /* 0460 */ lw     $gp, 0x20($sp)
 .L464:
-/* 0464 */ lw     $t9, GOT_func_80035000($gp)
+/* 0464 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0468 */ lui    $at, 0x3F80
 /* 046C */ mtc1   $at, $f6
 /* 0470 */ lw     $t8, 0x38($sp)
@@ -426,12 +426,12 @@ glabel DIMLogFire_free
 /* 0570 */ nop
 /* 0574 */ bnez   $t0, .L58C
 /* 0578 */ nop
-/* 057C */ lw     $t9, GOT_func_80022338($gp)
+/* 057C */ lw     $t9, GOT_objDelete($gp)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lw     $gp, 0x18($sp)
 .L58C:
-/* 058C */ lw     $t9, GOT_func_80031080($gp)
+/* 058C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0590 */ lw     $a0, 0x28($sp)
 /* 0594 */ addiu  $a1, $zero, 0x33
 /* 0598 */ jalr   $t9
@@ -529,7 +529,7 @@ glabel DIMLogFire_func_608
 /* 06C8 */ b      .L714
 /* 06CC */ sb     $t2, 0x17($s0)
 .L6D0:
-/* 06D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 06D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06D4 */ addiu  $a0, $zero, 0x2E
 /* 06D8 */ addiu  $a1, $zero, 0x1
 /* 06DC */ jalr   $t9
@@ -614,13 +614,13 @@ glabel DIMLogFire_func_7E4
 /* 07F8 */ sw     $gp, 0x28($sp)
 /* 07FC */ sw     $a0, 0x30($sp)
 /* 0800 */ sw     $a1, 0x34($sp)
-/* 0804 */ lw     $t9, GOT_func_80023914($gp)
+/* 0804 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0808 */ jalr   $t9
 /* 080C */ nop
 /* 0810 */ lw     $gp, 0x28($sp)
 /* 0814 */ lw     $a1, 0x30($sp)
 /* 0818 */ addiu  $a0, $v0, 0x18
-/* 081C */ lw     $t9, GOT_func_8001621C($gp)
+/* 081C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0820 */ addiu  $a1, $a1, 0x18
 /* 0824 */ jalr   $t9
 /* 0828 */ nop

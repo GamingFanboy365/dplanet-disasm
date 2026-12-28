@@ -1,46 +1,47 @@
-# DLL 88 (id 0x58): unk
+# DLL 88 (id 0x58): camorbit (camera mode: circles the player with the C buttons and the D-pad; looks like a debug camera)
 # text 0x390, rodata 0x0, data 0x0, bss 0x10
 .include "dll.inc"
 
 dll_header 4, 1, 0
-dll_ctor   dll88_ctor
-dll_dtor   dll88_dtor
-dll_export dll88_func_18  # 0
-dll_export dll88_func_78  # 1
-dll_export dll88_func_340  # 2
-dll_export dll88_func_380  # 3
+dll_ctor   camorbit_ctor
+dll_dtor   camorbit_dtor
+dll_export camOrbitStart  # 0
+dll_export camOrbitUpdate  # 1
+dll_export camOrbitEnd  # 2
+dll_export camorbit_func_380  # 3
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_80010C44, 0x14
-got_import func_80010D50, 0x18
+got_import joyGetButtons, 0x14
+got_import joyGetPressed, 0x18
 got_import gDLL_camcontrol, 0x1C
 got_import D_8008C950, 0x20
 got_import sinCosF_A, 0x24
 got_import sinCosF_B, 0x28
 got_import mmFree, 0x2C
 dll_gp_relocs
-    .word dll88_func_18
-    .word dll88_func_78
-    .word dll88_func_340
+    .word camOrbitStart
+    .word camOrbitUpdate
+    .word camOrbitEnd
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll88_ctor
+glabel camorbit_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll88_dtor
+glabel camorbit_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Allocates the record; distance 50.
 # export 0
-glabel dll88_func_18
+glabel camOrbitStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -66,8 +67,9 @@ glabel dll88_func_18
 /* 0070 */ jr     $ra
 /* 0074 */ addiu  $sp, $sp, 0x20
 
+# Per frame: the C buttons turn and the D-pad changes the distance (20 to 2000).
 # export 1
-glabel dll88_func_78
+glabel camOrbitUpdate
 /* 0078 */ lui    $gp, 0x0
 /* 007C */ ori    $gp, $gp, 0x0
 /* 0080 */ nop
@@ -76,7 +78,7 @@ glabel dll88_func_78
 /* 008C */ or     $s0, $a0, $zero
 /* 0090 */ sw     $ra, 0x2C($sp)
 /* 0094 */ sw     $gp, 0x28($sp)
-/* 0098 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0098 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 009C */ lw     $t6, 0xA0($s0)
 /* 00A0 */ or     $a0, $zero, $zero
 /* 00A4 */ jalr   $t9
@@ -84,7 +86,7 @@ glabel dll88_func_78
 /* 00AC */ lw     $gp, 0x28($sp)
 /* 00B0 */ sh     $v0, 0x56($sp)
 /* 00B4 */ or     $a0, $zero, $zero
-/* 00B8 */ lw     $t9, GOT_func_80010D50($gp)
+/* 00B8 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ andi   $t7, $v0, 0x20
@@ -257,8 +259,9 @@ glabel dll88_func_78
 /* 0338 */ jr     $ra
 /* 033C */ nop
 
+# Frees the record.
 # export 2
-glabel dll88_func_340
+glabel camOrbitEnd
 /* 0340 */ lui    $gp, 0x0
 /* 0344 */ ori    $gp, $gp, 0x0
 /* 0348 */ nop
@@ -277,7 +280,7 @@ glabel dll88_func_340
 /* 037C */ nop
 
 # export 3
-glabel dll88_func_380
+glabel camorbit_func_380
 /* 0380 */ sw     $a0, 0x0($sp)
 /* 0384 */ sw     $a1, 0x4($sp)
 /* 0388 */ jr     $ra

@@ -15,12 +15,12 @@ dll_export DFdockpoint_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800311E4, 0x14
-got_import func_800233F4, 0x18
-got_import func_800213EC, 0x1C
-got_import func_80035000, 0x20
-got_import func_80031080, 0x24
+got_import objAddToGroup, 0x10
+got_import objGetGroup, 0x14
+got_import objNewPlacement, 0x18
+got_import objCreate, 0x1C
+got_import objDrawModel, 0x20
+got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
     .word DFdockpoint_setup
     .word DFdockpoint_control
@@ -52,7 +52,7 @@ glabel DFdockpoint_setup
 /* 0030 */ sw     $a0, 0x20($sp)
 /* 0034 */ sw     $a1, 0x24($sp)
 /* 0038 */ sw     $a2, 0x28($sp)
-/* 003C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0040 */ lw     $a0, 0x20($sp)
 /* 0044 */ addiu  $a1, $zero, 0x17
 /* 0048 */ jalr   $t9
@@ -82,7 +82,7 @@ glabel DFdockpoint_control
 /* 009C */ lb     $t6, 0x19($v1)
 /* 00A0 */ bnel   $t6, $zero, .L15C
 /* 00A4 */ lw     $ra, 0x24($sp)
-/* 00A8 */ lw     $t9, GOT_func_800311E4($gp)
+/* 00A8 */ lw     $t9, GOT_objGetGroup($gp)
 /* 00AC */ addiu  $a0, $zero, 0xB
 /* 00B0 */ addiu  $a1, $sp, 0x2C
 /* 00B4 */ jalr   $t9
@@ -92,7 +92,7 @@ glabel DFdockpoint_control
 /* 00C4 */ lw     $v1, 0x34($sp)
 /* 00C8 */ bnel   $t7, $zero, .L15C
 /* 00CC */ lw     $ra, 0x24($sp)
-/* 00D0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 00D0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 00D4 */ addiu  $a0, $zero, 0x24
 /* 00D8 */ addiu  $a1, $zero, 0x22
 /* 00DC */ jalr   $t9
@@ -120,7 +120,7 @@ glabel DFdockpoint_control
 /* 0134 */ swc1   $f8, 0x10($v0)
 /* 0138 */ lb     $t3, 0x18($v1)
 /* 013C */ sb     $t3, 0x18($v0)
-/* 0140 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0140 */ lw     $t9, GOT_objCreate($gp)
 /* 0144 */ lw     $t4, 0x30($s0)
 /* 0148 */ lb     $a2, 0xAC($s0)
 /* 014C */ jalr   $t9
@@ -152,7 +152,7 @@ glabel DFdockpoint_print
 /* 0198 */ lui    $at, 0x3F80
 /* 019C */ beql   $t6, $zero, .L1C0
 /* 01A0 */ lw     $ra, 0x24($sp)
-/* 01A4 */ lw     $t9, GOT_func_80035000($gp)
+/* 01A4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01A8 */ mtc1   $at, $f18
 /* 01AC */ sw     $t7, 0x10($sp)
 /* 01B0 */ jalr   $t9
@@ -173,7 +173,7 @@ glabel DFdockpoint_free
 /* 01DC */ sw     $ra, 0x1C($sp)
 /* 01E0 */ sw     $gp, 0x18($sp)
 /* 01E4 */ sw     $a1, 0x24($sp)
-/* 01E8 */ lw     $t9, GOT_func_80031080($gp)
+/* 01E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 01EC */ addiu  $a1, $zero, 0x17
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop

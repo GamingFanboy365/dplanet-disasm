@@ -5,9 +5,9 @@
 dll_header 4, 1, 0
 dll_ctor   dll98_ctor
 dll_dtor   dll98_dtor
-dll_export dll98_func_18  # 0
-dll_export dll98_func_68  # 1
-dll_export dll98_func_1A8  # 2
+dll_export cam98Start  # 0
+dll_export cam98Update  # 1
+dll_export cam98End  # 2
 dll_export dll98_func_1E8  # 3
 dll_header_end
 
@@ -15,14 +15,14 @@ dll_got
 got_import mmAlloc, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
-got_import func_800037D8, 0x1C
+got_import camGetActive, 0x1C
 got_import arctan2f, 0x20
 got_import D_8008C950, 0x24
 got_import mmFree, 0x28
 dll_gp_relocs
-    .word dll98_func_18
-    .word dll98_func_68
-    .word dll98_func_1A8
+    .word cam98Start
+    .word cam98Update
+    .word cam98End
 dll_data_relocs
 dll_got_end
 
@@ -38,8 +38,9 @@ glabel dll98_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Allocates the record.
 # export 0
-glabel dll98_func_18
+glabel cam98Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -61,8 +62,9 @@ glabel dll98_func_18
 /* 0060 */ jr     $ra
 /* 0064 */ addiu  $sp, $sp, 0x20
 
+# Per frame: 13 units in front of the player, 20 up.
 # export 1
-glabel dll98_func_68
+glabel cam98Update
 /* 0068 */ lui    $gp, 0x0
 /* 006C */ ori    $gp, $gp, 0x0
 /* 0070 */ nop
@@ -102,7 +104,7 @@ glabel dll98_func_68
 /* 00F8 */ lwc1   $f8, 0x10($s0)
 /* 00FC */ add.s  $f16, $f8, $f10
 /* 0100 */ swc1   $f16, 0x10($s1)
-/* 0104 */ lw     $t9, GOT_func_800037D8($gp)
+/* 0104 */ lw     $t9, GOT_camGetActive($gp)
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x20($sp)
@@ -147,8 +149,9 @@ glabel dll98_func_68
 /* 01A0 */ jr     $ra
 /* 01A4 */ addiu  $sp, $sp, 0x28
 
+# Frees the record.
 # export 2
-glabel dll98_func_1A8
+glabel cam98End
 /* 01A8 */ lui    $gp, 0x0
 /* 01AC */ ori    $gp, $gp, 0x0
 /* 01B0 */ nop

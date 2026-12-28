@@ -19,17 +19,17 @@ dll_export PerchObject_func_460  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
 got_import func_8002394C, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001625C, 0x20
-got_import func_800162C8, 0x24
+got_import objGetPlayer, 0x1C
+got_import vec3fDistanceSquared, 0x20
+got_import vec3fDistanceSquaredXZ, 0x24
 got_import gDLL_hud, 0x28
-got_import func_80014670, 0x2C
-got_import func_80035000, 0x30
-got_import func_80031080, 0x34
-got_import func_800147EC, 0x38
+got_import bitTableSet, 0x2C
+got_import objDrawModel, 0x30
+got_import objRemoveFromGroup, 0x34
+got_import bitTableGet, 0x38
 dll_gp_relocs
     .word PerchObject_setup
     .word PerchObject_control
@@ -66,7 +66,7 @@ glabel PerchObject_setup
 /* 0038 */ lw     $v0, 0xB8($a0)
 /* 003C */ addiu  $a1, $zero, 0x30
 /* 0040 */ sb     $zero, 0x0($v0)
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ sw     $a0, 0x20($sp)
 /* 004C */ jalr   $t9
 /* 0050 */ nop
@@ -123,7 +123,7 @@ glabel PerchObject_control
 /* 0108 */ lw     $v1, 0x2C($sp)
 /* 010C */ beqz   $v0, .L24C
 /* 0110 */ sw     $v0, 0x24($sp)
-/* 0114 */ lw     $t9, GOT_func_80023914($gp)
+/* 0114 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0118 */ sw     $v1, 0x2C($sp)
 /* 011C */ jalr   $t9
 /* 0120 */ nop
@@ -134,7 +134,7 @@ glabel PerchObject_control
 /* 0134 */ or     $a2, $v0, $zero
 /* 0138 */ beqz   $t1, .L198
 /* 013C */ nop
-/* 0140 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0140 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0144 */ lw     $a1, 0x4($v1)
 /* 0148 */ addiu  $a0, $v0, 0x18
 /* 014C */ jalr   $t9
@@ -158,7 +158,7 @@ glabel PerchObject_control
 /* 0190 */ b      .L1EC
 /* 0194 */ or     $v1, $t4, $zero
 .L198:
-/* 0198 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0198 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 019C */ lw     $a1, 0x4($v1)
 /* 01A0 */ addiu  $a0, $a2, 0x18
 /* 01A4 */ jalr   $t9
@@ -199,7 +199,7 @@ glabel PerchObject_control
 /* 0228 */ nop
 /* 022C */ beqz   $v0, .L24C
 /* 0230 */ lw     $gp, 0x18($sp)
-/* 0234 */ lw     $t9, GOT_func_80014670($gp)
+/* 0234 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0238 */ lw     $t2, 0x28($sp)
 /* 023C */ addiu  $a0, $zero, 0x46E
 /* 0240 */ jalr   $t9
@@ -231,7 +231,7 @@ glabel PerchObject_print
 /* 0288 */ lui    $at, 0x3F80
 /* 028C */ beql   $t6, $zero, .L2B0
 /* 0290 */ lw     $ra, 0x24($sp)
-/* 0294 */ lw     $t9, GOT_func_80035000($gp)
+/* 0294 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0298 */ mtc1   $at, $f18
 /* 029C */ sw     $t7, 0x10($sp)
 /* 02A0 */ jalr   $t9
@@ -252,7 +252,7 @@ glabel PerchObject_free
 /* 02CC */ sw     $ra, 0x1C($sp)
 /* 02D0 */ sw     $gp, 0x18($sp)
 /* 02D4 */ sw     $a1, 0x24($sp)
-/* 02D8 */ lw     $t9, GOT_func_80031080($gp)
+/* 02D8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 02DC */ addiu  $a1, $zero, 0x30
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
@@ -294,7 +294,7 @@ glabel PerchObject_func_320
 /* 0350 */ lh     $a0, 0x32($t6)
 /* 0354 */ beql   $a0, $at, .L374
 /* 0358 */ addiu  $v1, $zero, 0x1
-/* 035C */ lw     $t9, GOT_func_80014670($gp)
+/* 035C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0360 */ addiu  $a1, $zero, 0x1
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
@@ -346,7 +346,7 @@ glabel PerchObject_func_3A0
 /* 0404 */ b      .L450
 /* 0408 */ nop
 .L40C:
-/* 040C */ lw     $t9, GOT_func_800147EC($gp)
+/* 040C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0410 */ lw     $t6, 0x4($a2)
 /* 0414 */ jalr   $t9
 /* 0418 */ lh     $a0, 0x32($t6)
@@ -403,14 +403,14 @@ glabel PerchObject_func_470
 /* 04C0 */ sw     $t7, 0x20($sp)
 /* 04C4 */ beqz   $v0, .L588
 /* 04C8 */ lw     $gp, 0x18($sp)
-/* 04CC */ lw     $t9, GOT_func_80023914($gp)
+/* 04CC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04D0 */ sw     $v0, 0x28($sp)
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ lw     $gp, 0x18($sp)
 /* 04E0 */ lw     $t8, 0x24($sp)
 /* 04E4 */ addiu  $a0, $v0, 0x18
-/* 04E8 */ lw     $t9, GOT_func_8001625C($gp)
+/* 04E8 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 04EC */ lw     $a1, 0x4($t8)
 /* 04F0 */ jalr   $t9
 /* 04F4 */ addiu  $a1, $a1, 0x8
@@ -444,7 +444,7 @@ glabel PerchObject_func_470
 /* 0564 */ nop
 /* 0568 */ beqz   $v0, .L588
 /* 056C */ lw     $gp, 0x18($sp)
-/* 0570 */ lw     $t9, GOT_func_80014670($gp)
+/* 0570 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0574 */ lw     $t5, 0x20($sp)
 /* 0578 */ addiu  $a0, $zero, 0x46E
 /* 057C */ jalr   $t9

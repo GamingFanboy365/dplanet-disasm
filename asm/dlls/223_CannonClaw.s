@@ -16,14 +16,14 @@ dll_header_end
 
 dll_got
 got_import func_8002394C, 0x10
-got_import func_80023D30, 0x14
+got_import objSetAnim, 0x14
 got_import D_8008C958, 0x18
-got_import func_80024108, 0x1C
-got_import func_80025F40, 0x20
-got_import func_80014670, 0x24
-got_import func_800147EC, 0x28
+got_import objAdvanceAnim, 0x1C
+got_import objGetHit, 0x20
+got_import bitTableSet, 0x24
+got_import bitTableGet, 0x28
 got_import func_800267A4, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word CannonClaw_setup
     .word CannonClaw_control
@@ -83,14 +83,14 @@ glabel CannonClaw_control
 /* 0094 */ or     $a0, $s0, $zero
 /* 0098 */ beq    $t7, $at, .LB8
 /* 009C */ nop
-/* 00A0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 00A0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 00A4 */ addiu  $a1, $zero, 0x208
 /* 00A8 */ addiu  $a2, $zero, 0x0
 /* 00AC */ jalr   $t9
 /* 00B0 */ or     $a3, $zero, $zero
 /* 00B4 */ lw     $gp, 0x18($sp)
 .LB8:
-/* 00B8 */ lw     $t9, GOT_func_80024108($gp)
+/* 00B8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 00BC */ lw     $a2, GOT_D_8008C958($gp)
 /* 00C0 */ lui    $a1, 0x3BA3
 /* 00C4 */ ori    $a1, $a1, 0xD70A
@@ -101,7 +101,7 @@ glabel CannonClaw_control
 /* 00D8 */ lw     $gp, 0x18($sp)
 /* 00DC */ or     $a0, $s0, $zero
 /* 00E0 */ or     $a1, $zero, $zero
-/* 00E4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 00E4 */ lw     $t9, GOT_objGetHit($gp)
 /* 00E8 */ or     $a2, $zero, $zero
 /* 00EC */ or     $a3, $zero, $zero
 /* 00F0 */ jalr   $t9
@@ -111,7 +111,7 @@ glabel CannonClaw_control
 /* 0100 */ lw     $v0, 0x30($s0)
 /* 0104 */ beqz   $v0, .L148
 /* 0108 */ nop
-/* 010C */ lw     $t9, GOT_func_80014670($gp)
+/* 010C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0110 */ lw     $v1, 0x4C($v0)
 /* 0114 */ addiu  $a1, $zero, 0x1
 /* 0118 */ jalr   $t9
@@ -138,7 +138,7 @@ glabel CannonClaw_control
 /* 0164 */ lw     $v0, 0x30($s0)
 /* 0168 */ beql   $v0, $zero, .L1A4
 /* 016C */ lw     $ra, 0x1C($sp)
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ lw     $v1, 0x4C($v0)
 /* 0178 */ jalr   $t9
 /* 017C */ lh     $a0, 0x1A($v1)
@@ -201,7 +201,7 @@ glabel CannonClaw_print
 /* 0238 */ lui    $at, 0x3F80
 /* 023C */ bnel   $t7, $zero, .L260
 /* 0240 */ lw     $ra, 0x24($sp)
-/* 0244 */ lw     $t9, GOT_func_80035000($gp)
+/* 0244 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0248 */ mtc1   $at, $f18
 /* 024C */ sw     $t8, 0x10($sp)
 /* 0250 */ jalr   $t9

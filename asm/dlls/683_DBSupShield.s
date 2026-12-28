@@ -15,8 +15,8 @@ dll_export DBSupShield_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026940, 0x10
-got_import func_80025F40, 0x14
+got_import objSetHitRadius, 0x10
+got_import objGetHit, 0x14
 dll_gp_relocs
     .word DBSupShield_setup
     .word DBSupShield_update
@@ -47,7 +47,7 @@ glabel DBSupShield_setup
 /* 0034 */ lh     $a2, 0x1A($a1)
 /* 0038 */ beql   $a2, $zero, .L5C
 /* 003C */ lw     $ra, 0x1C($sp)
-/* 0040 */ lw     $t9, GOT_func_80026940($gp)
+/* 0040 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0044 */ sll    $a1, $a2, 16
 /* 0048 */ sra    $t6, $a1, 16
 /* 004C */ jalr   $t9
@@ -73,7 +73,7 @@ glabel DBSupShield_update
 /* 0080 */ addiu  $sp, $sp, -0x28
 /* 0084 */ sw     $ra, 0x1C($sp)
 /* 0088 */ sw     $gp, 0x18($sp)
-/* 008C */ lw     $t9, GOT_func_80025F40($gp)
+/* 008C */ lw     $t9, GOT_objGetHit($gp)
 /* 0090 */ addiu  $a1, $sp, 0x20
 /* 0094 */ or     $a2, $zero, $zero
 /* 0098 */ jalr   $t9

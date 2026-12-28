@@ -16,27 +16,27 @@ dll_header_end
 
 dll_got
 got_import gDLL_curves, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import func_800267A4, 0x18
-got_import func_8002674C, 0x1C
+got_import objHitsOn, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80026128, 0x24
+got_import objSetAttack, 0x24
 got_import arctan2f, 0x28
-got_import func_800053B0, 0x2C
-got_import func_80035000, 0x30
-got_import func_800348A0, 0x34
+got_import curveMoveAdvance, 0x2C
+got_import objDrawModel, 0x30
+got_import objFindTexture, 0x34
 got_import mathRnd, 0x38
-got_import func_800013BC, 0x3C
-got_import func_80023914, 0x40
-got_import func_80016298, 0x44
-got_import func_80003B70, 0x48
+got_import camEnableShakeOffset, 0x3C
+got_import objGetPlayer, 0x40
+got_import vec3fDistanceXZ, 0x44
+got_import camSetShake, 0x48
 got_import gDLL_partfx, 0x4C
 got_import func_80060B20, 0x50
-got_import func_80014670, 0x54
-got_import func_80023A18, 0x58
+got_import bitTableSet, 0x54
+got_import objSetModelNo, 0x58
 got_import func_800269CC, 0x5C
-got_import func_80026940, 0x60
-got_import func_800267C4, 0x64
+got_import objSetHitRadius, 0x60
+got_import objHitsClearFlag40, 0x64
 got_import func_80026160, 0x68
 dll_gp_relocs
     .word DR_CaveIn_setup
@@ -108,7 +108,7 @@ glabel DR_CaveIn_setup
 /* 00B8 */ cvt.s.w $f6, $f4
 /* 00BC */ div.s  $f10, $f6, $f8
 /* 00C0 */ swc1   $f10, 0x108($s1)
-/* 00C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C8 */ lh     $a0, 0x1E($v1)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
@@ -161,7 +161,7 @@ glabel DR_CaveIn_control
 /* 0178 */ b      .L3A0
 /* 017C */ lw     $ra, 0x34($sp)
 .L180:
-/* 0180 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0180 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0184 */ lh     $a0, 0x20($v1)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
@@ -173,7 +173,7 @@ glabel DR_CaveIn_control
 /* 01A4 */ or     $a0, $s0, $zero
 /* 01A8 */ andi   $t8, $t7, 0xBFFF
 /* 01AC */ sh     $t8, 0x6($s0)
-/* 01B0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 01B0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 01B4 */ jalr   $t9
 /* 01B8 */ nop
 /* 01BC */ lw     $gp, 0x30($sp)
@@ -207,7 +207,7 @@ glabel DR_CaveIn_control
 /* 022C */ b      .L39C
 /* 0230 */ lw     $gp, 0x30($sp)
 .L234:
-/* 0234 */ lw     $t9, GOT_func_80026128($gp)
+/* 0234 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0238 */ addiu  $a1, $zero, 0xB
 /* 023C */ addiu  $a2, $zero, 0x1
 /* 0240 */ or     $a3, $zero, $zero
@@ -226,14 +226,14 @@ glabel DR_CaveIn_control
 /* 0274 */ addiu  $at, $zero, 0x1
 /* 0278 */ bnel   $t3, $at, .L2BC
 /* 027C */ lwc1   $f4, 0x68($s1)
-/* 0280 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0280 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0284 */ or     $a0, $s0, $zero
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x30($sp)
 /* 0294 */ addiu  $t4, $zero, -0x8000
 /* 0298 */ sh     $t4, 0x0($s0)
-/* 029C */ lw     $t9, GOT_func_80026128($gp)
+/* 029C */ lw     $t9, GOT_objSetAttack($gp)
 /* 02A0 */ or     $a0, $s0, $zero
 /* 02A4 */ addiu  $a1, $zero, 0x1
 /* 02A8 */ addiu  $a2, $zero, 0x1
@@ -248,7 +248,7 @@ glabel DR_CaveIn_control
 /* 02C8 */ swc1   $f6, 0x10($s0)
 /* 02CC */ lwc1   $f8, 0x70($s1)
 /* 02D0 */ swc1   $f8, 0x14($s0)
-/* 02D4 */ lw     $t9, GOT_func_800053B0($gp)
+/* 02D4 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 02D8 */ lw     $a1, 0x108($s1)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
@@ -333,7 +333,7 @@ glabel DR_CaveIn_print
 /* 03F0 */ sb     $t7, 0x2F($sp)
 /* 03F4 */ sb     $v0, 0x36($a0)
 /* 03F8 */ sb     $v0, 0x37($a0)
-/* 03FC */ lw     $t9, GOT_func_80035000($gp)
+/* 03FC */ lw     $t9, GOT_objDrawModel($gp)
 /* 0400 */ lw     $t8, 0x40($sp)
 /* 0404 */ sw     $a0, 0x30($sp)
 /* 0408 */ swc1   $f4, 0x14($sp)
@@ -432,7 +432,7 @@ glabel DR_CaveIn_func_528
 /* 053C */ sw     $gp, 0x18($sp)
 /* 0540 */ sw     $a2, 0x28($sp)
 /* 0544 */ or     $a3, $a1, $zero
-/* 0548 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0548 */ lw     $t9, GOT_objFindTexture($gp)
 /* 054C */ addiu  $a1, $a3, -0x1
 /* 0550 */ or     $a2, $zero, $zero
 /* 0554 */ jalr   $t9
@@ -470,16 +470,16 @@ glabel DR_CaveIn_func_598
 /* 05C4 */ nop
 /* 05C8 */ bnez   $v0, .L67C
 /* 05CC */ lw     $gp, 0x18($sp)
-/* 05D0 */ lw     $t9, GOT_func_800013BC($gp)
+/* 05D0 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 05D4 */ jalr   $t9
 /* 05D8 */ nop
 /* 05DC */ lw     $gp, 0x18($sp)
-/* 05E0 */ lw     $t9, GOT_func_80023914($gp)
+/* 05E0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ beqz   $v0, .L67C
 /* 05F0 */ lw     $gp, 0x18($sp)
-/* 05F4 */ lw     $t9, GOT_func_80016298($gp)
+/* 05F4 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 05F8 */ lw     $a1, 0x20($sp)
 /* 05FC */ addiu  $a0, $v0, 0x18
 /* 0600 */ jalr   $t9
@@ -510,7 +510,7 @@ glabel DR_CaveIn_func_598
 /* 0664 */ mul.s  $f12, $f14, $f18
 /* 0668 */ nop
 .L66C:
-/* 066C */ lw     $t9, GOT_func_80003B70($gp)
+/* 066C */ lw     $t9, GOT_camSetShake($gp)
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
 /* 0678 */ lw     $gp, 0x18($sp)
@@ -727,7 +727,7 @@ glabel DR_CaveIn_func_970
 /* 0988 */ sw     $ra, 0x24($sp)
 /* 098C */ sw     $gp, 0x20($sp)
 /* 0990 */ sw     $s1, 0x1C($sp)
-/* 0994 */ lw     $t9, GOT_func_80014670($gp)
+/* 0994 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0998 */ lw     $v0, 0x4C($s0)
 /* 099C */ lw     $s1, 0xB8($s0)
 /* 09A0 */ addiu  $a1, $zero, 0x1
@@ -761,7 +761,7 @@ glabel DR_CaveIn_func_970
 /* 0A10 */ lw     $gp, 0x20($sp)
 /* 0A14 */ or     $a0, $s0, $zero
 /* 0A18 */ addiu  $a1, $zero, 0x1
-/* 0A1C */ lw     $t9, GOT_func_80023A18($gp)
+/* 0A1C */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0A20 */ jalr   $t9
 /* 0A24 */ nop
 /* 0A28 */ lw     $gp, 0x20($sp)
@@ -774,12 +774,12 @@ glabel DR_CaveIn_func_970
 /* 0A44 */ lw     $gp, 0x20($sp)
 /* 0A48 */ or     $a0, $s0, $zero
 /* 0A4C */ or     $a1, $zero, $zero
-/* 0A50 */ lw     $t9, GOT_func_80026940($gp)
+/* 0A50 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
 /* 0A5C */ lw     $gp, 0x20($sp)
 /* 0A60 */ or     $a0, $s0, $zero
-/* 0A64 */ lw     $t9, GOT_func_800267C4($gp)
+/* 0A64 */ lw     $t9, GOT_objHitsClearFlag40($gp)
 /* 0A68 */ jalr   $t9
 /* 0A6C */ nop
 /* 0A70 */ lw     $gp, 0x20($sp)
@@ -805,7 +805,7 @@ glabel DR_CaveIn_func_970
 /* 0AC0 */ nop
 /* 0AC4 */ lw     $gp, 0x20($sp)
 /* 0AC8 */ or     $a0, $s0, $zero
-/* 0ACC */ lw     $t9, GOT_func_800267C4($gp)
+/* 0ACC */ lw     $t9, GOT_objHitsClearFlag40($gp)
 /* 0AD0 */ jalr   $t9
 /* 0AD4 */ nop
 /* 0AD8 */ lw     $gp, 0x20($sp)

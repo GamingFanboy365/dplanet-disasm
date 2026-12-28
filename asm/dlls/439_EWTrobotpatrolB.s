@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_80035000, 0x14
-got_import func_80022338, 0x18
-got_import func_800233F4, 0x1C
-got_import func_800213EC, 0x20
+got_import objDrawModel, 0x14
+got_import objDelete, 0x18
+got_import objNewPlacement, 0x1C
+got_import objCreate, 0x20
 got_import mathRnd, 0x24
-got_import func_80023914, 0x28
+got_import objGetPlayer, 0x28
 got_import gDLL_curves, 0x2C
 got_import sqrtf, 0x30
 dll_gp_relocs
@@ -127,7 +127,7 @@ glabel EWTrobotpatrolB_print
 /* 0100 */ lui    $at, 0x3F80
 /* 0104 */ beql   $t6, $zero, .L128
 /* 0108 */ lw     $ra, 0x24($sp)
-/* 010C */ lw     $t9, GOT_func_80035000($gp)
+/* 010C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0110 */ mtc1   $at, $f18
 /* 0114 */ sw     $t7, 0x10($sp)
 /* 0118 */ jalr   $t9
@@ -159,7 +159,7 @@ glabel EWTrobotpatrolB_free
 /* 016C */ lw     $a0, 0x0($s1)
 /* 0170 */ beql   $a0, $zero, .L18C
 /* 0174 */ addiu  $s0, $s0, 0x4
-/* 0178 */ lw     $t9, GOT_func_80022338($gp)
+/* 0178 */ lw     $t9, GOT_objDelete($gp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x20($sp)
@@ -215,7 +215,7 @@ glabel EWTrobotpatrolB_func_1D0
 /* 0220 */ bnel   $t7, $zero, .L218
 /* 0224 */ lw     $t7, 0x4($v1)
 .L228:
-/* 0228 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0228 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 022C */ sll    $t8, $v0, 2
 /* 0230 */ addu   $v1, $a2, $t8
 /* 0234 */ sw     $v1, 0x28($sp)
@@ -240,7 +240,7 @@ glabel EWTrobotpatrolB_func_1D0
 /* 0280 */ swc1   $f6, 0xC($v0)
 /* 0284 */ lwc1   $f8, 0x10($t0)
 /* 0288 */ swc1   $f8, 0x10($v0)
-/* 028C */ lw     $t9, GOT_func_800213EC($gp)
+/* 028C */ lw     $t9, GOT_objCreate($gp)
 /* 0290 */ lw     $t4, 0x30($s0)
 /* 0294 */ jalr   $t9
 /* 0298 */ sw     $t4, 0x10($sp)
@@ -395,7 +395,7 @@ glabel EWTrobotpatrolB_func_470
 /* 04B8 */ or     $a1, $a2, $zero
 /* 04BC */ lw     $gp, 0x28($sp)
 /* 04C0 */ or     $s4, $v0, $zero
-/* 04C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 04C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x28($sp)

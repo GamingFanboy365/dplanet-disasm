@@ -23,7 +23,7 @@ has decoders for most of them. "Unknown" and "probably" mean what they say.
   list ends with the end of the data and then -1, so the number of entries is
   the number of values minus 2.
 * **Compression.** u32 unpacked size, *little*-endian; byte 0x09; a raw deflate
-  stream. `func_8003A44C` reads the size from the ROM and `func_8003A4B4`
+  stream. `rzipReadFileSize` reads the size from the ROM and `rzipUnpack`
   unpacks. Files are unpacked in place: the packed data is read to the end of
   the buffer and unpacked to its start.
 * **Loading.** Files are read with these core functions. A file number is a
@@ -32,12 +32,12 @@ has decoders for most of them. "Unknown" and "probably" mean what they say.
 | Function | Purpose |
 |---|---|
 | `queueLoadFile(out, file)` | Whole file into new memory, through the asset thread |
-| `func_80037140(file)`, `func_800371DC(file, dest)` | Whole file, directly |
-| `func_800126E0(dest, file, offset, size)` | Part of a file, through the asset thread |
+| `romLoadFile(file)`, `romLoadFileTo(file, dest)` | Whole file, directly |
+| `queueReadFilePart(dest, file, offset, size)` | Part of a file, through the asset thread |
 | `romReadFilePart(file, dest, offset, size)` | Part of a file, directly |
-| `func_800372C8(file, offset)` | ROM address |
-| `func_80037310(file)` | Size |
-| `func_80012584` | Loads a map block, texture, object or voxel map in the background |
+| `romFileAddress(file, offset)` | ROM address |
+| `romFileSize(file)` | Size |
+| `assetQueueAsync` | Loads a map block, texture, object or voxel map in the background |
 
 ## Code
 
@@ -59,7 +59,7 @@ them by 1-based index. Loaded by `dllInit`.
 ### `OBJECTS.bin` and `OBJECTS.tab`
 
 1,269 object definitions of 176 to 1,424 bytes, not compressed. Loaded by
-`func_80022AA4`, which turns the offsets into pointers. See also
+`objDefLoad`, which turns the offsets into pointers. See also
 [objects](objects.md).
 
 | Offset | Type | Meaning |
@@ -97,11 +97,11 @@ offset, s16 length} until -1. The animation is (bank << 8) | index, see
 ### `OBJINDEX.bin`
 
 1,467 u16: the object id used in maps and sequences → number in `OBJECTS.bin`.
-0xFFFF (198 times) means the object was removed. Loaded by `func_80020550`.
+0xFFFF (198 times) means the object was removed. Loaded by `objInit`.
 
 ### `OBJEVENT.bin`
 
-Events tied to moments of an animation, such as footsteps. `func_800228D0` loads
+Events tied to moments of an animation, such as footsteps. `objLoadEvents` loads
 the part the object definition names (offset 0x20 there), at most 0x50 bytes. A
 part is a list of u16:
 
@@ -110,13 +110,13 @@ part is a list of u16:
 | 9-15 | Event number, 0x7F = none |
 | 0-8 | Time, in 1/512 of the animation |
 
-`func_80024108` compares the times with the position before and after each step
+`objAdvanceAnim` compares the times with the position before and after each step
 and hands the events to the object. Checked: 509 lists in 44 objects, all inside
 the 4,376 bytes. What each event number does is up to the DLL of the object.
 
 ### `OBJHITS.bin`
 
-Which hit spheres are switched on at which moment of an attack. `func_80026AB8`
+Which hit spheres are switched on at which moment of an attack. `objLoadHitEvents`
 loads the part named by the object definition (0x24), at most 300 bytes. One u32
 per step; the step is the progress of the animation × the number of steps.
 
@@ -126,13 +126,13 @@ per step; the step is the progress of the animation × the number of steps.
 | 4-31 | Groups of hit spheres of the object itself |
 
 The group of a sphere is byte 0xD of its record in the [model](#modelsbin-and-modelstab).
-Read by `func_8001A8EC` and `func_80028DCC`. Checked: 165 lists in 28 objects, all
+Read by `modelUpdateHitSpheres` and `hitCheckAttack`. Checked: 165 lists in 28 objects, all
 in range.
 
 ### `WEAPONDATA.bin`
 
 The path of a weapon through an attack, for the trail behind the blade. Only Sabre,
-Krystal and `ClubSharpClaw` have any. `func_800229E8` loads the part named by the
+Krystal and `ClubSharpClaw` have any. `objLoadWeaponData` loads the part named by the
 object definition (0x28), at most 0x400 bytes.
 
 | Offset | Type | Meaning |
@@ -154,13 +154,13 @@ each cell shows one block of geometry.
 ### `MAPS.bin` and `MAPS.tab`
 
 98 maps, not compressed. The table has seven u32 offsets per map, one per part.
-Loaded by `func_80045910`.
+Loaded by `mapLoadRecords`.
 
 | Part | Contents |
 |---|---|
 | 0 | Header, 0x38 bytes |
 | 1 | Grid: one u32 per cell |
-| 2, 3 | Visibility: 8 bytes per cell each. Two versions; `func_80047404` picks one |
+| 2, 3 | Visibility: 8 bytes per cell each. Two versions; `trackGetBlockLinks` picks one |
 | 4 | Object list |
 | 5 | Visibility of the other layers: 16 bytes per group |
 | 6 | Padding; not used by the loader |
@@ -210,7 +210,7 @@ in `OBJINDEX.bin`. The size of the object list in the header is wrong in seven m
 
 ### `MAPINFO.bin`
 
-98 records of 32 bytes. Read by `func_80048054` and `func_800483BC`.
+98 records of 32 bytes. Read by `mapFindStart` and `mapReadType`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -222,7 +222,7 @@ in `OBJINDEX.bin`. The size of the object list in the header is wrong in seven m
 ### `globalma.bin`
 
 Where the maps lie in the world. 48 records of six s16 and one end record. Loaded
-by `func_8004676C`.
+by `mapInitWorld`.
 
 | Offset | Meaning |
 |---|---|
@@ -235,12 +235,12 @@ by `func_8004676C`.
 
 55 u16: first block of each track group, then 0xFFFF. The last value, 1102, is the
 number of blocks. Block = value of the group + block within the group
-(`func_80046428`).
+(`mapOpenAt`).
 
 ### `BLOCKS.bin` and `BLOCKS.tab`
 
 1,102 pieces of landscape of 640 × 640 units. An entry is a u32 with the memory
-needed and then compressed data. Loaded by `func_80048724`.
+needed and then compressed data. Loaded by `blockLoad`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -292,7 +292,7 @@ shape, and the lowest and highest y are right.
 
 Invisible walls and edges on the ground, 8,235 lines. The table has an entry for
 each of the 1,102 blocks; 653 blocks have lines. Loaded with the block by
-`func_80049870`; `func_800591EC` collects the lines around the player.
+`blockLoadHitLines`; `hitLinesRebuild` collects the lines around the player.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -311,12 +311,12 @@ An entry is padded to 8 bytes. What the types do is not worked out.
 
 The same 20-byte lines for objects, such as doors and platforms that can be climbed.
 40 entries, 5 of them empty, 323 lines. The object definition (0x78) names the entry.
-Loaded by `func_80022D00`.
+Loaded by `modLinesLoad`.
 
 ### `VOXMAP.bin` and `VOXMAP.tab`
 
 Where enemies and other characters can go. 1,102 entries, one per block; 416 are
-filled. Compressed. Loaded by `func_80007468`, read by `func_80008048`. A cell is 10
+filled. Compressed. Loaded by `voxLoadMap`, read by `voxLineOfSight`. A cell is 10
 × 10 × 10 units, so a layer of a block has 64 × 64 cells.
 
 | Offset | Type | Meaning |
@@ -342,7 +342,7 @@ layers and set bits. Entry 37 unpacks to 26,327 bytes. The loader refuses anythi
 ### `WARPTAB.bin`
 
 96 records of 16 bytes: f32 x, y, z; s32 layer (-2 to 2). 54 are filled.
-`func_8004D1D4` reads one, `func_8004D328` moves the player there. Triggers and
+`mapWarp` reads one, `mapWarpUpdate` moves the player there. Triggers and
 sequences start warps. Checked against the world grid: all but numbers 0 and 68 end
 up inside a map.
 
@@ -369,7 +369,7 @@ one set of 11 rows. No code loads either file, so the use is concluded from the 
 ### `TEX0.bin` and `TEX0.tab`
 
 1,045 textures (1,699 frames) for the interface, fonts and effects. Loaded by
-`func_8003CDA8`; the tables are read by `func_8003CC90`.
+`texLoadActual`; the tables are read by `texInit`.
 
 The top byte of a value in the table is the number of frames, the rest the offset. An
 entry with one frame is just compressed data. An entry with *n* > 1 frames starts with
@@ -418,7 +418,7 @@ blocks name them by number.
 
 1,415 u16 and 0xFFFF: texture id used by code → number in `TEX0.bin`. Bit 15 would
 select `TEX1.bin`, but no entry has it. 413 entries are 0; the other 1,002 differ. A
-negative id passed to `func_8003CDA8` skips this table.
+negative id passed to `texLoadActual` skips this table.
 
 ### `FONTS.bin`
 
@@ -448,7 +448,7 @@ Checked: all characters lie inside their texture, except `^ _ { | } ~` in
 ### `SCREENS.bin` and `SCREENS.tab`
 
 Two full pictures, not compressed: the title cards "Sabre's Adventure..." and
-"Krystal's Adventure...". Loaded by the screen DLL (`screen_func_48`).
+"Krystal's Adventure...". Loaded by the screen DLL (`screenLoad`).
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -462,7 +462,7 @@ Two full pictures, not compressed: the title cards "Sabre's Adventure..." and
 
 1,028 models. An entry has 8 bytes in front of the compressed data: s16 number of
 animations, s16 size of the largest one, s16 1 = stream the animations instead of loading
-all of them (39 models), s16 0. Loaded by `func_80017D5C`.
+all of them (39 models), s16 0. Loaded by `modelLoadActual`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -528,7 +528,7 @@ Other records:
 | Morph targets | s16 number of points, s16 offset of the moves, s16 number of targets, u16[] points (record numbers in the lighting data) and 0xFFFF; then per target one u32 per point: signed 10-bit moves, x in the lowest bits, then y and z |
 | Display list change | u32[2] normal command, u32[2] see-through command, s16 command number |
 
-The display list uses texture numbers instead of addresses; `func_800186CC` puts the
+The display list uses texture numbers instead of addresses; `modelLinkTextures` puts the
 addresses in. Vertices are addressed through segment 5, matrices through segment 3.
 
 Checked in all 1,028 models: every part has the size its count asks for, the display
@@ -540,19 +540,19 @@ vertex slots that nothing was loaded into.
 ### `MODELIND.bin`
 
 1,418 u16 and 0xFFFF: model id → number in `MODELS.bin`. All 1,028 models are listed. 391
-entries are 0. `func_80017D5C` uses it for ids from 0 up; a negative id is a `MODELS.bin`
+entries are 0. `modelLoadActual` uses it for ids from 0 up; a negative id is a `MODELS.bin`
 number with the sign changed. Objects are loaded that second way (0x8002171C, 0x80021784),
 so only DLL 325, which asks for a model by id, needs this table.
 
 ### `MODANIM.bin` and `MODANIM.tab`
 
 The animations of each model. The table has 1,029 u16 offsets, without an end mark. The
-data are s16 numbers in `ANIM.bin`; -1 starts a new bank. Loaded by `func_80018C98`. 188
+data are s16 numbers in `ANIM.bin`; -1 starts a new bank. Loaded by `modelLoadAnimTable`. 188
 models have animations.
 
 ### `ANIM.bin` and `ANIM.tab`
 
-2,295 animations, not compressed. Loaded by `func_80019164`, decoded by `func_8001BCF0`.
+2,295 animations, not compressed. Loaded by `animLoadActual`, decoded by `func_8001BCF0`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -581,7 +581,7 @@ bits of all channels, rounded up, give the size of a frame.
 
 Which track of an animation moves which joint. The table has one u32 offset per model. An
 entry has one row per animation of the model: one byte per joint, the number of the track,
-padded to 8 bytes. Loaded by `func_80018C98` and `func_80019164`. Checked: for all models the
+padded to 8 bytes. Loaded by `modelLoadAnimTable` and `animLoadActual`. Checked: for all models the
 size is animations × padded joints, and all 5,440 rows name tracks that exist.
 
 ## Cutscenes
@@ -592,7 +592,7 @@ Run by the animation DLL (3, `animseq`).
 
 1,104 sequences, 238 of them empty. The table holds u16 offsets in units of 8 bytes, ended
 by 0xFFFF. A sequence is a list of up to 15 actors; 3,089 in all. Loaded by
-`animseq_func_8900`.
+`animseqPlay`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -605,14 +605,14 @@ Checked: all ids exist, and the 44 placement numbers all belong to placed object
 ### `OBJSEQ2CURVE.tab`
 
 2,048 u16 and 0xFFFF: number of the first curve of each sequence. Actor *k* uses curve
-first + *k* (`animseq_func_7974`). Only the first 1,104 belong to sequences. In 67 sequences
+first + *k* (`animseqLoadActor`). Only the first 1,104 belong to sequences. In 67 sequences
 the next one starts too early for the number of actors.
 
 ### `ANIMCURVES.bin` and `ANIMCURVES.tab`
 
 What each actor does. The table has 7,802 records {u16 size, u16 number of commands, u32
 offset}, ended by -1. The first 4,026 belong to sequences; the remaining 3,776 are 944
-copies of the same four template curves. Loaded by `animseq_func_7974`.
+copies of the same four template curves. Loaded by `animseqLoadActor`.
 
 A curve starts with commands of 4 bytes: u8 command, u8 frames until the next command, s16
 value.
@@ -661,7 +661,7 @@ Four files with numbered records. Triggers, sequences and object DLLs start them
 
 ### `MUSICACTIONS.bin`
 
-512 records of 32 bytes, 256 filled. Action *n* is record *n* - 1. Read by `amseq_func_930`.
+512 records of 32 bytes, 256 filled. Action *n* is record *n* - 1. Read by `amSeqPlay`.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -681,7 +681,7 @@ The rest is 0. The exact roles of the masks at 0x16 and 0x18 are not proven.
 ### `CAMACTIONS.bin`
 
 128 records of 16 bytes, 99 filled. Action *n* is record *n* - 1. Read by
-`camcontrol_func_804`.
+`camcontrolLoadAction`.
 
 | Offset | Type | Type 0 (96 records, DLL 84) | Type 1 (3 records, DLL 93) |
 |---|---|---|---|
@@ -698,8 +698,8 @@ The rest is 0. The exact roles of the masks at 0x16 and 0x18 are not proven.
 
 ### `LACTIONS.bin`
 
-Light actions: 1,024 records of 0x28 bytes, 605 filled. Read by `func_80000450`,
-`func_80000608`, the effects DLL and seven objects.
+Light actions: 1,024 records of 0x28 bytes, 605 filled. Read by `envLightFxStart`,
+`envLightFxStartForced`, the effects DLL and seven objects.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -721,7 +721,7 @@ The other bytes are 0 or unknown. Checked: the number at 0x0E is right in all 60
 ### `ENVFXACT.bin`
 
 Sky, clouds, fog and weather: 1,024 records of 0x60 bytes, 445 filled. Read by
-`func_80000860` and `func_800009C8`, which pass the record to the DLL for its kind.
+`envFxActionStart` and `envFxActionStartNoFade`, which pass the record to the DLL for its kind.
 
 | Kind (0x5C) | Records | DLL |
 |---:|---:|---|
@@ -750,7 +750,7 @@ right in all 445 records.
 
 ### `AUDIO.bin` and `AUDIO.tab`
 
-25 parts, loaded by `func_80011720`, the music DLL (`amseq_ctor`) and the sound DLL
+25 parts, loaded by `amInit`, the music DLL (`amseq_ctor`) and the sound DLL
 (`amsfx_ctor`).
 
 | Part | Contents |
@@ -761,7 +761,7 @@ right in all 445 records.
 | 3-23 | 21 reverb settings of 0x18C bytes: s32 number of sections, s32 length, then 8 s32 per section, as in the N64 audio library |
 | 24 | u32 4, the reverb setting to use |
 
-Sound *n* is record *n* - 1 (`amsfx_func_DE8`):
+Sound *n* is record *n* - 1 (`amSfxGetDef`):
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -809,7 +809,7 @@ padding.
 file, and there is no end mark. Each recording is a run of plain MPEG layer III frames,
 22,050 Hz, mono, 24 kbit/s (997 recordings) or 40 kbit/s (36), then 8 or 10 bytes of 0xFF.
 One of the 24 kbit/s recordings, 512, is different: MPEG 2.5, 11,025 Hz, joint stereo. Played
-by `func_80012464`, decoded on the RSP. All together 79 minutes. Checked: the frames of every
+by `mpegPlayTrack`, decoded on the RSP. All together 79 minutes. Checked: the frames of every
 recording end exactly at the filling.
 
 ## Text and game state
@@ -834,7 +834,7 @@ Japanese has none. Checked: the sizes of all languages add up to the size of the
 ### `BITTABLE.bin`
 
 2,336 game flags: small numbers in the save data that remember what has happened. Loaded by
-`func_80014614`; `func_800147EC` reads a flag and `func_80014670` sets it.
+`bitTableInit`; `bitTableGet` reads a flag and `bitTableSet` sets it.
 
 | Offset | Type | Meaning |
 |---|---|---|
@@ -855,7 +855,7 @@ Japanese has none. Checked: the sizes of all languages add up to the size of the
 ### `SAVEGAME.bin` and `SAVEGAME.tab`
 
 One ready-made save of 0x1800 bytes; the table is 0, 0x1800, -1 and is not loaded.
-`gameplay_func_3E4` uses it for save slots from 4 up. Real saves go to flash memory in the same
+`gameplayLoadSlot` uses it for save slots from 4 up. Real saves go to flash memory in the same
 layout. Known parts:
 
 | Offset | Meaning |
@@ -878,6 +878,6 @@ hand it gives the stored value. The parts not listed are not worked out.
 
 | File | State |
 |---|---|
-| TABLES.bin, TABLES.tab | The container is clear: 15 tables of 32-bit words; the offsets count words. Loaded by `func_80020550`, read with `func_800213A0`. Table 14 is a list of 58 scrolling textures (0x8000 + `TEX1.bin` number, 0 = none). Table 2 is an empty texture list that one trigger uses. For the other 13 no reader was found: 0, 3 and 4 are lists of numbers up to 5,220, 6 and 7 hold 32 floats each, 11 holds pairs of floats, the rest bytes or halfwords |
-| VOXOBJ.bin, VOXOBJ.tab | Empty; the table is 0, -1. The loader `func_80007620` expects the format of `VOXMAP.bin`, for objects |
+| TABLES.bin, TABLES.tab | The container is clear: 15 tables of 32-bit words; the offsets count words. Loaded by `objInit`, read with `mapSetupGetList`. Table 14 is a list of 58 scrolling textures (0x8000 + `TEX1.bin` number, 0 = none). Table 2 is an empty texture list that one trigger uses. For the other 13 no reader was found: 0, 3 and 4 are lists of numbers up to 5,220, 6 and 7 hold 32 floats each, 11 holds pairs of floats, the rest bytes or halfwords |
+| VOXOBJ.bin, VOXOBJ.tab | Empty; the table is 0, -1. The loader `voxLoadObjectMap` expects the format of `VOXMAP.bin`, for objects |
 | CACHEFON.bin, CACHEFON2.bin | Empty, 0 bytes, never loaded |

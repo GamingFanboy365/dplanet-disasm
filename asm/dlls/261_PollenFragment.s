@@ -19,14 +19,14 @@ got_import func_800267A4, 0x10
 got_import mathRnd, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80022338, 0x20
+got_import objDelete, 0x20
 got_import D_8008C958, 0x24
-got_import func_800239C0, 0x28
-got_import func_80026128, 0x2C
-got_import func_80026940, 0x30
-got_import func_8002674C, 0x34
+got_import objMove, 0x28
+got_import objSetAttack, 0x2C
+got_import objSetHitRadius, 0x30
+got_import objHitsOn, 0x34
 got_import gDLL_partfx, 0x38
-got_import func_80035000, 0x3C
+got_import objDrawModel, 0x3C
 got_import func_800013D0, 0x40
 dll_gp_relocs
     .word PollenFragment_setup
@@ -137,7 +137,7 @@ glabel PollenFragment_control
 /* 0158 */ sb     $t8, 0x36($s0)
 .L15C:
 /* 015C */ sb     $zero, 0x36($s0)
-/* 0160 */ lw     $t9, GOT_func_80022338($gp)
+/* 0160 */ lw     $t9, GOT_objDelete($gp)
 /* 0164 */ or     $a0, $s0, $zero
 /* 0168 */ jalr   $t9
 /* 016C */ nop
@@ -183,7 +183,7 @@ glabel PollenFragment_control
 /* 0204 */ lwc1   $f6, 0x28($s0)
 /* 0208 */ lw     $at, GOT_D_8008C958($gp)
 /* 020C */ lwc1   $f8, 0x2C($s0)
-/* 0210 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0210 */ lw     $t9, GOT_objMove($gp)
 /* 0214 */ lwc1   $f0, 0x0($at)
 /* 0218 */ or     $a0, $s0, $zero
 /* 021C */ mul.s  $f4, $f18, $f0
@@ -199,7 +199,7 @@ glabel PollenFragment_control
 /* 0244 */ lw     $gp, 0x20($sp)
 /* 0248 */ or     $a0, $s0, $zero
 /* 024C */ addiu  $a1, $zero, 0x15
-/* 0250 */ lw     $t9, GOT_func_80026128($gp)
+/* 0250 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0254 */ addiu  $a2, $zero, 0x1
 /* 0258 */ or     $a3, $zero, $zero
 /* 025C */ jalr   $t9
@@ -207,12 +207,12 @@ glabel PollenFragment_control
 /* 0264 */ lw     $gp, 0x20($sp)
 /* 0268 */ or     $a0, $s0, $zero
 /* 026C */ addiu  $a1, $zero, 0x7
-/* 0270 */ lw     $t9, GOT_func_80026940($gp)
+/* 0270 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0274 */ jalr   $t9
 /* 0278 */ nop
 /* 027C */ lw     $gp, 0x20($sp)
 /* 0280 */ or     $a0, $s0, $zero
-/* 0284 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0284 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lbu    $t3, 0x36($s0)
@@ -261,7 +261,7 @@ glabel PollenFragment_print
 /* 031C */ lui    $at, 0x3F80
 /* 0320 */ beql   $t6, $zero, .L344
 /* 0324 */ lw     $ra, 0x24($sp)
-/* 0328 */ lw     $t9, GOT_func_80035000($gp)
+/* 0328 */ lw     $t9, GOT_objDrawModel($gp)
 /* 032C */ mtc1   $at, $f18
 /* 0330 */ sw     $t7, 0x10($sp)
 /* 0334 */ jalr   $t9

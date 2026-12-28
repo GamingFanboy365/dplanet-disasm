@@ -15,7 +15,7 @@ dll_export CF_ObjCreator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 dll_gp_relocs
     .word CF_ObjCreator_print
 dll_data_relocs
@@ -67,7 +67,7 @@ glabel CF_ObjCreator_print
 /* 0068 */ lui    $at, 0x3F80
 /* 006C */ beql   $t6, $zero, .L90
 /* 0070 */ lw     $ra, 0x24($sp)
-/* 0074 */ lw     $t9, GOT_func_80035000($gp)
+/* 0074 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0078 */ mtc1   $at, $f18
 /* 007C */ sw     $t7, 0x10($sp)
 /* 0080 */ jalr   $t9

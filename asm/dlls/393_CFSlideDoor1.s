@@ -15,13 +15,13 @@ dll_export CFSlideDoor1_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80016298, 0x14
+got_import objGetPlayer, 0x10
+got_import vec3fDistanceXZ, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80035000, 0x1C
+got_import objDrawModel, 0x1C
 got_import func_8002394C, 0x20
-got_import func_800147EC, 0x24
-got_import func_80014670, 0x28
+got_import bitTableGet, 0x24
+got_import bitTableSet, 0x28
 dll_gp_relocs
     .word CFSlideDoor1_setup
     .word CFSlideDoor1_control
@@ -79,7 +79,7 @@ glabel CFSlideDoor1_setup
 /* 0094 */ lwc1   $f4, 0x4($t0)
 /* 0098 */ mul.s  $f8, $f18, $f4
 /* 009C */ swc1   $f8, 0x8($a2)
-/* 00A0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00A0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00A4 */ sw     $a2, 0x28($sp)
 /* 00A8 */ sw     $t1, 0x24($sp)
 /* 00AC */ jalr   $t9
@@ -87,7 +87,7 @@ glabel CFSlideDoor1_setup
 /* 00B4 */ lw     $gp, 0x18($sp)
 /* 00B8 */ lw     $a2, 0x28($sp)
 /* 00BC */ addiu  $a1, $v0, 0x18
-/* 00C0 */ lw     $t9, GOT_func_80016298($gp)
+/* 00C0 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 00C4 */ addiu  $a0, $a2, 0x18
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -183,7 +183,7 @@ glabel CFSlideDoor1_print
 /* 0200 */ lui    $at, 0x3F80
 /* 0204 */ beql   $t6, $zero, .L228
 /* 0208 */ lw     $ra, 0x24($sp)
-/* 020C */ lw     $t9, GOT_func_80035000($gp)
+/* 020C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0210 */ mtc1   $at, $f18
 /* 0214 */ sw     $t7, 0x10($sp)
 /* 0218 */ jalr   $t9
@@ -228,7 +228,7 @@ glabel CFSlideDoor1_func_268
 /* 0284 */ sw     $a1, 0x3C($sp)
 /* 0288 */ sw     $a2, 0x40($sp)
 /* 028C */ sw     $a3, 0x44($sp)
-/* 0290 */ lw     $t9, GOT_func_80023914($gp)
+/* 0290 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ lw     $gp, 0x18($sp)
@@ -241,7 +241,7 @@ glabel CFSlideDoor1_func_268
 /* 02B8 */ or     $a2, $v0, $zero
 /* 02BC */ beqz   $v1, .L304
 /* 02C0 */ lw     $a0, 0x38($sp)
-/* 02C4 */ lw     $t9, GOT_func_80016298($gp)
+/* 02C4 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 02C8 */ addiu  $a0, $a0, 0x18
 /* 02CC */ addiu  $a1, $v1, 0x18
 /* 02D0 */ jalr   $t9
@@ -263,7 +263,7 @@ glabel CFSlideDoor1_func_268
 .L308:
 /* 0308 */ beql   $a2, $zero, .L354
 /* 030C */ sw     $zero, 0x20($sp)
-/* 0310 */ lw     $t9, GOT_func_80016298($gp)
+/* 0310 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0314 */ lw     $a0, 0x38($sp)
 /* 0318 */ addiu  $a1, $a2, 0x18
 /* 031C */ jalr   $t9
@@ -289,7 +289,7 @@ glabel CFSlideDoor1_func_268
 /* 0364 */ lbu    $v1, 0x0($a3)
 /* 0368 */ bnez   $v1, .L400
 /* 036C */ nop
-/* 0370 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0370 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0374 */ lh     $a0, 0x18($a2)
 /* 0378 */ sw     $a3, 0x34($sp)
 /* 037C */ jalr   $t9
@@ -302,7 +302,7 @@ glabel CFSlideDoor1_func_268
 /* 0398 */ addiu  $at, $zero, -0x1
 /* 039C */ beq    $a0, $at, .L3C8
 /* 03A0 */ nop
-/* 03A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03A8 */ sw     $a2, 0x30($sp)
 /* 03AC */ sw     $a3, 0x34($sp)
 /* 03B0 */ jalr   $t9
@@ -312,7 +312,7 @@ glabel CFSlideDoor1_func_268
 /* 03C0 */ beqz   $v0, .L474
 /* 03C4 */ lw     $a3, 0x34($sp)
 .L3C8:
-/* 03C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03CC */ lh     $a0, 0x1A($a2)
 /* 03D0 */ sw     $a3, 0x34($sp)
 /* 03D4 */ jalr   $t9
@@ -330,7 +330,7 @@ glabel CFSlideDoor1_func_268
 .L400:
 /* 0400 */ bnel   $v1, $at, .L478
 /* 0404 */ lbu    $v1, 0x0($a3)
-/* 0408 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0408 */ lw     $t9, GOT_bitTableGet($gp)
 /* 040C */ lh     $a0, 0x18($a2)
 /* 0410 */ sw     $a3, 0x34($sp)
 /* 0414 */ jalr   $t9
@@ -343,7 +343,7 @@ glabel CFSlideDoor1_func_268
 /* 0430 */ addiu  $at, $zero, -0x1
 /* 0434 */ beql   $a0, $at, .L478
 /* 0438 */ lbu    $v1, 0x0($a3)
-/* 043C */ lw     $t9, GOT_func_800147EC($gp)
+/* 043C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0440 */ sw     $a3, 0x34($sp)
 /* 0444 */ jalr   $t9
 /* 0448 */ nop

@@ -15,10 +15,10 @@ dll_export NWSH_Sacrifice_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80014670, 0x10
-got_import func_80023914, 0x14
-got_import func_8001621C, 0x18
-got_import func_800147EC, 0x1C
+got_import bitTableSet, 0x10
+got_import objGetPlayer, 0x14
+got_import vec3fDistance, 0x18
+got_import bitTableGet, 0x1C
 got_import gDLL_expgfx, 0x20
 dll_gp_relocs
     .word NWSH_Sacrifice_setup
@@ -77,7 +77,7 @@ glabel NWSH_Sacrifice_setup
 /* 0098 */ lh     $t2, 0x1E($a2)
 /* 009C */ sh     $zero, 0xE($v0)
 /* 00A0 */ sh     $t2, 0xC($v0)
-/* 00A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 00A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)
@@ -96,13 +96,13 @@ glabel NWSH_Sacrifice_control
 /* 00D8 */ sw     $gp, 0x18($sp)
 /* 00DC */ sw     $a0, 0x28($sp)
 /* 00E0 */ lw     $t6, 0x28($sp)
-/* 00E4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00E4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00E8 */ lw     $t7, 0xB8($t6)
 /* 00EC */ jalr   $t9
 /* 00F0 */ sw     $t7, 0x24($sp)
 /* 00F4 */ beqz   $v0, .L168
 /* 00F8 */ lw     $gp, 0x18($sp)
-/* 00FC */ lw     $t9, GOT_func_8001621C($gp)
+/* 00FC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0100 */ lw     $a0, 0x28($sp)
 /* 0104 */ addiu  $a1, $v0, 0x18
 /* 0108 */ jalr   $t9
@@ -117,13 +117,13 @@ glabel NWSH_Sacrifice_control
 /* 012C */ nop
 /* 0130 */ bc1fl  .L16C
 /* 0134 */ lw     $ra, 0x1C($sp)
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ addiu  $a0, $zero, 0x1CB
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
 /* 0148 */ beqz   $v0, .L168
 /* 014C */ lw     $gp, 0x18($sp)
-/* 0150 */ lw     $t9, GOT_func_80014670($gp)
+/* 0150 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0154 */ addiu  $a0, $zero, 0x1CC
 /* 0158 */ addiu  $a1, $zero, 0x1
 /* 015C */ jalr   $t9

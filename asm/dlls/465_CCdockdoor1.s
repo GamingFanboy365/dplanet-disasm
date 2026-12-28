@@ -15,7 +15,7 @@ dll_export CCdockdoor1_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_800267A4, 0x14
 dll_gp_relocs
     .word CCdockdoor1_control
@@ -56,7 +56,7 @@ glabel CCdockdoor1_control
 /* 0050 */ sw     $gp, 0x18($sp)
 /* 0054 */ or     $a1, $a0, $zero
 /* 0058 */ lw     $v0, 0x4C($a1)
-/* 005C */ lw     $t9, GOT_func_800147EC($gp)
+/* 005C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0060 */ lw     $v1, 0xB8($a1)
 /* 0064 */ lh     $a0, 0x1E($v0)
 /* 0068 */ sw     $a1, 0x28($sp)

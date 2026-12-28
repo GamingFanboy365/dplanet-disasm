@@ -18,39 +18,39 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import func_80023D30, 0x14
+got_import objSetAnim, 0x14
 got_import gDLL_objfsa, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import gDLL_animseq, 0x24
-got_import func_80036FBC, 0x28
-got_import func_80035000, 0x2C
-got_import gDLL_scaledump, 0x30
+got_import objSetNextColour, 0x28
+got_import objDrawModel, 0x2C
+got_import gDLL_partpoints, 0x30
 got_import func_800013D0, 0x34
-got_import func_80031080, 0x38
-got_import func_80022338, 0x3C
-got_import func_80023914, 0x40
+got_import objRemoveFromGroup, 0x38
+got_import objDelete, 0x3C
+got_import objGetPlayer, 0x40
 got_import sqrtf, 0x44
 got_import D_8008C958, 0x48
 got_import gDLL_partfx, 0x4C
 got_import D_8008C950, 0x50
 got_import mathRnd, 0x54
-got_import func_80032170, 0x58
+got_import objGetAttachMatrix, 0x58
 got_import memcpy, 0x5C
-got_import func_80031F6C, 0x60
+got_import objGetAttachPoint, 0x60
 got_import sinCosF_A, 0x64
 got_import sinCosF_B, 0x68
 got_import mtxfTransformPoint, 0x6C
-got_import func_800013BC, 0x70
-got_import func_80003B70, 0x74
-got_import func_800233F4, 0x78
-got_import func_800213EC, 0x7C
-got_import func_80028D2C, 0x80
-got_import func_80014670, 0x84
+got_import camEnableShakeOffset, 0x70
+got_import camSetShake, 0x74
+got_import objNewPlacement, 0x78
+got_import objCreate, 0x7C
+got_import hitAddExtraObject, 0x80
+got_import bitTableSet, 0x84
 got_import func_800267A4, 0x88
-got_import func_80031700, 0x8C
+got_import objSendMessageToAll, 0x8C
 got_import bcopy, 0x90
-got_import func_80009024, 0x94
+got_import voxPathUpdate, 0x94
 dll_gp_relocs
     .word SandEels_func_0
     .word SandEels_ctor
@@ -255,7 +255,7 @@ glabel SandEels_setup
 /* 0250 */ nop
 /* 0254 */ sh     $t5, 0x3E2($s0)
 .L258:
-/* 0258 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0258 */ lw     $t9, GOT_objSetAnim($gp)
 /* 025C */ addiu  $a2, $zero, 0x0
 /* 0260 */ or     $a3, $zero, $zero
 /* 0264 */ jalr   $t9
@@ -354,7 +354,7 @@ glabel SandEels_control
 /* 03C8 */ lw     $gp, 0x30($sp)
 /* 03CC */ or     $a0, $s0, $zero
 /* 03D0 */ addiu  $a1, $zero, 0x8
-/* 03D4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 03D4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 03D8 */ addiu  $a2, $zero, 0x0
 /* 03DC */ addiu  $a3, $zero, 0x10
 /* 03E0 */ jalr   $t9
@@ -549,14 +549,14 @@ glabel SandEels_print
 /* 0698 */ nop
 .L69C:
 /* 069C */ ctc1   $t9, $31
-/* 06A0 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 06A0 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 06A4 */ andi   $t0, $a3, 0xFF
 /* 06A8 */ or     $a3, $t0, $zero
 /* 06AC */ jalr   $t9
 /* 06B0 */ nop
 /* 06B4 */ lw     $gp, 0x28($sp)
 .L6B8:
-/* 06B8 */ lw     $t9, GOT_func_80035000($gp)
+/* 06B8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 06BC */ lui    $at, 0x3F80
 /* 06C0 */ mtc1   $at, $f8
 /* 06C4 */ lw     $t1, 0x48($sp)
@@ -581,35 +581,35 @@ glabel SandEels_print
 /* 0710 */ andi   $t3, $v0, 0x20
 /* 0714 */ beqz   $t3, .L770
 /* 0718 */ nop
-/* 071C */ lw     $t4, GOT_gDLL_scaledump($gp)
+/* 071C */ lw     $t4, GOT_gDLL_partpoints($gp)
 /* 0720 */ addiu  $a2, $s0, 0x3E8
 /* 0724 */ sw     $a2, 0x30($sp)
 /* 0728 */ lw     $t4, 0x0($t4)
 /* 072C */ or     $a0, $s1, $zero
 /* 0730 */ addiu  $a1, $zero, 0x330
 /* 0734 */ lw     $t5, 0x0($t4)
-/* 0738 */ lw     $t9, 0xC($t5)  # gDLL_scaledump[2]
+/* 0738 */ lw     $t9, 0xC($t5)  # gDLL_partpoints[2]
 /* 073C */ jalr   $t9
 /* 0740 */ nop
 /* 0744 */ lw     $gp, 0x28($sp)
 /* 0748 */ lw     $a2, 0x30($sp)
 /* 074C */ or     $a0, $s1, $zero
-/* 0750 */ lw     $t6, GOT_gDLL_scaledump($gp)
+/* 0750 */ lw     $t6, GOT_gDLL_partpoints($gp)
 /* 0754 */ addiu  $a1, $zero, 0x330
 /* 0758 */ lw     $t6, 0x0($t6)
 /* 075C */ lw     $t7, 0x0($t6)
-/* 0760 */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
+/* 0760 */ lw     $t9, 0xC($t7)  # gDLL_partpoints[2]
 /* 0764 */ jalr   $t9
 /* 0768 */ nop
 /* 076C */ lw     $gp, 0x28($sp)
 .L770:
-/* 0770 */ lw     $t8, GOT_gDLL_scaledump($gp)
+/* 0770 */ lw     $t8, GOT_gDLL_partpoints($gp)
 /* 0774 */ or     $a0, $s1, $zero
 /* 0778 */ addiu  $a1, $zero, 0x32F
 /* 077C */ lw     $t8, 0x0($t8)
 /* 0780 */ addiu  $a2, $s0, 0x3E8
 /* 0784 */ lw     $t0, 0x0($t8)
-/* 0788 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
+/* 0788 */ lw     $t9, 0xC($t0)  # gDLL_partpoints[2]
 /* 078C */ jalr   $t9
 /* 0790 */ nop
 /* 0794 */ lw     $gp, 0x28($sp)
@@ -639,14 +639,14 @@ glabel SandEels_free
 /* 07E0 */ lw     $gp, 0x18($sp)
 /* 07E4 */ or     $a0, $s0, $zero
 /* 07E8 */ addiu  $a1, $zero, 0x4
-/* 07EC */ lw     $t9, GOT_func_80031080($gp)
+/* 07EC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ nop
 /* 07F8 */ lw     $a0, 0xC8($s0)
 /* 07FC */ lw     $gp, 0x18($sp)
 /* 0800 */ beqz   $a0, .L81C
 /* 0804 */ nop
-/* 0808 */ lw     $t9, GOT_func_80022338($gp)
+/* 0808 */ lw     $t9, GOT_objDelete($gp)
 /* 080C */ jalr   $t9
 /* 0810 */ nop
 /* 0814 */ lw     $gp, 0x18($sp)
@@ -740,7 +740,7 @@ glabel SandEels_func_908
 /* 0934 */ sw     $gp, 0x40($sp)
 /* 0938 */ sw     $s4, 0x3C($sp)
 /* 093C */ sw     $s2, 0x34($sp)
-/* 0940 */ lw     $t9, GOT_func_80023914($gp)
+/* 0940 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0944 */ lw     $s2, 0x3F4($s0)
 /* 0948 */ jalr   $t9
 /* 094C */ nop
@@ -1262,7 +1262,7 @@ glabel SandEels_func_10D8
 /* 10F4 */ sw     $gp, 0x30($sp)
 /* 10F8 */ sw     $s0, 0x28($sp)
 /* 10FC */ sw     $a1, 0xBC($sp)
-/* 1100 */ lw     $t9, GOT_func_80032170($gp)
+/* 1100 */ lw     $t9, GOT_objGetAttachMatrix($gp)
 /* 1104 */ lw     $t6, 0xBC($sp)
 /* 1108 */ or     $a0, $s1, $zero
 /* 110C */ addiu  $a1, $zero, 0x1
@@ -1310,7 +1310,7 @@ glabel SandEels_func_10D8
 /* 11A8 */ beq    $t8, $at, .L11D8
 /* 11AC */ nop
 /* 11B0 */ sw     $t9, 0x10($sp)
-/* 11B4 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 11B4 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 11B8 */ or     $a0, $s1, $zero
 /* 11BC */ addiu  $a1, $zero, 0x2
 /* 11C0 */ addiu  $a2, $s0, 0x2C
@@ -1320,7 +1320,7 @@ glabel SandEels_func_10D8
 /* 11D0 */ b      .L11F0
 /* 11D4 */ lw     $gp, 0x30($sp)
 .L11D8:
-/* 11D8 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 11D8 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 11DC */ addiu  $t0, $s0, 0x34
 /* 11E0 */ sw     $t0, 0x10($sp)
 /* 11E4 */ jalr   $t9
@@ -1369,7 +1369,7 @@ glabel SandEels_func_10D8
 /* 128C */ addiu  $a3, $sp, 0x58
 /* 1290 */ sub.s  $f10, $f6, $f8
 /* 1294 */ swc1   $f10, 0x34($s0)
-/* 1298 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 1298 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 129C */ sw     $t2, 0x14($sp)
 /* 12A0 */ sw     $t1, 0x10($sp)
 /* 12A4 */ swc1   $f16, 0x54($sp)
@@ -1556,14 +1556,14 @@ glabel SandEels_func_1374
 .L1550:
 /* 1550 */ beql   $t3, $zero, .L15D0
 /* 1554 */ andi   $t7, $v0, 0x20
-/* 1558 */ lw     $t9, GOT_func_800013BC($gp)
+/* 1558 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 155C */ or     $s0, $zero, $zero
 /* 1560 */ addiu  $s1, $s7, 0x20
 /* 1564 */ jalr   $t9
 /* 1568 */ nop
 /* 156C */ lw     $gp, 0x40($sp)
 /* 1570 */ lwc1   $f8, 0x4C($sp)
-/* 1574 */ lw     $t9, GOT_func_80003B70($gp)
+/* 1574 */ lw     $t9, GOT_camSetShake($gp)
 /* 1578 */ add.s  $f12, $f8, $f8
 /* 157C */ jalr   $t9
 /* 1580 */ nop
@@ -1590,7 +1590,7 @@ glabel SandEels_func_1374
 .L15D0:
 /* 15D0 */ beql   $t7, $zero, .L1698
 /* 15D4 */ sb     $zero, 0x44($s7)
-/* 15D8 */ lw     $t9, GOT_func_800013BC($gp)
+/* 15D8 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 15DC */ or     $s0, $zero, $zero
 /* 15E0 */ addiu  $s1, $s7, 0x20
 /* 15E4 */ jalr   $t9
@@ -1599,7 +1599,7 @@ glabel SandEels_func_1374
 /* 15F0 */ lui    $at, 0x4040
 /* 15F4 */ mtc1   $at, $f10
 /* 15F8 */ lwc1   $f16, 0x4C($sp)
-/* 15FC */ lw     $t9, GOT_func_80003B70($gp)
+/* 15FC */ lw     $t9, GOT_camSetShake($gp)
 /* 1600 */ mul.s  $f12, $f10, $f16
 /* 1604 */ jalr   $t9
 /* 1608 */ nop
@@ -1663,7 +1663,7 @@ glabel SandEels_func_16C4
 /* 16DC */ sw     $ra, 0x24($sp)
 /* 16E0 */ sw     $gp, 0x20($sp)
 /* 16E4 */ sw     $a0, 0x28($sp)
-/* 16E8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 16E8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 16EC */ addiu  $a0, $zero, 0x24
 /* 16F0 */ addiu  $a1, $zero, 0x64
 /* 16F4 */ jalr   $t9
@@ -1684,7 +1684,7 @@ glabel SandEels_func_16C4
 /* 1730 */ sh     $a3, 0x1E($v0)
 /* 1734 */ sh     $a3, 0x20($v0)
 /* 1738 */ swc1   $f8, 0x10($v0)
-/* 173C */ lw     $t9, GOT_func_800213EC($gp)
+/* 173C */ lw     $t9, GOT_objCreate($gp)
 /* 1740 */ sw     $zero, 0x10($sp)
 /* 1744 */ or     $a2, $a3, $zero
 /* 1748 */ or     $a0, $v0, $zero
@@ -1734,7 +1734,7 @@ glabel SandEels_func_1790
 /* 17EC */ sb     $t8, 0x5F($t9)
 /* 17F0 */ lw     $t1, 0x54($s0)
 /* 17F4 */ sb     $v1, 0x60($t1)
-/* 17F8 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 17F8 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 17FC */ sw     $t0, 0x34($sp)
 /* 1800 */ jalr   $t9
 /* 1804 */ nop
@@ -1743,7 +1743,7 @@ glabel SandEels_func_1790
 /* 1810 */ lw     $t0, 0x34($sp)
 /* 1814 */ beqz   $v1, .L1844
 /* 1818 */ or     $a0, $s0, $zero
-/* 181C */ lw     $t9, GOT_func_80023D30($gp)
+/* 181C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1820 */ addiu  $a1, $zero, 0x8
 /* 1824 */ addiu  $a2, $zero, 0x0
 /* 1828 */ or     $a3, $zero, $zero
@@ -1756,7 +1756,7 @@ glabel SandEels_func_1790
 .L1844:
 /* 1844 */ beql   $v1, $zero, .L18C4
 /* 1848 */ lb     $t7, 0x33A($s1)
-/* 184C */ lw     $t9, GOT_func_80014670($gp)
+/* 184C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1850 */ lh     $a0, 0x39E($s2)
 /* 1854 */ sw     $t0, 0x34($sp)
 /* 1858 */ jalr   $t9
@@ -1893,7 +1893,7 @@ glabel SandEels_func_19F4
 /* 1A48 */ addiu  $a1, $zero, 0xB
 /* 1A4C */ beqz   $v1, .L1A7C
 /* 1A50 */ addiu  $a2, $zero, 0x0
-/* 1A54 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1A54 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1A58 */ or     $a3, $zero, $zero
 /* 1A5C */ sw     $t0, 0x34($sp)
 /* 1A60 */ jalr   $t9
@@ -1906,7 +1906,7 @@ glabel SandEels_func_19F4
 .L1A7C:
 /* 1A7C */ beqz   $v1, .L1AFC
 /* 1A80 */ addiu  $a1, $zero, 0x1
-/* 1A84 */ lw     $t9, GOT_func_80014670($gp)
+/* 1A84 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1A88 */ lh     $a0, 0x39E($t1)
 /* 1A8C */ sw     $t1, 0x38($sp)
 /* 1A90 */ jalr   $t9
@@ -2042,7 +2042,7 @@ glabel SandEels_func_1C34
 /* 1C7C */ or     $a0, $s1, $zero
 /* 1C80 */ beql   $t8, $zero, .L1CA8
 /* 1C84 */ lw     $t9, 0x34($sp)
-/* 1C88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1C88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1C8C */ addiu  $a1, $zero, 0xE
 /* 1C90 */ addiu  $a2, $zero, 0x0
 /* 1C94 */ jalr   $t9
@@ -2071,7 +2071,7 @@ glabel SandEels_func_1C34
 .L1CEC:
 /* 1CEC */ beqz   $t5, .L1D4C
 /* 1CF0 */ nop
-/* 1CF4 */ lw     $t9, GOT_func_80014670($gp)
+/* 1CF4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1CF8 */ lw     $t6, 0x34($sp)
 /* 1CFC */ or     $a1, $zero, $zero
 /* 1D00 */ jalr   $t9
@@ -2079,7 +2079,7 @@ glabel SandEels_func_1C34
 /* 1D08 */ lw     $gp, 0x28($sp)
 /* 1D0C */ or     $a0, $s1, $zero
 /* 1D10 */ addiu  $a1, $zero, 0x8
-/* 1D14 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1D14 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1D18 */ addiu  $a2, $zero, 0x0
 /* 1D1C */ or     $a3, $zero, $zero
 /* 1D20 */ jalr   $t9
@@ -2156,7 +2156,7 @@ glabel SandEels_func_1DEC
 /* 1E30 */ addiu  $t8, $zero, 0x1
 /* 1E34 */ or     $a0, $s1, $zero
 /* 1E38 */ sb     $t8, 0x60($t9)
-/* 1E3C */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1E3C */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1E40 */ sw     $v1, 0x34($sp)
 /* 1E44 */ jalr   $t9
 /* 1E48 */ nop
@@ -2170,7 +2170,7 @@ glabel SandEels_func_1DEC
 .L1E68:
 /* 1E68 */ beqz   $v0, .L1E90
 /* 1E6C */ addiu  $a1, $zero, 0x4
-/* 1E70 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1E70 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1E74 */ addiu  $a2, $zero, 0x0
 /* 1E78 */ or     $a3, $zero, $zero
 /* 1E7C */ jalr   $t9
@@ -2253,7 +2253,7 @@ glabel SandEels_func_1F74
 /* 1FA0 */ addiu  $a1, $zero, 0x9
 /* 1FA4 */ beqz   $t6, .L1FD0
 /* 1FA8 */ addiu  $a2, $zero, 0x0
-/* 1FAC */ lw     $t9, GOT_func_80023D30($gp)
+/* 1FAC */ lw     $t9, GOT_objSetAnim($gp)
 /* 1FB0 */ or     $a3, $zero, $zero
 /* 1FB4 */ sw     $v1, 0x2C($sp)
 /* 1FB8 */ jalr   $t9
@@ -2346,7 +2346,7 @@ glabel SandEels_func_20B4
 /* 2104 */ sb     $t8, 0x5F($t9)
 /* 2108 */ lw     $t1, 0x54($s1)
 /* 210C */ sb     $t0, 0x60($t1)
-/* 2110 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 2110 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 2114 */ sw     $v1, 0x34($sp)
 /* 2118 */ jalr   $t9
 /* 211C */ nop
@@ -2373,7 +2373,7 @@ glabel SandEels_func_20B4
 /* 2170 */ lb     $t3, 0x272($s0)
 /* 2174 */ beql   $t3, $zero, .L21D8
 /* 2178 */ lw     $v0, 0x34($sp)
-/* 217C */ lw     $t9, GOT_func_80023D30($gp)
+/* 217C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2180 */ addiu  $a1, $zero, 0x6
 /* 2184 */ addiu  $a2, $zero, 0x0
 /* 2188 */ jalr   $t9
@@ -2389,7 +2389,7 @@ glabel SandEels_func_20B4
 /* 21AC */ lb     $t5, 0x272($s0)
 /* 21B0 */ beql   $t5, $zero, .L21D8
 /* 21B4 */ lw     $v0, 0x34($sp)
-/* 21B8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 21B8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 21BC */ addiu  $a1, $zero, 0xA
 /* 21C0 */ addiu  $a2, $zero, 0x0
 /* 21C4 */ jalr   $t9
@@ -2525,7 +2525,7 @@ glabel SandEels_func_2354
 /* 23A4 */ sb     $t8, 0x5F($t9)
 /* 23A8 */ lw     $t1, 0x54($s1)
 /* 23AC */ sb     $t0, 0x60($t1)
-/* 23B0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 23B0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 23B4 */ sw     $v1, 0x34($sp)
 /* 23B8 */ jalr   $t9
 /* 23BC */ nop
@@ -2551,7 +2551,7 @@ glabel SandEels_func_2354
 /* 240C */ or     $a0, $s1, $zero
 /* 2410 */ beql   $t3, $zero, .L2468
 /* 2414 */ lw     $v0, 0x34($sp)
-/* 2418 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2418 */ lw     $t9, GOT_objSetAnim($gp)
 /* 241C */ addiu  $a1, $zero, 0x7
 /* 2420 */ addiu  $a2, $zero, 0x0
 /* 2424 */ jalr   $t9
@@ -2564,7 +2564,7 @@ glabel SandEels_func_2354
 /* 243C */ or     $a0, $s1, $zero
 /* 2440 */ beql   $t4, $zero, .L2468
 /* 2444 */ lw     $v0, 0x34($sp)
-/* 2448 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2448 */ lw     $t9, GOT_objSetAnim($gp)
 /* 244C */ addiu  $a1, $zero, 0x3
 /* 2450 */ addiu  $a2, $zero, 0x0
 /* 2454 */ jalr   $t9
@@ -2711,7 +2711,7 @@ glabel SandEels_func_2620
 /* 2660 */ nop
 /* 2664 */ beqz   $a2, .L268C
 /* 2668 */ addiu  $a1, $zero, 0xF
-/* 266C */ lw     $t9, GOT_func_80023D30($gp)
+/* 266C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2670 */ addiu  $a2, $zero, 0x0
 /* 2674 */ or     $a3, $zero, $zero
 /* 2678 */ jalr   $t9
@@ -2807,7 +2807,7 @@ glabel SandEels_func_2778
 /* 27BC */ lwc1   $f4, %lo(ro_70)($at)
 /* 27C0 */ beqz   $t8, .L27E8
 /* 27C4 */ swc1   $f4, 0x298($s0)
-/* 27C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 27C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 27CC */ addiu  $a2, $zero, 0x0
 /* 27D0 */ or     $a3, $zero, $zero
 /* 27D4 */ jalr   $t9
@@ -2860,7 +2860,7 @@ glabel SandEels_func_2834
 /* 2884 */ lwc1   $f4, %lo(ro_74)($at)
 /* 2888 */ beqz   $t9, .L28B0
 /* 288C */ swc1   $f4, 0x298($s0)
-/* 2890 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2890 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2894 */ lw     $a0, 0x38($sp)
 /* 2898 */ or     $a3, $zero, $zero
 /* 289C */ jalr   $t9
@@ -2937,7 +2937,7 @@ glabel SandEels_func_2964
 /* 29A8 */ lb     $a2, 0x272($s0)
 /* 29AC */ beqz   $a2, .L29D4
 /* 29B0 */ nop
-/* 29B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 29B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 29B8 */ or     $a1, $zero, $zero
 /* 29BC */ addiu  $a2, $zero, 0x0
 /* 29C0 */ jalr   $t9
@@ -2948,7 +2948,7 @@ glabel SandEels_func_2964
 .L29D4:
 /* 29D4 */ beqz   $a2, .L2B30
 /* 29D8 */ nop
-/* 29DC */ lw     $t9, GOT_func_80023914($gp)
+/* 29DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 29E0 */ jalr   $t9
 /* 29E4 */ nop
 /* 29E8 */ lw     $a0, 0xC8($v0)
@@ -3072,7 +3072,7 @@ glabel SandEels_func_2B64
 /* 2BAC */ lb     $t9, 0x272($s0)
 /* 2BB0 */ beqz   $t9, .L2BDC
 /* 2BB4 */ nop
-/* 2BB8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2BB8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2BBC */ or     $a3, $zero, $zero
 /* 2BC0 */ sw     $a0, 0x30($sp)
 /* 2BC4 */ jalr   $t9
@@ -3158,7 +3158,7 @@ glabel SandEels_func_2CA4
 /* 2CE8 */ sb     $t7, 0x5F($t8)
 /* 2CEC */ lw     $t0, 0x54($s1)
 /* 2CF0 */ sb     $t9, 0x60($t0)
-/* 2CF4 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 2CF4 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 2CF8 */ jalr   $t9
 /* 2CFC */ nop
 /* 2D00 */ lw     $t1, 0x34($sp)
@@ -3171,7 +3171,7 @@ glabel SandEels_func_2CA4
 /* 2D1C */ or     $a0, $s1, $zero
 /* 2D20 */ beqz   $t3, .L2D74
 /* 2D24 */ nop
-/* 2D28 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D28 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D2C */ addiu  $a1, $zero, 0x4
 /* 2D30 */ addiu  $a2, $zero, 0x0
 /* 2D34 */ jalr   $t9
@@ -3184,7 +3184,7 @@ glabel SandEels_func_2CA4
 /* 2D4C */ or     $a0, $s1, $zero
 /* 2D50 */ beqz   $t4, .L2D74
 /* 2D54 */ nop
-/* 2D58 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D58 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D5C */ addiu  $a1, $zero, 0xE
 /* 2D60 */ addiu  $a2, $zero, 0x0
 /* 2D64 */ jalr   $t9
@@ -3283,7 +3283,7 @@ glabel SandEels_func_2E78
 /* 2EC8 */ swc1   $f0, 0x27C($s0)
 /* 2ECC */ beqz   $t8, .L2EF4
 /* 2ED0 */ swc1   $f4, 0x298($s0)
-/* 2ED4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2ED4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2ED8 */ mfc1   $a2, $f0
 /* 2EDC */ or     $a0, $s1, $zero
 /* 2EE0 */ addiu  $a1, $zero, 0x1
@@ -3659,7 +3659,7 @@ glabel SandEels_func_33A8
 /* 343C */ or     $a0, $zero, $zero
 /* 3440 */ beql   $t2, $zero, .L348C
 /* 3444 */ or     $v0, $zero, $zero
-/* 3448 */ lw     $t9, GOT_func_80031700($gp)
+/* 3448 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 344C */ or     $a2, $s0, $zero
 /* 3450 */ lui    $a3, 0xE
 /* 3454 */ jalr   $t9
@@ -3668,7 +3668,7 @@ glabel SandEels_func_33A8
 /* 3460 */ lw     $gp, 0x20($sp)
 /* 3464 */ bnez   $t3, .L3480
 /* 3468 */ nop
-/* 346C */ lw     $t9, GOT_func_80022338($gp)
+/* 346C */ lw     $t9, GOT_objDelete($gp)
 /* 3470 */ or     $a0, $s0, $zero
 /* 3474 */ jalr   $t9
 /* 3478 */ nop
@@ -3701,7 +3701,7 @@ glabel SandEels_func_34A0
 /* 34D0 */ lw     $v0, 0xB8($a2)
 /* 34D4 */ or     $a1, $zero, $zero
 /* 34D8 */ sb     $zero, 0x3B4($v0)
-/* 34DC */ lw     $t9, GOT_func_80014670($gp)
+/* 34DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 34E0 */ lh     $a0, 0x39E($v0)
 /* 34E4 */ sw     $v0, 0x24($sp)
 /* 34E8 */ jalr   $t9
@@ -3709,7 +3709,7 @@ glabel SandEels_func_34A0
 /* 34F0 */ lw     $gp, 0x18($sp)
 /* 34F4 */ lw     $v0, 0x24($sp)
 /* 34F8 */ addiu  $a1, $zero, 0x1
-/* 34FC */ lw     $t9, GOT_func_80014670($gp)
+/* 34FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 3500 */ lh     $a0, 0x39C($v0)
 /* 3504 */ jalr   $t9
 /* 3508 */ nop
@@ -3933,7 +3933,7 @@ glabel SandEels_func_3638
 /* 3820 */ lw     $gp, 0x30($sp)
 /* 3824 */ lw     $a1, 0x44($sp)
 /* 3828 */ lw     $a0, 0x3C($sp)
-/* 382C */ lw     $t9, GOT_func_80009024($gp)
+/* 382C */ lw     $t9, GOT_voxPathUpdate($gp)
 /* 3830 */ addiu  $a1, $a1, 0x374
 /* 3834 */ jalr   $t9
 /* 3838 */ nop

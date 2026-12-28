@@ -19,7 +19,7 @@ glabel func_80066F90
     /* 67BB4 80066FB4 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67BB8 80066FB8 00003025 */  or         $a2, $zero, $zero
     /* 67BBC 80066FBC 00003825 */  or         $a3, $zero, $zero
-    /* 67BC0 80066FC0 0C01AE9C */  jal        func_8006BA70
+    /* 67BC0 80066FC0 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67BC4 80066FC4 24840048 */   addiu     $a0, $a0, 0x48
     /* 67BC8 80066FC8 10000001 */  b          .L80066FD0
     /* 67BCC 80066FCC 00000000 */   nop
@@ -43,7 +43,7 @@ glabel func_80066FE0
     /* 67C04 80067004 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67C08 80067008 00003025 */  or         $a2, $zero, $zero
     /* 67C0C 8006700C 00003825 */  or         $a3, $zero, $zero
-    /* 67C10 80067010 0C01AE9C */  jal        func_8006BA70
+    /* 67C10 80067010 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67C14 80067014 24840048 */   addiu     $a0, $a0, 0x48
     /* 67C18 80067018 10000001 */  b          .L80067020
     /* 67C1C 8006701C 00000000 */   nop
@@ -67,7 +67,7 @@ glabel func_80067030
     /* 67C54 80067054 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67C58 80067058 00003025 */  or         $a2, $zero, $zero
     /* 67C5C 8006705C 00003825 */  or         $a3, $zero, $zero
-    /* 67C60 80067060 0C01AE9C */  jal        func_8006BA70
+    /* 67C60 80067060 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67C64 80067064 24840048 */   addiu     $a0, $a0, 0x48
     /* 67C68 80067068 10000001 */  b          .L80067070
     /* 67C6C 8006706C 00000000 */   nop

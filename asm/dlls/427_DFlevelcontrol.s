@@ -15,15 +15,15 @@ dll_export DFlevelcontrol_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
-got_import func_80023914, 0x18
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
+got_import objGetPlayer, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_80044810, 0x20
+got_import trackGetMapAt, 0x20
 got_import gDLL_gameplay, 0x24
-got_import func_80035000, 0x28
-got_import func_80000860, 0x2C
-got_import func_80000450, 0x30
+got_import objDrawModel, 0x28
+got_import envFxActionStart, 0x2C
+got_import envLightFxStart, 0x30
 dll_gp_relocs
     .word DFlevelcontrol_setup
     .word DFlevelcontrol_control
@@ -58,7 +58,7 @@ glabel DFlevelcontrol_setup
 /* 0038 */ sw     $s0, 0x14($sp)
 /* 003C */ sw     $a0, 0x20($sp)
 /* 0040 */ sw     $a2, 0x28($sp)
-/* 0044 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0044 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0048 */ lw     $s0, 0xB8($a1)
 /* 004C */ addiu  $a0, $zero, 0x10D
 /* 0050 */ jalr   $t9
@@ -71,14 +71,14 @@ glabel DFlevelcontrol_setup
 .L6C:
 /* 006C */ sb     $zero, 0x0($s0)
 .L70:
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ addiu  $a0, $zero, 0x342
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ lw     $gp, 0x18($sp)
 /* 0084 */ sb     $v0, 0x1($s0)
 /* 0088 */ andi   $t7, $v0, 0xFF
-/* 008C */ lw     $t9, GOT_func_80014670($gp)
+/* 008C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0090 */ addiu  $t8, $zero, 0x1
 /* 0094 */ subu   $a1, $t8, $t7
 /* 0098 */ jalr   $t9
@@ -102,7 +102,7 @@ glabel DFlevelcontrol_control
 /* 00D4 */ sw     $gp, 0x18($sp)
 /* 00D8 */ sw     $s0, 0x14($sp)
 /* 00DC */ sw     $a0, 0x28($sp)
-/* 00E0 */ lw     $t9, GOT_func_80023914($gp)
+/* 00E0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00E4 */ lw     $t6, 0x28($sp)
 /* 00E8 */ jalr   $t9
 /* 00EC */ lw     $s0, 0xB8($t6)
@@ -119,7 +119,7 @@ glabel DFlevelcontrol_control
 /* 0118 */ lw     $gp, 0x18($sp)
 /* 011C */ beq    $t0, $at, .L15C
 /* 0120 */ lw     $v0, 0x20($sp)
-/* 0124 */ lw     $t9, GOT_func_80044810($gp)
+/* 0124 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 0128 */ lwc1   $f12, 0xC($v0)
 /* 012C */ lwc1   $f14, 0x14($v0)
 /* 0130 */ jalr   $t9
@@ -135,7 +135,7 @@ glabel DFlevelcontrol_control
 /* 0158 */ lw     $gp, 0x18($sp)
 .L15C:
 /* 015C */ lw     $t1, 0x20($sp)
-/* 0160 */ lw     $t9, GOT_func_80044810($gp)
+/* 0160 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 0164 */ lwc1   $f12, 0xC($t1)
 /* 0168 */ jalr   $t9
 /* 016C */ lwc1   $f14, 0x14($t1)
@@ -144,13 +144,13 @@ glabel DFlevelcontrol_control
 /* 0178 */ sb     $v0, 0x2($s0)
 /* 017C */ bnel   $t2, $zero, .L1D8
 /* 0180 */ lbu    $v0, 0x0($s0)
-/* 0184 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0184 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0188 */ addiu  $a0, $zero, 0x342
 /* 018C */ jalr   $t9
 /* 0190 */ nop
 /* 0194 */ beqz   $v0, .L1D4
 /* 0198 */ lw     $gp, 0x18($sp)
-/* 019C */ lw     $t9, GOT_func_80014670($gp)
+/* 019C */ lw     $t9, GOT_bitTableSet($gp)
 /* 01A0 */ addiu  $a0, $zero, 0x46E
 /* 01A4 */ addiu  $a1, $zero, 0x46
 /* 01A8 */ jalr   $t9
@@ -158,7 +158,7 @@ glabel DFlevelcontrol_control
 /* 01B0 */ lw     $gp, 0x18($sp)
 /* 01B4 */ addiu  $a0, $zero, 0x8DE
 /* 01B8 */ or     $a1, $zero, $zero
-/* 01BC */ lw     $t9, GOT_func_80014670($gp)
+/* 01BC */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ lw     $gp, 0x18($sp)
@@ -175,25 +175,25 @@ glabel DFlevelcontrol_control
 /* 01EC */ b      .L2E4
 /* 01F0 */ lw     $ra, 0x1C($sp)
 .L1F4:
-/* 01F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F8 */ addiu  $a0, $zero, 0xD
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ beqz   $v0, .L2E0
 /* 0208 */ lw     $gp, 0x18($sp)
-/* 020C */ lw     $t9, GOT_func_800147EC($gp)
+/* 020C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0210 */ addiu  $a0, $zero, 0xE
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ beqz   $v0, .L2E0
 /* 0220 */ lw     $gp, 0x18($sp)
-/* 0224 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0224 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0228 */ addiu  $a0, $zero, 0xF
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ beqz   $v0, .L2E0
 /* 0238 */ lw     $gp, 0x18($sp)
-/* 023C */ lw     $t9, GOT_func_800147EC($gp)
+/* 023C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0240 */ addiu  $a0, $zero, 0x10
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
@@ -226,7 +226,7 @@ glabel DFlevelcontrol_control
 /* 02B0 */ nop
 /* 02B4 */ beqz   $v0, .L2E0
 /* 02B8 */ lw     $gp, 0x18($sp)
-/* 02BC */ lw     $t9, GOT_func_80014670($gp)
+/* 02BC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02C0 */ addiu  $a0, $zero, 0x4A1
 /* 02C4 */ addiu  $a1, $zero, 0x1
 /* 02C8 */ jalr   $t9
@@ -262,7 +262,7 @@ glabel DFlevelcontrol_print
 /* 0320 */ lui    $at, 0x3F80
 /* 0324 */ beql   $t6, $zero, .L348
 /* 0328 */ lw     $ra, 0x24($sp)
-/* 032C */ lw     $t9, GOT_func_80035000($gp)
+/* 032C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0330 */ mtc1   $at, $f18
 /* 0334 */ sw     $t7, 0x10($sp)
 /* 0338 */ jalr   $t9
@@ -304,7 +304,7 @@ glabel DFlevelcontrol_func_388
 /* 0398 */ sw     $ra, 0x1C($sp)
 /* 039C */ sw     $gp, 0x18($sp)
 /* 03A0 */ sw     $a0, 0x28($sp)
-/* 03A4 */ lw     $t9, GOT_func_80023914($gp)
+/* 03A4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03A8 */ jalr   $t9
 /* 03AC */ nop
 /* 03B0 */ lw     $gp, 0x18($sp)
@@ -325,7 +325,7 @@ glabel DFlevelcontrol_func_388
 /* 03EC */ nop
 /* 03F0 */ beqz   $v0, .L410
 /* 03F4 */ lw     $gp, 0x18($sp)
-/* 03F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03FC */ addiu  $a0, $zero, 0x8B5
 /* 0400 */ addiu  $a1, $zero, 0x1
 /* 0404 */ jalr   $t9
@@ -346,13 +346,13 @@ glabel DFlevelcontrol_func_420
 /* 0434 */ sw     $gp, 0x20($sp)
 /* 0438 */ sw     $a0, 0x30($sp)
 /* 043C */ sw     $a1, 0x34($sp)
-/* 0440 */ lw     $t9, GOT_func_80023914($gp)
+/* 0440 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ lw     $gp, 0x20($sp)
 /* 0450 */ sw     $v0, 0x2C($sp)
 /* 0454 */ lw     $a0, 0x30($sp)
-/* 0458 */ lw     $t9, GOT_func_80000860($gp)
+/* 0458 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 045C */ or     $a1, $v0, $zero
 /* 0460 */ addiu  $a2, $zero, 0x35
 /* 0464 */ jalr   $t9
@@ -360,7 +360,7 @@ glabel DFlevelcontrol_func_420
 /* 046C */ lw     $gp, 0x20($sp)
 /* 0470 */ lw     $a0, 0x30($sp)
 /* 0474 */ lw     $a1, 0x2C($sp)
-/* 0478 */ lw     $t9, GOT_func_80000860($gp)
+/* 0478 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 047C */ addiu  $a2, $zero, 0x36
 /* 0480 */ or     $a3, $zero, $zero
 /* 0484 */ jalr   $t9
@@ -368,7 +368,7 @@ glabel DFlevelcontrol_func_420
 /* 048C */ lw     $gp, 0x20($sp)
 /* 0490 */ lw     $a0, 0x30($sp)
 /* 0494 */ lw     $a1, 0x2C($sp)
-/* 0498 */ lw     $t9, GOT_func_80000860($gp)
+/* 0498 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 049C */ addiu  $a2, $zero, 0x37
 /* 04A0 */ or     $a3, $zero, $zero
 /* 04A4 */ jalr   $t9
@@ -376,7 +376,7 @@ glabel DFlevelcontrol_func_420
 /* 04AC */ lw     $gp, 0x20($sp)
 /* 04B0 */ lw     $a0, 0x30($sp)
 /* 04B4 */ lw     $a1, 0x2C($sp)
-/* 04B8 */ lw     $t9, GOT_func_80000450($gp)
+/* 04B8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 04BC */ addiu  $a2, $zero, 0x24
 /* 04C0 */ or     $a3, $zero, $zero
 /* 04C4 */ sw     $zero, 0x10($sp)

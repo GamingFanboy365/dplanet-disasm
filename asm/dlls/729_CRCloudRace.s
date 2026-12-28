@@ -16,13 +16,13 @@ dll_header_end
 
 dll_got
 got_import func_8005DA00, 0x10
-got_import func_80035000, 0x14
-got_import func_80023914, 0x18
-got_import func_800147EC, 0x1C
-got_import func_80014670, 0x20
-got_import func_80000450, 0x24
+got_import objDrawModel, 0x14
+got_import objGetPlayer, 0x18
+got_import bitTableGet, 0x1C
+got_import bitTableSet, 0x20
+got_import envLightFxStart, 0x24
 got_import gDLL_gameplay, 0x28
-got_import func_80031238, 0x2C
+got_import objFindNearestInGroup, 0x2C
 dll_gp_relocs
     .word CRCloudRace_setup
     .word CRCloudRace_control
@@ -110,7 +110,7 @@ glabel CRCloudRace_print
 /* 00E8 */ lui    $at, 0x3F80
 /* 00EC */ beql   $t6, $zero, .L110
 /* 00F0 */ lw     $ra, 0x24($sp)
-/* 00F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 00F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00F8 */ mtc1   $at, $f18
 /* 00FC */ sw     $t7, 0x10($sp)
 /* 0100 */ jalr   $t9
@@ -165,7 +165,7 @@ glabel CRCloudRace_func_178
 /* 018C */ sw     $gp, 0x20($sp)
 /* 0190 */ sw     $a0, 0x30($sp)
 /* 0194 */ lw     $t6, 0x30($sp)
-/* 0198 */ lw     $t9, GOT_func_80023914($gp)
+/* 0198 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 019C */ lw     $t7, 0xB8($t6)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ sw     $t7, 0x2C($sp)
@@ -184,13 +184,13 @@ glabel CRCloudRace_func_178
 /* 01D8 */ jr     $t8
 /* 01DC */ nop
 .L1E0:
-/* 01E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01E4 */ addiu  $a0, $zero, 0x4A0
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ beqz   $v0, .L210
 /* 01F4 */ lw     $gp, 0x20($sp)
-/* 01F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01FC */ addiu  $a0, $zero, 0x4BA
 /* 0200 */ addiu  $a1, $zero, 0x1
 /* 0204 */ jalr   $t9
@@ -205,7 +205,7 @@ glabel CRCloudRace_func_178
 /* 0224 */ nop
 /* 0228 */ beqz   $v0, .L2F8
 /* 022C */ lw     $gp, 0x20($sp)
-/* 0230 */ lw     $t9, GOT_func_80014670($gp)
+/* 0230 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0234 */ addiu  $a0, $zero, 0x49D
 /* 0238 */ addiu  $a1, $zero, 0x1
 /* 023C */ jalr   $t9
@@ -213,7 +213,7 @@ glabel CRCloudRace_func_178
 /* 0244 */ lw     $gp, 0x20($sp)
 /* 0248 */ addiu  $a0, $zero, 0x497
 /* 024C */ addiu  $a1, $zero, 0x1
-/* 0250 */ lw     $t9, GOT_func_80014670($gp)
+/* 0250 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $t2, 0x2C($sp)
@@ -230,19 +230,19 @@ glabel CRCloudRace_func_178
 /* 0284 */ b      .L2F8
 /* 0288 */ lw     $gp, 0x20($sp)
 .L28C:
-/* 028C */ lw     $t9, GOT_func_80014670($gp)
+/* 028C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0290 */ addiu  $a0, $zero, 0x4BA
 /* 0294 */ or     $a1, $zero, $zero
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ lw     $gp, 0x20($sp)
 /* 02A4 */ addiu  $a0, $zero, 0x49F
-/* 02A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
 /* 02B4 */ beqz   $v0, .L2F8
 /* 02B8 */ lw     $gp, 0x20($sp)
-/* 02BC */ lw     $t9, GOT_func_80000450($gp)
+/* 02BC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 02C0 */ lw     $a0, 0x30($sp)
 /* 02C4 */ lw     $a1, 0x28($sp)
 /* 02C8 */ addiu  $a2, $zero, 0x1D0
@@ -276,19 +276,19 @@ glabel CRCloudRace_func_308
 /* 0320 */ sw     $a0, 0x30($sp)
 /* 0324 */ sw     $a1, 0x34($sp)
 /* 0328 */ lw     $at, GOT_ro($gp)
-/* 032C */ lw     $t9, GOT_func_80023914($gp)
+/* 032C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0330 */ lwc1   $f4, %lo(ro_18)($at)
 /* 0334 */ jalr   $t9
 /* 0338 */ swc1   $f4, 0x2C($sp)
 /* 033C */ lw     $gp, 0x18($sp)
 /* 0340 */ sw     $v0, 0x24($sp)
 /* 0344 */ addiu  $a0, $zero, 0x499
-/* 0348 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0348 */ lw     $t9, GOT_bitTableGet($gp)
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ bnez   $v0, .L3E0
 /* 0358 */ lw     $gp, 0x18($sp)
-/* 035C */ lw     $t9, GOT_func_800147EC($gp)
+/* 035C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0360 */ addiu  $a0, $zero, 0x2E8
 /* 0364 */ jalr   $t9
 /* 0368 */ nop
@@ -298,14 +298,14 @@ glabel CRCloudRace_func_308
 /* 0378 */ addiu  $t6, $zero, 0x4
 /* 037C */ addiu  $a0, $zero, 0x497
 /* 0380 */ sb     $t6, 0x4($t7)
-/* 0384 */ lw     $t9, GOT_func_80014670($gp)
+/* 0384 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0388 */ or     $a1, $zero, $zero
 /* 038C */ jalr   $t9
 /* 0390 */ nop
 /* 0394 */ lw     $gp, 0x18($sp)
 /* 0398 */ addiu  $a0, $zero, 0x49D
 /* 039C */ or     $a1, $zero, $zero
-/* 03A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 03A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03A4 */ jalr   $t9
 /* 03A8 */ nop
 /* 03AC */ lw     $gp, 0x18($sp)
@@ -322,14 +322,14 @@ glabel CRCloudRace_func_308
 /* 03D8 */ b      .L524
 /* 03DC */ lw     $gp, 0x18($sp)
 .L3E0:
-/* 03E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 03E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03E4 */ addiu  $a0, $zero, 0x499
 /* 03E8 */ addiu  $a1, $zero, 0x1
 /* 03EC */ jalr   $t9
 /* 03F0 */ nop
 /* 03F4 */ lw     $gp, 0x18($sp)
 /* 03F8 */ addiu  $a0, $zero, 0x4A9
-/* 03FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 03FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ beqz   $v0, .L524
@@ -342,7 +342,7 @@ glabel CRCloudRace_func_308
 /* 0424 */ nop
 /* 0428 */ bnez   $v0, .L524
 /* 042C */ lw     $gp, 0x18($sp)
-/* 0430 */ lw     $t9, GOT_func_80014670($gp)
+/* 0430 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0434 */ addiu  $a0, $zero, 0x497
 /* 0438 */ or     $a1, $zero, $zero
 /* 043C */ jalr   $t9
@@ -350,43 +350,43 @@ glabel CRCloudRace_func_308
 /* 0444 */ lw     $gp, 0x18($sp)
 /* 0448 */ addiu  $a0, $zero, 0x49D
 /* 044C */ or     $a1, $zero, $zero
-/* 0450 */ lw     $t9, GOT_func_80014670($gp)
+/* 0450 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $gp, 0x18($sp)
 /* 0460 */ addiu  $a0, $zero, 0x49E
 /* 0464 */ or     $a1, $zero, $zero
-/* 0468 */ lw     $t9, GOT_func_80014670($gp)
+/* 0468 */ lw     $t9, GOT_bitTableSet($gp)
 /* 046C */ jalr   $t9
 /* 0470 */ nop
 /* 0474 */ lw     $gp, 0x18($sp)
 /* 0478 */ addiu  $a0, $zero, 0x499
 /* 047C */ or     $a1, $zero, $zero
-/* 0480 */ lw     $t9, GOT_func_80014670($gp)
+/* 0480 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0484 */ jalr   $t9
 /* 0488 */ nop
 /* 048C */ lw     $gp, 0x18($sp)
 /* 0490 */ addiu  $a0, $zero, 0x4A9
 /* 0494 */ or     $a1, $zero, $zero
-/* 0498 */ lw     $t9, GOT_func_80014670($gp)
+/* 0498 */ lw     $t9, GOT_bitTableSet($gp)
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
 /* 04A4 */ lw     $gp, 0x18($sp)
 /* 04A8 */ addiu  $a0, $zero, 0x4B6
 /* 04AC */ or     $a1, $zero, $zero
-/* 04B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 04B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
 /* 04BC */ lw     $gp, 0x18($sp)
 /* 04C0 */ addiu  $a0, $zero, 0x4B5
 /* 04C4 */ addiu  $a1, $zero, 0x1
-/* 04C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 04C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
 /* 04D4 */ lw     $gp, 0x18($sp)
 /* 04D8 */ addiu  $a0, $zero, 0x20
 /* 04DC */ lw     $a1, 0x30($sp)
-/* 04E0 */ lw     $t9, GOT_func_80031238($gp)
+/* 04E0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 04E4 */ addiu  $a2, $sp, 0x2C
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop

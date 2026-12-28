@@ -15,22 +15,22 @@ dll_export SHswapstone_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80044810, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
-got_import func_80023D30, 0x1C
+got_import trackGetMapAt, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
+got_import objSetAnim, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80024108, 0x24
-got_import func_80035000, 0x28
-got_import func_80023914, 0x2C
-got_import func_80031F6C, 0x30
+got_import objAdvanceAnim, 0x24
+got_import objDrawModel, 0x28
+got_import objGetPlayer, 0x2C
+got_import objGetAttachPoint, 0x30
 got_import func_8000F44C, 0x34
-got_import func_8000F404, 0x38
+got_import menuRequest, 0x38
 got_import gDLL_gameplay, 0x3C
-got_import func_8004D1D4, 0x40
+got_import mapWarp, 0x40
 got_import func_8000F45C, 0x44
 got_import gDLL_screen, 0x48
-got_import func_80011180, 0x4C
+got_import joyGetStickSteps, 0x4C
 dll_gp_relocs
     .word SHswapstone_setup
     .word SHswapstone_control
@@ -72,7 +72,7 @@ glabel SHswapstone_setup
 /* 0044 */ addiu  $t8, $t8, %lo(SHswapstone_func_448)
 /* 0048 */ sh     $t7, 0x0($a0)
 /* 004C */ sw     $t8, 0xBC($a0)
-/* 0050 */ lw     $t9, GOT_func_80044810($gp)
+/* 0050 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 0054 */ lwc1   $f12, 0xC($a0)
 /* 0058 */ lwc1   $f14, 0x14($a0)
 /* 005C */ sw     $a0, 0x28($sp)
@@ -104,7 +104,7 @@ glabel SHswapstone_setup
 /* 00C0 */ sh     $t7, 0xA($v1)
 /* 00C4 */ sb     $zero, 0xAD($a0)
 .LC8:
-/* 00C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00CC */ addiu  $a0, $zero, 0x887
 /* 00D0 */ sw     $v1, 0x24($sp)
 /* 00D4 */ jalr   $t9
@@ -112,7 +112,7 @@ glabel SHswapstone_setup
 /* 00DC */ lw     $gp, 0x18($sp)
 /* 00E0 */ beqz   $v0, .L114
 /* 00E4 */ lw     $v1, 0x24($sp)
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ addiu  $a0, $zero, 0x15A
 /* 00F0 */ sw     $v1, 0x24($sp)
 /* 00F4 */ jalr   $t9
@@ -126,7 +126,7 @@ glabel SHswapstone_setup
 .L114:
 /* 0114 */ sb     $zero, 0x4($v1)
 .L118:
-/* 0118 */ lw     $t9, GOT_func_80014670($gp)
+/* 0118 */ lw     $t9, GOT_bitTableSet($gp)
 /* 011C */ lh     $a0, 0x8($v1)
 /* 0120 */ or     $a1, $zero, $zero
 /* 0124 */ jalr   $t9
@@ -155,7 +155,7 @@ glabel SHswapstone_control
 /* 0174 */ addiu  $a1, $zero, 0xC
 /* 0178 */ beq    $t9, $at, .L19C
 /* 017C */ nop
-/* 0180 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0180 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0184 */ addiu  $a2, $zero, 0x0
 /* 0188 */ or     $a3, $zero, $zero
 /* 018C */ jalr   $t9
@@ -163,7 +163,7 @@ glabel SHswapstone_control
 /* 0194 */ lw     $gp, 0x18($sp)
 /* 0198 */ lw     $a0, 0x28($sp)
 .L19C:
-/* 019C */ lw     $t9, GOT_func_80024108($gp)
+/* 019C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 01A0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 01A4 */ lui    $a1, 0x3C03
 /* 01A8 */ ori    $a1, $a1, 0x126F
@@ -172,12 +172,12 @@ glabel SHswapstone_control
 /* 01B4 */ lw     $a2, 0x0($a2)
 /* 01B8 */ lw     $gp, 0x18($sp)
 /* 01BC */ addiu  $a0, $zero, 0x887
-/* 01C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ beqz   $v0, .L268
 /* 01D0 */ lw     $gp, 0x18($sp)
-/* 01D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01D8 */ addiu  $a0, $zero, 0x15A
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
@@ -192,7 +192,7 @@ glabel SHswapstone_control
 /* 0200 */ or     $a1, $zero, $zero
 /* 0204 */ beqz   $t2, .L228
 /* 0208 */ nop
-/* 020C */ lw     $t9, GOT_func_80023D30($gp)
+/* 020C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0210 */ addiu  $a2, $zero, 0x0
 /* 0214 */ or     $a3, $zero, $zero
 /* 0218 */ jalr   $t9
@@ -200,7 +200,7 @@ glabel SHswapstone_control
 /* 0220 */ lw     $gp, 0x18($sp)
 /* 0224 */ lw     $a0, 0x28($sp)
 .L228:
-/* 0228 */ lw     $t9, GOT_func_80024108($gp)
+/* 0228 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 022C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0230 */ lui    $a1, 0x3C03
 /* 0234 */ ori    $a1, $a1, 0x126F
@@ -209,7 +209,7 @@ glabel SHswapstone_control
 /* 0240 */ lw     $a2, 0x0($a2)
 /* 0244 */ lw     $gp, 0x18($sp)
 /* 0248 */ addiu  $a0, $zero, 0x887
-/* 024C */ lw     $t9, GOT_func_800147EC($gp)
+/* 024C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ bnez   $v0, .L268
@@ -245,7 +245,7 @@ glabel SHswapstone_print
 /* 02B4 */ lw     $a1, 0x44($sp)
 /* 02B8 */ beqz   $t7, .L3B0
 /* 02BC */ sw     $t6, 0x2C($sp)
-/* 02C0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02C0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02C4 */ lui    $at, 0x3F80
 /* 02C8 */ mtc1   $at, $f4
 /* 02CC */ lw     $t8, 0x50($sp)
@@ -256,7 +256,7 @@ glabel SHswapstone_print
 /* 02E0 */ jalr   $t9
 /* 02E4 */ swc1   $f4, 0x14($sp)
 /* 02E8 */ lw     $gp, 0x20($sp)
-/* 02EC */ lw     $t9, GOT_func_80023914($gp)
+/* 02EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02F0 */ jalr   $t9
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x20($sp)
@@ -271,7 +271,7 @@ glabel SHswapstone_print
 /* 031C */ beqz   $v0, .L3B0
 /* 0320 */ lw     $gp, 0x20($sp)
 /* 0324 */ lw     $t1, 0x2C($sp)
-/* 0328 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0328 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 032C */ addiu  $t2, $sp, 0x30
 /* 0330 */ lbu    $a1, 0x0($t1)
 /* 0334 */ sw     $zero, 0x14($sp)
@@ -327,7 +327,7 @@ glabel SHswapstone_getModelFlags
 /* 03E0 */ addiu  $sp, $sp, -0x20
 /* 03E4 */ sw     $ra, 0x1C($sp)
 /* 03E8 */ sw     $gp, 0x18($sp)
-/* 03EC */ lw     $t9, GOT_func_80044810($gp)
+/* 03EC */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 03F0 */ lwc1   $f12, 0xC($a0)
 /* 03F4 */ lwc1   $f14, 0x14($a0)
 /* 03F8 */ jalr   $t9
@@ -378,7 +378,7 @@ glabel SHswapstone_func_448
 /* 0490 */ addiu  $at, $zero, 0x10
 /* 0494 */ beq    $v0, $at, .L4B0
 /* 0498 */ lw     $gp, 0x28($sp)
-/* 049C */ lw     $t9, GOT_func_8000F404($gp)
+/* 049C */ lw     $t9, GOT_menuRequest($gp)
 /* 04A0 */ addiu  $a0, $zero, 0x10
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
@@ -416,7 +416,7 @@ glabel SHswapstone_func_448
 /* 0520 */ sb     $t4, 0x2($s2)
 .L524:
 /* 0524 */ sb     $zero, 0x62($s1)
-/* 0528 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0528 */ lw     $t9, GOT_bitTableGet($gp)
 /* 052C */ lh     $a0, 0x6($s2)
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
@@ -502,18 +502,18 @@ glabel SHswapstone_func_448
 /* 0660 */ nop
 /* 0664 */ lw     $gp, 0x28($sp)
 /* 0668 */ addiu  $a0, $zero, 0x277
-/* 066C */ lw     $t9, GOT_func_800147EC($gp)
+/* 066C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
 /* 0678 */ beqz   $v0, .L6B4
 /* 067C */ lw     $gp, 0x28($sp)
-/* 0680 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0680 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0684 */ addiu  $a0, $zero, 0x178
 /* 0688 */ jalr   $t9
 /* 068C */ nop
 /* 0690 */ bnez   $v0, .L6B4
 /* 0694 */ lw     $gp, 0x28($sp)
-/* 0698 */ lw     $t9, GOT_func_80014670($gp)
+/* 0698 */ lw     $t9, GOT_bitTableSet($gp)
 /* 069C */ addiu  $a0, $zero, 0x885
 /* 06A0 */ addiu  $a1, $zero, 0x1
 /* 06A4 */ jalr   $t9
@@ -521,7 +521,7 @@ glabel SHswapstone_func_448
 /* 06AC */ b      .L72C
 /* 06B0 */ lw     $gp, 0x28($sp)
 .L6B4:
-/* 06B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 06B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06B8 */ lh     $a0, 0xA($s2)
 /* 06BC */ addiu  $a1, $zero, 0x1
 /* 06C0 */ jalr   $t9
@@ -548,13 +548,13 @@ glabel SHswapstone_func_448
 /* 0710 */ lw     $gp, 0x28($sp)
 /* 0714 */ lh     $a0, 0xA($s2)
 /* 0718 */ addiu  $a1, $zero, 0x1
-/* 071C */ lw     $t9, GOT_func_80014670($gp)
+/* 071C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0720 */ jalr   $t9
 /* 0724 */ nop
 /* 0728 */ lw     $gp, 0x28($sp)
 .L72C:
 /* 072C */ lw     $t0, GOT_data($gp)
-/* 0730 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0730 */ lw     $t9, GOT_mapWarp($gp)
 /* 0734 */ sll    $t8, $s3, 1
 /* 0738 */ addiu  $t0, $t0, %lo(data_4)
 /* 073C */ addu   $t1, $t8, $t0
@@ -660,7 +660,7 @@ glabel SHswapstone_func_448
 /* 08B0 */ lw     $gp, 0x28($sp)
 .L8B4:
 /* 08B4 */ lw     $t0, GOT_data($gp)
-/* 08B8 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 08B8 */ lw     $t9, GOT_mapWarp($gp)
 /* 08BC */ sll    $t8, $s3, 1
 /* 08C0 */ addiu  $t0, $t0, %lo(data_0)
 /* 08C4 */ addu   $t1, $t8, $t0
@@ -712,13 +712,13 @@ glabel SHswapstone_func_448
 /* 0974 */ nop
 /* 0978 */ lw     $gp, 0x28($sp)
 /* 097C */ addiu  $a0, $zero, 0x1
-/* 0980 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0980 */ lw     $t9, GOT_menuRequest($gp)
 /* 0984 */ jalr   $t9
 /* 0988 */ nop
 /* 098C */ lw     $gp, 0x28($sp)
 /* 0990 */ addiu  $a0, $zero, 0x2
 /* 0994 */ or     $a1, $zero, $zero
-/* 0998 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 0998 */ lw     $t9, GOT_mapWarp($gp)
 /* 099C */ jalr   $t9
 /* 09A0 */ nop
 /* 09A4 */ lbu    $v0, 0x98($s1)
@@ -726,7 +726,7 @@ glabel SHswapstone_func_448
 /* 09AC */ b      .LA2C
 /* 09B0 */ addu   $v1, $v0, $s1
 .L9B4:
-/* 09B4 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 09B4 */ lw     $t9, GOT_mapWarp($gp)
 /* 09B8 */ addiu  $a0, $zero, 0x56
 /* 09BC */ or     $a1, $zero, $zero
 /* 09C0 */ jalr   $t9
@@ -797,7 +797,7 @@ glabel SHswapstone_func_A8C
 /* 0AA4 */ sw     $a0, 0x20($sp)
 /* 0AA8 */ sw     $a1, 0x24($sp)
 /* 0AAC */ sw     $a2, 0x28($sp)
-/* 0AB0 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0AB0 */ lw     $t9, GOT_menuRequest($gp)
 /* 0AB4 */ addiu  $a0, $zero, 0x1
 /* 0AB8 */ jalr   $t9
 /* 0ABC */ nop
@@ -817,7 +817,7 @@ glabel SHswapstone_func_AD4
 /* 0AEC */ sw     $a1, 0x2C($sp)
 /* 0AF0 */ sw     $a2, 0x30($sp)
 /* 0AF4 */ or     $a3, $a0, $zero
-/* 0AF8 */ lw     $t9, GOT_func_80011180($gp)
+/* 0AF8 */ lw     $t9, GOT_joyGetStickSteps($gp)
 /* 0AFC */ lw     $v0, 0xB8($a3)
 /* 0B00 */ or     $a0, $zero, $zero
 /* 0B04 */ addiu  $a1, $sp, 0x23
@@ -906,7 +906,7 @@ glabel SHswapstone_func_C04
 /* 0C30 */ nop
 /* 0C34 */ lw     $gp, 0x18($sp)
 /* 0C38 */ sw     $v0, 0x24($sp)
-/* 0C3C */ lw     $t9, GOT_func_80023914($gp)
+/* 0C3C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C40 */ jalr   $t9
 /* 0C44 */ nop
 /* 0C48 */ lw     $t8, 0x68($v0)
@@ -974,7 +974,7 @@ glabel SHswapstone_func_D0C
 /* 0D18 */ addiu  $sp, $sp, -0x20
 /* 0D1C */ sw     $ra, 0x1C($sp)
 /* 0D20 */ sw     $gp, 0x18($sp)
-/* 0D24 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D24 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D28 */ addiu  $a0, $zero, 0x2E8
 /* 0D2C */ jalr   $t9
 /* 0D30 */ nop
@@ -983,7 +983,7 @@ glabel SHswapstone_func_D0C
 /* 0D3C */ b      .LD68
 /* 0D40 */ addiu  $v0, $zero, 0x1
 .LD44:
-/* 0D44 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D44 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D48 */ addiu  $a0, $zero, 0x123
 /* 0D4C */ jalr   $t9
 /* 0D50 */ nop

@@ -15,13 +15,13 @@ dll_export DBWaterCurve_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
-got_import func_800147EC, 0x14
+got_import objFindTexture, 0x10
+got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
-got_import func_80014670, 0x1C
-got_import func_80010D50, 0x20
+got_import bitTableSet, 0x1C
+got_import joyGetPressed, 0x20
 got_import gDLL_partfx, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import mathRnd, 0x2C
 got_import sinCosF_B, 0x30
 got_import sinCosF_A, 0x34
@@ -57,7 +57,7 @@ glabel DBWaterCurve_setup
 /* 0030 */ sw     $a1, 0x3C($sp)
 /* 0034 */ sw     $a2, 0x40($sp)
 /* 0038 */ or     $a3, $a0, $zero
-/* 003C */ lw     $t9, GOT_func_800348A0($gp)
+/* 003C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0040 */ or     $a0, $a3, $zero
 /* 0044 */ or     $a1, $zero, $zero
 /* 0048 */ or     $a2, $zero, $zero
@@ -77,7 +77,7 @@ glabel DBWaterCurve_setup
 /* 007C */ sll    $t9, $t8, 8
 /* 0080 */ sh     $t9, 0x2($a3)
 /* 0084 */ sb     $zero, 0x45($v1)
-/* 0088 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0088 */ lw     $t9, GOT_bitTableGet($gp)
 /* 008C */ lh     $a0, 0x1E($a1)
 /* 0090 */ sw     $a3, 0x38($sp)
 /* 0094 */ jalr   $t9
@@ -178,7 +178,7 @@ glabel DBWaterCurve_control
 /* 01F0 */ addiu  $a0, $zero, 0x412
 /* 01F4 */ bnez   $t6, .L21C
 /* 01F8 */ nop
-/* 01FC */ lw     $t9, GOT_func_80014670($gp)
+/* 01FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0200 */ addiu  $a1, $zero, 0x1
 /* 0204 */ sw     $v1, 0x48($sp)
 /* 0208 */ jalr   $t9
@@ -220,7 +220,7 @@ glabel DBWaterCurve_control
 /* 0290 */ jr     $t3
 /* 0294 */ nop
 .L298:
-/* 0298 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0298 */ lw     $t9, GOT_bitTableGet($gp)
 /* 029C */ lh     $a0, 0x20($t1)
 /* 02A0 */ sw     $t1, 0x6C($sp)
 /* 02A4 */ sw     $t0, 0x64($sp)
@@ -264,7 +264,7 @@ glabel DBWaterCurve_control
 /* 033C */ b      .L66C
 /* 0340 */ lw     $gp, 0x38($sp)
 .L344:
-/* 0344 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0344 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0348 */ or     $a0, $zero, $zero
 /* 034C */ sw     $t1, 0x6C($sp)
 /* 0350 */ jalr   $t9
@@ -273,7 +273,7 @@ glabel DBWaterCurve_control
 /* 035C */ lw     $gp, 0x38($sp)
 /* 0360 */ beqz   $t8, .L66C
 /* 0364 */ lw     $t1, 0x6C($sp)
-/* 0368 */ lw     $t9, GOT_func_80014670($gp)
+/* 0368 */ lw     $t9, GOT_bitTableSet($gp)
 /* 036C */ lh     $a0, 0x20($t1)
 /* 0370 */ addiu  $a1, $zero, 0x1
 /* 0374 */ jalr   $t9
@@ -460,7 +460,7 @@ glabel DBWaterCurve_control
 /* 063C */ b      .L66C
 /* 0640 */ lw     $gp, 0x38($sp)
 .L644:
-/* 0644 */ lw     $t9, GOT_func_80014670($gp)
+/* 0644 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0648 */ lh     $a0, 0x1E($t1)
 /* 064C */ addiu  $a1, $zero, 0x1
 /* 0650 */ jalr   $t9
@@ -497,7 +497,7 @@ glabel DBWaterCurve_print
 /* 06AC */ lui    $at, 0x3F80
 /* 06B0 */ beql   $t6, $zero, .L6D4
 /* 06B4 */ lw     $ra, 0x24($sp)
-/* 06B8 */ lw     $t9, GOT_func_80035000($gp)
+/* 06B8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 06BC */ mtc1   $at, $f18
 /* 06C0 */ sw     $t7, 0x10($sp)
 /* 06C4 */ jalr   $t9
@@ -540,7 +540,7 @@ glabel DBWaterCurve_func_714
 /* 0728 */ sw     $gp, 0x18($sp)
 /* 072C */ sw     $a1, 0x24($sp)
 /* 0730 */ sw     $a2, 0x28($sp)
-/* 0734 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0734 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0738 */ or     $a1, $zero, $zero
 /* 073C */ or     $a2, $zero, $zero
 /* 0740 */ jalr   $t9

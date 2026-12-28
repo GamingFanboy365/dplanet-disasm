@@ -16,13 +16,13 @@ dll_export texscroll2_func_468  # 7
 dll_header_end
 
 dll_got
-got_import func_8004454C, 0x10
-got_import func_80044BB0, 0x14
-got_import func_80035000, 0x18
-got_import func_800213A0, 0x1C
+got_import trackFindBlock, 0x10
+got_import trackGetBlockByIndex, 0x14
+got_import objDrawModel, 0x18
+got_import mapSetupGetList, 0x1C
 got_import func_8003E960, 0x20
-got_import func_80049CE4, 0x24
-got_import func_80049B84, 0x28
+got_import texScrollSet, 0x24
+got_import texScrollAdd, 0x28
 dll_gp_relocs
     .word texscroll2_setup
     .word texscroll2_control
@@ -83,7 +83,7 @@ glabel texscroll2_control
 /* 0094 */ sw     $gp, 0x18($sp)
 /* 0098 */ sw     $s0, 0x14($sp)
 /* 009C */ or     $a3, $a0, $zero
-/* 00A0 */ lw     $t9, GOT_func_8004454C($gp)
+/* 00A0 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 00A4 */ lw     $s0, 0xB8($a3)
 /* 00A8 */ lwc1   $f12, 0xC($a3)
 /* 00AC */ lwc1   $f14, 0x10($a3)
@@ -92,7 +92,7 @@ glabel texscroll2_control
 /* 00B8 */ sw     $a3, 0x20($sp)
 /* 00BC */ lw     $gp, 0x18($sp)
 /* 00C0 */ or     $a0, $v0, $zero
-/* 00C4 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 00C4 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x18($sp)
@@ -140,7 +140,7 @@ glabel texscroll2_print
 /* 0154 */ lui    $at, 0x3F80
 /* 0158 */ beql   $t6, $zero, .L17C
 /* 015C */ lw     $ra, 0x24($sp)
-/* 0160 */ lw     $t9, GOT_func_80035000($gp)
+/* 0160 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0164 */ mtc1   $at, $f18
 /* 0168 */ sw     $t7, 0x10($sp)
 /* 016C */ jalr   $t9
@@ -190,7 +190,7 @@ glabel texscroll2_func_1BC
 /* 01EC */ sw     $s3, 0x3C($sp)
 /* 01F0 */ sw     $s2, 0x38($sp)
 /* 01F4 */ sw     $s0, 0x30($sp)
-/* 01F8 */ lw     $t9, GOT_func_8004454C($gp)
+/* 01F8 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 01FC */ lw     $s2, 0x4C($a0)
 /* 0200 */ lwc1   $f12, 0xC($a0)
 /* 0204 */ lwc1   $f14, 0x10($a0)
@@ -198,7 +198,7 @@ glabel texscroll2_func_1BC
 /* 020C */ lw     $a2, 0x14($a0)
 /* 0210 */ lw     $gp, 0x50($sp)
 /* 0214 */ or     $a0, $v0, $zero
-/* 0218 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0218 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x50($sp)
@@ -208,7 +208,7 @@ glabel texscroll2_func_1BC
 /* 0234 */ b      .L43C
 /* 0238 */ sb     $t6, 0x8($s1)
 .L23C:
-/* 023C */ lw     $t9, GOT_func_800213A0($gp)
+/* 023C */ lw     $t9, GOT_mapSetupGetList($gp)
 /* 0240 */ addiu  $a0, $zero, 0xE
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
@@ -313,7 +313,7 @@ glabel texscroll2_func_1BC
 /* 03B8 */ lb     $a2, 0xA($s1)
 /* 03BC */ sw     $s7, 0x10($sp)
 /* 03C0 */ lb     $t3, 0xB($s1)
-/* 03C4 */ lw     $t9, GOT_func_80049CE4($gp)
+/* 03C4 */ lw     $t9, GOT_texScrollSet($gp)
 /* 03C8 */ or     $a3, $s6, $zero
 /* 03CC */ sw     $t3, 0x14($sp)
 /* 03D0 */ lb     $t4, 0xC($s1)
@@ -328,7 +328,7 @@ glabel texscroll2_func_1BC
 /* 03F0 */ lb     $t5, 0xB($s1)
 /* 03F4 */ lb     $a0, 0x9($s1)
 /* 03F8 */ lb     $a1, 0xA($s1)
-/* 03FC */ lw     $t9, GOT_func_80049B84($gp)
+/* 03FC */ lw     $t9, GOT_texScrollAdd($gp)
 /* 0400 */ sw     $t5, 0x10($sp)
 /* 0404 */ lb     $t6, 0xC($s1)
 /* 0408 */ sw     $s5, 0x1C($sp)

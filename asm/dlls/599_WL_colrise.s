@@ -16,11 +16,11 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import D_8008C958, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import mathRnd, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 got_import dllFree, 0x28
 dll_gp_relocs
     .word WL_colrise_setup
@@ -133,7 +133,7 @@ glabel WL_colrise_control
 /* 014C */ or     $v1, $zero, $zero
 /* 0150 */ beql   $a0, $at, .L184
 /* 0154 */ lb     $t2, 0x8($t0)
-/* 0158 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0158 */ lw     $t9, GOT_bitTableGet($gp)
 /* 015C */ sb     $zero, 0x37($sp)
 /* 0160 */ sw     $t0, 0x38($sp)
 /* 0164 */ jalr   $t9
@@ -302,7 +302,7 @@ glabel WL_colrise_print
 /* 03B0 */ lui    $at, 0x3F80
 /* 03B4 */ beql   $t6, $zero, .L3D8
 /* 03B8 */ lw     $ra, 0x24($sp)
-/* 03BC */ lw     $t9, GOT_func_80035000($gp)
+/* 03BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 03C0 */ mtc1   $at, $f18
 /* 03C4 */ sw     $t7, 0x10($sp)
 /* 03C8 */ jalr   $t9

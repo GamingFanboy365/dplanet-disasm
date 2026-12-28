@@ -218,7 +218,8 @@ glabel func_8006345C
     /* 641B0 800635B0 27BD0008 */   addiu     $sp, $sp, 0x8
 endlabel func_8006345C
 
-glabel func_800635B4
+/* Finds the marks in the display list before and after an address. */
+glabel dlFindMark
     /* 641B4 800635B4 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 641B8 800635B8 AFB00004 */  sw         $s0, 0x4($sp)
     /* 641BC 800635BC 00808025 */  or         $s0, $a0, $zero
@@ -318,6 +319,6 @@ glabel func_800635B4
     /* 6430C 8006370C 8FB00004 */  lw         $s0, 0x4($sp)
     /* 64310 80063710 03E00008 */  jr         $ra
     /* 64314 80063714 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800635B4
+endlabel dlFindMark
     /* 64318 80063718 00000000 */  nop
     /* 6431C 8006371C 00000000 */  nop

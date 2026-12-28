@@ -17,30 +17,30 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
-got_import func_8002674C, 0x1C
-got_import func_8003168C, 0x20
+got_import objSetAnim, 0x18
+got_import objHitsOn, 0x1C
+got_import objSendMessage, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80023914, 0x28
+got_import objGetPlayer, 0x28
 got_import gDLL_animseq, 0x2C
 got_import D_8008C950, 0x30
 got_import D_8008C958, 0x34
-got_import func_800325C0, 0x38
-got_import func_80024108, 0x3C
+got_import objAddContactCallback, 0x38
+got_import objAdvanceAnim, 0x3C
 got_import sqrtf, 0x40
 got_import gDLL_partfx, 0x44
 got_import gDLL_objfsa, 0x48
-got_import func_80035000, 0x4C
-got_import func_80031080, 0x50
-got_import func_80022338, 0x54
-got_import func_800323C4, 0x58
-got_import func_80016348, 0x5C
-got_import func_800162F8, 0x60
+got_import objDrawModel, 0x4C
+got_import objRemoveFromGroup, 0x50
+got_import objDelete, 0x54
+got_import objFindNearestById, 0x58
+got_import arctan2Table, 0x5C
+got_import sinTable, 0x60
 got_import mathRnd, 0x64
 got_import func_800162F4, 0x68
-got_import func_800239C0, 0x6C
+got_import objMove, 0x6C
 got_import func_800267A4, 0x70
-got_import func_80031700, 0x74
+got_import objSendMessageToAll, 0x74
 dll_gp_relocs
     .word Nurse_func_0
     .word Nurse_ctor
@@ -164,7 +164,7 @@ glabel Nurse_setup
 /* 0174 */ or     $a0, $s2, $zero
 /* 0178 */ or     $a1, $zero, $zero
 /* 017C */ swc1   $f6, 0x4($s0)
-/* 0180 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0180 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0184 */ lui    $a2, 0x3F80
 /* 0188 */ or     $a3, $zero, $zero
 /* 018C */ jalr   $t9
@@ -185,7 +185,7 @@ glabel Nurse_setup
 /* 01C8 */ sh     $zero, 0x3B6($s1)
 /* 01CC */ sb     $zero, 0x3B4($s1)
 /* 01D0 */ sb     $zero, 0x25B($s1)
-/* 01D4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 01D4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x30($sp)
@@ -205,7 +205,7 @@ glabel Nurse_func_1FC
 /* 0210 */ sw     $gp, 0x28($sp)
 /* 0214 */ sw     $a1, 0x3C($sp)
 /* 0218 */ or     $a2, $a0, $zero
-/* 021C */ lw     $t9, GOT_func_8003168C($gp)
+/* 021C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0220 */ lw     $t6, 0xB8($a2)
 /* 0224 */ lui    $a1, 0x6
 /* 0228 */ ori    $a1, $a1, 0x4
@@ -255,7 +255,7 @@ glabel Nurse_control
 /* 02CC */ sw     $at, 0x0($t6)
 /* 02D0 */ sw     $t1, 0x4($t6)
 /* 02D4 */ lw     $s1, 0xB8($s0)
-/* 02D8 */ lw     $t9, GOT_func_80023914($gp)
+/* 02D8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02DC */ lw     $v1, 0x4C($s0)
 /* 02E0 */ lw     $s2, 0x3F4($s1)
 /* 02E4 */ jalr   $t9
@@ -350,13 +350,13 @@ glabel Nurse_control
 /* 0444 */ swc1   $f6, 0x0($s2)
 /* 0448 */ sh     $zero, 0x3B6($s1)
 /* 044C */ sb     $zero, 0x3B4($s1)
-/* 0450 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0450 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ lw     $gp, 0x38($sp)
 /* 0460 */ or     $a0, $s0, $zero
 /* 0464 */ or     $a1, $zero, $zero
-/* 0468 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0468 */ lw     $t9, GOT_objSetAnim($gp)
 /* 046C */ lui    $a2, 0x3F80
 /* 0470 */ or     $a3, $zero, $zero
 /* 0474 */ jalr   $t9
@@ -420,7 +420,7 @@ glabel Nurse_control
 /* 0540 */ sll    $t4, $t2, 27
 /* 0544 */ bltz   $t4, .L574
 /* 0548 */ nop
-/* 054C */ lw     $t9, GOT_func_800325C0($gp)
+/* 054C */ lw     $t9, GOT_objAddContactCallback($gp)
 /* 0550 */ lw     $a2, GOT_text($gp)
 /* 0554 */ lw     $a1, 0x74($sp)
 /* 0558 */ jalr   $t9
@@ -431,7 +431,7 @@ glabel Nurse_control
 /* 056C */ ori    $t6, $t8, 0x10
 /* 0570 */ sb     $t6, 0x1F($s2)
 .L574:
-/* 0574 */ lw     $t9, GOT_func_80024108($gp)
+/* 0574 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0578 */ lw     $a2, GOT_D_8008C958($gp)
 /* 057C */ or     $a0, $s0, $zero
 /* 0580 */ lw     $a1, 0x0($s2)
@@ -724,7 +724,7 @@ glabel Nurse_print
 /* 09C0 */ lui    $at, 0x3F80
 /* 09C4 */ bnel   $t7, $zero, .L9E8
 /* 09C8 */ lw     $ra, 0x24($sp)
-/* 09CC */ lw     $t9, GOT_func_80035000($gp)
+/* 09CC */ lw     $t9, GOT_objDrawModel($gp)
 /* 09D0 */ mtc1   $at, $f18
 /* 09D4 */ sw     $t8, 0x10($sp)
 /* 09D8 */ jalr   $t9
@@ -746,7 +746,7 @@ glabel Nurse_free
 /* 0A08 */ sw     $gp, 0x18($sp)
 /* 0A0C */ sw     $a1, 0x2C($sp)
 /* 0A10 */ or     $a3, $a0, $zero
-/* 0A14 */ lw     $t9, GOT_func_80031080($gp)
+/* 0A14 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0A18 */ lw     $t6, 0xB8($a3)
 /* 0A1C */ sw     $a3, 0x28($sp)
 /* 0A20 */ or     $a0, $a3, $zero
@@ -758,7 +758,7 @@ glabel Nurse_free
 /* 0A38 */ lw     $a0, 0xC8($a3)
 /* 0A3C */ beqz   $a0, .LA60
 /* 0A40 */ nop
-/* 0A44 */ lw     $t9, GOT_func_80022338($gp)
+/* 0A44 */ lw     $t9, GOT_objDelete($gp)
 /* 0A48 */ sw     $a3, 0x28($sp)
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
@@ -818,7 +818,7 @@ glabel Nurse_func_ABC
 /* 0B04 */ sdc1   $f22, 0x18($sp)
 /* 0B08 */ sdc1   $f20, 0x10($sp)
 /* 0B0C */ sw     $a2, 0xA0($sp)
-/* 0B10 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B10 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B14 */ lw     $v0, 0xB8($s0)
 /* 0B18 */ jalr   $t9
 /* 0B1C */ lw     $s1, 0x3F4($v0)
@@ -855,7 +855,7 @@ glabel Nurse_func_ABC
 /* 0B90 */ bnel   $t2, $at, .LC64
 /* 0B94 */ lhu    $v0, 0x1A($s1)
 /* 0B98 */ lw     $at, GOT_ro($gp)
-/* 0B9C */ lw     $t9, GOT_func_800323C4($gp)
+/* 0B9C */ lw     $t9, GOT_objFindNearestById($gp)
 /* 0BA0 */ addiu  $a1, $zero, 0x4D9
 /* 0BA4 */ lwc1   $f4, %lo(ro_10)($at)
 /* 0BA8 */ addiu  $a2, $sp, 0x78
@@ -864,7 +864,7 @@ glabel Nurse_func_ABC
 /* 0BB4 */ lw     $gp, 0x58($sp)
 /* 0BB8 */ lwc1   $f6, 0xC($s0)
 /* 0BBC */ lwc1   $f8, 0xC($v0)
-/* 0BC0 */ lw     $t9, GOT_func_80016348($gp)
+/* 0BC0 */ lw     $t9, GOT_arctan2Table($gp)
 /* 0BC4 */ lwc1   $f10, 0x14($s0)
 /* 0BC8 */ lwc1   $f16, 0x14($v0)
 /* 0BCC */ sub.s  $f12, $f6, $f8
@@ -873,7 +873,7 @@ glabel Nurse_func_ABC
 /* 0BD8 */ lw     $gp, 0x58($sp)
 /* 0BDC */ sll    $s3, $v0, 16
 /* 0BE0 */ sll    $a0, $v0, 16
-/* 0BE4 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0BE4 */ lw     $t9, GOT_sinTable($gp)
 /* 0BE8 */ sra    $t3, $s3, 16
 /* 0BEC */ sra    $t4, $a0, 16
 /* 0BF0 */ or     $s3, $t3, $zero
@@ -955,7 +955,7 @@ glabel Nurse_func_ABC
 /* 0D14 */ b      .LE00
 /* 0D18 */ swc1   $f18, 0x10($s1)
 .LD1C:
-/* 0D1C */ lw     $t9, GOT_func_80016348($gp)
+/* 0D1C */ lw     $t9, GOT_arctan2Table($gp)
 /* 0D20 */ lwc1   $f4, 0xC($s0)
 /* 0D24 */ lwc1   $f6, 0xC($s4)
 /* 0D28 */ lwc1   $f8, 0x14($s0)
@@ -982,7 +982,7 @@ glabel Nurse_func_ABC
 /* 0D7C */ lw     $gp, 0x58($sp)
 /* 0D80 */ or     $a0, $s3, $zero
 /* 0D84 */ cvt.s.w $f18, $f16
-/* 0D88 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0D88 */ lw     $t9, GOT_sinTable($gp)
 /* 0D8C */ jalr   $t9
 /* 0D90 */ swc1   $f18, 0x78($sp)
 /* 0D94 */ lwc1   $f4, 0x78($sp)
@@ -1117,7 +1117,7 @@ glabel Nurse_func_ABC
 /* 0F6C */ bnez   $s5, .LB80
 /* 0F70 */ addiu  $s5, $s5, -0x1
 .LF74:
-/* 0F74 */ lw     $t9, GOT_func_80016348($gp)
+/* 0F74 */ lw     $t9, GOT_arctan2Table($gp)
 /* 0F78 */ lwc1   $f18, 0xC($s4)
 /* 0F7C */ lwc1   $f4, 0xC($s0)
 /* 0F80 */ lwc1   $f6, 0x14($s4)
@@ -1171,7 +1171,7 @@ glabel Nurse_func_FDC
 /* 1038 */ swc1   $f4, 0x28($a0)
 /* 103C */ lw     $a2, 0x28($a0)
 /* 1040 */ swc1   $f8, 0x2C($a0)
-/* 1044 */ lw     $t9, GOT_func_800239C0($gp)
+/* 1044 */ lw     $t9, GOT_objMove($gp)
 /* 1048 */ lw     $a3, 0x2C($a0)
 /* 104C */ sw     $a0, 0x20($sp)
 /* 1050 */ jalr   $t9
@@ -1227,7 +1227,7 @@ glabel Nurse_func_10B4
 /* 1104 */ or     $a1, $zero, $zero
 /* 1108 */ andi   $t0, $t9, 0xFFF7
 /* 110C */ sb     $t0, 0x1E($s0)
-/* 1110 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1110 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1114 */ addiu  $a2, $zero, 0x0
 /* 1118 */ or     $a3, $zero, $zero
 /* 111C */ jalr   $t9
@@ -1373,7 +1373,7 @@ glabel Nurse_func_12DC
 /* 132C */ andi   $t1, $t0, 0xFFF7
 /* 1330 */ sb     $t1, 0x1E($s0)
 /* 1334 */ sb     $zero, 0x3B4($v0)
-/* 1338 */ lw     $t9, GOT_func_80031700($gp)
+/* 1338 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 133C */ lw     $a2, 0x28($sp)
 /* 1340 */ lui    $a3, 0xE
 /* 1344 */ jalr   $t9

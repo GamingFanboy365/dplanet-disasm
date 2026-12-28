@@ -15,23 +15,23 @@ dll_export grenade_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026128, 0x10
+got_import objSetAttack, 0x10
 got_import mathRnd, 0x14
-got_import func_80000450, 0x18
-got_import func_80026940, 0x1C
+got_import envLightFxStart, 0x18
+got_import objSetHitRadius, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_partfx, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80003B70, 0x2C
-got_import func_80022338, 0x30
-got_import func_800013BC, 0x34
+got_import camSetShake, 0x2C
+got_import objDelete, 0x30
+got_import camEnableShakeOffset, 0x34
 got_import D_8008C950, 0x38
-got_import func_80058680, 0x3C
-got_import func_80035000, 0x40
+got_import hitTrackHeightNearest, 0x3C
+got_import objDrawModel, 0x40
 got_import gDLL_modgfx, 0x44
 got_import gDLL_expgfx, 0x48
-got_import func_80014670, 0x4C
-got_import func_80023914, 0x50
+got_import bitTableSet, 0x4C
+got_import objGetPlayer, 0x50
 dll_gp_relocs
     .word grenade_setup
     .word grenade_control
@@ -76,7 +76,7 @@ glabel grenade_setup
 /* 0060 */ b      .L68
 /* 0064 */ addiu  $a2, $zero, 0x3
 .L68:
-/* 0068 */ lw     $t9, GOT_func_80026128($gp)
+/* 0068 */ lw     $t9, GOT_objSetAttack($gp)
 /* 006C */ addiu  $a1, $zero, 0xF
 /* 0070 */ or     $a3, $zero, $zero
 /* 0074 */ jalr   $t9
@@ -110,7 +110,7 @@ glabel grenade_setup
 /* 00E4 */ addiu  $a2, $zero, 0x203
 /* 00E8 */ bnel   $v1, $at, .L110
 /* 00EC */ addiu  $at, $zero, 0x2
-/* 00F0 */ lw     $t9, GOT_func_80000450($gp)
+/* 00F0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 00F4 */ or     $a3, $zero, $zero
 /* 00F8 */ sw     $zero, 0x10($sp)
 /* 00FC */ jalr   $t9
@@ -121,7 +121,7 @@ glabel grenade_setup
 .L110:
 /* 0110 */ bne    $v1, $at, .L140
 /* 0114 */ or     $a0, $s0, $zero
-/* 0118 */ lw     $t9, GOT_func_80000450($gp)
+/* 0118 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 011C */ or     $a0, $s0, $zero
 /* 0120 */ or     $a1, $s0, $zero
 /* 0124 */ addiu  $a2, $zero, 0x204
@@ -132,7 +132,7 @@ glabel grenade_setup
 /* 0138 */ b      .L160
 /* 013C */ lw     $gp, 0x28($sp)
 .L140:
-/* 0140 */ lw     $t9, GOT_func_80000450($gp)
+/* 0140 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0144 */ or     $a1, $s0, $zero
 /* 0148 */ addiu  $a2, $zero, 0x201
 /* 014C */ or     $a3, $zero, $zero
@@ -149,7 +149,7 @@ glabel grenade_setup
 /* 0174 */ ori    $t3, $t2, 0x4
 /* 0178 */ sb     $t3, 0x2A4($s1)
 .L17C:
-/* 017C */ lw     $t9, GOT_func_80026940($gp)
+/* 017C */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0180 */ or     $a0, $s0, $zero
 /* 0184 */ addiu  $a1, $zero, 0x2
 /* 0188 */ jalr   $t9
@@ -297,7 +297,7 @@ glabel grenade_control
 /* 03A0 */ lw     $gp, 0x38($sp)
 /* 03A4 */ lui    $at, 0x4000
 /* 03A8 */ mtc1   $at, $f12
-/* 03AC */ lw     $t9, GOT_func_80003B70($gp)
+/* 03AC */ lw     $t9, GOT_camSetShake($gp)
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ lw     $a0, 0x0($s3)
@@ -345,7 +345,7 @@ glabel grenade_control
 /* 0458 */ andi   $t0, $t1, 0x2
 /* 045C */ bnez   $t0, .L48C
 /* 0460 */ addiu  $a2, $zero, 0x1
-/* 0464 */ lw     $t9, GOT_func_80000450($gp)
+/* 0464 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0468 */ or     $a3, $zero, $zero
 /* 046C */ sw     $zero, 0x10($sp)
 /* 0470 */ jalr   $t9
@@ -371,7 +371,7 @@ glabel grenade_control
 /* 04BC */ nop
 /* 04C0 */ sll    $t9, $a1, 16
 /* 04C4 */ sra    $a1, $t9, 16
-/* 04C8 */ lw     $t9, GOT_func_80026940($gp)
+/* 04C8 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 04CC */ jalr   $t9
 /* 04D0 */ nop
 /* 04D4 */ lw     $gp, 0x38($sp)
@@ -387,13 +387,13 @@ glabel grenade_control
 /* 04FC */ lh     $t3, 0x29E($s3)
 /* 0500 */ bgtz   $t3, .L51C
 /* 0504 */ nop
-/* 0508 */ lw     $t9, GOT_func_80022338($gp)
+/* 0508 */ lw     $t9, GOT_objDelete($gp)
 /* 050C */ or     $a0, $s2, $zero
 /* 0510 */ jalr   $t9
 /* 0514 */ nop
 /* 0518 */ lw     $gp, 0x38($sp)
 .L51C:
-/* 051C */ lw     $t9, GOT_func_800013BC($gp)
+/* 051C */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
 /* 0528 */ b      .L934
@@ -617,7 +617,7 @@ glabel grenade_control
 /* 0878 */ or     $a0, $s2, $zero
 /* 087C */ sub.s  $f4, $f8, $f10
 /* 0880 */ swc1   $f4, 0x270($s3)
-/* 0884 */ lw     $t9, GOT_func_80058680($gp)
+/* 0884 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 0888 */ lw     $a2, 0x270($s3)
 /* 088C */ sw     $zero, 0x14($sp)
 /* 0890 */ jalr   $t9
@@ -728,7 +728,7 @@ glabel grenade_print
 /* 0A08 */ lh     $t6, 0x29E($v0)
 /* 0A0C */ bnel   $t6, $zero, .LA30
 /* 0A10 */ lw     $ra, 0x24($sp)
-/* 0A14 */ lw     $t9, GOT_func_80035000($gp)
+/* 0A14 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0A18 */ mtc1   $at, $f18
 /* 0A1C */ sw     $t7, 0x10($sp)
 /* 0A20 */ jalr   $t9
@@ -755,7 +755,7 @@ glabel grenade_free
 /* 0A64 */ andi   $t7, $t6, 0x2
 /* 0A68 */ bnez   $t7, .LAA4
 /* 0A6C */ nop
-/* 0A70 */ lw     $t9, GOT_func_80000450($gp)
+/* 0A70 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0A74 */ or     $a1, $a0, $zero
 /* 0A78 */ addiu  $a2, $zero, 0x1
 /* 0A7C */ or     $a3, $zero, $zero
@@ -787,25 +787,25 @@ glabel grenade_free
 /* 0AE0 */ lw     $gp, 0x20($sp)
 /* 0AE4 */ addiu  $a0, $zero, 0x77A
 /* 0AE8 */ or     $a1, $zero, $zero
-/* 0AEC */ lw     $t9, GOT_func_80014670($gp)
+/* 0AEC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AF0 */ jalr   $t9
 /* 0AF4 */ nop
 /* 0AF8 */ lw     $gp, 0x20($sp)
 /* 0AFC */ addiu  $a0, $zero, 0x77B
 /* 0B00 */ or     $a1, $zero, $zero
-/* 0B04 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B04 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B08 */ jalr   $t9
 /* 0B0C */ nop
 /* 0B10 */ lw     $gp, 0x20($sp)
 /* 0B14 */ addiu  $a0, $zero, 0x77C
 /* 0B18 */ or     $a1, $zero, $zero
-/* 0B1C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B1C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B20 */ jalr   $t9
 /* 0B24 */ nop
 /* 0B28 */ lw     $gp, 0x20($sp)
 /* 0B2C */ addiu  $a0, $zero, 0x77D
 /* 0B30 */ or     $a1, $zero, $zero
-/* 0B34 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B34 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B38 */ jalr   $t9
 /* 0B3C */ nop
 /* 0B40 */ lw     $a0, 0x0($s0)
@@ -821,12 +821,12 @@ glabel grenade_free
 /* 0B68 */ lw     $gp, 0x20($sp)
 /* 0B6C */ sw     $zero, 0x0($s0)
 .LB70:
-/* 0B70 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B70 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B74 */ jalr   $t9
 /* 0B78 */ nop
 /* 0B7C */ lw     $gp, 0x20($sp)
 /* 0B80 */ or     $s0, $v0, $zero
-/* 0B84 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B84 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B88 */ jalr   $t9
 /* 0B8C */ nop
 /* 0B90 */ lw     $t6, 0x68($s0)

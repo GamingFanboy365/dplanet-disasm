@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80066A60
+/* libultra audio: turns the offsets of a sequence file into addresses. */
+glabel alSeqFileNew
     /* 67660 80066A60 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 67664 80066A64 AFA50004 */  sw         $a1, 0x4($sp)
     /* 67668 80066A68 AFA00000 */  sw         $zero, 0x0($sp)
@@ -35,9 +36,10 @@ glabel func_80066A60
   .L80066ABC:
     /* 676BC 80066ABC 03E00008 */  jr         $ra
     /* 676C0 80066AC0 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80066A60
+endlabel alSeqFileNew
 
-glabel func_80066AC4
+/* libultra audio: turns the offsets of a bank file (magic 0x4231) into addresses. */
+glabel alBnkfNew
     /* 676C4 80066AC4 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 676C8 80066AC8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 676CC 80066ACC AFA40028 */  sw         $a0, 0x28($sp)
@@ -81,7 +83,7 @@ glabel func_80066AC4
     /* 6775C 80066B5C 000E7880 */  sll        $t7, $t6, 2
     /* 67760 80066B60 018FC021 */  addu       $t8, $t4, $t7
     /* 67764 80066B64 8F040004 */  lw         $a0, 0x4($t8)
-    /* 67768 80066B68 0C019AEA */  jal        func_80066BA8
+    /* 67768 80066B68 0C019AEA */  jal        _bnkfPatchBank
     /* 6776C 80066B6C 8FA60020 */   lw        $a2, 0x20($sp)
   .L80066B70:
     /* 67770 80066B70 8FAD001C */  lw         $t5, 0x1C($sp)
@@ -100,9 +102,10 @@ glabel func_80066AC4
     /* 6779C 80066B9C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 677A0 80066BA0 03E00008 */  jr         $ra
     /* 677A4 80066BA4 00000000 */   nop
-endlabel func_80066AC4
+endlabel alBnkfNew
 
-glabel func_80066BA8
+/* libultra audio: part of alBnkfNew. */
+glabel _bnkfPatchBank
     /* 677A8 80066BA8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 677AC 80066BAC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 677B0 80066BB0 AFA40020 */  sw         $a0, 0x20($sp)
@@ -130,7 +133,7 @@ glabel func_80066BA8
     /* 67804 80066C04 8FAE0020 */  lw         $t6, 0x20($sp)
     /* 67808 80066C08 8FA50024 */  lw         $a1, 0x24($sp)
     /* 6780C 80066C0C 8FA60028 */  lw         $a2, 0x28($sp)
-    /* 67810 80066C10 0C019B30 */  jal        func_80066CC0
+    /* 67810 80066C10 0C019B30 */  jal        _bnkfPatchInst
     /* 67814 80066C14 8DC40008 */   lw        $a0, 0x8($t6)
   .L80066C18:
     /* 67818 80066C18 8FAF0020 */  lw         $t7, 0x20($sp)
@@ -160,7 +163,7 @@ glabel func_80066BA8
     /* 67874 80066C74 000C6880 */  sll        $t5, $t4, 2
     /* 67878 80066C78 012D5021 */  addu       $t2, $t1, $t5
     /* 6787C 80066C7C 8D44000C */  lw         $a0, 0xC($t2)
-    /* 67880 80066C80 0C019B30 */  jal        func_80066CC0
+    /* 67880 80066C80 0C019B30 */  jal        _bnkfPatchInst
     /* 67884 80066C84 8FA60028 */   lw        $a2, 0x28($sp)
   .L80066C88:
     /* 67888 80066C88 8FAB001C */  lw         $t3, 0x1C($sp)
@@ -179,9 +182,10 @@ glabel func_80066BA8
     /* 678B4 80066CB4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 678B8 80066CB8 03E00008 */  jr         $ra
     /* 678BC 80066CBC 00000000 */   nop
-endlabel func_80066BA8
+endlabel _bnkfPatchBank
 
-glabel func_80066CC0
+/* libultra audio: part of alBnkfNew. */
+glabel _bnkfPatchInst
     /* 678C0 80066CC0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 678C4 80066CC4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 678C8 80066CC8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -217,7 +221,7 @@ glabel func_80066CC0
     /* 67938 80066D38 00084880 */  sll        $t1, $t0, 2
     /* 6793C 80066D3C 03295821 */  addu       $t3, $t9, $t1
     /* 67940 80066D40 8D640010 */  lw         $a0, 0x10($t3)
-    /* 67944 80066D44 0C019B61 */  jal        func_80066D84
+    /* 67944 80066D44 0C019B61 */  jal        _bnkfPatchSound
     /* 67948 80066D48 8FA60028 */   lw        $a2, 0x28($sp)
     /* 6794C 80066D4C 8FAA001C */  lw         $t2, 0x1C($sp)
     /* 67950 80066D50 8FAE0020 */  lw         $t6, 0x20($sp)
@@ -235,9 +239,10 @@ glabel func_80066CC0
     /* 67978 80066D78 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6797C 80066D7C 03E00008 */  jr         $ra
     /* 67980 80066D80 00000000 */   nop
-endlabel func_80066CC0
+endlabel _bnkfPatchInst
 
-glabel func_80066D84
+/* libultra audio: part of alBnkfNew. */
+glabel _bnkfPatchSound
     /* 67984 80066D84 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 67988 80066D88 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6798C 80066D8C AFA40018 */  sw         $a0, 0x18($sp)
@@ -271,7 +276,7 @@ glabel func_80066D84
     /* 679F8 80066DF8 8FAB0018 */  lw         $t3, 0x18($sp)
     /* 679FC 80066DFC 8FA5001C */  lw         $a1, 0x1C($sp)
     /* 67A00 80066E00 8FA60020 */  lw         $a2, 0x20($sp)
-    /* 67A04 80066E04 0C019B89 */  jal        func_80066E24
+    /* 67A04 80066E04 0C019B89 */  jal        _bnkfPatchWaveTable
     /* 67A08 80066E08 8D640008 */   lw        $a0, 0x8($t3)
     /* 67A0C 80066E0C 10000001 */  b          .L80066E14
     /* 67A10 80066E10 00000000 */   nop
@@ -280,9 +285,10 @@ glabel func_80066D84
     /* 67A18 80066E18 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 67A1C 80066E1C 03E00008 */  jr         $ra
     /* 67A20 80066E20 00000000 */   nop
-endlabel func_80066D84
+endlabel _bnkfPatchSound
 
-glabel func_80066E24
+/* libultra audio: part of alBnkfNew. */
+glabel _bnkfPatchWaveTable
     /* 67A24 80066E24 908E0009 */  lbu        $t6, 0x9($a0)
     /* 67A28 80066E28 11C00003 */  beqz       $t6, .L80066E38
     /* 67A2C 80066E2C 00000000 */   nop
@@ -325,5 +331,5 @@ glabel func_80066E24
     /* 67AB0 80066EB0 00000000 */   nop
     /* 67AB4 80066EB4 03E00008 */  jr         $ra
     /* 67AB8 80066EB8 00000000 */   nop
-endlabel func_80066E24
+endlabel _bnkfPatchWaveTable
     /* 67ABC 80066EBC 00000000 */  nop

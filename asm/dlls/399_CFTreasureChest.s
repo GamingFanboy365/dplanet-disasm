@@ -15,18 +15,18 @@ dll_export CFTreasureChest_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80022274, 0x18
-got_import func_80023914, 0x1C
-got_import func_80031238, 0x20
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import objListRemove, 0x18
+got_import objGetPlayer, 0x1C
+got_import objFindNearestInGroup, 0x20
 got_import func_800267A4, 0x24
-got_import func_80031080, 0x28
-got_import func_80014670, 0x2C
-got_import func_8003168C, 0x30
+got_import objRemoveFromGroup, 0x28
+got_import bitTableSet, 0x2C
+got_import objSendMessage, 0x30
 got_import gDLL_animseq, 0x34
-got_import func_80035000, 0x38
-got_import func_80031F6C, 0x3C
+got_import objDrawModel, 0x38
+got_import objGetAttachPoint, 0x3C
 dll_gp_relocs
     .word CFTreasureChest_setup
     .word CFTreasureChest_control
@@ -61,7 +61,7 @@ glabel CFTreasureChest_setup
 /* 0038 */ sw     $s0, 0x14($sp)
 /* 003C */ sw     $a0, 0x20($sp)
 /* 0040 */ or     $a3, $a1, $zero
-/* 0044 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0044 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0048 */ lw     $s0, 0xB8($a2)
 /* 004C */ sw     $a3, 0x24($sp)
 /* 0050 */ sw     $a2, 0x20($sp)
@@ -115,7 +115,7 @@ glabel CFTreasureChest_setup
 /* 010C */ lwc1   $f4, 0x4($t6)
 /* 0110 */ mul.s  $f8, $f18, $f4
 /* 0114 */ swc1   $f8, 0x8($a2)
-/* 0118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 011C */ lh     $a0, 0x24($a3)
 /* 0120 */ sw     $a3, 0x24($sp)
 /* 0124 */ jalr   $t9
@@ -128,7 +128,7 @@ glabel CFTreasureChest_setup
 /* 0140 */ ori    $t9, $t8, 0x40
 /* 0144 */ sb     $t9, 0x0($s0)
 .L148:
-/* 0148 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0148 */ lw     $t9, GOT_bitTableGet($gp)
 /* 014C */ lh     $a0, 0x1C($a3)
 /* 0150 */ sw     $a2, 0x20($sp)
 /* 0154 */ jalr   $t9
@@ -136,7 +136,7 @@ glabel CFTreasureChest_setup
 /* 015C */ lw     $gp, 0x18($sp)
 /* 0160 */ beqz   $v0, .L188
 /* 0164 */ lw     $a2, 0x20($sp)
-/* 0168 */ lw     $t9, GOT_func_80022274($gp)
+/* 0168 */ lw     $t9, GOT_objListRemove($gp)
 /* 016C */ or     $a0, $a2, $zero
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -163,7 +163,7 @@ glabel CFTreasureChest_control
 /* 01B8 */ sw     $gp, 0x20($sp)
 /* 01BC */ sw     $s1, 0x1C($sp)
 /* 01C0 */ lw     $t6, 0x4C($s0)
-/* 01C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 01C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01C8 */ sw     $t6, 0x44($sp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ lw     $s1, 0xB8($s0)
@@ -190,7 +190,7 @@ glabel CFTreasureChest_control
 /* 021C */ sll    $t1, $v0, 27
 /* 0220 */ bltzl  $t1, .L2E8
 /* 0224 */ lw     $v0, 0x54($s0)
-/* 0228 */ lw     $t9, GOT_func_80031238($gp)
+/* 0228 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 022C */ addiu  $a0, $zero, 0x4
 /* 0230 */ or     $a1, $s0, $zero
 /* 0234 */ jalr   $t9
@@ -211,7 +211,7 @@ glabel CFTreasureChest_control
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x20($sp)
 /* 0278 */ lw     $a0, 0x34($sp)
-/* 027C */ lw     $t9, GOT_func_80022274($gp)
+/* 027C */ lw     $t9, GOT_objListRemove($gp)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ lw     $a0, 0x34($sp)
@@ -230,7 +230,7 @@ glabel CFTreasureChest_control
 /* 02BC */ lw     $gp, 0x20($sp)
 /* 02C0 */ lw     $a0, 0x34($sp)
 /* 02C4 */ addiu  $a1, $zero, 0x4
-/* 02C8 */ lw     $t9, GOT_func_80031080($gp)
+/* 02C8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ lbu    $t3, 0x0($s1)
@@ -257,14 +257,14 @@ glabel CFTreasureChest_control
 /* 0320 */ addiu  $a1, $zero, 0x1
 /* 0324 */ ori    $t9, $t4, 0x20
 /* 0328 */ sb     $t9, 0x0($s1)
-/* 032C */ lw     $t9, GOT_func_80014670($gp)
+/* 032C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0330 */ lw     $t5, 0x44($sp)
 /* 0334 */ jalr   $t9
 /* 0338 */ lh     $a0, 0x1C($t5)
 /* 033C */ lw     $gp, 0x20($sp)
 /* 0340 */ lui    $a1, 0x7
 /* 0344 */ ori    $a1, $a1, 0xA
-/* 0348 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0348 */ lw     $t9, GOT_objSendMessage($gp)
 /* 034C */ lw     $a0, 0x3C($sp)
 /* 0350 */ or     $a2, $s0, $zero
 /* 0354 */ jalr   $t9
@@ -321,7 +321,7 @@ glabel CFTreasureChest_print
 /* 03FC */ mtc1   $at, $f4
 /* 0400 */ lw     $v0, 0x4C($s0)
 /* 0404 */ lw     $v1, 0xB8($s0)
-/* 0408 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0408 */ lw     $t9, GOT_bitTableGet($gp)
 /* 040C */ swc1   $f4, 0x28($sp)
 /* 0410 */ lh     $a0, 0x24($v0)
 /* 0414 */ jalr   $t9
@@ -329,7 +329,7 @@ glabel CFTreasureChest_print
 /* 041C */ lw     $gp, 0x20($sp)
 /* 0420 */ bnez   $v0, .L478
 /* 0424 */ lw     $v1, 0x34($sp)
-/* 0428 */ lw     $t9, GOT_func_80031238($gp)
+/* 0428 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 042C */ addiu  $a0, $zero, 0x4
 /* 0430 */ or     $a1, $s0, $zero
 /* 0434 */ addiu  $a2, $sp, 0x28
@@ -363,7 +363,7 @@ glabel CFTreasureChest_print
 /* 049C */ sll    $t4, $t2, 26
 /* 04A0 */ bltz   $t4, .L4CC
 /* 04A4 */ lw     $a2, 0x40($sp)
-/* 04A8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04A8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04AC */ lui    $at, 0x3F80
 /* 04B0 */ mtc1   $at, $f6
 /* 04B4 */ lw     $t5, 0x48($sp)
@@ -392,7 +392,7 @@ glabel CFTreasureChest_func_4E0
 /* 0500 */ sw     $a2, 0x30($sp)
 /* 0504 */ sw     $a3, 0x34($sp)
 /* 0508 */ lw     $t6, 0x38($sp)
-/* 050C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 050C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0510 */ lw     $a0, 0x3C($sp)
 /* 0514 */ addiu  $t7, $t6, 0x14
 /* 0518 */ sw     $t7, 0x10($sp)
@@ -409,7 +409,7 @@ glabel CFTreasureChest_func_4E0
 /* 0544 */ mtc1   $at, $f4
 /* 0548 */ addiu  $t0, $t9, 0x4000
 /* 054C */ sh     $t0, 0x0($a0)
-/* 0550 */ lw     $t9, GOT_func_80035000($gp)
+/* 0550 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0554 */ lw     $t1, 0x34($sp)
 /* 0558 */ lw     $a3, 0x30($sp)
 /* 055C */ lw     $a2, 0x2C($sp)
@@ -432,7 +432,7 @@ glabel CFTreasureChest_free
 /* 0594 */ sw     $ra, 0x1C($sp)
 /* 0598 */ sw     $gp, 0x18($sp)
 /* 059C */ sw     $a1, 0x24($sp)
-/* 05A0 */ lw     $t9, GOT_func_80031080($gp)
+/* 05A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 05A4 */ addiu  $a1, $zero, 0x20
 /* 05A8 */ jalr   $t9
 /* 05AC */ nop

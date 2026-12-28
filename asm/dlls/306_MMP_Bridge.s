@@ -15,15 +15,15 @@ dll_export MMP_Bridge_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_8002674C, 0x14
+got_import bitTableGet, 0x10
+got_import objHitsOn, 0x14
 got_import func_800267A4, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import D_8008C958, 0x20
 got_import D_8008C950, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_func   MMP_Bridge_control, 0x2C
-got_import func_800348A0, 0x30
+got_import objFindTexture, 0x30
 got_import sinCosF_A, 0x34
 dll_gp_relocs
     .word MMP_Bridge_setup
@@ -209,7 +209,7 @@ glabel MMP_Bridge_setup
 /* 0248 */ addiu  $t6, $zero, 0xA
 /* 024C */ sb     $t6, 0x4F($s0)
 /* 0250 */ swc1   $f8, 0x0($s0)
-/* 0254 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0254 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0258 */ lw     $t7, 0x2C($sp)
 /* 025C */ jalr   $t9
 /* 0260 */ lh     $a0, 0x1E($t7)
@@ -239,7 +239,7 @@ glabel MMP_Bridge_setup
 /* 02B8 */ bnel   $at, $zero, .L2A4
 /* 02BC */ sb     $v1, 0x50($v0)
 .L2C0:
-/* 02C0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 02C0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 02C4 */ or     $a0, $s1, $zero
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
@@ -309,7 +309,7 @@ glabel MMP_Bridge_control
 /* 03B0 */ bnez   $t7, .L3F4
 /* 03B4 */ ori    $t8, $v0, 0x2
 /* 03B8 */ sb     $t8, 0x70($a2)
-/* 03BC */ lw     $t9, GOT_func_80014670($gp)
+/* 03BC */ lw     $t9, GOT_bitTableSet($gp)
 /* 03C0 */ lh     $a0, 0x1E($t4)
 /* 03C4 */ sw     $t4, 0x20($sp)
 /* 03C8 */ sw     $a2, 0x24($sp)
@@ -317,7 +317,7 @@ glabel MMP_Bridge_control
 /* 03D0 */ addiu  $a1, $zero, 0x1
 /* 03D4 */ lw     $gp, 0x18($sp)
 /* 03D8 */ lw     $a0, 0x28($sp)
-/* 03DC */ lw     $t9, GOT_func_8002674C($gp)
+/* 03DC */ lw     $t9, GOT_objHitsOn($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x18($sp)
@@ -347,7 +347,7 @@ glabel MMP_Bridge_control
 /* 0444 */ or     $a1, $zero, $zero
 /* 0448 */ andi   $t6, $t5, 0xFFFC
 /* 044C */ sb     $t6, 0x70($a2)
-/* 0450 */ lw     $t9, GOT_func_80014670($gp)
+/* 0450 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0454 */ lh     $a0, 0x1E($t4)
 /* 0458 */ sw     $t4, 0x20($sp)
 /* 045C */ jalr   $t9
@@ -498,7 +498,7 @@ glabel MMP_Bridge_print
 /* 0658 */ lui    $at, 0x3F80
 /* 065C */ mtc1   $at, $f4
 /* 0660 */ sw     $t9, 0x10($sp)
-/* 0664 */ lw     $t9, GOT_func_80035000($gp)
+/* 0664 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0668 */ swc1   $f4, 0x14($sp)
 /* 066C */ jalr   $t9
 /* 0670 */ nop
@@ -633,7 +633,7 @@ glabel MMP_Bridge_func_7FC
 /* 0824 */ sw     $a1, 0x2C($sp)
 /* 0828 */ or     $s0, $zero, $zero
 .L82C:
-/* 082C */ lw     $t9, GOT_func_800348A0($gp)
+/* 082C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0830 */ or     $a0, $s1, $zero
 /* 0834 */ or     $a1, $s0, $zero
 /* 0838 */ jalr   $t9
@@ -664,7 +664,7 @@ glabel MMP_Bridge_func_7FC
 /* 0894 */ addiu  $s0, $zero, 0xA
 /* 0898 */ addiu  $s2, $zero, 0x14
 .L89C:
-/* 089C */ lw     $t9, GOT_func_800348A0($gp)
+/* 089C */ lw     $t9, GOT_objFindTexture($gp)
 /* 08A0 */ or     $a0, $s1, $zero
 /* 08A4 */ or     $a1, $s0, $zero
 /* 08A8 */ jalr   $t9

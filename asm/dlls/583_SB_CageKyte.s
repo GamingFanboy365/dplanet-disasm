@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import D_8008C950, 0x10
-got_import func_80023914, 0x14
-got_import func_8001621C, 0x18
+got_import objGetPlayer, 0x14
+got_import vec3fDistance, 0x18
 got_import mathRnd, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_800147EC, 0x24
-got_import func_80035000, 0x28
+got_import bitTableGet, 0x24
+got_import objDrawModel, 0x28
 dll_gp_relocs
     .word SB_CageKyte_setup
     .word SB_CageKyte_control
@@ -91,13 +91,13 @@ glabel SB_CageKyte_control
 /* 00B8 */ lbu    $t3, 0x0($t3)
 /* 00BC */ subu   $t4, $t2, $t3
 /* 00C0 */ sh     $t4, 0x4($s1)
-/* 00C4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00C4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x30($sp)
 /* 00D4 */ addiu  $a0, $s0, 0x18
 /* 00D8 */ addiu  $a1, $v0, 0x18
-/* 00DC */ lw     $t9, GOT_func_8001621C($gp)
+/* 00DC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
 /* 00E8 */ lui    $at, 0x438C
@@ -225,7 +225,7 @@ glabel SB_CageKyte_print
 /* 02A0 */ lb     $t6, 0x3F($sp)
 /* 02A4 */ beql   $t6, $zero, .L300
 /* 02A8 */ lw     $ra, 0x24($sp)
-/* 02AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B0 */ addiu  $a0, $zero, 0xD0
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
@@ -237,7 +237,7 @@ glabel SB_CageKyte_print
 /* 02D0 */ lw     $a2, 0x30($sp)
 /* 02D4 */ bnez   $t7, .L2FC
 /* 02D8 */ lw     $t8, 0x38($sp)
-/* 02DC */ lw     $t9, GOT_func_80035000($gp)
+/* 02DC */ lw     $t9, GOT_objDrawModel($gp)
 /* 02E0 */ lui    $at, 0x3F80
 /* 02E4 */ mtc1   $at, $f4
 /* 02E8 */ lw     $a3, 0x34($sp)

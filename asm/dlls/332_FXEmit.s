@@ -15,10 +15,10 @@ dll_export FXEmit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import mathRnd, 0x14
 got_import D_8008C958, 0x18
-got_import func_80023914, 0x1C
+got_import objGetPlayer, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import D_8008C950, 0x24
 got_import sqrtf, 0x28
@@ -96,7 +96,7 @@ glabel FXEmit_setup
 /* 00BC */ addiu  $at, $zero, -0x1
 /* 00C0 */ beql   $a0, $at, .LFC
 /* 00C4 */ lb     $t5, 0x24($a3)
-/* 00C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00CC */ sw     $v1, 0x24($sp)
 /* 00D0 */ sw     $a2, 0x28($sp)
 /* 00D4 */ jalr   $t9
@@ -197,7 +197,7 @@ glabel FXEmit_control
 /* 0238 */ swc1   $f10, 0x14($s0)
 /* 023C */ lwc1   $f6, 0x14($s0)
 /* 0240 */ swc1   $f6, 0x20($s0)
-/* 0244 */ lw     $t9, GOT_func_80023914($gp)
+/* 0244 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0248 */ sw     $t0, 0x38($sp)
 /* 024C */ sw     $v1, 0x4C($sp)
 /* 0250 */ jalr   $t9
@@ -336,7 +336,7 @@ glabel FXEmit_control
 /* 0444 */ addiu  $at, $zero, -0x1
 /* 0448 */ beql   $a0, $at, .L480
 /* 044C */ lh     $t6, 0x18($v1)
-/* 0450 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0450 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0454 */ sw     $v1, 0x4C($sp)
 /* 0458 */ sw     $t0, 0x38($sp)
 /* 045C */ jalr   $t9
@@ -355,7 +355,7 @@ glabel FXEmit_control
 /* 048C */ addiu  $at, $zero, -0x1
 /* 0490 */ beql   $a0, $at, .L4D0
 /* 0494 */ lbu    $t3, 0x29($t0)
-/* 0498 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0498 */ lw     $t9, GOT_bitTableGet($gp)
 /* 049C */ sw     $v1, 0x4C($sp)
 /* 04A0 */ sw     $t0, 0x38($sp)
 /* 04A4 */ jalr   $t9

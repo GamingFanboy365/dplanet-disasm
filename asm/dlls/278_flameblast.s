@@ -15,7 +15,7 @@ dll_export flameblast_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026128, 0x10
+got_import objSetAttack, 0x10
 got_import func_8002394C, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
@@ -58,7 +58,7 @@ glabel flameblast_setup
 /* 0050 */ b      .L58
 /* 0054 */ addiu  $a2, $zero, 0x3
 .L58:
-/* 0058 */ lw     $t9, GOT_func_80026128($gp)
+/* 0058 */ lw     $t9, GOT_objSetAttack($gp)
 /* 005C */ addiu  $a1, $zero, 0x1A
 /* 0060 */ or     $a3, $zero, $zero
 /* 0064 */ jalr   $t9

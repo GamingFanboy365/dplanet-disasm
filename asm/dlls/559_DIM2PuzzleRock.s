@@ -16,18 +16,18 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_800239C0, 0x14
-got_import func_80059C40, 0x18
+got_import objMove, 0x14
+got_import hitLinesMove, 0x18
 got_import sqrtf, 0x1C
-got_import func_80057F1C, 0x20
-got_import func_80026184, 0x24
-got_import func_8004B984, 0x28
-got_import func_80025F40, 0x2C
-got_import func_80023914, 0x30
-got_import func_8001621C, 0x34
+got_import hitTrackGetHeights, 0x20
+got_import objAddRider, 0x24
+got_import mapSaveObjectPosition, 0x28
+got_import objGetHit, 0x2C
+got_import objGetPlayer, 0x30
+got_import vec3fDistance, 0x34
 got_import gDLL_amsfx, 0x38
 got_import mathRnd, 0x3C
-got_import func_80035000, 0x40
+got_import objDrawModel, 0x40
 dll_gp_relocs
     .word DIM2PuzzleRock_setup
     .word DIM2PuzzleRock_control
@@ -133,7 +133,7 @@ glabel DIM2PuzzleRock_control
 /* 0140 */ lwc1   $f10, 0x2C($s0)
 /* 0144 */ mtc1   $zero, $f12
 /* 0148 */ lwc1   $f0, 0x0($at)
-/* 014C */ lw     $t9, GOT_func_800239C0($gp)
+/* 014C */ lw     $t9, GOT_objMove($gp)
 /* 0150 */ mfc1   $a2, $f12
 /* 0154 */ mul.s  $f8, $f2, $f0
 /* 0158 */ sw     $v0, 0xB8($sp)
@@ -146,7 +146,7 @@ glabel DIM2PuzzleRock_control
 /* 0174 */ lw     $gp, 0x30($sp)
 /* 0178 */ addiu  $t9, $zero, -0x1
 /* 017C */ sw     $t9, 0x1C($sp)
-/* 0180 */ lw     $t9, GOT_func_80059C40($gp)
+/* 0180 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0184 */ addiu  $t7, $sp, 0x4C
 /* 0188 */ addiu  $t8, $zero, 0x8
 /* 018C */ addiu  $t0, $zero, 0xFF
@@ -265,7 +265,7 @@ glabel DIM2PuzzleRock_control
 /* 0348 */ mul.s  $f10, $f4, $f16
 /* 034C */ sub.s  $f18, $f6, $f10
 /* 0350 */ swc1   $f18, 0x10($s0)
-/* 0354 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0354 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0358 */ lw     $a2, 0x10($s0)
 /* 035C */ sw     $t2, 0x18($sp)
 /* 0360 */ sw     $zero, 0x14($sp)
@@ -295,7 +295,7 @@ glabel DIM2PuzzleRock_control
 /* 03BC */ nop
 /* 03C0 */ swc1   $f0, 0x10($s0)
 /* 03C4 */ lw     $t5, 0xAC($sp)
-/* 03C8 */ lw     $t9, GOT_func_80026184($gp)
+/* 03C8 */ lw     $t9, GOT_objAddRider($gp)
 /* 03CC */ or     $a1, $s0, $zero
 /* 03D0 */ addu   $t6, $t5, $a2
 /* 03D4 */ lw     $t7, 0x0($t6)
@@ -320,7 +320,7 @@ glabel DIM2PuzzleRock_control
 /* 0418 */ swc1   $f0, 0x10($s0)
 /* 041C */ lwc1   $f2, 0x10($s0)
 .L420:
-/* 0420 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0420 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0424 */ lwc1   $f4, 0x14($s0)
 /* 0428 */ lw     $a0, 0x4C($s0)
 /* 042C */ lb     $a1, 0xAC($s0)
@@ -345,7 +345,7 @@ glabel DIM2PuzzleRock_update
 /* 046C */ or     $s0, $a0, $zero
 /* 0470 */ sw     $ra, 0x2C($sp)
 /* 0474 */ sw     $gp, 0x28($sp)
-/* 0478 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0478 */ lw     $t9, GOT_objGetHit($gp)
 /* 047C */ or     $a0, $s0, $zero
 /* 0480 */ addiu  $a1, $sp, 0x40
 /* 0484 */ or     $a2, $zero, $zero
@@ -354,13 +354,13 @@ glabel DIM2PuzzleRock_update
 /* 0490 */ addiu  $at, $zero, 0xF
 /* 0494 */ bne    $v0, $at, .L588
 /* 0498 */ lw     $gp, 0x28($sp)
-/* 049C */ lw     $t9, GOT_func_80023914($gp)
+/* 049C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04A0 */ jalr   $t9
 /* 04A4 */ nop
 /* 04A8 */ lw     $gp, 0x28($sp)
 /* 04AC */ addiu  $a0, $s0, 0x18
 /* 04B0 */ addiu  $a1, $v0, 0x18
-/* 04B4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 04B4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ lw     $t6, 0x40($sp)
@@ -433,7 +433,7 @@ glabel DIM2PuzzleRock_print
 /* 05BC */ lui    $at, 0x3F80
 /* 05C0 */ beql   $t6, $zero, .L5E4
 /* 05C4 */ lw     $ra, 0x24($sp)
-/* 05C8 */ lw     $t9, GOT_func_80035000($gp)
+/* 05C8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05CC */ mtc1   $at, $f18
 /* 05D0 */ sw     $t7, 0x10($sp)
 /* 05D4 */ jalr   $t9

@@ -16,18 +16,18 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_80023914, 0x14
+got_import objGetPlayer, 0x14
 got_import D_8008C958, 0x18
-got_import func_80022338, 0x1C
-got_import func_8001621C, 0x20
+got_import objDelete, 0x1C
+got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
 got_import func_80060B20, 0x28
 got_import gDLL_partfx, 0x2C
-got_import func_80016298, 0x30
-got_import func_80025F40, 0x34
-got_import func_80014670, 0x38
-got_import func_800147EC, 0x3C
-got_import func_80035000, 0x40
+got_import vec3fDistanceXZ, 0x30
+got_import objGetHit, 0x34
+got_import bitTableSet, 0x38
+got_import bitTableGet, 0x3C
+got_import objDrawModel, 0x40
 got_import gDLL_modgfx, 0x44
 got_import gDLL_expgfx, 0x48
 dll_gp_relocs
@@ -100,7 +100,7 @@ glabel DFP_BomBot_control
 /* 00C0 */ sw     $ra, 0x34($sp)
 /* 00C4 */ sw     $gp, 0x30($sp)
 /* 00C8 */ sw     $s1, 0x2C($sp)
-/* 00CC */ lw     $t9, GOT_func_80023914($gp)
+/* 00CC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00D0 */ lw     $s1, 0xB8($s0)
 /* 00D4 */ jalr   $t9
 /* 00D8 */ nop
@@ -122,7 +122,7 @@ glabel DFP_BomBot_control
 /* 0118 */ slti   $at, $t1, 0x2
 /* 011C */ beql   $at, $zero, .L4C8
 /* 0120 */ lw     $ra, 0x34($sp)
-/* 0124 */ lw     $t9, GOT_func_80022338($gp)
+/* 0124 */ lw     $t9, GOT_objDelete($gp)
 /* 0128 */ or     $a0, $s0, $zero
 /* 012C */ jalr   $t9
 /* 0130 */ nop
@@ -133,7 +133,7 @@ glabel DFP_BomBot_control
 .L144:
 /* 0144 */ beql   $v0, $zero, .L4C8
 /* 0148 */ lw     $ra, 0x34($sp)
-/* 014C */ lw     $t9, GOT_func_8001621C($gp)
+/* 014C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0150 */ addiu  $a1, $s0, 0x18
 /* 0154 */ sw     $a1, 0x40($sp)
 /* 0158 */ jalr   $t9
@@ -206,7 +206,7 @@ glabel DFP_BomBot_control
 /* 025C */ lw     $gp, 0x30($sp)
 /* 0260 */ beql   $t1, $zero, .L2D0
 /* 0264 */ lbu    $v0, 0xA($s1)
-/* 0268 */ lw     $t9, GOT_func_80016298($gp)
+/* 0268 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 026C */ lw     $a1, 0x4C($s0)
 /* 0270 */ lw     $a0, 0x40($sp)
 /* 0274 */ jalr   $t9
@@ -242,7 +242,7 @@ glabel DFP_BomBot_control
 /* 02E8 */ b      .L470
 /* 02EC */ lw     $v0, 0xDC($s0)
 .L2F0:
-/* 02F0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 02F0 */ lw     $t9, GOT_objGetHit($gp)
 /* 02F4 */ or     $a1, $zero, $zero
 /* 02F8 */ or     $a2, $zero, $zero
 /* 02FC */ jalr   $t9
@@ -279,7 +279,7 @@ glabel DFP_BomBot_control
 /* 0378 */ lw     $gp, 0x30($sp)
 /* 037C */ addiu  $t8, $zero, 0x64
 /* 0380 */ sh     $t8, 0x8($s1)
-/* 0384 */ lw     $t9, GOT_func_80014670($gp)
+/* 0384 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0388 */ lh     $a0, 0x4($s1)
 /* 038C */ addiu  $a1, $zero, 0x1
 /* 0390 */ jalr   $t9
@@ -289,13 +289,13 @@ glabel DFP_BomBot_control
 /* 039C */ b      .L470
 /* 03A0 */ lw     $v0, 0xDC($s0)
 .L3A4:
-/* 03A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03A8 */ lh     $a0, 0x6($s1)
 /* 03AC */ jalr   $t9
 /* 03B0 */ nop
 /* 03B4 */ beqz   $v0, .L46C
 /* 03B8 */ lw     $gp, 0x30($sp)
-/* 03BC */ lw     $t9, GOT_func_80025F40($gp)
+/* 03BC */ lw     $t9, GOT_objGetHit($gp)
 /* 03C0 */ or     $a0, $s0, $zero
 /* 03C4 */ or     $a1, $zero, $zero
 /* 03C8 */ or     $a2, $zero, $zero
@@ -333,7 +333,7 @@ glabel DFP_BomBot_control
 /* 0448 */ lw     $gp, 0x30($sp)
 /* 044C */ addiu  $t5, $zero, 0x64
 /* 0450 */ sh     $t5, 0x8($s1)
-/* 0454 */ lw     $t9, GOT_func_80014670($gp)
+/* 0454 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0458 */ lh     $a0, 0x4($s1)
 /* 045C */ addiu  $a1, $zero, 0x1
 /* 0460 */ jalr   $t9
@@ -391,7 +391,7 @@ glabel DFP_BomBot_print
 /* 0508 */ lh     $t6, 0x8($v0)
 /* 050C */ bnel   $t6, $zero, .L530
 /* 0510 */ lw     $ra, 0x24($sp)
-/* 0514 */ lw     $t9, GOT_func_80035000($gp)
+/* 0514 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0518 */ mtc1   $at, $f18
 /* 051C */ sw     $t7, 0x10($sp)
 /* 0520 */ jalr   $t9

@@ -15,16 +15,16 @@ dll_export XYZAnimator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8004454C, 0x10
-got_import func_80044BB0, 0x14
-got_import func_8004A528, 0x18
-got_import func_8004A5D8, 0x1C
-got_import func_800147EC, 0x20
+got_import trackFindBlock, 0x10
+got_import trackGetBlockByIndex, 0x14
+got_import blockCountVertices, 0x18
+got_import blockCountShapes, 0x1C
+got_import bitTableGet, 0x20
 got_import mmAlloc, 0x24
 got_import D_8008C950, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80035000, 0x34
+got_import objDrawModel, 0x34
 got_import mmFree, 0x38
 got_import D_80092A70, 0x3C
 got_import func_8001647C, 0x40
@@ -71,7 +71,7 @@ glabel XYZAnimator_control
 /* 0044 */ sw     $ra, 0x1C($sp)
 /* 0048 */ sw     $gp, 0x18($sp)
 /* 004C */ sw     $s0, 0x14($sp)
-/* 0050 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0050 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0054 */ lw     $a3, 0x4C($a0)
 /* 0058 */ lw     $s0, 0xB8($a0)
 /* 005C */ lwc1   $f12, 0xC($a0)
@@ -82,7 +82,7 @@ glabel XYZAnimator_control
 /* 0070 */ sw     $a3, 0x2C($sp)
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ or     $a0, $v0, $zero
-/* 007C */ lw     $t9, GOT_func_80044BB0($gp)
+/* 007C */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -102,7 +102,7 @@ glabel XYZAnimator_control
 /* 00BC */ lb     $t9, 0x28($a3)
 /* 00C0 */ sb     $t9, 0x40($s0)
 /* 00C4 */ andi   $a1, $t9, 0xFF
-/* 00C8 */ lw     $t9, GOT_func_8004A528($gp)
+/* 00C8 */ lw     $t9, GOT_blockCountVertices($gp)
 /* 00CC */ sw     $a3, 0x2C($sp)
 /* 00D0 */ lw     $a0, 0x30($sp)
 /* 00D4 */ jalr   $t9
@@ -110,7 +110,7 @@ glabel XYZAnimator_control
 /* 00DC */ lw     $gp, 0x18($sp)
 /* 00E0 */ sw     $v0, 0x4($s0)
 /* 00E4 */ lw     $a0, 0x30($sp)
-/* 00E8 */ lw     $t9, GOT_func_8004A5D8($gp)
+/* 00E8 */ lw     $t9, GOT_blockCountShapes($gp)
 /* 00EC */ lbu    $a1, 0x40($s0)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -145,7 +145,7 @@ glabel XYZAnimator_control
 /* 0160 */ b      .L184
 /* 0164 */ sb     $t3, 0x41($s0)
 .L168:
-/* 0168 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0168 */ lw     $t9, GOT_bitTableGet($gp)
 /* 016C */ sw     $a3, 0x2C($sp)
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -172,7 +172,7 @@ glabel XYZAnimator_control
 /* 01C4 */ lh     $a0, 0x1A($a3)
 /* 01C8 */ beql   $a0, $at, .L248
 /* 01CC */ lbu    $t1, 0x2C($a3)
-/* 01D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01D4 */ sw     $a3, 0x2C($sp)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
@@ -334,7 +334,7 @@ glabel XYZAnimator_control
 /* 043C */ addiu  $at, $zero, 0x2
 /* 0440 */ bnel   $t8, $at, .L4A8
 /* 0444 */ lb     $t0, 0x42($s0)
-/* 0448 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0448 */ lw     $t9, GOT_bitTableGet($gp)
 /* 044C */ lh     $a0, 0x18($a3)
 /* 0450 */ sw     $a3, 0x2C($sp)
 /* 0454 */ jalr   $t9
@@ -367,7 +367,7 @@ glabel XYZAnimator_control
 /* 04B4 */ lb     $t2, 0x41($s0)
 /* 04B8 */ bnel   $t2, $zero, .L4F0
 /* 04BC */ lbu    $t1, 0x2C($a3)
-/* 04C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04C4 */ lh     $a0, 0x18($a3)
 /* 04C8 */ sw     $a3, 0x2C($sp)
 /* 04CC */ jalr   $t9
@@ -564,7 +564,7 @@ glabel XYZAnimator_control
 /* 079C */ addiu  $at, $zero, -0x1
 /* 07A0 */ beql   $a0, $at, .L7C8
 /* 07A4 */ lb     $t5, 0x42($s0)
-/* 07A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 07A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07AC */ addiu  $a1, $zero, 0x1
 /* 07B0 */ sw     $a3, 0x2C($sp)
 /* 07B4 */ jalr   $t9
@@ -977,7 +977,7 @@ glabel XYZAnimator_control
 /* 0DC4 */ addiu  $at, $zero, -0x1
 /* 0DC8 */ beql   $a0, $at, .LDF0
 /* 0DCC */ lb     $t2, 0x42($s0)
-/* 0DD0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DD0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DD4 */ addiu  $a1, $zero, 0x1
 /* 0DD8 */ sw     $a3, 0x2C($sp)
 /* 0DDC */ jalr   $t9
@@ -1162,7 +1162,7 @@ glabel XYZAnimator_control
 /* 107C */ addiu  $at, $zero, -0x1
 /* 1080 */ beql   $a0, $at, .L10A8
 /* 1084 */ lb     $t1, 0x42($s0)
-/* 1088 */ lw     $t9, GOT_func_80014670($gp)
+/* 1088 */ lw     $t9, GOT_bitTableSet($gp)
 /* 108C */ addiu  $a1, $zero, 0x1
 /* 1090 */ sw     $a3, 0x2C($sp)
 /* 1094 */ jalr   $t9
@@ -1195,7 +1195,7 @@ glabel XYZAnimator_control
 /* 10F8 */ bc1f   .L1130
 /* 10FC */ nop
 /* 1100 */ swc1   $f2, 0x8($s0)
-/* 1104 */ lw     $t9, GOT_func_80014670($gp)
+/* 1104 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1108 */ lh     $a0, 0x1A($a3)
 /* 110C */ sw     $a3, 0x2C($sp)
 /* 1110 */ jalr   $t9
@@ -1541,7 +1541,7 @@ glabel XYZAnimator_print
 /* 1608 */ lui    $at, 0x3F80
 /* 160C */ beql   $t6, $zero, .L1630
 /* 1610 */ lw     $ra, 0x24($sp)
-/* 1614 */ lw     $t9, GOT_func_80035000($gp)
+/* 1614 */ lw     $t9, GOT_objDrawModel($gp)
 /* 1618 */ mtc1   $at, $f18
 /* 161C */ sw     $t7, 0x10($sp)
 /* 1620 */ jalr   $t9
@@ -1570,14 +1570,14 @@ glabel XYZAnimator_free
 /* 166C */ swc1   $f0, 0x38($s0)
 /* 1670 */ bnez   $a1, .L16D4
 /* 1674 */ swc1   $f0, 0x3C($s0)
-/* 1678 */ lw     $t9, GOT_func_8004454C($gp)
+/* 1678 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 167C */ lwc1   $f12, 0xC($a0)
 /* 1680 */ lwc1   $f14, 0x10($a0)
 /* 1684 */ jalr   $t9
 /* 1688 */ lw     $a2, 0x14($a0)
 /* 168C */ lw     $gp, 0x18($sp)
 /* 1690 */ or     $a0, $v0, $zero
-/* 1694 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 1694 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 1698 */ jalr   $t9
 /* 169C */ nop
 /* 16A0 */ lw     $gp, 0x18($sp)
@@ -1699,14 +1699,14 @@ glabel XYZAnimator_func_17EC
 /* 1828 */ sw     $s1, 0x2C($sp)
 /* 182C */ sdc1   $f22, 0x20($sp)
 /* 1830 */ sdc1   $f20, 0x18($sp)
-/* 1834 */ lw     $t9, GOT_func_8004454C($gp)
+/* 1834 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 1838 */ lwc1   $f12, 0xC($s0)
 /* 183C */ lwc1   $f14, 0x10($s0)
 /* 1840 */ jalr   $t9
 /* 1844 */ lw     $a2, 0x14($s0)
 /* 1848 */ lw     $gp, 0x48($sp)
 /* 184C */ or     $a0, $v0, $zero
-/* 1850 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 1850 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 1854 */ jalr   $t9
 /* 1858 */ nop
 /* 185C */ lw     $gp, 0x48($sp)
@@ -1829,7 +1829,7 @@ glabel XYZAnimator_func_1A04
 /* 1A14 */ sw     $ra, 0x1C($sp)
 /* 1A18 */ sw     $gp, 0x18($sp)
 /* 1A1C */ or     $a3, $a1, $zero
-/* 1A20 */ lw     $t9, GOT_func_8004454C($gp)
+/* 1A20 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 1A24 */ lwc1   $f12, 0xC($a0)
 /* 1A28 */ lwc1   $f14, 0x10($a0)
 /* 1A2C */ lw     $a2, 0x14($a0)
@@ -1837,7 +1837,7 @@ glabel XYZAnimator_func_1A04
 /* 1A34 */ sw     $a3, 0x24($sp)
 /* 1A38 */ lw     $gp, 0x18($sp)
 /* 1A3C */ or     $a0, $v0, $zero
-/* 1A40 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 1A40 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 1A44 */ jalr   $t9
 /* 1A48 */ nop
 /* 1A4C */ lw     $gp, 0x18($sp)

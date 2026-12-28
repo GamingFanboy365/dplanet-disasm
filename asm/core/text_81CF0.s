@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800810F0
+/* libultra: sends data to the host computer. */
+glabel osWriteHost
     /* 81CF0 800810F0 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 81CF4 800810F4 3C0F8009 */  lui        $t7, %hi(D_80097F30)
     /* 81CF8 800810F8 8DEF7F30 */  lw         $t7, %lo(D_80097F30)($t7)
@@ -122,5 +123,5 @@ glabel func_800810F0
     /* 81E90 80081290 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 81E94 80081294 03E00008 */  jr         $ra
     /* 81E98 80081298 00000000 */   nop
-endlabel func_800810F0
+endlabel osWriteHost
     /* 81E9C 8008129C 00000000 */  nop

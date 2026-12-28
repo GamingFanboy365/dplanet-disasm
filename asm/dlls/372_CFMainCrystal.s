@@ -16,24 +16,24 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_80031620, 0x14
-got_import func_80035000, 0x18
+got_import objAllocMessages, 0x14
+got_import objDrawModel, 0x18
 got_import gDLL_expgfx, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import dllFree, 0x24
-got_import func_80023914, 0x28
-got_import func_800147EC, 0x2C
-got_import func_8001621C, 0x30
+got_import objGetPlayer, 0x28
+got_import bitTableGet, 0x2C
+got_import vec3fDistance, 0x30
 got_import D_8008C950, 0x34
-got_import func_8002635C, 0x38
-got_import func_80014670, 0x3C
-got_import func_800013BC, 0x40
-got_import func_80031980, 0x44
-got_import func_80000860, 0x48
-got_import func_80031700, 0x4C
+got_import objAddHit, 0x38
+got_import bitTableSet, 0x3C
+got_import camEnableShakeOffset, 0x40
+got_import objPopMessage, 0x44
+got_import envFxActionStart, 0x48
+got_import objSendMessageToAll, 0x4C
 got_import mathRnd, 0x50
 got_import gDLL_partfx, 0x54
-got_import func_8003168C, 0x58
+got_import objSendMessage, 0x58
 dll_gp_relocs
     .word CFMainCrystal_setup
     .word CFMainCrystal_control
@@ -102,7 +102,7 @@ glabel CFMainCrystal_setup
 /* 00B8 */ lw     $gp, 0x18($sp)
 /* 00BC */ lw     $a0, 0x20($sp)
 /* 00C0 */ addiu  $a1, $zero, 0x2
-/* 00C4 */ lw     $t9, GOT_func_80031620($gp)
+/* 00C4 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 00C8 */ lw     $at, GOT_data($gp)
 /* 00CC */ jalr   $t9
 /* 00D0 */ sw     $v0, %lo(data_10)($at)
@@ -168,7 +168,7 @@ glabel CFMainCrystal_print
 /* 018C */ lui    $at, 0x3F80
 /* 0190 */ beql   $t6, $zero, .L1B4
 /* 0194 */ lw     $ra, 0x24($sp)
-/* 0198 */ lw     $t9, GOT_func_80035000($gp)
+/* 0198 */ lw     $t9, GOT_objDrawModel($gp)
 /* 019C */ mtc1   $at, $f18
 /* 01A0 */ sw     $t7, 0x10($sp)
 /* 01A4 */ jalr   $t9
@@ -255,7 +255,7 @@ glabel CFMainCrystal_func_288
 /* 02B4 */ sw     $s2, 0x2C($sp)
 /* 02B8 */ sw     $s1, 0x28($sp)
 /* 02BC */ sw     $s0, 0x24($sp)
-/* 02C0 */ lw     $t9, GOT_func_80023914($gp)
+/* 02C0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02C4 */ lw     $s3, 0xB8($s4)
 /* 02C8 */ sw     $zero, 0x80($sp)
 /* 02CC */ jalr   $t9
@@ -263,18 +263,18 @@ glabel CFMainCrystal_func_288
 /* 02D4 */ lw     $gp, 0x40($sp)
 /* 02D8 */ or     $s0, $v0, $zero
 /* 02DC */ addiu  $a0, $zero, 0x57
-/* 02E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02E4 */ jalr   $t9
 /* 02E8 */ nop
 /* 02EC */ bnez   $v0, .L3D0
 /* 02F0 */ lw     $gp, 0x40($sp)
-/* 02F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02F8 */ addiu  $a0, $zero, 0x4E0
 /* 02FC */ jalr   $t9
 /* 0300 */ nop
 /* 0304 */ bnez   $v0, .L3D0
 /* 0308 */ lw     $gp, 0x40($sp)
-/* 030C */ lw     $t9, GOT_func_8001621C($gp)
+/* 030C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0310 */ addiu  $a0, $s4, 0x18
 /* 0314 */ addiu  $a1, $s0, 0x18
 /* 0318 */ jalr   $t9
@@ -302,7 +302,7 @@ glabel CFMainCrystal_func_288
 /* 0370 */ addiu  $at, $zero, 0x1D7
 /* 0374 */ beq    $v0, $at, .L3AC
 /* 0378 */ lw     $gp, 0x40($sp)
-/* 037C */ lw     $t9, GOT_func_8002635C($gp)
+/* 037C */ lw     $t9, GOT_objAddHit($gp)
 /* 0380 */ or     $a0, $s0, $zero
 /* 0384 */ or     $a1, $s4, $zero
 /* 0388 */ addiu  $a2, $zero, 0xA
@@ -315,7 +315,7 @@ glabel CFMainCrystal_func_288
 /* 03A4 */ b      .L3D0
 /* 03A8 */ sw     $t3, 0x164($s3)
 .L3AC:
-/* 03AC */ lw     $t9, GOT_func_80014670($gp)
+/* 03AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 03B0 */ addiu  $a0, $zero, 0x468
 /* 03B4 */ addiu  $a1, $zero, 0x1
 /* 03B8 */ jalr   $t9
@@ -325,13 +325,13 @@ glabel CFMainCrystal_func_288
 /* 03C8 */ addiu  $t5, $t4, -0x14
 /* 03CC */ sw     $t5, 0x164($s3)
 .L3D0:
-/* 03D0 */ lw     $t9, GOT_func_800013BC($gp)
+/* 03D0 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ lw     $gp, 0x40($sp)
 /* 03E0 */ addiu  $s1, $sp, 0x84
 /* 03E4 */ addiu  $s2, $sp, 0xA0
-/* 03E8 */ lw     $t9, GOT_func_80031980($gp)
+/* 03E8 */ lw     $t9, GOT_objPopMessage($gp)
 /* 03EC */ addiu  $s5, $sp, 0x80
 /* 03F0 */ or     $a3, $s5, $zero
 /* 03F4 */ or     $a2, $s2, $zero
@@ -375,7 +375,7 @@ glabel CFMainCrystal_func_288
 /* 0484 */ lwc1   $f10, 0x14($t7)
 /* 0488 */ sh     $s6, 0x30($s3)
 /* 048C */ swc1   $f10, 0x20($s3)
-/* 0490 */ lw     $t9, GOT_func_80000860($gp)
+/* 0490 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0494 */ jalr   $t9
 /* 0498 */ nop
 /* 049C */ lh     $t8, 0x36($s3)
@@ -384,7 +384,7 @@ glabel CFMainCrystal_func_288
 /* 04A8 */ lw     $gp, 0x40($sp)
 /* 04AC */ addu   $t1, $t8, $t0
 /* 04B0 */ addu   $a2, $t1, $t9
-/* 04B4 */ lw     $t9, GOT_func_80000860($gp)
+/* 04B4 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 04B8 */ addiu  $a2, $a2, 0x7C
 /* 04BC */ andi   $t2, $a2, 0xFFFF
 /* 04C0 */ or     $a2, $t2, $zero
@@ -408,7 +408,7 @@ glabel CFMainCrystal_func_288
 /* 0504 */ lwc1   $f4, 0x14($t4)
 /* 0508 */ sh     $s6, 0x32($s3)
 /* 050C */ swc1   $f4, 0x24($s3)
-/* 0510 */ lw     $t9, GOT_func_80000860($gp)
+/* 0510 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ lh     $t5, 0x36($s3)
@@ -416,7 +416,7 @@ glabel CFMainCrystal_func_288
 /* 0524 */ lw     $gp, 0x40($sp)
 /* 0528 */ lh     $t8, 0x34($s3)
 /* 052C */ addu   $t7, $t5, $t6
-/* 0530 */ lw     $t9, GOT_func_80000860($gp)
+/* 0530 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0534 */ addu   $a2, $t7, $t8
 /* 0538 */ addiu  $a2, $a2, 0x7C
 /* 053C */ andi   $t0, $a2, 0xFFFF
@@ -441,7 +441,7 @@ glabel CFMainCrystal_func_288
 /* 0584 */ lwc1   $f10, 0x14($t9)
 /* 0588 */ sh     $s6, 0x34($s3)
 /* 058C */ swc1   $f10, 0x28($s3)
-/* 0590 */ lw     $t9, GOT_func_80000860($gp)
+/* 0590 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
 /* 059C */ b      .L5C8
@@ -457,7 +457,7 @@ glabel CFMainCrystal_func_288
 /* 05C0 */ sh     $s6, 0x36($s3)
 /* 05C4 */ swc1   $f4, 0x2C($s3)
 .L5C8:
-/* 05C8 */ lw     $t9, GOT_func_80031980($gp)
+/* 05C8 */ lw     $t9, GOT_objPopMessage($gp)
 /* 05CC */ or     $a0, $s4, $zero
 /* 05D0 */ or     $a1, $s1, $zero
 /* 05D4 */ or     $a2, $s2, $zero
@@ -470,7 +470,7 @@ glabel CFMainCrystal_func_288
 /* 05EC */ addiu  $s6, $zero, 0x1
 /* 05F0 */ bnez   $t5, .L61C
 /* 05F4 */ nop
-/* 05F8 */ lw     $t9, GOT_func_80031700($gp)
+/* 05F8 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 05FC */ lui    $a3, 0x11
 /* 0600 */ ori    $a3, $a3, 0x4
 /* 0604 */ addiu  $a0, $zero, 0xDC
@@ -480,7 +480,7 @@ glabel CFMainCrystal_func_288
 /* 0614 */ sw     $zero, 0x10($sp)
 /* 0618 */ lw     $gp, 0x40($sp)
 .L61C:
-/* 061C */ lw     $t9, GOT_func_800147EC($gp)
+/* 061C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0620 */ addiu  $a0, $zero, 0x54
 /* 0624 */ jalr   $t9
 /* 0628 */ nop
@@ -491,14 +491,14 @@ glabel CFMainCrystal_func_288
 /* 063C */ addiu  $a1, $zero, 0x4
 /* 0640 */ bnez   $t6, .L660
 /* 0644 */ or     $a2, $s4, $zero
-/* 0648 */ lw     $t9, GOT_func_80031700($gp)
+/* 0648 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 064C */ lui    $a3, 0x11
 /* 0650 */ ori    $a3, $a3, 0x1
 /* 0654 */ jalr   $t9
 /* 0658 */ sw     $zero, 0x10($sp)
 /* 065C */ lw     $gp, 0x40($sp)
 .L660:
-/* 0660 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0660 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0664 */ addiu  $a0, $zero, 0x55
 /* 0668 */ jalr   $t9
 /* 066C */ nop
@@ -509,14 +509,14 @@ glabel CFMainCrystal_func_288
 /* 0680 */ addiu  $a1, $zero, 0x4
 /* 0684 */ bnez   $t7, .L6A4
 /* 0688 */ or     $a2, $s4, $zero
-/* 068C */ lw     $t9, GOT_func_80031700($gp)
+/* 068C */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0690 */ lui    $a3, 0x11
 /* 0694 */ ori    $a3, $a3, 0x2
 /* 0698 */ jalr   $t9
 /* 069C */ sw     $zero, 0x10($sp)
 /* 06A0 */ lw     $gp, 0x40($sp)
 .L6A4:
-/* 06A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06A8 */ addiu  $a0, $zero, 0x56
 /* 06AC */ jalr   $t9
 /* 06B0 */ nop
@@ -527,7 +527,7 @@ glabel CFMainCrystal_func_288
 /* 06C4 */ addiu  $a1, $zero, 0x4
 /* 06C8 */ bnez   $t8, .L6E8
 /* 06CC */ or     $a2, $s4, $zero
-/* 06D0 */ lw     $t9, GOT_func_80031700($gp)
+/* 06D0 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 06D4 */ lui    $a3, 0x11
 /* 06D8 */ ori    $a3, $a3, 0x3
 /* 06DC */ jalr   $t9
@@ -547,7 +547,7 @@ glabel CFMainCrystal_func_288
 /* 070C */ or     $s5, $zero, $zero
 /* 0710 */ beql   $t0, $zero, .LF48
 /* 0714 */ lw     $t3, 0x8C($sp)
-/* 0718 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0718 */ lw     $t9, GOT_bitTableGet($gp)
 /* 071C */ addiu  $a0, $zero, 0x57
 /* 0720 */ jalr   $t9
 /* 0724 */ nop
@@ -1034,7 +1034,7 @@ glabel CFMainCrystal_func_288
 /* 0E40 */ slti   $at, $v1, 0x1F
 /* 0E44 */ bnel   $at, $zero, .LE84
 /* 0E48 */ slti   $at, $v1, 0x3C
-/* 0E4C */ lw     $t9, GOT_func_80014670($gp)
+/* 0E4C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E50 */ addiu  $a0, $zero, 0x4E0
 /* 0E54 */ addiu  $a1, $zero, 0x1
 /* 0E58 */ jalr   $t9
@@ -1042,7 +1042,7 @@ glabel CFMainCrystal_func_288
 /* 0E60 */ lw     $gp, 0x40($sp)
 /* 0E64 */ addiu  $a0, $zero, 0x1D9
 /* 0E68 */ or     $a1, $zero, $zero
-/* 0E6C */ lw     $t9, GOT_func_80014670($gp)
+/* 0E6C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E70 */ jalr   $t9
 /* 0E74 */ nop
 /* 0E78 */ lw     $gp, 0x40($sp)
@@ -1283,7 +1283,7 @@ glabel CFMainCrystal_func_11B8
 /* 11E8 */ sw     $ra, 0x2C($sp)
 /* 11EC */ sw     $gp, 0x28($sp)
 /* 11F0 */ sw     $s0, 0x14($sp)
-/* 11F4 */ lw     $t9, GOT_func_80031980($gp)
+/* 11F4 */ lw     $t9, GOT_objPopMessage($gp)
 /* 11F8 */ sw     $zero, 0x34($sp)
 /* 11FC */ or     $a0, $s1, $zero
 /* 1200 */ or     $a1, $s2, $zero
@@ -1299,14 +1299,14 @@ glabel CFMainCrystal_func_11B8
 /* 1224 */ lw     $a0, 0x3C($sp)
 /* 1228 */ bne    $t6, $s0, .L1248
 /* 122C */ nop
-/* 1230 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1230 */ lw     $t9, GOT_objSendMessage($gp)
 /* 1234 */ or     $a1, $s0, $zero
 /* 1238 */ or     $a2, $s1, $zero
 /* 123C */ jalr   $t9
 /* 1240 */ or     $a3, $zero, $zero
 /* 1244 */ lw     $gp, 0x28($sp)
 .L1248:
-/* 1248 */ lw     $t9, GOT_func_80031980($gp)
+/* 1248 */ lw     $t9, GOT_objPopMessage($gp)
 /* 124C */ or     $a0, $s1, $zero
 /* 1250 */ or     $a1, $s2, $zero
 /* 1254 */ or     $a2, $s3, $zero

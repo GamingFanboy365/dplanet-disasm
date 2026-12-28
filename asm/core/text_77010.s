@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80076410
+/* Angle of two values with a table of arc cosines. */
+glabel amAtan2
     /* 77010 80076410 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 77014 80076414 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 77018 80076418 E7AC0020 */  swc1       $f12, 0x20($sp)
@@ -81,7 +82,7 @@ glabel func_80076410
     /* 77114 80076514 00000000 */   nop
     /* 77118 80076518 C7A60024 */  lwc1       $f6, 0x24($sp)
     /* 7711C 8007651C C7AA0018 */  lwc1       $f10, 0x18($sp)
-    /* 77120 80076520 0C01EE9C */  jal        func_8007BA70
+    /* 77120 80076520 0C01EE9C */  jal        amAcos
     /* 77124 80076524 460A3303 */   div.s     $f12, $f6, $f10
     /* 77128 80076528 E7A0001C */  swc1       $f0, 0x1C($sp)
     /* 7712C 8007652C C7A80020 */  lwc1       $f8, 0x20($sp)
@@ -102,7 +103,7 @@ glabel func_80076410
   .L80076564:
     /* 77164 80076564 C7AA0020 */  lwc1       $f10, 0x20($sp)
     /* 77168 80076568 C7A80018 */  lwc1       $f8, 0x18($sp)
-    /* 7716C 8007656C 0C01EE9C */  jal        func_8007BA70
+    /* 7716C 8007656C 0C01EE9C */  jal        amAcos
     /* 77170 80076570 46085303 */   div.s     $f12, $f10, $f8
     /* 77174 80076574 3C01800A */  lui        $at, %hi(D_800A2570)
     /* 77178 80076578 C4302570 */  lwc1       $f16, %lo(D_800A2570)($at)
@@ -143,7 +144,7 @@ glabel func_80076410
     /* 771F8 800765F8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 771FC 800765FC 03E00008 */  jr         $ra
     /* 77200 80076600 00000000 */   nop
-endlabel func_80076410
+endlabel amAtan2
     /* 77204 80076604 00000000 */  nop
     /* 77208 80076608 00000000 */  nop
     /* 7720C 8007660C 00000000 */  nop

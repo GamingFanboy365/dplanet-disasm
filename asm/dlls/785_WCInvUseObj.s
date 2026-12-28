@@ -15,15 +15,15 @@ dll_export WCInvUseObj_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_gameplay, 0x14
-got_import func_800348A0, 0x18
+got_import objFindTexture, 0x18
 got_import gDLL_hud, 0x1C
 got_import gDLL_animseq, 0x20
-got_import func_80014670, 0x24
-got_import func_8001125C, 0x28
-got_import func_80036438, 0x2C
-got_import func_80035000, 0x30
+got_import bitTableSet, 0x24
+got_import joyMaskButtons, 0x28
+got_import objUpdateDefPoints, 0x2C
+got_import objDrawModel, 0x30
 got_import func_80048498, 0x34
 dll_gp_relocs
     .word WCInvUseObj_setup
@@ -78,7 +78,7 @@ glabel WCInvUseObj_setup
 /* 0084 */ nop
 /* 0088 */ sb     $zero, 0xAD($a3)
 .L8C:
-/* 008C */ lw     $t9, GOT_func_800147EC($gp)
+/* 008C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0090 */ lw     $v1, 0xB8($a3)
 /* 0094 */ lh     $a0, 0x1C($a1)
 /* 0098 */ sw     $a3, 0x28($sp)
@@ -113,7 +113,7 @@ glabel WCInvUseObj_setup
 .L10C:
 /* 010C */ beql   $t3, $zero, .L13C
 /* 0110 */ lw     $ra, 0x1C($sp)
-/* 0114 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0114 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0118 */ or     $a0, $a3, $zero
 /* 011C */ or     $a1, $zero, $zero
 /* 0120 */ jalr   $t9
@@ -141,7 +141,7 @@ glabel WCInvUseObj_control
 /* 0164 */ sw     $gp, 0x20($sp)
 /* 0168 */ sw     $s1, 0x1C($sp)
 /* 016C */ lw     $t6, 0xB8($s0)
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ sw     $t6, 0x2C($sp)
 /* 0178 */ lw     $s1, 0x4C($s0)
 /* 017C */ jalr   $t9
@@ -151,7 +151,7 @@ glabel WCInvUseObj_control
 /* 018C */ andi   $t7, $v0, 0xFF
 /* 0190 */ bnez   $t7, .L48C
 /* 0194 */ sb     $v0, 0x0($v1)
-/* 0198 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0198 */ lw     $t9, GOT_objFindTexture($gp)
 /* 019C */ or     $a0, $s0, $zero
 /* 01A0 */ or     $a1, $zero, $zero
 /* 01A4 */ jalr   $t9
@@ -173,7 +173,7 @@ glabel WCInvUseObj_control
 /* 01E0 */ lh     $a0, 0x22($s1)
 /* 01E4 */ beql   $a0, $at, .L23C
 /* 01E8 */ lbu    $t8, 0xAF($s0)
-/* 01EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ beqz   $v0, .L210
@@ -230,13 +230,13 @@ glabel WCInvUseObj_control
 /* 02B0 */ addiu  $at, $zero, 0x1
 /* 02B4 */ bnel   $t6, $at, .L320
 /* 02B8 */ lw     $t0, 0x2C($sp)
-/* 02BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02C0 */ addiu  $a0, $zero, 0x25A
 /* 02C4 */ jalr   $t9
 /* 02C8 */ nop
 /* 02CC */ bnez   $v0, .L2EC
 /* 02D0 */ lw     $gp, 0x20($sp)
-/* 02D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02D8 */ addiu  $a0, $zero, 0x25B
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
@@ -262,13 +262,13 @@ glabel WCInvUseObj_control
 /* 0324 */ lbu    $t1, 0x1($t0)
 /* 0328 */ bne    $t1, $at, .L390
 /* 032C */ nop
-/* 0330 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0330 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0334 */ addiu  $a0, $zero, 0x202
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ bnez   $v0, .L360
 /* 0344 */ lw     $gp, 0x20($sp)
-/* 0348 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0348 */ lw     $t9, GOT_bitTableGet($gp)
 /* 034C */ addiu  $a0, $zero, 0x243
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
@@ -315,7 +315,7 @@ glabel WCInvUseObj_control
 /* 03E4 */ andi   $t0, $t8, 0x4
 /* 03E8 */ bnel   $t0, $zero, .L434
 /* 03EC */ lbu    $t2, 0x1B($s1)
-/* 03F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 03F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03F4 */ lh     $a0, 0x1C($s1)
 /* 03F8 */ addiu  $a1, $zero, 0x1
 /* 03FC */ jalr   $t9
@@ -323,7 +323,7 @@ glabel WCInvUseObj_control
 /* 0404 */ lw     $gp, 0x20($sp)
 /* 0408 */ or     $a0, $s0, $zero
 /* 040C */ or     $a1, $zero, $zero
-/* 0410 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0410 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0414 */ or     $a2, $zero, $zero
 /* 0418 */ jalr   $t9
 /* 041C */ nop
@@ -339,7 +339,7 @@ glabel WCInvUseObj_control
 /* 043C */ andi   $t3, $t2, 0x8
 /* 0440 */ beql   $t3, $zero, .L468
 /* 0444 */ addiu  $t4, $zero, 0x1
-/* 0448 */ lw     $t9, GOT_func_80014670($gp)
+/* 0448 */ lw     $t9, GOT_bitTableSet($gp)
 /* 044C */ lh     $a0, 0x22($s1)
 /* 0450 */ or     $a1, $zero, $zero
 /* 0454 */ jalr   $t9
@@ -351,7 +351,7 @@ glabel WCInvUseObj_control
 /* 0468 */ sb     $t4, 0x0($t5)
 /* 046C */ sw     $t6, 0xDC($s0)
 .L470:
-/* 0470 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0470 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0474 */ or     $a0, $zero, $zero
 /* 0478 */ ori    $a1, $zero, 0x8000
 /* 047C */ jalr   $t9
@@ -432,7 +432,7 @@ glabel WCInvUseObj_update
 /* 0580 */ lw     $t9, 0x74($a0)
 /* 0584 */ beql   $t9, $zero, .L5A0
 /* 0588 */ lw     $ra, 0x1C($sp)
-/* 058C */ lw     $t9, GOT_func_80036438($gp)
+/* 058C */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
 /* 0598 */ lw     $gp, 0x18($sp)
@@ -455,7 +455,7 @@ glabel WCInvUseObj_print
 /* 05CC */ lui    $at, 0x3F80
 /* 05D0 */ beql   $t6, $zero, .L5F4
 /* 05D4 */ lw     $ra, 0x24($sp)
-/* 05D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 05D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05DC */ mtc1   $at, $f18
 /* 05E0 */ sw     $t7, 0x10($sp)
 /* 05E4 */ jalr   $t9
@@ -544,7 +544,7 @@ glabel WCInvUseObj_func_634
 /* 06F8 */ andi   $t4, $t3, 0x4
 /* 06FC */ beql   $t4, $zero, .L744
 /* 0700 */ lbu    $v1, 0x98($s0)
-/* 0704 */ lw     $t9, GOT_func_80014670($gp)
+/* 0704 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0708 */ lh     $a0, 0x1C($s2)
 /* 070C */ addiu  $a1, $zero, 0x1
 /* 0710 */ jalr   $t9
@@ -552,7 +552,7 @@ glabel WCInvUseObj_func_634
 /* 0718 */ lw     $gp, 0x34($sp)
 /* 071C */ or     $a0, $s4, $zero
 /* 0720 */ or     $a1, $zero, $zero
-/* 0724 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0724 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0728 */ or     $a2, $zero, $zero
 /* 072C */ jalr   $t9
 /* 0730 */ nop

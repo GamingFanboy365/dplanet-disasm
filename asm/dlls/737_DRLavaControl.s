@@ -15,19 +15,19 @@ dll_export DRLavaControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amseq2, 0x14
-got_import func_80025F40, 0x18
-got_import func_80022338, 0x1C
+got_import objGetHit, 0x18
+got_import objDelete, 0x1C
 got_import gDLL_expgfx, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_80014670, 0x2C
-got_import func_80014930, 0x30
-got_import func_80031238, 0x34
-got_import func_800233F4, 0x38
+got_import bitTableSet, 0x2C
+got_import bitTableIncrement, 0x30
+got_import objFindNearestInGroup, 0x34
+got_import objNewPlacement, 0x38
 got_import mathRnd, 0x3C
-got_import func_800213EC, 0x40
+got_import objCreate, 0x40
 dll_gp_relocs
     .word DRLavaControl_setup
     .word DRLavaControl_control
@@ -68,7 +68,7 @@ glabel DRLavaControl_setup
 /* 0044 */ sb     $t7, 0x6($a3)
 /* 0048 */ lb     $t8, 0x6($a3)
 /* 004C */ sb     $t8, 0x7($a3)
-/* 0050 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0050 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0054 */ lh     $a0, 0x1E($a1)
 /* 0058 */ sw     $a1, 0x34($sp)
 /* 005C */ jalr   $t9
@@ -157,7 +157,7 @@ glabel DRLavaControl_update
 /* 0180 */ sw     $ra, 0x1C($sp)
 /* 0184 */ sw     $gp, 0x18($sp)
 /* 0188 */ sw     $a0, 0x20($sp)
-/* 018C */ lw     $t9, GOT_func_80025F40($gp)
+/* 018C */ lw     $t9, GOT_objGetHit($gp)
 /* 0190 */ lw     $a0, 0x20($sp)
 /* 0194 */ or     $a1, $zero, $zero
 /* 0198 */ or     $a2, $zero, $zero
@@ -202,7 +202,7 @@ glabel DRLavaControl_free
 /* 0218 */ nop
 /* 021C */ bnez   $a1, .L240
 /* 0220 */ nop
-/* 0224 */ lw     $t9, GOT_func_80022338($gp)
+/* 0224 */ lw     $t9, GOT_objDelete($gp)
 /* 0228 */ or     $a0, $a2, $zero
 /* 022C */ sw     $a3, 0x20($sp)
 /* 0230 */ jalr   $t9
@@ -324,13 +324,13 @@ glabel DRLavaControl_func_294
 /* 03DC */ addiu  $a1, $zero, 0x1
 /* 03E0 */ ori    $t3, $t2, 0x1
 /* 03E4 */ sb     $t3, 0x8($s0)
-/* 03E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03EC */ lw     $t4, 0x38($sp)
 /* 03F0 */ jalr   $t9
 /* 03F4 */ lh     $a0, 0x1E($t4)
 /* 03F8 */ lw     $gp, 0x30($sp)
 /* 03FC */ addiu  $a0, $zero, 0x789
-/* 0400 */ lw     $t9, GOT_func_80014930($gp)
+/* 0400 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x30($sp)
@@ -400,7 +400,7 @@ glabel DRLavaControl_func_47C
 /* 04F8 */ cvt.s.w $f10, $f8
 /* 04FC */ div.s  $f0, $f6, $f10
 .L500:
-/* 0500 */ lw     $t9, GOT_func_80031238($gp)
+/* 0500 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0504 */ swc1   $f16, 0x34($sp)
 /* 0508 */ lw     $a1, 0x38($sp)
 /* 050C */ jalr   $t9
@@ -443,7 +443,7 @@ glabel DRLavaControl_func_47C
 /* 059C */ lw     $a0, 0x0($s0)
 /* 05A0 */ beqz   $a0, .L5BC
 /* 05A4 */ nop
-/* 05A8 */ lw     $t9, GOT_func_80022338($gp)
+/* 05A8 */ lw     $t9, GOT_objDelete($gp)
 /* 05AC */ jalr   $t9
 /* 05B0 */ nop
 /* 05B4 */ lw     $gp, 0x18($sp)
@@ -481,7 +481,7 @@ glabel DRLavaControl_func_604
 /* 0620 */ sw     $gp, 0x28($sp)
 /* 0624 */ sw     $s0, 0x20($sp)
 /* 0628 */ sw     $a1, 0x34($sp)
-/* 062C */ lw     $t9, GOT_func_800233F4($gp)
+/* 062C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0630 */ addiu  $a0, $zero, 0x28
 /* 0634 */ addiu  $a1, $zero, 0x263
 /* 0638 */ jalr   $t9
@@ -528,7 +528,7 @@ glabel DRLavaControl_func_604
 /* 06DC */ addiu  $t1, $zero, 0x32
 /* 06E0 */ sb     $t0, 0x24($s0)
 /* 06E4 */ sb     $t1, 0x25($s0)
-/* 06E8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 06E8 */ lw     $t9, GOT_objCreate($gp)
 /* 06EC */ lw     $t2, 0x30($s1)
 /* 06F0 */ lb     $a2, 0xAC($s1)
 /* 06F4 */ or     $a0, $s0, $zero

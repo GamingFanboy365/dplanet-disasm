@@ -15,22 +15,22 @@ dll_export CFLevelControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import dllLoad, 0x14
 got_import menuSet, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import func_80048498, 0x20
 got_import func_80060B20, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import func_80014A80, 0x2C
 got_import dllFree, 0x30
 got_import gDLL_gameplay, 0x34
-got_import func_800211B4, 0x38
+got_import objFindByPlacementId, 0x38
 got_import camDistanceToActive, 0x3C
-got_import func_80031470, 0x40
+got_import objFindNearestInGroupTo, 0x40
 got_import D_8008CA24, 0x44
-got_import func_80044448, 0x48
-got_import func_8004B984, 0x4C
+got_import trackFindRecord, 0x48
+got_import mapSaveObjectPosition, 0x4C
 got_import gDLL_screenfade, 0x50
 got_import gDLL_amsfx, 0x54
 got_import mathRnd, 0x58
@@ -90,7 +90,7 @@ glabel CFLevelControl_setup
 /* 0044 */ addiu  $a0, $zero, 0x575
 /* 0048 */ lw     $v0, 0xB8($t6)
 /* 004C */ sb     $t7, 0x1($v0)
-/* 0050 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0050 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0054 */ jalr   $t9
 /* 0058 */ nop
 /* 005C */ lw     $gp, 0x18($sp)
@@ -168,7 +168,7 @@ glabel CFLevelControl_control
 /* 016C */ addiu  $a1, $a1, %lo(data_20)
 /* 0170 */ beqz   $v0, .L190
 /* 0174 */ lw     $gp, 0x18($sp)
-/* 0178 */ lw     $t9, GOT_func_80014670($gp)
+/* 0178 */ lw     $t9, GOT_bitTableSet($gp)
 /* 017C */ addiu  $a0, $zero, 0x33D
 /* 0180 */ addiu  $a1, $zero, 0x1
 /* 0184 */ jalr   $t9
@@ -211,7 +211,7 @@ glabel CFLevelControl_control
 /* 0214 */ addiu  $a0, $a0, %lo(data_6C)
 /* 0218 */ lw     $gp, 0x18($sp)
 /* 021C */ addiu  $a0, $zero, 0x526
-/* 0220 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0220 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ bnez   $v0, .L250
@@ -269,7 +269,7 @@ glabel CFLevelControl_print
 /* 02E0 */ lui    $at, 0x3F80
 /* 02E4 */ beql   $t6, $zero, .L308
 /* 02E8 */ lw     $ra, 0x24($sp)
-/* 02EC */ lw     $t9, GOT_func_80035000($gp)
+/* 02EC */ lw     $t9, GOT_objDrawModel($gp)
 /* 02F0 */ mtc1   $at, $f18
 /* 02F4 */ sw     $t7, 0x10($sp)
 /* 02F8 */ jalr   $t9
@@ -336,7 +336,7 @@ glabel CFLevelControl_func_39C
 /* 03B8 */ sw     $ra, 0x1C($sp)
 /* 03BC */ sw     $gp, 0x18($sp)
 /* 03C0 */ sw     $a1, 0x24($sp)
-/* 03C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ lw     $t8, 0x24($sp)
@@ -394,7 +394,7 @@ glabel CFLevelControl_func_3F0
 /* 0490 */ b      .L4BC
 /* 0494 */ sll    $v1, $v0, 1
 .L498:
-/* 0498 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0498 */ lw     $t9, GOT_bitTableGet($gp)
 /* 049C */ jalr   $t9
 /* 04A0 */ nop
 /* 04A4 */ beqz   $v0, .L4B4
@@ -570,7 +570,7 @@ glabel CFLevelControl_func_67C
 /* 070C */ b      .L738
 /* 0710 */ sll    $v1, $v0, 1
 .L714:
-/* 0714 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0714 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0718 */ jalr   $t9
 /* 071C */ nop
 /* 0720 */ beqz   $v0, .L730
@@ -603,7 +603,7 @@ glabel CFLevelControl_func_67C
 /* 077C */ b      .L7A8
 /* 0780 */ sll    $v1, $v0, 1
 .L784:
-/* 0784 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0784 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0788 */ jalr   $t9
 /* 078C */ nop
 /* 0790 */ beqz   $v0, .L7A0
@@ -665,7 +665,7 @@ glabel CFLevelControl_func_82C
 /* 0854 */ sw     $s2, 0x20($sp)
 /* 0858 */ sw     $s0, 0x18($sp)
 /* 085C */ sw     $a0, 0x30($sp)
-/* 0860 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0860 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0864 */ or     $s2, $zero, $zero
 /* 0868 */ lh     $a0, 0x32($sp)
 /* 086C */ jalr   $t9
@@ -678,7 +678,7 @@ glabel CFLevelControl_func_82C
 /* 0884 */ blez   $s3, .L8D0
 /* 0888 */ or     $s0, $zero, $zero
 .L88C:
-/* 088C */ lw     $t9, GOT_func_800147EC($gp)
+/* 088C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0890 */ lh     $a0, 0x0($s1)
 /* 0894 */ jalr   $t9
 /* 0898 */ nop
@@ -687,7 +687,7 @@ glabel CFLevelControl_func_82C
 /* 08A4 */ b      .L8F8
 /* 08A8 */ or     $v0, $zero, $zero
 .L8AC:
-/* 08AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 08AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 08B0 */ addiu  $s2, $s2, 0x1
 /* 08B4 */ lh     $a0, 0x0($s1)
 /* 08B8 */ jalr   $t9
@@ -699,7 +699,7 @@ glabel CFLevelControl_func_82C
 .L8D0:
 /* 08D0 */ bne    $s3, $s2, .L8F8
 /* 08D4 */ or     $v0, $zero, $zero
-/* 08D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 08D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08DC */ lh     $a0, 0x32($sp)
 /* 08E0 */ addiu  $a1, $zero, 0x1
 /* 08E4 */ jalr   $t9
@@ -723,26 +723,26 @@ glabel CFLevelControl_func_914
 /* 0920 */ addiu  $sp, $sp, -0x20
 /* 0924 */ sw     $ra, 0x1C($sp)
 /* 0928 */ sw     $gp, 0x18($sp)
-/* 092C */ lw     $t9, GOT_func_800147EC($gp)
+/* 092C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0930 */ addiu  $a0, $zero, 0x41
 /* 0934 */ jalr   $t9
 /* 0938 */ nop
 /* 093C */ beqz   $v0, .L9AC
 /* 0940 */ lw     $gp, 0x18($sp)
-/* 0944 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0944 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0948 */ addiu  $a0, $zero, 0x43
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ bnez   $v0, .L9AC
 /* 0958 */ lw     $gp, 0x18($sp)
-/* 095C */ lw     $t9, GOT_func_800147EC($gp)
+/* 095C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0960 */ addiu  $a0, $zero, 0x46E
 /* 0964 */ jalr   $t9
 /* 0968 */ nop
 /* 096C */ addiu  $at, $zero, 0x11
 /* 0970 */ beq    $v0, $at, .L9DC
 /* 0974 */ lw     $gp, 0x18($sp)
-/* 0978 */ lw     $t9, GOT_func_80014670($gp)
+/* 0978 */ lw     $t9, GOT_bitTableSet($gp)
 /* 097C */ addiu  $a0, $zero, 0x46E
 /* 0980 */ addiu  $a1, $zero, 0x11
 /* 0984 */ jalr   $t9
@@ -750,19 +750,19 @@ glabel CFLevelControl_func_914
 /* 098C */ lw     $gp, 0x18($sp)
 /* 0990 */ addiu  $a0, $zero, 0x454
 /* 0994 */ addiu  $a1, $zero, 0x1
-/* 0998 */ lw     $t9, GOT_func_80014670($gp)
+/* 0998 */ lw     $t9, GOT_bitTableSet($gp)
 /* 099C */ jalr   $t9
 /* 09A0 */ nop
 /* 09A4 */ b      .L9DC
 /* 09A8 */ lw     $gp, 0x18($sp)
 .L9AC:
-/* 09AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 09AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 09B0 */ addiu  $a0, $zero, 0x454
 /* 09B4 */ jalr   $t9
 /* 09B8 */ nop
 /* 09BC */ beqz   $v0, .L9DC
 /* 09C0 */ lw     $gp, 0x18($sp)
-/* 09C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 09C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09C8 */ addiu  $a0, $zero, 0x454
 /* 09CC */ or     $a1, $zero, $zero
 /* 09D0 */ jalr   $t9
@@ -792,13 +792,13 @@ glabel CFLevelControl_func_9EC
 /* 0A24 */ addiu  $s2, $s2, -0x1
 /* 0A28 */ lw     $s3, GOT_gDLL_gameplay($gp)
 .LA2C:
-/* 0A2C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A2C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A30 */ lh     $a0, 0x4($s1)
 /* 0A34 */ jalr   $t9
 /* 0A38 */ nop
 /* 0A3C */ beqz   $v0, .LABC
 /* 0A40 */ lw     $gp, 0x28($sp)
-/* 0A44 */ lw     $t9, GOT_func_800211B4($gp)
+/* 0A44 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 0A48 */ lw     $a0, 0x0($s1)
 /* 0A4C */ jalr   $t9
 /* 0A50 */ nop
@@ -824,7 +824,7 @@ glabel CFLevelControl_func_9EC
 /* 0AA0 */ lw     $gp, 0x28($sp)
 /* 0AA4 */ lh     $a0, 0x4($s1)
 /* 0AA8 */ or     $a1, $zero, $zero
-/* 0AAC */ lw     $t9, GOT_func_80014670($gp)
+/* 0AAC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ nop
 /* 0AB8 */ lw     $gp, 0x28($sp)
@@ -859,13 +859,13 @@ glabel CFLevelControl_func_AE8
 /* 0B1C */ addiu  $s1, $s1, -0x1
 /* 0B20 */ lw     $s2, GOT_gDLL_gameplay($gp)
 .LB24:
-/* 0B24 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B24 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B28 */ lh     $a0, 0x0($s0)
 /* 0B2C */ jalr   $t9
 /* 0B30 */ nop
 /* 0B34 */ beqz   $v0, .LB90
 /* 0B38 */ lw     $gp, 0x20($sp)
-/* 0B3C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B3C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B40 */ lh     $a0, 0x2($s0)
 /* 0B44 */ jalr   $t9
 /* 0B48 */ nop
@@ -882,7 +882,7 @@ glabel CFLevelControl_func_AE8
 /* 0B74 */ lw     $gp, 0x20($sp)
 /* 0B78 */ lh     $a0, 0x0($s0)
 /* 0B7C */ or     $a1, $zero, $zero
-/* 0B80 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B80 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B84 */ jalr   $t9
 /* 0B88 */ nop
 /* 0B8C */ lw     $gp, 0x20($sp)
@@ -926,7 +926,7 @@ glabel CFLevelControl_func_BB8
 /* 0C10 */ lh     $a0, 0x10($s1)
 /* 0C14 */ beq    $s3, $a0, .LC30
 /* 0C18 */ nop
-/* 0C1C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C1C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C20 */ jalr   $t9
 /* 0C24 */ nop
 /* 0C28 */ beqz   $v0, .LD88
@@ -948,14 +948,14 @@ glabel CFLevelControl_func_BB8
 /* 0C64 */ lw     $gp, 0x30($sp)
 /* 0C68 */ swc1   $f0, 0x44($sp)
 /* 0C6C */ addiu  $a0, $zero, 0x35
-/* 0C70 */ lw     $t9, GOT_func_80031470($gp)
+/* 0C70 */ lw     $t9, GOT_objFindNearestInGroupTo($gp)
 /* 0C74 */ or     $a1, $s0, $zero
 /* 0C78 */ or     $a2, $s5, $zero
 /* 0C7C */ jalr   $t9
 /* 0C80 */ nop
 /* 0C84 */ lw     $gp, 0x30($sp)
 /* 0C88 */ lw     $a0, 0x0($s1)
-/* 0C8C */ lw     $t9, GOT_func_800211B4($gp)
+/* 0C8C */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 0C90 */ jalr   $t9
 /* 0C94 */ nop
 /* 0C98 */ lw     $gp, 0x30($sp)
@@ -970,7 +970,7 @@ glabel CFLevelControl_func_BB8
 /* 0CBC */ lh     $a0, 0xC($s1)
 /* 0CC0 */ beql   $s3, $a0, .LCE0
 /* 0CC4 */ lw     $t6, 0x68($s0)
-/* 0CC8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0CC8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0CCC */ jalr   $t9
 /* 0CD0 */ nop
 /* 0CD4 */ bnez   $v0, .LD88
@@ -1005,7 +1005,7 @@ glabel CFLevelControl_func_BB8
 /* 0D40 */ lh     $a0, 0xC($s1)
 /* 0D44 */ beql   $s3, $a0, .LD8C
 /* 0D48 */ or     $v0, $s2, $zero
-/* 0D4C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D4C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D50 */ jalr   $t9
 /* 0D54 */ nop
 /* 0D58 */ beqz   $v0, .LD88
@@ -1059,7 +1059,7 @@ glabel CFLevelControl_func_DC0
 /* 0E00 */ lw     $s4, GOT_D_8008CA24($gp)
 /* 0E04 */ addiu  $s3, $sp, 0x44
 .LE08:
-/* 0E08 */ lw     $t9, GOT_func_80044448($gp)
+/* 0E08 */ lw     $t9, GOT_trackFindRecord($gp)
 /* 0E0C */ lw     $a0, 0x0($s1)
 /* 0E10 */ sw     $zero, 0x10($sp)
 /* 0E14 */ or     $a1, $zero, $zero
@@ -1087,7 +1087,7 @@ glabel CFLevelControl_func_DC0
 /* 0E6C */ lwc1   $f8, 0x58($sp)
 /* 0E70 */ swc1   $f8, 0x10($s0)
 .LE74:
-/* 0E74 */ lw     $t9, GOT_func_8004B984($gp)
+/* 0E74 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 0E78 */ lwc1   $f10, 0x10($s0)
 /* 0E7C */ lw     $a1, 0x8($s1)
 /* 0E80 */ lw     $a2, 0x8($s0)
@@ -1208,7 +1208,7 @@ glabel CFLevelControl_func_1000
 /* 100C */ addiu  $sp, $sp, -0x20
 /* 1010 */ sw     $ra, 0x1C($sp)
 /* 1014 */ sw     $gp, 0x18($sp)
-/* 1018 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1018 */ lw     $t9, GOT_bitTableGet($gp)
 /* 101C */ addiu  $a0, $zero, 0x526
 /* 1020 */ jalr   $t9
 /* 1024 */ nop
@@ -1229,7 +1229,7 @@ glabel CFLevelControl_func_1000
 /* 1060 */ nop
 /* 1064 */ beqz   $v0, .L10AC
 /* 1068 */ lw     $gp, 0x18($sp)
-/* 106C */ lw     $t9, GOT_func_800147EC($gp)
+/* 106C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1070 */ addiu  $a0, $zero, 0x337
 /* 1074 */ jalr   $t9
 /* 1078 */ nop
@@ -1264,7 +1264,7 @@ glabel CFLevelControl_func_10BC
 /* 10E0 */ mtc1   $at, $f4
 /* 10E4 */ lui    $at, 0xC2C8
 /* 10E8 */ mtc1   $at, $f6
-/* 10EC */ lw     $t9, GOT_func_800147EC($gp)
+/* 10EC */ lw     $t9, GOT_bitTableGet($gp)
 /* 10F0 */ lui    $at, 0x4000
 /* 10F4 */ mtc1   $zero, $f8
 /* 10F8 */ mtc1   $at, $f10
@@ -1356,7 +1356,7 @@ glabel CFLevelControl_func_10BC
 /* 1250 */ nop
 /* 1254 */ lw     $gp, 0x28($sp)
 /* 1258 */ addiu  $a0, $zero, 0x575
-/* 125C */ lw     $t9, GOT_func_800147EC($gp)
+/* 125C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1260 */ jalr   $t9
 /* 1264 */ nop
 /* 1268 */ lw     $gp, 0x28($sp)
@@ -1371,7 +1371,7 @@ glabel CFLevelControl_func_10BC
 /* 1288 */ nop
 /* 128C */ bnez   $v0, .L139C
 /* 1290 */ lw     $gp, 0x28($sp)
-/* 1294 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1294 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1298 */ addiu  $a0, $zero, 0x577
 /* 129C */ jalr   $t9
 /* 12A0 */ nop

@@ -15,10 +15,10 @@ dll_export DIMFlag_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023D30, 0x10
+got_import objSetAnim, 0x10
 got_import D_8008C950, 0x14
-got_import func_80024108, 0x18
-got_import func_80035000, 0x1C
+got_import objAdvanceAnim, 0x18
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word DIMFlag_setup
     .word DIMFlag_control
@@ -55,7 +55,7 @@ glabel DIMFlag_setup
 /* 0048 */ or     $a3, $zero, $zero
 /* 004C */ sll    $t8, $t7, 8
 /* 0050 */ sh     $t8, 0x0($a0)
-/* 0054 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0054 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -84,7 +84,7 @@ glabel DIMFlag_control
 /* 00B0 */ nop
 /* 00B4 */ add.s  $f4, $f4, $f6
 .LB8:
-/* 00B8 */ lw     $t9, GOT_func_80024108($gp)
+/* 00B8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 00BC */ mfc1   $a2, $f4
 /* 00C0 */ or     $a3, $zero, $zero
 /* 00C4 */ jalr   $t9
@@ -114,7 +114,7 @@ glabel DIMFlag_print
 /* 010C */ lui    $at, 0x3F80
 /* 0110 */ beql   $t6, $zero, .L134
 /* 0114 */ lw     $ra, 0x24($sp)
-/* 0118 */ lw     $t9, GOT_func_80035000($gp)
+/* 0118 */ lw     $t9, GOT_objDrawModel($gp)
 /* 011C */ mtc1   $at, $f18
 /* 0120 */ sw     $t7, 0x10($sp)
 /* 0124 */ jalr   $t9

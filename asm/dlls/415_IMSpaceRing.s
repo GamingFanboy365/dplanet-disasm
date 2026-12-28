@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import D_8008C950, 0x14
-got_import func_800239C0, 0x18
-got_import func_80035000, 0x1C
+got_import objMove, 0x18
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word IMSpaceRing_setup
     .word IMSpaceRing_control
@@ -115,7 +115,7 @@ glabel IMSpaceRing_control
 /* 0124 */ lwc1   $f16, 0x14($v0)
 /* 0128 */ lwc1   $f18, 0x14($a0)
 /* 012C */ sub.s  $f0, $f4, $f6
-/* 0130 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0130 */ lw     $t9, GOT_objMove($gp)
 /* 0134 */ sub.s  $f2, $f8, $f10
 /* 0138 */ mfc1   $a1, $f0
 /* 013C */ sub.s  $f12, $f16, $f18
@@ -149,7 +149,7 @@ glabel IMSpaceRing_print
 /* 0190 */ lui    $at, 0x3F80
 /* 0194 */ beql   $t6, $zero, .L1B8
 /* 0198 */ lw     $ra, 0x24($sp)
-/* 019C */ lw     $t9, GOT_func_80035000($gp)
+/* 019C */ lw     $t9, GOT_objDrawModel($gp)
 /* 01A0 */ mtc1   $at, $f18
 /* 01A4 */ sw     $t7, 0x10($sp)
 /* 01A8 */ jalr   $t9

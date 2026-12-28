@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import D_8008C950, 0x10
-got_import func_80025F40, 0x14
-got_import func_80035000, 0x18
+got_import objGetHit, 0x14
+got_import objDrawModel, 0x18
 dll_gp_relocs
     .word SHboulder_control
     .word SHboulder_print
@@ -72,7 +72,7 @@ glabel SHboulder_control
 /* 0084 */ b      .LB8
 /* 0088 */ sb     $v0, 0x36($a0)
 .L8C:
-/* 008C */ lw     $t9, GOT_func_80025F40($gp)
+/* 008C */ lw     $t9, GOT_objGetHit($gp)
 /* 0090 */ addiu  $a2, $sp, 0x3C
 /* 0094 */ addiu  $a3, $sp, 0x38
 /* 0098 */ jalr   $t9
@@ -108,7 +108,7 @@ glabel SHboulder_print
 /* 00F4 */ lui    $at, 0x3F80
 /* 00F8 */ beql   $t6, $zero, .L11C
 /* 00FC */ lw     $ra, 0x24($sp)
-/* 0100 */ lw     $t9, GOT_func_80035000($gp)
+/* 0100 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0104 */ mtc1   $at, $f18
 /* 0108 */ sw     $t7, 0x10($sp)
 /* 010C */ jalr   $t9

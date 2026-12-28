@@ -16,18 +16,18 @@ dll_export DR_Chimmey_func_3C4  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800233F4, 0x14
-got_import func_800213EC, 0x18
-got_import func_80000450, 0x1C
+got_import objAddToGroup, 0x10
+got_import objNewPlacement, 0x14
+got_import objCreate, 0x18
+got_import envLightFxStart, 0x1C
 got_import func_8002394C, 0x20
-got_import func_80023914, 0x24
-got_import func_8001625C, 0x28
+got_import objGetPlayer, 0x24
+got_import vec3fDistanceSquared, 0x28
 got_import func_80060B20, 0x2C
 got_import D_8008C950, 0x30
-got_import func_80022338, 0x34
-got_import func_80035000, 0x38
-got_import func_80031080, 0x3C
+got_import objDelete, 0x34
+got_import objDrawModel, 0x38
+got_import objRemoveFromGroup, 0x3C
 got_import gDLL_camcontrol, 0x40
 dll_gp_relocs
     .word DR_Chimmey_setup
@@ -77,7 +77,7 @@ glabel DR_Chimmey_setup
 /* 0070 */ lh     $t0, 0x1E($a2)
 /* 0074 */ sb     $t1, 0x16($v0)
 /* 0078 */ sh     $t0, 0x14($v0)
-/* 007C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 007C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -106,7 +106,7 @@ glabel DR_Chimmey_control
 /* 00D8 */ lb     $t8, 0x16($s0)
 /* 00DC */ bgtz   $t8, .L178
 /* 00E0 */ nop
-/* 00E4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 00E4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 00E8 */ addiu  $a0, $zero, 0x24
 /* 00EC */ addiu  $a1, $zero, 0x1B5
 /* 00F0 */ jalr   $t9
@@ -114,7 +114,7 @@ glabel DR_Chimmey_control
 /* 00F8 */ lw     $gp, 0x28($sp)
 /* 00FC */ addiu  $t9, $zero, 0x2
 /* 0100 */ sb     $t9, 0x4($v0)
-/* 0104 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0104 */ lw     $t9, GOT_objCreate($gp)
 /* 0108 */ sw     $zero, 0x10($sp)
 /* 010C */ or     $a0, $v0, $zero
 /* 0110 */ addiu  $a1, $zero, 0x5
@@ -135,7 +135,7 @@ glabel DR_Chimmey_control
 /* 014C */ lw     $gp, 0x28($sp)
 /* 0150 */ or     $a0, $s1, $zero
 /* 0154 */ or     $a1, $s1, $zero
-/* 0158 */ lw     $t9, GOT_func_80000450($gp)
+/* 0158 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 015C */ addiu  $a2, $zero, 0x24D
 /* 0160 */ or     $a3, $zero, $zero
 /* 0164 */ sw     $zero, 0x10($sp)
@@ -149,14 +149,14 @@ glabel DR_Chimmey_control
 /* 0180 */ nop
 /* 0184 */ beqz   $v0, .L208
 /* 0188 */ lw     $gp, 0x28($sp)
-/* 018C */ lw     $t9, GOT_func_80023914($gp)
+/* 018C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0190 */ sw     $v0, 0x34($sp)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $gp, 0x28($sp)
 /* 01A0 */ addiu  $a0, $s1, 0x18
 /* 01A4 */ addiu  $a1, $v0, 0x18
-/* 01A8 */ lw     $t9, GOT_func_8001625C($gp)
+/* 01A8 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 01AC */ jalr   $t9
 /* 01B0 */ nop
 /* 01B4 */ lw     $t2, 0x38($sp)
@@ -214,7 +214,7 @@ glabel DR_Chimmey_control
 /* 027C */ subu   $t2, $t0, $t1
 /* 0280 */ bgtz   $t2, .L2EC
 /* 0284 */ sw     $t2, 0x10($s0)
-/* 0288 */ lw     $t9, GOT_func_80022338($gp)
+/* 0288 */ lw     $t9, GOT_objDelete($gp)
 /* 028C */ lw     $a0, 0x0($s0)
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
@@ -232,7 +232,7 @@ glabel DR_Chimmey_control
 /* 02C4 */ lw     $gp, 0x28($sp)
 /* 02C8 */ or     $a0, $s1, $zero
 /* 02CC */ or     $a1, $s1, $zero
-/* 02D0 */ lw     $t9, GOT_func_80000450($gp)
+/* 02D0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 02D4 */ addiu  $a2, $zero, 0x24E
 /* 02D8 */ or     $a3, $zero, $zero
 /* 02DC */ sw     $zero, 0x10($sp)
@@ -266,7 +266,7 @@ glabel DR_Chimmey_print
 /* 032C */ lui    $at, 0x3F80
 /* 0330 */ beql   $t6, $zero, .L354
 /* 0334 */ lw     $ra, 0x24($sp)
-/* 0338 */ lw     $t9, GOT_func_80035000($gp)
+/* 0338 */ lw     $t9, GOT_objDrawModel($gp)
 /* 033C */ mtc1   $at, $f18
 /* 0340 */ sw     $t7, 0x10($sp)
 /* 0344 */ jalr   $t9
@@ -287,7 +287,7 @@ glabel DR_Chimmey_free
 /* 0370 */ sw     $ra, 0x1C($sp)
 /* 0374 */ sw     $gp, 0x18($sp)
 /* 0378 */ sw     $a1, 0x24($sp)
-/* 037C */ lw     $t9, GOT_func_80031080($gp)
+/* 037C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0380 */ addiu  $a1, $zero, 0x33
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
@@ -337,7 +337,7 @@ glabel DR_Chimmey_func_3F4
 /* 0408 */ sw     $gp, 0x28($sp)
 /* 040C */ sw     $a0, 0x40($sp)
 /* 0410 */ sw     $a1, 0x44($sp)
-/* 0414 */ lw     $t9, GOT_func_80023914($gp)
+/* 0414 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ lhu    $t6, 0xB0($v0)

@@ -17,24 +17,24 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
-got_import func_80035000, 0x18
-got_import func_80031080, 0x1C
-got_import func_80022338, 0x20
+got_import objDrawModel, 0x18
+got_import objRemoveFromGroup, 0x1C
+got_import objDelete, 0x20
 got_import sqrtf, 0x24
-got_import func_80023914, 0x28
-got_import func_8001621C, 0x2C
-got_import func_80023D30, 0x30
-got_import func_800311E4, 0x34
+got_import objGetPlayer, 0x28
+got_import vec3fDistance, 0x2C
+got_import objSetAnim, 0x30
+got_import objGetGroup, 0x34
 got_import gDLL_curves, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import mathRnd, 0x40
-got_import func_8002635C, 0x44
-got_import func_800147EC, 0x48
-got_import func_80014670, 0x4C
-got_import func_800053B0, 0x50
+got_import objAddHit, 0x44
+got_import bitTableGet, 0x48
+got_import bitTableSet, 0x4C
+got_import curveMoveAdvance, 0x50
 got_import arctan2f, 0x54
 got_import bcopy, 0x58
-got_import func_80009024, 0x5C
+got_import voxPathUpdate, 0x5C
 dll_gp_relocs
     .word DFmole_func_0
     .word DFmole_ctor
@@ -301,7 +301,7 @@ glabel DFmole_print
 /* 0350 */ lui    $at, 0x3F80
 /* 0354 */ bnel   $t7, $zero, .L378
 /* 0358 */ lw     $ra, 0x24($sp)
-/* 035C */ lw     $t9, GOT_func_80035000($gp)
+/* 035C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0360 */ mtc1   $at, $f18
 /* 0364 */ sw     $t8, 0x10($sp)
 /* 0368 */ jalr   $t9
@@ -323,7 +323,7 @@ glabel DFmole_free
 /* 0398 */ sw     $gp, 0x18($sp)
 /* 039C */ sw     $a1, 0x2C($sp)
 /* 03A0 */ or     $a3, $a0, $zero
-/* 03A4 */ lw     $t9, GOT_func_80031080($gp)
+/* 03A4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03A8 */ lw     $t6, 0xB8($a3)
 /* 03AC */ sw     $a3, 0x28($sp)
 /* 03B0 */ or     $a0, $a3, $zero
@@ -335,7 +335,7 @@ glabel DFmole_free
 /* 03C8 */ lw     $a0, 0xC8($a3)
 /* 03CC */ beqz   $a0, .L3F0
 /* 03D0 */ nop
-/* 03D4 */ lw     $t9, GOT_func_80022338($gp)
+/* 03D4 */ lw     $t9, GOT_objDelete($gp)
 /* 03D8 */ sw     $a3, 0x28($sp)
 /* 03DC */ jalr   $t9
 /* 03E0 */ nop
@@ -448,7 +448,7 @@ glabel DFmole_func_468
 /* 0558 */ jalr   $t9
 /* 055C */ nop
 /* 0560 */ lw     $gp, 0x30($sp)
-/* 0564 */ lw     $t9, GOT_func_80023914($gp)
+/* 0564 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0568 */ jalr   $t9
 /* 056C */ nop
 /* 0570 */ lw     $v1, 0x2C8($s1)
@@ -485,7 +485,7 @@ glabel DFmole_func_468
 /* 05E4 */ lw     $t8, 0x3C($sp)
 /* 05E8 */ beql   $t8, $zero, .L630
 /* 05EC */ sw     $zero, 0x2C8($s1)
-/* 05F0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 05F0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 05F4 */ addiu  $a0, $s0, 0x18
 /* 05F8 */ addiu  $a1, $t8, 0x18
 /* 05FC */ jalr   $t9
@@ -520,7 +520,7 @@ glabel DFmole_func_644
 /* 0660 */ sw     $a1, 0x24($sp)
 /* 0664 */ sw     $a2, 0x28($sp)
 /* 0668 */ sw     $a3, 0x2C($sp)
-/* 066C */ lw     $t9, GOT_func_80023914($gp)
+/* 066C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
 /* 0678 */ lw     $a0, 0x20($sp)
@@ -627,7 +627,7 @@ glabel DFmole_func_7A0
 /* 07E8 */ or     $a0, $s5, $zero
 /* 07EC */ beqz   $t6, .L810
 /* 07F0 */ lw     $s0, 0x3F4($v0)
-/* 07F4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 07F4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 07F8 */ addiu  $a1, $zero, 0x3
 /* 07FC */ addiu  $a2, $zero, 0x0
 /* 0800 */ jalr   $t9
@@ -661,7 +661,7 @@ glabel DFmole_func_7A0
 .L86C:
 /* 086C */ addiu  $t2, $t1, 0x1
 /* 0870 */ sh     $t2, 0x4($s0)
-/* 0874 */ lw     $t9, GOT_func_80023914($gp)
+/* 0874 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0878 */ jalr   $t9
 /* 087C */ nop
 /* 0880 */ lw     $t3, 0x2C8($s4)
@@ -682,7 +682,7 @@ glabel DFmole_func_7A0
 /* 08BC */ b      .L954
 /* 08C0 */ sh     $t7, 0x268($s4)
 .L8C4:
-/* 08C4 */ lw     $t9, GOT_func_800311E4($gp)
+/* 08C4 */ lw     $t9, GOT_objGetGroup($gp)
 /* 08C8 */ addiu  $a0, $zero, 0x36
 /* 08CC */ addiu  $a1, $sp, 0x5C
 /* 08D0 */ jalr   $t9
@@ -701,7 +701,7 @@ glabel DFmole_func_7A0
 /* 0900 */ lw     $t1, 0x5C($sp)
 /* 0904 */ sll    $t9, $s1, 2
 /* 0908 */ addu   $s0, $s3, $t9
-/* 090C */ lw     $t9, GOT_func_8001621C($gp)
+/* 090C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0910 */ lw     $a1, 0x0($s0)
 /* 0914 */ addiu  $a0, $s5, 0x18
 /* 0918 */ jalr   $t9
@@ -748,7 +748,7 @@ glabel DFmole_func_97C
 /* 09A8 */ addiu  $a1, $zero, 0x1
 /* 09AC */ beqz   $t6, .L9D4
 /* 09B0 */ lw     $v1, 0x3F4($v0)
-/* 09B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 09B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 09B8 */ addiu  $a2, $zero, 0x0
 /* 09BC */ or     $a3, $zero, $zero
 /* 09C0 */ jalr   $t9
@@ -786,7 +786,7 @@ glabel DFmole_func_A0C
 /* 0A30 */ lb     $t6, 0x272($s0)
 /* 0A34 */ beqz   $t6, .LA58
 /* 0A38 */ nop
-/* 0A3C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A3C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A40 */ addiu  $a1, $zero, 0x1
 /* 0A44 */ addiu  $a2, $zero, 0x0
 /* 0A48 */ jalr   $t9
@@ -832,7 +832,7 @@ glabel DFmole_func_A9C
 /* 0AD8 */ lb     $t7, 0x272($s0)
 /* 0ADC */ beqz   $t7, .LB00
 /* 0AE0 */ nop
-/* 0AE4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0AE4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0AE8 */ or     $a1, $zero, $zero
 /* 0AEC */ addiu  $a2, $zero, 0x0
 /* 0AF0 */ jalr   $t9
@@ -910,7 +910,7 @@ glabel DFmole_func_BC4
 /* 0BF8 */ lb     $t7, 0x272($s0)
 /* 0BFC */ beqz   $t7, .LC24
 /* 0C00 */ nop
-/* 0C04 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C04 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C08 */ addiu  $a2, $zero, 0x0
 /* 0C0C */ or     $a3, $zero, $zero
 /* 0C10 */ jalr   $t9
@@ -1004,7 +1004,7 @@ glabel DFmole_func_D1C
 /* 0D5C */ lb     $t8, 0x272($s1)
 /* 0D60 */ beqz   $t8, .LD84
 /* 0D64 */ nop
-/* 0D68 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D68 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D6C */ addiu  $a1, $zero, 0x6
 /* 0D70 */ addiu  $a2, $zero, 0x0
 /* 0D74 */ jalr   $t9
@@ -1026,7 +1026,7 @@ glabel DFmole_func_D1C
 /* 0DB0 */ or     $a1, $zero, $zero
 /* 0DB4 */ beqz   $t9, .LDD4
 /* 0DB8 */ nop
-/* 0DBC */ lw     $t9, GOT_func_8002635C($gp)
+/* 0DBC */ lw     $t9, GOT_objAddHit($gp)
 /* 0DC0 */ addiu  $a2, $zero, 0x7
 /* 0DC4 */ addiu  $a3, $zero, 0x1
 /* 0DC8 */ jalr   $t9
@@ -1109,7 +1109,7 @@ glabel DFmole_func_D1C
 /* 0EEC */ lw     $t4, 0x3C($sp)
 /* 0EF0 */ addiu  $t1, $zero, 0x1
 /* 0EF4 */ sb     $t1, 0x1($t2)
-/* 0EF8 */ lw     $t9, GOT_func_80022338($gp)
+/* 0EF8 */ lw     $t9, GOT_objDelete($gp)
 /* 0EFC */ or     $a0, $s0, $zero
 /* 0F00 */ jalr   $t9
 /* 0F04 */ nop
@@ -1118,7 +1118,7 @@ glabel DFmole_func_D1C
 .LF10:
 /* 0F10 */ addiu  $t3, $zero, 0x1
 /* 0F14 */ sb     $t3, 0x0($t4)
-/* 0F18 */ lw     $t9, GOT_func_80023914($gp)
+/* 0F18 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0F1C */ jalr   $t9
 /* 0F20 */ nop
 /* 0F24 */ lw     $t5, 0x68($v0)
@@ -1169,7 +1169,7 @@ glabel DFmole_func_F8C
 /* 0FC4 */ lb     $t8, 0x272($s0)
 /* 0FC8 */ beqz   $t8, .LFEC
 /* 0FCC */ nop
-/* 0FD0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0FD0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0FD4 */ addiu  $a1, $zero, 0x7
 /* 0FD8 */ addiu  $a2, $zero, 0x0
 /* 0FDC */ jalr   $t9
@@ -1204,7 +1204,7 @@ glabel DFmole_func_F8C
 /* 104C */ lw     $gp, 0x20($sp)
 /* 1050 */ lw     $t4, 0x2C($sp)
 /* 1054 */ lw     $t0, GOT_data($gp)
-/* 1058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 105C */ lw     $t5, 0x3F8($t4)
 /* 1060 */ addiu  $t0, $t0, %lo(data_4)
 /* 1064 */ lw     $t7, 0x9C($t5)
@@ -1251,7 +1251,7 @@ glabel DFmole_func_10BC
 /* 10F4 */ lb     $t9, 0x272($s0)
 /* 10F8 */ beqz   $t9, .L1120
 /* 10FC */ nop
-/* 1100 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1100 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1104 */ addiu  $a2, $zero, 0x0
 /* 1108 */ or     $a3, $zero, $zero
 /* 110C */ jalr   $t9
@@ -1319,7 +1319,7 @@ glabel DFmole_func_10BC
 /* 11FC */ lw     $t0, 0x34($sp)
 /* 1200 */ lw     $t1, 0x3F8($t0)
 /* 1204 */ lw     $t5, GOT_data($gp)
-/* 1208 */ lw     $t9, GOT_func_80014670($gp)
+/* 1208 */ lw     $t9, GOT_bitTableSet($gp)
 /* 120C */ lw     $t2, 0x9C($t1)
 /* 1210 */ addiu  $t5, $t5, %lo(data_4)
 /* 1214 */ addiu  $a1, $zero, 0x1
@@ -1363,7 +1363,7 @@ glabel DFmole_func_1264
 /* 129C */ lw     $v0, 0x3F4($t6)
 /* 12A0 */ beqz   $v1, .L12D0
 /* 12A4 */ nop
-/* 12A8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 12A8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 12AC */ or     $a3, $zero, $zero
 /* 12B0 */ sw     $v0, 0x28($sp)
 /* 12B4 */ jalr   $t9
@@ -1488,7 +1488,7 @@ glabel DFmole_func_1438
 /* 1464 */ sw     $a2, 0x50($sp)
 /* 1468 */ lw     $v0, 0xB8($s2)
 /* 146C */ lui    $at, 0x40A0
-/* 1470 */ lw     $t9, GOT_func_800053B0($gp)
+/* 1470 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1474 */ lw     $t6, 0x3F4($v0)
 /* 1478 */ lw     $s0, 0x3F8($v0)
 /* 147C */ sw     $t6, 0x3C($sp)
@@ -1651,7 +1651,7 @@ glabel DFmole_func_1698
 /* 16C8 */ lw     $t7, 0x2C8($a1)
 /* 16CC */ beql   $t7, $zero, .L16FC
 /* 16D0 */ addiu  $t9, $zero, 0x3
-/* 16D4 */ lw     $t9, GOT_func_80023914($gp)
+/* 16D4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 16D8 */ sw     $a1, 0x24($sp)
 /* 16DC */ jalr   $t9
 /* 16E0 */ nop
@@ -1696,7 +1696,7 @@ glabel DFmole_func_1728
 /* 176C */ addiu  $t7, $zero, 0x1
 /* 1770 */ beql   $t8, $zero, .L19B4
 /* 1774 */ sh     $t6, 0x26C($s0)
-/* 1778 */ lw     $t9, GOT_func_80023914($gp)
+/* 1778 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 177C */ sw     $v0, 0x44($sp)
 /* 1780 */ jalr   $t9
 /* 1784 */ nop
@@ -1729,7 +1729,7 @@ glabel DFmole_func_1728
 /* 17F0 */ lw     $gp, 0x30($sp)
 /* 17F4 */ lw     $a1, 0x44($sp)
 /* 17F8 */ or     $a0, $s1, $zero
-/* 17FC */ lw     $t9, GOT_func_80009024($gp)
+/* 17FC */ lw     $t9, GOT_voxPathUpdate($gp)
 /* 1800 */ addiu  $a1, $a1, 0x374
 /* 1804 */ jalr   $t9
 /* 1808 */ nop

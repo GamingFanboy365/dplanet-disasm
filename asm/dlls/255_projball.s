@@ -16,17 +16,17 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80000450, 0x14
-got_import func_800165B4, 0x18
+got_import envLightFxStart, 0x14
+got_import vec3fLength, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80026128, 0x20
+got_import objSetAttack, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_waterfx, 0x28
 got_import func_80026160, 0x2C
-got_import func_80022338, 0x30
+got_import objDelete, 0x30
 got_import D_8008C950, 0x34
 got_import gDLL_partfx, 0x38
-got_import func_80058680, 0x3C
+got_import hitTrackHeightNearest, 0x3C
 got_import sinCosF_A, 0x40
 got_import sinCosF_B, 0x44
 got_import gDLL_modgfx, 0x48
@@ -91,7 +91,7 @@ glabel projball_setup
 /* 0098 */ addiu  $a2, $zero, 0x203
 /* 009C */ bnel   $v1, $at, .LC4
 /* 00A0 */ addiu  $at, $zero, 0x2
-/* 00A4 */ lw     $t9, GOT_func_80000450($gp)
+/* 00A4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 00A8 */ or     $a3, $zero, $zero
 /* 00AC */ sw     $zero, 0x10($sp)
 /* 00B0 */ jalr   $t9
@@ -102,7 +102,7 @@ glabel projball_setup
 .LC4:
 /* 00C4 */ bne    $v1, $at, .LF0
 /* 00C8 */ or     $a0, $s0, $zero
-/* 00CC */ lw     $t9, GOT_func_80000450($gp)
+/* 00CC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 00D0 */ or     $a1, $s0, $zero
 /* 00D4 */ addiu  $a2, $zero, 0x204
 /* 00D8 */ or     $a3, $zero, $zero
@@ -115,7 +115,7 @@ glabel projball_setup
 /* 00F0 */ addiu  $at, $zero, 0x3
 /* 00F4 */ bne    $v1, $at, .L124
 /* 00F8 */ or     $a0, $s0, $zero
-/* 00FC */ lw     $t9, GOT_func_80000450($gp)
+/* 00FC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ or     $a1, $s0, $zero
 /* 0108 */ addiu  $a2, $zero, 0x204
@@ -126,7 +126,7 @@ glabel projball_setup
 /* 011C */ b      .L144
 /* 0120 */ lw     $gp, 0x28($sp)
 .L124:
-/* 0124 */ lw     $t9, GOT_func_80000450($gp)
+/* 0124 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0128 */ or     $a1, $s0, $zero
 /* 012C */ addiu  $a2, $zero, 0x201
 /* 0130 */ or     $a3, $zero, $zero
@@ -176,7 +176,7 @@ glabel projball_control
 /* 01C8 */ nop
 /* 01CC */ bc1f   .L204
 /* 01D0 */ nop
-/* 01D4 */ lw     $t9, GOT_func_800165B4($gp)
+/* 01D4 */ lw     $t9, GOT_vec3fLength($gp)
 /* 01D8 */ addiu  $a0, $s0, 0x24
 /* 01DC */ sw     $v1, 0x64($sp)
 /* 01E0 */ jalr   $t9
@@ -207,7 +207,7 @@ glabel projball_control
 /* 0240 */ b      .L248
 /* 0244 */ addiu  $a2, $zero, 0x3
 .L248:
-/* 0248 */ lw     $t9, GOT_func_80026128($gp)
+/* 0248 */ lw     $t9, GOT_objSetAttack($gp)
 /* 024C */ addiu  $a1, $zero, 0xF
 /* 0250 */ or     $a3, $zero, $zero
 /* 0254 */ jalr   $t9
@@ -316,7 +316,7 @@ glabel projball_control
 /* 03DC */ andi   $t6, $t5, 0x2
 /* 03E0 */ bnez   $t6, .L410
 /* 03E4 */ addiu  $a2, $zero, 0x1
-/* 03E8 */ lw     $t9, GOT_func_80000450($gp)
+/* 03E8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 03EC */ or     $a3, $zero, $zero
 /* 03F0 */ sw     $zero, 0x10($sp)
 /* 03F4 */ jalr   $t9
@@ -341,7 +341,7 @@ glabel projball_control
 /* 043C */ lh     $t2, 0x3A($s1)
 /* 0440 */ bgtzl  $t2, .L7CC
 /* 0444 */ lw     $ra, 0x34($sp)
-/* 0448 */ lw     $t9, GOT_func_80022338($gp)
+/* 0448 */ lw     $t9, GOT_objDelete($gp)
 /* 044C */ or     $a0, $s0, $zero
 /* 0450 */ jalr   $t9
 /* 0454 */ nop
@@ -500,7 +500,7 @@ glabel projball_control
 /* 06A8 */ or     $a0, $s0, $zero
 /* 06AC */ sub.s  $f10, $f4, $f8
 /* 06B0 */ swc1   $f10, 0xC($s1)
-/* 06B4 */ lw     $t9, GOT_func_80058680($gp)
+/* 06B4 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 06B8 */ lw     $a2, 0xC($s1)
 /* 06BC */ sw     $zero, 0x14($sp)
 /* 06C0 */ jalr   $t9
@@ -567,7 +567,7 @@ glabel projball_control
 /* 07A8 */ subu   $t4, $t2, $t3
 /* 07AC */ bgez   $t4, .L7C8
 /* 07B0 */ sw     $t4, 0xDC($s0)
-/* 07B4 */ lw     $t9, GOT_func_80022338($gp)
+/* 07B4 */ lw     $t9, GOT_objDelete($gp)
 /* 07B8 */ or     $a0, $s0, $zero
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
@@ -681,7 +681,7 @@ glabel projball_free
 /* 0940 */ andi   $t7, $t6, 0x2
 /* 0944 */ bnez   $t7, .L97C
 /* 0948 */ nop
-/* 094C */ lw     $t9, GOT_func_80000450($gp)
+/* 094C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0950 */ sw     $zero, 0x10($sp)
 /* 0954 */ sw     $zero, 0x14($sp)
 /* 0958 */ sw     $v0, 0x2C($sp)

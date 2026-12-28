@@ -15,7 +15,7 @@ dll_export DIMbosscrackpar_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_partfx, 0x14
 got_import gDLL_expgfx, 0x18
 dll_gp_relocs
@@ -73,7 +73,7 @@ glabel DIMbosscrackpar_control
 /* 0084 */ sw     $gp, 0x20($sp)
 /* 0088 */ sw     $a0, 0x30($sp)
 /* 008C */ lw     $t6, 0x30($sp)
-/* 0090 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0090 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0094 */ lw     $v1, 0x4C($t6)
 /* 0098 */ lh     $a0, 0x1E($v1)
 /* 009C */ jalr   $t9
@@ -179,7 +179,7 @@ glabel DIMbosscrackpar_func_1C4
 /* 01E4 */ sw     $a2, 0x38($sp)
 /* 01E8 */ sw     $a3, 0x3C($sp)
 /* 01EC */ lw     $t6, 0x30($sp)
-/* 01F0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01F0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01F4 */ lw     $v1, 0x4C($t6)
 /* 01F8 */ lh     $a0, 0x1E($v1)
 /* 01FC */ jalr   $t9

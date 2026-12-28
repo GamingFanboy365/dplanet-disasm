@@ -17,21 +17,21 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import func_800267A4, 0x14
-got_import func_800233F4, 0x18
-got_import func_800213EC, 0x1C
+got_import objNewPlacement, 0x18
+got_import objCreate, 0x1C
 got_import D_8008C958, 0x20
-got_import func_800239C0, 0x24
-got_import func_80026128, 0x28
-got_import func_80026940, 0x2C
-got_import func_8002674C, 0x30
-got_import func_80023914, 0x34
+got_import objMove, 0x24
+got_import objSetAttack, 0x28
+got_import objSetHitRadius, 0x2C
+got_import objHitsOn, 0x30
+got_import objGetPlayer, 0x34
 got_import func_8002394C, 0x38
-got_import func_800013BC, 0x3C
-got_import func_80003B70, 0x40
+got_import camEnableShakeOffset, 0x3C
+got_import camSetShake, 0x40
 got_import gDLL_amsfx, 0x44
 got_import gDLL_partfx, 0x48
-got_import func_80022338, 0x4C
-got_import func_80035000, 0x50
+got_import objDelete, 0x4C
+got_import objDrawModel, 0x50
 got_import func_800013D0, 0x54
 dll_gp_relocs
     .word Pollen_setup
@@ -152,7 +152,7 @@ glabel Pollen_func_13C
 /* 017C */ addiu  $s3, $zero, 0x1
 /* 0180 */ lwc1   $f20, %lo(ro_4)($at)
 .L184:
-/* 0184 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0184 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0188 */ addiu  $a0, $zero, 0x24
 /* 018C */ addiu  $a1, $zero, 0x482
 /* 0190 */ jalr   $t9
@@ -171,7 +171,7 @@ glabel Pollen_func_13C
 /* 01C4 */ sb     $s4, 0x6($v0)
 /* 01C8 */ sb     $s4, 0x7($v0)
 /* 01CC */ swc1   $f8, 0x10($v0)
-/* 01D0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 01D0 */ lw     $t9, GOT_objCreate($gp)
 /* 01D4 */ sw     $zero, 0x10($sp)
 /* 01D8 */ addiu  $a3, $zero, -0x1
 /* 01DC */ jalr   $t9
@@ -261,7 +261,7 @@ glabel Pollen_control
 /* 0318 */ swc1   $f16, 0x28($s3)
 /* 031C */ lwc1   $f0, 0x0($v0)
 /* 0320 */ lwc1   $f6, 0x28($s3)
-/* 0324 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0324 */ lw     $t9, GOT_objMove($gp)
 /* 0328 */ mul.s  $f4, $f18, $f0
 /* 032C */ sw     $t0, 0x44($sp)
 /* 0330 */ mul.s  $f10, $f6, $f0
@@ -275,7 +275,7 @@ glabel Pollen_control
 /* 0350 */ lw     $gp, 0x38($sp)
 /* 0354 */ or     $a0, $s3, $zero
 /* 0358 */ addiu  $a1, $zero, 0x15
-/* 035C */ lw     $t9, GOT_func_80026128($gp)
+/* 035C */ lw     $t9, GOT_objSetAttack($gp)
 /* 0360 */ addiu  $a2, $zero, 0x1
 /* 0364 */ or     $a3, $zero, $zero
 /* 0368 */ jalr   $t9
@@ -283,12 +283,12 @@ glabel Pollen_control
 /* 0370 */ lw     $gp, 0x38($sp)
 /* 0374 */ or     $a0, $s3, $zero
 /* 0378 */ addiu  $a1, $zero, 0x7
-/* 037C */ lw     $t9, GOT_func_80026940($gp)
+/* 037C */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ lw     $gp, 0x38($sp)
 /* 038C */ or     $a0, $s3, $zero
-/* 0390 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0390 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ lw     $t7, 0x54($s3)
@@ -296,7 +296,7 @@ glabel Pollen_control
 /* 03A4 */ lw     $t8, 0x48($t7)
 /* 03A8 */ beql   $t8, $zero, .L46C
 /* 03AC */ addiu  $s0, $zero, 0x2
-/* 03B0 */ lw     $t9, GOT_func_80023914($gp)
+/* 03B0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03B4 */ jalr   $t9
 /* 03B8 */ nop
 /* 03BC */ lw     $t9, 0x54($s3)
@@ -313,13 +313,13 @@ glabel Pollen_control
 /* 03E8 */ bnel   $v0, $t3, .L46C
 /* 03EC */ addiu  $s0, $zero, 0x2
 .L3F0:
-/* 03F0 */ lw     $t9, GOT_func_800013BC($gp)
+/* 03F0 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x38($sp)
 /* 0400 */ lui    $at, 0x3F80
 /* 0404 */ mtc1   $at, $f12
-/* 0408 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0408 */ lw     $t9, GOT_camSetShake($gp)
 /* 040C */ jalr   $t9
 /* 0410 */ nop
 /* 0414 */ lw     $gp, 0x38($sp)
@@ -423,7 +423,7 @@ glabel Pollen_control
 /* 0588 */ nop
 /* 058C */ lw     $gp, 0x38($sp)
 /* 0590 */ or     $a0, $s3, $zero
-/* 0594 */ lw     $t9, GOT_func_80022338($gp)
+/* 0594 */ lw     $t9, GOT_objDelete($gp)
 /* 0598 */ jalr   $t9
 /* 059C */ nop
 /* 05A0 */ lw     $gp, 0x38($sp)
@@ -482,7 +482,7 @@ glabel Pollen_print
 /* 0654 */ lui    $at, 0x3F80
 /* 0658 */ beql   $t6, $zero, .L67C
 /* 065C */ lw     $ra, 0x24($sp)
-/* 0660 */ lw     $t9, GOT_func_80035000($gp)
+/* 0660 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0664 */ mtc1   $at, $f18
 /* 0668 */ sw     $t7, 0x10($sp)
 /* 066C */ jalr   $t9

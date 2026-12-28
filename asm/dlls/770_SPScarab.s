@@ -19,12 +19,12 @@ got_import sinCosF_A, 0x10
 got_import sinCosF_B, 0x14
 got_import mathRnd, 0x18
 got_import D_8008C958, 0x1C
-got_import func_800239C0, 0x20
-got_import func_80059C40, 0x24
-got_import func_80016820, 0x28
+got_import objMove, 0x20
+got_import hitLinesMove, 0x24
+got_import vec3fReflectFacing, 0x28
 got_import arctan2f, 0x2C
-got_import func_80023914, 0x30
-got_import func_800162C8, 0x34
+got_import objGetPlayer, 0x30
+got_import vec3fDistanceSquaredXZ, 0x34
 got_import gDLL_amsfx, 0x38
 got_import gDLL_partfx, 0x3C
 dll_gp_relocs
@@ -149,7 +149,7 @@ glabel SPScarab_control
 /* 0194 */ mul.s  $f8, $f6, $f2
 /* 0198 */ lwc1   $f0, 0x0($at)
 /* 019C */ lwc1   $f4, 0x2C($s0)
-/* 01A0 */ lw     $t9, GOT_func_800239C0($gp)
+/* 01A0 */ lw     $t9, GOT_objMove($gp)
 /* 01A4 */ sw     $v0, 0xAC($sp)
 /* 01A8 */ or     $a0, $s0, $zero
 /* 01AC */ mul.s  $f10, $f8, $f0
@@ -181,7 +181,7 @@ glabel SPScarab_control
 .L214:
 /* 0214 */ addiu  $t9, $zero, -0x1
 /* 0218 */ sw     $t9, 0x1C($sp)
-/* 021C */ lw     $t9, GOT_func_80059C40($gp)
+/* 021C */ lw     $t9, GOT_hitLinesMove($gp)
 /* 0220 */ addiu  $t0, $zero, 0xFF
 /* 0224 */ sw     $t0, 0x20($sp)
 /* 0228 */ sw     $t7, 0x10($sp)
@@ -191,7 +191,7 @@ glabel SPScarab_control
 /* 0238 */ sw     $zero, 0x24($sp)
 /* 023C */ beqz   $v0, .L28C
 /* 0240 */ lw     $gp, 0x30($sp)
-/* 0244 */ lw     $t9, GOT_func_80016820($gp)
+/* 0244 */ lw     $t9, GOT_vec3fReflectFacing($gp)
 /* 0248 */ addiu  $a0, $sp, 0x74
 /* 024C */ addiu  $a1, $s0, 0x24
 /* 0250 */ jalr   $t9
@@ -210,13 +210,13 @@ glabel SPScarab_control
 /* 0284 */ lw     $gp, 0x30($sp)
 /* 0288 */ sh     $v0, 0x0($s0)
 .L28C:
-/* 028C */ lw     $t9, GOT_func_80023914($gp)
+/* 028C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $gp, 0x30($sp)
 /* 029C */ addiu  $a0, $v0, 0x18
 /* 02A0 */ addiu  $a1, $s0, 0x18
-/* 02A4 */ lw     $t9, GOT_func_800162C8($gp)
+/* 02A4 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lui    $at, 0x42C8

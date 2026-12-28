@@ -15,12 +15,12 @@ dll_export KT_Lazerlight_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80022338, 0x14
+got_import bitTableGet, 0x10
+got_import objDelete, 0x14
 got_import mathRnd, 0x18
 got_import gDLL_newlfx, 0x1C
-got_import func_800233F4, 0x20
-got_import func_800213EC, 0x24
+got_import objNewPlacement, 0x20
+got_import objCreate, 0x24
 dll_gp_relocs
     .word KT_Lazerlight_control
     .word KT_Lazerlight_free
@@ -70,7 +70,7 @@ glabel KT_Lazerlight_control
 /* 0070 */ nop
 /* 0074 */ sw     $zero, 0x4($v1)
 .L78:
-/* 0078 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0078 */ lw     $t9, GOT_bitTableGet($gp)
 /* 007C */ lh     $a0, 0x1A($a2)
 /* 0080 */ sw     $a3, 0x30($sp)
 /* 0084 */ sw     $a2, 0x2C($sp)
@@ -86,7 +86,7 @@ glabel KT_Lazerlight_control
 /* 00AC */ lw     $a2, 0x2C($sp)
 /* 00B0 */ beqz   $at, .LE4
 /* 00B4 */ lw     $a3, 0x30($sp)
-/* 00B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00BC */ lh     $a0, 0x1C($a2)
 /* 00C0 */ sw     $a3, 0x30($sp)
 /* 00C4 */ sh     $t8, 0x22($sp)
@@ -222,7 +222,7 @@ glabel KT_Lazerlight_control
 .L2A4:
 /* 02A4 */ beqz   $a1, .L2D4
 /* 02A8 */ nop
-/* 02AC */ lw     $t9, GOT_func_80022338($gp)
+/* 02AC */ lw     $t9, GOT_objDelete($gp)
 /* 02B0 */ or     $a0, $a1, $zero
 /* 02B4 */ sw     $v1, 0x28($sp)
 /* 02B8 */ jalr   $t9
@@ -300,7 +300,7 @@ glabel KT_Lazerlight_free
 /* 03AC */ lw     $a0, 0x4($v0)
 /* 03B0 */ beql   $a0, $zero, .L3DC
 /* 03B4 */ lw     $ra, 0x1C($sp)
-/* 03B8 */ lw     $t9, GOT_func_80022338($gp)
+/* 03B8 */ lw     $t9, GOT_objDelete($gp)
 /* 03BC */ sw     $v0, 0x24($sp)
 /* 03C0 */ jalr   $t9
 /* 03C4 */ nop
@@ -339,7 +339,7 @@ glabel KT_Lazerlight_func_40C
 /* 0420 */ sw     $gp, 0x20($sp)
 /* 0424 */ sw     $a1, 0x3C($sp)
 /* 0428 */ or     $a2, $a0, $zero
-/* 042C */ lw     $t9, GOT_func_800233F4($gp)
+/* 042C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0430 */ lw     $t0, 0xB8($a2)
 /* 0434 */ lw     $v1, 0x4C($a2)
 /* 0438 */ sw     $a2, 0x38($sp)
@@ -372,7 +372,7 @@ glabel KT_Lazerlight_func_40C
 /* 04A4 */ lw     $a0, 0x4($t0)
 /* 04A8 */ beql   $a0, $zero, .L4CC
 /* 04AC */ lw     $v0, 0x38($sp)
-/* 04B0 */ lw     $t9, GOT_func_80022338($gp)
+/* 04B0 */ lw     $t9, GOT_objDelete($gp)
 /* 04B4 */ sw     $t0, 0x34($sp)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
@@ -380,7 +380,7 @@ glabel KT_Lazerlight_func_40C
 /* 04C4 */ lw     $t0, 0x34($sp)
 /* 04C8 */ lw     $v0, 0x38($sp)
 .L4CC:
-/* 04CC */ lw     $t9, GOT_func_800213EC($gp)
+/* 04CC */ lw     $t9, GOT_objCreate($gp)
 /* 04D0 */ lw     $a0, 0x2C($sp)
 /* 04D4 */ lw     $t1, 0x30($v0)
 /* 04D8 */ lb     $a2, 0xAC($v0)

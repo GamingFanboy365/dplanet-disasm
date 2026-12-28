@@ -15,12 +15,12 @@ dll_export CFCheapGalleon_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import camDistanceToActive, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80024108, 0x24
+got_import objAdvanceAnim, 0x24
 got_import D_8008C950, 0x28
 dll_gp_relocs
     .word CFCheapGalleon_control
@@ -70,7 +70,7 @@ glabel CFCheapGalleon_control
 /* 0074 */ sw     $gp, 0x20($sp)
 /* 0078 */ sw     $s0, 0x18($sp)
 /* 007C */ lw     $v0, 0x4C($s1)
-/* 0080 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0080 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0084 */ lw     $s0, 0xB8($s1)
 /* 0088 */ lh     $a0, 0x1E($v0)
 /* 008C */ jalr   $t9
@@ -92,7 +92,7 @@ glabel CFCheapGalleon_control
 /* 00C8 */ andi   $t8, $t7, 0x4
 /* 00CC */ beqz   $t8, .L170
 /* 00D0 */ nop
-/* 00D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D8 */ addiu  $a0, $zero, 0x590
 /* 00DC */ swc1   $f2, 0x2C($sp)
 /* 00E0 */ jalr   $t9
@@ -125,7 +125,7 @@ glabel CFCheapGalleon_control
 /* 0148 */ lw     $gp, 0x20($sp)
 /* 014C */ addiu  $t3, $zero, 0x3C
 /* 0150 */ sb     $t3, 0x1($s0)
-/* 0154 */ lw     $t9, GOT_func_80014670($gp)
+/* 0154 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0158 */ addiu  $a0, $zero, 0x590
 /* 015C */ or     $a1, $zero, $zero
 /* 0160 */ jalr   $t9
@@ -133,7 +133,7 @@ glabel CFCheapGalleon_control
 /* 0168 */ b      .L1A8
 /* 016C */ lw     $gp, 0x20($sp)
 .L170:
-/* 0170 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0170 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0174 */ addiu  $a0, $zero, 0x591
 /* 0178 */ jalr   $t9
 /* 017C */ nop
@@ -141,14 +141,14 @@ glabel CFCheapGalleon_control
 /* 0184 */ lw     $gp, 0x20($sp)
 /* 0188 */ addiu  $t4, $zero, 0x1E
 /* 018C */ sb     $t4, 0x1($s0)
-/* 0190 */ lw     $t9, GOT_func_80014670($gp)
+/* 0190 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0194 */ addiu  $a0, $zero, 0x591
 /* 0198 */ or     $a1, $zero, $zero
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x20($sp)
 .L1A8:
-/* 01A8 */ lw     $t9, GOT_func_80024108($gp)
+/* 01A8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 01AC */ lw     $a2, GOT_D_8008C958($gp)
 /* 01B0 */ lui    $a1, 0x3BA3
 /* 01B4 */ ori    $a1, $a1, 0xD70A

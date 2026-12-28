@@ -15,11 +15,11 @@ dll_export BossDrakorFlatR_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80021150, 0x10
+got_import objGetList, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80026128, 0x20
+got_import objSetAttack, 0x20
 dll_gp_relocs
     .word BossDrakorFlatR_setup
     .word BossDrakorFlatR_control
@@ -93,7 +93,7 @@ glabel BossDrakorFlatR_control
 /* 00D4 */ lw     $t8, 0x0($s0)
 /* 00D8 */ bnel   $t8, $zero, .L154
 /* 00DC */ lh     $t8, 0x4($s0)
-/* 00E0 */ lw     $t9, GOT_func_80021150($gp)
+/* 00E0 */ lw     $t9, GOT_objGetList($gp)
 /* 00E4 */ addiu  $a0, $sp, 0x34
 /* 00E8 */ addiu  $a1, $sp, 0x30
 /* 00EC */ jalr   $t9
@@ -226,7 +226,7 @@ glabel BossDrakorFlatR_control
 /* 02DC */ mul.s  $f8, $f4, $f10
 /* 02E0 */ add.s  $f16, $f14, $f8
 /* 02E4 */ swc1   $f16, 0x14($s1)
-/* 02E8 */ lw     $t9, GOT_func_80026128($gp)
+/* 02E8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lw     $gp, 0x20($sp)

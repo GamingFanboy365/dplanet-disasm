@@ -8,7 +8,8 @@
 
 /* Handwritten function */
 
-glabel func_80078F70
+/* Layer 3: three 12-point transforms of short blocks. */
+glabel mpegImdctShort
     /* 79B70 80078F70 27BDFF30 */  addiu      $sp, $sp, -0xD0
     /* 79B74 80078F74 03A04025 */  or         $t0, $sp, $zero
     /* 79B78 80078F78 250900D0 */  addiu      $t1, $t0, 0xD0
@@ -349,7 +350,7 @@ glabel func_80078F70
     /* 7A098 80079498 27BD00D0 */  addiu      $sp, $sp, 0xD0
     /* 7A09C 8007949C 03E00008 */  jr         $ra
     /* 7A0A0 800794A0 00000000 */   nop
-endlabel func_80078F70
+endlabel mpegImdctShort
     /* 7A0A4 800794A4 00000000 */  nop
     /* 7A0A8 800794A8 00000000 */  nop
     /* 7A0AC 800794AC 00000000 */  nop

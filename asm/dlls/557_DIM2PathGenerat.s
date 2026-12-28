@@ -16,13 +16,13 @@ dll_export DIM2PathGenerat_func_4D0  # 7
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_curves, 0x14
 got_import D_8008C950, 0x18
-got_import func_800311E4, 0x1C
-got_import func_80031080, 0x20
-got_import func_800233F4, 0x24
-got_import func_800213EC, 0x28
+got_import objGetGroup, 0x1C
+got_import objRemoveFromGroup, 0x20
+got_import objNewPlacement, 0x24
+got_import objCreate, 0x28
 dll_gp_relocs
     .word DIM2PathGenerat_control
 dll_data_relocs
@@ -83,7 +83,7 @@ glabel DIM2PathGenerat_control
 /* 00A0 */ sw     $gp, 0x28($sp)
 /* 00A4 */ sw     $s1, 0x24($sp)
 /* 00A8 */ lw     $t0, 0x4C($s0)
-/* 00AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B0 */ lw     $s1, 0xB8($s0)
 /* 00B4 */ lh     $a0, 0x22($t0)
 /* 00B8 */ jalr   $t9
@@ -184,7 +184,7 @@ glabel DIM2PathGenerat_control
 /* 022C */ andi   $t7, $v0, 0xFFFE
 /* 0230 */ sb     $t7, 0x5D3($s1)
 /* 0234 */ sh     $t9, 0x5CA($s1)
-/* 0238 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0238 */ lw     $t9, GOT_objGetGroup($gp)
 /* 023C */ andi   $t1, $v0, 0x1
 /* 0240 */ sw     $t1, 0x50($sp)
 /* 0244 */ jalr   $t9
@@ -229,7 +229,7 @@ glabel DIM2PathGenerat_control
 /* 02DC */ lw     $gp, 0x28($sp)
 /* 02E0 */ lw     $v0, 0x38($sp)
 /* 02E4 */ addiu  $a1, $zero, 0x31
-/* 02E8 */ lw     $t9, GOT_func_80031080($gp)
+/* 02E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 02EC */ lw     $a0, 0x0($v0)
 /* 02F0 */ sw     $zero, 0x44($sp)
 /* 02F4 */ jalr   $t9
@@ -237,7 +237,7 @@ glabel DIM2PathGenerat_control
 /* 02FC */ lw     $gp, 0x28($sp)
 /* 0300 */ addiu  $a0, $zero, 0x31
 /* 0304 */ addiu  $a1, $sp, 0x48
-/* 0308 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0308 */ lw     $t9, GOT_objGetGroup($gp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $t4, 0x48($sp)
@@ -282,7 +282,7 @@ glabel DIM2PathGenerat_control
 /* 0398 */ bnez   $at, .L27C
 /* 039C */ addiu  $v1, $v1, 0x4
 .L3A0:
-/* 03A0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03A0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03A4 */ sll    $t8, $t1, 1
 /* 03A8 */ addu   $t3, $s1, $t8
 /* 03AC */ lh     $a1, 0x5CE($t3)
@@ -319,7 +319,7 @@ glabel DIM2PathGenerat_control
 /* 0428 */ sh     $t9, 0x1C($v0)
 /* 042C */ lw     $t4, 0x14($t0)
 /* 0430 */ sw     $t4, 0x14($v0)
-/* 0434 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0434 */ lw     $t9, GOT_objCreate($gp)
 /* 0438 */ lb     $a2, 0xAC($s0)
 /* 043C */ sw     $zero, 0x10($sp)
 /* 0440 */ jalr   $t9

@@ -15,9 +15,9 @@ dll_export DR_CageControl_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 got_import gDLL_amsfx, 0x1C
 dll_gp_relocs
     .word DR_CageControl_setup
@@ -54,7 +54,7 @@ glabel DR_CageControl_setup
 /* 0040 */ lw     $v1, 0xB8($a2)
 /* 0044 */ addiu  $t6, $t6, %lo(DR_CageControl_func_1D8)
 /* 0048 */ sw     $t6, 0xBC($a2)
-/* 004C */ lw     $t9, GOT_func_800147EC($gp)
+/* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ lh     $a0, 0x1E($a1)
 /* 0054 */ sw     $v1, 0x24($sp)
 /* 0058 */ jalr   $t9
@@ -87,7 +87,7 @@ glabel DR_CageControl_control
 /* 00B0 */ lw     $t6, 0x4($v1)
 /* 00B4 */ bnez   $t6, .L110
 /* 00B8 */ nop
-/* 00BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C0 */ lh     $a0, 0x1E($v0)
 /* 00C4 */ sw     $a1, 0x28($sp)
 /* 00C8 */ jalr   $t9
@@ -143,7 +143,7 @@ glabel DR_CageControl_print
 /* 0170 */ lui    $at, 0x3F80
 /* 0174 */ beql   $t6, $zero, .L198
 /* 0178 */ lw     $ra, 0x24($sp)
-/* 017C */ lw     $t9, GOT_func_80035000($gp)
+/* 017C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0180 */ mtc1   $at, $f18
 /* 0184 */ sw     $t7, 0x10($sp)
 /* 0188 */ jalr   $t9
@@ -196,7 +196,7 @@ glabel DR_CageControl_func_1D8
 /* 0214 */ sltiu  $t6, $v1, 0x1
 /* 0218 */ beqz   $t6, .L3B0
 /* 021C */ or     $v1, $t6, $zero
-/* 0220 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0220 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0224 */ lh     $a0, 0x1E($s1)
 /* 0228 */ sw     $a1, 0x38($sp)
 /* 022C */ jalr   $t9
@@ -218,7 +218,7 @@ glabel DR_CageControl_func_1D8
 /* 0268 */ b      .L3D4
 /* 026C */ addiu  $v0, $zero, 0x4
 .L270:
-/* 0270 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0270 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0274 */ lh     $a0, 0x20($s1)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
@@ -256,7 +256,7 @@ glabel DR_CageControl_func_1D8
 /* 02FC */ nop
 /* 0300 */ lw     $gp, 0x30($sp)
 /* 0304 */ lh     $a0, 0x20($s1)
-/* 0308 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0308 */ lw     $t9, GOT_bitTableGet($gp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ beqz   $v0, .L358
@@ -287,7 +287,7 @@ glabel DR_CageControl_func_1D8
 /* 0374 */ lw     $gp, 0x30($sp)
 /* 0378 */ sw     $zero, 0x0($s0)
 .L37C:
-/* 037C */ lw     $t9, GOT_func_800147EC($gp)
+/* 037C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0380 */ lh     $a0, 0x20($s1)
 /* 0384 */ jalr   $t9
 /* 0388 */ nop
@@ -303,7 +303,7 @@ glabel DR_CageControl_func_1D8
 .L3B0:
 /* 03B0 */ beqz   $v1, .L3D4
 /* 03B4 */ or     $v0, $v1, $zero
-/* 03B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03BC */ lh     $a0, 0x20($s1)
 /* 03C0 */ jalr   $t9
 /* 03C4 */ nop

@@ -37,7 +37,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 29 | `gameplay` | game state, options, cheats, cinema flags: "gameplay.c" |
 | 30 | `tasktext` | names and clues of the current tasks: texts 245 and up |
 | 31 | `savegame` | flash saves: "flashLoadGame", "flashSaveGame" |
-| 32 | `scaledump` | particle effects around enemies; also holds unused strings that would dump float arrays as C source |
+| 32 | `partpoints` | particle effects around enemies; also holds unused strings that would dump float arrays as C source |
 | 33 | `baddiecontrol` | shared enemy behaviour, on top of objfsa |
 | 34 | `partfx_1500` | particle effects 1500-1600 |
 | 35 | `partfx_600` | particle effects 600-699 |
@@ -59,12 +59,12 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 51 | `partfx_1800` | particle effects 1800-1849 |
 | 52 | `partfx_1900` | particle effects 1900-1949 |
 | 53 | `movelib` | "MOVELIB LOADED" |
-| 54 | `unk` |  |
+| 54 | `carryable` | objects the player can pick up, carry and drop |
 | 55 | `projlib` | "PROJLIB LOADED" |
-| 56 | `unk` |  |
-| 57 | `unk` |  |
-| 58 | `unk` |  |
-| 59 | `unk` |  |
+| 56 | `foodbag` | what is in the food bag: creates, finds and ages food |
+| 57 | `flicker` | flickering pair of colours started by an effect record |
+| 58 | `lightramp` | blends four light ramps between colours |
+| 59 | `minimap` | draws the map piece at the player; item 0x57D switches it |
 | 60 | `menu_startup` | first screen: Expansion Pak check, credits of the sound system: texts 242, 243 |
 | 61 | `unk` |  |
 | 62 | `menu_startpage` | language list and PRESS START: text 238 |
@@ -78,10 +78,10 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 70 | `menu_levelselect` | level select: "LEVEL NOT AVAILABLE", list of 40+ places |
 | 71 | `menu_71` | "CONTINUE" / "TO WARLOCK" |
 | 72 | `unk` |  |
-| 73 | `unk` |  |
+| 73 | `textlist` | menu helper: a list of lines, the chosen one pulses |
 | 74 | `picmenu` | menu widget: "PICMENU: maxitems exceeded" |
 | 75 | `cmdmenu` | in-game C button command menu; loaded with DLL 76 by loadMenuDlls |
-| 76 | `unk` |  |
+| 76 | `wavepic` | pictures cut into waving pieces |
 | 77 | `unk` |  |
 | 78 | `menu_credits` | developer credits: text 509 |
 | 79 | `menu_warp` | WARP / SWAP / SHOP: text 511 |
@@ -91,22 +91,22 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 83 | `unk` |  |
 | 84 | `cam_normal` | " CUT CAM " |
 | 85 | `cam_attention` | "Attention cam given NULL data" |
-| 86 | `unk` |  |
+| 86 | `camlook` | camera mode: look around through the eyes of the player |
 | 87 | `unk` |  |
-| 88 | `unk` |  |
+| 88 | `camorbit` | camera mode: circles the player with the C buttons and the D-pad; looks like a debug camera |
 | 89 | `cam_path` | "PATHCAM error" |
-| 90 | `unk` |  |
-| 91 | `unk` |  |
+| 90 | `camstatic` | camera mode: stands at a camera object |
+| 91 | `camtarget` | camera mode: keeps player and target in view until Z |
 | 92 | `unk` |  |
 | 93 | `unk` |  |
-| 94 | `unk` |  |
-| 95 | `unk` |  |
+| 94 | `camcopy` | camera mode: takes position and angles from a record |
+| 95 | `camtalk` | camera mode: side view of the player and a second object |
 | 96 | `unk` |  |
 | 97 | `unk` |  |
 | 98 | `unk` |  |
 | 99 | `unk` |  |
 | 100 | `unk` |  |
-| 101 | `unk` |  |
+| 101 | `camfront` | camera mode: stands in front of the player |
 | 102 | `unk` |  |
 | 103 | `unk` |  |
 | 104 | `modgfx00` | effect script for modgfx (DLL 14) |

@@ -15,15 +15,15 @@ dll_export KT_RexDoorPlaye_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_800348A0, 0x24
+got_import objDrawModel, 0x20
+got_import objFindTexture, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80014670, 0x2C
-got_import func_800037D8, 0x30
+got_import bitTableSet, 0x2C
+got_import camGetActive, 0x30
 dll_gp_relocs
     .word KT_RexDoorPlaye_setup
     .word KT_RexDoorPlaye_control
@@ -104,7 +104,7 @@ glabel KT_RexDoorPlaye_setup
 /* 00E8 */ lh     $a0, 0x1A($s2)
 /* 00EC */ beql   $a0, $at, .L110
 /* 00F0 */ sb     $zero, 0xC($s1)
-/* 00F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x20($sp)
@@ -134,7 +134,7 @@ glabel KT_RexDoorPlaye_setup
 /* 015C */ add.s  $f6, $f18, $f8
 /* 0160 */ neg.s  $f10, $f6
 /* 0164 */ swc1   $f10, 0x8($s1)
-/* 0168 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0168 */ lw     $t9, GOT_bitTableGet($gp)
 /* 016C */ lh     $a0, 0x18($s2)
 /* 0170 */ jalr   $t9
 /* 0174 */ nop
@@ -144,7 +144,7 @@ glabel KT_RexDoorPlaye_setup
 /* 0184 */ ori    $t5, $t4, 0x1
 /* 0188 */ sb     $t5, 0xE($s1)
 .L18C:
-/* 018C */ lw     $t9, GOT_func_800147EC($gp)
+/* 018C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0190 */ lh     $a0, 0x22($s2)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
@@ -242,7 +242,7 @@ glabel KT_RexDoorPlaye_print
 /* 02D4 */ lui    $at, 0x3F80
 /* 02D8 */ beql   $t6, $zero, .L2FC
 /* 02DC */ lw     $ra, 0x24($sp)
-/* 02E0 */ lw     $t9, GOT_func_80035000($gp)
+/* 02E0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 02E4 */ mtc1   $at, $f18
 /* 02E8 */ sw     $t7, 0x10($sp)
 /* 02EC */ jalr   $t9
@@ -303,7 +303,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0398 */ andi   $t9, $t8, 0x1
 /* 039C */ beql   $t9, $zero, .L3CC
 /* 03A0 */ lbu    $t1, 0xE($s2)
-/* 03A4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 03A4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 03A8 */ or     $a0, $s0, $zero
 /* 03AC */ or     $a1, $zero, $zero
 /* 03B0 */ jalr   $t9
@@ -318,7 +318,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 03CC */ andi   $t2, $t1, 0x2
 /* 03D0 */ beql   $t2, $zero, .L400
 /* 03D4 */ lbu    $v1, 0xC($s2)
-/* 03D8 */ lw     $t9, GOT_func_800348A0($gp)
+/* 03D8 */ lw     $t9, GOT_objFindTexture($gp)
 /* 03DC */ or     $a0, $s0, $zero
 /* 03E0 */ addiu  $a1, $zero, 0x1
 /* 03E4 */ jalr   $t9
@@ -333,7 +333,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0400 */ addiu  $at, $zero, 0x1
 /* 0404 */ bnez   $v1, .L560
 /* 0408 */ nop
-/* 040C */ lw     $t9, GOT_func_800147EC($gp)
+/* 040C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0410 */ lh     $a0, 0x18($s3)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
@@ -343,7 +343,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0428 */ or     $v1, $v0, $zero
 /* 042C */ beq    $s4, $a0, .L450
 /* 0430 */ or     $s1, $zero, $zero
-/* 0434 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0434 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0438 */ sw     $v0, 0x48($sp)
 /* 043C */ jalr   $t9
 /* 0440 */ nop
@@ -428,7 +428,7 @@ glabel KT_RexDoorPlaye_func_33C
 .L560:
 /* 0560 */ bnel   $v1, $at, .L58C
 /* 0564 */ lbu    $v1, 0xC($s2)
-/* 0568 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0568 */ lw     $t9, GOT_bitTableGet($gp)
 /* 056C */ lh     $a0, 0x18($s3)
 /* 0570 */ jalr   $t9
 /* 0574 */ nop
@@ -460,7 +460,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 05D0 */ lh     $a0, 0x1A($s3)
 /* 05D4 */ beql   $s4, $a0, .L5F4
 /* 05D8 */ lbu    $t3, 0x98($s5)
-/* 05DC */ lw     $t9, GOT_func_80014670($gp)
+/* 05DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 05E0 */ addiu  $a1, $zero, 0x1
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
@@ -501,7 +501,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0668 */ lh     $a0, 0x1A($s3)
 /* 066C */ beql   $s4, $a0, .L68C
 /* 0670 */ lbu    $t9, 0x98($s5)
-/* 0674 */ lw     $t9, GOT_func_80014670($gp)
+/* 0674 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0678 */ or     $a1, $zero, $zero
 /* 067C */ jalr   $t9
 /* 0680 */ nop
@@ -542,7 +542,7 @@ glabel KT_RexDoorPlaye_func_6E4
 /* 06F4 */ sw     $ra, 0x1C($sp)
 /* 06F8 */ sw     $gp, 0x18($sp)
 /* 06FC */ or     $a2, $a1, $zero
-/* 0700 */ lw     $t9, GOT_func_800037D8($gp)
+/* 0700 */ lw     $t9, GOT_camGetActive($gp)
 /* 0704 */ sw     $a0, 0x20($sp)
 /* 0708 */ sw     $a2, 0x24($sp)
 /* 070C */ jalr   $t9
@@ -568,14 +568,14 @@ glabel KT_RexDoorPlaye_func_6E4
 /* 075C */ addiu  $at, $zero, -0x1
 /* 0760 */ beql   $a0, $at, .L7F8
 /* 0764 */ lw     $ra, 0x1C($sp)
-/* 0768 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0768 */ lw     $t9, GOT_bitTableGet($gp)
 /* 076C */ sw     $a2, 0x24($sp)
 /* 0770 */ jalr   $t9
 /* 0774 */ nop
 /* 0778 */ lw     $a2, 0x24($sp)
 /* 077C */ lw     $gp, 0x18($sp)
 /* 0780 */ lbu    $t7, 0x28($a2)
-/* 0784 */ lw     $t9, GOT_func_80014670($gp)
+/* 0784 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0788 */ lh     $a0, 0x24($a2)
 /* 078C */ xor    $a1, $v0, $t7
 /* 0790 */ andi   $t8, $a1, 0xFF
@@ -588,7 +588,7 @@ glabel KT_RexDoorPlaye_func_6E4
 /* 07A8 */ addiu  $at, $zero, -0x1
 /* 07AC */ beql   $a0, $at, .L7F8
 /* 07B0 */ lw     $ra, 0x1C($sp)
-/* 07B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 07B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 07B8 */ sw     $a2, 0x24($sp)
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
@@ -598,7 +598,7 @@ glabel KT_RexDoorPlaye_func_6E4
 /* 07D0 */ lbu    $t0, 0x29($a2)
 /* 07D4 */ lh     $a0, 0x26($a2)
 /* 07D8 */ xor    $a1, $t9, $t0
-/* 07DC */ lw     $t9, GOT_func_80014670($gp)
+/* 07DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 07E0 */ andi   $t1, $a1, 0xFF
 /* 07E4 */ or     $a1, $t1, $zero
 /* 07E8 */ jalr   $t9

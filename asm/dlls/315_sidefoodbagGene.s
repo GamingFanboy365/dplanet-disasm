@@ -23,7 +23,7 @@ dll_header_end
 dll_got
 got_import gDLL_gameplay, 0x10
 got_import dllLoad, 0x14
-got_import func_80014670, 0x18
+got_import bitTableSet, 0x18
 got_import gDLL_hud, 0x1C
 got_func   sidefoodbagGene_func_4DC, 0x20
 got_func   sidefoodbagGene_func_594, 0x24
@@ -129,14 +129,14 @@ glabel sidefoodbagGene_setup
 /* 0128 */ lw     $gp, 0x18($sp)
 /* 012C */ sw     $v0, 0xC($s0)
 /* 0130 */ addiu  $a0, $zero, 0x200
-/* 0134 */ lw     $t9, GOT_func_80014670($gp)
+/* 0134 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0138 */ addiu  $a1, $zero, 0x1
 /* 013C */ jalr   $t9
 /* 0140 */ nop
 /* 0144 */ lw     $gp, 0x18($sp)
 /* 0148 */ addiu  $a0, $zero, 0x22C
 /* 014C */ addiu  $a1, $zero, 0x1
-/* 0150 */ lw     $t9, GOT_func_80014670($gp)
+/* 0150 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
 /* 015C */ lw     $t8, 0x0($s0)

@@ -15,15 +15,15 @@ dll_export DIMBossIceSmash_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_objcollide, 0x14
-got_import func_80022338, 0x18
-got_import func_80014670, 0x1C
+got_import objDelete, 0x18
+got_import bitTableSet, 0x1C
 got_import D_8008C950, 0x20
 got_import D_8008C958, 0x24
 got_import sqrtf, 0x28
 got_import gDLL_partfx, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 got_import gDLL_expgfx, 0x34
 dll_gp_relocs
     .word DIMBossIceSmash_setup
@@ -188,7 +188,7 @@ glabel DIMBossIceSmash_setup
 /* 020C */ lw     $a2, 0x64($sp)
 /* 0210 */ lw     $gp, 0x20($sp)
 /* 0214 */ lw     $t7, 0x64($sp)
-/* 0218 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0218 */ lw     $t9, GOT_bitTableGet($gp)
 /* 021C */ lh     $a0, 0x3E($t7)
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
@@ -261,7 +261,7 @@ glabel DIMBossIceSmash_control
 /* 0318 */ andi   $t8, $t7, 0x2000
 /* 031C */ beqz   $t8, .L338
 /* 0320 */ nop
-/* 0324 */ lw     $t9, GOT_func_80022338($gp)
+/* 0324 */ lw     $t9, GOT_objDelete($gp)
 /* 0328 */ or     $a0, $s1, $zero
 /* 032C */ jalr   $t9
 /* 0330 */ nop
@@ -276,7 +276,7 @@ glabel DIMBossIceSmash_control
 /* 034C */ lb     $t0, 0xAD($s1)
 /* 0350 */ bnez   $t0, .L3BC
 /* 0354 */ nop
-/* 0358 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0358 */ lw     $t9, GOT_bitTableGet($gp)
 /* 035C */ lh     $a0, 0x40($a3)
 /* 0360 */ sw     $a3, 0xA0($sp)
 /* 0364 */ jalr   $t9
@@ -293,7 +293,7 @@ glabel DIMBossIceSmash_control
 /* 038C */ addiu  $a1, $zero, 0x1
 /* 0390 */ ori    $t3, $t2, 0x1
 /* 0394 */ sb     $t3, 0x296($s0)
-/* 0398 */ lw     $t9, GOT_func_80014670($gp)
+/* 0398 */ lw     $t9, GOT_bitTableSet($gp)
 /* 039C */ lh     $a0, 0x3E($a3)
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
@@ -788,7 +788,7 @@ glabel DIMBossIceSmash_print
 /* 0AC4 */ lui    $at, 0x3F80
 /* 0AC8 */ beql   $t6, $zero, .LAEC
 /* 0ACC */ lw     $ra, 0x24($sp)
-/* 0AD0 */ lw     $t9, GOT_func_80035000($gp)
+/* 0AD0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0AD4 */ mtc1   $at, $f18
 /* 0AD8 */ sw     $t7, 0x10($sp)
 /* 0ADC */ jalr   $t9

@@ -15,9 +15,9 @@ dll_export CCkrazoaBits_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014930, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x10
+got_import bitTableIncrement, 0x14
+got_import bitTableSet, 0x18
 dll_gp_relocs
     .word CCkrazoaBits_setup
     .word CCkrazoaBits_control
@@ -48,7 +48,7 @@ glabel CCkrazoaBits_setup
 /* 0034 */ sw     $a1, 0x2C($sp)
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ lw     $t6, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ addiu  $a0, $zero, 0x234
 /* 0048 */ lw     $t7, 0xB8($t6)
 /* 004C */ jalr   $t9
@@ -57,14 +57,14 @@ glabel CCkrazoaBits_setup
 /* 0058 */ lw     $gp, 0x18($sp)
 /* 005C */ addiu  $a0, $zero, 0x236
 /* 0060 */ sb     $v0, 0x0($t8)
-/* 0064 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0064 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $t9, 0x24($sp)
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ addiu  $a0, $zero, 0x237
 /* 007C */ sb     $v0, 0x1($t9)
-/* 0080 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0080 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0084 */ jalr   $t9
 /* 0088 */ nop
 /* 008C */ lw     $t0, 0x24($sp)
@@ -91,7 +91,7 @@ glabel CCkrazoaBits_control
 /* 00D4 */ lbu    $t6, 0x0($s0)
 /* 00D8 */ bnel   $t6, $zero, .L130
 /* 00DC */ lbu    $t8, 0x1($s0)
-/* 00E0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00E4 */ addiu  $a0, $zero, 0x234
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
@@ -99,14 +99,14 @@ glabel CCkrazoaBits_control
 /* 00F4 */ lw     $gp, 0x18($sp)
 /* 00F8 */ addiu  $t7, $zero, 0x1
 /* 00FC */ sb     $t7, 0x0($s0)
-/* 0100 */ lw     $t9, GOT_func_80014930($gp)
+/* 0100 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0104 */ addiu  $a0, $zero, 0x23B
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x18($sp)
 /* 0114 */ addiu  $a0, $zero, 0x23C
 /* 0118 */ addiu  $a1, $zero, 0x1
-/* 011C */ lw     $t9, GOT_func_80014670($gp)
+/* 011C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x18($sp)
@@ -115,7 +115,7 @@ glabel CCkrazoaBits_control
 .L130:
 /* 0130 */ bnel   $t8, $zero, .L1A0
 /* 0134 */ lbu    $t9, 0x2($s0)
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ addiu  $a0, $zero, 0x236
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
@@ -124,19 +124,19 @@ glabel CCkrazoaBits_control
 /* 0150 */ addiu  $a1, $zero, 0x1
 /* 0154 */ sb     $a1, 0x1($s0)
 /* 0158 */ sb     $a1, 0x4($s0)
-/* 015C */ lw     $t9, GOT_func_80014670($gp)
+/* 015C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0160 */ addiu  $a0, $zero, 0x23C
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
 /* 016C */ lw     $gp, 0x18($sp)
 /* 0170 */ addiu  $a0, $zero, 0x23B
-/* 0174 */ lw     $t9, GOT_func_80014930($gp)
+/* 0174 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 0178 */ jalr   $t9
 /* 017C */ nop
 /* 0180 */ lw     $gp, 0x18($sp)
 /* 0184 */ addiu  $a0, $zero, 0x23C
 /* 0188 */ addiu  $a1, $zero, 0x1
-/* 018C */ lw     $t9, GOT_func_80014670($gp)
+/* 018C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ lw     $gp, 0x18($sp)
@@ -145,7 +145,7 @@ glabel CCkrazoaBits_control
 .L1A0:
 /* 01A0 */ bnel   $t9, $zero, .L1F8
 /* 01A4 */ lbu    $t1, 0x4($s0)
-/* 01A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01AC */ addiu  $a0, $zero, 0x237
 /* 01B0 */ jalr   $t9
 /* 01B4 */ nop
@@ -153,14 +153,14 @@ glabel CCkrazoaBits_control
 /* 01BC */ lw     $gp, 0x18($sp)
 /* 01C0 */ addiu  $t0, $zero, 0x1
 /* 01C4 */ sb     $t0, 0x2($s0)
-/* 01C8 */ lw     $t9, GOT_func_80014930($gp)
+/* 01C8 */ lw     $t9, GOT_bitTableIncrement($gp)
 /* 01CC */ addiu  $a0, $zero, 0x23B
 /* 01D0 */ jalr   $t9
 /* 01D4 */ nop
 /* 01D8 */ lw     $gp, 0x18($sp)
 /* 01DC */ addiu  $a0, $zero, 0x23C
 /* 01E0 */ addiu  $a1, $zero, 0x1
-/* 01E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ lw     $gp, 0x18($sp)
@@ -169,20 +169,20 @@ glabel CCkrazoaBits_control
 .L1F8:
 /* 01F8 */ beql   $t1, $zero, .L250
 /* 01FC */ lw     $ra, 0x1C($sp)
-/* 0200 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0200 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0204 */ addiu  $a0, $zero, 0x13F
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ beqz   $v0, .L24C
 /* 0214 */ lw     $gp, 0x18($sp)
-/* 0218 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0218 */ lw     $t9, GOT_bitTableGet($gp)
 /* 021C */ addiu  $a0, $zero, 0x140
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ beqz   $v0, .L24C
 /* 022C */ lw     $gp, 0x18($sp)
 /* 0230 */ sb     $zero, 0x4($s0)
-/* 0234 */ lw     $t9, GOT_func_80014670($gp)
+/* 0234 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0238 */ addiu  $a0, $zero, 0x23C
 /* 023C */ or     $a1, $zero, $zero
 /* 0240 */ jalr   $t9

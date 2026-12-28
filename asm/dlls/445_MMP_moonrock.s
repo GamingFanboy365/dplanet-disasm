@@ -15,20 +15,20 @@ dll_export MMP_moonrock_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import gDLL_dll54, 0x14
+got_import bitTableGet, 0x10
+got_import gDLL_carryable, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
-got_import func_800239C0, 0x20
+got_import objMove, 0x20
 got_import sinCosF_A, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_80035000, 0x2C
-got_import func_80021150, 0x30
-got_import func_8001621C, 0x34
-got_import func_80014670, 0x38
-got_import func_8004B984, 0x3C
-got_import func_800311E4, 0x40
-got_import func_80016298, 0x44
+got_import objDrawModel, 0x2C
+got_import objGetList, 0x30
+got_import vec3fDistance, 0x34
+got_import bitTableSet, 0x38
+got_import mapSaveObjectPosition, 0x3C
+got_import objGetGroup, 0x40
+got_import vec3fDistanceXZ, 0x44
 dll_gp_relocs
     .word MMP_moonrock_setup
     .word MMP_moonrock_control
@@ -67,7 +67,7 @@ glabel MMP_moonrock_setup
 /* 0044 */ ori    $t7, $t6, 0x2000
 /* 0048 */ sh     $t7, 0xB0($a3)
 /* 004C */ sb     $zero, 0xA($s0)
-/* 0050 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0050 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0054 */ lh     $a0, 0x1A($a1)
 /* 0058 */ sw     $a3, 0x20($sp)
 /* 005C */ jalr   $t9
@@ -77,33 +77,33 @@ glabel MMP_moonrock_setup
 /* 006C */ andi   $t8, $v0, 0xFF
 /* 0070 */ beqz   $t8, .LA8
 /* 0074 */ sb     $v0, 0xB($s0)
-/* 0078 */ lw     $t9, GOT_gDLL_dll54($gp)
+/* 0078 */ lw     $t9, GOT_gDLL_carryable($gp)
 /* 007C */ sw     $a3, 0x20($sp)
 /* 0080 */ or     $a0, $s0, $zero
 /* 0084 */ lw     $t9, 0x0($t9)
 /* 0088 */ or     $a1, $zero, $zero
 /* 008C */ lw     $t0, 0x0($t9)
-/* 0090 */ lw     $t9, 0x20($t0)  # gDLL_dll54[7]
+/* 0090 */ lw     $t9, 0x20($t0)  # gDLL_carryable[7]
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x18($sp)
 /* 00A0 */ b      .LD4
 /* 00A4 */ lw     $a3, 0x20($sp)
 .LA8:
-/* 00A8 */ lw     $t1, GOT_gDLL_dll54($gp)
+/* 00A8 */ lw     $t1, GOT_gDLL_carryable($gp)
 /* 00AC */ sw     $a3, 0x20($sp)
 /* 00B0 */ or     $a0, $s0, $zero
 /* 00B4 */ lw     $t1, 0x0($t1)
 /* 00B8 */ addiu  $a1, $zero, 0x1
 /* 00BC */ lw     $t2, 0x0($t1)
-/* 00C0 */ lw     $t9, 0x20($t2)  # gDLL_dll54[7]
+/* 00C0 */ lw     $t9, 0x20($t2)  # gDLL_carryable[7]
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ lw     $gp, 0x18($sp)
 /* 00D0 */ lw     $a3, 0x20($sp)
 .LD4:
 /* 00D4 */ lwc1   $f0, 0x10($a3)
-/* 00D8 */ lw     $t3, GOT_gDLL_dll54($gp)
+/* 00D8 */ lw     $t3, GOT_gDLL_carryable($gp)
 /* 00DC */ or     $a0, $a3, $zero
 /* 00E0 */ swc1   $f0, 0x10($s0)
 /* 00E4 */ swc1   $f0, 0x14($s0)
@@ -111,7 +111,7 @@ glabel MMP_moonrock_setup
 /* 00EC */ lw     $a1, 0xB8($a3)
 /* 00F0 */ addiu  $a2, $zero, 0x32
 /* 00F4 */ lw     $t4, 0x0($t3)
-/* 00F8 */ lw     $t9, 0x4($t4)  # gDLL_dll54[0]
+/* 00F8 */ lw     $t9, 0x4($t4)  # gDLL_carryable[0]
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x18($sp)
@@ -132,13 +132,13 @@ glabel MMP_moonrock_control
 /* 0134 */ sw     $ra, 0x34($sp)
 /* 0138 */ sw     $gp, 0x30($sp)
 /* 013C */ sw     $s0, 0x28($sp)
-/* 0140 */ lw     $t6, GOT_gDLL_dll54($gp)
+/* 0140 */ lw     $t6, GOT_gDLL_carryable($gp)
 /* 0144 */ lw     $a1, 0xB8($s1)
 /* 0148 */ or     $a0, $s1, $zero
 /* 014C */ lw     $t6, 0x0($t6)
 /* 0150 */ or     $s0, $a1, $zero
 /* 0154 */ lw     $t7, 0x0($t6)
-/* 0158 */ lw     $t9, 0x8($t7)  # gDLL_dll54[1]
+/* 0158 */ lw     $t9, 0x8($t7)  # gDLL_carryable[1]
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ beqz   $v0, .L1CC
@@ -197,7 +197,7 @@ glabel MMP_moonrock_control
 /* 022C */ bnel   $v1, $at, .L254
 /* 0230 */ sb     $zero, 0xC($s0)
 .L234:
-/* 0234 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0234 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0238 */ addiu  $a0, $zero, 0x894
 /* 023C */ jalr   $t9
 /* 0240 */ nop
@@ -298,7 +298,7 @@ glabel MMP_moonrock_control
 /* 03A0 */ lwc1   $f8, 0x28($s1)
 /* 03A4 */ lwc1   $f6, 0x0($at)
 /* 03A8 */ mtc1   $zero, $f0
-/* 03AC */ lw     $t9, GOT_func_800239C0($gp)
+/* 03AC */ lw     $t9, GOT_objMove($gp)
 /* 03B0 */ mul.s  $f10, $f8, $f6
 /* 03B4 */ mfc1   $a1, $f0
 /* 03B8 */ mfc1   $a3, $f0
@@ -412,17 +412,17 @@ glabel MMP_moonrock_print
 /* 0548 */ sw     $a1, 0x2C($sp)
 /* 054C */ sw     $a2, 0x30($sp)
 /* 0550 */ sw     $a3, 0x34($sp)
-/* 0554 */ lw     $t6, GOT_gDLL_dll54($gp)
+/* 0554 */ lw     $t6, GOT_gDLL_carryable($gp)
 /* 0558 */ lw     $a0, 0x28($sp)
 /* 055C */ lb     $a1, 0x3F($sp)
 /* 0560 */ lw     $t6, 0x0($t6)
 /* 0564 */ lw     $t7, 0x0($t6)
-/* 0568 */ lw     $t9, 0xC($t7)  # gDLL_dll54[2]
+/* 0568 */ lw     $t9, 0xC($t7)  # gDLL_carryable[2]
 /* 056C */ jalr   $t9
 /* 0570 */ nop
 /* 0574 */ beqz   $v0, .L5AC
 /* 0578 */ lw     $gp, 0x20($sp)
-/* 057C */ lw     $t9, GOT_func_80035000($gp)
+/* 057C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0580 */ lui    $at, 0x3F80
 /* 0584 */ mtc1   $at, $f4
 /* 0588 */ lw     $t8, 0x38($sp)
@@ -449,10 +449,10 @@ glabel MMP_moonrock_free
 /* 05CC */ sw     $ra, 0x1C($sp)
 /* 05D0 */ sw     $gp, 0x18($sp)
 /* 05D4 */ sw     $a1, 0x24($sp)
-/* 05D8 */ lw     $t6, GOT_gDLL_dll54($gp)
+/* 05D8 */ lw     $t6, GOT_gDLL_carryable($gp)
 /* 05DC */ lw     $t6, 0x0($t6)
 /* 05E0 */ lw     $t7, 0x0($t6)
-/* 05E4 */ lw     $t9, 0x10($t7)  # gDLL_dll54[3]
+/* 05E4 */ lw     $t9, 0x10($t7)  # gDLL_carryable[3]
 /* 05E8 */ jalr   $t9
 /* 05EC */ nop
 /* 05F0 */ lw     $gp, 0x18($sp)
@@ -494,7 +494,7 @@ glabel MMP_moonrock_func_628
 /* 0660 */ sw     $s2, 0x2C($sp)
 /* 0664 */ sw     $s0, 0x24($sp)
 /* 0668 */ sw     $a1, 0x7C($sp)
-/* 066C */ lw     $t9, GOT_func_80021150($gp)
+/* 066C */ lw     $t9, GOT_objGetList($gp)
 /* 0670 */ lw     $s3, 0xB8($s1)
 /* 0674 */ addiu  $a0, $sp, 0x60
 /* 0678 */ jalr   $t9
@@ -517,7 +517,7 @@ glabel MMP_moonrock_func_628
 /* 06B8 */ addiu  $at, $zero, 0x518
 /* 06BC */ bnel   $t0, $at, .LA48
 /* 06C0 */ lw     $v1, 0x60($sp)
-/* 06C4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 06C4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 06C8 */ addiu  $a0, $s1, 0x18
 /* 06CC */ addiu  $a1, $v0, 0x18
 /* 06D0 */ jalr   $t9
@@ -532,7 +532,7 @@ glabel MMP_moonrock_func_628
 /* 06F4 */ addiu  $a0, $zero, 0x88C
 /* 06F8 */ bc1f   .LA44
 /* 06FC */ lbu    $s2, 0x7F($sp)
-/* 0700 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0700 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0704 */ lw     $t4, 0x0($t3)
 /* 0708 */ lw     $s6, 0x4C($s1)
 /* 070C */ jalr   $t9
@@ -540,7 +540,7 @@ glabel MMP_moonrock_func_628
 /* 0714 */ lw     $gp, 0x44($sp)
 /* 0718 */ sll    $s4, $v0, 24
 /* 071C */ sra    $t5, $s4, 24
-/* 0720 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0720 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0724 */ or     $s4, $t5, $zero
 /* 0728 */ addiu  $a0, $zero, 0x894
 /* 072C */ jalr   $t9
@@ -550,19 +550,19 @@ glabel MMP_moonrock_func_628
 /* 073C */ or     $s7, $t6, $zero
 /* 0740 */ bnez   $s2, .L818
 /* 0744 */ lw     $gp, 0x44($sp)
-/* 0748 */ lw     $t7, GOT_gDLL_dll54($gp)
+/* 0748 */ lw     $t7, GOT_gDLL_carryable($gp)
 /* 074C */ or     $a0, $s3, $zero
 /* 0750 */ addiu  $a1, $zero, 0x1
 /* 0754 */ lw     $t7, 0x0($t7)
 /* 0758 */ lw     $t8, 0x0($t7)
-/* 075C */ lw     $t9, 0x20($t8)  # gDLL_dll54[7]
+/* 075C */ lw     $t9, 0x20($t8)  # gDLL_carryable[7]
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
 /* 0768 */ lh     $a0, 0x1E($s0)
 /* 076C */ lw     $gp, 0x44($sp)
 /* 0770 */ beql   $fp, $a0, .L790
 /* 0774 */ lbu    $v0, 0xB($s3)
-/* 0778 */ lw     $t9, GOT_func_80014670($gp)
+/* 0778 */ lw     $t9, GOT_bitTableSet($gp)
 /* 077C */ or     $a1, $zero, $zero
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
@@ -589,7 +589,7 @@ glabel MMP_moonrock_func_628
 /* 07C8 */ lh     $a0, 0x1A($s6)
 /* 07CC */ beql   $fp, $a0, .L7F0
 /* 07D0 */ lw     $t4, 0x60($sp)
-/* 07D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 07D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07D8 */ or     $a1, $zero, $zero
 /* 07DC */ jalr   $t9
 /* 07E0 */ nop
@@ -608,19 +608,19 @@ glabel MMP_moonrock_func_628
 /* 0810 */ b      .L9D4
 /* 0814 */ swc1   $f0, 0x14($s3)
 .L818:
-/* 0818 */ lw     $t9, GOT_gDLL_dll54($gp)
+/* 0818 */ lw     $t9, GOT_gDLL_carryable($gp)
 /* 081C */ or     $a0, $s3, $zero
 /* 0820 */ or     $a1, $zero, $zero
 /* 0824 */ lw     $t9, 0x0($t9)
 /* 0828 */ lw     $t0, 0x0($t9)
-/* 082C */ lw     $t9, 0x20($t0)  # gDLL_dll54[7]
+/* 082C */ lw     $t9, 0x20($t0)  # gDLL_carryable[7]
 /* 0830 */ jalr   $t9
 /* 0834 */ nop
 /* 0838 */ lh     $a0, 0x1E($s0)
 /* 083C */ lw     $gp, 0x44($sp)
 /* 0840 */ beql   $fp, $a0, .L860
 /* 0844 */ lw     $t1, 0x60($sp)
-/* 0848 */ lw     $t9, GOT_func_80014670($gp)
+/* 0848 */ lw     $t9, GOT_bitTableSet($gp)
 /* 084C */ addiu  $a1, $zero, 0x1
 /* 0850 */ jalr   $t9
 /* 0854 */ nop
@@ -648,7 +648,7 @@ glabel MMP_moonrock_func_628
 /* 08A8 */ lw     $t2, 0x0($t1)
 /* 08AC */ lwc1   $f10, 0x14($t2)
 /* 08B0 */ swc1   $f10, 0x14($s1)
-/* 08B4 */ lw     $t9, GOT_func_8004B984($gp)
+/* 08B4 */ lw     $t9, GOT_mapSaveObjectPosition($gp)
 /* 08B8 */ lwc1   $f16, 0x14($s1)
 /* 08BC */ jalr   $t9
 /* 08C0 */ swc1   $f16, 0x10($sp)
@@ -659,7 +659,7 @@ glabel MMP_moonrock_func_628
 /* 08D4 */ lh     $a0, 0x1A($s6)
 /* 08D8 */ beql   $fp, $a0, .L900
 /* 08DC */ lbu    $v0, 0xB($s3)
-/* 08E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 08E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08E4 */ lh     $a1, 0x1A($s0)
 /* 08E8 */ jalr   $t9
 /* 08EC */ nop
@@ -729,7 +729,7 @@ glabel MMP_moonrock_func_628
 /* 09D4 */ slti   $at, $s4, 0x3
 /* 09D8 */ bnez   $at, .L9FC
 /* 09DC */ nop
-/* 09E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 09E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09E4 */ addiu  $a0, $zero, 0x89B
 /* 09E8 */ addiu  $a1, $zero, 0x1
 /* 09EC */ jalr   $t9
@@ -737,14 +737,14 @@ glabel MMP_moonrock_func_628
 /* 09F4 */ b      .LA14
 /* 09F8 */ lw     $gp, 0x44($sp)
 .L9FC:
-/* 09FC */ lw     $t9, GOT_func_80014670($gp)
+/* 09FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A00 */ addiu  $a0, $zero, 0x89B
 /* 0A04 */ or     $a1, $zero, $zero
 /* 0A08 */ jalr   $t9
 /* 0A0C */ nop
 /* 0A10 */ lw     $gp, 0x44($sp)
 .LA14:
-/* 0A14 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A14 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A18 */ addiu  $a0, $zero, 0x88C
 /* 0A1C */ or     $a1, $s4, $zero
 /* 0A20 */ jalr   $t9
@@ -752,7 +752,7 @@ glabel MMP_moonrock_func_628
 /* 0A28 */ lw     $gp, 0x44($sp)
 /* 0A2C */ addiu  $a0, $zero, 0x894
 /* 0A30 */ or     $a1, $s7, $zero
-/* 0A34 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A34 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A38 */ jalr   $t9
 /* 0A3C */ nop
 /* 0A40 */ lw     $gp, 0x44($sp)
@@ -791,19 +791,19 @@ glabel MMP_moonrock_func_A8C
 /* 0AB0 */ sw     $s1, 0x24($sp)
 /* 0AB4 */ sw     $s0, 0x20($sp)
 /* 0AB8 */ sdc1   $f20, 0x18($sp)
-/* 0ABC */ lw     $t6, GOT_gDLL_dll54($gp)
+/* 0ABC */ lw     $t6, GOT_gDLL_carryable($gp)
 /* 0AC0 */ lw     $a0, 0xB8($s2)
 /* 0AC4 */ or     $a1, $zero, $zero
 /* 0AC8 */ lw     $t6, 0x0($t6)
 /* 0ACC */ sw     $a0, 0x4C($sp)
 /* 0AD0 */ lw     $t7, 0x0($t6)
-/* 0AD4 */ lw     $t9, 0x24($t7)  # gDLL_dll54[8]
+/* 0AD4 */ lw     $t9, 0x24($t7)  # gDLL_carryable[8]
 /* 0AD8 */ jalr   $t9
 /* 0ADC */ nop
 /* 0AE0 */ lw     $gp, 0x30($sp)
 /* 0AE4 */ addiu  $a0, $zero, 0x12
 /* 0AE8 */ addiu  $a1, $sp, 0x40
-/* 0AEC */ lw     $t9, GOT_func_800311E4($gp)
+/* 0AEC */ lw     $t9, GOT_objGetGroup($gp)
 /* 0AF0 */ jalr   $t9
 /* 0AF4 */ nop
 /* 0AF8 */ lw     $t8, 0x40($sp)
@@ -821,7 +821,7 @@ glabel MMP_moonrock_func_A8C
 /* 0B24 */ lh     $t0, 0x46($v0)
 /* 0B28 */ bnel   $s3, $t0, .LB80
 /* 0B2C */ lw     $t3, 0x40($sp)
-/* 0B30 */ lw     $t9, GOT_func_80016298($gp)
+/* 0B30 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0B34 */ addiu  $a0, $s2, 0x18
 /* 0B38 */ addiu  $a1, $v0, 0x18
 /* 0B3C */ jalr   $t9
@@ -830,12 +830,12 @@ glabel MMP_moonrock_func_A8C
 /* 0B48 */ lw     $gp, 0x30($sp)
 /* 0B4C */ bc1fl  .LB80
 /* 0B50 */ lw     $t3, 0x40($sp)
-/* 0B54 */ lw     $t1, GOT_gDLL_dll54($gp)
+/* 0B54 */ lw     $t1, GOT_gDLL_carryable($gp)
 /* 0B58 */ lw     $a0, 0x4C($sp)
 /* 0B5C */ addiu  $a1, $zero, 0x1
 /* 0B60 */ lw     $t1, 0x0($t1)
 /* 0B64 */ lw     $t2, 0x0($t1)
-/* 0B68 */ lw     $t9, 0x24($t2)  # gDLL_dll54[8]
+/* 0B68 */ lw     $t9, 0x24($t2)  # gDLL_carryable[8]
 /* 0B6C */ jalr   $t9
 /* 0B70 */ nop
 /* 0B74 */ b      .LB94

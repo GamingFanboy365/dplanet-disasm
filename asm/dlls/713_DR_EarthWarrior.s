@@ -29,66 +29,66 @@ dll_export DR_EarthWarrior_func_3420  # 20
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_objfsa, 0x14
 got_import gDLL_objcollide, 0x18
-got_import func_8002674C, 0x1C
+got_import objHitsOn, 0x1C
 got_import menuSet, 0x20
 got_import D_8008CA24, 0x24
-got_import func_80023914, 0x28
+got_import objGetPlayer, 0x28
 got_import func_80060B20, 0x2C
 got_import D_8008C950, 0x30
-got_import func_800147EC, 0x34
-got_import func_800311E4, 0x38
-got_import func_80014670, 0x3C
-got_import func_80028D2C, 0x40
-got_import func_80032A08, 0x44
-got_import func_80034BC0, 0x48
+got_import bitTableGet, 0x34
+got_import objGetGroup, 0x38
+got_import bitTableSet, 0x3C
+got_import hitAddExtraObject, 0x40
+got_import objBlinkEyes, 0x44
+got_import objUpdateJawSound, 0x48
 got_import gDLL_curves, 0x4C
-got_import func_8001125C, 0x50
+got_import joyMaskButtons, 0x50
 got_import gDLL_animseq, 0x54
 got_import gDLL_amseq2, 0x58
 got_import gDLL_hud, 0x5C
-got_import func_80016298, 0x60
+got_import vec3fDistanceXZ, 0x60
 got_import gDLL_gameplay, 0x64
-got_import func_800037D8, 0x68
-got_import func_80010FC8, 0x6C
-got_import func_800110CC, 0x70
-got_import func_80010DCC, 0x74
-got_import func_80010C98, 0x78
+got_import camGetActive, 0x68
+got_import joyGetStickXAt, 0x6C
+got_import joyGetStickYAt, 0x70
+got_import joyGetPressedAt, 0x74
+got_import joyGetButtonsAt, 0x78
 got_import sqrtf, 0x7C
 got_import gDLL_newlfx, 0x80
-got_import func_800053B0, 0x84
+got_import curveMoveAdvance, 0x84
 got_import arctan2f, 0x88
 got_import sinCosF_A, 0x8C
 got_import sinCosF_B, 0x90
 got_import D_8008C958, 0x94
-got_import func_80025F40, 0x98
+got_import objGetHit, 0x98
 got_import mathRnd, 0x9C
 got_import func_80034B54, 0xA0
 got_import gDLL_amsfx, 0xA4
-got_import func_80035000, 0xA8
-got_import func_80031F6C, 0xAC
-got_import func_80032238, 0xB0
-got_import func_80031080, 0xB4
+got_import objDrawModel, 0xA8
+got_import objGetAttachPoint, 0xAC
+got_import objGetAttachPoints, 0xB0
+got_import objRemoveFromGroup, 0xB4
 got_import func_80014A80, 0xB8
 got_import gDLL_partfx, 0xBC
-got_import func_80010D50, 0xC0
-got_import func_80059C40, 0xC4
+got_import joyGetPressed, 0xC0
+got_import hitLinesMove, 0xC4
 got_import mtxfFromTransform, 0xC8
 got_import mtxfTransformPoint, 0xCC
-got_import func_80032170, 0xD0
-got_import func_800321E4, 0xD4
-got_import func_800150E4, 0xD8
+got_import objGetAttachMatrix, 0xD0
+got_import objGetDefPoint, 0xD4
+got_import mtxfMulAffine, 0xD8
 got_import func_80034FF0, 0xDC
 got_import dllLoad, 0xE0
 got_import dllFree, 0xE4
-got_import func_80023D30, 0xE8
-got_import func_80024D74, 0xEC
-got_import func_8002493C, 0xF0
-got_import func_80034804, 0xF4
+got_import objSetAnim, 0xE8
+got_import objSetBlendTime, 0xEC
+got_import objCalcAnimSpeed, 0xF0
+got_import objFindJoint, 0xF4
 got_import gDLL_subtitles, 0xF8
-got_import func_80000450, 0xFC
+got_import envLightFxStart, 0xFC
 dll_gp_relocs
     .word DR_EarthWarrior_func_0
     .word DR_EarthWarrior_ctor
@@ -227,7 +227,7 @@ glabel DR_EarthWarrior_setup
 /* 0174 */ sw     $t8, 0xBC($s1)
 /* 0178 */ sll    $t7, $t9, 8
 /* 017C */ sh     $t7, 0x0($s1)
-/* 0180 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0180 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $t1, 0x64($sp)
@@ -320,7 +320,7 @@ glabel DR_EarthWarrior_setup
 /* 02E4 */ nop
 /* 02E8 */ lw     $gp, 0x28($sp)
 /* 02EC */ or     $a0, $s1, $zero
-/* 02F0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 02F0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ lw     $gp, 0x28($sp)
@@ -405,7 +405,7 @@ glabel DR_EarthWarrior_control
 /* 0424 */ sw     $gp, 0x28($sp)
 /* 0428 */ sw     $s0, 0x20($sp)
 /* 042C */ lw     $v0, 0xB8($s1)
-/* 0430 */ lw     $t9, GOT_func_80023914($gp)
+/* 0430 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0434 */ addiu  $t6, $zero, 0x1
 /* 0438 */ sw     $t6, 0x4C($sp)
 /* 043C */ or     $s0, $v0, $zero
@@ -465,7 +465,7 @@ glabel DR_EarthWarrior_control
 /* 050C */ andi   $t0, $t9, 0x20
 /* 0510 */ bnel   $t0, $zero, .L5B8
 /* 0514 */ lw     $t6, 0x50($sp)
-/* 0518 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0518 */ lw     $t9, GOT_bitTableGet($gp)
 /* 051C */ addiu  $a0, $zero, 0x628
 /* 0520 */ jalr   $t9
 /* 0524 */ nop
@@ -476,7 +476,7 @@ glabel DR_EarthWarrior_control
 /* 0538 */ addiu  $a1, $sp, 0x40
 /* 053C */ ori    $t2, $t1, 0x8
 /* 0540 */ sb     $t2, 0xAF($s1)
-/* 0544 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0544 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ lw     $gp, 0x28($sp)
@@ -489,14 +489,14 @@ glabel DR_EarthWarrior_control
 /* 056C */ lw     $gp, 0x28($sp)
 /* 0570 */ bnel   $t3, $zero, .L5B8
 /* 0574 */ lw     $t6, 0x50($sp)
-/* 0578 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0578 */ lw     $t9, GOT_bitTableGet($gp)
 /* 057C */ addiu  $a0, $zero, 0x789
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ addiu  $at, $zero, 0x3
 /* 058C */ bne    $v0, $at, .L5B4
 /* 0590 */ lw     $gp, 0x28($sp)
-/* 0594 */ lw     $t9, GOT_func_80014670($gp)
+/* 0594 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0598 */ addiu  $a0, $zero, 0x628
 /* 059C */ addiu  $a1, $zero, 0x1
 /* 05A0 */ jalr   $t9
@@ -531,20 +531,20 @@ glabel DR_EarthWarrior_control
 /* 060C */ lbu    $a1, 0x0($a1)
 /* 0610 */ lw     $gp, 0x28($sp)
 .L614:
-/* 0614 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0614 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0618 */ or     $a0, $s1, $zero
 /* 061C */ jalr   $t9
 /* 0620 */ nop
 /* 0624 */ lw     $gp, 0x28($sp)
 /* 0628 */ or     $a0, $s1, $zero
 /* 062C */ addiu  $a1, $s0, 0x370
-/* 0630 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0630 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
 /* 063C */ lw     $gp, 0x28($sp)
 /* 0640 */ or     $a0, $s1, $zero
 /* 0644 */ addiu  $a1, $s0, 0x394
-/* 0648 */ lw     $t9, GOT_func_80034BC0($gp)
+/* 0648 */ lw     $t9, GOT_objUpdateJawSound($gp)
 /* 064C */ jalr   $t9
 /* 0650 */ nop
 /* 0654 */ lhu    $t2, 0xA58($s0)
@@ -552,7 +552,7 @@ glabel DR_EarthWarrior_control
 /* 065C */ andi   $t3, $t2, 0x20
 /* 0660 */ bnel   $t3, $zero, .L6BC
 /* 0664 */ lhu    $t8, 0xA58($s0)
-/* 0668 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0668 */ lw     $t9, GOT_bitTableGet($gp)
 /* 066C */ addiu  $a0, $zero, 0x5FE
 /* 0670 */ jalr   $t9
 /* 0674 */ nop
@@ -561,7 +561,7 @@ glabel DR_EarthWarrior_control
 /* 0680 */ lh     $t4, 0xA56($s0)
 /* 0684 */ blezl  $t4, .L6BC
 /* 0688 */ lhu    $t8, 0xA58($s0)
-/* 068C */ lw     $t9, GOT_func_80014670($gp)
+/* 068C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0690 */ addiu  $a0, $zero, 0x654
 /* 0694 */ addiu  $a1, $zero, 0x1
 /* 0698 */ jalr   $t9
@@ -578,7 +578,7 @@ glabel DR_EarthWarrior_control
 /* 06BC */ andi   $t9, $t8, 0x20
 /* 06C0 */ bnez   $t9, .L73C
 /* 06C4 */ nop
-/* 06C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06CC */ addiu  $a0, $zero, 0x655
 /* 06D0 */ jalr   $t9
 /* 06D4 */ nop
@@ -632,7 +632,7 @@ glabel DR_EarthWarrior_control
 /* 0790 */ sll    $t2, $v0, 4
 /* 0794 */ bgez   $t2, .L8B8
 /* 0798 */ nop
-/* 079C */ lw     $t9, GOT_func_8001125C($gp)
+/* 079C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 07A0 */ or     $a0, $zero, $zero
 /* 07A4 */ ori    $a1, $zero, 0x8000
 /* 07A8 */ jalr   $t9
@@ -734,7 +734,7 @@ glabel DR_EarthWarrior_control
 /* 0914 */ lw     $gp, 0x28($sp)
 /* 0918 */ or     $a0, $zero, $zero
 /* 091C */ ori    $a1, $zero, 0x8000
-/* 0920 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0920 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0924 */ jalr   $t9
 /* 0928 */ nop
 /* 092C */ b      .L974
@@ -752,7 +752,7 @@ glabel DR_EarthWarrior_control
 /* 0958 */ lw     $gp, 0x28($sp)
 /* 095C */ or     $a0, $zero, $zero
 /* 0960 */ ori    $a1, $zero, 0x8000
-/* 0964 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0964 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0968 */ jalr   $t9
 /* 096C */ nop
 /* 0970 */ lw     $gp, 0x28($sp)
@@ -761,13 +761,13 @@ glabel DR_EarthWarrior_control
 /* 0978 */ addiu  $a0, $zero, 0xC1
 /* 097C */ addiu  $t3, $t5, 0xC
 /* 0980 */ sh     $t3, 0xA56($s0)
-/* 0984 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0984 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0988 */ jalr   $t9
 /* 098C */ nop
 /* 0990 */ lw     $gp, 0x28($sp)
 /* 0994 */ addiu  $a0, $zero, 0xC1
 /* 0998 */ addiu  $a1, $v0, -0x1
-/* 099C */ lw     $t9, GOT_func_80014670($gp)
+/* 099C */ lw     $t9, GOT_bitTableSet($gp)
 /* 09A0 */ jalr   $t9
 /* 09A4 */ nop
 /* 09A8 */ b      .LA40
@@ -801,7 +801,7 @@ glabel DR_EarthWarrior_control
 /* 0A14 */ lw     $gp, 0x28($sp)
 /* 0A18 */ or     $a0, $zero, $zero
 /* 0A1C */ ori    $a1, $zero, 0x8000
-/* 0A20 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0A20 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop
 /* 0A2C */ b      .LA40
@@ -815,7 +815,7 @@ glabel DR_EarthWarrior_control
 .LA44:
 /* 0A44 */ bnel   $t8, $zero, .LA80
 /* 0A48 */ lb     $v0, 0xA61($s0)
-/* 0A4C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A4C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A50 */ addiu  $a0, $zero, 0x7B6
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
@@ -855,13 +855,13 @@ glabel DR_EarthWarrior_func_ABC
 /* 0ACC */ sw     $ra, 0x1C($sp)
 /* 0AD0 */ sw     $gp, 0x18($sp)
 /* 0AD4 */ sw     $a0, 0x20($sp)
-/* 0AD8 */ lw     $t9, GOT_func_80023914($gp)
+/* 0AD8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0ADC */ jalr   $t9
 /* 0AE0 */ nop
 /* 0AE4 */ lw     $gp, 0x18($sp)
 /* 0AE8 */ lw     $a1, 0x20($sp)
 /* 0AEC */ addiu  $a0, $v0, 0x18
-/* 0AF0 */ lw     $t9, GOT_func_80016298($gp)
+/* 0AF0 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0AF4 */ addiu  $a1, $a1, 0x18
 /* 0AF8 */ jalr   $t9
 /* 0AFC */ nop
@@ -899,7 +899,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0B70 */ sw     $a0, 0x60($sp)
 /* 0B74 */ sw     $a1, 0x64($sp)
 /* 0B78 */ sw     $a2, 0x68($sp)
-/* 0B7C */ lw     $t9, GOT_func_80023914($gp)
+/* 0B7C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B80 */ lui    $at, 0x4140
 /* 0B84 */ mtc1   $at, $f4
 /* 0B88 */ addiu  $t6, $zero, 0x1
@@ -922,7 +922,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0BC8 */ addiu  $t0, $zero, 0x1
 /* 0BCC */ sw     $t0, 0x50($sp)
 .LBD0:
-/* 0BD0 */ lw     $t9, GOT_func_800037D8($gp)
+/* 0BD0 */ lw     $t9, GOT_camGetActive($gp)
 /* 0BD4 */ sw     $v1, 0x2C($sp)
 /* 0BD8 */ jalr   $t9
 /* 0BDC */ nop
@@ -940,7 +940,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0C0C */ sb     $zero, 0x348($s0)
 /* 0C10 */ bne    $t4, $at, .LCA8
 /* 0C14 */ sw     $t3, 0x0($s0)
-/* 0C18 */ lw     $t9, GOT_func_80010FC8($gp)
+/* 0C18 */ lw     $t9, GOT_joyGetStickXAt($gp)
 /* 0C1C */ or     $a0, $zero, $zero
 /* 0C20 */ lw     $a1, 0x68($sp)
 /* 0C24 */ jalr   $t9
@@ -950,7 +950,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0C34 */ or     $a0, $zero, $zero
 /* 0C38 */ cvt.s.w $f8, $f6
 /* 0C3C */ swc1   $f8, 0x288($s0)
-/* 0C40 */ lw     $t9, GOT_func_800110CC($gp)
+/* 0C40 */ lw     $t9, GOT_joyGetStickYAt($gp)
 /* 0C44 */ lw     $a1, 0x68($sp)
 /* 0C48 */ jalr   $t9
 /* 0C4C */ nop
@@ -959,14 +959,14 @@ glabel DR_EarthWarrior_func_B54
 /* 0C58 */ or     $a0, $zero, $zero
 /* 0C5C */ cvt.s.w $f16, $f10
 /* 0C60 */ swc1   $f16, 0x284($s0)
-/* 0C64 */ lw     $t9, GOT_func_80010DCC($gp)
+/* 0C64 */ lw     $t9, GOT_joyGetPressedAt($gp)
 /* 0C68 */ lw     $a1, 0x68($sp)
 /* 0C6C */ jalr   $t9
 /* 0C70 */ nop
 /* 0C74 */ lw     $gp, 0x20($sp)
 /* 0C78 */ sw     $v0, 0x310($s0)
 /* 0C7C */ lw     $a1, 0x68($sp)
-/* 0C80 */ lw     $t9, GOT_func_80010C98($gp)
+/* 0C80 */ lw     $t9, GOT_joyGetButtonsAt($gp)
 /* 0C84 */ or     $a0, $zero, $zero
 /* 0C88 */ jalr   $t9
 /* 0C8C */ nop
@@ -1078,7 +1078,7 @@ glabel DR_EarthWarrior_func_B54
 /* 0E24 */ c.lt.s $f0, $f2
 /* 0E28 */ beql   $t1, $zero, .LEF8
 /* 0E2C */ c.lt.s $f0, $f2
-/* 0E30 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0E30 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0E34 */ lui    $a1, 0x3F66
 /* 0E38 */ ori    $a1, $a1, 0x6666
 /* 0E3C */ jalr   $t9
@@ -1256,7 +1256,7 @@ glabel DR_EarthWarrior_update
 /* 10BC */ addiu  $a1, $sp, 0x4C
 /* 10C0 */ beq    $t8, $at, .L1228
 /* 10C4 */ or     $a2, $zero, $zero
-/* 10C8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 10C8 */ lw     $t9, GOT_objGetHit($gp)
 /* 10CC */ or     $a3, $zero, $zero
 /* 10D0 */ sw     $a0, 0x58($sp)
 /* 10D4 */ jalr   $t9
@@ -1267,7 +1267,7 @@ glabel DR_EarthWarrior_update
 /* 10E8 */ addiu  $at, $zero, 0x1A
 /* 10EC */ beql   $v0, $at, .L137C
 /* 10F0 */ lw     $ra, 0x2C($sp)
-/* 10F4 */ lw     $t9, GOT_func_80023914($gp)
+/* 10F4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 10F8 */ sw     $t0, 0x54($sp)
 /* 10FC */ jalr   $t9
 /* 1100 */ nop
@@ -1470,7 +1470,7 @@ glabel DR_EarthWarrior_print
 /* 13DC */ addiu  $at, $zero, -0x1
 /* 13E0 */ bne    $s1, $at, .L1460
 /* 13E4 */ lw     $s0, 0xB8($s4)
-/* 13E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 13E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 13EC */ lui    $at, 0x3F80
 /* 13F0 */ lw     $fp, 0x88($sp)
 /* 13F4 */ mtc1   $at, $f4
@@ -1484,7 +1484,7 @@ glabel DR_EarthWarrior_print
 /* 1414 */ lw     $gp, 0x44($sp)
 /* 1418 */ addiu  $t6, $s0, 0x9BC
 /* 141C */ sw     $t6, 0x10($sp)
-/* 1420 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 1420 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 1424 */ or     $a0, $s4, $zero
 /* 1428 */ addiu  $a1, $zero, 0x2
 /* 142C */ addiu  $a2, $s0, 0x9B4
@@ -1494,7 +1494,7 @@ glabel DR_EarthWarrior_print
 /* 143C */ lw     $gp, 0x44($sp)
 /* 1440 */ or     $a0, $s4, $zero
 /* 1444 */ addiu  $a1, $zero, 0x3
-/* 1448 */ lw     $t9, GOT_func_80032238($gp)
+/* 1448 */ lw     $t9, GOT_objGetAttachPoints($gp)
 /* 144C */ addiu  $a2, $zero, 0x4
 /* 1450 */ addiu  $a3, $s0, 0x978
 /* 1454 */ jalr   $t9
@@ -1508,7 +1508,7 @@ glabel DR_EarthWarrior_print
 /* 1470 */ lw     $ra, 0x4C($sp)
 /* 1474 */ beqz   $s1, .L15DC
 /* 1478 */ or     $a0, $s4, $zero
-/* 147C */ lw     $t9, GOT_func_80035000($gp)
+/* 147C */ lw     $t9, GOT_objDrawModel($gp)
 /* 1480 */ lui    $at, 0x3F80
 /* 1484 */ mtc1   $at, $f6
 /* 1488 */ addiu  $t8, $s0, 0x978
@@ -1525,7 +1525,7 @@ glabel DR_EarthWarrior_print
 /* 14B4 */ lw     $gp, 0x44($sp)
 /* 14B8 */ or     $a0, $s4, $zero
 /* 14BC */ addiu  $a1, $zero, 0x2
-/* 14C0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 14C0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 14C4 */ or     $a2, $s1, $zero
 /* 14C8 */ or     $a3, $s2, $zero
 /* 14CC */ sw     $s3, 0x10($sp)
@@ -1534,7 +1534,7 @@ glabel DR_EarthWarrior_print
 /* 14D8 */ lw     $gp, 0x44($sp)
 /* 14DC */ or     $a0, $s4, $zero
 /* 14E0 */ addiu  $a1, $zero, 0x3
-/* 14E4 */ lw     $t9, GOT_func_80032238($gp)
+/* 14E4 */ lw     $t9, GOT_objGetAttachPoints($gp)
 /* 14E8 */ addiu  $a2, $zero, 0x4
 /* 14EC */ lw     $a3, 0x54($sp)
 /* 14F0 */ jalr   $t9
@@ -1554,7 +1554,7 @@ glabel DR_EarthWarrior_print
 /* 1528 */ sll    $t3, $t1, 1
 /* 152C */ bgezl  $t3, .L15E0
 /* 1530 */ lw     $ra, 0x4C($sp)
-/* 1534 */ lw     $t9, GOT_func_800311E4($gp)
+/* 1534 */ lw     $t9, GOT_objGetGroup($gp)
 /* 1538 */ addiu  $a0, $zero, 0x39
 /* 153C */ addiu  $a1, $sp, 0x70
 /* 1540 */ jalr   $t9
@@ -1621,7 +1621,7 @@ glabel DR_EarthWarrior_free
 /* 161C */ sw     $ra, 0x1C($sp)
 /* 1620 */ sw     $gp, 0x18($sp)
 /* 1624 */ sw     $a1, 0x24($sp)
-/* 1628 */ lw     $t9, GOT_func_80031080($gp)
+/* 1628 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 162C */ addiu  $a1, $zero, 0xB
 /* 1630 */ jalr   $t9
 /* 1634 */ nop
@@ -1907,7 +1907,7 @@ glabel DR_EarthWarrior_func_19DC
 /* 1A08 */ lh     $t6, 0xA56($s1)
 /* 1A0C */ beql   $t6, $zero, .L1B64
 /* 1A10 */ lh     $v1, 0xA56($s1)
-/* 1A14 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1A14 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1A18 */ or     $a0, $zero, $zero
 /* 1A1C */ jalr   $t9
 /* 1A20 */ nop
@@ -1956,7 +1956,7 @@ glabel DR_EarthWarrior_func_19DC
 /* 1ACC */ lw     $gp, 0x38($sp)
 /* 1AD0 */ lwc1   $f6, 0x50($sp)
 /* 1AD4 */ mul.s  $f16, $f0, $f8
-/* 1AD8 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1AD8 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1ADC */ addiu  $t4, $zero, 0x8
 /* 1AE0 */ addiu  $t5, $zero, -0x1
 /* 1AE4 */ addiu  $t6, $zero, 0xFF
@@ -2102,7 +2102,7 @@ glabel DR_EarthWarrior_func_1CB4
 /* 1CCC */ lw     $v0, 0xB8($a0)
 /* 1CD0 */ bnez   $a1, .L1D1C
 /* 1CD4 */ sb     $a1, 0xA5A($v0)
-/* 1CD8 */ lw     $t9, GOT_func_80014670($gp)
+/* 1CD8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1CDC */ addiu  $a0, $zero, 0x7BC
 /* 1CE0 */ or     $a1, $zero, $zero
 /* 1CE4 */ jalr   $t9
@@ -2110,7 +2110,7 @@ glabel DR_EarthWarrior_func_1CB4
 /* 1CEC */ lw     $gp, 0x18($sp)
 /* 1CF0 */ addiu  $a0, $zero, 0x7D4
 /* 1CF4 */ addiu  $a1, $zero, 0x1
-/* 1CF8 */ lw     $t9, GOT_func_80014670($gp)
+/* 1CF8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1CFC */ jalr   $t9
 /* 1D00 */ nop
 /* 1D04 */ lw     $v0, 0x24($sp)
@@ -2120,7 +2120,7 @@ glabel DR_EarthWarrior_func_1CB4
 /* 1D14 */ b      .L1D4C
 /* 1D18 */ sb     $t7, 0x861($v0)
 .L1D1C:
-/* 1D1C */ lw     $t9, GOT_func_80014670($gp)
+/* 1D1C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1D20 */ addiu  $a0, $zero, 0x7BC
 /* 1D24 */ addiu  $a1, $zero, 0x1
 /* 1D28 */ jalr   $t9
@@ -2128,7 +2128,7 @@ glabel DR_EarthWarrior_func_1CB4
 /* 1D30 */ lw     $gp, 0x18($sp)
 /* 1D34 */ addiu  $a0, $zero, 0x7D4
 /* 1D38 */ or     $a1, $zero, $zero
-/* 1D3C */ lw     $t9, GOT_func_80014670($gp)
+/* 1D3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1D40 */ jalr   $t9
 /* 1D44 */ nop
 /* 1D48 */ lw     $gp, 0x18($sp)
@@ -2187,7 +2187,7 @@ glabel DR_EarthWarrior_func_1DC8
 /* 1DDC */ sw     $gp, 0x20($sp)
 /* 1DE0 */ sw     $a0, 0x50($sp)
 /* 1DE4 */ sw     $a1, 0x54($sp)
-/* 1DE8 */ lw     $t9, GOT_func_80032170($gp)
+/* 1DE8 */ lw     $t9, GOT_objGetAttachMatrix($gp)
 /* 1DEC */ lw     $a0, 0x50($sp)
 /* 1DF0 */ addiu  $a1, $zero, 0x2
 /* 1DF4 */ jalr   $t9
@@ -2195,7 +2195,7 @@ glabel DR_EarthWarrior_func_1DC8
 /* 1DFC */ lw     $gp, 0x20($sp)
 /* 1E00 */ addiu  $t6, $sp, 0x40
 /* 1E04 */ sw     $v0, 0x4C($sp)
-/* 1E08 */ lw     $t9, GOT_func_800321E4($gp)
+/* 1E08 */ lw     $t9, GOT_objGetDefPoint($gp)
 /* 1E0C */ sw     $t6, 0x10($sp)
 /* 1E10 */ lw     $a0, 0x50($sp)
 /* 1E14 */ addiu  $a1, $zero, 0x2
@@ -2226,7 +2226,7 @@ glabel DR_EarthWarrior_func_1DC8
 /* 1E78 */ lw     $gp, 0x20($sp)
 /* 1E7C */ lw     $a1, 0x4C($sp)
 /* 1E80 */ lw     $a0, GOT_bss($gp)
-/* 1E84 */ lw     $t9, GOT_func_800150E4($gp)
+/* 1E84 */ lw     $t9, GOT_mtxfMulAffine($gp)
 /* 1E88 */ addiu  $a0, $a0, %lo(bss_28)
 /* 1E8C */ jalr   $t9
 /* 1E90 */ or     $a2, $a0, $zero
@@ -2288,7 +2288,7 @@ glabel DR_EarthWarrior_func_1EBC
 /* 1F64 */ sll    $t4, $v0, 2
 /* 1F68 */ bltzl  $t4, .L1FEC
 /* 1F6C */ lbu    $a0, 0x98($s5)
-/* 1F70 */ lw     $t9, GOT_func_800311E4($gp)
+/* 1F70 */ lw     $t9, GOT_objGetGroup($gp)
 /* 1F74 */ addiu  $a0, $zero, 0x19
 /* 1F78 */ addiu  $a1, $sp, 0x70
 /* 1F7C */ jalr   $t9
@@ -2515,14 +2515,14 @@ glabel DR_EarthWarrior_func_21DC
 /* 22A0 */ or     $a3, $zero, $zero
 /* 22A4 */ lwc1   $f6, %lo(ro_3C)($at)
 /* 22A8 */ swc1   $f6, 0x298($s0)
-/* 22AC */ lw     $t9, GOT_func_80023D30($gp)
+/* 22AC */ lw     $t9, GOT_objSetAnim($gp)
 /* 22B0 */ lw     $a0, 0x28($sp)
 /* 22B4 */ jalr   $t9
 /* 22B8 */ nop
 /* 22BC */ lw     $gp, 0x18($sp)
 /* 22C0 */ lw     $a0, 0x28($sp)
 /* 22C4 */ addiu  $a1, $zero, 0x14
-/* 22C8 */ lw     $t9, GOT_func_80024D74($gp)
+/* 22C8 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 22CC */ jalr   $t9
 /* 22D0 */ nop
 /* 22D4 */ lw     $gp, 0x18($sp)
@@ -2563,7 +2563,7 @@ glabel DR_EarthWarrior_func_21DC
 /* 2354 */ lh     $t8, 0xA0($t7)
 /* 2358 */ beql   $t8, $a1, .L2398
 /* 235C */ lwc1   $f4, 0x294($s0)
-/* 2360 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2360 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2364 */ mfc1   $a2, $f0
 /* 2368 */ or     $a0, $t7, $zero
 /* 236C */ jalr   $t9
@@ -2571,7 +2571,7 @@ glabel DR_EarthWarrior_func_21DC
 /* 2374 */ lw     $gp, 0x18($sp)
 /* 2378 */ lw     $a0, 0x28($sp)
 /* 237C */ addiu  $a1, $zero, 0x14
-/* 2380 */ lw     $t9, GOT_func_80024D74($gp)
+/* 2380 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 2384 */ jalr   $t9
 /* 2388 */ nop
 /* 238C */ mtc1   $zero, $f0
@@ -2672,7 +2672,7 @@ glabel DR_EarthWarrior_func_2454
 /* 24E8 */ lb     $t6, 0x33A($s0)
 /* 24EC */ beql   $t6, $zero, .L2520
 /* 24F0 */ lh     $t7, 0xA56($v1)
-/* 24F4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 24F4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 24F8 */ addiu  $a2, $zero, 0x0
 /* 24FC */ or     $a3, $zero, $zero
 /* 2500 */ jalr   $t9
@@ -2718,7 +2718,7 @@ glabel DR_EarthWarrior_func_2454
 /* 2594 */ slti   $at, $v0, 0x5
 /* 2598 */ bnez   $at, .L2688
 /* 259C */ lw     $a0, 0x28($sp)
-/* 25A0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 25A0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 25A4 */ addiu  $a1, $zero, 0xB
 /* 25A8 */ addiu  $a2, $zero, 0x0
 /* 25AC */ or     $a3, $zero, $zero
@@ -2761,7 +2761,7 @@ glabel DR_EarthWarrior_func_2454
 /* 262C */ addiu  $a2, $zero, 0x0
 /* 2630 */ andi   $t1, $t0, 0xFFF7
 /* 2634 */ sb     $t1, 0xA60($v1)
-/* 2638 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2638 */ lw     $t9, GOT_objSetAnim($gp)
 /* 263C */ sw     $v1, 0x24($sp)
 /* 2640 */ lw     $a0, 0x28($sp)
 /* 2644 */ jalr   $t9
@@ -2860,7 +2860,7 @@ glabel DR_EarthWarrior_func_2704
 /* 2798 */ addiu  $at, $zero, 0x5
 /* 279C */ beql   $t2, $at, .L27C4
 /* 27A0 */ lh     $t3, 0x32A($s0)
-/* 27A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 27A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 27A8 */ mfc1   $a2, $f0
 /* 27AC */ or     $a3, $zero, $zero
 /* 27B0 */ jalr   $t9
@@ -3222,7 +3222,7 @@ glabel DR_EarthWarrior_func_2860
 /* 2CD8 */ beqz   $t0, .L2D20
 /* 2CDC */ lw     $a0, 0x48($sp)
 /* 2CE0 */ lw     $t5, GOT_data($gp)
-/* 2CE4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2CE4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2CE8 */ sll    $t4, $v1, 1
 /* 2CEC */ addiu  $t5, $t5, %lo(data_DC)
 /* 2CF0 */ addu   $t7, $t4, $t5
@@ -3233,12 +3233,12 @@ glabel DR_EarthWarrior_func_2860
 /* 2D04 */ lw     $gp, 0x18($sp)
 /* 2D08 */ lw     $a0, 0x48($sp)
 /* 2D0C */ addiu  $a1, $zero, 0xA
-/* 2D10 */ lw     $t9, GOT_func_80024D74($gp)
+/* 2D10 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 2D14 */ jalr   $t9
 /* 2D18 */ nop
 /* 2D1C */ lw     $gp, 0x18($sp)
 .L2D20:
-/* 2D20 */ lw     $t9, GOT_func_8002493C($gp)
+/* 2D20 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 2D24 */ lw     $a0, 0x48($sp)
 /* 2D28 */ lw     $a1, 0x278($s0)
 /* 2D2C */ jalr   $t9
@@ -3249,7 +3249,7 @@ glabel DR_EarthWarrior_func_2860
 /* 2D40 */ andi   $t8, $t6, 0x8000
 /* 2D44 */ beqz   $t8, .L2D6C
 /* 2D48 */ nop
-/* 2D4C */ lw     $t9, GOT_func_8001125C($gp)
+/* 2D4C */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 2D50 */ or     $a0, $zero, $zero
 /* 2D54 */ ori    $a1, $zero, 0x8000
 /* 2D58 */ jalr   $t9
@@ -3298,7 +3298,7 @@ glabel DR_EarthWarrior_func_2D80
 /* 2DF8 */ nop
 /* 2DFC */ bc1f   .L2E74
 /* 2E00 */ nop
-/* 2E04 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2E04 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2E08 */ addiu  $a1, $zero, 0x14
 /* 2E0C */ addiu  $a2, $zero, 0x0
 /* 2E10 */ or     $a3, $zero, $zero
@@ -3328,7 +3328,7 @@ glabel DR_EarthWarrior_func_2D80
 /* 2E6C */ b      .L2EAC
 /* 2E70 */ sb     $t4, 0x60($v0)
 .L2E74:
-/* 2E74 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2E74 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2E78 */ sw     $v0, 0x24($sp)
 /* 2E7C */ sw     $v1, 0x20($sp)
 /* 2E80 */ jalr   $t9
@@ -3437,7 +3437,7 @@ glabel DR_EarthWarrior_func_2F90
 /* 3000 */ srl    $t0, $t9, 31
 /* 3004 */ beqz   $t0, .L3028
 /* 3008 */ nop
-/* 300C */ lw     $t9, GOT_func_80023D30($gp)
+/* 300C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3010 */ or     $a0, $s1, $zero
 /* 3014 */ addiu  $a2, $zero, 0x0
 /* 3018 */ jalr   $t9
@@ -3445,7 +3445,7 @@ glabel DR_EarthWarrior_func_2F90
 /* 3020 */ b      .L3090
 /* 3024 */ lw     $gp, 0x20($sp)
 .L3028:
-/* 3028 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3028 */ lw     $t9, GOT_objSetAnim($gp)
 /* 302C */ addiu  $a1, $zero, 0x8
 /* 3030 */ addiu  $a2, $zero, 0x0
 /* 3034 */ jalr   $t9
@@ -3459,7 +3459,7 @@ glabel DR_EarthWarrior_func_2F90
 /* 3050 */ srl    $t2, $t1, 31
 /* 3054 */ beqz   $t2, .L3078
 /* 3058 */ nop
-/* 305C */ lw     $t9, GOT_func_80023D30($gp)
+/* 305C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3060 */ or     $a0, $s1, $zero
 /* 3064 */ addiu  $a2, $zero, 0x0
 /* 3068 */ jalr   $t9
@@ -3467,7 +3467,7 @@ glabel DR_EarthWarrior_func_2F90
 /* 3070 */ b      .L3090
 /* 3074 */ lw     $gp, 0x20($sp)
 .L3078:
-/* 3078 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3078 */ lw     $t9, GOT_objSetAnim($gp)
 /* 307C */ addiu  $a1, $zero, 0x13
 /* 3080 */ addiu  $a2, $zero, 0x0
 /* 3084 */ jalr   $t9
@@ -3495,7 +3495,7 @@ glabel DR_EarthWarrior_func_2F90
 /* 30D4 */ slti   $at, $v0, -0x14
 /* 30D8 */ beqz   $at, .L30F8
 /* 30DC */ nop
-/* 30E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 30E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 30E4 */ addiu  $a0, $zero, 0x5DE
 /* 30E8 */ addiu  $a1, $zero, 0x1
 /* 30EC */ jalr   $t9
@@ -3535,26 +3535,26 @@ glabel DR_EarthWarrior_func_311C
 /* 3160 */ lw     $gp, 0x18($sp)
 /* 3164 */ lw     $a0, 0x28($sp)
 /* 3168 */ addiu  $a2, $zero, 0x0
-/* 316C */ lw     $t9, GOT_func_80023D30($gp)
+/* 316C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3170 */ lw     $a1, GOT_data($gp)
 /* 3174 */ or     $a3, $zero, $zero
 /* 3178 */ jalr   $t9
 /* 317C */ lh     $a1, %lo(data_DC)($a1)
 /* 3180 */ lw     $gp, 0x18($sp)
 .L3184:
-/* 3184 */ lw     $t9, GOT_func_800147EC($gp)
+/* 3184 */ lw     $t9, GOT_bitTableGet($gp)
 /* 3188 */ addiu  $a0, $zero, 0x5CF
 /* 318C */ jalr   $t9
 /* 3190 */ nop
 /* 3194 */ bnez   $v0, .L31E4
 /* 3198 */ lw     $gp, 0x18($sp)
-/* 319C */ lw     $t9, GOT_func_800147EC($gp)
+/* 319C */ lw     $t9, GOT_bitTableGet($gp)
 /* 31A0 */ addiu  $a0, $zero, 0x5CD
 /* 31A4 */ jalr   $t9
 /* 31A8 */ nop
 /* 31AC */ beqz   $v0, .L31E4
 /* 31B0 */ lw     $gp, 0x18($sp)
-/* 31B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 31B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 31B8 */ addiu  $a0, $zero, 0x656
 /* 31BC */ addiu  $a1, $zero, 0x1
 /* 31C0 */ jalr   $t9
@@ -3591,7 +3591,7 @@ glabel DR_EarthWarrior_func_3210
 /* 3224 */ sw     $gp, 0x18($sp)
 /* 3228 */ sw     $a1, 0x24($sp)
 /* 322C */ sw     $a2, 0x28($sp)
-/* 3230 */ lw     $t9, GOT_func_80034804($gp)
+/* 3230 */ lw     $t9, GOT_objFindJoint($gp)
 /* 3234 */ addiu  $a1, $zero, 0x9
 /* 3238 */ jalr   $t9
 /* 323C */ nop
@@ -3686,7 +3686,7 @@ glabel DR_EarthWarrior_func_32EC
 .L3380:
 /* 3380 */ addiu  $t2, $zero, 0x2
 /* 3384 */ sb     $t2, 0xA62($v1)
-/* 3388 */ lw     $t9, GOT_func_80000450($gp)
+/* 3388 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 338C */ sw     $zero, 0x14($sp)
 /* 3390 */ sw     $zero, 0x10($sp)
 /* 3394 */ or     $a0, $s0, $zero
@@ -3697,7 +3697,7 @@ glabel DR_EarthWarrior_func_32EC
 /* 33A8 */ b      .L3408
 /* 33AC */ lw     $gp, 0x20($sp)
 .L33B0:
-/* 33B0 */ lw     $t9, GOT_func_80000450($gp)
+/* 33B0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 33B4 */ or     $a1, $s0, $zero
 /* 33B8 */ addiu  $a2, $zero, 0x22E
 /* 33BC */ or     $a3, $zero, $zero

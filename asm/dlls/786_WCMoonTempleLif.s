@@ -17,8 +17,8 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80023914, 0x18
-got_import func_80035000, 0x1C
+got_import objGetPlayer, 0x18
+got_import objDrawModel, 0x1C
 dll_gp_relocs
     .word WCMoonTempleLif_control
     .word WCMoonTempleLif_print
@@ -99,7 +99,7 @@ glabel WCMoonTempleLif_control
 /* 00E8 */ lh     $t8, 0x46($v0)
 /* 00EC */ bnel   $t8, $zero, .L168
 /* 00F0 */ lw     $v1, 0x58($s3)
-/* 00F4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00F4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lwc1   $f16, 0x0($s2)
@@ -156,7 +156,7 @@ glabel WCMoonTempleLif_control
 /* 01BC */ lh     $t5, 0x46($v0)
 /* 01C0 */ bnel   $t5, $zero, .L23C
 /* 01C4 */ lw     $v1, 0x58($s3)
-/* 01C8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01C8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lwc1   $f18, 0x0($s2)
@@ -227,7 +227,7 @@ glabel WCMoonTempleLif_print
 /* 02B0 */ lui    $at, 0x3F80
 /* 02B4 */ beql   $t6, $zero, .L2D8
 /* 02B8 */ lw     $ra, 0x24($sp)
-/* 02BC */ lw     $t9, GOT_func_80035000($gp)
+/* 02BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 02C0 */ mtc1   $at, $f18
 /* 02C4 */ sw     $t7, 0x10($sp)
 /* 02C8 */ jalr   $t9

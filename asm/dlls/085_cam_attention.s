@@ -5,9 +5,9 @@
 dll_header 4, 1, 0
 dll_ctor   cam_attention_ctor
 dll_dtor   cam_attention_dtor
-dll_export cam_attention_func_18  # 0
-dll_export cam_attention_func_848  # 1
-dll_export cam_attention_func_AC4  # 2
+dll_export camAttentionStart  # 0
+dll_export camAttentionUpdate  # 1
+dll_export camAttentionEnd  # 2
 dll_export cam_attention_func_B04  # 3
 dll_header_end
 
@@ -19,32 +19,32 @@ got_import sinCosF_A, 0x1C
 got_import sinCosF_B, 0x20
 got_import arctan2f, 0x24
 got_import sqrtf, 0x28
-got_import func_80007EE0, 0x2C
-got_import func_80007E2C, 0x30
-got_import func_80053438, 0x34
-got_import func_80053750, 0x38
-got_import func_8005509C, 0x3C
-got_import func_80004A60, 0x40
-got_import func_80004B78, 0x44
-got_import func_80005094, 0x48
+got_import voxWorldToCell, 0x2C
+got_import voxCellToWorld, 0x30
+got_import geomBoxOfSpheres, 0x34
+got_import hitTrackCollect, 0x38
+got_import hitTrackMoveSpheres, 0x3C
+got_import curveEvalBSpline, 0x40
+got_import curveCoefBSpline, 0x44
+got_import curveMoveInit, 0x48
 got_import gDLL_amsfx, 0x4C
 got_import D_8008C958, 0x50
 got_import mmFree, 0x54
-got_import func_80010D50, 0x58
-got_import func_800147EC, 0x5C
+got_import joyGetPressed, 0x58
+got_import bitTableGet, 0x5C
 got_import vec3fRotate, 0x60
-got_import func_80004C5C, 0x64
-got_import func_800053B0, 0x68
+got_import curveEvalHermite, 0x64
+got_import curveMoveAdvance, 0x68
 dll_gp_relocs
-    .word cam_attention_func_18
-    .word cam_attention_func_848
-    .word cam_attention_func_AC4
-    .word cam_attention_func_B14
-    .word cam_attention_func_D70
-    .word cam_attention_func_F84
-    .word cam_attention_func_109C
-    .word cam_attention_func_112C
-    .word cam_attention_func_1374
+    .word camAttentionStart
+    .word camAttentionUpdate
+    .word camAttentionEnd
+    .word camAttentionCheckButtons
+    .word camAttentionMakeArc
+    .word camAttentionSplitAngle
+    .word camAttentionAimYaw
+    .word camAttentionFollowArc
+    .word camAttentionPlaceBehind
 dll_data_relocs
 dll_got_end
 
@@ -60,8 +60,9 @@ glabel cam_attention_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Works out an arc from the camera to behind the player.
 # export 0
-glabel cam_attention_func_18
+glabel camAttentionStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -230,21 +231,21 @@ glabel cam_attention_func_18
 /* 0298 */ addiu  $a1, $sp, 0x100
 /* 029C */ add.s  $f4, $f18, $f8
 /* 02A0 */ swc1   $f4, 0x10($s3)
-/* 02A4 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 02A4 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 02A8 */ sw     $a0, 0x48($sp)
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop
 /* 02B4 */ lw     $gp, 0x40($sp)
 /* 02B8 */ addiu  $s0, $sp, 0x120
 /* 02BC */ or     $a0, $s0, $zero
-/* 02C0 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 02C0 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 02C4 */ addiu  $a1, $sp, 0xF8
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x40($sp)
 /* 02D4 */ addiu  $a0, $sp, 0x108
 /* 02D8 */ addiu  $a1, $sp, 0xF0
-/* 02DC */ lw     $t9, GOT_func_80007E2C($gp)
+/* 02DC */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ lwc1   $f6, 0x120($sp)
@@ -290,7 +291,7 @@ glabel cam_attention_func_18
 /* 0384 */ mtc1   $at, $f0
 /* 0388 */ lwc1   $f18, 0x148($sp)
 /* 038C */ lwc1   $f10, 0xC($s3)
-/* 0390 */ lw     $t9, GOT_func_80053438($gp)
+/* 0390 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 0394 */ mul.s  $f8, $f18, $f0
 /* 0398 */ lui    $at, 0x4090
 /* 039C */ addiu  $t4, $zero, -0x1
@@ -322,14 +323,14 @@ glabel cam_attention_func_18
 /* 0404 */ lw     $gp, 0x40($sp)
 /* 0408 */ or     $a0, $s3, $zero
 /* 040C */ addiu  $a1, $sp, 0x58
-/* 0410 */ lw     $t9, GOT_func_80053750($gp)
+/* 0410 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 0414 */ addiu  $a2, $zero, 0x1
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ lw     $gp, 0x40($sp)
 /* 0424 */ addiu  $t7, $sp, 0x70
 /* 0428 */ sw     $t7, 0x10($sp)
-/* 042C */ lw     $t9, GOT_func_8005509C($gp)
+/* 042C */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 0430 */ or     $a0, $s3, $zero
 /* 0434 */ addiu  $a1, $sp, 0x114
 /* 0438 */ or     $a2, $s0, $zero
@@ -472,12 +473,12 @@ glabel cam_attention_func_18
 /* 0634 */ addiu  $t8, $s0, 0x18
 /* 0638 */ sw     $t8, 0x1A0($s0)
 /* 063C */ lw     $s0, 0x0($s1)
-/* 0640 */ lw     $t2, GOT_func_80004A60($gp)
+/* 0640 */ lw     $t2, GOT_curveEvalBSpline($gp)
 /* 0644 */ mul.s  $f8, $f4, $f16
 /* 0648 */ addiu  $t1, $s0, 0x68
 /* 064C */ sw     $t1, 0x1A4($s0)
 /* 0650 */ lw     $s0, 0x0($s1)
-/* 0654 */ lw     $t3, GOT_func_80004B78($gp)
+/* 0654 */ lw     $t3, GOT_curveCoefBSpline($gp)
 /* 0658 */ mul.s  $f4, $f18, $f16
 /* 065C */ addiu  $t0, $s0, 0xB8
 /* 0660 */ sw     $t0, 0x1A8($s0)
@@ -493,7 +494,7 @@ glabel cam_attention_func_18
 /* 0688 */ lw     $a3, 0x10($s2)
 /* 068C */ lw     $a2, 0xC($s2)
 /* 0690 */ lwc1   $f8, 0x124($sp)
-/* 0694 */ addiu  $t9, $t9, %lo(cam_attention_func_D70)
+/* 0694 */ addiu  $t9, $t9, %lo(camAttentionMakeArc)
 /* 0698 */ sh     $a1, 0x14C($sp)
 /* 069C */ sw     $t6, 0x20($sp)
 /* 06A0 */ sw     $t5, 0x1C($sp)
@@ -535,7 +536,7 @@ glabel cam_attention_func_18
 /* 0728 */ sw     $v1, 0x1AC($t6)
 /* 072C */ lw     $t7, 0x0($s1)
 /* 0730 */ sw     $zero, 0x19C($t7)
-/* 0734 */ lw     $t9, GOT_func_80005094($gp)
+/* 0734 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 0738 */ lw     $a0, 0x0($s1)
 /* 073C */ sh     $a1, 0x14C($sp)
 /* 0740 */ jalr   $t9
@@ -609,8 +610,9 @@ glabel cam_attention_func_18
 /* 0840 */ jr     $ra
 /* 0844 */ addiu  $sp, $sp, 0x150
 
+# Per frame: follows the arc, then goes back to the normal mode.
 # export 1
-glabel cam_attention_func_848
+glabel camAttentionUpdate
 /* 0848 */ lui    $gp, 0x0
 /* 084C */ ori    $gp, $gp, 0x0
 /* 0850 */ nop
@@ -647,7 +649,7 @@ glabel cam_attention_func_848
 /* 08C8 */ lw     $t9, GOT_text($gp)
 /* 08CC */ lw     $a3, 0xA0($s0)
 /* 08D0 */ lwc1   $f4, 0x10($s0)
-/* 08D4 */ addiu  $t9, $t9, %lo(cam_attention_func_112C)
+/* 08D4 */ addiu  $t9, $t9, %lo(camAttentionFollowArc)
 /* 08D8 */ sw     $a3, 0x3C($sp)
 /* 08DC */ jalr   $t9
 /* 08E0 */ swc1   $f4, 0x44($sp)
@@ -702,7 +704,7 @@ glabel cam_attention_func_848
 /* 09A0 */ lw     $t9, GOT_text($gp)
 /* 09A4 */ or     $a0, $s0, $zero
 /* 09A8 */ lw     $a1, 0x3C($sp)
-/* 09AC */ addiu  $t9, $t9, %lo(cam_attention_func_1374)
+/* 09AC */ addiu  $t9, $t9, %lo(camAttentionPlaceBehind)
 /* 09B0 */ jalr   $t9
 /* 09B4 */ nop
 /* 09B8 */ addiu  $t8, $zero, 0x1
@@ -728,7 +730,7 @@ glabel cam_attention_func_848
 /* 0A04 */ lw     $a1, 0x58($sp)
 /* 0A08 */ lw     $t9, GOT_text($gp)
 /* 0A0C */ lw     $a2, 0x50($sp)
-/* 0A10 */ addiu  $t9, $t9, %lo(cam_attention_func_109C)
+/* 0A10 */ addiu  $t9, $t9, %lo(camAttentionAimYaw)
 /* 0A14 */ jalr   $t9
 /* 0A18 */ nop
 /* 0A1C */ lw     $t4, 0x38($sp)
@@ -765,7 +767,7 @@ glabel cam_attention_func_848
 /* 0A94 */ lw     $t9, GOT_text($gp)
 /* 0A98 */ or     $a0, $s0, $zero
 /* 0A9C */ lw     $a1, 0x3C($sp)
-/* 0AA0 */ addiu  $t9, $t9, %lo(cam_attention_func_B14)
+/* 0AA0 */ addiu  $t9, $t9, %lo(camAttentionCheckButtons)
 /* 0AA4 */ jalr   $t9
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x28($sp)
@@ -776,8 +778,9 @@ glabel cam_attention_func_848
 /* 0ABC */ jr     $ra
 /* 0AC0 */ nop
 
+# Frees the record.
 # export 2
-glabel cam_attention_func_AC4
+glabel camAttentionEnd
 /* 0AC4 */ lui    $gp, 0x0
 /* 0AC8 */ ori    $gp, $gp, 0x0
 /* 0ACC */ nop
@@ -802,7 +805,8 @@ glabel cam_attention_func_B04
 /* 0B0C */ jr     $ra
 /* 0B10 */ nop
 
-glabel cam_attention_func_B14
+# Changes to target or look mode by the buttons.
+glabel camAttentionCheckButtons
 /* 0B14 */ lui    $gp, 0x0
 /* 0B18 */ ori    $gp, $gp, 0x0
 /* 0B1C */ nop
@@ -813,7 +817,7 @@ glabel cam_attention_func_B14
 /* 0B30 */ lw     $t6, 0xC0($a1)
 /* 0B34 */ bnel   $t6, $zero, .LD64
 /* 0B38 */ lw     $ra, 0x2C($sp)
-/* 0B3C */ lw     $t9, GOT_func_80010D50($gp)
+/* 0B3C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0B40 */ or     $a0, $zero, $zero
 /* 0B44 */ sw     $a1, 0x4C($sp)
 /* 0B48 */ jalr   $t9
@@ -834,7 +838,7 @@ glabel cam_attention_func_B14
 /* 0B80 */ andi   $t2, $t1, 0x2
 /* 0B84 */ bnel   $t2, $zero, .LC6C
 /* 0B88 */ andi   $t6, $a2, 0x8
-/* 0B8C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B8C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B90 */ addiu  $a0, $zero, 0x4AD
 /* 0B94 */ sw     $a1, 0x4C($sp)
 /* 0B98 */ jalr   $t9
@@ -966,7 +970,8 @@ glabel cam_attention_func_B14
 /* 0D68 */ jr     $ra
 /* 0D6C */ nop
 
-glabel cam_attention_func_D70
+# Points of an arc between two places.
+glabel camAttentionMakeArc
 /* 0D70 */ lui    $gp, 0x0
 /* 0D74 */ ori    $gp, $gp, 0x0
 /* 0D78 */ nop
@@ -1009,7 +1014,7 @@ glabel cam_attention_func_D70
 /* 0E04 */ lw     $t9, GOT_text($gp)
 /* 0E08 */ lh     $t0, 0x106($sp)
 /* 0E0C */ sh     $zero, 0xB4($sp)
-/* 0E10 */ addiu  $t9, $t9, %lo(cam_attention_func_F84)
+/* 0E10 */ addiu  $t9, $t9, %lo(camAttentionSplitAngle)
 /* 0E14 */ addiu  $a1, $sp, 0xB4
 /* 0E18 */ or     $a2, $zero, $zero
 /* 0E1C */ jalr   $t9
@@ -1107,7 +1112,8 @@ glabel cam_attention_func_D70
 /* 0F7C */ jr     $ra
 /* 0F80 */ addiu  $sp, $sp, 0xE8
 
-glabel cam_attention_func_F84
+# Splits an angle into ever smaller steps.
+glabel camAttentionSplitAngle
 /* 0F84 */ lui    $gp, 0x0
 /* 0F88 */ ori    $gp, $gp, 0x0
 /* 0F8C */ nop
@@ -1144,7 +1150,7 @@ glabel cam_attention_func_F84
 /* 1004 */ sll    $a2, $s2, 16
 /* 1008 */ sra    $t8, $a2, 16
 /* 100C */ sra    $t0, $a3, 16
-/* 1010 */ addiu  $t9, $t9, %lo(cam_attention_func_F84)
+/* 1010 */ addiu  $t9, $t9, %lo(camAttentionSplitAngle)
 /* 1014 */ or     $a3, $t0, $zero
 /* 1018 */ or     $a2, $t8, $zero
 /* 101C */ or     $a0, $s1, $zero
@@ -1181,7 +1187,8 @@ glabel cam_attention_func_F84
 /* 1094 */ jr     $ra
 /* 1098 */ addiu  $sp, $sp, 0x40
 
-glabel cam_attention_func_109C
+# Turns to the player.
+glabel camAttentionAimYaw
 /* 109C */ lui    $gp, 0x0
 /* 10A0 */ ori    $gp, $gp, 0x0
 /* 10A4 */ nop
@@ -1221,7 +1228,8 @@ glabel cam_attention_func_109C
 /* 1124 */ jr     $ra
 /* 1128 */ nop
 
-glabel cam_attention_func_112C
+# Next place on the arc.
+glabel camAttentionFollowArc
 /* 112C */ lui    $gp, 0x0
 /* 1130 */ ori    $gp, $gp, 0x0
 /* 1134 */ nop
@@ -1341,7 +1349,7 @@ glabel cam_attention_func_112C
 /* 12EC */ nop
 /* 12F0 */ mov.s  $f2, $f12
 .L12F4:
-/* 12F4 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 12F4 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 12F8 */ mfc1   $a1, $f2
 /* 12FC */ addiu  $a0, $t0, 0x108
 /* 1300 */ jalr   $t9
@@ -1356,7 +1364,7 @@ glabel cam_attention_func_112C
 /* 1324 */ nop
 /* 1328 */ mov.s  $f2, $f12
 .L132C:
-/* 132C */ lw     $t9, GOT_func_800053B0($gp)
+/* 132C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 1330 */ lw     $a0, 0x0($s0)
 /* 1334 */ mfc1   $a1, $f2
 /* 1338 */ jalr   $t9
@@ -1375,7 +1383,8 @@ glabel cam_attention_func_112C
 /* 136C */ jr     $ra
 /* 1370 */ addiu  $sp, $sp, 0x160
 
-glabel cam_attention_func_1374
+# Puts the camera behind the player, with a test against walls.
+glabel camAttentionPlaceBehind
 /* 1374 */ lui    $gp, 0x0
 /* 1378 */ ori    $gp, $gp, 0x0
 /* 137C */ nop
@@ -1412,7 +1421,7 @@ glabel cam_attention_func_1374
 /* 13F8 */ lwc1   $f8, 0x18($s0)
 /* 13FC */ mul.s  $f16, $f10, $f0
 /* 1400 */ lw     $v0, GOT_bss($gp)
-/* 1404 */ lw     $t9, GOT_func_80053438($gp)
+/* 1404 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 1408 */ lui    $at, 0x4090
 /* 140C */ lw     $v0, %lo(bss_0)($v0)
 /* 1410 */ addiu  $t6, $zero, -0x1
@@ -1449,14 +1458,14 @@ glabel cam_attention_func_1374
 /* 148C */ lw     $gp, 0x20($sp)
 /* 1490 */ or     $a0, $s0, $zero
 /* 1494 */ addiu  $a1, $sp, 0x9C
-/* 1498 */ lw     $t9, GOT_func_80053750($gp)
+/* 1498 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 149C */ or     $a2, $zero, $zero
 /* 14A0 */ jalr   $t9
 /* 14A4 */ nop
 /* 14A8 */ lw     $gp, 0x20($sp)
 /* 14AC */ addiu  $t9, $sp, 0x30
 /* 14B0 */ sw     $t9, 0x10($sp)
-/* 14B4 */ lw     $t9, GOT_func_8005509C($gp)
+/* 14B4 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 14B8 */ or     $a0, $s0, $zero
 /* 14BC */ addiu  $a1, $sp, 0xC0
 /* 14C0 */ addiu  $a2, $sp, 0xB4

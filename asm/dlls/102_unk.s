@@ -5,9 +5,9 @@
 dll_header 4, 1, 0
 dll_ctor   dll102_ctor
 dll_dtor   dll102_dtor
-dll_export dll102_func_18  # 0
-dll_export dll102_func_138  # 1
-dll_export dll102_func_61C  # 2
+dll_export cam102Start  # 0
+dll_export cam102Update  # 1
+dll_export cam102End  # 2
 dll_export dll102_func_65C  # 3
 dll_header_end
 
@@ -15,16 +15,16 @@ dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import gDLL_camcontrol, 0x18
-got_import func_80021150, 0x1C
-got_import func_80023914, 0x20
+got_import objGetList, 0x1C
+got_import objGetPlayer, 0x20
 got_import sqrtf, 0x24
 got_import arctan2f, 0x28
 got_import D_8008C958, 0x2C
 got_import mmFree, 0x30
 dll_gp_relocs
-    .word dll102_func_18
-    .word dll102_func_138
-    .word dll102_func_61C
+    .word cam102Start
+    .word cam102Update
+    .word cam102End
 dll_data_relocs
 dll_got_end
 
@@ -40,8 +40,9 @@ glabel dll102_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Takes a start view and keeps it.
 # export 0
-glabel dll102_func_18
+glabel cam102Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -116,8 +117,9 @@ glabel dll102_func_18
 /* 0130 */ jr     $ra
 /* 0134 */ addiu  $sp, $sp, 0x20
 
+# Per frame: view along the line between objects 0x2AB and 0x4DC.
 # export 1
-glabel dll102_func_138
+glabel cam102Update
 /* 0138 */ lui    $gp, 0x0
 /* 013C */ ori    $gp, $gp, 0x0
 /* 0140 */ nop
@@ -153,7 +155,7 @@ glabel dll102_func_138
 .L1B8:
 /* 01B8 */ bnel   $t0, $zero, .L244
 /* 01BC */ lw     $v1, 0x0($s0)
-/* 01C0 */ lw     $t9, GOT_func_80021150($gp)
+/* 01C0 */ lw     $t9, GOT_objGetList($gp)
 /* 01C4 */ addiu  $a0, $sp, 0x78
 /* 01C8 */ addiu  $a1, $sp, 0x74
 /* 01CC */ jalr   $t9
@@ -195,7 +197,7 @@ glabel dll102_func_138
 /* 0244 */ lw     $t8, 0x8($v1)
 /* 0248 */ bnel   $t8, $zero, .L270
 /* 024C */ lw     $v0, 0x4($v1)
-/* 0250 */ lw     $t9, GOT_func_80023914($gp)
+/* 0250 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $t9, 0x0($s0)
@@ -446,8 +448,9 @@ glabel dll102_func_138
 /* 0614 */ jr     $ra
 /* 0618 */ addiu  $sp, $sp, 0x80
 
+# Frees the record.
 # export 2
-glabel dll102_func_61C
+glabel cam102End
 /* 061C */ lui    $gp, 0x0
 /* 0620 */ ori    $gp, $gp, 0x0
 /* 0624 */ nop

@@ -18,29 +18,29 @@ dll_header_end
 
 dll_got
 got_import gDLL_baddiecontrol, 0x10
-got_import func_80030EF0, 0x14
+got_import objAddToGroup, 0x14
 got_import func_8000F44C, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_animseq, 0x20
-got_import func_8002674C, 0x24
+got_import objHitsOn, 0x24
 got_import gDLL_objfsa, 0x28
-got_import func_80036FBC, 0x2C
-got_import func_80035000, 0x30
-got_import gDLL_scaledump, 0x34
-got_import func_80031080, 0x38
-got_import func_80022338, 0x3C
+got_import objSetNextColour, 0x2C
+got_import objDrawModel, 0x30
+got_import gDLL_partpoints, 0x34
+got_import objRemoveFromGroup, 0x38
+got_import objDelete, 0x3C
 got_import func_8002394C, 0x40
 got_import func_800267A4, 0x44
-got_import func_800147EC, 0x48
-got_import func_80023914, 0x4C
-got_import func_80032A08, 0x50
-got_import func_80028D2C, 0x54
+got_import bitTableGet, 0x48
+got_import objGetPlayer, 0x4C
+got_import objBlinkEyes, 0x50
+got_import hitAddExtraObject, 0x54
 got_import func_80026160, 0x58
 got_import D_8008C958, 0x5C
-got_import func_80032C0C, 0x60
+got_import objTurnHeadTo, 0x60
 got_import gDLL_curves, 0x64
 got_import sqrtf, 0x68
-got_import func_800053B0, 0x6C
+got_import curveMoveAdvance, 0x6C
 got_import D_8008C950, 0x70
 got_import arctan2f, 0x74
 got_import gDLL_amsfx, 0x78
@@ -48,15 +48,15 @@ got_import mathRnd, 0x7C
 got_import gDLL_partfx, 0x80
 got_import dllLoad, 0x84
 got_import dllFree, 0x88
-got_import func_80021150, 0x8C
-got_import func_80023D30, 0x90
-got_import func_8002493C, 0x94
-got_import func_80026128, 0x98
+got_import objGetList, 0x8C
+got_import objSetAnim, 0x90
+got_import objCalcAnimSpeed, 0x94
+got_import objSetAttack, 0x98
 got_import gDLL_camcontrol, 0x9C
-got_import func_8003168C, 0xA0
-got_import func_80014670, 0xA4
+got_import objSendMessage, 0xA0
+got_import bitTableSet, 0xA4
 got_import bcopy, 0xA8
-got_import func_80009024, 0xAC
+got_import voxPathUpdate, 0xAC
 dll_gp_relocs
     .word ClubSharpClaw_func_0
     .word ClubSharpClaw_ctor
@@ -320,7 +320,7 @@ glabel ClubSharpClaw_setup
 /* 02FC */ lw     $t6, 0x34($sp)
 /* 0300 */ lbu    $t7, 0x2F($t6)
 /* 0304 */ sb     $t7, 0x1($v0)
-/* 0308 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0308 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x28($sp)
@@ -463,7 +463,7 @@ glabel ClubSharpClaw_control
 /* 0518 */ sb     $t2, 0x3B0($s0)
 /* 051C */ blez   $t4, .L538
 /* 0520 */ sh     $t3, 0x3B2($s0)
-/* 0524 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0524 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0528 */ or     $a0, $s1, $zero
 /* 052C */ jalr   $t9
 /* 0530 */ nop
@@ -593,7 +593,7 @@ glabel ClubSharpClaw_print
 /* 06EC */ nop
 /* 06F0 */ bc1fl  .L718
 /* 06F4 */ lwc1   $f0, 0x3E8($s0)
-/* 06F8 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 06F8 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 06FC */ addiu  $a1, $zero, 0xFF
 /* 0700 */ addiu  $a2, $zero, 0xFF
 /* 0704 */ jalr   $t9
@@ -644,14 +644,14 @@ glabel ClubSharpClaw_print
 /* 07AC */ bltz   $a3, .L79C
 /* 07B0 */ nop
 .L7B4:
-/* 07B4 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 07B4 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 07B8 */ ctc1   $t0, $31
 /* 07BC */ andi   $t1, $a3, 0xFF
 /* 07C0 */ jalr   $t9
 /* 07C4 */ or     $a3, $t1, $zero
 /* 07C8 */ lw     $gp, 0x28($sp)
 .L7CC:
-/* 07CC */ lw     $t9, GOT_func_80035000($gp)
+/* 07CC */ lw     $t9, GOT_objDrawModel($gp)
 /* 07D0 */ lui    $at, 0x3F80
 /* 07D4 */ mtc1   $at, $f16
 /* 07D8 */ lw     $t2, 0x50($sp)
@@ -670,13 +670,13 @@ glabel ClubSharpClaw_print
 /* 080C */ nop
 /* 0810 */ bc1fl  .L844
 /* 0814 */ lhu    $v0, 0x3B2($s0)
-/* 0818 */ lw     $t4, GOT_gDLL_scaledump($gp)
+/* 0818 */ lw     $t4, GOT_gDLL_partpoints($gp)
 /* 081C */ or     $a0, $s1, $zero
 /* 0820 */ addiu  $a1, $zero, 0x52A
 /* 0824 */ lw     $t4, 0x0($t4)
 /* 0828 */ or     $a2, $zero, $zero
 /* 082C */ lw     $t5, 0x0($t4)
-/* 0830 */ lw     $t9, 0xC($t5)  # gDLL_scaledump[2]
+/* 0830 */ lw     $t9, 0xC($t5)  # gDLL_partpoints[2]
 /* 0834 */ jalr   $t9
 /* 0838 */ nop
 /* 083C */ lw     $gp, 0x28($sp)
@@ -687,35 +687,35 @@ glabel ClubSharpClaw_print
 /* 084C */ andi   $t7, $v0, 0x20
 /* 0850 */ beqz   $t7, .L8AC
 /* 0854 */ nop
-/* 0858 */ lw     $t8, GOT_gDLL_scaledump($gp)
+/* 0858 */ lw     $t8, GOT_gDLL_partpoints($gp)
 /* 085C */ addiu  $a2, $s0, 0x3E8
 /* 0860 */ sw     $a2, 0x34($sp)
 /* 0864 */ lw     $t8, 0x0($t8)
 /* 0868 */ or     $a0, $s1, $zero
 /* 086C */ addiu  $a1, $zero, 0x330
 /* 0870 */ lw     $t0, 0x0($t8)
-/* 0874 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
+/* 0874 */ lw     $t9, 0xC($t0)  # gDLL_partpoints[2]
 /* 0878 */ jalr   $t9
 /* 087C */ nop
 /* 0880 */ lw     $gp, 0x28($sp)
 /* 0884 */ lw     $a2, 0x34($sp)
 /* 0888 */ or     $a0, $s1, $zero
-/* 088C */ lw     $t1, GOT_gDLL_scaledump($gp)
+/* 088C */ lw     $t1, GOT_gDLL_partpoints($gp)
 /* 0890 */ addiu  $a1, $zero, 0x330
 /* 0894 */ lw     $t1, 0x0($t1)
 /* 0898 */ lw     $t2, 0x0($t1)
-/* 089C */ lw     $t9, 0xC($t2)  # gDLL_scaledump[2]
+/* 089C */ lw     $t9, 0xC($t2)  # gDLL_partpoints[2]
 /* 08A0 */ jalr   $t9
 /* 08A4 */ nop
 /* 08A8 */ lw     $gp, 0x28($sp)
 .L8AC:
-/* 08AC */ lw     $t3, GOT_gDLL_scaledump($gp)
+/* 08AC */ lw     $t3, GOT_gDLL_partpoints($gp)
 /* 08B0 */ or     $a0, $s1, $zero
 /* 08B4 */ addiu  $a1, $zero, 0x32F
 /* 08B8 */ lw     $t3, 0x0($t3)
 /* 08BC */ addiu  $a2, $s0, 0x3E8
 /* 08C0 */ lw     $t4, 0x0($t3)
-/* 08C4 */ lw     $t9, 0xC($t4)  # gDLL_scaledump[2]
+/* 08C4 */ lw     $t9, 0xC($t4)  # gDLL_partpoints[2]
 /* 08C8 */ jalr   $t9
 /* 08CC */ nop
 /* 08D0 */ lw     $gp, 0x28($sp)
@@ -724,24 +724,24 @@ glabel ClubSharpClaw_print
 /* 08D8 */ andi   $t5, $v0, 0x100
 /* 08DC */ beql   $t5, $zero, .L948
 /* 08E0 */ lw     $ra, 0x2C($sp)
-/* 08E4 */ lw     $t6, GOT_gDLL_scaledump($gp)
+/* 08E4 */ lw     $t6, GOT_gDLL_partpoints($gp)
 /* 08E8 */ addiu  $a2, $s0, 0x3E8
 /* 08EC */ sw     $a2, 0x34($sp)
 /* 08F0 */ lw     $t6, 0x0($t6)
 /* 08F4 */ or     $a0, $s1, $zero
 /* 08F8 */ addiu  $a1, $zero, 0x333
 /* 08FC */ lw     $t7, 0x0($t6)
-/* 0900 */ lw     $t9, 0xC($t7)  # gDLL_scaledump[2]
+/* 0900 */ lw     $t9, 0xC($t7)  # gDLL_partpoints[2]
 /* 0904 */ jalr   $t9
 /* 0908 */ nop
 /* 090C */ lw     $gp, 0x28($sp)
 /* 0910 */ lw     $a2, 0x34($sp)
 /* 0914 */ or     $a0, $s1, $zero
-/* 0918 */ lw     $t8, GOT_gDLL_scaledump($gp)
+/* 0918 */ lw     $t8, GOT_gDLL_partpoints($gp)
 /* 091C */ addiu  $a1, $zero, 0x334
 /* 0920 */ lw     $t8, 0x0($t8)
 /* 0924 */ lw     $t0, 0x0($t8)
-/* 0928 */ lw     $t9, 0xC($t0)  # gDLL_scaledump[2]
+/* 0928 */ lw     $t9, 0xC($t0)  # gDLL_partpoints[2]
 /* 092C */ jalr   $t9
 /* 0930 */ nop
 /* 0934 */ lhu    $t1, 0x3B2($s0)
@@ -767,7 +767,7 @@ glabel ClubSharpClaw_free
 /* 0970 */ sw     $ra, 0x1C($sp)
 /* 0974 */ sw     $gp, 0x18($sp)
 /* 0978 */ sw     $a1, 0x2C($sp)
-/* 097C */ lw     $t9, GOT_func_80031080($gp)
+/* 097C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0980 */ lw     $t6, 0xB8($s0)
 /* 0984 */ or     $a0, $s0, $zero
 /* 0988 */ addiu  $a1, $zero, 0x4
@@ -776,14 +776,14 @@ glabel ClubSharpClaw_free
 /* 0994 */ lw     $gp, 0x18($sp)
 /* 0998 */ or     $a0, $s0, $zero
 /* 099C */ addiu  $a1, $zero, 0x3F
-/* 09A0 */ lw     $t9, GOT_func_80031080($gp)
+/* 09A0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 09A4 */ jalr   $t9
 /* 09A8 */ nop
 /* 09AC */ lw     $a0, 0xC8($s0)
 /* 09B0 */ lw     $gp, 0x18($sp)
 /* 09B4 */ beqz   $a0, .L9D0
 /* 09B8 */ nop
-/* 09BC */ lw     $t9, GOT_func_80022338($gp)
+/* 09BC */ lw     $t9, GOT_objDelete($gp)
 /* 09C0 */ jalr   $t9
 /* 09C4 */ nop
 /* 09C8 */ lw     $gp, 0x18($sp)
@@ -974,7 +974,7 @@ glabel ClubSharpClaw_func_A88
 /* 0C44 */ lb     $t8, 0x348($s2)
 /* 0C48 */ blez   $t8, .LC64
 /* 0C4C */ nop
-/* 0C50 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0C50 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0C54 */ or     $a0, $s4, $zero
 /* 0C58 */ jalr   $t9
 /* 0C5C */ nop
@@ -990,7 +990,7 @@ glabel ClubSharpClaw_func_A88
 /* 0C80 */ lw     $gp, 0x30($sp)
 /* 0C84 */ beql   $s0, $a0, .LCD0
 /* 0C88 */ lbu    $v0, 0x3B4($s2)
-/* 0C8C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0C8C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0C90 */ jalr   $t9
 /* 0C94 */ nop
 /* 0C98 */ beqz   $v0, .LCCC
@@ -1145,7 +1145,7 @@ glabel ClubSharpClaw_func_E88
 /* 0EC0 */ lw     $t7, 0x30($a0)
 /* 0EC4 */ sw     $t7, 0x30($v0)
 .LEC8:
-/* 0EC8 */ lw     $t9, GOT_func_80023914($gp)
+/* 0EC8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0ECC */ sw     $a0, 0x50($sp)
 /* 0ED0 */ jalr   $t9
 /* 0ED4 */ nop
@@ -1219,7 +1219,7 @@ glabel ClubSharpClaw_func_E88
 /* 0FDC */ lw     $gp, 0x30($sp)
 /* 0FE0 */ lw     $a0, 0x50($sp)
 /* 0FE4 */ addiu  $a1, $s0, 0x3BC
-/* 0FE8 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0FE8 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0FEC */ jalr   $t9
 /* 0FF0 */ nop
 /* 0FF4 */ lw     $gp, 0x30($sp)
@@ -1266,7 +1266,7 @@ glabel ClubSharpClaw_func_E88
 /* 108C */ bne    $v0, $at, .L10B4
 /* 1090 */ nop
 .L1094:
-/* 1094 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1094 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 1098 */ lw     $a0, 0x50($sp)
 /* 109C */ sw     $a2, 0x3C($sp)
 /* 10A0 */ jalr   $t9
@@ -1465,7 +1465,7 @@ glabel ClubSharpClaw_func_E88
 /* 1384 */ addiu  $at, $zero, 0x19
 .L1388:
 /* 1388 */ sb     $t4, 0x3B4($s0)
-/* 138C */ lw     $t9, GOT_func_80023914($gp)
+/* 138C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1390 */ jalr   $t9
 /* 1394 */ nop
 /* 1398 */ lw     $t7, 0x58($sp)
@@ -1571,7 +1571,7 @@ glabel ClubSharpClaw_func_14C0
 /* 1508 */ lw     $v1, 0x4C($s2)
 /* 150C */ beqz   $t7, .L1530
 /* 1510 */ sw     $t7, 0x34($sp)
-/* 1514 */ lw     $t9, GOT_func_80032C0C($gp)
+/* 1514 */ lw     $t9, GOT_objTurnHeadTo($gp)
 /* 1518 */ or     $a1, $t7, $zero
 /* 151C */ addiu  $a3, $zero, 0x19
 /* 1520 */ jalr   $t9
@@ -1696,7 +1696,7 @@ glabel ClubSharpClaw_func_14C0
 .L16DC:
 /* 16DC */ blez   $t7, .L16F8
 /* 16E0 */ nop
-/* 16E4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 16E4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 16E8 */ or     $a0, $s2, $zero
 /* 16EC */ jalr   $t9
 /* 16F0 */ nop
@@ -1756,7 +1756,7 @@ glabel ClubSharpClaw_func_17A0
 /* 17BC */ sw     $gp, 0x30($sp)
 /* 17C0 */ sw     $a0, 0x40($sp)
 /* 17C4 */ sw     $a2, 0x48($sp)
-/* 17C8 */ lw     $t9, GOT_func_80023914($gp)
+/* 17C8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 17CC */ lw     $t6, 0x3F4($s0)
 /* 17D0 */ jalr   $t9
 /* 17D4 */ sw     $t6, 0x3C($sp)
@@ -1846,7 +1846,7 @@ glabel ClubSharpClaw_func_18EC
 /* 1910 */ sw     $gp, 0x38($sp)
 /* 1914 */ sw     $a0, 0x60($sp)
 /* 1918 */ lw     $t6, 0x3F8($s1)
-/* 191C */ lw     $t9, GOT_func_80023914($gp)
+/* 191C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1920 */ sw     $t6, 0x4C($sp)
 /* 1924 */ lw     $t7, 0x3F4($s1)
 /* 1928 */ jalr   $t9
@@ -1901,7 +1901,7 @@ glabel ClubSharpClaw_func_18EC
 /* 19EC */ lw     $gp, 0x38($sp)
 /* 19F0 */ lw     $a0, 0x4C($sp)
 /* 19F4 */ div.s  $f6, $f4, $f0
-/* 19F8 */ lw     $t9, GOT_func_800053B0($gp)
+/* 19F8 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 19FC */ mfc1   $a1, $f6
 /* 1A00 */ jalr   $t9
 /* 1A04 */ nop
@@ -2373,7 +2373,7 @@ glabel ClubSharpClaw_func_2044
 /* 20D4 */ addiu  $t9, $sp, 0x50
 /* 20D8 */ sw     $t0, 0x4($t9)
 /* 20DC */ sw     $at, 0x0($t9)
-/* 20E0 */ lw     $t9, GOT_func_80023914($gp)
+/* 20E0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 20E4 */ jalr   $t9
 /* 20E8 */ nop
 /* 20EC */ lw     $gp, 0x38($sp)
@@ -2672,7 +2672,7 @@ glabel ClubSharpClaw_func_2534
 /* 2564 */ sw     $s1, 0x1C($sp)
 /* 2568 */ sw     $s0, 0x18($sp)
 /* 256C */ sw     $a0, 0x50($sp)
-/* 2570 */ lw     $t9, GOT_func_80021150($gp)
+/* 2570 */ lw     $t9, GOT_objGetList($gp)
 /* 2574 */ addiu  $a0, $sp, 0x4C
 /* 2578 */ addiu  $a1, $sp, 0x48
 /* 257C */ jalr   $t9
@@ -2760,7 +2760,7 @@ glabel ClubSharpClaw_func_267C
 /* 26A4 */ sw     $s1, 0x18($sp)
 /* 26A8 */ sw     $s0, 0x14($sp)
 /* 26AC */ sw     $a0, 0x48($sp)
-/* 26B0 */ lw     $t9, GOT_func_80021150($gp)
+/* 26B0 */ lw     $t9, GOT_objGetList($gp)
 /* 26B4 */ addiu  $a0, $sp, 0x44
 /* 26B8 */ addiu  $a1, $sp, 0x40
 /* 26BC */ jalr   $t9
@@ -2877,7 +2877,7 @@ glabel ClubSharpClaw_func_27C4
 /* 2854 */ addu   $t1, $t9, $t0
 /* 2858 */ beqz   $t2, .L287C
 /* 285C */ lh     $a1, 0x0($t1)
-/* 2860 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2860 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2864 */ or     $a0, $s1, $zero
 /* 2868 */ addiu  $a2, $zero, 0x0
 /* 286C */ jalr   $t9
@@ -2894,7 +2894,7 @@ glabel ClubSharpClaw_func_27C4
 /* 2890 */ beql   $t3, $zero, .L28BC
 /* 2894 */ mtc1   $zero, $f2
 /* 2898 */ mtc1   $zero, $f2
-/* 289C */ lw     $t9, GOT_func_80023D30($gp)
+/* 289C */ lw     $t9, GOT_objSetAnim($gp)
 /* 28A0 */ addiu  $a1, $zero, 0x16
 /* 28A4 */ mfc1   $a2, $f2
 /* 28A8 */ jalr   $t9
@@ -3069,14 +3069,14 @@ glabel ClubSharpClaw_func_298C
 /* 2B00 */ sll    $t8, $v1, 1
 /* 2B04 */ addu   $t9, $t0, $t8
 /* 2B08 */ lh     $a1, 0x0($t9)
-/* 2B0C */ lw     $t9, GOT_func_80023D30($gp)
+/* 2B0C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2B10 */ mfc1   $a2, $f2
 /* 2B14 */ lw     $a0, 0x40($sp)
 /* 2B18 */ jalr   $t9
 /* 2B1C */ or     $a3, $zero, $zero
 /* 2B20 */ lw     $gp, 0x20($sp)
 .L2B24:
-/* 2B24 */ lw     $t9, GOT_func_8002493C($gp)
+/* 2B24 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 2B28 */ lw     $a0, 0x40($sp)
 /* 2B2C */ lw     $a1, 0x278($s0)
 /* 2B30 */ jalr   $t9
@@ -3142,7 +3142,7 @@ glabel ClubSharpClaw_func_2B54
 /* 2C0C */ or     $a0, $s1, $zero
 /* 2C10 */ beqz   $t0, .L2C34
 /* 2C14 */ nop
-/* 2C18 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2C18 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2C1C */ addiu  $a1, $zero, 0x103
 /* 2C20 */ addiu  $a2, $zero, 0x0
 /* 2C24 */ jalr   $t9
@@ -3161,7 +3161,7 @@ glabel ClubSharpClaw_func_2B54
 /* 2C50 */ nop
 /* 2C54 */ beqz   $v0, .L2C78
 /* 2C58 */ or     $a0, $s1, $zero
-/* 2C5C */ lw     $t9, GOT_func_80023D30($gp)
+/* 2C5C */ lw     $t9, GOT_objSetAnim($gp)
 /* 2C60 */ addiu  $a1, $zero, 0x4
 /* 2C64 */ addiu  $a2, $zero, 0x0
 /* 2C68 */ jalr   $t9
@@ -3174,7 +3174,7 @@ glabel ClubSharpClaw_func_2B54
 .L2C80:
 /* 2C80 */ beqz   $v0, .L2CA4
 /* 2C84 */ or     $a0, $s1, $zero
-/* 2C88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2C88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2C8C */ addiu  $a1, $zero, 0x124
 /* 2C90 */ addiu  $a2, $zero, 0x0
 /* 2C94 */ jalr   $t9
@@ -3246,7 +3246,7 @@ glabel ClubSharpClaw_func_2D54
 /* 2D88 */ or     $a0, $s1, $zero
 /* 2D8C */ beqz   $t6, .L2DB4
 /* 2D90 */ addiu  $a1, $zero, 0x4
-/* 2D94 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D94 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D98 */ addiu  $a2, $zero, 0x0
 /* 2D9C */ or     $a3, $zero, $zero
 /* 2DA0 */ jalr   $t9
@@ -3333,7 +3333,7 @@ glabel ClubSharpClaw_func_2EA8
 /* 2ED4 */ lw     $a0, 0x28($sp)
 /* 2ED8 */ beqz   $t6, .L2EFC
 /* 2EDC */ nop
-/* 2EE0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2EE0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2EE4 */ addiu  $a1, $zero, 0x102
 /* 2EE8 */ addiu  $a2, $zero, 0x0
 /* 2EEC */ jalr   $t9
@@ -3396,7 +3396,7 @@ glabel ClubSharpClaw_func_2F98
 /* 2FC4 */ lw     $a0, 0x28($sp)
 /* 2FC8 */ beqz   $t6, .L2FEC
 /* 2FCC */ nop
-/* 2FD0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2FD0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2FD4 */ addiu  $a1, $zero, 0x103
 /* 2FD8 */ addiu  $a2, $zero, 0x0
 /* 2FDC */ jalr   $t9
@@ -3461,7 +3461,7 @@ glabel ClubSharpClaw_func_3090
 /* 30BC */ lw     $a0, 0x20($sp)
 /* 30C0 */ beqz   $t6, .L30E4
 /* 30C4 */ nop
-/* 30C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 30C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 30CC */ addiu  $a1, $zero, 0x104
 /* 30D0 */ addiu  $a2, $zero, 0x0
 /* 30D4 */ jalr   $t9
@@ -3522,7 +3522,7 @@ glabel ClubSharpClaw_func_3178
 /* 31A4 */ lw     $a0, 0x20($sp)
 /* 31A8 */ beqz   $t6, .L31CC
 /* 31AC */ nop
-/* 31B0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 31B0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 31B4 */ addiu  $a1, $zero, 0x105
 /* 31B8 */ addiu  $a2, $zero, 0x0
 /* 31BC */ jalr   $t9
@@ -3590,7 +3590,7 @@ glabel ClubSharpClaw_func_3260
 /* 32A8 */ swc1   $f0, 0x278($s0)
 /* 32AC */ swc1   $f0, 0x27C($s0)
 /* 32B0 */ swc1   $f4, 0x298($s0)
-/* 32B4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 32B4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 32B8 */ mfc1   $a2, $f0
 /* 32BC */ sw     $a0, 0x20($sp)
 /* 32C0 */ jalr   $t9
@@ -3601,7 +3601,7 @@ glabel ClubSharpClaw_func_3260
 /* 32D4 */ addiu  $t9, $t8, -0x4000
 /* 32D8 */ sh     $t9, 0x0($a0)
 .L32DC:
-/* 32DC */ lw     $t9, GOT_func_8002493C($gp)
+/* 32DC */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 32E0 */ lw     $a1, 0x278($s0)
 /* 32E4 */ addiu  $a2, $s0, 0x298
 /* 32E8 */ jalr   $t9
@@ -3636,7 +3636,7 @@ glabel ClubSharpClaw_func_330C
 /* 3354 */ swc1   $f0, 0x278($s0)
 /* 3358 */ swc1   $f0, 0x27C($s0)
 /* 335C */ swc1   $f4, 0x298($s0)
-/* 3360 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3360 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3364 */ mfc1   $a2, $f0
 /* 3368 */ sw     $a0, 0x20($sp)
 /* 336C */ jalr   $t9
@@ -3647,7 +3647,7 @@ glabel ClubSharpClaw_func_330C
 /* 3380 */ addiu  $t9, $t8, 0x4000
 /* 3384 */ sh     $t9, 0x0($a0)
 .L3388:
-/* 3388 */ lw     $t9, GOT_func_8002493C($gp)
+/* 3388 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 338C */ lw     $a1, 0x278($s0)
 /* 3390 */ addiu  $a2, $s0, 0x298
 /* 3394 */ jalr   $t9
@@ -3675,7 +3675,7 @@ glabel ClubSharpClaw_func_33B8
 /* 33E4 */ lw     $a0, 0x20($sp)
 /* 33E8 */ beqz   $t6, .L340C
 /* 33EC */ nop
-/* 33F0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 33F0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 33F4 */ addiu  $a1, $zero, 0x12C
 /* 33F8 */ addiu  $a2, $zero, 0x0
 /* 33FC */ jalr   $t9
@@ -3736,7 +3736,7 @@ glabel ClubSharpClaw_func_34A0
 /* 34CC */ lw     $a0, 0x20($sp)
 /* 34D0 */ beqz   $t6, .L34F4
 /* 34D4 */ nop
-/* 34D8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 34D8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 34DC */ addiu  $a1, $zero, 0x12F
 /* 34E0 */ addiu  $a2, $zero, 0x0
 /* 34E4 */ jalr   $t9
@@ -3799,7 +3799,7 @@ glabel ClubSharpClaw_func_3588
 /* 35BC */ or     $a0, $s1, $zero
 /* 35C0 */ beqz   $v0, .L35EC
 /* 35C4 */ addiu  $a1, $zero, 0x12D
-/* 35C8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 35C8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 35CC */ addiu  $a2, $zero, 0x0
 /* 35D0 */ or     $a3, $zero, $zero
 /* 35D4 */ jalr   $t9
@@ -3882,7 +3882,7 @@ glabel ClubSharpClaw_func_36C4
 /* 36F8 */ or     $a0, $s1, $zero
 /* 36FC */ beqz   $v0, .L3728
 /* 3700 */ addiu  $a1, $zero, 0x123
-/* 3704 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3704 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3708 */ addiu  $a2, $zero, 0x0
 /* 370C */ or     $a3, $zero, $zero
 /* 3710 */ jalr   $t9
@@ -3965,7 +3965,7 @@ glabel ClubSharpClaw_func_3800
 /* 3834 */ or     $a0, $s1, $zero
 /* 3838 */ beqz   $v0, .L3864
 /* 383C */ addiu  $a1, $zero, 0x12E
-/* 3840 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3840 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3844 */ addiu  $a2, $zero, 0x0
 /* 3848 */ or     $a3, $zero, $zero
 /* 384C */ jalr   $t9
@@ -4046,7 +4046,7 @@ glabel ClubSharpClaw_func_393C
 /* 3968 */ lw     $a0, 0x20($sp)
 /* 396C */ beql   $t6, $zero, .L3994
 /* 3970 */ mtc1   $zero, $f4
-/* 3974 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3974 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3978 */ addiu  $a1, $zero, 0x124
 /* 397C */ addiu  $a2, $zero, 0x0
 /* 3980 */ jalr   $t9
@@ -4104,7 +4104,7 @@ glabel ClubSharpClaw_func_3A24
 /* 3A44 */ sw     $ra, 0x2C($sp)
 /* 3A48 */ sw     $gp, 0x28($sp)
 /* 3A4C */ sw     $a2, 0x38($sp)
-/* 3A50 */ lw     $t9, GOT_func_80026128($gp)
+/* 3A50 */ lw     $t9, GOT_objSetAttack($gp)
 /* 3A54 */ or     $a0, $s1, $zero
 /* 3A58 */ addiu  $a1, $zero, 0xB
 /* 3A5C */ addiu  $a2, $zero, 0x1
@@ -4115,7 +4115,7 @@ glabel ClubSharpClaw_func_3A24
 /* 3A70 */ or     $a0, $s1, $zero
 /* 3A74 */ beqz   $t6, .L3A98
 /* 3A78 */ addiu  $a1, $zero, 0x106
-/* 3A7C */ lw     $t9, GOT_func_80023D30($gp)
+/* 3A7C */ lw     $t9, GOT_objSetAnim($gp)
 /* 3A80 */ lui    $a2, 0x3E75
 /* 3A84 */ ori    $a2, $a2, 0xC28F
 /* 3A88 */ jalr   $t9
@@ -4195,7 +4195,7 @@ glabel ClubSharpClaw_func_3B84
 /* 3BA4 */ sw     $ra, 0x2C($sp)
 /* 3BA8 */ sw     $gp, 0x28($sp)
 /* 3BAC */ sw     $a2, 0x38($sp)
-/* 3BB0 */ lw     $t9, GOT_func_80026128($gp)
+/* 3BB0 */ lw     $t9, GOT_objSetAttack($gp)
 /* 3BB4 */ or     $a0, $s1, $zero
 /* 3BB8 */ addiu  $a1, $zero, 0xA
 /* 3BBC */ addiu  $a2, $zero, 0x1
@@ -4206,7 +4206,7 @@ glabel ClubSharpClaw_func_3B84
 /* 3BD0 */ or     $a0, $s1, $zero
 /* 3BD4 */ beqz   $t6, .L3BF8
 /* 3BD8 */ nop
-/* 3BDC */ lw     $t9, GOT_func_80023D30($gp)
+/* 3BDC */ lw     $t9, GOT_objSetAnim($gp)
 /* 3BE0 */ addiu  $a1, $zero, 0x107
 /* 3BE4 */ addiu  $a2, $zero, 0x0
 /* 3BE8 */ jalr   $t9
@@ -4287,7 +4287,7 @@ glabel ClubSharpClaw_func_3CE8
 /* 3D08 */ sw     $ra, 0x2C($sp)
 /* 3D0C */ sw     $gp, 0x28($sp)
 /* 3D10 */ sw     $a2, 0x38($sp)
-/* 3D14 */ lw     $t9, GOT_func_80026128($gp)
+/* 3D14 */ lw     $t9, GOT_objSetAttack($gp)
 /* 3D18 */ or     $a0, $s1, $zero
 /* 3D1C */ addiu  $a1, $zero, 0xA
 /* 3D20 */ addiu  $a2, $zero, 0x1
@@ -4298,7 +4298,7 @@ glabel ClubSharpClaw_func_3CE8
 /* 3D34 */ or     $a0, $s1, $zero
 /* 3D38 */ beqz   $t6, .L3D5C
 /* 3D3C */ nop
-/* 3D40 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3D40 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3D44 */ addiu  $a1, $zero, 0x108
 /* 3D48 */ addiu  $a2, $zero, 0x0
 /* 3D4C */ jalr   $t9
@@ -4387,7 +4387,7 @@ glabel ClubSharpClaw_func_3E4C
 /* 3E8C */ sll    $t8, $t7, 2
 /* 3E90 */ addiu  $t9, $t9, %lo(data_70)
 /* 3E94 */ addu   $t0, $t8, $t9
-/* 3E98 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3E98 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3E9C */ lw     $a1, 0x0($t0)
 /* 3EA0 */ sw     $a0, 0x20($sp)
 /* 3EA4 */ jalr   $t9
@@ -4451,7 +4451,7 @@ glabel ClubSharpClaw_func_3F4C
 /* 3F78 */ lw     $a0, 0x20($sp)
 /* 3F7C */ beqz   $t6, .L3FA0
 /* 3F80 */ nop
-/* 3F84 */ lw     $t9, GOT_func_80023D30($gp)
+/* 3F84 */ lw     $t9, GOT_objSetAnim($gp)
 /* 3F88 */ addiu  $a1, $zero, 0x12A
 /* 3F8C */ addiu  $a2, $zero, 0x0
 /* 3F90 */ jalr   $t9
@@ -4501,7 +4501,7 @@ glabel ClubSharpClaw_func_4008
 /* 4034 */ lw     $a0, 0x20($sp)
 /* 4038 */ beqz   $t6, .L405C
 /* 403C */ nop
-/* 4040 */ lw     $t9, GOT_func_80023D30($gp)
+/* 4040 */ lw     $t9, GOT_objSetAnim($gp)
 /* 4044 */ addiu  $a1, $zero, 0x12B
 /* 4048 */ addiu  $a2, $zero, 0x0
 /* 404C */ jalr   $t9
@@ -4558,7 +4558,7 @@ glabel ClubSharpClaw_func_40C4
 /* 410C */ swc1   $f0, 0x27C($s0)
 /* 4110 */ beqz   $t7, .L4138
 /* 4114 */ swc1   $f4, 0x298($s0)
-/* 4118 */ lw     $t9, GOT_func_80023D30($gp)
+/* 4118 */ lw     $t9, GOT_objSetAnim($gp)
 /* 411C */ mfc1   $a2, $f0
 /* 4120 */ or     $a0, $s1, $zero
 /* 4124 */ addiu  $a1, $zero, 0x101
@@ -4676,7 +4676,7 @@ glabel ClubSharpClaw_func_424C
 /* 42D0 */ lw     $gp, 0x28($sp)
 /* 42D4 */ mtc1   $zero, $f0
 /* 42D8 */ lw     $a0, 0x38($sp)
-/* 42DC */ lw     $t9, GOT_func_80023D30($gp)
+/* 42DC */ lw     $t9, GOT_objSetAnim($gp)
 /* 42E0 */ mfc1   $a2, $f0
 /* 42E4 */ addiu  $a1, $zero, 0x12B
 /* 42E8 */ jalr   $t9
@@ -5150,19 +5150,19 @@ glabel ClubSharpClaw_func_48CC
 /* 4978 */ lw     $t4, 0x4C($s0)
 /* 497C */ bnez   $t4, .L4998
 /* 4980 */ nop
-/* 4984 */ lw     $t9, GOT_func_80022338($gp)
+/* 4984 */ lw     $t9, GOT_objDelete($gp)
 /* 4988 */ or     $a0, $s0, $zero
 /* 498C */ jalr   $t9
 /* 4990 */ nop
 /* 4994 */ lw     $gp, 0x18($sp)
 .L4998:
-/* 4998 */ lw     $t9, GOT_func_80023914($gp)
+/* 4998 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 499C */ jalr   $t9
 /* 49A0 */ nop
 /* 49A4 */ lw     $gp, 0x18($sp)
 /* 49A8 */ or     $a0, $v0, $zero
 /* 49AC */ lui    $a1, 0xE
-/* 49B0 */ lw     $t9, GOT_func_8003168C($gp)
+/* 49B0 */ lw     $t9, GOT_objSendMessage($gp)
 /* 49B4 */ or     $a2, $s0, $zero
 /* 49B8 */ or     $a3, $zero, $zero
 /* 49BC */ jalr   $t9
@@ -5190,7 +5190,7 @@ glabel ClubSharpClaw_func_49E4
 /* 4A08 */ beql   $t6, $zero, .L4A4C
 /* 4A0C */ or     $v0, $zero, $zero
 /* 4A10 */ sb     $zero, 0x3B4($v0)
-/* 4A14 */ lw     $t9, GOT_func_80014670($gp)
+/* 4A14 */ lw     $t9, GOT_bitTableSet($gp)
 /* 4A18 */ lh     $a0, 0x39E($v0)
 /* 4A1C */ sw     $v0, 0x24($sp)
 /* 4A20 */ jalr   $t9
@@ -5198,7 +5198,7 @@ glabel ClubSharpClaw_func_49E4
 /* 4A28 */ lw     $gp, 0x18($sp)
 /* 4A2C */ lw     $v0, 0x24($sp)
 /* 4A30 */ addiu  $a1, $zero, 0x1
-/* 4A34 */ lw     $t9, GOT_func_80014670($gp)
+/* 4A34 */ lw     $t9, GOT_bitTableSet($gp)
 /* 4A38 */ lh     $a0, 0x39C($v0)
 /* 4A3C */ jalr   $t9
 /* 4A40 */ nop
@@ -5266,7 +5266,7 @@ glabel ClubSharpClaw_func_4A5C
 /* 4B28 */ lw     $gp, 0x38($sp)
 /* 4B2C */ or     $a0, $s0, $zero
 /* 4B30 */ addiu  $a1, $s2, 0x374
-/* 4B34 */ lw     $t9, GOT_func_80009024($gp)
+/* 4B34 */ lw     $t9, GOT_voxPathUpdate($gp)
 /* 4B38 */ jalr   $t9
 /* 4B3C */ nop
 /* 4B40 */ lhu    $t0, 0x3E2($s2)
@@ -5865,7 +5865,7 @@ glabel ClubSharpClaw_func_5398
 /* 53C0 */ sw     $s1, 0x34($sp)
 /* 53C4 */ sw     $s0, 0x30($sp)
 /* 53C8 */ sw     $a2, 0x50($sp)
-/* 53CC */ lw     $t9, GOT_func_80023914($gp)
+/* 53CC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 53D0 */ lw     $s1, 0xB8($s3)
 /* 53D4 */ jalr   $t9
 /* 53D8 */ nop
@@ -5947,7 +5947,7 @@ glabel ClubSharpClaw_func_5398
 /* 5500 */ lw     $gp, 0x40($sp)
 /* 5504 */ or     $a0, $s0, $zero
 /* 5508 */ addiu  $a1, $s1, 0x374
-/* 550C */ lw     $t9, GOT_func_80009024($gp)
+/* 550C */ lw     $t9, GOT_voxPathUpdate($gp)
 /* 5510 */ jalr   $t9
 /* 5514 */ nop
 /* 5518 */ lbu    $t8, 0x25($s0)

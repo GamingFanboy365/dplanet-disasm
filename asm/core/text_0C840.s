@@ -156,7 +156,7 @@ glabel dllLoad
   .L8000BE28:
     /* CA28 8000BE28 27A4001C */  addiu      $a0, $sp, 0x1C
     /* CA2C 8000BE2C 00E02825 */  or         $a1, $a3, $zero
-    /* CA30 8000BE30 0C004A16 */  jal        func_80012858
+    /* CA30 8000BE30 0C004A16 */  jal        queueLoadDll
     /* CA34 8000BE34 97A6002E */   lhu       $a2, 0x2E($sp)
     /* CA38 8000BE38 8FAE001C */  lw         $t6, 0x1C($sp)
     /* CA3C 8000BE3C 24010001 */  addiu      $at, $zero, 0x1

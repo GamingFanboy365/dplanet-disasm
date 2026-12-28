@@ -16,24 +16,24 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80023914, 0x14
-got_import func_80021150, 0x18
-got_import func_80025F40, 0x1C
+got_import objGetPlayer, 0x14
+got_import objGetList, 0x18
+got_import objGetHit, 0x1C
 got_import gDLL_partfx, 0x20
 got_import gDLL_amsfx, 0x24
 got_import func_800267A4, 0x28
-got_import func_800013BC, 0x2C
-got_import func_80003B70, 0x30
-got_import func_80026940, 0x34
-got_import func_80026128, 0x38
+got_import camEnableShakeOffset, 0x2C
+got_import camSetShake, 0x30
+got_import objSetHitRadius, 0x34
+got_import objSetAttack, 0x38
 got_import D_8008C950, 0x3C
-got_import func_80022338, 0x40
-got_import func_8002674C, 0x44
+got_import objDelete, 0x40
+got_import objHitsOn, 0x44
 got_import sqrtf, 0x48
 got_import D_8008C958, 0x4C
-got_import func_800239C0, 0x50
-got_import func_800233F4, 0x54
-got_import func_800213EC, 0x58
+got_import objMove, 0x50
+got_import objNewPlacement, 0x54
+got_import objCreate, 0x58
 dll_gp_relocs
     .word BossDrakorAster_setup
     .word BossDrakorAster_control
@@ -116,7 +116,7 @@ glabel BossDrakorAster_control
 /* 00F4 */ lw     $t6, 0x0($s4)
 /* 00F8 */ bnel   $t6, $zero, .L118
 /* 00FC */ lw     $t7, 0x4($s4)
-/* 0100 */ lw     $t9, GOT_func_80023914($gp)
+/* 0100 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x38($sp)
@@ -125,7 +125,7 @@ glabel BossDrakorAster_control
 .L118:
 /* 0118 */ bnez   $t7, .L188
 /* 011C */ nop
-/* 0120 */ lw     $t9, GOT_func_80021150($gp)
+/* 0120 */ lw     $t9, GOT_objGetList($gp)
 /* 0124 */ addiu  $a0, $sp, 0x54
 /* 0128 */ addiu  $a1, $sp, 0x50
 /* 012C */ jalr   $t9
@@ -154,7 +154,7 @@ glabel BossDrakorAster_control
 /* 0180 */ bnez   $at, .L150
 /* 0184 */ sw     $v1, 0x54($sp)
 .L188:
-/* 0188 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0188 */ lw     $t9, GOT_objGetHit($gp)
 /* 018C */ or     $a0, $s0, $zero
 /* 0190 */ addiu  $a1, $sp, 0x74
 /* 0194 */ addiu  $a2, $sp, 0x70
@@ -308,13 +308,13 @@ glabel BossDrakorAster_control
 /* 03DC */ lh     $t6, 0x46($t5)
 /* 03E0 */ bne    $t6, $at, .L660
 /* 03E4 */ nop
-/* 03E8 */ lw     $t9, GOT_func_800013BC($gp)
+/* 03E8 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 03EC */ jalr   $t9
 /* 03F0 */ nop
 /* 03F4 */ lw     $gp, 0x38($sp)
 /* 03F8 */ lui    $at, 0x3FC0
 /* 03FC */ mtc1   $at, $f12
-/* 0400 */ lw     $t9, GOT_func_80003B70($gp)
+/* 0400 */ lw     $t9, GOT_camSetShake($gp)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ lw     $gp, 0x38($sp)
@@ -457,7 +457,7 @@ glabel BossDrakorAster_control
 /* 0620 */ sw     $v0, 0x4C($sp)
 /* 0624 */ lb     $t6, 0xAD($s0)
 /* 0628 */ lw     $t8, GOT_data($gp)
-/* 062C */ lw     $t9, GOT_func_80026940($gp)
+/* 062C */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0630 */ sll    $t7, $t6, 2
 /* 0634 */ addiu  $t8, $t8, %lo(data_0)
 /* 0638 */ addu   $t0, $t7, $t8
@@ -493,7 +493,7 @@ glabel BossDrakorAster_control
 /* 06AC */ b      .L6D0
 /* 06B0 */ lw     $gp, 0x38($sp)
 .L6B4:
-/* 06B4 */ lw     $t9, GOT_func_80026128($gp)
+/* 06B4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 06B8 */ or     $a0, $s0, $zero
 /* 06BC */ addiu  $a1, $zero, 0xA
 /* 06C0 */ addiu  $a2, $zero, 0x1
@@ -515,14 +515,14 @@ glabel BossDrakorAster_control
 /* 06FC */ andi   $t1, $t0, 0x1
 /* 0700 */ beqz   $t1, .L720
 /* 0704 */ nop
-/* 0708 */ lw     $t9, GOT_func_80022338($gp)
+/* 0708 */ lw     $t9, GOT_objDelete($gp)
 /* 070C */ or     $a0, $s0, $zero
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
 /* 0718 */ b      .L734
 /* 071C */ lw     $gp, 0x38($sp)
 .L720:
-/* 0720 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0720 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0724 */ or     $a0, $s0, $zero
 /* 0728 */ jalr   $t9
 /* 072C */ nop
@@ -593,7 +593,7 @@ glabel BossDrakorAster_control
 /* 0824 */ addu   $t0, $t7, $t8
 /* 0828 */ sh     $t0, 0x4($s0)
 /* 082C */ lwc1   $f0, 0x0($at)
-/* 0830 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0830 */ lw     $t9, GOT_objMove($gp)
 /* 0834 */ mul.s  $f4, $f10, $f0
 /* 0838 */ lwc1   $f10, 0x2C($s0)
 /* 083C */ mul.s  $f6, $f8, $f0
@@ -879,7 +879,7 @@ glabel BossDrakorAster_func_C08
 /* 0C20 */ sw     $ra, 0x24($sp)
 /* 0C24 */ sw     $gp, 0x20($sp)
 /* 0C28 */ sw     $a1, 0x34($sp)
-/* 0C2C */ lw     $t9, GOT_func_800233F4($gp)
+/* 0C2C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0C30 */ addiu  $a0, $zero, 0x24
 /* 0C34 */ addiu  $a1, $zero, 0x4DB
 /* 0C38 */ jalr   $t9
@@ -913,7 +913,7 @@ glabel BossDrakorAster_func_C08
 /* 0CA8 */ sb     $v1, 0x7($v0)
 /* 0CAC */ sub.s  $f16, $f8, $f18
 /* 0CB0 */ swc1   $f16, 0x10($v0)
-/* 0CB4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0CB4 */ lw     $t9, GOT_objCreate($gp)
 /* 0CB8 */ sw     $zero, 0x10($sp)
 /* 0CBC */ jalr   $t9
 /* 0CC0 */ nop
@@ -938,7 +938,7 @@ glabel BossDrakorAster_func_C08
 /* 0D0C */ sll    $t0, $t9, 2
 /* 0D10 */ addu   $t2, $t0, $t1
 /* 0D14 */ lwc1   $f6, 0x0($t2)
-/* 0D18 */ lw     $t9, GOT_func_80026940($gp)
+/* 0D18 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0D1C */ sw     $v0, 0x2C($sp)
 /* 0D20 */ trunc.w.s $f4, $f6
 /* 0D24 */ mfc1   $a1, $f4
@@ -948,7 +948,7 @@ glabel BossDrakorAster_func_C08
 /* 0D34 */ sra    $a1, $t4, 16
 /* 0D38 */ lw     $gp, 0x20($sp)
 /* 0D3C */ lw     $a0, 0x2C($sp)
-/* 0D40 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0D40 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0D44 */ jalr   $t9
 /* 0D48 */ nop
 /* 0D4C */ lw     $gp, 0x20($sp)

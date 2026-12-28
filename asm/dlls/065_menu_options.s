@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   menu_options_ctor
 dll_dtor   menu_options_dtor
-dll_export menu_options_func_1FC  # 0
+dll_export menuOptionsUpdate  # 0
 dll_export menu_options_func_B84  # 1
-dll_export menu_options_func_B8C  # 2
+dll_export menuOptionsDraw  # 2
 dll_header_end
 
 dll_got
@@ -19,57 +19,57 @@ got_import D_8008C950, 0x20
 got_import gDLL_picmenu, 0x24
 got_import func_80014604, 0x28
 got_import viInit, 0x2C
-got_import func_80041D20, 0x30
-got_import func_80041C6C, 0x34
+got_import trackSetDepthBuffer, 0x30
+got_import trackSetSky, 0x34
 got_import func_80014BBC, 0x38
-got_import func_800142F0, 0x3C
-got_import func_8000F404, 0x40
+got_import mainStartNewGame, 0x3C
+got_import menuRequest, 0x40
 got_import gDLL_cmdmenu, 0x44
-got_import func_8003DA40, 0x48
-got_import func_80011180, 0x4C
+got_import texFree, 0x48
+got_import joyGetStickSteps, 0x4C
 got_import gDLL_amsfx, 0x50
-got_import func_8005E080, 0x54
+got_import viSetOffset, 0x54
 got_import func_800112C4, 0x58
-got_import func_8005D6C8, 0x5C
+got_import viGetSize, 0x5C
 got_import fontSetWindowCoords, 0x60
-got_import func_8000E7D8, 0x64
+got_import fontClearWindow, 0x64
 got_import func_8003825C, 0x68
-got_import func_8000DB50, 0x6C
+got_import fontSetWindowFont, 0x6C
 got_import fontSetWindowTextColour, 0x70
-got_import func_8000E49C, 0x74
-got_import func_80010158, 0x78
-got_import func_800382AC, 0x7C
-got_import func_8000EF18, 0x80
+got_import fontAddText, 0x74
+got_import menuGetBounds, 0x78
+got_import texDrawRectRows, 0x7C
+got_import fontDrawWindow, 0x80
 got_import func_8005F6DC, 0x84
 got_import func_800112A8, 0x88
 got_import gDLL_subtitles, 0x8C
 got_import gDLL_hud, 0x90
 got_import gDLL_camcontrol, 0x94
-got_import func_80010D50, 0x98
-got_import func_80063AE0, 0x9C
+got_import joyGetPressed, 0x98
+got_import amSetSpeakers, 0x9C
 got_import gDLL_amseq, 0xA0
 got_import mmFree, 0xA4
 dll_gp_relocs
     .word menu_options_ctor
-    .word menu_options_func_1FC
-    .word menu_options_func_B8C
-    .word menu_options_func_16A4
-    .word menu_options_func_1718
-    .word menu_options_func_1898
-    .word menu_options_func_1AE4
-    .word menu_options_func_1CF4
-    .word menu_options_func_2088
-    .word menu_options_func_2438
-    .word menu_options_func_26D8
-    .word menu_options_func_2888
-    .word menu_options_func_2A1C
-    .word menu_options_func_2B50
-    .word menu_options_func_2C58
-    .word menu_options_func_2D50
-    .word menu_options_func_320C
-    .word menu_options_func_32B8
-    .word menu_options_func_3414
-    .word menu_options_func_35D0
+    .word menuOptionsUpdate
+    .word menuOptionsDraw
+    .word menuOptionsSetTexts
+    .word menuOptionsOpenMain
+    .word menuOptionsOpenDisplay
+    .word menuOptionsOpenControl
+    .word menuOptionsOpenCheats
+    .word menuOptionsOpenVideo
+    .word menuOptionsOpenAudio
+    .word menuOptionsOpenLayout
+    .word menuOptionsOpenPosition
+    .word menuOptionsMainChosen
+    .word menuOptionsDisplayChanged
+    .word menuOptionsControlChanged
+    .word menuOptionsCheatsChanged
+    .word menuOptionsVideoChanged
+    .word menuOptionsAudioChanged
+    .word menuOptionsFree
+    .word menuOptionsDrawPanel
 dll_data_relocs
     .word data_28C
     .word data_3B8
@@ -192,7 +192,7 @@ glabel menu_options_ctor
 /* 0174 */ bne    $s0, $s2, .L158
 /* 0178 */ sw     $v0, -0x4($s0)
 /* 017C */ lw     $t9, GOT_text($gp)
-/* 0180 */ addiu  $t9, $t9, %lo(menu_options_func_1718)
+/* 0180 */ addiu  $t9, $t9, %lo(menuOptionsOpenMain)
 /* 0184 */ jalr   $t9
 /* 0188 */ nop
 /* 018C */ lw     $gp, 0x20($sp)
@@ -226,8 +226,9 @@ glabel menu_options_dtor
 /* 01F4 */ jr     $ra
 /* 01F8 */ nop
 
+# Per frame: reads the list and calls the function of the open page.
 # export 0
-glabel menu_options_func_1FC
+glabel menuOptionsUpdate
 /* 01FC */ lui    $gp, 0x0
 /* 0200 */ ori    $gp, $gp, 0x0
 /* 0204 */ nop
@@ -296,17 +297,17 @@ glabel menu_options_func_1FC
 /* 02F4 */ nop
 /* 02F8 */ lw     $gp, 0x30($sp)
 /* 02FC */ lw     $t9, GOT_text($gp)
-/* 0300 */ addiu  $t9, $t9, %lo(menu_options_func_3414)
+/* 0300 */ addiu  $t9, $t9, %lo(menuOptionsFree)
 /* 0304 */ jalr   $t9
 /* 0308 */ nop
 /* 030C */ lw     $gp, 0x30($sp)
 /* 0310 */ addiu  $a0, $zero, 0x1
-/* 0314 */ lw     $t9, GOT_func_80041D20($gp)
+/* 0314 */ lw     $t9, GOT_trackSetDepthBuffer($gp)
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x30($sp)
 /* 0324 */ addiu  $a0, $zero, 0x1
-/* 0328 */ lw     $t9, GOT_func_80041C6C($gp)
+/* 0328 */ lw     $t9, GOT_trackSetSky($gp)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
 /* 0334 */ lw     $gp, 0x30($sp)
@@ -324,7 +325,7 @@ glabel menu_options_func_1FC
 /* 0360 */ lui    $a2, 0xC5D1
 /* 0364 */ ori    $a2, $a2, 0x132F
 /* 0368 */ lw     $at, GOT_ro($gp)
-/* 036C */ lw     $t9, GOT_func_800142F0($gp)
+/* 036C */ lw     $t9, GOT_mainStartNewGame($gp)
 /* 0370 */ addiu  $a3, $zero, 0x1
 /* 0374 */ lwc1   $f12, %lo(ro_20)($at)
 /* 0378 */ lw     $at, GOT_ro($gp)
@@ -332,7 +333,7 @@ glabel menu_options_func_1FC
 /* 0380 */ lwc1   $f14, %lo(ro_24)($at)
 /* 0384 */ lw     $gp, 0x30($sp)
 /* 0388 */ addiu  $a0, $zero, 0x4
-/* 038C */ lw     $t9, GOT_func_8000F404($gp)
+/* 038C */ lw     $t9, GOT_menuRequest($gp)
 /* 0390 */ jalr   $t9
 /* 0394 */ nop
 /* 0398 */ lw     $gp, 0x30($sp)
@@ -379,7 +380,7 @@ glabel menu_options_func_1FC
 /* 0428 */ lw     $t9, GOT_text($gp)
 /* 042C */ lw     $a1, 0x58($sp)
 /* 0430 */ lw     $at, GOT_bss($gp)
-/* 0434 */ addiu  $t9, $t9, %lo(menu_options_func_2A1C)
+/* 0434 */ addiu  $t9, $t9, %lo(menuOptionsMainChosen)
 /* 0438 */ or     $a0, $s0, $zero
 /* 043C */ jalr   $t9
 /* 0440 */ sb     $a1, %lo(bss_12D)($at)
@@ -396,7 +397,7 @@ glabel menu_options_func_1FC
 /* 0464 */ lw     $t9, GOT_text($gp)
 /* 0468 */ or     $a0, $s0, $zero
 /* 046C */ lw     $a1, 0x58($sp)
-/* 0470 */ addiu  $t9, $t9, %lo(menu_options_func_2B50)
+/* 0470 */ addiu  $t9, $t9, %lo(menuOptionsDisplayChanged)
 /* 0474 */ jalr   $t9
 /* 0478 */ nop
 /* 047C */ bnez   $s0, .L4F4
@@ -425,7 +426,7 @@ glabel menu_options_func_1FC
 /* 04D8 */ lw     $t7, 0x0($s1)
 /* 04DC */ lw     $t9, GOT_text($gp)
 /* 04E0 */ sb     $v0, 0x2($t7)
-/* 04E4 */ addiu  $t9, $t9, %lo(menu_options_func_1718)
+/* 04E4 */ addiu  $t9, $t9, %lo(menuOptionsOpenMain)
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
 /* 04F0 */ lw     $gp, 0x30($sp)
@@ -438,7 +439,7 @@ glabel menu_options_func_1FC
 /* 0504 */ lw     $t9, GOT_text($gp)
 /* 0508 */ or     $a0, $s0, $zero
 /* 050C */ lw     $a1, 0x58($sp)
-/* 0510 */ addiu  $t9, $t9, %lo(menu_options_func_2C58)
+/* 0510 */ addiu  $t9, $t9, %lo(menuOptionsControlChanged)
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ bnez   $s0, .L56C
@@ -457,7 +458,7 @@ glabel menu_options_func_1FC
 /* 0550 */ lw     $t9, GOT_text($gp)
 /* 0554 */ addiu  $s1, $s1, %lo(bss_148)
 /* 0558 */ lw     $t1, 0x0($s1)
-/* 055C */ addiu  $t9, $t9, %lo(menu_options_func_1718)
+/* 055C */ addiu  $t9, $t9, %lo(menuOptionsOpenMain)
 /* 0560 */ jalr   $t9
 /* 0564 */ sb     $v0, 0x3($t1)
 /* 0568 */ lw     $gp, 0x30($sp)
@@ -470,7 +471,7 @@ glabel menu_options_func_1FC
 /* 057C */ lw     $t9, GOT_text($gp)
 /* 0580 */ or     $a0, $s0, $zero
 /* 0584 */ lw     $a1, 0x58($sp)
-/* 0588 */ addiu  $t9, $t9, %lo(menu_options_func_2D50)
+/* 0588 */ addiu  $t9, $t9, %lo(menuOptionsCheatsChanged)
 /* 058C */ jalr   $t9
 /* 0590 */ nop
 /* 0594 */ bnez   $s0, .L620
@@ -505,7 +506,7 @@ glabel menu_options_func_1FC
 /* 0604 */ bne    $s0, $at, .L5AC
 /* 0608 */ lw     $gp, 0x30($sp)
 /* 060C */ lw     $t9, GOT_text($gp)
-/* 0610 */ addiu  $t9, $t9, %lo(menu_options_func_1718)
+/* 0610 */ addiu  $t9, $t9, %lo(menuOptionsOpenMain)
 /* 0614 */ jalr   $t9
 /* 0618 */ nop
 /* 061C */ lw     $gp, 0x30($sp)
@@ -518,7 +519,7 @@ glabel menu_options_func_1FC
 /* 0630 */ lw     $t9, GOT_text($gp)
 /* 0634 */ or     $a0, $s0, $zero
 /* 0638 */ lw     $a1, 0x58($sp)
-/* 063C */ addiu  $t9, $t9, %lo(menu_options_func_320C)
+/* 063C */ addiu  $t9, $t9, %lo(menuOptionsVideoChanged)
 /* 0640 */ jalr   $t9
 /* 0644 */ nop
 /* 0648 */ bnez   $s0, .L6C0
@@ -547,7 +548,7 @@ glabel menu_options_func_1FC
 /* 06A4 */ lw     $t4, 0x0($s1)
 /* 06A8 */ lw     $t9, GOT_text($gp)
 /* 06AC */ sb     $v0, 0x5($t4)
-/* 06B0 */ addiu  $t9, $t9, %lo(menu_options_func_1718)
+/* 06B0 */ addiu  $t9, $t9, %lo(menuOptionsOpenMain)
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
 /* 06BC */ lw     $gp, 0x30($sp)
@@ -560,7 +561,7 @@ glabel menu_options_func_1FC
 /* 06D0 */ lw     $t9, GOT_text($gp)
 /* 06D4 */ or     $a0, $s0, $zero
 /* 06D8 */ lw     $a1, 0x58($sp)
-/* 06DC */ addiu  $t9, $t9, %lo(menu_options_func_32B8)
+/* 06DC */ addiu  $t9, $t9, %lo(menuOptionsAudioChanged)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ bnez   $s0, .L784
@@ -598,7 +599,7 @@ glabel menu_options_func_1FC
 /* 0768 */ lw     $t4, 0x0($s1)
 /* 076C */ lw     $t9, GOT_text($gp)
 /* 0770 */ sb     $v0, 0x9($t4)
-/* 0774 */ addiu  $t9, $t9, %lo(menu_options_func_1718)
+/* 0774 */ addiu  $t9, $t9, %lo(menuOptionsOpenMain)
 /* 0778 */ jalr   $t9
 /* 077C */ nop
 /* 0780 */ lw     $gp, 0x30($sp)
@@ -617,7 +618,7 @@ glabel menu_options_func_1FC
 /* 07AC */ bnez   $s0, .L7C8
 /* 07B0 */ lw     $gp, 0x30($sp)
 /* 07B4 */ lw     $t9, GOT_text($gp)
-/* 07B8 */ addiu  $t9, $t9, %lo(menu_options_func_1718)
+/* 07B8 */ addiu  $t9, $t9, %lo(menuOptionsOpenMain)
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
 /* 07C4 */ lw     $gp, 0x30($sp)
@@ -631,7 +632,7 @@ glabel menu_options_func_1FC
 /* 07DC */ beq    $s0, $at, .L834
 /* 07E0 */ nop
 /* 07E4 */ lw     $s0, GOT_bss($gp)
-/* 07E8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 07E8 */ lw     $t9, GOT_texFree($gp)
 /* 07EC */ addiu  $s0, $s0, %lo(bss_118)
 /* 07F0 */ jalr   $t9
 /* 07F4 */ lw     $a0, 0x0($s0)
@@ -644,7 +645,7 @@ glabel menu_options_func_1FC
 /* 0810 */ sw     $v0, 0x0($s0)
 /* 0814 */ addiu  $a0, $zero, 0x1
 /* 0818 */ lw     $t9, GOT_text($gp)
-/* 081C */ addiu  $t9, $t9, %lo(menu_options_func_1AE4)
+/* 081C */ addiu  $t9, $t9, %lo(menuOptionsOpenControl)
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
 /* 0828 */ lw     $gp, 0x30($sp)
@@ -654,7 +655,7 @@ glabel menu_options_func_1FC
 /* 0834 */ b      .LABC
 /* 0838 */ lw     $s2, GOT_gDLL_cmdmenu($gp)
 .L83C:
-/* 083C */ lw     $t9, GOT_func_80011180($gp)
+/* 083C */ lw     $t9, GOT_joyGetStickSteps($gp)
 /* 0840 */ or     $a0, $zero, $zero
 /* 0844 */ addiu  $a1, $sp, 0x53
 /* 0848 */ jalr   $t9
@@ -795,7 +796,7 @@ glabel menu_options_func_1FC
 /* 0A4C */ addiu  $at, $zero, -0x1
 /* 0A50 */ lw     $v1, 0x0($s1)
 .LA54:
-/* 0A54 */ lw     $t9, GOT_func_8005E080($gp)
+/* 0A54 */ lw     $t9, GOT_viSetOffset($gp)
 /* 0A58 */ addiu  $a0, $zero, 0x1
 /* 0A5C */ lb     $a1, 0xB($v1)
 /* 0A60 */ jalr   $t9
@@ -811,7 +812,7 @@ glabel menu_options_func_1FC
 /* 0A84 */ lw     $gp, 0x30($sp)
 /* 0A88 */ addiu  $a0, $zero, 0x2
 /* 0A8C */ lw     $t9, GOT_text($gp)
-/* 0A90 */ addiu  $t9, $t9, %lo(menu_options_func_2088)
+/* 0A90 */ addiu  $t9, $t9, %lo(menuOptionsOpenVideo)
 /* 0A94 */ jalr   $t9
 /* 0A98 */ nop
 /* 0A9C */ lw     $gp, 0x30($sp)
@@ -886,8 +887,9 @@ glabel menu_options_func_B84
 /* 0B84 */ jr     $ra
 /* 0B88 */ nop
 
+# Draws the open page.
 # export 2
-glabel menu_options_func_B8C
+glabel menuOptionsDraw
 /* 0B8C */ lui    $gp, 0x0
 /* 0B90 */ ori    $gp, $gp, 0x0
 /* 0B94 */ nop
@@ -919,12 +921,12 @@ glabel menu_options_func_B8C
 /* 0BFC */ bnel   $at, $zero, .L1684
 /* 0C00 */ lw     $ra, 0x44($sp)
 .LC04:
-/* 0C04 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0C04 */ lw     $t9, GOT_viGetSize($gp)
 /* 0C08 */ jalr   $t9
 /* 0C0C */ nop
 /* 0C10 */ lw     $gp, 0x40($sp)
 /* 0C14 */ or     $s1, $v0, $zero
-/* 0C18 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0C18 */ lw     $t9, GOT_viGetSize($gp)
 /* 0C1C */ jalr   $t9
 /* 0C20 */ nop
 /* 0C24 */ lw     $gp, 0x40($sp)
@@ -938,7 +940,7 @@ glabel menu_options_func_B8C
 /* 0C44 */ andi   $a3, $s1, 0xFFFF
 /* 0C48 */ lw     $gp, 0x40($sp)
 /* 0C4C */ addiu  $a0, $zero, 0x1
-/* 0C50 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0C50 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 0C54 */ jalr   $t9
 /* 0C58 */ nop
 /* 0C5C */ lb     $v0, 0x0($s2)
@@ -1017,7 +1019,7 @@ glabel menu_options_func_B8C
 /* 0D80 */ lw     $gp, 0x40($sp)
 /* 0D84 */ addiu  $a0, $zero, 0x1
 /* 0D88 */ addiu  $a1, $zero, 0x4
-/* 0D8C */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0D8C */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0D90 */ jalr   $t9
 /* 0D94 */ nop
 /* 0D98 */ lw     $gp, 0x40($sp)
@@ -1039,7 +1041,7 @@ glabel menu_options_func_B8C
 /* 0DD8 */ lw     $gp, 0x40($sp)
 /* 0DDC */ addiu  $t4, $zero, 0x1
 /* 0DE0 */ addiu  $t5, $zero, 0x4
-/* 0DE4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0DE4 */ lw     $t9, GOT_fontAddText($gp)
 /* 0DE8 */ lw     $a3, GOT_data($gp)
 /* 0DEC */ sw     $t5, 0x14($sp)
 /* 0DF0 */ sw     $t4, 0x10($sp)
@@ -1051,7 +1053,7 @@ glabel menu_options_func_B8C
 /* 0E08 */ lw     $gp, 0x40($sp)
 /* 0E0C */ addiu  $t6, $zero, 0x1
 /* 0E10 */ addiu  $t7, $zero, 0x4
-/* 0E14 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0E14 */ lw     $t9, GOT_fontAddText($gp)
 /* 0E18 */ lw     $a3, GOT_data($gp)
 /* 0E1C */ sw     $t7, 0x14($sp)
 /* 0E20 */ sw     $t6, 0x10($sp)
@@ -1063,7 +1065,7 @@ glabel menu_options_func_B8C
 /* 0E38 */ lw     $gp, 0x40($sp)
 /* 0E3C */ addiu  $t8, $zero, 0x1
 /* 0E40 */ sw     $t8, 0x10($sp)
-/* 0E44 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0E44 */ lw     $t9, GOT_fontAddText($gp)
 /* 0E48 */ lw     $a3, GOT_data($gp)
 /* 0E4C */ addiu  $a0, $zero, 0x1
 /* 0E50 */ addiu  $a1, $zero, 0x30
@@ -1074,7 +1076,7 @@ glabel menu_options_func_B8C
 /* 0E64 */ lw     $gp, 0x40($sp)
 /* 0E68 */ addiu  $t0, $zero, 0x1
 /* 0E6C */ sw     $t0, 0x10($sp)
-/* 0E70 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0E70 */ lw     $t9, GOT_fontAddText($gp)
 /* 0E74 */ lw     $a3, GOT_data($gp)
 /* 0E78 */ addiu  $a0, $zero, 0x1
 /* 0E7C */ addiu  $a1, $zero, 0x242
@@ -1105,7 +1107,7 @@ glabel menu_options_func_B8C
 /* 0EDC */ lw     $gp, 0x40($sp)
 /* 0EE0 */ addiu  $a0, $zero, 0x1
 /* 0EE4 */ or     $a1, $zero, $zero
-/* 0EE8 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0EE8 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0EEC */ jalr   $t9
 /* 0EF0 */ nop
 /* 0EF4 */ lw     $gp, 0x40($sp)
@@ -1131,7 +1133,7 @@ glabel menu_options_func_B8C
 /* 0F40 */ lw     $gp, 0x40($sp)
 /* 0F44 */ addiu  $t7, $zero, 0x1
 /* 0F48 */ lw     $t5, 0x8($t4)
-/* 0F4C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0F4C */ lw     $t9, GOT_fontAddText($gp)
 /* 0F50 */ addiu  $a0, $zero, 0x1
 /* 0F54 */ addu   $t6, $t5, $s2
 /* 0F58 */ lw     $a3, 0x0($t6)
@@ -1160,7 +1162,7 @@ glabel menu_options_func_B8C
 /* 0FB4 */ addu   $t3, $t2, $s2
 /* 0FB8 */ lw     $a3, 0x0($t3)
 /* 0FBC */ sw     $t9, 0x10($sp)
-/* 0FC0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0FC0 */ lw     $t9, GOT_fontAddText($gp)
 /* 0FC4 */ sw     $zero, 0x14($sp)
 /* 0FC8 */ addiu  $a0, $zero, 0x1
 /* 0FCC */ addiu  $a1, $a1, -0x1
@@ -1172,7 +1174,7 @@ glabel menu_options_func_B8C
 /* 0FE4 */ addiu  $s2, $s2, 0x4
 /* 0FE8 */ bnez   $at, .LF14
 /* 0FEC */ addiu  $s1, $s1, 0x4
-/* 0FF0 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0FF0 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0FF4 */ addiu  $a0, $zero, 0x1
 /* 0FF8 */ addiu  $a1, $zero, 0x1
 /* 0FFC */ jalr   $t9
@@ -1201,7 +1203,7 @@ glabel menu_options_func_B8C
 /* 1054 */ lw     $gp, 0x40($sp)
 /* 1058 */ addiu  $t0, $zero, 0x1
 /* 105C */ lw     $t7, 0x8($t6)
-/* 1060 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 1060 */ lw     $t9, GOT_fontAddText($gp)
 /* 1064 */ addiu  $a0, $zero, 0x1
 /* 1068 */ addu   $t8, $t7, $s2
 /* 106C */ lw     $a3, 0x0($t8)
@@ -1228,7 +1230,7 @@ glabel menu_options_func_B8C
 /* 10C0 */ lh     $a2, 0x2($s0)
 /* 10C4 */ addiu  $t5, $zero, 0x2
 /* 10C8 */ addu   $t4, $t9, $s2
-/* 10CC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 10CC */ lw     $t9, GOT_fontAddText($gp)
 /* 10D0 */ lw     $a3, 0x0($t4)
 /* 10D4 */ sw     $zero, 0x14($sp)
 /* 10D8 */ sw     $t5, 0x10($sp)
@@ -1268,7 +1270,7 @@ glabel menu_options_func_B8C
 /* 1158 */ lw     $gp, 0x40($sp)
 /* 115C */ addiu  $a0, $zero, 0x1
 /* 1160 */ addiu  $a1, $zero, 0x4
-/* 1164 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 1164 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 1168 */ jalr   $t9
 /* 116C */ nop
 /* 1170 */ lw     $gp, 0x40($sp)
@@ -1293,7 +1295,7 @@ glabel menu_options_func_B8C
 /* 11BC */ lw     $t2, 0x8($t1)
 /* 11C0 */ lw     $a3, 0x4($t2)
 /* 11C4 */ sw     $t9, 0x14($sp)
-/* 11C8 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 11C8 */ lw     $t9, GOT_fontAddText($gp)
 /* 11CC */ sw     $t3, 0x10($sp)
 /* 11D0 */ jalr   $t9
 /* 11D4 */ nop
@@ -1312,7 +1314,7 @@ glabel menu_options_func_B8C
 /* 1208 */ lw     $gp, 0x40($sp)
 /* 120C */ addiu  $t8, $zero, 0x2
 /* 1210 */ lw     $t7, 0x8($t6)
-/* 1214 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 1214 */ lw     $t9, GOT_fontAddText($gp)
 /* 1218 */ addiu  $t0, $zero, 0x1
 /* 121C */ lw     $a3, 0x4($t7)
 /* 1220 */ sw     $t0, 0x14($sp)
@@ -1341,7 +1343,7 @@ glabel menu_options_func_B8C
 /* 127C */ sll    $t5, $t4, 2
 /* 1280 */ addiu  $t7, $zero, 0x1
 /* 1284 */ addu   $t6, $t9, $t5
-/* 1288 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 1288 */ lw     $t9, GOT_fontAddText($gp)
 /* 128C */ lw     $a3, 0x0($t6)
 /* 1290 */ sw     $zero, 0x14($sp)
 /* 1294 */ sw     $t7, 0x10($sp)
@@ -1368,7 +1370,7 @@ glabel menu_options_func_B8C
 /* 12E8 */ addiu  $t5, $zero, 0x2
 /* 12EC */ addu   $t9, $t2, $t4
 /* 12F0 */ lw     $a3, 0x0($t9)
-/* 12F4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 12F4 */ lw     $t9, GOT_fontAddText($gp)
 /* 12F8 */ sw     $zero, 0x14($sp)
 /* 12FC */ sw     $t5, 0x10($sp)
 /* 1300 */ addiu  $a0, $zero, 0x1
@@ -1380,7 +1382,7 @@ glabel menu_options_func_B8C
 /* 1314 */ lb     $t6, 0xA($s0)
 /* 1318 */ beql   $s3, $t6, .L1414
 /* 131C */ lb     $t5, 0x9($s0)
-/* 1320 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 1320 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 1324 */ addiu  $a0, $zero, 0x1
 /* 1328 */ or     $a1, $zero, $zero
 /* 132C */ jalr   $t9
@@ -1405,7 +1407,7 @@ glabel menu_options_func_B8C
 /* 1378 */ addu   $t4, $t1, $t2
 /* 137C */ lw     $a3, 0x0($t4)
 /* 1380 */ sw     $t9, 0x10($sp)
-/* 1384 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 1384 */ lw     $t9, GOT_fontAddText($gp)
 /* 1388 */ addiu  $t5, $zero, 0x4
 /* 138C */ sw     $t5, 0x14($sp)
 /* 1390 */ addiu  $a0, $zero, 0x1
@@ -1432,7 +1434,7 @@ glabel menu_options_func_B8C
 /* 13E4 */ addu   $t2, $t0, $t1
 /* 13E8 */ lw     $a3, 0x0($t2)
 /* 13EC */ sw     $t9, 0x14($sp)
-/* 13F0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 13F0 */ lw     $t9, GOT_fontAddText($gp)
 /* 13F4 */ addiu  $t4, $zero, 0x2
 /* 13F8 */ sw     $t4, 0x10($sp)
 /* 13FC */ addiu  $a0, $zero, 0x1
@@ -1449,13 +1451,13 @@ glabel menu_options_func_B8C
 /* 1424 */ lw     $t9, GOT_text($gp)
 /* 1428 */ addiu  $t6, $zero, 0x1E0
 /* 142C */ sw     $t6, 0x10($sp)
-/* 1430 */ addiu  $t9, $t9, %lo(menu_options_func_35D0)
+/* 1430 */ addiu  $t9, $t9, %lo(menuOptionsDrawPanel)
 /* 1434 */ jalr   $t9
 /* 1438 */ or     $a3, $zero, $zero
 /* 143C */ b      .L15C4
 /* 1440 */ lw     $gp, 0x40($sp)
 .L1444:
-/* 1444 */ lw     $t9, GOT_func_80010158($gp)
+/* 1444 */ lw     $t9, GOT_menuGetBounds($gp)
 /* 1448 */ addiu  $a1, $sp, 0x70
 /* 144C */ addiu  $a2, $sp, 0x7C
 /* 1450 */ jalr   $t9
@@ -1463,7 +1465,7 @@ glabel menu_options_func_B8C
 /* 1458 */ lw     $gp, 0x40($sp)
 /* 145C */ lw     $t7, 0x7C($sp)
 /* 1460 */ lw     $t8, 0x78($sp)
-/* 1464 */ lw     $t9, GOT_func_800382AC($gp)
+/* 1464 */ lw     $t9, GOT_texDrawRectRows($gp)
 /* 1468 */ lw     $a1, GOT_bss($gp)
 /* 146C */ addiu  $t3, $zero, 0xFF
 /* 1470 */ addiu  $t0, $zero, 0x2
@@ -1484,7 +1486,7 @@ glabel menu_options_func_B8C
 /* 14AC */ lw     $t9, GOT_text($gp)
 /* 14B0 */ lw     $t2, 0x78($sp)
 /* 14B4 */ addiu  $a1, $zero, 0x38
-/* 14B8 */ addiu  $t9, $t9, %lo(menu_options_func_35D0)
+/* 14B8 */ addiu  $t9, $t9, %lo(menuOptionsDrawPanel)
 /* 14BC */ addiu  $a2, $zero, 0xDC
 /* 14C0 */ lw     $a3, 0x7C($sp)
 /* 14C4 */ jalr   $t9
@@ -1497,7 +1499,7 @@ glabel menu_options_func_B8C
 /* 14DC */ slti   $at, $t9, 0x64
 /* 14E0 */ beqz   $at, .L15C4
 /* 14E4 */ nop
-/* 14E8 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 14E8 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 14EC */ addiu  $a0, $zero, 0x1
 /* 14F0 */ addiu  $a1, $zero, 0x4
 /* 14F4 */ jalr   $t9
@@ -1516,7 +1518,7 @@ glabel menu_options_func_B8C
 /* 1528 */ addiu  $t8, $zero, 0x1
 /* 152C */ addiu  $t3, $zero, 0x1
 /* 1530 */ lw     $s1, GOT_data($gp)
-/* 1534 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 1534 */ lw     $t9, GOT_fontAddText($gp)
 /* 1538 */ addiu  $a0, $zero, 0x1
 /* 153C */ addiu  $s1, $s1, %lo(data_794)
 /* 1540 */ lw     $t6, 0x0($s1)
@@ -1546,7 +1548,7 @@ glabel menu_options_func_B8C
 /* 15A0 */ addiu  $a0, $zero, 0x1
 /* 15A4 */ lw     $a3, 0x4($t4)
 /* 15A8 */ sw     $t9, 0x10($sp)
-/* 15AC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 15AC */ lw     $t9, GOT_fontAddText($gp)
 /* 15B0 */ sw     $t5, 0x14($sp)
 /* 15B4 */ addiu  $a1, $zero, 0x233
 /* 15B8 */ jalr   $t9
@@ -1590,7 +1592,7 @@ glabel menu_options_func_B8C
 /* 1640 */ lw     $gp, 0x40($sp)
 /* 1644 */ lw     $a0, 0x88($sp)
 /* 1648 */ or     $a1, $zero, $zero
-/* 164C */ lw     $t9, GOT_func_8000EF18($gp)
+/* 164C */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 1650 */ or     $a2, $zero, $zero
 /* 1654 */ addiu  $a3, $zero, 0x1
 /* 1658 */ jalr   $t9
@@ -1614,7 +1616,8 @@ glabel menu_options_func_B8C
 /* 169C */ jr     $ra
 /* 16A0 */ addiu  $sp, $sp, 0x88
 
-glabel menu_options_func_16A4
+# Texts of a page.
+glabel menuOptionsSetTexts
 /* 16A4 */ lui    $gp, 0x0
 /* 16A8 */ ori    $gp, $gp, 0x0
 /* 16AC */ nop
@@ -1647,7 +1650,8 @@ glabel menu_options_func_16A4
 /* 1710 */ jr     $ra
 /* 1714 */ nop
 
-glabel menu_options_func_1718
+# Page 0: list of pages.
+glabel menuOptionsOpenMain
 /* 1718 */ lui    $gp, 0x0
 /* 171C */ ori    $gp, $gp, 0x0
 /* 1720 */ nop
@@ -1678,7 +1682,7 @@ glabel menu_options_func_1718
 /* 1780 */ sll    $t1, $t0, 4
 /* 1784 */ addiu  $t2, $t2, %lo(data_704)
 /* 1788 */ addu   $s0, $t1, $t2
-/* 178C */ addiu  $t9, $t9, %lo(menu_options_func_16A4)
+/* 178C */ addiu  $t9, $t9, %lo(menuOptionsSetTexts)
 /* 1790 */ jalr   $t9
 /* 1794 */ or     $a0, $s0, $zero
 /* 1798 */ lbu    $t3, 0xC($s0)
@@ -1749,7 +1753,8 @@ glabel menu_options_func_1718
 /* 1890 */ jr     $ra
 /* 1894 */ addiu  $sp, $sp, 0x48
 
-glabel menu_options_func_1898
+# Page 3, DISPLAY: subtitles and instruments.
+glabel menuOptionsOpenDisplay
 /* 1898 */ lui    $gp, 0x0
 /* 189C */ ori    $gp, $gp, 0x0
 /* 18A0 */ nop
@@ -1781,7 +1786,7 @@ glabel menu_options_func_1898
 /* 1904 */ sll    $t3, $t2, 4
 /* 1908 */ addiu  $t4, $t4, %lo(data_704)
 /* 190C */ addu   $s0, $t3, $t4
-/* 1910 */ addiu  $t9, $t9, %lo(menu_options_func_16A4)
+/* 1910 */ addiu  $t9, $t9, %lo(menuOptionsSetTexts)
 /* 1914 */ jalr   $t9
 /* 1918 */ or     $a0, $s0, $zero
 /* 191C */ lbu    $t5, 0xC($s0)
@@ -1899,7 +1904,8 @@ glabel menu_options_func_1898
 /* 1ADC */ jr     $ra
 /* 1AE0 */ addiu  $sp, $sp, 0x40
 
-glabel menu_options_func_1AE4
+# Page 4, CONTROL: Z button by tap or hold, and VIEW LAYOUT.
+glabel menuOptionsOpenControl
 /* 1AE4 */ lui    $gp, 0x0
 /* 1AE8 */ ori    $gp, $gp, 0x0
 /* 1AEC */ nop
@@ -1932,7 +1938,7 @@ glabel menu_options_func_1AE4
 /* 1B54 */ sll    $t2, $t1, 4
 /* 1B58 */ addiu  $t3, $t3, %lo(data_704)
 /* 1B5C */ addu   $s0, $t2, $t3
-/* 1B60 */ addiu  $t9, $t9, %lo(menu_options_func_16A4)
+/* 1B60 */ addiu  $t9, $t9, %lo(menuOptionsSetTexts)
 /* 1B64 */ jalr   $t9
 /* 1B68 */ or     $a0, $s0, $zero
 /* 1B6C */ lbu    $t4, 0xC($s0)
@@ -2035,7 +2041,8 @@ glabel menu_options_func_1AE4
 /* 1CEC */ jr     $ra
 /* 1CF0 */ addiu  $sp, $sp, 0x40
 
-glabel menu_options_func_1CF4
+# Page 5, CHEATS: four cheats at a time (text 502).
+glabel menuOptionsOpenCheats
 /* 1CF4 */ lui    $gp, 0x0
 /* 1CF8 */ ori    $gp, $gp, 0x0
 /* 1CFC */ nop
@@ -2272,7 +2279,8 @@ glabel menu_options_func_1CF4
 /* 2080 */ jr     $ra
 /* 2084 */ addiu  $sp, $sp, 0x60
 
-glabel menu_options_func_2088
+# Page 1, VIDEO: screen size, ratio and screen position.
+glabel menuOptionsOpenVideo
 /* 2088 */ lui    $gp, 0x0
 /* 208C */ ori    $gp, $gp, 0x0
 /* 2090 */ nop
@@ -2313,7 +2321,7 @@ glabel menu_options_func_2088
 /* 2118 */ sll    $t6, $t5, 4
 /* 211C */ addiu  $t7, $t7, %lo(data_704)
 /* 2120 */ addu   $s0, $t6, $t7
-/* 2124 */ addiu  $t9, $t9, %lo(menu_options_func_16A4)
+/* 2124 */ addiu  $t9, $t9, %lo(menuOptionsSetTexts)
 /* 2128 */ jalr   $t9
 /* 212C */ or     $a0, $s0, $zero
 /* 2130 */ lbu    $t8, 0xC($s0)
@@ -2515,7 +2523,8 @@ glabel menu_options_func_2088
 /* 2430 */ jr     $ra
 /* 2434 */ addiu  $sp, $sp, 0x48
 
-glabel menu_options_func_2438
+# Page 2, AUDIO: kind of speakers, music and effects volume.
+glabel menuOptionsOpenAudio
 /* 2438 */ lui    $gp, 0x0
 /* 243C */ ori    $gp, $gp, 0x0
 /* 2440 */ nop
@@ -2547,7 +2556,7 @@ glabel menu_options_func_2438
 /* 24A4 */ sll    $t2, $t1, 4
 /* 24A8 */ addiu  $t3, $t3, %lo(data_704)
 /* 24AC */ addu   $s0, $t2, $t3
-/* 24B0 */ addiu  $t9, $t9, %lo(menu_options_func_16A4)
+/* 24B0 */ addiu  $t9, $t9, %lo(menuOptionsSetTexts)
 /* 24B4 */ jalr   $t9
 /* 24B8 */ or     $a0, $s0, $zero
 /* 24BC */ lbu    $t4, 0xC($s0)
@@ -2686,7 +2695,8 @@ glabel menu_options_func_2438
 /* 26D0 */ jr     $ra
 /* 26D4 */ addiu  $sp, $sp, 0x40
 
-glabel menu_options_func_26D8
+# Page 7: picture of the controller with labels (text 501).
+glabel menuOptionsOpenLayout
 /* 26D8 */ lui    $gp, 0x0
 /* 26DC */ ori    $gp, $gp, 0x0
 /* 26E0 */ nop
@@ -2718,7 +2728,7 @@ glabel menu_options_func_26D8
 /* 2744 */ sll    $t2, $t1, 4
 /* 2748 */ addiu  $t3, $t3, %lo(data_704)
 /* 274C */ addu   $s0, $t2, $t3
-/* 2750 */ addiu  $t9, $t9, %lo(menu_options_func_16A4)
+/* 2750 */ addiu  $t9, $t9, %lo(menuOptionsSetTexts)
 /* 2754 */ jalr   $t9
 /* 2758 */ or     $a0, $s0, $zero
 /* 275C */ lbu    $t4, 0xC($s0)
@@ -2777,7 +2787,7 @@ glabel menu_options_func_26D8
 /* 2828 */ sw     $zero, -0x4($s0)
 .L282C:
 /* 282C */ lw     $s0, GOT_bss($gp)
-/* 2830 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 2830 */ lw     $t9, GOT_texFree($gp)
 /* 2834 */ addiu  $s0, $s0, %lo(bss_118)
 /* 2838 */ jalr   $t9
 /* 283C */ lw     $a0, 0x0($s0)
@@ -2800,7 +2810,8 @@ glabel menu_options_func_26D8
 /* 2880 */ jr     $ra
 /* 2884 */ addiu  $sp, $sp, 0x48
 
-glabel menu_options_func_2888
+# Page 8: move the picture on the television.
+glabel menuOptionsOpenPosition
 /* 2888 */ lui    $gp, 0x0
 /* 288C */ ori    $gp, $gp, 0x0
 /* 2890 */ nop
@@ -2832,7 +2843,7 @@ glabel menu_options_func_2888
 /* 28F4 */ sll    $t2, $t1, 4
 /* 28F8 */ addiu  $t3, $t3, %lo(data_704)
 /* 28FC */ addu   $s0, $t2, $t3
-/* 2900 */ addiu  $t9, $t9, %lo(menu_options_func_16A4)
+/* 2900 */ addiu  $t9, $t9, %lo(menuOptionsSetTexts)
 /* 2904 */ jalr   $t9
 /* 2908 */ or     $a0, $s0, $zero
 /* 290C */ lbu    $t4, 0xC($s0)
@@ -2907,7 +2918,8 @@ glabel menu_options_func_2888
 /* 2A14 */ jr     $ra
 /* 2A18 */ addiu  $sp, $sp, 0x48
 
-glabel menu_options_func_2A1C
+# Answer on page 0: opens the page.
+glabel menuOptionsMainChosen
 /* 2A1C */ lui    $gp, 0x0
 /* 2A20 */ ori    $gp, $gp, 0x0
 /* 2A24 */ nop
@@ -2928,7 +2940,7 @@ glabel menu_options_func_2A1C
 /* 2A60 */ nop
 .L2A64:
 /* 2A64 */ lw     $t9, GOT_text($gp)
-/* 2A68 */ addiu  $t9, $t9, %lo(menu_options_func_1898)
+/* 2A68 */ addiu  $t9, $t9, %lo(menuOptionsOpenDisplay)
 /* 2A6C */ jalr   $t9
 /* 2A70 */ nop
 /* 2A74 */ lw     $gp, 0x18($sp)
@@ -2937,7 +2949,7 @@ glabel menu_options_func_2A1C
 .L2A80:
 /* 2A80 */ lw     $t9, GOT_text($gp)
 /* 2A84 */ or     $a0, $zero, $zero
-/* 2A88 */ addiu  $t9, $t9, %lo(menu_options_func_1AE4)
+/* 2A88 */ addiu  $t9, $t9, %lo(menuOptionsOpenControl)
 /* 2A8C */ jalr   $t9
 /* 2A90 */ nop
 /* 2A94 */ lw     $gp, 0x18($sp)
@@ -2945,7 +2957,7 @@ glabel menu_options_func_2A1C
 /* 2A9C */ addiu  $v0, $zero, 0x1
 .L2AA0:
 /* 2AA0 */ lw     $t9, GOT_text($gp)
-/* 2AA4 */ addiu  $t9, $t9, %lo(menu_options_func_1CF4)
+/* 2AA4 */ addiu  $t9, $t9, %lo(menuOptionsOpenCheats)
 /* 2AA8 */ jalr   $t9
 /* 2AAC */ nop
 /* 2AB0 */ lw     $gp, 0x18($sp)
@@ -2954,7 +2966,7 @@ glabel menu_options_func_2A1C
 .L2ABC:
 /* 2ABC */ lw     $t9, GOT_text($gp)
 /* 2AC0 */ or     $a0, $zero, $zero
-/* 2AC4 */ addiu  $t9, $t9, %lo(menu_options_func_2088)
+/* 2AC4 */ addiu  $t9, $t9, %lo(menuOptionsOpenVideo)
 /* 2AC8 */ jalr   $t9
 /* 2ACC */ nop
 /* 2AD0 */ lw     $gp, 0x18($sp)
@@ -2962,7 +2974,7 @@ glabel menu_options_func_2A1C
 /* 2AD8 */ addiu  $v0, $zero, 0x1
 .L2ADC:
 /* 2ADC */ lw     $t9, GOT_text($gp)
-/* 2AE0 */ addiu  $t9, $t9, %lo(menu_options_func_2438)
+/* 2AE0 */ addiu  $t9, $t9, %lo(menuOptionsOpenAudio)
 /* 2AE4 */ jalr   $t9
 /* 2AE8 */ nop
 /* 2AEC */ lw     $gp, 0x18($sp)
@@ -2993,7 +3005,8 @@ glabel menu_options_func_2A1C
 /* 2B48 */ jr     $ra
 /* 2B4C */ nop
 
-glabel menu_options_func_2B50
+# Answer on page 3.
+glabel menuOptionsDisplayChanged
 /* 2B50 */ lui    $gp, 0x0
 /* 2B54 */ ori    $gp, $gp, 0x0
 /* 2B58 */ nop
@@ -3065,7 +3078,8 @@ glabel menu_options_func_2B50
 /* 2C50 */ jr     $ra
 /* 2C54 */ nop
 
-glabel menu_options_func_2C58
+# Answer on page 4.
+glabel menuOptionsControlChanged
 /* 2C58 */ lui    $gp, 0x0
 /* 2C5C */ ori    $gp, $gp, 0x0
 /* 2C60 */ nop
@@ -3121,7 +3135,7 @@ glabel menu_options_func_2C58
 /* 2D24 */ lw     $t6, GOT_bss($gp)
 /* 2D28 */ lw     $t9, GOT_text($gp)
 /* 2D2C */ lw     $t6, %lo(bss_148)($t6)
-/* 2D30 */ addiu  $t9, $t9, %lo(menu_options_func_26D8)
+/* 2D30 */ addiu  $t9, $t9, %lo(menuOptionsOpenLayout)
 /* 2D34 */ jalr   $t9
 /* 2D38 */ sb     $v0, 0x3($t6)
 /* 2D3C */ lw     $gp, 0x18($sp)
@@ -3132,7 +3146,8 @@ glabel menu_options_func_2C58
 /* 2D48 */ jr     $ra
 /* 2D4C */ nop
 
-glabel menu_options_func_2D50
+# Answer on page 5.
+glabel menuOptionsCheatsChanged
 /* 2D50 */ lui    $gp, 0x0
 /* 2D54 */ ori    $gp, $gp, 0x0
 /* 2D58 */ nop
@@ -3150,7 +3165,7 @@ glabel menu_options_func_2D50
 /* 2D88 */ sw     $s4, 0x24($sp)
 /* 2D8C */ sw     $s3, 0x20($sp)
 /* 2D90 */ sw     $s2, 0x1C($sp)
-/* 2D94 */ lw     $t9, GOT_func_80010D50($gp)
+/* 2D94 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 2D98 */ or     $a0, $zero, $zero
 /* 2D9C */ jalr   $t9
 /* 2DA0 */ nop
@@ -3452,7 +3467,8 @@ glabel menu_options_func_2D50
 /* 3204 */ jr     $ra
 /* 3208 */ addiu  $sp, $sp, 0x40
 
-glabel menu_options_func_320C
+# Answer on page 1.
+glabel menuOptionsVideoChanged
 /* 320C */ lui    $gp, 0x0
 /* 3210 */ ori    $gp, $gp, 0x0
 /* 3214 */ nop
@@ -3488,7 +3504,7 @@ glabel menu_options_func_320C
 /* 328C */ lw     $t2, GOT_bss($gp)
 /* 3290 */ lw     $t9, GOT_text($gp)
 /* 3294 */ lw     $t2, %lo(bss_148)($t2)
-/* 3298 */ addiu  $t9, $t9, %lo(menu_options_func_2888)
+/* 3298 */ addiu  $t9, $t9, %lo(menuOptionsOpenPosition)
 /* 329C */ jalr   $t9
 /* 32A0 */ sb     $v0, 0x5($t2)
 /* 32A4 */ lw     $gp, 0x18($sp)
@@ -3499,7 +3515,8 @@ glabel menu_options_func_320C
 /* 32B0 */ jr     $ra
 /* 32B4 */ nop
 
-glabel menu_options_func_32B8
+# Answer on page 2: speakers, music and effects volume.
+glabel menuOptionsAudioChanged
 /* 32B8 */ lui    $gp, 0x0
 /* 32BC */ ori    $gp, $gp, 0x0
 /* 32C0 */ nop
@@ -3542,7 +3559,7 @@ glabel menu_options_func_32B8
 /* 3350 */ nop
 /* 3354 */ lw     $gp, 0x18($sp)
 /* 3358 */ lw     $t2, GOT_data($gp)
-/* 335C */ lw     $t9, GOT_func_80063AE0($gp)
+/* 335C */ lw     $t9, GOT_amSetSpeakers($gp)
 /* 3360 */ addiu  $t2, $t2, %lo(data_88C)
 /* 3364 */ addu   $t3, $v0, $t2
 /* 3368 */ jalr   $t9
@@ -3595,7 +3612,8 @@ glabel menu_options_func_3404
 /* 340C */ jr     $ra
 /* 3410 */ nop
 
-glabel menu_options_func_3414
+# Frees texts, list and textures.
+glabel menuOptionsFree
 /* 3414 */ lui    $gp, 0x0
 /* 3418 */ ori    $gp, $gp, 0x0
 /* 341C */ nop
@@ -3654,7 +3672,7 @@ glabel menu_options_func_3414
 .L34E8:
 /* 34E8 */ beql   $a0, $zero, .L3508
 /* 34EC */ addiu  $s0, $s0, 0x4
-/* 34F0 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 34F0 */ lw     $t9, GOT_texFree($gp)
 /* 34F4 */ jalr   $t9
 /* 34F8 */ nop
 /* 34FC */ lw     $gp, 0x20($sp)
@@ -3664,17 +3682,17 @@ glabel menu_options_func_3414
 /* 3508 */ sltu   $at, $s0, $s1
 /* 350C */ bnel   $at, $zero, .L34E8
 /* 3510 */ lw     $a0, 0x0($s0)
-/* 3514 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3514 */ lw     $t9, GOT_texFree($gp)
 /* 3518 */ lw     $a0, GOT_bss($gp)
 /* 351C */ jalr   $t9
 /* 3520 */ lw     $a0, %lo(bss_118)($a0)
 /* 3524 */ lw     $gp, 0x20($sp)
-/* 3528 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 3528 */ lw     $t9, GOT_texFree($gp)
 /* 352C */ lw     $a0, GOT_bss($gp)
 /* 3530 */ jalr   $t9
 /* 3534 */ lw     $a0, %lo(bss_120)($a0)
 /* 3538 */ lw     $gp, 0x20($sp)
-/* 353C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 353C */ lw     $t9, GOT_texFree($gp)
 /* 3540 */ lw     $a0, GOT_bss($gp)
 /* 3544 */ jalr   $t9
 /* 3548 */ lw     $a0, %lo(bss_11C)($a0)
@@ -3715,7 +3733,8 @@ glabel menu_options_func_3414
 /* 35C8 */ jr     $ra
 /* 35CC */ addiu  $sp, $sp, 0x28
 
-glabel menu_options_func_35D0
+# Draws a panel from square pieces.
+glabel menuOptionsDrawPanel
 /* 35D0 */ lui    $gp, 0x0
 /* 35D4 */ ori    $gp, $gp, 0x0
 /* 35D8 */ nop
@@ -3757,7 +3776,7 @@ glabel menu_options_func_35D0
 /* 3660 */ addu   $t8, $s5, $t7
 /* 3664 */ lw     $a1, 0x0($t8)
 /* 3668 */ sw     $t9, 0x10($sp)
-/* 366C */ lw     $t9, GOT_func_800382AC($gp)
+/* 366C */ lw     $t9, GOT_texDrawRectRows($gp)
 /* 3670 */ addiu  $t0, $zero, 0xFF
 /* 3674 */ sw     $t0, 0x18($sp)
 /* 3678 */ sw     $zero, 0x1C($sp)

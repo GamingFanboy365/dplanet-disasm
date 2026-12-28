@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80076610
+/* libultra audio: mixes the buses and the speech to the output. */
+glabel n_alMainBusPull
     /* 77210 80076610 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 77214 80076614 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 77218 80076618 AFA40048 */  sw         $a0, 0x48($sp)
@@ -14,7 +15,7 @@ glabel func_80076610
     /* 77220 80076620 8FAE004C */  lw         $t6, 0x4C($sp)
     /* 77224 80076624 AFAE0044 */  sw         $t6, 0x44($sp)
     /* 77228 80076628 240400B8 */  addiu      $a0, $zero, 0xB8
-    /* 7722C 8007662C 0C019DBC */  jal        func_800676F0
+    /* 7722C 8007662C 0C019DBC */  jal        mpegPull
     /* 77230 80076630 27A50044 */   addiu     $a1, $sp, 0x44
     /* 77234 80076634 1440000C */  bnez       $v0, .L80076668
     /* 77238 80076638 00000000 */   nop
@@ -171,7 +172,7 @@ glabel func_80076610
     /* 77474 80076874 00000000 */  nop
     /* 77478 80076878 46802120 */  cvt.s.w    $f4, $f4
     /* 7747C 8007687C 44052000 */  mfc1       $a1, $f4
-    /* 77480 80076880 0C01ABB1 */  jal        func_8006AEC4
+    /* 77480 80076880 0C01ABB1 */  jal        amSetFilter
     /* 77484 80076884 00000000 */   nop
   .L80076888:
     /* 77488 80076888 8FA90044 */  lw         $t1, 0x44($sp)
@@ -243,9 +244,10 @@ glabel func_80076610
     /* 77584 80076984 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 77588 80076988 03E00008 */  jr         $ra
     /* 7758C 8007698C 00000000 */   nop
-endlabel func_80076610
+endlabel n_alMainBusPull
 
-glabel func_80076990
+/* libultra audio: reads and decodes the samples of a voice. */
+glabel n_alAdpcmPull
     /* 77590 80076990 27BDFF80 */  addiu      $sp, $sp, -0x80
     /* 77594 80076994 AFBF002C */  sw         $ra, 0x2C($sp)
     /* 77598 80076998 AFA40080 */  sw         $a0, 0x80($sp)
@@ -357,7 +359,7 @@ glabel func_80076990
     /* 77724 80076B24 8FA60074 */  lw         $a2, 0x74($sp)
     /* 77728 80076B28 8FA7006C */  lw         $a3, 0x6C($sp)
     /* 7772C 80076B2C 03202825 */  or         $a1, $t9, $zero
-    /* 77730 80076B30 0C01DCCA */  jal        func_80077328
+    /* 77730 80076B30 0C01DCCA */  jal        _n_decodeChunk
     /* 77734 80076B34 AFAC0018 */   sw        $t4, 0x18($sp)
     /* 77738 80076B38 AFA2007C */  sw         $v0, 0x7C($sp)
     /* 7773C 80076B3C 8FAD0044 */  lw         $t5, 0x44($sp)
@@ -481,7 +483,7 @@ glabel func_80076990
     /* 778F8 80076CF8 354B0002 */  ori        $t3, $t2, 0x2
     /* 778FC 80076CFC AFAB0018 */  sw         $t3, 0x18($sp)
     /* 77900 80076D00 8FA7006C */  lw         $a3, 0x6C($sp)
-    /* 77904 80076D04 0C01DCCA */  jal        func_80077328
+    /* 77904 80076D04 0C01DCCA */  jal        _n_decodeChunk
     /* 77908 80076D08 01202825 */   or        $a1, $t1, $zero
     /* 7790C 80076D0C AFA2007C */  sw         $v0, 0x7C($sp)
     /* 77910 80076D10 8FAE007C */  lw         $t6, 0x7C($sp)
@@ -598,7 +600,7 @@ glabel func_80076990
     /* 77ABC 80076EBC 8FA7006C */  lw         $a3, 0x6C($sp)
     /* 77AC0 80076EC0 01C02825 */  or         $a1, $t6, $zero
     /* 77AC4 80076EC4 030A3023 */  subu       $a2, $t8, $t2
-    /* 77AC8 80076EC8 0C01DCCA */  jal        func_80077328
+    /* 77AC8 80076EC8 0C01DCCA */  jal        _n_decodeChunk
     /* 77ACC 80076ECC AFAF0018 */   sw        $t7, 0x18($sp)
     /* 77AD0 80076ED0 AFA2007C */  sw         $v0, 0x7C($sp)
     /* 77AD4 80076ED4 8FA80044 */  lw         $t0, 0x44($sp)
@@ -698,9 +700,10 @@ glabel func_80076990
     /* 77C2C 8007702C 27BD0080 */  addiu      $sp, $sp, 0x80
     /* 77C30 80077030 03E00008 */  jr         $ra
     /* 77C34 80077034 00000000 */   nop
-endlabel func_80076990
+endlabel n_alAdpcmPull
 
-glabel func_80077038
+/* libultra audio: sets sample table and loop of a voice. */
+glabel n_alLoadParam
     /* 77C38 80077038 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 77C3C 8007703C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 77C40 80077040 AFA40028 */  sw         $a0, 0x28($sp)
@@ -905,9 +908,10 @@ glabel func_80077038
     /* 77F1C 8007731C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 77F20 80077320 03E00008 */  jr         $ra
     /* 77F24 80077324 00000000 */   nop
-endlabel func_80077038
+endlabel n_alLoadParam
 
-glabel func_80077328
+/* libultra audio: load, loop and decode commands for a piece of ADPCM. */
+glabel _n_decodeChunk
     /* 77F28 80077328 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 77F2C 8007732C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 77F30 80077330 AFA40030 */  sw         $a0, 0x30($sp)
@@ -1022,9 +1026,10 @@ glabel func_80077328
     /* 780D4 800774D4 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 780D8 800774D8 03E00008 */  jr         $ra
     /* 780DC 800774DC 00000000 */   nop
-endlabel func_80077328
+endlabel _n_decodeChunk
 
-glabel func_800774E0
+/* Runs the resampler, then echo and filter commands of a voice. */
+glabel n_alFilterPull
     /* 780E0 800774E0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 780E4 800774E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 780E8 800774E8 AFA40030 */  sw         $a0, 0x30($sp)
@@ -1035,7 +1040,7 @@ glabel func_800774E0
     /* 780FC 800774FC AFAE002C */  sw         $t6, 0x2C($sp)
     /* 78100 80077500 8FA40030 */  lw         $a0, 0x30($sp)
     /* 78104 80077504 8FA50034 */  lw         $a1, 0x34($sp)
-    /* 78108 80077508 0C01EF08 */  jal        func_8007BC20
+    /* 78108 80077508 0C01EF08 */  jal        n_alResamplePull
     /* 7810C 8007750C 8FA6003C */   lw        $a2, 0x3C($sp)
     /* 78110 80077510 AFA2002C */  sw         $v0, 0x2C($sp)
     /* 78114 80077514 8FAF0030 */  lw         $t7, 0x30($sp)
@@ -1167,7 +1172,7 @@ glabel func_800774E0
     /* 782E8 800776E8 8FA40030 */  lw         $a0, 0x30($sp)
     /* 782EC 800776EC 3C0546AC */  lui        $a1, (0x46AC4400 >> 16)
     /* 782F0 800776F0 34A54400 */  ori        $a1, $a1, (0x46AC4400 & 0xFFFF)
-    /* 782F4 800776F4 0C01ABB1 */  jal        func_8006AEC4
+    /* 782F4 800776F4 0C01ABB1 */  jal        amSetFilter
     /* 782F8 800776F8 24840090 */   addiu     $a0, $a0, 0x90
   .L800776FC:
     /* 782FC 800776FC 8FAE002C */  lw         $t6, 0x2C($sp)
@@ -1228,9 +1233,10 @@ glabel func_800774E0
     /* 783CC 800777CC 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 783D0 800777D0 03E00008 */  jr         $ra
     /* 783D4 800777D4 00000000 */   nop
-endlabel func_800774E0
+endlabel n_alFilterPull
 
-glabel func_800777D8
+/* Sets the filter values of a voice or passes on to n_alLoadParam. */
+glabel n_alFilterParam
     /* 783D8 800777D8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 783DC 800777DC AFBF001C */  sw         $ra, 0x1C($sp)
     /* 783E0 800777E0 AFA40028 */  sw         $a0, 0x28($sp)
@@ -1259,7 +1265,7 @@ glabel func_800777D8
     /* 78438 80077838 A5E00092 */  sh         $zero, 0x92($t7)
     /* 7843C 8007783C 8FA40028 */  lw         $a0, 0x28($sp)
     /* 78440 80077840 24050004 */  addiu      $a1, $zero, 0x4
-    /* 78444 80077844 0C01DC0E */  jal        func_80077038
+    /* 78444 80077844 0C01DC0E */  jal        n_alLoadParam
     /* 78448 80077848 8FA60030 */   lw        $a2, 0x30($sp)
     /* 7844C 8007784C 10000022 */  b          .L800778D8
     /* 78450 80077850 00000000 */   nop
@@ -1296,7 +1302,7 @@ glabel func_800777D8
   .L800778C0:
     /* 784C0 800778C0 8FA40028 */  lw         $a0, 0x28($sp)
     /* 784C4 800778C4 8FA5002C */  lw         $a1, 0x2C($sp)
-    /* 784C8 800778C8 0C01DC0E */  jal        func_80077038
+    /* 784C8 800778C8 0C01DC0E */  jal        n_alLoadParam
     /* 784CC 800778CC 8FA60030 */   lw        $a2, 0x30($sp)
     /* 784D0 800778D0 10000001 */  b          .L800778D8
     /* 784D4 800778D4 00000000 */   nop
@@ -1311,5 +1317,5 @@ glabel func_800777D8
     /* 784F0 800778F0 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 784F4 800778F4 03E00008 */  jr         $ra
     /* 784F8 800778F8 00000000 */   nop
-endlabel func_800777D8
+endlabel n_alFilterParam
     /* 784FC 800778FC 00000000 */  nop

@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80037420
+/* Starts the thread that waits for a crash. */
+glabel crashInit
     /* 38020 80037420 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 38024 80037424 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 38028 80037428 00802825 */  or         $a1, $a0, $zero
@@ -28,10 +29,10 @@ glabel func_80037420
     /* 38064 80037464 3C19800B */  lui        $t9, %hi(D_800B3510)
     /* 38068 80037468 27393510 */  addiu      $t9, $t9, %lo(D_800B3510)
     /* 3806C 8003746C 3C04800B */  lui        $a0, %hi(D_800B3518)
-    /* 38070 80037470 3C068003 */  lui        $a2, %hi(func_800374B0)
+    /* 38070 80037470 3C068003 */  lui        $a2, %hi(crashThreadMain)
     /* 38074 80037474 24080080 */  addiu      $t0, $zero, 0x80
     /* 38078 80037478 AFA80014 */  sw         $t0, 0x14($sp)
-    /* 3807C 8003747C 24C674B0 */  addiu      $a2, $a2, %lo(func_800374B0)
+    /* 3807C 8003747C 24C674B0 */  addiu      $a2, $a2, %lo(crashThreadMain)
     /* 38080 80037480 24843518 */  addiu      $a0, $a0, %lo(D_800B3518)
     /* 38084 80037484 AFB90010 */  sw         $t9, 0x10($sp)
     /* 38088 80037488 24050064 */  addiu      $a1, $zero, 0x64
@@ -44,9 +45,10 @@ glabel func_80037420
     /* 380A4 800374A4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 380A8 800374A8 03E00008 */  jr         $ra
     /* 380AC 800374AC 00000000 */   nop
-endlabel func_80037420
+endlabel crashInit
 
-glabel func_800374B0
+/* Waits for the crash message, then shows the processor state on screen. */
+glabel crashThreadMain
     /* 380B0 800374B0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 380B4 800374B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 380B8 800374B8 AFA40030 */  sw         $a0, 0x30($sp)
@@ -106,7 +108,7 @@ glabel func_800374B0
     /* 3818C 8003758C 00000000 */   nop
     /* 38190 80037590 0C00DD84 */  jal        threadsStopAllButMain
     /* 38194 80037594 00000000 */   nop
-    /* 38198 80037598 0C00DD9E */  jal        func_80037678
+    /* 38198 80037598 0C00DD9E */  jal        crashSaveThreads
     /* 3819C 8003759C 00000000 */   nop
   .L800375A0:
     /* 381A0 800375A0 1000FFFF */  b          .L800375A0
@@ -119,7 +121,7 @@ glabel func_800374B0
     /* 381B8 800375B8 8C84CCAC */   lw        $a0, %lo(D_800BCCAC)($a0)
     /* 381BC 800375BC 0C01884F */  jal        diStopThreads
     /* 381C0 800375C0 00000000 */   nop
-    /* 381C4 800375C4 0C018B2E */  jal        func_80062CB8
+    /* 381C4 800375C4 0C018B2E */  jal        diScreenInit
     /* 381C8 800375C8 00000000 */   nop
     /* 381CC 800375CC 3C028009 */  lui        $v0, %hi(D_80091770)
     /* 381D0 800375D0 8C421770 */  lw         $v0, %lo(D_80091770)($v0)
@@ -139,7 +141,7 @@ glabel func_800374B0
     /* 38204 80037604 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 38208 80037608 03E00008 */  jr         $ra
     /* 3820C 8003760C 00000000 */   nop
-endlabel func_800374B0
+endlabel crashThreadMain
 
 /* DKR 75%. */
 glabel threadsStopAllButMain
@@ -175,7 +177,8 @@ glabel threadsStopAllButMain
     /* 38274 80037674 27BD0020 */   addiu     $sp, $sp, 0x20
 endlabel threadsStopAllButMain
 
-glabel func_80037678
+/* Copies the stopped threads to 0x807FF000 so that they survive a reset. */
+glabel crashSaveThreads
     /* 38278 80037678 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 3827C 8003767C AFBF002C */  sw         $ra, 0x2C($sp)
     /* 38280 80037680 AFB50028 */  sw         $s5, 0x28($sp)
@@ -244,7 +247,7 @@ glabel func_80037678
     /* 38368 80037768 8FB50028 */  lw         $s5, 0x28($sp)
     /* 3836C 8003776C 03E00008 */  jr         $ra
     /* 38370 80037770 27BD0040 */   addiu     $sp, $sp, 0x40
-endlabel func_80037678
+endlabel crashSaveThreads
     /* 38374 80037774 00000000 */  nop
     /* 38378 80037778 00000000 */  nop
     /* 3837C 8003777C 00000000 */  nop

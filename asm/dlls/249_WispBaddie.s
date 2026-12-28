@@ -19,20 +19,20 @@ got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import gDLL_curves, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_8002601C, 0x20
+got_import objGetHitAt, 0x20
 got_import gDLL_partfx, 0x24
 got_import func_800267A4, 0x28
-got_import func_80026128, 0x2C
-got_import func_8002674C, 0x30
-got_import func_80023914, 0x34
+got_import objSetAttack, 0x2C
+got_import objHitsOn, 0x30
+got_import objGetPlayer, 0x34
 got_import sqrtf, 0x38
 got_import D_8008C958, 0x3C
 got_import mathRnd, 0x40
-got_import func_80031080, 0x44
+got_import objRemoveFromGroup, 0x44
 got_import mmFree, 0x48
 got_import sinCosF_A, 0x4C
-got_import func_800053B0, 0x50
-got_import func_800239C0, 0x54
+got_import curveMoveAdvance, 0x50
+got_import objMove, 0x54
 dll_gp_relocs
     .word WispBaddie_setup
     .word WispBaddie_control
@@ -184,7 +184,7 @@ glabel WispBaddie_control
 /* 01F8 */ addiu  $t7, $sp, 0x5C
 /* 01FC */ lw     $t6, 0x0($s0)
 /* 0200 */ sw     $t9, 0x18($sp)
-/* 0204 */ lw     $t9, GOT_func_8002601C($gp)
+/* 0204 */ lw     $t9, GOT_objGetHitAt($gp)
 /* 0208 */ addiu  $t8, $sp, 0x58
 /* 020C */ sw     $t8, 0x14($sp)
 /* 0210 */ sw     $t7, 0x10($sp)
@@ -308,14 +308,14 @@ glabel WispBaddie_control
 /* 03DC */ lw     $gp, 0x30($sp)
 /* 03E0 */ or     $a0, $s1, $zero
 /* 03E4 */ addiu  $a1, $zero, 0xA
-/* 03E8 */ lw     $t9, GOT_func_80026128($gp)
+/* 03E8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 03EC */ addiu  $a2, $zero, 0x1
 /* 03F0 */ or     $a3, $zero, $zero
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x30($sp)
 /* 0400 */ or     $a0, $s1, $zero
-/* 0404 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0404 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0408 */ jalr   $t9
 /* 040C */ nop
 /* 0410 */ lw     $gp, 0x30($sp)
@@ -337,7 +337,7 @@ glabel WispBaddie_control
 /* 044C */ jalr   $t9
 /* 0450 */ nop
 /* 0454 */ lw     $gp, 0x30($sp)
-/* 0458 */ lw     $t9, GOT_func_80023914($gp)
+/* 0458 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 045C */ jalr   $t9
 /* 0460 */ nop
 /* 0464 */ lw     $gp, 0x30($sp)
@@ -555,7 +555,7 @@ glabel WispBaddie_free
 /* 0770 */ sw     $ra, 0x1C($sp)
 /* 0774 */ sw     $gp, 0x18($sp)
 /* 0778 */ sw     $a1, 0x2C($sp)
-/* 077C */ lw     $t9, GOT_func_80031080($gp)
+/* 077C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0780 */ lw     $v0, 0xB8($a0)
 /* 0784 */ addiu  $a1, $zero, 0x4
 /* 0788 */ jalr   $t9
@@ -663,7 +663,7 @@ glabel WispBaddie_func_854
 /* 08F4 */ lw     $gp, 0x28($sp)
 /* 08F8 */ add.s  $f16, $f0, $f10
 /* 08FC */ or     $a0, $s2, $zero
-/* 0900 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0900 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0904 */ mul.s  $f18, $f8, $f16
 /* 0908 */ mfc1   $a1, $f18
 /* 090C */ jalr   $t9
@@ -852,7 +852,7 @@ glabel WispBaddie_func_854
 /* 0BBC */ lwc1   $f10, 0x24($s0)
 /* 0BC0 */ lwc1   $f18, 0x28($s0)
 /* 0BC4 */ lwc1   $f0, 0x0($at)
-/* 0BC8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0BC8 */ lw     $t9, GOT_objMove($gp)
 /* 0BCC */ or     $a0, $s0, $zero
 /* 0BD0 */ mul.s  $f8, $f10, $f0
 /* 0BD4 */ nop

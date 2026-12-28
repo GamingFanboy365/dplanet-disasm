@@ -15,12 +15,12 @@ dll_export CFWindSwitch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80025F40, 0x18
-got_import func_8001125C, 0x1C
-got_import func_80035000, 0x20
-got_import func_80014670, 0x24
+got_import objGetHit, 0x18
+got_import joyMaskButtons, 0x1C
+got_import objDrawModel, 0x20
+got_import bitTableSet, 0x24
 dll_gp_relocs
     .word CFWindSwitch_setup
     .word CFWindSwitch_control
@@ -60,7 +60,7 @@ glabel CFWindSwitch_setup
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ sw     $t9, 0x24($sp)
-/* 005C */ lw     $t9, GOT_func_800147EC($gp)
+/* 005C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0060 */ lh     $a0, 0x1E($a1)
 /* 0064 */ sw     $a1, 0x2C($sp)
 /* 0068 */ jalr   $t9
@@ -69,7 +69,7 @@ glabel CFWindSwitch_setup
 /* 0074 */ lw     $gp, 0x18($sp)
 /* 0078 */ lw     $a1, 0x2C($sp)
 /* 007C */ sb     $v0, 0x2($t0)
-/* 0080 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0080 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0084 */ lh     $a0, 0x20($a1)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
@@ -104,7 +104,7 @@ glabel CFWindSwitch_control
 /* 00F4 */ b      .L2E4
 /* 00F8 */ sb     $t7, 0x0($s0)
 .LFC:
-/* 00FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0100 */ lh     $a0, 0x20($v1)
 /* 0104 */ sw     $v1, 0x30($sp)
 /* 0108 */ jalr   $t9
@@ -116,7 +116,7 @@ glabel CFWindSwitch_control
 /* 0120 */ sb     $t8, 0x1($s0)
 /* 0124 */ lw     $t9, 0x30($sp)
 /* 0128 */ lh     $a0, 0x1E($t9)
-/* 012C */ lw     $t9, GOT_func_800147EC($gp)
+/* 012C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ beqz   $v0, .L168
@@ -152,7 +152,7 @@ glabel CFWindSwitch_control
 /* 01A8 */ andi   $t1, $t0, 0x10
 /* 01AC */ bnez   $t1, .L1D0
 /* 01B0 */ sb     $t0, 0xAF($s1)
-/* 01B4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 01B4 */ lw     $t9, GOT_objGetHit($gp)
 /* 01B8 */ or     $a1, $zero, $zero
 /* 01BC */ or     $a2, $zero, $zero
 /* 01C0 */ jalr   $t9
@@ -201,7 +201,7 @@ glabel CFWindSwitch_control
 /* 025C */ ori    $a1, $zero, 0x8000
 /* 0260 */ ori    $t1, $t0, 0x1
 /* 0264 */ sb     $t1, 0x0($s0)
-/* 0268 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0268 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 026C */ jalr   $t9
 /* 0270 */ nop
 /* 0274 */ lw     $gp, 0x20($sp)
@@ -260,7 +260,7 @@ glabel CFWindSwitch_print
 /* 0324 */ lui    $at, 0x3F80
 /* 0328 */ beql   $t6, $zero, .L34C
 /* 032C */ lw     $ra, 0x24($sp)
-/* 0330 */ lw     $t9, GOT_func_80035000($gp)
+/* 0330 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0334 */ mtc1   $at, $f18
 /* 0338 */ sw     $t7, 0x10($sp)
 /* 033C */ jalr   $t9
@@ -312,7 +312,7 @@ glabel CFWindSwitch_func_38C
 /* 03C4 */ andi   $t8, $t7, 0x1
 /* 03C8 */ beql   $t8, $zero, .L434
 /* 03CC */ or     $v0, $zero, $zero
-/* 03D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03D4 */ lh     $a0, 0x1E($v0)
 /* 03D8 */ sw     $v1, 0x24($sp)
 /* 03DC */ jalr   $t9
@@ -322,7 +322,7 @@ glabel CFWindSwitch_func_38C
 /* 03EC */ lw     $v1, 0x24($sp)
 /* 03F0 */ lw     $t9, 0x20($sp)
 /* 03F4 */ lh     $a0, 0x20($t9)
-/* 03F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03FC */ sw     $v1, 0x24($sp)
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
@@ -330,7 +330,7 @@ glabel CFWindSwitch_func_38C
 /* 040C */ lw     $gp, 0x18($sp)
 /* 0410 */ xori   $t0, $v0, 0x1
 /* 0414 */ sb     $t0, 0x1($v1)
-/* 0418 */ lw     $t9, GOT_func_80014670($gp)
+/* 0418 */ lw     $t9, GOT_bitTableSet($gp)
 /* 041C */ lw     $t1, 0x20($sp)
 /* 0420 */ andi   $a1, $t0, 0xFF
 /* 0424 */ jalr   $t9

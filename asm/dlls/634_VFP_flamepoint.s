@@ -16,13 +16,13 @@ dll_export VFP_flamepoint_func_280  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80014670, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableSet, 0x14
 got_import func_8002394C, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001625C, 0x20
-got_import func_80035000, 0x24
-got_import func_80031080, 0x28
+got_import objGetPlayer, 0x1C
+got_import vec3fDistanceSquared, 0x20
+got_import objDrawModel, 0x24
+got_import objRemoveFromGroup, 0x28
 dll_gp_relocs
     .word VFP_flamepoint_setup
     .word VFP_flamepoint_control
@@ -62,7 +62,7 @@ glabel VFP_flamepoint_setup
 /* 0050 */ sb     $t7, 0x4($v0)
 /* 0054 */ lh     $t8, 0x1E($a2)
 /* 0058 */ sh     $t8, 0x0($v0)
-/* 005C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 005C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0060 */ sw     $a0, 0x20($sp)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
@@ -99,7 +99,7 @@ glabel VFP_flamepoint_control
 /* 00D8 */ addiu  $at, $zero, -0x1
 /* 00DC */ beql   $a0, $at, .L1B0
 /* 00E0 */ lw     $ra, 0x1C($sp)
-/* 00E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 00E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00E8 */ addiu  $a1, $zero, 0x1
 /* 00EC */ sw     $v0, 0x2C($sp)
 /* 00F0 */ jalr   $t9
@@ -117,7 +117,7 @@ glabel VFP_flamepoint_control
 /* 011C */ lw     $gp, 0x18($sp)
 /* 0120 */ beqz   $v0, .L1AC
 /* 0124 */ lw     $a3, 0x30($sp)
-/* 0128 */ lw     $t9, GOT_func_80023914($gp)
+/* 0128 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 012C */ sw     $v0, 0x24($sp)
 /* 0130 */ sw     $a3, 0x30($sp)
 /* 0134 */ jalr   $t9
@@ -125,7 +125,7 @@ glabel VFP_flamepoint_control
 /* 013C */ lw     $gp, 0x18($sp)
 /* 0140 */ lw     $a3, 0x30($sp)
 /* 0144 */ addiu  $a1, $v0, 0x18
-/* 0148 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0148 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 014C */ addiu  $a0, $a3, 0x18
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
@@ -176,7 +176,7 @@ glabel VFP_flamepoint_print
 /* 01E8 */ lui    $at, 0x3F80
 /* 01EC */ beql   $t6, $zero, .L210
 /* 01F0 */ lw     $ra, 0x24($sp)
-/* 01F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 01F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01F8 */ mtc1   $at, $f18
 /* 01FC */ sw     $t7, 0x10($sp)
 /* 0200 */ jalr   $t9
@@ -197,7 +197,7 @@ glabel VFP_flamepoint_free
 /* 022C */ sw     $ra, 0x1C($sp)
 /* 0230 */ sw     $gp, 0x18($sp)
 /* 0234 */ sw     $a1, 0x24($sp)
-/* 0238 */ lw     $t9, GOT_func_80031080($gp)
+/* 0238 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 023C */ addiu  $a1, $zero, 0x33
 /* 0240 */ jalr   $t9
 /* 0244 */ nop

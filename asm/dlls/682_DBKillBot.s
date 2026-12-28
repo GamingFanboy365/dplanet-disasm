@@ -15,9 +15,9 @@ dll_export DBKillBot_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_80060B20, 0x14
-got_import func_800311E4, 0x18
+got_import objGetGroup, 0x18
 got_import gDLL_curves, 0x1C
 got_import sinCosF_A, 0x20
 got_import sinCosF_B, 0x24
@@ -26,11 +26,11 @@ got_import mtxfTransformPoint, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import D_8008C950, 0x34
 got_import mathRnd, 0x38
-got_import func_80022274, 0x3C
-got_import func_80014670, 0x40
-got_import func_800053B0, 0x44
+got_import objListRemove, 0x3C
+got_import bitTableSet, 0x40
+got_import curveMoveAdvance, 0x44
 got_import D_8008C958, 0x48
-got_import func_80025F40, 0x4C
+got_import objGetHit, 0x4C
 got_import bcopy, 0x50
 dll_gp_relocs
     .word DBKillBot_setup
@@ -71,7 +71,7 @@ glabel DBKillBot_setup
 /* 0044 */ sll    $t7, $t6, 2
 /* 0048 */ subu   $t7, $t7, $t6
 /* 004C */ sw     $t7, 0x1C4($v1)
-/* 0050 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0050 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0054 */ lh     $a0, 0x1E($a1)
 /* 0058 */ sw     $v1, 0x24($sp)
 /* 005C */ jalr   $t9
@@ -145,7 +145,7 @@ glabel DBKillBot_control
 /* 0158 */ jr     $t1
 /* 015C */ nop
 .L160:
-/* 0160 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0160 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0164 */ addiu  $a0, $zero, 0x2B
 /* 0168 */ addiu  $a1, $sp, 0x80
 /* 016C */ jalr   $t9
@@ -548,13 +548,13 @@ glabel DBKillBot_control
 /* 0738 */ or     $a0, $s5, $zero
 /* 073C */ andi   $t5, $t4, 0xFFFE
 /* 0740 */ sb     $t5, 0x1D4($s2)
-/* 0744 */ lw     $t9, GOT_func_80022274($gp)
+/* 0744 */ lw     $t9, GOT_objListRemove($gp)
 /* 0748 */ jalr   $t9
 /* 074C */ nop
 /* 0750 */ lw     $gp, 0x48($sp)
 /* 0754 */ lh     $a0, 0x1E($s0)
 /* 0758 */ addiu  $a1, $zero, 0x1
-/* 075C */ lw     $t9, GOT_func_80014670($gp)
+/* 075C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0760 */ jalr   $t9
 /* 0764 */ nop
 /* 0768 */ lw     $gp, 0x48($sp)
@@ -573,7 +573,7 @@ glabel DBKillBot_control
 /* 0794 */ andi   $t0, $t7, 0x1
 /* 0798 */ beql   $t0, $zero, .L814
 /* 079C */ lw     $t6, 0x1C4($s2)
-/* 07A0 */ lw     $t9, GOT_func_800053B0($gp)
+/* 07A0 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 07A4 */ addiu  $s0, $s2, 0xA4
 /* 07A8 */ or     $a0, $s0, $zero
 /* 07AC */ jalr   $t9
@@ -648,7 +648,7 @@ glabel DBKillBot_update
 /* 08A4 */ slti   $at, $t6, 0x2
 /* 08A8 */ bnel   $at, $zero, .L914
 /* 08AC */ lw     $ra, 0x1C($sp)
-/* 08B0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 08B0 */ lw     $t9, GOT_objGetHit($gp)
 /* 08B4 */ or     $a3, $zero, $zero
 /* 08B8 */ sw     $v1, 0x24($sp)
 /* 08BC */ jalr   $t9
@@ -662,7 +662,7 @@ glabel DBKillBot_update
 /* 08DC */ bgtz   $t9, .L910
 /* 08E0 */ sw     $t9, 0x1C8($v1)
 /* 08E4 */ lw     $t0, 0x28($sp)
-/* 08E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 08E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 08EC */ addiu  $a1, $zero, 0x1
 /* 08F0 */ lw     $v0, 0x4C($t0)
 /* 08F4 */ lh     $a0, 0x1E($v0)
@@ -749,7 +749,7 @@ glabel DBKillBot_func_9B8
 /* 09F4 */ sw     $s0, 0x24($sp)
 /* 09F8 */ sdc1   $f22, 0x18($sp)
 /* 09FC */ sdc1   $f20, 0x10($sp)
-/* 0A00 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0A00 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0A04 */ lw     $s7, 0xB8($fp)
 /* 0A08 */ lw     $s1, 0x4C($fp)
 /* 0A0C */ addiu  $a0, $zero, 0x2B
@@ -851,7 +851,7 @@ glabel DBKillBot_func_B5C
 /* 0B74 */ sw     $a0, 0x28($sp)
 /* 0B78 */ sw     $a1, 0x2C($sp)
 /* 0B7C */ sw     $a2, 0x30($sp)
-/* 0B80 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0B80 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0B84 */ addiu  $a0, $zero, 0x2D
 /* 0B88 */ addiu  $a1, $sp, 0x24
 /* 0B8C */ jalr   $t9

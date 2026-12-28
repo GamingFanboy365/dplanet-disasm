@@ -5,8 +5,8 @@
 dll_header 2, 1, 0
 dll_ctor   savegame_ctor
 dll_dtor   savegame_dtor
-dll_export savegame_func_6C  # 0
-dll_export savegame_func_224  # 1
+dll_export savegameRead  # 0
+dll_export savegameWrite  # 1
 dll_header_end
 
 dll_got
@@ -22,16 +22,16 @@ got_import osEPiReadIo, 0x30
 got_import osPiStartDma, 0x34
 dll_gp_relocs
     .word savegame_ctor
-    .word savegame_func_6C
-    .word savegame_func_224
-    .word savegame_func_4DC
-    .word savegame_func_640
-    .word savegame_func_70C
-    .word savegame_func_820
-    .word savegame_func_88C
-    .word savegame_func_9A4
-    .word savegame_func_A50
-    .word savegame_func_B48
+    .word savegameRead
+    .word savegameWrite
+    .word savegameFlashInit
+    .word savegameFlashGetStatus
+    .word savegameFlashReadId
+    .word savegameFlashClearStatus
+    .word savegameFlashErase
+    .word savegameFlashWriteBuffer
+    .word savegameFlashWritePage
+    .word savegameFlashRead
 dll_data_relocs
 dll_got_end
 
@@ -46,7 +46,7 @@ glabel savegame_ctor
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
 /* 001C */ lw     $t9, GOT_text($gp)
-/* 0020 */ addiu  $t9, $t9, %lo(savegame_func_4DC)
+/* 0020 */ addiu  $t9, $t9, %lo(savegameFlashInit)
 /* 0024 */ jalr   $t9
 /* 0028 */ nop
 /* 002C */ lw     $gp, 0x18($sp)
@@ -68,8 +68,9 @@ glabel savegame_dtor
 /* 0064 */ jr     $ra
 /* 0068 */ nop
 
+# Reads a part of the flash; checks the sums if asked, up to three tries.
 # export 0
-glabel savegame_func_6C
+glabel savegameRead
 /* 006C */ lui    $gp, 0x0
 /* 0070 */ ori    $gp, $gp, 0x0
 /* 0074 */ nop
@@ -115,7 +116,7 @@ glabel savegame_func_6C
 /* 010C */ lw     $t9, GOT_text($gp)
 /* 0110 */ or     $a2, $s4, $zero
 /* 0114 */ or     $a3, $s0, $zero
-/* 0118 */ addiu  $t9, $t9, %lo(savegame_func_B48)
+/* 0118 */ addiu  $t9, $t9, %lo(savegameFlashRead)
 /* 011C */ sw     $s5, 0x10($sp)
 /* 0120 */ jalr   $t9
 /* 0124 */ sw     $s2, 0x14($sp)
@@ -140,7 +141,7 @@ glabel savegame_func_6C
 /* 016C */ sw     $t1, 0x54($sp)
 /* 0170 */ lw     $t3, 0x17FC($s0)
 /* 0174 */ lw     $t2, 0x17F8($s0)
-/* 0178 */ addiu  $t9, $t9, %lo(savegame_func_404)
+/* 0178 */ addiu  $t9, $t9, %lo(savegameChecksum)
 /* 017C */ or     $a0, $s0, $zero
 /* 0180 */ sw     $t3, 0x4C($sp)
 /* 0184 */ jalr   $t9
@@ -188,8 +189,9 @@ glabel savegame_func_6C
 /* 021C */ jr     $ra
 /* 0220 */ addiu  $sp, $sp, 0x60
 
+# Erases and writes a part of the flash.
 # export 1
-glabel savegame_func_224
+glabel savegameWrite
 /* 0224 */ lui    $gp, 0x0
 /* 0228 */ ori    $gp, $gp, 0x0
 /* 022C */ nop
@@ -217,7 +219,7 @@ glabel savegame_func_224
 /* 0284 */ nop
 /* 0288 */ lw     $t9, GOT_text($gp)
 /* 028C */ or     $a0, $s5, $zero
-/* 0290 */ addiu  $t9, $t9, %lo(savegame_func_404)
+/* 0290 */ addiu  $t9, $t9, %lo(savegameChecksum)
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ lw     $gp, 0x34($sp)
@@ -233,7 +235,7 @@ glabel savegame_func_224
 .L2C0:
 /* 02C0 */ lw     $t9, GOT_text($gp)
 /* 02C4 */ lw     $a0, 0x40($sp)
-/* 02C8 */ addiu  $t9, $t9, %lo(savegame_func_88C)
+/* 02C8 */ addiu  $t9, $t9, %lo(savegameFlashErase)
 /* 02CC */ jalr   $t9
 /* 02D0 */ nop
 /* 02D4 */ bne    $v0, $s2, .L2E4
@@ -264,7 +266,7 @@ glabel savegame_func_224
 /* 032C */ lw     $t9, GOT_text($gp)
 /* 0330 */ or     $a2, $s1, $zero
 /* 0334 */ or     $a3, $s4, $zero
-/* 0338 */ addiu  $t9, $t9, %lo(savegame_func_9A4)
+/* 0338 */ addiu  $t9, $t9, %lo(savegameFlashWriteBuffer)
 /* 033C */ jalr   $t9
 /* 0340 */ nop
 /* 0344 */ sll    $t0, $v0, 16
@@ -282,7 +284,7 @@ glabel savegame_func_224
 /* 0370 */ lw     $gp, 0x34($sp)
 /* 0374 */ addu   $a0, $s6, $s0
 /* 0378 */ lw     $t9, GOT_text($gp)
-/* 037C */ addiu  $t9, $t9, %lo(savegame_func_A50)
+/* 037C */ addiu  $t9, $t9, %lo(savegameFlashWritePage)
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
 /* 0388 */ sll    $t2, $v0, 16
@@ -320,7 +322,8 @@ glabel savegame_func_224
 /* 03FC */ jr     $ra
 /* 0400 */ addiu  $sp, $sp, 0x58
 
-glabel savegame_func_404
+# Writes an exclusive or and a sum to the end of a slot.
+glabel savegameChecksum
 /* 0404 */ addiu  $sp, $sp, -0x18
 /* 0408 */ addiu  $t6, $zero, 0x0
 /* 040C */ addiu  $t7, $zero, 0x0
@@ -378,7 +381,8 @@ glabel savegame_func_404
 /* 04D4 */ jr     $ra
 /* 04D8 */ addiu  $sp, $sp, 0x18
 
-glabel savegame_func_4DC
+# Sets up the flash and finds its kind.
+glabel savegameFlashInit
 /* 04DC */ lui    $gp, 0x0
 /* 04E0 */ ori    $gp, $gp, 0x0
 /* 04E4 */ nop
@@ -440,7 +444,7 @@ glabel savegame_func_4DC
 /* 05C0 */ addiu  $a0, $sp, 0x24
 /* 05C4 */ addiu  $a1, $sp, 0x20
 /* 05C8 */ lw     $t9, GOT_text($gp)
-/* 05CC */ addiu  $t9, $t9, %lo(savegame_func_70C)
+/* 05CC */ addiu  $t9, $t9, %lo(savegameFlashReadId)
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
 /* 05D8 */ lw     $v0, 0x20($sp)
@@ -476,7 +480,8 @@ glabel savegame_func_638
 /* 0638 */ jr     $ra
 /* 063C */ nop
 
-glabel savegame_func_640
+# Command 0xD2, then reads the status.
+glabel savegameFlashGetStatus
 /* 0640 */ lui    $gp, 0x0
 /* 0644 */ ori    $gp, $gp, 0x0
 /* 0648 */ nop
@@ -529,7 +534,8 @@ glabel savegame_func_640
 /* 0704 */ jr     $ra
 /* 0708 */ nop
 
-glabel savegame_func_70C
+# Command 0xE1, then reads the 8 byte number of the chip.
+glabel savegameFlashReadId
 /* 070C */ lui    $gp, 0x0
 /* 0710 */ ori    $gp, $gp, 0x0
 /* 0714 */ nop
@@ -540,7 +546,7 @@ glabel savegame_func_70C
 /* 0728 */ sw     $a1, 0x2C($sp)
 /* 072C */ lw     $t9, GOT_text($gp)
 /* 0730 */ addiu  $a0, $sp, 0x27
-/* 0734 */ addiu  $t9, $t9, %lo(savegame_func_640)
+/* 0734 */ addiu  $t9, $t9, %lo(savegameFlashGetStatus)
 /* 0738 */ jalr   $t9
 /* 073C */ nop
 /* 0740 */ lw     $gp, 0x18($sp)
@@ -600,7 +606,8 @@ glabel savegame_func_70C
 /* 0818 */ jr     $ra
 /* 081C */ addiu  $sp, $sp, 0x28
 
-glabel savegame_func_820
+# Command 0xD2, then writes 0.
+glabel savegameFlashClearStatus
 /* 0820 */ lui    $gp, 0x0
 /* 0824 */ ori    $gp, $gp, 0x0
 /* 0828 */ nop
@@ -629,7 +636,8 @@ glabel savegame_func_820
 /* 0884 */ jr     $ra
 /* 0888 */ nop
 
-glabel savegame_func_88C
+# Commands 0x4B and 0x78, then waits for the end.
+glabel savegameFlashErase
 /* 088C */ lui    $gp, 0x0
 /* 0890 */ ori    $gp, $gp, 0x0
 /* 0894 */ nop
@@ -679,7 +687,7 @@ glabel savegame_func_88C
 /* 0940 */ or     $a2, $s1, $zero
 /* 0944 */ lw     $gp, 0x20($sp)
 /* 0948 */ lw     $t9, GOT_text($gp)
-/* 094C */ addiu  $t9, $t9, %lo(savegame_func_820)
+/* 094C */ addiu  $t9, $t9, %lo(savegameFlashClearStatus)
 /* 0950 */ jalr   $t9
 /* 0954 */ nop
 /* 0958 */ lw     $v1, 0x2C($sp)
@@ -704,7 +712,8 @@ glabel savegame_func_88C
 /* 099C */ jr     $ra
 /* 09A0 */ addiu  $sp, $sp, 0x30
 
-glabel savegame_func_9A4
+# Command 0xB4, then sends 128 bytes.
+glabel savegameFlashWriteBuffer
 /* 09A4 */ lui    $gp, 0x0
 /* 09A8 */ ori    $gp, $gp, 0x0
 /* 09AC */ nop
@@ -749,7 +758,8 @@ glabel savegame_func_9A4
 /* 0A48 */ jr     $ra
 /* 0A4C */ nop
 
-glabel savegame_func_A50
+# Command 0xA5 with the page, then waits for the end.
+glabel savegameFlashWritePage
 /* 0A50 */ lui    $gp, 0x0
 /* 0A54 */ ori    $gp, $gp, 0x0
 /* 0A58 */ nop
@@ -792,7 +802,7 @@ glabel savegame_func_A50
 /* 0AE8 */ or     $a2, $s1, $zero
 /* 0AEC */ lw     $gp, 0x20($sp)
 /* 0AF0 */ lw     $t9, GOT_text($gp)
-/* 0AF4 */ addiu  $t9, $t9, %lo(savegame_func_820)
+/* 0AF4 */ addiu  $t9, $t9, %lo(savegameFlashClearStatus)
 /* 0AF8 */ jalr   $t9
 /* 0AFC */ nop
 /* 0B00 */ lw     $v1, 0x2C($sp)
@@ -816,7 +826,8 @@ glabel savegame_func_A50
 /* 0B40 */ jr     $ra
 /* 0B44 */ addiu  $sp, $sp, 0x30
 
-glabel savegame_func_B48
+# Command 0xF0, then reads pages.
+glabel savegameFlashRead
 /* 0B48 */ lui    $gp, 0x0
 /* 0B4C */ ori    $gp, $gp, 0x0
 /* 0B50 */ nop

@@ -15,12 +15,12 @@ dll_export NWSH_creator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
 got_import gDLL_partfx, 0x18
 got_import mathRnd, 0x1C
-got_import func_800233F4, 0x20
-got_import func_800213EC, 0x24
+got_import objNewPlacement, 0x20
+got_import objCreate, 0x24
 dll_gp_relocs
     .word NWSH_creator_setup
     .word NWSH_creator_control
@@ -103,7 +103,7 @@ glabel NWSH_creator_control
 /* 00F4 */ addiu  $at, $zero, -0x1
 /* 00F8 */ beql   $a0, $at, .L45C
 /* 00FC */ lw     $ra, 0x5C($sp)
-/* 0100 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0100 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ beqz   $v0, .L458
@@ -152,7 +152,7 @@ glabel NWSH_creator_control
 /* 01B4 */ bnez   $v0, .L2CC
 /* 01B8 */ lw     $gp, 0x54($sp)
 .L1BC:
-/* 01BC */ lw     $t9, GOT_func_800233F4($gp)
+/* 01BC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 01C0 */ addiu  $a0, $zero, 0x24
 /* 01C4 */ addiu  $a1, $zero, 0x221
 /* 01C8 */ jalr   $t9
@@ -213,7 +213,7 @@ glabel NWSH_creator_control
 /* 02A4 */ lw     $t9, 0x30($s1)
 /* 02A8 */ lb     $a2, 0xAC($s1)
 /* 02AC */ sw     $t9, 0x10($sp)
-/* 02B0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 02B0 */ lw     $t9, GOT_objCreate($gp)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ addiu  $fp, $fp, 0x1
@@ -286,7 +286,7 @@ glabel NWSH_creator_control
 /* 03B8 */ b      .L45C
 /* 03BC */ lw     $ra, 0x5C($sp)
 .L3C0:
-/* 03C0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03C0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03C4 */ addiu  $a0, $zero, 0x24
 /* 03C8 */ addiu  $a1, $zero, 0x412
 /* 03CC */ jalr   $t9
@@ -316,7 +316,7 @@ glabel NWSH_creator_control
 /* 042C */ lh     $t6, 0x0($s1)
 /* 0430 */ sra    $t9, $t6, 8
 /* 0434 */ sb     $t9, 0x18($v0)
-/* 0438 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0438 */ lw     $t9, GOT_objCreate($gp)
 /* 043C */ lw     $t7, 0x30($s1)
 /* 0440 */ lb     $a2, 0xAC($s1)
 /* 0444 */ jalr   $t9

@@ -15,26 +15,26 @@ dll_export DR_IceFire_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023A18, 0x14
+got_import bitTableGet, 0x10
+got_import objSetModelNo, 0x14
 got_import func_800267A4, 0x18
-got_import func_80026128, 0x1C
+got_import objSetAttack, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import gDLL_modgfx, 0x28
 got_import dllLoad, 0x2C
 got_import dllFree, 0x30
-got_import func_8001621C, 0x34
+got_import vec3fDistance, 0x34
 got_import gDLL_partfx, 0x38
 got_import D_8008C950, 0x3C
-got_import func_80022338, 0x40
-got_import func_800233F4, 0x44
+got_import objDelete, 0x40
+got_import objNewPlacement, 0x44
 got_import mathRnd, 0x48
-got_import func_800213EC, 0x4C
-got_import func_80025F40, 0x50
-got_import func_80014670, 0x54
+got_import objCreate, 0x4C
+got_import objGetHit, 0x50
+got_import bitTableSet, 0x54
 got_import func_80026160, 0x58
-got_import func_80035000, 0x5C
+got_import objDrawModel, 0x5C
 got_import gDLL_expgfx, 0x60
 dll_gp_relocs
     .word DR_IceFire_setup
@@ -87,7 +87,7 @@ glabel DR_IceFire_setup
 /* 0078 */ swc1   $f16, 0x8($s0)
 /* 007C */ sw     $zero, 0xE0($s0)
 .L80:
-/* 0080 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0080 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0084 */ lh     $a0, 0x18($a1)
 /* 0088 */ sw     $a1, 0x3C($sp)
 /* 008C */ jalr   $t9
@@ -97,7 +97,7 @@ glabel DR_IceFire_setup
 /* 009C */ lw     $gp, 0x30($sp)
 /* 00A0 */ beqz   $t7, .LD8
 /* 00A4 */ sh     $v0, 0x10($s1)
-/* 00A8 */ lw     $t9, GOT_func_80023A18($gp)
+/* 00A8 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 00AC */ or     $a0, $s0, $zero
 /* 00B0 */ addiu  $a1, $zero, 0x1
 /* 00B4 */ jalr   $t9
@@ -110,7 +110,7 @@ glabel DR_IceFire_setup
 /* 00D0 */ b      .L164
 /* 00D4 */ lw     $gp, 0x30($sp)
 .LD8:
-/* 00D8 */ lw     $t9, GOT_func_80026128($gp)
+/* 00D8 */ lw     $t9, GOT_objSetAttack($gp)
 /* 00DC */ or     $a0, $s0, $zero
 /* 00E0 */ addiu  $a1, $zero, 0x13
 /* 00E4 */ addiu  $a2, $zero, 0x1
@@ -212,7 +212,7 @@ glabel DR_IceFire_control
 /* 0250 */ sw     $ra, 0x34($sp)
 /* 0254 */ sw     $gp, 0x30($sp)
 /* 0258 */ sw     $s1, 0x2C($sp)
-/* 025C */ lw     $t9, GOT_func_80023914($gp)
+/* 025C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0260 */ lw     $s1, 0xB8($s0)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
@@ -329,7 +329,7 @@ glabel DR_IceFire_control
 /* 0420 */ addiu  $t8, $zero, 0x1
 /* 0424 */ sw     $t8, 0xE0($s0)
 .L428:
-/* 0428 */ lw     $t9, GOT_func_80026128($gp)
+/* 0428 */ lw     $t9, GOT_objSetAttack($gp)
 /* 042C */ or     $a0, $s0, $zero
 /* 0430 */ addiu  $a1, $zero, 0x8
 /* 0434 */ addiu  $a2, $zero, 0x1
@@ -338,7 +338,7 @@ glabel DR_IceFire_control
 /* 0440 */ lw     $gp, 0x30($sp)
 /* 0444 */ lw     $a0, 0x6C($sp)
 /* 0448 */ addiu  $a1, $s0, 0x18
-/* 044C */ lw     $t9, GOT_func_8001621C($gp)
+/* 044C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0450 */ addiu  $a0, $a0, 0x18
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
@@ -467,7 +467,7 @@ glabel DR_IceFire_control
 /* 0638 */ sw     $zero, 0x8($s1)
 /* 063C */ beql   $a0, $zero, .L65C
 /* 0640 */ lw     $a0, 0x0($s1)
-/* 0644 */ lw     $t9, GOT_func_80022338($gp)
+/* 0644 */ lw     $t9, GOT_objDelete($gp)
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ lw     $gp, 0x30($sp)
@@ -489,7 +489,7 @@ glabel DR_IceFire_control
 /* 068C */ nop
 /* 0690 */ bc1fl  .L7C4
 /* 0694 */ lw     $ra, 0x34($sp)
-/* 0698 */ lw     $t9, GOT_func_80022338($gp)
+/* 0698 */ lw     $t9, GOT_objDelete($gp)
 /* 069C */ jalr   $t9
 /* 06A0 */ nop
 /* 06A4 */ lw     $gp, 0x30($sp)
@@ -514,7 +514,7 @@ glabel DR_IceFire_control
 .L6E8:
 /* 06E8 */ beql   $v0, $zero, .L7C4
 /* 06EC */ lw     $ra, 0x34($sp)
-/* 06F0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 06F0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 06F4 */ addiu  $a0, $zero, 0x28
 /* 06F8 */ addiu  $a1, $zero, 0x263
 /* 06FC */ jalr   $t9
@@ -560,7 +560,7 @@ glabel DR_IceFire_control
 /* 0798 */ sh     $v0, 0x18($a0)
 /* 079C */ sh     $v0, 0x1A($a0)
 /* 07A0 */ sh     $t0, 0x1C($a0)
-/* 07A4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 07A4 */ lw     $t9, GOT_objCreate($gp)
 /* 07A8 */ lw     $t1, 0x30($s0)
 /* 07AC */ lb     $a2, 0xAC($s0)
 /* 07B0 */ jalr   $t9
@@ -586,7 +586,7 @@ glabel DR_IceFire_update
 /* 07EC */ sw     $ra, 0x34($sp)
 /* 07F0 */ sw     $gp, 0x30($sp)
 /* 07F4 */ sw     $s0, 0x28($sp)
-/* 07F8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 07F8 */ lw     $t9, GOT_objGetHit($gp)
 /* 07FC */ lw     $t6, 0x4C($s1)
 /* 0800 */ lw     $s0, 0xB8($s1)
 /* 0804 */ or     $a0, $s1, $zero
@@ -602,7 +602,7 @@ glabel DR_IceFire_update
 /* 082C */ addiu  $t7, $v0, -0x1
 /* 0830 */ bgez   $v0, .L940
 /* 0834 */ sb     $t7, 0x14($s0)
-/* 0838 */ lw     $t9, GOT_func_80014670($gp)
+/* 0838 */ lw     $t9, GOT_bitTableSet($gp)
 /* 083C */ lw     $t8, 0x38($sp)
 /* 0840 */ addiu  $a1, $zero, 0x1
 /* 0844 */ jalr   $t9
@@ -610,7 +610,7 @@ glabel DR_IceFire_update
 /* 084C */ lw     $gp, 0x30($sp)
 /* 0850 */ addiu  $t9, $zero, 0x2
 /* 0854 */ sh     $t9, 0x10($s0)
-/* 0858 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0858 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 085C */ or     $a0, $s1, $zero
 /* 0860 */ addiu  $a1, $zero, 0x1
 /* 0864 */ jalr   $t9
@@ -750,7 +750,7 @@ glabel DR_IceFire_print
 /* 0A60 */ lui    $at, 0x3F80
 /* 0A64 */ beql   $t6, $zero, .LA88
 /* 0A68 */ lw     $ra, 0x24($sp)
-/* 0A6C */ lw     $t9, GOT_func_80035000($gp)
+/* 0A6C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0A70 */ mtc1   $at, $f18
 /* 0A74 */ sw     $t7, 0x10($sp)
 /* 0A78 */ jalr   $t9

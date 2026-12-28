@@ -5,29 +5,29 @@
 dll_header 3, 1, 1
 dll_ctor   dll61_ctor
 dll_dtor   dll61_dtor
-dll_export dll61_func_164  # 0
+dll_export menu61Update  # 0
 dll_export dll61_func_2D0  # 1
-dll_export dll61_func_2D8  # 2
+dll_export menu61Draw  # 2
 dll_header_end
 
 dll_got
 got_import rcpSetFillColour, 0x10
 got_import func_80010018, 0x14
 got_import func_8003CD7C, 0x18
-got_import func_8003DA40, 0x1C
+got_import texFree, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80014670, 0x24
-got_import func_8000F404, 0x28
+got_import bitTableSet, 0x24
+got_import menuRequest, 0x28
 got_import gDLL_screenfade, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80037A14, 0x34
-got_import gDLL_dll76, 0x38
+got_import rcpClearBuffers, 0x34
+got_import gDLL_wavepic, 0x38
 got_import func_8003825C, 0x3C
 dll_gp_relocs
     .word dll61_ctor
     .word dll61_dtor
-    .word dll61_func_164
-    .word dll61_func_2D8
+    .word menu61Update
+    .word menu61Draw
 dll_data_relocs
 dll_got_end
 
@@ -101,22 +101,22 @@ glabel dll61_dtor
 /* 00F8 */ sw     $ra, 0x1C($sp)
 /* 00FC */ sw     $gp, 0x18($sp)
 /* 0100 */ sw     $a0, 0x20($sp)
-/* 0104 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0104 */ lw     $t9, GOT_texFree($gp)
 /* 0108 */ lw     $a0, GOT_bss($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ lw     $a0, %lo(bss_C)($a0)
 /* 0114 */ lw     $gp, 0x18($sp)
-/* 0118 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0118 */ lw     $t9, GOT_texFree($gp)
 /* 011C */ lw     $a0, GOT_bss($gp)
 /* 0120 */ jalr   $t9
 /* 0124 */ lw     $a0, %lo(bss_10)($a0)
 /* 0128 */ lw     $gp, 0x18($sp)
-/* 012C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 012C */ lw     $t9, GOT_texFree($gp)
 /* 0130 */ lw     $a0, GOT_bss($gp)
 /* 0134 */ jalr   $t9
 /* 0138 */ lw     $a0, %lo(bss_14)($a0)
 /* 013C */ lw     $gp, 0x18($sp)
-/* 0140 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0140 */ lw     $t9, GOT_texFree($gp)
 /* 0144 */ lw     $a0, GOT_bss($gp)
 /* 0148 */ jalr   $t9
 /* 014C */ lw     $a0, %lo(bss_18)($a0)
@@ -126,8 +126,9 @@ glabel dll61_dtor
 /* 015C */ jr     $ra
 /* 0160 */ nop
 
+# Per frame: waits 621 frames, then goes to menu 5.
 # export 0
-glabel dll61_func_164
+glabel menu61Update
 /* 0164 */ lui    $gp, 0x0
 /* 0168 */ ori    $gp, $gp, 0x0
 /* 016C */ nop
@@ -153,14 +154,14 @@ glabel dll61_func_164
 /* 01B4 */ lb     $t7, %lo(bss_2)($t7)
 /* 01B8 */ beqz   $t7, .L1F4
 /* 01BC */ nop
-/* 01C0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C4 */ addiu  $a0, $zero, 0x44F
 /* 01C8 */ or     $a1, $zero, $zero
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop
 /* 01D4 */ lw     $gp, 0x18($sp)
 /* 01D8 */ addiu  $a0, $zero, 0x5
-/* 01DC */ lw     $t9, GOT_func_8000F404($gp)
+/* 01DC */ lw     $t9, GOT_menuRequest($gp)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
 /* 01E8 */ lw     $gp, 0x18($sp)
@@ -232,8 +233,9 @@ glabel dll61_func_2D0
 /* 02D0 */ jr     $ra
 /* 02D4 */ nop
 
+# Draws the moving pictures of this screen.
 # export 2
-glabel dll61_func_2D8
+glabel menu61Draw
 /* 02D8 */ lui    $gp, 0x0
 /* 02DC */ ori    $gp, $gp, 0x0
 /* 02E0 */ nop
@@ -253,7 +255,7 @@ glabel dll61_func_2D8
 /* 0318 */ bnel   $at, $zero, .L684
 /* 031C */ lw     $ra, 0x2C($sp)
 .L320:
-/* 0320 */ lw     $t9, GOT_func_80037A14($gp)
+/* 0320 */ lw     $t9, GOT_rcpClearBuffers($gp)
 /* 0324 */ lw     $a0, 0x40($sp)
 /* 0328 */ lw     $a1, 0x44($sp)
 /* 032C */ jalr   $t9
@@ -261,10 +263,10 @@ glabel dll61_func_2D8
 /* 0334 */ lw     $gp, 0x28($sp)
 /* 0338 */ lw     $a0, 0x40($sp)
 /* 033C */ lw     $a1, 0x44($sp)
-/* 0340 */ lw     $t8, GOT_gDLL_dll76($gp)
+/* 0340 */ lw     $t8, GOT_gDLL_wavepic($gp)
 /* 0344 */ lw     $t8, 0x0($t8)
 /* 0348 */ lw     $t9, 0x0($t8)
-/* 034C */ lw     $t9, 0xC($t9)  # gDLL_dll76[2]
+/* 034C */ lw     $t9, 0xC($t9)  # gDLL_wavepic[2]
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x28($sp)

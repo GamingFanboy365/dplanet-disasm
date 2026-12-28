@@ -15,9 +15,9 @@ dll_export DFSH_Door_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
-got_import func_80035000, 0x18
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
+got_import objDrawModel, 0x18
 got_import D_8008C950, 0x1C
 got_import sinCosF_B, 0x20
 dll_gp_relocs
@@ -53,7 +53,7 @@ glabel DFSH_Door_setup
 /* 003C */ lw     $v1, 0xB8($a3)
 /* 0040 */ addiu  $t6, $t6, %lo(DFSH_Door_func_174)
 /* 0044 */ sw     $t6, 0xBC($a3)
-/* 0048 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0048 */ lw     $t9, GOT_bitTableGet($gp)
 /* 004C */ lh     $a0, 0x22($a1)
 /* 0050 */ sw     $a3, 0x28($sp)
 /* 0054 */ jalr   $t9
@@ -68,7 +68,7 @@ glabel DFSH_Door_setup
 .L78:
 /* 0078 */ sb     $zero, 0x3($v1)
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800348A0($gp)
+/* 007C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0080 */ or     $a0, $a3, $zero
 /* 0084 */ or     $a1, $zero, $zero
 /* 0088 */ or     $a2, $zero, $zero
@@ -117,7 +117,7 @@ glabel DFSH_Door_print
 /* 010C */ lui    $at, 0x3F80
 /* 0110 */ beql   $t6, $zero, .L134
 /* 0114 */ lw     $ra, 0x24($sp)
-/* 0118 */ lw     $t9, GOT_func_80035000($gp)
+/* 0118 */ lw     $t9, GOT_objDrawModel($gp)
 /* 011C */ mtc1   $at, $f18
 /* 0120 */ sw     $t7, 0x10($sp)
 /* 0124 */ jalr   $t9
@@ -174,7 +174,7 @@ glabel DFSH_Door_func_174
 /* 01C0 */ b      .L248
 /* 01C4 */ nop
 .L1C8:
-/* 01C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01CC */ lh     $a0, 0x22($v1)
 /* 01D0 */ sw     $a3, 0x24($sp)
 /* 01D4 */ jalr   $t9
@@ -186,7 +186,7 @@ glabel DFSH_Door_func_174
 /* 01EC */ b      .L2E0
 /* 01F0 */ sb     $t6, 0x3($a3)
 .L1F4:
-/* 01F4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 01F4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 01F8 */ or     $a1, $zero, $zero
 /* 01FC */ or     $a2, $zero, $zero
 /* 0200 */ jalr   $t9
@@ -209,7 +209,7 @@ glabel DFSH_Door_func_174
 /* 0240 */ b      .L2E0
 /* 0244 */ sw     $v1, 0x0($v0)
 .L248:
-/* 0248 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0248 */ lw     $t9, GOT_objFindTexture($gp)
 /* 024C */ or     $a1, $zero, $zero
 /* 0250 */ or     $a2, $zero, $zero
 /* 0254 */ jalr   $t9

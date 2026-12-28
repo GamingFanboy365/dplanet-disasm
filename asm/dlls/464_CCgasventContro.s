@@ -15,16 +15,16 @@ dll_export CCgasventContro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800311E4, 0x14
-got_import func_80023914, 0x18
+got_import bitTableGet, 0x10
+got_import objGetGroup, 0x14
+got_import objGetPlayer, 0x18
 got_import gDLL_animseq, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80031238, 0x24
-got_import func_800162C8, 0x28
+got_import objFindNearestInGroup, 0x24
+got_import vec3fDistanceSquaredXZ, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_8002635C, 0x30
-got_import func_80035000, 0x34
+got_import objAddHit, 0x30
+got_import objDrawModel, 0x34
 dll_gp_relocs
     .word CCgasventContro_setup
     .word CCgasventContro_control
@@ -61,7 +61,7 @@ glabel CCgasventContro_setup
 /* 0048 */ lbu    $t7, 0x1A($a1)
 /* 004C */ sll    $t8, $t7, 8
 /* 0050 */ sh     $t8, 0x0($a2)
-/* 0054 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0054 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ beqz   $v0, .L74
@@ -105,13 +105,13 @@ glabel CCgasventContro_control
 /* 00E8 */ b      .L35C
 /* 00EC */ lw     $ra, 0x44($sp)
 .LF0:
-/* 00F0 */ lw     $t9, GOT_func_800311E4($gp)
+/* 00F0 */ lw     $t9, GOT_objGetGroup($gp)
 /* 00F4 */ addiu  $a0, $zero, 0x40
 /* 00F8 */ addiu  $a1, $sp, 0x58
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ lw     $gp, 0x40($sp)
-/* 0108 */ lw     $t9, GOT_func_80023914($gp)
+/* 0108 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x40($sp)
@@ -126,7 +126,7 @@ glabel CCgasventContro_control
 /* 0138 */ b      .L358
 /* 013C */ sb     $t9, 0x0($s4)
 .L140:
-/* 0140 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0140 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0144 */ addiu  $a0, $zero, 0x3EC
 /* 0148 */ jalr   $t9
 /* 014C */ nop
@@ -146,7 +146,7 @@ glabel CCgasventContro_control
 /* 0184 */ b      .L358
 /* 0188 */ sb     $t2, 0x0($s4)
 .L18C:
-/* 018C */ lw     $t9, GOT_func_800311E4($gp)
+/* 018C */ lw     $t9, GOT_objGetGroup($gp)
 /* 0190 */ addiu  $a0, $zero, 0x40
 /* 0194 */ addiu  $a1, $sp, 0x58
 /* 0198 */ jalr   $t9
@@ -160,7 +160,7 @@ glabel CCgasventContro_control
 /* 01B8 */ addiu  $s3, $zero, 0x10
 /* 01BC */ lw     $s2, GOT_D_8008C958($gp)
 .L1C0:
-/* 01C0 */ lw     $t9, GOT_func_80031238($gp)
+/* 01C0 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 01C4 */ addiu  $a0, $zero, 0x6
 /* 01C8 */ lw     $a1, 0x0($s0)
 /* 01CC */ jalr   $t9
@@ -168,7 +168,7 @@ glabel CCgasventContro_control
 /* 01D4 */ lw     $gp, 0x40($sp)
 /* 01D8 */ lw     $a0, 0x0($s0)
 /* 01DC */ addiu  $a1, $v0, 0x18
-/* 01E0 */ lw     $t9, GOT_func_800162C8($gp)
+/* 01E0 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 01E4 */ addiu  $a0, $a0, 0x18
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
@@ -235,7 +235,7 @@ glabel CCgasventContro_control
 /* 02D8 */ addiu  $at, $zero, 0x1D7
 /* 02DC */ beq    $v0, $at, .L358
 /* 02E0 */ lw     $gp, 0x40($sp)
-/* 02E4 */ lw     $t9, GOT_func_8002635C($gp)
+/* 02E4 */ lw     $t9, GOT_objAddHit($gp)
 /* 02E8 */ lw     $a0, 0x4($s4)
 /* 02EC */ sw     $zero, 0x10($sp)
 /* 02F0 */ lw     $a1, 0x68($sp)
@@ -296,7 +296,7 @@ glabel CCgasventContro_print
 /* 03A8 */ lui    $at, 0x3F80
 /* 03AC */ beql   $t6, $zero, .L3D0
 /* 03B0 */ lw     $ra, 0x24($sp)
-/* 03B4 */ lw     $t9, GOT_func_80035000($gp)
+/* 03B4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03B8 */ mtc1   $at, $f18
 /* 03BC */ sw     $t7, 0x10($sp)
 /* 03C0 */ jalr   $t9

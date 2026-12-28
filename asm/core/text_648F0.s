@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80063CF0
+/* libultra audio: creates the synthesizer with its voices and buses. */
+glabel n_alSynNew
     /* 648F0 80063CF0 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 648F4 80063CF4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 648F8 80063CF8 AFA40040 */  sw         $a0, 0x40($sp)
@@ -139,7 +140,7 @@ glabel func_80063CF0
     /* 64AE4 80063EE4 00000000 */   nop
     /* 64AE8 80063EE8 8FA4003C */  lw         $a0, 0x3C($sp)
     /* 64AEC 80063EEC 8FA50040 */  lw         $a1, 0x40($sp)
-    /* 64AF0 80063EF0 0C01A538 */  jal        func_800694E0
+    /* 64AF0 80063EF0 0C01A538 */  jal        n_alSynAllocFX
     /* 64AF4 80063EF4 8FA6002C */   lw        $a2, 0x2C($sp)
     /* 64AF8 80063EF8 3C0C8009 */  lui        $t4, %hi(D_800938B4)
     /* 64AFC 80063EFC 8D8C38B4 */  lw         $t4, %lo(D_800938B4)($t4)
@@ -244,8 +245,8 @@ glabel func_80063CF0
     /* 64C7C 8006407C ADC20030 */  sw         $v0, 0x30($t6)
     /* 64C80 80064080 3C0D8009 */  lui        $t5, %hi(D_800938B4)
     /* 64C84 80064084 8DAD38B4 */  lw         $t5, %lo(D_800938B4)($t5)
-    /* 64C88 80064088 3C188007 */  lui        $t8, %hi(func_80069570)
-    /* 64C8C 8006408C 27189570 */  addiu      $t8, $t8, %lo(func_80069570)
+    /* 64C88 80064088 3C188007 */  lui        $t8, %hi(n_alFxPull)
+    /* 64C8C 8006408C 27189570 */  addiu      $t8, $t8, %lo(n_alFxPull)
     /* 64C90 80064090 8DB90030 */  lw         $t9, 0x30($t5)
     /* 64C94 80064094 AF380004 */  sw         $t8, 0x4($t9)
     /* 64C98 80064098 3C088009 */  lui        $t0, %hi(D_800938B4)
@@ -291,7 +292,7 @@ glabel func_80063CF0
     /* 64D34 80064134 3C058009 */  lui        $a1, %hi(D_800938B4)
     /* 64D38 80064138 8CA538B4 */  lw         $a1, %lo(D_800938B4)($a1)
     /* 64D3C 8006413C 8FA40034 */  lw         $a0, 0x34($sp)
-    /* 64D40 80064140 0C018E98 */  jal        func_80063A60
+    /* 64D40 80064140 0C018E98 */  jal        alLink
     /* 64D44 80064144 24A50004 */   addiu     $a1, $a1, 0x4
     /* 64D48 80064148 8FAA0034 */  lw         $t2, 0x34($sp)
     /* 64D4C 8006414C AD400008 */  sw         $zero, 0x8($t2)
@@ -299,7 +300,7 @@ glabel func_80063CF0
     /* 64D54 80064154 8D8C38B4 */  lw         $t4, %lo(D_800938B4)($t4)
     /* 64D58 80064158 8FA40034 */  lw         $a0, 0x34($sp)
     /* 64D5C 8006415C 8FA6002C */  lw         $a2, 0x2C($sp)
-    /* 64D60 80064160 0C01AD9D */  jal        func_8006B674
+    /* 64D60 80064160 0C01AD9D */  jal        alN_PVoiceNew
     /* 64D64 80064164 8D850024 */   lw        $a1, 0x24($t4)
     /* 64D68 80064168 3C0E8009 */  lui        $t6, %hi(D_800938B4)
     /* 64D6C 8006416C 8DCE38B4 */  lw         $t6, %lo(D_800938B4)($t6)
@@ -406,9 +407,10 @@ glabel func_80063CF0
     /* 64EE8 800642E8 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 64EEC 800642EC 03E00008 */  jr         $ra
     /* 64EF0 800642F0 00000000 */   nop
-endlabel func_80063CF0
+endlabel n_alSynNew
 
-glabel func_800642F4
+/* libultra audio: builds the command list of an audio frame. */
+glabel n_alAudioFrame
     /* 64EF4 800642F4 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 64EF8 800642F8 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 64EFC 800642FC AFA40040 */  sw         $a0, 0x40($sp)
@@ -431,7 +433,7 @@ glabel func_800642F4
     /* 64F40 80064340 1000006F */  b          .L80064500
     /* 64F44 80064344 8FA20040 */   lw        $v0, 0x40($sp)
   .L80064348:
-    /* 64F48 80064348 0C0191B8 */  jal        func_800646E0
+    /* 64F48 80064348 0C0191B8 */  jal        __n_nextSampleTime
     /* 64F4C 8006434C 27A4003C */   addiu     $a0, $sp, 0x3C
     /* 64F50 80064350 3C098009 */  lui        $t1, %hi(D_800938B4)
     /* 64F54 80064354 8D2938B4 */  lw         $t1, %lo(D_800938B4)($t1)
@@ -458,14 +460,14 @@ glabel func_800642F4
     /* 64FA4 800643A4 0320F809 */  jalr       $t9
     /* 64FA8 800643A8 00000000 */   nop
     /* 64FAC 800643AC 00408825 */  or         $s1, $v0, $zero
-    /* 64FB0 800643B0 0C019191 */  jal        func_80064644
+    /* 64FB0 800643B0 0C019191 */  jal        _n_timeToSamplesNoRound
     /* 64FB4 800643B4 02202025 */   or        $a0, $s1, $zero
     /* 64FB8 800643B8 8FA9003C */  lw         $t1, 0x3C($sp)
     /* 64FBC 800643BC 00408025 */  or         $s0, $v0, $zero
     /* 64FC0 800643C0 8D2A0010 */  lw         $t2, 0x10($t1)
     /* 64FC4 800643C4 01505821 */  addu       $t3, $t2, $s0
     /* 64FC8 800643C8 AD2B0010 */  sw         $t3, 0x10($t1)
-    /* 64FCC 800643CC 0C0191B8 */  jal        func_800646E0
+    /* 64FCC 800643CC 0C0191B8 */  jal        __n_nextSampleTime
     /* 64FD0 800643D0 27A4003C */   addiu     $a0, $sp, 0x3C
     /* 64FD4 800643D4 3C0C8009 */  lui        $t4, %hi(D_800938B4)
     /* 64FD8 800643D8 8D8C38B4 */  lw         $t4, %lo(D_800938B4)($t4)
@@ -512,7 +514,7 @@ glabel func_800642F4
     /* 6506C 8006446C 3C0B8009 */  lui        $t3, %hi(D_800938B4)
     /* 65070 80064470 8D6B38B4 */  lw         $t3, %lo(D_800938B4)($t3)
     /* 65074 80064474 8FA50034 */  lw         $a1, 0x34($sp)
-    /* 65078 80064478 0C01AE24 */  jal        func_8006B890
+    /* 65078 80064478 0C01AE24 */  jal        n_alSavePull
     /* 6507C 8006447C 8D640020 */   lw        $a0, 0x20($t3)
     /* 65080 80064480 AFA20038 */  sw         $v0, 0x38($sp)
     /* 65084 80064484 8FB9004C */  lw         $t9, 0x4C($sp)
@@ -541,7 +543,7 @@ glabel func_800642F4
     /* 650DC 800644DC 01B87023 */  subu       $t6, $t5, $t8
     /* 650E0 800644E0 000E78C3 */  sra        $t7, $t6, 3
     /* 650E4 800644E4 AD0F0000 */  sw         $t7, 0x0($t0)
-    /* 650E8 800644E8 0C019168 */  jal        func_800645A0
+    /* 650E8 800644E8 0C019168 */  jal        __n_collectPVoices
     /* 650EC 800644EC 00000000 */   nop
     /* 650F0 800644F0 10000003 */  b          .L80064500
     /* 650F4 800644F4 8FA20038 */   lw        $v0, 0x38($sp)
@@ -553,9 +555,10 @@ glabel func_800642F4
     /* 65108 80064508 8FB10018 */  lw         $s1, 0x18($sp)
     /* 6510C 8006450C 03E00008 */  jr         $ra
     /* 65110 80064510 27BD0040 */   addiu     $sp, $sp, 0x40
-endlabel func_800642F4
+endlabel n_alAudioFrame
 
-glabel func_80064514
+/* libultra audio: takes an element for a voice's parameter list. */
+glabel __n_allocParam
     /* 65114 80064514 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 65118 80064518 AFA00004 */  sw         $zero, 0x4($sp)
     /* 6511C 8006451C 3C0E8009 */  lui        $t6, %hi(D_800938B4)
@@ -582,9 +585,10 @@ glabel func_80064514
   .L8006456C:
     /* 6516C 8006456C 03E00008 */  jr         $ra
     /* 65170 80064570 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80064514
+endlabel __n_allocParam
 
-glabel func_80064574
+/* libultra audio: gives a parameter element back. */
+glabel __n_freeParam
     /* 65174 80064574 3C0E8009 */  lui        $t6, %hi(D_800938B4)
     /* 65178 80064578 8DCE38B4 */  lw         $t6, %lo(D_800938B4)($t6)
     /* 6517C 8006457C 8DCF002C */  lw         $t7, 0x2C($t6)
@@ -596,9 +600,10 @@ glabel func_80064574
     /* 65194 80064594 00000000 */   nop
     /* 65198 80064598 03E00008 */  jr         $ra
     /* 6519C 8006459C 00000000 */   nop
-endlabel func_80064574
+endlabel __n_freeParam
 
-glabel func_800645A0
+/* libultra audio: moves the voices from the lame list to the free list. */
+glabel __n_collectPVoices
     /* 651A0 800645A0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 651A4 800645A4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 651A8 800645A8 3C0E8009 */  lui        $t6, %hi(D_800938B4)
@@ -607,12 +612,12 @@ glabel func_800645A0
     /* 651B4 800645B4 11E0000D */  beqz       $t7, .L800645EC
     /* 651B8 800645B8 AFAF001C */   sw        $t7, 0x1C($sp)
   .L800645BC:
-    /* 651BC 800645BC 0C018EA5 */  jal        func_80063A94
+    /* 651BC 800645BC 0C018EA5 */  jal        alUnlink
     /* 651C0 800645C0 8FA4001C */   lw        $a0, 0x1C($sp)
     /* 651C4 800645C4 3C058009 */  lui        $a1, %hi(D_800938B4)
     /* 651C8 800645C8 8CA538B4 */  lw         $a1, %lo(D_800938B4)($a1)
     /* 651CC 800645CC 8FA4001C */  lw         $a0, 0x1C($sp)
-    /* 651D0 800645D0 0C018E98 */  jal        func_80063A60
+    /* 651D0 800645D0 0C018E98 */  jal        alLink
     /* 651D4 800645D4 24A50004 */   addiu     $a1, $a1, 0x4
     /* 651D8 800645D8 3C188009 */  lui        $t8, %hi(D_800938B4)
     /* 651DC 800645DC 8F1838B4 */  lw         $t8, %lo(D_800938B4)($t8)
@@ -627,18 +632,19 @@ glabel func_800645A0
     /* 651F8 800645F8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 651FC 800645FC 03E00008 */  jr         $ra
     /* 65200 80064600 00000000 */   nop
-endlabel func_800645A0
+endlabel __n_collectPVoices
 
-glabel func_80064604
+/* libultra audio: puts a hardware voice into the lame list. */
+glabel __n_freePVoice
     /* 65204 80064604 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 65208 80064608 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6520C 8006460C AFA40018 */  sw         $a0, 0x18($sp)
-    /* 65210 80064610 0C018EA5 */  jal        func_80063A94
+    /* 65210 80064610 0C018EA5 */  jal        alUnlink
     /* 65214 80064614 8FA40018 */   lw        $a0, 0x18($sp)
     /* 65218 80064618 3C058009 */  lui        $a1, %hi(D_800938B4)
     /* 6521C 8006461C 8CA538B4 */  lw         $a1, %lo(D_800938B4)($a1)
     /* 65220 80064620 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 65224 80064624 0C018E98 */  jal        func_80063A60
+    /* 65224 80064624 0C018E98 */  jal        alLink
     /* 65228 80064628 24A50014 */   addiu     $a1, $a1, 0x14
     /* 6522C 8006462C 10000001 */  b          .L80064634
     /* 65230 80064630 00000000 */   nop
@@ -647,9 +653,10 @@ glabel func_80064604
     /* 65238 80064638 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 6523C 8006463C 03E00008 */  jr         $ra
     /* 65240 80064640 00000000 */   nop
-endlabel func_80064604
+endlabel __n_freePVoice
 
-glabel func_80064644
+/* libultra audio: microseconds to samples. */
+glabel _n_timeToSamplesNoRound
     /* 65244 80064644 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 65248 80064648 3C0E8009 */  lui        $t6, %hi(D_800938B4)
     /* 6524C 8006464C 8DCE38B4 */  lw         $t6, %lo(D_800938B4)($t6)
@@ -676,13 +683,14 @@ glabel func_80064644
   .L800646A0:
     /* 652A0 800646A0 03E00008 */  jr         $ra
     /* 652A4 800646A4 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80064644
+endlabel _n_timeToSamplesNoRound
 
-glabel func_800646A8
+/* libultra audio: microseconds to samples, a multiple of 16. */
+glabel _n_timeToSamples
     /* 652A8 800646A8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 652AC 800646AC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 652B0 800646B0 AFA40018 */  sw         $a0, 0x18($sp)
-    /* 652B4 800646B4 0C019191 */  jal        func_80064644
+    /* 652B4 800646B4 0C019191 */  jal        _n_timeToSamplesNoRound
     /* 652B8 800646B8 8FA40018 */   lw        $a0, 0x18($sp)
     /* 652BC 800646BC 2401FFF0 */  addiu      $at, $zero, -0x10
     /* 652C0 800646C0 10000003 */  b          .L800646D0
@@ -694,9 +702,10 @@ glabel func_800646A8
     /* 652D4 800646D4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 652D8 800646D8 03E00008 */  jr         $ra
     /* 652DC 800646DC 00000000 */   nop
-endlabel func_800646A8
+endlabel _n_timeToSamples
 
-glabel func_800646E0
+/* libultra audio: player with the next event. */
+glabel __n_nextSampleTime
     /* 652E0 800646E0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 652E4 800646E4 3C0E7FFF */  lui        $t6, (0x7FFFFFFF >> 16)
     /* 652E8 800646E8 35CEFFFF */  ori        $t6, $t6, (0x7FFFFFFF & 0xFFFF)
@@ -741,9 +750,10 @@ glabel func_800646E0
   .L80064778:
     /* 65378 80064778 03E00008 */  jr         $ra
     /* 6537C 8006477C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800646E0
+endlabel __n_nextSampleTime
 
-glabel func_80064780
+/* Creates the sound effect player: states, events and group volumes. */
+glabel sndpInit
     /* 65380 80064780 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 65384 80064784 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 65388 80064788 AFA40040 */  sw         $a0, 0x40($sp)
@@ -792,7 +802,7 @@ glabel func_80064780
     /* 65434 80064834 8FA80040 */  lw         $t0, 0x40($sp)
     /* 65438 80064838 8FA50038 */  lw         $a1, 0x38($sp)
     /* 6543C 8006483C 24840014 */  addiu      $a0, $a0, 0x14
-    /* 65440 80064840 0C01AE4C */  jal        func_8006B930
+    /* 65440 80064840 0C01AE4C */  jal        n_alEvtqNew
     /* 65444 80064844 8D060004 */   lw        $a2, 0x4($t0)
     /* 65448 80064848 3C098009 */  lui        $t1, %hi(D_800938CC)
     /* 6544C 8006484C 8D2938CC */  lw         $t1, %lo(D_800938CC)($t1)
@@ -818,7 +828,7 @@ glabel func_80064780
     /* 65498 80064898 0019C8C0 */  sll        $t9, $t9, 3
     /* 6549C 8006489C 03284821 */  addu       $t1, $t9, $t0
     /* 654A0 800648A0 01202025 */  or         $a0, $t1, $zero
-    /* 654A4 800648A4 0C018E98 */  jal        func_80063A60
+    /* 654A4 800648A4 0C018E98 */  jal        alLink
     /* 654A8 800648A8 2525FFB8 */   addiu     $a1, $t1, -0x48
     /* 654AC 800648AC 8FAA003C */  lw         $t2, 0x3C($sp)
     /* 654B0 800648B0 8FAC0040 */  lw         $t4, 0x40($sp)
@@ -866,14 +876,14 @@ glabel func_80064780
     /* 6554C 8006494C AF200000 */  sw         $zero, 0x0($t9)
     /* 65550 80064950 3C098009 */  lui        $t1, %hi(D_800938CC)
     /* 65554 80064954 8D2938CC */  lw         $t1, %lo(D_800938CC)($t1)
-    /* 65558 80064958 3C0A8006 */  lui        $t2, %hi(func_800649D8)
-    /* 6555C 8006495C 254A49D8 */  addiu      $t2, $t2, %lo(func_800649D8)
+    /* 65558 80064958 3C0A8006 */  lui        $t2, %hi(sndpVoiceHandler)
+    /* 6555C 8006495C 254A49D8 */  addiu      $t2, $t2, %lo(sndpVoiceHandler)
     /* 65560 80064960 AD2A0008 */  sw         $t2, 0x8($t1)
     /* 65564 80064964 3C0C8009 */  lui        $t4, %hi(D_800938CC)
     /* 65568 80064968 8D8C38CC */  lw         $t4, %lo(D_800938CC)($t4)
     /* 6556C 8006496C AD8C0004 */  sw         $t4, 0x4($t4)
     /* 65570 80064970 3C048009 */  lui        $a0, %hi(D_800938CC)
-    /* 65574 80064974 0C01AF58 */  jal        func_8006BD60
+    /* 65574 80064974 0C01AF58 */  jal        n_alSynAddSndPlayer
     /* 65578 80064978 8C8438CC */   lw        $a0, %lo(D_800938CC)($a0)
     /* 6557C 8006497C 24080020 */  addiu      $t0, $zero, 0x20
     /* 65580 80064980 A7A80028 */  sh         $t0, 0x28($sp)
@@ -882,12 +892,12 @@ glabel func_80064780
     /* 6558C 8006498C 27A50028 */  addiu      $a1, $sp, 0x28
     /* 65590 80064990 24070001 */  addiu      $a3, $zero, 0x1
     /* 65594 80064994 25640014 */  addiu      $a0, $t3, 0x14
-    /* 65598 80064998 0C01AE9C */  jal        func_8006BA70
+    /* 65598 80064998 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 6559C 8006499C 8D660048 */   lw        $a2, 0x48($t3)
     /* 655A0 800649A0 3C0D8009 */  lui        $t5, %hi(D_800938CC)
     /* 655A4 800649A4 8DAD38CC */  lw         $t5, %lo(D_800938CC)($t5)
     /* 655A8 800649A8 25A40014 */  addiu      $a0, $t5, 0x14
-    /* 655AC 800649AC 0C01AE73 */  jal        func_8006B9CC
+    /* 655AC 800649AC 0C01AE73 */  jal        n_alEvtqNextEvent
     /* 655B0 800649B0 25A50028 */   addiu     $a1, $t5, 0x28
     /* 655B4 800649B4 3C0F8009 */  lui        $t7, %hi(D_800938CC)
     /* 655B8 800649B8 8DEF38CC */  lw         $t7, %lo(D_800938CC)($t7)
@@ -899,9 +909,10 @@ glabel func_80064780
     /* 655CC 800649CC 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 655D0 800649D0 03E00008 */  jr         $ra
     /* 655D4 800649D4 00000000 */   nop
-endlabel func_80064780
+endlabel sndpInit
 
-glabel func_800649D8
+/* Handler of the sound effect player that the synthesizer calls. */
+glabel sndpVoiceHandler
     /* 655D8 800649D8 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 655DC 800649DC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 655E0 800649E0 AFA40030 */  sw         $a0, 0x30($sp)
@@ -922,7 +933,7 @@ glabel func_800649D8
     /* 65614 80064A14 27A5001C */  addiu      $a1, $sp, 0x1C
     /* 65618 80064A18 24070001 */  addiu      $a3, $zero, 0x1
     /* 6561C 80064A1C 25040014 */  addiu      $a0, $t0, 0x14
-    /* 65620 80064A20 0C01AE9C */  jal        func_8006BA70
+    /* 65620 80064A20 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 65624 80064A24 8D060048 */   lw        $a2, 0x48($t0)
     /* 65628 80064A28 10000006 */  b          .L80064A44
     /* 6562C 80064A2C 00000000 */   nop
@@ -935,7 +946,7 @@ glabel func_800649D8
   .L80064A44:
     /* 65644 80064A44 8FA9002C */  lw         $t1, 0x2C($sp)
     /* 65648 80064A48 25240014 */  addiu      $a0, $t1, 0x14
-    /* 6564C 80064A4C 0C01AE73 */  jal        func_8006B9CC
+    /* 6564C 80064A4C 0C01AE73 */  jal        n_alEvtqNextEvent
     /* 65650 80064A50 25250028 */   addiu     $a1, $t1, 0x28
     /* 65654 80064A54 8FAA002C */  lw         $t2, 0x2C($sp)
     /* 65658 80064A58 AD42004C */  sw         $v0, 0x4C($t2)
@@ -958,7 +969,7 @@ glabel func_800649D8
     /* 65698 80064A98 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 6569C 80064A9C 03E00008 */  jr         $ra
     /* 656A0 80064AA0 00000000 */   nop
-endlabel func_800649D8
+endlabel sndpVoiceHandler
 
 /* Sound player event loop, "Nonsense sndp event". */
 glabel sndpHandleEvent
@@ -1000,7 +1011,7 @@ glabel sndpHandleEvent
     /* 6572C 80064B2C 2484B830 */  addiu      $a0, $a0, %lo(D_8009B830)
     /* 65730 80064B30 8FA50058 */  lw         $a1, 0x58($sp)
     /* 65734 80064B34 97260000 */  lhu        $a2, 0x0($t9)
-    /* 65738 80064B38 0C020575 */  jal        func_800815D4
+    /* 65738 80064B38 0C020575 */  jal        osSyncPrintf
     /* 6573C 80064B3C 8F270008 */   lw        $a3, 0x8($t9)
     /* 65740 80064B40 10000489 */  b          .L80065D68
     /* 65744 80064B44 00000000 */   nop
@@ -1089,7 +1100,7 @@ glabel sndpHandleEvent
     /* 65874 80064C74 17210004 */  bne        $t9, $at, .L80064C88
     /* 65878 80064C78 00000000 */   nop
     /* 6587C 80064C7C 3C04800A */  lui        $a0, %hi(D_8009B85C)
-    /* 65880 80064C80 0C020575 */  jal        func_800815D4
+    /* 65880 80064C80 0C020575 */  jal        osSyncPrintf
     /* 65884 80064C84 2484B85C */   addiu     $a0, $a0, %lo(D_8009B85C)
   .L80064C88:
     /* 65888 80064C88 8FA80058 */  lw         $t0, 0x58($sp)
@@ -1118,7 +1129,7 @@ glabel sndpHandleEvent
   .L80064CE4:
     /* 658E4 80064CE4 8FA40058 */  lw         $a0, 0x58($sp)
     /* 658E8 80064CE8 27A500A8 */  addiu      $a1, $sp, 0xA8
-    /* 658EC 80064CEC 0C01AF90 */  jal        func_8006BE40
+    /* 658EC 80064CEC 0C01AF90 */  jal        n_alSynAllocVoice
     /* 658F0 80064CF0 2484000C */   addiu     $a0, $a0, 0xC
     /* 658F4 80064CF4 AFA2005C */  sw         $v0, 0x5C($sp)
   .L80064CF8:
@@ -1146,7 +1157,7 @@ glabel sndpHandleEvent
     /* 65948 80064D48 8FA500B0 */  lw         $a1, 0xB0($sp)
     /* 6594C 80064D4C 34068235 */  ori        $a2, $zero, 0x8235
     /* 65950 80064D50 00003825 */  or         $a3, $zero, $zero
-    /* 65954 80064D54 0C01AE9C */  jal        func_8006BA70
+    /* 65954 80064D54 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 65958 80064D58 24840014 */   addiu     $a0, $a0, 0x14
     /* 6595C 80064D5C 10000045 */  b          .L80064E74
     /* 65960 80064D60 00000000 */   nop
@@ -1183,12 +1194,12 @@ glabel sndpHandleEvent
     /* 659D4 80064DD4 27A50040 */  addiu      $a1, $sp, 0x40
     /* 659D8 80064DD8 240603E8 */  addiu      $a2, $zero, 0x3E8
     /* 659DC 80064DDC 00003825 */  or         $a3, $zero, $zero
-    /* 659E0 80064DE0 0C01AE9C */  jal        func_8006BA70
+    /* 659E0 80064DE0 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 659E4 80064DE4 24840014 */   addiu     $a0, $a0, 0x14
     /* 659E8 80064DE8 8FA40050 */  lw         $a0, 0x50($sp)
     /* 659EC 80064DEC 00002825 */  or         $a1, $zero, $zero
     /* 659F0 80064DF0 240603E8 */  addiu      $a2, $zero, 0x3E8
-    /* 659F4 80064DF4 0C01B054 */  jal        func_8006C150
+    /* 659F4 80064DF4 0C01B054 */  jal        n_alSynSetVol
     /* 659F8 80064DF8 2484000C */   addiu     $a0, $a0, 0xC
   .L80064DFC:
     /* 659FC 80064DFC 8FAD0050 */  lw         $t5, 0x50($sp)
@@ -1212,18 +1223,18 @@ glabel sndpHandleEvent
     /* 65A40 80064E40 8FA500B0 */  lw         $a1, 0xB0($sp)
     /* 65A44 80064E44 240603E9 */  addiu      $a2, $zero, 0x3E9
     /* 65A48 80064E48 00003825 */  or         $a3, $zero, $zero
-    /* 65A4C 80064E4C 0C01AE9C */  jal        func_8006BA70
+    /* 65A4C 80064E4C 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 65A50 80064E50 24840014 */   addiu     $a0, $a0, 0x14
     /* 65A54 80064E54 10000003 */  b          .L80064E64
     /* 65A58 80064E58 00000000 */   nop
   .L80064E5C:
-    /* 65A5C 80064E5C 0C01975F */  jal        func_80065D7C
+    /* 65A5C 80064E5C 0C01975F */  jal        sndpFreeVoice
     /* 65A60 80064E60 8FA40058 */   lw        $a0, 0x58($sp)
   .L80064E64:
     /* 65A64 80064E64 10000003 */  b          .L80064E74
     /* 65A68 80064E68 00000000 */   nop
   .L80064E6C:
-    /* 65A6C 80064E6C 0C01975F */  jal        func_80065D7C
+    /* 65A6C 80064E6C 0C01975F */  jal        sndpFreeVoice
     /* 65A70 80064E70 8FA40058 */   lw        $a0, 0x58($sp)
   .L80064E74:
     /* 65A74 80064E74 100003BC */  b          .L80065D68
@@ -1425,7 +1436,7 @@ glabel sndpHandleEvent
     /* 65D48 80065148 AFB90010 */  sw         $t9, 0x10($sp)
     /* 65D4C 8006514C AFAE0014 */  sw         $t6, 0x14($sp)
     /* 65D50 80065150 AFAB0024 */  sw         $t3, 0x24($sp)
-    /* 65D54 80065154 0C01B088 */  jal        func_8006C220
+    /* 65D54 80065154 0C01B088 */  jal        n_alSynStartVoiceParams
     /* 65D58 80065158 E7B0001C */   swc1      $f16, 0x1C($sp)
     /* 65D5C 8006515C 8FAA0058 */  lw         $t2, 0x58($sp)
     /* 65D60 80065160 24090001 */  addiu      $t1, $zero, 0x1
@@ -1545,7 +1556,7 @@ glabel sndpHandleEvent
     /* 65F20 80065320 8FA40058 */  lw         $a0, 0x58($sp)
     /* 65F24 80065324 8FA50070 */  lw         $a1, 0x70($sp)
     /* 65F28 80065328 8FA60078 */  lw         $a2, 0x78($sp)
-    /* 65F2C 8006532C 0C01B054 */  jal        func_8006C150
+    /* 65F2C 8006532C 0C01B054 */  jal        n_alSynSetVol
     /* 65F30 80065330 2484000C */   addiu     $a0, $a0, 0xC
     /* 65F34 80065334 24080002 */  addiu      $t0, $zero, 0x2
     /* 65F38 80065338 A7A8008C */  sh         $t0, 0x8C($sp)
@@ -1556,14 +1567,14 @@ glabel sndpHandleEvent
     /* 65F4C 8006534C 27A5008C */  addiu      $a1, $sp, 0x8C
     /* 65F50 80065350 8FA60078 */  lw         $a2, 0x78($sp)
     /* 65F54 80065354 00003825 */  or         $a3, $zero, $zero
-    /* 65F58 80065358 0C01AE9C */  jal        func_8006BA70
+    /* 65F58 80065358 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 65F5C 8006535C 24840014 */   addiu     $a0, $a0, 0x14
     /* 65F60 80065360 8FB80058 */  lw         $t8, 0x58($sp)
     /* 65F64 80065364 93090044 */  lbu        $t1, 0x44($t8)
     /* 65F68 80065368 312E0020 */  andi       $t6, $t1, 0x20
     /* 65F6C 8006536C 11C00003 */  beqz       $t6, .L8006537C
     /* 65F70 80065370 00000000 */   nop
-    /* 65F74 80065374 0C01977B */  jal        func_80065DEC
+    /* 65F74 80065374 0C01977B */  jal        sndpPostPitchEvent
     /* 65F78 80065378 8FA40058 */   lw        $a0, 0x58($sp)
   .L8006537C:
     /* 65F7C 8006537C 1000001B */  b          .L800653EC
@@ -1593,7 +1604,7 @@ glabel sndpHandleEvent
     /* 65FD8 800653D8 27A5008C */  addiu      $a1, $sp, 0x8C
     /* 65FDC 800653DC 8FA60078 */  lw         $a2, 0x78($sp)
     /* 65FE0 800653E0 00003825 */  or         $a3, $zero, $zero
-    /* 65FE4 800653E4 0C01AE9C */  jal        func_8006BA70
+    /* 65FE4 800653E4 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 65FE8 800653E8 24840014 */   addiu     $a0, $a0, 0x14
   .L800653EC:
     /* 65FEC 800653EC 1000024E */  b          .L80065D28
@@ -1628,7 +1639,7 @@ glabel sndpHandleEvent
     /* 66054 80065454 8C8438CC */  lw         $a0, %lo(D_800938CC)($a0)
     /* 66058 80065458 8FA50058 */  lw         $a1, 0x58($sp)
     /* 6605C 8006545C 24060040 */  addiu      $a2, $zero, 0x40
-    /* 66060 80065460 0C01979B */  jal        func_80065E6C
+    /* 66060 80065460 0C01979B */  jal        sndpRemoveEvents
     /* 66064 80065464 24840014 */   addiu     $a0, $a0, 0x14
     /* 66068 80065468 8FAB00A4 */  lw         $t3, 0xA4($sp)
     /* 6606C 8006546C 8FB80058 */  lw         $t8, 0x58($sp)
@@ -1648,7 +1659,7 @@ glabel sndpHandleEvent
     /* 660A4 800654A4 8FA40058 */  lw         $a0, 0x58($sp)
     /* 660A8 800654A8 00002825 */  or         $a1, $zero, $zero
     /* 660AC 800654AC 8FA60078 */  lw         $a2, 0x78($sp)
-    /* 660B0 800654B0 0C01B054 */  jal        func_8006C150
+    /* 660B0 800654B0 0C01B054 */  jal        n_alSynSetVol
     /* 660B4 800654B4 2484000C */   addiu     $a0, $a0, 0xC
     /* 660B8 800654B8 8FAD0078 */  lw         $t5, 0x78($sp)
     /* 660BC 800654BC 11A00010 */  beqz       $t5, .L80065500
@@ -1662,20 +1673,20 @@ glabel sndpHandleEvent
     /* 660DC 800654DC 27A5008C */  addiu      $a1, $sp, 0x8C
     /* 660E0 800654E0 8FA60078 */  lw         $a2, 0x78($sp)
     /* 660E4 800654E4 00003825 */  or         $a3, $zero, $zero
-    /* 660E8 800654E8 0C01AE9C */  jal        func_8006BA70
+    /* 660E8 800654E8 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 660EC 800654EC 24840014 */   addiu     $a0, $a0, 0x14
     /* 660F0 800654F0 8FAB0058 */  lw         $t3, 0x58($sp)
     /* 660F4 800654F4 24190002 */  addiu      $t9, $zero, 0x2
     /* 660F8 800654F8 10000003 */  b          .L80065508
     /* 660FC 800654FC A1790045 */   sb        $t9, 0x45($t3)
   .L80065500:
-    /* 66100 80065500 0C01975F */  jal        func_80065D7C
+    /* 66100 80065500 0C01975F */  jal        sndpFreeVoice
     /* 66104 80065504 8FA40058 */   lw        $a0, 0x58($sp)
   .L80065508:
     /* 66108 80065508 10000007 */  b          .L80065528
     /* 6610C 8006550C 00000000 */   nop
   .L80065510:
-    /* 66110 80065510 0C01975F */  jal        func_80065D7C
+    /* 66110 80065510 0C01975F */  jal        sndpFreeVoice
     /* 66114 80065514 8FA40058 */   lw        $a0, 0x58($sp)
     /* 66118 80065518 10000003 */  b          .L80065528
     /* 6611C 8006551C 00000000 */   nop
@@ -1738,7 +1749,7 @@ glabel sndpHandleEvent
   .L800655DC:
     /* 661DC 800655DC 8FA40058 */  lw         $a0, 0x58($sp)
     /* 661E0 800655E0 93A5009F */  lbu        $a1, 0x9F($sp)
-    /* 661E4 800655E4 0C01B0D4 */  jal        func_8006C350
+    /* 661E4 800655E4 0C01B0D4 */  jal        n_alSynSetPan
     /* 661E8 800655E8 2484000C */   addiu     $a0, $a0, 0xC
   .L800655EC:
     /* 661EC 800655EC 100001CE */  b          .L80065D28
@@ -1759,14 +1770,14 @@ glabel sndpHandleEvent
     /* 66224 80065624 2704000C */  addiu      $a0, $t8, 0xC
     /* 66228 80065628 46105482 */  mul.s      $f18, $f10, $f16
     /* 6622C 8006562C 44059000 */  mfc1       $a1, $f18
-    /* 66230 80065630 0C01B100 */  jal        func_8006C400
+    /* 66230 80065630 0C01B100 */  jal        n_alSynSetPitch
     /* 66234 80065634 00000000 */   nop
     /* 66238 80065638 8FA90058 */  lw         $t1, 0x58($sp)
     /* 6623C 8006563C 912E0044 */  lbu        $t6, 0x44($t1)
     /* 66240 80065640 31CD0020 */  andi       $t5, $t6, 0x20
     /* 66244 80065644 11A00003 */  beqz       $t5, .L80065654
     /* 66248 80065648 00000000 */   nop
-    /* 6624C 8006564C 0C01977B */  jal        func_80065DEC
+    /* 6624C 8006564C 0C01977B */  jal        sndpPostPitchEvent
     /* 66250 80065650 8FA40058 */   lw        $a0, 0x58($sp)
   .L80065654:
     /* 66254 80065654 100001B4 */  b          .L80065D28
@@ -1823,7 +1834,7 @@ glabel sndpHandleEvent
     /* 66304 80065704 AFA90074 */  sw         $t1, 0x74($sp)
     /* 66308 80065708 8FA40058 */  lw         $a0, 0x58($sp)
     /* 6630C 8006570C 8FA50074 */  lw         $a1, 0x74($sp)
-    /* 66310 80065710 0C01B12C */  jal        func_8006C4B0
+    /* 66310 80065710 0C01B12C */  jal        n_alSynSetFXMix
     /* 66314 80065714 2484000C */   addiu     $a0, $a0, 0xC
   .L80065718:
     /* 66318 80065718 10000183 */  b          .L80065D28
@@ -1959,7 +1970,7 @@ glabel sndpHandleEvent
     /* 66500 80065900 8FA40058 */  lw         $a0, 0x58($sp)
     /* 66504 80065904 8FA50070 */  lw         $a1, 0x70($sp)
     /* 66508 80065908 02003025 */  or         $a2, $s0, $zero
-    /* 6650C 8006590C 0C01B054 */  jal        func_8006C150
+    /* 6650C 8006590C 0C01B054 */  jal        n_alSynSetVol
     /* 66510 80065910 2484000C */   addiu     $a0, $a0, 0xC
   .L80065914:
     /* 66514 80065914 10000104 */  b          .L80065D28
@@ -2060,7 +2071,7 @@ glabel sndpHandleEvent
     /* 66684 80065A84 8FA40058 */  lw         $a0, 0x58($sp)
     /* 66688 80065A88 8FA50070 */  lw         $a1, 0x70($sp)
     /* 6668C 80065A8C 8FA60078 */  lw         $a2, 0x78($sp)
-    /* 66690 80065A90 0C01B054 */  jal        func_8006C150
+    /* 66690 80065A90 0C01B054 */  jal        n_alSynSetVol
     /* 66694 80065A94 2484000C */   addiu     $a0, $a0, 0xC
   .L80065A98:
     /* 66698 80065A98 100000A3 */  b          .L80065D28
@@ -2173,7 +2184,7 @@ glabel sndpHandleEvent
     /* 66838 80065C38 8FA40058 */  lw         $a0, 0x58($sp)
     /* 6683C 80065C3C 8FA50070 */  lw         $a1, 0x70($sp)
     /* 66840 80065C40 8FA60078 */  lw         $a2, 0x78($sp)
-    /* 66844 80065C44 0C01B054 */  jal        func_8006C150
+    /* 66844 80065C44 0C01B054 */  jal        n_alSynSetVol
     /* 66848 80065C48 2484000C */   addiu     $a0, $a0, 0xC
     /* 6684C 80065C4C 24090002 */  addiu      $t1, $zero, 0x2
     /* 66850 80065C50 A7A9008C */  sh         $t1, 0x8C($sp)
@@ -2184,20 +2195,20 @@ glabel sndpHandleEvent
     /* 66864 80065C64 27A5008C */  addiu      $a1, $sp, 0x8C
     /* 66868 80065C68 8FA60078 */  lw         $a2, 0x78($sp)
     /* 6686C 80065C6C 00003825 */  or         $a3, $zero, $zero
-    /* 66870 80065C70 0C01AE9C */  jal        func_8006BA70
+    /* 66870 80065C70 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 66874 80065C74 24840014 */   addiu     $a0, $a0, 0x14
     /* 66878 80065C78 8FAD0058 */  lw         $t5, 0x58($sp)
     /* 6687C 80065C7C 91AC0044 */  lbu        $t4, 0x44($t5)
     /* 66880 80065C80 318F0020 */  andi       $t7, $t4, 0x20
     /* 66884 80065C84 11E00003 */  beqz       $t7, .L80065C94
     /* 66888 80065C88 00000000 */   nop
-    /* 6688C 80065C8C 0C01977B */  jal        func_80065DEC
+    /* 6688C 80065C8C 0C01977B */  jal        sndpPostPitchEvent
     /* 66890 80065C90 8FA40058 */   lw        $a0, 0x58($sp)
   .L80065C94:
     /* 66894 80065C94 10000024 */  b          .L80065D28
     /* 66898 80065C98 00000000 */   nop
   .L80065C9C:
-    /* 6689C 80065C9C 0C01975F */  jal        func_80065D7C
+    /* 6689C 80065C9C 0C01975F */  jal        sndpFreeVoice
     /* 668A0 80065CA0 8FA40058 */   lw        $a0, 0x58($sp)
     /* 668A4 80065CA4 10000020 */  b          .L80065D28
     /* 668A8 80065CA8 00000000 */   nop
@@ -2231,7 +2242,7 @@ glabel sndpHandleEvent
     /* 6690C 80065D0C 2484B878 */  addiu      $a0, $a0, %lo(D_8009B878)
     /* 66910 80065D10 95850000 */  lhu        $a1, 0x0($t4)
     /* 66914 80065D14 01803025 */  or         $a2, $t4, $zero
-    /* 66918 80065D18 0C020575 */  jal        func_800815D4
+    /* 66918 80065D18 0C020575 */  jal        osSyncPrintf
     /* 6691C 80065D1C 8D870004 */   lw        $a3, 0x4($t4)
     /* 66920 80065D20 10000001 */  b          .L80065D28
     /* 66924 80065D24 00000000 */   nop
@@ -2261,7 +2272,8 @@ glabel sndpHandleEvent
     /* 66978 80065D78 27BD00B0 */   addiu     $sp, $sp, 0xB0
 endlabel sndpHandleEvent
 
-glabel func_80065D7C
+/* Stops the voice of a sound and removes its events. */
+glabel sndpFreeVoice
     /* 6697C 80065D7C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 66980 80065D80 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 66984 80065D84 AFA40018 */  sw         $a0, 0x18($sp)
@@ -2271,19 +2283,19 @@ glabel func_80065D7C
     /* 66994 80065D94 13000007 */  beqz       $t8, .L80065DB4
     /* 66998 80065D98 00000000 */   nop
     /* 6699C 80065D9C 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 669A0 80065DA0 0C01B158 */  jal        func_8006C560
+    /* 669A0 80065DA0 0C01B158 */  jal        n_alSynStopVoice
     /* 669A4 80065DA4 2484000C */   addiu     $a0, $a0, 0xC
     /* 669A8 80065DA8 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 669AC 80065DAC 0C01B180 */  jal        func_8006C600
+    /* 669AC 80065DAC 0C01B180 */  jal        n_alSynFreeVoice
     /* 669B0 80065DB0 2484000C */   addiu     $a0, $a0, 0xC
   .L80065DB4:
-    /* 669B4 80065DB4 0C0198A5 */  jal        func_80066294
+    /* 669B4 80065DB4 0C0198A5 */  jal        sndpDeleteState
     /* 669B8 80065DB8 8FA40018 */   lw        $a0, 0x18($sp)
     /* 669BC 80065DBC 3C048009 */  lui        $a0, %hi(D_800938CC)
     /* 669C0 80065DC0 8C8438CC */  lw         $a0, %lo(D_800938CC)($a0)
     /* 669C4 80065DC4 8FA50018 */  lw         $a1, 0x18($sp)
     /* 669C8 80065DC8 3406FFFF */  ori        $a2, $zero, 0xFFFF
-    /* 669CC 80065DCC 0C01979B */  jal        func_80065E6C
+    /* 669CC 80065DCC 0C01979B */  jal        sndpRemoveEvents
     /* 669D0 80065DD0 24840014 */   addiu     $a0, $a0, 0x14
     /* 669D4 80065DD4 10000001 */  b          .L80065DDC
     /* 669D8 80065DD8 00000000 */   nop
@@ -2292,16 +2304,17 @@ glabel func_80065D7C
     /* 669E0 80065DE0 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 669E4 80065DE4 03E00008 */  jr         $ra
     /* 669E8 80065DE8 00000000 */   nop
-endlabel func_80065D7C
+endlabel sndpFreeVoice
 
-glabel func_80065DEC
+/* Posts event 0x10 with the pitch of a sound. */
+glabel sndpPostPitchEvent
     /* 669EC 80065DEC 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 669F0 80065DF0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 669F4 80065DF4 AFA40030 */  sw         $a0, 0x30($sp)
     /* 669F8 80065DF8 8FAE0030 */  lw         $t6, 0x30($sp)
     /* 669FC 80065DFC 8DCF0008 */  lw         $t7, 0x8($t6)
     /* 66A00 80065E00 8DF80004 */  lw         $t8, 0x4($t7)
-    /* 66A04 80065E04 0C01B1B8 */  jal        func_8006C6E0
+    /* 66A04 80065E04 0C01B1B8 */  jal        alCents2Ratio
     /* 66A08 80065E08 83040005 */   lb        $a0, 0x5($t8)
     /* 66A0C 80065E0C 8FB90030 */  lw         $t9, 0x30($sp)
     /* 66A10 80065E10 C724002C */  lwc1       $f4, 0x2C($t9)
@@ -2319,7 +2332,7 @@ glabel func_80065DEC
     /* 66A40 80065E40 27A50020 */  addiu      $a1, $sp, 0x20
     /* 66A44 80065E44 34068235 */  ori        $a2, $zero, 0x8235
     /* 66A48 80065E48 00003825 */  or         $a3, $zero, $zero
-    /* 66A4C 80065E4C 0C01AE9C */  jal        func_8006BA70
+    /* 66A4C 80065E4C 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 66A50 80065E50 24840014 */   addiu     $a0, $a0, 0x14
     /* 66A54 80065E54 10000001 */  b          .L80065E5C
     /* 66A58 80065E58 00000000 */   nop
@@ -2328,9 +2341,10 @@ glabel func_80065DEC
     /* 66A60 80065E60 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 66A64 80065E64 03E00008 */  jr         $ra
     /* 66A68 80065E68 00000000 */   nop
-endlabel func_80065DEC
+endlabel sndpPostPitchEvent
 
-glabel func_80065E6C
+/* Removes the events of a sound by a mask of kinds. */
+glabel sndpRemoveEvents
     /* 66A6C 80065E6C 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 66A70 80065E70 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 66A74 80065E74 AFA40030 */  sw         $a0, 0x30($sp)
@@ -2376,10 +2390,10 @@ glabel func_80065E6C
     /* 66B10 80065F10 016E7821 */  addu       $t7, $t3, $t6
     /* 66B14 80065F14 AD4F0008 */  sw         $t7, 0x8($t2)
   .L80065F18:
-    /* 66B18 80065F18 0C018EA5 */  jal        func_80063A94
+    /* 66B18 80065F18 0C018EA5 */  jal        alUnlink
     /* 66B1C 80065F1C 8FA4002C */   lw        $a0, 0x2C($sp)
     /* 66B20 80065F20 8FA4002C */  lw         $a0, 0x2C($sp)
-    /* 66B24 80065F24 0C018E98 */  jal        func_80063A60
+    /* 66B24 80065F24 0C018E98 */  jal        alLink
     /* 66B28 80065F28 8FA50030 */   lw        $a1, 0x30($sp)
   .L80065F2C:
     /* 66B2C 80065F2C 8FAD0028 */  lw         $t5, 0x28($sp)
@@ -2397,9 +2411,10 @@ glabel func_80065E6C
     /* 66B54 80065F54 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 66B58 80065F58 03E00008 */  jr         $ra
     /* 66B5C 80065F5C 00000000 */   nop
-endlabel func_80065E6C
+endlabel sndpRemoveEvents
 
-glabel func_80065F60
+/* Counts used, free and linked sound states. */
+glabel sndpCountStates
     /* 66B60 80065F60 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 66B64 80065F64 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 66B68 80065F68 AFA40030 */  sw         $a0, 0x30($sp)
@@ -2472,9 +2487,10 @@ glabel func_80065F60
     /* 66C58 80066058 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 66C5C 8006605C 03E00008 */  jr         $ra
     /* 66C60 80066060 00000000 */   nop
-endlabel func_80065F60
+endlabel sndpCountStates
 
-glabel func_80066064
+/* Takes a free sound state and sets pitch, volume and flags. */
+glabel sndpNewState
     /* 66C64 80066064 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 66C68 80066068 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 66C6C 8006606C AFA40028 */  sw         $a0, 0x28($sp)
@@ -2495,7 +2511,7 @@ glabel func_80066064
     /* 66CA8 800660A8 3C018009 */  lui        $at, %hi(D_800938C8)
     /* 66CAC 800660AC 8D090000 */  lw         $t1, 0x0($t0)
     /* 66CB0 800660B0 AC2938C8 */  sw         $t1, %lo(D_800938C8)($at)
-    /* 66CB4 800660B4 0C018EA5 */  jal        func_80063A94
+    /* 66CB4 800660B4 0C018EA5 */  jal        alUnlink
     /* 66CB8 800660B8 8FA40024 */   lw        $a0, 0x24($sp)
     /* 66CBC 800660BC 3C0A8009 */  lui        $t2, %hi(D_800938C0)
     /* 66CC0 800660C0 8D4A38C0 */  lw         $t2, %lo(D_800938C0)($t2)
@@ -2573,7 +2589,7 @@ glabel func_80066064
     /* 66DD8 800661D8 000420C0 */  sll        $a0, $a0, 3
     /* 66DDC 800661DC 00812021 */  addu       $a0, $a0, $at
     /* 66DE0 800661E0 00042080 */  sll        $a0, $a0, 2
-    /* 66DE4 800661E4 0C01B1B8 */  jal        func_8006C6E0
+    /* 66DE4 800661E4 0C01B1B8 */  jal        alCents2Ratio
     /* 66DE8 800661E8 2484E890 */   addiu     $a0, $a0, -0x1770
     /* 66DEC 800661EC 8FAF0024 */  lw         $t7, 0x24($sp)
     /* 66DF0 800661F0 1000000E */  b          .L8006622C
@@ -2588,7 +2604,7 @@ glabel func_80066064
     /* 66E10 80066210 01394821 */  addu       $t1, $t1, $t9
     /* 66E14 80066214 00094880 */  sll        $t1, $t1, 2
     /* 66E18 80066218 01282021 */  addu       $a0, $t1, $t0
-    /* 66E1C 8006621C 0C01B1B8 */  jal        func_8006C6E0
+    /* 66E1C 8006621C 0C01B1B8 */  jal        alCents2Ratio
     /* 66E20 80066220 2484E890 */   addiu     $a0, $a0, -0x1770
     /* 66E24 80066224 8FAA0024 */  lw         $t2, 0x24($sp)
     /* 66E28 80066228 E5400028 */  swc1       $f0, 0x28($t2)
@@ -2623,9 +2639,10 @@ glabel func_80066064
     /* 66E88 80066288 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 66E8C 8006628C 03E00008 */  jr         $ra
     /* 66E90 80066290 00000000 */   nop
-endlabel func_80066064
+endlabel sndpNewState
 
-glabel func_80066294
+/* Puts a sound state back into the free list. */
+glabel sndpDeleteState
     /* 66E94 80066294 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 66E98 80066298 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 66E9C 8006629C AFA40018 */  sw         $a0, 0x18($sp)
@@ -2649,7 +2666,7 @@ glabel func_80066294
     /* 66EE0 800662E0 8D4B0004 */  lw         $t3, 0x4($t2)
     /* 66EE4 800662E4 AC2B38C4 */  sw         $t3, %lo(D_800938C4)($at)
   .L800662E8:
-    /* 66EE8 800662E8 0C018EA5 */  jal        func_80063A94
+    /* 66EE8 800662E8 0C018EA5 */  jal        alUnlink
     /* 66EEC 800662EC 8FA40018 */   lw        $a0, 0x18($sp)
     /* 66EF0 800662F0 3C0C8009 */  lui        $t4, %hi(D_800938C8)
     /* 66EF4 800662F4 8D8C38C8 */  lw         $t4, %lo(D_800938C8)($t4)
@@ -2706,9 +2723,10 @@ glabel func_80066294
     /* 66FAC 800663AC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 66FB0 800663B0 03E00008 */  jr         $ra
     /* 66FB4 800663B4 00000000 */   nop
-endlabel func_80066294
+endlabel sndpDeleteState
 
-glabel func_800663B8
+/* Sets byte 0x40 of a sound state, the value sndpNewState gives 0x40 at the start. */
+glabel sndpSetPriority
     /* 66FB8 800663B8 30A500FF */  andi       $a1, $a1, 0xFF
     /* 66FBC 800663BC 10800004 */  beqz       $a0, .L800663D0
     /* 66FC0 800663C0 00000000 */   nop
@@ -2720,9 +2738,10 @@ glabel func_800663B8
     /* 66FD4 800663D4 00000000 */   nop
     /* 66FD8 800663D8 03E00008 */  jr         $ra
     /* 66FDC 800663DC 00000000 */   nop
-endlabel func_800663B8
+endlabel sndpSetPriority
 
-glabel func_800663E0
+/* State byte of a sound, or 0. */
+glabel sndpGetState
     /* 66FE0 800663E0 10800005 */  beqz       $a0, .L800663F8
     /* 66FE4 800663E4 00000000 */   nop
     /* 66FE8 800663E8 03E00008 */  jr         $ra
@@ -2737,7 +2756,7 @@ glabel func_800663E0
     /* 67004 80066404 00000000 */   nop
     /* 67008 80066408 03E00008 */  jr         $ra
     /* 6700C 8006640C 00000000 */   nop
-endlabel func_800663E0
+endlabel sndpGetState
 
 /* "Sound state allocate failed". */
 glabel sndpAllocate
@@ -2762,7 +2781,7 @@ glabel sndpAllocate
     /* 67054 80066454 8D2A000C */  lw         $t2, 0xC($t1)
     /* 67058 80066458 AFAA0050 */  sw         $t2, 0x50($sp)
     /* 6705C 8006645C 8FA40060 */  lw         $a0, 0x60($sp)
-    /* 67060 80066460 0C019819 */  jal        func_80066064
+    /* 67060 80066460 0C019819 */  jal        sndpNewState
     /* 67064 80066464 8FA50050 */   lw        $a1, 0x50($sp)
     /* 67068 80066468 AFA2005C */  sw         $v0, 0x5C($sp)
     /* 6706C 8006646C 8FAB005C */  lw         $t3, 0x5C($sp)
@@ -2846,7 +2865,7 @@ glabel sndpAllocate
     /* 6719C 8006659C 27A5002C */  addiu      $a1, $sp, 0x2C
     /* 671A0 800665A0 00003825 */  or         $a3, $zero, $zero
     /* 671A4 800665A4 24840014 */  addiu      $a0, $a0, 0x14
-    /* 671A8 800665A8 0C01AE9C */  jal        func_8006BA70
+    /* 671A8 800665A8 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 671AC 800665AC 24C60001 */   addiu     $a2, $a2, 0x1
     /* 671B0 800665B0 8FB80044 */  lw         $t8, 0x44($sp)
     /* 671B4 800665B4 27080001 */  addiu      $t0, $t8, 0x1
@@ -2861,7 +2880,7 @@ glabel sndpAllocate
     /* 671D4 800665D4 27A5002C */  addiu      $a1, $sp, 0x2C
     /* 671D8 800665D8 00003825 */  or         $a3, $zero, $zero
     /* 671DC 800665DC 24840014 */  addiu      $a0, $a0, 0x14
-    /* 671E0 800665E0 0C01AE9C */  jal        func_8006BA70
+    /* 671E0 800665E0 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 671E4 800665E4 24C60001 */   addiu     $a2, $a2, 0x1
   .L800665E8:
     /* 671E8 800665E8 8FAA005C */  lw         $t2, 0x5C($sp)
@@ -2871,7 +2890,7 @@ glabel sndpAllocate
   .L800665F8:
     /* 671F8 800665F8 3C04800A */  lui        $a0, %hi(D_8009B8A0)
     /* 671FC 800665FC 2484B8A0 */  addiu      $a0, $a0, %lo(D_8009B8A0)
-    /* 67200 80066600 0C020575 */  jal        func_800815D4
+    /* 67200 80066600 0C020575 */  jal        osSyncPrintf
     /* 67204 80066604 87A50066 */   lh        $a1, 0x66($sp)
   .L80066608:
     /* 67208 80066608 8FB90040 */  lw         $t9, 0x40($sp)
@@ -2925,7 +2944,7 @@ glabel sndpAllocate
     /* 672C4 800666C4 27A5001C */  addiu      $a1, $sp, 0x1C
     /* 672C8 800666C8 8FA60048 */  lw         $a2, 0x48($sp)
     /* 672CC 800666CC 00003825 */  or         $a3, $zero, $zero
-    /* 672D0 800666D0 0C01AE9C */  jal        func_8006BA70
+    /* 672D0 800666D0 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 672D4 800666D4 24840014 */   addiu     $a0, $a0, 0x14
   .L800666D8:
     /* 672D8 800666D8 8FA9007C */  lw         $t1, 0x7C($sp)
@@ -2968,13 +2987,13 @@ glabel sndpStop
     /* 67354 80066754 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67358 80066758 00003025 */  or         $a2, $zero, $zero
     /* 6735C 8006675C 00003825 */  or         $a3, $zero, $zero
-    /* 67360 80066760 0C01AE9C */  jal        func_8006BA70
+    /* 67360 80066760 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67364 80066764 24840014 */   addiu     $a0, $a0, 0x14
     /* 67368 80066768 10000004 */  b          .L8006677C
     /* 6736C 8006676C 00000000 */   nop
   .L80066770:
     /* 67370 80066770 3C04800A */  lui        $a0, %hi(D_8009B8C8)
-    /* 67374 80066774 0C020575 */  jal        func_800815D4
+    /* 67374 80066774 0C020575 */  jal        osSyncPrintf
     /* 67378 80066778 2484B8C8 */   addiu     $a0, $a0, %lo(D_8009B8C8)
   .L8006677C:
     /* 6737C 8006677C 10000001 */  b          .L80066784
@@ -2986,7 +3005,8 @@ glabel sndpStop
     /* 67390 80066790 00000000 */   nop
 endlabel sndpStop
 
-glabel func_80066794
+/* Stops all sounds with the given flags. */
+glabel sndpStopMatching
     /* 67394 80066794 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 67398 80066798 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6739C 8006679C AFA40030 */  sw         $a0, 0x30($sp)
@@ -3020,7 +3040,7 @@ glabel func_80066794
     /* 67408 80066808 27A5001C */  addiu      $a1, $sp, 0x1C
     /* 6740C 8006680C 00003025 */  or         $a2, $zero, $zero
     /* 67410 80066810 00003825 */  or         $a3, $zero, $zero
-    /* 67414 80066814 0C01AE9C */  jal        func_8006BA70
+    /* 67414 80066814 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67418 80066818 24840014 */   addiu     $a0, $a0, 0x14
   .L8006681C:
     /* 6741C 8006681C 8FAF0018 */  lw         $t7, 0x18($sp)
@@ -3039,12 +3059,12 @@ glabel func_80066794
     /* 67448 80066848 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 6744C 8006684C 03E00008 */  jr         $ra
     /* 67450 80066850 00000000 */   nop
-endlabel func_80066794
+endlabel sndpStopMatching
 
 glabel func_80066854
     /* 67454 80066854 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 67458 80066858 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 6745C 8006685C 0C0199E5 */  jal        func_80066794
+    /* 6745C 8006685C 0C0199E5 */  jal        sndpStopMatching
     /* 67460 80066860 24040001 */   addiu     $a0, $zero, 0x1
     /* 67464 80066864 10000001 */  b          .L8006686C
     /* 67468 80066868 00000000 */   nop
@@ -3058,7 +3078,7 @@ endlabel func_80066854
 glabel func_8006687C
     /* 6747C 8006687C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 67480 80066880 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 67484 80066884 0C0199E5 */  jal        func_80066794
+    /* 67484 80066884 0C0199E5 */  jal        sndpStopMatching
     /* 67488 80066888 24040011 */   addiu     $a0, $zero, 0x11
     /* 6748C 8006688C 10000001 */  b          .L80066894
     /* 67490 80066890 00000000 */   nop
@@ -3072,7 +3092,7 @@ endlabel func_8006687C
 glabel func_800668A4
     /* 674A4 800668A4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 674A8 800668A8 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 674AC 800668AC 0C0199E5 */  jal        func_80066794
+    /* 674AC 800668AC 0C0199E5 */  jal        sndpStopMatching
     /* 674B0 800668B0 24040003 */   addiu     $a0, $zero, 0x3
     /* 674B4 800668B4 10000001 */  b          .L800668BC
     /* 674B8 800668B8 00000000 */   nop
@@ -3104,13 +3124,13 @@ glabel sndpSetParam
     /* 6750C 8006690C 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67510 80066910 00003025 */  or         $a2, $zero, $zero
     /* 67514 80066914 00003825 */  or         $a3, $zero, $zero
-    /* 67518 80066918 0C01AE9C */  jal        func_8006BA70
+    /* 67518 80066918 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 6751C 8006691C 24840014 */   addiu     $a0, $a0, 0x14
     /* 67520 80066920 10000004 */  b          .L80066934
     /* 67524 80066924 00000000 */   nop
   .L80066928:
     /* 67528 80066928 3C04800A */  lui        $a0, %hi(D_8009B8F8)
-    /* 6752C 8006692C 0C020575 */  jal        func_800815D4
+    /* 6752C 8006692C 0C020575 */  jal        osSyncPrintf
     /* 67530 80066930 2484B8F8 */   addiu     $a0, $a0, %lo(D_8009B8F8)
   .L80066934:
     /* 67534 80066934 10000001 */  b          .L8006693C
@@ -3139,7 +3159,8 @@ glabel func_80066968
     /* 67574 80066974 00000000 */   nop
 endlabel func_80066968
 
-glabel func_80066978
+/* Sets the volume of a sound group and tells the sounds in it. */
+glabel sndpSetGroupVolume
     /* 67578 80066978 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 6757C 8006697C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67580 80066980 AFA40038 */  sw         $a0, 0x38($sp)
@@ -3179,7 +3200,7 @@ glabel func_80066978
     /* 67604 80066A04 27A5001C */  addiu      $a1, $sp, 0x1C
     /* 67608 80066A08 00003025 */  or         $a2, $zero, $zero
     /* 6760C 80066A0C 00003825 */  or         $a3, $zero, $zero
-    /* 67610 80066A10 0C01AE9C */  jal        func_8006BA70
+    /* 67610 80066A10 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67614 80066A14 24840014 */   addiu     $a0, $a0, 0x14
   .L80066A18:
     /* 67618 80066A18 8FA9002C */  lw         $t1, 0x2C($sp)
@@ -3201,5 +3222,5 @@ glabel func_80066978
     /* 67650 80066A50 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 67654 80066A54 03E00008 */  jr         $ra
     /* 67658 80066A58 00000000 */   nop
-endlabel func_80066978
+endlabel sndpSetGroupVolume
     /* 6765C 80066A5C 00000000 */  nop

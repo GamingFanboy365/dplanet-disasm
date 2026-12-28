@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80031AA0
+/* Turns a point into the space of a shape by its two angles. */
+glabel hitsPointToLocal
     /* 326A0 80031AA0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 326A4 80031AA4 AFB00018 */  sw         $s0, 0x18($sp)
     /* 326A8 80031AA8 00808025 */  or         $s0, $a0, $zero
@@ -78,9 +79,10 @@ glabel func_80031AA0
     /* 327B0 80031BB0 8FB00018 */  lw         $s0, 0x18($sp)
     /* 327B4 80031BB4 03E00008 */  jr         $ra
     /* 327B8 80031BB8 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80031AA0
+endlabel hitsPointToLocal
 
-glabel func_80031BBC
+/* Number of the box of type 0x130 in the map files that holds a point, or -1. */
+glabel hitsFindZone
     /* 327BC 80031BBC 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 327C0 80031BC0 F7BA0030 */  sdc1       $f26, 0x30($sp)
     /* 327C4 80031BC4 F7B80028 */  sdc1       $f24, 0x28($sp)
@@ -99,7 +101,7 @@ glabel func_80031BBC
     /* 327F8 80031BF8 AFB1003C */  sw         $s1, 0x3C($sp)
     /* 327FC 80031BFC AFB00038 */  sw         $s0, 0x38($sp)
     /* 32800 80031C00 F7B40018 */  sdc1       $f20, 0x18($sp)
-    /* 32804 80031C04 0C011284 */  jal        func_80044A10
+    /* 32804 80031C04 0C011284 */  jal        mapGetOpenTable
     /* 32808 80031C08 2417FFFF */   addiu     $s7, $zero, -0x1
     /* 3280C 80031C0C 4480A000 */  mtc1       $zero, $f20
     /* 32810 80031C10 0000F025 */  or         $fp, $zero, $zero
@@ -127,7 +129,7 @@ glabel func_80031BBC
     /* 32860 80031C60 02C03825 */  or         $a3, $s6, $zero
     /* 32864 80031C64 E7B6007C */  swc1       $f22, 0x7C($sp)
     /* 32868 80031C68 E7B80078 */  swc1       $f24, 0x78($sp)
-    /* 3286C 80031C6C 0C00C6A8 */  jal        func_80031AA0
+    /* 3286C 80031C6C 0C00C6A8 */  jal        hitsPointToLocal
     /* 32870 80031C70 E7BA0074 */   swc1      $f26, 0x74($sp)
     /* 32874 80031C74 C7A0007C */  lwc1       $f0, 0x7C($sp)
     /* 32878 80031C78 3C014F80 */  lui        $at, (0x4F800000 >> 16)
@@ -228,9 +230,10 @@ glabel func_80031BBC
     /* 329CC 80031DCC 8FBE0058 */  lw         $fp, 0x58($sp)
     /* 329D0 80031DD0 03E00008 */  jr         $ra
     /* 329D4 80031DD4 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_80031BBC
+endlabel hitsFindZone
 
-glabel func_80031DD8
+/* Angle another object is off this one's heading, and the distance. */
+glabel objGetAngleTo
     /* 329D8 80031DD8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 329DC 80031DDC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 329E0 80031DE0 AFA60030 */  sw         $a2, 0x30($sp)
@@ -294,9 +297,10 @@ glabel func_80031DD8
     /* 32AB0 80031EB0 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 32AB4 80031EB4 03E00008 */  jr         $ra
     /* 32AB8 80031EB8 00000000 */   nop
-endlabel func_80031DD8
+endlabel objGetAngleTo
 
-glabel func_80031EBC
+/* Four Catmull-Rom spline values to the numbers of a cubic. */
+glabel catmullRomCoeffs
     /* 32ABC 80031EBC 3C013F00 */  lui        $at, (0x3F000000 >> 16)
     /* 32AC0 80031EC0 44811000 */  mtc1       $at, $f2
     /* 32AC4 80031EC4 3C01BF00 */  lui        $at, (0xBF000000 >> 16)
@@ -341,9 +345,10 @@ glabel func_80031EBC
     /* 32B60 80031F60 E4A8000C */  swc1       $f8, 0xC($a1)
     /* 32B64 80031F64 03E00008 */  jr         $ra
     /* 32B68 80031F68 00000000 */   nop
-endlabel func_80031EBC
+endlabel catmullRomCoeffs
 
-glabel func_80031F6C
+/* World position of attach point n of an object's model. */
+glabel objGetAttachPoint
     /* 32B6C 80031F6C 27BDFF58 */  addiu      $sp, $sp, -0xA8
     /* 32B70 80031F70 AFB20030 */  sw         $s2, 0x30($sp)
     /* 32B74 80031F74 AFB1002C */  sw         $s1, 0x2C($sp)
@@ -437,7 +442,7 @@ glabel func_80031F6C
     /* 32CC8 800320C8 AFA7009C */   sw        $a3, 0x9C($sp)
     /* 32CCC 800320CC 27A4005C */  addiu      $a0, $sp, 0x5C
     /* 32CD0 800320D0 8FA5009C */  lw         $a1, 0x9C($sp)
-    /* 32CD4 800320D4 0C005439 */  jal        func_800150E4
+    /* 32CD4 800320D4 0C005439 */  jal        mtxfMulAffine
     /* 32CD8 800320D8 00803025 */   or        $a2, $a0, $zero
     /* 32CDC 800320DC C7AA008C */  lwc1       $f10, 0x8C($sp)
     /* 32CE0 800320E0 8FA300B8 */  lw         $v1, 0xB8($sp)
@@ -456,7 +461,7 @@ glabel func_80031F6C
     /* 32D14 80032114 8C660000 */  lw         $a2, 0x0($v1)
     /* 32D18 80032118 AFA20018 */  sw         $v0, 0x18($sp)
     /* 32D1C 8003211C AFA30014 */  sw         $v1, 0x14($sp)
-    /* 32D20 80032120 0C001140 */  jal        func_80004500
+    /* 32D20 80032120 0C001140 */  jal        carrierToWorld
     /* 32D24 80032124 AFB20010 */   sw        $s2, 0x10($sp)
     /* 32D28 80032128 1000000B */  b          .L80032158
     /* 32D2C 8003212C 00001025 */   or        $v0, $zero, $zero
@@ -478,9 +483,10 @@ glabel func_80031F6C
     /* 32D64 80032164 8FB20030 */  lw         $s2, 0x30($sp)
     /* 32D68 80032168 03E00008 */  jr         $ra
     /* 32D6C 8003216C 27BD00A8 */   addiu     $sp, $sp, 0xA8
-endlabel func_80031F6C
+endlabel objGetAttachPoint
 
-glabel func_80032170
+/* Joint matrix behind an attach point. */
+glabel objGetAttachMatrix
     /* 32D70 80032170 AFA50004 */  sw         $a1, 0x4($sp)
     /* 32D74 80032174 808600AD */  lb         $a2, 0xAD($a0)
     /* 32D78 80032178 8C8E007C */  lw         $t6, 0x7C($a0)
@@ -511,9 +517,10 @@ glabel func_80032170
     /* 32DD8 800321D8 012A1021 */  addu       $v0, $t1, $t2
     /* 32DDC 800321DC 03E00008 */  jr         $ra
     /* 32DE0 800321E0 00000000 */   nop
-endlabel func_80032170
+endlabel objGetAttachMatrix
 
-glabel func_800321E4
+/* Reads point N (24 byte records) of the object definition. */
+glabel objGetDefPoint
     /* 32DE4 800321E4 8C8E0050 */  lw         $t6, 0x50($a0)
     /* 32DE8 800321E8 00051080 */  sll        $v0, $a1, 2
     /* 32DEC 800321EC 00451023 */  subu       $v0, $v0, $a1
@@ -535,9 +542,10 @@ glabel func_800321E4
     /* 32E2C 8003222C E5A80000 */  swc1       $f8, 0x0($t5)
     /* 32E30 80032230 03E00008 */  jr         $ra
     /* 32E34 80032234 00000000 */   nop
-endlabel func_800321E4
+endlabel objGetDefPoint
 
-glabel func_80032238
+/* World positions of several attach points in a row. */
+glabel objGetAttachPoints
     /* 32E38 80032238 AFA7000C */  sw         $a3, 0xC($sp)
     /* 32E3C 8003223C 8C820050 */  lw         $v0, 0x50($a0)
     /* 32E40 80032240 00A67821 */  addu       $t7, $a1, $a2
@@ -612,15 +620,16 @@ glabel func_80032238
   .L80032344:
     /* 32F44 80032344 03E00008 */  jr         $ra
     /* 32F48 80032348 00000000 */   nop
-endlabel func_80032238
+endlabel objGetAttachPoints
 
-glabel func_8003234C
+/* Is this address still a live object? */
+glabel objExists
     /* 32F4C 8003234C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 32F50 80032350 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 32F54 80032354 00803025 */  or         $a2, $a0, $zero
     /* 32F58 80032358 27A40020 */  addiu      $a0, $sp, 0x20
     /* 32F5C 8003235C 27A5001C */  addiu      $a1, $sp, 0x1C
-    /* 32F60 80032360 0C008454 */  jal        func_80021150
+    /* 32F60 80032360 0C008454 */  jal        objGetList
     /* 32F64 80032364 AFA60028 */   sw        $a2, 0x28($sp)
     /* 32F68 80032368 8FAE001C */  lw         $t6, 0x1C($sp)
     /* 32F6C 8003236C 00007880 */  sll        $t7, $zero, 2
@@ -649,9 +658,10 @@ glabel func_8003234C
     /* 32FB8 800323B8 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 32FBC 800323BC 03E00008 */  jr         $ra
     /* 32FC0 800323C0 00000000 */   nop
-endlabel func_8003234C
+endlabel objExists
 
-glabel func_800323C4
+/* Nearest object with a given id. */
+glabel objFindNearestById
     /* 32FC4 800323C4 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 32FC8 800323C8 AFB50030 */  sw         $s5, 0x30($sp)
     /* 32FCC 800323CC AFB30028 */  sw         $s3, 0x28($sp)
@@ -665,7 +675,7 @@ glabel func_800323C4
     /* 32FEC 800323EC AFB0001C */  sw         $s0, 0x1C($sp)
     /* 32FF0 800323F0 F7B40010 */  sdc1       $f20, 0x10($sp)
     /* 32FF4 800323F4 27A40048 */  addiu      $a0, $sp, 0x48
-    /* 32FF8 800323F8 0C008454 */  jal        func_80021150
+    /* 32FF8 800323F8 0C008454 */  jal        objGetList
     /* 32FFC 800323FC 27A50044 */   addiu     $a1, $sp, 0x44
     /* 33000 80032400 C6400000 */  lwc1       $f0, 0x0($s2)
     /* 33004 80032404 2401FFFF */  addiu      $at, $zero, -0x1
@@ -688,7 +698,7 @@ glabel func_800323C4
     /* 33044 80032444 8FB90044 */   lw        $t9, 0x44($sp)
     /* 33048 80032448 1262000A */  beq        $s3, $v0, .L80032474
     /* 3304C 8003244C 26640018 */   addiu     $a0, $s3, 0x18
-    /* 33050 80032450 0C005897 */  jal        func_8001625C
+    /* 33050 80032450 0C005897 */  jal        vec3fDistanceSquared
     /* 33054 80032454 24450018 */   addiu     $a1, $v0, 0x18
     /* 33058 80032458 C6460000 */  lwc1       $f6, 0x0($s2)
     /* 3305C 8003245C 4606003C */  c.lt.s     $f0, $f6
@@ -720,7 +730,7 @@ glabel func_800323C4
     /* 330B8 800324B8 8E050000 */  lw         $a1, 0x0($s0)
   .L800324BC:
     /* 330BC 800324BC 02A02025 */  or         $a0, $s5, $zero
-    /* 330C0 800324C0 0C005897 */  jal        func_8001625C
+    /* 330C0 800324C0 0C005897 */  jal        vec3fDistanceSquared
     /* 330C4 800324C4 24A50018 */   addiu     $a1, $a1, 0x18
     /* 330C8 800324C8 46140032 */  c.eq.s     $f0, $f20
     /* 330CC 800324CC 00000000 */  nop
@@ -753,9 +763,10 @@ glabel func_800323C4
     /* 3312C 8003252C 8FB50030 */  lw         $s5, 0x30($sp)
     /* 33130 80032530 03E00008 */  jr         $ra
     /* 33134 80032534 27BD0058 */   addiu     $sp, $sp, 0x58
-endlabel func_800323C4
+endlabel objFindNearestById
 
-glabel func_80032538
+/* Object can be used, no text on screen, player free: then takes the A button press. */
+glabel objIsActivated
     /* 33138 80032538 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3313C 8003253C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 33140 80032540 908E00AF */  lbu        $t6, 0xAF($a0)
@@ -770,7 +781,7 @@ glabel func_80032538
     /* 33164 80032564 00000000 */   nop
     /* 33168 80032568 54400011 */  bnel       $v0, $zero, .L800325B0
     /* 3316C 8003256C 00001025 */   or        $v0, $zero, $zero
-    /* 33170 80032570 0C008E45 */  jal        func_80023914
+    /* 33170 80032570 0C008E45 */  jal        objGetPlayer
     /* 33174 80032574 00000000 */   nop
     /* 33178 80032578 8C480068 */  lw         $t0, 0x68($v0)
     /* 3317C 8003257C 00402025 */  or         $a0, $v0, $zero
@@ -781,7 +792,7 @@ glabel func_80032538
     /* 33190 80032590 2401FFFF */  addiu      $at, $zero, -0x1
     /* 33194 80032594 14410005 */  bne        $v0, $at, .L800325AC
     /* 33198 80032598 00002025 */   or        $a0, $zero, $zero
-    /* 3319C 8003259C 0C004497 */  jal        func_8001125C
+    /* 3319C 8003259C 0C004497 */  jal        joyMaskButtons
     /* 331A0 800325A0 34058000 */   ori       $a1, $zero, 0x8000
     /* 331A4 800325A4 10000002 */  b          .L800325B0
     /* 331A8 800325A8 24020001 */   addiu     $v0, $zero, 0x1
@@ -792,9 +803,10 @@ glabel func_80032538
     /* 331B4 800325B4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 331B8 800325B8 03E00008 */  jr         $ra
     /* 331BC 800325BC 00000000 */   nop
-endlabel func_80032538
+endlabel objIsActivated
 
-glabel func_800325C0
+/* Asks for a function to be called when two objects touch. */
+glabel objAddContactCallback
     /* 331C0 800325C0 AFA60008 */  sw         $a2, 0x8($sp)
     /* 331C4 800325C4 10800003 */  beqz       $a0, .L800325D4
     /* 331C8 800325C8 00000000 */   nop
@@ -853,9 +865,10 @@ glabel func_800325C0
     /* 33284 80032684 AD2F0000 */  sw         $t7, 0x0($t1)
     /* 33288 80032688 03E00008 */  jr         $ra
     /* 3328C 8003268C 00000000 */   nop
-endlabel func_800325C0
+endlabel objAddContactCallback
 
-glabel func_80032690
+/* Takes one such request back. */
+glabel objRemoveContactCallback
     /* 33290 80032690 3C08800B */  lui        $t0, %hi(D_800B2D40)
     /* 33294 80032694 3C098009 */  lui        $t1, %hi(D_80091710)
     /* 33298 80032698 25291710 */  addiu      $t1, $t1, %lo(D_80091710)
@@ -904,9 +917,10 @@ glabel func_80032690
   .L80032734:
     /* 33334 80032734 03E00008 */  jr         $ra
     /* 33338 80032738 00000000 */   nop
-endlabel func_80032690
+endlabel objRemoveContactCallback
 
-glabel func_8003273C
+/* Takes back every request an object is part of. */
+glabel objRemoveContactCallbacks
     /* 3333C 8003273C 3C08800B */  lui        $t0, %hi(D_800B2D40)
     /* 33340 80032740 3C098009 */  lui        $t1, %hi(D_80091710)
     /* 33344 80032744 25291710 */  addiu      $t1, $t1, %lo(D_80091710)
@@ -961,9 +975,10 @@ glabel func_8003273C
   .L800327FC:
     /* 333FC 800327FC 03E00008 */  jr         $ra
     /* 33400 80032800 00000000 */   nop
-endlabel func_8003273C
+endlabel objRemoveContactCallbacks
 
-glabel func_80032804
+/* Calls the functions asked for when two objects touch. */
+glabel objRunContactCallbacks
     /* 33404 80032804 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 33408 80032808 AFB2001C */  sw         $s2, 0x1C($sp)
     /* 3340C 8003280C AFB10018 */  sw         $s1, 0x18($sp)
@@ -1026,5 +1041,5 @@ glabel func_80032804
     /* 334E0 800328E0 8FB50028 */  lw         $s5, 0x28($sp)
     /* 334E4 800328E4 03E00008 */  jr         $ra
     /* 334E8 800328E8 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80032804
+endlabel objRunContactCallbacks
     /* 334EC 800328EC 00000000 */  nop

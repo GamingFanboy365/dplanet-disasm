@@ -18,16 +18,16 @@ dll_header_end
 dll_got
 got_import vec3fRotate, 0x10
 got_import gDLL_gameplay, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import D_8008C958, 0x1C
 got_import mathRnd, 0x20
-got_import func_8002635C, 0x24
-got_import func_80035000, 0x28
-got_import func_80031F6C, 0x2C
-got_import func_80014670, 0x30
-got_import func_80022338, 0x34
-got_import func_800233F4, 0x38
-got_import func_800213EC, 0x3C
+got_import objAddHit, 0x24
+got_import objDrawModel, 0x28
+got_import objGetAttachPoint, 0x2C
+got_import bitTableSet, 0x30
+got_import objDelete, 0x34
+got_import objNewPlacement, 0x38
+got_import objCreate, 0x3C
 dll_gp_relocs
     .word DB_fruittree_setup
     .word DB_fruittree_control
@@ -202,7 +202,7 @@ glabel DB_fruittree_control
 /* 0240 */ mov.s  $f2, $f0
 /* 0244 */ bc1tl  .L398
 /* 0248 */ lhu    $v1, 0x1A($s5)
-/* 024C */ lw     $t9, GOT_func_800147EC($gp)
+/* 024C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0250 */ lh     $a0, 0x24($s5)
 /* 0254 */ swc1   $f2, 0x50($sp)
 /* 0258 */ jalr   $t9
@@ -397,7 +397,7 @@ glabel DB_fruittree_control
 /* 0508 */ lw     $gp, 0x38($sp)
 /* 050C */ addiu  $t3, $zero, 0x1
 /* 0510 */ sll    $t1, $s1, 2
-/* 0514 */ lw     $t9, GOT_func_8002635C($gp)
+/* 0514 */ lw     $t9, GOT_objAddHit($gp)
 /* 0518 */ addu   $t2, $s2, $t1
 /* 051C */ lw     $a0, 0x4($t2)
 /* 0520 */ sw     $t3, 0x10($sp)
@@ -468,7 +468,7 @@ glabel DB_fruittree_print
 /* 05FC */ or     $a0, $s2, $zero
 /* 0600 */ beqz   $t6, .L6D8
 /* 0604 */ lw     $t7, 0x58($sp)
-/* 0608 */ lw     $t9, GOT_func_80035000($gp)
+/* 0608 */ lw     $t9, GOT_objDrawModel($gp)
 /* 060C */ lui    $at, 0x3F80
 /* 0610 */ mtc1   $at, $f4
 /* 0614 */ sw     $t7, 0x10($sp)
@@ -490,7 +490,7 @@ glabel DB_fruittree_print
 /* 0654 */ blez   $t0, .L6D8
 /* 0658 */ addiu  $s5, $v0, 0x4C
 .L65C:
-/* 065C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 065C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0660 */ or     $a0, $s2, $zero
 /* 0664 */ or     $a1, $s1, $zero
 /* 0668 */ or     $a2, $s3, $zero
@@ -607,7 +607,7 @@ glabel DB_fruittree_free
 /* 07FC */ bnez   $at, .L754
 /* 0800 */ addiu  $s0, $s0, 0x4
 .L804:
-/* 0804 */ lw     $t9, GOT_func_80014670($gp)
+/* 0804 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0808 */ or     $a0, $a3, $zero
 /* 080C */ sw     $a2, 0x28($sp)
 /* 0810 */ jalr   $t9
@@ -654,7 +654,7 @@ glabel DB_fruittree_free
 /* 08A8 */ nop
 /* 08AC */ lw     $gp, 0x20($sp)
 /* 08B0 */ lw     $a0, 0x4($s0)
-/* 08B4 */ lw     $t9, GOT_func_80022338($gp)
+/* 08B4 */ lw     $t9, GOT_objDelete($gp)
 /* 08B8 */ jalr   $t9
 /* 08BC */ nop
 /* 08C0 */ lw     $gp, 0x20($sp)
@@ -766,7 +766,7 @@ glabel DB_fruittree_func_954
 /* 0A24 */ lbu    $t0, 0x19($a3)
 .LA28:
 /* 0A28 */ lw     $t3, GOT_data($gp)
-/* 0A2C */ lw     $t9, GOT_func_800233F4($gp)
+/* 0A2C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0A30 */ sll    $t5, $a2, 2
 /* 0A34 */ addiu  $t3, $t3, %lo(data_60)
 /* 0A38 */ addu   $t6, $v1, $t5
@@ -834,13 +834,13 @@ glabel DB_fruittree_func_954
 /* 0B2C */ sb     $t9, 0x24($v0)
 /* 0B30 */ lb     $t0, 0x23($a3)
 /* 0B34 */ sb     $t0, 0x25($v0)
-/* 0B38 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B38 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B3C */ jalr   $t9
 /* 0B40 */ nop
 /* 0B44 */ lw     $gp, 0x28($sp)
 /* 0B48 */ addiu  $t1, $zero, 0x189
 /* 0B4C */ sh     $t1, 0x26($s0)
-/* 0B50 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0B50 */ lw     $t9, GOT_objCreate($gp)
 /* 0B54 */ lw     $t2, 0x30($s1)
 /* 0B58 */ or     $a0, $s0, $zero
 /* 0B5C */ addiu  $a1, $zero, 0x5

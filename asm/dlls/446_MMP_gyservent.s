@@ -16,7 +16,7 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_partfx, 0x20
@@ -77,7 +77,7 @@ glabel MMP_gyservent_control
 /* 0094 */ or     $s0, $a0, $zero
 /* 0098 */ sw     $ra, 0x2C($sp)
 /* 009C */ sw     $gp, 0x28($sp)
-/* 00A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A4 */ lw     $v0, 0x4C($s0)
 /* 00A8 */ jalr   $t9
 /* 00AC */ lh     $a0, 0x1E($v0)

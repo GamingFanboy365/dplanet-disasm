@@ -15,13 +15,13 @@ dll_export WL_podium_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023A18, 0x14
+got_import bitTableGet, 0x10
+got_import objSetModelNo, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableSet, 0x1C
 got_import gDLL_hud, 0x20
 got_import gDLL_gameplay, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 got_import gDLL_amsfx, 0x2C
 dll_gp_relocs
     .word WL_podium_setup
@@ -74,7 +74,7 @@ glabel WL_podium_setup
 /* 007C */ sh     $t1, 0x8($v0)
 /* 0080 */ beq    $t2, $at, .LEC
 /* 0084 */ sw     $t2, 0x20($sp)
-/* 0088 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0088 */ lw     $t9, GOT_bitTableGet($gp)
 /* 008C */ or     $a0, $t2, $zero
 /* 0090 */ sw     $a2, 0x28($sp)
 /* 0094 */ jalr   $t9
@@ -90,7 +90,7 @@ glabel WL_podium_setup
 /* 00BC */ addiu  $a1, $zero, 0x1
 /* 00C0 */ add.s  $f8, $f4, $f6
 /* 00C4 */ swc1   $f8, 0x10($a2)
-/* 00C8 */ lw     $t9, GOT_func_80023A18($gp)
+/* 00C8 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 00CC */ sw     $a2, 0x28($sp)
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
@@ -121,7 +121,7 @@ glabel WL_podium_control
 /* 0128 */ andi   $t8, $t7, 0x4
 /* 012C */ beqz   $t8, .L190
 /* 0130 */ nop
-/* 0134 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0134 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0138 */ addiu  $a0, $zero, 0x912
 /* 013C */ jalr   $t9
 /* 0140 */ nop
@@ -139,13 +139,13 @@ glabel WL_podium_control
 /* 0170 */ lw     $gp, 0x18($sp)
 /* 0174 */ addiu  $a0, $zero, 0x912
 /* 0178 */ addiu  $a1, $zero, 0x1
-/* 017C */ lw     $t9, GOT_func_80014670($gp)
+/* 017C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ b      .L2D8
 /* 018C */ lw     $gp, 0x18($sp)
 .L190:
-/* 0190 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0190 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0194 */ lw     $t1, 0x24($sp)
 /* 0198 */ jalr   $t9
 /* 019C */ lh     $a0, 0x4($t1)
@@ -219,7 +219,7 @@ glabel WL_podium_control
 /* 0294 */ lh     $a0, 0x6($t0)
 /* 0298 */ beql   $a0, $at, .L2DC
 /* 029C */ lw     $ra, 0x1C($sp)
-/* 02A0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02A0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ beqz   $v0, .L2D8
@@ -227,7 +227,7 @@ glabel WL_podium_control
 /* 02B4 */ lb     $t1, 0xAD($s0)
 /* 02B8 */ bnel   $t1, $zero, .L2DC
 /* 02BC */ lw     $ra, 0x1C($sp)
-/* 02C0 */ lw     $t9, GOT_func_80023A18($gp)
+/* 02C0 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 02C4 */ or     $a0, $s0, $zero
 /* 02C8 */ addiu  $a1, $zero, 0x1
 /* 02CC */ jalr   $t9
@@ -260,7 +260,7 @@ glabel WL_podium_print
 /* 0318 */ lui    $at, 0x3F80
 /* 031C */ beql   $t6, $zero, .L340
 /* 0320 */ lw     $ra, 0x24($sp)
-/* 0324 */ lw     $t9, GOT_func_80035000($gp)
+/* 0324 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0328 */ mtc1   $at, $f18
 /* 032C */ sw     $t7, 0x10($sp)
 /* 0330 */ jalr   $t9
@@ -349,12 +349,12 @@ glabel WL_podium_func_3CC
 /* 0444 */ lh     $a0, 0x6($s2)
 /* 0448 */ beql   $s6, $a0, .L48C
 /* 044C */ sb     $zero, 0x8E($s0)
-/* 0450 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0450 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0454 */ jalr   $t9
 /* 0458 */ nop
 /* 045C */ bnez   $v0, .L488
 /* 0460 */ lw     $gp, 0x30($sp)
-/* 0464 */ lw     $t9, GOT_func_80014670($gp)
+/* 0464 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0468 */ lh     $a0, 0x6($s2)
 /* 046C */ addiu  $a1, $zero, 0x1
 /* 0470 */ jalr   $t9

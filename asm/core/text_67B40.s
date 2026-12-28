@@ -16,7 +16,7 @@ glabel func_80066F40
     /* 67B58 80066F58 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67B5C 80066F5C 00003025 */  or         $a2, $zero, $zero
     /* 67B60 80066F60 00003825 */  or         $a3, $zero, $zero
-    /* 67B64 80066F64 0C01AE9C */  jal        func_8006BA70
+    /* 67B64 80066F64 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67B68 80066F68 24840048 */   addiu     $a0, $a0, 0x48
     /* 67B6C 80066F6C 10000001 */  b          .L80066F74
     /* 67B70 80066F70 00000000 */   nop

@@ -15,25 +15,25 @@ dll_export Tentacle_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8003DA40, 0x10
+got_import texFree, 0x10
 got_import func_8003CD7C, 0x14
 got_import gDLL_baddiecontrol, 0x18
 got_import bzero, 0x1C
 got_import mathRnd, 0x20
-got_import func_80023D30, 0x24
+got_import objSetAnim, 0x24
 got_import func_800267A4, 0x28
-got_import func_8001AF04, 0x2C
-got_import func_8001AFCC, 0x30
-got_import func_80016444, 0x34
-got_import func_800162F8, 0x38
+got_import modelSetMorph, 0x2C
+got_import modelSetMorphAmount, 0x30
+got_import angleDiff, 0x34
+got_import sinTable, 0x38
 got_import func_800162F4, 0x3C
-got_import func_80023914, 0x40
+got_import objGetPlayer, 0x40
 got_import D_8008C950, 0x44
 got_import arctan2f, 0x48
 got_import bcopy, 0x4C
-got_import func_8003168C, 0x50
+got_import objSendMessage, 0x50
 got_import gDLL_animseq, 0x54
-got_import func_800325C0, 0x58
+got_import objAddContactCallback, 0x58
 got_import D_8008C958, 0x5C
 got_import gDLL_amsfx, 0x60
 got_import sqrtf, 0x64
@@ -43,17 +43,17 @@ got_import func_800038CC, 0x70
 got_import D_80092A70, 0x74
 got_import D_80092A74, 0x78
 got_import mtxfTransformPoint, 0x7C
-got_import func_800038DC, 0x80
-got_import func_80016348, 0x84
+got_import camGetPointOnScreen, 0x80
+got_import arctan2Table, 0x84
 got_import func_800038BC, 0x88
-got_import func_80003A60, 0x8C
-got_import func_8003E18C, 0x90
-got_import func_80035000, 0x94
-got_import func_80031080, 0x98
-got_import func_80022338, 0x9C
-got_import func_8002674C, 0xA0
-got_import func_80026128, 0xA4
-got_import func_80028D2C, 0xA8
+got_import camGetDepth, 0x8C
+got_import texSetup, 0x90
+got_import objDrawModel, 0x94
+got_import objRemoveFromGroup, 0x98
+got_import objDelete, 0x9C
+got_import objHitsOn, 0xA0
+got_import objSetAttack, 0xA4
+got_import hitAddExtraObject, 0xA8
 dll_gp_relocs
     .word Tentacle_func_0
     .word Tentacle_ctor
@@ -131,7 +131,7 @@ glabel Tentacle_dtor
 /* 00B0 */ lw     $a0, %lo(data_10)($a0)
 /* 00B4 */ beql   $a0, $zero, .LD0
 /* 00B8 */ lw     $ra, 0x1C($sp)
-/* 00BC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00BC */ lw     $t9, GOT_texFree($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -299,7 +299,7 @@ glabel Tentacle_setup
 /* 0328 */ bnez   $s2, .L2A4
 /* 032C */ addiu  $s2, $s2, -0x1
 /* 0330 */ mtc1   $zero, $f20
-/* 0334 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0334 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0338 */ or     $a0, $s0, $zero
 /* 033C */ mfc1   $a2, $f20
 /* 0340 */ or     $a1, $zero, $zero
@@ -323,7 +323,7 @@ glabel Tentacle_setup
 /* 0388 */ lw     $t0, 0x7C($s0)
 /* 038C */ mfc1   $a3, $f20
 /* 0390 */ sll    $t1, $t9, 2
-/* 0394 */ lw     $t9, GOT_func_8001AF04($gp)
+/* 0394 */ lw     $t9, GOT_modelSetMorph($gp)
 /* 0398 */ addu   $t3, $t0, $t1
 /* 039C */ lw     $s1, 0x0($t3)
 /* 03A0 */ sw     $zero, 0x14($sp)
@@ -335,7 +335,7 @@ glabel Tentacle_setup
 /* 03B8 */ lw     $gp, 0x40($sp)
 /* 03BC */ mfc1   $a2, $f20
 /* 03C0 */ or     $a0, $s1, $zero
-/* 03C4 */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 03C4 */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 03C8 */ or     $a1, $zero, $zero
 /* 03CC */ jalr   $t9
 /* 03D0 */ nop
@@ -361,14 +361,14 @@ glabel Tentacle_func_3F8
 /* 0418 */ sw     $gp, 0x18($sp)
 /* 041C */ sw     $a0, 0x28($sp)
 /* 0420 */ sw     $a2, 0x30($sp)
-/* 0424 */ lw     $t9, GOT_func_80016444($gp)
+/* 0424 */ lw     $t9, GOT_angleDiff($gp)
 /* 0428 */ lh     $a0, 0x2A($sp)
 /* 042C */ jalr   $t9
 /* 0430 */ nop
 /* 0434 */ lw     $gp, 0x18($sp)
 /* 0438 */ lhu    $a0, 0x32($sp)
 /* 043C */ ori    $at, $zero, 0xC000
-/* 0440 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0440 */ lw     $t9, GOT_sinTable($gp)
 /* 0444 */ sra    $t8, $a0, 1
 /* 0448 */ sh     $v0, 0x26($sp)
 /* 044C */ jalr   $t9
@@ -470,7 +470,7 @@ glabel Tentacle_func_49C
 /* 05B8 */ lw     $t5, 0x78($sp)
 /* 05BC */ addu   $t6, $t4, $t5
 /* 05C0 */ sh     $t6, 0xF8($s2)
-/* 05C4 */ lw     $t9, GOT_func_800162F8($gp)
+/* 05C4 */ lw     $t9, GOT_sinTable($gp)
 /* 05C8 */ lw     $t8, 0x74($sp)
 /* 05CC */ jalr   $t9
 /* 05D0 */ addu   $a0, $t7, $t8
@@ -498,7 +498,7 @@ glabel Tentacle_func_49C
 /* 0628 */ lw     $gp, 0x64($sp)
 /* 062C */ mov.s  $f20, $f0
 /* 0630 */ lh     $a0, 0xF8($s2)
-/* 0634 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0634 */ lw     $t9, GOT_sinTable($gp)
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ mul.s  $f16, $f0, $f20
@@ -508,7 +508,7 @@ glabel Tentacle_func_49C
 /* 0650 */ mul.s  $f18, $f16, $f22
 /* 0654 */ add.s  $f6, $f18, $f4
 /* 0658 */ swc1   $f6, 0x0($s3)
-/* 065C */ lw     $t9, GOT_func_800162F8($gp)
+/* 065C */ lw     $t9, GOT_sinTable($gp)
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ lw     $gp, 0x64($sp)
@@ -537,7 +537,7 @@ glabel Tentacle_func_49C
 /* 06C4 */ mul.s  $f18, $f10, $f22
 /* 06C8 */ add.s  $f16, $f18, $f4
 /* 06CC */ swc1   $f16, 0x8($s3)
-/* 06D0 */ lw     $t9, GOT_func_800162F8($gp)
+/* 06D0 */ lw     $t9, GOT_sinTable($gp)
 /* 06D4 */ lw     $t3, 0x7C($sp)
 /* 06D8 */ lh     $t2, 0x474($s1)
 /* 06DC */ jalr   $t9
@@ -545,7 +545,7 @@ glabel Tentacle_func_49C
 /* 06E4 */ lw     $gp, 0x64($sp)
 /* 06E8 */ mov.s  $f20, $f0
 /* 06EC */ or     $a0, $fp, $zero
-/* 06F0 */ lw     $t9, GOT_func_800162F8($gp)
+/* 06F0 */ lw     $t9, GOT_sinTable($gp)
 /* 06F4 */ jalr   $t9
 /* 06F8 */ nop
 /* 06FC */ add.s  $f6, $f20, $f30
@@ -670,7 +670,7 @@ glabel Tentacle_func_788
 /* 08C4 */ addu   $s4, $s4, $s5
 /* 08C8 */ sll    $s4, $s4, 2
 /* 08CC */ addu   $s4, $s4, $s5
-/* 08D0 */ lw     $t9, GOT_func_800162F8($gp)
+/* 08D0 */ lw     $t9, GOT_sinTable($gp)
 /* 08D4 */ sll    $s4, $s4, 2
 /* 08D8 */ subu   $s4, $s4, $s5
 /* 08DC */ sll    $s4, $s4, 2
@@ -708,7 +708,7 @@ glabel Tentacle_func_788
 /* 0958 */ sll    $t3, $t3, 2
 /* 095C */ addu   $t3, $t3, $at
 /* 0960 */ sll    $t3, $t3, 3
-/* 0964 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0964 */ lw     $t9, GOT_sinTable($gp)
 /* 0968 */ addu   $t3, $t3, $at
 /* 096C */ lh     $t2, 0xF4($s6)
 /* 0970 */ sll    $t3, $t3, 3
@@ -747,7 +747,7 @@ glabel Tentacle_func_788
 /* 09F0 */ lw     $gp, 0x64($sp)
 /* 09F4 */ mov.s  $f20, $f0
 /* 09F8 */ lh     $a0, 0xF8($s6)
-/* 09FC */ lw     $t9, GOT_func_800162F8($gp)
+/* 09FC */ lw     $t9, GOT_sinTable($gp)
 /* 0A00 */ jalr   $t9
 /* 0A04 */ nop
 /* 0A08 */ mul.s  $f16, $f0, $f20
@@ -757,7 +757,7 @@ glabel Tentacle_func_788
 /* 0A18 */ mul.s  $f18, $f16, $f22
 /* 0A1C */ add.s  $f6, $f18, $f4
 /* 0A20 */ swc1   $f6, 0x0($s3)
-/* 0A24 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0A24 */ lw     $t9, GOT_sinTable($gp)
 /* 0A28 */ jalr   $t9
 /* 0A2C */ nop
 /* 0A30 */ lw     $gp, 0x64($sp)
@@ -789,13 +789,13 @@ glabel Tentacle_func_788
 /* 0A98 */ lw     $t9, 0x78($sp)
 /* 0A9C */ lh     $t8, 0x474($s2)
 /* 0AA0 */ addu   $a0, $t8, $t9
-/* 0AA4 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0AA4 */ lw     $t9, GOT_sinTable($gp)
 /* 0AA8 */ jalr   $t9
 /* 0AAC */ nop
 /* 0AB0 */ lw     $gp, 0x64($sp)
 /* 0AB4 */ mov.s  $f20, $f0
 /* 0AB8 */ lw     $a0, 0x7C($sp)
-/* 0ABC */ lw     $t9, GOT_func_800162F8($gp)
+/* 0ABC */ lw     $t9, GOT_sinTable($gp)
 /* 0AC0 */ jalr   $t9
 /* 0AC4 */ nop
 /* 0AC8 */ lui    $at, 0x4040
@@ -852,7 +852,7 @@ glabel Tentacle_func_B60
 /* 0B8C */ cvt.s.w $f6, $f4
 /* 0B90 */ lwc1   $f8, %lo(ro_88)($at)
 /* 0B94 */ lw     $t7, 0x30($sp)
-/* 0B98 */ lw     $t9, GOT_func_80016444($gp)
+/* 0B98 */ lw     $t9, GOT_angleDiff($gp)
 /* 0B9C */ lh     $a1, 0xF8($t6)
 /* 0BA0 */ lh     $a0, 0xF8($t7)
 /* 0BA4 */ div.s  $f16, $f6, $f8
@@ -937,7 +937,7 @@ glabel Tentacle_func_C8C
 /* 0CD0 */ sll    $t8, $t7, 2
 /* 0CD4 */ addu   $t9, $t6, $t8
 /* 0CD8 */ lw     $v0, 0x0($t9)
-/* 0CDC */ lw     $t9, GOT_func_80023914($gp)
+/* 0CDC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0CE0 */ lw     $s1, 0x3F4($s4)
 /* 0CE4 */ lw     $s0, 0x0($v0)
 /* 0CE8 */ jalr   $t9
@@ -956,7 +956,7 @@ glabel Tentacle_func_C8C
 /* 0D1C */ sll    $t3, $t3, 2
 /* 0D20 */ subu   $t4, $t1, $t3
 /* 0D24 */ sh     $t4, 0x474($s1)
-/* 0D28 */ lw     $t9, GOT_func_800162F8($gp)
+/* 0D28 */ lw     $t9, GOT_sinTable($gp)
 /* 0D2C */ lh     $a0, 0x474($s1)
 /* 0D30 */ jalr   $t9
 /* 0D34 */ nop
@@ -1031,7 +1031,7 @@ glabel Tentacle_func_C8C
 /* 0E44 */ addiu  $s5, $zero, 0x2
 /* 0E48 */ addiu  $s2, $s1, 0x200
 .LE4C:
-/* 0E4C */ lw     $t9, GOT_func_80016444($gp)
+/* 0E4C */ lw     $t9, GOT_angleDiff($gp)
 /* 0E50 */ lh     $a0, 0xF8($s2)
 /* 0E54 */ or     $a1, $s6, $zero
 /* 0E58 */ jalr   $t9
@@ -1366,7 +1366,7 @@ glabel Tentacle_func_1314
 /* 1328 */ sw     $gp, 0x18($sp)
 /* 132C */ sw     $a1, 0x24($sp)
 /* 1330 */ or     $a2, $a0, $zero
-/* 1334 */ lw     $t9, GOT_func_8003168C($gp)
+/* 1334 */ lw     $t9, GOT_objSendMessage($gp)
 /* 1338 */ lui    $a1, 0x6
 /* 133C */ ori    $a1, $a1, 0x4
 /* 1340 */ lw     $a0, 0x24($sp)
@@ -1397,7 +1397,7 @@ glabel Tentacle_control
 /* 1398 */ sw     $at, 0x0($t6)
 /* 139C */ sw     $t2, 0x4($t6)
 /* 13A0 */ lw     $s1, 0xB8($s0)
-/* 13A4 */ lw     $t9, GOT_func_80023914($gp)
+/* 13A4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 13A8 */ lw     $v1, 0x4C($s0)
 /* 13AC */ lw     $t3, 0x3F4($s1)
 /* 13B0 */ sw     $v1, 0x84($sp)
@@ -1455,7 +1455,7 @@ glabel Tentacle_control
 /* 147C */ lb     $t2, 0x477($v1)
 /* 1480 */ bltzl  $t2, .L14BC
 /* 1484 */ lw     $v1, 0x7C($sp)
-/* 1488 */ lw     $t9, GOT_func_800325C0($gp)
+/* 1488 */ lw     $t9, GOT_objAddContactCallback($gp)
 /* 148C */ lw     $a2, GOT_text($gp)
 /* 1490 */ or     $a0, $s0, $zero
 /* 1494 */ lw     $a1, 0x74($sp)
@@ -1578,7 +1578,7 @@ glabel Tentacle_control
 /* 1644 */ add.s  $f4, $f2, $f18
 /* 1648 */ swc1   $f4, 0x0($v0)
 .L164C:
-/* 164C */ lw     $t9, GOT_func_800162F8($gp)
+/* 164C */ lw     $t9, GOT_sinTable($gp)
 /* 1650 */ lw     $v1, 0x7C($sp)
 /* 1654 */ jalr   $t9
 /* 1658 */ lh     $a0, 0x474($v1)
@@ -1587,7 +1587,7 @@ glabel Tentacle_control
 /* 1664 */ lw     $gp, 0x38($sp)
 /* 1668 */ lw     $a0, 0x70($sp)
 /* 166C */ mul.s  $f6, $f0, $f2
-/* 1670 */ lw     $t9, GOT_func_8001AFCC($gp)
+/* 1670 */ lw     $t9, GOT_modelSetMorphAmount($gp)
 /* 1674 */ or     $a1, $zero, $zero
 /* 1678 */ add.s  $f8, $f6, $f2
 /* 167C */ mfc1   $a2, $f8
@@ -2022,7 +2022,7 @@ glabel Tentacle_func_1B28
 /* 1CEC */ add.s  $f6, $f10, $f4
 /* 1CF0 */ swc1   $f6, 0x80($sp)
 .L1CF4:
-/* 1CF4 */ lw     $t9, GOT_func_800038DC($gp)
+/* 1CF4 */ lw     $t9, GOT_camGetPointOnScreen($gp)
 /* 1CF8 */ mfc1   $a2, $f16
 /* 1CFC */ lwc1   $f12, 0x90($sp)
 /* 1D00 */ lwc1   $f14, 0x8C($sp)
@@ -2033,7 +2033,7 @@ glabel Tentacle_func_1B28
 /* 1D14 */ beqz   $v0, .L22EC
 /* 1D18 */ lw     $gp, 0x30($sp)
 /* 1D1C */ lwc1   $f18, 0x7C($sp)
-/* 1D20 */ lw     $t9, GOT_func_800038DC($gp)
+/* 1D20 */ lw     $t9, GOT_camGetPointOnScreen($gp)
 /* 1D24 */ addiu  $t4, $sp, 0x60
 /* 1D28 */ mfc1   $a2, $f18
 /* 1D2C */ sw     $t4, 0x10($sp)
@@ -2100,7 +2100,7 @@ glabel Tentacle_func_1B28
 /* 1E1C */ lw     $gp, 0x30($sp)
 /* 1E20 */ lwc1   $f12, 0x74($sp)
 /* 1E24 */ lwc1   $f14, 0x70($sp)
-/* 1E28 */ lw     $t9, GOT_func_80016348($gp)
+/* 1E28 */ lw     $t9, GOT_arctan2Table($gp)
 /* 1E2C */ jalr   $t9
 /* 1E30 */ nop
 /* 1E34 */ lwc1   $f2, 0x70($sp)
@@ -2153,7 +2153,7 @@ glabel Tentacle_func_1B28
 /* 1EF0 */ mfc1   $t7, $f6
 /* 1EF4 */ nop
 /* 1EF8 */ sh     $t7, 0x14($v1)
-/* 1EFC */ lw     $t9, GOT_func_800162F8($gp)
+/* 1EFC */ lw     $t9, GOT_sinTable($gp)
 /* 1F00 */ sw     $v1, 0x58($sp)
 /* 1F04 */ jalr   $t9
 /* 1F08 */ nop
@@ -2464,7 +2464,7 @@ glabel Tentacle_func_2300
 /* 2388 */ or     $s1, $s6, $zero
 /* 238C */ or     $s2, $zero, $zero
 .L2390:
-/* 2390 */ lw     $t9, GOT_func_80003A60($gp)
+/* 2390 */ lw     $t9, GOT_camGetDepth($gp)
 /* 2394 */ lwc1   $f12, 0x0($s1)
 /* 2398 */ lwc1   $f14, 0x4($s1)
 /* 239C */ jalr   $t9
@@ -2535,7 +2535,7 @@ glabel Tentacle_func_2300
 /* 2490 */ addiu  $t2, $zero, 0x1
 /* 2494 */ addiu  $t9, $zero, 0x1
 /* 2498 */ sw     $t9, 0x18($sp)
-/* 249C */ lw     $t9, GOT_func_8003E18C($gp)
+/* 249C */ lw     $t9, GOT_texSetup($gp)
 /* 24A0 */ lw     $a1, GOT_data($gp)
 /* 24A4 */ lui    $a3, 0x8000
 /* 24A8 */ ori    $a3, $a3, 0x17
@@ -2548,7 +2548,7 @@ glabel Tentacle_func_2300
 /* 24C4 */ b      .L24EC
 /* 24C8 */ lw     $gp, 0x44($sp)
 .L24CC:
-/* 24CC */ lw     $t9, GOT_func_8003E18C($gp)
+/* 24CC */ lw     $t9, GOT_texSetup($gp)
 /* 24D0 */ lw     $a1, GOT_data($gp)
 /* 24D4 */ sw     $zero, 0x10($sp)
 /* 24D8 */ sw     $zero, 0x14($sp)
@@ -2628,7 +2628,7 @@ glabel Tentacle_print
 /* 25E0 */ lw     $a2, 0x30($sp)
 /* 25E4 */ bnez   $t7, .L264C
 /* 25E8 */ lw     $a3, 0x34($sp)
-/* 25EC */ lw     $t9, GOT_func_80035000($gp)
+/* 25EC */ lw     $t9, GOT_objDrawModel($gp)
 /* 25F0 */ lui    $at, 0x3F80
 /* 25F4 */ mtc1   $at, $f4
 /* 25F8 */ lw     $t8, 0x38($sp)
@@ -2669,7 +2669,7 @@ glabel Tentacle_free
 /* 2670 */ sw     $gp, 0x18($sp)
 /* 2674 */ sw     $a1, 0x2C($sp)
 /* 2678 */ or     $a3, $a0, $zero
-/* 267C */ lw     $t9, GOT_func_80031080($gp)
+/* 267C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 2680 */ lw     $t6, 0xB8($a3)
 /* 2684 */ sw     $a3, 0x28($sp)
 /* 2688 */ or     $a0, $a3, $zero
@@ -2681,7 +2681,7 @@ glabel Tentacle_free
 /* 26A0 */ lw     $a0, 0xC8($a3)
 /* 26A4 */ beqz   $a0, .L26C8
 /* 26A8 */ nop
-/* 26AC */ lw     $t9, GOT_func_80022338($gp)
+/* 26AC */ lw     $t9, GOT_objDelete($gp)
 /* 26B0 */ sw     $a3, 0x28($sp)
 /* 26B4 */ jalr   $t9
 /* 26B8 */ nop
@@ -2732,14 +2732,14 @@ glabel Tentacle_func_2724
 /* 2748 */ sb     $t6, 0x341($a1)
 /* 274C */ beqz   $v0, .L276C
 /* 2750 */ nop
-/* 2754 */ lw     $t9, GOT_func_8002674C($gp)
+/* 2754 */ lw     $t9, GOT_objHitsOn($gp)
 /* 2758 */ sw     $a0, 0x20($sp)
 /* 275C */ jalr   $t9
 /* 2760 */ nop
 /* 2764 */ lw     $gp, 0x18($sp)
 /* 2768 */ lw     $a0, 0x20($sp)
 .L276C:
-/* 276C */ lw     $t9, GOT_func_80026128($gp)
+/* 276C */ lw     $t9, GOT_objSetAttack($gp)
 /* 2770 */ addiu  $a1, $zero, 0xA
 /* 2774 */ addiu  $a2, $zero, 0x1
 /* 2778 */ addiu  $a3, $zero, -0x1
@@ -2753,7 +2753,7 @@ glabel Tentacle_func_2724
 /* 2798 */ sb     $t7, 0x5D($t8)
 /* 279C */ lw     $t0, 0x54($a0)
 /* 27A0 */ sb     $t9, 0x5E($t0)
-/* 27A4 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 27A4 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 27A8 */ jalr   $t9
 /* 27AC */ nop
 /* 27B0 */ lw     $gp, 0x18($sp)

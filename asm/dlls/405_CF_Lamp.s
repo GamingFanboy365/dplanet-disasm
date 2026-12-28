@@ -16,22 +16,22 @@ dll_header_end
 
 dll_got
 got_import gDLL_animseq, 0x10
-got_import func_80003800, 0x14
+got_import camGetView, 0x14
 got_import mathRnd, 0x18
 got_import sqrtf, 0x1C
-got_import func_80031238, 0x20
-got_import func_80000450, 0x24
+got_import objFindNearestInGroup, 0x20
+got_import envLightFxStart, 0x24
 got_import gDLL_partfx, 0x28
 got_import D_80092A70, 0x2C
 got_import D_80092A74, 0x30
-got_import func_80002D14, 0x34
-got_import func_80002E94, 0x38
-got_import func_8005DD4C, 0x3C
-got_import func_800036A4, 0x40
-got_import func_8005DE94, 0x44
-got_import func_80035000, 0x48
+got_import camProject, 0x34
+got_import camToScreen, 0x38
+got_import viReadDepth, 0x3C
+got_import camGetDirectionFrom, 0x40
+got_import viIsOnScreen, 0x44
+got_import objDrawModel, 0x48
 got_import gDLL_expgfx, 0x4C
-got_import func_80022338, 0x50
+got_import objDelete, 0x50
 dll_gp_relocs
     .word CF_Lamp_setup
     .word CF_Lamp_control
@@ -133,7 +133,7 @@ glabel CF_Lamp_func_FC
 /* 0120 */ sw     $a1, 0x84($sp)
 /* 0124 */ sw     $a2, 0x88($sp)
 /* 0128 */ sw     $a3, 0x8C($sp)
-/* 012C */ lw     $t9, GOT_func_80003800($gp)
+/* 012C */ lw     $t9, GOT_camGetView($gp)
 /* 0130 */ swc1   $f0, 0x7C($sp)
 /* 0134 */ swc1   $f0, 0x78($sp)
 /* 0138 */ swc1   $f0, 0x74($sp)
@@ -199,7 +199,7 @@ glabel CF_Lamp_func_FC
 /* 0220 */ lw     $gp, 0x20($sp)
 /* 0224 */ swc1   $f0, 0x60($sp)
 .L228:
-/* 0228 */ lw     $t9, GOT_func_80031238($gp)
+/* 0228 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 022C */ addiu  $a0, $zero, 0x38
 /* 0230 */ or     $a1, $s0, $zero
 /* 0234 */ jalr   $t9
@@ -224,7 +224,7 @@ glabel CF_Lamp_func_FC
 /* 0280 */ bnel   $t8, $at, .L2AC
 /* 0284 */ lwc1   $f10, 0x70($sp)
 /* 0288 */ sb     $zero, 0x33($v0)
-/* 028C */ lw     $t9, GOT_func_80000450($gp)
+/* 028C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0290 */ sw     $zero, 0x14($sp)
 /* 0294 */ sw     $zero, 0x10($sp)
 /* 0298 */ jalr   $t9
@@ -244,7 +244,7 @@ glabel CF_Lamp_func_FC
 /* 02CC */ bnez   $t9, .L2F4
 /* 02D0 */ or     $a1, $s0, $zero
 /* 02D4 */ sb     $t0, 0x33($v0)
-/* 02D8 */ lw     $t9, GOT_func_80000450($gp)
+/* 02D8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 02DC */ sw     $zero, 0x14($sp)
 /* 02E0 */ sw     $zero, 0x10($sp)
 /* 02E4 */ addiu  $a2, $zero, 0x5D
@@ -288,7 +288,7 @@ glabel CF_Lamp_func_FC
 /* 0370 */ lwc1   $f14, 0x1C($s0)
 /* 0374 */ sub.s  $f12, $f4, $f6
 /* 0378 */ lwc1   $f10, 0x0($at)
-/* 037C */ lw     $t9, GOT_func_80002D14($gp)
+/* 037C */ lw     $t9, GOT_camProject($gp)
 /* 0380 */ addiu  $t5, $sp, 0x40
 /* 0384 */ sub.s  $f0, $f8, $f10
 /* 0388 */ addiu  $t6, $sp, 0x3C
@@ -303,7 +303,7 @@ glabel CF_Lamp_func_FC
 /* 03AC */ lw     $gp, 0x20($sp)
 /* 03B0 */ addiu  $t7, $sp, 0x34
 /* 03B4 */ sw     $t7, 0x10($sp)
-/* 03B8 */ lw     $t9, GOT_func_80002E94($gp)
+/* 03B8 */ lw     $t9, GOT_camToScreen($gp)
 /* 03BC */ lwc1   $f12, 0x44($sp)
 /* 03C0 */ lwc1   $f14, 0x40($sp)
 /* 03C4 */ lw     $a2, 0x3C($sp)
@@ -313,14 +313,14 @@ glabel CF_Lamp_func_FC
 /* 03D4 */ lw     $gp, 0x20($sp)
 /* 03D8 */ lw     $a0, 0x38($sp)
 /* 03DC */ lw     $a1, 0x34($sp)
-/* 03E0 */ lw     $t9, GOT_func_8005DD4C($gp)
+/* 03E0 */ lw     $t9, GOT_viReadDepth($gp)
 /* 03E4 */ or     $a2, $s0, $zero
 /* 03E8 */ jalr   $t9
 /* 03EC */ nop
 /* 03F0 */ lw     $gp, 0x20($sp)
 /* 03F4 */ sw     $v0, 0x2C($sp)
 /* 03F8 */ lw     $a2, 0x14($s0)
-/* 03FC */ lw     $t9, GOT_func_800036A4($gp)
+/* 03FC */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 0400 */ lwc1   $f14, 0x10($s0)
 /* 0404 */ lwc1   $f12, 0xC($s0)
 /* 0408 */ addiu  $t8, $sp, 0x74
@@ -339,7 +339,7 @@ glabel CF_Lamp_func_FC
 /* 043C */ lw     $gp, 0x20($sp)
 /* 0440 */ mul.s  $f6, $f4, $f0
 /* 0444 */ lwc1   $f12, 0x50($sp)
-/* 0448 */ lw     $t9, GOT_func_80002D14($gp)
+/* 0448 */ lw     $t9, GOT_camProject($gp)
 /* 044C */ mul.s  $f10, $f8, $f0
 /* 0450 */ lwc1   $f14, 0x4C($sp)
 /* 0454 */ addiu  $t1, $sp, 0x40
@@ -355,7 +355,7 @@ glabel CF_Lamp_func_FC
 /* 047C */ lw     $gp, 0x20($sp)
 /* 0480 */ addiu  $t3, $sp, 0x30
 /* 0484 */ sw     $t3, 0x14($sp)
-/* 0488 */ lw     $t9, GOT_func_80002E94($gp)
+/* 0488 */ lw     $t9, GOT_camToScreen($gp)
 /* 048C */ lwc1   $f12, 0x44($sp)
 /* 0490 */ lwc1   $f14, 0x40($sp)
 /* 0494 */ lw     $a2, 0x3C($sp)
@@ -365,7 +365,7 @@ glabel CF_Lamp_func_FC
 /* 04A4 */ lw     $gp, 0x20($sp)
 /* 04A8 */ lw     $a0, 0x38($sp)
 /* 04AC */ lw     $a1, 0x34($sp)
-/* 04B0 */ lw     $t9, GOT_func_8005DE94($gp)
+/* 04B0 */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 04B4 */ jalr   $t9
 /* 04B8 */ nop
 /* 04BC */ beqz   $v0, .L518
@@ -414,7 +414,7 @@ glabel CF_Lamp_print
 /* 0554 */ lui    $at, 0x3F80
 /* 0558 */ beql   $t6, $zero, .L57C
 /* 055C */ lw     $ra, 0x24($sp)
-/* 0560 */ lw     $t9, GOT_func_80035000($gp)
+/* 0560 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0564 */ mtc1   $at, $f18
 /* 0568 */ sw     $t7, 0x10($sp)
 /* 056C */ jalr   $t9
@@ -449,7 +449,7 @@ glabel CF_Lamp_free
 /* 05D0 */ lw     $a0, 0x4($v0)
 /* 05D4 */ beql   $a0, $zero, .L5F8
 /* 05D8 */ lbu    $t8, 0x33($v0)
-/* 05DC */ lw     $t9, GOT_func_80022338($gp)
+/* 05DC */ lw     $t9, GOT_objDelete($gp)
 /* 05E0 */ sw     $v0, 0x2C($sp)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
@@ -461,7 +461,7 @@ glabel CF_Lamp_free
 /* 05FC */ lw     $a0, 0x30($sp)
 /* 0600 */ bnez   $t8, .L624
 /* 0604 */ addiu  $a2, $zero, 0x5D
-/* 0608 */ lw     $t9, GOT_func_80000450($gp)
+/* 0608 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 060C */ or     $a1, $a0, $zero
 /* 0610 */ or     $a3, $zero, $zero
 /* 0614 */ sw     $zero, 0x10($sp)

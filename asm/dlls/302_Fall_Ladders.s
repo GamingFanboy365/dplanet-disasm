@@ -15,10 +15,10 @@ dll_export Fall_Ladders_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023A18, 0x10
+got_import objSetModelNo, 0x10
 got_import D_8008C958, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_800147EC, 0x1C
+got_import bitTableGet, 0x1C
 got_import gDLL_expgfx, 0x20
 got_import gDLL_animseq, 0x24
 dll_gp_relocs
@@ -75,7 +75,7 @@ glabel Fall_Ladders_setup
 /* 008C */ lwc1   $f10, 0x0($v0)
 /* 0090 */ add.s  $f16, $f8, $f10
 /* 0094 */ swc1   $f16, 0x10($a0)
-/* 0098 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0098 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 009C */ lb     $a1, 0x19($a2)
 /* 00A0 */ sw     $v0, 0x24($sp)
 /* 00A4 */ jalr   $t9
@@ -149,7 +149,7 @@ glabel Fall_Ladders_control
 .L1A4:
 /* 01A4 */ bnel   $t6, $zero, .L1DC
 /* 01A8 */ lh     $t8, 0x8($v1)
-/* 01AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 01AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 01B0 */ lh     $a0, 0x6($v1)
 /* 01B4 */ sw     $a1, 0x34($sp)
 /* 01B8 */ jalr   $t9
@@ -282,13 +282,13 @@ glabel Fall_Ladders_func_344
 /* 035C */ sw     $s0, 0x14($sp)
 /* 0360 */ sw     $a0, 0x20($sp)
 /* 0364 */ lw     $t6, 0x20($sp)
-/* 0368 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0368 */ lw     $t9, GOT_bitTableGet($gp)
 /* 036C */ lw     $s0, 0xB8($t6)
 /* 0370 */ jalr   $t9
 /* 0374 */ lh     $a0, 0x6($s0)
 /* 0378 */ beqz   $v0, .L3C0
 /* 037C */ lw     $gp, 0x18($sp)
-/* 0380 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0380 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0384 */ lh     $a0, 0x4($s0)
 /* 0388 */ jalr   $t9
 /* 038C */ nop
@@ -305,13 +305,13 @@ glabel Fall_Ladders_func_344
 /* 03B8 */ nop
 /* 03BC */ lw     $gp, 0x18($sp)
 .L3C0:
-/* 03C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03C4 */ lh     $a0, 0x6($s0)
 /* 03C8 */ jalr   $t9
 /* 03CC */ nop
 /* 03D0 */ bnez   $v0, .L418
 /* 03D4 */ lw     $gp, 0x18($sp)
-/* 03D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03DC */ lh     $a0, 0x4($s0)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop

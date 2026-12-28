@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800683E0
+/* Vibrato depth to pitch ratio, by repeated multiplication with 1.0309. */
+glabel amDepthToCents
     /* 68FE0 800683E0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 68FE4 800683E4 308400FF */  andi       $a0, $a0, 0xFF
     /* 68FE8 800683E8 3C01800A */  lui        $at, %hi(D_8009B9C8)
@@ -42,9 +43,10 @@ glabel func_800683E0
   .L80068454:
     /* 69054 80068454 03E00008 */  jr         $ra
     /* 69058 80068458 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800683E0
+endlabel amDepthToCents
 
-glabel func_8006845C
+/* initOsc callback of the players: types 1 and 0x80, else amInitOscillators. */
+glabel amStartOscillator
     /* 6905C 8006845C 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 69060 80068460 AFBF002C */  sw         $ra, 0x2C($sp)
     /* 69064 80068464 AFA40040 */  sw         $a0, 0x40($sp)
@@ -142,7 +144,7 @@ glabel func_8006845C
     /* 691C4 800685C4 10000014 */  b          .L80068618
     /* 691C8 800685C8 00000000 */   nop
   .L800685CC:
-    /* 691CC 800685CC 0C01A0F8 */  jal        func_800683E0
+    /* 691CC 800685CC 0C01A0F8 */  jal        amDepthToCents
     /* 691D0 800685D0 93A40053 */   lbu       $a0, 0x53($sp)
     /* 691D4 800685D4 8FAE003C */  lw         $t6, 0x3C($sp)
     /* 691D8 800685D8 E5C00028 */  swc1       $f0, 0x28($t6)
@@ -173,9 +175,10 @@ glabel func_8006845C
     /* 69230 80068630 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 69234 80068634 03E00008 */  jr         $ra
     /* 69238 80068638 00000000 */   nop
-endlabel func_8006845C
+endlabel amStartOscillator
 
-glabel func_8006863C
+/* updateOsc callback of the players: tremolo and vibrato values. */
+glabel amUpdateOscillator
     /* 6923C 8006863C 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 69240 80068640 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 69244 80068644 AFA40030 */  sw         $a0, 0x30($sp)
@@ -194,7 +197,7 @@ glabel func_8006863C
     /* 69278 80068678 13210006 */  beq        $t9, $at, .L80068694
     /* 6927C 8006867C 00000000 */   nop
     /* 69280 80068680 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 69284 80068684 0C01A38C */  jal        func_80068E30
+    /* 69284 80068684 0C01A38C */  jal        amUpdateOscillatorWave
     /* 69288 80068688 8FA50034 */   lw        $a1, 0x34($sp)
     /* 6928C 8006868C 10000084 */  b          .L800688A0
     /* 69290 80068690 00000000 */   nop
@@ -248,7 +251,7 @@ glabel func_8006863C
     /* 6933C 8006873C C42AB9CC */  lwc1       $f10, %lo(D_8009B9CC)($at)
     /* 69340 80068740 C7A8002C */  lwc1       $f8, 0x2C($sp)
     /* 69344 80068744 460A4302 */  mul.s      $f12, $f8, $f10
-    /* 69348 80068748 0C01C95C */  jal        func_80072570
+    /* 69348 80068748 0C01C95C */  jal        amSin
     /* 6934C 8006874C 00000000 */   nop
     /* 69350 80068750 E7A0002C */  swc1       $f0, 0x2C($sp)
     /* 69354 80068754 8FAA0028 */  lw         $t2, 0x28($sp)
@@ -319,7 +322,7 @@ glabel func_8006863C
     /* 69440 80068840 C432B9D0 */  lwc1       $f18, %lo(D_8009B9D0)($at)
     /* 69444 80068844 C7B0002C */  lwc1       $f16, 0x2C($sp)
     /* 69448 80068848 46128302 */  mul.s      $f12, $f16, $f18
-    /* 6944C 8006884C 0C01C95C */  jal        func_80072570
+    /* 6944C 8006884C 0C01C95C */  jal        amSin
     /* 69450 80068850 00000000 */   nop
     /* 69454 80068854 8FAF0028 */  lw         $t7, 0x28($sp)
     /* 69458 80068858 C5E40028 */  lwc1       $f4, 0x28($t7)
@@ -328,7 +331,7 @@ glabel func_8006863C
     /* 69464 80068864 C7A6002C */  lwc1       $f6, 0x2C($sp)
     /* 69468 80068868 4600320D */  trunc.w.s  $f8, $f6
     /* 6946C 8006886C 44044000 */  mfc1       $a0, $f8
-    /* 69470 80068870 0C01B1B8 */  jal        func_8006C6E0
+    /* 69470 80068870 0C01B1B8 */  jal        alCents2Ratio
     /* 69474 80068874 00000000 */   nop
     /* 69478 80068878 8FAE0034 */  lw         $t6, 0x34($sp)
     /* 6947C 8006887C E5C00000 */  swc1       $f0, 0x0($t6)
@@ -348,9 +351,10 @@ glabel func_8006863C
     /* 694A8 800688A8 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 694AC 800688AC 03E00008 */  jr         $ra
     /* 694B0 800688B0 00000000 */   nop
-endlabel func_8006863C
+endlabel amUpdateOscillator
 
-glabel func_800688B4
+/* stopOsc callback of the players: frees the oscillator. */
+glabel amStopOscillator
     /* 694B4 800688B4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 694B8 800688B8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 694BC 800688BC AFA40020 */  sw         $a0, 0x20($sp)
@@ -381,7 +385,7 @@ glabel func_800688B4
     /* 69518 80068918 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6951C 8006891C 03E00008 */  jr         $ra
     /* 69520 80068920 00000000 */   nop
-endlabel func_800688B4
+endlabel amStopOscillator
 
 glabel func_80068924
     /* 69524 80068924 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -390,7 +394,7 @@ glabel func_80068924
     /* 69530 80068930 3C01800A */  lui        $at, %hi(D_8009B9D4)
     /* 69534 80068934 C426B9D4 */  lwc1       $f6, %lo(D_8009B9D4)($at)
     /* 69538 80068938 C7A40018 */  lwc1       $f4, 0x18($sp)
-    /* 6953C 8006893C 0C01C95C */  jal        func_80072570
+    /* 6953C 8006893C 0C01C95C */  jal        amSin
     /* 69540 80068940 46062303 */   div.s     $f12, $f4, $f6
     /* 69544 80068944 10000003 */  b          .L80068954
     /* 69548 80068948 00000000 */   nop
@@ -437,7 +441,7 @@ glabel amInitOscillators
     /* 695CC 800689CC 15400006 */  bnez       $t2, .L800689E8
     /* 695D0 800689D0 00000000 */   nop
     /* 695D4 800689D4 3C04800A */  lui        $a0, %hi(D_8009B970)
-    /* 695D8 800689D8 0C020575 */  jal        func_800815D4
+    /* 695D8 800689D8 0C020575 */  jal        osSyncPrintf
     /* 695DC 800689DC 2484B970 */   addiu     $a0, $a0, %lo(D_8009B970)
     /* 695E0 800689E0 1000010F */  b          .L80068E20
     /* 695E4 800689E4 00001025 */   or        $v0, $zero, $zero
@@ -588,7 +592,7 @@ glabel amInitOscillators
     /* 69804 80068C04 00000000 */   nop
   .L80068C08:
     /* 69808 80068C08 44CDF800 */  ctc1       $t5, $31
-    /* 6980C 80068C0C 0C01A0F8 */  jal        func_800683E0
+    /* 6980C 80068C0C 0C01A0F8 */  jal        amDepthToCents
     /* 69810 80068C10 00000000 */   nop
     /* 69814 80068C14 E7A00018 */  swc1       $f0, 0x18($sp)
   .L80068C18:
@@ -683,7 +687,7 @@ glabel amInitOscillators
     /* 6995C 80068D5C 8FAE001C */  lw         $t6, 0x1C($sp)
     /* 69960 80068D60 3C04800A */  lui        $a0, %hi(D_8009B998)
     /* 69964 80068D64 2484B998 */  addiu      $a0, $a0, %lo(D_8009B998)
-    /* 69968 80068D68 0C020575 */  jal        func_800815D4
+    /* 69968 80068D68 0C020575 */  jal        osSyncPrintf
     /* 6996C 80068D6C 91C50004 */   lbu       $a1, 0x4($t6)
     /* 69970 80068D70 1000002B */  b          .L80068E20
     /* 69974 80068D74 00001025 */   or        $v0, $zero, $zero
@@ -697,7 +701,7 @@ glabel amInitOscillators
     /* 69990 80068D90 C5100010 */  lwc1       $f16, 0x10($t0)
     /* 69994 80068D94 4600818D */  trunc.w.s  $f6, $f16
     /* 69998 80068D98 44043000 */  mfc1       $a0, $f6
-    /* 6999C 80068D9C 0C01B1B8 */  jal        func_8006C6E0
+    /* 6999C 80068D9C 0C01B1B8 */  jal        alCents2Ratio
     /* 699A0 80068DA0 00000000 */   nop
     /* 699A4 80068DA4 8FAA0024 */  lw         $t2, 0x24($sp)
     /* 699A8 80068DA8 10000008 */  b          .L80068DCC
@@ -740,7 +744,8 @@ glabel amInitOscillators
     /* 69A2C 80068E2C 00000000 */   nop
 endlabel amInitOscillators
 
-glabel func_80068E30
+/* Next value of an oscillator by its wave form and delay. */
+glabel amUpdateOscillatorWave
     /* 69A30 80068E30 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 69A34 80068E34 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 69A38 80068E38 AFA40028 */  sw         $a0, 0x28($sp)
@@ -1081,7 +1086,7 @@ glabel func_80068E30
     /* 69F1C 8006931C C7B00020 */  lwc1       $f16, 0x20($sp)
     /* 69F20 80069320 4600848D */  trunc.w.s  $f18, $f16
     /* 69F24 80069324 44049000 */  mfc1       $a0, $f18
-    /* 69F28 80069328 0C01B1B8 */  jal        func_8006C6E0
+    /* 69F28 80069328 0C01B1B8 */  jal        alCents2Ratio
     /* 69F2C 8006932C 00000000 */   nop
     /* 69F30 80069330 8FA8002C */  lw         $t0, 0x2C($sp)
     /* 69F34 80069334 10000007 */  b          .L80069354
@@ -1104,7 +1109,7 @@ glabel func_80068E30
     /* 69F6C 8006936C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 69F70 80069370 03E00008 */  jr         $ra
     /* 69F74 80069374 00000000 */   nop
-endlabel func_80068E30
+endlabel amUpdateOscillatorWave
 
 glabel func_80069378
     /* 69F78 80069378 3C0E800C */  lui        $t6, %hi(D_800BFF70)
@@ -1118,7 +1123,8 @@ glabel func_80069378
     /* 69F98 80069398 00000000 */   nop
 endlabel func_80069378
 
-glabel func_8006939C
+/* Makes the oscillator list and enters the three callbacks. */
+glabel amOscillatorInit
     /* 69F9C 8006939C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 69FA0 800693A0 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 69FA4 800693A4 AFA40028 */  sw         $a0, 0x28($sp)
@@ -1176,16 +1182,16 @@ glabel func_8006939C
     /* 6A06C 8006946C 8FAD0024 */  lw         $t5, 0x24($sp)
     /* 6A070 80069470 ADA00000 */  sw         $zero, 0x0($t5)
     /* 6A074 80069474 8FAF0028 */  lw         $t7, 0x28($sp)
-    /* 6A078 80069478 3C0E8007 */  lui        $t6, %hi(func_8006845C)
-    /* 6A07C 8006947C 25CE845C */  addiu      $t6, $t6, %lo(func_8006845C)
+    /* 6A078 80069478 3C0E8007 */  lui        $t6, %hi(amStartOscillator)
+    /* 6A07C 8006947C 25CE845C */  addiu      $t6, $t6, %lo(amStartOscillator)
     /* 6A080 80069480 ADEE0010 */  sw         $t6, 0x10($t7)
     /* 6A084 80069484 8FB90028 */  lw         $t9, 0x28($sp)
-    /* 6A088 80069488 3C188007 */  lui        $t8, %hi(func_8006863C)
-    /* 6A08C 8006948C 2718863C */  addiu      $t8, $t8, %lo(func_8006863C)
+    /* 6A088 80069488 3C188007 */  lui        $t8, %hi(amUpdateOscillator)
+    /* 6A08C 8006948C 2718863C */  addiu      $t8, $t8, %lo(amUpdateOscillator)
     /* 6A090 80069490 AF380014 */  sw         $t8, 0x14($t9)
     /* 6A094 80069494 8FA90028 */  lw         $t1, 0x28($sp)
-    /* 6A098 80069498 3C088007 */  lui        $t0, %hi(func_800688B4)
-    /* 6A09C 8006949C 250888B4 */  addiu      $t0, $t0, %lo(func_800688B4)
+    /* 6A098 80069498 3C088007 */  lui        $t0, %hi(amStopOscillator)
+    /* 6A09C 8006949C 250888B4 */  addiu      $t0, $t0, %lo(amStopOscillator)
     /* 6A0A0 800694A0 AD280018 */  sw         $t0, 0x18($t1)
     /* 6A0A4 800694A4 10000001 */  b          .L800694AC
     /* 6A0A8 800694A8 00000000 */   nop
@@ -1194,5 +1200,5 @@ glabel func_8006939C
     /* 6A0B0 800694B0 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 6A0B4 800694B4 03E00008 */  jr         $ra
     /* 6A0B8 800694B8 00000000 */   nop
-endlabel func_8006939C
+endlabel amOscillatorInit
     /* 6A0BC 800694BC 00000000 */  nop

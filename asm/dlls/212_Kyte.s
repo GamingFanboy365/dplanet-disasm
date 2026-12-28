@@ -35,58 +35,58 @@ dll_export Kyte_func_4040  # 26
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import func_80039590, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80014670, 0x1C
-got_import func_80023914, 0x20
-got_import func_800147EC, 0x24
+got_import bitTableSet, 0x1C
+got_import objGetPlayer, 0x20
+got_import bitTableGet, 0x24
 got_import gDLL_hud, 0x28
-got_import func_80031238, 0x2C
-got_import func_8001625C, 0x30
+got_import objFindNearestInGroup, 0x2C
+got_import vec3fDistanceSquared, 0x30
 got_import mathRnd, 0x34
 got_import gDLL_walkgroups, 0x38
-got_import func_80035000, 0x3C
-got_import func_80031F6C, 0x40
+got_import objDrawModel, 0x3C
+got_import objGetAttachPoint, 0x40
 got_import arctan2f, 0x44
 got_import sqrtf, 0x48
-got_import func_80031080, 0x4C
+got_import objRemoveFromGroup, 0x4C
 got_import func_800395D8, 0x50
 got_import func_800267A4, 0x54
-got_import func_80034804, 0x58
+got_import objFindJoint, 0x58
 got_func   Kyte_func_B94, 0x5C
 got_import gDLL_curves, 0x60
 got_import vec3fRotate, 0x64
-got_import func_80059C40, 0x68
+got_import hitLinesMove, 0x68
 got_import func_80039870, 0x6C
-got_import func_80039610, 0x70
-got_import func_800396B0, 0x74
-got_import func_80039798, 0x78
-got_import func_80045864, 0x7C
-got_import func_800311E4, 0x80
-got_import func_8001621C, 0x84
-got_import func_80058680, 0x88
+got_import routeInit, 0x70
+got_import routeSearch, 0x74
+got_import routeBuild, 0x78
+got_import trackSphereInView, 0x7C
+got_import objGetGroup, 0x80
+got_import vec3fDistance, 0x84
+got_import hitTrackHeightNearest, 0x88
 got_import D_8008C958, 0x8C
-got_import func_800053B0, 0x90
-got_import func_80024108, 0x94
-got_import func_80023D30, 0x98
-got_import func_80025540, 0x9C
+got_import curveMoveAdvance, 0x90
+got_import objAdvanceAnim, 0x94
+got_import objSetAnim, 0x98
+got_import objSetBlendAnim, 0x9C
 got_import D_8008C960, 0xA0
-got_import func_8002493C, 0xA4
-got_import func_800588D4, 0xA8
-got_import func_80032CF8, 0xAC
-got_import func_80031DD8, 0xB0
-got_import func_80026128, 0xB4
+got_import objCalcAnimSpeed, 0xA4
+got_import hitTrackHeightBelow, 0xA8
+got_import objTurnHeadTo3d, 0xAC
+got_import objGetAngleTo, 0xB0
+got_import objSetAttack, 0xB4
 got_import D_8008C950, 0xB8
-got_import func_8001125C, 0xBC
+got_import joyMaskButtons, 0xBC
 got_import gDLL_animseq, 0xC0
 got_import dllLoad, 0xC4
-got_import func_800233F4, 0xC8
-got_import func_800213EC, 0xCC
+got_import objNewPlacement, 0xC8
+got_import objCreate, 0xCC
 got_import gDLL_partfx, 0xD0
 got_import gDLL_amsfx, 0xD4
 got_import dllFree, 0xD8
-got_import func_80022338, 0xDC
+got_import objDelete, 0xDC
 got_import func_80060B20, 0xE0
 dll_gp_relocs
     .word Kyte_setup
@@ -157,7 +157,7 @@ glabel Kyte_setup
 /* 004C */ or     $a0, $a2, $zero
 /* 0050 */ addiu  $t6, $t6, %lo(Kyte_func_8E8)
 /* 0054 */ sw     $t6, 0xBC($a2)
-/* 0058 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0058 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 005C */ sw     $a2, 0x20($sp)
 /* 0060 */ addiu  $a1, $zero, 0x1
 /* 0064 */ jalr   $t9
@@ -199,7 +199,7 @@ glabel Kyte_setup
 /* 00F0 */ addiu  $a0, $zero, 0x3CB
 /* 00F4 */ addiu  $a1, $zero, 0x1
 /* 00F8 */ sb     $t7, 0x1($t8)
-/* 00FC */ lw     $t9, GOT_func_80014670($gp)
+/* 00FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0100 */ jalr   $t9
 /* 0104 */ nop
 /* 0108 */ lw     $gp, 0x18($sp)
@@ -230,7 +230,7 @@ glabel Kyte_control
 /* 0160 */ swc1   $f4, 0x4C($sp)
 /* 0164 */ addiu  $t7, $t7, %lo(data_154)
 /* 0168 */ lw     $at, 0x0($t7)
-/* 016C */ lw     $t9, GOT_func_80023914($gp)
+/* 016C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0170 */ sw     $at, 0x0($s0)
 /* 0174 */ lw     $t0, 0x4($t7)
 /* 0178 */ jalr   $t9
@@ -238,7 +238,7 @@ glabel Kyte_control
 /* 0180 */ lw     $gp, 0x28($sp)
 /* 0184 */ or     $s2, $v0, $zero
 /* 0188 */ addiu  $a0, $zero, 0x46E
-/* 018C */ lw     $t9, GOT_func_800147EC($gp)
+/* 018C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0190 */ jalr   $t9
 /* 0194 */ nop
 /* 0198 */ sw     $v0, 0x6C($sp)
@@ -284,7 +284,7 @@ glabel Kyte_control
 /* 022C */ lhu    $t6, 0x4($t5)
 /* 0230 */ beql   $t6, $zero, .L328
 /* 0234 */ lw     $v1, 0xA4($s1)
-/* 0238 */ lw     $t9, GOT_func_80014670($gp)
+/* 0238 */ lw     $t9, GOT_bitTableSet($gp)
 /* 023C */ sw     $zero, 0x6C($sp)
 /* 0240 */ addiu  $a0, $zero, 0x46E
 /* 0244 */ jalr   $t9
@@ -306,7 +306,7 @@ glabel Kyte_control
 /* 0280 */ swc1   $f6, 0x5C($sp)
 /* 0284 */ addiu  $s0, $s0, %lo(data_E8)
 .L288:
-/* 0288 */ lw     $t9, GOT_func_80031238($gp)
+/* 0288 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 028C */ lw     $a0, 0x0($s0)
 /* 0290 */ or     $a1, $s2, $zero
 /* 0294 */ jalr   $t9
@@ -332,7 +332,7 @@ glabel Kyte_control
 /* 02E0 */ nop
 /* 02E4 */ beqz   $v0, .L324
 /* 02E8 */ lw     $gp, 0x28($sp)
-/* 02EC */ lw     $t9, GOT_func_80014670($gp)
+/* 02EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 02F0 */ lhu    $a1, 0x4($v0)
 /* 02F4 */ addiu  $a0, $zero, 0x46E
 /* 02F8 */ jalr   $t9
@@ -385,7 +385,7 @@ glabel Kyte_control
 /* 03A4 */ bc1fl  .L474
 /* 03A8 */ lbu    $t1, 0x5($s1)
 .L3AC:
-/* 03AC */ lw     $t9, GOT_func_8001625C($gp)
+/* 03AC */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 03B0 */ lw     $a1, 0x78($sp)
 /* 03B4 */ addiu  $a0, $s2, 0x18
 /* 03B8 */ jalr   $t9
@@ -563,7 +563,7 @@ glabel Kyte_control
 /* 0640 */ lw     $s0, GOT_data($gp)
 /* 0644 */ addiu  $s0, $s0, %lo(data_E8)
 .L648:
-/* 0648 */ lw     $t9, GOT_func_80031238($gp)
+/* 0648 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 064C */ lw     $a0, 0x0($s0)
 /* 0650 */ or     $a1, $s2, $zero
 /* 0654 */ jalr   $t9
@@ -625,7 +625,7 @@ glabel Kyte_print
 /* 0714 */ sw     $at, 0x8($t6)
 /* 0718 */ beqz   $s0, .L850
 /* 071C */ sb     $s0, 0x146($s1)
-/* 0720 */ lw     $t9, GOT_func_80035000($gp)
+/* 0720 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0724 */ lui    $at, 0x3F80
 /* 0728 */ mtc1   $at, $f4
 /* 072C */ lw     $t1, 0x60($sp)
@@ -636,7 +636,7 @@ glabel Kyte_print
 /* 0740 */ lw     $gp, 0x28($sp)
 /* 0744 */ addiu  $t2, $s1, 0x1C0
 /* 0748 */ sw     $t2, 0x10($sp)
-/* 074C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 074C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0750 */ or     $a0, $s2, $zero
 /* 0754 */ addiu  $a1, $zero, 0x5
 /* 0758 */ addiu  $a2, $s1, 0x1B8
@@ -656,7 +656,7 @@ glabel Kyte_print
 /* 0790 */ addiu  $a2, $sp, 0x38
 /* 0794 */ addiu  $t9, $zero, 0x1
 /* 0798 */ sw     $t9, 0x14($sp)
-/* 079C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 079C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 07A0 */ addiu  $t5, $sp, 0x40
 /* 07A4 */ sw     $t5, 0x10($sp)
 /* 07A8 */ jalr   $t9
@@ -719,7 +719,7 @@ glabel Kyte_free
 /* 0878 */ sw     $ra, 0x1C($sp)
 /* 087C */ sw     $gp, 0x18($sp)
 /* 0880 */ sw     $a1, 0x2C($sp)
-/* 0884 */ lw     $t9, GOT_func_80031080($gp)
+/* 0884 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0888 */ lw     $t6, 0xB8($a0)
 /* 088C */ addiu  $a1, $zero, 0x1
 /* 0890 */ jalr   $t9
@@ -776,7 +776,7 @@ glabel Kyte_func_8E8
 /* 093C */ lw     $gp, 0x28($sp)
 /* 0940 */ bne    $t6, $at, .L978
 /* 0944 */ lw     $v1, 0x34($sp)
-/* 0948 */ lw     $t9, GOT_func_80034804($gp)
+/* 0948 */ lw     $t9, GOT_objFindJoint($gp)
 /* 094C */ or     $a0, $s1, $zero
 /* 0950 */ or     $a1, $zero, $zero
 /* 0954 */ jalr   $t9
@@ -937,7 +937,7 @@ glabel Kyte_func_B34
 /* 0B44 */ sw     $ra, 0x1C($sp)
 /* 0B48 */ sw     $gp, 0x18($sp)
 /* 0B4C */ or     $a2, $a0, $zero
-/* 0B50 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0B50 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0B54 */ lw     $a1, 0xB8($a2)
 /* 0B58 */ addiu  $a0, $zero, 0x3CB
 /* 0B5C */ jalr   $t9
@@ -1090,14 +1090,14 @@ glabel Kyte_func_CE8
 /* 0D04 */ sw     $gp, 0x20($sp)
 /* 0D08 */ sw     $s0, 0x18($sp)
 /* 0D0C */ sw     $a0, 0x40($sp)
-/* 0D10 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D10 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D14 */ addiu  $a0, $zero, 0x454
 /* 0D18 */ jalr   $t9
 /* 0D1C */ nop
 /* 0D20 */ lw     $gp, 0x20($sp)
 /* 0D24 */ beqz   $v0, .LDBC
 /* 0D28 */ sw     $v0, 0x38($sp)
-/* 0D2C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D2C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D30 */ addiu  $a0, $zero, 0x46E
 /* 0D34 */ jalr   $t9
 /* 0D38 */ nop
@@ -1115,7 +1115,7 @@ glabel Kyte_func_CE8
 /* 0D68 */ lw     $gp, 0x20($sp)
 /* 0D6C */ lhu    $a1, 0x4($v0)
 /* 0D70 */ addiu  $a0, $zero, 0x46E
-/* 0D74 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D74 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D78 */ sw     $a1, 0x3C($sp)
 /* 0D7C */ jalr   $t9
 /* 0D80 */ nop
@@ -1146,7 +1146,7 @@ glabel Kyte_func_CE8
 /* 0DDC */ lw     $gp, 0x20($sp)
 /* 0DE0 */ beqz   $v0, .LEF4
 /* 0DE4 */ or     $s0, $v0, $zero
-/* 0DE8 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DE8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DEC */ lhu    $a1, 0x4($v0)
 /* 0DF0 */ addiu  $a0, $zero, 0x46E
 /* 0DF4 */ jalr   $t9
@@ -1419,7 +1419,7 @@ glabel Kyte_func_1134
 /* 11E0 */ addiu  $fp, $sp, 0x8C
 /* 11E4 */ addiu  $s5, $zero, -0x1
 .L11E8:
-/* 11E8 */ lw     $t9, GOT_func_8001625C($gp)
+/* 11E8 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 11EC */ lw     $s1, 0x4($s4)
 /* 11F0 */ lw     $a0, 0x7C($sp)
 /* 11F4 */ jalr   $t9
@@ -1504,7 +1504,7 @@ glabel Kyte_func_1134
 /* 1320 */ lh     $a0, 0x30($s1)
 /* 1324 */ beql   $s5, $a0, .L1344
 /* 1328 */ lh     $a0, 0x32($s1)
-/* 132C */ lw     $t9, GOT_func_800147EC($gp)
+/* 132C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1330 */ jalr   $t9
 /* 1334 */ nop
 /* 1338 */ beqz   $v0, .L13A8
@@ -1513,13 +1513,13 @@ glabel Kyte_func_1134
 .L1344:
 /* 1344 */ beq    $s5, $a0, .L1360
 /* 1348 */ nop
-/* 134C */ lw     $t9, GOT_func_800147EC($gp)
+/* 134C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1350 */ jalr   $t9
 /* 1354 */ nop
 /* 1358 */ bnez   $v0, .L13A8
 /* 135C */ lw     $gp, 0x6C($sp)
 .L1360:
-/* 1360 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1360 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1364 */ mfc1   $a2, $f26
 /* 1368 */ addiu  $t3, $zero, 0x2
 /* 136C */ addiu  $t4, $zero, 0xFF
@@ -1636,7 +1636,7 @@ glabel Kyte_func_1404
 /* 150C */ lw     $gp, 0x20($sp)
 /* 1510 */ lw     $t2, 0x38($sp)
 /* 1514 */ addiu  $a0, $zero, 0x46E
-/* 1518 */ lw     $t9, GOT_func_80014670($gp)
+/* 1518 */ lw     $t9, GOT_bitTableSet($gp)
 /* 151C */ lw     $a1, 0x0($t2)
 /* 1520 */ jalr   $t9
 /* 1524 */ nop
@@ -1673,7 +1673,7 @@ glabel Kyte_func_1404
 /* 1598 */ b      .L1608
 /* 159C */ or     $a2, $zero, $zero
 .L15A0:
-/* 15A0 */ lw     $t9, GOT_func_80023914($gp)
+/* 15A0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 15A4 */ jalr   $t9
 /* 15A8 */ nop
 /* 15AC */ lw     $gp, 0x20($sp)
@@ -1757,7 +1757,7 @@ glabel Kyte_func_1404
 /* 16D8 */ lw     $gp, 0x20($sp)
 /* 16DC */ lw     $t5, 0x38($sp)
 /* 16E0 */ addiu  $a0, $zero, 0x46E
-/* 16E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 16E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 16E8 */ lw     $a1, 0x0($t5)
 /* 16EC */ jalr   $t9
 /* 16F0 */ nop
@@ -1820,7 +1820,7 @@ glabel Kyte_func_1730
 /* 17C0 */ b      .L1854
 /* 17C4 */ lw     $ra, 0x2C($sp)
 .L17C8:
-/* 17C8 */ lw     $t9, GOT_func_80039610($gp)
+/* 17C8 */ lw     $t9, GOT_routeInit($gp)
 /* 17CC */ lw     $a2, 0x38($sp)
 /* 17D0 */ lw     $t0, 0x88($s1)
 /* 17D4 */ addiu  $s0, $s1, 0x240
@@ -1833,7 +1833,7 @@ glabel Kyte_func_1730
 /* 17F0 */ lw     $gp, 0x28($sp)
 /* 17F4 */ or     $a0, $s0, $zero
 /* 17F8 */ addiu  $a1, $zero, 0xC8
-/* 17FC */ lw     $t9, GOT_func_800396B0($gp)
+/* 17FC */ lw     $t9, GOT_routeSearch($gp)
 /* 1800 */ jalr   $t9
 /* 1804 */ nop
 /* 1808 */ addiu  $at, $zero, 0x1
@@ -1842,7 +1842,7 @@ glabel Kyte_func_1730
 /* 1814 */ b      .L1850
 /* 1818 */ or     $v0, $zero, $zero
 .L181C:
-/* 181C */ lw     $t9, GOT_func_80039798($gp)
+/* 181C */ lw     $t9, GOT_routeBuild($gp)
 /* 1820 */ or     $a0, $s0, $zero
 /* 1824 */ jalr   $t9
 /* 1828 */ nop
@@ -1875,7 +1875,7 @@ glabel Kyte_func_1864
 /* 1884 */ addiu  $at, $zero, -0x1
 /* 1888 */ beql   $a1, $at, .L18B4
 /* 188C */ lh     $a0, 0x32($a2)
-/* 1890 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1890 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1894 */ or     $a0, $a1, $zero
 /* 1898 */ sw     $a2, 0x20($sp)
 /* 189C */ jalr   $t9
@@ -1888,7 +1888,7 @@ glabel Kyte_func_1864
 /* 18B4 */ addiu  $at, $zero, -0x1
 /* 18B8 */ beq    $a0, $at, .L18DC
 /* 18BC */ nop
-/* 18C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 18C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 18C4 */ sw     $a2, 0x20($sp)
 /* 18C8 */ jalr   $t9
 /* 18CC */ nop
@@ -1942,7 +1942,7 @@ glabel Kyte_func_18F8
 /* 1974 */ lw     $at, -0x4($t7)
 /* 1978 */ bne    $t7, $t0, .L195C
 /* 197C */ sw     $at, -0x4($t6)
-/* 1980 */ lw     $t9, GOT_func_80023914($gp)
+/* 1980 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1984 */ jalr   $t9
 /* 1988 */ nop
 /* 198C */ lw     $gp, 0x44($sp)
@@ -1985,7 +1985,7 @@ glabel Kyte_func_18F8
 /* 1A1C */ lh     $a0, 0x30($v0)
 /* 1A20 */ beql   $s5, $a0, .L1A44
 /* 1A24 */ lh     $a0, 0x32($v0)
-/* 1A28 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1A28 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1A2C */ jalr   $t9
 /* 1A30 */ nop
 /* 1A34 */ beqz   $v0, .L1BA8
@@ -1995,7 +1995,7 @@ glabel Kyte_func_18F8
 .L1A44:
 /* 1A44 */ beql   $s5, $a0, .L1A68
 /* 1A48 */ lhu    $t4, 0x4($v0)
-/* 1A4C */ lw     $t9, GOT_func_800147EC($gp)
+/* 1A4C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1A50 */ jalr   $t9
 /* 1A54 */ nop
 /* 1A58 */ bnez   $v0, .L1BA8
@@ -2042,7 +2042,7 @@ glabel Kyte_func_18F8
 /* 1AF0 */ lh     $a0, 0x30($v0)
 /* 1AF4 */ beql   $s5, $a0, .L1B18
 /* 1AF8 */ lh     $a0, 0x32($v0)
-/* 1AFC */ lw     $t9, GOT_func_800147EC($gp)
+/* 1AFC */ lw     $t9, GOT_bitTableGet($gp)
 /* 1B00 */ jalr   $t9
 /* 1B04 */ nop
 /* 1B08 */ beqz   $v0, .L1B6C
@@ -2052,7 +2052,7 @@ glabel Kyte_func_18F8
 .L1B18:
 /* 1B18 */ beql   $s5, $a0, .L1B3C
 /* 1B1C */ lhu    $t8, 0x4($v0)
-/* 1B20 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1B20 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1B24 */ jalr   $t9
 /* 1B28 */ nop
 /* 1B2C */ bnez   $v0, .L1B6C
@@ -2111,7 +2111,7 @@ glabel Kyte_func_18F8
 /* 1BE0 */ beqz   $s0, .L1CF4
 /* 1BE4 */ or     $v0, $zero, $zero
 /* 1BE8 */ lw     $s1, 0x74($sp)
-/* 1BEC */ lw     $t9, GOT_func_8001625C($gp)
+/* 1BEC */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1BF0 */ lw     $a1, 0x88($sp)
 /* 1BF4 */ addiu  $s1, $s1, 0x18
 /* 1BF8 */ or     $a0, $s1, $zero
@@ -2131,7 +2131,7 @@ glabel Kyte_func_18F8
 /* 1C2C */ sh     $v1, 0x80($sp)
 /* 1C30 */ beql   $v0, $zero, .L1CA4
 /* 1C34 */ lhu    $v1, 0x80($sp)
-/* 1C38 */ lw     $t9, GOT_func_8001625C($gp)
+/* 1C38 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1C3C */ or     $a0, $s1, $zero
 /* 1C40 */ addiu  $a1, $v0, 0x8
 /* 1C44 */ jalr   $t9
@@ -2139,7 +2139,7 @@ glabel Kyte_func_18F8
 /* 1C4C */ lw     $gp, 0x44($sp)
 /* 1C50 */ lw     $a0, 0x0($s0)
 /* 1C54 */ mov.s  $f20, $f0
-/* 1C58 */ lw     $t9, GOT_func_80045864($gp)
+/* 1C58 */ lw     $t9, GOT_trackSphereInView($gp)
 /* 1C5C */ addiu  $a1, $zero, 0x0
 /* 1C60 */ addiu  $a0, $a0, 0x8
 /* 1C64 */ jalr   $t9
@@ -2219,7 +2219,7 @@ glabel Kyte_func_1D2C
 /* 1D70 */ sw     $s0, 0x1C($sp)
 /* 1D74 */ sdc1   $f20, 0x10($sp)
 /* 1D78 */ sw     $a0, 0x78($sp)
-/* 1D7C */ lw     $t9, GOT_func_80023914($gp)
+/* 1D7C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1D80 */ jalr   $t9
 /* 1D84 */ nop
 /* 1D88 */ lw     $gp, 0x3C($sp)
@@ -2273,7 +2273,7 @@ glabel Kyte_func_1D2C
 /* 1E38 */ or     $s0, $t0, $zero
 /* 1E3C */ beqz   $s5, .L1EDC
 /* 1E40 */ lw     $s1, 0x5C($sp)
-/* 1E44 */ lw     $t9, GOT_func_8001625C($gp)
+/* 1E44 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1E48 */ lw     $a1, 0x68($sp)
 /* 1E4C */ addiu  $s1, $s1, 0x18
 /* 1E50 */ or     $a0, $s1, $zero
@@ -2291,7 +2291,7 @@ glabel Kyte_func_1D2C
 /* 1E7C */ sll    $t4, $s0, 2
 /* 1E80 */ addu   $t9, $s4, $t4
 /* 1E84 */ lw     $a1, 0x0($t9)
-/* 1E88 */ lw     $t9, GOT_func_8001625C($gp)
+/* 1E88 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1E8C */ or     $a0, $s1, $zero
 /* 1E90 */ addiu  $a1, $a1, 0x8
 /* 1E94 */ jalr   $t9
@@ -2346,7 +2346,7 @@ glabel Kyte_func_1F14
 /* 1F40 */ sw     $s1, 0x20($sp)
 /* 1F44 */ sw     $s0, 0x1C($sp)
 /* 1F48 */ sdc1   $f20, 0x10($sp)
-/* 1F4C */ lw     $t9, GOT_func_800311E4($gp)
+/* 1F4C */ lw     $t9, GOT_objGetGroup($gp)
 /* 1F50 */ lw     $at, GOT_ro($gp)
 /* 1F54 */ or     $s4, $zero, $zero
 /* 1F58 */ addiu  $a0, $zero, 0x30
@@ -2368,7 +2368,7 @@ glabel Kyte_func_1F14
 /* 1F94 */ and    $t0, $v0, $s2
 /* 1F98 */ beqz   $t0, .L1FCC
 /* 1F9C */ lw     $gp, 0x30($sp)
-/* 1FA0 */ lw     $t9, GOT_func_8001625C($gp)
+/* 1FA0 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1FA4 */ lw     $a1, 0x0($s0)
 /* 1FA8 */ addiu  $a0, $s3, 0x18
 /* 1FAC */ jalr   $t9
@@ -2464,14 +2464,14 @@ glabel Kyte_func_20A4
 /* 20F8 */ mtc1   $at, $f16
 /* 20FC */ bnel   $t7, $zero, .L2144
 /* 2100 */ lui    $at, 0x4020
-/* 2104 */ lw     $t9, GOT_func_80023914($gp)
+/* 2104 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 2108 */ swc1   $f16, 0x58($sp)
 /* 210C */ jalr   $t9
 /* 2110 */ nop
 /* 2114 */ lw     $gp, 0x30($sp)
 /* 2118 */ addiu  $a0, $v0, 0x18
 /* 211C */ addiu  $a1, $s1, 0x18
-/* 2120 */ lw     $t9, GOT_func_8001621C($gp)
+/* 2120 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 2124 */ jalr   $t9
 /* 2128 */ nop
 /* 212C */ lui    $at, 0x43C8
@@ -2624,7 +2624,7 @@ glabel Kyte_func_20A4
 /* 2348 */ addiu  $t4, $sp, 0x94
 /* 234C */ bnel   $t3, $zero, .L2398
 /* 2350 */ lhu    $v0, 0x2C($s0)
-/* 2354 */ lw     $t9, GOT_func_80058680($gp)
+/* 2354 */ lw     $t9, GOT_hitTrackHeightNearest($gp)
 /* 2358 */ lw     $a1, 0xC($s1)
 /* 235C */ lw     $a2, 0x10($s1)
 /* 2360 */ lw     $a3, 0x14($s1)
@@ -2666,7 +2666,7 @@ glabel Kyte_func_20A4
 /* 23E8 */ lwc1   $f4, %lo(ro_4DC)($at)
 /* 23EC */ swc1   $f4, 0x0($t7)
 .L23F0:
-/* 23F0 */ lw     $t9, GOT_func_800053B0($gp)
+/* 23F0 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 23F4 */ lw     $a1, 0x14($s0)
 /* 23F8 */ swc1   $f16, 0x58($sp)
 /* 23FC */ jalr   $t9
@@ -2816,7 +2816,7 @@ glabel Kyte_func_20A4
 /* 2614 */ lw     $gp, 0x30($sp)
 /* 2618 */ or     $a0, $s1, $zero
 /* 261C */ lw     $a1, 0x98($sp)
-/* 2620 */ lw     $t9, GOT_func_80024108($gp)
+/* 2620 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 2624 */ lw     $a2, GOT_D_8008C958($gp)
 /* 2628 */ or     $a3, $zero, $zero
 /* 262C */ jalr   $t9
@@ -3147,7 +3147,7 @@ glabel Kyte_func_27D8
 /* 2AE0 */ lh     $t7, 0xA0($a0)
 /* 2AE4 */ beql   $a1, $t7, .L2B10
 /* 2AE8 */ lw     $t8, 0x20($sp)
-/* 2AEC */ lw     $t9, GOT_func_80023D30($gp)
+/* 2AEC */ lw     $t9, GOT_objSetAnim($gp)
 /* 2AF0 */ mfc1   $a2, $f14
 /* 2AF4 */ sw     $a0, 0x48($sp)
 /* 2AF8 */ jalr   $t9
@@ -3161,7 +3161,7 @@ glabel Kyte_func_27D8
 /* 2B14 */ beql   $t8, $at, .L2B3C
 /* 2B18 */ lw     $v1, 0x60($sp)
 /* 2B1C */ trunc.w.s $f8, $f12
-/* 2B20 */ lw     $t9, GOT_func_80025540($gp)
+/* 2B20 */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 2B24 */ or     $a1, $t8, $zero
 /* 2B28 */ mfc1   $a2, $f8
 /* 2B2C */ jalr   $t9
@@ -3319,7 +3319,7 @@ glabel Kyte_func_2B58
 /* 2D54 */ lh     $t7, 0xA0($a0)
 /* 2D58 */ beql   $a1, $t7, .L2D80
 /* 2D5C */ lw     $t8, 0x4C($sp)
-/* 2D60 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2D60 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2D64 */ mfc1   $a2, $f18
 /* 2D68 */ or     $a3, $zero, $zero
 /* 2D6C */ jalr   $t9
@@ -3479,7 +3479,7 @@ glabel Kyte_func_2DA4
 /* 2FA4 */ nop
 /* 2FA8 */ sll    $t9, $t8, 2
 /* 2FAC */ addu   $t0, $t6, $t9
-/* 2FB0 */ lw     $t9, GOT_func_8002493C($gp)
+/* 2FB0 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 2FB4 */ lw     $t1, 0x0($t0)
 /* 2FB8 */ jalr   $t9
 /* 2FBC */ sw     $t1, 0x30($sp)
@@ -3489,7 +3489,7 @@ glabel Kyte_func_2DA4
 /* 2FC8 */ lh     $t2, 0xA0($s0)
 /* 2FCC */ beql   $a1, $t2, .L2FF0
 /* 2FD0 */ lwc1   $f8, 0x38($sp)
-/* 2FD4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 2FD4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 2FD8 */ or     $a0, $s0, $zero
 /* 2FDC */ addiu  $a2, $zero, 0x0
 /* 2FE0 */ jalr   $t9
@@ -3520,7 +3520,7 @@ glabel Kyte_func_300C
 /* 3038 */ swc1   $f6, 0x20($v1)
 /* 303C */ lwc1   $f8, 0x14($a0)
 /* 3040 */ swc1   $f8, 0x28($v1)
-/* 3044 */ lw     $t9, GOT_func_800588D4($gp)
+/* 3044 */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 3048 */ lw     $a3, 0x14($a0)
 /* 304C */ lw     $a2, 0x10($a0)
 /* 3050 */ lw     $a1, 0xC($a0)
@@ -3558,7 +3558,7 @@ glabel Kyte_func_3098
 /* 30C4 */ or     $a0, $s0, $zero
 /* 30C8 */ bnel   $t6, $zero, .L30F4
 /* 30CC */ lbu    $v0, 0x49($s1)
-/* 30D0 */ lw     $t9, GOT_func_80032CF8($gp)
+/* 30D0 */ lw     $t9, GOT_objTurnHeadTo3d($gp)
 /* 30D4 */ or     $a1, $zero, $zero
 /* 30D8 */ or     $a2, $s1, $zero
 /* 30DC */ jalr   $t9
@@ -3570,14 +3570,14 @@ glabel Kyte_func_3098
 .L30F4:
 /* 30F4 */ bnez   $v0, .L3114
 /* 30F8 */ nop
-/* 30FC */ lw     $t9, GOT_func_80023914($gp)
+/* 30FC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 3100 */ jalr   $t9
 /* 3104 */ nop
 /* 3108 */ lw     $gp, 0x20($sp)
 /* 310C */ b      .L3130
 /* 3110 */ or     $a1, $v0, $zero
 .L3114:
-/* 3114 */ lw     $t9, GOT_func_80031238($gp)
+/* 3114 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 3118 */ or     $a0, $v0, $zero
 /* 311C */ or     $a1, $s0, $zero
 /* 3120 */ jalr   $t9
@@ -3589,7 +3589,7 @@ glabel Kyte_func_3098
 /* 3134 */ andi   $t8, $t7, 0x2
 /* 3138 */ beqz   $t8, .L316C
 /* 313C */ nop
-/* 3140 */ lw     $t9, GOT_func_80031DD8($gp)
+/* 3140 */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 3144 */ or     $a0, $s0, $zero
 /* 3148 */ or     $a2, $zero, $zero
 /* 314C */ jalr   $t9
@@ -3601,7 +3601,7 @@ glabel Kyte_func_3098
 /* 3164 */ addu   $t3, $t9, $t2
 /* 3168 */ sh     $t3, 0x0($s0)
 .L316C:
-/* 316C */ lw     $t9, GOT_func_80032CF8($gp)
+/* 316C */ lw     $t9, GOT_objTurnHeadTo3d($gp)
 /* 3170 */ or     $a0, $s0, $zero
 /* 3174 */ or     $a2, $s1, $zero
 /* 3178 */ jalr   $t9
@@ -3847,7 +3847,7 @@ glabel Kyte_func_319C
 /* 34D0 */ sw     $t9, 0x28($s0)
 /* 34D4 */ ori    $t3, $t5, 0x20
 /* 34D8 */ sh     $t3, 0x2C($s0)
-/* 34DC */ lw     $t9, GOT_func_80026128($gp)
+/* 34DC */ lw     $t9, GOT_objSetAttack($gp)
 /* 34E0 */ sw     $t0, 0x4C($sp)
 /* 34E4 */ lw     $a0, 0x50($sp)
 /* 34E8 */ addiu  $a2, $zero, 0x1
@@ -3930,7 +3930,7 @@ glabel Kyte_func_35C0
 /* 35FC */ lw     $t0, 0xB8($t6)
 /* 3600 */ ori    $t8, $t7, 0x8
 /* 3604 */ sb     $t8, 0xAF($t6)
-/* 3608 */ lw     $t9, GOT_func_800147EC($gp)
+/* 3608 */ lw     $t9, GOT_bitTableGet($gp)
 /* 360C */ sw     $t0, 0x24($sp)
 /* 3610 */ jalr   $t9
 /* 3614 */ nop
@@ -3963,7 +3963,7 @@ glabel Kyte_func_35C0
 /* 3680 */ lw     $gp, 0x18($sp)
 /* 3684 */ addiu  $a0, $zero, 0x46E
 /* 3688 */ lw     $a1, 0x40($s0)
-/* 368C */ lw     $t9, GOT_func_80014670($gp)
+/* 368C */ lw     $t9, GOT_bitTableSet($gp)
 /* 3690 */ jalr   $t9
 /* 3694 */ nop
 /* 3698 */ lw     $gp, 0x18($sp)
@@ -4003,7 +4003,7 @@ glabel Kyte_func_35C0
 /* 3718 */ lbu    $t4, 0x3B($sp)
 /* 371C */ beql   $t4, $zero, .L3780
 /* 3720 */ lw     $t8, 0x34($s0)
-/* 3724 */ lw     $t9, GOT_func_8001125C($gp)
+/* 3724 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 3728 */ or     $a0, $zero, $zero
 /* 372C */ ori    $a1, $zero, 0x8000
 /* 3730 */ jalr   $t9
@@ -4021,7 +4021,7 @@ glabel Kyte_func_35C0
 /* 3760 */ lw     $gp, 0x18($sp)
 /* 3764 */ addiu  $a0, $zero, 0x488
 /* 3768 */ addiu  $a1, $zero, 0xFF
-/* 376C */ lw     $t9, GOT_func_80014670($gp)
+/* 376C */ lw     $t9, GOT_bitTableSet($gp)
 /* 3770 */ jalr   $t9
 /* 3774 */ nop
 /* 3778 */ lw     $gp, 0x18($sp)
@@ -4049,7 +4049,7 @@ glabel Kyte_func_35C0
 /* 37C8 */ addiu  $at, $zero, -0x2001
 /* 37CC */ and    $t5, $t4, $at
 /* 37D0 */ sw     $t5, 0x34($s0)
-/* 37D4 */ lw     $t9, GOT_func_80014670($gp)
+/* 37D4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 37D8 */ addiu  $a0, $zero, 0x488
 /* 37DC */ addiu  $a1, $zero, 0xFF
 /* 37E0 */ jalr   $t9
@@ -4149,7 +4149,7 @@ glabel Kyte_func_35C0
 /* 3938 */ sll    $t8, $t7, 9
 /* 393C */ bgezl  $t8, .L3A18
 /* 3940 */ lw     $v0, 0x28($sp)
-/* 3944 */ lw     $t9, GOT_func_80031238($gp)
+/* 3944 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 3948 */ addiu  $a0, $zero, 0x32
 /* 394C */ or     $a1, $a3, $zero
 /* 3950 */ jalr   $t9
@@ -4270,7 +4270,7 @@ glabel Kyte_func_3A2C
 /* 3B04 */ addiu  $s4, $zero, 0x1
 /* 3B08 */ addiu  $s3, $zero, 0x1E
 .L3B0C:
-/* 3B0C */ lw     $t9, GOT_func_800233F4($gp)
+/* 3B0C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 3B10 */ addiu  $a0, $zero, 0x24
 /* 3B14 */ addiu  $a1, $zero, 0x4F0
 /* 3B18 */ jalr   $t9
@@ -4288,7 +4288,7 @@ glabel Kyte_func_3A2C
 /* 3B48 */ sb     $s4, 0x5($v0)
 /* 3B4C */ sh     $s0, 0x1A($v0)
 /* 3B50 */ swc1   $f8, 0x10($v0)
-/* 3B54 */ lw     $t9, GOT_func_800213EC($gp)
+/* 3B54 */ lw     $t9, GOT_objCreate($gp)
 /* 3B58 */ lw     $t6, 0x30($s2)
 /* 3B5C */ lb     $a2, 0xAC($s2)
 /* 3B60 */ jalr   $t9
@@ -4298,7 +4298,7 @@ glabel Kyte_func_3A2C
 /* 3B70 */ addiu  $s1, $s1, 0x4
 /* 3B74 */ bne    $s0, $s3, .L3B0C
 /* 3B78 */ sw     $v0, 0x0($s1)
-/* 3B7C */ lw     $t9, GOT_func_800233F4($gp)
+/* 3B7C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 3B80 */ addiu  $a0, $zero, 0x2C
 /* 3B84 */ addiu  $a1, $zero, 0xD4
 /* 3B88 */ jalr   $t9
@@ -4333,7 +4333,7 @@ glabel Kyte_func_3A2C
 /* 3BFC */ lb     $a2, 0xAC($s2)
 /* 3C00 */ or     $a0, $v0, $zero
 /* 3C04 */ sw     $t9, 0x10($sp)
-/* 3C08 */ lw     $t9, GOT_func_800213EC($gp)
+/* 3C08 */ lw     $t9, GOT_objCreate($gp)
 /* 3C0C */ addiu  $a1, $zero, 0x5
 /* 3C10 */ jalr   $t9
 /* 3C14 */ nop
@@ -4386,7 +4386,7 @@ glabel Kyte_func_3C4C
 /* 3CC0 */ lw     $gp, 0x38($sp)
 /* 3CC4 */ beqz   $v0, .L3CF8
 /* 3CC8 */ or     $s0, $v0, $zero
-/* 3CCC */ lw     $t9, GOT_func_8001621C($gp)
+/* 3CCC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 3CD0 */ addiu  $a0, $s2, 0x18
 /* 3CD4 */ addiu  $a1, $v0, 0x8
 /* 3CD8 */ jalr   $t9
@@ -4578,7 +4578,7 @@ glabel Kyte_func_3F44
 /* 3F94 */ nop
 /* 3F98 */ lw     $gp, 0x20($sp)
 /* 3F9C */ lw     $a0, 0x10($s2)
-/* 3FA0 */ lw     $t9, GOT_func_80022338($gp)
+/* 3FA0 */ lw     $t9, GOT_objDelete($gp)
 /* 3FA4 */ jalr   $t9
 /* 3FA8 */ nop
 /* 3FAC */ or     $s1, $s2, $zero
@@ -4586,7 +4586,7 @@ glabel Kyte_func_3F44
 /* 3FB4 */ addiu  $s2, $zero, 0xC
 /* 3FB8 */ or     $s0, $zero, $zero
 .L3FBC:
-/* 3FBC */ lw     $t9, GOT_func_80022338($gp)
+/* 3FBC */ lw     $t9, GOT_objDelete($gp)
 /* 3FC0 */ lw     $a0, 0x4($s1)
 /* 3FC4 */ jalr   $t9
 /* 3FC8 */ nop
@@ -4681,7 +4681,7 @@ glabel Kyte_func_40BC
 /* 40F8 */ sltiu  $v0, $v0, 0x1
 /* 40FC */ bnel   $v0, $zero, .L4124
 /* 4100 */ lw     $ra, 0x1C($sp)
-/* 4104 */ lw     $t9, GOT_func_800147EC($gp)
+/* 4104 */ lw     $t9, GOT_bitTableGet($gp)
 /* 4108 */ or     $a0, $a1, $zero
 /* 410C */ jalr   $t9
 /* 4110 */ nop

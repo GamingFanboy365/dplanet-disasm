@@ -15,8 +15,8 @@ dll_export WL_Worm_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80016298, 0x14
+got_import objGetPlayer, 0x10
+got_import vec3fDistanceXZ, 0x14
 got_import D_8008C958, 0x18
 got_import gDLL_partfx, 0x1C
 got_import D_8008C950, 0x20
@@ -84,14 +84,14 @@ glabel WL_Worm_control
 /* 00A8 */ sw     $s2, 0x28($sp)
 /* 00AC */ sw     $s1, 0x24($sp)
 /* 00B0 */ sw     $s0, 0x20($sp)
-/* 00B4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00B4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00B8 */ lw     $s2, 0xB8($s3)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x30($sp)
 /* 00C8 */ beqz   $v0, .L36C
 /* 00CC */ or     $s0, $v0, $zero
-/* 00D0 */ lw     $t9, GOT_func_80016298($gp)
+/* 00D0 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 00D4 */ lw     $a1, 0x4C($s3)
 /* 00D8 */ addiu  $a0, $v0, 0x18
 /* 00DC */ jalr   $t9

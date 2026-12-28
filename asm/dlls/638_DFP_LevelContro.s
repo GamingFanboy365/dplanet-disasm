@@ -16,21 +16,21 @@ dll_export DFP_LevelContro_func_5E4  # 7
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import func_8003CD7C, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80000860, 0x1C
-got_import func_80014670, 0x20
-got_import func_80023914, 0x24
-got_import func_80044810, 0x28
+got_import envFxActionStart, 0x1C
+got_import bitTableSet, 0x20
+got_import objGetPlayer, 0x24
+got_import trackGetMapAt, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80000450, 0x30
+got_import envLightFxStart, 0x30
 got_import gDLL_amsfx, 0x34
-got_import func_80031080, 0x38
-got_import func_8003DA40, 0x3C
+got_import objRemoveFromGroup, 0x38
+got_import texFree, 0x3C
 got_import mathRnd, 0x40
-got_import func_800147EC, 0x44
-got_import func_8003168C, 0x48
+got_import bitTableGet, 0x44
+got_import objSendMessage, 0x48
 dll_gp_relocs
     .word DFP_LevelContro_setup
     .word DFP_LevelContro_control
@@ -67,7 +67,7 @@ glabel DFP_LevelContro_setup
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x24($sp)
 /* 003C */ sw     $a2, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0xA
 /* 004C */ jalr   $t9
@@ -113,7 +113,7 @@ glabel DFP_LevelContro_setup
 /* 00EC */ b      .L248
 /* 00F0 */ lhu    $t4, 0xB0($s0)
 .LF4:
-/* 00F4 */ lw     $t9, GOT_func_80000860($gp)
+/* 00F4 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 00F8 */ or     $a0, $s0, $zero
 /* 00FC */ or     $a1, $s0, $zero
 /* 0100 */ addiu  $a2, $zero, 0x105
@@ -122,7 +122,7 @@ glabel DFP_LevelContro_setup
 /* 010C */ lw     $gp, 0x18($sp)
 /* 0110 */ or     $a0, $s0, $zero
 /* 0114 */ or     $a1, $s0, $zero
-/* 0118 */ lw     $t9, GOT_func_80000860($gp)
+/* 0118 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 011C */ addiu  $a2, $zero, 0x106
 /* 0120 */ or     $a3, $zero, $zero
 /* 0124 */ jalr   $t9
@@ -130,7 +130,7 @@ glabel DFP_LevelContro_setup
 /* 012C */ lw     $gp, 0x18($sp)
 /* 0130 */ or     $a0, $s0, $zero
 /* 0134 */ or     $a1, $s0, $zero
-/* 0138 */ lw     $t9, GOT_func_80000860($gp)
+/* 0138 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 013C */ addiu  $a2, $zero, 0x107
 /* 0140 */ or     $a3, $zero, $zero
 /* 0144 */ jalr   $t9
@@ -148,7 +148,7 @@ glabel DFP_LevelContro_setup
 /* 0174 */ b      .L244
 /* 0178 */ lw     $gp, 0x18($sp)
 .L17C:
-/* 017C */ lw     $t9, GOT_func_80000860($gp)
+/* 017C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0180 */ or     $a1, $s0, $zero
 /* 0184 */ addiu  $a2, $zero, 0x19F
 /* 0188 */ jalr   $t9
@@ -156,13 +156,13 @@ glabel DFP_LevelContro_setup
 /* 0190 */ lw     $gp, 0x18($sp)
 /* 0194 */ addiu  $a0, $zero, 0x2E8
 /* 0198 */ addiu  $a1, $zero, 0x1
-/* 019C */ lw     $t9, GOT_func_80014670($gp)
+/* 019C */ lw     $t9, GOT_bitTableSet($gp)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ b      .L244
 /* 01AC */ lw     $gp, 0x18($sp)
 .L1B0:
-/* 01B0 */ lw     $t9, GOT_func_80000860($gp)
+/* 01B0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 01B4 */ or     $a1, $s0, $zero
 /* 01B8 */ addiu  $a2, $zero, 0x19F
 /* 01BC */ jalr   $t9
@@ -170,19 +170,19 @@ glabel DFP_LevelContro_setup
 /* 01C4 */ lw     $gp, 0x18($sp)
 /* 01C8 */ addiu  $a0, $zero, 0x83A
 /* 01CC */ addiu  $a1, $zero, 0x1
-/* 01D0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01D0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop
 /* 01DC */ lw     $gp, 0x18($sp)
 /* 01E0 */ addiu  $a0, $zero, 0x777
 /* 01E4 */ addiu  $a1, $zero, 0x1
-/* 01E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
 /* 01F4 */ b      .L244
 /* 01F8 */ lw     $gp, 0x18($sp)
 .L1FC:
-/* 01FC */ lw     $t9, GOT_func_80000860($gp)
+/* 01FC */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0200 */ or     $a1, $s0, $zero
 /* 0204 */ addiu  $a2, $zero, 0x19F
 /* 0208 */ jalr   $t9
@@ -190,13 +190,13 @@ glabel DFP_LevelContro_setup
 /* 0210 */ lw     $gp, 0x18($sp)
 /* 0214 */ addiu  $a0, $zero, 0x7BD
 /* 0218 */ addiu  $a1, $zero, 0x1
-/* 021C */ lw     $t9, GOT_func_80014670($gp)
+/* 021C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ lw     $gp, 0x18($sp)
 /* 022C */ addiu  $a0, $zero, 0x777
 /* 0230 */ addiu  $a1, $zero, 0x1
-/* 0234 */ lw     $t9, GOT_func_80014670($gp)
+/* 0234 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lw     $gp, 0x18($sp)
@@ -220,7 +220,7 @@ glabel DFP_LevelContro_control
 /* 0274 */ or     $s0, $a0, $zero
 /* 0278 */ sw     $ra, 0x2C($sp)
 /* 027C */ sw     $gp, 0x28($sp)
-/* 0280 */ lw     $t9, GOT_func_80023914($gp)
+/* 0280 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0284 */ jalr   $t9
 /* 0288 */ nop
 /* 028C */ lw     $gp, 0x28($sp)
@@ -248,7 +248,7 @@ glabel DFP_LevelContro_control
 /* 02E4 */ lw     $gp, 0x28($sp)
 /* 02E8 */ lw     $a0, 0x34($sp)
 .L2EC:
-/* 02EC */ lw     $t9, GOT_func_80044810($gp)
+/* 02EC */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 02F0 */ lwc1   $f12, 0xC($a0)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ lwc1   $f14, 0x14($a0)
@@ -316,7 +316,7 @@ glabel DFP_LevelContro_control
 /* 03E4 */ sra    $t3, $t2, 16
 /* 03E8 */ bgtz   $t3, .L4D4
 /* 03EC */ sh     $t3, %lo(data_14)($at)
-/* 03F0 */ lw     $t9, GOT_func_80000860($gp)
+/* 03F0 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 03F4 */ lw     $at, GOT_data($gp)
 /* 03F8 */ or     $a3, $zero, $zero
 /* 03FC */ jalr   $t9
@@ -324,7 +324,7 @@ glabel DFP_LevelContro_control
 /* 0404 */ lw     $gp, 0x28($sp)
 /* 0408 */ or     $a0, $s0, $zero
 /* 040C */ or     $a1, $s0, $zero
-/* 0410 */ lw     $t9, GOT_func_80000450($gp)
+/* 0410 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0414 */ addiu  $a2, $zero, 0x166
 /* 0418 */ or     $a3, $zero, $zero
 /* 041C */ sw     $zero, 0x10($sp)
@@ -369,7 +369,7 @@ glabel DFP_LevelContro_control
 /* 04B8 */ lw     $gp, 0x28($sp)
 /* 04BC */ addiu  $a0, $zero, 0x1D7
 /* 04C0 */ addiu  $a1, $zero, 0x1
-/* 04C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 04C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x28($sp)
@@ -420,7 +420,7 @@ glabel DFP_LevelContro_free
 /* 0550 */ sw     $ra, 0x1C($sp)
 /* 0554 */ sw     $gp, 0x18($sp)
 /* 0558 */ sw     $a1, 0x24($sp)
-/* 055C */ lw     $t9, GOT_func_80031080($gp)
+/* 055C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0560 */ addiu  $a1, $zero, 0xA
 /* 0564 */ jalr   $t9
 /* 0568 */ nop
@@ -435,7 +435,7 @@ glabel DFP_LevelContro_free
 /* 058C */ jalr   $t9
 /* 0590 */ nop
 /* 0594 */ lw     $gp, 0x18($sp)
-/* 0598 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0598 */ lw     $t9, GOT_texFree($gp)
 /* 059C */ lw     $a0, GOT_data($gp)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ lw     $a0, %lo(data_0)($a0)
@@ -493,7 +493,7 @@ glabel DFP_LevelContro_func_62C
 /* 0644 */ sw     $a1, 0x2C($sp)
 /* 0648 */ sw     $a2, 0x30($sp)
 /* 064C */ sw     $a3, 0x34($sp)
-/* 0650 */ lw     $t9, GOT_func_80023914($gp)
+/* 0650 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0654 */ lw     $v1, 0xB8($a0)
 /* 0658 */ jalr   $t9
 /* 065C */ sw     $v1, 0x24($sp)
@@ -535,7 +535,7 @@ glabel DFP_LevelContro_func_6C4
 /* 06E0 */ sw     $gp, 0x30($sp)
 /* 06E4 */ sw     $s1, 0x28($sp)
 /* 06E8 */ sw     $s0, 0x24($sp)
-/* 06EC */ lw     $t9, GOT_func_80023914($gp)
+/* 06EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 06F0 */ lw     $t6, 0xB8($s2)
 /* 06F4 */ jalr   $t9
 /* 06F8 */ sw     $t6, 0x44($sp)
@@ -545,7 +545,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0708 */ lbu    $t7, %lo(data_1C)($t7)
 /* 070C */ beqz   $t7, .L8A0
 /* 0710 */ nop
-/* 0714 */ lw     $t9, GOT_func_80014670($gp)
+/* 0714 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0718 */ addiu  $a0, $zero, 0x2D
 /* 071C */ addiu  $a1, $zero, 0x1
 /* 0720 */ jalr   $t9
@@ -553,7 +553,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0728 */ lw     $gp, 0x30($sp)
 /* 072C */ addiu  $a0, $zero, 0x1D7
 /* 0730 */ addiu  $a1, $zero, 0x1
-/* 0734 */ lw     $t9, GOT_func_80014670($gp)
+/* 0734 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0738 */ jalr   $t9
 /* 073C */ nop
 /* 0740 */ lw     $a0, 0x3C($sp)
@@ -591,7 +591,7 @@ glabel DFP_LevelContro_func_6C4
 /* 07B8 */ sb     $v0, 0x0($t4)
 /* 07BC */ bnez   $at, .L790
 /* 07C0 */ lw     $gp, 0x30($sp)
-/* 07C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 07C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 07C8 */ addiu  $a0, $zero, 0x5E4
 /* 07CC */ or     $a1, $zero, $zero
 /* 07D0 */ jalr   $t9
@@ -599,7 +599,7 @@ glabel DFP_LevelContro_func_6C4
 /* 07D8 */ lw     $gp, 0x30($sp)
 /* 07DC */ or     $a0, $s2, $zero
 /* 07E0 */ or     $a1, $s2, $zero
-/* 07E4 */ lw     $t9, GOT_func_80000860($gp)
+/* 07E4 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 07E8 */ addiu  $a2, $zero, 0x19F
 /* 07EC */ or     $a3, $zero, $zero
 /* 07F0 */ jalr   $t9
@@ -607,7 +607,7 @@ glabel DFP_LevelContro_func_6C4
 /* 07F8 */ lw     $gp, 0x30($sp)
 /* 07FC */ or     $a0, $s2, $zero
 /* 0800 */ or     $a1, $s2, $zero
-/* 0804 */ lw     $t9, GOT_func_80000450($gp)
+/* 0804 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0808 */ addiu  $a2, $zero, 0x166
 /* 080C */ or     $a3, $zero, $zero
 /* 0810 */ sw     $zero, 0x10($sp)
@@ -654,13 +654,13 @@ glabel DFP_LevelContro_func_6C4
 /* 08B0 */ addiu  $s1, $s1, %lo(data_4)
 /* 08B4 */ bnez   $t3, .L900
 /* 08B8 */ nop
-/* 08BC */ lw     $t9, GOT_func_800147EC($gp)
+/* 08BC */ lw     $t9, GOT_bitTableGet($gp)
 /* 08C0 */ addiu  $a0, $zero, 0x5E3
 /* 08C4 */ jalr   $t9
 /* 08C8 */ nop
 /* 08CC */ beqz   $v0, .L900
 /* 08D0 */ lw     $gp, 0x30($sp)
-/* 08D4 */ lw     $t9, GOT_func_80000450($gp)
+/* 08D4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 08D8 */ or     $a0, $s2, $zero
 /* 08DC */ or     $a1, $s2, $zero
 /* 08E0 */ addiu  $a2, $zero, 0x27A
@@ -672,7 +672,7 @@ glabel DFP_LevelContro_func_6C4
 /* 08F8 */ lw     $gp, 0x30($sp)
 /* 08FC */ sw     $t4, 0x0($s0)
 .L900:
-/* 0900 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0900 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0904 */ addiu  $a0, $zero, 0x635
 /* 0908 */ jalr   $t9
 /* 090C */ nop
@@ -711,7 +711,7 @@ glabel DFP_LevelContro_func_6C4
 /* 098C */ sb     $v0, 0x0($t0)
 /* 0990 */ bnez   $at, .L964
 /* 0994 */ lw     $gp, 0x30($sp)
-/* 0998 */ lw     $t9, GOT_func_80014670($gp)
+/* 0998 */ lw     $t9, GOT_bitTableSet($gp)
 /* 099C */ addiu  $a0, $zero, 0x5E4
 /* 09A0 */ addiu  $a1, $zero, 0x1
 /* 09A4 */ jalr   $t9
@@ -722,7 +722,7 @@ glabel DFP_LevelContro_func_6C4
 /* 09B8 */ b      .LA08
 /* 09BC */ sb     $t3, 0x5($t4)
 .L9C0:
-/* 09C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09C4 */ addiu  $a0, $zero, 0x635
 /* 09C8 */ jalr   $t9
 /* 09CC */ nop
@@ -734,14 +734,14 @@ glabel DFP_LevelContro_func_6C4
 /* 09E4 */ bne    $t6, $at, .LA08
 /* 09E8 */ nop
 /* 09EC */ sb     $zero, 0x5($t5)
-/* 09F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 09F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09F4 */ addiu  $a0, $zero, 0x5E4
 /* 09F8 */ or     $a1, $zero, $zero
 /* 09FC */ jalr   $t9
 /* 0A00 */ nop
 /* 0A04 */ lw     $gp, 0x30($sp)
 .LA08:
-/* 0A08 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A08 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A0C */ addiu  $a0, $zero, 0x5E5
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
@@ -751,7 +751,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0A24 */ addiu  $t7, $zero, 0x12C
 /* 0A28 */ lui    $a1, 0x6
 /* 0A2C */ sh     $t7, 0x0($t8)
-/* 0A30 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0A30 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0A34 */ lw     $a0, 0x3C($sp)
 /* 0A38 */ ori    $a1, $a1, 0x5
 /* 0A3C */ or     $a2, $s2, $zero
@@ -759,7 +759,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0A44 */ or     $a3, $zero, $zero
 /* 0A48 */ lw     $gp, 0x30($sp)
 .LA4C:
-/* 0A4C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A4C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A50 */ addiu  $a0, $zero, 0x681
 /* 0A54 */ jalr   $t9
 /* 0A58 */ nop
@@ -785,7 +785,7 @@ glabel DFP_LevelContro_func_6C4
 /* 0AA8 */ nop
 /* 0AAC */ lw     $gp, 0x30($sp)
 .LAB0:
-/* 0AB0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0AB0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0AB4 */ lw     $s0, GOT_gDLL_gameplay($gp)
 /* 0AB8 */ addiu  $a0, $zero, 0x5F1
 /* 0ABC */ jalr   $t9
@@ -829,7 +829,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0B48 */ sw     $s0, 0x28($sp)
 /* 0B4C */ sw     $a0, 0x48($sp)
 /* 0B50 */ lw     $t6, 0x48($sp)
-/* 0B54 */ lw     $t9, GOT_func_80023914($gp)
+/* 0B54 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0B58 */ lw     $t7, 0xB8($t6)
 /* 0B5C */ jalr   $t9
 /* 0B60 */ sw     $t7, 0x44($sp)
@@ -839,7 +839,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0B70 */ lbu    $t8, %lo(data_20)($t8)
 /* 0B74 */ beqz   $t8, .LCFC
 /* 0B78 */ nop
-/* 0B7C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B7C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B80 */ addiu  $a0, $zero, 0x2D
 /* 0B84 */ addiu  $a1, $zero, 0x1
 /* 0B88 */ jalr   $t9
@@ -847,7 +847,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0B90 */ lw     $gp, 0x30($sp)
 /* 0B94 */ addiu  $a0, $zero, 0x1D7
 /* 0B98 */ addiu  $a1, $zero, 0x1
-/* 0B9C */ lw     $t9, GOT_func_80014670($gp)
+/* 0B9C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ lw     $a0, 0x3C($sp)
@@ -885,7 +885,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0C20 */ sb     $v0, 0x0($t4)
 /* 0C24 */ bnez   $at, .LBF8
 /* 0C28 */ lw     $gp, 0x30($sp)
-/* 0C2C */ lw     $t9, GOT_func_80014670($gp)
+/* 0C2C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C30 */ addiu  $a0, $zero, 0x5E4
 /* 0C34 */ or     $a1, $zero, $zero
 /* 0C38 */ jalr   $t9
@@ -894,7 +894,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0C44 */ lw     $gp, 0x30($sp)
 /* 0C48 */ lw     $a0, 0x48($sp)
 /* 0C4C */ sh     $zero, 0x0($t7)
-/* 0C50 */ lw     $t9, GOT_func_80000860($gp)
+/* 0C50 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0C54 */ addiu  $a2, $zero, 0x19F
 /* 0C58 */ or     $a3, $zero, $zero
 /* 0C5C */ jalr   $t9
@@ -902,7 +902,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0C64 */ lw     $gp, 0x30($sp)
 /* 0C68 */ lw     $a0, 0x48($sp)
 /* 0C6C */ addiu  $a2, $zero, 0x166
-/* 0C70 */ lw     $t9, GOT_func_80000450($gp)
+/* 0C70 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0C74 */ or     $a3, $zero, $zero
 /* 0C78 */ sw     $zero, 0x10($sp)
 /* 0C7C */ sw     $zero, 0x14($sp)
@@ -938,7 +938,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0CF4 */ lw     $at, GOT_data($gp)
 /* 0CF8 */ sb     $zero, %lo(data_20)($at)
 .LCFC:
-/* 0CFC */ lw     $t9, GOT_func_800147EC($gp)
+/* 0CFC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D00 */ lw     $s1, GOT_data($gp)
 /* 0D04 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 0D08 */ addiu  $a0, $zero, 0x635
@@ -978,7 +978,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0D8C */ sb     $v0, 0x0($t7)
 /* 0D90 */ bnez   $at, .LD64
 /* 0D94 */ lw     $gp, 0x30($sp)
-/* 0D98 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D98 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D9C */ addiu  $a0, $zero, 0x5E4
 /* 0DA0 */ addiu  $a1, $zero, 0x1
 /* 0DA4 */ jalr   $t9
@@ -989,7 +989,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0DB8 */ b      .LE08
 /* 0DBC */ sb     $t1, 0x5($t2)
 .LDC0:
-/* 0DC0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0DC0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0DC4 */ addiu  $a0, $zero, 0x635
 /* 0DC8 */ jalr   $t9
 /* 0DCC */ nop
@@ -1001,14 +1001,14 @@ glabel DFP_LevelContro_func_B2C
 /* 0DE4 */ bne    $t4, $at, .LE08
 /* 0DE8 */ nop
 /* 0DEC */ sb     $zero, 0x5($t3)
-/* 0DF0 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DF0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DF4 */ addiu  $a0, $zero, 0x5E4
 /* 0DF8 */ or     $a1, $zero, $zero
 /* 0DFC */ jalr   $t9
 /* 0E00 */ nop
 /* 0E04 */ lw     $gp, 0x30($sp)
 .LE08:
-/* 0E08 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0E08 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0E0C */ addiu  $a0, $zero, 0x5E5
 /* 0E10 */ jalr   $t9
 /* 0E14 */ nop
@@ -1018,7 +1018,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0E24 */ addiu  $t5, $zero, 0x12C
 /* 0E28 */ lui    $a1, 0x6
 /* 0E2C */ sh     $t5, 0x0($t6)
-/* 0E30 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0E30 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0E34 */ lw     $a2, 0x48($sp)
 /* 0E38 */ lw     $a0, 0x3C($sp)
 /* 0E3C */ ori    $a1, $a1, 0x5
@@ -1026,7 +1026,7 @@ glabel DFP_LevelContro_func_B2C
 /* 0E44 */ or     $a3, $zero, $zero
 /* 0E48 */ lw     $gp, 0x30($sp)
 .LE4C:
-/* 0E4C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0E4C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0E50 */ addiu  $a0, $zero, 0x7A1
 /* 0E54 */ jalr   $t9
 /* 0E58 */ nop
@@ -1071,7 +1071,7 @@ glabel DFP_LevelContro_func_ECC
 /* 0EE8 */ sw     $gp, 0x30($sp)
 /* 0EEC */ sw     $s1, 0x28($sp)
 /* 0EF0 */ sw     $s0, 0x24($sp)
-/* 0EF4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0EF4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0EF8 */ lw     $t6, 0xB8($s2)
 /* 0EFC */ jalr   $t9
 /* 0F00 */ sw     $t6, 0x44($sp)
@@ -1081,7 +1081,7 @@ glabel DFP_LevelContro_func_ECC
 /* 0F10 */ lbu    $t7, %lo(data_24)($t7)
 /* 0F14 */ beqz   $t7, .L1118
 /* 0F18 */ nop
-/* 0F1C */ lw     $t9, GOT_func_80014670($gp)
+/* 0F1C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F20 */ addiu  $a0, $zero, 0x2D
 /* 0F24 */ addiu  $a1, $zero, 0x1
 /* 0F28 */ jalr   $t9
@@ -1089,13 +1089,13 @@ glabel DFP_LevelContro_func_ECC
 /* 0F30 */ lw     $gp, 0x30($sp)
 /* 0F34 */ addiu  $a0, $zero, 0x1D7
 /* 0F38 */ addiu  $a1, $zero, 0x1
-/* 0F3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0F3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F40 */ jalr   $t9
 /* 0F44 */ nop
 /* 0F48 */ lw     $gp, 0x30($sp)
 /* 0F4C */ addiu  $a0, $zero, 0x7BF
 /* 0F50 */ addiu  $a1, $zero, 0x1
-/* 0F54 */ lw     $t9, GOT_func_80014670($gp)
+/* 0F54 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0F58 */ jalr   $t9
 /* 0F5C */ nop
 /* 0F60 */ lw     $a0, 0x3C($sp)
@@ -1124,7 +1124,7 @@ glabel DFP_LevelContro_func_ECC
 /* 0FB8 */ sb     $v0, 0x0($t0)
 /* 0FBC */ bnez   $at, .LF90
 /* 0FC0 */ lw     $gp, 0x30($sp)
-/* 0FC4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0FC4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0FC8 */ addiu  $a0, $zero, 0x5E4
 /* 0FCC */ or     $a1, $zero, $zero
 /* 0FD0 */ jalr   $t9
@@ -1132,31 +1132,31 @@ glabel DFP_LevelContro_func_ECC
 /* 0FD8 */ lw     $gp, 0x30($sp)
 /* 0FDC */ addiu  $a0, $zero, 0x5E7
 /* 0FE0 */ addiu  $a1, $zero, 0x1
-/* 0FE4 */ lw     $t9, GOT_func_80014670($gp)
+/* 0FE4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0FE8 */ jalr   $t9
 /* 0FEC */ nop
 /* 0FF0 */ lw     $gp, 0x30($sp)
 /* 0FF4 */ addiu  $a0, $zero, 0x5E8
 /* 0FF8 */ addiu  $a1, $zero, 0x1
-/* 0FFC */ lw     $t9, GOT_func_80014670($gp)
+/* 0FFC */ lw     $t9, GOT_bitTableSet($gp)
 /* 1000 */ jalr   $t9
 /* 1004 */ nop
 /* 1008 */ lw     $gp, 0x30($sp)
 /* 100C */ addiu  $a0, $zero, 0x76D
 /* 1010 */ addiu  $a1, $zero, 0x1
-/* 1014 */ lw     $t9, GOT_func_80014670($gp)
+/* 1014 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1018 */ jalr   $t9
 /* 101C */ nop
 /* 1020 */ lw     $gp, 0x30($sp)
 /* 1024 */ addiu  $a0, $zero, 0x792
 /* 1028 */ addiu  $a1, $zero, 0x1
-/* 102C */ lw     $t9, GOT_func_80014670($gp)
+/* 102C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1030 */ jalr   $t9
 /* 1034 */ nop
 /* 1038 */ lw     $gp, 0x30($sp)
 /* 103C */ or     $a0, $s2, $zero
 /* 1040 */ or     $a1, $s2, $zero
-/* 1044 */ lw     $t9, GOT_func_80000860($gp)
+/* 1044 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 1048 */ addiu  $a2, $zero, 0x19F
 /* 104C */ or     $a3, $zero, $zero
 /* 1050 */ jalr   $t9
@@ -1164,7 +1164,7 @@ glabel DFP_LevelContro_func_ECC
 /* 1058 */ lw     $gp, 0x30($sp)
 /* 105C */ or     $a0, $s2, $zero
 /* 1060 */ or     $a1, $s2, $zero
-/* 1064 */ lw     $t9, GOT_func_80000860($gp)
+/* 1064 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 1068 */ addiu  $a2, $zero, 0x1A0
 /* 106C */ or     $a3, $zero, $zero
 /* 1070 */ jalr   $t9
@@ -1172,7 +1172,7 @@ glabel DFP_LevelContro_func_ECC
 /* 1078 */ lw     $gp, 0x30($sp)
 /* 107C */ or     $a0, $s2, $zero
 /* 1080 */ or     $a1, $s2, $zero
-/* 1084 */ lw     $t9, GOT_func_80000450($gp)
+/* 1084 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1088 */ addiu  $a2, $zero, 0x166
 /* 108C */ or     $a3, $zero, $zero
 /* 1090 */ sw     $zero, 0x10($sp)
@@ -1210,7 +1210,7 @@ glabel DFP_LevelContro_func_ECC
 /* 1110 */ sh     $zero, 0x0($t7)
 /* 1114 */ sb     $zero, %lo(data_24)($at)
 .L1118:
-/* 1118 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1118 */ lw     $t9, GOT_bitTableGet($gp)
 /* 111C */ lw     $s1, GOT_data($gp)
 /* 1120 */ lw     $s0, GOT_gDLL_amsfx($gp)
 /* 1124 */ addiu  $a0, $zero, 0x635
@@ -1250,7 +1250,7 @@ glabel DFP_LevelContro_func_ECC
 /* 11A8 */ sb     $v0, 0x0($t3)
 /* 11AC */ bnez   $at, .L1180
 /* 11B0 */ lw     $gp, 0x30($sp)
-/* 11B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 11B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 11B8 */ addiu  $a0, $zero, 0x5E4
 /* 11BC */ addiu  $a1, $zero, 0x1
 /* 11C0 */ jalr   $t9
@@ -1261,7 +1261,7 @@ glabel DFP_LevelContro_func_ECC
 /* 11D4 */ b      .L1224
 /* 11D8 */ sb     $t6, 0x5($t7)
 .L11DC:
-/* 11DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 11DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 11E0 */ addiu  $a0, $zero, 0x635
 /* 11E4 */ jalr   $t9
 /* 11E8 */ nop
@@ -1273,14 +1273,14 @@ glabel DFP_LevelContro_func_ECC
 /* 1200 */ bne    $t0, $at, .L1224
 /* 1204 */ nop
 /* 1208 */ sb     $zero, 0x5($t8)
-/* 120C */ lw     $t9, GOT_func_80014670($gp)
+/* 120C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1210 */ addiu  $a0, $zero, 0x5E4
 /* 1214 */ or     $a1, $zero, $zero
 /* 1218 */ jalr   $t9
 /* 121C */ nop
 /* 1220 */ lw     $gp, 0x30($sp)
 .L1224:
-/* 1224 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1224 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1228 */ addiu  $a0, $zero, 0x5E5
 /* 122C */ jalr   $t9
 /* 1230 */ nop
@@ -1290,7 +1290,7 @@ glabel DFP_LevelContro_func_ECC
 /* 1240 */ addiu  $t1, $zero, 0x12C
 /* 1244 */ lui    $a1, 0x6
 /* 1248 */ sh     $t1, 0x0($t2)
-/* 124C */ lw     $t9, GOT_func_8003168C($gp)
+/* 124C */ lw     $t9, GOT_objSendMessage($gp)
 /* 1250 */ lw     $a0, 0x3C($sp)
 /* 1254 */ ori    $a1, $a1, 0x5
 /* 1258 */ or     $a2, $s2, $zero
@@ -1298,7 +1298,7 @@ glabel DFP_LevelContro_func_ECC
 /* 1260 */ or     $a3, $zero, $zero
 /* 1264 */ lw     $gp, 0x30($sp)
 .L1268:
-/* 1268 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1268 */ lw     $t9, GOT_bitTableGet($gp)
 /* 126C */ addiu  $a0, $zero, 0x7A1
 /* 1270 */ jalr   $t9
 /* 1274 */ nop

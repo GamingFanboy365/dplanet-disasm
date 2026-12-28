@@ -17,12 +17,12 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import func_80036F6C, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import sinCosF_A, 0x24
 got_import gDLL_partfx, 0x28
-got_import func_800348A0, 0x2C
+got_import objFindTexture, 0x2C
 dll_gp_relocs
     .word VFP_lavapool_setup
     .word VFP_lavapool_control
@@ -152,7 +152,7 @@ glabel VFP_lavapool_print
 /* 0190 */ lw     $gp, 0x20($sp)
 /* 0194 */ lui    $at, 0x3F80
 /* 0198 */ mtc1   $at, $f4
-/* 019C */ lw     $t9, GOT_func_80035000($gp)
+/* 019C */ lw     $t9, GOT_objDrawModel($gp)
 /* 01A0 */ lw     $t7, 0x38($sp)
 /* 01A4 */ lw     $a0, 0x28($sp)
 /* 01A8 */ lw     $a1, 0x2C($sp)
@@ -362,7 +362,7 @@ glabel VFP_lavapool_func_224
 /* 0494 */ nop
 /* 0498 */ sb     $t3, 0x36($s1)
 .L49C:
-/* 049C */ lw     $t9, GOT_func_800348A0($gp)
+/* 049C */ lw     $t9, GOT_objFindTexture($gp)
 /* 04A0 */ or     $a0, $s1, $zero
 /* 04A4 */ or     $a1, $zero, $zero
 /* 04A8 */ jalr   $t9
@@ -393,7 +393,7 @@ glabel VFP_lavapool_func_224
 .L50C:
 /* 050C */ sh     $t1, 0xA($v0)
 .L510:
-/* 0510 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0510 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0514 */ or     $a0, $s1, $zero
 /* 0518 */ addiu  $a1, $zero, 0x1
 /* 051C */ jalr   $t9

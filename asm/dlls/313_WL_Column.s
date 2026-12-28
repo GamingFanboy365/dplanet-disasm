@@ -15,8 +15,8 @@ dll_export WL_Column_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import gDLL_dll54, 0x10
-got_import func_80035000, 0x14
+got_import gDLL_carryable, 0x10
+got_import objDrawModel, 0x14
 dll_gp_relocs
     .word WL_Column_setup
     .word WL_Column_control
@@ -65,12 +65,12 @@ glabel WL_Column_setup
 /* 0074 */ nop
 /* 0078 */ sb     $zero, 0xAD($a0)
 .L7C:
-/* 007C */ lw     $t5, GOT_gDLL_dll54($gp)
+/* 007C */ lw     $t5, GOT_gDLL_carryable($gp)
 /* 0080 */ lw     $a1, 0x24($sp)
 /* 0084 */ lh     $a2, 0x1A($a3)
 /* 0088 */ lw     $t5, 0x0($t5)
 /* 008C */ lw     $t6, 0x0($t5)
-/* 0090 */ lw     $t9, 0x4($t6)  # gDLL_dll54[0]
+/* 0090 */ lw     $t9, 0x4($t6)  # gDLL_carryable[0]
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x18($sp)
@@ -87,11 +87,11 @@ glabel WL_Column_control
 /* 00BC */ addiu  $sp, $sp, -0x20
 /* 00C0 */ sw     $ra, 0x1C($sp)
 /* 00C4 */ sw     $gp, 0x18($sp)
-/* 00C8 */ lw     $t6, GOT_gDLL_dll54($gp)
+/* 00C8 */ lw     $t6, GOT_gDLL_carryable($gp)
 /* 00CC */ lw     $a1, 0xB8($a0)
 /* 00D0 */ lw     $t6, 0x0($t6)
 /* 00D4 */ lw     $t7, 0x0($t6)
-/* 00D8 */ lw     $t9, 0x8($t7)  # gDLL_dll54[1]
+/* 00D8 */ lw     $t9, 0x8($t7)  # gDLL_carryable[1]
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x18($sp)
@@ -118,17 +118,17 @@ glabel WL_Column_print
 /* 0120 */ sw     $a1, 0x2C($sp)
 /* 0124 */ sw     $a2, 0x30($sp)
 /* 0128 */ sw     $a3, 0x34($sp)
-/* 012C */ lw     $t6, GOT_gDLL_dll54($gp)
+/* 012C */ lw     $t6, GOT_gDLL_carryable($gp)
 /* 0130 */ lw     $a0, 0x28($sp)
 /* 0134 */ lb     $a1, 0x3F($sp)
 /* 0138 */ lw     $t6, 0x0($t6)
 /* 013C */ lw     $t7, 0x0($t6)
-/* 0140 */ lw     $t9, 0xC($t7)  # gDLL_dll54[2]
+/* 0140 */ lw     $t9, 0xC($t7)  # gDLL_carryable[2]
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ beqz   $v0, .L184
 /* 0150 */ lw     $gp, 0x20($sp)
-/* 0154 */ lw     $t9, GOT_func_80035000($gp)
+/* 0154 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0158 */ lui    $at, 0x3F80
 /* 015C */ mtc1   $at, $f4
 /* 0160 */ lw     $t8, 0x38($sp)
@@ -155,10 +155,10 @@ glabel WL_Column_free
 /* 01A4 */ sw     $ra, 0x1C($sp)
 /* 01A8 */ sw     $gp, 0x18($sp)
 /* 01AC */ sw     $a1, 0x24($sp)
-/* 01B0 */ lw     $t6, GOT_gDLL_dll54($gp)
+/* 01B0 */ lw     $t6, GOT_gDLL_carryable($gp)
 /* 01B4 */ lw     $t6, 0x0($t6)
 /* 01B8 */ lw     $t7, 0x0($t6)
-/* 01BC */ lw     $t9, 0x10($t7)  # gDLL_dll54[3]
+/* 01BC */ lw     $t9, 0x10($t7)  # gDLL_carryable[3]
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop
 /* 01C8 */ lw     $gp, 0x18($sp)

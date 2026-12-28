@@ -15,13 +15,13 @@ dll_export dll359_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80014670, 0x20
-got_import func_80035000, 0x24
-got_import func_80031080, 0x28
+got_import bitTableSet, 0x20
+got_import objDrawModel, 0x24
+got_import objRemoveFromGroup, 0x28
 got_import gDLL_modgfx, 0x2C
 got_import dllLoad, 0x30
 got_import dllFree, 0x34
@@ -58,7 +58,7 @@ glabel dll359_setup
 /* 0030 */ sw     $ra, 0x1C($sp)
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
-/* 003C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 003C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0040 */ lw     $v0, 0xB8($a0)
 /* 0044 */ sw     $a2, 0x2C($sp)
 /* 0048 */ sw     $a0, 0x28($sp)
@@ -119,7 +119,7 @@ glabel dll359_control
 /* 0114 */ addiu  $at, $zero, -0x1
 /* 0118 */ beql   $a0, $at, .L148
 /* 011C */ addiu  $t7, $zero, 0x1
-/* 0120 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0120 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0124 */ sw     $v1, 0x24($sp)
 /* 0128 */ sw     $a3, 0x20($sp)
 /* 012C */ jalr   $t9
@@ -135,7 +135,7 @@ glabel dll359_control
 /* 0150 */ addiu  $at, $zero, -0x1
 /* 0154 */ beql   $a0, $at, .L348
 /* 0158 */ lw     $ra, 0x1C($sp)
-/* 015C */ lw     $t9, GOT_func_800147EC($gp)
+/* 015C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0160 */ sw     $v1, 0x24($sp)
 /* 0164 */ sw     $a3, 0x20($sp)
 /* 0168 */ jalr   $t9
@@ -213,7 +213,7 @@ glabel dll359_control
 /* 0278 */ b      .L29C
 /* 027C */ lw     $a3, 0x20($sp)
 .L280:
-/* 0280 */ lw     $t9, GOT_func_80014670($gp)
+/* 0280 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0284 */ lh     $a0, 0x24($v1)
 /* 0288 */ sw     $a3, 0x20($sp)
 /* 028C */ jalr   $t9
@@ -242,7 +242,7 @@ glabel dll359_control
 /* 02E0 */ b      .L304
 /* 02E4 */ lw     $a3, 0x20($sp)
 .L2E8:
-/* 02E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02EC */ lh     $a0, 0x24($v1)
 /* 02F0 */ sw     $a3, 0x20($sp)
 /* 02F4 */ jalr   $t9
@@ -296,7 +296,7 @@ glabel dll359_print
 /* 0380 */ lui    $at, 0x3F80
 /* 0384 */ beql   $t6, $zero, .L3A8
 /* 0388 */ lw     $ra, 0x24($sp)
-/* 038C */ lw     $t9, GOT_func_80035000($gp)
+/* 038C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0390 */ mtc1   $at, $f18
 /* 0394 */ sw     $t7, 0x10($sp)
 /* 0398 */ jalr   $t9
@@ -318,7 +318,7 @@ glabel dll359_free
 /* 03C8 */ sw     $gp, 0x18($sp)
 /* 03CC */ sw     $a0, 0x20($sp)
 /* 03D0 */ sw     $a1, 0x24($sp)
-/* 03D4 */ lw     $t9, GOT_func_80031080($gp)
+/* 03D4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03D8 */ lw     $a0, 0x20($sp)
 /* 03DC */ addiu  $a1, $zero, 0x1F
 /* 03E0 */ jalr   $t9
@@ -374,7 +374,7 @@ glabel dll359_func_440
 /* 0488 */ addiu  $at, $zero, -0x1
 /* 048C */ beq    $a0, $at, .L4B0
 /* 0490 */ nop
-/* 0494 */ lw     $t9, GOT_func_80014670($gp)
+/* 0494 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0498 */ addiu  $a1, $zero, 0x1
 /* 049C */ sw     $a3, 0x20($sp)
 /* 04A0 */ jalr   $t9
@@ -397,7 +397,7 @@ glabel dll359_func_440
 /* 04DC */ addiu  $at, $zero, -0x1
 /* 04E0 */ beql   $a0, $at, .L500
 /* 04E4 */ lw     $t7, 0x28($sp)
-/* 04E8 */ lw     $t9, GOT_func_80014670($gp)
+/* 04E8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 04EC */ addiu  $a1, $zero, 0x1
 /* 04F0 */ jalr   $t9
 /* 04F4 */ nop

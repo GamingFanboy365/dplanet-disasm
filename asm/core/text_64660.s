@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80063A60
+/* libultra audio: puts an element into a linked list. */
+glabel alLink
     /* 64660 80063A60 8CAE0000 */  lw         $t6, 0x0($a1)
     /* 64664 80063A64 AC8E0000 */  sw         $t6, 0x0($a0)
     /* 64668 80063A68 AC850004 */  sw         $a1, 0x4($a0)
@@ -21,9 +22,10 @@ glabel func_80063A60
     /* 64688 80063A88 00000000 */   nop
     /* 6468C 80063A8C 03E00008 */  jr         $ra
     /* 64690 80063A90 00000000 */   nop
-endlabel func_80063A60
+endlabel alLink
 
-glabel func_80063A94
+/* libultra audio: takes an element out of a linked list. */
+glabel alUnlink
     /* 64694 80063A94 8C8E0000 */  lw         $t6, 0x0($a0)
     /* 64698 80063A98 11C00004 */  beqz       $t6, .L80063AAC
     /* 6469C 80063A9C 00000000 */   nop
@@ -42,7 +44,7 @@ glabel func_80063A94
     /* 646C8 80063AC8 00000000 */   nop
     /* 646CC 80063ACC 03E00008 */  jr         $ra
     /* 646D0 80063AD0 00000000 */   nop
-endlabel func_80063A94
+endlabel alUnlink
     /* 646D4 80063AD4 00000000 */  nop
     /* 646D8 80063AD8 00000000 */  nop
     /* 646DC 80063ADC 00000000 */  nop

@@ -15,11 +15,11 @@ dll_export NWgeyser_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_800267A4, 0x14
 got_import gDLL_animseq, 0x18
-got_import func_8002674C, 0x1C
-got_import func_800348A0, 0x20
+got_import objHitsOn, 0x1C
+got_import objFindTexture, 0x20
 dll_gp_relocs
     .word NWgeyser_setup
     .word NWgeyser_control
@@ -64,7 +64,7 @@ glabel NWgeyser_control
 /* 005C */ sw     $ra, 0x1C($sp)
 /* 0060 */ sw     $gp, 0x18($sp)
 /* 0064 */ or     $a1, $a0, $zero
-/* 0068 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0068 */ lw     $t9, GOT_bitTableGet($gp)
 /* 006C */ addiu  $a0, $zero, 0xA
 /* 0070 */ sw     $a1, 0x20($sp)
 /* 0074 */ jalr   $t9
@@ -95,7 +95,7 @@ glabel NWgeyser_control
 /* 00D4 */ nop
 /* 00D8 */ lw     $gp, 0x18($sp)
 /* 00DC */ lw     $a0, 0x20($sp)
-/* 00E0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 00E0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x18($sp)
@@ -154,7 +154,7 @@ glabel NWgeyser_func_158
 /* 0178 */ sw     $a0, 0x20($sp)
 /* 017C */ sw     $a1, 0x24($sp)
 /* 0180 */ sw     $a2, 0x28($sp)
-/* 0184 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0184 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0188 */ addiu  $a0, $zero, 0xA
 /* 018C */ sw     $a3, 0x28($sp)
 /* 0190 */ jalr   $t9
@@ -166,7 +166,7 @@ glabel NWgeyser_func_158
 /* 01A8 */ ori    $t7, $t6, 0x4
 /* 01AC */ sb     $t7, 0x9D($a3)
 .L1B0:
-/* 01B0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 01B0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 01B4 */ lw     $a0, 0x20($sp)
 /* 01B8 */ or     $a1, $zero, $zero
 /* 01BC */ or     $a2, $zero, $zero
@@ -200,7 +200,7 @@ glabel NWgeyser_func_158
 .L228:
 /* 0228 */ sh     $v1, 0xA($v0)
 .L22C:
-/* 022C */ lw     $t9, GOT_func_800348A0($gp)
+/* 022C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0230 */ lw     $a0, 0x20($sp)
 /* 0234 */ addiu  $a1, $zero, 0x1
 /* 0238 */ or     $a2, $zero, $zero

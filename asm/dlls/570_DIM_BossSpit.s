@@ -15,20 +15,20 @@ dll_export DIM_BossSpit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026128, 0x10
-got_import func_80026940, 0x14
-got_import func_8002674C, 0x18
+got_import objSetAttack, 0x10
+got_import objSetHitRadius, 0x14
+got_import objHitsOn, 0x18
 got_import D_8008C950, 0x1C
-got_import func_80022338, 0x20
-got_import func_80035000, 0x24
+got_import objDelete, 0x20
+got_import objDrawModel, 0x24
 got_import gDLL_expgfx, 0x28
-got_import func_800233F4, 0x2C
-got_import func_800213EC, 0x30
+got_import objNewPlacement, 0x2C
+got_import objCreate, 0x30
 got_import D_8008C958, 0x34
-got_import func_800239C0, 0x38
+got_import objMove, 0x38
 got_import gDLL_partfx, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import func_80003B70, 0x44
+got_import camSetShake, 0x44
 got_import gDLL_newlfx, 0x48
 dll_gp_relocs
     .word DIM_BossSpit_setup
@@ -74,7 +74,7 @@ glabel DIM_BossSpit_setup
 /* 0058 */ lw     $gp, 0x18($sp)
 /* 005C */ addiu  $t7, $zero, 0xB4
 /* 0060 */ sw     $t7, 0xDC($s0)
-/* 0064 */ lw     $t9, GOT_func_80026128($gp)
+/* 0064 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0068 */ or     $a0, $s0, $zero
 /* 006C */ or     $a1, $zero, $zero
 /* 0070 */ or     $a2, $zero, $zero
@@ -83,7 +83,7 @@ glabel DIM_BossSpit_setup
 /* 007C */ lw     $gp, 0x18($sp)
 /* 0080 */ or     $a0, $s0, $zero
 /* 0084 */ or     $a1, $zero, $zero
-/* 0088 */ lw     $t9, GOT_func_80026940($gp)
+/* 0088 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $v0, 0x24($sp)
@@ -91,7 +91,7 @@ glabel DIM_BossSpit_setup
 /* 009C */ or     $a0, $s0, $zero
 /* 00A0 */ sh     $zero, 0x0($v0)
 /* 00A4 */ sh     $zero, 0x2($v0)
-/* 00A8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 00A8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ lw     $gp, 0x18($sp)
@@ -119,7 +119,7 @@ glabel DIM_BossSpit_control
 /* 0100 */ subu   $t9, $t7, $t8
 /* 0104 */ bgez   $t9, .L120
 /* 0108 */ sw     $t9, 0xDC($a0)
-/* 010C */ lw     $t9, GOT_func_80022338($gp)
+/* 010C */ lw     $t9, GOT_objDelete($gp)
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
 /* 0118 */ b      .L198
@@ -182,7 +182,7 @@ glabel DIM_BossSpit_print
 /* 01D4 */ lui    $at, 0x3F80
 /* 01D8 */ beql   $t6, $zero, .L1FC
 /* 01DC */ lw     $ra, 0x24($sp)
-/* 01E0 */ lw     $t9, GOT_func_80035000($gp)
+/* 01E0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01E4 */ mtc1   $at, $f18
 /* 01E8 */ sw     $t7, 0x10($sp)
 /* 01EC */ jalr   $t9
@@ -209,7 +209,7 @@ glabel DIM_BossSpit_free
 /* 0230 */ nop
 /* 0234 */ bnez   $a1, .L258
 /* 0238 */ nop
-/* 023C */ lw     $t9, GOT_func_80022338($gp)
+/* 023C */ lw     $t9, GOT_objDelete($gp)
 /* 0240 */ or     $a0, $a2, $zero
 /* 0244 */ sw     $a3, 0x20($sp)
 /* 0248 */ jalr   $t9
@@ -254,7 +254,7 @@ glabel DIM_BossSpit_func_2AC
 /* 02C0 */ sw     $gp, 0x20($sp)
 /* 02C4 */ sw     $a0, 0x30($sp)
 /* 02C8 */ lw     $t6, 0x30($sp)
-/* 02CC */ lw     $t9, GOT_func_800233F4($gp)
+/* 02CC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 02D0 */ addiu  $a0, $zero, 0x28
 /* 02D4 */ lw     $t7, 0xB8($t6)
 /* 02D8 */ addiu  $a1, $zero, 0x263
@@ -279,7 +279,7 @@ glabel DIM_BossSpit_func_2AC
 /* 0324 */ sb     $t1, 0x6($v0)
 /* 0328 */ sb     $t1, 0x7($v0)
 /* 032C */ swc1   $f8, 0x10($v0)
-/* 0330 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0330 */ lw     $t9, GOT_objCreate($gp)
 /* 0334 */ sw     $zero, 0x10($sp)
 /* 0338 */ addiu  $a1, $zero, 0x5
 /* 033C */ addiu  $a2, $zero, -0x1
@@ -304,7 +304,7 @@ glabel DIM_BossSpit_func_360
 /* 0380 */ sw     $s3, 0x2C($sp)
 /* 0384 */ sw     $s2, 0x28($sp)
 /* 0388 */ sw     $s0, 0x20($sp)
-/* 038C */ lw     $t9, GOT_func_80026128($gp)
+/* 038C */ lw     $t9, GOT_objSetAttack($gp)
 /* 0390 */ lw     $s0, 0xB8($s1)
 /* 0394 */ or     $a0, $s1, $zero
 /* 0398 */ addiu  $a1, $zero, 0x5
@@ -314,7 +314,7 @@ glabel DIM_BossSpit_func_360
 /* 03A8 */ lw     $gp, 0x30($sp)
 /* 03AC */ or     $a0, $s1, $zero
 /* 03B0 */ addiu  $a1, $zero, 0xA
-/* 03B4 */ lw     $t9, GOT_func_80026940($gp)
+/* 03B4 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 03B8 */ jalr   $t9
 /* 03BC */ nop
 /* 03C0 */ lw     $gp, 0x30($sp)
@@ -351,7 +351,7 @@ glabel DIM_BossSpit_func_360
 /* 043C */ swc1   $f16, 0x28($s1)
 /* 0440 */ lwc1   $f0, 0x0($v0)
 /* 0444 */ lwc1   $f6, 0x28($s1)
-/* 0448 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0448 */ lw     $t9, GOT_objMove($gp)
 /* 044C */ mul.s  $f18, $f4, $f0
 /* 0450 */ nop
 /* 0454 */ mul.s  $f8, $f6, $f0
@@ -506,7 +506,7 @@ glabel DIM_BossSpit_func_53C
 /* 0694 */ lw     $gp, 0x38($sp)
 /* 0698 */ lui    $at, 0x4040
 /* 069C */ mtc1   $at, $f12
-/* 06A0 */ lw     $t9, GOT_func_80003B70($gp)
+/* 06A0 */ lw     $t9, GOT_camSetShake($gp)
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x38($sp)
@@ -521,7 +521,7 @@ glabel DIM_BossSpit_func_53C
 /* 06CC */ slti   $at, $v0, 0x201
 /* 06D0 */ bnel   $at, $zero, .L6F4
 /* 06D4 */ mtc1   $v0, $f10
-/* 06D8 */ lw     $t9, GOT_func_80022338($gp)
+/* 06D8 */ lw     $t9, GOT_objDelete($gp)
 /* 06DC */ or     $a0, $s2, $zero
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
@@ -549,7 +549,7 @@ glabel DIM_BossSpit_func_53C
 /* 0738 */ subu   $s0, $t7, $t6
 /* 073C */ bltzl  $s0, .L7EC
 /* 0740 */ lw     $a3, 0x4($s3)
-/* 0744 */ lw     $t9, GOT_func_80026128($gp)
+/* 0744 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0748 */ addiu  $a1, $zero, 0x5
 /* 074C */ addiu  $a2, $zero, 0x2
 /* 0750 */ jalr   $t9
@@ -561,7 +561,7 @@ glabel DIM_BossSpit_func_53C
 /* 0768 */ lw     $at, GOT_ro($gp)
 /* 076C */ mtc1   $t9, $f16
 /* 0770 */ lwc1   $f4, %lo(ro_C)($at)
-/* 0774 */ lw     $t9, GOT_func_80026940($gp)
+/* 0774 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 0778 */ cvt.s.w $f18, $f16
 /* 077C */ add.s  $f6, $f18, $f4
 /* 0780 */ trunc.w.s $f8, $f6
@@ -594,7 +594,7 @@ glabel DIM_BossSpit_func_53C
 .L7EC:
 /* 07EC */ beqz   $a3, .L80C
 /* 07F0 */ nop
-/* 07F4 */ lw     $t9, GOT_func_80022338($gp)
+/* 07F4 */ lw     $t9, GOT_objDelete($gp)
 /* 07F8 */ or     $a0, $a3, $zero
 /* 07FC */ jalr   $t9
 /* 0800 */ nop
@@ -616,7 +616,7 @@ glabel DIM_BossSpit_func_53C
 /* 083C */ nop
 /* 0840 */ bc1f   .L888
 /* 0844 */ nop
-/* 0848 */ lw     $t9, GOT_func_80026128($gp)
+/* 0848 */ lw     $t9, GOT_objSetAttack($gp)
 /* 084C */ addiu  $a1, $zero, 0x9
 /* 0850 */ addiu  $a2, $zero, 0x1
 /* 0854 */ jalr   $t9
@@ -624,7 +624,7 @@ glabel DIM_BossSpit_func_53C
 /* 085C */ lw     $gp, 0x38($sp)
 /* 0860 */ or     $a0, $s2, $zero
 /* 0864 */ lw     $a1, GOT_bss($gp)
-/* 0868 */ lw     $t9, GOT_func_80026940($gp)
+/* 0868 */ lw     $t9, GOT_objSetHitRadius($gp)
 /* 086C */ lw     $a1, %lo(bss_0)($a1)
 /* 0870 */ addiu  $a1, $a1, -0x40
 /* 0874 */ sra    $t4, $a1, 1

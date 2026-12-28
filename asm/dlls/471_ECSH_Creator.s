@@ -15,14 +15,14 @@ dll_export ECSH_Creator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import dllLoad, 0x14
 got_import gDLL_amsfx, 0x18
 got_import dllFree, 0x1C
 got_import D_8008C950, 0x20
 got_import mmAlloc, 0x24
-got_import func_800213EC, 0x28
-got_import func_80035000, 0x2C
+got_import objCreate, 0x28
+got_import objDrawModel, 0x2C
 dll_gp_relocs
     .word ECSH_Creator_control
     .word ECSH_Creator_print
@@ -83,7 +83,7 @@ glabel ECSH_Creator_control
 /* 00A0 */ lw     $s0, 0xB8($s2)
 /* 00A4 */ bnel   $t6, $zero, .L198
 /* 00A8 */ lh     $v0, 0x2($s0)
-/* 00AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 00AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B0 */ lh     $a0, 0x4($s0)
 /* 00B4 */ jalr   $t9
 /* 00B8 */ nop
@@ -210,7 +210,7 @@ glabel ECSH_Creator_control
 /* 0290 */ sh     $zero, 0x1A($v0)
 /* 0294 */ lh     $t6, 0x8($s0)
 /* 0298 */ sb     $t6, 0x32($v0)
-/* 029C */ lw     $t9, GOT_func_800213EC($gp)
+/* 029C */ lw     $t9, GOT_objCreate($gp)
 /* 02A0 */ lw     $t5, 0x30($s2)
 /* 02A4 */ lb     $a2, 0xAC($s2)
 /* 02A8 */ jalr   $t9
@@ -251,7 +251,7 @@ glabel ECSH_Creator_print
 /* 0314 */ lui    $at, 0x3F80
 /* 0318 */ beql   $t6, $zero, .L33C
 /* 031C */ lw     $ra, 0x24($sp)
-/* 0320 */ lw     $t9, GOT_func_80035000($gp)
+/* 0320 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0324 */ mtc1   $at, $f18
 /* 0328 */ sw     $t7, 0x10($sp)
 /* 032C */ jalr   $t9

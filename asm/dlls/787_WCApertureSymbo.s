@@ -15,20 +15,20 @@ dll_export WCApertureSymbo_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
 got_import gDLL_camcontrol, 0x18
-got_import func_8001621C, 0x1C
+got_import vec3fDistance, 0x1C
 got_import gDLL_newday, 0x20
-got_import func_80014670, 0x24
+got_import bitTableSet, 0x24
 got_import D_8008C950, 0x28
-got_import func_80035000, 0x2C
+got_import objDrawModel, 0x2C
 got_import D_80092A70, 0x30
 got_import D_80092A74, 0x34
-got_import func_80002D14, 0x38
-got_import func_80002E94, 0x3C
-got_import func_8005DE94, 0x40
-got_import func_8005D6C8, 0x44
+got_import camProject, 0x38
+got_import camToScreen, 0x3C
+got_import viIsOnScreen, 0x40
+got_import viGetSize, 0x44
 got_import func_80060B20, 0x48
 dll_gp_relocs
     .word WCApertureSymbo_setup
@@ -78,7 +78,7 @@ glabel WCApertureSymbo_setup
 /* 0074 */ nop
 /* 0078 */ sb     $zero, 0xAD($a2)
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ lh     $a0, 0x20($a1)
 /* 0084 */ sw     $a2, 0x28($sp)
 /* 0088 */ sw     $a1, 0x2C($sp)
@@ -89,7 +89,7 @@ glabel WCApertureSymbo_setup
 /* 009C */ lw     $a1, 0x2C($sp)
 /* 00A0 */ beqz   $v0, .LE0
 /* 00A4 */ lw     $a2, 0x28($sp)
-/* 00A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00AC */ lh     $a0, 0x1E($a1)
 /* 00B0 */ sw     $a2, 0x28($sp)
 /* 00B4 */ jalr   $t9
@@ -125,7 +125,7 @@ glabel WCApertureSymbo_control
 /* 0118 */ sw     $gp, 0x28($sp)
 /* 011C */ sw     $s0, 0x20($sp)
 /* 0120 */ lw     $t6, 0x4C($s1)
-/* 0124 */ lw     $t9, GOT_func_80023914($gp)
+/* 0124 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0128 */ sw     $t6, 0x4C($sp)
 /* 012C */ jalr   $t9
 /* 0130 */ lw     $s0, 0xB8($s1)
@@ -171,7 +171,7 @@ glabel WCApertureSymbo_control
 /* 01C4 */ lw     $gp, 0x28($sp)
 /* 01C8 */ bne    $v0, $at, .L2D8
 /* 01CC */ lw     $a2, 0x3C($sp)
-/* 01D0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 01D0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01D4 */ addiu  $a0, $a2, 0x18
 /* 01D8 */ addiu  $a1, $s1, 0x18
 /* 01DC */ jalr   $t9
@@ -229,7 +229,7 @@ glabel WCApertureSymbo_control
 /* 02A4 */ slt    $at, $t7, $t8
 /* 02A8 */ beql   $at, $zero, .L2DC
 /* 02AC */ lbu    $v0, 0x36($s1)
-/* 02B0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02B0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02B4 */ lh     $a0, 0x1E($t6)
 /* 02B8 */ addiu  $a1, $zero, 0x1
 /* 02BC */ jalr   $t9
@@ -310,7 +310,7 @@ glabel WCApertureSymbo_print
 /* 03B0 */ lui    $at, 0x3F80
 /* 03B4 */ beql   $t1, $zero, .L3D8
 /* 03B8 */ lw     $ra, 0x24($sp)
-/* 03BC */ lw     $t9, GOT_func_80035000($gp)
+/* 03BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 03C0 */ mtc1   $at, $f18
 /* 03C4 */ sw     $t2, 0x10($sp)
 /* 03C8 */ jalr   $t9
@@ -392,7 +392,7 @@ glabel WCApertureSymbo_func_490
 /* 04B0 */ sw     $a3, 0x84($sp)
 /* 04B4 */ lw     $at, GOT_D_80092A70($gp)
 /* 04B8 */ lwc1   $f8, 0x14($a0)
-/* 04BC */ lw     $t9, GOT_func_80002D14($gp)
+/* 04BC */ lw     $t9, GOT_camProject($gp)
 /* 04C0 */ lwc1   $f6, 0x0($at)
 /* 04C4 */ lw     $at, GOT_D_80092A74($gp)
 /* 04C8 */ lwc1   $f4, 0xC($a0)
@@ -410,7 +410,7 @@ glabel WCApertureSymbo_func_490
 /* 04F8 */ lw     $gp, 0x20($sp)
 /* 04FC */ addiu  $t8, $sp, 0x70
 /* 0500 */ sw     $t8, 0x10($sp)
-/* 0504 */ lw     $t9, GOT_func_80002E94($gp)
+/* 0504 */ lw     $t9, GOT_camToScreen($gp)
 /* 0508 */ lwc1   $f12, 0x6C($sp)
 /* 050C */ lwc1   $f14, 0x68($sp)
 /* 0510 */ lw     $a2, 0x64($sp)
@@ -420,7 +420,7 @@ glabel WCApertureSymbo_func_490
 /* 0520 */ lw     $gp, 0x20($sp)
 /* 0524 */ lw     $a1, 0x70($sp)
 /* 0528 */ lw     $a0, 0x74($sp)
-/* 052C */ lw     $t9, GOT_func_8005DE94($gp)
+/* 052C */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 0530 */ jalr   $t9
 /* 0534 */ nop
 /* 0538 */ bnez   $v0, .L548
@@ -443,7 +443,7 @@ glabel WCApertureSymbo_func_490
 /* 0574 */ b      .L788
 /* 0578 */ or     $v0, $zero, $zero
 .L57C:
-/* 057C */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 057C */ lw     $t9, GOT_viGetSize($gp)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
 /* 0588 */ lw     $a2, 0x74($sp)

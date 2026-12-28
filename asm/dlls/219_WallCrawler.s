@@ -19,24 +19,24 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
-got_import func_80035000, 0x18
-got_import func_80031080, 0x1C
-got_import func_80022338, 0x20
-got_import func_800147EC, 0x24
+got_import objDrawModel, 0x18
+got_import objRemoveFromGroup, 0x1C
+got_import objDelete, 0x20
+got_import bitTableGet, 0x24
 got_import gDLL_animseq, 0x28
 got_import sqrtf, 0x2C
-got_import func_80032A08, 0x30
-got_import func_80023914, 0x34
+got_import objBlinkEyes, 0x30
+got_import objGetPlayer, 0x34
 got_import D_8008C958, 0x38
-got_import func_800053B0, 0x3C
+got_import curveMoveAdvance, 0x3C
 got_import gDLL_curves, 0x40
 got_import arctan2f, 0x44
-got_import func_80023D30, 0x48
+got_import objSetAnim, 0x48
 got_import D_8008C950, 0x4C
-got_import func_80014670, 0x50
-got_import func_8003168C, 0x54
+got_import bitTableSet, 0x50
+got_import objSendMessage, 0x54
 got_import bcopy, 0x58
-got_import func_80009024, 0x5C
+got_import voxPathUpdate, 0x5C
 dll_gp_relocs
     .word WallCrawler_func_0
     .word WallCrawler_ctor
@@ -325,7 +325,7 @@ glabel WallCrawler_print
 /* 03B0 */ lui    $at, 0x3F80
 /* 03B4 */ bnel   $t7, $zero, .L3D8
 /* 03B8 */ lw     $ra, 0x24($sp)
-/* 03BC */ lw     $t9, GOT_func_80035000($gp)
+/* 03BC */ lw     $t9, GOT_objDrawModel($gp)
 /* 03C0 */ mtc1   $at, $f18
 /* 03C4 */ sw     $t8, 0x10($sp)
 /* 03C8 */ jalr   $t9
@@ -347,7 +347,7 @@ glabel WallCrawler_free
 /* 03F8 */ sw     $gp, 0x18($sp)
 /* 03FC */ sw     $a1, 0x2C($sp)
 /* 0400 */ or     $a3, $a0, $zero
-/* 0404 */ lw     $t9, GOT_func_80031080($gp)
+/* 0404 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0408 */ lw     $t6, 0xB8($a3)
 /* 040C */ sw     $a3, 0x28($sp)
 /* 0410 */ or     $a0, $a3, $zero
@@ -359,7 +359,7 @@ glabel WallCrawler_free
 /* 0428 */ lw     $a0, 0xC8($a3)
 /* 042C */ beqz   $a0, .L450
 /* 0430 */ nop
-/* 0434 */ lw     $t9, GOT_func_80022338($gp)
+/* 0434 */ lw     $t9, GOT_objDelete($gp)
 /* 0438 */ sw     $a3, 0x28($sp)
 /* 043C */ jalr   $t9
 /* 0440 */ nop
@@ -462,7 +462,7 @@ glabel WallCrawler_func_4CC
 /* 0580 */ lw     $gp, 0x28($sp)
 /* 0584 */ beql   $a0, $at, .L5D4
 /* 0588 */ lbu    $v0, 0x3B4($s0)
-/* 058C */ lw     $t9, GOT_func_800147EC($gp)
+/* 058C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
 /* 0598 */ beqz   $v0, .L5D0
@@ -641,7 +641,7 @@ glabel WallCrawler_func_768
 /* 0818 */ lw     $gp, 0x38($sp)
 /* 081C */ swc1   $f0, 0x2B8($s2)
 .L820:
-/* 0820 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0820 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0824 */ or     $a0, $s1, $zero
 /* 0828 */ addiu  $a1, $s0, 0x3BC
 /* 082C */ jalr   $t9
@@ -712,7 +712,7 @@ glabel WallCrawler_func_768
 /* 092C */ lw     $gp, 0x38($sp)
 /* 0930 */ addiu  $t6, $zero, 0x2
 /* 0934 */ sb     $t6, 0x3B4($s0)
-/* 0938 */ lw     $t9, GOT_func_80023914($gp)
+/* 0938 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 093C */ jalr   $t9
 /* 0940 */ nop
 /* 0944 */ lw     $gp, 0x38($sp)
@@ -850,7 +850,7 @@ glabel WallCrawler_func_AFC
 /* 0B34 */ andi   $t7, $t6, 0x8
 /* 0B38 */ beql   $t7, $zero, .LC34
 /* 0B3C */ lw     $ra, 0x24($sp)
-/* 0B40 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0B40 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0B44 */ lw     $a1, 0x278($t8)
 /* 0B48 */ sw     $a3, 0x2C($sp)
 /* 0B4C */ jalr   $t9
@@ -969,7 +969,7 @@ glabel WallCrawler_func_CC4
 /* 0CF4 */ lb     $t7, 0x272($s0)
 /* 0CF8 */ beql   $t7, $zero, .LD24
 /* 0CFC */ lh     $t9, 0x19A($s0)
-/* 0D00 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D00 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D04 */ addiu  $a2, $zero, 0x0
 /* 0D08 */ or     $a3, $zero, $zero
 /* 0D0C */ jalr   $t9
@@ -1050,7 +1050,7 @@ glabel WallCrawler_func_DD4
 /* 0E1C */ lbu    $t7, 0x36($a0)
 /* 0E20 */ bnel   $t7, $zero, .LE60
 /* 0E24 */ or     $v0, $zero, $zero
-/* 0E28 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E28 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E2C */ lh     $a0, 0x39E($a2)
 /* 0E30 */ sw     $a2, 0x24($sp)
 /* 0E34 */ jalr   $t9
@@ -1058,7 +1058,7 @@ glabel WallCrawler_func_DD4
 /* 0E3C */ lw     $gp, 0x18($sp)
 /* 0E40 */ lw     $a2, 0x24($sp)
 /* 0E44 */ addiu  $a1, $zero, 0x1
-/* 0E48 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E48 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E4C */ lh     $a0, 0x39C($a2)
 /* 0E50 */ jalr   $t9
 /* 0E54 */ nop
@@ -1131,19 +1131,19 @@ glabel WallCrawler_func_EB0
 .LF40:
 /* 0F40 */ bnez   $t4, .LF5C
 /* 0F44 */ nop
-/* 0F48 */ lw     $t9, GOT_func_80022338($gp)
+/* 0F48 */ lw     $t9, GOT_objDelete($gp)
 /* 0F4C */ or     $a0, $s0, $zero
 /* 0F50 */ jalr   $t9
 /* 0F54 */ nop
 /* 0F58 */ lw     $gp, 0x18($sp)
 .LF5C:
-/* 0F5C */ lw     $t9, GOT_func_80023914($gp)
+/* 0F5C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0F60 */ jalr   $t9
 /* 0F64 */ nop
 /* 0F68 */ lw     $gp, 0x18($sp)
 /* 0F6C */ or     $a0, $v0, $zero
 /* 0F70 */ lui    $a1, 0xE
-/* 0F74 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0F74 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0F78 */ or     $a2, $s0, $zero
 /* 0F7C */ or     $a3, $zero, $zero
 /* 0F80 */ jalr   $t9
@@ -1297,7 +1297,7 @@ glabel WallCrawler_func_10F4
 /* 11A4 */ lw     $gp, 0x38($sp)
 /* 11A8 */ or     $a0, $s0, $zero
 /* 11AC */ addiu  $a1, $s2, 0x374
-/* 11B0 */ lw     $t9, GOT_func_80009024($gp)
+/* 11B0 */ lw     $t9, GOT_voxPathUpdate($gp)
 /* 11B4 */ jalr   $t9
 /* 11B8 */ nop
 /* 11BC */ lui    $at, 0x4248

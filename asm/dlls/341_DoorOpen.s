@@ -15,7 +15,7 @@ dll_export DoorOpen_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import dllLoad, 0x14
 got_import gDLL_partfx, 0x18
 got_import gDLL_expgfx, 0x1C
@@ -73,7 +73,7 @@ glabel DoorOpen_setup
 /* 0088 */ sh     $t2, 0x4($a2)
 /* 008C */ lh     $t3, 0x20($a1)
 /* 0090 */ sh     $t3, 0x6($v1)
-/* 0094 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0094 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0098 */ lh     $a0, 0x6($v1)
 /* 009C */ sw     $v1, 0x24($sp)
 /* 00A0 */ jalr   $t9
@@ -108,7 +108,7 @@ glabel DoorOpen_control
 /* 0108 */ lh     $a1, 0x6($v1)
 /* 010C */ beql   $a1, $at, .L13C
 /* 0110 */ lb     $t7, 0xA($v1)
-/* 0114 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0114 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0118 */ or     $a0, $a1, $zero
 /* 011C */ sw     $v1, 0x2C($sp)
 /* 0120 */ jalr   $t9
@@ -126,7 +126,7 @@ glabel DoorOpen_control
 /* 0148 */ addiu  $at, $zero, -0x1
 /* 014C */ beql   $a1, $at, .L1F8
 /* 0150 */ lw     $ra, 0x24($sp)
-/* 0154 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0154 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0158 */ or     $a0, $a1, $zero
 /* 015C */ sw     $v1, 0x2C($sp)
 /* 0160 */ jalr   $t9

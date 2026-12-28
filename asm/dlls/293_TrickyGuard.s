@@ -15,12 +15,12 @@ dll_export TrickyGuard_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023914, 0x18
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import objGetPlayer, 0x18
 got_import func_8002394C, 0x1C
-got_import func_8001625C, 0x20
-got_import func_80031080, 0x24
+got_import vec3fDistanceSquared, 0x20
+got_import objRemoveFromGroup, 0x24
 dll_gp_relocs
     .word TrickyGuard_setup
     .word TrickyGuard_control
@@ -55,7 +55,7 @@ glabel TrickyGuard_setup
 /* 0040 */ addiu  $a1, $zero, 0x33
 /* 0044 */ sll    $t7, $t6, 8
 /* 0048 */ sh     $t7, 0x0($a0)
-/* 004C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 004C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -80,14 +80,14 @@ glabel TrickyGuard_control
 /* 0098 */ lh     $a1, 0x1A($t7)
 /* 009C */ beq    $a1, $at, .LBC
 /* 00A0 */ nop
-/* 00A4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A8 */ or     $a0, $a1, $zero
 /* 00AC */ jalr   $t9
 /* 00B0 */ nop
 /* 00B4 */ beqz   $v0, .L17C
 /* 00B8 */ lw     $gp, 0x18($sp)
 .LBC:
-/* 00BC */ lw     $t9, GOT_func_80023914($gp)
+/* 00BC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -107,7 +107,7 @@ glabel TrickyGuard_control
 /* 0100 */ lw     $gp, 0x18($sp)
 /* 0104 */ bnez   $v0, .L17C
 /* 0108 */ lw     $a2, 0x24($sp)
-/* 010C */ lw     $t9, GOT_func_8001625C($gp)
+/* 010C */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0110 */ lw     $a0, 0x30($sp)
 /* 0114 */ lw     $a1, 0x28($sp)
 /* 0118 */ sw     $a2, 0x24($sp)
@@ -166,7 +166,7 @@ glabel TrickyGuard_free
 /* 01C0 */ sw     $ra, 0x1C($sp)
 /* 01C4 */ sw     $gp, 0x18($sp)
 /* 01C8 */ sw     $a1, 0x24($sp)
-/* 01CC */ lw     $t9, GOT_func_80031080($gp)
+/* 01CC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 01D0 */ addiu  $a1, $zero, 0x33
 /* 01D4 */ jalr   $t9
 /* 01D8 */ nop

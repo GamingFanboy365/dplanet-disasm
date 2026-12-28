@@ -16,17 +16,17 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_800147EC, 0x14
+got_import bitTableGet, 0x14
 got_import gDLL_partfx, 0x18
-got_import func_80023914, 0x1C
-got_import func_8001621C, 0x20
+got_import objGetPlayer, 0x1C
+got_import vec3fDistance, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80025F40, 0x28
-got_import func_80014670, 0x2C
-got_import func_800233F4, 0x30
-got_import func_800213EC, 0x34
+got_import objGetHit, 0x28
+got_import bitTableSet, 0x2C
+got_import objNewPlacement, 0x30
+got_import objCreate, 0x34
 got_import gDLL_expgfx, 0x38
-got_import func_80022338, 0x3C
+got_import objDelete, 0x3C
 dll_gp_relocs
     .word VFP_statueball_control
     .word VFP_statueball_free
@@ -86,7 +86,7 @@ glabel VFP_statueball_control
 /* 009C */ bgtz   $t3, .L134
 /* 00A0 */ addiu  $t4, $zero, 0x19
 /* 00A4 */ sh     $t4, 0x6($s1)
-/* 00A8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00A8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00AC */ lh     $a0, 0x4($s1)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
@@ -123,13 +123,13 @@ glabel VFP_statueball_control
 /* 012C */ nop
 /* 0130 */ lw     $gp, 0x30($sp)
 .L134:
-/* 0134 */ lw     $t9, GOT_func_80023914($gp)
+/* 0134 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ lw     $gp, 0x30($sp)
 /* 0144 */ addiu  $a0, $v0, 0x18
 /* 0148 */ addiu  $a1, $s0, 0x18
-/* 014C */ lw     $t9, GOT_func_8001621C($gp)
+/* 014C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $a0, 0x8($s1)
@@ -222,7 +222,7 @@ glabel VFP_statueball_control
 /* 02AC */ sh     $t1, 0x4($s0)
 /* 02B0 */ lbu    $t6, 0xD($s1)
 /* 02B4 */ sb     $t6, 0xF($s1)
-/* 02B8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 02B8 */ lw     $t9, GOT_objGetHit($gp)
 /* 02BC */ jalr   $t9
 /* 02C0 */ nop
 /* 02C4 */ lw     $t2, 0x44($sp)
@@ -264,7 +264,7 @@ glabel VFP_statueball_control
 /* 0350 */ nop
 /* 0354 */ lw     $gp, 0x30($sp)
 .L358:
-/* 0358 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0358 */ lw     $t9, GOT_bitTableGet($gp)
 /* 035C */ lh     $a0, 0x4($s1)
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
@@ -295,7 +295,7 @@ glabel VFP_statueball_control
 /* 03C8 */ b      .L434
 /* 03CC */ swc1   $f2, 0xC($s0)
 .L3D0:
-/* 03D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03D4 */ lh     $a0, 0x4($s1)
 /* 03D8 */ jalr   $t9
 /* 03DC */ nop
@@ -374,12 +374,12 @@ glabel VFP_statueball_control
 /* 04F0 */ addiu  $at, $zero, -0x1
 /* 04F4 */ beql   $a0, $at, .L52C
 /* 04F8 */ lw     $t7, 0x0($s1)
-/* 04FC */ lw     $t9, GOT_func_800147EC($gp)
+/* 04FC */ lw     $t9, GOT_bitTableGet($gp)
 /* 0500 */ jalr   $t9
 /* 0504 */ nop
 /* 0508 */ bnez   $v0, .L528
 /* 050C */ lw     $gp, 0x30($sp)
-/* 0510 */ lw     $t9, GOT_func_80014670($gp)
+/* 0510 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0514 */ lh     $a0, 0x4($s1)
 /* 0518 */ addiu  $a1, $zero, 0x1
 /* 051C */ jalr   $t9
@@ -392,7 +392,7 @@ glabel VFP_statueball_control
 /* 0530 */ sb     $t0, 0xE($s1)
 /* 0534 */ bnel   $t7, $zero, .L690
 /* 0538 */ lw     $ra, 0x34($sp)
-/* 053C */ lw     $t9, GOT_func_800233F4($gp)
+/* 053C */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0540 */ addiu  $a0, $zero, 0x28
 /* 0544 */ addiu  $a1, $zero, 0x263
 /* 0548 */ jalr   $t9
@@ -417,7 +417,7 @@ glabel VFP_statueball_control
 /* 0594 */ sh     $t2, 0x1E($v0)
 /* 0598 */ sh     $t3, 0x22($v0)
 /* 059C */ swc1   $f6, 0x10($v0)
-/* 05A0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 05A0 */ lw     $t9, GOT_objCreate($gp)
 /* 05A4 */ lw     $t5, 0x30($s0)
 /* 05A8 */ lb     $a2, 0xAC($s0)
 /* 05AC */ addiu  $a3, $zero, -0x1
@@ -459,12 +459,12 @@ glabel VFP_statueball_control
 /* 0634 */ lw     $gp, 0x30($sp)
 /* 0638 */ beql   $a0, $at, .L670
 /* 063C */ lw     $a0, 0x0($s1)
-/* 0640 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0640 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0644 */ jalr   $t9
 /* 0648 */ nop
 /* 064C */ beqz   $v0, .L66C
 /* 0650 */ lw     $gp, 0x30($sp)
-/* 0654 */ lw     $t9, GOT_func_80014670($gp)
+/* 0654 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0658 */ lh     $a0, 0x4($s1)
 /* 065C */ or     $a1, $zero, $zero
 /* 0660 */ jalr   $t9
@@ -475,7 +475,7 @@ glabel VFP_statueball_control
 .L670:
 /* 0670 */ beql   $a0, $zero, .L690
 /* 0674 */ lw     $ra, 0x34($sp)
-/* 0678 */ lw     $t9, GOT_func_80022338($gp)
+/* 0678 */ lw     $t9, GOT_objDelete($gp)
 /* 067C */ jalr   $t9
 /* 0680 */ nop
 /* 0684 */ lw     $gp, 0x30($sp)

@@ -16,17 +16,17 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_800348A0, 0x14
-got_import func_80023914, 0x18
-got_import func_800147EC, 0x1C
+got_import objFindTexture, 0x14
+got_import objGetPlayer, 0x18
+got_import bitTableGet, 0x1C
 got_import gDLL_amsfx, 0x20
 got_import D_8008C950, 0x24
-got_import func_80010C44, 0x28
-got_import func_8001621C, 0x2C
-got_import func_80014670, 0x30
+got_import joyGetButtons, 0x28
+got_import vec3fDistance, 0x2C
+got_import bitTableSet, 0x30
 got_import gDLL_partfx, 0x34
 got_import D_8008C958, 0x38
-got_import func_80035000, 0x3C
+got_import objDrawModel, 0x3C
 dll_gp_relocs
     .word NWSH_ped_setup
     .word NWSH_ped_control
@@ -133,7 +133,7 @@ glabel NWSH_ped_setup
 /* 0150 */ nop
 /* 0154 */ swc1   $f0, 0x14($v1)
 .L158:
-/* 0158 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0158 */ lw     $t9, GOT_objFindTexture($gp)
 /* 015C */ or     $a0, $s0, $zero
 /* 0160 */ or     $a1, $zero, $zero
 /* 0164 */ jalr   $t9
@@ -171,14 +171,14 @@ glabel NWSH_ped_control
 /* 01D4 */ sw     $s3, 0x34($sp)
 /* 01D8 */ sw     $s1, 0x2C($sp)
 /* 01DC */ sw     $s0, 0x28($sp)
-/* 01E0 */ lw     $t9, GOT_func_80023914($gp)
+/* 01E0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01E4 */ lw     $s3, 0xB8($s2)
 /* 01E8 */ jalr   $t9
 /* 01EC */ nop
 /* 01F0 */ lw     $gp, 0x38($sp)
 /* 01F4 */ beqz   $v0, .L5F4
 /* 01F8 */ or     $s0, $v0, $zero
-/* 01FC */ lw     $t9, GOT_func_800348A0($gp)
+/* 01FC */ lw     $t9, GOT_objFindTexture($gp)
 /* 0200 */ or     $a0, $s2, $zero
 /* 0204 */ or     $a1, $zero, $zero
 /* 0208 */ jalr   $t9
@@ -186,7 +186,7 @@ glabel NWSH_ped_control
 /* 0210 */ lw     $gp, 0x38($sp)
 /* 0214 */ sw     $v0, 0x40($sp)
 /* 0218 */ addiu  $a0, $zero, 0x5BE
-/* 021C */ lw     $t9, GOT_func_800147EC($gp)
+/* 021C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0220 */ jalr   $t9
 /* 0224 */ nop
 /* 0228 */ bnez   $v0, .L5F4
@@ -212,7 +212,7 @@ glabel NWSH_ped_control
 /* 0278 */ addiu  $v1, $zero, 0x64
 .L27C:
 /* 027C */ lw     $t8, GOT_D_8008C950($gp)
-/* 0280 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0280 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 0284 */ lw     $at, GOT_data($gp)
 /* 0288 */ lbu    $t8, 0x0($t8)
 /* 028C */ or     $a0, $zero, $zero
@@ -222,7 +222,7 @@ glabel NWSH_ped_control
 /* 029C */ andi   $t2, $v0, 0x8000
 /* 02A0 */ beqz   $t2, .L2F4
 /* 02A4 */ lw     $gp, 0x38($sp)
-/* 02A8 */ lw     $t9, GOT_func_8001621C($gp)
+/* 02A8 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 02AC */ addiu  $a0, $s2, 0x18
 /* 02B0 */ addiu  $a1, $s0, 0x18
 /* 02B4 */ jalr   $t9
@@ -234,7 +234,7 @@ glabel NWSH_ped_control
 /* 02CC */ nop
 /* 02D0 */ bc1fl  .L2F8
 /* 02D4 */ addiu  $s0, $zero, 0x5
-/* 02D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02DC */ addiu  $a0, $zero, 0x5BE
 /* 02E0 */ addiu  $a1, $zero, 0x1
 /* 02E4 */ jalr   $t9
@@ -471,7 +471,7 @@ glabel NWSH_ped_print
 /* 0628 */ addiu  $sp, $sp, -0x28
 /* 062C */ sw     $ra, 0x24($sp)
 /* 0630 */ sw     $gp, 0x20($sp)
-/* 0634 */ lw     $t9, GOT_func_80035000($gp)
+/* 0634 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0638 */ lw     $t6, 0x38($sp)
 /* 063C */ lui    $at, 0x3F80
 /* 0640 */ mtc1   $at, $f18

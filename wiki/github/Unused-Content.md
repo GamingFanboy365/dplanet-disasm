@@ -19,7 +19,8 @@ Two warnings:
 | 130 blocks of scenery that no map uses | [Maps](Maps.md) |
 | Placeholder tasks 55 and 107 to 255 (texts 299 and 351 to 499) | [Story and Quest](Story-and-Quest.md) |
 | Developer texts: 4, 14, 15, 93 | [Menus and Cheats](Menus-and-Cheats.md) |
-| Five blank cheats | [Menus and Cheats](Menus-and-Cheats.md) |
+| Five blank cheats; a cinema page that does not open | [Menus and Cheats](Menus-and-Cheats.md) |
+| Code for a GameCube controller | [Star Fox Adventures Connection](Star-Fox-Adventures-Connection.md) |
 | Level select with entries for bosses that have no map | [Menus and Cheats](Menus-and-Cheats.md) |
 | 12 object DLLs that no object names | [Engine and DLLs](Engine-and-DLLs.md) |
 | Texts 505 to 508: "BridgeCode" downloaded and uploaded | below |

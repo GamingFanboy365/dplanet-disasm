@@ -18,13 +18,13 @@ dll_got
 got_import gDLL_animseq, 0x10
 got_import dllLoad, 0x14
 got_import D_8008C954, 0x18
-got_import func_80021150, 0x1C
-got_import func_80022338, 0x20
-got_import func_800233F4, 0x24
-got_import func_800213EC, 0x28
+got_import objGetList, 0x1C
+got_import objDelete, 0x20
+got_import objNewPlacement, 0x24
+got_import objCreate, 0x28
 got_import gDLL_partfx, 0x2C
-got_import func_80003800, 0x30
-got_import func_80035000, 0x34
+got_import camGetView, 0x30
+got_import objDrawModel, 0x34
 got_import mathRnd, 0x38
 got_import dllFree, 0x3C
 dll_gp_relocs
@@ -216,7 +216,7 @@ glabel DFSH_Spirit_control
 /* 0280 */ bnel   $t2, $t3, .L384
 /* 0284 */ lw     $t6, 0x60($sp)
 /* 0288 */ lw     $a2, 0xB8($s1)
-/* 028C */ lw     $t9, GOT_func_80021150($gp)
+/* 028C */ lw     $t9, GOT_objGetList($gp)
 /* 0290 */ addiu  $a1, $sp, 0x5C
 /* 0294 */ lb     $s0, 0x63($a2)
 /* 0298 */ jalr   $t9
@@ -277,7 +277,7 @@ glabel DFSH_Spirit_control
 /* 0364 */ addiu  $v0, $zero, -0x1
 .L368:
 /* 0368 */ sh     $v0, 0xB4($s1)
-/* 036C */ lw     $t9, GOT_func_80022338($gp)
+/* 036C */ lw     $t9, GOT_objDelete($gp)
 /* 0370 */ or     $a0, $s1, $zero
 /* 0374 */ jalr   $t9
 /* 0378 */ nop
@@ -293,7 +293,7 @@ glabel DFSH_Spirit_control
 /* 0398 */ bnel   $v0, $at, .L460
 /* 039C */ addiu  $at, $zero, 0x2
 .L3A0:
-/* 03A0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 03A0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 03A4 */ addiu  $a0, $zero, 0x28
 /* 03A8 */ addiu  $a1, $zero, 0x263
 /* 03AC */ jalr   $t9
@@ -330,7 +330,7 @@ glabel DFSH_Spirit_control
 /* 0424 */ lb     $a2, 0xAC($s1)
 /* 0428 */ addiu  $a1, $zero, 0x5
 /* 042C */ sw     $t9, 0x10($sp)
-/* 0430 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0430 */ lw     $t9, GOT_objCreate($gp)
 /* 0434 */ addiu  $a3, $zero, -0x1
 /* 0438 */ jalr   $t9
 /* 043C */ nop
@@ -350,7 +350,7 @@ glabel DFSH_Spirit_control
 /* 0470 */ lw     $a0, 0x0($s0)
 /* 0474 */ beql   $a0, $zero, .L494
 /* 0478 */ lw     $t7, 0x60($sp)
-/* 047C */ lw     $t9, GOT_func_80022338($gp)
+/* 047C */ lw     $t9, GOT_objDelete($gp)
 /* 0480 */ jalr   $t9
 /* 0484 */ nop
 /* 0488 */ lw     $gp, 0x28($sp)
@@ -447,7 +447,7 @@ glabel DFSH_Spirit_print
 /* 05C8 */ sw     $a1, 0x2C($sp)
 /* 05CC */ sw     $a2, 0x30($sp)
 /* 05D0 */ sw     $a3, 0x34($sp)
-/* 05D4 */ lw     $t9, GOT_func_80003800($gp)
+/* 05D4 */ lw     $t9, GOT_camGetView($gp)
 /* 05D8 */ jalr   $t9
 /* 05DC */ nop
 /* 05E0 */ lw     $a0, 0x28($sp)
@@ -468,7 +468,7 @@ glabel DFSH_Spirit_print
 /* 0618 */ lw     $a2, 0x30($sp)
 /* 061C */ beqz   $t0, .L824
 /* 0620 */ lw     $t1, 0x38($sp)
-/* 0624 */ lw     $t9, GOT_func_80035000($gp)
+/* 0624 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0628 */ lui    $at, 0x3F80
 /* 062C */ mtc1   $at, $f4
 /* 0630 */ lw     $a3, 0x34($sp)
@@ -662,7 +662,7 @@ glabel DFSH_Spirit_free
 /* 08E8 */ lw     $a0, %lo(data_4)($a0)
 /* 08EC */ beql   $a0, $zero, .L910
 /* 08F0 */ lw     $ra, 0x1C($sp)
-/* 08F4 */ lw     $t9, GOT_func_80022338($gp)
+/* 08F4 */ lw     $t9, GOT_objDelete($gp)
 /* 08F8 */ jalr   $t9
 /* 08FC */ nop
 /* 0900 */ lw     $gp, 0x18($sp)

@@ -5,9 +5,9 @@
 dll_header 4, 1, 0
 dll_ctor   cam_path_ctor
 dll_dtor   cam_path_dtor
-dll_export cam_path_func_18  # 0
-dll_export cam_path_func_588  # 1
-dll_export cam_path_func_DF0  # 2
+dll_export camPathStart  # 0
+dll_export camPathUpdate  # 1
+dll_export camPathEnd  # 2
 dll_export cam_path_func_E30  # 3
 dll_header_end
 
@@ -15,28 +15,28 @@ dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import gDLL_curves, 0x18
-got_import func_80004A60, 0x1C
+got_import curveEvalBSpline, 0x1C
 got_import arctan2f, 0x20
-got_import func_80004E90, 0x24
+got_import curveEvalCatmullRom, 0x24
 got_import sqrtf, 0x28
 got_import gDLL_camcontrol, 0x2C
-got_import func_80010D50, 0x30
+got_import joyGetPressed, 0x30
 got_import D_8008C950, 0x34
 got_import mmFree, 0x38
-got_import func_80004C5C, 0x3C
+got_import curveEvalHermite, 0x3C
 got_import D_8008C958, 0x40
-got_import func_80005060, 0x44
+got_import curveEvalLinear, 0x44
 dll_gp_relocs
-    .word cam_path_func_18
-    .word cam_path_func_588
-    .word cam_path_func_DF0
-    .word cam_path_func_E40
-    .word cam_path_func_1004
-    .word cam_path_func_14D8
-    .word cam_path_func_17A0
-    .word cam_path_func_19AC
-    .word cam_path_func_1E5C
-    .word cam_path_func_1F9C
+    .word camPathStart
+    .word camPathUpdate
+    .word camPathEnd
+    .word camPathStartFlight
+    .word camPathFly
+    .word camPathProject
+    .word camPathGetNeighbours
+    .word camPathGetSplines
+    .word camPathFindStart
+    .word camPathFindPoints
 dll_data_relocs
 dll_got_end
 
@@ -52,8 +52,9 @@ glabel cam_path_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Finds the point on the path next to the player.
 # export 0
-glabel cam_path_func_18
+glabel camPathStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -141,7 +142,7 @@ glabel cam_path_func_18
 /* 0168 */ lw     $a2, 0xC($s0)
 /* 016C */ swc1   $f4, 0x10($sp)
 /* 0170 */ lw     $t0, 0x4($v1)
-/* 0174 */ addiu  $t9, $t9, %lo(cam_path_func_1F9C)
+/* 0174 */ addiu  $t9, $t9, %lo(camPathFindPoints)
 /* 0178 */ addiu  $a0, $v1, 0xC
 /* 017C */ addiu  $a1, $v1, 0x8
 /* 0180 */ jalr   $t9
@@ -171,7 +172,7 @@ glabel cam_path_func_18
 /* 01E0 */ lw     $t9, GOT_text($gp)
 /* 01E4 */ lw     $a0, 0x118($sp)
 /* 01E8 */ addiu  $a1, $sp, 0xE8
-/* 01EC */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 01EC */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ lw     $a2, 0x4($t7)
 /* 01F8 */ lw     $gp, 0x38($sp)
@@ -180,7 +181,7 @@ glabel cam_path_func_18
 /* 0204 */ lw     $t9, GOT_text($gp)
 /* 0208 */ addiu  $a1, $sp, 0xF8
 /* 020C */ lw     $a2, 0x4($t8)
-/* 0210 */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 0210 */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 0214 */ jalr   $t9
 /* 0218 */ nop
 /* 021C */ lw     $gp, 0x38($sp)
@@ -189,7 +190,7 @@ glabel cam_path_func_18
 /* 0228 */ lw     $t9, GOT_text($gp)
 /* 022C */ addiu  $t2, $sp, 0xB0
 /* 0230 */ addiu  $t3, $sp, 0xA0
-/* 0234 */ addiu  $t9, $t9, %lo(cam_path_func_19AC)
+/* 0234 */ addiu  $t9, $t9, %lo(camPathGetSplines)
 /* 0238 */ sw     $t3, 0x1C($sp)
 /* 023C */ sw     $t2, 0x18($sp)
 /* 0240 */ sw     $t1, 0x14($sp)
@@ -205,7 +206,7 @@ glabel cam_path_func_18
 /* 0268 */ lw     $t9, GOT_text($gp)
 /* 026C */ lw     $a2, 0x14($s0)
 /* 0270 */ addiu  $a3, $sp, 0xF8
-/* 0274 */ addiu  $t9, $t9, %lo(cam_path_func_14D8)
+/* 0274 */ addiu  $t9, $t9, %lo(camPathProject)
 /* 0278 */ jalr   $t9
 /* 027C */ nop
 /* 0280 */ mtc1   $zero, $f2
@@ -226,7 +227,7 @@ glabel cam_path_func_18
 /* 02B8 */ nop
 /* 02BC */ mov.s  $f20, $f2
 .L2C0:
-/* 02C0 */ lw     $t9, GOT_func_80004A60($gp)
+/* 02C0 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 02C4 */ mfc1   $a1, $f20
 /* 02C8 */ addiu  $a0, $sp, 0x90
 /* 02CC */ jalr   $t9
@@ -234,7 +235,7 @@ glabel cam_path_func_18
 /* 02D4 */ lw     $gp, 0x38($sp)
 /* 02D8 */ mfc1   $a1, $f20
 /* 02DC */ swc1   $f0, 0x140($sp)
-/* 02E0 */ lw     $t9, GOT_func_80004A60($gp)
+/* 02E0 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 02E4 */ addiu  $a0, $sp, 0x80
 /* 02E8 */ or     $a2, $zero, $zero
 /* 02EC */ jalr   $t9
@@ -242,7 +243,7 @@ glabel cam_path_func_18
 /* 02F4 */ lw     $gp, 0x38($sp)
 /* 02F8 */ mfc1   $a1, $f20
 /* 02FC */ swc1   $f0, 0x13C($sp)
-/* 0300 */ lw     $t9, GOT_func_80004A60($gp)
+/* 0300 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0304 */ addiu  $a0, $sp, 0x70
 /* 0308 */ or     $a2, $zero, $zero
 /* 030C */ jalr   $t9
@@ -276,7 +277,7 @@ glabel cam_path_func_18
 /* 037C */ b      .L3B4
 /* 0380 */ lw     $gp, 0x38($sp)
 .L384:
-/* 0384 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0384 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0388 */ mfc1   $a1, $f20
 /* 038C */ addiu  $a0, $sp, 0xD0
 /* 0390 */ jalr   $t9
@@ -298,7 +299,7 @@ glabel cam_path_func_18
 /* 03CC */ b      .L404
 /* 03D0 */ sh     $t6, 0x122($sp)
 .L3D4:
-/* 03D4 */ lw     $t9, GOT_func_80004E90($gp)
+/* 03D4 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 03D8 */ mfc1   $a1, $f20
 /* 03DC */ addiu  $a0, $sp, 0xB0
 /* 03E0 */ jalr   $t9
@@ -329,7 +330,7 @@ glabel cam_path_func_18
 /* 0440 */ lw     $gp, 0x38($sp)
 /* 0444 */ sll    $s0, $v0, 16
 /* 0448 */ sra    $t1, $s0, 16
-/* 044C */ lw     $t9, GOT_func_80004E90($gp)
+/* 044C */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0450 */ mfc1   $a1, $f20
 /* 0454 */ or     $s0, $t1, $zero
 /* 0458 */ addiu  $a0, $sp, 0xC0
@@ -346,7 +347,7 @@ glabel cam_path_func_18
 /* 0484 */ b      .L4B8
 /* 0488 */ sra    $s0, $t3, 16
 .L48C:
-/* 048C */ lw     $t9, GOT_func_80004E90($gp)
+/* 048C */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0490 */ mfc1   $a1, $f20
 /* 0494 */ addiu  $a0, $sp, 0xC0
 /* 0498 */ jalr   $t9
@@ -358,7 +359,7 @@ glabel cam_path_func_18
 /* 04B0 */ sll    $t6, $s0, 16
 /* 04B4 */ sra    $s0, $t6, 16
 .L4B8:
-/* 04B8 */ lw     $t9, GOT_func_80004A60($gp)
+/* 04B8 */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 04BC */ mfc1   $a1, $f20
 /* 04C0 */ addiu  $a0, $sp, 0xA0
 /* 04C4 */ jalr   $t9
@@ -381,7 +382,7 @@ glabel cam_path_func_18
 /* 0508 */ lw     $t9, GOT_text($gp)
 /* 050C */ lh     $t1, 0x122($sp)
 /* 0510 */ addiu  $a1, $sp, 0x108
-/* 0514 */ addiu  $t9, $t9, %lo(cam_path_func_E40)
+/* 0514 */ addiu  $t9, $t9, %lo(camPathStartFlight)
 /* 0518 */ lh     $a2, 0x126($sp)
 /* 051C */ or     $a3, $s0, $zero
 /* 0520 */ swc1   $f2, 0x14($sp)
@@ -413,8 +414,9 @@ glabel cam_path_func_18
 /* 0580 */ jr     $ra
 /* 0584 */ addiu  $sp, $sp, 0x148
 
+# Per frame: place and angles on the camera path for the player's place on the other path.
 # export 1
-glabel cam_path_func_588
+glabel camPathUpdate
 /* 0588 */ lui    $gp, 0x0
 /* 058C */ ori    $gp, $gp, 0x0
 /* 0590 */ nop
@@ -447,7 +449,7 @@ glabel cam_path_func_588
 /* 05FC */ b      .LDDC
 /* 0600 */ lw     $gp, 0x30($sp)
 .L604:
-/* 0604 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0604 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0608 */ lw     $t1, 0xA0($s1)
 /* 060C */ or     $a0, $zero, $zero
 /* 0610 */ jalr   $t9
@@ -478,7 +480,7 @@ glabel cam_path_func_588
 /* 0674 */ lw     $t9, GOT_text($gp)
 /* 0678 */ addiu  $a1, $sp, 0xD8
 /* 067C */ lw     $a2, 0x4($t8)
-/* 0680 */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 0680 */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
 /* 068C */ lw     $gp, 0x30($sp)
@@ -487,7 +489,7 @@ glabel cam_path_func_588
 /* 0698 */ lw     $t9, GOT_text($gp)
 /* 069C */ addiu  $a1, $sp, 0xE8
 /* 06A0 */ lw     $a2, 0x4($t0)
-/* 06A4 */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 06A4 */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 06A8 */ jalr   $t9
 /* 06AC */ nop
 /* 06B0 */ lw     $gp, 0x30($sp)
@@ -496,7 +498,7 @@ glabel cam_path_func_588
 /* 06BC */ lw     $t9, GOT_text($gp)
 /* 06C0 */ addiu  $t3, $sp, 0x68
 /* 06C4 */ addiu  $t4, $sp, 0x58
-/* 06C8 */ addiu  $t9, $t9, %lo(cam_path_func_19AC)
+/* 06C8 */ addiu  $t9, $t9, %lo(camPathGetSplines)
 /* 06CC */ sw     $t4, 0x1C($sp)
 /* 06D0 */ sw     $t3, 0x18($sp)
 /* 06D4 */ sw     $t2, 0x14($sp)
@@ -512,7 +514,7 @@ glabel cam_path_func_588
 /* 06FC */ lw     $t9, GOT_text($gp)
 /* 0700 */ lwc1   $f12, 0xC($v0)
 /* 0704 */ lwc1   $f14, 0x10($v0)
-/* 0708 */ addiu  $t9, $t9, %lo(cam_path_func_14D8)
+/* 0708 */ addiu  $t9, $t9, %lo(camPathProject)
 /* 070C */ jalr   $t9
 /* 0710 */ lw     $a2, 0x14($v0)
 /* 0714 */ mtc1   $zero, $f12
@@ -541,7 +543,7 @@ glabel cam_path_func_588
 /* 0770 */ lw     $t9, GOT_text($gp)
 /* 0774 */ addiu  $a1, $sp, 0xE8
 /* 0778 */ lw     $a2, 0x4($t0)
-/* 077C */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 077C */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 0780 */ jalr   $t9
 /* 0784 */ nop
 /* 0788 */ lw     $t1, 0xD8($sp)
@@ -564,7 +566,7 @@ glabel cam_path_func_588
 /* 07CC */ lw     $t9, GOT_text($gp)
 /* 07D0 */ addiu  $a1, $sp, 0xD8
 /* 07D4 */ lw     $a2, 0x4($t6)
-/* 07D8 */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 07D8 */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 07DC */ jalr   $t9
 /* 07E0 */ nop
 /* 07E4 */ lw     $gp, 0x30($sp)
@@ -573,7 +575,7 @@ glabel cam_path_func_588
 /* 07F0 */ lw     $t9, GOT_text($gp)
 /* 07F4 */ addiu  $t0, $sp, 0x68
 /* 07F8 */ addiu  $t1, $sp, 0x58
-/* 07FC */ addiu  $t9, $t9, %lo(cam_path_func_19AC)
+/* 07FC */ addiu  $t9, $t9, %lo(camPathGetSplines)
 /* 0800 */ sw     $t1, 0x1C($sp)
 /* 0804 */ sw     $t0, 0x18($sp)
 /* 0808 */ sw     $t8, 0x14($sp)
@@ -589,7 +591,7 @@ glabel cam_path_func_588
 /* 0830 */ lw     $t9, GOT_text($gp)
 /* 0834 */ lwc1   $f12, 0xC($v0)
 /* 0838 */ lwc1   $f14, 0x10($v0)
-/* 083C */ addiu  $t9, $t9, %lo(cam_path_func_14D8)
+/* 083C */ addiu  $t9, $t9, %lo(camPathProject)
 /* 0840 */ jalr   $t9
 /* 0844 */ lw     $a2, 0x14($v0)
 /* 0848 */ lw     $v0, 0x0($s0)
@@ -640,7 +642,7 @@ glabel cam_path_func_588
 /* 08F0 */ lw     $t9, GOT_text($gp)
 /* 08F4 */ addiu  $a1, $sp, 0xE8
 /* 08F8 */ lw     $a2, 0x4($t7)
-/* 08FC */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 08FC */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 0900 */ jalr   $t9
 /* 0904 */ nop
 /* 0908 */ lw     $t8, 0xE0($sp)
@@ -666,7 +668,7 @@ glabel cam_path_func_588
 /* 0958 */ lw     $t9, GOT_text($gp)
 /* 095C */ addiu  $a1, $sp, 0xD8
 /* 0960 */ lw     $a2, 0x4($t5)
-/* 0964 */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 0964 */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 0968 */ jalr   $t9
 /* 096C */ nop
 /* 0970 */ lw     $gp, 0x30($sp)
@@ -675,7 +677,7 @@ glabel cam_path_func_588
 /* 097C */ lw     $t9, GOT_text($gp)
 /* 0980 */ addiu  $t0, $sp, 0x68
 /* 0984 */ addiu  $t8, $sp, 0x58
-/* 0988 */ addiu  $t9, $t9, %lo(cam_path_func_19AC)
+/* 0988 */ addiu  $t9, $t9, %lo(camPathGetSplines)
 /* 098C */ sw     $t8, 0x1C($sp)
 /* 0990 */ sw     $t0, 0x18($sp)
 /* 0994 */ sw     $t7, 0x14($sp)
@@ -691,7 +693,7 @@ glabel cam_path_func_588
 /* 09BC */ lw     $t9, GOT_text($gp)
 /* 09C0 */ lwc1   $f12, 0xC($t1)
 /* 09C4 */ lwc1   $f14, 0x10($t1)
-/* 09C8 */ addiu  $t9, $t9, %lo(cam_path_func_14D8)
+/* 09C8 */ addiu  $t9, $t9, %lo(camPathProject)
 /* 09CC */ jalr   $t9
 /* 09D0 */ lw     $a2, 0x14($t1)
 /* 09D4 */ lw     $v0, 0x0($s0)
@@ -726,7 +728,7 @@ glabel cam_path_func_588
 /* 0A30 */ mul.s  $f16, $f8, $f10
 /* 0A34 */ add.s  $f2, $f0, $f16
 /* 0A38 */ swc1   $f2, 0x58($v0)
-/* 0A3C */ lw     $t9, GOT_func_80004A60($gp)
+/* 0A3C */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0A40 */ mfc1   $a1, $f2
 /* 0A44 */ swc1   $f2, 0x104($sp)
 /* 0A48 */ jalr   $t9
@@ -734,7 +736,7 @@ glabel cam_path_func_588
 /* 0A50 */ lw     $gp, 0x30($sp)
 /* 0A54 */ swc1   $f0, 0xC($s1)
 /* 0A58 */ lw     $a1, 0x104($sp)
-/* 0A5C */ lw     $t9, GOT_func_80004A60($gp)
+/* 0A5C */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0A60 */ addiu  $a0, $sp, 0xA8
 /* 0A64 */ or     $a2, $zero, $zero
 /* 0A68 */ jalr   $t9
@@ -742,7 +744,7 @@ glabel cam_path_func_588
 /* 0A70 */ lw     $gp, 0x30($sp)
 /* 0A74 */ swc1   $f0, 0x10($s1)
 /* 0A78 */ lw     $a1, 0x104($sp)
-/* 0A7C */ lw     $t9, GOT_func_80004A60($gp)
+/* 0A7C */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0A80 */ addiu  $a0, $sp, 0x98
 /* 0A84 */ or     $a2, $zero, $zero
 /* 0A88 */ jalr   $t9
@@ -765,7 +767,7 @@ glabel cam_path_func_588
 /* 0ACC */ sw     $t6, 0x40($sp)
 /* 0AD0 */ bnez   $t6, .LB0C
 /* 0AD4 */ sb     $t5, 0xCB($sp)
-/* 0AD8 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0AD8 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0ADC */ lw     $a1, 0x104($sp)
 /* 0AE0 */ or     $a2, $zero, $zero
 /* 0AE4 */ jalr   $t9
@@ -782,7 +784,7 @@ glabel cam_path_func_588
 /* 0B0C */ andi   $t4, $v1, 0x2
 /* 0B10 */ bnez   $t4, .LB48
 /* 0B14 */ sw     $t4, 0x3C($sp)
-/* 0B18 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0B18 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0B1C */ addiu  $a0, $sp, 0x78
 /* 0B20 */ lw     $a1, 0x104($sp)
 /* 0B24 */ or     $a2, $zero, $zero
@@ -798,7 +800,7 @@ glabel cam_path_func_588
 /* 0B48 */ andi   $t7, $v1, 0x4
 /* 0B4C */ bnez   $t7, .LB7C
 /* 0B50 */ sw     $t7, 0x38($sp)
-/* 0B54 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0B54 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0B58 */ addiu  $a0, $sp, 0x68
 /* 0B5C */ lw     $a1, 0x104($sp)
 /* 0B60 */ jalr   $t9
@@ -809,7 +811,7 @@ glabel cam_path_func_588
 /* 0B74 */ nop
 /* 0B78 */ sh     $t1, 0x4($s1)
 .LB7C:
-/* 0B7C */ lw     $t9, GOT_func_80004A60($gp)
+/* 0B7C */ lw     $t9, GOT_curveEvalBSpline($gp)
 /* 0B80 */ addiu  $a0, $sp, 0x58
 /* 0B84 */ lw     $a1, 0x104($sp)
 /* 0B88 */ jalr   $t9
@@ -823,7 +825,7 @@ glabel cam_path_func_588
 /* 0BA8 */ lw     $t9, GOT_text($gp)
 /* 0BAC */ or     $a0, $s1, $zero
 /* 0BB0 */ lbu    $a1, 0xCB($sp)
-/* 0BB4 */ addiu  $t9, $t9, %lo(cam_path_func_1004)
+/* 0BB4 */ addiu  $t9, $t9, %lo(camPathFly)
 /* 0BB8 */ jalr   $t9
 /* 0BBC */ nop
 /* 0BC0 */ beqz   $v0, .LBD4
@@ -877,7 +879,7 @@ glabel cam_path_func_588
 /* 0C74 */ lw     $gp, 0x30($sp)
 /* 0C78 */ addiu  $a0, $sp, 0x78
 /* 0C7C */ lw     $a1, 0x104($sp)
-/* 0C80 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0C80 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0C84 */ or     $a2, $zero, $zero
 /* 0C88 */ sw     $v0, 0x54($sp)
 /* 0C8C */ jalr   $t9
@@ -980,8 +982,9 @@ glabel cam_path_func_588
 /* 0DE8 */ jr     $ra
 /* 0DEC */ addiu  $sp, $sp, 0x108
 
+# Frees the record.
 # export 2
-glabel cam_path_func_DF0
+glabel camPathEnd
 /* 0DF0 */ lui    $gp, 0x0
 /* 0DF4 */ ori    $gp, $gp, 0x0
 /* 0DF8 */ nop
@@ -1006,7 +1009,8 @@ glabel cam_path_func_E30
 /* 0E38 */ jr     $ra
 /* 0E3C */ nop
 
-glabel cam_path_func_E40
+# Starts a flight from the present place to the path.
+glabel camPathStartFlight
 /* 0E40 */ lui    $gp, 0x0
 /* 0E44 */ ori    $gp, $gp, 0x0
 /* 0E48 */ nop
@@ -1121,7 +1125,8 @@ glabel cam_path_func_E40
 /* 0FFC */ jr     $ra
 /* 1000 */ nop
 
-glabel cam_path_func_1004
+# Step of this flight.
+glabel camPathFly
 /* 1004 */ lui    $gp, 0x0
 /* 1008 */ ori    $gp, $gp, 0x0
 /* 100C */ nop
@@ -1185,7 +1190,7 @@ glabel cam_path_func_1004
 /* 10F0 */ nop
 /* 10F4 */ mov.s  $f20, $f0
 .L10F8:
-/* 10F8 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 10F8 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 10FC */ mfc1   $a1, $f20
 /* 1100 */ or     $a2, $zero, $zero
 /* 1104 */ jalr   $t9
@@ -1232,7 +1237,7 @@ glabel cam_path_func_1004
 /* 11A0 */ nop
 /* 11A4 */ mov.s  $f20, $f0
 .L11A8:
-/* 11A8 */ lw     $t9, GOT_func_80005060($gp)
+/* 11A8 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 11AC */ mfc1   $a1, $f20
 /* 11B0 */ addiu  $a0, $v0, 0x10
 /* 11B4 */ jalr   $t9
@@ -1242,7 +1247,7 @@ glabel cam_path_func_1004
 /* 11C4 */ mfc1   $a1, $f20
 /* 11C8 */ lw     $v1, GOT_bss($gp)
 /* 11CC */ swc1   $f0, 0xC($a3)
-/* 11D0 */ lw     $t9, GOT_func_80005060($gp)
+/* 11D0 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 11D4 */ addiu  $v1, $v1, %lo(bss_0)
 /* 11D8 */ lw     $a0, 0x0($v1)
 /* 11DC */ or     $a2, $zero, $zero
@@ -1253,7 +1258,7 @@ glabel cam_path_func_1004
 /* 11F0 */ mfc1   $a1, $f20
 /* 11F4 */ lw     $v1, GOT_bss($gp)
 /* 11F8 */ swc1   $f0, 0x10($a3)
-/* 11FC */ lw     $t9, GOT_func_80005060($gp)
+/* 11FC */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 1200 */ addiu  $v1, $v1, %lo(bss_0)
 /* 1204 */ lw     $a0, 0x0($v1)
 /* 1208 */ or     $a2, $zero, $zero
@@ -1264,7 +1269,7 @@ glabel cam_path_func_1004
 /* 121C */ mfc1   $a1, $f20
 /* 1220 */ lw     $v1, GOT_bss($gp)
 /* 1224 */ swc1   $f0, 0x14($a3)
-/* 1228 */ lw     $t9, GOT_func_80005060($gp)
+/* 1228 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 122C */ addiu  $v1, $v1, %lo(bss_0)
 /* 1230 */ lw     $a0, 0x0($v1)
 /* 1234 */ or     $a2, $zero, $zero
@@ -1388,7 +1393,7 @@ glabel cam_path_func_1004
 /* 13DC */ andi   $t6, $v0, 0x1
 /* 13E0 */ bnel   $t6, $zero, .L1428
 /* 13E4 */ andi   $t9, $v0, 0x2
-/* 13E8 */ lw     $t9, GOT_func_80005060($gp)
+/* 13E8 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 13EC */ lw     $a0, 0x0($v1)
 /* 13F0 */ mfc1   $a1, $f20
 /* 13F4 */ sw     $v0, 0x2C($sp)
@@ -1407,7 +1412,7 @@ glabel cam_path_func_1004
 .L1428:
 /* 1428 */ bnez   $t9, .L146C
 /* 142C */ or     $a2, $zero, $zero
-/* 1430 */ lw     $t9, GOT_func_80005060($gp)
+/* 1430 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 1434 */ lw     $a0, 0x0($v1)
 /* 1438 */ mfc1   $a1, $f20
 /* 143C */ sw     $v0, 0x2C($sp)
@@ -1426,7 +1431,7 @@ glabel cam_path_func_1004
 /* 146C */ andi   $t2, $v0, 0x4
 /* 1470 */ bnez   $t2, .L14A8
 /* 1474 */ or     $a2, $zero, $zero
-/* 1478 */ lw     $t9, GOT_func_80005060($gp)
+/* 1478 */ lw     $t9, GOT_curveEvalLinear($gp)
 /* 147C */ lw     $a0, 0x0($v1)
 /* 1480 */ mfc1   $a1, $f20
 /* 1484 */ sw     $a3, 0x38($sp)
@@ -1453,7 +1458,8 @@ glabel cam_path_func_1004
 /* 14D0 */ jr     $ra
 /* 14D4 */ addiu  $sp, $sp, 0x38
 
-glabel cam_path_func_14D8
+# Part of the way between two points for a place.
+glabel camPathProject
 /* 14D8 */ lui    $gp, 0x0
 /* 14DC */ ori    $gp, $gp, 0x0
 /* 14E0 */ nop
@@ -1642,7 +1648,8 @@ glabel cam_path_func_14D8
 /* 1798 */ jr     $ra
 /* 179C */ addiu  $sp, $sp, 0x90
 
-glabel cam_path_func_17A0
+# Points before and after with the same value 0x31-0x33.
+glabel camPathGetNeighbours
 /* 17A0 */ lui    $gp, 0x0
 /* 17A4 */ ori    $gp, $gp, 0x0
 /* 17A8 */ nop
@@ -1788,7 +1795,8 @@ glabel cam_path_func_17A0
 /* 19A4 */ jr     $ra
 /* 19A8 */ addiu  $sp, $sp, 0x40
 
-glabel cam_path_func_19AC
+# Positions, angles and view angle of four points.
+glabel camPathGetSplines
 /* 19AC */ lui    $gp, 0x0
 /* 19B0 */ ori    $gp, $gp, 0x0
 /* 19B4 */ nop
@@ -2106,7 +2114,8 @@ glabel cam_path_func_19AC
 /* 1E54 */ jr     $ra
 /* 1E58 */ addiu  $sp, $sp, 0x78
 
-glabel cam_path_func_1E5C
+# Goes back to the first point of a path and counts the steps.
+glabel camPathFindStart
 /* 1E5C */ lui    $gp, 0x0
 /* 1E60 */ ori    $gp, $gp, 0x0
 /* 1E64 */ nop
@@ -2195,7 +2204,8 @@ glabel cam_path_func_1E5C
 /* 1F94 */ jr     $ra
 /* 1F98 */ addiu  $sp, $sp, 0x40
 
-glabel cam_path_func_1F9C
+# Point of the player's path and the matching one of the camera path.
+glabel camPathFindPoints
 /* 1F9C */ lui    $gp, 0x0
 /* 1FA0 */ ori    $gp, $gp, 0x0
 /* 1FA4 */ nop
@@ -2317,7 +2327,7 @@ glabel cam_path_func_1F9C
 /* 214C */ or     $a1, $s1, $zero
 /* 2150 */ lw     $t9, GOT_text($gp)
 /* 2154 */ or     $a2, $s3, $zero
-/* 2158 */ addiu  $t9, $t9, %lo(cam_path_func_17A0)
+/* 2158 */ addiu  $t9, $t9, %lo(camPathGetNeighbours)
 /* 215C */ jalr   $t9
 /* 2160 */ nop
 /* 2164 */ lw     $gp, 0x30($sp)
@@ -2326,7 +2336,7 @@ glabel cam_path_func_1F9C
 /* 2170 */ lw     $t9, GOT_text($gp)
 /* 2174 */ lw     $a2, 0x88($sp)
 /* 2178 */ or     $a3, $s1, $zero
-/* 217C */ addiu  $t9, $t9, %lo(cam_path_func_14D8)
+/* 217C */ addiu  $t9, $t9, %lo(camPathProject)
 /* 2180 */ jalr   $t9
 /* 2184 */ nop
 /* 2188 */ mtc1   $zero, $f4
@@ -2368,7 +2378,7 @@ glabel cam_path_func_1F9C
 /* 2210 */ addiu  $a1, $sp, 0x68
 /* 2214 */ lw     $t9, GOT_text($gp)
 /* 2218 */ or     $a2, $s3, $zero
-/* 221C */ addiu  $t9, $t9, %lo(cam_path_func_1E5C)
+/* 221C */ addiu  $t9, $t9, %lo(camPathFindStart)
 /* 2220 */ jalr   $t9
 /* 2224 */ nop
 /* 2228 */ lw     $t0, 0x0($s5)
@@ -2383,7 +2393,7 @@ glabel cam_path_func_1F9C
 /* 224C */ addiu  $a1, $sp, 0x64
 /* 2250 */ lw     $t9, GOT_text($gp)
 /* 2254 */ or     $a2, $s3, $zero
-/* 2258 */ addiu  $t9, $t9, %lo(cam_path_func_1E5C)
+/* 2258 */ addiu  $t9, $t9, %lo(camPathFindStart)
 /* 225C */ jalr   $t9
 /* 2260 */ nop
 /* 2264 */ lw     $t3, 0x14($v0)

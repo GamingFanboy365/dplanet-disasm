@@ -19,27 +19,27 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import gDLL_objfsa, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80023914, 0x20
-got_import func_80036FBC, 0x24
-got_import func_80035000, 0x28
-got_import func_80031F6C, 0x2C
+got_import objGetPlayer, 0x20
+got_import objSetNextColour, 0x24
+got_import objDrawModel, 0x28
+got_import objGetAttachPoint, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_8004D844, 0x34
-got_import func_80031080, 0x38
-got_import func_80022338, 0x3C
+got_import shadowSetPosition, 0x34
+got_import objRemoveFromGroup, 0x38
+got_import objDelete, 0x3C
 got_import gDLL_gameplay, 0x40
-got_import func_80000450, 0x44
+got_import envLightFxStart, 0x44
 got_import gDLL_amsfx, 0x48
 got_import D_8008C958, 0x4C
-got_import func_80014670, 0x50
-got_import func_80025F40, 0x54
+got_import bitTableSet, 0x50
+got_import objGetHit, 0x54
 got_import D_80092A70, 0x58
 got_import D_80092A74, 0x5C
-got_import func_8003168C, 0x60
-got_import func_80023D30, 0x64
-got_import func_80003B70, 0x68
+got_import objSendMessage, 0x60
+got_import objSetAnim, 0x64
+got_import camSetShake, 0x68
 dll_gp_relocs
     .word DIM_BossTonsil_func_0
     .word DIM_BossTonsil_ctor
@@ -155,7 +155,7 @@ glabel DIM_BossTonsil_setup
 /* 014C */ lw     $gp, 0x30($sp)
 /* 0150 */ sh     $zero, 0x268($s0)
 /* 0154 */ addiu  $a0, $zero, 0x20C
-/* 0158 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0158 */ lw     $t9, GOT_bitTableGet($gp)
 /* 015C */ jalr   $t9
 /* 0160 */ nop
 /* 0164 */ lw     $gp, 0x30($sp)
@@ -281,7 +281,7 @@ glabel DIM_BossTonsil_control
 /* 0328 */ nop
 /* 032C */ beqz   $v0, .L368
 /* 0330 */ lw     $gp, 0x38($sp)
-/* 0334 */ lw     $t9, GOT_func_80023914($gp)
+/* 0334 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0338 */ jalr   $t9
 /* 033C */ nop
 /* 0340 */ lw     $gp, 0x38($sp)
@@ -391,14 +391,14 @@ glabel DIM_BossTonsil_print
 /* 04B8 */ bltz   $a3, .L4A8
 /* 04BC */ nop
 .L4C0:
-/* 04C0 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 04C0 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 04C4 */ ctc1   $t0, $31
 /* 04C8 */ andi   $t1, $a3, 0xFF
 /* 04CC */ jalr   $t9
 /* 04D0 */ or     $a3, $t1, $zero
 /* 04D4 */ lw     $gp, 0x20($sp)
 .L4D8:
-/* 04D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04DC */ lui    $at, 0x3F80
 /* 04E0 */ mtc1   $at, $f8
 /* 04E4 */ lw     $t2, 0x58($sp)
@@ -412,7 +412,7 @@ glabel DIM_BossTonsil_print
 /* 0504 */ lw     $gp, 0x20($sp)
 /* 0508 */ addiu  $t3, $sp, 0x40
 /* 050C */ sw     $t3, 0x10($sp)
-/* 0510 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0510 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0514 */ or     $a0, $s0, $zero
 /* 0518 */ addiu  $a1, $zero, 0x1
 /* 051C */ addiu  $a2, $sp, 0x38
@@ -437,7 +437,7 @@ glabel DIM_BossTonsil_print
 /* 0568 */ lw     $gp, 0x20($sp)
 /* 056C */ addiu  $t7, $sp, 0x40
 /* 0570 */ sw     $t7, 0x10($sp)
-/* 0574 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0574 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0578 */ or     $a0, $s0, $zero
 /* 057C */ or     $a1, $zero, $zero
 /* 0580 */ addiu  $a2, $sp, 0x38
@@ -447,7 +447,7 @@ glabel DIM_BossTonsil_print
 /* 0590 */ lw     $gp, 0x20($sp)
 /* 0594 */ or     $a0, $s0, $zero
 /* 0598 */ lw     $a1, 0x38($sp)
-/* 059C */ lw     $t9, GOT_func_8004D844($gp)
+/* 059C */ lw     $t9, GOT_shadowSetPosition($gp)
 /* 05A0 */ lw     $a2, 0x3C($sp)
 /* 05A4 */ lw     $a3, 0x40($sp)
 /* 05A8 */ jalr   $t9
@@ -485,7 +485,7 @@ glabel DIM_BossTonsil_free
 /* 0618 */ sw     $gp, 0x18($sp)
 /* 061C */ sw     $a1, 0x2C($sp)
 /* 0620 */ or     $a3, $a0, $zero
-/* 0624 */ lw     $t9, GOT_func_80031080($gp)
+/* 0624 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0628 */ lw     $t6, 0xB8($a3)
 /* 062C */ sw     $a3, 0x28($sp)
 /* 0630 */ or     $a0, $a3, $zero
@@ -497,7 +497,7 @@ glabel DIM_BossTonsil_free
 /* 0648 */ lw     $a0, 0xC8($a3)
 /* 064C */ beqz   $a0, .L670
 /* 0650 */ nop
-/* 0654 */ lw     $t9, GOT_func_80022338($gp)
+/* 0654 */ lw     $t9, GOT_objDelete($gp)
 /* 0658 */ sw     $a3, 0x28($sp)
 /* 065C */ jalr   $t9
 /* 0660 */ nop
@@ -591,26 +591,26 @@ glabel DIM_BossTonsil_func_6EC
 /* 077C */ b      .L854
 /* 0780 */ addu   $v1, $a0, $s1
 .L784:
-/* 0784 */ lw     $t9, GOT_func_80023914($gp)
+/* 0784 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0788 */ jalr   $t9
 /* 078C */ nop
 /* 0790 */ lw     $gp, 0x38($sp)
 /* 0794 */ or     $a0, $s3, $zero
 /* 0798 */ or     $a1, $v0, $zero
-/* 079C */ lw     $t9, GOT_func_80000450($gp)
+/* 079C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 07A0 */ addiu  $a2, $zero, 0xF2
 /* 07A4 */ or     $a3, $zero, $zero
 /* 07A8 */ sw     $zero, 0x10($sp)
 /* 07AC */ jalr   $t9
 /* 07B0 */ sw     $zero, 0x14($sp)
 /* 07B4 */ lw     $gp, 0x38($sp)
-/* 07B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 07B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 07BC */ jalr   $t9
 /* 07C0 */ nop
 /* 07C4 */ lw     $gp, 0x38($sp)
 /* 07C8 */ or     $a0, $s3, $zero
 /* 07CC */ or     $a1, $v0, $zero
-/* 07D0 */ lw     $t9, GOT_func_80000450($gp)
+/* 07D0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 07D4 */ addiu  $a2, $zero, 0x126
 /* 07D8 */ or     $a3, $zero, $zero
 /* 07DC */ sw     $zero, 0x10($sp)
@@ -707,7 +707,7 @@ glabel DIM_BossTonsil_func_6EC
 /* 0930 */ lh     $a0, 0x3A0($s4)
 /* 0934 */ beql   $s0, $a0, .L980
 /* 0938 */ lbu    $v0, 0x3B4($s4)
-/* 093C */ lw     $t9, GOT_func_800147EC($gp)
+/* 093C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0940 */ jalr   $t9
 /* 0944 */ nop
 /* 0948 */ beqz   $v0, .L97C
@@ -904,7 +904,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0C18 */ lbu    $t8, 0xAF($s0)
 /* 0C1C */ ori    $t0, $t8, 0x8
 /* 0C20 */ sb     $t0, 0xAF($s0)
-/* 0C24 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C24 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C28 */ swc1   $f2, 0x34($sp)
 /* 0C2C */ jalr   $t9
 /* 0C30 */ nop
@@ -915,7 +915,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0C44 */ slti   $at, $t1, 0x7
 /* 0C48 */ bnez   $at, .LC70
 /* 0C4C */ nop
-/* 0C50 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C50 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C54 */ addiu  $a0, $zero, 0x311
 /* 0C58 */ addiu  $a1, $zero, 0x1
 /* 0C5C */ jalr   $t9
@@ -924,7 +924,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0C68 */ b      .LCA0
 /* 0C6C */ lwc1   $f2, 0x34($sp)
 .LC70:
-/* 0C70 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C70 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C74 */ addiu  $a0, $zero, 0x268
 /* 0C78 */ addiu  $a1, $zero, 0x1
 /* 0C7C */ jalr   $t9
@@ -1028,7 +1028,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0DF0 */ lbu    $t7, 0xAF($s0)
 /* 0DF4 */ ori    $t8, $t7, 0x8
 /* 0DF8 */ sb     $t8, 0xAF($s0)
-/* 0DFC */ lw     $t9, GOT_func_80014670($gp)
+/* 0DFC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E00 */ jalr   $t9
 /* 0E04 */ nop
 /* 0E08 */ lw     $gp, 0x28($sp)
@@ -1037,7 +1037,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0E14 */ lb     $t0, %lo(bss_20)($t0)
 /* 0E18 */ bne    $t0, $at, .LE3C
 /* 0E1C */ nop
-/* 0E20 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E20 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E24 */ addiu  $a0, $zero, 0x268
 /* 0E28 */ addiu  $a1, $zero, 0x1
 /* 0E2C */ jalr   $t9
@@ -1045,7 +1045,7 @@ glabel DIM_BossTonsil_func_AE4
 /* 0E34 */ b      .LE54
 /* 0E38 */ lw     $gp, 0x28($sp)
 .LE3C:
-/* 0E3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0E3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E40 */ addiu  $a0, $zero, 0x311
 /* 0E44 */ addiu  $a1, $zero, 0x1
 /* 0E48 */ jalr   $t9
@@ -1144,14 +1144,14 @@ glabel DIM_BossTonsil_func_EC8
 /* 0FA4 */ nop
 /* 0FA8 */ bc1fl  .L11E8
 /* 0FAC */ lw     $ra, 0x2C($sp)
-/* 0FB0 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0FB0 */ lw     $t9, GOT_objGetHit($gp)
 /* 0FB4 */ addiu  $a1, $sp, 0x4C
 /* 0FB8 */ addiu  $a2, $sp, 0x54
 /* 0FBC */ jalr   $t9
 /* 0FC0 */ addiu  $a3, $sp, 0x50
 /* 0FC4 */ beqz   $v0, .L11E4
 /* 0FC8 */ lw     $gp, 0x28($sp)
-/* 0FCC */ lw     $t9, GOT_func_80023914($gp)
+/* 0FCC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0FD0 */ sw     $v0, 0x58($sp)
 /* 0FD4 */ jalr   $t9
 /* 0FD8 */ nop
@@ -1235,7 +1235,7 @@ glabel DIM_BossTonsil_func_EC8
 /* 1110 */ nop
 /* 1114 */ lw     $gp, 0x28($sp)
 /* 1118 */ addiu  $a0, $zero, 0x20C
-/* 111C */ lw     $t9, GOT_func_80014670($gp)
+/* 111C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1120 */ lw     $a1, GOT_bss($gp)
 /* 1124 */ jalr   $t9
 /* 1128 */ lb     $a1, %lo(bss_20)($a1)
@@ -1281,7 +1281,7 @@ glabel DIM_BossTonsil_func_EC8
 /* 11BC */ lw     $gp, 0x28($sp)
 /* 11C0 */ sw     $zero, 0x3A8($s0)
 .L11C4:
-/* 11C4 */ lw     $t9, GOT_func_8003168C($gp)
+/* 11C4 */ lw     $t9, GOT_objSendMessage($gp)
 /* 11C8 */ lui    $a1, 0xE
 /* 11CC */ ori    $a1, $a1, 0x1
 /* 11D0 */ lw     $a0, 0x4C($sp)
@@ -1311,7 +1311,7 @@ glabel DIM_BossTonsil_func_11FC
 /* 1220 */ lb     $t7, 0x272($t6)
 /* 1224 */ beqz   $t7, .L124C
 /* 1228 */ nop
-/* 122C */ lw     $t9, GOT_func_80023D30($gp)
+/* 122C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1230 */ or     $a1, $zero, $zero
 /* 1234 */ addiu  $a2, $zero, 0x0
 /* 1238 */ jalr   $t9
@@ -1390,7 +1390,7 @@ glabel DIM_BossTonsil_func_126C
 /* 134C */ lw     $gp, 0x28($sp)
 .L1350:
 /* 1350 */ lw     $at, GOT_bss($gp)
-/* 1354 */ lw     $t9, GOT_func_80003B70($gp)
+/* 1354 */ lw     $t9, GOT_camSetShake($gp)
 /* 1358 */ lwc1   $f4, %lo(bss_14)($at)
 /* 135C */ lw     $at, GOT_bss($gp)
 /* 1360 */ swc1   $f4, %lo(bss_18)($at)
@@ -1399,7 +1399,7 @@ glabel DIM_BossTonsil_func_126C
 /* 136C */ jalr   $t9
 /* 1370 */ nop
 /* 1374 */ lw     $gp, 0x28($sp)
-/* 1378 */ lw     $t9, GOT_func_80023914($gp)
+/* 1378 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 137C */ jalr   $t9
 /* 1380 */ nop
 /* 1384 */ lw     $gp, 0x28($sp)
@@ -1433,7 +1433,7 @@ glabel DIM_BossTonsil_func_126C
 /* 13F0 */ lw     $a0, 0x40($sp)
 /* 13F4 */ beqz   $t0, .L14A4
 /* 13F8 */ nop
-/* 13FC */ lw     $t9, GOT_func_80023D30($gp)
+/* 13FC */ lw     $t9, GOT_objSetAnim($gp)
 /* 1400 */ addiu  $a1, $zero, 0x1
 /* 1404 */ addiu  $a2, $zero, 0x0
 /* 1408 */ jalr   $t9
@@ -1446,7 +1446,7 @@ glabel DIM_BossTonsil_func_126C
 /* 1420 */ lw     $a0, 0x40($sp)
 /* 1424 */ beqz   $t1, .L14A4
 /* 1428 */ nop
-/* 142C */ lw     $t9, GOT_func_80023D30($gp)
+/* 142C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1430 */ addiu  $a1, $zero, 0x3
 /* 1434 */ addiu  $a2, $zero, 0x0
 /* 1438 */ jalr   $t9
@@ -1459,7 +1459,7 @@ glabel DIM_BossTonsil_func_126C
 /* 1450 */ lw     $a0, 0x40($sp)
 /* 1454 */ beqz   $t2, .L14A4
 /* 1458 */ nop
-/* 145C */ lw     $t9, GOT_func_80023D30($gp)
+/* 145C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1460 */ addiu  $a1, $zero, 0x2
 /* 1464 */ addiu  $a2, $zero, 0x0
 /* 1468 */ jalr   $t9
@@ -1471,7 +1471,7 @@ glabel DIM_BossTonsil_func_126C
 /* 147C */ lb     $t3, 0x272($s0)
 /* 1480 */ beqz   $t3, .L14A4
 /* 1484 */ nop
-/* 1488 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1488 */ lw     $t9, GOT_objSetAnim($gp)
 /* 148C */ addiu  $a1, $zero, 0x4
 /* 1490 */ addiu  $a2, $zero, 0x0
 /* 1494 */ jalr   $t9

@@ -34,8 +34,11 @@ Two warnings:
 | Developer texts: 4, 14, 15, 93
 | [[Menus and Cheats]]
 |-
-| Five blank cheats
+| Five blank cheats; a cinema page that does not open
 | [[Menus and Cheats]]
+|-
+| Code for a GameCube controller
+| [[Star Fox Adventures Connection]]
 |-
 | Level select with entries for bosses that have no map
 | [[Menus and Cheats]]

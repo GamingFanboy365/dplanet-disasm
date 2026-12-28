@@ -20,22 +20,22 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_800239C0, 0x14
+got_import objMove, 0x14
 got_import D_8008C950, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import func_800267A4, 0x20
-got_import func_80035000, 0x24
-got_import func_80022338, 0x28
+got_import objDrawModel, 0x24
+got_import objDelete, 0x28
 got_import sqrtf, 0x2C
 got_import arctan2f, 0x30
-got_import func_8002674C, 0x34
-got_import func_80007EE0, 0x38
-got_import func_80008048, 0x3C
-got_import func_80007E2C, 0x40
+got_import objHitsOn, 0x34
+got_import voxWorldToCell, 0x38
+got_import voxLineOfSight, 0x3C
+got_import voxCellToWorld, 0x40
 got_import gDLL_partfx, 0x44
-got_import func_800233F4, 0x48
-got_import func_800213EC, 0x4C
-got_import func_800348A0, 0x50
+got_import objNewPlacement, 0x48
+got_import objCreate, 0x4C
+got_import objFindTexture, 0x50
 dll_gp_relocs
     .word DBbullet_setup
     .word DBbullet_control
@@ -162,7 +162,7 @@ glabel DBbullet_control
 /* 017C */ lwc1   $f8, 0x28($s0)
 /* 0180 */ lwc1   $f0, 0x0($at)
 /* 0184 */ lwc1   $f16, 0x2C($s0)
-/* 0188 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0188 */ lw     $t9, GOT_objMove($gp)
 /* 018C */ mul.s  $f6, $f4, $f0
 /* 0190 */ sw     $t0, 0x34($sp)
 /* 0194 */ or     $a0, $s0, $zero
@@ -278,7 +278,7 @@ glabel DBbullet_print
 /* 0324 */ lui    $at, 0x3F80
 /* 0328 */ beql   $t7, $zero, .L34C
 /* 032C */ lw     $ra, 0x24($sp)
-/* 0330 */ lw     $t9, GOT_func_80035000($gp)
+/* 0330 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0334 */ mtc1   $at, $f18
 /* 0338 */ sw     $t8, 0x10($sp)
 /* 033C */ jalr   $t9
@@ -303,7 +303,7 @@ glabel DBbullet_free
 /* 0378 */ lw     $a0, 0x0($v0)
 /* 037C */ beql   $a0, $zero, .L398
 /* 0380 */ lw     $ra, 0x1C($sp)
-/* 0384 */ lw     $t9, GOT_func_80022338($gp)
+/* 0384 */ lw     $t9, GOT_objDelete($gp)
 /* 0388 */ jalr   $t9
 /* 038C */ nop
 /* 0390 */ lw     $gp, 0x18($sp)
@@ -430,7 +430,7 @@ glabel DBbullet_func_3E0
 /* 0538 */ negu   $t6, $v0
 /* 053C */ sh     $t6, 0x2($s0)
 /* 0540 */ sh     $zero, 0x4($s0)
-/* 0544 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0544 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0548 */ or     $a0, $s0, $zero
 /* 054C */ jalr   $t9
 /* 0550 */ nop
@@ -440,7 +440,7 @@ glabel DBbullet_func_3E0
 /* 0560 */ sb     $t7, 0x8($s1)
 /* 0564 */ mtc1   $at, $f0
 /* 0568 */ lwc1   $f10, 0x24($s0)
-/* 056C */ lw     $t9, GOT_func_80007EE0($gp)
+/* 056C */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 0570 */ addiu  $a0, $s0, 0xC
 /* 0574 */ mul.s  $f6, $f10, $f0
 /* 0578 */ addiu  $a1, $sp, 0x4C
@@ -467,20 +467,20 @@ glabel DBbullet_func_3E0
 /* 05CC */ lw     $gp, 0x28($sp)
 /* 05D0 */ addiu  $a0, $sp, 0x54
 /* 05D4 */ addiu  $a1, $sp, 0x44
-/* 05D8 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 05D8 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 05DC */ jalr   $t9
 /* 05E0 */ nop
 /* 05E4 */ lw     $gp, 0x28($sp)
 /* 05E8 */ addiu  $a0, $sp, 0x4C
 /* 05EC */ addiu  $a1, $sp, 0x44
-/* 05F0 */ lw     $t9, GOT_func_80008048($gp)
+/* 05F0 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 05F4 */ addiu  $a2, $sp, 0x3C
 /* 05F8 */ or     $a3, $zero, $zero
 /* 05FC */ jalr   $t9
 /* 0600 */ sw     $zero, 0x10($sp)
 /* 0604 */ bnez   $v0, .L68C
 /* 0608 */ lw     $gp, 0x28($sp)
-/* 060C */ lw     $t9, GOT_func_80007E2C($gp)
+/* 060C */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 0610 */ addiu  $a0, $sp, 0x54
 /* 0614 */ addiu  $a1, $sp, 0x3C
 /* 0618 */ jalr   $t9
@@ -519,7 +519,7 @@ glabel DBbullet_func_3E0
 /* 0694 */ lw     $a0, 0x0($s1)
 /* 0698 */ beqz   $a0, .L6B4
 /* 069C */ nop
-/* 06A0 */ lw     $t9, GOT_func_80022338($gp)
+/* 06A0 */ lw     $t9, GOT_objDelete($gp)
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x28($sp)
@@ -568,7 +568,7 @@ glabel DBbullet_func_720
 /* 0744 */ ori    $t7, $t6, 0x1
 /* 0748 */ bnez   $t8, .L760
 /* 074C */ sb     $t7, 0x9($v0)
-/* 0750 */ lw     $t9, GOT_func_80022338($gp)
+/* 0750 */ lw     $t9, GOT_objDelete($gp)
 /* 0754 */ jalr   $t9
 /* 0758 */ nop
 /* 075C */ lw     $gp, 0x18($sp)
@@ -694,7 +694,7 @@ glabel DBbullet_func_794
 .L910:
 /* 0910 */ beql   $a0, $zero, .L930
 /* 0914 */ sb     $zero, 0x36($s3)
-/* 0918 */ lw     $t9, GOT_func_80022338($gp)
+/* 0918 */ lw     $t9, GOT_objDelete($gp)
 /* 091C */ jalr   $t9
 /* 0920 */ nop
 /* 0924 */ lw     $gp, 0x30($sp)
@@ -722,7 +722,7 @@ glabel DBbullet_func_954
 /* 096C */ sw     $ra, 0x24($sp)
 /* 0970 */ sw     $gp, 0x20($sp)
 /* 0974 */ sw     $a1, 0x2C($sp)
-/* 0978 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0978 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 097C */ addiu  $a0, $zero, 0x28
 /* 0980 */ addiu  $a1, $zero, 0x263
 /* 0984 */ jalr   $t9
@@ -746,7 +746,7 @@ glabel DBbullet_func_954
 /* 09CC */ lw     $t9, 0x30($s0)
 /* 09D0 */ lb     $a2, 0xAC($s0)
 /* 09D4 */ sw     $t9, 0x10($sp)
-/* 09D8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 09D8 */ lw     $t9, GOT_objCreate($gp)
 /* 09DC */ jalr   $t9
 /* 09E0 */ nop
 /* 09E4 */ lw     $gp, 0x20($sp)
@@ -765,7 +765,7 @@ glabel DBbullet_func_9FC
 /* 0A10 */ sw     $gp, 0x18($sp)
 /* 0A14 */ sw     $a2, 0x28($sp)
 /* 0A18 */ sw     $a3, 0x2C($sp)
-/* 0A1C */ lw     $t9, GOT_func_800348A0($gp)
+/* 0A1C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0A20 */ or     $a2, $zero, $zero
 /* 0A24 */ jalr   $t9
 /* 0A28 */ nop

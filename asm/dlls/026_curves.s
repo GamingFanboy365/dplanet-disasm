@@ -5,120 +5,120 @@
 dll_header 42, 1, 0
 dll_ctor   curves_ctor
 dll_dtor   curves_dtor
-dll_export curves_func_18  # 0
-dll_export curves_func_34  # 1
-dll_export curves_func_10C  # 2
-dll_export curves_func_1BC  # 3
-dll_export curves_func_1E4  # 4
-dll_export curves_func_3F00  # 5
-dll_export curves_func_39C  # 6
-dll_export curves_func_14F4  # 7
-dll_export curves_func_174C  # 8
-dll_export curves_func_17F4  # 9
+dll_export curvesClear  # 0
+dll_export curvesAdd  # 1
+dll_export curvesRemove  # 2
+dll_export curvesGetList  # 3
+dll_export curvesFindNearest  # 4
+dll_export curvesFindNearestVisible  # 5
+dll_export curvesFind  # 6
+dll_export curvesNearestPlace  # 7
+dll_export curvesObjectDistance  # 8
+dll_export curvesGroundDistance  # 9
 dll_export curves_func_14C8  # 10
-dll_export curves_func_1880  # 11
-dll_export curves_func_1924  # 12
-dll_export curves_func_19C8  # 13
-dll_export curves_func_1B90  # 14
-dll_export curves_func_218C  # 15
-dll_export curves_func_21FC  # 16
-dll_export curves_func_277C  # 17
-dll_export curves_func_291C  # 18
-dll_export curves_func_35AC  # 19
-dll_export curves_func_438  # 20
-dll_export curves_func_4F0  # 21
-dll_export curves_func_854  # 22
-dll_export curves_func_590  # 23
-dll_export curves_func_374C  # 24
-dll_export curves_func_3930  # 25
-dll_export curves_func_A34  # 26
-dll_export curves_func_B8C  # 27
-dll_export curves_func_D8C  # 28
-dll_export curves_func_E40  # 29
-dll_export curves_func_2C20  # 30
-dll_export curves_func_3018  # 31
-dll_export curves_func_31E0  # 32
-dll_export curves_func_32D8  # 33
-dll_export curves_func_4288  # 34
-dll_export curves_func_4704  # 35
-dll_export curves_func_4CB4  # 36
-dll_export curves_func_4FA8  # 37
-dll_export curves_func_50E4  # 38
-dll_export curves_func_5698  # 39
-dll_export curves_func_577C  # 40
-dll_export curves_func_5860  # 41
+dll_export curvesIsStart  # 11
+dll_export curvesIsEnd  # 12
+dll_export curvesGetLinkOfType  # 13
+dll_export curvesFindRouteToType  # 14
+dll_export curvesFindTag  # 15
+dll_export curvesFindRouteToTag  # 16
+dll_export curvesFindNearestObject  # 17
+dll_export curvesIsInsideLoop  # 18
+dll_export curvesFindLoop  # 19
+dll_export curvesGetNext  # 20
+dll_export curvesGetLinks  # 21
+dll_export curvesFarthestLink  # 22
+dll_export curvesGetPrevious  # 23
+dll_export curvesNearestLink  # 24
+dll_export curvesFindRouteToMarked  # 25
+dll_export curvesGetNeighbours  # 26
+dll_export curvesGetPositions  # 27
+dll_export curvesCountPoints  # 28
+dll_export curvesMakeSpline  # 29
+dll_export curvesProject  # 30
+dll_export curvesFindPiece  # 31
+dll_export curvesLerp  # 32
+dll_export curvesDistanceAlong  # 33
+dll_export curvesMoveStart  # 34
+dll_export curvesMoveNext  # 35
+dll_export curvesMoveTurn  # 36
+dll_export curvesMoveSetNext  # 37
+dll_export curvesMoveNextChoice  # 38
+dll_export curvesGetNextChoice  # 39
+dll_export curvesGetPreviousChoice  # 40
+dll_export curvesMoveStartAt  # 41
 dll_header_end
 
 dll_got
 got_import sqrtf, 0x10
 got_import mathRnd, 0x14
-got_func   curves_func_39C, 0x18
-got_func   curves_func_1924, 0x1C
-got_func   curves_func_438, 0x20
+got_func   curvesFind, 0x18
+got_func   curvesIsEnd, 0x1C
+got_func   curvesGetNext, 0x20
 got_import sinCosF_A, 0x24
 got_import sinCosF_B, 0x28
-got_func   curves_func_1880, 0x2C
-got_func   curves_func_590, 0x30
-got_import func_80021150, 0x34
-got_func   curves_func_A34, 0x38
-got_func   curves_func_2C20, 0x3C
-got_func   curves_func_291C, 0x40
-got_import func_80007EE0, 0x44
-got_import func_80008048, 0x48
-got_import func_80059C40, 0x4C
-got_func   curves_func_3F00, 0x50
-got_func   curves_func_4704, 0x54
-got_import func_80004C5C, 0x58
-got_import func_80004CE8, 0x5C
-got_import func_80005094, 0x60
+got_func   curvesIsStart, 0x2C
+got_func   curvesGetPrevious, 0x30
+got_import objGetList, 0x34
+got_func   curvesGetNeighbours, 0x38
+got_func   curvesProject, 0x3C
+got_func   curvesIsInsideLoop, 0x40
+got_import voxWorldToCell, 0x44
+got_import voxLineOfSight, 0x48
+got_import hitLinesMove, 0x4C
+got_func   curvesFindNearestVisible, 0x50
+got_func   curvesMoveNext, 0x54
+got_import curveEvalHermite, 0x58
+got_import curveCoefHermite, 0x5C
+got_import curveMoveInit, 0x60
 got_import memcpy, 0x64
-got_import func_8000523C, 0x68
-got_import func_800053B0, 0x6C
-got_func   curves_func_577C, 0x70
-got_func   curves_func_5698, 0x74
+got_import curveMoveMeasure, 0x68
+got_import curveMoveAdvance, 0x6C
+got_func   curvesGetPreviousChoice, 0x70
+got_func   curvesGetNextChoice, 0x74
 dll_gp_relocs
-    .word curves_func_18
-    .word curves_func_34
-    .word curves_func_10C
-    .word curves_func_1BC
-    .word curves_func_1E4
-    .word curves_func_39C
-    .word curves_func_438
-    .word curves_func_590
-    .word curves_func_648
-    .word curves_func_854
-    .word curves_func_A34
-    .word curves_func_B8C
-    .word curves_func_D8C
-    .word curves_func_E40
-    .word curves_func_1420
+    .word curvesClear
+    .word curvesAdd
+    .word curvesRemove
+    .word curvesGetList
+    .word curvesFindNearest
+    .word curvesFind
+    .word curvesGetNext
+    .word curvesGetPrevious
+    .word curvesSegmentDistance
+    .word curvesFarthestLink
+    .word curvesGetNeighbours
+    .word curvesGetPositions
+    .word curvesCountPoints
+    .word curvesMakeSpline
+    .word curvesFindIndex
     .word curves_func_14C8
-    .word curves_func_14F4
-    .word curves_func_174C
-    .word curves_func_17F4
-    .word curves_func_19C8
-    .word curves_func_1B90
-    .word curves_func_218C
-    .word curves_func_21FC
-    .word curves_func_277C
-    .word curves_func_291C
-    .word curves_func_2AE8
-    .word curves_func_2C20
-    .word curves_func_3018
-    .word curves_func_31E0
-    .word curves_func_32D8
-    .word curves_func_35AC
-    .word curves_func_374C
-    .word curves_func_3930
-    .word curves_func_3F00
-    .word curves_func_4288
-    .word curves_func_4704
-    .word curves_func_4CB4
-    .word curves_func_4FA8
-    .word curves_func_50E4
-    .word curves_func_5698
-    .word curves_func_577C
-    .word curves_func_5860
+    .word curvesNearestPlace
+    .word curvesObjectDistance
+    .word curvesGroundDistance
+    .word curvesGetLinkOfType
+    .word curvesFindRouteToType
+    .word curvesFindTag
+    .word curvesFindRouteToTag
+    .word curvesFindNearestObject
+    .word curvesIsInsideLoop
+    .word curvesCrossesRay
+    .word curvesProject
+    .word curvesFindPiece
+    .word curvesLerp
+    .word curvesDistanceAlong
+    .word curvesFindLoop
+    .word curvesNearestLink
+    .word curvesFindRouteToMarked
+    .word curvesFindNearestVisible
+    .word curvesMoveStart
+    .word curvesMoveNext
+    .word curvesMoveTurn
+    .word curvesMoveSetNext
+    .word curvesMoveNextChoice
+    .word curvesGetNextChoice
+    .word curvesGetPreviousChoice
+    .word curvesMoveStartAt
 dll_data_relocs
 dll_got_end
 
@@ -134,8 +134,9 @@ glabel curves_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Empties the list.
 # export 0
-glabel curves_func_18
+glabel curvesClear
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -144,8 +145,9 @@ glabel curves_func_18
 /* 002C */ jr     $ra
 /* 0030 */ nop
 
+# Puts a curve point into the list, sorted by its number.
 # export 1
-glabel curves_func_34
+glabel curvesAdd
 /* 0034 */ lui    $gp, 0x0
 /* 0038 */ ori    $gp, $gp, 0x0
 /* 003C */ nop
@@ -206,8 +208,9 @@ glabel curves_func_34
 /* 0104 */ jr     $ra
 /* 0108 */ nop
 
+# Takes a curve point out of the list.
 # export 2
-glabel curves_func_10C
+glabel curvesRemove
 /* 010C */ lui    $gp, 0x0
 /* 0110 */ ori    $gp, $gp, 0x0
 /* 0114 */ nop
@@ -258,8 +261,9 @@ glabel curves_func_10C
 /* 01B4 */ jr     $ra
 /* 01B8 */ nop
 
+# Returns the list and the number of points.
 # export 3
-glabel curves_func_1BC
+glabel curvesGetList
 /* 01BC */ lui    $gp, 0x0
 /* 01C0 */ ori    $gp, $gp, 0x0
 /* 01C4 */ nop
@@ -271,8 +275,9 @@ glabel curves_func_1BC
 /* 01DC */ jr     $ra
 /* 01E0 */ nop
 
+# Nearest curve point of some types, with preference for one kind.
 # export 4
-glabel curves_func_1E4
+glabel curvesFindNearest
 /* 01E4 */ lui    $gp, 0x0
 /* 01E8 */ ori    $gp, $gp, 0x0
 /* 01EC */ nop
@@ -394,8 +399,9 @@ glabel curves_func_1E4
 /* 0394 */ jr     $ra
 /* 0398 */ addiu  $sp, $sp, 0x68
 
+# Finds a curve point by its number (binary search).
 # export 6
-glabel curves_func_39C
+glabel curvesFind
 /* 039C */ lui    $gp, 0x0
 /* 03A0 */ ori    $gp, $gp, 0x0
 /* 03A4 */ nop
@@ -442,8 +448,9 @@ glabel curves_func_39C
 /* 0430 */ jr     $ra
 /* 0434 */ nop
 
+# Number of a random point linked forwards.
 # export 20
-glabel curves_func_438
+glabel curvesGetNext
 /* 0438 */ lui    $gp, 0x0
 /* 043C */ ori    $gp, $gp, 0x0
 /* 0440 */ nop
@@ -495,8 +502,9 @@ glabel curves_func_438
 /* 04E8 */ jr     $ra
 /* 04EC */ nop
 
+# Lists the linked points except one.
 # export 21
-glabel curves_func_4F0
+glabel curvesGetLinks
 /* 04F0 */ lw     $v0, 0x1C($a0)
 /* 04F4 */ or     $v1, $zero, $zero
 /* 04F8 */ or     $a3, $a0, $zero
@@ -544,8 +552,9 @@ glabel curves_func_4F0
 /* 0588 */ jr     $ra
 /* 058C */ nop
 
+# Number of a random point linked backwards.
 # export 23
-glabel curves_func_590
+glabel curvesGetPrevious
 /* 0590 */ lui    $gp, 0x0
 /* 0594 */ ori    $gp, $gp, 0x0
 /* 0598 */ nop
@@ -597,7 +606,8 @@ glabel curves_func_590
 /* 0640 */ jr     $ra
 /* 0644 */ nop
 
-glabel curves_func_648
+# Squared distance of a place to a line between two points, and the nearest place on it.
+glabel curvesSegmentDistance
 /* 0648 */ lui    $gp, 0x0
 /* 064C */ ori    $gp, $gp, 0x0
 /* 0650 */ nop
@@ -736,8 +746,9 @@ glabel curves_func_648
 /* 084C */ jr     $ra
 /* 0850 */ addiu  $sp, $sp, 0x70
 
+# Of the links of a point, the one whose line is farthest from a place.
 # export 22
-glabel curves_func_854
+glabel curvesFarthestLink
 /* 0854 */ lui    $gp, 0x0
 /* 0858 */ ori    $gp, $gp, 0x0
 /* 085C */ nop
@@ -784,7 +795,7 @@ glabel curves_func_854
 /* 08FC */ lw     $a0, 0x1C($s0)
 /* 0900 */ bltzl  $a0, .L9BC
 /* 0904 */ addiu  $s1, $s1, 0x4
-/* 0908 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 0908 */ lw     $t9, GOT_curvesFind($gp)
 /* 090C */ jalr   $t9
 /* 0910 */ nop
 /* 0914 */ beqz   $v0, .L9B8
@@ -798,7 +809,7 @@ glabel curves_func_854
 /* 0934 */ xor    $s2, $s4, $t8
 /* 0938 */ swc1   $f18, 0x7C($sp)
 /* 093C */ lwc1   $f4, 0x10($v0)
-/* 0940 */ addiu  $t9, $t9, %lo(curves_func_648)
+/* 0940 */ addiu  $t9, $t9, %lo(curvesSegmentDistance)
 /* 0944 */ sltiu  $s2, $s2, 0x1
 /* 0948 */ mov.s  $f12, $f20
 /* 094C */ mov.s  $f14, $f22
@@ -864,8 +875,9 @@ glabel curves_func_854
 /* 0A2C */ jr     $ra
 /* 0A30 */ addiu  $sp, $sp, 0xB8
 
+# Numbers of the points before, at and after, and one more after.
 # export 26
-glabel curves_func_A34
+glabel curvesGetNeighbours
 /* 0A34 */ lui    $gp, 0x0
 /* 0A38 */ ori    $gp, $gp, 0x0
 /* 0A3C */ nop
@@ -910,7 +922,7 @@ glabel curves_func_A34
 /* 0AC8 */ lw     $a0, 0x8($a2)
 /* 0ACC */ bltzl  $a0, .LB7C
 /* 0AD0 */ lw     $ra, 0x1C($sp)
-/* 0AD4 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 0AD4 */ lw     $t9, GOT_curvesFind($gp)
 /* 0AD8 */ sw     $a2, 0x24($sp)
 /* 0ADC */ jalr   $t9
 /* 0AE0 */ nop
@@ -962,8 +974,9 @@ glabel curves_func_A34
 /* 0B84 */ jr     $ra
 /* 0B88 */ nop
 
+# Positions of four points; a missing end is worked out from the others.
 # export 27
-glabel curves_func_B8C
+glabel curvesGetPositions
 /* 0B8C */ lui    $gp, 0x0
 /* 0B90 */ ori    $gp, $gp, 0x0
 /* 0B94 */ nop
@@ -987,7 +1000,7 @@ glabel curves_func_B8C
 /* 0BDC */ addiu  $s1, $sp, 0x50
 /* 0BE0 */ addiu  $s7, $sp, 0x60
 .LBE4:
-/* 0BE4 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 0BE4 */ lw     $t9, GOT_curvesFind($gp)
 /* 0BE8 */ lw     $a0, 0x0($s2)
 /* 0BEC */ jalr   $t9
 /* 0BF0 */ nop
@@ -1102,8 +1115,9 @@ glabel curves_func_B8C
 /* 0D84 */ jr     $ra
 /* 0D88 */ addiu  $sp, $sp, 0x68
 
+# Counts the points up to the end of a line.
 # export 28
-glabel curves_func_D8C
+glabel curvesCountPoints
 /* 0D8C */ lui    $gp, 0x0
 /* 0D90 */ ori    $gp, $gp, 0x0
 /* 0D94 */ nop
@@ -1115,21 +1129,21 @@ glabel curves_func_D8C
 /* 0DAC */ sw     $s1, 0x1C($sp)
 /* 0DB0 */ beqz   $s0, .LE28
 /* 0DB4 */ addiu  $s1, $zero, 0x1
-/* 0DB8 */ lw     $t9, GOT_curves_func_1924($gp)
+/* 0DB8 */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 0DBC */ or     $a0, $s0, $zero
 /* 0DC0 */ jalr   $t9
 /* 0DC4 */ nop
 /* 0DC8 */ bnez   $v0, .LE28
 /* 0DCC */ lw     $gp, 0x20($sp)
 .LDD0:
-/* 0DD0 */ lw     $t9, GOT_curves_func_438($gp)
+/* 0DD0 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 0DD4 */ or     $a0, $s0, $zero
 /* 0DD8 */ or     $a1, $zero, $zero
 /* 0DDC */ jalr   $t9
 /* 0DE0 */ nop
 /* 0DE4 */ lw     $gp, 0x20($sp)
 /* 0DE8 */ or     $a0, $v0, $zero
-/* 0DEC */ lw     $t9, GOT_curves_func_39C($gp)
+/* 0DEC */ lw     $t9, GOT_curvesFind($gp)
 /* 0DF0 */ jalr   $t9
 /* 0DF4 */ nop
 /* 0DF8 */ lw     $gp, 0x20($sp)
@@ -1139,7 +1153,7 @@ glabel curves_func_D8C
 .LE08:
 /* 0E08 */ beql   $v0, $zero, .LE2C
 /* 0E0C */ or     $v0, $s1, $zero
-/* 0E10 */ lw     $t9, GOT_curves_func_1924($gp)
+/* 0E10 */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 0E14 */ or     $a0, $s0, $zero
 /* 0E18 */ jalr   $t9
 /* 0E1C */ nop
@@ -1154,8 +1168,9 @@ glabel curves_func_D8C
 /* 0E38 */ jr     $ra
 /* 0E3C */ addiu  $sp, $sp, 0x28
 
+# Fills arrays with positions and directions of all pieces of a line.
 # export 29
-glabel curves_func_E40
+glabel curvesMakeSpline
 /* 0E40 */ lui    $gp, 0x0
 /* 0E44 */ ori    $gp, $gp, 0x0
 /* 0E48 */ nop
@@ -1176,7 +1191,7 @@ glabel curves_func_E40
 /* 0E84 */ sw     $s0, 0x1C($sp)
 /* 0E88 */ sdc1   $f20, 0x10($sp)
 /* 0E8C */ sw     $a3, 0x54($sp)
-/* 0E90 */ lw     $t9, GOT_curves_func_1924($gp)
+/* 0E90 */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 0E94 */ or     $a0, $s4, $zero
 /* 0E98 */ jalr   $t9
 /* 0E9C */ nop
@@ -1191,7 +1206,7 @@ glabel curves_func_E40
 /* 0EB8 */ or     $s5, $zero, $zero
 /* 0EBC */ beql   $s4, $zero, .L13EC
 /* 0EC0 */ or     $v0, $s5, $zero
-/* 0EC4 */ lw     $t9, GOT_curves_func_1924($gp)
+/* 0EC4 */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 0EC8 */ or     $a0, $s4, $zero
 /* 0ECC */ jalr   $t9
 /* 0ED0 */ nop
@@ -1199,14 +1214,14 @@ glabel curves_func_E40
 /* 0ED8 */ lw     $gp, 0x3C($sp)
 /* 0EDC */ lw     $s6, 0x58($sp)
 .LEE0:
-/* 0EE0 */ lw     $t9, GOT_curves_func_438($gp)
+/* 0EE0 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 0EE4 */ or     $a0, $s4, $zero
 /* 0EE8 */ or     $a1, $zero, $zero
 /* 0EEC */ jalr   $t9
 /* 0EF0 */ nop
 /* 0EF4 */ lw     $gp, 0x3C($sp)
 /* 0EF8 */ or     $a0, $v0, $zero
-/* 0EFC */ lw     $t9, GOT_curves_func_39C($gp)
+/* 0EFC */ lw     $t9, GOT_curvesFind($gp)
 /* 0F00 */ jalr   $t9
 /* 0F04 */ nop
 /* 0F08 */ lw     $gp, 0x3C($sp)
@@ -1356,7 +1371,7 @@ glabel curves_func_E40
 .L112C:
 /* 112C */ beqz   $s3, .L13E8
 /* 1130 */ or     $s4, $s3, $zero
-/* 1134 */ lw     $t9, GOT_curves_func_1924($gp)
+/* 1134 */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 1138 */ or     $a0, $s3, $zero
 /* 113C */ jalr   $t9
 /* 1140 */ nop
@@ -1367,7 +1382,7 @@ glabel curves_func_E40
 .L1154:
 /* 1154 */ beql   $s4, $zero, .L13EC
 /* 1158 */ or     $v0, $s5, $zero
-/* 115C */ lw     $t9, GOT_curves_func_1880($gp)
+/* 115C */ lw     $t9, GOT_curvesIsStart($gp)
 /* 1160 */ or     $a0, $s4, $zero
 /* 1164 */ jalr   $t9
 /* 1168 */ nop
@@ -1375,14 +1390,14 @@ glabel curves_func_E40
 /* 1170 */ lw     $gp, 0x3C($sp)
 /* 1174 */ lw     $s6, 0x58($sp)
 .L1178:
-/* 1178 */ lw     $t9, GOT_curves_func_590($gp)
+/* 1178 */ lw     $t9, GOT_curvesGetPrevious($gp)
 /* 117C */ or     $a0, $s4, $zero
 /* 1180 */ or     $a1, $zero, $zero
 /* 1184 */ jalr   $t9
 /* 1188 */ nop
 /* 118C */ lw     $gp, 0x3C($sp)
 /* 1190 */ or     $a0, $v0, $zero
-/* 1194 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 1194 */ lw     $t9, GOT_curvesFind($gp)
 /* 1198 */ jalr   $t9
 /* 119C */ nop
 /* 11A0 */ lw     $gp, 0x3C($sp)
@@ -1533,7 +1548,7 @@ glabel curves_func_E40
 .L13C8:
 /* 13C8 */ beqz   $s3, .L13E8
 /* 13CC */ or     $s4, $s3, $zero
-/* 13D0 */ lw     $t9, GOT_curves_func_1880($gp)
+/* 13D0 */ lw     $t9, GOT_curvesIsStart($gp)
 /* 13D4 */ or     $a0, $s3, $zero
 /* 13D8 */ jalr   $t9
 /* 13DC */ nop
@@ -1556,7 +1571,8 @@ glabel curves_func_E40
 /* 1418 */ jr     $ra
 /* 141C */ addiu  $sp, $sp, 0x48
 
-glabel curves_func_1420
+# As curvesFind, and gives the place in the list.
+glabel curvesFindIndex
 /* 1420 */ lui    $gp, 0x0
 /* 1424 */ ori    $gp, $gp, 0x0
 /* 1428 */ nop
@@ -1620,8 +1636,9 @@ glabel curves_func_14C8
 /* 14EC */ jr     $ra
 /* 14F0 */ nop
 
+# Nearest place on all lines of a type and kind.
 # export 7
-glabel curves_func_14F4
+glabel curvesNearestPlace
 /* 14F4 */ lui    $gp, 0x0
 /* 14F8 */ ori    $gp, $gp, 0x0
 /* 14FC */ nop
@@ -1694,7 +1711,7 @@ glabel curves_func_14F4
 /* 1600 */ and    $t5, $t2, $t4
 /* 1604 */ bnel   $t5, $zero, .L16D0
 /* 1608 */ addiu  $s1, $s1, 0x1
-/* 160C */ lw     $t9, GOT_curves_func_39C($gp)
+/* 160C */ lw     $t9, GOT_curvesFind($gp)
 /* 1610 */ sll    $t6, $s1, 2
 /* 1614 */ addu   $t7, $s2, $t6
 /* 1618 */ jalr   $t9
@@ -1707,7 +1724,7 @@ glabel curves_func_14F4
 /* 1634 */ mfc1   $a2, $f28
 /* 1638 */ swc1   $f10, 0x88($sp)
 /* 163C */ lwc1   $f16, 0xC($v0)
-/* 1640 */ addiu  $t9, $t9, %lo(curves_func_648)
+/* 1640 */ addiu  $t9, $t9, %lo(curvesSegmentDistance)
 /* 1644 */ mov.s  $f12, $f24
 /* 1648 */ swc1   $f16, 0x8C($sp)
 /* 164C */ lwc1   $f18, 0x10($v0)
@@ -1781,8 +1798,9 @@ glabel curves_func_14F4
 /* 1744 */ jr     $ra
 /* 1748 */ addiu  $sp, $sp, 0xB8
 
+# Distance of an object to a point, or -1.
 # export 8
-glabel curves_func_174C
+glabel curvesObjectDistance
 /* 174C */ lui    $gp, 0x0
 /* 1750 */ ori    $gp, $gp, 0x0
 /* 1754 */ nop
@@ -1790,7 +1808,7 @@ glabel curves_func_174C
 /* 175C */ sw     $ra, 0x1C($sp)
 /* 1760 */ sw     $gp, 0x18($sp)
 /* 1764 */ or     $a2, $a0, $zero
-/* 1768 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 1768 */ lw     $t9, GOT_curvesFind($gp)
 /* 176C */ or     $a0, $a1, $zero
 /* 1770 */ sw     $a2, 0x20($sp)
 /* 1774 */ jalr   $t9
@@ -1829,8 +1847,9 @@ glabel curves_func_174C
 /* 17EC */ jr     $ra
 /* 17F0 */ nop
 
+# Distance on the ground of a place to a point, or -1.
 # export 9
-glabel curves_func_17F4
+glabel curvesGroundDistance
 /* 17F4 */ lui    $gp, 0x0
 /* 17F8 */ ori    $gp, $gp, 0x0
 /* 17FC */ nop
@@ -1839,7 +1858,7 @@ glabel curves_func_17F4
 /* 1808 */ sw     $gp, 0x18($sp)
 /* 180C */ swc1   $f12, 0x20($sp)
 /* 1810 */ swc1   $f14, 0x24($sp)
-/* 1814 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 1814 */ lw     $t9, GOT_curvesFind($gp)
 /* 1818 */ or     $a0, $a2, $zero
 /* 181C */ jalr   $t9
 /* 1820 */ nop
@@ -1869,8 +1888,9 @@ glabel curves_func_17F4
 /* 1878 */ jr     $ra
 /* 187C */ nop
 
+# Has the point no link backwards?
 # export 11
-glabel curves_func_1880
+glabel curvesIsStart
 /* 1880 */ lw     $t6, 0x1C($a0)
 /* 1884 */ addiu  $v1, $zero, -0x1
 /* 1888 */ or     $v0, $a0, $zero
@@ -1917,8 +1937,9 @@ glabel curves_func_1880
 /* 191C */ jr     $ra
 /* 1920 */ nop
 
+# Has the point no link forwards?
 # export 12
-glabel curves_func_1924
+glabel curvesIsEnd
 /* 1924 */ lw     $t6, 0x1C($a0)
 /* 1928 */ addiu  $v1, $zero, -0x1
 /* 192C */ or     $v0, $a0, $zero
@@ -1965,8 +1986,9 @@ glabel curves_func_1924
 /* 19C0 */ jr     $ra
 /* 19C4 */ nop
 
+# Random linked point of some types, but not the one before if there is a choice.
 # export 13
-glabel curves_func_19C8
+glabel curvesGetLinkOfType
 /* 19C8 */ lui    $gp, 0x0
 /* 19CC */ ori    $gp, $gp, 0x0
 /* 19D0 */ nop
@@ -1998,7 +2020,7 @@ glabel curves_func_19C8
 /* 1A30 */ lw     $a0, 0x1C($s3)
 /* 1A34 */ bltzl  $a0, .L1A98
 /* 1A38 */ addiu  $s6, $s6, 0x4
-/* 1A3C */ lw     $t9, GOT_curves_func_39C($gp)
+/* 1A3C */ lw     $t9, GOT_curvesFind($gp)
 /* 1A40 */ or     $s0, $zero, $zero
 /* 1A44 */ jalr   $t9
 /* 1A48 */ nop
@@ -2096,8 +2118,9 @@ glabel curves_func_19C8
 /* 1B88 */ jr     $ra
 /* 1B8C */ addiu  $sp, $sp, 0x70
 
+# Searches through the links for a type and kind; gives the first link of the shortest way.
 # export 14
-glabel curves_func_1B90
+glabel curvesFindRouteToType
 /* 1B90 */ lui    $gp, 0x0
 /* 1B94 */ ori    $gp, $gp, 0x0
 /* 1B98 */ nop
@@ -2126,7 +2149,7 @@ glabel curves_func_1B90
 /* 1BF0 */ lw     $t9, GOT_text($gp)
 /* 1BF4 */ lw     $a0, 0x14($s0)
 /* 1BF8 */ sw     $s0, 0x728($sp)
-/* 1BFC */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 1BFC */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 1C00 */ jalr   $t9
 /* 1C04 */ addiu  $a1, $sp, 0x6F0
 /* 1C08 */ lw     $gp, 0x3C($sp)
@@ -2158,7 +2181,7 @@ glabel curves_func_1B90
 /* 1C68 */ addu   $t8, $s7, $t7
 /* 1C6C */ sb     $s6, 0x0($t8)
 /* 1C70 */ lw     $a0, 0x1C($a2)
-/* 1C74 */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 1C74 */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 1C78 */ sw     $t0, 0x70($sp)
 /* 1C7C */ jalr   $t9
 /* 1C80 */ sw     $a2, 0x6C($sp)
@@ -2233,7 +2256,7 @@ glabel curves_func_1B90
 /* 1D84 */ addiu  $s2, $s2, 0x4
 /* 1D88 */ lw     $t9, GOT_text($gp)
 /* 1D8C */ or     $a1, $fp, $zero
-/* 1D90 */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 1D90 */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 1D94 */ jalr   $t9
 /* 1D98 */ nop
 /* 1D9C */ beqz   $v0, .L1F14
@@ -2518,8 +2541,9 @@ glabel curves_func_1B90
 /* 2184 */ jr     $ra
 /* 2188 */ addiu  $sp, $sp, 0x728
 
+# Number of the point of type 0x15 with a value.
 # export 15
-glabel curves_func_218C
+glabel curvesFindTag
 /* 218C */ lui    $gp, 0x0
 /* 2190 */ ori    $gp, $gp, 0x0
 /* 2194 */ nop
@@ -2552,8 +2576,9 @@ glabel curves_func_218C
 /* 21F4 */ jr     $ra
 /* 21F8 */ nop
 
+# The same with a type and one of the values 0x31-0x33.
 # export 16
-glabel curves_func_21FC
+glabel curvesFindRouteToTag
 /* 21FC */ lui    $gp, 0x0
 /* 2200 */ ori    $gp, $gp, 0x0
 /* 2204 */ nop
@@ -2575,7 +2600,7 @@ glabel curves_func_21FC
 /* 2244 */ sw     $a3, 0x73C($sp)
 /* 2248 */ lw     $t9, GOT_text($gp)
 /* 224C */ addiu  $a1, $sp, 0x6F8
-/* 2250 */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 2250 */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 2254 */ jalr   $t9
 /* 2258 */ nop
 /* 225C */ lw     $gp, 0x3C($sp)
@@ -2612,7 +2637,7 @@ glabel curves_func_21FC
 /* 22CC */ addu   $t8, $s6, $t7
 /* 22D0 */ sb     $s7, 0x0($t8)
 /* 22D4 */ lw     $a0, 0x1C($a2)
-/* 22D8 */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 22D8 */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 22DC */ sw     $a3, 0x72C($sp)
 /* 22E0 */ jalr   $t9
 /* 22E4 */ sw     $a2, 0x70($sp)
@@ -2703,7 +2728,7 @@ glabel curves_func_21FC
 /* 2424 */ addiu  $s2, $s2, 0x4
 /* 2428 */ lw     $t9, GOT_text($gp)
 /* 242C */ or     $a1, $fp, $zero
-/* 2430 */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 2430 */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 2434 */ jalr   $t9
 /* 2438 */ nop
 /* 243C */ beqz   $v0, .L25B4
@@ -2938,8 +2963,9 @@ glabel curves_func_21FC
 /* 2774 */ jr     $ra
 /* 2778 */ addiu  $sp, $sp, 0x730
 
+# Point number of the nearest object of group 0x2E made from a point of type 0x16.
 # export 17
-glabel curves_func_277C
+glabel curvesFindNearestObject
 /* 277C */ lui    $gp, 0x0
 /* 2780 */ ori    $gp, $gp, 0x0
 /* 2784 */ nop
@@ -2962,7 +2988,7 @@ glabel curves_func_277C
 /* 27C8 */ sdc1   $f30, 0x40($sp)
 /* 27CC */ sdc1   $f22, 0x20($sp)
 /* 27D0 */ sdc1   $f20, 0x18($sp)
-/* 27D4 */ lw     $t9, GOT_func_80021150($gp)
+/* 27D4 */ lw     $t9, GOT_objGetList($gp)
 /* 27D8 */ addiu  $a0, $sp, 0x90
 /* 27DC */ addiu  $a1, $sp, 0x8C
 /* 27E0 */ jalr   $t9
@@ -3050,8 +3076,9 @@ glabel curves_func_277C
 /* 2914 */ jr     $ra
 /* 2918 */ addiu  $sp, $sp, 0xA0
 
+# Is a place inside a closed line? Counts the crossings.
 # export 18
-glabel curves_func_291C
+glabel curvesIsInsideLoop
 /* 291C */ lui    $gp, 0x0
 /* 2920 */ ori    $gp, $gp, 0x0
 /* 2924 */ nop
@@ -3073,7 +3100,7 @@ glabel curves_func_291C
 /* 2964 */ sw     $s1, 0x40($sp)
 /* 2968 */ sw     $s0, 0x3C($sp)
 /* 296C */ sdc1   $f26, 0x30($sp)
-/* 2970 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 2970 */ lw     $t9, GOT_curvesFind($gp)
 /* 2974 */ or     $a0, $s6, $zero
 /* 2978 */ sw     $s6, 0x64($sp)
 /* 297C */ jalr   $t9
@@ -3112,7 +3139,7 @@ glabel curves_func_291C
 .L29F4:
 /* 29F4 */ beq    $s0, $s2, .L2A9C
 /* 29F8 */ nop
-/* 29FC */ lw     $t9, GOT_curves_func_39C($gp)
+/* 29FC */ lw     $t9, GOT_curvesFind($gp)
 /* 2A00 */ or     $a0, $s0, $zero
 /* 2A04 */ jalr   $t9
 /* 2A08 */ nop
@@ -3122,7 +3149,7 @@ glabel curves_func_291C
 /* 2A18 */ lw     $t9, GOT_text($gp)
 /* 2A1C */ mov.s  $f12, $f20
 /* 2A20 */ mov.s  $f14, $f22
-/* 2A24 */ addiu  $t9, $t9, %lo(curves_func_2AE8)
+/* 2A24 */ addiu  $t9, $t9, %lo(curvesCrossesRay)
 /* 2A28 */ or     $a3, $s1, $zero
 /* 2A2C */ sw     $v0, 0x10($sp)
 /* 2A30 */ jalr   $t9
@@ -3175,7 +3202,8 @@ glabel curves_func_291C
 /* 2AE0 */ jr     $ra
 /* 2AE4 */ addiu  $sp, $sp, 0x70
 
-glabel curves_func_2AE8
+# Does a piece of a line cross the ray from a place?
+glabel curvesCrossesRay
 /* 2AE8 */ lui    $gp, 0x0
 /* 2AEC */ ori    $gp, $gp, 0x0
 /* 2AF0 */ nop
@@ -3261,8 +3289,9 @@ glabel curves_func_2AE8
 /* 2C18 */ jr     $ra
 /* 2C1C */ addiu  $sp, $sp, 0x30
 
+# Part, side distance and height of a place against the piece between two points.
 # export 30
-glabel curves_func_2C20
+glabel curvesProject
 /* 2C20 */ lui    $gp, 0x0
 /* 2C24 */ ori    $gp, $gp, 0x0
 /* 2C28 */ nop
@@ -3280,7 +3309,7 @@ glabel curves_func_2C20
 /* 2C58 */ addiu  $s0, $sp, 0x58
 /* 2C5C */ addiu  $s2, $sp, 0x68
 .L2C60:
-/* 2C60 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 2C60 */ lw     $t9, GOT_curvesFind($gp)
 /* 2C64 */ lw     $a0, 0x0($s1)
 /* 2C68 */ jalr   $t9
 /* 2C6C */ nop
@@ -3529,8 +3558,9 @@ glabel curves_func_2C20
 /* 3010 */ jr     $ra
 /* 3014 */ addiu  $sp, $sp, 0x90
 
+# Goes along a line to the piece a place belongs to.
 # export 31
-glabel curves_func_3018
+glabel curvesFindPiece
 /* 3018 */ lui    $gp, 0x0
 /* 301C */ ori    $gp, $gp, 0x0
 /* 3020 */ nop
@@ -3552,7 +3582,7 @@ glabel curves_func_3018
 /* 3060 */ sdc1   $f22, 0x28($sp)
 /* 3064 */ sdc1   $f20, 0x20($sp)
 /* 3068 */ sw     $a3, 0x9C($sp)
-/* 306C */ lw     $t9, GOT_curves_func_1924($gp)
+/* 306C */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 3070 */ or     $a0, $s0, $zero
 /* 3074 */ jalr   $t9
 /* 3078 */ nop
@@ -3571,7 +3601,7 @@ glabel curves_func_3018
 /* 30AC */ addiu  $s2, $sp, 0x8C
 /* 30B0 */ addiu  $s1, $sp, 0x74
 .L30B4:
-/* 30B4 */ lw     $t9, GOT_curves_func_A34($gp)
+/* 30B4 */ lw     $t9, GOT_curvesGetNeighbours($gp)
 /* 30B8 */ or     $a0, $s0, $zero
 /* 30BC */ or     $a1, $s1, $zero
 /* 30C0 */ jalr   $t9
@@ -3579,7 +3609,7 @@ glabel curves_func_3018
 /* 30C8 */ lw     $gp, 0x68($sp)
 /* 30CC */ mfc1   $a1, $f28
 /* 30D0 */ mfc1   $a2, $f30
-/* 30D4 */ lw     $t9, GOT_curves_func_2C20($gp)
+/* 30D4 */ lw     $t9, GOT_curvesProject($gp)
 /* 30D8 */ or     $a0, $s1, $zero
 /* 30DC */ lw     $a3, 0x9C($sp)
 /* 30E0 */ sw     $s2, 0x10($sp)
@@ -3611,20 +3641,20 @@ glabel curves_func_3018
 /* 3148 */ b      .L31A8
 /* 314C */ swc1   $f4, 0x0($t6)
 .L3150:
-/* 3150 */ lw     $t9, GOT_curves_func_438($gp)
+/* 3150 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 3154 */ or     $a0, $s0, $zero
 /* 3158 */ or     $a1, $zero, $zero
 /* 315C */ jalr   $t9
 /* 3160 */ nop
 /* 3164 */ lw     $gp, 0x68($sp)
 /* 3168 */ or     $a0, $v0, $zero
-/* 316C */ lw     $t9, GOT_curves_func_39C($gp)
+/* 316C */ lw     $t9, GOT_curvesFind($gp)
 /* 3170 */ jalr   $t9
 /* 3174 */ nop
 /* 3178 */ lw     $gp, 0x68($sp)
 /* 317C */ or     $s0, $v0, $zero
 /* 3180 */ or     $a0, $v0, $zero
-/* 3184 */ lw     $t9, GOT_curves_func_1924($gp)
+/* 3184 */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 3188 */ jalr   $t9
 /* 318C */ nop
 /* 3190 */ beqz   $v0, .L30B4
@@ -3650,8 +3680,9 @@ glabel curves_func_3018
 /* 31D8 */ jr     $ra
 /* 31DC */ addiu  $sp, $sp, 0x90
 
+# Position between a point and the next.
 # export 32
-glabel curves_func_31E0
+glabel curvesLerp
 /* 31E0 */ lui    $gp, 0x0
 /* 31E4 */ ori    $gp, $gp, 0x0
 /* 31E8 */ nop
@@ -3663,14 +3694,14 @@ glabel curves_func_31E0
 /* 3200 */ sw     $a1, 0x24($sp)
 /* 3204 */ sw     $a2, 0x28($sp)
 /* 3208 */ sw     $a3, 0x2C($sp)
-/* 320C */ lw     $t9, GOT_curves_func_438($gp)
+/* 320C */ lw     $t9, GOT_curvesGetNext($gp)
 /* 3210 */ or     $a0, $s0, $zero
 /* 3214 */ or     $a1, $zero, $zero
 /* 3218 */ jalr   $t9
 /* 321C */ nop
 /* 3220 */ lw     $gp, 0x18($sp)
 /* 3224 */ or     $a0, $v0, $zero
-/* 3228 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 3228 */ lw     $t9, GOT_curvesFind($gp)
 /* 322C */ jalr   $t9
 /* 3230 */ nop
 /* 3234 */ bnez   $v0, .L3264
@@ -3717,8 +3748,9 @@ glabel curves_func_31E0
 /* 32D0 */ jr     $ra
 /* 32D4 */ nop
 
+# Distance along a line between two places on it, with sign.
 # export 33
-glabel curves_func_32D8
+glabel curvesDistanceAlong
 /* 32D8 */ lui    $gp, 0x0
 /* 32DC */ ori    $gp, $gp, 0x0
 /* 32E0 */ nop
@@ -3768,7 +3800,7 @@ glabel curves_func_32D8
 /* 338C */ or     $s1, $s0, $zero
 /* 3390 */ sw     $a2, 0x48($sp)
 .L3394:
-/* 3394 */ lw     $t9, GOT_curves_func_1924($gp)
+/* 3394 */ lw     $t9, GOT_curvesIsEnd($gp)
 /* 3398 */ or     $a0, $s1, $zero
 /* 339C */ jalr   $t9
 /* 33A0 */ nop
@@ -3778,14 +3810,14 @@ glabel curves_func_32D8
 /* 33B0 */ b      .L33F4
 /* 33B4 */ or     $s5, $zero, $zero
 .L33B8:
-/* 33B8 */ lw     $t9, GOT_curves_func_438($gp)
+/* 33B8 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 33BC */ or     $a0, $s1, $zero
 /* 33C0 */ or     $a1, $zero, $zero
 /* 33C4 */ jalr   $t9
 /* 33C8 */ nop
 /* 33CC */ lw     $gp, 0x38($sp)
 /* 33D0 */ or     $a0, $v0, $zero
-/* 33D4 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 33D4 */ lw     $t9, GOT_curvesFind($gp)
 /* 33D8 */ jalr   $t9
 /* 33DC */ nop
 /* 33E0 */ lw     $gp, 0x38($sp)
@@ -3805,14 +3837,14 @@ glabel curves_func_32D8
 /* 3414 */ or     $s4, $s1, $zero
 /* 3418 */ or     $s3, $v0, $zero
 .L341C:
-/* 341C */ lw     $t9, GOT_curves_func_438($gp)
+/* 341C */ lw     $t9, GOT_curvesGetNext($gp)
 /* 3420 */ or     $a0, $s0, $zero
 /* 3424 */ or     $a1, $zero, $zero
 /* 3428 */ jalr   $t9
 /* 342C */ nop
 /* 3430 */ lw     $gp, 0x38($sp)
 /* 3434 */ or     $a0, $v0, $zero
-/* 3438 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 3438 */ lw     $t9, GOT_curvesFind($gp)
 /* 343C */ jalr   $t9
 /* 3440 */ nop
 /* 3444 */ lw     $t6, 0x48($sp)
@@ -3860,14 +3892,14 @@ glabel curves_func_32D8
 /* 34E8 */ b      .L356C
 /* 34EC */ add.s  $f20, $f20, $f0
 .L34F0:
-/* 34F0 */ lw     $t9, GOT_curves_func_438($gp)
+/* 34F0 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 34F4 */ or     $a0, $s0, $zero
 /* 34F8 */ or     $a1, $zero, $zero
 /* 34FC */ jalr   $t9
 /* 3500 */ nop
 /* 3504 */ lw     $gp, 0x38($sp)
 /* 3508 */ or     $a0, $v0, $zero
-/* 350C */ lw     $t9, GOT_curves_func_39C($gp)
+/* 350C */ lw     $t9, GOT_curvesFind($gp)
 /* 3510 */ jalr   $t9
 /* 3514 */ nop
 /* 3518 */ lwc1   $f8, 0x8($v0)
@@ -3911,8 +3943,9 @@ glabel curves_func_32D8
 /* 35A4 */ jr     $ra
 /* 35A8 */ addiu  $sp, $sp, 0x40
 
+# Closed line of type 0x17 that holds a place.
 # export 19
-glabel curves_func_35AC
+glabel curvesFindLoop
 /* 35AC */ lui    $gp, 0x0
 /* 35B0 */ ori    $gp, $gp, 0x0
 /* 35B4 */ nop
@@ -3964,7 +3997,7 @@ glabel curves_func_35AC
 /* 3660 */ beqz   $s1, .L371C
 /* 3664 */ addiu  $s3, $sp, 0x6C
 .L3668:
-/* 3668 */ lw     $t9, GOT_curves_func_291C($gp)
+/* 3668 */ lw     $t9, GOT_curvesIsInsideLoop($gp)
 /* 366C */ mfc1   $a1, $f20
 /* 3670 */ mfc1   $a2, $f22
 /* 3674 */ mfc1   $a3, $f24
@@ -3976,7 +4009,7 @@ glabel curves_func_35AC
 /* 368C */ b      .L3720
 /* 3690 */ lw     $v0, 0x6C($sp)
 .L3694:
-/* 3694 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 3694 */ lw     $t9, GOT_curvesFind($gp)
 /* 3698 */ lw     $a0, 0x6C($sp)
 /* 369C */ or     $v1, $zero, $zero
 /* 36A0 */ jalr   $t9
@@ -3986,7 +4019,7 @@ glabel curves_func_35AC
 /* 36B0 */ lb     $s2, 0x18($v0)
 /* 36B4 */ addiu  $s0, $sp, 0x6C
 .L36B8:
-/* 36B8 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 36B8 */ lw     $t9, GOT_curvesFind($gp)
 /* 36BC */ lw     $a0, 0x0($s0)
 /* 36C0 */ jalr   $t9
 /* 36C4 */ nop
@@ -4029,8 +4062,9 @@ glabel curves_func_35AC
 /* 3744 */ jr     $ra
 /* 3748 */ addiu  $sp, $sp, 0xC0
 
+# Of the links of a point, the one whose line is nearest to a place.
 # export 24
-glabel curves_func_374C
+glabel curvesNearestLink
 /* 374C */ lui    $gp, 0x0
 /* 3750 */ ori    $gp, $gp, 0x0
 /* 3754 */ nop
@@ -4078,7 +4112,7 @@ glabel curves_func_374C
 /* 37F8 */ lw     $a0, 0x1C($s0)
 /* 37FC */ bltzl  $a0, .L38B8
 /* 3800 */ addiu  $s1, $s1, 0x4
-/* 3804 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 3804 */ lw     $t9, GOT_curvesFind($gp)
 /* 3808 */ jalr   $t9
 /* 380C */ nop
 /* 3810 */ beqz   $v0, .L38B4
@@ -4092,7 +4126,7 @@ glabel curves_func_374C
 /* 3830 */ xor    $s2, $s4, $t8
 /* 3834 */ swc1   $f18, 0x7C($sp)
 /* 3838 */ lwc1   $f4, 0x10($v0)
-/* 383C */ addiu  $t9, $t9, %lo(curves_func_648)
+/* 383C */ addiu  $t9, $t9, %lo(curvesSegmentDistance)
 /* 3840 */ sltiu  $s2, $s2, 0x1
 /* 3844 */ mov.s  $f12, $f20
 /* 3848 */ mov.s  $f14, $f22
@@ -4158,8 +4192,9 @@ glabel curves_func_374C
 /* 3928 */ jr     $ra
 /* 392C */ addiu  $sp, $sp, 0xB8
 
+# As curvesFindRouteToType, to a point with 1 at 0x34.
 # export 25
-glabel curves_func_3930
+glabel curvesFindRouteToMarked
 /* 3930 */ lui    $gp, 0x0
 /* 3934 */ ori    $gp, $gp, 0x0
 /* 3938 */ nop
@@ -4189,7 +4224,7 @@ glabel curves_func_3930
 /* 3994 */ lw     $t9, GOT_text($gp)
 /* 3998 */ lw     $a0, 0x14($a2)
 /* 399C */ sw     $a2, 0x730($sp)
-/* 39A0 */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 39A0 */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 39A4 */ jalr   $t9
 /* 39A8 */ addiu  $a1, $sp, 0x6F8
 /* 39AC */ lw     $gp, 0x3C($sp)
@@ -4221,7 +4256,7 @@ glabel curves_func_3930
 /* 3A0C */ addu   $t8, $s7, $t7
 /* 3A10 */ sb     $s6, 0x0($t8)
 /* 3A14 */ lw     $a0, 0x1C($a2)
-/* 3A18 */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 3A18 */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 3A1C */ sw     $t1, 0x74($sp)
 /* 3A20 */ sw     $t0, 0x728($sp)
 /* 3A24 */ jalr   $t9
@@ -4288,7 +4323,7 @@ glabel curves_func_3930
 /* 3B10 */ addiu  $s3, $s3, 0x4
 /* 3B14 */ lw     $t9, GOT_text($gp)
 /* 3B18 */ or     $a1, $fp, $zero
-/* 3B1C */ addiu  $t9, $t9, %lo(curves_func_1420)
+/* 3B1C */ addiu  $t9, $t9, %lo(curvesFindIndex)
 /* 3B20 */ jalr   $t9
 /* 3B24 */ nop
 /* 3B28 */ beqz   $v0, .L3CA0
@@ -4567,8 +4602,9 @@ glabel curves_func_3930
 /* 3EF8 */ jr     $ra
 /* 3EFC */ addiu  $sp, $sp, 0x730
 
+# Nearest point of some types with a free line of sight.
 # export 5
-glabel curves_func_3F00
+glabel curvesFindNearestVisible
 /* 3F00 */ lui    $gp, 0x0
 /* 3F04 */ ori    $gp, $gp, 0x0
 /* 3F08 */ nop
@@ -4601,7 +4637,7 @@ glabel curves_func_3F00
 /* 3F74 */ sw     $zero, 0xDC($sp)
 /* 3F78 */ sw     $zero, 0xD8($sp)
 /* 3F7C */ lwc1   $f4, 0xC($s1)
-/* 3F80 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 3F80 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 3F84 */ mov.s  $f24, $f0
 /* 3F88 */ swc1   $f4, 0xF0($sp)
 /* 3F8C */ lwc1   $f6, 0x10($s1)
@@ -4666,7 +4702,7 @@ glabel curves_func_3F00
 /* 406C */ bc1fl  .L4120
 /* 4070 */ lw     $t7, 0x12C($sp)
 /* 4074 */ lwc1   $f8, 0x8($s0)
-/* 4078 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 4078 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 407C */ or     $a0, $s3, $zero
 /* 4080 */ swc1   $f8, 0xF0($sp)
 /* 4084 */ lwc1   $f10, 0xC($s0)
@@ -4679,7 +4715,7 @@ glabel curves_func_3F00
 /* 40A0 */ lw     $gp, 0x74($sp)
 /* 40A4 */ or     $a0, $s2, $zero
 /* 40A8 */ addiu  $a1, $sp, 0xFC
-/* 40AC */ lw     $t9, GOT_func_80008048($gp)
+/* 40AC */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 40B0 */ or     $a2, $zero, $zero
 /* 40B4 */ or     $a3, $s6, $zero
 /* 40B8 */ jalr   $t9
@@ -4692,7 +4728,7 @@ glabel curves_func_3F00
 /* 40D4 */ beql   $t5, $zero, .L4120
 /* 40D8 */ lw     $t7, 0x12C($sp)
 .L40DC:
-/* 40DC */ lw     $t9, GOT_func_80059C40($gp)
+/* 40DC */ lw     $t9, GOT_hitLinesMove($gp)
 /* 40E0 */ mfc1   $a2, $f22
 /* 40E4 */ addiu  $t6, $zero, -0x1
 /* 40E8 */ sw     $t6, 0x1C($sp)
@@ -4719,7 +4755,7 @@ glabel curves_func_3F00
 /* 4134 */ bc1fl  .L41E8
 /* 4138 */ or     $v0, $s4, $zero
 /* 413C */ lwc1   $f4, 0x8($s0)
-/* 4140 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 4140 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 4144 */ or     $a0, $s3, $zero
 /* 4148 */ swc1   $f4, 0xF0($sp)
 /* 414C */ lwc1   $f6, 0xC($s0)
@@ -4732,7 +4768,7 @@ glabel curves_func_3F00
 /* 4168 */ lw     $gp, 0x74($sp)
 /* 416C */ or     $a0, $s2, $zero
 /* 4170 */ addiu  $a1, $sp, 0xFC
-/* 4174 */ lw     $t9, GOT_func_80008048($gp)
+/* 4174 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 4178 */ or     $a2, $zero, $zero
 /* 417C */ or     $a3, $s6, $zero
 /* 4180 */ jalr   $t9
@@ -4745,7 +4781,7 @@ glabel curves_func_3F00
 /* 419C */ beql   $t1, $zero, .L41E8
 /* 41A0 */ or     $v0, $s4, $zero
 .L41A4:
-/* 41A4 */ lw     $t9, GOT_func_80059C40($gp)
+/* 41A4 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 41A8 */ mfc1   $a2, $f22
 /* 41AC */ addiu  $t2, $zero, -0x1
 /* 41B0 */ sw     $t2, 0x1C($sp)
@@ -4809,8 +4845,9 @@ glabel curves_func_3F00
 /* 4280 */ jr     $ra
 /* 4284 */ addiu  $sp, $sp, 0x120
 
+# Starts a movement at the nearest visible point and fills in the curves.
 # export 34
-glabel curves_func_4288
+glabel curvesMoveStart
 /* 4288 */ lui    $gp, 0x0
 /* 428C */ ori    $gp, $gp, 0x0
 /* 4290 */ nop
@@ -4827,7 +4864,7 @@ glabel curves_func_4288
 /* 42BC */ b      .L46F0
 /* 42C0 */ addiu  $v0, $zero, 0x1
 .L42C4:
-/* 42C4 */ lw     $t9, GOT_curves_func_3F00($gp)
+/* 42C4 */ lw     $t9, GOT_curvesFindNearestVisible($gp)
 /* 42C8 */ addiu  $t6, $zero, 0xC
 /* 42CC */ sw     $t6, 0x10($sp)
 /* 42D0 */ lw     $a1, 0x34($sp)
@@ -4841,13 +4878,13 @@ glabel curves_func_4288
 /* 42F0 */ lw     $t7, 0x80($s0)
 /* 42F4 */ beqz   $t7, .L433C
 /* 42F8 */ nop
-/* 42FC */ lw     $t9, GOT_curves_func_39C($gp)
+/* 42FC */ lw     $t9, GOT_curvesFind($gp)
 /* 4300 */ jalr   $t9
 /* 4304 */ nop
 /* 4308 */ lw     $gp, 0x20($sp)
 /* 430C */ sw     $v0, 0xA0($s0)
 /* 4310 */ or     $a0, $v0, $zero
-/* 4314 */ lw     $t9, GOT_curves_func_438($gp)
+/* 4314 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 4318 */ addiu  $a1, $zero, -0x1
 /* 431C */ jalr   $t9
 /* 4320 */ nop
@@ -4858,7 +4895,7 @@ glabel curves_func_4288
 /* 4334 */ b      .L46F0
 /* 4338 */ addiu  $v0, $zero, 0x1
 .L433C:
-/* 433C */ lw     $t9, GOT_curves_func_39C($gp)
+/* 433C */ lw     $t9, GOT_curvesFind($gp)
 /* 4340 */ jalr   $t9
 /* 4344 */ nop
 /* 4348 */ lw     $gp, 0x20($sp)
@@ -4871,7 +4908,7 @@ glabel curves_func_4288
 /* 4360 */ lw     $t8, 0x80($s0)
 /* 4364 */ beqz   $t8, .L438C
 /* 4368 */ nop
-/* 436C */ lw     $t9, GOT_curves_func_590($gp)
+/* 436C */ lw     $t9, GOT_curvesGetPrevious($gp)
 /* 4370 */ lw     $a0, 0xA0($s0)
 /* 4374 */ addiu  $a1, $zero, -0x1
 /* 4378 */ jalr   $t9
@@ -4880,7 +4917,7 @@ glabel curves_func_4288
 /* 4384 */ b      .L43A8
 /* 4388 */ or     $a0, $v0, $zero
 .L438C:
-/* 438C */ lw     $t9, GOT_curves_func_438($gp)
+/* 438C */ lw     $t9, GOT_curvesGetNext($gp)
 /* 4390 */ lw     $a0, 0xA0($s0)
 /* 4394 */ addiu  $a1, $zero, -0x1
 /* 4398 */ jalr   $t9
@@ -4894,7 +4931,7 @@ glabel curves_func_4288
 /* 43B4 */ b      .L46F0
 /* 43B8 */ addiu  $v0, $zero, 0x1
 .L43BC:
-/* 43BC */ lw     $t9, GOT_curves_func_39C($gp)
+/* 43BC */ lw     $t9, GOT_curvesFind($gp)
 /* 43C0 */ jalr   $t9
 /* 43C4 */ nop
 /* 43C8 */ lw     $gp, 0x20($sp)
@@ -5082,7 +5119,7 @@ glabel curves_func_4288
 /* 4678 */ or     $a0, $s0, $zero
 /* 467C */ add.s  $f16, $f2, $f2
 /* 4680 */ swc1   $f16, 0x104($s0)
-/* 4684 */ lw     $t9, GOT_curves_func_4704($gp)
+/* 4684 */ lw     $t9, GOT_curvesMoveNext($gp)
 /* 4688 */ jalr   $t9
 /* 468C */ nop
 /* 4690 */ beqz   $v0, .L46A0
@@ -5090,8 +5127,8 @@ glabel curves_func_4288
 /* 4698 */ b      .L46F0
 /* 469C */ addiu  $v0, $zero, 0x1
 .L46A0:
-/* 46A0 */ lw     $t2, GOT_func_80004C5C($gp)
-/* 46A4 */ lw     $t3, GOT_func_80004CE8($gp)
+/* 46A0 */ lw     $t2, GOT_curveEvalHermite($gp)
+/* 46A4 */ lw     $t3, GOT_curveCoefHermite($gp)
 /* 46A8 */ addiu  $t4, $s0, 0xA8
 /* 46AC */ addiu  $t5, $s0, 0xC8
 /* 46B0 */ addiu  $t6, $s0, 0xE8
@@ -5102,7 +5139,7 @@ glabel curves_func_4288
 /* 46C4 */ sw     $t7, 0x90($s0)
 /* 46C8 */ sw     $t2, 0x94($s0)
 /* 46CC */ sw     $t3, 0x98($s0)
-/* 46D0 */ lw     $t9, GOT_func_80005094($gp)
+/* 46D0 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 46D4 */ or     $a0, $s0, $zero
 /* 46D8 */ jalr   $t9
 /* 46DC */ nop
@@ -5118,8 +5155,9 @@ glabel curves_func_4288
 /* 46FC */ jr     $ra
 /* 4700 */ nop
 
+# Goes on to the next point of a movement.
 # export 35
-glabel curves_func_4704
+glabel curvesMoveNext
 /* 4704 */ lui    $gp, 0x0
 /* 4708 */ ori    $gp, $gp, 0x0
 /* 470C */ nop
@@ -5168,7 +5206,7 @@ glabel curves_func_4704
 /* 47AC */ lw     $gp, 0x18($sp)
 /* 47B0 */ beqz   $t6, .L47D8
 /* 47B4 */ nop
-/* 47B8 */ lw     $t9, GOT_curves_func_590($gp)
+/* 47B8 */ lw     $t9, GOT_curvesGetPrevious($gp)
 /* 47BC */ lw     $a0, 0xA0($s0)
 /* 47C0 */ addiu  $a1, $zero, -0x1
 /* 47C4 */ jalr   $t9
@@ -5177,7 +5215,7 @@ glabel curves_func_4704
 /* 47D0 */ b      .L47F4
 /* 47D4 */ or     $a0, $v0, $zero
 .L47D8:
-/* 47D8 */ lw     $t9, GOT_curves_func_438($gp)
+/* 47D8 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 47DC */ lw     $a0, 0xA0($s0)
 /* 47E0 */ addiu  $a1, $zero, -0x1
 /* 47E4 */ jalr   $t9
@@ -5188,7 +5226,7 @@ glabel curves_func_4704
 /* 47F4 */ addiu  $at, $zero, -0x1
 /* 47F8 */ beql   $v0, $at, .L4C9C
 /* 47FC */ sw     $zero, 0xA4($s0)
-/* 4800 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 4800 */ lw     $t9, GOT_curvesFind($gp)
 /* 4804 */ jalr   $t9
 /* 4808 */ nop
 /* 480C */ lw     $gp, 0x18($sp)
@@ -5472,7 +5510,7 @@ glabel curves_func_4704
 /* 4C2C */ lw     $t2, 0x90($s0)
 /* 4C30 */ beql   $t2, $zero, .L4C50
 /* 4C34 */ lw     $t3, 0x80($s0)
-/* 4C38 */ lw     $t9, GOT_func_8000523C($gp)
+/* 4C38 */ lw     $t9, GOT_curveMoveMeasure($gp)
 /* 4C3C */ or     $a0, $s0, $zero
 /* 4C40 */ jalr   $t9
 /* 4C44 */ nop
@@ -5481,7 +5519,7 @@ glabel curves_func_4704
 .L4C50:
 /* 4C50 */ beqz   $t3, .L4C78
 /* 4C54 */ nop
-/* 4C58 */ lw     $t9, GOT_func_800053B0($gp)
+/* 4C58 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 4C5C */ or     $a0, $s0, $zero
 /* 4C60 */ lui    $a1, 0xBF80
 /* 4C64 */ jalr   $t9
@@ -5490,7 +5528,7 @@ glabel curves_func_4704
 /* 4C70 */ b      .L4CA0
 /* 4C74 */ or     $v0, $zero, $zero
 .L4C78:
-/* 4C78 */ lw     $t9, GOT_func_800053B0($gp)
+/* 4C78 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 4C7C */ or     $a0, $s0, $zero
 /* 4C80 */ lui    $a1, 0x3F80
 /* 4C84 */ jalr   $t9
@@ -5508,8 +5546,9 @@ glabel curves_func_4704
 /* 4CAC */ jr     $ra
 /* 4CB0 */ nop
 
+# Changes the direction of a movement.
 # export 36
-glabel curves_func_4CB4
+glabel curvesMoveTurn
 /* 4CB4 */ lui    $gp, 0x0
 /* 4CB8 */ ori    $gp, $gp, 0x0
 /* 4CBC */ nop
@@ -5676,7 +5715,7 @@ glabel curves_func_4CB4
 /* 4F1C */ or     $a0, $s0, $zero
 /* 4F20 */ add.s  $f4, $f2, $f2
 /* 4F24 */ swc1   $f4, 0x104($s0)
-/* 4F28 */ lw     $t9, GOT_curves_func_4704($gp)
+/* 4F28 */ lw     $t9, GOT_curvesMoveNext($gp)
 /* 4F2C */ jalr   $t9
 /* 4F30 */ nop
 /* 4F34 */ beqz   $v0, .L4F44
@@ -5684,8 +5723,8 @@ glabel curves_func_4CB4
 /* 4F3C */ b      .L4F94
 /* 4F40 */ addiu  $v0, $zero, 0x1
 .L4F44:
-/* 4F44 */ lw     $t9, GOT_func_80004C5C($gp)
-/* 4F48 */ lw     $t0, GOT_func_80004CE8($gp)
+/* 4F44 */ lw     $t9, GOT_curveEvalHermite($gp)
+/* 4F48 */ lw     $t0, GOT_curveCoefHermite($gp)
 /* 4F4C */ addiu  $t1, $s0, 0xA8
 /* 4F50 */ addiu  $t2, $s0, 0xC8
 /* 4F54 */ addiu  $t3, $s0, 0xE8
@@ -5696,7 +5735,7 @@ glabel curves_func_4CB4
 /* 4F68 */ sw     $t4, 0x90($s0)
 /* 4F6C */ sw     $t9, 0x94($s0)
 /* 4F70 */ sw     $t0, 0x98($s0)
-/* 4F74 */ lw     $t9, GOT_func_80005094($gp)
+/* 4F74 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 4F78 */ or     $a0, $s0, $zero
 /* 4F7C */ jalr   $t9
 /* 4F80 */ nop
@@ -5711,8 +5750,9 @@ glabel curves_func_4CB4
 /* 4FA0 */ jr     $ra
 /* 4FA4 */ nop
 
+# Replaces the point after the next one.
 # export 37
-glabel curves_func_4FA8
+glabel curvesMoveSetNext
 /* 4FA8 */ lui    $gp, 0x0
 /* 4FAC */ ori    $gp, $gp, 0x0
 /* 4FB0 */ nop
@@ -5797,8 +5837,9 @@ glabel curves_func_4FA8
 /* 50DC */ jr     $ra
 /* 50E0 */ nop
 
+# As curvesMoveNext, but takes the given one of the links.
 # export 38
-glabel curves_func_50E4
+glabel curvesMoveNextChoice
 /* 50E4 */ lui    $gp, 0x0
 /* 50E8 */ ori    $gp, $gp, 0x0
 /* 50EC */ nop
@@ -5848,7 +5889,7 @@ glabel curves_func_50E4
 /* 5190 */ lw     $gp, 0x18($sp)
 /* 5194 */ beqz   $t6, .L51BC
 /* 5198 */ nop
-/* 519C */ lw     $t9, GOT_curves_func_577C($gp)
+/* 519C */ lw     $t9, GOT_curvesGetPreviousChoice($gp)
 /* 51A0 */ lw     $a0, 0xA0($s0)
 /* 51A4 */ addiu  $a1, $zero, -0x1
 /* 51A8 */ jalr   $t9
@@ -5857,7 +5898,7 @@ glabel curves_func_50E4
 /* 51B4 */ b      .L51D8
 /* 51B8 */ or     $a0, $v0, $zero
 .L51BC:
-/* 51BC */ lw     $t9, GOT_curves_func_5698($gp)
+/* 51BC */ lw     $t9, GOT_curvesGetNextChoice($gp)
 /* 51C0 */ lw     $a0, 0xA0($s0)
 /* 51C4 */ addiu  $a1, $zero, -0x1
 /* 51C8 */ jalr   $t9
@@ -5868,7 +5909,7 @@ glabel curves_func_50E4
 /* 51D8 */ addiu  $at, $zero, -0x1
 /* 51DC */ beql   $v0, $at, .L5680
 /* 51E0 */ sw     $zero, 0xA4($s0)
-/* 51E4 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 51E4 */ lw     $t9, GOT_curvesFind($gp)
 /* 51E8 */ jalr   $t9
 /* 51EC */ nop
 /* 51F0 */ lw     $gp, 0x18($sp)
@@ -6152,7 +6193,7 @@ glabel curves_func_50E4
 /* 5610 */ lw     $t2, 0x90($s0)
 /* 5614 */ beql   $t2, $zero, .L5634
 /* 5618 */ lw     $t3, 0x80($s0)
-/* 561C */ lw     $t9, GOT_func_8000523C($gp)
+/* 561C */ lw     $t9, GOT_curveMoveMeasure($gp)
 /* 5620 */ or     $a0, $s0, $zero
 /* 5624 */ jalr   $t9
 /* 5628 */ nop
@@ -6161,7 +6202,7 @@ glabel curves_func_50E4
 .L5634:
 /* 5634 */ beqz   $t3, .L565C
 /* 5638 */ nop
-/* 563C */ lw     $t9, GOT_func_800053B0($gp)
+/* 563C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 5640 */ or     $a0, $s0, $zero
 /* 5644 */ lui    $a1, 0xBF80
 /* 5648 */ jalr   $t9
@@ -6170,7 +6211,7 @@ glabel curves_func_50E4
 /* 5654 */ b      .L5684
 /* 5658 */ or     $v0, $zero, $zero
 .L565C:
-/* 565C */ lw     $t9, GOT_func_800053B0($gp)
+/* 565C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 5660 */ or     $a0, $s0, $zero
 /* 5664 */ lui    $a1, 0x3F80
 /* 5668 */ jalr   $t9
@@ -6188,8 +6229,9 @@ glabel curves_func_50E4
 /* 5690 */ jr     $ra
 /* 5694 */ nop
 
+# The given forward link, or a random one with -1.
 # export 39
-glabel curves_func_5698
+glabel curvesGetNextChoice
 /* 5698 */ lui    $gp, 0x0
 /* 569C */ ori    $gp, $gp, 0x0
 /* 56A0 */ nop
@@ -6254,8 +6296,9 @@ glabel curves_func_5698
 /* 5774 */ jr     $ra
 /* 5778 */ addiu  $sp, $sp, 0x50
 
+# The given backward link, or a random one with -1.
 # export 40
-glabel curves_func_577C
+glabel curvesGetPreviousChoice
 /* 577C */ lui    $gp, 0x0
 /* 5780 */ ori    $gp, $gp, 0x0
 /* 5784 */ nop
@@ -6320,8 +6363,9 @@ glabel curves_func_577C
 /* 5858 */ jr     $ra
 /* 585C */ addiu  $sp, $sp, 0x50
 
+# Starts a movement at a given point.
 # export 41
-glabel curves_func_5860
+glabel curvesMoveStartAt
 /* 5860 */ lui    $gp, 0x0
 /* 5864 */ ori    $gp, $gp, 0x0
 /* 5868 */ nop
@@ -6341,14 +6385,14 @@ glabel curves_func_5860
 /* 589C */ lw     $t6, 0x80($s0)
 /* 58A0 */ beqz   $t6, .L58EC
 /* 58A4 */ nop
-/* 58A8 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 58A8 */ lw     $t9, GOT_curvesFind($gp)
 /* 58AC */ or     $a0, $a2, $zero
 /* 58B0 */ jalr   $t9
 /* 58B4 */ nop
 /* 58B8 */ lw     $gp, 0x18($sp)
 /* 58BC */ sw     $v0, 0xA0($s0)
 /* 58C0 */ or     $a0, $v0, $zero
-/* 58C4 */ lw     $t9, GOT_curves_func_438($gp)
+/* 58C4 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 58C8 */ addiu  $a1, $zero, -0x1
 /* 58CC */ jalr   $t9
 /* 58D0 */ nop
@@ -6359,7 +6403,7 @@ glabel curves_func_5860
 /* 58E4 */ b      .L5C08
 /* 58E8 */ addiu  $v0, $zero, 0x1
 .L58EC:
-/* 58EC */ lw     $t9, GOT_curves_func_39C($gp)
+/* 58EC */ lw     $t9, GOT_curvesFind($gp)
 /* 58F0 */ or     $a0, $a2, $zero
 /* 58F4 */ jalr   $t9
 /* 58F8 */ nop
@@ -6373,7 +6417,7 @@ glabel curves_func_5860
 /* 5914 */ lw     $t7, 0x80($s0)
 /* 5918 */ beqz   $t7, .L5940
 /* 591C */ nop
-/* 5920 */ lw     $t9, GOT_curves_func_590($gp)
+/* 5920 */ lw     $t9, GOT_curvesGetPrevious($gp)
 /* 5924 */ lw     $a0, 0xA0($s0)
 /* 5928 */ addiu  $a1, $zero, -0x1
 /* 592C */ jalr   $t9
@@ -6382,7 +6426,7 @@ glabel curves_func_5860
 /* 5938 */ b      .L595C
 /* 593C */ or     $a0, $v0, $zero
 .L5940:
-/* 5940 */ lw     $t9, GOT_curves_func_438($gp)
+/* 5940 */ lw     $t9, GOT_curvesGetNext($gp)
 /* 5944 */ lw     $a0, 0xA0($s0)
 /* 5948 */ addiu  $a1, $zero, -0x1
 /* 594C */ jalr   $t9
@@ -6396,7 +6440,7 @@ glabel curves_func_5860
 /* 5968 */ b      .L5C08
 /* 596C */ addiu  $v0, $zero, 0x1
 .L5970:
-/* 5970 */ lw     $t9, GOT_curves_func_39C($gp)
+/* 5970 */ lw     $t9, GOT_curvesFind($gp)
 /* 5974 */ jalr   $t9
 /* 5978 */ nop
 /* 597C */ lw     $gp, 0x18($sp)
@@ -6543,7 +6587,7 @@ glabel curves_func_5860
 /* 5B94 */ or     $a0, $s0, $zero
 /* 5B98 */ add.s  $f18, $f2, $f2
 /* 5B9C */ swc1   $f18, 0x104($s0)
-/* 5BA0 */ lw     $t9, GOT_curves_func_4704($gp)
+/* 5BA0 */ lw     $t9, GOT_curvesMoveNext($gp)
 /* 5BA4 */ jalr   $t9
 /* 5BA8 */ nop
 /* 5BAC */ beqz   $v0, .L5BBC
@@ -6551,8 +6595,8 @@ glabel curves_func_5860
 /* 5BB4 */ b      .L5C08
 /* 5BB8 */ addiu  $v0, $zero, 0x1
 .L5BBC:
-/* 5BBC */ lw     $t0, GOT_func_80004C5C($gp)
-/* 5BC0 */ lw     $t1, GOT_func_80004CE8($gp)
+/* 5BBC */ lw     $t0, GOT_curveEvalHermite($gp)
+/* 5BC0 */ lw     $t1, GOT_curveCoefHermite($gp)
 /* 5BC4 */ addiu  $t2, $s0, 0xA8
 /* 5BC8 */ addiu  $t3, $s0, 0xC8
 /* 5BCC */ addiu  $t4, $s0, 0xE8
@@ -6563,7 +6607,7 @@ glabel curves_func_5860
 /* 5BE0 */ sw     $t5, 0x90($s0)
 /* 5BE4 */ sw     $t0, 0x94($s0)
 /* 5BE8 */ sw     $t1, 0x98($s0)
-/* 5BEC */ lw     $t9, GOT_func_80005094($gp)
+/* 5BEC */ lw     $t9, GOT_curveMoveInit($gp)
 /* 5BF0 */ or     $a0, $s0, $zero
 /* 5BF4 */ jalr   $t9
 /* 5BF8 */ nop

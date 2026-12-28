@@ -18,9 +18,9 @@ dll_got
 got_import sqrtf, 0x10
 got_import mtxfFromTransform, 0x14
 got_import mtxfTransformPoint, 0x18
-got_import func_80035000, 0x1C
-got_import func_800036A4, 0x20
-got_import func_8007F220, 0x24
+got_import objDrawModel, 0x1C
+got_import camGetDirectionFrom, 0x20
+got_import guNormalize, 0x24
 dll_gp_relocs
     .word CFBrickTest_setup
     .word CFBrickTest_print
@@ -312,7 +312,7 @@ glabel CFBrickTest_print
 /* 040C */ lui    $at, 0x3F80
 /* 0410 */ mtc1   $at, $f8
 /* 0414 */ sw     $t9, 0x10($sp)
-/* 0418 */ lw     $t9, GOT_func_80035000($gp)
+/* 0418 */ lw     $t9, GOT_objDrawModel($gp)
 /* 041C */ lw     $a2, 0xD0($sp)
 /* 0420 */ lw     $a3, 0xD4($sp)
 /* 0424 */ jalr   $t9
@@ -364,7 +364,7 @@ glabel CFBrickTest_func_494
 /* 04AC */ sw     $a0, 0x58($sp)
 /* 04B0 */ sw     $a2, 0x60($sp)
 /* 04B4 */ sw     $a3, 0x64($sp)
-/* 04B8 */ lw     $t9, GOT_func_800036A4($gp)
+/* 04B8 */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 04BC */ lwc1   $f12, 0x0($a1)
 /* 04C0 */ lwc1   $f14, 0x4($a1)
 /* 04C4 */ lw     $a2, 0x8($a1)
@@ -558,7 +558,7 @@ glabel CFBrickTest_func_6D8
 /* 0790 */ bc1tl  .L7B4
 /* 0794 */ lw     $ra, 0x1C($sp)
 .L798:
-/* 0798 */ lw     $t9, GOT_func_8007F220($gp)
+/* 0798 */ lw     $t9, GOT_guNormalize($gp)
 /* 079C */ addiu  $a1, $a0, 0x4
 /* 07A0 */ addiu  $a2, $a0, 0x8
 /* 07A4 */ jalr   $t9

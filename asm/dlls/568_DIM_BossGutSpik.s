@@ -19,21 +19,21 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import mathRnd, 0x14
-got_import func_80057F1C, 0x18
-got_import func_80023D30, 0x1C
+got_import hitTrackGetHeights, 0x18
+got_import objSetAnim, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80024108, 0x24
-got_import func_8004454C, 0x28
-got_import func_80031980, 0x2C
-got_import func_80028D2C, 0x30
-got_import func_80035000, 0x34
+got_import objAdvanceAnim, 0x24
+got_import trackFindBlock, 0x28
+got_import objPopMessage, 0x2C
+got_import hitAddExtraObject, 0x30
+got_import objDrawModel, 0x34
 got_import gDLL_partfx, 0x38
-got_import func_80031080, 0x3C
-got_import func_80022338, 0x40
-got_import func_800053B0, 0x44
+got_import objRemoveFromGroup, 0x3C
+got_import objDelete, 0x40
+got_import curveMoveAdvance, 0x44
 got_import gDLL_curves, 0x48
 got_import arctan2f, 0x4C
-got_import func_80023914, 0x50
+got_import objGetPlayer, 0x50
 got_import D_8008C950, 0x54
 got_import sins, 0x58
 got_import sinCosF_A, 0x5C
@@ -114,7 +114,7 @@ glabel DIM_BossGutSpik_setup
 /* 00D4 */ sh     $zero, 0x16($t0)
 /* 00D8 */ swc1   $f6, 0x8($t0)
 /* 00DC */ swc1   $f8, 0x10($t0)
-/* 00E0 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 00E0 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 00E4 */ lw     $a3, 0x14($s0)
 /* 00E8 */ lw     $a2, 0x10($s0)
 /* 00EC */ lw     $a1, 0xC($s0)
@@ -250,7 +250,7 @@ glabel DIM_BossGutSpik_setup
 /* 02C4 */ lw     $gp, 0x28($sp)
 /* 02C8 */ or     $a0, $s0, $zero
 /* 02CC */ or     $a1, $zero, $zero
-/* 02D0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 02D0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 02D4 */ or     $a3, $zero, $zero
 /* 02D8 */ div.s  $f16, $f8, $f10
 /* 02DC */ mfc1   $a2, $f16
@@ -259,7 +259,7 @@ glabel DIM_BossGutSpik_setup
 /* 02E8 */ lw     $gp, 0x28($sp)
 /* 02EC */ lui    $a1, 0x3C75
 /* 02F0 */ ori    $a1, $a1, 0xC28F
-/* 02F4 */ lw     $t9, GOT_func_80024108($gp)
+/* 02F4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 02F8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 02FC */ or     $a0, $s0, $zero
 /* 0300 */ or     $a3, $zero, $zero
@@ -293,7 +293,7 @@ glabel DIM_BossGutSpik_control
 /* 0364 */ lw     $t8, 0x30($s3)
 /* 0368 */ bnez   $t8, .L38C
 /* 036C */ nop
-/* 0370 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0370 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0374 */ lwc1   $f12, 0xC($s3)
 /* 0378 */ lwc1   $f14, 0x10($s3)
 /* 037C */ jalr   $t9
@@ -301,7 +301,7 @@ glabel DIM_BossGutSpik_control
 /* 0384 */ bltz   $v0, .L480
 /* 0388 */ lw     $gp, 0x28($sp)
 .L38C:
-/* 038C */ lw     $t9, GOT_func_80031980($gp)
+/* 038C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0390 */ addiu  $s0, $sp, 0x34
 /* 0394 */ addiu  $s1, $sp, 0x38
 /* 0398 */ addiu  $s2, $sp, 0x30
@@ -314,7 +314,7 @@ glabel DIM_BossGutSpik_control
 /* 03B4 */ beqz   $v0, .L3DC
 /* 03B8 */ lw     $gp, 0x28($sp)
 .L3BC:
-/* 03BC */ lw     $t9, GOT_func_80031980($gp)
+/* 03BC */ lw     $t9, GOT_objPopMessage($gp)
 /* 03C0 */ or     $a0, $s3, $zero
 /* 03C4 */ or     $a1, $s0, $zero
 /* 03C8 */ or     $a2, $s1, $zero
@@ -346,7 +346,7 @@ glabel DIM_BossGutSpik_control
 /* 042C */ lw     $gp, 0x28($sp)
 /* 0430 */ lui    $a1, 0x3C75
 /* 0434 */ ori    $a1, $a1, 0xC28F
-/* 0438 */ lw     $t9, GOT_func_80024108($gp)
+/* 0438 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 043C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0440 */ or     $a0, $s3, $zero
 /* 0444 */ or     $a3, $zero, $zero
@@ -360,7 +360,7 @@ glabel DIM_BossGutSpik_control
 /* 0464 */ addiu  $t1, $zero, 0x1
 /* 0468 */ or     $a0, $s3, $zero
 /* 046C */ sb     $t1, 0x60($t2)
-/* 0470 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0470 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0474 */ jalr   $t9
 /* 0478 */ nop
 /* 047C */ lw     $gp, 0x28($sp)
@@ -394,7 +394,7 @@ glabel DIM_BossGutSpik_print
 /* 04CC */ lui    $at, 0x3F80
 /* 04D0 */ beql   $t6, $zero, .L530
 /* 04D4 */ lw     $ra, 0x24($sp)
-/* 04D8 */ lw     $t9, GOT_func_80035000($gp)
+/* 04D8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04DC */ mtc1   $at, $f4
 /* 04E0 */ lw     $a0, 0x28($sp)
 /* 04E4 */ sw     $t7, 0x10($sp)
@@ -431,7 +431,7 @@ glabel DIM_BossGutSpik_free
 /* 0550 */ sw     $gp, 0x18($sp)
 /* 0554 */ sw     $a1, 0x2C($sp)
 /* 0558 */ or     $a3, $a0, $zero
-/* 055C */ lw     $t9, GOT_func_80031080($gp)
+/* 055C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0560 */ lw     $t6, 0xB8($a3)
 /* 0564 */ sw     $a3, 0x28($sp)
 /* 0568 */ or     $a0, $a3, $zero
@@ -443,7 +443,7 @@ glabel DIM_BossGutSpik_free
 /* 0580 */ lw     $a0, 0xC8($a3)
 /* 0584 */ beqz   $a0, .L5A8
 /* 0588 */ nop
-/* 058C */ lw     $t9, GOT_func_80022338($gp)
+/* 058C */ lw     $t9, GOT_objDelete($gp)
 /* 0590 */ sw     $a3, 0x28($sp)
 /* 0594 */ jalr   $t9
 /* 0598 */ nop
@@ -512,7 +512,7 @@ glabel DIM_BossGutSpik_func_624
 /* 0658 */ andi   $t7, $t6, 0x8
 /* 065C */ beqz   $t7, .L83C
 /* 0660 */ or     $a0, $s0, $zero
-/* 0664 */ lw     $t9, GOT_func_800053B0($gp)
+/* 0664 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0668 */ lw     $a1, 0x10($a2)
 /* 066C */ sw     $a3, 0x34($sp)
 /* 0670 */ jalr   $t9
@@ -639,7 +639,7 @@ glabel DIM_BossGutSpik_func_624
 /* 0834 */ b      .L8D8
 /* 0838 */ swc1   $f8, 0x14($s1)
 .L83C:
-/* 083C */ lw     $t9, GOT_func_80023914($gp)
+/* 083C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0840 */ jalr   $t9
 /* 0844 */ nop
 /* 0848 */ lw     $gp, 0x20($sp)

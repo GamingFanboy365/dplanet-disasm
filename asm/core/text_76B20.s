@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80075F20
+/* libultra audio: mixes all voices of a bus. */
+glabel n_alAuxBusPull
     /* 76B20 80075F20 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 76B24 80075F24 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 76B28 80075F28 AFA40048 */  sw         $a0, 0x48($sp)
@@ -74,7 +75,7 @@ glabel func_80075F20
     /* 76C1C 8007601C 000C7080 */  sll        $t6, $t4, 2
     /* 76C20 80076020 01AE7821 */  addu       $t7, $t5, $t6
     /* 76C24 80076024 8DE40000 */  lw         $a0, 0x0($t7)
-    /* 76C28 80076028 0C01B210 */  jal        func_8006C840
+    /* 76C28 80076028 0C01B210 */  jal        n_alEnvmixerPull
     /* 76C2C 8007602C 8FA60044 */   lw        $a2, 0x44($sp)
     /* 76C30 80076030 AFA20044 */  sw         $v0, 0x44($sp)
     /* 76C34 80076034 8FB90054 */  lw         $t9, 0x54($sp)
@@ -310,7 +311,7 @@ glabel func_80075F20
     /* 76F8C 8007638C 000F4080 */  sll        $t0, $t7, 2
     /* 76F90 80076390 01C84821 */  addu       $t1, $t6, $t0
     /* 76F94 80076394 8D240000 */  lw         $a0, 0x0($t1)
-    /* 76F98 80076398 0C01B210 */  jal        func_8006C840
+    /* 76F98 80076398 0C01B210 */  jal        n_alEnvmixerPull
     /* 76F9C 8007639C 8FA60044 */   lw        $a2, 0x44($sp)
     /* 76FA0 800763A0 AFA20044 */  sw         $v0, 0x44($sp)
     /* 76FA4 800763A4 8FAC0044 */  lw         $t4, 0x44($sp)
@@ -340,7 +341,7 @@ glabel func_80075F20
     /* 76FF8 800763F8 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 76FFC 800763FC 03E00008 */  jr         $ra
     /* 77000 80076400 00000000 */   nop
-endlabel func_80075F20
+endlabel n_alAuxBusPull
     /* 77004 80076404 00000000 */  nop
     /* 77008 80076408 00000000 */  nop
     /* 7700C 8007640C 00000000 */  nop

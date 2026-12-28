@@ -26,22 +26,22 @@ dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80021150, 0x18
+got_import objAddToGroup, 0x14
+got_import objGetList, 0x18
 got_import sqrtf, 0x1C
 got_import arctan2f, 0x20
-got_import func_800032C4, 0x24
-got_import func_8003E18C, 0x28
-got_import func_8001F81C, 0x2C
-got_import func_80041328, 0x30
+got_import camPushTransform, 0x24
+got_import texSetup, 0x28
+got_import lightGetAmbient, 0x2C
+got_import dlSetPrimColour, 0x30
 got_import bcopy, 0x34
 got_import sinCosF_B, 0x38
 got_import sinCosF_A, 0x3C
-got_import func_800418E8, 0x40
-got_import func_8001F848, 0x44
-got_import func_8003DA40, 0x48
-got_import func_80031080, 0x4C
-got_import func_800311E4, 0x50
+got_import dlTriangles, 0x40
+got_import lightSetPrimColour, 0x44
+got_import texFree, 0x48
+got_import objRemoveFromGroup, 0x4C
+got_import objGetGroup, 0x50
 got_import mmAlloc, 0x54
 got_import mmFree, 0x58
 dll_gp_relocs
@@ -100,7 +100,7 @@ glabel DFropenode_setup
 /* 0068 */ sw     $v0, %lo(data_0)($at)
 /* 006C */ lbu    $v1, %lo(data_4)($v1)
 .L70:
-/* 0070 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0070 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0074 */ lw     $at, GOT_data($gp)
 /* 0078 */ addiu  $t6, $v1, 0x1
 /* 007C */ lw     $a0, 0x20($sp)
@@ -136,7 +136,7 @@ glabel DFropenode_control
 /* 00E8 */ addiu  $a0, $sp, 0xAC
 /* 00EC */ bnez   $t0, .L54C
 /* 00F0 */ nop
-/* 00F4 */ lw     $t9, GOT_func_80021150($gp)
+/* 00F4 */ lw     $t9, GOT_objGetList($gp)
 /* 00F8 */ addiu  $a1, $sp, 0xB0
 /* 00FC */ sw     $a3, 0xC4($sp)
 /* 0100 */ jalr   $t9
@@ -485,7 +485,7 @@ glabel DFropenode_print
 /* 061C */ lwc1   $f20, 0x8($s0)
 /* 0620 */ lw     $s2, 0x0($t1)
 /* 0624 */ swc1   $f0, 0x8($s0)
-/* 0628 */ lw     $t9, GOT_func_800032C4($gp)
+/* 0628 */ lw     $t9, GOT_camPushTransform($gp)
 /* 062C */ sw     $zero, 0x14($sp)
 /* 0630 */ or     $a2, $s0, $zero
 /* 0634 */ jalr   $t9
@@ -493,7 +493,7 @@ glabel DFropenode_print
 /* 063C */ lw     $gp, 0x4C($sp)
 /* 0640 */ swc1   $f20, 0x8($s0)
 /* 0644 */ addiu  $t2, $zero, 0x3
-/* 0648 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 0648 */ lw     $t9, GOT_texSetup($gp)
 /* 064C */ lw     $a1, GOT_data($gp)
 /* 0650 */ sw     $t2, 0x18($sp)
 /* 0654 */ sw     $zero, 0x14($sp)
@@ -506,7 +506,7 @@ glabel DFropenode_print
 /* 0670 */ lw     $gp, 0x4C($sp)
 /* 0674 */ addiu  $a0, $sp, 0x73
 /* 0678 */ addiu  $a1, $sp, 0x72
-/* 067C */ lw     $t9, GOT_func_8001F81C($gp)
+/* 067C */ lw     $t9, GOT_lightGetAmbient($gp)
 /* 0680 */ addiu  $a2, $sp, 0x71
 /* 0684 */ jalr   $t9
 /* 0688 */ nop
@@ -525,7 +525,7 @@ glabel DFropenode_print
 /* 06BC */ sw     $t9, 0x10($sp)
 /* 06C0 */ addu   $t6, $t6, $a3
 /* 06C4 */ addu   $t3, $t3, $a2
-/* 06C8 */ lw     $t9, GOT_func_80041328($gp)
+/* 06C8 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 06CC */ sll    $t3, $t3, 3
 /* 06D0 */ sll    $t6, $t6, 1
 /* 06D4 */ sra    $t7, $t6, 8
@@ -655,7 +655,7 @@ glabel DFropenode_print
 /* 08B8 */ ori    $t4, $t4, 0x600C
 /* 08BC */ sw     $t4, 0x0($t2)
 /* 08C0 */ sw     $t5, 0x4($t2)
-/* 08C4 */ lw     $t9, GOT_func_800418E8($gp)
+/* 08C4 */ lw     $t9, GOT_dlTriangles($gp)
 /* 08C8 */ lw     $a1, GOT_ro($gp)
 /* 08CC */ addiu  $a0, $sp, 0x68
 /* 08D0 */ addiu  $a2, $zero, 0x6
@@ -681,7 +681,7 @@ glabel DFropenode_print
 /* 0920 */ bnez   $at, .L750
 /* 0924 */ or     $fp, $t7, $zero
 .L928:
-/* 0928 */ lw     $t9, GOT_func_8001F848($gp)
+/* 0928 */ lw     $t9, GOT_lightSetPrimColour($gp)
 /* 092C */ addiu  $a0, $sp, 0x68
 /* 0930 */ jalr   $t9
 /* 0934 */ nop
@@ -729,13 +729,13 @@ glabel DFropenode_free
 /* 09C8 */ andi   $t8, $t7, 0xFF
 /* 09CC */ bnez   $t8, .L9E8
 /* 09D0 */ sb     $t7, 0x0($v0)
-/* 09D4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 09D4 */ lw     $t9, GOT_texFree($gp)
 /* 09D8 */ lw     $a0, GOT_data($gp)
 /* 09DC */ jalr   $t9
 /* 09E0 */ lw     $a0, %lo(data_0)($a0)
 /* 09E4 */ lw     $gp, 0x20($sp)
 .L9E8:
-/* 09E8 */ lw     $t9, GOT_func_80031080($gp)
+/* 09E8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 09EC */ or     $a0, $s0, $zero
 /* 09F0 */ addiu  $a1, $zero, 0x19
 /* 09F4 */ jalr   $t9
@@ -755,7 +755,7 @@ glabel DFropenode_free
 .LA2C:
 /* 0A2C */ beql   $s1, $zero, .LAA0
 /* 0A30 */ lw     $ra, 0x24($sp)
-/* 0A34 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0A34 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0A38 */ addiu  $a0, $zero, 0x19
 /* 0A3C */ addiu  $a1, $sp, 0x38
 /* 0A40 */ jalr   $t9

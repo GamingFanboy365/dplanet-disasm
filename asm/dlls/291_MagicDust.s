@@ -19,24 +19,24 @@ got_import mathRnd, 0x10
 got_import sinCosF_A, 0x14
 got_import sinCosF_B, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import gDLL_objcollide, 0x24
-got_import func_80031980, 0x28
+got_import objPopMessage, 0x28
 got_import gDLL_partfx, 0x2C
 got_import D_8008C950, 0x30
 got_import gDLL_amsfx, 0x34
 got_import D_8008C958, 0x38
 got_import gDLL_expgfx, 0x3C
-got_import func_800239C0, 0x40
-got_import func_80022338, 0x44
-got_import func_80022274, 0x48
+got_import objMove, 0x40
+got_import objDelete, 0x44
+got_import objListRemove, 0x48
 got_import sqrtf, 0x4C
-got_import func_800162C8, 0x50
-got_import func_800147EC, 0x54
+got_import vec3fDistanceSquaredXZ, 0x50
+got_import bitTableGet, 0x54
 got_import gDLL_animseq, 0x58
-got_import func_8003168C, 0x5C
-got_import func_80014670, 0x60
-got_import func_80035000, 0x64
+got_import objSendMessage, 0x5C
+got_import bitTableSet, 0x60
+got_import objDrawModel, 0x64
 dll_gp_relocs
     .word MagicDust_setup
     .word MagicDust_control
@@ -151,7 +151,7 @@ glabel MagicDust_setup
 /* 0178 */ nop
 /* 017C */ bc1tl  .L1DC
 /* 0180 */ lw     $t4, 0x5C($sp)
-/* 0184 */ lw     $t9, GOT_func_80023914($gp)
+/* 0184 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ lwc1   $f6, 0xC($v0)
@@ -331,7 +331,7 @@ glabel MagicDust_control
 /* 0408 */ sw     $ra, 0x34($sp)
 /* 040C */ sw     $gp, 0x30($sp)
 /* 0410 */ sw     $s1, 0x2C($sp)
-/* 0414 */ lw     $t9, GOT_func_80023914($gp)
+/* 0414 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ sw     $v0, 0x9C($sp)
@@ -342,7 +342,7 @@ glabel MagicDust_control
 /* 0434 */ andi   $t0, $v1, 0x10
 /* 0438 */ beql   $t0, $zero, .L4CC
 /* 043C */ lw     $t6, 0xDC($s0)
-/* 0440 */ lw     $t9, GOT_func_80031980($gp)
+/* 0440 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0444 */ addiu  $a1, $sp, 0x4C
 /* 0448 */ or     $a2, $zero, $zero
 /* 044C */ jalr   $t9
@@ -366,7 +366,7 @@ glabel MagicDust_control
 /* 0490 */ andi   $t4, $t3, 0xFFEF
 /* 0494 */ sb     $t4, 0x272($s1)
 .L498:
-/* 0498 */ lw     $t9, GOT_func_80031980($gp)
+/* 0498 */ lw     $t9, GOT_objPopMessage($gp)
 /* 049C */ or     $a0, $s0, $zero
 /* 04A0 */ addiu  $a1, $sp, 0x4C
 /* 04A4 */ or     $a2, $zero, $zero
@@ -661,7 +661,7 @@ glabel MagicDust_control
 /* 08F8 */ lwc1   $f8, 0x28($s0)
 /* 08FC */ lwc1   $f0, 0x0($at)
 /* 0900 */ lwc1   $f16, 0x2C($s0)
-/* 0904 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0904 */ lw     $t9, GOT_objMove($gp)
 /* 0908 */ mul.s  $f18, $f4, $f0
 /* 090C */ or     $a0, $s0, $zero
 /* 0910 */ mul.s  $f10, $f8, $f0
@@ -688,14 +688,14 @@ glabel MagicDust_control
 /* 0960 */ andi   $t8, $t7, 0x2000
 /* 0964 */ beqz   $t8, .L984
 /* 0968 */ nop
-/* 096C */ lw     $t9, GOT_func_80022338($gp)
+/* 096C */ lw     $t9, GOT_objDelete($gp)
 /* 0970 */ or     $a0, $s0, $zero
 /* 0974 */ jalr   $t9
 /* 0978 */ nop
 /* 097C */ b      .LEE8
 /* 0980 */ lw     $gp, 0x30($sp)
 .L984:
-/* 0984 */ lw     $t9, GOT_func_80022274($gp)
+/* 0984 */ lw     $t9, GOT_objListRemove($gp)
 /* 0988 */ or     $a0, $s0, $zero
 /* 098C */ jalr   $t9
 /* 0990 */ nop
@@ -949,7 +949,7 @@ glabel MagicDust_control
 /* 0D44 */ nop
 /* 0D48 */ bc1fl  .LEEC
 /* 0D4C */ lw     $ra, 0x34($sp)
-/* 0D50 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0D50 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0D54 */ lw     $a1, 0x9C($sp)
 /* 0D58 */ addiu  $a0, $s0, 0x18
 /* 0D5C */ jalr   $t9
@@ -964,7 +964,7 @@ glabel MagicDust_control
 /* 0D80 */ nop
 /* 0D84 */ bc1fl  .LEEC
 /* 0D88 */ lw     $ra, 0x34($sp)
-/* 0D8C */ lw     $t9, GOT_func_800147EC($gp)
+/* 0D8C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0D90 */ addiu  $a0, $zero, 0x90D
 /* 0D94 */ jalr   $t9
 /* 0D98 */ nop
@@ -982,7 +982,7 @@ glabel MagicDust_control
 /* 0DC8 */ lw     $gp, 0x30($sp)
 /* 0DCC */ lui    $a1, 0x7
 /* 0DD0 */ sw     $zero, 0x4C($sp)
-/* 0DD4 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0DD4 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0DD8 */ ori    $a1, $a1, 0xA
 /* 0DDC */ lw     $a0, 0x9C($sp)
 /* 0DE0 */ or     $a2, $s0, $zero
@@ -991,7 +991,7 @@ glabel MagicDust_control
 /* 0DEC */ lw     $gp, 0x30($sp)
 /* 0DF0 */ addiu  $a0, $zero, 0x90D
 /* 0DF4 */ addiu  $a1, $zero, 0x1
-/* 0DF8 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DF8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DFC */ jalr   $t9
 /* 0E00 */ nop
 /* 0E04 */ lbu    $t3, 0x272($s1)
@@ -1084,7 +1084,7 @@ glabel MagicDust_print
 /* 0F34 */ lui    $at, 0x3F80
 /* 0F38 */ bnel   $t7, $zero, .LF5C
 /* 0F3C */ lw     $ra, 0x24($sp)
-/* 0F40 */ lw     $t9, GOT_func_80035000($gp)
+/* 0F40 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0F44 */ mtc1   $at, $f18
 /* 0F48 */ sw     $t8, 0x10($sp)
 /* 0F4C */ jalr   $t9

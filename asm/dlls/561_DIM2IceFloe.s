@@ -17,15 +17,15 @@ dll_header_end
 dll_got
 got_import mathRnd, 0x10
 got_import D_8008C950, 0x14
-got_import func_800211B4, 0x18
-got_import func_80004C5C, 0x1C
-got_import func_80004CE8, 0x20
-got_import func_80005094, 0x24
-got_import func_800053B0, 0x28
-got_import func_80022338, 0x2C
+got_import objFindByPlacementId, 0x18
+got_import curveEvalHermite, 0x1C
+got_import curveCoefHermite, 0x20
+got_import curveMoveInit, 0x24
+got_import curveMoveAdvance, 0x28
+got_import objDelete, 0x2C
 got_import D_8008C958, 0x30
 got_import sinCosF_A, 0x34
-got_import func_80035000, 0x38
+got_import objDrawModel, 0x38
 dll_gp_relocs
     .word DIM2IceFloe_setup
     .word DIM2IceFloe_control
@@ -214,7 +214,7 @@ glabel DIM2IceFloe_control
 /* 0284 */ andi   $t4, $t3, 0x1
 /* 0288 */ bnez   $t4, .L30C
 /* 028C */ nop
-/* 0290 */ lw     $t9, GOT_func_800211B4($gp)
+/* 0290 */ lw     $t9, GOT_objFindByPlacementId($gp)
 /* 0294 */ lw     $a0, 0xA0($s0)
 /* 0298 */ jalr   $t9
 /* 029C */ nop
@@ -233,12 +233,12 @@ glabel DIM2IceFloe_control
 /* 02D0 */ lw     $gp, 0x28($sp)
 /* 02D4 */ sw     $v0, 0x90($s0)
 /* 02D8 */ sw     $zero, 0x80($s0)
-/* 02DC */ lw     $t7, GOT_func_80004C5C($gp)
-/* 02E0 */ lw     $t8, GOT_func_80004CE8($gp)
+/* 02DC */ lw     $t7, GOT_curveEvalHermite($gp)
+/* 02E0 */ lw     $t8, GOT_curveCoefHermite($gp)
 /* 02E4 */ or     $a0, $s0, $zero
 /* 02E8 */ sw     $t7, 0x94($s0)
 /* 02EC */ sw     $t8, 0x98($s0)
-/* 02F0 */ lw     $t9, GOT_func_80005094($gp)
+/* 02F0 */ lw     $t9, GOT_curveMoveInit($gp)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ nop
 /* 02FC */ lbu    $t1, 0xB6($s0)
@@ -246,7 +246,7 @@ glabel DIM2IceFloe_control
 /* 0304 */ ori    $t0, $t1, 0x1
 /* 0308 */ sb     $t0, 0xB6($s0)
 .L30C:
-/* 030C */ lw     $t9, GOT_func_800053B0($gp)
+/* 030C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0310 */ or     $a0, $s0, $zero
 /* 0314 */ lw     $a1, 0xA4($s0)
 /* 0318 */ jalr   $t9
@@ -263,7 +263,7 @@ glabel DIM2IceFloe_control
 /* 0344 */ lwc1   $f16, 0x70($s0)
 /* 0348 */ beqz   $v0, .L364
 /* 034C */ swc1   $f16, 0x14($s1)
-/* 0350 */ lw     $t9, GOT_func_80022338($gp)
+/* 0350 */ lw     $t9, GOT_objDelete($gp)
 /* 0354 */ or     $a0, $s1, $zero
 /* 0358 */ jalr   $t9
 /* 035C */ nop
@@ -356,7 +356,7 @@ glabel DIM2IceFloe_print
 /* 0488 */ lui    $at, 0x3F80
 /* 048C */ beql   $t6, $zero, .L4B0
 /* 0490 */ lw     $ra, 0x24($sp)
-/* 0494 */ lw     $t9, GOT_func_80035000($gp)
+/* 0494 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0498 */ mtc1   $at, $f18
 /* 049C */ sw     $t7, 0x10($sp)
 /* 04A0 */ jalr   $t9

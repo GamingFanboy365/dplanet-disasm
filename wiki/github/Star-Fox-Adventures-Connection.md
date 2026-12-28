@@ -10,6 +10,12 @@ what that says about the Nintendo 64 game. Details are in
 Fox McCloud, the Lylat System and General Pepper are named in the texts of this build.
 See [Fox McCloud in the ROM](Fox-McCloud-in-the-ROM.md).
 
+## GameCube controller code in this ROM
+
+The engine has four functions that recognise and read a GameCube controller, with both sticks,
+the analogue triggers and rumble. Nothing in the game calls them. Details are in
+[Unused content](../../docs/unused_content.md#gamecube-controller-code).
+
 ## This game on a later disc
 
 A demo disc of *Star Fox Adventures* for shops, from 2002, uses the same file system and

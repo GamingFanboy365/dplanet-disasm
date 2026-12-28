@@ -16,22 +16,22 @@ dll_header_end
 
 dll_got
 got_import dllLoad, 0x10
-got_import func_80023914, 0x14
-got_import func_8001621C, 0x18
+got_import objGetPlayer, 0x14
+got_import vec3fDistance, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_800456AC, 0x20
-got_import func_80025F40, 0x24
+got_import objCalcOpacity, 0x20
+got_import objGetHit, 0x24
 got_import D_8008C950, 0x28
 got_import dllFree, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_800147EC, 0x34
-got_import func_80014670, 0x38
+got_import bitTableGet, 0x34
+got_import bitTableSet, 0x38
 got_import gDLL_modgfx, 0x3C
 got_import gDLL_expgfx, 0x40
-got_import func_800037D8, 0x44
+got_import camGetActive, 0x44
 got_import sqrtf, 0x48
-got_import func_80007EE0, 0x4C
-got_import func_80008048, 0x50
+got_import voxWorldToCell, 0x4C
+got_import voxLineOfSight, 0x50
 got_import mathRnd, 0x54
 dll_gp_relocs
     .word MMSH_Torch_setup
@@ -180,13 +180,13 @@ glabel MMSH_Torch_control
 /* 01DC */ lw     $at, 0x8($t8)
 /* 01E0 */ sw     $t1, 0xC($t7)
 /* 01E4 */ sw     $at, 0x8($t7)
-/* 01E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01EC */ jalr   $t9
 /* 01F0 */ nop
 /* 01F4 */ lw     $gp, 0x28($sp)
 /* 01F8 */ lw     $a1, 0x78($sp)
 /* 01FC */ addiu  $a0, $v0, 0x18
-/* 0200 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0200 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0204 */ addiu  $a1, $a1, 0x18
 /* 0208 */ jalr   $t9
 /* 020C */ nop
@@ -239,7 +239,7 @@ glabel MMSH_Torch_control
 /* 02C4 */ lw     $gp, 0x28($sp)
 /* 02C8 */ sw     $zero, 0x4($s0)
 .L2CC:
-/* 02CC */ lw     $t9, GOT_func_800456AC($gp)
+/* 02CC */ lw     $t9, GOT_objCalcOpacity($gp)
 /* 02D0 */ lw     $a0, 0x78($sp)
 /* 02D4 */ jalr   $t9
 /* 02D8 */ nop
@@ -257,7 +257,7 @@ glabel MMSH_Torch_control
 /* 0308 */ lbu    $t7, 0xE($s0)
 /* 030C */ or     $a3, $zero, $zero
 /* 0310 */ sb     $t7, 0x10($s0)
-/* 0314 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0314 */ lw     $t9, GOT_objGetHit($gp)
 /* 0318 */ lw     $a0, 0x78($sp)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
@@ -378,12 +378,12 @@ glabel MMSH_Torch_control
 /* 04DC */ addiu  $at, $zero, -0x1
 /* 04E0 */ beq    $a0, $at, .L514
 /* 04E4 */ nop
-/* 04E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 04E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 04EC */ jalr   $t9
 /* 04F0 */ nop
 /* 04F4 */ bnez   $v0, .L514
 /* 04F8 */ lw     $gp, 0x28($sp)
-/* 04FC */ lw     $t9, GOT_func_80014670($gp)
+/* 04FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0500 */ lw     $a0, 0x0($s0)
 /* 0504 */ addiu  $a1, $zero, 0x1
 /* 0508 */ jalr   $t9
@@ -398,7 +398,7 @@ glabel MMSH_Torch_control
 /* 0528 */ lbu    $t0, 0x11($s0)
 /* 052C */ bnel   $t0, $zero, .L560
 /* 0530 */ lb     $t7, 0x0($v1)
-/* 0534 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0534 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0538 */ lw     $a0, 0x0($s0)
 /* 053C */ jalr   $t9
 /* 0540 */ nop
@@ -417,7 +417,7 @@ glabel MMSH_Torch_control
 /* 056C */ lbu    $t1, 0x11($s0)
 /* 0570 */ bnel   $v0, $t1, .L5A4
 /* 0574 */ lb     $t2, 0x0($v1)
-/* 0578 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0578 */ lw     $t9, GOT_bitTableGet($gp)
 /* 057C */ lw     $a0, 0x0($s0)
 /* 0580 */ jalr   $t9
 /* 0584 */ nop
@@ -437,13 +437,13 @@ glabel MMSH_Torch_control
 /* 05B4 */ lbu    $t3, 0x11($s0)
 /* 05B8 */ bnel   $v0, $t3, .L604
 /* 05BC */ addiu  $v0, $zero, 0x1
-/* 05C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 05C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 05C4 */ lw     $a0, 0x0($s0)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
 /* 05D0 */ beqz   $v0, .L600
 /* 05D4 */ lw     $gp, 0x28($sp)
-/* 05D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 05D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 05DC */ addiu  $a0, $zero, 0x58C
 /* 05E0 */ addiu  $a1, $zero, 0x1
 /* 05E4 */ jalr   $t9
@@ -493,12 +493,12 @@ glabel MMSH_Torch_control
 /* 0684 */ lw     $gp, 0x28($sp)
 /* 0688 */ beq    $a0, $at, .L6BC
 /* 068C */ nop
-/* 0690 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0690 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0694 */ jalr   $t9
 /* 0698 */ nop
 /* 069C */ beqz   $v0, .L6BC
 /* 06A0 */ lw     $gp, 0x28($sp)
-/* 06A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 06A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06A8 */ lw     $a0, 0x0($s0)
 /* 06AC */ or     $a1, $zero, $zero
 /* 06B0 */ jalr   $t9
@@ -524,7 +524,7 @@ glabel MMSH_Torch_control
 /* 06F8 */ addiu  $at, $zero, 0x1
 /* 06FC */ bnel   $t3, $at, .L72C
 /* 0700 */ lw     $ra, 0x2C($sp)
-/* 0704 */ lw     $t9, GOT_func_80014670($gp)
+/* 0704 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0708 */ addiu  $a0, $zero, 0x58C
 /* 070C */ or     $a1, $zero, $zero
 /* 0710 */ jalr   $t9
@@ -574,7 +574,7 @@ glabel MMSH_Torch_print
 /* 079C */ beql   $t0, $zero, .LA14
 /* 07A0 */ lw     $ra, 0x2C($sp)
 /* 07A4 */ sb     $t1, 0xC($s1)
-/* 07A8 */ lw     $t9, GOT_func_800037D8($gp)
+/* 07A8 */ lw     $t9, GOT_camGetActive($gp)
 /* 07AC */ jalr   $t9
 /* 07B0 */ nop
 /* 07B4 */ lwc1   $f18, 0xC($v0)
@@ -619,7 +619,7 @@ glabel MMSH_Torch_print
 /* 0850 */ lwc1   $f10, 0x74($sp)
 /* 0854 */ div.s  $f2, $f6, $f2
 /* 0858 */ lwc1   $f16, 0x78($sp)
-/* 085C */ lw     $t9, GOT_func_80007EE0($gp)
+/* 085C */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 0860 */ addiu  $a0, $sp, 0x64
 /* 0864 */ addiu  $a1, $sp, 0x90
 /* 0868 */ mul.s  $f4, $f18, $f2
@@ -667,13 +667,13 @@ glabel MMSH_Torch_print
 /* 0910 */ lw     $gp, 0x28($sp)
 /* 0914 */ addiu  $a0, $sp, 0x58
 /* 0918 */ addiu  $a1, $sp, 0x88
-/* 091C */ lw     $t9, GOT_func_80007EE0($gp)
+/* 091C */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 0920 */ jalr   $t9
 /* 0924 */ nop
 /* 0928 */ lw     $gp, 0x28($sp)
 /* 092C */ addiu  $a0, $sp, 0x90
 /* 0930 */ addiu  $a1, $sp, 0x88
-/* 0934 */ lw     $t9, GOT_func_80008048($gp)
+/* 0934 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 0938 */ addiu  $a2, $sp, 0x80
 /* 093C */ or     $a3, $zero, $zero
 /* 0940 */ jalr   $t9

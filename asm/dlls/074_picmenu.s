@@ -5,59 +5,59 @@
 dll_header 13, 1, 1
 dll_ctor   picmenu_ctor
 dll_dtor   picmenu_dtor
-dll_export picmenu_func_D8  # 0
-dll_export picmenu_func_354  # 1
-dll_export picmenu_func_3E0  # 2
-dll_export picmenu_func_ACC  # 3
-dll_export picmenu_func_10A4  # 4
-dll_export picmenu_func_10C0  # 5
+dll_export picmenuOpen  # 0
+dll_export picmenuClose  # 1
+dll_export picmenuUpdate  # 2
+dll_export picmenuDraw  # 3
+dll_export picmenuGetSelected  # 4
+dll_export picmenuSetSelected  # 5
 dll_export picmenu_func_1104  # 6
 dll_export picmenu_func_1134  # 7
-dll_export picmenu_func_1164  # 8
+dll_export picmenuSetTexts  # 8
 dll_export picmenu_func_11C0  # 9
-dll_export picmenu_func_11DC  # 10
-dll_export picmenu_func_10DC  # 11
-dll_export picmenu_func_1230  # 12
+dll_export picmenuSetFlags  # 10
+dll_export picmenuSetOpacity  # 11
+dll_export picmenuRedraw  # 12
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
-got_import func_8003DA40, 0x14
+got_import texFree, 0x14
 got_import bcopy, 0x18
-got_import func_80011180, 0x1C
+got_import joyGetStickSteps, 0x1C
 got_import gDLL_amsfx, 0x20
-got_import func_80010D50, 0x24
-got_import func_800147EC, 0x28
-got_import func_8001125C, 0x2C
+got_import joyGetPressed, 0x24
+got_import bitTableGet, 0x28
+got_import joyMaskButtons, 0x2C
 got_import D_8008C950, 0x30
 got_import func_8003825C, 0x34
 got_import fontSetWindowTextColour, 0x38
-got_import func_8000DB50, 0x3C
-got_import func_8000E49C, 0x40
+got_import fontSetWindowFont, 0x3C
+got_import fontAddText, 0x40
 got_import func_8000E9D8, 0x44
-got_import func_800100D4, 0x48
-got_import func_8000D8C8, 0x4C
+got_import menuGrowBounds, 0x48
+got_import fontGetTextWidth, 0x4C
 got_import mathRnd, 0x50
 dll_gp_relocs
     .word picmenu_ctor
     .word picmenu_dtor
-    .word picmenu_func_D8
-    .word picmenu_func_354
-    .word picmenu_func_3E0
-    .word picmenu_func_ACC
-    .word picmenu_func_10A4
-    .word picmenu_func_10C0
-    .word picmenu_func_10DC
+    .word picmenuOpen
+    .word picmenuClose
+    .word picmenuUpdate
+    .word picmenuDraw
+    .word picmenuGetSelected
+    .word picmenuSetSelected
+    .word picmenuSetOpacity
     .word picmenu_func_1104
     .word picmenu_func_1134
-    .word picmenu_func_1164
+    .word picmenuSetTexts
     .word picmenu_func_11C0
-    .word picmenu_func_11DC
-    .word picmenu_func_1230
-    .word picmenu_func_127C
-    .word picmenu_func_13E0
-    .word picmenu_func_15E0
-    .word picmenu_func_1660
+    .word picmenuSetFlags
+    .word picmenuRedraw
+    .word picmenuGrowBounds
+    .word picmenuMarkOverlaps
+    .word picmenuGetPanelWidth
+    .word picmenuMakePanel
 dll_data_relocs
 dll_got_end
 
@@ -110,7 +110,7 @@ glabel picmenu_dtor
 /* 00A0 */ addiu  $s0, $s0, %lo(data_C)
 /* 00A4 */ addiu  $s1, $s1, %lo(data_3C)
 .LA8:
-/* 00A8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00A8 */ lw     $t9, GOT_texFree($gp)
 /* 00AC */ lw     $a0, 0x0($s0)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
@@ -123,8 +123,9 @@ glabel picmenu_dtor
 /* 00D0 */ jr     $ra
 /* 00D4 */ addiu  $sp, $sp, 0x28
 
+# Copies the items, loads their pictures and sets the colours.
 # export 0
-glabel picmenu_func_D8
+glabel picmenuOpen
 /* 00D8 */ lui    $gp, 0x0
 /* 00DC */ ori    $gp, $gp, 0x0
 /* 00E0 */ nop
@@ -190,7 +191,7 @@ glabel picmenu_func_D8
 /* 01C8 */ lw     $t9, GOT_text($gp)
 /* 01CC */ lw     $a0, 0x0($s0)
 /* 01D0 */ lbu    $a1, 0x18($s0)
-/* 01D4 */ addiu  $t9, $t9, %lo(picmenu_func_15E0)
+/* 01D4 */ addiu  $t9, $t9, %lo(picmenuGetPanelWidth)
 /* 01D8 */ jalr   $t9
 /* 01DC */ nop
 /* 01E0 */ lw     $gp, 0x30($sp)
@@ -203,7 +204,7 @@ glabel picmenu_func_D8
 /* 01F8 */ lb     $v1, 0x1C($s0)
 /* 01FC */ lw     $t9, GOT_text($gp)
 /* 0200 */ or     $a0, $s0, $zero
-/* 0204 */ addiu  $t9, $t9, %lo(picmenu_func_1660)
+/* 0204 */ addiu  $t9, $t9, %lo(picmenuMakePanel)
 /* 0208 */ jalr   $t9
 /* 020C */ nop
 /* 0210 */ lw     $gp, 0x30($sp)
@@ -296,8 +297,9 @@ glabel picmenu_func_D8
 /* 034C */ jr     $ra
 /* 0350 */ addiu  $sp, $sp, 0x38
 
+# Frees the pictures; no items are left.
 # export 1
-glabel picmenu_func_354
+glabel picmenuClose
 /* 0354 */ lui    $gp, 0x0
 /* 0358 */ ori    $gp, $gp, 0x0
 /* 035C */ nop
@@ -317,7 +319,7 @@ glabel picmenu_func_354
 /* 0390 */ lw     $a0, 0x10($s0)
 /* 0394 */ beql   $a0, $zero, .L3B8
 /* 0398 */ addiu  $s1, $s1, 0x1
-/* 039C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 039C */ lw     $t9, GOT_texFree($gp)
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ lw     $gp, 0x20($sp)
@@ -337,8 +339,9 @@ glabel picmenu_func_354
 /* 03D8 */ jr     $ra
 /* 03DC */ addiu  $sp, $sp, 0x28
 
+# Per frame: moves the choice with the stick; returns 1 for yes, 0 for back, -1 for nothing.
 # export 2
-glabel picmenu_func_3E0
+glabel picmenuUpdate
 /* 03E0 */ lui    $gp, 0x0
 /* 03E4 */ ori    $gp, $gp, 0x0
 /* 03E8 */ nop
@@ -360,7 +363,7 @@ glabel picmenu_func_3E0
 /* 0428 */ b      .LABC
 /* 042C */ addiu  $v0, $zero, -0x1
 .L430:
-/* 0430 */ lw     $t9, GOT_func_80011180($gp)
+/* 0430 */ lw     $t9, GOT_joyGetStickSteps($gp)
 /* 0434 */ addiu  $t5, $zero, -0x1
 /* 0438 */ sw     $t5, 0x40($sp)
 /* 043C */ or     $a0, $zero, $zero
@@ -661,7 +664,7 @@ glabel picmenu_func_3E0
 /* 089C */ lb     $t6, %lo(bss_960)($t6)
 /* 08A0 */ beqz   $t6, .L9F8
 /* 08A4 */ nop
-/* 08A8 */ lw     $t9, GOT_func_80010D50($gp)
+/* 08A8 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 08AC */ or     $a0, $zero, $zero
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
@@ -683,13 +686,13 @@ glabel picmenu_func_3E0
 /* 08F4 */ andi   $t7, $t9, 0x20
 /* 08F8 */ bnez   $t7, .L9F8
 /* 08FC */ nop
-/* 0900 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0900 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0904 */ addiu  $a0, $zero, 0x44F
 /* 0908 */ jalr   $t9
 /* 090C */ nop
 /* 0910 */ bnez   $v0, .L9F8
 /* 0914 */ lw     $gp, 0x28($sp)
-/* 0918 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0918 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 091C */ or     $a0, $zero, $zero
 /* 0920 */ ori    $a1, $zero, 0x9000
 /* 0924 */ jalr   $t9
@@ -741,7 +744,7 @@ glabel picmenu_func_3E0
 /* 09D4 */ nop
 /* 09D8 */ lw     $gp, 0x28($sp)
 .L9DC:
-/* 09DC */ lw     $t9, GOT_func_8001125C($gp)
+/* 09DC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 09E0 */ or     $a0, $zero, $zero
 /* 09E4 */ addiu  $a1, $zero, 0x4000
 /* 09E8 */ jalr   $t9
@@ -792,12 +795,12 @@ glabel picmenu_func_3E0
 /* 0A88 */ lw     $t9, GOT_text($gp)
 /* 0A8C */ lw     $at, GOT_bss($gp)
 /* 0A90 */ addiu  $t6, $zero, 0x1
-/* 0A94 */ addiu  $t9, $t9, %lo(picmenu_func_13E0)
+/* 0A94 */ addiu  $t9, $t9, %lo(picmenuMarkOverlaps)
 /* 0A98 */ jalr   $t9
 /* 0A9C */ sb     $t6, %lo(bss_960)($at)
 /* 0AA0 */ lw     $gp, 0x28($sp)
 /* 0AA4 */ lw     $t9, GOT_text($gp)
-/* 0AA8 */ addiu  $t9, $t9, %lo(picmenu_func_127C)
+/* 0AA8 */ addiu  $t9, $t9, %lo(picmenuGrowBounds)
 /* 0AAC */ jalr   $t9
 /* 0AB0 */ nop
 /* 0AB4 */ lw     $gp, 0x28($sp)
@@ -808,8 +811,9 @@ glabel picmenu_func_3E0
 /* 0AC4 */ jr     $ra
 /* 0AC8 */ nop
 
+# Draws the items that have changed.
 # export 3
-glabel picmenu_func_ACC
+glabel picmenuDraw
 /* 0ACC */ lui    $gp, 0x0
 /* 0AD0 */ ori    $gp, $gp, 0x0
 /* 0AD4 */ nop
@@ -1021,7 +1025,7 @@ glabel picmenu_func_ACC
 /* 0DD4 */ sw     $s4, 0x14($sp)
 /* 0DD8 */ lw     $gp, 0x44($sp)
 .LDDC:
-/* 0DDC */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0DDC */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0DE0 */ addiu  $a0, $zero, 0x1
 /* 0DE4 */ lbu    $a1, 0x18($s6)
 /* 0DE8 */ jalr   $t9
@@ -1037,7 +1041,7 @@ glabel picmenu_func_ACC
 .LE10:
 /* 0E10 */ or     $v0, $zero, $zero
 .LE14:
-/* 0E14 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0E14 */ lw     $t9, GOT_fontAddText($gp)
 /* 0E18 */ lh     $a1, 0x4($s6)
 /* 0E1C */ lh     $a2, 0x6($s6)
 /* 0E20 */ lw     $a3, 0x0($s6)
@@ -1073,7 +1077,7 @@ glabel picmenu_func_ACC
 /* 0E98 */ lw     $gp, 0x44($sp)
 /* 0E9C */ addiu  $a0, $zero, 0x1
 /* 0EA0 */ lbu    $a1, 0x19($s6)
-/* 0EA4 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0EA4 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0EA8 */ jalr   $t9
 /* 0EAC */ nop
 /* 0EB0 */ lhu    $t5, 0x16($s6)
@@ -1087,7 +1091,7 @@ glabel picmenu_func_ACC
 .LED0:
 /* 0ED0 */ or     $v0, $zero, $zero
 .LED4:
-/* 0ED4 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0ED4 */ lw     $t9, GOT_fontAddText($gp)
 /* 0ED8 */ lh     $a1, 0x4($s6)
 /* 0EDC */ lh     $a2, 0x6($s6)
 /* 0EE0 */ lw     $a3, 0x0($s6)
@@ -1129,7 +1133,7 @@ glabel picmenu_func_ACC
 .LF6C:
 /* 0F6C */ or     $v0, $zero, $zero
 .LF70:
-/* 0F70 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0F70 */ lw     $t9, GOT_fontAddText($gp)
 /* 0F74 */ lh     $a1, 0x4($s6)
 /* 0F78 */ lh     $a2, 0x6($s6)
 /* 0F7C */ lw     $a3, 0x0($s6)
@@ -1216,8 +1220,9 @@ glabel picmenu_func_ACC
 /* 109C */ jr     $ra
 /* 10A0 */ addiu  $sp, $sp, 0x78
 
+# Number of the chosen item.
 # export 4
-glabel picmenu_func_10A4
+glabel picmenuGetSelected
 /* 10A4 */ lui    $gp, 0x0
 /* 10A8 */ ori    $gp, $gp, 0x0
 /* 10AC */ nop
@@ -1226,8 +1231,9 @@ glabel picmenu_func_10A4
 /* 10B8 */ jr     $ra
 /* 10BC */ nop
 
+# Sets the chosen item.
 # export 5
-glabel picmenu_func_10C0
+glabel picmenuSetSelected
 /* 10C0 */ lui    $gp, 0x0
 /* 10C4 */ ori    $gp, $gp, 0x0
 /* 10C8 */ nop
@@ -1236,8 +1242,9 @@ glabel picmenu_func_10C0
 /* 10D4 */ jr     $ra
 /* 10D8 */ nop
 
+# Opacity of the whole list.
 # export 11
-glabel picmenu_func_10DC
+glabel picmenuSetOpacity
 /* 10DC */ lui    $gp, 0x0
 /* 10E0 */ ori    $gp, $gp, 0x0
 /* 10E4 */ nop
@@ -1279,8 +1286,9 @@ glabel picmenu_func_1134
 /* 115C */ jr     $ra
 /* 1160 */ nop
 
+# Takes over new texts and marks all items as changed.
 # export 8
-glabel picmenu_func_1164
+glabel picmenuSetTexts
 /* 1164 */ lui    $gp, 0x0
 /* 1168 */ ori    $gp, $gp, 0x0
 /* 116C */ nop
@@ -1317,8 +1325,9 @@ glabel picmenu_func_11C0
 /* 11D4 */ jr     $ra
 /* 11D8 */ nop
 
+# Takes over new flags.
 # export 10
-glabel picmenu_func_11DC
+glabel picmenuSetFlags
 /* 11DC */ lui    $gp, 0x0
 /* 11E0 */ ori    $gp, $gp, 0x0
 /* 11E4 */ nop
@@ -1343,8 +1352,9 @@ glabel picmenu_func_11DC
 /* 1228 */ jr     $ra
 /* 122C */ nop
 
+# Marks all items as changed.
 # export 12
-glabel picmenu_func_1230
+glabel picmenuRedraw
 /* 1230 */ lui    $gp, 0x0
 /* 1234 */ ori    $gp, $gp, 0x0
 /* 1238 */ nop
@@ -1367,7 +1377,8 @@ glabel picmenu_func_1230
 /* 1274 */ jr     $ra
 /* 1278 */ nop
 
-glabel picmenu_func_127C
+# Adds the lines of the changed items to the part of the screen to draw again.
+glabel picmenuGrowBounds
 /* 127C */ lui    $gp, 0x0
 /* 1280 */ ori    $gp, $gp, 0x0
 /* 1284 */ nop
@@ -1450,7 +1461,7 @@ glabel picmenu_func_127C
 /* 1398 */ bnez   $at, .L12DC
 /* 139C */ addiu  $s0, $s0, 0x3C
 .L13A0:
-/* 13A0 */ lw     $t9, GOT_func_800100D4($gp)
+/* 13A0 */ lw     $t9, GOT_menuGrowBounds($gp)
 /* 13A4 */ or     $a0, $zero, $zero
 /* 13A8 */ addiu  $a1, $zero, 0x280
 /* 13AC */ or     $a2, $s2, $zero
@@ -1467,7 +1478,8 @@ glabel picmenu_func_127C
 /* 13D8 */ jr     $ra
 /* 13DC */ addiu  $sp, $sp, 0x38
 
-glabel picmenu_func_13E0
+# Marks the chosen item, and all at the same height, as changed.
+glabel picmenuMarkOverlaps
 /* 13E0 */ lui    $gp, 0x0
 /* 13E4 */ ori    $gp, $gp, 0x0
 /* 13E8 */ nop
@@ -1609,7 +1621,8 @@ glabel picmenu_func_13E0
 /* 15D8 */ jr     $ra
 /* 15DC */ addiu  $sp, $sp, 0x40
 
-glabel picmenu_func_15E0
+# Width of a text and its edges as a multiple of 20.
+glabel picmenuGetPanelWidth
 /* 15E0 */ lui    $gp, 0x0
 /* 15E4 */ ori    $gp, $gp, 0x0
 /* 15E8 */ nop
@@ -1619,7 +1632,7 @@ glabel picmenu_func_15E0
 /* 15F8 */ sw     $ra, 0x1C($sp)
 /* 15FC */ sw     $gp, 0x18($sp)
 /* 1600 */ sw     $a0, 0x20($sp)
-/* 1604 */ lw     $t9, GOT_func_8000D8C8($gp)
+/* 1604 */ lw     $t9, GOT_fontGetTextWidth($gp)
 /* 1608 */ addiu  $a0, $zero, 0x1
 /* 160C */ or     $a2, $zero, $zero
 /* 1610 */ jalr   $t9
@@ -1644,7 +1657,8 @@ glabel picmenu_func_15E0
 /* 1658 */ jr     $ra
 /* 165C */ nop
 
-glabel picmenu_func_1660
+# Chooses the pieces of a panel by chance until its width is filled.
+glabel picmenuMakePanel
 /* 1660 */ lui    $gp, 0x0
 /* 1664 */ ori    $gp, $gp, 0x0
 /* 1668 */ nop

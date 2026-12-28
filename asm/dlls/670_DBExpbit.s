@@ -15,10 +15,10 @@ dll_export DBExpbit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023A18, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80035000, 0x18
-got_import func_80031080, 0x1C
+got_import objSetModelNo, 0x10
+got_import objAddToGroup, 0x14
+got_import objDrawModel, 0x18
+got_import objRemoveFromGroup, 0x1C
 dll_gp_relocs
     .word DBExpbit_setup
     .word DBExpbit_print
@@ -49,7 +49,7 @@ glabel DBExpbit_setup
 /* 0030 */ or     $a3, $a1, $zero
 /* 0034 */ lw     $v0, 0xB8($a0)
 /* 0038 */ sb     $a2, 0x0($v0)
-/* 003C */ lw     $t9, GOT_func_80023A18($gp)
+/* 003C */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0040 */ lh     $a1, 0x1A($a3)
 /* 0044 */ sw     $a3, 0x24($sp)
 /* 0048 */ jalr   $t9
@@ -64,7 +64,7 @@ glabel DBExpbit_setup
 /* 006C */ swc1   $f6, 0x10($a0)
 /* 0070 */ lwc1   $f8, 0x10($a3)
 /* 0074 */ swc1   $f8, 0x14($a0)
-/* 0078 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0078 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x18($sp)
@@ -110,7 +110,7 @@ glabel DBExpbit_print
 /* 00FC */ lui    $at, 0x3F80
 /* 0100 */ mtc1   $at, $f4
 /* 0104 */ sw     $t9, 0x10($sp)
-/* 0108 */ lw     $t9, GOT_func_80035000($gp)
+/* 0108 */ lw     $t9, GOT_objDrawModel($gp)
 /* 010C */ swc1   $f4, 0x14($sp)
 /* 0110 */ jalr   $t9
 /* 0114 */ nop
@@ -130,7 +130,7 @@ glabel DBExpbit_free
 /* 013C */ sw     $ra, 0x1C($sp)
 /* 0140 */ sw     $gp, 0x18($sp)
 /* 0144 */ sw     $a1, 0x24($sp)
-/* 0148 */ lw     $t9, GOT_func_80031080($gp)
+/* 0148 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 014C */ addiu  $a1, $zero, 0x29
 /* 0150 */ jalr   $t9
 /* 0154 */ nop

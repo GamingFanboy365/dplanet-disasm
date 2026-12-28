@@ -36,7 +36,7 @@ glabel mmInit
     /* 1755C 8001695C 35CE4000 */  ori        $t6, $t6, (0x802D4000 & 0xFFFF)
     /* 17560 80016960 01C72823 */  subu       $a1, $t6, $a3
     /* 17564 80016964 00E02025 */  or         $a0, $a3, $zero
-    /* 17568 80016968 0C005A78 */  jal        func_800169E0
+    /* 17568 80016968 0C005A78 */  jal        mmInitPool
     /* 1756C 8001696C 240604B0 */   addiu     $a2, $zero, 0x4B0
     /* 17570 80016970 10000013 */  b          .L800169C0
     /* 17574 80016974 00000000 */   nop
@@ -45,19 +45,19 @@ glabel mmInit
     /* 1757C 8001697C 34A54000 */  ori        $a1, $a1, (0x3D4000 & 0xFFFF)
     /* 17580 80016980 3484C000 */  ori        $a0, $a0, (0x8042C000 & 0xFFFF)
     /* 17584 80016984 24060190 */  addiu      $a2, $zero, 0x190
-    /* 17588 80016988 0C005A78 */  jal        func_800169E0
+    /* 17588 80016988 0C005A78 */  jal        mmInitPool
     /* 1758C 8001698C AFA7001C */   sw        $a3, 0x1C($sp)
     /* 17590 80016990 3C048024 */  lui        $a0, (0x80245000 >> 16)
     /* 17594 80016994 3C05001E */  lui        $a1, (0x1E7000 >> 16)
     /* 17598 80016998 34A57000 */  ori        $a1, $a1, (0x1E7000 & 0xFFFF)
     /* 1759C 8001699C 34845000 */  ori        $a0, $a0, (0x80245000 & 0xFFFF)
-    /* 175A0 800169A0 0C005A78 */  jal        func_800169E0
+    /* 175A0 800169A0 0C005A78 */  jal        mmInitPool
     /* 175A4 800169A4 24060320 */   addiu     $a2, $zero, 0x320
     /* 175A8 800169A8 8FA4001C */  lw         $a0, 0x1C($sp)
     /* 175AC 800169AC 3C0F8011 */  lui        $t7, (0x80119000 >> 16)
     /* 175B0 800169B0 35EF9000 */  ori        $t7, $t7, (0x80119000 & 0xFFFF)
     /* 175B4 800169B4 240604B0 */  addiu      $a2, $zero, 0x4B0
-    /* 175B8 800169B8 0C005A78 */  jal        func_800169E0
+    /* 175B8 800169B8 0C005A78 */  jal        mmInitPool
     /* 175BC 800169BC 01E42823 */   subu      $a1, $t7, $a0
   .L800169C0:
     /* 175C0 800169C0 0C005C95 */  jal        mmFreeTimer
@@ -70,7 +70,8 @@ glabel mmInit
     /* 175DC 800169DC 00000000 */   nop
 endlabel mmInit
 
-glabel func_800169E0
+/* Sets up a heap with its slot table; DKR mempool_init. */
+glabel mmInitPool
     /* 175E0 800169E0 3C0A800B */  lui        $t2, %hi(D_800B0A70)
     /* 175E4 800169E4 254A0A70 */  addiu      $t2, $t2, %lo(D_800B0A70)
     /* 175E8 800169E8 240B0014 */  addiu      $t3, $zero, 0x14
@@ -125,7 +126,7 @@ glabel func_800169E0
     /* 1769C 80016A9C ACF90004 */  sw         $t9, 0x4($a3)
     /* 176A0 80016AA0 03E00008 */  jr         $ra
     /* 176A4 80016AA4 00000000 */   nop
-endlabel func_800169E0
+endlabel mmInitPool
 
 /* mmAlloc(size, tag, name) */
 glabel mmAlloc
@@ -151,7 +152,7 @@ glabel mmAlloc
     /* 176EC 80016AEC 00002025 */   or        $a0, $zero, $zero
     /* 176F0 80016AF0 02002825 */  or         $a1, $s0, $zero
     /* 176F4 80016AF4 8FA6002C */  lw         $a2, 0x2C($sp)
-    /* 176F8 80016AF8 0C005BB8 */  jal        func_80016EE0
+    /* 176F8 80016AF8 0C005BB8 */  jal        mmAllocFromPool
     /* 176FC 80016AFC AFA70030 */   sw        $a3, 0x30($sp)
     /* 17700 80016B00 14400021 */  bnez       $v0, .L80016B88
     /* 17704 80016B04 00401825 */   or        $v1, $v0, $zero
@@ -160,7 +161,7 @@ glabel mmAlloc
     /* 17710 80016B10 24040001 */  addiu      $a0, $zero, 0x1
     /* 17714 80016B14 02002825 */  or         $a1, $s0, $zero
     /* 17718 80016B18 8FA6002C */  lw         $a2, 0x2C($sp)
-    /* 1771C 80016B1C 0C005BB8 */  jal        func_80016EE0
+    /* 1771C 80016B1C 0C005BB8 */  jal        mmAllocFromPool
     /* 17720 80016B20 8FA70030 */   lw        $a3, 0x30($sp)
     /* 17724 80016B24 10000018 */  b          .L80016B88
     /* 17728 80016B28 00401825 */   or        $v1, $v0, $zero
@@ -171,7 +172,7 @@ glabel mmAlloc
     /* 17738 80016B38 24040001 */  addiu      $a0, $zero, 0x1
     /* 1773C 80016B3C 02002825 */  or         $a1, $s0, $zero
     /* 17740 80016B40 8FA6002C */  lw         $a2, 0x2C($sp)
-    /* 17744 80016B44 0C005BB8 */  jal        func_80016EE0
+    /* 17744 80016B44 0C005BB8 */  jal        mmAllocFromPool
     /* 17748 80016B48 AFA70030 */   sw        $a3, 0x30($sp)
     /* 1774C 80016B4C 1440000E */  bnez       $v0, .L80016B88
     /* 17750 80016B50 00401825 */   or        $v1, $v0, $zero
@@ -180,13 +181,13 @@ glabel mmAlloc
     /* 1775C 80016B5C 24040002 */  addiu      $a0, $zero, 0x2
     /* 17760 80016B60 02002825 */  or         $a1, $s0, $zero
     /* 17764 80016B64 8FA6002C */  lw         $a2, 0x2C($sp)
-    /* 17768 80016B68 0C005BB8 */  jal        func_80016EE0
+    /* 17768 80016B68 0C005BB8 */  jal        mmAllocFromPool
     /* 1776C 80016B6C 8FA70030 */   lw        $a3, 0x30($sp)
     /* 17770 80016B70 10000005 */  b          .L80016B88
     /* 17774 80016B74 00401825 */   or        $v1, $v0, $zero
   .L80016B78:
     /* 17778 80016B78 02002825 */  or         $a1, $s0, $zero
-    /* 1777C 80016B7C 0C005BB8 */  jal        func_80016EE0
+    /* 1777C 80016B7C 0C005BB8 */  jal        mmAllocFromPool
     /* 17780 80016B80 8FA6002C */   lw        $a2, 0x2C($sp)
     /* 17784 80016B84 00401825 */  or         $v1, $v0, $zero
   .L80016B88:
@@ -204,7 +205,8 @@ glabel mmAlloc
     /* 177B0 80016BB0 00000000 */   nop
 endlabel mmAlloc
 
-glabel func_80016BB4
+/* Shrinks or grows a block in place if the next one is free, else moves it. */
+glabel mmRealloc
     /* 177B4 80016BB4 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 177B8 80016BB8 AFB20030 */  sw         $s2, 0x30($sp)
     /* 177BC 80016BBC AFB1002C */  sw         $s1, 0x2C($sp)
@@ -226,7 +228,7 @@ glabel func_80016BB4
     /* 177F8 80016BF8 02217824 */  and        $t7, $s1, $at
     /* 177FC 80016BFC 25F10010 */  addiu      $s1, $t7, 0x10
   .L80016C00:
-    /* 17800 80016C00 0C005D84 */  jal        func_80017610
+    /* 17800 80016C00 0C005D84 */  jal        mmFindPool
     /* 17804 80016C04 26310008 */   addiu     $s1, $s1, 0x8
     /* 17808 80016C08 240CFFFF */  addiu      $t4, $zero, -0x1
     /* 1780C 80016C0C 8FAD0070 */  lw         $t5, 0x70($sp)
@@ -286,7 +288,7 @@ glabel func_80016BB4
     /* 178D0 80016CD0 AFAD0018 */  sw         $t5, 0x18($sp)
     /* 178D4 80016CD4 02203025 */  or         $a2, $s1, $zero
     /* 178D8 80016CD8 24070001 */  addiu      $a3, $zero, 0x1
-    /* 178DC 80016CDC 0C005DED */  jal        func_800177B4
+    /* 178DC 80016CDC 0C005DED */  jal        mmSplitSlot
     /* 178E0 80016CE0 AFB90014 */   sw        $t9, 0x14($sp)
     /* 178E4 80016CE4 10000051 */  b          .L80016E2C
     /* 178E8 80016CE8 8FAB003C */   lw        $t3, 0x3C($sp)
@@ -333,7 +335,7 @@ glabel func_80016BB4
     /* 17978 80016D78 AFAD0018 */  sw         $t5, 0x18($sp)
     /* 1797C 80016D7C 02283023 */  subu       $a2, $s1, $t0
     /* 17980 80016D80 24070001 */  addiu      $a3, $zero, 0x1
-    /* 17984 80016D84 0C005DED */  jal        func_800177B4
+    /* 17984 80016D84 0C005DED */  jal        mmSplitSlot
     /* 17988 80016D88 AFB90014 */   sw        $t9, 0x14($sp)
     /* 1798C 80016D8C 8FAB003C */  lw         $t3, 0x3C($sp)
     /* 17990 80016D90 8FA90064 */  lw         $t1, 0x64($sp)
@@ -397,14 +399,15 @@ glabel func_80016BB4
     /* 17A5C 80016E5C 8FB20030 */  lw         $s2, 0x30($sp)
     /* 17A60 80016E60 03E00008 */  jr         $ra
     /* 17A64 80016E64 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel func_80016BB4
+endlabel mmRealloc
 
-glabel func_80016E68
+/* Size of an allocated block, or -1. */
+glabel mmGetSize
     /* 17A68 80016E68 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 17A6C 80016E6C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 17A70 80016E70 00802825 */  or         $a1, $a0, $zero
     /* 17A74 80016E74 00A02025 */  or         $a0, $a1, $zero
-    /* 17A78 80016E78 0C005D84 */  jal        func_80017610
+    /* 17A78 80016E78 0C005D84 */  jal        mmFindPool
     /* 17A7C 80016E7C AFA50018 */   sw        $a1, 0x18($sp)
     /* 17A80 80016E80 24070014 */  addiu      $a3, $zero, 0x14
     /* 17A84 80016E84 00470019 */  multu      $v0, $a3
@@ -433,9 +436,10 @@ glabel func_80016E68
   .L80016ED8:
     /* 17AD8 80016ED8 03E00008 */  jr         $ra
     /* 17ADC 80016EDC 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_80016E68
+endlabel mmGetSize
 
-glabel func_80016EE0
+/* Takes the smallest free slot that is big enough from one heap and writes two guard words after it. */
+glabel mmAllocFromPool
     /* 17AE0 80016EE0 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 17AE4 80016EE4 AFB00024 */  sw         $s0, 0x24($sp)
     /* 17AE8 80016EE8 00A08025 */  or         $s0, $a1, $zero
@@ -518,7 +522,7 @@ glabel func_80016EE0
     /* 17C04 80017004 AFA00010 */  sw         $zero, 0x10($sp)
     /* 17C08 80017008 AFA9003C */  sw         $t1, 0x3C($sp)
     /* 17C0C 8001700C AFAE0014 */  sw         $t6, 0x14($sp)
-    /* 17C10 80017010 0C005DED */  jal        func_800177B4
+    /* 17C10 80017010 0C005DED */  jal        mmSplitSlot
     /* 17C14 80017014 AFAF0018 */   sw        $t7, 0x18($sp)
     /* 17C18 80017018 0C0053A7 */  jal        interruptsEnable
     /* 17C1C 8001701C 8FA40038 */   lw        $a0, 0x38($sp)
@@ -547,9 +551,10 @@ glabel func_80016EE0
     /* 17C70 80017070 8FB10028 */  lw         $s1, 0x28($sp)
     /* 17C74 80017074 03E00008 */  jr         $ra
     /* 17C78 80017078 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_80016EE0
+endlabel mmAllocFromPool
 
-glabel func_8001707C
+/* Allocates a block at a given address if that space is free. */
+glabel mmAllocAt
     /* 17C7C 8001707C 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 17C80 80017080 AFB20030 */  sw         $s2, 0x30($sp)
     /* 17C84 80017084 AFB1002C */  sw         $s1, 0x2C($sp)
@@ -613,7 +618,7 @@ glabel func_8001707C
     /* 17D60 80017160 AFA00010 */  sw         $zero, 0x10($sp)
     /* 17D64 80017164 AFA30038 */  sw         $v1, 0x38($sp)
     /* 17D68 80017168 AFB80014 */  sw         $t8, 0x14($sp)
-    /* 17D6C 8001716C 0C005DED */  jal        func_800177B4
+    /* 17D6C 8001716C 0C005DED */  jal        mmSplitSlot
     /* 17D70 80017170 AFB90018 */   sw        $t9, 0x18($sp)
     /* 17D74 80017174 0C0053A7 */  jal        interruptsEnable
     /* 17D78 80017178 8FA40040 */   lw        $a0, 0x40($sp)
@@ -630,7 +635,7 @@ glabel func_8001707C
     /* 17DA0 800171A0 00003825 */  or         $a3, $zero, $zero
     /* 17DA4 800171A4 AFA90044 */  sw         $t1, 0x44($sp)
     /* 17DA8 800171A8 AFAB0014 */  sw         $t3, 0x14($sp)
-    /* 17DAC 800171AC 0C005DED */  jal        func_800177B4
+    /* 17DAC 800171AC 0C005DED */  jal        mmSplitSlot
     /* 17DB0 800171B0 AFAC0018 */   sw        $t4, 0x18($sp)
     /* 17DB4 800171B4 8FAD0058 */  lw         $t5, 0x58($sp)
     /* 17DB8 800171B8 8FAE005C */  lw         $t6, 0x5C($sp)
@@ -641,7 +646,7 @@ glabel func_8001707C
     /* 17DCC 800171CC 24070001 */  addiu      $a3, $zero, 0x1
     /* 17DD0 800171D0 AFA00010 */  sw         $zero, 0x10($sp)
     /* 17DD4 800171D4 AFAD0014 */  sw         $t5, 0x14($sp)
-    /* 17DD8 800171D8 0C005DED */  jal        func_800177B4
+    /* 17DD8 800171D8 0C005DED */  jal        mmSplitSlot
     /* 17DDC 800171DC AFAE0018 */   sw        $t6, 0x18($sp)
     /* 17DE0 800171E0 0C0053A7 */  jal        interruptsEnable
     /* 17DE4 800171E4 8FA40040 */   lw        $a0, 0x40($sp)
@@ -675,7 +680,7 @@ glabel func_8001707C
     /* 17E48 80017248 8FB20030 */  lw         $s2, 0x30($sp)
     /* 17E4C 8001724C 03E00008 */  jr         $ra
     /* 17E50 80017250 27BD0050 */   addiu     $sp, $sp, 0x50
-endlabel func_8001707C
+endlabel mmAllocAt
 
 /* DKR 60% (mempool_free_timer). */
 glabel mmFreeTimer
@@ -704,7 +709,7 @@ glabel mmFreeTimer
     /* 17EA8 800172A8 000FC0C0 */  sll        $t8, $t7, 3
     /* 17EAC 800172AC 0258C821 */  addu       $t9, $s2, $t8
     /* 17EB0 800172B0 8F240000 */  lw         $a0, 0x0($t9)
-    /* 17EB4 800172B4 0C005D4F */  jal        func_8001753C
+    /* 17EB4 800172B4 0C005D4F */  jal        mmFreeNow
     /* 17EB8 800172B8 A62F0000 */   sh        $t7, 0x0($s1)
     /* 17EBC 800172BC 86300000 */  lh         $s0, 0x0($s1)
     /* 17EC0 800172C0 5E00FFF7 */  bgtzl      $s0, .L800172A0
@@ -732,7 +737,7 @@ glabel mmFree
     /* 17F08 80017308 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 17F0C 8001730C 15C00005 */  bnez       $t6, .L80017324
     /* 17F10 80017310 00000000 */   nop
-    /* 17F14 80017314 0C005D4F */  jal        func_8001753C
+    /* 17F14 80017314 0C005D4F */  jal        mmFreeNow
     /* 17F18 80017318 00000000 */   nop
     /* 17F1C 8001731C 10000003 */  b          .L8001732C
     /* 17F20 80017320 00000000 */   nop
@@ -748,7 +753,8 @@ glabel mmFree
     /* 17F40 80017340 00000000 */   nop
 endlabel mmFree
 
-glabel func_80017344
+/* Once per frame: frees blocks whose delay is over and adds up the memory in use. */
+glabel mmTick
     /* 17F44 80017344 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 17F48 80017348 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 17F4C 8001734C AFB20020 */  sw         $s2, 0x20($sp)
@@ -771,7 +777,7 @@ glabel func_80017344
     /* 17F8C 8001738C 31F800FF */  andi       $t8, $t7, 0xFF
     /* 17F90 80017390 17000012 */  bnez       $t8, .L800173DC
     /* 17F94 80017394 A20F0004 */   sb        $t7, 0x4($s0)
-    /* 17F98 80017398 0C005D4F */  jal        func_8001753C
+    /* 17F98 80017398 0C005D4F */  jal        mmFreeNow
     /* 17F9C 8001739C 8E040000 */   lw        $a0, 0x0($s0)
     /* 17FA0 800173A0 86230000 */  lh         $v1, 0x0($s1)
     /* 17FA4 800173A4 3C0F800B */  lui        $t7, %hi(D_800B0A78)
@@ -889,12 +895,13 @@ glabel func_80017344
     /* 18130 80017530 8FB20020 */  lw         $s2, 0x20($sp)
     /* 18134 80017534 03E00008 */  jr         $ra
     /* 18138 80017538 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80017344
+endlabel mmTick
 
-glabel func_8001753C
+/* Finds the slot of an address and frees it. */
+glabel mmFreeNow
     /* 1813C 8001753C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 18140 80017540 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 18144 80017544 0C005D84 */  jal        func_80017610
+    /* 18144 80017544 0C005D84 */  jal        mmFindPool
     /* 18148 80017548 AFA40020 */   sw        $a0, 0x20($sp)
     /* 1814C 8001754C 2406FFFF */  addiu      $a2, $zero, -0x1
     /* 18150 80017550 8FA40020 */  lw         $a0, 0x20($sp)
@@ -921,7 +928,7 @@ glabel func_8001753C
     /* 181A0 800175A0 54610009 */  bnel       $v1, $at, .L800175C8
     /* 181A4 800175A4 8FBF0014 */   lw        $ra, 0x14($sp)
   .L800175A8:
-    /* 181A8 800175A8 0C005D9D */  jal        func_80017674
+    /* 181A8 800175A8 0C005D9D */  jal        mmFreeSlot
     /* 181AC 800175AC 8FA40018 */   lw        $a0, 0x18($sp)
     /* 181B0 800175B0 10000005 */  b          .L800175C8
     /* 181B4 800175B4 8FBF0014 */   lw        $ra, 0x14($sp)
@@ -935,7 +942,7 @@ glabel func_8001753C
     /* 181C8 800175C8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 181CC 800175CC 03E00008 */  jr         $ra
     /* 181D0 800175D0 00000000 */   nop
-endlabel func_8001753C
+endlabel mmFreeNow
 
 /* DKR 79% (mempool_free_queue). */
 glabel mmFreeQueue
@@ -956,7 +963,8 @@ glabel mmFreeQueue
     /* 1820C 8001760C 00000000 */   nop
 endlabel mmFreeQueue
 
-glabel func_80017610
+/* Which heap holds this address? */
+glabel mmFindPool
     /* 18210 80017610 00803025 */  or         $a2, $a0, $zero
     /* 18214 80017614 3C02800B */  lui        $v0, %hi(D_800B0A70)
     /* 18218 80017618 90420A70 */  lbu        $v0, %lo(D_800B0A70)($v0)
@@ -985,9 +993,10 @@ glabel func_80017610
     /* 18268 80017668 2402FFFF */  addiu      $v0, $zero, -0x1
     /* 1826C 8001766C 03E00008 */  jr         $ra
     /* 18270 80017670 00000000 */   nop
-endlabel func_80017610
+endlabel mmFindPool
 
-glabel func_80017674
+/* Marks a slot free and joins it with free neighbours. */
+glabel mmFreeSlot
     /* 18274 80017674 240B0014 */  addiu      $t3, $zero, 0x14
     /* 18278 80017678 008B0019 */  multu      $a0, $t3
     /* 1827C 8001767C 3C0F800B */  lui        $t7, %hi(D_800B09D0)
@@ -1063,7 +1072,7 @@ glabel func_80017674
   .L80017788:
     /* 18388 80017788 03E00008 */  jr         $ra
     /* 1838C 8001778C 00000000 */   nop
-endlabel func_80017674
+endlabel mmFreeSlot
 
 glabel func_80017790
     /* 18390 80017790 AFA50004 */  sw         $a1, 0x4($sp)
@@ -1077,7 +1086,8 @@ glabel func_80017790
     /* 183B0 800177B0 00000000 */   nop
 endlabel func_80017790
 
-glabel func_800177B4
+/* Gives the first part of a slot to a new owner and makes a slot from the rest. */
+glabel mmSplitSlot
     /* 183B4 800177B4 240B0014 */  addiu      $t3, $zero, 0x14
     /* 183B8 800177B8 008B0019 */  multu      $a0, $t3
     /* 183BC 800177BC 3C0F800B */  lui        $t7, %hi(D_800B09D0)
@@ -1151,9 +1161,10 @@ glabel func_800177B4
     /* 184C0 800178C0 00A01025 */  or         $v0, $a1, $zero
     /* 184C4 800178C4 03E00008 */  jr         $ra
     /* 184C8 800178C8 00000000 */   nop
-endlabel func_800177B4
+endlabel mmSplitSlot
 
-glabel func_800178CC
+/* Same as mmSplitSlot, but takes the end of the slot. */
+glabel mmSplitSlotTop
     /* 184CC 800178CC 240C0014 */  addiu      $t4, $zero, 0x14
     /* 184D0 800178D0 008C0019 */  multu      $a0, $t4
     /* 184D4 800178D4 3C0F800B */  lui        $t7, %hi(D_800B09D0)
@@ -1210,7 +1221,7 @@ glabel func_800178CC
     /* 18598 80017998 00A01025 */  or         $v0, $a1, $zero
     /* 1859C 8001799C 03E00008 */  jr         $ra
     /* 185A0 800179A0 00000000 */   nop
-endlabel func_800178CC
+endlabel mmSplitSlotTop
 
 glabel func_800179A4
     /* 185A4 800179A4 3083000F */  andi       $v1, $a0, 0xF

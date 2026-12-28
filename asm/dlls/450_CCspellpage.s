@@ -15,10 +15,10 @@ dll_export CCspellpage_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80035000, 0x14
-got_import func_80031080, 0x18
-got_import func_80014670, 0x1C
+got_import objAddToGroup, 0x10
+got_import objDrawModel, 0x14
+got_import objRemoveFromGroup, 0x18
+got_import bitTableSet, 0x1C
 got_import D_8008C958, 0x20
 got_import gDLL_hud, 0x24
 dll_gp_relocs
@@ -65,7 +65,7 @@ glabel CCspellpage_setup
 /* 0064 */ sw     $t2, 0xBC($a0)
 /* 0068 */ sll    $t1, $t0, 8
 /* 006C */ sh     $t1, 0x4($a0)
-/* 0070 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0070 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
 /* 007C */ lw     $gp, 0x18($sp)
@@ -99,7 +99,7 @@ glabel CCspellpage_print
 /* 00C8 */ lui    $at, 0x3F80
 /* 00CC */ beql   $t6, $zero, .LF0
 /* 00D0 */ lw     $ra, 0x24($sp)
-/* 00D4 */ lw     $t9, GOT_func_80035000($gp)
+/* 00D4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00D8 */ mtc1   $at, $f18
 /* 00DC */ sw     $t7, 0x10($sp)
 /* 00E0 */ jalr   $t9
@@ -120,7 +120,7 @@ glabel CCspellpage_free
 /* 010C */ sw     $ra, 0x1C($sp)
 /* 0110 */ sw     $gp, 0x18($sp)
 /* 0114 */ sw     $a1, 0x24($sp)
-/* 0118 */ lw     $t9, GOT_func_80031080($gp)
+/* 0118 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 011C */ addiu  $a1, $zero, 0x5
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
@@ -173,7 +173,7 @@ glabel CCspellpage_func_160
 /* 01BC */ addiu  $a0, $zero, 0x1D7
 /* 01C0 */ bnel   $s2, $t6, .L1E8
 /* 01C4 */ addiu  $s1, $s1, 0x1
-/* 01C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01CC */ lw     $at, GOT_data($gp)
 /* 01D0 */ addiu  $a1, $zero, 0x1
 /* 01D4 */ jalr   $t9

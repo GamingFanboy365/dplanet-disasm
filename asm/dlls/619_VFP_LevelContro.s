@@ -15,17 +15,17 @@ dll_export VFP_LevelContro_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_gameplay, 0x14
-got_import func_80000860, 0x18
-got_import func_80000450, 0x1C
-got_import func_80023914, 0x20
-got_import func_80044810, 0x24
+got_import envFxActionStart, 0x18
+got_import envLightFxStart, 0x1C
+got_import objGetPlayer, 0x20
+got_import trackGetMapAt, 0x24
 got_import func_80060B20, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80014670, 0x30
-got_import func_80031080, 0x34
-got_import func_800147EC, 0x38
+got_import bitTableSet, 0x30
+got_import objRemoveFromGroup, 0x34
+got_import bitTableGet, 0x38
 dll_gp_relocs
     .word VFP_LevelContro_setup
     .word VFP_LevelContro_control
@@ -60,7 +60,7 @@ glabel VFP_LevelContro_setup
 /* 0034 */ sw     $gp, 0x20($sp)
 /* 0038 */ sw     $a1, 0x2C($sp)
 /* 003C */ sw     $a2, 0x30($sp)
-/* 0040 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0040 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0044 */ or     $a0, $s0, $zero
 /* 0048 */ addiu  $a1, $zero, 0xA
 /* 004C */ jalr   $t9
@@ -94,7 +94,7 @@ glabel VFP_LevelContro_setup
 /* 00BC */ b      .L234
 /* 00C0 */ lhu    $t1, 0xB0($s0)
 .LC4:
-/* 00C4 */ lw     $t9, GOT_func_80000860($gp)
+/* 00C4 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 00C8 */ or     $a0, $s0, $zero
 /* 00CC */ or     $a1, $s0, $zero
 /* 00D0 */ addiu  $a2, $zero, 0x105
@@ -103,7 +103,7 @@ glabel VFP_LevelContro_setup
 /* 00DC */ lw     $gp, 0x20($sp)
 /* 00E0 */ or     $a0, $s0, $zero
 /* 00E4 */ or     $a1, $s0, $zero
-/* 00E8 */ lw     $t9, GOT_func_80000860($gp)
+/* 00E8 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 00EC */ addiu  $a2, $zero, 0x106
 /* 00F0 */ or     $a3, $zero, $zero
 /* 00F4 */ jalr   $t9
@@ -111,7 +111,7 @@ glabel VFP_LevelContro_setup
 /* 00FC */ lw     $gp, 0x20($sp)
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ or     $a1, $s0, $zero
-/* 0108 */ lw     $t9, GOT_func_80000860($gp)
+/* 0108 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 010C */ addiu  $a2, $zero, 0x107
 /* 0110 */ or     $a3, $zero, $zero
 /* 0114 */ jalr   $t9
@@ -119,7 +119,7 @@ glabel VFP_LevelContro_setup
 /* 011C */ b      .L230
 /* 0120 */ lw     $gp, 0x20($sp)
 .L124:
-/* 0124 */ lw     $t9, GOT_func_80000860($gp)
+/* 0124 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0128 */ or     $a1, $s0, $zero
 /* 012C */ addiu  $a2, $zero, 0x105
 /* 0130 */ jalr   $t9
@@ -127,7 +127,7 @@ glabel VFP_LevelContro_setup
 /* 0138 */ lw     $gp, 0x20($sp)
 /* 013C */ or     $a0, $s0, $zero
 /* 0140 */ or     $a1, $s0, $zero
-/* 0144 */ lw     $t9, GOT_func_80000860($gp)
+/* 0144 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0148 */ addiu  $a2, $zero, 0x106
 /* 014C */ or     $a3, $zero, $zero
 /* 0150 */ jalr   $t9
@@ -135,7 +135,7 @@ glabel VFP_LevelContro_setup
 /* 0158 */ lw     $gp, 0x20($sp)
 /* 015C */ or     $a0, $s0, $zero
 /* 0160 */ or     $a1, $s0, $zero
-/* 0164 */ lw     $t9, GOT_func_80000860($gp)
+/* 0164 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0168 */ addiu  $a2, $zero, 0x107
 /* 016C */ or     $a3, $zero, $zero
 /* 0170 */ jalr   $t9
@@ -143,7 +143,7 @@ glabel VFP_LevelContro_setup
 /* 0178 */ lw     $gp, 0x20($sp)
 /* 017C */ or     $a0, $s0, $zero
 /* 0180 */ or     $a1, $s0, $zero
-/* 0184 */ lw     $t9, GOT_func_80000450($gp)
+/* 0184 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0188 */ addiu  $a2, $zero, 0x166
 /* 018C */ or     $a3, $zero, $zero
 /* 0190 */ sw     $zero, 0x10($sp)
@@ -152,7 +152,7 @@ glabel VFP_LevelContro_setup
 /* 019C */ lw     $gp, 0x20($sp)
 /* 01A0 */ or     $a0, $s0, $zero
 /* 01A4 */ or     $a1, $s0, $zero
-/* 01A8 */ lw     $t9, GOT_func_80000450($gp)
+/* 01A8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 01AC */ addiu  $a2, $zero, 0x167
 /* 01B0 */ or     $a3, $zero, $zero
 /* 01B4 */ sw     $zero, 0x10($sp)
@@ -161,7 +161,7 @@ glabel VFP_LevelContro_setup
 /* 01C0 */ lw     $gp, 0x20($sp)
 /* 01C4 */ or     $a0, $s0, $zero
 /* 01C8 */ or     $a1, $s0, $zero
-/* 01CC */ lw     $t9, GOT_func_80000450($gp)
+/* 01CC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 01D0 */ addiu  $a2, $zero, 0x168
 /* 01D4 */ or     $a3, $zero, $zero
 /* 01D8 */ sw     $zero, 0x10($sp)
@@ -170,7 +170,7 @@ glabel VFP_LevelContro_setup
 /* 01E4 */ lw     $gp, 0x20($sp)
 /* 01E8 */ or     $a0, $s0, $zero
 /* 01EC */ or     $a1, $s0, $zero
-/* 01F0 */ lw     $t9, GOT_func_80000450($gp)
+/* 01F0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 01F4 */ addiu  $a2, $zero, 0x169
 /* 01F8 */ or     $a3, $zero, $zero
 /* 01FC */ sw     $zero, 0x10($sp)
@@ -179,7 +179,7 @@ glabel VFP_LevelContro_setup
 /* 0208 */ lw     $gp, 0x20($sp)
 /* 020C */ or     $a0, $s0, $zero
 /* 0210 */ or     $a1, $s0, $zero
-/* 0214 */ lw     $t9, GOT_func_80000450($gp)
+/* 0214 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0218 */ addiu  $a2, $zero, 0x174
 /* 021C */ or     $a3, $zero, $zero
 /* 0220 */ sw     $zero, 0x10($sp)
@@ -206,13 +206,13 @@ glabel VFP_LevelContro_control
 /* 0260 */ or     $s0, $a0, $zero
 /* 0264 */ sw     $ra, 0x24($sp)
 /* 0268 */ sw     $gp, 0x20($sp)
-/* 026C */ lw     $t9, GOT_func_80023914($gp)
+/* 026C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ lw     $gp, 0x20($sp)
 /* 027C */ lwc1   $f12, 0xC($v0)
 /* 0280 */ lwc1   $f14, 0x14($v0)
-/* 0284 */ lw     $t9, GOT_func_80044810($gp)
+/* 0284 */ lw     $t9, GOT_trackGetMapAt($gp)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x20($sp)
@@ -267,7 +267,7 @@ glabel VFP_LevelContro_control
 /* 0350 */ sra    $t6, $t5, 16
 /* 0354 */ bgtz   $t6, .L4A4
 /* 0358 */ sh     $t6, %lo(data_0)($at)
-/* 035C */ lw     $t9, GOT_func_80000860($gp)
+/* 035C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0360 */ lw     $at, GOT_data($gp)
 /* 0364 */ or     $a3, $zero, $zero
 /* 0368 */ jalr   $t9
@@ -275,7 +275,7 @@ glabel VFP_LevelContro_control
 /* 0370 */ lw     $gp, 0x20($sp)
 /* 0374 */ or     $a0, $s0, $zero
 /* 0378 */ or     $a1, $s0, $zero
-/* 037C */ lw     $t9, GOT_func_80000860($gp)
+/* 037C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0380 */ addiu  $a2, $zero, 0x106
 /* 0384 */ or     $a3, $zero, $zero
 /* 0388 */ jalr   $t9
@@ -283,7 +283,7 @@ glabel VFP_LevelContro_control
 /* 0390 */ lw     $gp, 0x20($sp)
 /* 0394 */ or     $a0, $s0, $zero
 /* 0398 */ or     $a1, $s0, $zero
-/* 039C */ lw     $t9, GOT_func_80000860($gp)
+/* 039C */ lw     $t9, GOT_envFxActionStart($gp)
 /* 03A0 */ addiu  $a2, $zero, 0x107
 /* 03A4 */ or     $a3, $zero, $zero
 /* 03A8 */ jalr   $t9
@@ -291,7 +291,7 @@ glabel VFP_LevelContro_control
 /* 03B0 */ lw     $gp, 0x20($sp)
 /* 03B4 */ or     $a0, $s0, $zero
 /* 03B8 */ or     $a1, $s0, $zero
-/* 03BC */ lw     $t9, GOT_func_80000450($gp)
+/* 03BC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 03C0 */ addiu  $a2, $zero, 0x166
 /* 03C4 */ or     $a3, $zero, $zero
 /* 03C8 */ sw     $zero, 0x10($sp)
@@ -300,7 +300,7 @@ glabel VFP_LevelContro_control
 /* 03D4 */ lw     $gp, 0x20($sp)
 /* 03D8 */ or     $a0, $s0, $zero
 /* 03DC */ or     $a1, $s0, $zero
-/* 03E0 */ lw     $t9, GOT_func_80000450($gp)
+/* 03E0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 03E4 */ addiu  $a2, $zero, 0x167
 /* 03E8 */ or     $a3, $zero, $zero
 /* 03EC */ sw     $zero, 0x10($sp)
@@ -309,7 +309,7 @@ glabel VFP_LevelContro_control
 /* 03F8 */ lw     $gp, 0x20($sp)
 /* 03FC */ or     $a0, $s0, $zero
 /* 0400 */ or     $a1, $s0, $zero
-/* 0404 */ lw     $t9, GOT_func_80000450($gp)
+/* 0404 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0408 */ addiu  $a2, $zero, 0x168
 /* 040C */ or     $a3, $zero, $zero
 /* 0410 */ sw     $zero, 0x10($sp)
@@ -318,7 +318,7 @@ glabel VFP_LevelContro_control
 /* 041C */ lw     $gp, 0x20($sp)
 /* 0420 */ or     $a0, $s0, $zero
 /* 0424 */ or     $a1, $s0, $zero
-/* 0428 */ lw     $t9, GOT_func_80000450($gp)
+/* 0428 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 042C */ addiu  $a2, $zero, 0x169
 /* 0430 */ or     $a3, $zero, $zero
 /* 0434 */ sw     $zero, 0x10($sp)
@@ -327,7 +327,7 @@ glabel VFP_LevelContro_control
 /* 0440 */ lw     $gp, 0x20($sp)
 /* 0444 */ or     $a0, $s0, $zero
 /* 0448 */ or     $a1, $s0, $zero
-/* 044C */ lw     $t9, GOT_func_80000450($gp)
+/* 044C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0450 */ addiu  $a2, $zero, 0x174
 /* 0454 */ or     $a3, $zero, $zero
 /* 0458 */ sw     $zero, 0x10($sp)
@@ -336,7 +336,7 @@ glabel VFP_LevelContro_control
 /* 0464 */ lw     $gp, 0x20($sp)
 /* 0468 */ or     $a0, $s0, $zero
 /* 046C */ or     $a1, $s0, $zero
-/* 0470 */ lw     $t9, GOT_func_80000450($gp)
+/* 0470 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0474 */ addiu  $a2, $zero, 0x178
 /* 0478 */ or     $a3, $zero, $zero
 /* 047C */ sw     $zero, 0x10($sp)
@@ -345,7 +345,7 @@ glabel VFP_LevelContro_control
 /* 0488 */ lw     $gp, 0x20($sp)
 /* 048C */ addiu  $a0, $zero, 0x123
 /* 0490 */ addiu  $a1, $zero, 0x1
-/* 0494 */ lw     $t9, GOT_func_80014670($gp)
+/* 0494 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0498 */ jalr   $t9
 /* 049C */ nop
 /* 04A0 */ lw     $gp, 0x20($sp)
@@ -374,7 +374,7 @@ glabel VFP_LevelContro_control
 /* 04F4 */ sra    $t2, $t1, 16
 /* 04F8 */ bgtz   $t2, .L680
 /* 04FC */ sh     $t2, %lo(data_0)($at)
-/* 0500 */ lw     $t9, GOT_func_80014670($gp)
+/* 0500 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0504 */ lw     $at, GOT_data($gp)
 /* 0508 */ addiu  $a1, $zero, 0x1
 /* 050C */ jalr   $t9
@@ -382,7 +382,7 @@ glabel VFP_LevelContro_control
 /* 0514 */ lw     $gp, 0x20($sp)
 /* 0518 */ or     $a0, $s0, $zero
 /* 051C */ or     $a1, $s0, $zero
-/* 0520 */ lw     $t9, GOT_func_80000860($gp)
+/* 0520 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0524 */ addiu  $a2, $zero, 0x105
 /* 0528 */ or     $a3, $zero, $zero
 /* 052C */ jalr   $t9
@@ -390,7 +390,7 @@ glabel VFP_LevelContro_control
 /* 0534 */ lw     $gp, 0x20($sp)
 /* 0538 */ or     $a0, $s0, $zero
 /* 053C */ or     $a1, $s0, $zero
-/* 0540 */ lw     $t9, GOT_func_80000860($gp)
+/* 0540 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0544 */ addiu  $a2, $zero, 0x106
 /* 0548 */ or     $a3, $zero, $zero
 /* 054C */ jalr   $t9
@@ -398,7 +398,7 @@ glabel VFP_LevelContro_control
 /* 0554 */ lw     $gp, 0x20($sp)
 /* 0558 */ or     $a0, $s0, $zero
 /* 055C */ or     $a1, $s0, $zero
-/* 0560 */ lw     $t9, GOT_func_80000860($gp)
+/* 0560 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0564 */ addiu  $a2, $zero, 0x107
 /* 0568 */ or     $a3, $zero, $zero
 /* 056C */ jalr   $t9
@@ -406,7 +406,7 @@ glabel VFP_LevelContro_control
 /* 0574 */ lw     $gp, 0x20($sp)
 /* 0578 */ or     $a0, $s0, $zero
 /* 057C */ or     $a1, $s0, $zero
-/* 0580 */ lw     $t9, GOT_func_80000450($gp)
+/* 0580 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0584 */ addiu  $a2, $zero, 0x166
 /* 0588 */ or     $a3, $zero, $zero
 /* 058C */ sw     $zero, 0x10($sp)
@@ -415,7 +415,7 @@ glabel VFP_LevelContro_control
 /* 0598 */ lw     $gp, 0x20($sp)
 /* 059C */ or     $a0, $s0, $zero
 /* 05A0 */ or     $a1, $s0, $zero
-/* 05A4 */ lw     $t9, GOT_func_80000450($gp)
+/* 05A4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 05A8 */ addiu  $a2, $zero, 0x167
 /* 05AC */ or     $a3, $zero, $zero
 /* 05B0 */ sw     $zero, 0x10($sp)
@@ -424,7 +424,7 @@ glabel VFP_LevelContro_control
 /* 05BC */ lw     $gp, 0x20($sp)
 /* 05C0 */ or     $a0, $s0, $zero
 /* 05C4 */ or     $a1, $s0, $zero
-/* 05C8 */ lw     $t9, GOT_func_80000450($gp)
+/* 05C8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 05CC */ addiu  $a2, $zero, 0x168
 /* 05D0 */ or     $a3, $zero, $zero
 /* 05D4 */ sw     $zero, 0x10($sp)
@@ -433,7 +433,7 @@ glabel VFP_LevelContro_control
 /* 05E0 */ lw     $gp, 0x20($sp)
 /* 05E4 */ or     $a0, $s0, $zero
 /* 05E8 */ or     $a1, $s0, $zero
-/* 05EC */ lw     $t9, GOT_func_80000450($gp)
+/* 05EC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 05F0 */ addiu  $a2, $zero, 0x169
 /* 05F4 */ or     $a3, $zero, $zero
 /* 05F8 */ sw     $zero, 0x10($sp)
@@ -442,7 +442,7 @@ glabel VFP_LevelContro_control
 /* 0604 */ lw     $gp, 0x20($sp)
 /* 0608 */ or     $a0, $s0, $zero
 /* 060C */ or     $a1, $s0, $zero
-/* 0610 */ lw     $t9, GOT_func_80000450($gp)
+/* 0610 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0614 */ addiu  $a2, $zero, 0x174
 /* 0618 */ or     $a3, $zero, $zero
 /* 061C */ sw     $zero, 0x10($sp)
@@ -451,7 +451,7 @@ glabel VFP_LevelContro_control
 /* 0628 */ lw     $gp, 0x20($sp)
 /* 062C */ or     $a0, $s0, $zero
 /* 0630 */ or     $a1, $s0, $zero
-/* 0634 */ lw     $t9, GOT_func_80000450($gp)
+/* 0634 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0638 */ addiu  $a2, $zero, 0x178
 /* 063C */ or     $a3, $zero, $zero
 /* 0640 */ sw     $zero, 0x10($sp)
@@ -460,13 +460,13 @@ glabel VFP_LevelContro_control
 /* 064C */ lw     $gp, 0x20($sp)
 /* 0650 */ addiu  $a0, $zero, 0x83B
 /* 0654 */ addiu  $a1, $zero, 0x1
-/* 0658 */ lw     $t9, GOT_func_80014670($gp)
+/* 0658 */ lw     $t9, GOT_bitTableSet($gp)
 /* 065C */ jalr   $t9
 /* 0660 */ nop
 /* 0664 */ lw     $gp, 0x20($sp)
 /* 0668 */ addiu  $a0, $zero, 0x22B
 /* 066C */ addiu  $a1, $zero, 0x1
-/* 0670 */ lw     $t9, GOT_func_80014670($gp)
+/* 0670 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0674 */ jalr   $t9
 /* 0678 */ nop
 /* 067C */ lw     $gp, 0x20($sp)
@@ -495,7 +495,7 @@ glabel VFP_LevelContro_control
 /* 06D0 */ sra    $t8, $t7, 16
 /* 06D4 */ bgtz   $t8, .L838
 /* 06D8 */ sh     $t8, %lo(data_0)($at)
-/* 06DC */ lw     $t9, GOT_func_80014670($gp)
+/* 06DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 06E0 */ lw     $at, GOT_data($gp)
 /* 06E4 */ addiu  $a1, $zero, 0x1
 /* 06E8 */ jalr   $t9
@@ -503,13 +503,13 @@ glabel VFP_LevelContro_control
 /* 06F0 */ lw     $gp, 0x20($sp)
 /* 06F4 */ addiu  $a0, $zero, 0x63C
 /* 06F8 */ addiu  $a1, $zero, 0x1
-/* 06FC */ lw     $t9, GOT_func_80014670($gp)
+/* 06FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0700 */ jalr   $t9
 /* 0704 */ nop
 /* 0708 */ lw     $gp, 0x20($sp)
 /* 070C */ or     $a0, $s0, $zero
 /* 0710 */ or     $a1, $s0, $zero
-/* 0714 */ lw     $t9, GOT_func_80000860($gp)
+/* 0714 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0718 */ addiu  $a2, $zero, 0x105
 /* 071C */ or     $a3, $zero, $zero
 /* 0720 */ jalr   $t9
@@ -517,7 +517,7 @@ glabel VFP_LevelContro_control
 /* 0728 */ lw     $gp, 0x20($sp)
 /* 072C */ or     $a0, $s0, $zero
 /* 0730 */ or     $a1, $s0, $zero
-/* 0734 */ lw     $t9, GOT_func_80000860($gp)
+/* 0734 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0738 */ addiu  $a2, $zero, 0x106
 /* 073C */ or     $a3, $zero, $zero
 /* 0740 */ jalr   $t9
@@ -525,7 +525,7 @@ glabel VFP_LevelContro_control
 /* 0748 */ lw     $gp, 0x20($sp)
 /* 074C */ or     $a0, $s0, $zero
 /* 0750 */ or     $a1, $s0, $zero
-/* 0754 */ lw     $t9, GOT_func_80000860($gp)
+/* 0754 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0758 */ addiu  $a2, $zero, 0x107
 /* 075C */ or     $a3, $zero, $zero
 /* 0760 */ jalr   $t9
@@ -533,7 +533,7 @@ glabel VFP_LevelContro_control
 /* 0768 */ lw     $gp, 0x20($sp)
 /* 076C */ or     $a0, $s0, $zero
 /* 0770 */ or     $a1, $s0, $zero
-/* 0774 */ lw     $t9, GOT_func_80000450($gp)
+/* 0774 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0778 */ addiu  $a2, $zero, 0x166
 /* 077C */ or     $a3, $zero, $zero
 /* 0780 */ sw     $zero, 0x10($sp)
@@ -542,7 +542,7 @@ glabel VFP_LevelContro_control
 /* 078C */ lw     $gp, 0x20($sp)
 /* 0790 */ or     $a0, $s0, $zero
 /* 0794 */ or     $a1, $s0, $zero
-/* 0798 */ lw     $t9, GOT_func_80000450($gp)
+/* 0798 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 079C */ addiu  $a2, $zero, 0x167
 /* 07A0 */ or     $a3, $zero, $zero
 /* 07A4 */ sw     $zero, 0x10($sp)
@@ -551,7 +551,7 @@ glabel VFP_LevelContro_control
 /* 07B0 */ lw     $gp, 0x20($sp)
 /* 07B4 */ or     $a0, $s0, $zero
 /* 07B8 */ or     $a1, $s0, $zero
-/* 07BC */ lw     $t9, GOT_func_80000450($gp)
+/* 07BC */ lw     $t9, GOT_envLightFxStart($gp)
 /* 07C0 */ addiu  $a2, $zero, 0x168
 /* 07C4 */ or     $a3, $zero, $zero
 /* 07C8 */ sw     $zero, 0x10($sp)
@@ -560,7 +560,7 @@ glabel VFP_LevelContro_control
 /* 07D4 */ lw     $gp, 0x20($sp)
 /* 07D8 */ or     $a0, $s0, $zero
 /* 07DC */ or     $a1, $s0, $zero
-/* 07E0 */ lw     $t9, GOT_func_80000450($gp)
+/* 07E0 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 07E4 */ addiu  $a2, $zero, 0x169
 /* 07E8 */ or     $a3, $zero, $zero
 /* 07EC */ sw     $zero, 0x10($sp)
@@ -569,7 +569,7 @@ glabel VFP_LevelContro_control
 /* 07F8 */ lw     $gp, 0x20($sp)
 /* 07FC */ or     $a0, $s0, $zero
 /* 0800 */ or     $a1, $s0, $zero
-/* 0804 */ lw     $t9, GOT_func_80000450($gp)
+/* 0804 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0808 */ addiu  $a2, $zero, 0x174
 /* 080C */ or     $a3, $zero, $zero
 /* 0810 */ sw     $zero, 0x10($sp)
@@ -578,7 +578,7 @@ glabel VFP_LevelContro_control
 /* 081C */ lw     $gp, 0x20($sp)
 /* 0820 */ addiu  $a0, $zero, 0x83C
 /* 0824 */ addiu  $a1, $zero, 0x1
-/* 0828 */ lw     $t9, GOT_func_80014670($gp)
+/* 0828 */ lw     $t9, GOT_bitTableSet($gp)
 /* 082C */ jalr   $t9
 /* 0830 */ nop
 /* 0834 */ lw     $gp, 0x20($sp)
@@ -621,7 +621,7 @@ glabel VFP_LevelContro_free
 /* 0898 */ sw     $ra, 0x1C($sp)
 /* 089C */ sw     $gp, 0x18($sp)
 /* 08A0 */ sw     $a1, 0x24($sp)
-/* 08A4 */ lw     $t9, GOT_func_80031080($gp)
+/* 08A4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 08A8 */ addiu  $a1, $zero, 0xA
 /* 08AC */ jalr   $t9
 /* 08B0 */ nop
@@ -654,7 +654,7 @@ glabel VFP_LevelContro_func_8EC
 /* 08FC */ sw     $ra, 0x1C($sp)
 /* 0900 */ sw     $gp, 0x18($sp)
 /* 0904 */ sw     $a0, 0x28($sp)
-/* 0908 */ lw     $t9, GOT_func_80023914($gp)
+/* 0908 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 090C */ jalr   $t9
 /* 0910 */ nop
 /* 0914 */ lw     $gp, 0x18($sp)
@@ -662,7 +662,7 @@ glabel VFP_LevelContro_func_8EC
 /* 091C */ lbu    $t6, %lo(data_4)($t6)
 /* 0920 */ beqz   $t6, .L980
 /* 0924 */ nop
-/* 0928 */ lw     $t9, GOT_func_80014670($gp)
+/* 0928 */ lw     $t9, GOT_bitTableSet($gp)
 /* 092C */ addiu  $a0, $zero, 0x2D
 /* 0930 */ addiu  $a1, $zero, 0x1
 /* 0934 */ jalr   $t9
@@ -670,7 +670,7 @@ glabel VFP_LevelContro_func_8EC
 /* 093C */ lw     $gp, 0x18($sp)
 /* 0940 */ addiu  $a0, $zero, 0x1D7
 /* 0944 */ addiu  $a1, $zero, 0x1
-/* 0948 */ lw     $t9, GOT_func_80014670($gp)
+/* 0948 */ lw     $t9, GOT_bitTableSet($gp)
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ lw     $a0, 0x24($sp)
@@ -685,31 +685,31 @@ glabel VFP_LevelContro_func_8EC
 /* 0978 */ lw     $at, GOT_data($gp)
 /* 097C */ sb     $zero, %lo(data_4)($at)
 .L980:
-/* 0980 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0980 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0984 */ addiu  $a0, $zero, 0x8F5
 /* 0988 */ jalr   $t9
 /* 098C */ nop
 /* 0990 */ bnez   $v0, .L9F8
 /* 0994 */ lw     $gp, 0x18($sp)
-/* 0998 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0998 */ lw     $t9, GOT_bitTableGet($gp)
 /* 099C */ addiu  $a0, $zero, 0x51F
 /* 09A0 */ jalr   $t9
 /* 09A4 */ nop
 /* 09A8 */ bnez   $v0, .L9F8
 /* 09AC */ lw     $gp, 0x18($sp)
-/* 09B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09B4 */ addiu  $a0, $zero, 0x520
 /* 09B8 */ jalr   $t9
 /* 09BC */ nop
 /* 09C0 */ bnez   $v0, .L9F8
 /* 09C4 */ lw     $gp, 0x18($sp)
-/* 09C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 09C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 09CC */ addiu  $a0, $zero, 0x522
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ beqz   $v0, .L9F8
 /* 09DC */ lw     $gp, 0x18($sp)
-/* 09E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 09E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09E4 */ addiu  $a0, $zero, 0x8F5
 /* 09E8 */ addiu  $a1, $zero, 0x1
 /* 09EC */ jalr   $t9
@@ -729,7 +729,7 @@ glabel VFP_LevelContro_func_A08
 /* 0A18 */ sw     $ra, 0x1C($sp)
 /* 0A1C */ sw     $gp, 0x18($sp)
 /* 0A20 */ sw     $a0, 0x28($sp)
-/* 0A24 */ lw     $t9, GOT_func_80023914($gp)
+/* 0A24 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A28 */ jalr   $t9
 /* 0A2C */ nop
 /* 0A30 */ lw     $gp, 0x18($sp)
@@ -737,7 +737,7 @@ glabel VFP_LevelContro_func_A08
 /* 0A38 */ lbu    $t6, %lo(data_8)($t6)
 /* 0A3C */ beql   $t6, $zero, .LAA0
 /* 0A40 */ lw     $ra, 0x1C($sp)
-/* 0A44 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A44 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A48 */ addiu  $a0, $zero, 0x2D
 /* 0A4C */ addiu  $a1, $zero, 0x1
 /* 0A50 */ jalr   $t9
@@ -745,7 +745,7 @@ glabel VFP_LevelContro_func_A08
 /* 0A58 */ lw     $gp, 0x18($sp)
 /* 0A5C */ addiu  $a0, $zero, 0x1D7
 /* 0A60 */ addiu  $a1, $zero, 0x1
-/* 0A64 */ lw     $t9, GOT_func_80014670($gp)
+/* 0A64 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A68 */ jalr   $t9
 /* 0A6C */ nop
 /* 0A70 */ lw     $a0, 0x24($sp)
@@ -773,7 +773,7 @@ glabel VFP_LevelContro_func_AAC
 /* 0ABC */ sw     $ra, 0x1C($sp)
 /* 0AC0 */ sw     $gp, 0x18($sp)
 /* 0AC4 */ sw     $a0, 0x28($sp)
-/* 0AC8 */ lw     $t9, GOT_func_80023914($gp)
+/* 0AC8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0ACC */ jalr   $t9
 /* 0AD0 */ nop
 /* 0AD4 */ lw     $gp, 0x18($sp)
@@ -781,7 +781,7 @@ glabel VFP_LevelContro_func_AAC
 /* 0ADC */ lbu    $t6, %lo(data_C)($t6)
 /* 0AE0 */ beql   $t6, $zero, .LB44
 /* 0AE4 */ lw     $ra, 0x1C($sp)
-/* 0AE8 */ lw     $t9, GOT_func_80014670($gp)
+/* 0AE8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0AEC */ addiu  $a0, $zero, 0x2D
 /* 0AF0 */ addiu  $a1, $zero, 0x1
 /* 0AF4 */ jalr   $t9
@@ -789,7 +789,7 @@ glabel VFP_LevelContro_func_AAC
 /* 0AFC */ lw     $gp, 0x18($sp)
 /* 0B00 */ addiu  $a0, $zero, 0x1D7
 /* 0B04 */ addiu  $a1, $zero, 0x1
-/* 0B08 */ lw     $t9, GOT_func_80014670($gp)
+/* 0B08 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0B0C */ jalr   $t9
 /* 0B10 */ nop
 /* 0B14 */ lw     $a0, 0x24($sp)

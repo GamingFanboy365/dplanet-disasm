@@ -16,8 +16,8 @@ dll_header_end
 
 dll_got
 got_import D_8008C958, 0x10
-got_import func_80035000, 0x14
-got_import func_80031238, 0x18
+got_import objDrawModel, 0x14
+got_import objFindNearestInGroup, 0x18
 dll_gp_relocs
     .word WCBouncyCrate_control
     .word WCBouncyCrate_print
@@ -159,7 +159,7 @@ glabel WCBouncyCrate_print
 /* 01BC */ lui    $at, 0x3F80
 /* 01C0 */ beql   $t6, $zero, .L1E4
 /* 01C4 */ lw     $ra, 0x24($sp)
-/* 01C8 */ lw     $t9, GOT_func_80035000($gp)
+/* 01C8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01CC */ mtc1   $at, $f18
 /* 01D0 */ sw     $t7, 0x10($sp)
 /* 01D4 */ jalr   $t9
@@ -202,7 +202,7 @@ glabel WCBouncyCrate_func_224
 /* 0238 */ sw     $gp, 0x18($sp)
 /* 023C */ or     $a1, $a0, $zero
 /* 0240 */ lw     $at, GOT_ro($gp)
-/* 0244 */ lw     $t9, GOT_func_80031238($gp)
+/* 0244 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0248 */ addiu  $a0, $zero, 0x4
 /* 024C */ lwc1   $f12, %lo(ro_8)($at)
 /* 0250 */ addiu  $a2, $sp, 0x24

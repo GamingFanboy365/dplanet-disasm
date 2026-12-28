@@ -1,14 +1,14 @@
-# DLL 57 (id 0x39): unk
+# DLL 57 (id 0x39): flicker (flickering pair of colours started by an effect record)
 # text 0xD90, rodata 0x20, data 0x20, bss 0x80
 .include "dll.inc"
 
 dll_header 4, 1, 1
-dll_ctor   dll57_ctor
-dll_dtor   dll57_dtor
-dll_export dll57_func_18  # 0
-dll_export dll57_func_74  # 1
-dll_export dll57_func_190  # 2
-dll_export dll57_func_1E4  # 3
+dll_ctor   flicker_ctor
+dll_dtor   flicker_dtor
+dll_export flickerInit  # 0
+dll_export flickerStart  # 1
+dll_export flickerGetColours  # 2
+dll_export flickerUpdate  # 3
 dll_header_end
 
 dll_got
@@ -17,29 +17,30 @@ got_import D_8008C950, 0x14
 got_import mathRnd, 0x18
 got_import coss, 0x1C
 dll_gp_relocs
-    .word dll57_func_18
-    .word dll57_func_74
-    .word dll57_func_190
-    .word dll57_func_1E4
-    .word dll57_func_9A0
-    .word dll57_func_BB0
+    .word flickerInit
+    .word flickerStart
+    .word flickerGetColours
+    .word flickerUpdate
+    .word flickerSet
+    .word flickerChange
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll57_ctor
+glabel flicker_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll57_dtor
+glabel flicker_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Clears both colours.
 # export 0
-glabel dll57_func_18
+glabel flickerInit
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -64,8 +65,9 @@ glabel dll57_func_18
 /* 006C */ jr     $ra
 /* 0070 */ nop
 
+# Starts, changes or ends a flickering colour from an effect record.
 # export 1
-glabel dll57_func_74
+glabel flickerStart
 /* 0074 */ lui    $gp, 0x0
 /* 0078 */ ori    $gp, $gp, 0x0
 /* 007C */ nop
@@ -107,14 +109,14 @@ glabel dll57_func_74
 /* 0108 */ bnez   $t8, .L128
 /* 010C */ nop
 /* 0110 */ lw     $t9, GOT_text($gp)
-/* 0114 */ addiu  $t9, $t9, %lo(dll57_func_9A0)
+/* 0114 */ addiu  $t9, $t9, %lo(flickerSet)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
 /* 0120 */ b      .L180
 /* 0124 */ lw     $gp, 0x18($sp)
 .L128:
 /* 0128 */ lw     $t9, GOT_text($gp)
-/* 012C */ addiu  $t9, $t9, %lo(dll57_func_BB0)
+/* 012C */ addiu  $t9, $t9, %lo(flickerChange)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ b      .L180
@@ -143,8 +145,9 @@ glabel dll57_func_74
 /* 0188 */ jr     $ra
 /* 018C */ nop
 
+# Returns the two colours.
 # export 2
-glabel dll57_func_190
+glabel flickerGetColours
 /* 0190 */ lui    $gp, 0x0
 /* 0194 */ ori    $gp, $gp, 0x0
 /* 0198 */ nop
@@ -167,8 +170,9 @@ glabel dll57_func_190
 /* 01DC */ jr     $ra
 /* 01E0 */ nop
 
+# Per frame: moves both colours between two values, or blends to a new one.
 # export 3
-glabel dll57_func_1E4
+glabel flickerUpdate
 /* 01E4 */ lui    $gp, 0x0
 /* 01E8 */ ori    $gp, $gp, 0x0
 /* 01EC */ nop
@@ -692,7 +696,8 @@ glabel dll57_func_1E4
 /* 0998 */ jr     $ra
 /* 099C */ addiu  $sp, $sp, 0x88
 
-glabel dll57_func_9A0
+# Fills in a colour that was not in use.
+glabel flickerSet
 /* 09A0 */ lui    $gp, 0x0
 /* 09A4 */ ori    $gp, $gp, 0x0
 /* 09A8 */ nop
@@ -830,7 +835,8 @@ glabel dll57_func_9A0
 /* 0BA8 */ jr     $ra
 /* 0BAC */ addiu  $sp, $sp, 0x28
 
-glabel dll57_func_BB0
+# Starts the blend from the present colour to a new one.
+glabel flickerChange
 /* 0BB0 */ lui    $gp, 0x0
 /* 0BB4 */ ori    $gp, $gp, 0x0
 /* 0BB8 */ nop

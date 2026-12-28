@@ -5,25 +5,25 @@
 dll_header 36, 1, 1
 dll_ctor   amseq_ctor
 dll_dtor   amseq_dtor
-dll_export amseq_func_930  # 0
-dll_export amseq_func_B0C  # 1
-dll_export amseq_func_C00  # 2
-dll_export amseq_func_1228  # 3
-dll_export amseq_func_C6C  # 4
-dll_export amseq_func_CC8  # 5
-dll_export amseq_func_E14  # 6
-dll_export amseq_func_EE4  # 7
-dll_export amseq_func_F58  # 8
-dll_export amseq_func_F74  # 9
+dll_export amSeqPlay  # 0
+dll_export amSeqStopObject  # 1
+dll_export amSeqIsPlaying  # 2
+dll_export amSeqSetListener  # 3
+dll_export amSeqPlaySong  # 4
+dll_export amSeqPlaySongEx  # 5
+dll_export amSeqStop  # 6
+dll_export amSeqGetSong  # 7
+dll_export amSeqGetVolume  # 8
+dll_export amSeqSetVolume  # 9
 dll_export amseq_func_1090  # 10
 dll_export amseq_func_109C  # 11
-dll_export amseq_func_10A8  # 12
-dll_export amseq_func_10FC  # 13
+dll_export amSeqGetPlayerVolume  # 12
+dll_export amSeqFadeTo  # 13
 dll_export amseq_func_1150  # 14
 dll_export amseq_func_1160  # 15
 dll_export amseq_func_1170  # 16
 dll_export amseq_func_345C  # 17
-dll_export amseq_func_1180  # 18
+dll_export amSeqControl  # 18
 dll_export amseq_func_1244  # 19
 dll_export amseq_func_1250  # 20
 dll_export amseq_func_125C  # 21
@@ -47,66 +47,66 @@ dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import queueLoadFile, 0x18
-got_import func_800126E0, 0x1C
-got_import func_800372C8, 0x20
-got_import func_80066AC4, 0x24
+got_import queueReadFilePart, 0x1C
+got_import romFileAddress, 0x20
+got_import alBnkfNew, 0x24
 got_import mmFree, 0x28
-got_import func_80066A60, 0x2C
+got_import alSeqFileNew, 0x2C
 got_import bcopy, 0x30
-got_func   amseq_func_CC8, 0x34
+got_func   amSeqPlaySongEx, 0x34
 got_import func_80066F40, 0x38
 got_import func_80067030, 0x3C
 got_import func_80012348, 0x40
-got_import func_80072730, 0x44
+got_import n_alCSPNew, 0x44
 got_import func_80066F90, 0x48
 got_import func_80066EC0, 0x4C
 got_import func_80067160, 0x50
-got_import func_800147EC, 0x54
-got_import func_8007AA30, 0x58
+got_import bitTableGet, 0x54
+got_import n_alCSeqNew, 0x58
 got_import func_80066FE0, 0x5C
 got_import func_80066EF0, 0x60
-got_import func_800670D0, 0x64
-got_import func_80075E38, 0x68
-got_import func_80075DCC, 0x6C
-got_import func_80075E9C, 0x70
+got_import n_alSeqpSetTempo, 0x64
+got_import n_alCSPSendControl6A, 0x68
+got_import n_alCSPSendChlFade, 0x6C
+got_import n_alCSPSendControl6C, 0x70
 got_import D_8008C950, 0x74
-got_func   amseq_func_EE4, 0x78
+got_func   amSeqGetSong, 0x78
 got_import gDLL_gameplay, 0x7C
-got_import func_80003860, 0x80
-got_import func_800048D4, 0x84
+got_import camGetForSound, 0x80
+got_import camCalcWorldPlace, 0x84
 got_import sqrtf, 0x88
 got_import D_800967A0, 0x8C
 got_import D_8009699C, 0x90
-got_import func_800683E0, 0x94
-got_import func_8006C6E0, 0x98
+got_import amDepthToCents, 0x94
+got_import alCents2Ratio, 0x98
 got_import sinCosF_A, 0x9C
 dll_gp_relocs
     .word amseq_ctor
     .word amseq_dtor
-    .word amseq_func_930
-    .word amseq_func_B0C
-    .word amseq_func_C00
-    .word amseq_func_C6C
-    .word amseq_func_CC8
-    .word amseq_func_E14
-    .word amseq_func_EE4
-    .word amseq_func_F58
-    .word amseq_func_F74
-    .word amseq_func_10A8
-    .word amseq_func_10FC
-    .word amseq_func_1180
-    .word amseq_func_1228
-    .word amseq_func_135C
-    .word amseq_func_14A0
-    .word amseq_func_1514
-    .word amseq_func_1924
-    .word amseq_func_1C08
-    .word amseq_func_1D60
-    .word amseq_func_1E8C
-    .word amseq_func_26D0
-    .word amseq_func_2C44
-    .word amseq_func_3038
-    .word amseq_func_3434
+    .word amSeqPlay
+    .word amSeqStopObject
+    .word amSeqIsPlaying
+    .word amSeqPlaySong
+    .word amSeqPlaySongEx
+    .word amSeqStop
+    .word amSeqGetSong
+    .word amSeqGetVolume
+    .word amSeqSetVolume
+    .word amSeqGetPlayerVolume
+    .word amSeqFadeTo
+    .word amSeqControl
+    .word amSeqSetListener
+    .word amSeqNewPlayer
+    .word amSeqFreePlayer
+    .word amSeqStartQueued
+    .word amSeqUpdatePlayer
+    .word amSeqFindPlayer
+    .word amSeqChoosePlayer
+    .word amSeqRunAction
+    .word amSeqUpdateObjects
+    .word amSeqInitOscillator
+    .word amSeqUpdateOscillator
+    .word amSeqStopOscillator
 dll_data_relocs
 dll_got_end
 
@@ -181,20 +181,20 @@ glabel amseq_ctor
 /* 0104 */ lw     $t9, 0x0($v1)
 /* 0108 */ lw     $a2, 0x44($sp)
 /* 010C */ lw     $a0, 0x0($t9)
-/* 0110 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0110 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
 /* 011C */ lw     $gp, 0x20($sp)
 /* 0120 */ lw     $t2, 0x4C($sp)
 /* 0124 */ addiu  $a0, $zero, 0x5
-/* 0128 */ lw     $t9, GOT_func_800372C8($gp)
+/* 0128 */ lw     $t9, GOT_romFileAddress($gp)
 /* 012C */ lw     $a1, 0x4($t2)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $gp, 0x20($sp)
 /* 013C */ or     $a1, $v0, $zero
 /* 0140 */ lw     $t3, GOT_bss($gp)
-/* 0144 */ lw     $t9, GOT_func_80066AC4($gp)
+/* 0144 */ lw     $t9, GOT_alBnkfNew($gp)
 /* 0148 */ lw     $t3, %lo(bss_4)($t3)
 /* 014C */ jalr   $t9
 /* 0150 */ lw     $a0, 0x0($t3)
@@ -231,7 +231,7 @@ glabel amseq_ctor
 /* 01C8 */ lw     $t7, GOT_bss($gp)
 /* 01CC */ lw     $t6, %lo(bss_4)($t6)
 /* 01D0 */ sw     $v0, 0x4($t6)
-/* 01D4 */ lw     $t9, GOT_func_800126E0($gp)
+/* 01D4 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 01D8 */ lw     $t7, %lo(bss_4)($t7)
 /* 01DC */ lw     $a2, 0x44($sp)
 /* 01E0 */ jalr   $t9
@@ -239,7 +239,7 @@ glabel amseq_ctor
 /* 01E8 */ lw     $gp, 0x20($sp)
 /* 01EC */ lw     $t8, 0x4C($sp)
 /* 01F0 */ addiu  $a0, $zero, 0x7
-/* 01F4 */ lw     $t9, GOT_func_800372C8($gp)
+/* 01F4 */ lw     $t9, GOT_romFileAddress($gp)
 /* 01F8 */ lw     $a1, 0x4($t8)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
@@ -248,7 +248,7 @@ glabel amseq_ctor
 /* 020C */ lw     $t9, GOT_bss($gp)
 /* 0210 */ lw     $t9, %lo(bss_4)($t9)
 /* 0214 */ lw     $a0, 0x4($t9)
-/* 0218 */ lw     $t9, GOT_func_80066AC4($gp)
+/* 0218 */ lw     $t9, GOT_alBnkfNew($gp)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x20($sp)
@@ -283,7 +283,7 @@ glabel amseq_ctor
 /* 0294 */ addiu  $a3, $zero, 0x4
 /* 0298 */ addiu  $v1, $v1, %lo(bss_8)
 /* 029C */ sw     $v0, 0x0($v1)
-/* 02A0 */ lw     $t9, GOT_func_800126E0($gp)
+/* 02A0 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x20($sp)
@@ -310,18 +310,18 @@ glabel amseq_ctor
 /* 0300 */ lw     $a2, 0x44($sp)
 /* 0304 */ addiu  $v1, $v1, %lo(bss_8)
 /* 0308 */ sw     $v0, 0x0($v1)
-/* 030C */ lw     $t9, GOT_func_800126E0($gp)
+/* 030C */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0310 */ jalr   $t9
 /* 0314 */ nop
 /* 0318 */ lw     $gp, 0x20($sp)
 /* 031C */ addiu  $a0, $zero, 0x1
 /* 0320 */ lw     $a1, 0x44($sp)
-/* 0324 */ lw     $t9, GOT_func_800372C8($gp)
+/* 0324 */ lw     $t9, GOT_romFileAddress($gp)
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $gp, 0x20($sp)
 /* 0334 */ or     $a1, $v0, $zero
-/* 0338 */ lw     $t9, GOT_func_80066A60($gp)
+/* 0338 */ lw     $t9, GOT_alSeqFileNew($gp)
 /* 033C */ lw     $a0, GOT_bss($gp)
 /* 0340 */ jalr   $t9
 /* 0344 */ lw     $a0, %lo(bss_8)($a0)
@@ -371,7 +371,7 @@ glabel amseq_ctor
 /* 03E4 */ addiu  $a3, $zero, 0x4
 /* 03E8 */ addiu  $v1, $v1, %lo(bss_8)
 /* 03EC */ sw     $v0, 0x4($v1)
-/* 03F0 */ lw     $t9, GOT_func_800126E0($gp)
+/* 03F0 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 03F4 */ jalr   $t9
 /* 03F8 */ nop
 /* 03FC */ lw     $gp, 0x20($sp)
@@ -399,18 +399,18 @@ glabel amseq_ctor
 /* 0454 */ lw     $a2, 0x44($sp)
 /* 0458 */ addiu  $v1, $v1, %lo(bss_8)
 /* 045C */ sw     $v0, 0x4($v1)
-/* 0460 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0460 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0464 */ jalr   $t9
 /* 0468 */ nop
 /* 046C */ lw     $gp, 0x20($sp)
 /* 0470 */ addiu  $a0, $zero, 0x1
 /* 0474 */ lw     $a1, 0x44($sp)
-/* 0478 */ lw     $t9, GOT_func_800372C8($gp)
+/* 0478 */ lw     $t9, GOT_romFileAddress($gp)
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ lw     $gp, 0x20($sp)
 /* 0488 */ or     $a1, $v0, $zero
-/* 048C */ lw     $t9, GOT_func_80066A60($gp)
+/* 048C */ lw     $t9, GOT_alSeqFileNew($gp)
 /* 0490 */ lw     $a0, GOT_bss($gp)
 /* 0494 */ jalr   $t9
 /* 0498 */ lw     $a0, %lo(bss_C)($a0)
@@ -496,7 +496,7 @@ glabel amseq_ctor
 /* 05C8 */ lw     $t9, GOT_text($gp)
 /* 05CC */ addiu  $t5, $zero, 0x64
 /* 05D0 */ sw     $zero, 0x554($t4)
-/* 05D4 */ addiu  $t9, $t9, %lo(amseq_func_135C)
+/* 05D4 */ addiu  $t9, $t9, %lo(amSeqNewPlayer)
 /* 05D8 */ sw     $t5, 0x10($sp)
 /* 05DC */ jalr   $t9
 /* 05E0 */ or     $a0, $zero, $zero
@@ -507,7 +507,7 @@ glabel amseq_ctor
 /* 05F4 */ lw     $t9, GOT_text($gp)
 /* 05F8 */ addiu  $a1, $zero, 0x8
 /* 05FC */ lw     $t6, %lo(bss_0)($t6)
-/* 0600 */ addiu  $t9, $t9, %lo(amseq_func_135C)
+/* 0600 */ addiu  $t9, $t9, %lo(amSeqNewPlayer)
 /* 0604 */ addiu  $a2, $zero, 0x8
 /* 0608 */ sw     $v0, 0x0($t6)
 /* 060C */ sw     $t7, 0x10($sp)
@@ -524,7 +524,7 @@ glabel amseq_ctor
 /* 0638 */ sw     $v0, 0x4($t8)
 /* 063C */ sw     $t9, 0x10($sp)
 /* 0640 */ lw     $t9, GOT_text($gp)
-/* 0644 */ addiu  $t9, $t9, %lo(amseq_func_135C)
+/* 0644 */ addiu  $t9, $t9, %lo(amSeqNewPlayer)
 /* 0648 */ jalr   $t9
 /* 064C */ nop
 /* 0650 */ lw     $gp, 0x20($sp)
@@ -534,7 +534,7 @@ glabel amseq_ctor
 /* 0660 */ lw     $t9, GOT_text($gp)
 /* 0664 */ addiu  $a1, $zero, 0x10
 /* 0668 */ lw     $t2, %lo(bss_0)($t2)
-/* 066C */ addiu  $t9, $t9, %lo(amseq_func_135C)
+/* 066C */ addiu  $t9, $t9, %lo(amSeqNewPlayer)
 /* 0670 */ addiu  $a2, $zero, 0x20
 /* 0674 */ sw     $v0, 0x8($t2)
 /* 0678 */ sw     $t3, 0x10($sp)
@@ -693,7 +693,7 @@ glabel amseq_dtor
 /* 08B8 */ lw     $t7, 0x0($s1)
 /* 08BC */ lw     $t9, GOT_text($gp)
 /* 08C0 */ addu   $t8, $t7, $s0
-/* 08C4 */ addiu  $t9, $t9, %lo(amseq_func_14A0)
+/* 08C4 */ addiu  $t9, $t9, %lo(amSeqFreePlayer)
 /* 08C8 */ jalr   $t9
 /* 08CC */ lw     $a0, 0x0($t8)
 /* 08D0 */ addiu  $s0, $s0, 0x4
@@ -721,8 +721,9 @@ glabel amseq_dtor
 /* 0928 */ jr     $ra
 /* 092C */ addiu  $sp, $sp, 0x28
 
+# Starts a music action of file 0xA for an object.
 # export 0
-glabel amseq_func_930
+glabel amSeqPlay
 /* 0930 */ lui    $gp, 0x0
 /* 0934 */ ori    $gp, $gp, 0x0
 /* 0938 */ nop
@@ -742,7 +743,7 @@ glabel amseq_func_930
 /* 0970 */ b      .LAF8
 /* 0974 */ addiu  $v0, $zero, -0x1
 .L978:
-/* 0978 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0978 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 097C */ lw     $a0, GOT_data($gp)
 /* 0980 */ addiu  $a2, $a2, -0x20
 /* 0984 */ addiu  $a3, $zero, 0x20
@@ -826,7 +827,7 @@ glabel amseq_func_930
 /* 0AB0 */ lw     $t9, GOT_text($gp)
 /* 0AB4 */ sll    $a2, $t0, 16
 /* 0AB8 */ sra    $t6, $a2, 16
-/* 0ABC */ addiu  $t9, $t9, %lo(amseq_func_1E8C)
+/* 0ABC */ addiu  $t9, $t9, %lo(amSeqRunAction)
 /* 0AC0 */ or     $a2, $t6, $zero
 /* 0AC4 */ jalr   $t9
 /* 0AC8 */ lw     $a0, 0x0($t2)
@@ -836,7 +837,7 @@ glabel amseq_func_930
 /* 0AD4 */ lw     $t9, GOT_text($gp)
 /* 0AD8 */ sra    $t8, $a2, 16
 /* 0ADC */ or     $a2, $t8, $zero
-/* 0AE0 */ addiu  $t9, $t9, %lo(amseq_func_1E8C)
+/* 0AE0 */ addiu  $t9, $t9, %lo(amSeqRunAction)
 /* 0AE4 */ jalr   $t9
 /* 0AE8 */ lw     $a0, 0x0($t2)
 /* 0AEC */ b      .LAF8
@@ -850,8 +851,9 @@ glabel amseq_func_930
 /* 0B04 */ jr     $ra
 /* 0B08 */ nop
 
+# Takes a music action of an object out of the list.
 # export 1
-glabel amseq_func_B0C
+glabel amSeqStopObject
 /* 0B0C */ lui    $gp, 0x0
 /* 0B10 */ ori    $gp, $gp, 0x0
 /* 0B14 */ nop
@@ -919,8 +921,9 @@ glabel amseq_func_B0C
 /* 0BF8 */ jr     $ra
 /* 0BFC */ nop
 
+# Is this music action in the list for the object?
 # export 2
-glabel amseq_func_C00
+glabel amSeqIsPlaying
 /* 0C00 */ lui    $gp, 0x0
 /* 0C04 */ ori    $gp, $gp, 0x0
 /* 0C08 */ nop
@@ -952,8 +955,9 @@ glabel amseq_func_C00
 /* 0C64 */ jr     $ra
 /* 0C68 */ nop
 
+# Plays a sequence with normal tempo and volume.
 # export 4
-glabel amseq_func_C6C
+glabel amSeqPlaySong
 /* 0C6C */ lui    $gp, 0x0
 /* 0C70 */ ori    $gp, $gp, 0x0
 /* 0C74 */ nop
@@ -966,7 +970,7 @@ glabel amseq_func_C6C
 /* 0C90 */ or     $a0, $t6, $zero
 /* 0C94 */ sw     $ra, 0x24($sp)
 /* 0C98 */ sw     $gp, 0x20($sp)
-/* 0C9C */ lw     $t9, GOT_amseq_func_CC8($gp)
+/* 0C9C */ lw     $t9, GOT_amSeqPlaySongEx($gp)
 /* 0CA0 */ ori    $t8, $zero, 0xFFFF
 /* 0CA4 */ sw     $t8, 0x10($sp)
 /* 0CA8 */ addiu  $a2, $zero, 0x64
@@ -978,8 +982,9 @@ glabel amseq_func_C6C
 /* 0CC0 */ jr     $ra
 /* 0CC4 */ nop
 
+# Asks for a sequence on one of 4 players with tempo, volume and channels.
 # export 5
-glabel amseq_func_CC8
+glabel amSeqPlaySongEx
 /* 0CC8 */ lui    $gp, 0x0
 /* 0CCC */ ori    $gp, $gp, 0x0
 /* 0CD0 */ nop
@@ -1066,8 +1071,9 @@ glabel amseq_func_CC8
 /* 0E0C */ jr     $ra
 /* 0E10 */ nop
 
+# Stops one of the 4 music players at once.
 # export 6
-glabel amseq_func_E14
+glabel amSeqStop
 /* 0E14 */ lui    $gp, 0x0
 /* 0E18 */ ori    $gp, $gp, 0x0
 /* 0E1C */ nop
@@ -1122,8 +1128,9 @@ glabel amseq_func_E14
 /* 0EDC */ jr     $ra
 /* 0EE0 */ nop
 
+# Number of the sequence that plays or will play.
 # export 7
-glabel amseq_func_EE4
+glabel amSeqGetSong
 /* 0EE4 */ lui    $gp, 0x0
 /* 0EE8 */ ori    $gp, $gp, 0x0
 /* 0EEC */ nop
@@ -1157,8 +1164,9 @@ glabel amseq_func_EE4
 /* 0F50 */ jr     $ra
 /* 0F54 */ nop
 
+# Music volume of the options.
 # export 8
-glabel amseq_func_F58
+glabel amSeqGetVolume
 /* 0F58 */ lui    $gp, 0x0
 /* 0F5C */ ori    $gp, $gp, 0x0
 /* 0F60 */ nop
@@ -1167,8 +1175,9 @@ glabel amseq_func_F58
 /* 0F6C */ jr     $ra
 /* 0F70 */ nop
 
+# Sets the music volume of the options for the players.
 # export 9
-glabel amseq_func_F74
+glabel amSeqSetVolume
 /* 0F74 */ lui    $gp, 0x0
 /* 0F78 */ ori    $gp, $gp, 0x0
 /* 0F7C */ nop
@@ -1254,8 +1263,9 @@ glabel amseq_func_109C
 /* 10A0 */ jr     $ra
 /* 10A4 */ nop
 
+# Volume of one player.
 # export 12
-glabel amseq_func_10A8
+glabel amSeqGetPlayerVolume
 /* 10A8 */ lui    $gp, 0x0
 /* 10AC */ ori    $gp, $gp, 0x0
 /* 10B0 */ nop
@@ -1279,8 +1289,9 @@ glabel amseq_func_10A8
 /* 10F4 */ jr     $ra
 /* 10F8 */ nop
 
+# Volume that a player moves to.
 # export 13
-glabel amseq_func_10FC
+glabel amSeqFadeTo
 /* 10FC */ lui    $gp, 0x0
 /* 1100 */ ori    $gp, $gp, 0x0
 /* 1104 */ nop
@@ -1325,8 +1336,9 @@ glabel amseq_func_1170
 /* 1178 */ jr     $ra
 /* 117C */ nop
 
+# Per frame: starts, fades and mixes the 4 players.
 # export 18
-glabel amseq_func_1180
+glabel amSeqControl
 /* 1180 */ lui    $gp, 0x0
 /* 1184 */ ori    $gp, $gp, 0x0
 /* 1188 */ nop
@@ -1347,20 +1359,20 @@ glabel amseq_func_1180
 /* 11C0 */ lw     $t9, GOT_text($gp)
 /* 11C4 */ andi   $s1, $s0, 0xFF
 /* 11C8 */ andi   $a0, $s1, 0xFF
-/* 11CC */ addiu  $t9, $t9, %lo(amseq_func_1514)
+/* 11CC */ addiu  $t9, $t9, %lo(amSeqStartQueued)
 /* 11D0 */ jalr   $t9
 /* 11D4 */ nop
 /* 11D8 */ lw     $gp, 0x20($sp)
 /* 11DC */ andi   $a0, $s1, 0xFF
 /* 11E0 */ lw     $t9, GOT_text($gp)
-/* 11E4 */ addiu  $t9, $t9, %lo(amseq_func_1924)
+/* 11E4 */ addiu  $t9, $t9, %lo(amSeqUpdatePlayer)
 /* 11E8 */ jalr   $t9
 /* 11EC */ nop
 /* 11F0 */ addiu  $s0, $s0, 0x1
 /* 11F4 */ bne    $s0, $s2, .L11C0
 /* 11F8 */ lw     $gp, 0x20($sp)
 /* 11FC */ lw     $t9, GOT_text($gp)
-/* 1200 */ addiu  $t9, $t9, %lo(amseq_func_26D0)
+/* 1200 */ addiu  $t9, $t9, %lo(amSeqUpdateObjects)
 /* 1204 */ jalr   $t9
 /* 1208 */ nop
 /* 120C */ lw     $gp, 0x20($sp)
@@ -1372,8 +1384,9 @@ glabel amseq_func_1180
 /* 1220 */ jr     $ra
 /* 1224 */ addiu  $sp, $sp, 0x28
 
+# Object whose place decides which music actions are near; else the camera.
 # export 3
-glabel amseq_func_1228
+glabel amSeqSetListener
 /* 1228 */ lui    $gp, 0x0
 /* 122C */ ori    $gp, $gp, 0x0
 /* 1230 */ nop
@@ -1503,7 +1516,8 @@ glabel amseq_func_1348
 /* 1354 */ jr     $ra
 /* 1358 */ nop
 
-glabel amseq_func_135C
+# Allocates one sequence player with its oscillators.
+glabel amSeqNewPlayer
 /* 135C */ lui    $gp, 0x0
 /* 1360 */ ori    $gp, $gp, 0x0
 /* 1364 */ nop
@@ -1534,13 +1548,13 @@ glabel amseq_func_135C
 /* 13C8 */ lw     $t1, GOT_text($gp)
 /* 13CC */ lw     $t2, GOT_text($gp)
 /* 13D0 */ sb     $t9, 0x34($sp)
-/* 13D4 */ lw     $t9, GOT_func_80072730($gp)
+/* 13D4 */ lw     $t9, GOT_n_alCSPNew($gp)
 /* 13D8 */ lw     $t7, 0x60($sp)
 /* 13DC */ lw     $t8, 0x5C($sp)
 /* 13E0 */ addiu  $a0, $s0, 0x4
-/* 13E4 */ addiu  $t0, $t0, %lo(amseq_func_2C44)
-/* 13E8 */ addiu  $t1, $t1, %lo(amseq_func_3038)
-/* 13EC */ addiu  $t2, $t2, %lo(amseq_func_3434)
+/* 13E4 */ addiu  $t0, $t0, %lo(amSeqInitOscillator)
+/* 13E8 */ addiu  $t1, $t1, %lo(amSeqUpdateOscillator)
+/* 13EC */ addiu  $t2, $t2, %lo(amSeqStopOscillator)
 /* 13F0 */ sw     $zero, 0x38($sp)
 /* 13F4 */ sw     $t0, 0x3C($sp)
 /* 13F8 */ sw     $t1, 0x40($sp)
@@ -1588,7 +1602,8 @@ glabel amseq_func_135C
 /* 1498 */ jr     $ra
 /* 149C */ nop
 
-glabel amseq_func_14A0
+# Frees a sequence player.
+glabel amSeqFreePlayer
 /* 14A0 */ lui    $gp, 0x0
 /* 14A4 */ ori    $gp, $gp, 0x0
 /* 14A8 */ nop
@@ -1620,7 +1635,8 @@ glabel amseq_func_14A0
 /* 150C */ jr     $ra
 /* 1510 */ nop
 
-glabel amseq_func_1514
+# Loads the waiting sequence from the music file and starts it.
+glabel amSeqStartQueued
 /* 1514 */ lui    $gp, 0x0
 /* 1518 */ ori    $gp, $gp, 0x0
 /* 151C */ nop
@@ -1669,7 +1685,7 @@ glabel amseq_func_1514
 /* 15C4 */ bnel   $s1, $at, .L15FC
 /* 15C8 */ lbu    $t4, 0x1FC($s4)
 .L15CC:
-/* 15CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 15CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 15D0 */ addiu  $a0, $zero, 0x549
 /* 15D4 */ jalr   $t9
 /* 15D8 */ nop
@@ -1692,7 +1708,7 @@ glabel amseq_func_1514
 .L1614:
 /* 1614 */ or     $s0, $zero, $zero
 .L1618:
-/* 1618 */ lw     $t9, GOT_func_800372C8($gp)
+/* 1618 */ lw     $t9, GOT_romFileAddress($gp)
 /* 161C */ lbu    $s2, 0x18C($s4)
 /* 1620 */ addiu  $a0, $zero, 0x1
 /* 1624 */ or     $a1, $zero, $zero
@@ -1726,7 +1742,7 @@ glabel amseq_func_1514
 /* 1690 */ beqz   $v0, .L18FC
 /* 1694 */ sw     $v0, 0x188($s4)
 /* 1698 */ lw     $t0, 0x0($s1)
-/* 169C */ lw     $t9, GOT_func_800126E0($gp)
+/* 169C */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 16A0 */ or     $a0, $v0, $zero
 /* 16A4 */ addu   $t1, $t0, $s3
 /* 16A8 */ lw     $a3, 0x8($t1)
@@ -1736,7 +1752,7 @@ glabel amseq_func_1514
 /* 16B8 */ lw     $gp, 0x38($sp)
 /* 16BC */ addiu  $s0, $s4, 0x90
 /* 16C0 */ or     $a0, $s0, $zero
-/* 16C4 */ lw     $t9, GOT_func_8007AA30($gp)
+/* 16C4 */ lw     $t9, GOT_n_alCSeqNew($gp)
 /* 16C8 */ lw     $a1, 0x188($s4)
 /* 16CC */ jalr   $t9
 /* 16D0 */ nop
@@ -1762,7 +1778,7 @@ glabel amseq_func_1514
 /* 1720 */ mtc1   $at, $f4
 /* 1724 */ cvt.s.w $f8, $f6
 /* 1728 */ lw     $at, GOT_ro($gp)
-/* 172C */ lw     $t9, GOT_func_800670D0($gp)
+/* 172C */ lw     $t9, GOT_n_alSeqpSetTempo($gp)
 /* 1730 */ or     $a0, $s6, $zero
 /* 1734 */ lwc1   $f16, %lo(ro_550)($at)
 /* 1738 */ div.s  $f10, $f4, $f8
@@ -1815,7 +1831,7 @@ glabel amseq_func_1514
 /* 17E8 */ lw     $t9, GOT_text($gp)
 /* 17EC */ andi   $t8, $t5, 0xFFFF
 /* 17F0 */ sw     $t8, 0x10($sp)
-/* 17F4 */ addiu  $t9, $t9, %lo(amseq_func_2AE0)
+/* 17F4 */ addiu  $t9, $t9, %lo(amSeqSetChannels)
 /* 17F8 */ or     $a0, $zero, $zero
 /* 17FC */ andi   $a2, $t6, 0xFFFF
 /* 1800 */ jalr   $t9
@@ -1838,7 +1854,7 @@ glabel amseq_func_1514
 /* 1840 */ addiu  $at, $zero, -0x1
 /* 1844 */ bne    $v0, $at, .L1894
 /* 1848 */ addu   $s1, $s4, $t0
-/* 184C */ lw     $t9, GOT_func_80075E38($gp)
+/* 184C */ lw     $t9, GOT_n_alCSPSendControl6A($gp)
 /* 1850 */ andi   $s0, $s2, 0xFF
 /* 1854 */ andi   $a1, $s0, 0xFF
 /* 1858 */ jalr   $t9
@@ -1846,7 +1862,7 @@ glabel amseq_func_1514
 /* 1860 */ lw     $gp, 0x38($sp)
 /* 1864 */ or     $a0, $s6, $zero
 /* 1868 */ andi   $a1, $s0, 0xFF
-/* 186C */ lw     $t9, GOT_func_80075DCC($gp)
+/* 186C */ lw     $t9, GOT_n_alCSPSendChlFade($gp)
 /* 1870 */ or     $a2, $zero, $zero
 /* 1874 */ jalr   $t9
 /* 1878 */ nop
@@ -1858,7 +1874,7 @@ glabel amseq_func_1514
 /* 188C */ lh     $t2, 0x19C($s1)
 /* 1890 */ sb     $t2, 0x0($s3)
 .L1894:
-/* 1894 */ lw     $t9, GOT_func_80075E9C($gp)
+/* 1894 */ lw     $t9, GOT_n_alCSPSendControl6C($gp)
 /* 1898 */ andi   $s0, $s2, 0xFF
 /* 189C */ andi   $a1, $s0, 0xFF
 /* 18A0 */ jalr   $t9
@@ -1866,7 +1882,7 @@ glabel amseq_func_1514
 /* 18A8 */ lw     $gp, 0x38($sp)
 /* 18AC */ or     $a0, $s6, $zero
 /* 18B0 */ andi   $a1, $s0, 0xFF
-/* 18B4 */ lw     $t9, GOT_func_80075DCC($gp)
+/* 18B4 */ lw     $t9, GOT_n_alCSPSendChlFade($gp)
 /* 18B8 */ lbu    $a2, 0x0($s3)
 /* 18BC */ jalr   $t9
 /* 18C0 */ nop
@@ -1899,7 +1915,8 @@ glabel amseq_func_1514
 /* 191C */ jr     $ra
 /* 1920 */ addiu  $sp, $sp, 0x88
 
-glabel amseq_func_1924
+# Fades volume, tempo and channels of one player.
+glabel amSeqUpdatePlayer
 /* 1924 */ lui    $gp, 0x0
 /* 1928 */ ori    $gp, $gp, 0x0
 /* 192C */ nop
@@ -2018,7 +2035,7 @@ glabel amseq_func_1924
 /* 1AD8 */ and    $t0, $t9, $s2
 /* 1ADC */ beqz   $t0, .L1B44
 /* 1AE0 */ lh     $s0, 0x19C($s4)
-/* 1AE4 */ lw     $t9, GOT_func_80075E9C($gp)
+/* 1AE4 */ lw     $t9, GOT_n_alCSPSendControl6C($gp)
 /* 1AE8 */ or     $a0, $s5, $zero
 /* 1AEC */ andi   $a1, $s3, 0xFF
 /* 1AF0 */ jalr   $t9
@@ -2055,7 +2072,7 @@ glabel amseq_func_1924
 /* 1B68 */ or     $s0, $zero, $zero
 /* 1B6C */ and    $t4, $t3, $t5
 /* 1B70 */ sh     $t4, 0x196($s1)
-/* 1B74 */ lw     $t9, GOT_func_80075E38($gp)
+/* 1B74 */ lw     $t9, GOT_n_alCSPSendControl6A($gp)
 /* 1B78 */ or     $a0, $s5, $zero
 /* 1B7C */ andi   $a1, $s3, 0xFF
 /* 1B80 */ jalr   $t9
@@ -2071,7 +2088,7 @@ glabel amseq_func_1924
 /* 1BA0 */ andi   $t9, $a2, 0xFF
 /* 1BA4 */ sh     $s0, 0x19C($s4)
 /* 1BA8 */ or     $a2, $t9, $zero
-/* 1BAC */ lw     $t9, GOT_func_80075DCC($gp)
+/* 1BAC */ lw     $t9, GOT_n_alCSPSendChlFade($gp)
 /* 1BB0 */ or     $a0, $s5, $zero
 /* 1BB4 */ andi   $a1, $s3, 0xFF
 /* 1BB8 */ jalr   $t9
@@ -2098,7 +2115,8 @@ glabel amseq_func_1924
 /* 1C00 */ jr     $ra
 /* 1C04 */ addiu  $sp, $sp, 0x40
 
-glabel amseq_func_1C08
+# Is the sequence already on one of the two players of its kind?
+glabel amSeqFindPlayer
 /* 1C08 */ lui    $gp, 0x0
 /* 1C0C */ ori    $gp, $gp, 0x0
 /* 1C10 */ nop
@@ -2122,7 +2140,7 @@ glabel amseq_func_1C08
 /* 1C58 */ b      .L1D50
 /* 1C5C */ or     $v0, $zero, $zero
 .L1C60:
-/* 1C60 */ lw     $t9, GOT_amseq_func_EE4($gp)
+/* 1C60 */ lw     $t9, GOT_amSeqGetSong($gp)
 /* 1C64 */ or     $a0, $zero, $zero
 /* 1C68 */ jalr   $t9
 /* 1C6C */ nop
@@ -2137,7 +2155,7 @@ glabel amseq_func_1C08
 /* 1C90 */ b      .L1D50
 /* 1C94 */ sb     $t9, 0x0($t0)
 .L1C98:
-/* 1C98 */ lw     $t9, GOT_amseq_func_EE4($gp)
+/* 1C98 */ lw     $t9, GOT_amSeqGetSong($gp)
 /* 1C9C */ addiu  $a0, $zero, 0x1
 /* 1CA0 */ jalr   $t9
 /* 1CA4 */ nop
@@ -2153,7 +2171,7 @@ glabel amseq_func_1C08
 /* 1CCC */ b      .L1D50
 /* 1CD0 */ sb     $t4, 0x0($t5)
 .L1CD4:
-/* 1CD4 */ lw     $t9, GOT_amseq_func_EE4($gp)
+/* 1CD4 */ lw     $t9, GOT_amSeqGetSong($gp)
 /* 1CD8 */ addiu  $a0, $zero, 0x2
 /* 1CDC */ jalr   $t9
 /* 1CE0 */ nop
@@ -2169,7 +2187,7 @@ glabel amseq_func_1C08
 /* 1D08 */ b      .L1D50
 /* 1D0C */ sb     $t9, 0x0($t0)
 .L1D10:
-/* 1D10 */ lw     $t9, GOT_amseq_func_EE4($gp)
+/* 1D10 */ lw     $t9, GOT_amSeqGetSong($gp)
 /* 1D14 */ addiu  $a0, $zero, 0x3
 /* 1D18 */ jalr   $t9
 /* 1D1C */ nop
@@ -2192,7 +2210,8 @@ glabel amseq_func_1C08
 /* 1D58 */ jr     $ra
 /* 1D5C */ nop
 
-glabel amseq_func_1D60
+# Chooses between the two players of a kind.
+glabel amSeqChoosePlayer
 /* 1D60 */ lui    $gp, 0x0
 /* 1D64 */ ori    $gp, $gp, 0x0
 /* 1D68 */ nop
@@ -2276,7 +2295,8 @@ glabel amseq_func_1D60
 /* 1E84 */ jr     $ra
 /* 1E88 */ nop
 
-glabel amseq_func_1E8C
+# Carries out a music action: sequence, volumes, channels, reverb.
+glabel amSeqRunAction
 /* 1E8C */ lui    $gp, 0x0
 /* 1E90 */ ori    $gp, $gp, 0x0
 /* 1E94 */ nop
@@ -2318,7 +2338,7 @@ glabel amseq_func_1E8C
 /* 1F24 */ sll    $t3, $v0, 1
 /* 1F28 */ addu   $t4, $v1, $t3
 /* 1F2C */ sh     $s2, 0x0($t4)
-/* 1F30 */ addiu  $t9, $t9, %lo(amseq_func_1C08)
+/* 1F30 */ addiu  $t9, $t9, %lo(amSeqFindPlayer)
 /* 1F34 */ lbu    $a1, 0x11($s7)
 /* 1F38 */ lbu    $a0, 0x10($s7)
 /* 1F3C */ or     $a3, $s1, $zero
@@ -2337,7 +2357,7 @@ glabel amseq_func_1E8C
 /* 1F6C */ lw     $t9, GOT_text($gp)
 /* 1F70 */ lbu    $a0, 0x10($s7)
 /* 1F74 */ or     $a1, $s0, $zero
-/* 1F78 */ addiu  $t9, $t9, %lo(amseq_func_1D60)
+/* 1F78 */ addiu  $t9, $t9, %lo(amSeqChoosePlayer)
 /* 1F7C */ or     $a2, $s1, $zero
 /* 1F80 */ jalr   $t9
 /* 1F84 */ andi   $a3, $v1, 0xFF
@@ -2350,7 +2370,7 @@ glabel amseq_func_1E8C
 /* 1F9C */ lw     $t9, GOT_text($gp)
 /* 1FA0 */ lbu    $a0, 0x10($s7)
 /* 1FA4 */ or     $a2, $s1, $zero
-/* 1FA8 */ addiu  $t9, $t9, %lo(amseq_func_1D60)
+/* 1FA8 */ addiu  $t9, $t9, %lo(amSeqChoosePlayer)
 /* 1FAC */ jalr   $t9
 /* 1FB0 */ andi   $a3, $v1, 0xFF
 /* 1FB4 */ lw     $gp, 0x40($sp)
@@ -2614,7 +2634,7 @@ glabel amseq_func_1E8C
 /* 2384 */ lhu    $t2, 0x16($s7)
 /* 2388 */ lhu    $a3, 0x1A($s7)
 /* 238C */ lhu    $a2, 0x18($s7)
-/* 2390 */ addiu  $t9, $t9, %lo(amseq_func_2AE0)
+/* 2390 */ addiu  $t9, $t9, %lo(amSeqSetChannels)
 /* 2394 */ sw     $t3, 0x14($sp)
 /* 2398 */ jalr   $t9
 /* 239C */ sw     $t2, 0x10($sp)
@@ -2637,7 +2657,7 @@ glabel amseq_func_1E8C
 /* 23DC */ addiu  $at, $zero, -0x1
 /* 23E0 */ bne    $v0, $at, .L2418
 /* 23E4 */ addu   $s5, $s1, $t4
-/* 23E8 */ lw     $t9, GOT_func_80075E38($gp)
+/* 23E8 */ lw     $t9, GOT_n_alCSPSendControl6A($gp)
 /* 23EC */ or     $a0, $s0, $zero
 /* 23F0 */ andi   $a1, $s4, 0xFF
 /* 23F4 */ jalr   $t9
@@ -2651,7 +2671,7 @@ glabel amseq_func_1E8C
 /* 2410 */ sb     $t5, 0x0($s2)
 /* 2414 */ addu   $s5, $s1, $t7
 .L2418:
-/* 2418 */ lw     $t9, GOT_func_80075E9C($gp)
+/* 2418 */ lw     $t9, GOT_n_alCSPSendControl6C($gp)
 /* 241C */ andi   $s3, $s4, 0xFF
 /* 2420 */ andi   $a1, $s3, 0xFF
 /* 2424 */ jalr   $t9
@@ -2659,7 +2679,7 @@ glabel amseq_func_1E8C
 /* 242C */ lw     $gp, 0x40($sp)
 /* 2430 */ or     $a0, $s0, $zero
 /* 2434 */ andi   $a1, $s3, 0xFF
-/* 2438 */ lw     $t9, GOT_func_80075DCC($gp)
+/* 2438 */ lw     $t9, GOT_n_alCSPSendChlFade($gp)
 /* 243C */ lbu    $a2, 0x0($s2)
 /* 2440 */ jalr   $t9
 /* 2444 */ nop
@@ -2843,7 +2863,8 @@ glabel amseq_func_1E8C
 /* 26C8 */ jr     $ra
 /* 26CC */ addiu  $sp, $sp, 0x88
 
-glabel amseq_func_26D0
+# Compares the distances to all objects with music and starts the right actions.
+glabel amSeqUpdateObjects
 /* 26D0 */ lui    $gp, 0x0
 /* 26D4 */ ori    $gp, $gp, 0x0
 /* 26D8 */ nop
@@ -2885,13 +2906,13 @@ glabel amseq_func_26D0
 /* 275C */ lwc1   $f22, 0x88($sp)
 /* 2760 */ bnez   $v0, .L279C
 /* 2764 */ lwc1   $f24, 0x84($sp)
-/* 2768 */ lw     $t9, GOT_func_80003860($gp)
+/* 2768 */ lw     $t9, GOT_camGetForSound($gp)
 /* 276C */ jalr   $t9
 /* 2770 */ nop
 /* 2774 */ lw     $gp, 0x48($sp)
 /* 2778 */ or     $s0, $v0, $zero
 /* 277C */ or     $a0, $v0, $zero
-/* 2780 */ lw     $t9, GOT_func_800048D4($gp)
+/* 2780 */ lw     $t9, GOT_camCalcWorldPlace($gp)
 /* 2784 */ jalr   $t9
 /* 2788 */ nop
 /* 278C */ lw     $gp, 0x48($sp)
@@ -3100,7 +3121,7 @@ glabel amseq_func_26D0
 /* 2A74 */ lw     $t9, GOT_text($gp)
 /* 2A78 */ mfc1   $a1, $f4
 /* 2A7C */ sw     $a3, 0x60($sp)
-/* 2A80 */ addiu  $t9, $t9, %lo(amseq_func_1E8C)
+/* 2A80 */ addiu  $t9, $t9, %lo(amSeqRunAction)
 /* 2A84 */ sll    $t7, $a1, 24
 /* 2A88 */ jalr   $t9
 /* 2A8C */ sra    $a1, $t7, 24
@@ -3127,7 +3148,8 @@ glabel amseq_func_26D0
 /* 2AD8 */ jr     $ra
 /* 2ADC */ addiu  $sp, $sp, 0xB0
 
-glabel amseq_func_2AE0
+# Volume of each channel from three bit masks.
+glabel amSeqSetChannels
 /* 2AE0 */ addiu  $sp, $sp, -0x10
 /* 2AE4 */ sw     $s0, 0x4($sp)
 /* 2AE8 */ sw     $a1, 0x14($sp)
@@ -3231,7 +3253,8 @@ glabel amseq_func_2AE0
 /* 2C3C */ jr     $ra
 /* 2C40 */ addiu  $sp, $sp, 0x10
 
-glabel amseq_func_2C44
+# libultra: start of a tremolo or vibrato oscillator.
+glabel amSeqInitOscillator
 /* 2C44 */ lui    $gp, 0x0
 /* 2C48 */ ori    $gp, $gp, 0x0
 /* 2C4C */ nop
@@ -3391,7 +3414,7 @@ glabel amseq_func_2C44
 /* 2E84 */ bltz   $a0, .L2E74
 /* 2E88 */ nop
 .L2E8C:
-/* 2E8C */ lw     $t9, GOT_func_800683E0($gp)
+/* 2E8C */ lw     $t9, GOT_amDepthToCents($gp)
 /* 2E90 */ ctc1   $t2, $31
 /* 2E94 */ andi   $t3, $a0, 0xFF
 /* 2E98 */ or     $a0, $t3, $zero
@@ -3471,7 +3494,7 @@ glabel amseq_func_2C44
 /* 2F9C */ beql   $t1, $zero, .L2FE0
 /* 2FA0 */ lwc1   $f8, 0x10($v0)
 /* 2FA4 */ lwc1   $f18, 0x10($v0)
-/* 2FA8 */ lw     $t9, GOT_func_8006C6E0($gp)
+/* 2FA8 */ lw     $t9, GOT_alCents2Ratio($gp)
 /* 2FAC */ sb     $t0, 0x4F($sp)
 /* 2FB0 */ trunc.w.s $f4, $f18
 /* 2FB4 */ sw     $v0, 0x34($sp)
@@ -3511,7 +3534,8 @@ glabel amseq_func_2C44
 /* 3030 */ jr     $ra
 /* 3034 */ nop
 
-glabel amseq_func_3038
+# libultra: next value of a tremolo or vibrato oscillator.
+glabel amSeqUpdateOscillator
 /* 3038 */ lui    $gp, 0x0
 /* 303C */ ori    $gp, $gp, 0x0
 /* 3040 */ nop
@@ -3771,7 +3795,7 @@ glabel amseq_func_3038
 /* 33DC */ beqz   $t0, .L3410
 /* 33E0 */ lui    $at, 0x42FE
 /* 33E4 */ trunc.w.s $f8, $f2
-/* 33E8 */ lw     $t9, GOT_func_8006C6E0($gp)
+/* 33E8 */ lw     $t9, GOT_alCents2Ratio($gp)
 /* 33EC */ sw     $a2, 0x30($sp)
 /* 33F0 */ mfc1   $a0, $f8
 /* 33F4 */ jalr   $t9
@@ -3793,7 +3817,8 @@ glabel amseq_func_3038
 /* 342C */ jr     $ra
 /* 3430 */ nop
 
-glabel amseq_func_3434
+# libultra: gives an oscillator back to the free list.
+glabel amSeqStopOscillator
 /* 3434 */ lui    $gp, 0x0
 /* 3438 */ ori    $gp, $gp, 0x0
 /* 343C */ nop

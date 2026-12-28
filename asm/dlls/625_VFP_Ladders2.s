@@ -17,7 +17,7 @@ dll_header_end
 dll_got
 got_import D_8008C958, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import gDLL_expgfx, 0x1C
 got_import func_80060B20, 0x20
 got_import gDLL_animseq, 0x24
@@ -127,7 +127,7 @@ glabel VFP_Ladders2_control
 .L148:
 /* 0148 */ bnel   $t6, $zero, .L180
 /* 014C */ lh     $t8, 0x4($v1)
-/* 0150 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0150 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0154 */ lh     $a0, 0x2($v1)
 /* 0158 */ sw     $a1, 0x34($sp)
 /* 015C */ jalr   $t9
@@ -236,14 +236,14 @@ glabel VFP_Ladders2_func_28C
 /* 02A4 */ sw     $s0, 0x1C($sp)
 /* 02A8 */ sw     $a0, 0x38($sp)
 /* 02AC */ lw     $t6, 0x38($sp)
-/* 02B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B4 */ lw     $s0, 0xB8($t6)
 /* 02B8 */ jalr   $t9
 /* 02BC */ lh     $a0, 0x2($s0)
 /* 02C0 */ lw     $gp, 0x20($sp)
 /* 02C4 */ sw     $v0, 0x2C($sp)
 /* 02C8 */ lh     $a0, 0x0($s0)
-/* 02CC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02CC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ nop
 /* 02D8 */ lw     $gp, 0x20($sp)
@@ -257,12 +257,12 @@ glabel VFP_Ladders2_func_28C
 /* 02F8 */ addiu  $a0, $a0, %lo(ro_0)
 /* 02FC */ lw     $gp, 0x20($sp)
 /* 0300 */ lh     $a0, 0x2($s0)
-/* 0304 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0304 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0308 */ jalr   $t9
 /* 030C */ nop
 /* 0310 */ beqz   $v0, .L358
 /* 0314 */ lw     $gp, 0x20($sp)
-/* 0318 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0318 */ lw     $t9, GOT_bitTableGet($gp)
 /* 031C */ lh     $a0, 0x0($s0)
 /* 0320 */ jalr   $t9
 /* 0324 */ nop
@@ -279,13 +279,13 @@ glabel VFP_Ladders2_func_28C
 /* 0350 */ nop
 /* 0354 */ lw     $gp, 0x20($sp)
 .L358:
-/* 0358 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0358 */ lw     $t9, GOT_bitTableGet($gp)
 /* 035C */ lh     $a0, 0x2($s0)
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
 /* 0368 */ bnez   $v0, .L3B0
 /* 036C */ lw     $gp, 0x20($sp)
-/* 0370 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0370 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0374 */ lh     $a0, 0x0($s0)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
@@ -321,14 +321,14 @@ glabel VFP_Ladders2_func_3C4
 /* 03E8 */ sw     $a2, 0x40($sp)
 /* 03EC */ sw     $a3, 0x44($sp)
 /* 03F0 */ lw     $v1, 0xB8($a1)
-/* 03F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 03F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 03F8 */ lh     $a0, 0x2($v1)
 /* 03FC */ jalr   $t9
 /* 0400 */ sw     $v1, 0x34($sp)
 /* 0404 */ lw     $gp, 0x20($sp)
 /* 0408 */ lw     $v1, 0x34($sp)
 /* 040C */ sw     $v0, 0x2C($sp)
-/* 0410 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0410 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0414 */ lh     $a0, 0x0($v1)
 /* 0418 */ jalr   $t9
 /* 041C */ nop

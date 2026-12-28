@@ -9,7 +9,7 @@ dll_export projgfx10_func_18  # 0
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
     .word projgfx10_func_18
@@ -40,7 +40,7 @@ glabel projgfx10_func_18
 /* 0034 */ sw     $gp, 0x18($sp)
 /* 0038 */ sw     $a0, 0x1C8($sp)
 /* 003C */ sw     $a3, 0x1D4($sp)
-/* 0040 */ lw     $t9, GOT_func_80023914($gp)
+/* 0040 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0044 */ sw     $a1, 0x1C8($sp)
 /* 0048 */ sw     $a2, 0x1D0($sp)
 /* 004C */ jalr   $t9

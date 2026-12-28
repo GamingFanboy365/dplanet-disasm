@@ -21,15 +21,15 @@ dll_header_end
 
 dll_got
 got_import func_80023A00, 0x10
-got_import func_80023D30, 0x14
+got_import objSetAnim, 0x14
 got_import func_8003CD7C, 0x18
 got_import dllLoad, 0x1C
-got_import func_80023914, 0x20
-got_import func_80022338, 0x24
-got_import func_800311E4, 0x28
+got_import objGetPlayer, 0x20
+got_import objDelete, 0x24
+got_import objGetGroup, 0x28
 got_import joyClampStickX, 0x2C
 got_import joyClampStickY, 0x30
-got_import func_80025F40, 0x34
+got_import objGetHit, 0x34
 got_import mathRnd, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import D_80092A70, 0x40
@@ -37,24 +37,24 @@ got_import D_80092A74, 0x44
 got_import gDLL_partfx, 0x48
 got_import D_8008C950, 0x4C
 got_import D_8008C958, 0x50
-got_import func_80024108, 0x54
-got_import func_80010D50, 0x58
+got_import objAdvanceAnim, 0x54
+got_import joyGetPressed, 0x58
 got_import gDLL_dll23, 0x5C
-got_import func_8000F404, 0x60
+got_import menuRequest, 0x60
 got_import func_80010038, 0x64
 got_import vec3fRotate, 0x68
-got_import func_800233F4, 0x6C
-got_import func_800213EC, 0x70
+got_import objNewPlacement, 0x6C
+got_import objCreate, 0x70
 got_import gDLL_minic, 0x74
 got_import sinCosF_B, 0x78
 got_import sinCosF_A, 0x7C
 got_import gDLL_camcontrol, 0x80
 got_import gDLL_animseq, 0x84
-got_import func_80035000, 0x88
+got_import objDrawModel, 0x88
 got_import gDLL_expgfx, 0x8C
-got_import func_8003DA40, 0x90
+got_import texFree, 0x90
 got_import dllFree, 0x94
-got_import func_8005B5B8, 0x98
+got_import objSetCarrier, 0x98
 dll_gp_relocs
     .word SB_Cloudrunner_setup
     .word SB_Cloudrunner_control
@@ -116,7 +116,7 @@ glabel SB_Cloudrunner_setup
 /* 0098 */ lwc1   $f10, %lo(ro_0)($at)
 /* 009C */ or     $a3, $zero, $zero
 /* 00A0 */ swc1   $f10, 0x8($a0)
-/* 00A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 00A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)
@@ -159,7 +159,7 @@ glabel SB_Cloudrunner_control
 /* 0138 */ sw     $ra, 0x34($sp)
 /* 013C */ sw     $gp, 0x30($sp)
 /* 0140 */ sw     $s1, 0x2C($sp)
-/* 0144 */ lw     $t9, GOT_func_80023914($gp)
+/* 0144 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0148 */ lw     $s1, 0xB8($s0)
 /* 014C */ jalr   $t9
 /* 0150 */ nop
@@ -174,7 +174,7 @@ glabel SB_Cloudrunner_control
 /* 0174 */ lb     $t3, 0x5A($s1)
 /* 0178 */ beql   $t3, $zero, .L19C
 /* 017C */ lw     $v0, 0x0($s1)
-/* 0180 */ lw     $t9, GOT_func_80022338($gp)
+/* 0180 */ lw     $t9, GOT_objDelete($gp)
 /* 0184 */ or     $a0, $s0, $zero
 /* 0188 */ jalr   $t9
 /* 018C */ nop
@@ -203,7 +203,7 @@ glabel SB_Cloudrunner_control
 /* 01E0 */ lw     $t6, 0x4($s1)
 /* 01E4 */ bnez   $t6, .L248
 /* 01E8 */ nop
-/* 01EC */ lw     $t9, GOT_func_800311E4($gp)
+/* 01EC */ lw     $t9, GOT_objGetGroup($gp)
 /* 01F0 */ addiu  $a0, $zero, 0x4
 /* 01F4 */ addiu  $a1, $sp, 0xC8
 /* 01F8 */ jalr   $t9
@@ -242,7 +242,7 @@ glabel SB_Cloudrunner_control
 /* 0270 */ lw     $gp, 0x30($sp)
 /* 0274 */ sw     $v0, 0xB8($sp)
 /* 0278 */ or     $a0, $s0, $zero
-/* 027C */ lw     $t9, GOT_func_80025F40($gp)
+/* 027C */ lw     $t9, GOT_objGetHit($gp)
 /* 0280 */ addiu  $a1, $sp, 0xDC
 /* 0284 */ or     $a2, $zero, $zero
 /* 0288 */ jalr   $t9
@@ -499,7 +499,7 @@ glabel SB_Cloudrunner_control
 /* 0650 */ or     $a0, $s0, $zero
 /* 0654 */ beq    $t4, $at, .L6B0
 /* 0658 */ addiu  $a1, $zero, 0x5
-/* 065C */ lw     $t9, GOT_func_80023D30($gp)
+/* 065C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0660 */ addiu  $a2, $zero, 0x0
 /* 0664 */ or     $a3, $zero, $zero
 /* 0668 */ jalr   $t9
@@ -513,7 +513,7 @@ glabel SB_Cloudrunner_control
 /* 0684 */ mov.s  $f0, $f2
 /* 0688 */ beq    $t5, $at, .L6B0
 /* 068C */ or     $a0, $s0, $zero
-/* 0690 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0690 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0694 */ addiu  $a1, $zero, 0x100
 /* 0698 */ addiu  $a2, $zero, 0x0
 /* 069C */ or     $a3, $zero, $zero
@@ -522,7 +522,7 @@ glabel SB_Cloudrunner_control
 /* 06A8 */ lw     $gp, 0x30($sp)
 /* 06AC */ lwc1   $f0, 0x98($sp)
 .L6B0:
-/* 06B0 */ lw     $t9, GOT_func_80024108($gp)
+/* 06B0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 06B4 */ lw     $a2, GOT_D_8008C958($gp)
 /* 06B8 */ mfc1   $a1, $f0
 /* 06BC */ or     $a0, $s0, $zero
@@ -557,7 +557,7 @@ glabel SB_Cloudrunner_control
 .L730:
 /* 0730 */ bnel   $t6, $zero, .L768
 /* 0734 */ lb     $v1, 0x51($s1)
-/* 0738 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0738 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 073C */ or     $a0, $zero, $zero
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
@@ -648,7 +648,7 @@ glabel SB_Cloudrunner_control
 /* 087C */ subu   $t6, $v0, $t9
 /* 0880 */ beq    $t8, $at, .L8C8
 /* 0884 */ sh     $t6, 0x2($s0)
-/* 0888 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0888 */ lw     $t9, GOT_objSetAnim($gp)
 /* 088C */ addiu  $a1, $zero, 0xF
 /* 0890 */ addiu  $a2, $zero, 0x0
 /* 0894 */ jalr   $t9
@@ -665,7 +665,7 @@ glabel SB_Cloudrunner_control
 /* 08C0 */ nop
 /* 08C4 */ lw     $gp, 0x30($sp)
 .L8C8:
-/* 08C8 */ lw     $t9, GOT_func_80024108($gp)
+/* 08C8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 08CC */ lw     $a2, GOT_D_8008C958($gp)
 /* 08D0 */ lui    $a1, 0x3C23
 /* 08D4 */ ori    $a1, $a1, 0xD70A
@@ -698,7 +698,7 @@ glabel SB_Cloudrunner_control
 /* 0930 */ or     $a0, $s0, $zero
 /* 0934 */ beql   $t6, $at, .L95C
 /* 0938 */ lb     $t8, 0x53($s1)
-/* 093C */ lw     $t9, GOT_func_80023D30($gp)
+/* 093C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0940 */ addiu  $a1, $zero, 0x5
 /* 0944 */ addiu  $a2, $zero, 0x0
 /* 0948 */ jalr   $t9
@@ -713,7 +713,7 @@ glabel SB_Cloudrunner_control
 /* 0968 */ slti   $at, $t2, 0x79
 /* 096C */ bnel   $at, $zero, .L9AC
 /* 0970 */ lh     $t9, 0x2($s0)
-/* 0974 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0974 */ lw     $t9, GOT_menuRequest($gp)
 /* 0978 */ addiu  $a0, $zero, 0x9
 /* 097C */ jalr   $t9
 /* 0980 */ nop
@@ -880,7 +880,7 @@ glabel SB_Cloudrunner_control
 /* 0BF0 */ lw     $gp, 0x30($sp)
 /* 0BF4 */ addiu  $a0, $zero, 0x18
 /* 0BF8 */ addiu  $a1, $zero, 0x119
-/* 0BFC */ lw     $t9, GOT_func_800233F4($gp)
+/* 0BFC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0C00 */ jalr   $t9
 /* 0C04 */ nop
 /* 0C08 */ lw     $gp, 0x30($sp)
@@ -907,7 +907,7 @@ glabel SB_Cloudrunner_control
 /* 0C5C */ lwc1   $f10, 0x58($sp)
 /* 0C60 */ add.s  $f8, $f10, $f4
 /* 0C64 */ swc1   $f8, 0x10($v0)
-/* 0C68 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0C68 */ lw     $t9, GOT_objCreate($gp)
 /* 0C6C */ sw     $zero, 0x10($sp)
 /* 0C70 */ jalr   $t9
 /* 0C74 */ nop
@@ -1141,7 +1141,7 @@ glabel SB_Cloudrunner_update
 /* 0FD8 */ b      .L101C
 /* 0FDC */ lw     $t0, 0x2C($sp)
 .LFE0:
-/* 0FE0 */ lw     $t9, GOT_func_80023914($gp)
+/* 0FE0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0FE4 */ sw     $t0, 0x2C($sp)
 /* 0FE8 */ jalr   $t9
 /* 0FEC */ nop
@@ -1215,7 +1215,7 @@ glabel SB_Cloudrunner_print
 /* 10DC */ lui    $at, 0x3F80
 /* 10E0 */ beql   $t6, $zero, .L1104
 /* 10E4 */ lw     $ra, 0x24($sp)
-/* 10E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 10E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 10EC */ mtc1   $at, $f18
 /* 10F0 */ sw     $t7, 0x10($sp)
 /* 10F4 */ jalr   $t9
@@ -1249,7 +1249,7 @@ glabel SB_Cloudrunner_free
 /* 1154 */ lw     $a0, %lo(data_0)($a0)
 /* 1158 */ beqz   $a0, .L1170
 /* 115C */ nop
-/* 1160 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 1160 */ lw     $t9, GOT_texFree($gp)
 /* 1164 */ jalr   $t9
 /* 1168 */ nop
 /* 116C */ lw     $gp, 0x18($sp)
@@ -1258,7 +1258,7 @@ glabel SB_Cloudrunner_free
 /* 1174 */ lw     $a0, %lo(data_4)($a0)
 /* 1178 */ beqz   $a0, .L1190
 /* 117C */ nop
-/* 1180 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 1180 */ lw     $t9, GOT_texFree($gp)
 /* 1184 */ jalr   $t9
 /* 1188 */ nop
 /* 118C */ lw     $gp, 0x18($sp)
@@ -1374,7 +1374,7 @@ glabel SB_Cloudrunner_func_12CC
 /* 1314 */ sdc1   $f20, 0x10($sp)
 /* 1318 */ sw     $a1, 0x54($sp)
 /* 131C */ sw     $a3, 0x5C($sp)
-/* 1320 */ lw     $t9, GOT_func_80023914($gp)
+/* 1320 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1324 */ lw     $s0, 0xB8($s3)
 /* 1328 */ jalr   $t9
 /* 132C */ nop
@@ -1412,7 +1412,7 @@ glabel SB_Cloudrunner_func_12CC
 /* 13A8 */ nop
 /* 13AC */ sw     $zero, 0x0($s0)
 /* 13B0 */ sb     $s4, 0x54($s0)
-/* 13B4 */ lw     $t9, GOT_func_8005B5B8($gp)
+/* 13B4 */ lw     $t9, GOT_objSetCarrier($gp)
 /* 13B8 */ or     $a0, $s1, $zero
 /* 13BC */ lw     $a1, 0x4($s0)
 /* 13C0 */ jalr   $t9

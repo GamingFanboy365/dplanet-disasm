@@ -16,30 +16,30 @@ dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
-got_import func_80031620, 0x14
-got_import func_80023914, 0x18
-got_import func_80031980, 0x1C
+got_import objAllocMessages, 0x14
+got_import objGetPlayer, 0x18
+got_import objPopMessage, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80022338, 0x24
-got_import func_8002674C, 0x28
+got_import objDelete, 0x24
+got_import objHitsOn, 0x28
 got_import D_8008C958, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_80025F40, 0x34
+got_import objGetHit, 0x34
 got_import gDLL_amsfx, 0x38
 got_import sqrtf, 0x3C
 got_import vec3fRotate, 0x40
 got_import arctan2f, 0x44
-got_import func_80057F1C, 0x48
-got_import func_80053438, 0x4C
-got_import func_80053750, 0x50
-got_import func_8005509C, 0x54
-got_import func_80016298, 0x58
-got_import func_800147EC, 0x5C
+got_import hitTrackGetHeights, 0x48
+got_import geomBoxOfSpheres, 0x4C
+got_import hitTrackCollect, 0x50
+got_import hitTrackMoveSpheres, 0x54
+got_import vec3fDistanceXZ, 0x58
+got_import bitTableGet, 0x5C
 got_import gDLL_animseq, 0x60
-got_import func_8003168C, 0x64
-got_import func_80014670, 0x68
+got_import objSendMessage, 0x64
+got_import bitTableSet, 0x68
 got_import func_800267A4, 0x6C
-got_import func_80035000, 0x70
+got_import objDrawModel, 0x70
 dll_gp_relocs
     .word Blue_bean_setup
     .word Blue_bean_control
@@ -148,7 +148,7 @@ glabel Blue_bean_setup
 /* 0144 */ sh     $t0, 0x24($v1)
 /* 0148 */ sb     $t1, 0x29($v1)
 .L14C:
-/* 014C */ lw     $t9, GOT_func_80031620($gp)
+/* 014C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0150 */ or     $a0, $a2, $zero
 /* 0154 */ addiu  $a1, $zero, 0x2
 /* 0158 */ jalr   $t9
@@ -190,7 +190,7 @@ glabel Blue_bean_control
 /* 01DC */ lw     $at, 0x8($t2)
 /* 01E0 */ sw     $t5, 0x4($t1)
 /* 01E4 */ sw     $at, 0x8($t1)
-/* 01E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01EC */ sw     $zero, 0xDC($sp)
 /* 01F0 */ lw     $s1, 0xB8($s0)
 /* 01F4 */ jalr   $t9
@@ -202,7 +202,7 @@ glabel Blue_bean_control
 /* 020C */ andi   $t8, $t9, 0x1
 /* 0210 */ beql   $t8, $zero, .L2A4
 /* 0214 */ lh     $v1, 0x18($s1)
-/* 0218 */ lw     $t9, GOT_func_80031980($gp)
+/* 0218 */ lw     $t9, GOT_objPopMessage($gp)
 /* 021C */ addiu  $a1, $sp, 0xD0
 /* 0220 */ or     $a2, $zero, $zero
 /* 0224 */ jalr   $t9
@@ -226,7 +226,7 @@ glabel Blue_bean_control
 /* 0268 */ andi   $t0, $t7, 0xFFFE
 /* 026C */ sb     $t0, 0x2A($s1)
 .L270:
-/* 0270 */ lw     $t9, GOT_func_80031980($gp)
+/* 0270 */ lw     $t9, GOT_objPopMessage($gp)
 /* 0274 */ or     $a0, $s0, $zero
 /* 0278 */ addiu  $a1, $sp, 0xD0
 /* 027C */ or     $a2, $zero, $zero
@@ -252,7 +252,7 @@ glabel Blue_bean_control
 /* 02C4 */ bgtzl  $t9, .L1154
 /* 02C8 */ lw     $ra, 0x34($sp)
 /* 02CC */ sh     $zero, 0x14($s1)
-/* 02D0 */ lw     $t9, GOT_func_80022338($gp)
+/* 02D0 */ lw     $t9, GOT_objDelete($gp)
 /* 02D4 */ or     $a0, $s0, $zero
 /* 02D8 */ jalr   $t9
 /* 02DC */ nop
@@ -263,7 +263,7 @@ glabel Blue_bean_control
 /* 02EC */ addiu  $at, $zero, 0x2
 /* 02F0 */ bnez   $v0, .L51C
 /* 02F4 */ nop
-/* 02F8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 02F8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 02FC */ or     $a0, $s0, $zero
 /* 0300 */ jalr   $t9
 /* 0304 */ nop
@@ -435,7 +435,7 @@ glabel Blue_bean_control
 /* 057C */ add.s  $f10, $f4, $f8
 /* 0580 */ swc1   $f10, 0xC($s1)
 .L584:
-/* 0584 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0584 */ lw     $t9, GOT_objGetHit($gp)
 /* 0588 */ or     $a1, $zero, $zero
 /* 058C */ or     $a2, $zero, $zero
 /* 0590 */ jalr   $t9
@@ -588,7 +588,7 @@ glabel Blue_bean_control
 /* 07C4 */ lw     $gp, 0x30($sp)
 .L7C8:
 /* 07C8 */ lw     $at, GOT_ro($gp)
-/* 07CC */ lw     $t9, GOT_func_80057F1C($gp)
+/* 07CC */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 07D0 */ lw     $a1, 0xC($s0)
 /* 07D4 */ lw     $a2, 0x10($s0)
 /* 07D8 */ lw     $a3, 0x14($s0)
@@ -747,7 +747,7 @@ glabel Blue_bean_control
 /* 0A18 */ mul.s  $f6, $f10, $f0
 /* 0A1C */ lui    $at, 0x41F0
 /* 0A20 */ mtc1   $at, $f12
-/* 0A24 */ lw     $t9, GOT_func_80053438($gp)
+/* 0A24 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 0A28 */ addiu  $t7, $zero, -0x1
 /* 0A2C */ addiu  $t4, $zero, 0x1
 /* 0A30 */ addiu  $a0, $sp, 0xB8
@@ -783,14 +783,14 @@ glabel Blue_bean_control
 /* 0AA8 */ lw     $gp, 0x30($sp)
 /* 0AAC */ or     $a0, $s0, $zero
 /* 0AB0 */ addiu  $a1, $sp, 0xB8
-/* 0AB4 */ lw     $t9, GOT_func_80053750($gp)
+/* 0AB4 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 0AB8 */ or     $a2, $zero, $zero
 /* 0ABC */ jalr   $t9
 /* 0AC0 */ nop
 /* 0AC4 */ lw     $gp, 0x30($sp)
 /* 0AC8 */ addiu  $t3, $sp, 0x4C
 /* 0ACC */ sw     $t3, 0x10($sp)
-/* 0AD0 */ lw     $t9, GOT_func_8005509C($gp)
+/* 0AD0 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 0AD4 */ or     $a0, $s0, $zero
 /* 0AD8 */ addiu  $a1, $sp, 0xEC
 /* 0ADC */ addiu  $a2, $sp, 0xE0
@@ -838,7 +838,7 @@ glabel Blue_bean_control
 /* 0B7C */ lh     $v0, 0x1E($s1)
 .LB80:
 /* 0B80 */ lw     $at, GOT_ro($gp)
-/* 0B84 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0B84 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0B88 */ lw     $a1, 0xC($s0)
 /* 0B8C */ lw     $a2, 0x10($s0)
 /* 0B90 */ lw     $a3, 0x14($s0)
@@ -923,7 +923,7 @@ glabel Blue_bean_control
 /* 0CB0 */ beql   $t0, $at, .LED8
 /* 0CB4 */ lh     $v0, 0x1E($s1)
 .LCB8:
-/* 0CB8 */ lw     $t9, GOT_func_80016298($gp)
+/* 0CB8 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0CBC */ lw     $a0, 0x134($sp)
 /* 0CC0 */ addiu  $a1, $s0, 0x18
 /* 0CC4 */ jalr   $t9
@@ -935,7 +935,7 @@ glabel Blue_bean_control
 /* 0CDC */ nop
 /* 0CE0 */ bc1fl  .LED8
 /* 0CE4 */ lh     $v0, 0x1E($s1)
-/* 0CE8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0CE8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0CEC */ addiu  $a0, $zero, 0x910
 /* 0CF0 */ jalr   $t9
 /* 0CF4 */ nop
@@ -958,7 +958,7 @@ glabel Blue_bean_control
 /* 0D38 */ lw     $gp, 0x30($sp)
 /* 0D3C */ lui    $a1, 0x7
 /* 0D40 */ sw     $zero, 0xD0($sp)
-/* 0D44 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0D44 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0D48 */ ori    $a1, $a1, 0xA
 /* 0D4C */ lw     $a0, 0x134($sp)
 /* 0D50 */ or     $a2, $s0, $zero
@@ -967,7 +967,7 @@ glabel Blue_bean_control
 /* 0D5C */ lw     $gp, 0x30($sp)
 /* 0D60 */ addiu  $a0, $zero, 0x910
 /* 0D64 */ addiu  $a1, $zero, 0x1
-/* 0D68 */ lw     $t9, GOT_func_80014670($gp)
+/* 0D68 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D6C */ jalr   $t9
 /* 0D70 */ nop
 /* 0D74 */ lbu    $t2, 0x2A($s1)
@@ -1068,7 +1068,7 @@ glabel Blue_bean_control
 /* 0EE4 */ addiu  $at, $zero, 0x3D6
 /* 0EE8 */ bne    $t3, $at, .L105C
 /* 0EEC */ nop
-/* 0EF0 */ lw     $t9, GOT_func_80016298($gp)
+/* 0EF0 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 0EF4 */ lw     $a0, 0x134($sp)
 /* 0EF8 */ addiu  $a1, $s0, 0x18
 /* 0EFC */ jalr   $t9
@@ -1080,13 +1080,13 @@ glabel Blue_bean_control
 /* 0F14 */ nop
 /* 0F18 */ bc1f   .LFC8
 /* 0F1C */ nop
-/* 0F20 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0F20 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0F24 */ addiu  $a0, $zero, 0x1D9
 /* 0F28 */ jalr   $t9
 /* 0F2C */ nop
 /* 0F30 */ bnez   $v0, .LF58
 /* 0F34 */ lw     $gp, 0x30($sp)
-/* 0F38 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0F38 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0F3C */ lui    $a1, 0x6
 /* 0F40 */ ori    $a1, $a1, 0x4
 /* 0F44 */ lw     $a0, 0x134($sp)
@@ -1124,7 +1124,7 @@ glabel Blue_bean_control
 /* 0FC0 */ nop
 /* 0FC4 */ lw     $gp, 0x30($sp)
 .LFC8:
-/* 0FC8 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0FC8 */ lw     $t9, GOT_objGetHit($gp)
 /* 0FCC */ or     $a0, $s0, $zero
 /* 0FD0 */ or     $a1, $zero, $zero
 /* 0FD4 */ or     $a2, $zero, $zero
@@ -1169,7 +1169,7 @@ glabel Blue_bean_control
 /* 106C */ or     $a0, $s0, $zero
 /* 1070 */ bnel   $t4, $at, .L1154
 /* 1074 */ lw     $ra, 0x34($sp)
-/* 1078 */ lw     $t9, GOT_func_80025F40($gp)
+/* 1078 */ lw     $t9, GOT_objGetHit($gp)
 /* 107C */ or     $a1, $zero, $zero
 /* 1080 */ or     $a2, $zero, $zero
 /* 1084 */ jalr   $t9
@@ -1264,7 +1264,7 @@ glabel Blue_bean_print
 /* 11C0 */ beql   $t9, $zero, .L11EC
 /* 11C4 */ lw     $ra, 0x24($sp)
 .L11C8:
-/* 11C8 */ lw     $t9, GOT_func_80035000($gp)
+/* 11C8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 11CC */ lw     $t0, 0x38($sp)
 /* 11D0 */ lui    $at, 0x3F80
 /* 11D4 */ mtc1   $at, $f18
@@ -1553,7 +1553,7 @@ glabel Blue_bean_func_1544
 /* 15D8 */ or     $v0, $zero, $zero
 .L15DC:
 /* 15DC */ sw     $t9, 0x10($sp)
-/* 15E0 */ lw     $t9, GOT_func_80053438($gp)
+/* 15E0 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 15E4 */ addiu  $a2, $sp, 0xF0
 /* 15E8 */ addiu  $a3, $sp, 0x94
 /* 15EC */ jalr   $t9
@@ -1561,7 +1561,7 @@ glabel Blue_bean_func_1544
 /* 15F4 */ lw     $gp, 0x20($sp)
 /* 15F8 */ lw     $v1, 0x38($sp)
 /* 15FC */ or     $a0, $s0, $zero
-/* 1600 */ lw     $t9, GOT_func_80053750($gp)
+/* 1600 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 1604 */ addiu  $a1, $sp, 0x3C
 /* 1608 */ lbu    $a2, 0xA1($v1)
 /* 160C */ jalr   $t9
@@ -1569,7 +1569,7 @@ glabel Blue_bean_func_1544
 /* 1614 */ lw     $gp, 0x20($sp)
 /* 1618 */ addiu  $t0, $sp, 0x54
 /* 161C */ sw     $t0, 0x10($sp)
-/* 1620 */ lw     $t9, GOT_func_8005509C($gp)
+/* 1620 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 1624 */ or     $a0, $s0, $zero
 /* 1628 */ addiu  $a1, $sp, 0xC0
 /* 162C */ addiu  $a2, $sp, 0xF0

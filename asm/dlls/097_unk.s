@@ -5,23 +5,23 @@
 dll_header 4, 1, 0
 dll_ctor   dll97_ctor
 dll_dtor   dll97_dtor
-dll_export dll97_func_18  # 0
-dll_export dll97_func_74  # 1
-dll_export dll97_func_250  # 2
+dll_export cam97Start  # 0
+dll_export cam97Update  # 1
+dll_export cam97End  # 2
 dll_export dll97_func_290  # 3
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_80004C5C, 0x14
+got_import curveEvalHermite, 0x14
 got_import sinCosF_B, 0x18
 got_import sinCosF_A, 0x1C
 got_import D_8008C958, 0x20
 got_import mmFree, 0x24
 dll_gp_relocs
-    .word dll97_func_18
-    .word dll97_func_74
-    .word dll97_func_250
+    .word cam97Start
+    .word cam97Update
+    .word cam97End
 dll_data_relocs
 dll_got_end
 
@@ -37,8 +37,9 @@ glabel dll97_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Allocates the record.
 # export 0
-glabel dll97_func_18
+glabel cam97Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -63,8 +64,9 @@ glabel dll97_func_18
 /* 006C */ jr     $ra
 /* 0070 */ addiu  $sp, $sp, 0x20
 
+# Per frame: moves round close to the player along a fixed curve.
 # export 1
-glabel dll97_func_74
+glabel cam97Update
 /* 0074 */ lui    $gp, 0x0
 /* 0078 */ ori    $gp, $gp, 0x0
 /* 007C */ nop
@@ -77,7 +79,7 @@ glabel dll97_func_74
 /* 0098 */ lw     $t6, GOT_bss($gp)
 /* 009C */ lui    $at, 0x3F80
 /* 00A0 */ mtc1   $at, $f4
-/* 00A4 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 00A4 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 00A8 */ lw     $t6, %lo(bss_0)($t6)
 /* 00AC */ swc1   $f0, 0x28($sp)
 /* 00B0 */ swc1   $f0, 0x30($sp)
@@ -186,8 +188,9 @@ glabel dll97_func_74
 /* 0248 */ jr     $ra
 /* 024C */ nop
 
+# Frees the record.
 # export 2
-glabel dll97_func_250
+glabel cam97End
 /* 0250 */ lui    $gp, 0x0
 /* 0254 */ ori    $gp, $gp, 0x0
 /* 0258 */ nop

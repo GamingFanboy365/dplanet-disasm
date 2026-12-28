@@ -19,22 +19,22 @@ got_import menuSet, 0x10
 got_import D_8008CA24, 0x14
 got_import gDLL_curves, 0x18
 got_import gDLL_objfsa, 0x1C
-got_import func_80030EF0, 0x20
-got_import func_80023914, 0x24
-got_import func_80016298, 0x28
+got_import objAddToGroup, 0x20
+got_import objGetPlayer, 0x24
+got_import vec3fDistanceXZ, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80032A08, 0x30
-got_import func_80035000, 0x34
-got_import func_80031080, 0x38
+got_import objBlinkEyes, 0x30
+got_import objDrawModel, 0x34
+got_import objRemoveFromGroup, 0x38
 got_import mtxfFromTransform, 0x3C
 got_import mtxfTransformPoint, 0x40
-got_import func_8004D844, 0x44
-got_import func_80023D30, 0x48
+got_import shadowSetPosition, 0x44
+got_import objSetAnim, 0x48
 got_import D_8008C960, 0x4C
 got_import arctan2f, 0x50
 got_import sqrtf, 0x54
-got_import func_8002493C, 0x58
-got_import func_800053B0, 0x5C
+got_import objCalcAnimSpeed, 0x58
+got_import curveMoveAdvance, 0x5C
 got_import mathRnd, 0x60
 dll_gp_relocs
     .word WCTrex_func_0
@@ -210,7 +210,7 @@ glabel WCTrex_setup
 /* 0240 */ lw     $gp, 0x28($sp)
 /* 0244 */ or     $a0, $s1, $zero
 /* 0248 */ addiu  $a1, $zero, 0x4
-/* 024C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 024C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0250 */ jalr   $t9
 /* 0254 */ nop
 /* 0258 */ lw     $gp, 0x28($sp)
@@ -231,14 +231,14 @@ glabel WCTrex_control
 /* 0288 */ sw     $ra, 0x2C($sp)
 /* 028C */ sw     $gp, 0x28($sp)
 /* 0290 */ sw     $s0, 0x20($sp)
-/* 0294 */ lw     $t9, GOT_func_80023914($gp)
+/* 0294 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0298 */ lw     $s0, 0xB8($s1)
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
 /* 02A4 */ lw     $gp, 0x28($sp)
 /* 02A8 */ addiu  $a0, $s1, 0x18
 /* 02AC */ addiu  $a1, $v0, 0x18
-/* 02B0 */ lw     $t9, GOT_func_80016298($gp)
+/* 02B0 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $gp, 0x28($sp)
@@ -289,7 +289,7 @@ glabel WCTrex_control
 /* 0368 */ lw     $gp, 0x28($sp)
 /* 036C */ or     $a0, $s1, $zero
 /* 0370 */ addiu  $a1, $s0, 0x804
-/* 0374 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0374 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x28($sp)
@@ -324,7 +324,7 @@ glabel WCTrex_print
 /* 03DC */ lw     $t7, 0x40($sp)
 /* 03E0 */ beqz   $t6, .L434
 /* 03E4 */ lui    $at, 0x3F80
-/* 03E8 */ lw     $t9, GOT_func_80035000($gp)
+/* 03E8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 03EC */ mtc1   $at, $f4
 /* 03F0 */ sw     $t7, 0x10($sp)
 /* 03F4 */ sw     $v0, 0x2C($sp)
@@ -358,7 +358,7 @@ glabel WCTrex_free
 /* 0454 */ sw     $ra, 0x1C($sp)
 /* 0458 */ sw     $gp, 0x18($sp)
 /* 045C */ sw     $a1, 0x24($sp)
-/* 0460 */ lw     $t9, GOT_func_80031080($gp)
+/* 0460 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0464 */ addiu  $a1, $zero, 0x4
 /* 0468 */ jalr   $t9
 /* 046C */ nop
@@ -428,7 +428,7 @@ glabel WCTrex_func_4A8
 /* 054C */ lw     $gp, 0x28($sp)
 /* 0550 */ or     $a0, $s0, $zero
 /* 0554 */ lw     $a1, 0x3C($sp)
-/* 0558 */ lw     $t9, GOT_func_8004D844($gp)
+/* 0558 */ lw     $t9, GOT_shadowSetPosition($gp)
 /* 055C */ lw     $a2, 0x38($sp)
 /* 0560 */ lw     $a3, 0x34($sp)
 /* 0564 */ jalr   $t9
@@ -461,7 +461,7 @@ glabel WCTrex_func_59C
 /* 05C0 */ lb     $t7, 0x272($t6)
 /* 05C4 */ beql   $t7, $zero, .L5F8
 /* 05C8 */ or     $v0, $zero, $zero
-/* 05CC */ lw     $t9, GOT_func_80023D30($gp)
+/* 05CC */ lw     $t9, GOT_objSetAnim($gp)
 /* 05D0 */ or     $a1, $zero, $zero
 /* 05D4 */ addiu  $a2, $zero, 0x0
 /* 05D8 */ jalr   $t9
@@ -496,7 +496,7 @@ glabel WCTrex_func_608
 /* 0640 */ addiu  $a1, $zero, 0x1
 /* 0644 */ beql   $t7, $zero, .L66C
 /* 0648 */ addiu  $v0, $v1, 0x828
-/* 064C */ lw     $t9, GOT_func_80023D30($gp)
+/* 064C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0650 */ addiu  $a2, $zero, 0x0
 /* 0654 */ or     $a3, $zero, $zero
 /* 0658 */ jalr   $t9
@@ -540,7 +540,7 @@ glabel WCTrex_func_608
 /* 06EC */ lw     $gp, 0x18($sp)
 /* 06F0 */ lw     $a2, 0x2C($sp)
 /* 06F4 */ mfc1   $a1, $f0
-/* 06F8 */ lw     $t9, GOT_func_8002493C($gp)
+/* 06F8 */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 06FC */ or     $a0, $s0, $zero
 /* 0700 */ addiu  $a2, $a2, 0x298
 /* 0704 */ jalr   $t9
@@ -563,7 +563,7 @@ glabel WCTrex_func_728
 /* 0740 */ sw     $a0, 0x20($sp)
 /* 0744 */ sw     $a1, 0x24($sp)
 /* 0748 */ sw     $a2, 0x28($sp)
-/* 074C */ lw     $t9, GOT_func_80023914($gp)
+/* 074C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0750 */ jalr   $t9
 /* 0754 */ nop
 /* 0758 */ lw     $a0, 0x24($sp)
@@ -639,7 +639,7 @@ glabel WCTrex_func_800
 /* 0854 */ nop
 /* 0858 */ lw     $gp, 0x18($sp)
 .L85C:
-/* 085C */ lw     $t9, GOT_func_800053B0($gp)
+/* 085C */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 0860 */ addiu  $a0, $s0, 0x828
 /* 0864 */ sw     $a0, 0x24($sp)
 /* 0868 */ jalr   $t9

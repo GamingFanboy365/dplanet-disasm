@@ -17,7 +17,7 @@ dll_export curve_func_170  # 8
 dll_header_end
 
 dll_got
-got_import func_80035000, 0x10
+got_import objDrawModel, 0x10
 dll_gp_relocs
     .word curve_ctor
     .word curve_setup
@@ -113,7 +113,7 @@ glabel curve_print
 /* 00FC */ lui    $at, 0x3F80
 /* 0100 */ beql   $t6, $zero, .L124
 /* 0104 */ lw     $ra, 0x24($sp)
-/* 0108 */ lw     $t9, GOT_func_80035000($gp)
+/* 0108 */ lw     $t9, GOT_objDrawModel($gp)
 /* 010C */ mtc1   $at, $f18
 /* 0110 */ sw     $t7, 0x10($sp)
 /* 0114 */ jalr   $t9

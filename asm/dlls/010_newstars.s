@@ -5,9 +5,9 @@
 dll_header 3, 1, 1
 dll_ctor   newstars_ctor
 dll_dtor   newstars_dtor
-dll_export newstars_func_18  # 0
-dll_export newstars_func_A1C  # 1
-dll_export newstars_func_1118  # 2
+dll_export newstarsCreate  # 0
+dll_export newstarsDraw  # 1
+dll_export newstarsFree  # 2
 dll_header_end
 
 dll_got
@@ -17,7 +17,7 @@ got_import mmAlloc, 0x18
 got_import vec3fRotate, 0x1C
 got_import mathRnd, 0x20
 got_import gDLL_newday, 0x24
-got_import func_80003800, 0x28
+got_import camGetView, 0x28
 got_import sinCosF_B, 0x2C
 got_import sinCosF_A, 0x30
 got_import D_80092A70, 0x34
@@ -27,16 +27,16 @@ got_import func_800038CC, 0x40
 got_import guMtxL2F, 0x44
 got_import mtxfMul, 0x48
 got_import mtxfToMtx, 0x4C
-got_import func_8003E648, 0x50
-got_import func_8003E18C, 0x54
-got_import func_80041328, 0x58
-got_import func_800418E8, 0x5C
+got_import texAnimate, 0x50
+got_import texSetup, 0x54
+got_import dlSetPrimColour, 0x58
+got_import dlTriangles, 0x5C
 got_import sqrtf, 0x60
 dll_gp_relocs
-    .word newstars_func_18
-    .word newstars_func_A1C
-    .word newstars_func_1118
-    .word newstars_func_119C
+    .word newstarsCreate
+    .word newstarsDraw
+    .word newstarsFree
+    .word newstarsAngle
 dll_data_relocs
 dll_got_end
 
@@ -52,8 +52,9 @@ glabel newstars_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Makes the points of the stars and loads the two star textures.
 # export 0
-glabel newstars_func_18
+glabel newstarsCreate
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -716,8 +717,9 @@ glabel newstars_func_18
 /* 0A14 */ jr     $ra
 /* 0A18 */ addiu  $sp, $sp, 0x1E8
 
+# Draws the stars, fading with the time of day.
 # export 1
-glabel newstars_func_A1C
+glabel newstarsDraw
 /* 0A1C */ lui    $gp, 0x0
 /* 0A20 */ ori    $gp, $gp, 0x0
 /* 0A24 */ nop
@@ -788,7 +790,7 @@ glabel newstars_func_A1C
 /* 0B20 */ sub.s  $f2, $f14, $f8
 /* 0B24 */ swc1   $f2, 0x88($sp)
 .LB28:
-/* 0B28 */ lw     $t9, GOT_func_80003800($gp)
+/* 0B28 */ lw     $t9, GOT_camGetView($gp)
 /* 0B2C */ jalr   $t9
 /* 0B30 */ nop
 /* 0B34 */ mtc1   $zero, $f0
@@ -820,7 +822,7 @@ glabel newstars_func_A1C
 /* 0B9C */ addiu  $a1, $sp, 0xAC
 /* 0BA0 */ lw     $t9, GOT_text($gp)
 /* 0BA4 */ addiu  $a2, $sp, 0xA8
-/* 0BA8 */ addiu  $t9, $t9, %lo(newstars_func_119C)
+/* 0BA8 */ addiu  $t9, $t9, %lo(newstarsAngle)
 /* 0BAC */ jalr   $t9
 /* 0BB0 */ nop
 /* 0BB4 */ lw     $gp, 0x44($sp)
@@ -969,7 +971,7 @@ glabel newstars_func_A1C
 /* 0DEC */ addu   $t8, $a3, $t7
 /* 0DF0 */ lw     $s5, 0x0($t8)
 /* 0DF4 */ sh     $zero, 0xE($t9)
-/* 0DF8 */ lw     $t9, GOT_func_8003E648($gp)
+/* 0DF8 */ lw     $t9, GOT_texAnimate($gp)
 /* 0DFC */ lw     $a0, 0x0($t1)
 /* 0E00 */ jalr   $t9
 /* 0E04 */ nop
@@ -987,7 +989,7 @@ glabel newstars_func_A1C
 /* 0E30 */ lw     $t9, GOT_text($gp)
 /* 0E34 */ addiu  $a0, $sp, 0xB8
 /* 0E38 */ lw     $a1, 0x58($sp)
-/* 0E3C */ addiu  $t9, $t9, %lo(newstars_func_119C)
+/* 0E3C */ addiu  $t9, $t9, %lo(newstarsAngle)
 /* 0E40 */ jalr   $t9
 /* 0E44 */ addiu  $a2, $sp, 0xA8
 /* 0E48 */ lui    $at, 0x3F00
@@ -1002,7 +1004,7 @@ glabel newstars_func_A1C
 /* 0E6C */ beqz   $t4, .LEB0
 /* 0E70 */ or     $a0, $s3, $zero
 /* 0E74 */ lw     $t6, GOT_data($gp)
-/* 0E78 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 0E78 */ lw     $t9, GOT_texSetup($gp)
 /* 0E7C */ lw     $a1, GOT_data($gp)
 /* 0E80 */ lw     $t6, %lo(data_12C)($t6)
 /* 0E84 */ addiu  $t7, $zero, 0x1
@@ -1043,7 +1045,7 @@ glabel newstars_func_A1C
 /* 0F04 */ lw     $gp, 0x44($sp)
 /* 0F08 */ or     $a0, $s3, $zero
 /* 0F0C */ trunc.w.s $f8, $f2
-/* 0F10 */ lw     $t9, GOT_func_80041328($gp)
+/* 0F10 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0F14 */ addiu  $a1, $zero, 0xFF
 /* 0F18 */ addiu  $a2, $zero, 0xFF
 /* 0F1C */ mfc1   $t2, $f8
@@ -1058,7 +1060,7 @@ glabel newstars_func_A1C
 /* 0F40 */ b      .LF68
 /* 0F44 */ lw     $gp, 0x44($sp)
 .LF48:
-/* 0F48 */ lw     $t9, GOT_func_80041328($gp)
+/* 0F48 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0F4C */ addiu  $t8, $zero, 0x9B
 /* 0F50 */ sw     $t8, 0x10($sp)
 /* 0F54 */ addiu  $a1, $zero, 0xFF
@@ -1075,7 +1077,7 @@ glabel newstars_func_A1C
 /* 0F7C */ addu   $t4, $t2, $s6
 /* 0F80 */ sw     $t4, 0x4($v0)
 /* 0F84 */ sw     $fp, 0x0($v0)
-/* 0F88 */ lw     $t9, GOT_func_800418E8($gp)
+/* 0F88 */ lw     $t9, GOT_dlTriangles($gp)
 /* 0F8C */ or     $a0, $s3, $zero
 /* 0F90 */ or     $a1, $s4, $zero
 /* 0F94 */ jalr   $t9
@@ -1104,7 +1106,7 @@ glabel newstars_func_A1C
 /* 0FEC */ multu  $v0, $t8
 /* 0FF0 */ mflo   $t9
 /* 0FF4 */ sra    $t3, $t9, 8
-/* 0FF8 */ lw     $t9, GOT_func_80041328($gp)
+/* 0FF8 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0FFC */ sw     $t3, 0x10($sp)
 /* 1000 */ jalr   $t9
 /* 1004 */ nop
@@ -1126,7 +1128,7 @@ glabel newstars_func_A1C
 /* 1044 */ addu   $t4, $t2, $s6
 /* 1048 */ sw     $t4, 0x4($v0)
 /* 104C */ sw     $t9, 0x0($v0)
-/* 1050 */ lw     $t9, GOT_func_800418E8($gp)
+/* 1050 */ lw     $t9, GOT_dlTriangles($gp)
 /* 1054 */ or     $a0, $s3, $zero
 /* 1058 */ or     $a1, $s4, $zero
 /* 105C */ jalr   $t9
@@ -1181,8 +1183,9 @@ glabel newstars_func_A1C
 /* 1110 */ jr     $ra
 /* 1114 */ addiu  $sp, $sp, 0x1E8
 
+# Frees the star data.
 # export 2
-glabel newstars_func_1118
+glabel newstarsFree
 /* 1118 */ lui    $gp, 0x0
 /* 111C */ ori    $gp, $gp, 0x0
 /* 1120 */ nop
@@ -1219,7 +1222,8 @@ glabel newstars_func_1118
 /* 1194 */ jr     $ra
 /* 1198 */ nop
 
-glabel newstars_func_119C
+# Cosine of the angle between two vectors, and its sign.
+glabel newstarsAngle
 /* 119C */ lui    $gp, 0x0
 /* 11A0 */ ori    $gp, $gp, 0x0
 /* 11A4 */ nop

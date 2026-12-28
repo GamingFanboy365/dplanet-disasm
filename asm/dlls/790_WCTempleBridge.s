@@ -15,13 +15,13 @@ dll_export WCTempleBridge_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import func_800267A4, 0x14
-got_import func_80014670, 0x18
+got_import bitTableSet, 0x18
 got_import D_8008C950, 0x1C
-got_import func_8002674C, 0x20
-got_import func_80035000, 0x24
-got_import func_800348A0, 0x28
+got_import objHitsOn, 0x20
+got_import objDrawModel, 0x24
+got_import objFindTexture, 0x28
 got_import sinCosF_A, 0x2C
 dll_gp_relocs
     .word WCTempleBridge_setup
@@ -206,7 +206,7 @@ glabel WCTempleBridge_setup
 /* 0244 */ addiu  $t9, $zero, 0xA
 /* 0248 */ sb     $t9, 0x4F($s0)
 /* 024C */ swc1   $f8, 0x0($s0)
-/* 0250 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0250 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0254 */ lh     $a0, 0x1E($s2)
 /* 0258 */ jalr   $t9
 /* 025C */ nop
@@ -284,7 +284,7 @@ glabel WCTempleBridge_control
 /* 035C */ bnez   $t8, .L380
 /* 0360 */ ori    $t9, $v0, 0x1
 /* 0364 */ sb     $t9, 0x66($s0)
-/* 0368 */ lw     $t9, GOT_func_80014670($gp)
+/* 0368 */ lw     $t9, GOT_bitTableSet($gp)
 /* 036C */ lw     $t0, 0x28($sp)
 /* 0370 */ addiu  $a1, $zero, 0x1
 /* 0374 */ jalr   $t9
@@ -317,7 +317,7 @@ glabel WCTempleBridge_control
 /* 03D4 */ bnel   $at, $zero, .L39C
 /* 03D8 */ andi   $t2, $a1, 0xFF
 .L3DC:
-/* 03DC */ lw     $t9, GOT_func_8002674C($gp)
+/* 03DC */ lw     $t9, GOT_objHitsOn($gp)
 /* 03E0 */ or     $a0, $s1, $zero
 /* 03E4 */ jalr   $t9
 /* 03E8 */ nop
@@ -366,7 +366,7 @@ glabel WCTempleBridge_print
 /* 0474 */ lui    $at, 0x3F80
 /* 0478 */ beql   $t7, $zero, .L49C
 /* 047C */ lw     $ra, 0x24($sp)
-/* 0480 */ lw     $t9, GOT_func_80035000($gp)
+/* 0480 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0484 */ mtc1   $at, $f18
 /* 0488 */ sw     $t8, 0x10($sp)
 /* 048C */ jalr   $t9
@@ -450,7 +450,7 @@ glabel WCTempleBridge_func_500
 /* 058C */ ori    $t2, $v0, 0x1
 /* 0590 */ sb     $t2, 0x66($a3)
 /* 0594 */ lw     $t3, 0x20($sp)
-/* 0598 */ lw     $t9, GOT_func_80014670($gp)
+/* 0598 */ lw     $t9, GOT_bitTableSet($gp)
 /* 059C */ or     $a1, $a2, $zero
 /* 05A0 */ lh     $a0, 0x1E($t3)
 /* 05A4 */ jalr   $t9
@@ -512,7 +512,7 @@ glabel WCTempleBridge_func_644
 /* 066C */ sw     $a1, 0x2C($sp)
 /* 0670 */ or     $s0, $zero, $zero
 .L674:
-/* 0674 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0674 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0678 */ or     $a0, $s1, $zero
 /* 067C */ or     $a1, $s0, $zero
 /* 0680 */ jalr   $t9
@@ -543,7 +543,7 @@ glabel WCTempleBridge_func_644
 /* 06DC */ addiu  $s0, $zero, 0xA
 /* 06E0 */ addiu  $s2, $zero, 0x14
 .L6E4:
-/* 06E4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 06E4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 06E8 */ or     $a0, $s1, $zero
 /* 06EC */ or     $a1, $s0, $zero
 /* 06F0 */ jalr   $t9

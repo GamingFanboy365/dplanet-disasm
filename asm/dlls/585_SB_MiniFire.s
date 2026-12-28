@@ -21,9 +21,9 @@ got_import dllFree, 0x18
 got_import D_8008C958, 0x1C
 got_import gDLL_partfx, 0x20
 got_import D_8008C950, 0x24
-got_import func_80022338, 0x28
+got_import objDelete, 0x28
 got_import func_8003E9B4, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 got_import func_8003E9D0, 0x34
 got_import gDLL_expgfx, 0x38
 got_import gDLL_modgfx, 0x3C
@@ -285,7 +285,7 @@ glabel SB_MiniFire_control
 /* 03A8 */ subu   $t2, $t0, $t9
 /* 03AC */ bgez   $t2, .L3C8
 /* 03B0 */ sw     $t2, 0xDC($s0)
-/* 03B4 */ lw     $t9, GOT_func_80022338($gp)
+/* 03B4 */ lw     $t9, GOT_objDelete($gp)
 /* 03B8 */ or     $a0, $s0, $zero
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
@@ -325,7 +325,7 @@ glabel SB_MiniFire_print
 /* 042C */ lw     $gp, 0x20($sp)
 /* 0430 */ lui    $at, 0x3F80
 /* 0434 */ mtc1   $at, $f4
-/* 0438 */ lw     $t9, GOT_func_80035000($gp)
+/* 0438 */ lw     $t9, GOT_objDrawModel($gp)
 /* 043C */ lw     $t7, 0x38($sp)
 /* 0440 */ lw     $a0, 0x28($sp)
 /* 0444 */ lw     $a1, 0x2C($sp)

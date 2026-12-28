@@ -15,9 +15,9 @@ dll_export LaserEmitter_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import D_8008C950, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import vec3fRotate, 0x1C
 got_import gDLL_partfx, 0x20
 got_import D_8008C958, 0x24
@@ -99,7 +99,7 @@ glabel LaserEmitter_control
 /* 00CC */ lw     $at, 0x8($t7)
 /* 00D0 */ sw     $t0, 0x4($t6)
 /* 00D4 */ sw     $at, 0x8($t6)
-/* 00D8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00DC */ sw     $v1, 0x78($sp)
 /* 00E0 */ jalr   $t9
 /* 00E4 */ nop
@@ -147,7 +147,7 @@ glabel LaserEmitter_control
 /* 018C */ lh     $a0, 0x0($s1)
 /* 0190 */ beql   $a0, $at, .L1B0
 /* 0194 */ lh     $t7, 0x4($s1)
-/* 0198 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0198 */ lw     $t9, GOT_bitTableGet($gp)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ beqz   $v0, .L474
@@ -156,7 +156,7 @@ glabel LaserEmitter_control
 .L1B0:
 /* 01B0 */ bnel   $t7, $zero, .L478
 /* 01B4 */ lw     $ra, 0x2C($sp)
-/* 01B8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01BC */ lh     $a0, 0x2($s1)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop

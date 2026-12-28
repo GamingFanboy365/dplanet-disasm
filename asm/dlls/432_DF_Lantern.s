@@ -16,19 +16,19 @@ dll_header_end
 
 dll_got
 got_import func_800267A4, 0x10
-got_import func_8002674C, 0x14
+got_import objHitsOn, 0x14
 got_import gDLL_newday, 0x18
-got_import func_800037D8, 0x1C
+got_import camGetActive, 0x1C
 got_import sqrtf, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import D_80092A70, 0x28
 got_import D_80092A74, 0x2C
-got_import func_80002D14, 0x30
-got_import func_80002E94, 0x34
-got_import func_8005DD4C, 0x38
-got_import func_800036A4, 0x3C
-got_import func_8005DE94, 0x40
-got_import func_80000450, 0x44
+got_import camProject, 0x30
+got_import camToScreen, 0x34
+got_import viReadDepth, 0x38
+got_import camGetDirectionFrom, 0x3C
+got_import viIsOnScreen, 0x40
+got_import envLightFxStart, 0x44
 got_import gDLL_amsfx, 0x48
 got_import gDLL_partfx, 0x4C
 got_import gDLL_expgfx, 0x50
@@ -160,7 +160,7 @@ glabel DF_Lantern_setup
 /* 0198 */ b      .L1B0
 /* 019C */ lw     $gp, 0x18($sp)
 .L1A0:
-/* 01A0 */ lw     $t9, GOT_func_8002674C($gp)
+/* 01A0 */ lw     $t9, GOT_objHitsOn($gp)
 /* 01A4 */ jalr   $t9
 /* 01A8 */ nop
 /* 01AC */ lw     $gp, 0x18($sp)
@@ -202,7 +202,7 @@ glabel DF_Lantern_control
 /* 022C */ beql   $t3, $zero, .L600
 /* 0230 */ lbu    $a0, 0xB($s0)
 .L234:
-/* 0234 */ lw     $t9, GOT_func_800037D8($gp)
+/* 0234 */ lw     $t9, GOT_camGetActive($gp)
 /* 0238 */ jalr   $t9
 /* 023C */ nop
 /* 0240 */ lwc1   $f4, 0xC($s1)
@@ -264,7 +264,7 @@ glabel DF_Lantern_control
 /* 0318 */ nop
 .L31C:
 /* 031C */ sh     $t5, 0x4($s0)
-/* 0320 */ lw     $t9, GOT_func_80023914($gp)
+/* 0320 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0324 */ ctc1   $t4, $31
 /* 0328 */ jalr   $t9
 /* 032C */ nop
@@ -365,7 +365,7 @@ glabel DF_Lantern_control
 /* 0490 */ lwc1   $f10, 0x0($at)
 /* 0494 */ lwc1   $f14, 0x10($s1)
 /* 0498 */ sub.s  $f12, $f18, $f8
-/* 049C */ lw     $t9, GOT_func_80002D14($gp)
+/* 049C */ lw     $t9, GOT_camProject($gp)
 /* 04A0 */ sw     $t7, 0x14($sp)
 /* 04A4 */ sub.s  $f0, $f4, $f10
 /* 04A8 */ swc1   $f12, 0x74($sp)
@@ -377,7 +377,7 @@ glabel DF_Lantern_control
 /* 04C0 */ lw     $gp, 0x30($sp)
 /* 04C4 */ addiu  $t8, $sp, 0x60
 /* 04C8 */ sw     $t8, 0x10($sp)
-/* 04CC */ lw     $t9, GOT_func_80002E94($gp)
+/* 04CC */ lw     $t9, GOT_camToScreen($gp)
 /* 04D0 */ lwc1   $f12, 0x80($sp)
 /* 04D4 */ lwc1   $f14, 0x7C($sp)
 /* 04D8 */ lw     $a2, 0x78($sp)
@@ -387,7 +387,7 @@ glabel DF_Lantern_control
 /* 04E8 */ lw     $gp, 0x30($sp)
 /* 04EC */ lw     $a0, 0x64($sp)
 /* 04F0 */ lw     $a1, 0x60($sp)
-/* 04F4 */ lw     $t9, GOT_func_8005DD4C($gp)
+/* 04F4 */ lw     $t9, GOT_viReadDepth($gp)
 /* 04F8 */ or     $a2, $s1, $zero
 /* 04FC */ jalr   $t9
 /* 0500 */ nop
@@ -398,7 +398,7 @@ glabel DF_Lantern_control
 /* 0514 */ lwc1   $f12, 0xC($s1)
 /* 0518 */ addiu  $t9, $sp, 0x78
 /* 051C */ sw     $t9, 0x14($sp)
-/* 0520 */ lw     $t9, GOT_func_800036A4($gp)
+/* 0520 */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 0524 */ addiu  $t0, $sp, 0x7C
 /* 0528 */ sw     $t0, 0x10($sp)
 /* 052C */ jalr   $t9
@@ -413,7 +413,7 @@ glabel DF_Lantern_control
 /* 0550 */ lw     $gp, 0x30($sp)
 /* 0554 */ mul.s  $f8, $f18, $f0
 /* 0558 */ lwc1   $f12, 0x74($sp)
-/* 055C */ lw     $t9, GOT_func_80002D14($gp)
+/* 055C */ lw     $t9, GOT_camProject($gp)
 /* 0560 */ mul.s  $f10, $f4, $f0
 /* 0564 */ lwc1   $f14, 0x70($sp)
 /* 0568 */ addiu  $t1, $sp, 0x7C
@@ -429,7 +429,7 @@ glabel DF_Lantern_control
 /* 0590 */ lw     $gp, 0x30($sp)
 /* 0594 */ addiu  $t3, $sp, 0x5C
 /* 0598 */ sw     $t3, 0x14($sp)
-/* 059C */ lw     $t9, GOT_func_80002E94($gp)
+/* 059C */ lw     $t9, GOT_camToScreen($gp)
 /* 05A0 */ lwc1   $f12, 0x80($sp)
 /* 05A4 */ lwc1   $f14, 0x7C($sp)
 /* 05A8 */ lw     $a2, 0x78($sp)
@@ -439,7 +439,7 @@ glabel DF_Lantern_control
 /* 05B8 */ lw     $gp, 0x30($sp)
 /* 05BC */ lw     $a0, 0x64($sp)
 /* 05C0 */ lw     $a1, 0x60($sp)
-/* 05C4 */ lw     $t9, GOT_func_8005DE94($gp)
+/* 05C4 */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 05C8 */ jalr   $t9
 /* 05CC */ nop
 /* 05D0 */ beqz   $v0, .L5FC
@@ -464,7 +464,7 @@ glabel DF_Lantern_control
 /* 0614 */ andi   $t7, $v0, 0x2
 /* 0618 */ bnez   $t7, .L64C
 /* 061C */ or     $a3, $zero, $zero
-/* 0620 */ lw     $t9, GOT_func_80000450($gp)
+/* 0620 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0624 */ lhu    $a2, 0x0($s0)
 /* 0628 */ sw     $zero, 0x14($sp)
 /* 062C */ sw     $zero, 0x10($sp)
@@ -480,7 +480,7 @@ glabel DF_Lantern_control
 /* 0650 */ andi   $t8, $v0, 0x2
 /* 0654 */ beqz   $t8, .L684
 /* 0658 */ or     $a1, $s1, $zero
-/* 065C */ lw     $t9, GOT_func_80000450($gp)
+/* 065C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0660 */ lhu    $a2, 0x2($s0)
 /* 0664 */ sw     $zero, 0x14($sp)
 /* 0668 */ sw     $zero, 0x10($sp)
@@ -669,7 +669,7 @@ glabel DF_Lantern_free
 /* 08F4 */ andi   $t7, $t6, 0x2
 /* 08F8 */ beqz   $t7, .L920
 /* 08FC */ nop
-/* 0900 */ lw     $t9, GOT_func_80000450($gp)
+/* 0900 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0904 */ lhu    $a2, 0x2($v0)
 /* 0908 */ sw     $a0, 0x28($sp)
 /* 090C */ sw     $zero, 0x14($sp)

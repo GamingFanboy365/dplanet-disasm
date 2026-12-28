@@ -15,8 +15,8 @@ dll_export SHtricky_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
 got_import func_8002394C, 0x18
 got_import gDLL_animseq, 0x1C
 dll_gp_relocs
@@ -49,7 +49,7 @@ glabel SHtricky_setup
 /* 0034 */ sw     $a1, 0x2C($sp)
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ lw     $t6, 0x28($sp)
-/* 0040 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0040 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0044 */ addiu  $a0, $zero, 0xB0
 /* 0048 */ lw     $t7, 0xB8($t6)
 /* 004C */ jalr   $t9
@@ -61,7 +61,7 @@ glabel SHtricky_setup
 /* 0064 */ b      .L8C
 /* 0068 */ sb     $t8, 0x0($t9)
 .L6C:
-/* 006C */ lw     $t9, GOT_func_80014670($gp)
+/* 006C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0070 */ addiu  $a0, $zero, 0xC3
 /* 0074 */ or     $a1, $zero, $zero
 /* 0078 */ jalr   $t9
@@ -107,7 +107,7 @@ glabel SHtricky_control
 /* 0108 */ b      .L198
 /* 010C */ lw     $ra, 0x1C($sp)
 .L110:
-/* 0110 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0110 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0114 */ addiu  $a0, $zero, 0xC3
 /* 0118 */ sw     $a3, 0x20($sp)
 /* 011C */ jalr   $t9

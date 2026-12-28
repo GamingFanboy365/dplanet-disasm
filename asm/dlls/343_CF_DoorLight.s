@@ -15,9 +15,9 @@ dll_export CF_DoorLight_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
+got_import bitTableSet, 0x18
 dll_gp_relocs
     .word CF_DoorLight_setup
     .word CF_DoorLight_control
@@ -60,7 +60,7 @@ glabel CF_DoorLight_setup
 /* 0064 */ lb     $t1, 0x18($a1)
 /* 0068 */ sll    $t2, $t1, 8
 /* 006C */ sw     $t2, 0xC($v1)
-/* 0070 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0070 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0074 */ lh     $a0, 0x1E($a1)
 /* 0078 */ sw     $a2, 0x28($sp)
 /* 007C */ jalr   $t9
@@ -107,7 +107,7 @@ glabel CF_DoorLight_control
 /* 0110 */ sll    $t9, $t7, 2
 /* 0114 */ bltzl  $t9, .L164
 /* 0118 */ lw     $t7, 0x14($v1)
-/* 011C */ lw     $t9, GOT_func_800147EC($gp)
+/* 011C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0120 */ lh     $a0, 0x20($t6)
 /* 0124 */ sw     $a3, 0x30($sp)
 /* 0128 */ jalr   $t9
@@ -132,7 +132,7 @@ glabel CF_DoorLight_control
 /* 016C */ srl    $t9, $t8, 31
 /* 0170 */ beql   $t9, $zero, .L234
 /* 0174 */ lw     $ra, 0x1C($sp)
-/* 0178 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0178 */ lw     $t9, GOT_objFindTexture($gp)
 /* 017C */ lw     $a1, 0x0($v1)
 /* 0180 */ sw     $v1, 0x2C($sp)
 /* 0184 */ jalr   $t9
@@ -159,7 +159,7 @@ glabel CF_DoorLight_control
 /* 01D4 */ addiu  $at, $zero, -0x1
 /* 01D8 */ beql   $a0, $at, .L228
 /* 01DC */ lw     $v0, 0xC($v1)
-/* 01E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E4 */ addiu  $a1, $zero, 0x1
 /* 01E8 */ sw     $v1, 0x2C($sp)
 /* 01EC */ jalr   $t9

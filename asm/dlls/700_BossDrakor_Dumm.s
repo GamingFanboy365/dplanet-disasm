@@ -15,7 +15,7 @@ dll_export BossDrakor_Dumm_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80003800, 0x10
+got_import camGetView, 0x10
 dll_gp_relocs
     .word BossDrakor_Dumm_control
 dll_data_relocs
@@ -52,7 +52,7 @@ glabel BossDrakor_Dumm_control
 /* 0044 */ addiu  $sp, $sp, -0x20
 /* 0048 */ sw     $ra, 0x1C($sp)
 /* 004C */ sw     $gp, 0x18($sp)
-/* 0050 */ lw     $t9, GOT_func_80003800($gp)
+/* 0050 */ lw     $t9, GOT_camGetView($gp)
 /* 0054 */ sw     $a0, 0x20($sp)
 /* 0058 */ jalr   $t9
 /* 005C */ nop

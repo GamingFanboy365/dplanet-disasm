@@ -18,36 +18,36 @@ dll_got
 got_import gDLL_objcollide, 0x10
 got_import menuSet, 0x14
 got_import D_8008CA24, 0x18
-got_import func_80030EF0, 0x1C
-got_import func_80023914, 0x20
-got_import func_80026DF4, 0x24
+got_import objAddToGroup, 0x1C
+got_import objGetPlayer, 0x20
+got_import objReactToHit, 0x24
 got_import gDLL_gameplay, 0x28
-got_import func_8001621C, 0x2C
+got_import vec3fDistance, 0x2C
 got_import D_8008C958, 0x30
-got_import func_80032A08, 0x34
-got_import func_80035000, 0x38
+got_import objBlinkEyes, 0x34
+got_import objDrawModel, 0x38
 got_import func_80014A80, 0x3C
-got_import func_80031080, 0x40
+got_import objRemoveFromGroup, 0x40
 got_import mtxfFromTransform, 0x44
 got_import mtxfTransformPoint, 0x48
 got_import gDLL_curves, 0x4C
-got_import func_80024108, 0x50
-got_import func_800147EC, 0x54
+got_import objAdvanceAnim, 0x50
+got_import bitTableGet, 0x54
 got_import mathRnd, 0x58
 got_import gDLL_animseq, 0x5C
 got_import D_8008C950, 0x60
 got_import gDLL_newday, 0x64
-got_import func_80010D50, 0x68
-got_import func_80016298, 0x6C
+got_import joyGetPressed, 0x68
+got_import vec3fDistanceXZ, 0x6C
 got_import arctan2f, 0x70
-got_import func_800239C0, 0x74
-got_import func_8002493C, 0x78
-got_import func_80023D30, 0x7C
-got_import func_80025540, 0x80
-got_import func_800348A0, 0x84
+got_import objMove, 0x74
+got_import objCalcAnimSpeed, 0x78
+got_import objSetAnim, 0x7C
+got_import objSetBlendAnim, 0x80
+got_import objFindTexture, 0x84
 got_import func_8002394C, 0x88
-got_import func_8001625C, 0x8C
-got_import func_80014670, 0x90
+got_import vec3fDistanceSquared, 0x8C
+got_import bitTableSet, 0x90
 dll_gp_relocs
     .word SHthorntail_setup
     .word SHthorntail_control
@@ -218,7 +218,7 @@ glabel SHthorntail_setup
 /* 0214 */ or     $a0, $s0, $zero
 /* 0218 */ andi   $t0, $t8, 0xFFF7
 /* 021C */ sb     $t0, 0x4A9($s1)
-/* 0220 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0220 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0224 */ addiu  $a1, $zero, 0x28
 /* 0228 */ jalr   $t9
 /* 022C */ nop
@@ -240,7 +240,7 @@ glabel SHthorntail_control
 /* 0260 */ sw     $ra, 0x2C($sp)
 /* 0264 */ sw     $gp, 0x28($sp)
 /* 0268 */ sw     $s1, 0x24($sp)
-/* 026C */ lw     $t9, GOT_func_80023914($gp)
+/* 026C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0270 */ lw     $t6, 0x4C($s0)
 /* 0274 */ lw     $s1, 0xB8($s0)
 /* 0278 */ jalr   $t9
@@ -253,7 +253,7 @@ glabel SHthorntail_control
 /* 0294 */ sb     $t8, 0xAF($s0)
 /* 0298 */ lbu    $a3, 0x874($s1)
 /* 029C */ sw     $t9, 0x10($sp)
-/* 02A0 */ lw     $t9, GOT_func_80026DF4($gp)
+/* 02A0 */ lw     $t9, GOT_objReactToHit($gp)
 /* 02A4 */ lw     $a1, GOT_data($gp)
 /* 02A8 */ or     $a0, $s0, $zero
 /* 02AC */ addiu  $a2, $zero, 0xF
@@ -272,7 +272,7 @@ glabel SHthorntail_control
 /* 02E0 */ lw     $gp, 0x28($sp)
 /* 02E4 */ sb     $v0, 0x4BB($s1)
 /* 02E8 */ lw     $a1, 0x3C($sp)
-/* 02EC */ lw     $t9, GOT_func_8001621C($gp)
+/* 02EC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 02F0 */ addiu  $a0, $s0, 0x18
 /* 02F4 */ addiu  $a1, $a1, 0x18
 /* 02F8 */ jalr   $t9
@@ -363,7 +363,7 @@ glabel SHthorntail_control
 /* 043C */ andi   $t3, $t2, 0x2
 /* 0440 */ bnel   $t3, $zero, .L464
 /* 0444 */ lw     $ra, 0x2C($sp)
-/* 0448 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0448 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 044C */ or     $a0, $s0, $zero
 /* 0450 */ addiu  $a1, $s1, 0x850
 /* 0454 */ jalr   $t9
@@ -396,7 +396,7 @@ glabel SHthorntail_print
 /* 04A0 */ lw     $t8, 0x40($sp)
 /* 04A4 */ beqz   $t7, .L4F4
 /* 04A8 */ sw     $t6, 0x2C($sp)
-/* 04AC */ lw     $t9, GOT_func_80035000($gp)
+/* 04AC */ lw     $t9, GOT_objDrawModel($gp)
 /* 04B0 */ lui    $at, 0x3F80
 /* 04B4 */ mtc1   $at, $f4
 /* 04B8 */ sw     $t8, 0x10($sp)
@@ -437,7 +437,7 @@ glabel SHthorntail_free
 /* 0534 */ lw     $gp, 0x18($sp)
 /* 0538 */ lw     $a0, 0x20($sp)
 /* 053C */ addiu  $a1, $zero, 0x28
-/* 0540 */ lw     $t9, GOT_func_80031080($gp)
+/* 0540 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0544 */ jalr   $t9
 /* 0548 */ nop
 /* 054C */ lw     $gp, 0x18($sp)
@@ -722,7 +722,7 @@ glabel SHthorntail_func_8CC
 /* 094C */ lh     $t6, 0x7A($v1)
 /* 0950 */ lb     $t2, 0x4B8($t1)
 /* 0954 */ lw     $t4, GOT_data($gp)
-/* 0958 */ lw     $t9, GOT_func_80024108($gp)
+/* 0958 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 095C */ sll    $t3, $t2, 2
 /* 0960 */ addiu  $t4, $t4, %lo(data_1B8)
 /* 0964 */ lw     $a2, GOT_D_8008C958($gp)
@@ -782,7 +782,7 @@ glabel SHthorntail_func_A04
 /* 0A24 */ sw     $ra, 0x24($sp)
 /* 0A28 */ sw     $gp, 0x20($sp)
 /* 0A2C */ sw     $a2, 0x30($sp)
-/* 0A30 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0A30 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0A34 */ lh     $a0, 0x4DC($s0)
 /* 0A38 */ jalr   $t9
 /* 0A3C */ nop
@@ -1170,7 +1170,7 @@ glabel SHthorntail_func_BEC
 /* 0FB8 */ b      .LFF0
 /* 0FBC */ sb     $t4, 0x4B8($s0)
 .LFC0:
-/* 0FC0 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0FC0 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0FC4 */ or     $a0, $zero, $zero
 /* 0FC8 */ jalr   $t9
 /* 0FCC */ nop
@@ -1292,7 +1292,7 @@ glabel SHthorntail_func_BEC
 /* 1174 */ b      .L17FC
 /* 1178 */ lb     $a0, 0x4B8($s0)
 .L117C:
-/* 117C */ lw     $t9, GOT_func_800147EC($gp)
+/* 117C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1180 */ lh     $a0, 0x4DC($s0)
 /* 1184 */ jalr   $t9
 /* 1188 */ nop
@@ -1393,7 +1393,7 @@ glabel SHthorntail_func_BEC
 /* 12D8 */ b      .L17FC
 /* 12DC */ lb     $a0, 0x4B8($s0)
 .L12E0:
-/* 12E0 */ lw     $t9, GOT_func_80016298($gp)
+/* 12E0 */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 12E4 */ lw     $a0, 0xA0($sp)
 /* 12E8 */ lw     $a1, 0x764($s0)
 /* 12EC */ addiu  $a0, $a0, 0x18
@@ -1622,7 +1622,7 @@ glabel SHthorntail_func_BEC
 /* 1614 */ swc1   $f6, 0x2C($t9)
 /* 1618 */ lwc1   $f14, 0x0($at)
 /* 161C */ lwc1   $f10, 0x2C($t9)
-/* 1620 */ lw     $t9, GOT_func_800239C0($gp)
+/* 1620 */ lw     $t9, GOT_objMove($gp)
 /* 1624 */ mul.s  $f8, $f12, $f14
 /* 1628 */ nop
 /* 162C */ mul.s  $f18, $f10, $f14
@@ -1633,7 +1633,7 @@ glabel SHthorntail_func_BEC
 /* 1640 */ lw     $gp, 0x18($sp)
 /* 1644 */ lw     $a0, 0xA0($sp)
 /* 1648 */ lw     $a1, 0x808($s0)
-/* 164C */ lw     $t9, GOT_func_8002493C($gp)
+/* 164C */ lw     $t9, GOT_objCalcAnimSpeed($gp)
 /* 1650 */ addiu  $a2, $s0, 0x804
 /* 1654 */ jalr   $t9
 /* 1658 */ nop
@@ -1774,7 +1774,7 @@ glabel SHthorntail_func_BEC
 /* 1834 */ beql   $t4, $zero, .L1894
 /* 1838 */ lh     $a1, 0x2($t0)
 .L183C:
-/* 183C */ lw     $t9, GOT_func_80023D30($gp)
+/* 183C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1840 */ addiu  $a2, $zero, 0x0
 /* 1844 */ or     $a3, $zero, $zero
 /* 1848 */ jalr   $t9
@@ -1803,7 +1803,7 @@ glabel SHthorntail_func_BEC
 /* 189C */ nop
 /* 18A0 */ lw     $at, GOT_ro($gp)
 /* 18A4 */ lwc1   $f4, 0x848($s0)
-/* 18A8 */ lw     $t9, GOT_func_80025540($gp)
+/* 18A8 */ lw     $t9, GOT_objSetBlendAnim($gp)
 /* 18AC */ lwc1   $f8, %lo(ro_A8)($at)
 /* 18B0 */ lw     $a0, 0xA0($sp)
 /* 18B4 */ mul.s  $f18, $f4, $f8
@@ -1826,7 +1826,7 @@ glabel SHthorntail_func_BEC
 /* 18F4 */ ori    $t5, $t3, 0x8
 /* 18F8 */ sb     $t5, 0xAF($t7)
 .L18FC:
-/* 18FC */ lw     $t9, GOT_func_800348A0($gp)
+/* 18FC */ lw     $t9, GOT_objFindTexture($gp)
 /* 1900 */ lw     $a0, 0xA0($sp)
 /* 1904 */ addiu  $a1, $zero, 0x5
 /* 1908 */ jalr   $t9
@@ -1834,7 +1834,7 @@ glabel SHthorntail_func_BEC
 /* 1910 */ lw     $gp, 0x18($sp)
 /* 1914 */ lw     $a0, 0xA0($sp)
 /* 1918 */ addiu  $a1, $zero, 0x4
-/* 191C */ lw     $t9, GOT_func_800348A0($gp)
+/* 191C */ lw     $t9, GOT_objFindTexture($gp)
 /* 1920 */ or     $a2, $zero, $zero
 /* 1924 */ sw     $v0, 0x38($sp)
 /* 1928 */ jalr   $t9
@@ -1867,7 +1867,7 @@ glabel SHthorntail_func_BEC
 /* 1988 */ nop
 /* 198C */ sw     $zero, 0x0($v0)
 .L1990:
-/* 1990 */ lw     $t9, GOT_func_80024108($gp)
+/* 1990 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 1994 */ lw     $a2, GOT_D_8008C958($gp)
 /* 1998 */ lw     $a0, 0xA0($sp)
 /* 199C */ lw     $a1, 0x804($s0)
@@ -1941,7 +1941,7 @@ glabel SHthorntail_func_1A58
 /* 1A78 */ sw     $ra, 0x24($sp)
 /* 1A7C */ sw     $gp, 0x20($sp)
 /* 1A80 */ sw     $a2, 0x30($sp)
-/* 1A84 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1A84 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1A88 */ addiu  $a0, $zero, 0x14
 /* 1A8C */ jalr   $t9
 /* 1A90 */ nop
@@ -2080,7 +2080,7 @@ glabel SHthorntail_func_1C48
 /* 1C78 */ nop
 /* 1C7C */ lw     $gp, 0x18($sp)
 /* 1C80 */ or     $s0, $v0, $zero
-/* 1C84 */ lw     $t9, GOT_func_80023914($gp)
+/* 1C84 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1C88 */ jalr   $t9
 /* 1C8C */ nop
 /* 1C90 */ lw     $gp, 0x18($sp)
@@ -2100,7 +2100,7 @@ glabel SHthorntail_func_1C48
 /* 1CC8 */ lw     $ra, 0x1C($sp)
 /* 1CCC */ beqz   $s0, .L1D5C
 /* 1CD0 */ lw     $a0, 0x20($sp)
-/* 1CD4 */ lw     $t9, GOT_func_8001625C($gp)
+/* 1CD4 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 1CD8 */ lw     $a1, 0x28($sp)
 /* 1CDC */ addiu  $a0, $a0, 0x18
 /* 1CE0 */ jalr   $t9
@@ -2129,7 +2129,7 @@ glabel SHthorntail_func_1C48
 /* 1D38 */ nop
 /* 1D3C */ beqz   $v0, .L1D5C
 /* 1D40 */ lw     $gp, 0x18($sp)
-/* 1D44 */ lw     $t9, GOT_func_80014670($gp)
+/* 1D44 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1D48 */ lw     $t2, 0x2C($sp)
 /* 1D4C */ addiu  $a1, $zero, 0x1
 /* 1D50 */ jalr   $t9

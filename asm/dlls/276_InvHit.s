@@ -15,18 +15,18 @@ dll_export InvHit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import sqrtf, 0x14
 got_import func_8002394C, 0x18
-got_import func_8002AD3C, 0x1C
-got_import func_8002635C, 0x20
-got_import func_8003234C, 0x24
-got_import func_80022338, 0x28
+got_import hitCheckLine, 0x1C
+got_import objAddHit, 0x20
+got_import objExists, 0x24
+got_import objDelete, 0x28
 got_import D_8008C950, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_partfx, 0x34
-got_import func_80057F1C, 0x38
-got_import func_80035000, 0x3C
+got_import hitTrackGetHeights, 0x38
+got_import objDrawModel, 0x3C
 got_import gDLL_expgfx, 0x40
 dll_gp_relocs
     .word InvHit_setup
@@ -221,7 +221,7 @@ glabel InvHit_control
 /* 0284 */ jr     $t6
 /* 0288 */ nop
 .L28C:
-/* 028C */ lw     $t9, GOT_func_80023914($gp)
+/* 028C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0290 */ jalr   $t9
 /* 0294 */ nop
 /* 0298 */ lw     $gp, 0x38($sp)
@@ -283,7 +283,7 @@ glabel InvHit_control
 /* 036C */ b      .L8C4
 /* 0370 */ lw     $ra, 0x3C($sp)
 .L374:
-/* 0374 */ lw     $t9, GOT_func_80023914($gp)
+/* 0374 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0378 */ jalr   $t9
 /* 037C */ nop
 /* 0380 */ lw     $gp, 0x38($sp)
@@ -291,7 +291,7 @@ glabel InvHit_control
 /* 0388 */ or     $s1, $v0, $zero
 /* 038C */ lw     $at, GOT_ro($gp)
 /* 0390 */ lwc1   $f4, 0x18($s2)
-/* 0394 */ lw     $t9, GOT_func_8002AD3C($gp)
+/* 0394 */ lw     $t9, GOT_hitCheckLine($gp)
 /* 0398 */ lwc1   $f0, %lo(ro_A8)($at)
 /* 039C */ lw     $at, GOT_bss($gp)
 /* 03A0 */ lw     $a1, GOT_bss($gp)
@@ -331,7 +331,7 @@ glabel InvHit_control
 /* 0428 */ sra    $t7, $t6, 24
 /* 042C */ beqz   $t7, .L45C
 /* 0430 */ lw     $gp, 0x38($sp)
-/* 0434 */ lw     $t9, GOT_func_8002635C($gp)
+/* 0434 */ lw     $t9, GOT_objAddHit($gp)
 /* 0438 */ or     $a0, $s1, $zero
 /* 043C */ or     $a1, $s2, $zero
 /* 0440 */ addiu  $a2, $zero, 0x8
@@ -353,7 +353,7 @@ glabel InvHit_control
 /* 047C */ b      .L8C0
 /* 0480 */ swc1   $f8, %lo(bss_8)($at)
 .L484:
-/* 0484 */ lw     $t9, GOT_func_80023914($gp)
+/* 0484 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0488 */ jalr   $t9
 /* 048C */ nop
 /* 0490 */ lw     $t9, 0x68($v0)
@@ -371,7 +371,7 @@ glabel InvHit_control
 /* 04C0 */ lw     $ra, 0x3C($sp)
 /* 04C4 */ lw     $at, GOT_ro($gp)
 /* 04C8 */ lwc1   $f4, 0x18($s2)
-/* 04CC */ lw     $t9, GOT_func_8002AD3C($gp)
+/* 04CC */ lw     $t9, GOT_hitCheckLine($gp)
 /* 04D0 */ lwc1   $f0, %lo(ro_AC)($at)
 /* 04D4 */ lw     $at, GOT_bss($gp)
 /* 04D8 */ lw     $a1, GOT_bss($gp)
@@ -411,7 +411,7 @@ glabel InvHit_control
 /* 0560 */ sra    $t3, $t2, 24
 /* 0564 */ beqz   $t3, .L594
 /* 0568 */ lw     $gp, 0x38($sp)
-/* 056C */ lw     $t9, GOT_func_8002635C($gp)
+/* 056C */ lw     $t9, GOT_objAddHit($gp)
 /* 0570 */ or     $a0, $s3, $zero
 /* 0574 */ or     $a1, $s2, $zero
 /* 0578 */ addiu  $a2, $zero, 0x8
@@ -433,7 +433,7 @@ glabel InvHit_control
 /* 05B4 */ b      .L8C0
 /* 05B8 */ swc1   $f10, %lo(bss_8)($at)
 .L5BC:
-/* 05BC */ lw     $t9, GOT_func_8003234C($gp)
+/* 05BC */ lw     $t9, GOT_objExists($gp)
 /* 05C0 */ lw     $a0, 0xDC($s2)
 /* 05C4 */ jalr   $t9
 /* 05C8 */ nop
@@ -459,7 +459,7 @@ glabel InvHit_control
 /* 0610 */ or     $a0, $s2, $zero
 /* 0614 */ and    $t7, $t6, $s3
 /* 0618 */ sh     $t7, 0x58($s0)
-/* 061C */ lw     $t9, GOT_func_80022338($gp)
+/* 061C */ lw     $t9, GOT_objDelete($gp)
 /* 0620 */ sw     $a1, 0x84($sp)
 /* 0624 */ sw     $v1, 0x5C($sp)
 /* 0628 */ jalr   $t9
@@ -490,7 +490,7 @@ glabel InvHit_control
 .L684:
 /* 0684 */ beqz   $s3, .L810
 /* 0688 */ nop
-/* 068C */ lw     $t9, GOT_func_8003234C($gp)
+/* 068C */ lw     $t9, GOT_objExists($gp)
 /* 0690 */ or     $a0, $s3, $zero
 /* 0694 */ jalr   $t9
 /* 0698 */ nop
@@ -589,7 +589,7 @@ glabel InvHit_control
 /* 0808 */ or     $a3, $zero, $zero
 /* 080C */ lw     $gp, 0x38($sp)
 .L810:
-/* 0810 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0810 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0814 */ lw     $a1, 0xC($s2)
 /* 0818 */ lw     $a2, 0x10($s2)
 /* 081C */ lw     $a3, 0x14($s2)
@@ -659,7 +659,7 @@ glabel InvHit_print
 /* 08F4 */ addiu  $sp, $sp, -0x28
 /* 08F8 */ sw     $ra, 0x24($sp)
 /* 08FC */ sw     $gp, 0x20($sp)
-/* 0900 */ lw     $t9, GOT_func_80035000($gp)
+/* 0900 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0904 */ lw     $t6, 0x38($sp)
 /* 0908 */ lui    $at, 0x3F80
 /* 090C */ mtc1   $at, $f18

@@ -17,35 +17,35 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
-got_import func_8002674C, 0x1C
+got_import objSetAnim, 0x18
+got_import objHitsOn, 0x1C
 got_import gDLL_animseq, 0x20
 got_import D_8008C958, 0x24
-got_import func_80024108, 0x28
+got_import objAdvanceAnim, 0x28
 got_import D_8008C950, 0x2C
 got_import sqrtf, 0x30
-got_import func_80025F40, 0x34
+got_import objGetHit, 0x34
 got_import mathRnd, 0x38
 got_import gDLL_amsfx, 0x3C
-got_import func_800013BC, 0x40
-got_import func_80003B70, 0x44
+got_import camEnableShakeOffset, 0x40
+got_import camSetShake, 0x44
 got_import gDLL_objfsa, 0x48
-got_import func_80035000, 0x4C
+got_import objDrawModel, 0x4C
 got_import dllLoad, 0x50
 got_import D_80092A70, 0x54
 got_import D_80092A74, 0x58
-got_import func_80014D34, 0x5C
+got_import playerTrailGet, 0x5C
 got_import dllFree, 0x60
-got_import func_80031080, 0x64
-got_import func_80022338, 0x68
-got_import func_80023914, 0x6C
-got_import func_80026128, 0x70
-got_import func_80028D2C, 0x74
+got_import objRemoveFromGroup, 0x64
+got_import objDelete, 0x68
+got_import objGetPlayer, 0x6C
+got_import objSetAttack, 0x70
+got_import hitAddExtraObject, 0x74
 got_import arctan2f, 0x78
-got_import func_80016444, 0x7C
+got_import angleDiff, 0x7C
 got_import gDLL_partfx, 0x80
-got_import func_80014670, 0x84
-got_import func_80031700, 0x88
+got_import bitTableSet, 0x84
+got_import objSendMessageToAll, 0x88
 dll_gp_relocs
     .word BigScorpionRobo_func_0
     .word BigScorpionRobo_ctor
@@ -178,7 +178,7 @@ glabel BigScorpionRobo_setup
 /* 0188 */ ori    $t5, $t4, 0x80
 /* 018C */ sb     $t5, 0xF($s1)
 /* 0190 */ sh     $t6, 0xA($s1)
-/* 0194 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0194 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0198 */ or     $a0, $s2, $zero
 /* 019C */ addiu  $a1, $zero, 0x2
 /* 01A0 */ lui    $a2, 0x3F80
@@ -195,7 +195,7 @@ glabel BigScorpionRobo_setup
 /* 01CC */ sb     $t0, 0x348($s0)
 /* 01D0 */ sh     $zero, 0x3B6($s0)
 /* 01D4 */ sb     $zero, 0x3B4($s0)
-/* 01D8 */ lw     $t9, GOT_func_8002674C($gp)
+/* 01D8 */ lw     $t9, GOT_objHitsOn($gp)
 /* 01DC */ or     $a0, $s2, $zero
 /* 01E0 */ jalr   $t9
 /* 01E4 */ nop
@@ -274,7 +274,7 @@ glabel BigScorpionRobo_control
 /* 02F8 */ addu   $t1, $t7, $t0
 /* 02FC */ sh     $t1, 0x8($s2)
 /* 0300 */ lwc1   $f16, %lo(ro_0)($at)
-/* 0304 */ lw     $t9, GOT_func_80024108($gp)
+/* 0304 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0308 */ lw     $a2, GOT_D_8008C958($gp)
 /* 030C */ mul.s  $f18, $f10, $f16
 /* 0310 */ or     $a0, $s0, $zero
@@ -374,7 +374,7 @@ glabel BigScorpionRobo_control
 /* 0478 */ addiu  $at, $zero, 0x5
 /* 047C */ beq    $v1, $at, .L70C
 /* 0480 */ or     $a0, $s0, $zero
-/* 0484 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0484 */ lw     $t9, GOT_objGetHit($gp)
 /* 0488 */ addiu  $a1, $sp, 0x48
 /* 048C */ addiu  $a2, $sp, 0x44
 /* 0490 */ jalr   $t9
@@ -456,13 +456,13 @@ glabel BigScorpionRobo_control
 /* 05C0 */ jalr   $t9
 /* 05C4 */ nop
 /* 05C8 */ lw     $gp, 0x30($sp)
-/* 05CC */ lw     $t9, GOT_func_800013BC($gp)
+/* 05CC */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 05D0 */ jalr   $t9
 /* 05D4 */ nop
 /* 05D8 */ lw     $gp, 0x30($sp)
 /* 05DC */ lui    $at, 0x3F80
 /* 05E0 */ mtc1   $at, $f12
-/* 05E4 */ lw     $t9, GOT_func_80003B70($gp)
+/* 05E4 */ lw     $t9, GOT_camSetShake($gp)
 /* 05E8 */ jalr   $t9
 /* 05EC */ nop
 /* 05F0 */ lw     $gp, 0x30($sp)
@@ -515,13 +515,13 @@ glabel BigScorpionRobo_control
 /* 06A0 */ jalr   $t9
 /* 06A4 */ nop
 /* 06A8 */ lw     $gp, 0x30($sp)
-/* 06AC */ lw     $t9, GOT_func_800013BC($gp)
+/* 06AC */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 06B0 */ jalr   $t9
 /* 06B4 */ nop
 /* 06B8 */ lw     $gp, 0x30($sp)
 /* 06BC */ lui    $at, 0x40C0
 /* 06C0 */ mtc1   $at, $f12
-/* 06C4 */ lw     $t9, GOT_func_80003B70($gp)
+/* 06C4 */ lw     $t9, GOT_camSetShake($gp)
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ lw     $gp, 0x30($sp)
@@ -612,7 +612,7 @@ glabel BigScorpionRobo_print
 /* 0800 */ lui    $at, 0x3F80
 /* 0804 */ mtc1   $at, $f4
 /* 0808 */ sw     $t9, 0x10($sp)
-/* 080C */ lw     $t9, GOT_func_80035000($gp)
+/* 080C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0810 */ or     $a0, $s0, $zero
 /* 0814 */ sw     $v0, 0x7C($sp)
 /* 0818 */ jalr   $t9
@@ -669,7 +669,7 @@ glabel BigScorpionRobo_print
 /* 08E4 */ lw     $s0, 0x64($sp)
 /* 08E8 */ lw     $at, GOT_D_80092A70($gp)
 /* 08EC */ lwc1   $f6, 0x30($t0)
-/* 08F0 */ lw     $t9, GOT_func_80014D34($gp)
+/* 08F0 */ lw     $t9, GOT_playerTrailGet($gp)
 /* 08F4 */ lwc1   $f8, 0x0($at)
 /* 08F8 */ lw     $at, GOT_D_80092A74($gp)
 /* 08FC */ addiu  $a1, $sp, 0x40
@@ -745,7 +745,7 @@ glabel BigScorpionRobo_free
 /* 09F8 */ sw     $gp, 0x18($sp)
 /* 09FC */ sw     $a1, 0x2C($sp)
 /* 0A00 */ or     $a3, $a0, $zero
-/* 0A04 */ lw     $t9, GOT_func_80031080($gp)
+/* 0A04 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0A08 */ lw     $t6, 0xB8($a3)
 /* 0A0C */ sw     $a3, 0x28($sp)
 /* 0A10 */ or     $a0, $a3, $zero
@@ -757,7 +757,7 @@ glabel BigScorpionRobo_free
 /* 0A28 */ lw     $a0, 0xC8($a3)
 /* 0A2C */ beqz   $a0, .LA50
 /* 0A30 */ nop
-/* 0A34 */ lw     $t9, GOT_func_80022338($gp)
+/* 0A34 */ lw     $t9, GOT_objDelete($gp)
 /* 0A38 */ sw     $a3, 0x28($sp)
 /* 0A3C */ jalr   $t9
 /* 0A40 */ nop
@@ -889,7 +889,7 @@ glabel BigScorpionRobo_func_BCC
 /* 0BE8 */ sw     $a1, 0x34($sp)
 /* 0BEC */ sw     $a2, 0x38($sp)
 /* 0BF0 */ lw     $t6, 0x30($sp)
-/* 0BF4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0BF4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BF8 */ lw     $v1, 0xB8($t6)
 /* 0BFC */ lw     $t7, 0x3F4($v1)
 /* 0C00 */ sw     $v1, 0x2C($sp)
@@ -966,7 +966,7 @@ glabel BigScorpionRobo_func_CC0
 /* 0D0C */ beqz   $t8, .LD74
 /* 0D10 */ andi   $t9, $v1, 0xFF7F
 /* 0D14 */ sb     $t9, 0xF($s1)
-/* 0D18 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0D18 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0D1C */ or     $a1, $zero, $zero
 /* 0D20 */ addiu  $a2, $zero, 0x0
 /* 0D24 */ jalr   $t9
@@ -990,7 +990,7 @@ glabel BigScorpionRobo_func_CC0
 /* 0D6C */ nop
 /* 0D70 */ lw     $gp, 0x30($sp)
 .LD74:
-/* 0D74 */ lw     $t9, GOT_func_80026128($gp)
+/* 0D74 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0D78 */ or     $a0, $s0, $zero
 /* 0D7C */ addiu  $a1, $zero, 0xA
 /* 0D80 */ addiu  $a2, $zero, 0x1
@@ -1004,7 +1004,7 @@ glabel BigScorpionRobo_func_CC0
 /* 0DA0 */ addiu  $t4, $zero, 0x1
 /* 0DA4 */ or     $a0, $s0, $zero
 /* 0DA8 */ sb     $t4, 0x5E($t5)
-/* 0DAC */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0DAC */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0DB0 */ jalr   $t9
 /* 0DB4 */ nop
 /* 0DB8 */ lh     $t6, 0xA0($s0)
@@ -1070,7 +1070,7 @@ glabel BigScorpionRobo_func_E48
 /* 0E9C */ andi   $t9, $v0, 0xFF7F
 /* 0EA0 */ sb     $t9, 0xF($s1)
 .LEA4:
-/* 0EA4 */ lw     $t9, GOT_func_80026128($gp)
+/* 0EA4 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0EA8 */ addiu  $a2, $zero, 0x1
 /* 0EAC */ addiu  $a3, $zero, -0x1
 /* 0EB0 */ jalr   $t9
@@ -1083,7 +1083,7 @@ glabel BigScorpionRobo_func_E48
 /* 0ECC */ addiu  $t2, $zero, 0x1
 /* 0ED0 */ or     $a0, $s0, $zero
 /* 0ED4 */ sb     $t2, 0x5E($t3)
-/* 0ED8 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 0ED8 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 0EDC */ jalr   $t9
 /* 0EE0 */ nop
 /* 0EE4 */ lw     $t4, 0xC($s1)
@@ -1092,7 +1092,7 @@ glabel BigScorpionRobo_func_E48
 /* 0EF0 */ sll    $t6, $t4, 26
 /* 0EF4 */ bgezl  $t6, .LF20
 /* 0EF8 */ lh     $v0, 0xA0($s0)
-/* 0EFC */ lw     $t9, GOT_func_80023D30($gp)
+/* 0EFC */ lw     $t9, GOT_objSetAnim($gp)
 /* 0F00 */ or     $a1, $zero, $zero
 /* 0F04 */ lui    $a2, 0x3F80
 /* 0F08 */ jalr   $t9
@@ -1149,7 +1149,7 @@ glabel BigScorpionRobo_func_E48
 /* 0FC8 */ lw     $gp, 0x30($sp)
 /* 0FCC */ lh     $t3, 0x0($s0)
 /* 0FD0 */ lh     $t4, 0x8($s1)
-/* 0FD4 */ lw     $t9, GOT_func_80016444($gp)
+/* 0FD4 */ lw     $t9, GOT_angleDiff($gp)
 /* 0FD8 */ sll    $a0, $v0, 16
 /* 0FDC */ sra    $t2, $a0, 16
 /* 0FE0 */ or     $a0, $t2, $zero
@@ -1185,7 +1185,7 @@ glabel BigScorpionRobo_func_E48
 /* 1050 */ swc1   $f18, 0x0($s1)
 /* 1054 */ lh     $t8, 0x0($s0)
 /* 1058 */ sh     $t8, 0x4($s1)
-/* 105C */ lw     $t9, GOT_func_80023D30($gp)
+/* 105C */ lw     $t9, GOT_objSetAnim($gp)
 /* 1060 */ jalr   $t9
 /* 1064 */ nop
 /* 1068 */ lw     $gp, 0x30($sp)
@@ -1223,7 +1223,7 @@ glabel BigScorpionRobo_func_E48
 /* 10E4 */ or     $a0, $s0, $zero
 /* 10E8 */ addiu  $a1, $zero, 0x3
 /* 10EC */ swc1   $f8, 0x0($s1)
-/* 10F0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 10F0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 10F4 */ addiu  $a2, $zero, 0x0
 /* 10F8 */ or     $a3, $zero, $zero
 /* 10FC */ jalr   $t9
@@ -1305,7 +1305,7 @@ glabel BigScorpionRobo_func_11CC
 /* 1214 */ beqz   $t7, .L127C
 /* 1218 */ andi   $t8, $v1, 0xFF7F
 /* 121C */ sb     $t8, 0xF($s1)
-/* 1220 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1220 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1224 */ addiu  $a1, $zero, 0x2
 /* 1228 */ addiu  $a2, $zero, 0x0
 /* 122C */ jalr   $t9
@@ -1329,7 +1329,7 @@ glabel BigScorpionRobo_func_11CC
 /* 1274 */ nop
 /* 1278 */ lw     $gp, 0x30($sp)
 .L127C:
-/* 127C */ lw     $t9, GOT_func_80026128($gp)
+/* 127C */ lw     $t9, GOT_objSetAttack($gp)
 /* 1280 */ or     $a0, $s0, $zero
 /* 1284 */ addiu  $a1, $zero, 0xA
 /* 1288 */ addiu  $a2, $zero, 0x1
@@ -1343,7 +1343,7 @@ glabel BigScorpionRobo_func_11CC
 /* 12A8 */ addiu  $t3, $zero, 0x1
 /* 12AC */ or     $a0, $s0, $zero
 /* 12B0 */ sb     $t3, 0x5E($t4)
-/* 12B4 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 12B4 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 12B8 */ jalr   $t9
 /* 12BC */ nop
 /* 12C0 */ lh     $t5, 0xA0($s0)
@@ -1408,7 +1408,7 @@ glabel BigScorpionRobo_func_1358
 /* 13A0 */ beqz   $t7, .L13D0
 /* 13A4 */ andi   $t8, $v1, 0xFF7F
 /* 13A8 */ sb     $t8, 0xF($s1)
-/* 13AC */ lw     $t9, GOT_func_80023D30($gp)
+/* 13AC */ lw     $t9, GOT_objSetAnim($gp)
 /* 13B0 */ addiu  $a1, $zero, 0x4
 /* 13B4 */ addiu  $a2, $zero, 0x0
 /* 13B8 */ jalr   $t9
@@ -1418,7 +1418,7 @@ glabel BigScorpionRobo_func_1358
 /* 13C8 */ lwc1   $f4, %lo(ro_1C)($at)
 /* 13CC */ swc1   $f4, 0x0($s1)
 .L13D0:
-/* 13D0 */ lw     $t9, GOT_func_80026128($gp)
+/* 13D0 */ lw     $t9, GOT_objSetAttack($gp)
 /* 13D4 */ or     $a0, $s0, $zero
 /* 13D8 */ addiu  $a1, $zero, 0xA
 /* 13DC */ addiu  $a2, $zero, 0x1
@@ -1432,7 +1432,7 @@ glabel BigScorpionRobo_func_1358
 /* 13FC */ addiu  $t1, $zero, 0x1
 /* 1400 */ or     $a0, $s0, $zero
 /* 1404 */ sb     $t1, 0x5E($t2)
-/* 1408 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 1408 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 140C */ jalr   $t9
 /* 1410 */ nop
 /* 1414 */ lh     $t3, 0xA0($s0)
@@ -1493,7 +1493,7 @@ glabel BigScorpionRobo_func_14A4
 /* 14E4 */ beqz   $t7, .L1518
 /* 14E8 */ andi   $t8, $v1, 0xFF7F
 /* 14EC */ sb     $t8, 0xF($s0)
-/* 14F0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 14F0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 14F4 */ sw     $a0, 0x30($sp)
 /* 14F8 */ addiu  $a2, $zero, 0x0
 /* 14FC */ jalr   $t9
@@ -1677,7 +1677,7 @@ glabel BigScorpionRobo_func_161C
 /* 17A8 */ lw     $gp, 0x30($sp)
 /* 17AC */ addiu  $a1, $zero, 0x1
 /* 17B0 */ sb     $zero, 0x3B4($t1)
-/* 17B4 */ lw     $t9, GOT_func_80014670($gp)
+/* 17B4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 17B8 */ lh     $a0, 0x39C($t1)
 /* 17BC */ jalr   $t9
 /* 17C0 */ nop
@@ -1690,7 +1690,7 @@ glabel BigScorpionRobo_func_161C
 /* 17DC */ lw     $gp, 0x30($sp)
 /* 17E0 */ bnez   $t2, .L17FC
 /* 17E4 */ nop
-/* 17E8 */ lw     $t9, GOT_func_80022338($gp)
+/* 17E8 */ lw     $t9, GOT_objDelete($gp)
 /* 17EC */ or     $a0, $s2, $zero
 /* 17F0 */ jalr   $t9
 /* 17F4 */ nop
@@ -1710,19 +1710,19 @@ glabel BigScorpionRobo_func_161C
 /* 1828 */ jalr   $t9
 /* 182C */ nop
 /* 1830 */ lw     $gp, 0x30($sp)
-/* 1834 */ lw     $t9, GOT_func_800013BC($gp)
+/* 1834 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 1838 */ jalr   $t9
 /* 183C */ nop
 /* 1840 */ lw     $gp, 0x30($sp)
 /* 1844 */ lui    $at, 0x40C0
 /* 1848 */ mtc1   $at, $f12
-/* 184C */ lw     $t9, GOT_func_80003B70($gp)
+/* 184C */ lw     $t9, GOT_camSetShake($gp)
 /* 1850 */ jalr   $t9
 /* 1854 */ nop
 /* 1858 */ lw     $gp, 0x30($sp)
 /* 185C */ or     $a0, $zero, $zero
 /* 1860 */ addiu  $a1, $zero, 0x3
-/* 1864 */ lw     $t9, GOT_func_80031700($gp)
+/* 1864 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 1868 */ or     $a2, $s2, $zero
 /* 186C */ lui    $a3, 0xE
 /* 1870 */ jalr   $t9

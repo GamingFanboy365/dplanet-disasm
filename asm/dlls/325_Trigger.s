@@ -15,54 +15,54 @@ dll_export Trigger_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import func_80023A00, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import dllLoad, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import func_8002394C, 0x24
-got_import func_80031238, 0x28
+got_import objFindNearestInGroup, 0x28
 got_import gDLL_camcontrol, 0x2C
 got_import D_8008C950, 0x30
 got_import func_8001454C, 0x34
-got_import func_80022338, 0x38
+got_import objDelete, 0x38
 got_import gDLL_amsfx, 0x3C
 got_import dllFree, 0x40
-got_import func_80018A00, 0x44
-got_import func_80031080, 0x48
+got_import modelFreeInstance, 0x44
+got_import objRemoveFromGroup, 0x48
 got_import gDLL_gameplay, 0x4C
-got_import func_80031864, 0x50
+got_import objSendMessageInRange, 0x50
 got_import gDLL_amseq, 0x54
 got_import gDLL_amseq2, 0x58
-got_import func_80041C6C, 0x5C
+got_import trackSetSky, 0x5C
 got_import func_80041CA8, 0x60
-got_import func_80041CE4, 0x64
+got_import trackSetStars, 0x64
 got_import gDLL_minic, 0x68
 got_import gDLL_partfx_old, 0x6C
-got_import func_8005CA5C, 0x70
+got_import footprintSetEnabled, 0x70
 got_import func_8001EBD0, 0x74
 got_import func_80041E24, 0x78
-got_import func_80000860, 0x7C
-got_import func_80000450, 0x80
+got_import envFxActionStart, 0x7C
+got_import envLightFxStart, 0x80
 got_import gDLL_animseq, 0x84
-got_import func_80023A18, 0x88
-got_import func_80014670, 0x8C
+got_import objSetModelNo, 0x88
+got_import bitTableSet, 0x8C
 got_import func_80048498, 0x90
 got_import func_80047374, 0x94
 got_import func_800473BC, 0x98
-got_import func_800213A0, 0x9C
+got_import mapSetupGetList, 0x9C
 got_import func_8003E960, 0xA0
-got_import func_80012584, 0xA4
-got_import func_8003DA40, 0xA8
-got_import func_80017D2C, 0xAC
+got_import assetQueueAsync, 0xA4
+got_import texFree, 0xA8
+got_import modelLoadNow, 0xAC
 got_import sqrtf, 0xB0
 got_import gDLL_curves, 0xB4
-got_import func_80004588, 0xB8
+got_import carrierFromWorld, 0xB8
 got_import mtxfFromTransform, 0xBC
 got_import mtxfTransformPoint, 0xC0
 got_import sinCosF_A, 0xC4
 got_import sinCosF_B, 0xC8
-got_import func_80021150, 0xCC
+got_import objGetList, 0xCC
 dll_gp_relocs
     .word Trigger_setup
     .word Trigger_control
@@ -111,7 +111,7 @@ glabel Trigger_setup
 /* 003C */ sw     $gp, 0x20($sp)
 /* 0040 */ sw     $s2, 0x1C($sp)
 /* 0044 */ sw     $a2, 0x50($sp)
-/* 0048 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0048 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ addiu  $a1, $zero, 0x2
 /* 0054 */ jalr   $t9
@@ -211,7 +211,7 @@ glabel Trigger_setup
 /* 01A8 */ lh     $t2, 0x44($s1)
 .L1AC:
 /* 01AC */ sh     $t2, 0x58($s2)
-/* 01B0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01B4 */ lh     $a0, 0x58($s2)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
@@ -280,7 +280,7 @@ glabel Trigger_control
 /* 029C */ sw     $gp, 0x18($sp)
 /* 02A0 */ lw     $t0, 0xB8($a0)
 /* 02A4 */ lw     $t6, 0x4C($a0)
-/* 02A8 */ lw     $t9, GOT_func_80023914($gp)
+/* 02A8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02AC */ lui    $at, 0x4348
 /* 02B0 */ mtc1   $at, $f4
 /* 02B4 */ sw     $a0, 0x58($sp)
@@ -343,7 +343,7 @@ glabel Trigger_control
 /* 038C */ slti   $at, $a0, 0x3
 /* 0390 */ bnez   $at, .L3CC
 /* 0394 */ nop
-/* 0398 */ lw     $t9, GOT_func_80031238($gp)
+/* 0398 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 039C */ addiu  $a2, $sp, 0x30
 /* 03A0 */ sw     $a3, 0x34($sp)
 /* 03A4 */ jalr   $t9
@@ -523,7 +523,7 @@ glabel Trigger_control
 /* 0604 */ addiu  $a2, $zero, 0x1
 /* 0608 */ bltz   $a0, .L63C
 /* 060C */ nop
-/* 0610 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0610 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0614 */ sw     $a1, 0x40($sp)
 /* 0618 */ sw     $a2, 0x38($sp)
 /* 061C */ jalr   $t9
@@ -589,7 +589,7 @@ glabel Trigger_control
 /* 06FC */ nop
 /* 0700 */ beqz   $v0, .L7C4
 /* 0704 */ lw     $gp, 0x18($sp)
-/* 0708 */ lw     $t9, GOT_func_80022338($gp)
+/* 0708 */ lw     $t9, GOT_objDelete($gp)
 /* 070C */ lw     $a0, 0x58($sp)
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
@@ -603,7 +603,7 @@ glabel Trigger_control
 .L730:
 /* 0730 */ bltzl  $a0, .L768
 /* 0734 */ addiu  $v1, $v1, 0x2
-/* 0738 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0738 */ lw     $t9, GOT_bitTableGet($gp)
 /* 073C */ sw     $v1, 0x28($sp)
 /* 0740 */ sw     $a1, 0x24($sp)
 /* 0744 */ jalr   $t9
@@ -735,7 +735,7 @@ glabel Trigger_free
 /* 08F0 */ lh     $t5, 0x0($v0)
 /* 08F4 */ bnez   $t5, .L95C
 /* 08F8 */ nop
-/* 08FC */ lw     $t9, GOT_func_80018A00($gp)
+/* 08FC */ lw     $t9, GOT_modelFreeInstance($gp)
 /* 0900 */ jalr   $t9
 /* 0904 */ nop
 /* 0908 */ lw     $gp, 0x28($sp)
@@ -755,13 +755,13 @@ glabel Trigger_free
 /* 093C */ lh     $t8, 0x0($v0)
 /* 0940 */ bnez   $t8, .L95C
 /* 0944 */ nop
-/* 0948 */ lw     $t9, GOT_func_80018A00($gp)
+/* 0948 */ lw     $t9, GOT_modelFreeInstance($gp)
 /* 094C */ jalr   $t9
 /* 0950 */ nop
 /* 0954 */ lw     $gp, 0x28($sp)
 /* 0958 */ sw     $zero, 0x0($s0)
 .L95C:
-/* 095C */ lw     $t9, GOT_func_80031080($gp)
+/* 095C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0960 */ lw     $a0, 0x38($sp)
 /* 0964 */ addiu  $a1, $zero, 0x2
 /* 0968 */ jalr   $t9
@@ -903,7 +903,7 @@ glabel Trigger_func_9B4
 .LB44:
 /* 0B44 */ addiu  $v0, $zero, 0x81
 .LB48:
-/* 0B48 */ lw     $t9, GOT_func_80031864($gp)
+/* 0B48 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0B4C */ lui    $a1, 0x45BB
 /* 0B50 */ ori    $a1, $a1, 0x8000
 /* 0B54 */ or     $a2, $zero, $zero
@@ -915,7 +915,7 @@ glabel Trigger_func_9B4
 /* 0B6C */ lw     $gp, 0x30($sp)
 /* 0B70 */ lw     $v0, 0x50($sp)
 /* 0B74 */ lui    $a1, 0x45BB
-/* 0B78 */ lw     $t9, GOT_func_80031864($gp)
+/* 0B78 */ lw     $t9, GOT_objSendMessageInRange($gp)
 /* 0B7C */ ori    $a1, $a1, 0x8000
 /* 0B80 */ addiu  $a0, $zero, 0x4CA
 /* 0B84 */ or     $a2, $zero, $zero
@@ -927,7 +927,7 @@ glabel Trigger_func_9B4
 /* 0B9C */ b      .L16DC
 /* 0BA0 */ addiu  $s4, $s4, 0x1
 .LBA4:
-/* 0BA4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0BA4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BA8 */ jalr   $t9
 /* 0BAC */ nop
 /* 0BB0 */ lw     $gp, 0x30($sp)
@@ -944,7 +944,7 @@ glabel Trigger_func_9B4
 /* 0BDC */ b      .L16DC
 /* 0BE0 */ addiu  $s4, $s4, 0x1
 .LBE4:
-/* 0BE4 */ lw     $t9, GOT_func_80023914($gp)
+/* 0BE4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0BE8 */ jalr   $t9
 /* 0BEC */ nop
 /* 0BF0 */ lw     $gp, 0x30($sp)
@@ -961,7 +961,7 @@ glabel Trigger_func_9B4
 /* 0C1C */ b      .L16DC
 /* 0C20 */ addiu  $s4, $s4, 0x1
 .LC24:
-/* 0C24 */ lw     $t9, GOT_func_80023914($gp)
+/* 0C24 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0C28 */ jalr   $t9
 /* 0C2C */ nop
 /* 0C30 */ lw     $gp, 0x30($sp)
@@ -1100,7 +1100,7 @@ glabel Trigger_func_9B4
 /* 0E28 */ sb     $t8, 0x3($s0)
 /* 0E2C */ andi   $a0, $t8, 0xFF
 .LE30:
-/* 0E30 */ lw     $t9, GOT_func_80041C6C($gp)
+/* 0E30 */ lw     $t9, GOT_trackSetSky($gp)
 /* 0E34 */ jalr   $t9
 /* 0E38 */ nop
 /* 0E3C */ lbu    $t7, 0x3($s0)
@@ -1136,7 +1136,7 @@ glabel Trigger_func_9B4
 /* 0EA8 */ sb     $t2, 0x3($s0)
 /* 0EAC */ andi   $a0, $t2, 0xFF
 .LEB0:
-/* 0EB0 */ lw     $t9, GOT_func_80041CE4($gp)
+/* 0EB0 */ lw     $t9, GOT_trackSetStars($gp)
 /* 0EB4 */ jalr   $t9
 /* 0EB8 */ nop
 /* 0EBC */ lbu    $t3, 0x3($s0)
@@ -1181,7 +1181,7 @@ glabel Trigger_func_9B4
 /* 0F4C */ b      .L16DC
 /* 0F50 */ addiu  $s4, $s4, 0x1
 .LF54:
-/* 0F54 */ lw     $t9, GOT_func_8005CA5C($gp)
+/* 0F54 */ lw     $t9, GOT_footprintSetEnabled($gp)
 /* 0F58 */ lbu    $a0, 0x3($s0)
 /* 0F5C */ jalr   $t9
 /* 0F60 */ nop
@@ -1244,7 +1244,7 @@ glabel Trigger_func_9B4
 /* 102C */ or     $a0, $s1, $zero
 /* 1030 */ sll    $t9, $t7, 8
 /* 1034 */ or     $a2, $t8, $t9
-/* 1038 */ lw     $t9, GOT_func_80000860($gp)
+/* 1038 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 103C */ andi   $t0, $a2, 0xFFFF
 /* 1040 */ or     $a2, $t0, $zero
 /* 1044 */ lw     $a1, 0x7C($sp)
@@ -1255,7 +1255,7 @@ glabel Trigger_func_9B4
 .L1058:
 /* 1058 */ lbu    $t2, 0x2($s0)
 /* 105C */ lbu    $t1, 0x3($s0)
-/* 1060 */ lw     $t9, GOT_func_80000450($gp)
+/* 1060 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 1064 */ sll    $t3, $t2, 8
 /* 1068 */ lw     $t6, 0x84($sp)
 /* 106C */ sll    $a3, $s3, 24
@@ -1333,13 +1333,13 @@ glabel Trigger_func_9B4
 /* 1178 */ b      .L16D8
 /* 117C */ lw     $gp, 0x30($sp)
 .L1180:
-/* 1180 */ lw     $t9, GOT_func_80023914($gp)
+/* 1180 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 1184 */ jalr   $t9
 /* 1188 */ nop
 /* 118C */ lw     $gp, 0x30($sp)
 /* 1190 */ or     $a0, $v0, $zero
 /* 1194 */ lbu    $a1, 0x2($s0)
-/* 1198 */ lw     $t9, GOT_func_80023A18($gp)
+/* 1198 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 119C */ jalr   $t9
 /* 11A0 */ nop
 /* 11A4 */ b      .L16D8
@@ -1511,7 +1511,7 @@ glabel Trigger_func_9B4
 /* 140C */ lw     $gp, 0x30($sp)
 .L1410:
 /* 1410 */ lbu    $t5, 0x2($s0)
-/* 1414 */ lw     $t9, GOT_func_80014670($gp)
+/* 1414 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1418 */ lbu    $t4, 0x3($s0)
 /* 141C */ sll    $t3, $t5, 8
 /* 1420 */ addiu  $a0, $zero, 0x46E
@@ -1521,7 +1521,7 @@ glabel Trigger_func_9B4
 /* 1430 */ lw     $gp, 0x30($sp)
 .L1434:
 /* 1434 */ lbu    $t6, 0x2($s0)
-/* 1438 */ lw     $t9, GOT_func_80014670($gp)
+/* 1438 */ lw     $t9, GOT_bitTableSet($gp)
 /* 143C */ lbu    $t8, 0x3($s0)
 /* 1440 */ sll    $t2, $t6, 8
 /* 1444 */ addiu  $a0, $zero, 0x488
@@ -1541,7 +1541,7 @@ glabel Trigger_func_9B4
 /* 1478 */ lw     $gp, 0x30($sp)
 .L147C:
 /* 147C */ lbu    $t5, 0x2($s0)
-/* 1480 */ lw     $t9, GOT_func_80014670($gp)
+/* 1480 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1484 */ lbu    $t0, 0x3($s0)
 /* 1488 */ sll    $t4, $t5, 8
 /* 148C */ addiu  $a0, $zero, 0x4E2
@@ -1660,13 +1660,13 @@ glabel Trigger_func_9B4
 /* 1628 */ nop
 /* 162C */ lw     $gp, 0x30($sp)
 /* 1630 */ or     $a0, $v0, $zero
-/* 1634 */ lw     $t9, GOT_func_80022338($gp)
+/* 1634 */ lw     $t9, GOT_objDelete($gp)
 /* 1638 */ jalr   $t9
 /* 163C */ nop
 /* 1640 */ b      .L16D8
 /* 1644 */ lw     $gp, 0x30($sp)
 .L1648:
-/* 1648 */ lw     $t9, GOT_func_80031238($gp)
+/* 1648 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 164C */ or     $a1, $a3, $zero
 /* 1650 */ or     $a2, $zero, $zero
 /* 1654 */ jalr   $t9
@@ -1675,7 +1675,7 @@ glabel Trigger_func_9B4
 /* 1660 */ lw     $a3, 0x58($sp)
 /* 1664 */ bnez   $v0, .L1690
 /* 1668 */ or     $a1, $v0, $zero
-/* 166C */ lw     $t9, GOT_func_80031238($gp)
+/* 166C */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 1670 */ addiu  $a0, $zero, 0x33
 /* 1674 */ or     $a1, $a3, $zero
 /* 1678 */ or     $a2, $zero, $zero
@@ -1719,7 +1719,7 @@ glabel Trigger_func_9B4
 /* 1700 */ addiu  $a1, $zero, 0x1
 /* 1704 */ ori    $t7, $t2, 0x1
 /* 1708 */ sb     $t7, 0x0($v0)
-/* 170C */ lw     $t9, GOT_func_80014670($gp)
+/* 170C */ lw     $t9, GOT_bitTableSet($gp)
 /* 1710 */ jalr   $t9
 /* 1714 */ nop
 /* 1718 */ b      .L1734
@@ -1755,7 +1755,7 @@ glabel Trigger_func_1764
 /* 1778 */ sw     $gp, 0x18($sp)
 /* 177C */ sw     $a0, 0x30($sp)
 /* 1780 */ andi   $a2, $a0, 0xFFFF
-/* 1784 */ lw     $t9, GOT_func_800147EC($gp)
+/* 1784 */ lw     $t9, GOT_bitTableGet($gp)
 /* 1788 */ andi   $a0, $a2, 0x3FFF
 /* 178C */ srl    $t6, $a2, 14
 /* 1790 */ sh     $t6, 0x32($sp)
@@ -1780,7 +1780,7 @@ glabel Trigger_func_1764
 /* 17D4 */ nop
 /* 17D8 */ not    $a1, $v0
 .L17DC:
-/* 17DC */ lw     $t9, GOT_func_80014670($gp)
+/* 17DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 17E0 */ jalr   $t9
 /* 17E4 */ nop
 /* 17E8 */ lw     $gp, 0x18($sp)
@@ -1798,7 +1798,7 @@ glabel Trigger_func_17FC
 /* 1810 */ sw     $gp, 0x18($sp)
 /* 1814 */ sw     $a0, 0x30($sp)
 /* 1818 */ andi   $a2, $a0, 0xFFFF
-/* 181C */ lw     $t9, GOT_func_800147EC($gp)
+/* 181C */ lw     $t9, GOT_bitTableGet($gp)
 /* 1820 */ andi   $a0, $a2, 0x1FFF
 /* 1824 */ srl    $t6, $a2, 13
 /* 1828 */ sh     $t6, 0x32($sp)
@@ -1807,7 +1807,7 @@ glabel Trigger_func_17FC
 /* 1834 */ lw     $gp, 0x18($sp)
 /* 1838 */ lhu    $a2, 0x32($sp)
 /* 183C */ addiu  $t7, $zero, 0x1
-/* 1840 */ lw     $t9, GOT_func_80014670($gp)
+/* 1840 */ lw     $t9, GOT_bitTableSet($gp)
 /* 1844 */ sllv   $t8, $t7, $a2
 /* 1848 */ lw     $a0, 0x24($sp)
 /* 184C */ jalr   $t9
@@ -1829,7 +1829,7 @@ glabel Trigger_func_1868
 /* 1884 */ sw     $s0, 0x28($sp)
 /* 1888 */ sw     $a0, 0x38($sp)
 /* 188C */ andi   $a1, $a0, 0xFFFF
-/* 1890 */ lw     $t9, GOT_func_800213A0($gp)
+/* 1890 */ lw     $t9, GOT_mapSetupGetList($gp)
 /* 1894 */ addiu  $a0, $a1, 0x2
 /* 1898 */ jalr   $t9
 /* 189C */ nop
@@ -1846,7 +1846,7 @@ glabel Trigger_func_1868
 /* 18C4 */ nop
 /* 18C8 */ bnez   $v0, .L18FC
 /* 18CC */ lw     $gp, 0x30($sp)
-/* 18D0 */ lw     $t9, GOT_func_80012584($gp)
+/* 18D0 */ lw     $t9, GOT_assetQueueAsync($gp)
 /* 18D4 */ lw     $a3, 0x0($s0)
 /* 18D8 */ sw     $zero, 0x1C($sp)
 /* 18DC */ sw     $zero, 0x18($sp)
@@ -1880,7 +1880,7 @@ glabel Trigger_func_1920
 /* 193C */ sw     $s0, 0x18($sp)
 /* 1940 */ sw     $a0, 0x28($sp)
 /* 1944 */ andi   $a1, $a0, 0xFFFF
-/* 1948 */ lw     $t9, GOT_func_800213A0($gp)
+/* 1948 */ lw     $t9, GOT_mapSetupGetList($gp)
 /* 194C */ addiu  $a0, $a1, 0x2
 /* 1950 */ jalr   $t9
 /* 1954 */ nop
@@ -1898,7 +1898,7 @@ glabel Trigger_func_1920
 /* 1980 */ lw     $gp, 0x20($sp)
 /* 1984 */ beqz   $v0, .L199C
 /* 1988 */ or     $a0, $v0, $zero
-/* 198C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 198C */ lw     $t9, GOT_texFree($gp)
 /* 1990 */ jalr   $t9
 /* 1994 */ nop
 /* 1998 */ lw     $gp, 0x20($sp)
@@ -1929,7 +1929,7 @@ glabel Trigger_func_19C0
 /* 19EC */ addiu  $a0, $zero, 0x55
 /* 19F0 */ bnez   $t6, .L1A38
 /* 19F4 */ nop
-/* 19F8 */ lw     $t9, GOT_func_80017D2C($gp)
+/* 19F8 */ lw     $t9, GOT_modelLoadNow($gp)
 /* 19FC */ or     $a1, $zero, $zero
 /* 1A00 */ sw     $a2, 0x48($sp)
 /* 1A04 */ jalr   $t9
@@ -2064,7 +2064,7 @@ glabel Trigger_func_1AFC
 /* 1BF4 */ lw     $a0, 0x30($s0)
 /* 1BF8 */ beql   $a0, $zero, .L1C60
 /* 1BFC */ lwc1   $f0, 0x4($v0)
-/* 1C00 */ lw     $t9, GOT_func_80004588($gp)
+/* 1C00 */ lw     $t9, GOT_carrierFromWorld($gp)
 /* 1C04 */ lwc1   $f12, 0x18($s0)
 /* 1C08 */ lwc1   $f14, 0x1C($s0)
 /* 1C0C */ lw     $a2, 0x20($s0)
@@ -2280,7 +2280,7 @@ glabel Trigger_func_1EE0
 /* 1F08 */ lw     $t6, %lo(data_4)($t6)
 /* 1F0C */ bnez   $t6, .L1F4C
 /* 1F10 */ nop
-/* 1F14 */ lw     $t9, GOT_func_80017D2C($gp)
+/* 1F14 */ lw     $t9, GOT_modelLoadNow($gp)
 /* 1F18 */ addiu  $a0, $zero, 0x4E
 /* 1F1C */ or     $a1, $zero, $zero
 /* 1F20 */ jalr   $t9
@@ -3023,7 +3023,7 @@ glabel Trigger_func_29C0
 /* 2A04 */ sw     $s0, 0x18($sp)
 /* 2A08 */ sw     $a0, 0x50($sp)
 /* 2A0C */ sw     $a2, 0x58($sp)
-/* 2A10 */ lw     $t9, GOT_func_80021150($gp)
+/* 2A10 */ lw     $t9, GOT_objGetList($gp)
 /* 2A14 */ addiu  $a0, $sp, 0x40
 /* 2A18 */ addiu  $a1, $sp, 0x3C
 /* 2A1C */ jalr   $t9

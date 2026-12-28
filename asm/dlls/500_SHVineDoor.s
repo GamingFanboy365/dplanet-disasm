@@ -17,13 +17,13 @@ dll_header_end
 dll_got
 got_import sinCosF_A, 0x10
 got_import sinCosF_B, 0x14
-got_import func_80023914, 0x18
-got_import func_800162C8, 0x1C
+got_import objGetPlayer, 0x18
+got_import vec3fDistanceSquaredXZ, 0x1C
 got_import D_8008C958, 0x20
-got_import func_80024108, 0x24
-got_import func_800037D8, 0x28
-got_import func_800147EC, 0x2C
-got_import func_80014670, 0x30
+got_import objAdvanceAnim, 0x24
+got_import camGetActive, 0x28
+got_import bitTableGet, 0x2C
+got_import bitTableSet, 0x30
 dll_gp_relocs
     .word SHVineDoor_setup
     .word SHVineDoor_control
@@ -101,7 +101,7 @@ glabel SHVineDoor_control
 /* 00E0 */ sw     $gp, 0x18($sp)
 /* 00E4 */ sw     $s0, 0x14($sp)
 /* 00E8 */ sw     $a0, 0x30($sp)
-/* 00EC */ lw     $t9, GOT_func_80023914($gp)
+/* 00EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00F0 */ lw     $t6, 0x30($sp)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ lw     $s0, 0xB8($t6)
@@ -121,7 +121,7 @@ glabel SHVineDoor_control
 /* 0130 */ b      .L230
 /* 0134 */ nop
 .L138:
-/* 0138 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0138 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 013C */ lw     $a0, 0x30($sp)
 /* 0140 */ addiu  $a1, $a2, 0x18
 /* 0144 */ sw     $a3, 0x24($sp)
@@ -162,7 +162,7 @@ glabel SHVineDoor_control
 /* 01CC */ b      .L230
 /* 01D0 */ lw     $gp, 0x18($sp)
 .L1D4:
-/* 01D4 */ lw     $t9, GOT_func_800162C8($gp)
+/* 01D4 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 01D8 */ lw     $a0, 0x30($sp)
 /* 01DC */ addiu  $a1, $a2, 0x18
 /* 01E0 */ jalr   $t9
@@ -187,7 +187,7 @@ glabel SHVineDoor_control
 /* 0228 */ nop
 /* 022C */ sb     $t2, 0x11($s0)
 .L230:
-/* 0230 */ lw     $t9, GOT_func_80024108($gp)
+/* 0230 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0234 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0238 */ lw     $a0, 0x30($sp)
 /* 023C */ lw     $a1, 0x0($s0)
@@ -247,7 +247,7 @@ glabel SHVineDoor_func_2C0
 /* 02D0 */ sw     $ra, 0x1C($sp)
 /* 02D4 */ sw     $gp, 0x18($sp)
 /* 02D8 */ or     $a2, $a1, $zero
-/* 02DC */ lw     $t9, GOT_func_800037D8($gp)
+/* 02DC */ lw     $t9, GOT_camGetActive($gp)
 /* 02E0 */ sw     $a0, 0x20($sp)
 /* 02E4 */ sw     $a2, 0x24($sp)
 /* 02E8 */ jalr   $t9
@@ -273,14 +273,14 @@ glabel SHVineDoor_func_2C0
 /* 0338 */ addiu  $at, $zero, -0x1
 /* 033C */ beql   $a0, $at, .L3D4
 /* 0340 */ lw     $ra, 0x1C($sp)
-/* 0344 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0344 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0348 */ sw     $a2, 0x24($sp)
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ lw     $a2, 0x24($sp)
 /* 0358 */ lw     $gp, 0x18($sp)
 /* 035C */ lh     $t7, 0x1A($a2)
-/* 0360 */ lw     $t9, GOT_func_80014670($gp)
+/* 0360 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0364 */ lh     $a0, 0x1E($a2)
 /* 0368 */ xor    $a1, $v0, $t7
 /* 036C */ andi   $t8, $a1, 0xFF
@@ -293,7 +293,7 @@ glabel SHVineDoor_func_2C0
 /* 0384 */ addiu  $at, $zero, -0x1
 /* 0388 */ beql   $a0, $at, .L3D4
 /* 038C */ lw     $ra, 0x1C($sp)
-/* 0390 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0390 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0394 */ sw     $a2, 0x24($sp)
 /* 0398 */ jalr   $t9
 /* 039C */ nop
@@ -303,7 +303,7 @@ glabel SHVineDoor_func_2C0
 /* 03AC */ lh     $t0, 0x1C($a2)
 /* 03B0 */ lh     $a0, 0x20($a2)
 /* 03B4 */ xor    $a1, $t9, $t0
-/* 03B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03BC */ andi   $t1, $a1, 0xFF
 /* 03C0 */ or     $a1, $t1, $zero
 /* 03C4 */ jalr   $t9

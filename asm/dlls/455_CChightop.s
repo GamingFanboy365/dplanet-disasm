@@ -15,17 +15,17 @@ dll_export CChightop_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
-got_import func_80023D30, 0x14
+got_import objFindTexture, 0x10
+got_import objSetAnim, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
 got_import mathRnd, 0x20
-got_import func_80023914, 0x24
-got_import func_800328F0, 0x28
-got_import func_80032A08, 0x2C
+got_import objGetPlayer, 0x24
+got_import objLookUpdate, 0x28
+got_import objBlinkEyes, 0x2C
 got_import gDLL_animseq, 0x30
-got_import func_80024108, 0x34
-got_import func_80035000, 0x38
+got_import objAdvanceAnim, 0x34
+got_import objDrawModel, 0x38
 got_func   CChightop_control, 0x3C
 dll_gp_relocs
     .word CChightop_setup
@@ -82,7 +82,7 @@ glabel CChightop_control
 /* 0084 */ sw     $ra, 0x34($sp)
 /* 0088 */ sw     $gp, 0x30($sp)
 /* 008C */ sw     $s0, 0x28($sp)
-/* 0090 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0090 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0094 */ lw     $s0, 0xB8($s1)
 /* 0098 */ or     $a0, $s1, $zero
 /* 009C */ addiu  $a1, $zero, 0x5
@@ -91,7 +91,7 @@ glabel CChightop_control
 /* 00A8 */ lw     $gp, 0x30($sp)
 /* 00AC */ sw     $v0, 0x3C($sp)
 /* 00B0 */ or     $a0, $s1, $zero
-/* 00B4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00B4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00B8 */ addiu  $a1, $zero, 0x4
 /* 00BC */ or     $a2, $zero, $zero
 /* 00C0 */ jalr   $t9
@@ -128,7 +128,7 @@ glabel CChightop_control
 /* 0134 */ addiu  $a2, $zero, 0x0
 /* 0138 */ sw     $v0, 0x0($t8)
 /* 013C */ sb     $zero, 0x0($s0)
-/* 0140 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0140 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0144 */ or     $a3, $zero, $zero
 /* 0148 */ jalr   $t9
 /* 014C */ nop
@@ -154,7 +154,7 @@ glabel CChightop_control
 /* 0198 */ or     $a0, $s1, $zero
 /* 019C */ sw     $zero, 0x0($t3)
 /* 01A0 */ swc1   $f8, 0x28($s0)
-/* 01A4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 01A4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 01A8 */ addiu  $a1, $zero, 0x10
 /* 01AC */ addiu  $a2, $zero, 0x0
 /* 01B0 */ jalr   $t9
@@ -269,7 +269,7 @@ glabel CChightop_control
 /* 0350 */ bc1fl  .L5C0
 /* 0354 */ lbu    $t2, 0xAF($s1)
 /* 0358 */ sb     $t4, 0x0($s0)
-/* 035C */ lw     $t9, GOT_func_80023D30($gp)
+/* 035C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0360 */ addiu  $a1, $zero, 0x11
 /* 0364 */ addiu  $a2, $zero, 0x0
 /* 0368 */ jalr   $t9
@@ -306,7 +306,7 @@ glabel CChightop_control
 /* 03D8 */ bc1fl  .L418
 /* 03DC */ lb     $t0, 0x0($s0)
 /* 03E0 */ sb     $zero, 0x0($s0)
-/* 03E4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 03E4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 03E8 */ addiu  $a1, $zero, 0x10
 /* 03EC */ lui    $a2, 0x3F80
 /* 03F0 */ jalr   $t9
@@ -322,7 +322,7 @@ glabel CChightop_control
 .L418:
 /* 0418 */ beqz   $t0, .L448
 /* 041C */ nop
-/* 0420 */ lw     $t9, GOT_func_80023914($gp)
+/* 0420 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0424 */ jalr   $t9
 /* 0428 */ nop
 /* 042C */ lwc1   $f4, 0xC($v0)
@@ -333,7 +333,7 @@ glabel CChightop_control
 /* 0440 */ lwc1   $f8, 0x14($v0)
 /* 0444 */ swc1   $f8, 0xC($s0)
 .L448:
-/* 0448 */ lw     $t9, GOT_func_800328F0($gp)
+/* 0448 */ lw     $t9, GOT_objLookUpdate($gp)
 /* 044C */ or     $a0, $s1, $zero
 /* 0450 */ or     $a1, $s0, $zero
 /* 0454 */ jalr   $t9
@@ -341,7 +341,7 @@ glabel CChightop_control
 /* 045C */ lw     $gp, 0x30($sp)
 /* 0460 */ or     $a0, $s1, $zero
 /* 0464 */ or     $a1, $s0, $zero
-/* 0468 */ lw     $t9, GOT_func_80032A08($gp)
+/* 0468 */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 046C */ jalr   $t9
 /* 0470 */ nop
 /* 0474 */ lw     $gp, 0x30($sp)
@@ -404,7 +404,7 @@ glabel CChightop_control
 /* 0550 */ or     $a0, $s1, $zero
 /* 0554 */ sw     $v0, 0x0($t0)
 /* 0558 */ sb     $t1, 0x25($s0)
-/* 055C */ lw     $t9, GOT_func_80023D30($gp)
+/* 055C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0560 */ addiu  $a1, $zero, 0x12
 /* 0564 */ addiu  $a2, $zero, 0x0
 /* 0568 */ jalr   $t9
@@ -417,7 +417,7 @@ glabel CChightop_control
 /* 0584 */ swc1   $f6, 0x30($s0)
 /* 0588 */ swc1   $f4, 0x2C($s0)
 .L58C:
-/* 058C */ lw     $t9, GOT_func_800328F0($gp)
+/* 058C */ lw     $t9, GOT_objLookUpdate($gp)
 /* 0590 */ or     $a0, $s1, $zero
 /* 0594 */ or     $a1, $s0, $zero
 /* 0598 */ jalr   $t9
@@ -425,7 +425,7 @@ glabel CChightop_control
 /* 05A0 */ lw     $gp, 0x30($sp)
 /* 05A4 */ or     $a0, $s1, $zero
 /* 05A8 */ or     $a1, $s0, $zero
-/* 05AC */ lw     $t9, GOT_func_80032A08($gp)
+/* 05AC */ lw     $t9, GOT_objBlinkEyes($gp)
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
 /* 05B8 */ lw     $gp, 0x30($sp)
@@ -446,7 +446,7 @@ glabel CChightop_control
 /* 05EC */ nop
 /* 05F0 */ lw     $gp, 0x30($sp)
 .L5F4:
-/* 05F4 */ lw     $t9, GOT_func_80024108($gp)
+/* 05F4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 05F8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 05FC */ or     $a0, $s1, $zero
 /* 0600 */ lw     $a1, 0x2C($s0)
@@ -480,7 +480,7 @@ glabel CChightop_print
 /* 0654 */ lui    $at, 0x3F80
 /* 0658 */ beql   $t6, $zero, .L67C
 /* 065C */ lw     $ra, 0x24($sp)
-/* 0660 */ lw     $t9, GOT_func_80035000($gp)
+/* 0660 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0664 */ mtc1   $at, $f18
 /* 0668 */ sw     $t7, 0x10($sp)
 /* 066C */ jalr   $t9

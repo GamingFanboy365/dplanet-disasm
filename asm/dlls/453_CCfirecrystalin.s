@@ -15,9 +15,9 @@ dll_export CCfirecrystalin_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
+got_import objFindTexture, 0x10
 got_import D_8008C958, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 dll_gp_relocs
     .word CCfirecrystalin_control
     .word CCfirecrystalin_print
@@ -56,7 +56,7 @@ glabel CCfirecrystalin_control
 /* 0048 */ addiu  $sp, $sp, -0x30
 /* 004C */ sw     $ra, 0x1C($sp)
 /* 0050 */ sw     $gp, 0x18($sp)
-/* 0054 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0054 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0058 */ lw     $v1, 0x4C($a0)
 /* 005C */ sw     $a0, 0x30($sp)
 /* 0060 */ or     $a1, $zero, $zero
@@ -159,7 +159,7 @@ glabel CCfirecrystalin_print
 /* 01C4 */ lui    $at, 0x3F80
 /* 01C8 */ beql   $t6, $zero, .L1EC
 /* 01CC */ lw     $ra, 0x24($sp)
-/* 01D0 */ lw     $t9, GOT_func_80035000($gp)
+/* 01D0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 01D4 */ mtc1   $at, $f18
 /* 01D8 */ sw     $t7, 0x10($sp)
 /* 01DC */ jalr   $t9

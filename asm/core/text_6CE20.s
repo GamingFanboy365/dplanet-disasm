@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8006C220
+/* libultra audio: starts a voice with all values (parameter 13). */
+glabel n_alSynStartVoiceParams
     /* 6CE20 8006C220 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6CE24 8006C224 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6CE28 8006C228 AFA40020 */  sw         $a0, 0x20($sp)
@@ -17,7 +18,7 @@ glabel func_8006C220
     /* 6CE3C 8006C23C 8DCF0008 */  lw         $t7, 0x8($t6)
     /* 6CE40 8006C240 11E0003C */  beqz       $t7, .L8006C334
     /* 6CE44 8006C244 00000000 */   nop
-    /* 6CE48 8006C248 0C019145 */  jal        func_80064514
+    /* 6CE48 8006C248 0C019145 */  jal        __n_allocParam
     /* 6CE4C 8006C24C 00000000 */   nop
     /* 6CE50 8006C250 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 6CE54 8006C254 8FB8001C */  lw         $t8, 0x1C($sp)
@@ -65,7 +66,7 @@ glabel func_8006C220
     /* 6CEF8 8006C2F8 C7A6003C */  lwc1       $f6, 0x3C($sp)
     /* 6CEFC 8006C2FC 8FAB001C */  lw         $t3, 0x1C($sp)
     /* 6CF00 8006C300 E5660018 */  swc1       $f6, 0x18($t3)
-    /* 6CF04 8006C304 0C0191AA */  jal        func_800646A8
+    /* 6CF04 8006C304 0C0191AA */  jal        _n_timeToSamples
     /* 6CF08 8006C308 8FA40044 */   lw        $a0, 0x44($sp)
     /* 6CF0C 8006C30C 8FAC001C */  lw         $t4, 0x1C($sp)
     /* 6CF10 8006C310 AD82001C */  sw         $v0, 0x1C($t4)
@@ -75,7 +76,7 @@ glabel func_8006C220
     /* 6CF20 8006C320 8FAF0020 */  lw         $t7, 0x20($sp)
     /* 6CF24 8006C324 24050003 */  addiu      $a1, $zero, 0x3
     /* 6CF28 8006C328 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 6CF2C 8006C32C 0C01B459 */  jal        func_8006D164
+    /* 6CF2C 8006C32C 0C01B459 */  jal        n_alEnvmixerParam
     /* 6CF30 8006C330 8DE40008 */   lw        $a0, 0x8($t7)
   .L8006C334:
     /* 6CF34 8006C334 10000001 */  b          .L8006C33C
@@ -85,5 +86,5 @@ glabel func_8006C220
     /* 6CF40 8006C340 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6CF44 8006C344 03E00008 */  jr         $ra
     /* 6CF48 8006C348 00000000 */   nop
-endlabel func_8006C220
+endlabel n_alSynStartVoiceParams
     /* 6CF4C 8006C34C 00000000 */  nop

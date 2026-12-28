@@ -15,9 +15,9 @@ dll_export SB_ShipGunBroke_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_80035000, 0x18
+got_import objDrawModel, 0x18
 dll_gp_relocs
     .word SB_ShipGunBroke_control
     .word SB_ShipGunBroke_print
@@ -55,7 +55,7 @@ glabel SB_ShipGunBroke_control
 /* 0040 */ sw     $gp, 0x28($sp)
 /* 0044 */ or     $a1, $a0, $zero
 /* 0048 */ lw     $v0, 0x4C($a1)
-/* 004C */ lw     $t9, GOT_func_800147EC($gp)
+/* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ lw     $a3, 0xB8($a1)
 /* 0054 */ lh     $a0, 0x1E($v0)
 /* 0058 */ sw     $a1, 0x38($sp)
@@ -106,13 +106,13 @@ glabel SB_ShipGunBroke_print
 /* 00EC */ sw     $a2, 0x30($sp)
 /* 00F0 */ sw     $a3, 0x34($sp)
 /* 00F4 */ lw     $t6, 0x28($sp)
-/* 00F8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00FC */ lw     $v0, 0x4C($t6)
 /* 0100 */ jalr   $t9
 /* 0104 */ lh     $a0, 0x1E($v0)
 /* 0108 */ beqz   $v0, .L140
 /* 010C */ lw     $gp, 0x20($sp)
-/* 0110 */ lw     $t9, GOT_func_80035000($gp)
+/* 0110 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0114 */ lui    $at, 0x3F80
 /* 0118 */ mtc1   $at, $f4
 /* 011C */ lw     $t7, 0x38($sp)

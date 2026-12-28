@@ -30,30 +30,30 @@ dll_header_end
 
 dll_got
 got_import gDLL_objcollide, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80031238, 0x18
-got_import func_8001621C, 0x1C
+got_import objAddToGroup, 0x14
+got_import objFindNearestInGroup, 0x18
+got_import vec3fDistance, 0x1C
 got_import mtxfFromTransform, 0x20
 got_import mtxfFromInverseTransform, 0x24
 got_import mtxfTransformPoint, 0x28
 got_import sqrtf, 0x2C
 got_import D_8008C958, 0x30
 got_import arctan2f, 0x34
-got_import func_80035000, 0x38
-got_import func_80031080, 0x3C
+got_import objDrawModel, 0x38
+got_import objRemoveFromGroup, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import func_80023914, 0x44
-got_import func_80010D50, 0x48
+got_import objGetPlayer, 0x44
+got_import joyGetPressed, 0x48
 got_import func_80023984, 0x4C
 got_import gDLL_camcontrol, 0x50
-got_import func_80023994, 0x54
+got_import objUpdateMap, 0x54
 got_import func_80060B20, 0x58
 got_import sinCosF_A, 0x5C
 got_import D_8008C950, 0x60
 got_import joyClampStickX, 0x64
 got_import joyClampStickY, 0x68
-got_import func_80004C5C, 0x6C
-got_import func_800311E4, 0x70
+got_import curveEvalHermite, 0x6C
+got_import objGetGroup, 0x70
 got_import sinCosF_B, 0x74
 got_import gDLL_partfx, 0x78
 dll_gp_relocs
@@ -134,7 +134,7 @@ glabel BWLog_setup
 /* 00B4 */ lw     $gp, 0x28($sp)
 /* 00B8 */ addiu  $t2, $zero, 0x64
 /* 00BC */ sb     $t2, 0x254($s1)
-/* 00C0 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00C0 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00C4 */ or     $a0, $s0, $zero
 /* 00C8 */ addiu  $a1, $zero, 0xB
 /* 00CC */ jalr   $t9
@@ -201,7 +201,7 @@ glabel BWLog_control
 /* 01B0 */ sdc1   $f20, 0x20($sp)
 /* 01B4 */ or     $a1, $a0, $zero
 /* 01B8 */ lw     $at, GOT_ro($gp)
-/* 01BC */ lw     $t9, GOT_func_80031238($gp)
+/* 01BC */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 01C0 */ lw     $t6, 0xB8($a1)
 /* 01C4 */ lwc1   $f4, %lo(ro_1C)($at)
 /* 01C8 */ sw     $a1, 0x198($sp)
@@ -214,7 +214,7 @@ glabel BWLog_control
 /* 01E4 */ lw     $gp, 0x54($sp)
 /* 01E8 */ beqz   $v0, .L2BC
 /* 01EC */ sw     $v0, 0x338($a2)
-/* 01F0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 01F0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01F4 */ lw     $a0, 0x198($sp)
 /* 01F8 */ lw     $s0, 0x4C($v0)
 /* 01FC */ addiu  $a1, $v0, 0x18
@@ -658,7 +658,7 @@ glabel BWLog_print
 /* 0888 */ lui    $at, 0x3F80
 /* 088C */ beql   $t6, $zero, .L8B0
 /* 0890 */ lw     $ra, 0x24($sp)
-/* 0894 */ lw     $t9, GOT_func_80035000($gp)
+/* 0894 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0898 */ mtc1   $at, $f18
 /* 089C */ sw     $t7, 0x10($sp)
 /* 08A0 */ jalr   $t9
@@ -679,7 +679,7 @@ glabel BWLog_free
 /* 08CC */ sw     $ra, 0x1C($sp)
 /* 08D0 */ sw     $gp, 0x18($sp)
 /* 08D4 */ sw     $a1, 0x2C($sp)
-/* 08D8 */ lw     $t9, GOT_func_80031080($gp)
+/* 08D8 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 08DC */ lw     $t6, 0xB8($a0)
 /* 08E0 */ addiu  $a1, $zero, 0xB
 /* 08E4 */ jalr   $t9
@@ -734,7 +734,7 @@ glabel BWLog_func_950
 /* 0980 */ lw     $t7, 0x338($v0)
 /* 0984 */ beql   $t7, $zero, .L9D0
 /* 0988 */ or     $v0, $zero, $zero
-/* 098C */ lw     $t9, GOT_func_8001621C($gp)
+/* 098C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0990 */ addiu  $a0, $a3, 0x18
 /* 0994 */ addiu  $a1, $a2, 0x18
 /* 0998 */ jalr   $t9
@@ -768,7 +768,7 @@ glabel BWLog_func_9E0
 /* 09F4 */ or     $s0, $a0, $zero
 /* 09F8 */ sw     $ra, 0x2C($sp)
 /* 09FC */ sw     $gp, 0x28($sp)
-/* 0A00 */ lw     $t9, GOT_func_80023914($gp)
+/* 0A00 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0A04 */ jalr   $t9
 /* 0A08 */ nop
 /* 0A0C */ beqz   $v0, .LB10
@@ -877,7 +877,7 @@ glabel BWLog_func_B48
 /* 0B88 */ addiu  $at, $zero, 0x2
 /* 0B8C */ bnel   $t7, $at, .LC20
 /* 0B90 */ or     $v0, $zero, $zero
-/* 0B94 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0B94 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0B98 */ or     $a0, $zero, $zero
 /* 0B9C */ jalr   $t9
 /* 0BA0 */ nop
@@ -997,7 +997,7 @@ glabel BWLog_func_D18
 /* 0D28 */ sw     $ra, 0x1C($sp)
 /* 0D2C */ sw     $gp, 0x18($sp)
 /* 0D30 */ sw     $a1, 0x2C($sp)
-/* 0D34 */ lw     $t9, GOT_func_80023914($gp)
+/* 0D34 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0D38 */ sw     $a0, 0x28($sp)
 /* 0D3C */ jalr   $t9
 /* 0D40 */ nop
@@ -1032,7 +1032,7 @@ glabel BWLog_func_D18
 /* 0DB4 */ b      .LE14
 /* 0DB8 */ lw     $gp, 0x18($sp)
 .LDBC:
-/* 0DBC */ lw     $t9, GOT_func_80023994($gp)
+/* 0DBC */ lw     $t9, GOT_objUpdateMap($gp)
 /* 0DC0 */ sw     $a2, 0x24($sp)
 /* 0DC4 */ jalr   $t9
 /* 0DC8 */ nop
@@ -1624,7 +1624,7 @@ glabel BWLog_func_1600
 /* 1618 */ sw     $ra, 0x1C($sp)
 /* 161C */ sw     $gp, 0x18($sp)
 /* 1620 */ sw     $a0, 0x20($sp)
-/* 1624 */ lw     $t9, GOT_func_80010D50($gp)
+/* 1624 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 1628 */ or     $a0, $zero, $zero
 /* 162C */ jalr   $t9
 /* 1630 */ nop
@@ -1816,7 +1816,7 @@ glabel BWLog_func_1858
 /* 18E0 */ swc1   $f18, 0x2C8($a3)
 /* 18E4 */ lwc1   $f2, 0x2C8($a3)
 .L18E8:
-/* 18E8 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 18E8 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 18EC */ mfc1   $a1, $f2
 /* 18F0 */ or     $a2, $zero, $zero
 /* 18F4 */ jalr   $t9
@@ -2074,7 +2074,7 @@ glabel BWLog_func_1C18
 /* 1C94 */ addiu  $s0, $s0, 0x4
 /* 1C98 */ bnez   $at, .L1C84
 /* 1C9C */ sw     $zero, -0x4($v0)
-/* 1CA0 */ lw     $t9, GOT_func_800311E4($gp)
+/* 1CA0 */ lw     $t9, GOT_objGetGroup($gp)
 /* 1CA4 */ addiu  $a0, $zero, 0x16
 /* 1CA8 */ addiu  $a1, $sp, 0x11C
 /* 1CAC */ jalr   $t9

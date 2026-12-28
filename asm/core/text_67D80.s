@@ -24,7 +24,8 @@ glabel func_800671A0
     /* 67DAC 800671AC 00000000 */   nop
 endlabel func_800671A0
 
-glabel func_800671B0
+/* libultra audio: posts controller 10 (pan) for a channel. */
+glabel n_alSeqpSetChlPan
     /* 67DB0 800671B0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 67DB4 800671B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 67DB8 800671B8 AFA40028 */  sw         $a0, 0x28($sp)
@@ -44,7 +45,7 @@ glabel func_800671B0
     /* 67DF0 800671F0 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67DF4 800671F4 00003025 */  or         $a2, $zero, $zero
     /* 67DF8 800671F8 00003825 */  or         $a3, $zero, $zero
-    /* 67DFC 800671FC 0C01AE9C */  jal        func_8006BA70
+    /* 67DFC 800671FC 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67E00 80067200 24840048 */   addiu     $a0, $a0, 0x48
     /* 67E04 80067204 10000001 */  b          .L8006720C
     /* 67E08 80067208 00000000 */   nop
@@ -53,7 +54,7 @@ glabel func_800671B0
     /* 67E10 80067210 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 67E14 80067214 03E00008 */  jr         $ra
     /* 67E18 80067218 00000000 */   nop
-endlabel func_800671B0
+endlabel n_alSeqpSetChlPan
 
 glabel func_8006721C
     /* 67E1C 8006721C 27BDFFD8 */  addiu      $sp, $sp, -0x28
@@ -71,7 +72,7 @@ glabel func_8006721C
     /* 67E4C 8006724C 27A50018 */  addiu      $a1, $sp, 0x18
     /* 67E50 80067250 00003025 */  or         $a2, $zero, $zero
     /* 67E54 80067254 00003825 */  or         $a3, $zero, $zero
-    /* 67E58 80067258 0C01AE9C */  jal        func_8006BA70
+    /* 67E58 80067258 0C01AE9C */  jal        n_alEvtqPostEvent
     /* 67E5C 8006725C 24840048 */   addiu     $a0, $a0, 0x48
     /* 67E60 80067260 10000001 */  b          .L80067268
     /* 67E64 80067264 00000000 */   nop

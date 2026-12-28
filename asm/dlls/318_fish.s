@@ -15,24 +15,24 @@ dll_export fish_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80058B1C, 0x10
+got_import hitTrackHeightAbove, 0x10
 got_import sqrtf, 0x14
-got_import func_80023914, 0x18
-got_import func_800147EC, 0x1C
-got_import func_80025F40, 0x20
+got_import objGetPlayer, 0x18
+got_import bitTableGet, 0x1C
+got_import objGetHit, 0x20
 got_import D_8008C958, 0x24
-got_import func_80023D30, 0x28
-got_import func_80024D74, 0x2C
-got_import func_8001625C, 0x30
+got_import objSetAnim, 0x28
+got_import objSetBlendTime, 0x2C
+got_import vec3fDistanceSquared, 0x30
 got_import gDLL_partfx, 0x34
-got_import func_80024108, 0x38
-got_import func_80035000, 0x3C
+got_import objAdvanceAnim, 0x38
+got_import objDrawModel, 0x3C
 got_import vec3fRotate, 0x40
-got_import func_80059C40, 0x44
+got_import hitLinesMove, 0x44
 got_import mathRnd, 0x48
-got_import func_800240BC, 0x4C
+got_import objSetAnimProgress, 0x4C
 got_import gDLL_waterfx, 0x50
-got_import func_80014670, 0x54
+got_import bitTableSet, 0x54
 got_import func_800267A4, 0x58
 dll_gp_relocs
     .word fish_setup
@@ -162,7 +162,7 @@ glabel fish_func_84
 /* 017C */ addiu  $t1, $s0, 0x2C
 /* 0180 */ div.s  $f6, $f10, $f4
 /* 0184 */ swc1   $f6, 0x24($s0)
-/* 0188 */ lw     $t9, GOT_func_80058B1C($gp)
+/* 0188 */ lw     $t9, GOT_hitTrackHeightAbove($gp)
 /* 018C */ lw     $a3, 0x14($a0)
 /* 0190 */ lw     $a2, 0x10($a0)
 /* 0194 */ lw     $a1, 0xC($a0)
@@ -488,7 +488,7 @@ glabel fish_control
 /* 0648 */ sw     $ra, 0x2C($sp)
 /* 064C */ sw     $gp, 0x28($sp)
 /* 0650 */ sw     $s1, 0x24($sp)
-/* 0654 */ lw     $t9, GOT_func_80023914($gp)
+/* 0654 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0658 */ lw     $v1, 0x4C($s0)
 /* 065C */ lw     $s1, 0xB8($s0)
 /* 0660 */ jalr   $t9
@@ -513,7 +513,7 @@ glabel fish_control
 /* 06A8 */ lh     $t8, 0x46($t7)
 /* 06AC */ bne    $t8, $at, .L6F4
 /* 06B0 */ nop
-/* 06B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06B8 */ addiu  $a0, $zero, 0x2EA
 /* 06BC */ sw     $v1, 0x40($sp)
 /* 06C0 */ jalr   $t9
@@ -531,7 +531,7 @@ glabel fish_control
 /* 06EC */ b      .L730
 /* 06F0 */ sb     $t2, 0xAF($s0)
 .L6F4:
-/* 06F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 06F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 06F8 */ addiu  $a0, $zero, 0x3E1
 /* 06FC */ sw     $v1, 0x40($sp)
 /* 0700 */ jalr   $t9
@@ -548,7 +548,7 @@ glabel fish_control
 /* 0728 */ andi   $t6, $t5, 0xFFF7
 /* 072C */ sb     $t6, 0xAF($s0)
 .L730:
-/* 0730 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0730 */ lw     $t9, GOT_objGetHit($gp)
 /* 0734 */ or     $a0, $s0, $zero
 /* 0738 */ or     $a1, $zero, $zero
 /* 073C */ or     $a2, $zero, $zero
@@ -710,7 +710,7 @@ glabel fish_control
 /* 0984 */ lw     $gp, 0x28($sp)
 /* 0988 */ mtc1   $zero, $f0
 /* 098C */ or     $a0, $s0, $zero
-/* 0990 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0990 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0994 */ mfc1   $a2, $f0
 /* 0998 */ addiu  $a1, $zero, 0x2
 /* 099C */ jalr   $t9
@@ -718,7 +718,7 @@ glabel fish_control
 /* 09A4 */ lw     $gp, 0x28($sp)
 /* 09A8 */ or     $a0, $s0, $zero
 /* 09AC */ addiu  $a1, $zero, 0x1E
-/* 09B0 */ lw     $t9, GOT_func_80024D74($gp)
+/* 09B0 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 09B4 */ jalr   $t9
 /* 09B8 */ nop
 /* 09BC */ b      .LE74
@@ -777,7 +777,7 @@ glabel fish_control
 /* 0A80 */ lw     $gp, 0x28($sp)
 /* 0A84 */ mtc1   $zero, $f0
 /* 0A88 */ or     $a0, $s0, $zero
-/* 0A8C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A8C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A90 */ mfc1   $a2, $f0
 /* 0A94 */ or     $a1, $zero, $zero
 /* 0A98 */ jalr   $t9
@@ -785,7 +785,7 @@ glabel fish_control
 /* 0AA0 */ lw     $gp, 0x28($sp)
 /* 0AA4 */ or     $a0, $s0, $zero
 /* 0AA8 */ addiu  $a1, $zero, 0x1E
-/* 0AAC */ lw     $t9, GOT_func_80024D74($gp)
+/* 0AAC */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0AB0 */ jalr   $t9
 /* 0AB4 */ nop
 /* 0AB8 */ b      .LE74
@@ -831,14 +831,14 @@ glabel fish_control
 /* 0B50 */ lwc1   $f10, 0x14($s0)
 /* 0B54 */ swc1   $f0, 0x54($s1)
 /* 0B58 */ swc1   $f10, 0x60($s1)
-/* 0B5C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0B5C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0B60 */ sw     $v1, 0x40($sp)
 /* 0B64 */ jalr   $t9
 /* 0B68 */ nop
 /* 0B6C */ lw     $gp, 0x28($sp)
 /* 0B70 */ or     $a0, $s0, $zero
 /* 0B74 */ addiu  $a1, $zero, 0x1E
-/* 0B78 */ lw     $t9, GOT_func_80024D74($gp)
+/* 0B78 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0B7C */ jalr   $t9
 /* 0B80 */ nop
 /* 0B84 */ lw     $gp, 0x28($sp)
@@ -910,7 +910,7 @@ glabel fish_control
 /* 0C78 */ lw     $t0, 0x34($sp)
 /* 0C7C */ beqz   $t0, .LE74
 /* 0C80 */ nop
-/* 0C84 */ lw     $t9, GOT_func_8001625C($gp)
+/* 0C84 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0C88 */ addiu  $a0, $s0, 0x18
 /* 0C8C */ addiu  $a1, $t0, 0x18
 /* 0C90 */ jalr   $t9
@@ -1028,7 +1028,7 @@ glabel fish_control
 /* 0E38 */ lw     $gp, 0x28($sp)
 /* 0E3C */ mtc1   $zero, $f0
 /* 0E40 */ or     $a0, $s0, $zero
-/* 0E44 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0E44 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0E48 */ mfc1   $a2, $f0
 /* 0E4C */ or     $a1, $zero, $zero
 /* 0E50 */ jalr   $t9
@@ -1036,12 +1036,12 @@ glabel fish_control
 /* 0E58 */ lw     $gp, 0x28($sp)
 /* 0E5C */ or     $a0, $s0, $zero
 /* 0E60 */ addiu  $a1, $zero, 0x1E
-/* 0E64 */ lw     $t9, GOT_func_80024D74($gp)
+/* 0E64 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 0E68 */ jalr   $t9
 /* 0E6C */ nop
 /* 0E70 */ lw     $gp, 0x28($sp)
 .LE74:
-/* 0E74 */ lw     $t9, GOT_func_80024108($gp)
+/* 0E74 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0E78 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0E7C */ or     $a0, $s0, $zero
 /* 0E80 */ lw     $a1, 0x0($s1)
@@ -1081,7 +1081,7 @@ glabel fish_print
 /* 0EEC */ addiu  $at, $zero, -0x8000
 /* 0EF0 */ addu   $t9, $t8, $at
 /* 0EF4 */ sh     $t9, 0x0($a0)
-/* 0EF8 */ lw     $t9, GOT_func_80035000($gp)
+/* 0EF8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0EFC */ lui    $at, 0x3F80
 /* 0F00 */ mtc1   $at, $f4
 /* 0F04 */ lw     $t0, 0x38($sp)
@@ -1189,7 +1189,7 @@ glabel fish_func_F74
 /* 1068 */ swc1   $f4, 0x44($sp)
 /* 106C */ lwc1   $f6, 0x14($s0)
 /* 1070 */ sw     $t9, 0x20($sp)
-/* 1074 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1074 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1078 */ sw     $zero, 0x24($sp)
 /* 107C */ sw     $t8, 0x1C($sp)
 /* 1080 */ sw     $t7, 0x18($sp)
@@ -1517,7 +1517,7 @@ glabel fish_func_11C8
 /* 1534 */ swc1   $f10, 0x54($sp)
 /* 1538 */ lwc1   $f8, 0x14($s0)
 /* 153C */ sw     $t9, 0x20($sp)
-/* 1540 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1540 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1544 */ add.s  $f18, $f16, $f8
 /* 1548 */ sw     $a0, 0x38($sp)
 /* 154C */ sw     $zero, 0x24($sp)
@@ -1577,7 +1577,7 @@ glabel fish_func_11C8
 /* 1618 */ nop
 /* 161C */ bc1fl  .L1654
 /* 1620 */ div.s  $f8, $f0, $f2
-/* 1624 */ lw     $t9, GOT_func_800240BC($gp)
+/* 1624 */ lw     $t9, GOT_objSetAnimProgress($gp)
 /* 1628 */ mfc1   $a1, $f12
 /* 162C */ or     $a0, $s0, $zero
 /* 1630 */ jalr   $t9
@@ -1655,7 +1655,7 @@ glabel fish_func_11C8
 /* 1748 */ lwc1   $f18, 0x58($sp)
 /* 174C */ add.s  $f6, $f4, $f18
 /* 1750 */ swc1   $f6, 0x14($s0)
-/* 1754 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1754 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1758 */ sw     $zero, 0x24($sp)
 /* 175C */ sw     $t3, 0x20($sp)
 /* 1760 */ sw     $t2, 0x1C($sp)
@@ -2068,14 +2068,14 @@ glabel fish_func_1978
 /* 1D7C */ or     $a0, $s1, $zero
 /* 1D80 */ addiu  $a1, $zero, 0x3
 /* 1D84 */ swc1   $f6, 0x4($s0)
-/* 1D88 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1D88 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1D8C */ or     $a3, $zero, $zero
 /* 1D90 */ jalr   $t9
 /* 1D94 */ nop
 /* 1D98 */ lw     $gp, 0x38($sp)
 /* 1D9C */ or     $a0, $s1, $zero
 /* 1DA0 */ addiu  $a1, $zero, 0x1E
-/* 1DA4 */ lw     $t9, GOT_func_80024D74($gp)
+/* 1DA4 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 1DA8 */ jalr   $t9
 /* 1DAC */ nop
 /* 1DB0 */ lw     $gp, 0x38($sp)
@@ -2202,7 +2202,7 @@ glabel fish_func_1EF4
 /* 1F78 */ swc1   $f10, 0x34($sp)
 /* 1F7C */ swc1   $f2, 0x3C($sp)
 /* 1F80 */ sh     $zero, 0x4($s0)
-/* 1F84 */ lw     $t9, GOT_func_80023D30($gp)
+/* 1F84 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1F88 */ mfc1   $a2, $f2
 /* 1F8C */ sw     $v1, 0x44($sp)
 /* 1F90 */ jalr   $t9
@@ -2210,7 +2210,7 @@ glabel fish_func_1EF4
 /* 1F98 */ lw     $gp, 0x18($sp)
 /* 1F9C */ or     $a0, $s0, $zero
 /* 1FA0 */ addiu  $a1, $zero, 0x1E
-/* 1FA4 */ lw     $t9, GOT_func_80024D74($gp)
+/* 1FA4 */ lw     $t9, GOT_objSetBlendTime($gp)
 /* 1FA8 */ jalr   $t9
 /* 1FAC */ nop
 /* 1FB0 */ lw     $v1, 0x44($sp)
@@ -2339,7 +2339,7 @@ glabel fish_func_2150
 /* 2180 */ lh     $t8, 0x46($a2)
 /* 2184 */ bne    $t8, $at, .L21AC
 /* 2188 */ nop
-/* 218C */ lw     $t9, GOT_func_80014670($gp)
+/* 218C */ lw     $t9, GOT_bitTableSet($gp)
 /* 2190 */ addiu  $a0, $zero, 0x2B7
 /* 2194 */ addiu  $a1, $zero, 0x1
 /* 2198 */ jalr   $t9
@@ -2348,7 +2348,7 @@ glabel fish_func_2150
 /* 21A4 */ b      .L2204
 /* 21A8 */ lw     $a2, 0x30($sp)
 .L21AC:
-/* 21AC */ lw     $t9, GOT_func_80023914($gp)
+/* 21AC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 21B0 */ sw     $a2, 0x30($sp)
 /* 21B4 */ jalr   $t9
 /* 21B8 */ nop

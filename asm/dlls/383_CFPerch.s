@@ -15,10 +15,10 @@ dll_export CFPerch_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_animseq, 0x14
-got_import func_80035000, 0x18
-got_import func_80031700, 0x1C
+got_import objDrawModel, 0x18
+got_import objSendMessageToAll, 0x1C
 dll_gp_relocs
     .word CFPerch_setup
     .word CFPerch_control
@@ -68,7 +68,7 @@ glabel CFPerch_control
 /* 0068 */ lw     $t7, 0xDC($t6)
 /* 006C */ beql   $t7, $zero, .LB8
 /* 0070 */ lw     $t0, 0x20($sp)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ addiu  $a0, $zero, 0x50
 /* 007C */ jalr   $t9
 /* 0080 */ nop
@@ -111,7 +111,7 @@ glabel CFPerch_print
 /* 00F4 */ lui    $at, 0x3F80
 /* 00F8 */ beql   $t6, $zero, .L11C
 /* 00FC */ lw     $ra, 0x24($sp)
-/* 0100 */ lw     $t9, GOT_func_80035000($gp)
+/* 0100 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0104 */ mtc1   $at, $f18
 /* 0108 */ sw     $t7, 0x10($sp)
 /* 010C */ jalr   $t9
@@ -133,7 +133,7 @@ glabel CFPerch_free
 /* 013C */ sw     $gp, 0x20($sp)
 /* 0140 */ sw     $a1, 0x2C($sp)
 /* 0144 */ or     $a2, $a0, $zero
-/* 0148 */ lw     $t9, GOT_func_80031700($gp)
+/* 0148 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 014C */ lui    $a3, 0x4
 /* 0150 */ ori    $a3, $a3, 0x1
 /* 0154 */ addiu  $a0, $zero, 0x41
@@ -172,7 +172,7 @@ glabel CFPerch_func_19C
 /* 01B8 */ sw     $a1, 0x24($sp)
 /* 01BC */ sw     $a2, 0x28($sp)
 /* 01C0 */ sw     $a3, 0x2C($sp)
-/* 01C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C8 */ addiu  $a0, $zero, 0x4D
 /* 01CC */ jalr   $t9
 /* 01D0 */ nop

@@ -5,48 +5,48 @@
 dll_header 11, 1, 1
 dll_ctor   expgfx_ctor
 dll_dtor   expgfx_dtor
-dll_export expgfx_func_158  # 0
-dll_export expgfx_func_228  # 1
-dll_export expgfx_func_C18  # 2
-dll_export expgfx_func_CEC  # 3
-dll_export expgfx_func_ED4  # 4
+dll_export expgfxReset  # 0
+dll_export expgfxAdd  # 1
+dll_export expgfxUpdateAll  # 2
+dll_export expgfxClear  # 3
+dll_export expgfxFreeObject  # 4
 dll_export expgfx_func_1048  # 5
-dll_export expgfx_func_1080  # 6
+dll_export expgfxDraw  # 6
 dll_export expgfx_func_1EEC  # 7
 dll_export expgfx_func_1EF4  # 8
 dll_export expgfx_func_1F0C  # 9
-dll_export expgfx_func_1F44  # 10
+dll_export expgfxObjectOrder  # 10
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import mmFree, 0x18
-got_import func_8003DA40, 0x1C
+got_import texFree, 0x1C
 got_import osGetCount, 0x20
-got_import func_80023914, 0x24
+got_import objGetPlayer, 0x24
 got_import func_80000824, 0x28
 got_import D_8008C504, 0x2C
 got_import gDLL_partfx, 0x30
-got_func   expgfx_func_ED4, 0x34
-got_import func_8001F81C, 0x38
-got_import func_80003800, 0x3C
-got_import func_800412E4, 0x40
-got_import func_80041480, 0x44
+got_func   expgfxFreeObject, 0x34
+got_import lightGetAmbient, 0x38
+got_import camGetView, 0x3C
+got_import dlClearGeometryFlags, 0x40
+got_import dlSetEnvColour, 0x44
 got_import D_8008C958, 0x48
 got_import vec3fRotate, 0x4C
-got_import func_800049A4, 0x50
+got_import carrierSlotToWorld, 0x50
 got_import mathRnd, 0x54
 got_import D_80092A70, 0x58
 got_import D_80092A74, 0x5C
-got_import func_800032C4, 0x60
-got_import func_80041328, 0x64
-got_import func_80041210, 0x68
-got_import func_8003E18C, 0x6C
-got_import func_80041040, 0x70
-got_import func_80041118, 0x74
-got_import func_800418E8, 0x78
-got_import func_8001F848, 0x7C
+got_import camPushTransform, 0x60
+got_import dlSetPrimColour, 0x64
+got_import dlSetGeometryMode, 0x68
+got_import texSetup, 0x6C
+got_import dlSetCombine, 0x70
+got_import dlSetOtherMode, 0x74
+got_import dlTriangles, 0x78
+got_import lightSetPrimColour, 0x7C
 got_import func_8002394C, 0x80
 got_import sqrtf, 0x84
 got_import D_8008C950, 0x88
@@ -54,24 +54,24 @@ got_import func_8003CD7C, 0x8C
 dll_gp_relocs
     .word expgfx_ctor
     .word expgfx_dtor
-    .word expgfx_func_158
-    .word expgfx_func_228
-    .word expgfx_func_C18
-    .word expgfx_func_CEC
-    .word expgfx_func_ED4
+    .word expgfxReset
+    .word expgfxAdd
+    .word expgfxUpdateAll
+    .word expgfxClear
+    .word expgfxFreeObject
     .word expgfx_func_1048
-    .word expgfx_func_1080
+    .word expgfxDraw
     .word expgfx_func_1F0C
-    .word expgfx_func_1F44
-    .word expgfx_func_2060
-    .word expgfx_func_2254
-    .word expgfx_func_2298
-    .word expgfx_func_4684
-    .word expgfx_func_4A18
-    .word expgfx_func_4DCC
-    .word expgfx_func_4F2C
-    .word expgfx_func_5068
-    .word expgfx_func_52B4
+    .word expgfxObjectOrder
+    .word expgfxFindSource
+    .word expgfxFreeSource
+    .word expgfxUpdate
+    .word expgfxMoveFirst
+    .word expgfxAllocSlot
+    .word expgfxFreeAll
+    .word expgfxFree
+    .word expgfxFindTexture
+    .word expgfxAgeTextures
 dll_data_relocs
 dll_got_end
 
@@ -148,7 +148,7 @@ glabel expgfx_dtor
 /* 00FC */ sw     $s0, 0x18($sp)
 /* 0100 */ sw     $a0, 0x28($sp)
 /* 0104 */ lw     $t9, GOT_text($gp)
-/* 0108 */ addiu  $t9, $t9, %lo(expgfx_func_4DCC)
+/* 0108 */ addiu  $t9, $t9, %lo(expgfxFreeAll)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ lw     $gp, 0x20($sp)
@@ -170,8 +170,9 @@ glabel expgfx_dtor
 /* 0150 */ jr     $ra
 /* 0154 */ addiu  $sp, $sp, 0x28
 
+# Clears the 30 particle groups and the texture list.
 # export 0
-glabel expgfx_func_158
+glabel expgfxReset
 /* 0158 */ lui    $gp, 0x0
 /* 015C */ ori    $gp, $gp, 0x0
 /* 0160 */ nop
@@ -181,7 +182,7 @@ glabel expgfx_func_158
 /* 0170 */ sw     $s1, 0x1C($sp)
 /* 0174 */ sw     $s0, 0x18($sp)
 /* 0178 */ lw     $t9, GOT_text($gp)
-/* 017C */ addiu  $t9, $t9, %lo(expgfx_func_4DCC)
+/* 017C */ addiu  $t9, $t9, %lo(expgfxFreeAll)
 /* 0180 */ jalr   $t9
 /* 0184 */ nop
 /* 0188 */ lw     $gp, 0x20($sp)
@@ -211,7 +212,7 @@ glabel expgfx_func_158
 /* 01E0 */ lw     $a0, 0x0($s0)
 /* 01E4 */ beql   $a0, $zero, .L200
 /* 01E8 */ addiu  $s0, $s0, 0x10
-/* 01EC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 01EC */ lw     $t9, GOT_texFree($gp)
 /* 01F0 */ jalr   $t9
 /* 01F4 */ nop
 /* 01F8 */ lw     $gp, 0x20($sp)
@@ -228,8 +229,9 @@ glabel expgfx_func_158
 /* 0220 */ jr     $ra
 /* 0224 */ addiu  $sp, $sp, 0x28
 
+# Adds one particle from a settings record.
 # export 1
-glabel expgfx_func_228
+glabel expgfxAdd
 /* 0228 */ lui    $gp, 0x0
 /* 022C */ ori    $gp, $gp, 0x0
 /* 0230 */ nop
@@ -251,7 +253,7 @@ glabel expgfx_func_228
 /* 0270 */ lw     $t9, GOT_text($gp)
 /* 0274 */ lbu    $a2, 0x5E($s0)
 /* 0278 */ addiu  $a0, $sp, 0x76
-/* 027C */ addiu  $t9, $t9, %lo(expgfx_func_4A18)
+/* 027C */ addiu  $t9, $t9, %lo(expgfxAllocSlot)
 /* 0280 */ addiu  $a1, $sp, 0x74
 /* 0284 */ lw     $a3, 0x84($sp)
 /* 0288 */ jalr   $t9
@@ -330,7 +332,7 @@ glabel expgfx_func_228
 /* 0398 */ sb     $t4, 0x8B($a3)
 /* 039C */ sw     $t0, 0x80($a3)
 /* 03A0 */ lh     $a0, 0x42($s0)
-/* 03A4 */ addiu  $t9, $t9, %lo(expgfx_func_5068)
+/* 03A4 */ addiu  $t9, $t9, %lo(expgfxFindTexture)
 /* 03A8 */ jalr   $t9
 /* 03AC */ sw     $a3, 0x7C($sp)
 /* 03B0 */ lw     $gp, 0x20($sp)
@@ -340,7 +342,7 @@ glabel expgfx_func_228
 /* 03C0 */ lw     $t9, GOT_text($gp)
 /* 03C4 */ lh     $a0, 0x76($sp)
 /* 03C8 */ lh     $a1, 0x74($sp)
-/* 03CC */ addiu  $t9, $t9, %lo(expgfx_func_4F2C)
+/* 03CC */ addiu  $t9, $t9, %lo(expgfxFree)
 /* 03D0 */ jalr   $t9
 /* 03D4 */ addiu  $a2, $zero, 0x1
 /* 03D8 */ lw     $gp, 0x20($sp)
@@ -424,7 +426,7 @@ glabel expgfx_func_228
 /* 04F8 */ lw     $t9, GOT_text($gp)
 /* 04FC */ sw     $a1, 0x60($sp)
 /* 0500 */ sw     $a3, 0x7C($sp)
-/* 0504 */ addiu  $t9, $t9, %lo(expgfx_func_2060)
+/* 0504 */ addiu  $t9, $t9, %lo(expgfxFindSource)
 /* 0508 */ jalr   $t9
 /* 050C */ nop
 /* 0510 */ addiu  $at, $zero, -0x1
@@ -659,7 +661,7 @@ glabel expgfx_func_228
 /* 0868 */ andi   $t6, $v0, 0x10
 /* 086C */ beql   $t6, $zero, .LAB4
 /* 0870 */ lw     $t4, 0x50($sp)
-/* 0874 */ lw     $t9, GOT_func_80023914($gp)
+/* 0874 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0878 */ sw     $a1, 0x60($sp)
 /* 087C */ sw     $a3, 0x7C($sp)
 /* 0880 */ jalr   $t9
@@ -888,7 +890,7 @@ glabel expgfx_func_228
 /* 0BE0 */ lw     $t9, GOT_text($gp)
 /* 0BE4 */ or     $a0, $a3, $zero
 /* 0BE8 */ sw     $a3, 0x7C($sp)
-/* 0BEC */ addiu  $t9, $t9, %lo(expgfx_func_4684)
+/* 0BEC */ addiu  $t9, $t9, %lo(expgfxMoveFirst)
 /* 0BF0 */ jalr   $t9
 /* 0BF4 */ nop
 /* 0BF8 */ lw     $gp, 0x20($sp)
@@ -902,8 +904,9 @@ glabel expgfx_func_228
 /* 0C10 */ jr     $ra
 /* 0C14 */ nop
 
+# Moves all particles, unless the game is paused.
 # export 2
-glabel expgfx_func_C18
+glabel expgfxUpdateAll
 /* 0C18 */ lui    $gp, 0x0
 /* 0C1C */ ori    $gp, $gp, 0x0
 /* 0C20 */ nop
@@ -924,7 +927,7 @@ glabel expgfx_func_C18
 /* 0C5C */ lw     $t9, GOT_text($gp)
 /* 0C60 */ lw     $at, GOT_D_8008C504($gp)
 /* 0C64 */ addiu  $t6, $zero, 0x1
-/* 0C68 */ addiu  $t9, $t9, %lo(expgfx_func_2298)
+/* 0C68 */ addiu  $t9, $t9, %lo(expgfxUpdate)
 /* 0C6C */ lbu    $a0, 0x23($sp)
 /* 0C70 */ lw     $a1, 0x24($sp)
 /* 0C74 */ or     $a2, $zero, $zero
@@ -960,8 +963,9 @@ glabel expgfx_func_C18
 /* 0CE4 */ jr     $ra
 /* 0CE8 */ nop
 
+# Removes all particles.
 # export 3
-glabel expgfx_func_CEC
+glabel expgfxClear
 /* 0CEC */ lui    $gp, 0x0
 /* 0CF0 */ ori    $gp, $gp, 0x0
 /* 0CF4 */ nop
@@ -1023,7 +1027,7 @@ glabel expgfx_func_CEC
 .LDCC:
 /* 0DCC */ lw     $t9, GOT_text($gp)
 /* 0DD0 */ andi   $a0, $v0, 0xFF
-/* 0DD4 */ addiu  $t9, $t9, %lo(expgfx_func_2254)
+/* 0DD4 */ addiu  $t9, $t9, %lo(expgfxFreeSource)
 /* 0DD8 */ jalr   $t9
 /* 0DDC */ nop
 /* 0DE0 */ lw     $gp, 0x34($sp)
@@ -1067,7 +1071,7 @@ glabel expgfx_func_CEC
 /* 0E70 */ lw     $a0, 0x0($s0)
 /* 0E74 */ beql   $a0, $zero, .LE90
 /* 0E78 */ addiu  $s0, $s0, 0x10
-/* 0E7C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0E7C */ lw     $t9, GOT_texFree($gp)
 /* 0E80 */ jalr   $t9
 /* 0E84 */ nop
 /* 0E88 */ lw     $gp, 0x34($sp)
@@ -1091,8 +1095,9 @@ glabel expgfx_func_CEC
 /* 0ECC */ jr     $ra
 /* 0ED0 */ addiu  $sp, $sp, 0x70
 
+# Removes the particles of an object.
 # export 4
-glabel expgfx_func_ED4
+glabel expgfxFreeObject
 /* 0ED4 */ lui    $gp, 0x0
 /* 0ED8 */ ori    $gp, $gp, 0x0
 /* 0EDC */ nop
@@ -1151,7 +1156,7 @@ glabel expgfx_func_ED4
 /* 0FA8 */ lw     $t9, GOT_text($gp)
 /* 0FAC */ or     $a0, $s2, $zero
 /* 0FB0 */ or     $a1, $s0, $zero
-/* 0FB4 */ addiu  $t9, $t9, %lo(expgfx_func_4F2C)
+/* 0FB4 */ addiu  $t9, $t9, %lo(expgfxFree)
 /* 0FB8 */ jalr   $t9
 /* 0FBC */ or     $a2, $zero, $zero
 /* 0FC0 */ lw     $gp, 0x34($sp)
@@ -1201,7 +1206,7 @@ glabel expgfx_func_1048
 /* 1054 */ addiu  $sp, $sp, -0x20
 /* 1058 */ sw     $ra, 0x1C($sp)
 /* 105C */ sw     $gp, 0x18($sp)
-/* 1060 */ lw     $t9, GOT_expgfx_func_ED4($gp)
+/* 1060 */ lw     $t9, GOT_expgfxFreeObject($gp)
 /* 1064 */ jalr   $t9
 /* 1068 */ nop
 /* 106C */ lw     $gp, 0x18($sp)
@@ -1210,8 +1215,9 @@ glabel expgfx_func_1048
 /* 1078 */ jr     $ra
 /* 107C */ nop
 
+# Draws the particle groups of an object, or all.
 # export 6
-glabel expgfx_func_1080
+glabel expgfxDraw
 /* 1080 */ lui    $gp, 0x0
 /* 1084 */ ori    $gp, $gp, 0x0
 /* 1088 */ nop
@@ -1237,7 +1243,7 @@ glabel expgfx_func_1080
 /* 10D8 */ sw     $a0, 0x138($sp)
 /* 10DC */ sw     $a2, 0x140($sp)
 /* 10E0 */ sw     $a3, 0x144($sp)
-/* 10E4 */ lw     $t9, GOT_func_8001F81C($gp)
+/* 10E4 */ lw     $t9, GOT_lightGetAmbient($gp)
 /* 10E8 */ addiu  $a0, $sp, 0xCF
 /* 10EC */ addiu  $a1, $sp, 0xCE
 /* 10F0 */ jalr   $t9
@@ -1323,13 +1329,13 @@ glabel expgfx_func_1080
 /* 1214 */ mtc1   $at, $f24
 /* 1218 */ nop
 .L121C:
-/* 121C */ lw     $t9, GOT_func_80003800($gp)
+/* 121C */ lw     $t9, GOT_camGetView($gp)
 /* 1220 */ jalr   $t9
 /* 1224 */ nop
 /* 1228 */ lw     $gp, 0x74($sp)
 /* 122C */ or     $s6, $v0, $zero
 /* 1230 */ or     $a0, $s1, $zero
-/* 1234 */ lw     $t9, GOT_func_800412E4($gp)
+/* 1234 */ lw     $t9, GOT_dlClearGeometryFlags($gp)
 /* 1238 */ addiu  $a1, $zero, 0x400
 /* 123C */ jalr   $t9
 /* 1240 */ nop
@@ -1359,7 +1365,7 @@ glabel expgfx_func_1080
 /* 129C */ lw     $v0, 0x12C($sp)
 .L12A0:
 /* 12A0 */ lw     $t2, GOT_bss($gp)
-/* 12A4 */ lw     $t9, GOT_func_80041480($gp)
+/* 12A4 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 12A8 */ sll    $t1, $v0, 2
 /* 12AC */ addiu  $t0, $zero, 0xFF
 /* 12B0 */ addiu  $t2, $t2, %lo(bss_0)
@@ -1768,7 +1774,7 @@ glabel expgfx_func_1080
 /* 1868 */ lwc1   $f10, 0x54($s0)
 /* 186C */ beqz   $s4, .L188C
 /* 1870 */ swc1   $f10, 0xF4($sp)
-/* 1874 */ lw     $t9, GOT_func_800049A4($gp)
+/* 1874 */ lw     $t9, GOT_carrierSlotToWorld($gp)
 /* 1878 */ addiu  $a0, $s0, 0x4C
 /* 187C */ addiu  $a1, $sp, 0xEC
 /* 1880 */ jalr   $t9
@@ -1919,7 +1925,7 @@ glabel expgfx_func_1080
 /* 1A8C */ neg.s  $f18, $f16
 /* 1A90 */ swc1   $f18, 0xF4($sp)
 .L1A94:
-/* 1A94 */ lw     $t9, GOT_func_800032C4($gp)
+/* 1A94 */ lw     $t9, GOT_camPushTransform($gp)
 /* 1A98 */ lw     $a1, 0x140($sp)
 /* 1A9C */ swc1   $f8, 0x10($sp)
 /* 1AA0 */ jalr   $t9
@@ -1943,7 +1949,7 @@ glabel expgfx_func_1080
 /* 1AE0 */ and    $t6, $v0, $at
 /* 1AE4 */ beqz   $t6, .L1B0C
 /* 1AE8 */ or     $v0, $t6, $zero
-/* 1AEC */ lw     $t9, GOT_func_80041328($gp)
+/* 1AEC */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1AF0 */ lbu    $a1, 0xCF($sp)
 /* 1AF4 */ lbu    $a2, 0xCE($sp)
 /* 1AF8 */ lbu    $a3, 0xCD($sp)
@@ -1954,7 +1960,7 @@ glabel expgfx_func_1080
 .L1B0C:
 /* 1B0C */ beqz   $v0, .L1B38
 /* 1B10 */ or     $a0, $s1, $zero
-/* 1B14 */ lw     $t9, GOT_func_80041328($gp)
+/* 1B14 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1B18 */ or     $a0, $s1, $zero
 /* 1B1C */ lbu    $a1, 0xCB($sp)
 /* 1B20 */ lbu    $a2, 0xC9($sp)
@@ -1964,7 +1970,7 @@ glabel expgfx_func_1080
 /* 1B30 */ b      .L1B54
 /* 1B34 */ lw     $gp, 0x74($sp)
 .L1B38:
-/* 1B38 */ lw     $t9, GOT_func_80041328($gp)
+/* 1B38 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 1B3C */ addiu  $a1, $zero, 0xFF
 /* 1B40 */ addiu  $a2, $zero, 0xFF
 /* 1B44 */ addiu  $a3, $zero, 0xFF
@@ -1978,14 +1984,14 @@ glabel expgfx_func_1080
 /* 1B60 */ lui    $t3, 0xD900
 /* 1B64 */ sw     $t3, 0x0($v0)
 /* 1B68 */ sw     $t7, 0x4($v0)
-/* 1B6C */ lw     $t9, GOT_func_80041210($gp)
+/* 1B6C */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 1B70 */ or     $a0, $s1, $zero
 /* 1B74 */ jalr   $t9
 /* 1B78 */ nop
 /* 1B7C */ lw     $gp, 0x74($sp)
 /* 1B80 */ or     $a0, $s1, $zero
 /* 1B84 */ lw     $a1, 0xD4($sp)
-/* 1B88 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 1B88 */ lw     $t9, GOT_texSetup($gp)
 /* 1B8C */ or     $a2, $zero, $zero
 /* 1B90 */ or     $a3, $zero, $zero
 /* 1B94 */ sw     $zero, 0x10($sp)
@@ -2007,7 +2013,7 @@ glabel expgfx_func_1080
 /* 1BD4 */ ori    $t0, $t0, 0x7E03
 /* 1BD8 */ sw     $t0, 0x0($v0)
 /* 1BDC */ sw     $t1, 0x4($v0)
-/* 1BE0 */ lw     $t9, GOT_func_80041040($gp)
+/* 1BE0 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 1BE4 */ or     $a0, $s1, $zero
 /* 1BE8 */ jalr   $t9
 /* 1BEC */ nop
@@ -2020,7 +2026,7 @@ glabel expgfx_func_1080
 /* 1C04 */ ori    $t2, $t2, 0xEA03
 /* 1C08 */ sw     $t2, 0x0($v0)
 /* 1C0C */ sw     $t4, 0x4($v0)
-/* 1C10 */ lw     $t9, GOT_func_80041040($gp)
+/* 1C10 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 1C14 */ or     $a0, $s1, $zero
 /* 1C18 */ jalr   $t9
 /* 1C1C */ nop
@@ -2037,7 +2043,7 @@ glabel expgfx_func_1080
 /* 1C44 */ ori    $t7, $t7, 0x4340
 /* 1C48 */ sw     $t7, 0x4($v0)
 /* 1C4C */ sw     $t3, 0x0($v0)
-/* 1C50 */ lw     $t9, GOT_func_80041118($gp)
+/* 1C50 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1C54 */ or     $a0, $s1, $zero
 /* 1C58 */ jalr   $t9
 /* 1C5C */ nop
@@ -2056,7 +2062,7 @@ glabel expgfx_func_1080
 /* 1C8C */ ori    $t0, $t0, 0xC80
 /* 1C90 */ sw     $t0, 0x0($v0)
 /* 1C94 */ sw     $t1, 0x4($v0)
-/* 1C98 */ lw     $t9, GOT_func_80041118($gp)
+/* 1C98 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1C9C */ or     $a0, $s1, $zero
 /* 1CA0 */ jalr   $t9
 /* 1CA4 */ nop
@@ -2068,7 +2074,7 @@ glabel expgfx_func_1080
 /* 1CB8 */ ori    $t4, $t4, 0x4B50
 /* 1CBC */ sw     $t4, 0x4($v0)
 /* 1CC0 */ sw     $t2, 0x0($v0)
-/* 1CC4 */ lw     $t9, GOT_func_80041118($gp)
+/* 1CC4 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1CC8 */ or     $a0, $s1, $zero
 /* 1CCC */ jalr   $t9
 /* 1CD0 */ nop
@@ -2084,7 +2090,7 @@ glabel expgfx_func_1080
 /* 1CF4 */ ori    $t6, $t6, 0x7E03
 /* 1CF8 */ sw     $t6, 0x0($v0)
 /* 1CFC */ sw     $t3, 0x4($v0)
-/* 1D00 */ lw     $t9, GOT_func_80041040($gp)
+/* 1D00 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 1D04 */ or     $a0, $s1, $zero
 /* 1D08 */ jalr   $t9
 /* 1D0C */ nop
@@ -2097,7 +2103,7 @@ glabel expgfx_func_1080
 /* 1D24 */ ori    $t7, $t7, 0xFE03
 /* 1D28 */ sw     $t7, 0x0($v0)
 /* 1D2C */ sw     $t9, 0x4($v0)
-/* 1D30 */ lw     $t9, GOT_func_80041040($gp)
+/* 1D30 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 1D34 */ or     $a0, $s1, $zero
 /* 1D38 */ jalr   $t9
 /* 1D3C */ nop
@@ -2114,7 +2120,7 @@ glabel expgfx_func_1080
 /* 1D64 */ ori    $t2, $t2, 0x4340
 /* 1D68 */ sw     $t2, 0x4($v0)
 /* 1D6C */ sw     $t1, 0x0($v0)
-/* 1D70 */ lw     $t9, GOT_func_80041118($gp)
+/* 1D70 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1D74 */ or     $a0, $s1, $zero
 /* 1D78 */ jalr   $t9
 /* 1D7C */ nop
@@ -2133,7 +2139,7 @@ glabel expgfx_func_1080
 /* 1DAC */ ori    $t6, $t6, 0x2C80
 /* 1DB0 */ sw     $t6, 0x0($v0)
 /* 1DB4 */ sw     $t3, 0x4($v0)
-/* 1DB8 */ lw     $t9, GOT_func_80041118($gp)
+/* 1DB8 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1DBC */ or     $a0, $s1, $zero
 /* 1DC0 */ jalr   $t9
 /* 1DC4 */ nop
@@ -2145,7 +2151,7 @@ glabel expgfx_func_1080
 /* 1DD8 */ ori    $t9, $t9, 0x4B50
 /* 1DDC */ sw     $t9, 0x4($v0)
 /* 1DE0 */ sw     $t7, 0x0($v0)
-/* 1DE4 */ lw     $t9, GOT_func_80041118($gp)
+/* 1DE4 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1DE8 */ or     $a0, $s1, $zero
 /* 1DEC */ jalr   $t9
 /* 1DF0 */ nop
@@ -2160,7 +2166,7 @@ glabel expgfx_func_1080
 /* 1E10 */ ori    $t0, $t0, 0x4008
 /* 1E14 */ sw     $t0, 0x0($v0)
 /* 1E18 */ sw     $t1, 0x4($v0)
-/* 1E1C */ lw     $t9, GOT_func_800418E8($gp)
+/* 1E1C */ lw     $t9, GOT_dlTriangles($gp)
 /* 1E20 */ lw     $a1, GOT_data($gp)
 /* 1E24 */ or     $a0, $s1, $zero
 /* 1E28 */ addiu  $a2, $zero, 0x2
@@ -2179,7 +2185,7 @@ glabel expgfx_func_1080
 /* 1E50 */ addiu  $v0, $v0, 0x1
 /* 1E54 */ bne    $v0, $at, .L121C
 /* 1E58 */ sw     $v0, 0x12C($sp)
-/* 1E5C */ lw     $t9, GOT_func_8001F848($gp)
+/* 1E5C */ lw     $t9, GOT_lightSetPrimColour($gp)
 /* 1E60 */ or     $a0, $s1, $zero
 /* 1E64 */ jalr   $t9
 /* 1E68 */ nop
@@ -2191,7 +2197,7 @@ glabel expgfx_func_1080
 /* 1E80 */ or     $v0, $zero, $zero
 /* 1E84 */ lw     $t9, GOT_text($gp)
 /* 1E88 */ or     $a0, $s1, $zero
-/* 1E8C */ addiu  $t9, $t9, %lo(expgfx_func_52B4)
+/* 1E8C */ addiu  $t9, $t9, %lo(expgfxAgeTextures)
 /* 1E90 */ jalr   $t9
 /* 1E94 */ nop
 /* 1E98 */ lw     $gp, 0x74($sp)
@@ -2239,7 +2245,7 @@ glabel expgfx_func_1F0C
 /* 1F18 */ addiu  $sp, $sp, -0x20
 /* 1F1C */ sw     $ra, 0x1C($sp)
 /* 1F20 */ sw     $gp, 0x18($sp)
-/* 1F24 */ lw     $t9, GOT_expgfx_func_ED4($gp)
+/* 1F24 */ lw     $t9, GOT_expgfxFreeObject($gp)
 /* 1F28 */ jalr   $t9
 /* 1F2C */ nop
 /* 1F30 */ lw     $gp, 0x18($sp)
@@ -2248,8 +2254,9 @@ glabel expgfx_func_1F0C
 /* 1F3C */ jr     $ra
 /* 1F40 */ nop
 
+# Does an object have particles that are drawn before (1), after (2) or both (3)?
 # export 10
-glabel expgfx_func_1F44
+glabel expgfxObjectOrder
 /* 1F44 */ lui    $gp, 0x0
 /* 1F48 */ ori    $gp, $gp, 0x0
 /* 1F4C */ nop
@@ -2329,7 +2336,8 @@ glabel expgfx_func_1F44
 /* 2058 */ jr     $ra
 /* 205C */ nop
 
-glabel expgfx_func_2060
+# Finds or adds the entry for texture and object that several particles share.
+glabel expgfxFindSource
 /* 2060 */ lui    $gp, 0x0
 /* 2064 */ ori    $gp, $gp, 0x0
 /* 2068 */ nop
@@ -2468,7 +2476,8 @@ glabel expgfx_func_2060
 /* 224C */ jr     $ra
 /* 2250 */ addiu  $sp, $sp, 0x8
 
-glabel expgfx_func_2254
+# Takes one user off such an entry.
+glabel expgfxFreeSource
 /* 2254 */ lui    $gp, 0x0
 /* 2258 */ ori    $gp, $gp, 0x0
 /* 225C */ nop
@@ -2488,7 +2497,8 @@ glabel expgfx_func_2254
 /* 2290 */ jr     $ra
 /* 2294 */ nop
 
-glabel expgfx_func_2298
+# Moves all particles: speed, pull, bounce, following, life time and end effects.
+glabel expgfxUpdate
 /* 2298 */ lui    $gp, 0x0
 /* 229C */ ori    $gp, $gp, 0x0
 /* 22A0 */ nop
@@ -2517,7 +2527,7 @@ glabel expgfx_func_2298
 /* 22FC */ sw     $a1, 0x154($sp)
 /* 2300 */ sw     $a2, 0x158($sp)
 /* 2304 */ lw     $t6, 0x154($sp)
-/* 2308 */ lw     $t9, GOT_func_80023914($gp)
+/* 2308 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 230C */ mov.s  $f20, $f28
 /* 2310 */ mtc1   $t6, $f4
 /* 2314 */ swc1   $f22, 0xF8($sp)
@@ -2532,7 +2542,7 @@ glabel expgfx_func_2298
 /* 2338 */ nop
 /* 233C */ lw     $gp, 0x6C($sp)
 /* 2340 */ sw     $v0, 0xA8($sp)
-/* 2344 */ lw     $t9, GOT_func_80003800($gp)
+/* 2344 */ lw     $t9, GOT_camGetView($gp)
 /* 2348 */ jalr   $t9
 /* 234C */ nop
 /* 2350 */ beqz   $v0, .L2370
@@ -2638,7 +2648,7 @@ glabel expgfx_func_2298
 /* 24C8 */ lw     $t9, GOT_text($gp)
 /* 24CC */ lh     $a0, 0x14E($sp)
 /* 24D0 */ lh     $a1, 0x14C($sp)
-/* 24D4 */ addiu  $t9, $t9, %lo(expgfx_func_4F2C)
+/* 24D4 */ addiu  $t9, $t9, %lo(expgfxFree)
 /* 24D8 */ jalr   $t9
 /* 24DC */ or     $a2, $zero, $zero
 /* 24E0 */ b      .L4604
@@ -3873,7 +3883,7 @@ glabel expgfx_func_2298
 /* 36C0 */ lw     $t9, GOT_text($gp)
 /* 36C4 */ swc1   $f0, 0xCC($sp)
 /* 36C8 */ swc1   $f2, 0xD0($sp)
-/* 36CC */ addiu  $t9, $t9, %lo(expgfx_func_5358)
+/* 36CC */ addiu  $t9, $t9, %lo(expgfxNormal)
 /* 36D0 */ swc1   $f12, 0xD4($sp)
 /* 36D4 */ addiu  $a0, $s1, 0x58
 /* 36D8 */ addiu  $a1, $sp, 0xD8
@@ -4910,7 +4920,8 @@ glabel expgfx_func_2298
 /* 467C */ jr     $ra
 /* 4680 */ addiu  $sp, $sp, 0x150
 
-glabel expgfx_func_4684
+# First step of a new particle: pull and speed limits.
+glabel expgfxMoveFirst
 /* 4684 */ lui    $gp, 0x0
 /* 4688 */ ori    $gp, $gp, 0x0
 /* 468C */ nop
@@ -5159,7 +5170,8 @@ glabel expgfx_func_4684
 /* 4A10 */ jr     $ra
 /* 4A14 */ addiu  $sp, $sp, 0x8
 
-glabel expgfx_func_4A18
+# Finds a group for the object and a free place among its 30.
+glabel expgfxAllocSlot
 /* 4A18 */ lui    $gp, 0x0
 /* 4A1C */ ori    $gp, $gp, 0x0
 /* 4A20 */ nop
@@ -5417,7 +5429,8 @@ glabel expgfx_func_4A18
 /* 4DC4 */ jr     $ra
 /* 4DC8 */ addiu  $sp, $sp, 0x8
 
-glabel expgfx_func_4DCC
+# Frees every particle without its end effect.
+glabel expgfxFreeAll
 /* 4DCC */ lui    $gp, 0x0
 /* 4DD0 */ ori    $gp, $gp, 0x0
 /* 4DD4 */ nop
@@ -5473,7 +5486,7 @@ glabel expgfx_func_4DCC
 .L4E94:
 /* 4E94 */ lw     $t9, GOT_text($gp)
 /* 4E98 */ andi   $a0, $v0, 0xFF
-/* 4E9C */ addiu  $t9, $t9, %lo(expgfx_func_2254)
+/* 4E9C */ addiu  $t9, $t9, %lo(expgfxFreeSource)
 /* 4EA0 */ jalr   $t9
 /* 4EA4 */ nop
 /* 4EA8 */ lw     $gp, 0x34($sp)
@@ -5511,7 +5524,8 @@ glabel expgfx_func_4DCC
 /* 4F24 */ jr     $ra
 /* 4F28 */ addiu  $sp, $sp, 0x68
 
-glabel expgfx_func_4F2C
+# Frees one particle.
+glabel expgfxFree
 /* 4F2C */ lui    $gp, 0x0
 /* 4F30 */ ori    $gp, $gp, 0x0
 /* 4F34 */ nop
@@ -5554,7 +5568,7 @@ glabel expgfx_func_4F2C
 /* 4FC8 */ addiu  $t2, $t1, -0x1
 /* 4FCC */ sb     $t2, 0x5($v0)
 /* 4FD0 */ lhu    $a0, 0x8A($v1)
-/* 4FD4 */ addiu  $t9, $t9, %lo(expgfx_func_2254)
+/* 4FD4 */ addiu  $t9, $t9, %lo(expgfxFreeSource)
 /* 4FD8 */ sw     $t0, 0x20($sp)
 /* 4FDC */ srl    $t3, $a0, 9
 /* 4FE0 */ andi   $a0, $t3, 0xFF
@@ -5595,7 +5609,8 @@ glabel expgfx_func_4F2C
 /* 5060 */ jr     $ra
 /* 5064 */ nop
 
-glabel expgfx_func_5068
+# Finds or loads a particle texture in a list of 8.
+glabel expgfxFindTexture
 /* 5068 */ lui    $gp, 0x0
 /* 506C */ ori    $gp, $gp, 0x0
 /* 5070 */ nop
@@ -5658,7 +5673,7 @@ glabel expgfx_func_5068
 /* 5144 */ lw     $a0, 0x0($a1)
 /* 5148 */ beql   $v0, $zero, .L516C
 /* 514C */ sw     $zero, 0x0($a1)
-/* 5150 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 5150 */ lw     $t9, GOT_texFree($gp)
 /* 5154 */ sw     $a1, 0x20($sp)
 /* 5158 */ jalr   $t9
 /* 515C */ nop
@@ -5716,7 +5731,7 @@ glabel expgfx_func_5068
 /* 5210 */ lw     $a0, 0x0($v1)
 /* 5214 */ beql   $a0, $zero, .L5240
 /* 5218 */ sw     $zero, 0x0($v1)
-/* 521C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 521C */ lw     $t9, GOT_texFree($gp)
 /* 5220 */ sw     $v1, 0x20($sp)
 /* 5224 */ sw     $a3, 0x28($sp)
 /* 5228 */ jalr   $t9
@@ -5758,7 +5773,8 @@ glabel expgfx_func_5068
 /* 52AC */ jr     $ra
 /* 52B0 */ nop
 
-glabel expgfx_func_52B4
+# Frees textures that were not used for 1000 frames.
+glabel expgfxAgeTextures
 /* 52B4 */ lui    $gp, 0x0
 /* 52B8 */ ori    $gp, $gp, 0x0
 /* 52BC */ nop
@@ -5786,7 +5802,7 @@ glabel expgfx_func_52B4
 /* 5310 */ sw     $zero, 0x8($s0)
 /* 5314 */ sw     $zero, 0x4($s0)
 /* 5318 */ sw     $zero, 0xC($s0)
-/* 531C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 531C */ lw     $t9, GOT_texFree($gp)
 /* 5320 */ lw     $a0, 0x0($s0)
 /* 5324 */ jalr   $t9
 /* 5328 */ nop
@@ -5804,7 +5820,8 @@ glabel expgfx_func_52B4
 /* 5350 */ jr     $ra
 /* 5354 */ addiu  $sp, $sp, 0x28
 
-glabel expgfx_func_5358
+# Normal of a triangle.
+glabel expgfxNormal
 /* 5358 */ addiu  $sp, $sp, -0x18
 /* 535C */ lwc1   $f2, 0x0($a0)
 /* 5360 */ lwc1   $f4, 0x0($a2)

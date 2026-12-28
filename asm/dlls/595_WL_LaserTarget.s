@@ -15,12 +15,12 @@ dll_export WL_LaserTarget_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
-got_import func_80023A18, 0x18
-got_import func_80014670, 0x1C
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
+got_import objSetModelNo, 0x18
+got_import bitTableSet, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80035000, 0x24
+got_import objDrawModel, 0x24
 dll_gp_relocs
     .word WL_LaserTarget_setup
     .word WL_LaserTarget_control
@@ -53,7 +53,7 @@ glabel WL_LaserTarget_setup
 /* 0038 */ sw     $a2, 0x30($sp)
 /* 003C */ lw     $t6, 0x28($sp)
 /* 0040 */ lw     $t7, 0x2C($sp)
-/* 0044 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0044 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0048 */ lw     $v1, 0xB8($t6)
 /* 004C */ lh     $a0, 0x1E($t7)
 /* 0050 */ jalr   $t9
@@ -80,7 +80,7 @@ glabel WL_LaserTarget_control
 /* 0098 */ sw     $gp, 0x20($sp)
 /* 009C */ sw     $s1, 0x1C($sp)
 /* 00A0 */ sw     $s0, 0x18($sp)
-/* 00A4 */ lw     $t9, GOT_func_80025F40($gp)
+/* 00A4 */ lw     $t9, GOT_objGetHit($gp)
 /* 00A8 */ lw     $s0, 0x4C($a0)
 /* 00AC */ lw     $s1, 0xB8($a0)
 /* 00B0 */ sw     $a0, 0x28($sp)
@@ -101,13 +101,13 @@ glabel WL_LaserTarget_control
 /* 00E8 */ lbu    $t8, 0x2($s1)
 /* 00EC */ beqz   $t8, .L1B0
 /* 00F0 */ nop
-/* 00F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00F8 */ lh     $a0, 0x1E($s0)
 /* 00FC */ jalr   $t9
 /* 0100 */ nop
 /* 0104 */ beqz   $v0, .L158
 /* 0108 */ lw     $gp, 0x20($sp)
-/* 010C */ lw     $t9, GOT_func_80023A18($gp)
+/* 010C */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0110 */ lw     $a0, 0x28($sp)
 /* 0114 */ or     $a1, $zero, $zero
 /* 0118 */ jalr   $t9
@@ -115,19 +115,19 @@ glabel WL_LaserTarget_control
 /* 0120 */ lw     $gp, 0x20($sp)
 /* 0124 */ lh     $a0, 0x1E($s0)
 /* 0128 */ or     $a1, $zero, $zero
-/* 012C */ lw     $t9, GOT_func_80014670($gp)
+/* 012C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0130 */ jalr   $t9
 /* 0134 */ nop
 /* 0138 */ lw     $gp, 0x20($sp)
 /* 013C */ lh     $a0, 0x20($s0)
 /* 0140 */ or     $a1, $zero, $zero
-/* 0144 */ lw     $t9, GOT_func_80014670($gp)
+/* 0144 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ b      .L1A0
 /* 0154 */ lw     $gp, 0x20($sp)
 .L158:
-/* 0158 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0158 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 015C */ lw     $a0, 0x28($sp)
 /* 0160 */ addiu  $a1, $zero, 0x1
 /* 0164 */ jalr   $t9
@@ -135,13 +135,13 @@ glabel WL_LaserTarget_control
 /* 016C */ lw     $gp, 0x20($sp)
 /* 0170 */ lh     $a0, 0x1E($s0)
 /* 0174 */ addiu  $a1, $zero, 0x1
-/* 0178 */ lw     $t9, GOT_func_80014670($gp)
+/* 0178 */ lw     $t9, GOT_bitTableSet($gp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lw     $gp, 0x20($sp)
 /* 0188 */ lh     $a0, 0x20($s0)
 /* 018C */ addiu  $a1, $zero, 0x1
-/* 0190 */ lw     $t9, GOT_func_80014670($gp)
+/* 0190 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $gp, 0x20($sp)
@@ -184,7 +184,7 @@ glabel WL_LaserTarget_print
 /* 0208 */ lui    $at, 0x3F80
 /* 020C */ beql   $t6, $zero, .L230
 /* 0210 */ lw     $ra, 0x24($sp)
-/* 0214 */ lw     $t9, GOT_func_80035000($gp)
+/* 0214 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0218 */ mtc1   $at, $f18
 /* 021C */ sw     $t7, 0x10($sp)
 /* 0220 */ jalr   $t9

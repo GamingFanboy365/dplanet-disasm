@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8006C350
+/* libultra audio: pan (parameter 12). */
+glabel n_alSynSetPan
     /* 6CF50 8006C350 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6CF54 8006C354 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6CF58 8006C358 AFA40020 */  sw         $a0, 0x20($sp)
@@ -15,7 +16,7 @@ glabel func_8006C350
     /* 6CF64 8006C364 8DCF0008 */  lw         $t7, 0x8($t6)
     /* 6CF68 8006C368 11E0001F */  beqz       $t7, .L8006C3E8
     /* 6CF6C 8006C36C 00000000 */   nop
-    /* 6CF70 8006C370 0C019145 */  jal        func_80064514
+    /* 6CF70 8006C370 0C019145 */  jal        __n_allocParam
     /* 6CF74 8006C374 00000000 */   nop
     /* 6CF78 8006C378 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 6CF7C 8006C37C 8FB8001C */  lw         $t8, 0x1C($sp)
@@ -44,7 +45,7 @@ glabel func_8006C350
     /* 6CFD4 8006C3D4 8FAA0020 */  lw         $t2, 0x20($sp)
     /* 6CFD8 8006C3D8 24050003 */  addiu      $a1, $zero, 0x3
     /* 6CFDC 8006C3DC 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 6CFE0 8006C3E0 0C01B459 */  jal        func_8006D164
+    /* 6CFE0 8006C3E0 0C01B459 */  jal        n_alEnvmixerParam
     /* 6CFE4 8006C3E4 8D440008 */   lw        $a0, 0x8($t2)
   .L8006C3E8:
     /* 6CFE8 8006C3E8 10000001 */  b          .L8006C3F0
@@ -54,9 +55,10 @@ glabel func_8006C350
     /* 6CFF4 8006C3F4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6CFF8 8006C3F8 03E00008 */  jr         $ra
     /* 6CFFC 8006C3FC 00000000 */   nop
-endlabel func_8006C350
+endlabel n_alSynSetPan
 
-glabel func_8006C400
+/* libultra audio: pitch (parameter 7). */
+glabel n_alSynSetPitch
     /* 6D000 8006C400 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6D004 8006C404 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6D008 8006C408 AFA40020 */  sw         $a0, 0x20($sp)
@@ -65,7 +67,7 @@ glabel func_8006C400
     /* 6D014 8006C414 8DCF0008 */  lw         $t7, 0x8($t6)
     /* 6D018 8006C418 11E0001F */  beqz       $t7, .L8006C498
     /* 6D01C 8006C41C 00000000 */   nop
-    /* 6D020 8006C420 0C019145 */  jal        func_80064514
+    /* 6D020 8006C420 0C019145 */  jal        __n_allocParam
     /* 6D024 8006C424 00000000 */   nop
     /* 6D028 8006C428 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 6D02C 8006C42C 8FB8001C */  lw         $t8, 0x1C($sp)
@@ -94,7 +96,7 @@ glabel func_8006C400
     /* 6D084 8006C484 8FA90020 */  lw         $t1, 0x20($sp)
     /* 6D088 8006C488 24050003 */  addiu      $a1, $zero, 0x3
     /* 6D08C 8006C48C 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 6D090 8006C490 0C01B459 */  jal        func_8006D164
+    /* 6D090 8006C490 0C01B459 */  jal        n_alEnvmixerParam
     /* 6D094 8006C494 8D240008 */   lw        $a0, 0x8($t1)
   .L8006C498:
     /* 6D098 8006C498 10000001 */  b          .L8006C4A0
@@ -104,9 +106,10 @@ glabel func_8006C400
     /* 6D0A4 8006C4A4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6D0A8 8006C4A8 03E00008 */  jr         $ra
     /* 6D0AC 8006C4AC 00000000 */   nop
-endlabel func_8006C400
+endlabel n_alSynSetPitch
 
-glabel func_8006C4B0
+/* libultra audio: effect share (parameter 16). */
+glabel n_alSynSetFXMix
     /* 6D0B0 8006C4B0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6D0B4 8006C4B4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6D0B8 8006C4B8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -115,7 +118,7 @@ glabel func_8006C4B0
     /* 6D0C4 8006C4C4 8DCF0008 */  lw         $t7, 0x8($t6)
     /* 6D0C8 8006C4C8 11E0001F */  beqz       $t7, .L8006C548
     /* 6D0CC 8006C4CC 00000000 */   nop
-    /* 6D0D0 8006C4D0 0C019145 */  jal        func_80064514
+    /* 6D0D0 8006C4D0 0C019145 */  jal        __n_allocParam
     /* 6D0D4 8006C4D4 00000000 */   nop
     /* 6D0D8 8006C4D8 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 6D0DC 8006C4DC 8FB8001C */  lw         $t8, 0x1C($sp)
@@ -144,7 +147,7 @@ glabel func_8006C4B0
     /* 6D134 8006C534 8FAA0020 */  lw         $t2, 0x20($sp)
     /* 6D138 8006C538 24050003 */  addiu      $a1, $zero, 0x3
     /* 6D13C 8006C53C 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 6D140 8006C540 0C01B459 */  jal        func_8006D164
+    /* 6D140 8006C540 0C01B459 */  jal        n_alEnvmixerParam
     /* 6D144 8006C544 8D440008 */   lw        $a0, 0x8($t2)
   .L8006C548:
     /* 6D148 8006C548 10000001 */  b          .L8006C550
@@ -154,9 +157,10 @@ glabel func_8006C4B0
     /* 6D154 8006C554 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6D158 8006C558 03E00008 */  jr         $ra
     /* 6D15C 8006C55C 00000000 */   nop
-endlabel func_8006C4B0
+endlabel n_alSynSetFXMix
 
-glabel func_8006C560
+/* libultra audio: stops a voice (parameter 15). */
+glabel n_alSynStopVoice
     /* 6D160 8006C560 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6D164 8006C564 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6D168 8006C568 AFA40020 */  sw         $a0, 0x20($sp)
@@ -164,7 +168,7 @@ glabel func_8006C560
     /* 6D170 8006C570 8DCF0008 */  lw         $t7, 0x8($t6)
     /* 6D174 8006C574 11E0001C */  beqz       $t7, .L8006C5E8
     /* 6D178 8006C578 00000000 */   nop
-    /* 6D17C 8006C57C 0C019145 */  jal        func_80064514
+    /* 6D17C 8006C57C 0C019145 */  jal        __n_allocParam
     /* 6D180 8006C580 00000000 */   nop
     /* 6D184 8006C584 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 6D188 8006C588 8FB8001C */  lw         $t8, 0x1C($sp)
@@ -190,7 +194,7 @@ glabel func_8006C560
     /* 6D1D4 8006C5D4 8FB90020 */  lw         $t9, 0x20($sp)
     /* 6D1D8 8006C5D8 24050003 */  addiu      $a1, $zero, 0x3
     /* 6D1DC 8006C5DC 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 6D1E0 8006C5E0 0C01B459 */  jal        func_8006D164
+    /* 6D1E0 8006C5E0 0C01B459 */  jal        n_alEnvmixerParam
     /* 6D1E4 8006C5E4 8F240008 */   lw        $a0, 0x8($t9)
   .L8006C5E8:
     /* 6D1E8 8006C5E8 10000001 */  b          .L8006C5F0
@@ -200,9 +204,10 @@ glabel func_8006C560
     /* 6D1F4 8006C5F4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6D1F8 8006C5F8 03E00008 */  jr         $ra
     /* 6D1FC 8006C5FC 00000000 */   nop
-endlabel func_8006C560
+endlabel n_alSynStopVoice
 
-glabel func_8006C600
+/* libultra audio: gives a hardware voice back. */
+glabel n_alSynFreeVoice
     /* 6D200 8006C600 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6D204 8006C604 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 6D208 8006C608 AFA40020 */  sw         $a0, 0x20($sp)
@@ -215,7 +220,7 @@ glabel func_8006C600
     /* 6D224 8006C624 8F280088 */  lw         $t0, 0x88($t9)
     /* 6D228 8006C628 1100001F */  beqz       $t0, .L8006C6A8
     /* 6D22C 8006C62C 00000000 */   nop
-    /* 6D230 8006C630 0C019145 */  jal        func_80064514
+    /* 6D230 8006C630 0C019145 */  jal        __n_allocParam
     /* 6D234 8006C634 00000000 */   nop
     /* 6D238 8006C638 AFA2001C */  sw         $v0, 0x1C($sp)
     /* 6D23C 8006C63C 8FA9001C */  lw         $t1, 0x1C($sp)
@@ -242,13 +247,13 @@ glabel func_8006C600
     /* 6D28C 8006C68C 8FAC0020 */  lw         $t4, 0x20($sp)
     /* 6D290 8006C690 24050003 */  addiu      $a1, $zero, 0x3
     /* 6D294 8006C694 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* 6D298 8006C698 0C01B459 */  jal        func_8006D164
+    /* 6D298 8006C698 0C01B459 */  jal        n_alEnvmixerParam
     /* 6D29C 8006C69C 8D840008 */   lw        $a0, 0x8($t4)
     /* 6D2A0 8006C6A0 10000004 */  b          .L8006C6B4
     /* 6D2A4 8006C6A4 00000000 */   nop
   .L8006C6A8:
     /* 6D2A8 8006C6A8 8FAD0020 */  lw         $t5, 0x20($sp)
-    /* 6D2AC 8006C6AC 0C019181 */  jal        func_80064604
+    /* 6D2AC 8006C6AC 0C019181 */  jal        __n_freePVoice
     /* 6D2B0 8006C6B0 8DA40008 */   lw        $a0, 0x8($t5)
   .L8006C6B4:
     /* 6D2B4 8006C6B4 8FAB0020 */  lw         $t3, 0x20($sp)
@@ -261,7 +266,7 @@ glabel func_8006C600
     /* 6D2C8 8006C6C8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 6D2CC 8006C6CC 03E00008 */  jr         $ra
     /* 6D2D0 8006C6D0 00000000 */   nop
-endlabel func_8006C600
+endlabel n_alSynFreeVoice
     /* 6D2D4 8006C6D4 00000000 */  nop
     /* 6D2D8 8006C6D8 00000000 */  nop
     /* 6D2DC 8006C6DC 00000000 */  nop

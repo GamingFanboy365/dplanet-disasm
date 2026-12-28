@@ -12,8 +12,8 @@ dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
-got_import func_8003DA40, 0x14
-got_import func_80037F9C, 0x18
+got_import texFree, 0x14
+got_import texDrawRects, 0x18
 dll_gp_relocs
     .word dll72_ctor
     .word dll72_dtor
@@ -79,7 +79,7 @@ glabel dll72_dtor
 /* 00C0 */ lw     $s0, GOT_data($gp)
 /* 00C4 */ addiu  $s0, $s0, %lo(data_0)
 .LC8:
-/* 00C8 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 00C8 */ lw     $t9, GOT_texFree($gp)
 /* 00CC */ lw     $a0, 0x0($s0)
 /* 00D0 */ jalr   $t9
 /* 00D4 */ nop
@@ -118,7 +118,7 @@ glabel dll72_func_114
 /* 0130 */ sw     $a2, 0x38($sp)
 /* 0134 */ addiu  $t9, $zero, 0xFF
 /* 0138 */ sw     $t9, 0x1C($sp)
-/* 013C */ lw     $t9, GOT_func_80037F9C($gp)
+/* 013C */ lw     $t9, GOT_texDrawRects($gp)
 /* 0140 */ lw     $a1, GOT_data($gp)
 /* 0144 */ addiu  $t6, $zero, 0xFF
 /* 0148 */ addiu  $t7, $zero, 0xFF

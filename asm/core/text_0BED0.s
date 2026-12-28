@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8000B2D0
+/* Sets up a priority heap in given buffers. */
+glabel heapInit
     /* BED0 8000B2D0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* BED4 8000B2D4 AFB00018 */  sw         $s0, 0x18($sp)
     /* BED8 8000B2D8 00808025 */  or         $s0, $a0, $zero
@@ -32,9 +33,10 @@ glabel func_8000B2D0
     /* BF28 8000B328 27BD0020 */  addiu      $sp, $sp, 0x20
     /* BF2C 8000B32C 03E00008 */  jr         $ra
     /* BF30 8000B330 00000000 */   nop
-endlabel func_8000B2D0
+endlabel heapInit
 
-glabel func_8000B334
+/* Allocates a priority heap. */
+glabel heapAlloc
     /* BF34 8000B334 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* BF38 8000B338 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BF3C 8000B33C AFA50024 */  sw         $a1, 0x24($sp)
@@ -71,7 +73,7 @@ glabel func_8000B334
     /* BFB8 8000B3B8 8FBF0014 */  lw         $ra, 0x14($sp)
     /* BFBC 8000B3BC 03E00008 */  jr         $ra
     /* BFC0 8000B3C0 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8000B334
+endlabel heapAlloc
 
 glabel func_8000B3C4
     /* BFC4 8000B3C4 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -84,7 +86,8 @@ glabel func_8000B3C4
     /* BFE0 8000B3E0 00000000 */   nop
 endlabel func_8000B3C4
 
-glabel func_8000B3E4
+/* Adds an item with a priority to a heap. */
+glabel heapInsert
     /* BFE4 8000B3E4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* BFE8 8000B3E8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* BFEC 8000B3EC AFA50024 */  sw         $a1, 0x24($sp)
@@ -152,15 +155,16 @@ glabel func_8000B3E4
     /* C0D8 8000B4D8 010A6025 */  or         $t4, $t0, $t2
     /* C0DC 8000B4DC A04C0000 */  sb         $t4, 0x0($v0)
     /* C0E0 8000B4E0 84E50000 */  lh         $a1, 0x0($a3)
-    /* C0E4 8000B4E4 0C002DB4 */  jal        func_8000B6D0
+    /* C0E4 8000B4E4 0C002DB4 */  jal        heapSiftUp
     /* C0E8 8000B4E8 8CE40008 */   lw        $a0, 0x8($a3)
     /* C0EC 8000B4EC 8FBF0014 */  lw         $ra, 0x14($sp)
     /* C0F0 8000B4F0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* C0F4 8000B4F4 03E00008 */  jr         $ra
     /* C0F8 8000B4F8 00000000 */   nop
-endlabel func_8000B3E4
+endlabel heapInsert
 
-glabel func_8000B4FC
+/* Copies out and removes the item with the highest priority. */
+glabel heapPop
     /* C0FC 8000B4FC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* C100 8000B500 AFBF0014 */  sw         $ra, 0x14($sp)
     /* C104 8000B504 00803825 */  or         $a3, $a0, $zero
@@ -211,16 +215,17 @@ glabel func_8000B4FC
     /* C1B8 8000B5B8 8CE40008 */  lw         $a0, 0x8($a3)
     /* C1BC 8000B5BC 2598FFFF */  addiu      $t8, $t4, -0x1
     /* C1C0 8000B5C0 A4F80000 */  sh         $t8, 0x0($a3)
-    /* C1C4 8000B5C4 0C002DE6 */  jal        func_8000B798
+    /* C1C4 8000B5C4 0C002DE6 */  jal        heapSiftDown
     /* C1C8 8000B5C8 84E50000 */   lh        $a1, 0x0($a3)
     /* C1CC 8000B5CC 8FA2001C */  lw         $v0, 0x1C($sp)
     /* C1D0 8000B5D0 8FBF0014 */  lw         $ra, 0x14($sp)
     /* C1D4 8000B5D4 27BD0028 */  addiu      $sp, $sp, 0x28
     /* C1D8 8000B5D8 03E00008 */  jr         $ra
     /* C1DC 8000B5DC 00000000 */   nop
-endlabel func_8000B4FC
+endlabel heapPop
 
-glabel func_8000B5E0
+/* Removes an item of a heap by its place. */
+glabel heapRemove
     /* C1E0 8000B5E0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* C1E4 8000B5E4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* C1E8 8000B5E8 AFA5001C */  sw         $a1, 0x1C($sp)
@@ -264,13 +269,13 @@ glabel func_8000B5E0
     /* C280 8000B680 25AEFFFF */  addiu      $t6, $t5, -0x1
     /* C284 8000B684 A4EE0000 */  sh         $t6, 0x0($a3)
     /* C288 8000B688 8FA6001C */  lw         $a2, 0x1C($sp)
-    /* C28C 8000B68C 0C002DE6 */  jal        func_8000B798
+    /* C28C 8000B68C 0C002DE6 */  jal        heapSiftDown
     /* C290 8000B690 84E50000 */   lh        $a1, 0x0($a3)
     /* C294 8000B694 8FBF0014 */  lw         $ra, 0x14($sp)
     /* C298 8000B698 27BD0018 */  addiu      $sp, $sp, 0x18
     /* C29C 8000B69C 03E00008 */  jr         $ra
     /* C2A0 8000B6A0 00000000 */   nop
-endlabel func_8000B5E0
+endlabel heapRemove
 
 glabel func_8000B6A4
     /* C2A4 8000B6A4 848E0002 */  lh         $t6, 0x2($a0)
@@ -289,7 +294,8 @@ glabel func_8000B6BC
     /* C2CC 8000B6CC 00000000 */   nop
 endlabel func_8000B6BC
 
-glabel func_8000B6D0
+/* Moves an entry of a heap up. */
+glabel heapSiftUp
     /* C2D0 8000B6D0 240BFF7F */  addiu      $t3, $zero, -0x81
     /* C2D4 8000B6D4 00054843 */  sra        $t1, $a1, 1
     /* C2D8 8000B6D8 00057040 */  sll        $t6, $a1, 1
@@ -342,9 +348,10 @@ glabel func_8000B6D0
     /* C38C 8000B78C A0670001 */  sb         $a3, 0x1($v1)
     /* C390 8000B790 03E00008 */  jr         $ra
     /* C394 8000B794 00000000 */   nop
-endlabel func_8000B6D0
+endlabel heapSiftUp
 
-glabel func_8000B798
+/* Moves an entry of a heap down. */
+glabel heapSiftDown
     /* C398 8000B798 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* C39C 8000B79C AFB1000C */  sw         $s1, 0xC($sp)
     /* C3A0 8000B7A0 2411FF7F */  addiu      $s1, $zero, -0x81
@@ -415,7 +422,7 @@ glabel func_8000B798
     /* C490 8000B890 8FB1000C */  lw         $s1, 0xC($sp)
     /* C494 8000B894 03E00008 */  jr         $ra
     /* C498 8000B898 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_8000B798
+endlabel heapSiftDown
 
 glabel func_8000B89C
     /* C49C 8000B89C AFA40000 */  sw         $a0, 0x0($sp)

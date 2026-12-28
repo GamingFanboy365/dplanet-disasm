@@ -5,63 +5,63 @@
 dll_header 10, 1, 1
 dll_ctor   subtitles_ctor
 dll_dtor   subtitles_dtor
-dll_export subtitles_func_2D0  # 0
+dll_export subtitlesSetOn  # 0
 dll_export subtitles_func_2F4  # 1
-dll_export subtitles_func_32C  # 2
-dll_export subtitles_func_368  # 3
-dll_export subtitles_func_448  # 4
-dll_export subtitles_func_4C0  # 5
-dll_export subtitles_func_578  # 6
+dll_export subtitlesSetPosition  # 2
+dll_export subtitlesStart  # 3
+dll_export subtitlesStop  # 4
+dll_export subtitlesUpdate  # 5
+dll_export subtitlesDraw  # 6
 dll_export subtitles_func_214C  # 7
 dll_export subtitles_func_21C0  # 8
 dll_export subtitles_func_2248  # 9
 dll_header_end
 
 dll_got
-got_import func_8000CB00, 0x10
-got_func   subtitles_func_32C, 0x14
+got_import fontLoad, 0x10
+got_func   subtitlesSetPosition, 0x14
 got_import func_8003CD7C, 0x18
 got_import fontUnload, 0x1C
-got_import func_8003DA40, 0x20
-got_func   subtitles_func_448, 0x24
+got_import texFree, 0x20
+got_func   subtitlesStop, 0x24
 got_import gDLL_gametext, 0x28
 got_import mmFree, 0x2C
-got_import func_80010C44, 0x30
-got_func   subtitles_func_2D0, 0x34
+got_import joyGetButtons, 0x30
+got_func   subtitlesSetOn, 0x34
 got_import D_8008C958, 0x38
-got_import func_8005D6C8, 0x3C
-got_import func_8000DB50, 0x40
-got_import func_80004A4C, 0x44
-got_import func_80037F9C, 0x48
+got_import viGetSize, 0x3C
+got_import fontSetWindowFont, 0x40
+got_import camGetBarHeight, 0x44
+got_import texDrawRects, 0x48
 got_import fontSetWindowCoords, 0x4C
-got_import func_8000CC8C, 0x50
+got_import fontSetWindowCursor, 0x50
 got_import fontSetWindowTextColour, 0x54
 got_import fontDrawText, 0x58
 got_import mathRnd, 0x5C
 got_import strlen, 0x60
-got_import func_8000D8C8, 0x64
+got_import fontGetTextWidth, 0x64
 dll_gp_relocs
     .word subtitles_ctor
     .word subtitles_dtor
-    .word subtitles_func_2D0
+    .word subtitlesSetOn
     .word subtitles_func_2F4
-    .word subtitles_func_32C
-    .word subtitles_func_368
-    .word subtitles_func_448
-    .word subtitles_func_4C0
-    .word subtitles_func_578
-    .word subtitles_func_8F4
-    .word subtitles_func_94C
-    .word subtitles_func_AA8
+    .word subtitlesSetPosition
+    .word subtitlesStart
+    .word subtitlesStop
+    .word subtitlesUpdate
+    .word subtitlesDraw
+    .word subtitlesCalcPosition
+    .word subtitlesFadeStart
+    .word subtitlesFadeChange
     .word subtitles_func_C64
-    .word subtitles_func_D9C
-    .word subtitles_func_10C8
-    .word subtitles_func_1164
-    .word subtitles_func_16A0
-    .word subtitles_func_1798
-    .word subtitles_func_1F44
-    .word subtitles_func_2000
-    .word subtitles_func_2118
+    .word subtitlesDrawWindow
+    .word subtitlesDrawPart
+    .word subtitlesDrawLine
+    .word subtitlesNextPart
+    .word subtitlesParse
+    .word subtitlesAddWord
+    .word subtitlesDecodeColour
+    .word subtitlesGetFrameTime
     .word subtitles_func_214C
     .word subtitles_func_21C0
     .word subtitles_func_2248
@@ -80,7 +80,7 @@ glabel subtitles_ctor
 /* 0018 */ sw     $a0, 0x20($sp)
 /* 001C */ lw     $at, GOT_bss($gp)
 /* 0020 */ addiu  $t6, $zero, 0x1
-/* 0024 */ lw     $t9, GOT_func_8000CB00($gp)
+/* 0024 */ lw     $t9, GOT_fontLoad($gp)
 /* 0028 */ sw     $t6, %lo(bss_0)($at)
 /* 002C */ lw     $at, GOT_bss($gp)
 /* 0030 */ addiu  $t7, $zero, 0x6
@@ -101,7 +101,7 @@ glabel subtitles_ctor
 /* 006C */ sw     $t8, 0x0($v0)
 /* 0070 */ sw     $t9, 0x4($v0)
 /* 0074 */ sw     $t0, 0x8($v0)
-/* 0078 */ lw     $t9, GOT_subtitles_func_32C($gp)
+/* 0078 */ lw     $t9, GOT_subtitlesSetPosition($gp)
 /* 007C */ lw     $at, GOT_data($gp)
 /* 0080 */ addiu  $a1, $zero, 0x1C
 /* 0084 */ jalr   $t9
@@ -221,7 +221,7 @@ glabel subtitles_dtor
 /* 0234 */ lw     $a0, 0xC8($s0)
 /* 0238 */ beql   $a0, $zero, .L254
 /* 023C */ lw     $a0, 0x188($s0)
-/* 0240 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0240 */ lw     $t9, GOT_texFree($gp)
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x28($sp)
@@ -229,7 +229,7 @@ glabel subtitles_dtor
 .L254:
 /* 0254 */ beql   $a0, $zero, .L270
 /* 0258 */ addiu  $s1, $s1, 0x18
-/* 025C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 025C */ lw     $t9, GOT_texFree($gp)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ lw     $gp, 0x28($sp)
@@ -241,13 +241,13 @@ glabel subtitles_dtor
 /* 027C */ bnel   $s3, $s4, .L230
 /* 0280 */ or     $s1, $zero, $zero
 /* 0284 */ lw     $s0, GOT_bss($gp)
-/* 0288 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0288 */ lw     $t9, GOT_texFree($gp)
 /* 028C */ addiu  $s0, $s0, %lo(bss_10)
 /* 0290 */ jalr   $t9
 /* 0294 */ lw     $a0, 0x0($s0)
 /* 0298 */ lw     $gp, 0x28($sp)
 /* 029C */ lw     $a0, 0xC($s0)
-/* 02A0 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 02A0 */ lw     $t9, GOT_texFree($gp)
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x28($sp)
@@ -260,8 +260,9 @@ glabel subtitles_dtor
 /* 02C8 */ jr     $ra
 /* 02CC */ addiu  $sp, $sp, 0x30
 
+# Setting SUBTITLES; returns the old value.
 # export 0
-glabel subtitles_func_2D0
+glabel subtitlesSetOn
 /* 02D0 */ lui    $gp, 0x0
 /* 02D4 */ ori    $gp, $gp, 0x0
 /* 02D8 */ nop
@@ -290,8 +291,9 @@ glabel subtitles_func_2F4
 /* 0324 */ jr     $ra
 /* 0328 */ nop
 
+# Height above the lower edge and a second value.
 # export 2
-glabel subtitles_func_32C
+glabel subtitlesSetPosition
 /* 032C */ lui    $gp, 0x0
 /* 0330 */ ori    $gp, $gp, 0x0
 /* 0334 */ nop
@@ -308,8 +310,9 @@ glabel subtitles_func_32C
 /* 0360 */ jr     $ra
 /* 0364 */ nop
 
+# Loads a text and starts to show it, or goes on with it if it is the same.
 # export 3
-glabel subtitles_func_368
+glabel subtitlesStart
 /* 0368 */ lui    $gp, 0x0
 /* 036C */ ori    $gp, $gp, 0x0
 /* 0370 */ nop
@@ -341,7 +344,7 @@ glabel subtitles_func_368
 /* 03D4 */ b      .L438
 /* 03D8 */ swc1   $f6, %lo(data_48)($at)
 .L3DC:
-/* 03DC */ lw     $t9, GOT_subtitles_func_448($gp)
+/* 03DC */ lw     $t9, GOT_subtitlesStop($gp)
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x18($sp)
@@ -371,8 +374,9 @@ glabel subtitles_func_368
 /* 0440 */ jr     $ra
 /* 0444 */ nop
 
+# Ends and frees the text.
 # export 4
-glabel subtitles_func_448
+glabel subtitlesStop
 /* 0448 */ lui    $gp, 0x0
 /* 044C */ ori    $gp, $gp, 0x0
 /* 0450 */ nop
@@ -405,8 +409,9 @@ glabel subtitles_func_448
 /* 04B8 */ jr     $ra
 /* 04BC */ addiu  $sp, $sp, 0x20
 
+# R button changes a setting while held.
 # export 5
-glabel subtitles_func_4C0
+glabel subtitlesUpdate
 /* 04C0 */ lui    $gp, 0x0
 /* 04C4 */ ori    $gp, $gp, 0x0
 /* 04C8 */ nop
@@ -417,14 +422,14 @@ glabel subtitles_func_4C0
 /* 04DC */ lbu    $t6, %lo(data_54)($t6)
 /* 04E0 */ bnez   $t6, .L530
 /* 04E4 */ nop
-/* 04E8 */ lw     $t9, GOT_func_80010C44($gp)
+/* 04E8 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 04EC */ or     $a0, $zero, $zero
 /* 04F0 */ jalr   $t9
 /* 04F4 */ nop
 /* 04F8 */ andi   $t7, $v0, 0x10
 /* 04FC */ beqz   $t7, .L568
 /* 0500 */ lw     $gp, 0x18($sp)
-/* 0504 */ lw     $t9, GOT_subtitles_func_2D0($gp)
+/* 0504 */ lw     $t9, GOT_subtitlesSetOn($gp)
 /* 0508 */ addiu  $a0, $zero, 0x1
 /* 050C */ jalr   $t9
 /* 0510 */ nop
@@ -436,14 +441,14 @@ glabel subtitles_func_4C0
 /* 0528 */ b      .L568
 /* 052C */ sb     $t8, %lo(data_54)($at)
 .L530:
-/* 0530 */ lw     $t9, GOT_func_80010C44($gp)
+/* 0530 */ lw     $t9, GOT_joyGetButtons($gp)
 /* 0534 */ or     $a0, $zero, $zero
 /* 0538 */ jalr   $t9
 /* 053C */ nop
 /* 0540 */ andi   $t9, $v0, 0x10
 /* 0544 */ bnez   $t9, .L568
 /* 0548 */ lw     $gp, 0x18($sp)
-/* 054C */ lw     $t9, GOT_subtitles_func_2D0($gp)
+/* 054C */ lw     $t9, GOT_subtitlesSetOn($gp)
 /* 0550 */ lw     $a0, GOT_bss($gp)
 /* 0554 */ jalr   $t9
 /* 0558 */ lbu    $a0, %lo(bss_7B2)($a0)
@@ -456,8 +461,9 @@ glabel subtitles_func_4C0
 /* 0570 */ jr     $ra
 /* 0574 */ nop
 
+# Per frame: times, movement and drawing of the lines.
 # export 6
-glabel subtitles_func_578
+glabel subtitlesDraw
 /* 0578 */ lui    $gp, 0x0
 /* 057C */ ori    $gp, $gp, 0x0
 /* 0580 */ nop
@@ -499,7 +505,7 @@ glabel subtitles_func_578
 /* 060C */ sw     $zero, 0x0($v0)
 .L610:
 /* 0610 */ lw     $t9, GOT_text($gp)
-/* 0614 */ addiu  $t9, $t9, %lo(subtitles_func_8F4)
+/* 0614 */ addiu  $t9, $t9, %lo(subtitlesCalcPosition)
 /* 0618 */ jalr   $t9
 /* 061C */ nop
 /* 0620 */ lw     $gp, 0x18($sp)
@@ -507,7 +513,7 @@ glabel subtitles_func_578
 /* 0628 */ lw     $t5, %lo(data_34)($t5)
 /* 062C */ beql   $t5, $zero, .L8E8
 /* 0630 */ lw     $ra, 0x1C($sp)
-/* 0634 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0634 */ lw     $t9, GOT_viGetSize($gp)
 /* 0638 */ jalr   $t9
 /* 063C */ nop
 /* 0640 */ lw     $gp, 0x18($sp)
@@ -541,7 +547,7 @@ glabel subtitles_func_578
 /* 06AC */ bc1f   .L780
 /* 06B0 */ nop
 /* 06B4 */ lw     $t9, GOT_text($gp)
-/* 06B8 */ addiu  $t9, $t9, %lo(subtitles_func_16A0)
+/* 06B8 */ addiu  $t9, $t9, %lo(subtitlesNextPart)
 /* 06BC */ jalr   $t9
 /* 06C0 */ nop
 /* 06C4 */ trunc.w.s $f6, $f0
@@ -557,7 +563,7 @@ glabel subtitles_func_578
 /* 06EC */ nop
 /* 06F0 */ bc1fl  .L710
 /* 06F4 */ mtc1   $at, $f0
-/* 06F8 */ lw     $t9, GOT_subtitles_func_448($gp)
+/* 06F8 */ lw     $t9, GOT_subtitlesStop($gp)
 /* 06FC */ jalr   $t9
 /* 0700 */ nop
 /* 0704 */ b      .L8E4
@@ -606,7 +612,7 @@ glabel subtitles_func_578
 /* 07A4 */ bc1fl  .L800
 /* 07A8 */ lwc1   $f10, 0x0($v1)
 /* 07AC */ lw     $t9, GOT_text($gp)
-/* 07B0 */ addiu  $t9, $t9, %lo(subtitles_func_2118)
+/* 07B0 */ addiu  $t9, $t9, %lo(subtitlesGetFrameTime)
 /* 07B4 */ jalr   $t9
 /* 07B8 */ nop
 /* 07BC */ lw     $gp, 0x18($sp)
@@ -614,7 +620,7 @@ glabel subtitles_func_578
 /* 07C4 */ lw     $t9, GOT_text($gp)
 /* 07C8 */ addiu  $v0, $v0, %lo(data_44)
 /* 07CC */ lw     $t2, 0x0($v0)
-/* 07D0 */ addiu  $t9, $t9, %lo(subtitles_func_94C)
+/* 07D0 */ addiu  $t9, $t9, %lo(subtitlesFadeStart)
 /* 07D4 */ mtc1   $t2, $f4
 /* 07D8 */ nop
 /* 07DC */ cvt.s.w $f18, $f4
@@ -632,7 +638,7 @@ glabel subtitles_func_578
 /* 0808 */ bc1fl  .L870
 /* 080C */ lwc1   $f18, 0x0($a0)
 /* 0810 */ lw     $t9, GOT_text($gp)
-/* 0814 */ addiu  $t9, $t9, %lo(subtitles_func_2118)
+/* 0814 */ addiu  $t9, $t9, %lo(subtitlesGetFrameTime)
 /* 0818 */ jalr   $t9
 /* 081C */ nop
 /* 0820 */ lw     $gp, 0x18($sp)
@@ -661,7 +667,7 @@ glabel subtitles_func_578
 /* 0878 */ bc1f   .L8B8
 /* 087C */ nop
 /* 0880 */ lw     $t9, GOT_text($gp)
-/* 0884 */ addiu  $t9, $t9, %lo(subtitles_func_2118)
+/* 0884 */ addiu  $t9, $t9, %lo(subtitlesGetFrameTime)
 /* 0888 */ jalr   $t9
 /* 088C */ nop
 /* 0890 */ lw     $gp, 0x18($sp)
@@ -669,7 +675,7 @@ glabel subtitles_func_578
 /* 0898 */ lw     $t9, GOT_text($gp)
 /* 089C */ addiu  $a0, $a0, %lo(data_4C)
 /* 08A0 */ lwc1   $f6, 0x0($a0)
-/* 08A4 */ addiu  $t9, $t9, %lo(subtitles_func_AA8)
+/* 08A4 */ addiu  $t9, $t9, %lo(subtitlesFadeChange)
 /* 08A8 */ sub.s  $f8, $f6, $f0
 /* 08AC */ jalr   $t9
 /* 08B0 */ swc1   $f8, 0x0($a0)
@@ -682,7 +688,7 @@ glabel subtitles_func_578
 /* 08C8 */ lw     $gp, 0x18($sp)
 /* 08CC */ lw     $a0, 0x20($sp)
 /* 08D0 */ lw     $t9, GOT_text($gp)
-/* 08D4 */ addiu  $t9, $t9, %lo(subtitles_func_D9C)
+/* 08D4 */ addiu  $t9, $t9, %lo(subtitlesDrawWindow)
 /* 08D8 */ jalr   $t9
 /* 08DC */ nop
 /* 08E0 */ lw     $gp, 0x18($sp)
@@ -693,14 +699,15 @@ glabel subtitles_func_578
 /* 08EC */ jr     $ra
 /* 08F0 */ nop
 
-glabel subtitles_func_8F4
+# Height on the screen from the screen size.
+glabel subtitlesCalcPosition
 /* 08F4 */ lui    $gp, 0x0
 /* 08F8 */ ori    $gp, $gp, 0x0
 /* 08FC */ nop
 /* 0900 */ addiu  $sp, $sp, -0x20
 /* 0904 */ sw     $ra, 0x1C($sp)
 /* 0908 */ sw     $gp, 0x18($sp)
-/* 090C */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 090C */ lw     $t9, GOT_viGetSize($gp)
 /* 0910 */ jalr   $t9
 /* 0914 */ nop
 /* 0918 */ lw     $gp, 0x18($sp)
@@ -717,7 +724,8 @@ glabel subtitles_func_8F4
 /* 0944 */ jr     $ra
 /* 0948 */ addiu  $sp, $sp, 0x20
 
-glabel subtitles_func_94C
+# Opacity of the three lines at the start of a text.
+glabel subtitlesFadeStart
 /* 094C */ lui    $gp, 0x0
 /* 0950 */ ori    $gp, $gp, 0x0
 /* 0954 */ nop
@@ -810,7 +818,8 @@ glabel subtitles_func_94C
 /* 0AA0 */ jr     $ra
 /* 0AA4 */ nop
 
-glabel subtitles_func_AA8
+# Opacity and movement at the change to the next line.
+glabel subtitlesFadeChange
 /* 0AA8 */ lui    $gp, 0x0
 /* 0AAC */ ori    $gp, $gp, 0x0
 /* 0AB0 */ nop
@@ -1013,7 +1022,8 @@ glabel subtitles_func_C64
 /* 0D94 */ jr     $ra
 /* 0D98 */ nop
 
-glabel subtitles_func_D9C
+# Sets font and window and draws the three parts of the text.
+glabel subtitlesDrawWindow
 /* 0D9C */ lui    $gp, 0x0
 /* 0DA0 */ ori    $gp, $gp, 0x0
 /* 0DA4 */ nop
@@ -1035,7 +1045,7 @@ glabel subtitles_func_D9C
 /* 0DE4 */ lw     $t6, %lo(data_40)($t6)
 /* 0DE8 */ beql   $t6, $zero, .L109C
 /* 0DEC */ lw     $ra, 0x4C($sp)
-/* 0DF0 */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0DF0 */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0DF4 */ lw     $a0, GOT_bss($gp)
 /* 0DF8 */ lw     $a1, GOT_bss($gp)
 /* 0DFC */ lw     $a0, %lo(bss_4)($a0)
@@ -1089,7 +1099,7 @@ glabel subtitles_func_D9C
 /* 0EAC */ nop
 /* 0EB0 */ sw     $v0, 0x0($s1)
 .LEB4:
-/* 0EB4 */ lw     $t9, GOT_func_80004A4C($gp)
+/* 0EB4 */ lw     $t9, GOT_camGetBarHeight($gp)
 /* 0EB8 */ jalr   $t9
 /* 0EBC */ nop
 /* 0EC0 */ bnez   $v0, .L1034
@@ -1152,7 +1162,7 @@ glabel subtitles_func_D9C
 /* 0FA0 */ addiu  $t9, $zero, 0x7F
 /* 0FA4 */ lw     $t1, %lo(data_40)($t1)
 /* 0FA8 */ sw     $t9, 0x18($sp)
-/* 0FAC */ lw     $t9, GOT_func_80037F9C($gp)
+/* 0FAC */ lw     $t9, GOT_texDrawRects($gp)
 /* 0FB0 */ multu  $t0, $t1
 /* 0FB4 */ addiu  $t6, $zero, 0x7F
 /* 0FB8 */ addiu  $t7, $zero, 0x7F
@@ -1209,7 +1219,7 @@ glabel subtitles_func_D9C
 /* 1074 */ lw     $t9, GOT_text($gp)
 /* 1078 */ or     $a0, $s1, $zero
 /* 107C */ andi   $a1, $s0, 0xFF
-/* 1080 */ addiu  $t9, $t9, %lo(subtitles_func_10C8)
+/* 1080 */ addiu  $t9, $t9, %lo(subtitlesDrawPart)
 /* 1084 */ jalr   $t9
 /* 1088 */ or     $a2, $s7, $zero
 /* 108C */ addiu  $s0, $s0, 0x1
@@ -1229,7 +1239,8 @@ glabel subtitles_func_D9C
 /* 10C0 */ jr     $ra
 /* 10C4 */ addiu  $sp, $sp, 0x70
 
-glabel subtitles_func_10C8
+# Draws up to two lines of a part.
+glabel subtitlesDrawPart
 /* 10C8 */ lui    $gp, 0x0
 /* 10CC */ ori    $gp, $gp, 0x0
 /* 10D0 */ nop
@@ -1243,7 +1254,7 @@ glabel subtitles_func_10C8
 /* 10F0 */ lw     $t9, GOT_text($gp)
 /* 10F4 */ sw     $zero, 0x0($s0)
 /* 10F8 */ lw     $a3, 0x28($sp)
-/* 10FC */ addiu  $t9, $t9, %lo(subtitles_func_1164)
+/* 10FC */ addiu  $t9, $t9, %lo(subtitlesDrawLine)
 /* 1100 */ lbu    $a1, 0x27($sp)
 /* 1104 */ or     $a0, $zero, $zero
 /* 1108 */ jalr   $t9
@@ -1255,7 +1266,7 @@ glabel subtitles_func_10C8
 /* 1120 */ addiu  $a2, $zero, 0x1
 /* 1124 */ addiu  $a0, $t6, 0x1
 /* 1128 */ sw     $a0, 0x0($s0)
-/* 112C */ addiu  $t9, $t9, %lo(subtitles_func_1164)
+/* 112C */ addiu  $t9, $t9, %lo(subtitlesDrawLine)
 /* 1130 */ lw     $a3, 0x28($sp)
 /* 1134 */ jalr   $t9
 /* 1138 */ lbu    $a1, 0x27($sp)
@@ -1271,7 +1282,8 @@ glabel subtitles_func_10C8
 /* 115C */ jr     $ra
 /* 1160 */ nop
 
-glabel subtitles_func_1164
+# Draws the words, colours and pictures of a line.
+glabel subtitlesDrawLine
 /* 1164 */ lui    $gp, 0x0
 /* 1168 */ ori    $gp, $gp, 0x0
 /* 116C */ nop
@@ -1351,7 +1363,7 @@ glabel subtitles_func_1164
 /* 1290 */ subu   $t9, $t9, $fp
 /* 1294 */ sll    $t9, $t9, 3
 /* 1298 */ sw     $t9, 0x5C($sp)
-/* 129C */ lw     $t9, GOT_func_8000CC8C($gp)
+/* 129C */ lw     $t9, GOT_fontSetWindowCursor($gp)
 /* 12A0 */ mflo   $s5
 /* 12A4 */ andi   $a1, $t1, 0xFFFF
 /* 12A8 */ andi   $a2, $t2, 0xFFFF
@@ -1419,7 +1431,7 @@ glabel subtitles_func_1164
 /* 13A0 */ lw     $gp, 0x4C($sp)
 /* 13A4 */ lw     $a0, 0x0($s3)
 /* 13A8 */ addu   $a1, $s0, $s6
-/* 13AC */ lw     $t9, GOT_func_8000CC8C($gp)
+/* 13AC */ lw     $t9, GOT_fontSetWindowCursor($gp)
 /* 13B0 */ addu   $a2, $v0, $s7
 /* 13B4 */ or     $a3, $zero, $zero
 /* 13B8 */ jalr   $t9
@@ -1585,7 +1597,7 @@ glabel subtitles_func_1164
 /* 162C */ div    $zero, $t7, $at
 /* 1630 */ mflo   $t9
 /* 1634 */ sw     $t9, 0x1C($sp)
-/* 1638 */ lw     $t9, GOT_func_80037F9C($gp)
+/* 1638 */ lw     $t9, GOT_texDrawRects($gp)
 /* 163C */ jalr   $t9
 /* 1640 */ nop
 /* 1644 */ b      .L1654
@@ -1615,7 +1627,8 @@ glabel subtitles_func_1164
 /* 1698 */ jr     $ra
 /* 169C */ addiu  $sp, $sp, 0xA0
 
-glabel subtitles_func_16A0
+# Turns the three parts round and prepares the next one.
+glabel subtitlesNextPart
 /* 16A0 */ lui    $gp, 0x0
 /* 16A4 */ ori    $gp, $gp, 0x0
 /* 16A8 */ nop
@@ -1633,7 +1646,7 @@ glabel subtitles_func_16A0
 /* 16D8 */ lw     $t9, GOT_text($gp)
 /* 16DC */ lw     $at, GOT_bss($gp)
 /* 16E0 */ lw     $a1, GOT_bss($gp)
-/* 16E4 */ addiu  $t9, $t9, %lo(subtitles_func_1798)
+/* 16E4 */ addiu  $t9, $t9, %lo(subtitlesParse)
 /* 16E8 */ or     $a0, $a2, $zero
 /* 16EC */ sw     $zero, %lo(bss_7B4)($at)
 /* 16F0 */ jalr   $t9
@@ -1642,14 +1655,14 @@ glabel subtitles_func_16A0
 /* 16FC */ lw     $a0, 0x4($s0)
 /* 1700 */ lw     $t9, GOT_text($gp)
 /* 1704 */ lw     $a1, GOT_bss($gp)
-/* 1708 */ addiu  $t9, $t9, %lo(subtitles_func_1798)
+/* 1708 */ addiu  $t9, $t9, %lo(subtitlesParse)
 /* 170C */ jalr   $t9
 /* 1710 */ addiu  $a1, $a1, %lo(bss_7B4)
 /* 1714 */ lw     $gp, 0x18($sp)
 /* 1718 */ lw     $a0, 0x8($s0)
 /* 171C */ lw     $t9, GOT_text($gp)
 /* 1720 */ lw     $a1, GOT_bss($gp)
-/* 1724 */ addiu  $t9, $t9, %lo(subtitles_func_1798)
+/* 1724 */ addiu  $t9, $t9, %lo(subtitlesParse)
 /* 1728 */ jalr   $t9
 /* 172C */ addiu  $a1, $a1, %lo(bss_7B4)
 /* 1730 */ b      .L1764
@@ -1659,7 +1672,7 @@ glabel subtitles_func_16A0
 /* 173C */ lw     $t7, 0x4($s0)
 /* 1740 */ lw     $t8, 0x8($s0)
 /* 1744 */ lw     $a1, GOT_bss($gp)
-/* 1748 */ addiu  $t9, $t9, %lo(subtitles_func_1798)
+/* 1748 */ addiu  $t9, $t9, %lo(subtitlesParse)
 /* 174C */ sw     $a2, 0x8($s0)
 /* 1750 */ sw     $t7, 0x0($s0)
 /* 1754 */ sw     $t8, 0x4($s0)
@@ -1682,7 +1695,8 @@ glabel subtitles_func_16A0
 /* 1790 */ jr     $ra
 /* 1794 */ addiu  $sp, $sp, 0x20
 
-glabel subtitles_func_1798
+# Splits a line into pieces with time, colour, picture and line breaks.
+glabel subtitlesParse
 /* 1798 */ lui    $gp, 0x0
 /* 179C */ ori    $gp, $gp, 0x0
 /* 17A0 */ nop
@@ -1720,7 +1734,7 @@ glabel subtitles_func_1798
 /* 181C */ lw     $a0, 0xC8($s0)
 /* 1820 */ beql   $a0, $zero, .L1840
 /* 1824 */ lw     $a0, 0x188($s0)
-/* 1828 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 1828 */ lw     $t9, GOT_texFree($gp)
 /* 182C */ jalr   $t9
 /* 1830 */ nop
 /* 1834 */ lw     $gp, 0x3C($sp)
@@ -1729,7 +1743,7 @@ glabel subtitles_func_1798
 .L1840:
 /* 1840 */ beql   $a0, $zero, .L1860
 /* 1844 */ addiu  $s1, $s1, 0x1
-/* 1848 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 1848 */ lw     $t9, GOT_texFree($gp)
 /* 184C */ jalr   $t9
 /* 1850 */ nop
 /* 1854 */ lw     $gp, 0x3C($sp)
@@ -1784,7 +1798,7 @@ glabel subtitles_func_1798
 /* 190C */ lw     $t9, GOT_text($gp)
 /* 1910 */ or     $a0, $s3, $zero
 /* 1914 */ or     $a3, $zero, $zero
-/* 1918 */ addiu  $t9, $t9, %lo(subtitles_func_1F44)
+/* 1918 */ addiu  $t9, $t9, %lo(subtitlesAddWord)
 /* 191C */ jalr   $t9
 /* 1920 */ addiu  $s0, $zero, 0x1
 /* 1924 */ lw     $v0, 0x0($fp)
@@ -1815,7 +1829,7 @@ glabel subtitles_func_1798
 /* 1984 */ sw     $zero, 0x10($sp)
 /* 1988 */ lw     $a2, 0x0($s7)
 /* 198C */ addiu  $t4, $s1, 0x1
-/* 1990 */ addiu  $t9, $t9, %lo(subtitles_func_1F44)
+/* 1990 */ addiu  $t9, $t9, %lo(subtitlesAddWord)
 /* 1994 */ addiu  $s0, $zero, 0x1
 /* 1998 */ or     $s4, $t7, $zero
 /* 199C */ sw     $t4, 0x0($s5)
@@ -1839,7 +1853,7 @@ glabel subtitles_func_1798
 /* 19E0 */ lw     $t9, GOT_text($gp)
 /* 19E4 */ sw     $t8, 0x0($s5)
 /* 19E8 */ or     $a0, $s3, $zero
-/* 19EC */ addiu  $t9, $t9, %lo(subtitles_func_1F44)
+/* 19EC */ addiu  $t9, $t9, %lo(subtitlesAddWord)
 /* 19F0 */ jalr   $t9
 /* 19F4 */ andi   $a3, $s4, 0xFF
 /* 19F8 */ b      .L1B9C
@@ -1862,7 +1876,7 @@ glabel subtitles_func_1798
 /* 1A38 */ lw     $t9, GOT_text($gp)
 /* 1A3C */ addiu  $s0, $s0, 0x1
 /* 1A40 */ andi   $t7, $s0, 0xFF
-/* 1A44 */ addiu  $t9, $t9, %lo(subtitles_func_1F44)
+/* 1A44 */ addiu  $t9, $t9, %lo(subtitlesAddWord)
 /* 1A48 */ or     $s0, $t7, $zero
 /* 1A4C */ jalr   $t9
 /* 1A50 */ andi   $a3, $s4, 0xFF
@@ -1888,7 +1902,7 @@ glabel subtitles_func_1798
 /* 1A9C */ lw     $t9, GOT_text($gp)
 /* 1AA0 */ addiu  $t8, $s1, 0x1
 /* 1AA4 */ sw     $t8, 0x0($s5)
-/* 1AA8 */ addiu  $t9, $t9, %lo(subtitles_func_1F44)
+/* 1AA8 */ addiu  $t9, $t9, %lo(subtitlesAddWord)
 /* 1AAC */ or     $a0, $s3, $zero
 /* 1AB0 */ jalr   $t9
 /* 1AB4 */ andi   $a3, $s4, 0xFF
@@ -1948,7 +1962,7 @@ glabel subtitles_func_1798
 /* 1B7C */ sw     $s0, 0x10($sp)
 /* 1B80 */ addiu  $s0, $s0, 0x1
 /* 1B84 */ andi   $t3, $s0, 0xFF
-/* 1B88 */ addiu  $t9, $t9, %lo(subtitles_func_1F44)
+/* 1B88 */ addiu  $t9, $t9, %lo(subtitlesAddWord)
 /* 1B8C */ or     $s0, $t3, $zero
 /* 1B90 */ jalr   $t9
 /* 1B94 */ sw     $t8, 0x0($s5)
@@ -2032,7 +2046,7 @@ glabel subtitles_func_1798
 /* 1CB0 */ addu   $t3, $v1, $s0
 /* 1CB4 */ lw     $s5, GOT_bss($gp)
 /* 1CB8 */ sb     $zero, 0x0($t3)
-/* 1CBC */ lw     $t9, GOT_func_8000D8C8($gp)
+/* 1CBC */ lw     $t9, GOT_fontGetTextWidth($gp)
 /* 1CC0 */ lw     $a1, 0x0($s2)
 /* 1CC4 */ addiu  $s5, $s5, %lo(bss_0)
 /* 1CC8 */ lw     $a3, 0x0($s5)
@@ -2078,7 +2092,7 @@ glabel subtitles_func_1798
 /* 1D60 */ addiu  $s0, $s0, -0x1
 /* 1D64 */ sb     $zero, 0x0($v0)
 .L1D68:
-/* 1D68 */ lw     $t9, GOT_func_8000D8C8($gp)
+/* 1D68 */ lw     $t9, GOT_fontGetTextWidth($gp)
 /* 1D6C */ lw     $a1, 0x0($s2)
 /* 1D70 */ sw     $t2, 0x4C($sp)
 /* 1D74 */ sh     $t0, 0x58($sp)
@@ -2107,7 +2121,7 @@ glabel subtitles_func_1798
 /* 1DCC */ lw     $t9, GOT_text($gp)
 /* 1DD0 */ addiu  $t3, $t8, 0x1
 /* 1DD4 */ sw     $t3, 0x20($s3)
-/* 1DD8 */ addiu  $t9, $t9, %lo(subtitles_func_2000)
+/* 1DD8 */ addiu  $t9, $t9, %lo(subtitlesDecodeColour)
 /* 1DDC */ jalr   $t9
 /* 1DE0 */ lw     $a1, 0x0($s7)
 /* 1DE4 */ lw     $gp, 0x3C($sp)
@@ -2208,7 +2222,8 @@ glabel subtitles_func_1798
 /* 1F3C */ jr     $ra
 /* 1F40 */ addiu  $sp, $sp, 0x60
 
-glabel subtitles_func_1F44
+# Adds a piece of text to a line and adds up the width.
+glabel subtitlesAddWord
 /* 1F44 */ lui    $gp, 0x0
 /* 1F48 */ ori    $gp, $gp, 0x0
 /* 1F4C */ nop
@@ -2226,7 +2241,7 @@ glabel subtitles_func_1F44
 /* 1F7C */ sll    $t2, $t1, 2
 /* 1F80 */ addu   $t0, $t9, $t2
 /* 1F84 */ sw     $a1, 0x0($t0)
-/* 1F88 */ lw     $t9, GOT_func_8000D8C8($gp)
+/* 1F88 */ lw     $t9, GOT_fontGetTextWidth($gp)
 /* 1F8C */ lw     $a3, GOT_bss($gp)
 /* 1F90 */ sw     $t0, 0x20($sp)
 /* 1F94 */ or     $a0, $zero, $zero
@@ -2248,7 +2263,7 @@ glabel subtitles_func_1F44
 /* 1FD4 */ lw     $t9, GOT_text($gp)
 /* 1FD8 */ lw     $a1, 0x30($sp)
 /* 1FDC */ addiu  $a0, $t0, 0x40
-/* 1FE0 */ addiu  $t9, $t9, %lo(subtitles_func_2000)
+/* 1FE0 */ addiu  $t9, $t9, %lo(subtitlesDecodeColour)
 /* 1FE4 */ jalr   $t9
 /* 1FE8 */ nop
 /* 1FEC */ lw     $gp, 0x18($sp)
@@ -2257,7 +2272,8 @@ glabel subtitles_func_1F44
 /* 1FF8 */ jr     $ra
 /* 1FFC */ nop
 
-glabel subtitles_func_2000
+# Colour from a number: 2 bits for each part.
+glabel subtitlesDecodeColour
 /* 2000 */ lui    $gp, 0x0
 /* 2004 */ ori    $gp, $gp, 0x0
 /* 2008 */ nop
@@ -2300,7 +2316,7 @@ glabel subtitles_func_2000
 /* 2088 */ sra    $a0, $s2, 2
 /* 208C */ or     $s2, $a0, $zero
 /* 2090 */ andi   $t1, $a0, 0x3
-/* 2094 */ addiu  $t9, $t9, %lo(subtitles_func_20CC)
+/* 2094 */ addiu  $t9, $t9, %lo(subtitlesColourPart)
 /* 2098 */ jalr   $t9
 /* 209C */ or     $a0, $t1, $zero
 /* 20A0 */ addiu  $s0, $s0, -0x1
@@ -2315,7 +2331,8 @@ glabel subtitles_func_2000
 /* 20C4 */ jr     $ra
 /* 20C8 */ addiu  $sp, $sp, 0x28
 
-glabel subtitles_func_20CC
+# 0, 0x3F, 0x7F or 0xFF from a 2-bit value.
+glabel subtitlesColourPart
 /* 20CC */ sw     $a0, 0x0($sp)
 /* 20D0 */ andi   $t6, $a0, 0xFF
 /* 20D4 */ or     $a0, $t6, $zero
@@ -2340,7 +2357,8 @@ glabel subtitles_func_20CC
 /* 2110 */ jr     $ra
 /* 2114 */ nop
 
-glabel subtitles_func_2118
+# Length of this frame in milliseconds.
+glabel subtitlesGetFrameTime
 /* 2118 */ lui    $gp, 0x0
 /* 211C */ ori    $gp, $gp, 0x0
 /* 2120 */ nop

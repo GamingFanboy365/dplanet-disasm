@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800328F0
+/* Head movement of a character: look at a target or look about. */
+glabel objLookUpdate
     /* 334F0 800328F0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 334F4 800328F4 AFB00018 */  sw         $s0, 0x18($sp)
     /* 334F8 800328F8 00808025 */  or         $s0, $a0, $zero
@@ -69,12 +70,12 @@ glabel func_800328F0
   .L800329D4:
     /* 335D4 800329D4 02002025 */  or         $a0, $s0, $zero
     /* 335D8 800329D8 00E02825 */  or         $a1, $a3, $zero
-    /* 335DC 800329DC 0C00CEDA */  jal        func_80033B68
+    /* 335DC 800329DC 0C00CEDA */  jal        headLook
     /* 335E0 800329E0 8FA60028 */   lw        $a2, 0x28($sp)
     /* 335E4 800329E4 10000004 */  b          .L800329F8
     /* 335E8 800329E8 8FBF001C */   lw        $ra, 0x1C($sp)
   .L800329EC:
-    /* 335EC 800329EC 0C00CEDA */  jal        func_80033B68
+    /* 335EC 800329EC 0C00CEDA */  jal        headLook
     /* 335F0 800329F0 24060000 */   addiu     $a2, $zero, 0x0
     /* 335F4 800329F4 8FBF001C */  lw         $ra, 0x1C($sp)
   .L800329F8:
@@ -82,9 +83,10 @@ glabel func_800328F0
     /* 335FC 800329FC 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 33600 80032A00 03E00008 */  jr         $ra
     /* 33604 80032A04 00000000 */   nop
-endlabel func_800328F0
+endlabel objLookUpdate
 
-glabel func_80032A08
+/* Closes and opens the eyelid textures at random. */
+glabel objBlinkEyes
     /* 33608 80032A08 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3360C 80032A0C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 33610 80032A10 AFA40020 */  sw         $a0, 0x20($sp)
@@ -92,12 +94,12 @@ glabel func_80032A08
     /* 33618 80032A18 8FA40020 */  lw         $a0, 0x20($sp)
     /* 3361C 80032A1C 24050005 */  addiu      $a1, $zero, 0x5
     /* 33620 80032A20 00003025 */  or         $a2, $zero, $zero
-    /* 33624 80032A24 0C00D228 */  jal        func_800348A0
+    /* 33624 80032A24 0C00D228 */  jal        objFindTexture
     /* 33628 80032A28 AFA70024 */   sw        $a3, 0x24($sp)
     /* 3362C 80032A2C 8FA40020 */  lw         $a0, 0x20($sp)
     /* 33630 80032A30 24050004 */  addiu      $a1, $zero, 0x4
     /* 33634 80032A34 00003025 */  or         $a2, $zero, $zero
-    /* 33638 80032A38 0C00D228 */  jal        func_800348A0
+    /* 33638 80032A38 0C00D228 */  jal        objFindTexture
     /* 3363C 80032A3C AFA2001C */   sw        $v0, 0x1C($sp)
     /* 33640 80032A40 8FA8001C */  lw         $t0, 0x1C($sp)
     /* 33644 80032A44 8FA70024 */  lw         $a3, 0x24($sp)
@@ -168,16 +170,17 @@ glabel func_80032A08
     /* 33724 80032B24 8FA40020 */  lw         $a0, 0x20($sp)
   .L80032B28:
     /* 33728 80032B28 00E02825 */  or         $a1, $a3, $zero
-    /* 3372C 80032B2C 0C00D19E */  jal        func_80034678
+    /* 3372C 80032B2C 0C00D19E */  jal        objBlinkEyesIdle
     /* 33730 80032B30 24060000 */   addiu     $a2, $zero, 0x0
     /* 33734 80032B34 8FBF0014 */  lw         $ra, 0x14($sp)
   .L80032B38:
     /* 33738 80032B38 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3373C 80032B3C 03E00008 */  jr         $ra
     /* 33740 80032B40 00000000 */   nop
-endlabel func_80032A08
+endlabel objBlinkEyes
 
-glabel func_80032B44
+/* Sets the mouth from the speech that is playing. */
+glabel objLipSync
     /* 33744 80032B44 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 33748 80032B48 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3374C 80032B4C AFA40028 */  sw         $a0, 0x28($sp)
@@ -201,7 +204,7 @@ glabel func_80032B44
     /* 33794 80032B94 46802120 */  cvt.s.w    $f4, $f4
     /* 33798 80032B98 00403025 */  or         $a2, $v0, $zero
     /* 3379C 80032B9C 44072000 */  mfc1       $a3, $f4
-    /* 337A0 80032BA0 0C00CE78 */  jal        func_800339E0
+    /* 337A0 80032BA0 0C00CE78 */  jal        objSetMouthShape
     /* 337A4 80032BA4 00000000 */   nop
     /* 337A8 80032BA8 3C098009 */  lui        $t1, %hi(gDLL_amsfx)
     /* 337AC 80032BAC 8D29C9A4 */  lw         $t1, %lo(gDLL_amsfx)($t1)
@@ -222,15 +225,16 @@ glabel func_80032B44
     /* 337E8 80032BE8 468031A0 */  cvt.s.w    $f6, $f6
     /* 337EC 80032BEC 00403025 */  or         $a2, $v0, $zero
     /* 337F0 80032BF0 44073000 */  mfc1       $a3, $f6
-    /* 337F4 80032BF4 0C00CEA8 */  jal        func_80033AA0
+    /* 337F4 80032BF4 0C00CEA8 */  jal        objSetFaceShape
     /* 337F8 80032BF8 00000000 */   nop
     /* 337FC 80032BFC 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 33800 80032C00 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 33804 80032C04 03E00008 */  jr         $ra
     /* 33808 80032C08 00000000 */   nop
-endlabel func_80032B44
+endlabel objLipSync
 
-glabel func_80032C0C
+/* Turns the head left or right towards another object, within a limit. */
+glabel objTurnHeadTo
     /* 3380C 80032C0C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 33810 80032C10 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 33814 80032C14 AFA40028 */  sw         $a0, 0x28($sp)
@@ -238,7 +242,7 @@ glabel func_80032C0C
     /* 3381C 80032C1C 8FA40028 */  lw         $a0, 0x28($sp)
     /* 33820 80032C20 00002825 */  or         $a1, $zero, $zero
     /* 33824 80032C24 AFA60030 */  sw         $a2, 0x30($sp)
-    /* 33828 80032C28 0C00D201 */  jal        func_80034804
+    /* 33828 80032C28 0C00D201 */  jal        objFindJoint
     /* 3382C 80032C2C AFA70034 */   sw        $a3, 0x34($sp)
     /* 33830 80032C30 8FA3002C */  lw         $v1, 0x2C($sp)
     /* 33834 80032C34 8FA60030 */  lw         $a2, 0x30($sp)
@@ -292,9 +296,10 @@ glabel func_80032C0C
     /* 338EC 80032CEC 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 338F0 80032CF0 03E00008 */  jr         $ra
     /* 338F4 80032CF4 00000000 */   nop
-endlabel func_80032C0C
+endlabel objTurnHeadTo
 
-glabel func_80032CF8
+/* Turns the head towards another object, also up and down. */
+glabel objTurnHeadTo3d
     /* 338F8 80032CF8 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 338FC 80032CFC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 33900 80032D00 AFA40048 */  sw         $a0, 0x48($sp)
@@ -302,7 +307,7 @@ glabel func_80032CF8
     /* 33908 80032D08 AFA60050 */  sw         $a2, 0x50($sp)
     /* 3390C 80032D0C 8FA40048 */  lw         $a0, 0x48($sp)
     /* 33910 80032D10 00002825 */  or         $a1, $zero, $zero
-    /* 33914 80032D14 0C00D201 */  jal        func_80034804
+    /* 33914 80032D14 0C00D201 */  jal        objFindJoint
     /* 33918 80032D18 AFA70054 */   sw        $a3, 0x54($sp)
     /* 3391C 80032D1C 8FA3004C */  lw         $v1, 0x4C($sp)
     /* 33920 80032D20 8FA70054 */  lw         $a3, 0x54($sp)
@@ -415,9 +420,10 @@ glabel func_80032CF8
     /* 33AB0 80032EB0 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 33AB4 80032EB4 03E00008 */  jr         $ra
     /* 33AB8 80032EB8 00000000 */   nop
-endlabel func_80032CF8
+endlabel objTurnHeadTo3d
 
-glabel func_80032EBC
+/* Shares the turn towards another object out over several joints. */
+glabel objTurnSpineTo
     /* 33ABC 80032EBC 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 33AC0 80032EC0 AFB4002C */  sw         $s4, 0x2C($sp)
     /* 33AC4 80032EC4 AFB30028 */  sw         $s3, 0x28($sp)
@@ -452,7 +458,7 @@ glabel func_80032EBC
     /* 33B38 80032F38 012A9021 */  addu       $s2, $t1, $t2
     /* 33B3C 80032F3C 02802025 */  or         $a0, $s4, $zero
   .L80032F40:
-    /* 33B40 80032F40 0C00D201 */  jal        func_80034804
+    /* 33B40 80032F40 0C00D201 */  jal        objFindJoint
     /* 33B44 80032F44 8E450000 */   lw        $a1, 0x0($s2)
     /* 33B48 80032F48 866B0000 */  lh         $t3, 0x0($s3)
     /* 33B4C 80032F4C 00103400 */  sll        $a2, $s0, 16
@@ -498,7 +504,7 @@ glabel func_80032EBC
   .L80032FE4:
     /* 33BE4 80032FE4 12200005 */  beqz       $s1, .L80032FFC
     /* 33BE8 80032FE8 02202025 */   or        $a0, $s1, $zero
-    /* 33BEC 80032FEC 0C00D094 */  jal        func_80034250
+    /* 33BEC 80032FEC 0C00D094 */  jal        jointEaseYaw
     /* 33BF0 80032FF0 A6260014 */   sh        $a2, 0x14($s1)
     /* 33BF4 80032FF4 10000002 */  b          .L80033000
     /* 33BF8 80032FF8 26310024 */   addiu     $s1, $s1, 0x24
@@ -524,7 +530,7 @@ glabel func_80032EBC
     /* 33C38 80033038 8FB50030 */  lw         $s5, 0x30($sp)
     /* 33C3C 8003303C 03E00008 */  jr         $ra
     /* 33C40 80033040 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80032EBC
+endlabel objTurnSpineTo
 
 glabel func_80033044
     /* 33C44 80033044 27BDFFB8 */  addiu      $sp, $sp, -0x48
@@ -554,7 +560,7 @@ glabel func_80033044
     /* 33CA4 800330A4 46062501 */  sub.s      $f20, $f4, $f6
   .L800330A8:
     /* 33CA8 800330A8 02802025 */  or         $a0, $s4, $zero
-    /* 33CAC 800330AC 0C00D201 */  jal        func_80034804
+    /* 33CAC 800330AC 0C00D201 */  jal        objFindJoint
     /* 33CB0 800330B0 8E450000 */   lw        $a1, 0x0($s2)
     /* 33CB4 800330B4 50400009 */  beql       $v0, $zero, .L800330DC
     /* 33CB8 800330B8 26310001 */   addiu     $s1, $s1, 0x1
@@ -585,7 +591,7 @@ glabel func_80033044
     /* 33D18 80033118 2417000A */  addiu      $s7, $zero, 0xA
   .L8003311C:
     /* 33D1C 8003311C 02802025 */  or         $a0, $s4, $zero
-    /* 33D20 80033120 0C00D201 */  jal        func_80034804
+    /* 33D20 80033120 0C00D201 */  jal        objFindJoint
     /* 33D24 80033124 8E450000 */   lw        $a1, 0x0($s2)
     /* 33D28 80033128 14400003 */  bnez       $v0, .L80033138
     /* 33D2C 8003312C 26520004 */   addiu     $s2, $s2, 0x4
@@ -657,7 +663,8 @@ glabel func_80033044
     /* 33E20 80033220 27BD0048 */   addiu     $sp, $sp, 0x48
 endlabel func_80033044
 
-glabel func_80033224
+/* Copies the angles of a list of joints into turn records of 0x48 bytes. */
+glabel jointChangesLoad
     /* 33E24 80033224 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 33E28 80033228 AFB40028 */  sw         $s4, 0x28($sp)
     /* 33E2C 8003322C AFB30024 */  sw         $s3, 0x24($sp)
@@ -673,7 +680,7 @@ glabel func_80033224
     /* 33E54 80033254 00A09025 */  or         $s2, $a1, $zero
   .L80033258:
     /* 33E58 80033258 02802025 */  or         $a0, $s4, $zero
-    /* 33E5C 8003325C 0C00D201 */  jal        func_80034804
+    /* 33E5C 8003325C 0C00D201 */  jal        objFindJoint
     /* 33E60 80033260 8E450000 */   lw        $a1, 0x0($s2)
     /* 33E64 80033264 844E0002 */  lh         $t6, 0x2($v0)
     /* 33E68 80033268 26310001 */  addiu      $s1, $s1, 0x1
@@ -692,9 +699,10 @@ glabel func_80033224
     /* 33E98 80033298 8FB40028 */  lw         $s4, 0x28($sp)
     /* 33E9C 8003329C 03E00008 */  jr         $ra
     /* 33EA0 800332A0 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80033224
+endlabel jointChangesLoad
 
-glabel func_800332A4
+/* Brings a list of joints a quarter of the way back to rest. */
+glabel objRelaxJoints
     /* 33EA4 800332A4 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 33EA8 800332A8 AFB40028 */  sw         $s4, 0x28($sp)
     /* 33EAC 800332AC AFB30024 */  sw         $s3, 0x24($sp)
@@ -710,7 +718,7 @@ glabel func_800332A4
     /* 33ED4 800332D4 24100003 */  addiu      $s0, $zero, 0x3
   .L800332D8:
     /* 33ED8 800332D8 02802025 */  or         $a0, $s4, $zero
-    /* 33EDC 800332DC 0C00D201 */  jal        func_80034804
+    /* 33EDC 800332DC 0C00D201 */  jal        objFindJoint
     /* 33EE0 800332E0 8E450000 */   lw        $a1, 0x0($s2)
     /* 33EE4 800332E4 10400010 */  beqz       $v0, .L80033328
     /* 33EE8 800332E8 26310001 */   addiu     $s1, $s1, 0x1
@@ -741,7 +749,7 @@ glabel func_800332A4
     /* 33F44 80033344 8FB40028 */  lw         $s4, 0x28($sp)
     /* 33F48 80033348 03E00008 */  jr         $ra
     /* 33F4C 8003334C 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_800332A4
+endlabel objRelaxJoints
 
 glabel func_80033350
     /* 33F50 80033350 AFA60008 */  sw         $a2, 0x8($sp)
@@ -779,7 +787,8 @@ glabel func_80033350
     /* 33FC4 800333C4 00000000 */   nop
 endlabel func_80033350
 
-glabel func_800333C8
+/* Moves a list of joints smoothly to their target angles. */
+glabel objEaseJoints
     /* 33FC8 800333C8 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 33FCC 800333CC AFB60040 */  sw         $s6, 0x40($sp)
     /* 33FD0 800333D0 AFB5003C */  sw         $s5, 0x3C($sp)
@@ -804,17 +813,17 @@ glabel func_800333C8
     /* 3401C 8003341C 00A08025 */  or         $s0, $a1, $zero
   .L80033420:
     /* 34020 80033420 02C02025 */  or         $a0, $s6, $zero
-    /* 34024 80033424 0C00D201 */  jal        func_80034804
+    /* 34024 80033424 0C00D201 */  jal        objFindJoint
     /* 34028 80033428 8E050000 */   lw        $a1, 0x0($s0)
     /* 3402C 8003342C 0040A025 */  or         $s4, $v0, $zero
     /* 34030 80033430 02402025 */  or         $a0, $s2, $zero
-    /* 34034 80033434 0C00D094 */  jal        func_80034250
+    /* 34034 80033434 0C00D094 */  jal        jointEaseYaw
     /* 34038 80033438 00402825 */   or        $a1, $v0, $zero
     /* 3403C 8003343C 4406A000 */  mfc1       $a2, $f20
     /* 34040 80033440 4407B000 */  mfc1       $a3, $f22
     /* 34044 80033444 02228821 */  addu       $s1, $s1, $v0
     /* 34048 80033448 26440024 */  addiu      $a0, $s2, 0x24
-    /* 3404C 8003344C 0C00D146 */  jal        func_80034518
+    /* 3404C 8003344C 0C00D146 */  jal        jointEasePitch
     /* 34050 80033450 02802825 */   or        $a1, $s4, $zero
     /* 34054 80033454 26730001 */  addiu      $s3, $s3, 0x1
     /* 34058 80033458 26100004 */  addiu      $s0, $s0, 0x4
@@ -837,9 +846,10 @@ glabel func_800333C8
     /* 34098 80033498 8FB60040 */  lw         $s6, 0x40($sp)
     /* 3409C 8003349C 03E00008 */  jr         $ra
     /* 340A0 800334A0 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_800333C8
+endlabel objEaseJoints
 
-glabel func_800334A4
+/* Works out target angles for a list of joints so that they point at a position. */
+glabel objAimJoints
     /* 340A4 800334A4 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 340A8 800334A8 AFB20028 */  sw         $s2, 0x28($sp)
     /* 340AC 800334AC 00E09025 */  or         $s2, $a3, $zero
@@ -944,7 +954,7 @@ glabel func_800334A4
     /* 34224 80033624 8FB000A8 */  lw         $s0, 0xA8($sp)
   .L80033628:
     /* 34228 80033628 8FA40098 */  lw         $a0, 0x98($sp)
-    /* 3422C 8003362C 0C00D201 */  jal        func_80034804
+    /* 3422C 8003362C 0C00D201 */  jal        objFindJoint
     /* 34230 80033630 8EC50000 */   lw        $a1, 0x0($s6)
     /* 34234 80033634 14400003 */  bnez       $v0, .L80033644
     /* 34238 80033638 0040A025 */   or        $s4, $v0, $zero
@@ -1016,14 +1026,14 @@ glabel func_800334A4
     /* 34320 80033720 87AD0080 */  lh         $t5, 0x80($sp)
     /* 34324 80033724 02402025 */  or         $a0, $s2, $zero
     /* 34328 80033728 02802825 */  or         $a1, $s4, $zero
-    /* 3432C 8003372C 0C00D094 */  jal        func_80034250
+    /* 3432C 8003372C 0C00D094 */  jal        jointEaseYaw
     /* 34330 80033730 A64D0014 */   sh        $t5, 0x14($s2)
     /* 34334 80033734 87B90082 */  lh         $t9, 0x82($sp)
     /* 34338 80033738 26440024 */  addiu      $a0, $s2, 0x24
     /* 3433C 8003373C 02802825 */  or         $a1, $s4, $zero
     /* 34340 80033740 3C064120 */  lui        $a2, (0x41200000 >> 16)
     /* 34344 80033744 3C0743FA */  lui        $a3, (0x43FA0000 >> 16)
-    /* 34348 80033748 0C00D146 */  jal        func_80034518
+    /* 34348 80033748 0C00D146 */  jal        jointEasePitch
     /* 3434C 8003374C A6590038 */   sh        $t9, 0x38($s2)
     /* 34350 80033750 10000085 */  b          .L80033968
     /* 34354 80033754 26520048 */   addiu     $s2, $s2, 0x48
@@ -1205,9 +1215,10 @@ glabel func_800334A4
     /* 345D4 800339D4 8FB60038 */  lw         $s6, 0x38($sp)
     /* 345D8 800339D8 03E00008 */  jr         $ra
     /* 345DC 800339DC 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_800334A4
+endlabel objAimJoints
 
-glabel func_800339E0
+/* Starts the mouth morph (shapes from 15 up) for the lip sync. */
+glabel objSetMouthShape
     /* 345E0 800339E0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 345E4 800339E4 AFB00020 */  sw         $s0, 0x20($sp)
     /* 345E8 800339E8 44876000 */  mtc1       $a3, $f12
@@ -1236,7 +1247,7 @@ glabel func_800339E0
     /* 3463C 80033A3C AFA20028 */  sw         $v0, 0x28($sp)
     /* 34640 80033A40 AFAA0014 */  sw         $t2, 0x14($sp)
     /* 34644 80033A44 AFA00010 */  sw         $zero, 0x10($sp)
-    /* 34648 80033A48 0C006BC1 */  jal        func_8001AF04
+    /* 34648 80033A48 0C006BC1 */  jal        modelSetMorph
     /* 3464C 80033A4C 02003025 */   or        $a2, $s0, $zero
     /* 34650 80033A50 8FA20028 */  lw         $v0, 0x28($sp)
     /* 34654 80033A54 C7AC003C */  lwc1       $f12, 0x3C($sp)
@@ -1260,9 +1271,10 @@ glabel func_800339E0
     /* 34694 80033A94 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 34698 80033A98 03E00008 */  jr         $ra
     /* 3469C 80033A9C 00000000 */   nop
-endlabel func_800339E0
+endlabel objSetMouthShape
 
-glabel func_80033AA0
+/* Starts the second lip sync morph (shapes 0 to 14). */
+glabel objSetFaceShape
     /* 346A0 80033AA0 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 346A4 80033AA4 44876000 */  mtc1       $a3, $f12
     /* 346A8 80033AA8 AFBF001C */  sw         $ra, 0x1C($sp)
@@ -1292,7 +1304,7 @@ glabel func_80033AA0
     /* 34708 80033B08 AFAB0010 */  sw         $t3, 0x10($sp)
     /* 3470C 80033B0C E7AC0034 */  swc1       $f12, 0x34($sp)
     /* 34710 80033B10 AFA20020 */  sw         $v0, 0x20($sp)
-    /* 34714 80033B14 0C006BC1 */  jal        func_8001AF04
+    /* 34714 80033B14 0C006BC1 */  jal        modelSetMorph
     /* 34718 80033B18 24C6FFFF */   addiu     $a2, $a2, -0x1
     /* 3471C 80033B1C 8FA20020 */  lw         $v0, 0x20($sp)
     /* 34720 80033B20 C7AC0034 */  lwc1       $f12, 0x34($sp)
@@ -1316,16 +1328,17 @@ glabel func_80033AA0
     /* 3475C 80033B5C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 34760 80033B60 03E00008 */  jr         $ra
     /* 34764 80033B64 00000000 */   nop
-endlabel func_80033AA0
+endlabel objSetFaceShape
 
-glabel func_80033B68
+/* Picks headLookStill or headLookMoving by the speed. */
+glabel headLook
     /* 34768 80033B68 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3476C 80033B6C F7B40010 */  sdc1       $f20, 0x10($sp)
     /* 34770 80033B70 4486A000 */  mtc1       $a2, $f20
     /* 34774 80033B74 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 34778 80033B78 AFA50024 */  sw         $a1, 0x24($sp)
     /* 3477C 80033B7C 00002825 */  or         $a1, $zero, $zero
-    /* 34780 80033B80 0C00D201 */  jal        func_80034804
+    /* 34780 80033B80 0C00D201 */  jal        objFindJoint
     /* 34784 80033B84 AFA40020 */   sw        $a0, 0x20($sp)
     /* 34788 80033B88 8FA40020 */  lw         $a0, 0x20($sp)
     /* 3478C 80033B8C 1040002C */  beqz       $v0, .L80033C40
@@ -1354,13 +1367,13 @@ glabel func_80033B68
     /* 347DC 80033BDC 45020007 */  bc1fl      .L80033BFC
     /* 347E0 80033BE0 4406A000 */   mfc1      $a2, $f20
     /* 347E4 80033BE4 4406A000 */  mfc1       $a2, $f20
-    /* 347E8 80033BE8 0C00CF15 */  jal        func_80033C54
+    /* 347E8 80033BE8 0C00CF15 */  jal        headLookStill
     /* 347EC 80033BEC 8FA50024 */   lw        $a1, 0x24($sp)
     /* 347F0 80033BF0 10000004 */  b          .L80033C04
     /* 347F4 80033BF4 00000000 */   nop
     /* 347F8 80033BF8 4406A000 */  mfc1       $a2, $f20
   .L80033BFC:
-    /* 347FC 80033BFC 0C00CFF6 */  jal        func_80033FD8
+    /* 347FC 80033BFC 0C00CFF6 */  jal        headLookMoving
     /* 34800 80033C00 8FA50024 */   lw        $a1, 0x24($sp)
   .L80033C04:
     /* 34804 80033C04 3C01800A */  lui        $at, %hi(D_80099D20)
@@ -1385,9 +1398,10 @@ glabel func_80033B68
     /* 34848 80033C48 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3484C 80033C4C 03E00008 */  jr         $ra
     /* 34850 80033C50 00000000 */   nop
-endlabel func_80033B68
+endlabel headLook
 
-glabel func_80033C54
+/* Head movement of a character that stands still. */
+glabel headLookStill
     /* 34854 80033C54 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 34858 80033C58 44866000 */  mtc1       $a2, $f12
     /* 3485C 80033C5C 00A03025 */  or         $a2, $a1, $zero
@@ -1519,7 +1533,7 @@ glabel func_80033C54
     /* 34A24 80033E24 55A00008 */  bnel       $t5, $zero, .L80033E48
     /* 34A28 80033E28 00087200 */   sll       $t6, $t0, 8
     /* 34A2C 80033E2C AFA6003C */  sw         $a2, 0x3C($sp)
-    /* 34A30 80033E30 0C00D094 */  jal        func_80034250
+    /* 34A30 80033E30 0C00D094 */  jal        jointEaseYaw
     /* 34A34 80033E34 AFA80028 */   sw        $t0, 0x28($sp)
     /* 34A38 80033E38 8FA6003C */  lw         $a2, 0x3C($sp)
     /* 34A3C 80033E3C 10400055 */  beqz       $v0, .L80033F94
@@ -1636,9 +1650,10 @@ glabel func_80033C54
     /* 34BCC 80033FCC 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 34BD0 80033FD0 03E00008 */  jr         $ra
     /* 34BD4 80033FD4 00000000 */   nop
-endlabel func_80033C54
+endlabel headLookStill
 
-glabel func_80033FD8
+/* Head movement of a character that walks. */
+glabel headLookMoving
     /* 34BD8 80033FD8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 34BDC 80033FDC AFB00018 */  sw         $s0, 0x18($sp)
     /* 34BE0 80033FE0 44866000 */  mtc1       $a2, $f12
@@ -1744,7 +1759,7 @@ glabel func_80033FD8
     /* 34D58 80034158 10000038 */  b          .L8003423C
     /* 34D5C 8003415C A60E001C */   sh        $t6, 0x1C($s0)
   .L80034160:
-    /* 34D60 80034160 0C00D094 */  jal        func_80034250
+    /* 34D60 80034160 0C00D094 */  jal        jointEaseYaw
     /* 34D64 80034164 AFA30020 */   sw        $v1, 0x20($sp)
     /* 34D68 80034168 10400034 */  beqz       $v0, .L8003423C
     /* 34D6C 8003416C 8FA30020 */   lw        $v1, 0x20($sp)
@@ -1770,7 +1785,7 @@ glabel func_80033FD8
     /* 34DB8 800341B8 10000020 */  b          .L8003423C
     /* 34DBC 800341BC A60A001C */   sh        $t2, 0x1C($s0)
   .L800341C0:
-    /* 34DC0 800341C0 0C00D094 */  jal        func_80034250
+    /* 34DC0 800341C0 0C00D094 */  jal        jointEaseYaw
     /* 34DC4 800341C4 AFA30020 */   sw        $v1, 0x20($sp)
     /* 34DC8 800341C8 1040001C */  beqz       $v0, .L8003423C
     /* 34DCC 800341CC 8FA30020 */   lw        $v1, 0x20($sp)
@@ -1795,7 +1810,7 @@ glabel func_80033FD8
     /* 34E14 80034214 A60E001C */   sh        $t6, 0x1C($s0)
   .L80034218:
     /* 34E18 80034218 AFA30020 */  sw         $v1, 0x20($sp)
-    /* 34E1C 8003421C 0C00D094 */  jal        func_80034250
+    /* 34E1C 8003421C 0C00D094 */  jal        jointEaseYaw
     /* 34E20 80034220 AFA70034 */   sw        $a3, 0x34($sp)
     /* 34E24 80034224 8FA30020 */  lw         $v1, 0x20($sp)
     /* 34E28 80034228 10400004 */  beqz       $v0, .L8003423C
@@ -1810,9 +1825,10 @@ glabel func_80033FD8
     /* 34E44 80034244 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 34E48 80034248 03E00008 */  jr         $ra
     /* 34E4C 8003424C 00000000 */   nop
-endlabel func_80033FD8
+endlabel headLookMoving
 
-glabel func_80034250
+/* Moves the left-right angle of a joint to its target on a Hermite curve. */
+glabel jointEaseYaw
     /* 34E50 80034250 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 34E54 80034254 3C014120 */  lui        $at, (0x41200000 >> 16)
     /* 34E58 80034258 AFB00018 */  sw         $s0, 0x18($sp)
@@ -1868,7 +1884,7 @@ glabel func_80034250
     /* 34F10 80034310 44051000 */  mfc1       $a1, $f2
   .L80034314:
     /* 34F14 80034314 AFA70048 */  sw         $a3, 0x48($sp)
-    /* 34F18 80034318 0C001317 */  jal        func_80004C5C
+    /* 34F18 80034318 0C001317 */  jal        curveEvalHermite
     /* 34F1C 8003431C E7A20034 */   swc1      $f2, 0x34($sp)
     /* 34F20 80034320 8FA70048 */  lw         $a3, 0x48($sp)
     /* 34F24 80034324 3C013F80 */  lui        $at, (0x3F800000 >> 16)
@@ -1911,9 +1927,10 @@ glabel func_80034250
     /* 34FAC 800343AC 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 34FB0 800343B0 03E00008 */  jr         $ra
     /* 34FB4 800343B4 00000000 */   nop
-endlabel func_80034250
+endlabel jointEaseYaw
 
-glabel func_800343B8
+/* jointEaseYaw with given speeds. */
+glabel jointEaseYawAt
     /* 34FB8 800343B8 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 34FBC 800343BC AFB00018 */  sw         $s0, 0x18($sp)
     /* 34FC0 800343C0 44877000 */  mtc1       $a3, $f14
@@ -1967,7 +1984,7 @@ glabel func_800343B8
     /* 35070 80034470 44051000 */  mfc1       $a1, $f2
   .L80034474:
     /* 35074 80034474 AFA70048 */  sw         $a3, 0x48($sp)
-    /* 35078 80034478 0C001317 */  jal        func_80004C5C
+    /* 35078 80034478 0C001317 */  jal        curveEvalHermite
     /* 3507C 8003447C E7A20034 */   swc1      $f2, 0x34($sp)
     /* 35080 80034480 8FA70048 */  lw         $a3, 0x48($sp)
     /* 35084 80034484 3C013F80 */  lui        $at, (0x3F800000 >> 16)
@@ -2010,9 +2027,10 @@ glabel func_800343B8
     /* 3510C 8003450C 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 35110 80034510 03E00008 */  jr         $ra
     /* 35114 80034514 00000000 */   nop
-endlabel func_800343B8
+endlabel jointEaseYawAt
 
-glabel func_80034518
+/* The same for the up-down angle. */
+glabel jointEasePitch
     /* 35118 80034518 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 3511C 8003451C AFB00018 */  sw         $s0, 0x18($sp)
     /* 35120 80034520 44877000 */  mtc1       $a3, $f14
@@ -2066,7 +2084,7 @@ glabel func_80034518
     /* 351D0 800345D0 44051000 */  mfc1       $a1, $f2
   .L800345D4:
     /* 351D4 800345D4 AFA70048 */  sw         $a3, 0x48($sp)
-    /* 351D8 800345D8 0C001317 */  jal        func_80004C5C
+    /* 351D8 800345D8 0C001317 */  jal        curveEvalHermite
     /* 351DC 800345DC E7A20034 */   swc1      $f2, 0x34($sp)
     /* 351E0 800345E0 8FA70048 */  lw         $a3, 0x48($sp)
     /* 351E4 800345E4 3C013F80 */  lui        $at, (0x3F800000 >> 16)
@@ -2109,9 +2127,10 @@ glabel func_80034518
     /* 3526C 8003466C 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 35270 80034670 03E00008 */  jr         $ra
     /* 35274 80034674 00000000 */   nop
-endlabel func_80034518
+endlabel jointEasePitch
 
-glabel func_80034678
+/* Variant of objBlinkEyes that moves the lids slowly up and down. */
+glabel objBlinkEyesIdle
     /* 35278 80034678 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3527C 8003467C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 35280 80034680 AFA40020 */  sw         $a0, 0x20($sp)
@@ -2120,12 +2139,12 @@ glabel func_80034678
     /* 3528C 8003468C 8FA40020 */  lw         $a0, 0x20($sp)
     /* 35290 80034690 24050001 */  addiu      $a1, $zero, 0x1
     /* 35294 80034694 00003025 */  or         $a2, $zero, $zero
-    /* 35298 80034698 0C00D228 */  jal        func_800348A0
+    /* 35298 80034698 0C00D228 */  jal        objFindTexture
     /* 3529C 8003469C AFA70024 */   sw        $a3, 0x24($sp)
     /* 352A0 800346A0 8FA40020 */  lw         $a0, 0x20($sp)
     /* 352A4 800346A4 00002825 */  or         $a1, $zero, $zero
     /* 352A8 800346A8 00003025 */  or         $a2, $zero, $zero
-    /* 352AC 800346AC 0C00D228 */  jal        func_800348A0
+    /* 352AC 800346AC 0C00D228 */  jal        objFindTexture
     /* 352B0 800346B0 AFA2001C */   sw        $v0, 0x1C($sp)
     /* 352B4 800346B4 8FA3001C */  lw         $v1, 0x1C($sp)
     /* 352B8 800346B8 8FA70024 */  lw         $a3, 0x24($sp)
@@ -2220,9 +2239,10 @@ glabel func_80034678
     /* 353F8 800347F8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 353FC 800347FC 03E00008 */  jr         $ra
     /* 35400 80034800 00000000 */   nop
-endlabel func_80034678
+endlabel objBlinkEyesIdle
 
-glabel func_80034804
+/* Joint changes (0x12 bytes) of the joint with a given id in the object definition. */
+glabel objFindJoint
     /* 35404 80034804 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 35408 80034808 AFB00004 */  sw         $s0, 0x4($sp)
     /* 3540C 8003480C 00A08025 */  or         $s0, $a1, $zero
@@ -2266,9 +2286,10 @@ glabel func_80034804
     /* 35494 80034894 8FB00004 */  lw         $s0, 0x4($sp)
     /* 35498 80034898 03E00008 */  jr         $ra
     /* 3549C 8003489C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80034804
+endlabel objFindJoint
 
-glabel func_800348A0
+/* Texture state (0x10 bytes) of the model part with a given id. */
+glabel objFindTexture
     /* 354A0 800348A0 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 354A4 800348A4 AFB00004 */  sw         $s0, 0x4($sp)
     /* 354A8 800348A8 00A08025 */  or         $s0, $a1, $zero
@@ -2347,7 +2368,7 @@ glabel func_800348A0
     /* 355A4 800349A4 8FB00004 */  lw         $s0, 0x4($sp)
     /* 355A8 800349A8 03E00008 */  jr         $ra
     /* 355AC 800349AC 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800348A0
+endlabel objFindTexture
 
 glabel func_800349B0
     /* 355B0 800349B0 3C028009 */  lui        $v0, %hi(D_80091720)
@@ -2356,7 +2377,8 @@ glabel func_800349B0
     /* 355BC 800349BC 00000000 */   nop
 endlabel func_800349B0
 
-glabel func_800349C0
+/* Plays a sound and opens the jaw (joint 1) by an angle until it ends. */
+glabel objStartJawSound
     /* 355C0 800349C0 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 355C4 800349C4 AFB00028 */  sw         $s0, 0x28($sp)
     /* 355C8 800349C8 00A08025 */  or         $s0, $a1, $zero
@@ -2466,7 +2488,7 @@ glabel func_800349C0
     /* 35748 80034B48 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 3574C 80034B4C 03E00008 */  jr         $ra
     /* 35750 80034B50 00000000 */   nop
-endlabel func_800349C0
+endlabel objStartJawSound
 
 glabel func_80034B54
     /* 35754 80034B54 27BDFFE0 */  addiu      $sp, $sp, -0x20
@@ -2479,7 +2501,7 @@ glabel func_80034B54
     /* 35770 80034B70 85C60000 */  lh         $a2, 0x0($t6)
     /* 35774 80034B74 85C70002 */  lh         $a3, 0x2($t6)
     /* 35778 80034B78 AFAF0010 */  sw         $t7, 0x10($sp)
-    /* 3577C 80034B7C 0C00D270 */  jal        func_800349C0
+    /* 3577C 80034B7C 0C00D270 */  jal        objStartJawSound
     /* 35780 80034B80 AFB80014 */   sw        $t8, 0x14($sp)
     /* 35784 80034B84 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 35788 80034B88 27BD0020 */  addiu      $sp, $sp, 0x20
@@ -2487,21 +2509,23 @@ glabel func_80034B54
     /* 35790 80034B90 00000000 */   nop
 endlabel func_80034B54
 
-glabel func_80034B94
+/* objStartJawSound with sound 0x500. */
+glabel objStartDefaultJawSound
     /* 35794 80034B94 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 35798 80034B98 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 3579C 80034B9C 240EFFFF */  addiu      $t6, $zero, -0x1
     /* 357A0 80034BA0 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 357A4 80034BA4 24070500 */  addiu      $a3, $zero, 0x500
-    /* 357A8 80034BA8 0C00D270 */  jal        func_800349C0
+    /* 357A8 80034BA8 0C00D270 */  jal        objStartJawSound
     /* 357AC 80034BAC AFA00014 */   sw        $zero, 0x14($sp)
     /* 357B0 80034BB0 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 357B4 80034BB4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 357B8 80034BB8 03E00008 */  jr         $ra
     /* 357BC 80034BBC 00000000 */   nop
-endlabel func_80034B94
+endlabel objStartDefaultJawSound
 
-glabel func_80034BC0
+/* Moves the jaw while a sound of objStartJawSound plays; stops it when time is up. */
+glabel objUpdateJawSound
     /* 357C0 80034BC0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 357C4 80034BC4 AFB00014 */  sw         $s0, 0x14($sp)
     /* 357C8 80034BC8 00A08025 */  or         $s0, $a1, $zero
@@ -2547,7 +2571,7 @@ glabel func_80034BC0
     /* 3585C 80034C5C 24050001 */  addiu      $a1, $zero, 0x1
     /* 35860 80034C60 4600428D */  trunc.w.s  $f10, $f8
     /* 35864 80034C64 44035000 */  mfc1       $v1, $f10
-    /* 35868 80034C68 0C00D201 */  jal        func_80034804
+    /* 35868 80034C68 0C00D201 */  jal        objFindJoint
     /* 3586C 80034C6C AFA30024 */   sw        $v1, 0x24($sp)
     /* 35870 80034C70 AFA2002C */  sw         $v0, 0x2C($sp)
     /* 35874 80034C74 82180000 */  lb         $t8, 0x0($s0)
@@ -2627,7 +2651,7 @@ glabel func_80034BC0
     /* 35988 80034D88 8FB10018 */  lw         $s1, 0x18($sp)
     /* 3598C 80034D8C 03E00008 */  jr         $ra
     /* 35990 80034D90 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80034BC0
+endlabel objUpdateJawSound
 
 glabel func_80034D94
     /* 35994 80034D94 AFA40000 */  sw         $a0, 0x0($sp)

@@ -15,12 +15,12 @@ dll_export WGSH_projball_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80026128, 0x10
-got_import func_80000450, 0x14
+got_import objSetAttack, 0x10
+got_import envLightFxStart, 0x14
 got_import gDLL_amsfx, 0x18
 got_import gDLL_partfx, 0x1C
 got_import func_80026160, 0x20
-got_import func_80022338, 0x24
+got_import objDelete, 0x24
 got_import D_8008C950, 0x28
 got_import D_8008C958, 0x2C
 got_import gDLL_expgfx, 0x30
@@ -63,7 +63,7 @@ glabel WGSH_projball_setup
 /* 0050 */ b      .L58
 /* 0054 */ addiu  $a2, $zero, 0x3
 .L58:
-/* 0058 */ lw     $t9, GOT_func_80026128($gp)
+/* 0058 */ lw     $t9, GOT_objSetAttack($gp)
 /* 005C */ or     $a3, $zero, $zero
 /* 0060 */ sw     $v0, 0x2C($sp)
 /* 0064 */ jalr   $t9
@@ -76,7 +76,7 @@ glabel WGSH_projball_setup
 /* 0080 */ addiu  $a2, $zero, 0x203
 /* 0084 */ bne    $v1, $at, .LA8
 /* 0088 */ or     $a1, $a0, $zero
-/* 008C */ lw     $t9, GOT_func_80000450($gp)
+/* 008C */ lw     $t9, GOT_envLightFxStart($gp)
 /* 0090 */ or     $a3, $zero, $zero
 /* 0094 */ sw     $zero, 0x10($sp)
 /* 0098 */ jalr   $t9
@@ -87,7 +87,7 @@ glabel WGSH_projball_setup
 /* 00A8 */ addiu  $at, $zero, 0x2
 /* 00AC */ bne    $v1, $at, .LD8
 /* 00B0 */ or     $a1, $a0, $zero
-/* 00B4 */ lw     $t9, GOT_func_80000450($gp)
+/* 00B4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 00B8 */ or     $a1, $a0, $zero
 /* 00BC */ addiu  $a2, $zero, 0x204
 /* 00C0 */ or     $a3, $zero, $zero
@@ -97,7 +97,7 @@ glabel WGSH_projball_setup
 /* 00D0 */ b      .LF4
 /* 00D4 */ lw     $gp, 0x20($sp)
 .LD8:
-/* 00D8 */ lw     $t9, GOT_func_80000450($gp)
+/* 00D8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 00DC */ addiu  $a2, $zero, 0x201
 /* 00E0 */ or     $a3, $zero, $zero
 /* 00E4 */ sw     $zero, 0x10($sp)
@@ -218,7 +218,7 @@ glabel WGSH_projball_control
 /* 0298 */ andi   $t6, $t5, 0x2
 /* 029C */ bnez   $t6, .L2CC
 /* 02A0 */ addiu  $a2, $zero, 0x1
-/* 02A4 */ lw     $t9, GOT_func_80000450($gp)
+/* 02A4 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 02A8 */ or     $a3, $zero, $zero
 /* 02AC */ sw     $zero, 0x10($sp)
 /* 02B0 */ jalr   $t9
@@ -243,7 +243,7 @@ glabel WGSH_projball_control
 /* 02F8 */ lh     $t2, 0x32($s1)
 /* 02FC */ bgtzl  $t2, .L538
 /* 0300 */ lw     $ra, 0x34($sp)
-/* 0304 */ lw     $t9, GOT_func_80022338($gp)
+/* 0304 */ lw     $t9, GOT_objDelete($gp)
 /* 0308 */ or     $a0, $s0, $zero
 /* 030C */ jalr   $t9
 /* 0310 */ nop
@@ -380,7 +380,7 @@ glabel WGSH_projball_control
 /* 0514 */ subu   $t7, $t4, $t6
 /* 0518 */ bgez   $t7, .L534
 /* 051C */ sw     $t7, 0xDC($s0)
-/* 0520 */ lw     $t9, GOT_func_80022338($gp)
+/* 0520 */ lw     $t9, GOT_objDelete($gp)
 /* 0524 */ or     $a0, $s0, $zero
 /* 0528 */ jalr   $t9
 /* 052C */ nop
@@ -498,7 +498,7 @@ glabel WGSH_projball_free
 /* 06BC */ andi   $t7, $t6, 0x2
 /* 06C0 */ bnez   $t7, .L6F8
 /* 06C4 */ nop
-/* 06C8 */ lw     $t9, GOT_func_80000450($gp)
+/* 06C8 */ lw     $t9, GOT_envLightFxStart($gp)
 /* 06CC */ sw     $zero, 0x10($sp)
 /* 06D0 */ sw     $zero, 0x14($sp)
 /* 06D4 */ sw     $v0, 0x2C($sp)

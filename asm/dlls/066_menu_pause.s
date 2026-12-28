@@ -5,47 +5,47 @@
 dll_header 3, 1, 1
 dll_ctor   menu_pause_ctor
 dll_dtor   menu_pause_dtor
-dll_export menu_pause_func_1F8  # 0
+dll_export menuPauseUpdate  # 0
 dll_export menu_pause_func_524  # 1
-dll_export menu_pause_func_52C  # 2
+dll_export menuPauseDraw  # 2
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
 got_import gDLL_gametext, 0x14
-got_import func_8000CB00, 0x18
+got_import fontLoad, 0x18
 got_import gDLL_picmenu, 0x1C
-got_import func_8003DA40, 0x20
+got_import texFree, 0x20
 got_import mmFree, 0x24
 got_import fontUnload, 0x28
 got_import gDLL_amsfx, 0x2C
-got_import func_8000F404, 0x30
+got_import menuRequest, 0x30
 got_import func_8001442C, 0x34
-got_import func_8001125C, 0x38
+got_import joyMaskButtons, 0x38
 got_import gDLL_gameplay, 0x3C
 got_import D_8008C958, 0x40
 got_import D_8008C950, 0x44
-got_import func_80002130, 0x48
-got_import func_80041040, 0x4C
-got_import func_80041118, 0x50
-got_import func_80041328, 0x54
+got_import camGetViewArea, 0x48
+got_import dlSetCombine, 0x4C
+got_import dlSetOtherMode, 0x50
+got_import dlSetPrimColour, 0x54
 got_import D_80092A90, 0x58
-got_import func_8005D6C8, 0x5C
+got_import viGetSize, 0x5C
 got_import fontSetWindowCoords, 0x60
-got_import func_8000E7D8, 0x64
+got_import fontClearWindow, 0x64
 got_import fontSetWindowTextColour, 0x68
-got_import func_8000DB50, 0x6C
-got_import func_8000E49C, 0x70
+got_import fontSetWindowFont, 0x6C
+got_import fontAddText, 0x70
 got_import func_8003825C, 0x74
 got_import gDLL_tasktext, 0x78
 got_import func_8005F6DC, 0x7C
 got_import gDLL_newday, 0x80
-got_import func_8000EF18, 0x84
+got_import fontDrawWindow, 0x84
 dll_gp_relocs
     .word menu_pause_ctor
     .word menu_pause_dtor
-    .word menu_pause_func_1F8
-    .word menu_pause_func_52C
+    .word menuPauseUpdate
+    .word menuPauseDraw
 dll_data_relocs
 dll_got_end
 
@@ -98,7 +98,7 @@ glabel menu_pause_ctor
 /* 00AC */ lw     $t1, 0x8($v0)
 /* 00B0 */ lw     $t2, 0x4($t1)
 /* 00B4 */ sw     $t2, 0x3C($a2)
-/* 00B8 */ lw     $t9, GOT_func_8000CB00($gp)
+/* 00B8 */ lw     $t9, GOT_fontLoad($gp)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x38($sp)
@@ -144,17 +144,17 @@ glabel menu_pause_dtor
 /* 015C */ sw     $ra, 0x1C($sp)
 /* 0160 */ sw     $gp, 0x18($sp)
 /* 0164 */ sw     $a0, 0x20($sp)
-/* 0168 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0168 */ lw     $t9, GOT_texFree($gp)
 /* 016C */ lw     $a0, GOT_bss($gp)
 /* 0170 */ jalr   $t9
 /* 0174 */ lw     $a0, %lo(bss_4)($a0)
 /* 0178 */ lw     $gp, 0x18($sp)
-/* 017C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 017C */ lw     $t9, GOT_texFree($gp)
 /* 0180 */ lw     $a0, GOT_bss($gp)
 /* 0184 */ jalr   $t9
 /* 0188 */ lw     $a0, %lo(bss_8)($a0)
 /* 018C */ lw     $gp, 0x18($sp)
-/* 0190 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0190 */ lw     $t9, GOT_texFree($gp)
 /* 0194 */ lw     $a0, GOT_bss($gp)
 /* 0198 */ jalr   $t9
 /* 019C */ lw     $a0, %lo(bss_C)($a0)
@@ -181,8 +181,9 @@ glabel menu_pause_dtor
 /* 01F0 */ jr     $ra
 /* 01F4 */ nop
 
+# Per frame: go on, or save the game with a wait of 120 frames.
 # export 0
-glabel menu_pause_func_1F8
+glabel menuPauseUpdate
 /* 01F8 */ lui    $gp, 0x0
 /* 01FC */ ori    $gp, $gp, 0x0
 /* 0200 */ nop
@@ -230,7 +231,7 @@ glabel menu_pause_func_1F8
 /* 02A8 */ nop
 /* 02AC */ lw     $gp, 0x28($sp)
 /* 02B0 */ addiu  $a0, $zero, 0x1
-/* 02B4 */ lw     $t9, GOT_func_8000F404($gp)
+/* 02B4 */ lw     $t9, GOT_menuRequest($gp)
 /* 02B8 */ jalr   $t9
 /* 02BC */ nop
 /* 02C0 */ lw     $gp, 0x28($sp)
@@ -240,7 +241,7 @@ glabel menu_pause_func_1F8
 /* 02D0 */ lw     $gp, 0x28($sp)
 /* 02D4 */ or     $a0, $zero, $zero
 /* 02D8 */ ori    $a1, $zero, 0xC000
-/* 02DC */ lw     $t9, GOT_func_8001125C($gp)
+/* 02DC */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 02E0 */ jalr   $t9
 /* 02E4 */ nop
 /* 02E8 */ b      .L4D8
@@ -289,7 +290,7 @@ glabel menu_pause_func_1F8
 .L38C:
 /* 038C */ bnez   $v1, .L4D8
 /* 0390 */ nop
-/* 0394 */ lw     $t9, GOT_func_8000F404($gp)
+/* 0394 */ lw     $t9, GOT_menuRequest($gp)
 /* 0398 */ addiu  $a0, $zero, 0x1
 /* 039C */ jalr   $t9
 /* 03A0 */ nop
@@ -300,7 +301,7 @@ glabel menu_pause_func_1F8
 /* 03B4 */ lw     $gp, 0x28($sp)
 /* 03B8 */ or     $a0, $zero, $zero
 /* 03BC */ ori    $a1, $zero, 0xC000
-/* 03C0 */ lw     $t9, GOT_func_8001125C($gp)
+/* 03C0 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 03C4 */ jalr   $t9
 /* 03C8 */ nop
 /* 03CC */ b      .L4D8
@@ -400,8 +401,9 @@ glabel menu_pause_func_524
 /* 0524 */ jr     $ra
 /* 0528 */ nop
 
+# Darkens the view and draws the list, percent done and play time.
 # export 2
-glabel menu_pause_func_52C
+glabel menuPauseDraw
 /* 052C */ lui    $gp, 0x0
 /* 0530 */ ori    $gp, $gp, 0x0
 /* 0534 */ nop
@@ -411,7 +413,7 @@ glabel menu_pause_func_52C
 /* 0544 */ sw     $a0, 0x78($sp)
 /* 0548 */ sw     $a1, 0x7C($sp)
 /* 054C */ sw     $a2, 0x80($sp)
-/* 0550 */ lw     $t9, GOT_func_80002130($gp)
+/* 0550 */ lw     $t9, GOT_camGetViewArea($gp)
 /* 0554 */ addiu  $a0, $sp, 0x74
 /* 0558 */ addiu  $a1, $sp, 0x70
 /* 055C */ addiu  $a2, $sp, 0x6C
@@ -426,7 +428,7 @@ glabel menu_pause_func_52C
 /* 0580 */ ori    $t6, $t6, 0xFFFF
 /* 0584 */ sw     $t6, 0x0($v0)
 /* 0588 */ sw     $t7, 0x4($v0)
-/* 058C */ lw     $t9, GOT_func_80041040($gp)
+/* 058C */ lw     $t9, GOT_dlSetCombine($gp)
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
 /* 0598 */ lw     $gp, 0x28($sp)
@@ -438,14 +440,14 @@ glabel menu_pause_func_52C
 /* 05B0 */ ori    $t8, $t8, 0x2C00
 /* 05B4 */ sw     $t8, 0x0($v0)
 /* 05B8 */ sw     $t9, 0x4($v0)
-/* 05BC */ lw     $t9, GOT_func_80041118($gp)
+/* 05BC */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 05C0 */ jalr   $t9
 /* 05C4 */ nop
 /* 05C8 */ lw     $gp, 0x28($sp)
 /* 05CC */ lw     $a0, 0x78($sp)
 /* 05D0 */ or     $a1, $zero, $zero
 /* 05D4 */ lw     $t0, GOT_bss($gp)
-/* 05D8 */ lw     $t9, GOT_func_80041328($gp)
+/* 05D8 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 05DC */ or     $a2, $zero, $zero
 /* 05E0 */ lh     $t0, %lo(bss_2C)($t0)
 /* 05E4 */ or     $a3, $zero, $zero
@@ -478,12 +480,12 @@ glabel menu_pause_func_52C
 /* 0650 */ addiu  $t5, $zero, 0x1
 /* 0654 */ lw     $t8, 0x0($t8)
 /* 0658 */ sb     $t5, 0x28($t8)
-/* 065C */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 065C */ lw     $t9, GOT_viGetSize($gp)
 /* 0660 */ jalr   $t9
 /* 0664 */ nop
 /* 0668 */ lw     $gp, 0x28($sp)
 /* 066C */ sw     $v0, 0x44($sp)
-/* 0670 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 0670 */ lw     $t9, GOT_viGetSize($gp)
 /* 0674 */ jalr   $t9
 /* 0678 */ nop
 /* 067C */ lw     $a3, 0x44($sp)
@@ -499,7 +501,7 @@ glabel menu_pause_func_52C
 /* 06A4 */ or     $a2, $zero, $zero
 /* 06A8 */ lw     $gp, 0x28($sp)
 /* 06AC */ addiu  $a0, $zero, 0x1
-/* 06B0 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 06B0 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
 /* 06BC */ lw     $gp, 0x28($sp)
@@ -585,7 +587,7 @@ glabel menu_pause_func_52C
 /* 07F0 */ lw     $gp, 0x28($sp)
 /* 07F4 */ addiu  $a0, $zero, 0x1
 /* 07F8 */ or     $a1, $zero, $zero
-/* 07FC */ lw     $t9, GOT_func_8000DB50($gp)
+/* 07FC */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0800 */ jalr   $t9
 /* 0804 */ nop
 /* 0808 */ lw     $gp, 0x28($sp)
@@ -598,7 +600,7 @@ glabel menu_pause_func_52C
 /* 0824 */ bne    $t1, $at, .L8EC
 /* 0828 */ nop
 /* 082C */ lw     $t3, GOT_bss($gp)
-/* 0830 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0830 */ lw     $t9, GOT_fontAddText($gp)
 /* 0834 */ addiu  $t2, $zero, 0x1
 /* 0838 */ lw     $t3, %lo(bss_0)($t3)
 /* 083C */ addiu  $t6, $zero, 0x4
@@ -633,7 +635,7 @@ glabel menu_pause_func_52C
 /* 08B0 */ addiu  $t3, $zero, 0x1
 /* 08B4 */ addiu  $t4, $zero, 0x4
 /* 08B8 */ lw     $t0, GOT_bss($gp)
-/* 08BC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 08BC */ lw     $t9, GOT_fontAddText($gp)
 /* 08C0 */ addiu  $a0, $zero, 0x1
 /* 08C4 */ lw     $t0, %lo(bss_0)($t0)
 /* 08C8 */ addiu  $a1, $zero, 0x9F
@@ -699,7 +701,7 @@ glabel menu_pause_func_52C
 /* 09B4 */ lw     $gp, 0x28($sp)
 /* 09B8 */ addiu  $t8, $zero, 0x1
 /* 09BC */ addiu  $t0, $zero, 0x4
-/* 09C0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 09C0 */ lw     $t9, GOT_fontAddText($gp)
 /* 09C4 */ lw     $a3, GOT_bss($gp)
 /* 09C8 */ sw     $t0, 0x14($sp)
 /* 09CC */ sw     $t8, 0x10($sp)
@@ -747,7 +749,7 @@ glabel menu_pause_func_52C
 /* 0A70 */ lw     $gp, 0x28($sp)
 /* 0A74 */ addiu  $t7, $zero, 0x1
 /* 0A78 */ addiu  $t5, $zero, 0x4
-/* 0A7C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0A7C */ lw     $t9, GOT_fontAddText($gp)
 /* 0A80 */ lw     $a3, GOT_bss($gp)
 /* 0A84 */ sw     $t5, 0x14($sp)
 /* 0A88 */ sw     $t7, 0x10($sp)
@@ -779,7 +781,7 @@ glabel menu_pause_func_52C
 /* 0AF0 */ lw     $gp, 0x28($sp)
 /* 0AF4 */ addiu  $t3, $zero, 0x2
 /* 0AF8 */ addiu  $t4, $zero, 0x4
-/* 0AFC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0AFC */ lw     $t9, GOT_fontAddText($gp)
 /* 0B00 */ lw     $a3, GOT_bss($gp)
 /* 0B04 */ sw     $t4, 0x14($sp)
 /* 0B08 */ sw     $t3, 0x10($sp)
@@ -791,7 +793,7 @@ glabel menu_pause_func_52C
 /* 0B20 */ lw     $gp, 0x28($sp)
 /* 0B24 */ addiu  $a0, $zero, 0x1
 /* 0B28 */ addiu  $a1, $zero, 0x1
-/* 0B2C */ lw     $t9, GOT_func_8000DB50($gp)
+/* 0B2C */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0B30 */ jalr   $t9
 /* 0B34 */ nop
 /* 0B38 */ lw     $gp, 0x28($sp)
@@ -805,7 +807,7 @@ glabel menu_pause_func_52C
 /* 0B58 */ lw     $gp, 0x28($sp)
 /* 0B5C */ addiu  $t2, $zero, 0x1
 /* 0B60 */ sw     $t2, 0x10($sp)
-/* 0B64 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0B64 */ lw     $t9, GOT_fontAddText($gp)
 /* 0B68 */ lw     $a3, GOT_bss($gp)
 /* 0B6C */ addiu  $a0, $zero, 0x1
 /* 0B70 */ addiu  $a1, $zero, 0x55
@@ -824,7 +826,7 @@ glabel menu_pause_func_52C
 /* 0BA4 */ lw     $gp, 0x28($sp)
 /* 0BA8 */ addiu  $t9, $zero, 0x1
 /* 0BAC */ sw     $t9, 0x10($sp)
-/* 0BB0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0BB0 */ lw     $t9, GOT_fontAddText($gp)
 /* 0BB4 */ lw     $a3, GOT_bss($gp)
 /* 0BB8 */ addiu  $t6, $zero, 0x1
 /* 0BBC */ sw     $t6, 0x14($sp)
@@ -844,7 +846,7 @@ glabel menu_pause_func_52C
 /* 0BF4 */ lw     $gp, 0x28($sp)
 /* 0BF8 */ addiu  $t7, $zero, 0x1
 /* 0BFC */ sw     $t7, 0x10($sp)
-/* 0C00 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0C00 */ lw     $t9, GOT_fontAddText($gp)
 /* 0C04 */ lw     $a3, GOT_bss($gp)
 /* 0C08 */ addiu  $a0, $zero, 0x1
 /* 0C0C */ addiu  $a1, $zero, 0xE8
@@ -867,7 +869,7 @@ glabel menu_pause_func_52C
 /* 0C50 */ addiu  $t3, $zero, 0x2
 /* 0C54 */ addiu  $t4, $zero, 0x4
 /* 0C58 */ lw     $t0, GOT_bss($gp)
-/* 0C5C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0C5C */ lw     $t9, GOT_fontAddText($gp)
 /* 0C60 */ addiu  $a0, $zero, 0x1
 /* 0C64 */ lw     $t0, %lo(bss_0)($t0)
 /* 0C68 */ addiu  $a1, $zero, 0x108
@@ -887,7 +889,7 @@ glabel menu_pause_func_52C
 /* 0CA0 */ addiu  $a2, $zero, 0x15
 /* 0CA4 */ lw     $t9, 0x8($t2)
 /* 0CA8 */ lw     $a3, 0x8($t9)
-/* 0CAC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0CAC */ lw     $t9, GOT_fontAddText($gp)
 /* 0CB0 */ sw     $t7, 0x14($sp)
 /* 0CB4 */ sw     $t6, 0x10($sp)
 /* 0CB8 */ jalr   $t9
@@ -907,7 +909,7 @@ glabel menu_pause_func_52C
 /* 0CF0 */ addiu  $t3, $zero, 0x2
 /* 0CF4 */ addiu  $t4, $zero, 0x4
 /* 0CF8 */ lw     $t0, GOT_bss($gp)
-/* 0CFC */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0CFC */ lw     $t9, GOT_fontAddText($gp)
 /* 0D00 */ addiu  $a0, $zero, 0x1
 /* 0D04 */ lw     $t0, %lo(bss_0)($t0)
 /* 0D08 */ addiu  $a1, $zero, 0x107
@@ -927,14 +929,14 @@ glabel menu_pause_func_52C
 /* 0D40 */ addiu  $a2, $zero, 0x14
 /* 0D44 */ lw     $t9, 0x8($t2)
 /* 0D48 */ lw     $a3, 0x8($t9)
-/* 0D4C */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0D4C */ lw     $t9, GOT_fontAddText($gp)
 /* 0D50 */ sw     $t7, 0x14($sp)
 /* 0D54 */ sw     $t6, 0x10($sp)
 /* 0D58 */ jalr   $t9
 /* 0D5C */ nop
 /* 0D60 */ lw     $gp, 0x28($sp)
 .LD64:
-/* 0D64 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0D64 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0D68 */ lw     $a0, 0x78($sp)
 /* 0D6C */ or     $a1, $zero, $zero
 /* 0D70 */ or     $a2, $zero, $zero

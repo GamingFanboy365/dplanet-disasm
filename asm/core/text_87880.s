@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80086C80
+/* libultra: masks the interrupts of the thread with priority 0. */
+glabel __rmonMaskIdleThreadInts
     /* 87880 80086C80 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 87884 80086C84 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 87888 80086C88 0C01FA14 */  jal        __osGetActiveQueue
@@ -41,9 +42,10 @@ glabel func_80086C80
     /* 878F0 80086CF0 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 878F4 80086CF4 03E00008 */  jr         $ra
     /* 878F8 80086CF8 00000000 */   nop
-endlabel func_80086C80
+endlabel __rmonMaskIdleThreadInts
 
-glabel func_80086CFC
+/* libultra: finds a thread by its number. */
+glabel __rmonGetTCB
     /* 878FC 80086CFC 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 87900 80086D00 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 87904 80086D04 AFA40028 */  sw         $a0, 0x28($sp)
@@ -81,9 +83,10 @@ glabel func_80086CFC
     /* 87970 80086D70 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 87974 80086D74 03E00008 */  jr         $ra
     /* 87978 80086D78 00000000 */   nop
-endlabel func_80086CFC
+endlabel __rmonGetTCB
 
-glabel func_80086D7C
+/* libultra: stops one thread or all threads of the game. */
+glabel __rmonStopUserThreads
     /* 8797C 80086D7C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 87980 80086D80 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 87984 80086D84 AFB00014 */  sw         $s0, 0x14($sp)
@@ -158,9 +161,10 @@ glabel func_80086D7C
     /* 87A78 80086E78 8FB10018 */  lw         $s1, 0x18($sp)
     /* 87A7C 80086E7C 03E00008 */  jr         $ra
     /* 87A80 80086E80 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80086D7C
+endlabel __rmonStopUserThreads
 
-glabel func_80086E84
+/* libultra: debugger request, list of threads. */
+glabel __rmonListThreads
     /* 87A84 80086E84 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 87A88 80086E88 AFA40030 */  sw         $a0, 0x30($sp)
     /* 87A8C 80086E8C AFB00014 */  sw         $s0, 0x14($sp)
@@ -236,7 +240,7 @@ glabel func_80086E84
     /* 87B8C 80086F8C 01602025 */  or         $a0, $t3, $zero
     /* 87B90 80086F90 00054080 */  sll        $t0, $a1, 2
     /* 87B94 80086F94 01002825 */  or         $a1, $t0, $zero
-    /* 87B98 80086F98 0C0223FE */  jal        func_80088FF8
+    /* 87B98 80086F98 0C0223FE */  jal        __rmonSendReply
     /* 87B9C 80086F9C 24A50014 */   addiu     $a1, $a1, 0x14
     /* 87BA0 80086FA0 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 87BA4 80086FA4 8FB00014 */  lw         $s0, 0x14($sp)
@@ -244,9 +248,10 @@ glabel func_80086E84
     /* 87BAC 80086FAC 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 87BB0 80086FB0 03E00008 */  jr         $ra
     /* 87BB4 80086FB4 00001025 */   or        $v0, $zero, $zero
-endlabel func_80086E84
+endlabel __rmonListThreads
 
-glabel func_80086FB8
+/* libultra: fills in the state of a thread. */
+glabel rmonGetThreadStatus
     /* 87BB8 80086FB8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 87BBC 80086FBC AFA50024 */  sw         $a1, 0x24($sp)
     /* 87BC0 80086FC0 AFA60028 */  sw         $a2, 0x28($sp)
@@ -305,7 +310,7 @@ glabel func_80086FB8
     /* 87C88 80087088 8FB90028 */  lw         $t9, 0x28($sp)
     /* 87C8C 8008708C 24180001 */  addiu      $t8, $zero, 0x1
     /* 87C90 80087090 3C040408 */  lui        $a0, (0x4080000 >> 16)
-    /* 87C94 80087094 0C0218EE */  jal        func_800863B8
+    /* 87C94 80087094 0C0218EE */  jal        __rmonReadWordAt
     /* 87C98 80087098 AF38000C */   sw        $t8, 0xC($t9)
     /* 87C9C 8008709C 8FA90028 */  lw         $t1, 0x28($sp)
     /* 87CA0 800870A0 3C010400 */  lui        $at, (0x4001000 >> 16)
@@ -313,7 +318,7 @@ glabel func_80086FB8
     /* 87CA8 800870A8 00414021 */  addu       $t0, $v0, $at
     /* 87CAC 800870AC AD280020 */  sw         $t0, 0x20($t1)
     /* 87CB0 800870B0 8FAA0028 */  lw         $t2, 0x28($sp)
-    /* 87CB4 800870B4 0C0218EE */  jal        func_800863B8
+    /* 87CB4 800870B4 0C0218EE */  jal        __rmonReadWordAt
     /* 87CB8 800870B8 8D440020 */   lw        $a0, 0x20($t2)
     /* 87CBC 800870BC AFA2001C */  sw         $v0, 0x1C($sp)
     /* 87CC0 800870C0 8FAB001C */  lw         $t3, 0x1C($sp)
@@ -451,9 +456,10 @@ glabel func_80086FB8
     /* 87EA0 800872A0 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 87EA4 800872A4 03E00008 */  jr         $ra
     /* 87EA8 800872A8 00000000 */   nop
-endlabel func_80086FB8
+endlabel rmonGetThreadStatus
 
-glabel func_800872AC
+/* libultra: debugger request, state of a thread. */
+glabel __rmonThreadStatus
     /* 87EAC 800872AC 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 87EB0 800872B0 AFA40068 */  sw         $a0, 0x68($sp)
     /* 87EB4 800872B4 8FAE0068 */  lw         $t6, 0x68($sp)
@@ -461,7 +467,7 @@ glabel func_800872AC
     /* 87EBC 800872BC 27A60018 */  addiu      $a2, $sp, 0x18
     /* 87EC0 800872C0 AFAE0064 */  sw         $t6, 0x64($sp)
     /* 87EC4 800872C4 8DC5000C */  lw         $a1, 0xC($t6)
-    /* 87EC8 800872C8 0C021BEE */  jal        func_80086FB8
+    /* 87EC8 800872C8 0C021BEE */  jal        rmonGetThreadStatus
     /* 87ECC 800872CC 91C40009 */   lbu       $a0, 0x9($t6)
     /* 87ED0 800872D0 10400003 */  beqz       $v0, .L800872E0
     /* 87ED4 800872D4 00000000 */   nop
@@ -474,7 +480,7 @@ glabel func_800872AC
     /* 87EEC 800872EC 91F80004 */  lbu        $t8, 0x4($t7)
     /* 87EF0 800872F0 A7A0001E */  sh         $zero, 0x1E($sp)
     /* 87EF4 800872F4 24060001 */  addiu      $a2, $zero, 0x1
-    /* 87EF8 800872F8 0C0223FE */  jal        func_80088FF8
+    /* 87EF8 800872F8 0C0223FE */  jal        __rmonSendReply
     /* 87EFC 800872FC A3B8001C */   sb        $t8, 0x1C($sp)
     /* 87F00 80087300 00001025 */  or         $v0, $zero, $zero
   .L80087304:
@@ -482,9 +488,10 @@ glabel func_800872AC
     /* 87F08 80087308 27BD0068 */  addiu      $sp, $sp, 0x68
     /* 87F0C 8008730C 03E00008 */  jr         $ra
     /* 87F10 80087310 00000000 */   nop
-endlabel func_800872AC
+endlabel __rmonThreadStatus
 
-glabel func_80087314
+/* libultra: debugger request, stop a thread. */
+glabel __rmonStopThread
     /* 87F14 80087314 27BDFF88 */  addiu      $sp, $sp, -0x78
     /* 87F18 80087318 AFA40078 */  sw         $a0, 0x78($sp)
     /* 87F1C 8008731C 8FAE0078 */  lw         $t6, 0x78($sp)
@@ -500,7 +507,7 @@ glabel func_80087314
     /* 87F44 80087344 00000000 */   nop
   .L80087348:
     /* 87F48 80087348 8FAF0074 */  lw         $t7, 0x74($sp)
-    /* 87F4C 8008734C 0C021B5F */  jal        func_80086D7C
+    /* 87F4C 8008734C 0C021B5F */  jal        __rmonStopUserThreads
     /* 87F50 80087350 8DE4000C */   lw        $a0, 0xC($t7)
     /* 87F54 80087354 1000001F */  b          .L800873D4
     /* 87F58 80087358 00000000 */   nop
@@ -511,7 +518,7 @@ glabel func_80087314
     /* 87F68 80087368 00000000 */   nop
     /* 87F6C 8008736C 0C0225B5 */  jal        __rmonIdleRCP
     /* 87F70 80087370 00000000 */   nop
-    /* 87F74 80087374 0C0218EE */  jal        func_800863B8
+    /* 87F74 80087374 0C0218EE */  jal        __rmonReadWordAt
     /* 87F78 80087378 3C040408 */   lui       $a0, (0x4080000 >> 16)
     /* 87F7C 8008737C AFA20024 */  sw         $v0, 0x24($sp)
     /* 87F80 80087380 8FB80024 */  lw         $t8, 0x24($sp)
@@ -524,7 +531,7 @@ glabel func_80087314
     /* 87F9C 8008739C AFA80024 */  sw         $t0, 0x24($sp)
     /* 87FA0 800873A0 01013021 */  addu       $a2, $t0, $at
     /* 87FA4 800873A4 24040001 */  addiu      $a0, $zero, 0x1
-    /* 87FA8 800873A8 0C02224F */  jal        func_8008893C
+    /* 87FA8 800873A8 0C02224F */  jal        __rmonGetBranchTarget
     /* 87FAC 800873AC 240503E8 */   addiu     $a1, $zero, 0x3E8
     /* 87FB0 800873B0 30490003 */  andi       $t1, $v0, 0x3
     /* 87FB4 800873B4 15200007 */  bnez       $t1, .L800873D4
@@ -541,7 +548,7 @@ glabel func_80087314
     /* 87FD8 800873D8 8FAB0074 */  lw         $t3, 0x74($sp)
     /* 87FDC 800873DC 27A60028 */  addiu      $a2, $sp, 0x28
     /* 87FE0 800873E0 91440009 */  lbu        $a0, 0x9($t2)
-    /* 87FE4 800873E4 0C021BEE */  jal        func_80086FB8
+    /* 87FE4 800873E4 0C021BEE */  jal        rmonGetThreadStatus
     /* 87FE8 800873E8 8D65000C */   lw        $a1, 0xC($t3)
     /* 87FEC 800873EC 10400003 */  beqz       $v0, .L800873FC
     /* 87FF0 800873F0 00000000 */   nop
@@ -554,7 +561,7 @@ glabel func_80087314
     /* 88008 80087408 918D0004 */  lbu        $t5, 0x4($t4)
     /* 8800C 8008740C A7A0002E */  sh         $zero, 0x2E($sp)
     /* 88010 80087410 24060001 */  addiu      $a2, $zero, 0x1
-    /* 88014 80087414 0C0223FE */  jal        func_80088FF8
+    /* 88014 80087414 0C0223FE */  jal        __rmonSendReply
     /* 88018 80087418 A3AD002C */   sb        $t5, 0x2C($sp)
     /* 8801C 8008741C 8FAE0034 */  lw         $t6, 0x34($sp)
     /* 88020 80087420 24010001 */  addiu      $at, $zero, 0x1
@@ -564,7 +571,7 @@ glabel func_80087314
     /* 88030 80087430 A3AF002C */  sb         $t7, 0x2C($sp)
     /* 88034 80087434 27A40028 */  addiu      $a0, $sp, 0x28
     /* 88038 80087438 2405004C */  addiu      $a1, $zero, 0x4C
-    /* 8803C 8008743C 0C0223FE */  jal        func_80088FF8
+    /* 8803C 8008743C 0C0223FE */  jal        __rmonSendReply
     /* 88040 80087440 24060002 */   addiu     $a2, $zero, 0x2
   .L80087444:
     /* 88044 80087444 00001025 */  or         $v0, $zero, $zero
@@ -574,9 +581,10 @@ glabel func_80087314
     /* 88050 80087450 27BD0078 */  addiu      $sp, $sp, 0x78
     /* 88054 80087454 03E00008 */  jr         $ra
     /* 88058 80087458 00000000 */   nop
-endlabel func_80087314
+endlabel __rmonStopThread
 
-glabel func_8008745C
+/* libultra: debugger request, let a thread run or step. */
+glabel __rmonRunThread
     /* 8805C 8008745C 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 88060 80087460 AFA40098 */  sw         $a0, 0x98($sp)
     /* 88064 80087464 8FAE0098 */  lw         $t6, 0x98($sp)
@@ -645,7 +653,7 @@ glabel func_8008745C
     /* 88148 80087548 11400008 */  beqz       $t2, .L8008756C
     /* 8814C 8008754C 00000000 */   nop
     /* 88150 80087550 8D04000C */  lw         $a0, 0xC($t0)
-    /* 88154 80087554 0C0222FE */  jal        func_80088BF8
+    /* 88154 80087554 0C0222FE */  jal        __rmonSetNextStep
     /* 88158 80087558 8E05011C */   lw        $a1, 0x11C($s0)
     /* 8815C 8008755C 14400003 */  bnez       $v0, .L8008756C
     /* 88160 80087560 00000000 */   nop
@@ -671,7 +679,7 @@ glabel func_8008745C
     /* 881A4 800875A4 3C01FBFF */  lui        $at, (0xFBFFF000 >> 16)
     /* 881A8 800875A8 3421F000 */  ori        $at, $at, (0xFBFFF000 & 0xFFFF)
     /* 881AC 800875AC 3C040408 */  lui        $a0, (0x4080000 >> 16)
-    /* 881B0 800875B0 0C0218DC */  jal        func_80086370
+    /* 881B0 800875B0 0C0218DC */  jal        __rmonWriteWordTo
     /* 881B4 800875B4 00A12821 */   addu      $a1, $a1, $at
   .L800875B8:
     /* 881B8 800875B8 8FAF0094 */  lw         $t7, 0x94($sp)
@@ -679,14 +687,14 @@ glabel func_8008745C
     /* 881C0 800875C0 332E0001 */  andi       $t6, $t9, 0x1
     /* 881C4 800875C4 11C00015 */  beqz       $t6, .L8008761C
     /* 881C8 800875C8 00000000 */   nop
-    /* 881CC 800875CC 0C0218EE */  jal        func_800863B8
+    /* 881CC 800875CC 0C0218EE */  jal        __rmonReadWordAt
     /* 881D0 800875D0 3C040408 */   lui       $a0, (0x4080000 >> 16)
     /* 881D4 800875D4 3C010400 */  lui        $at, (0x4001000 >> 16)
     /* 881D8 800875D8 34211000 */  ori        $at, $at, (0x4001000 & 0xFFFF)
     /* 881DC 800875DC 00409025 */  or         $s2, $v0, $zero
     /* 881E0 800875E0 02413021 */  addu       $a2, $s2, $at
     /* 881E4 800875E4 24040001 */  addiu      $a0, $zero, 0x1
-    /* 881E8 800875E8 0C02224F */  jal        func_8008893C
+    /* 881E8 800875E8 0C02224F */  jal        __rmonGetBranchTarget
     /* 881EC 800875EC 240503E8 */   addiu     $a1, $zero, 0x3E8
     /* 881F0 800875F0 30580003 */  andi       $t8, $v0, 0x3
     /* 881F4 800875F4 17000003 */  bnez       $t8, .L80087604
@@ -713,7 +721,7 @@ glabel func_8008745C
     /* 8823C 8008763C 24060001 */  addiu      $a2, $zero, 0x1
     /* 88240 80087640 A3A80088 */  sb         $t0, 0x88($sp)
     /* 88244 80087644 8D4C000C */  lw         $t4, 0xC($t2)
-    /* 88248 80087648 0C0223FE */  jal        func_80088FF8
+    /* 88248 80087648 0C0223FE */  jal        __rmonSendReply
     /* 8824C 8008764C AFAC0090 */   sw        $t4, 0x90($sp)
     /* 88250 80087650 8FAD0094 */  lw         $t5, 0x94($sp)
     /* 88254 80087654 8DAB0010 */  lw         $t3, 0x10($t5)
@@ -722,13 +730,13 @@ glabel func_8008745C
     /* 88260 80087660 00000000 */   nop
     /* 88264 80087664 24040001 */  addiu      $a0, $zero, 0x1
     /* 88268 80087668 240503E8 */  addiu      $a1, $zero, 0x3E8
-    /* 8826C 8008766C 0C021BEE */  jal        func_80086FB8
+    /* 8826C 8008766C 0C021BEE */  jal        rmonGetThreadStatus
     /* 88270 80087670 27A60038 */   addiu     $a2, $sp, 0x38
-    /* 88274 80087674 0C02232F */  jal        func_80088CBC
+    /* 88274 80087674 0C02232F */  jal        __rmonGetExceptionStatus
     /* 88278 80087678 27A40038 */   addiu     $a0, $sp, 0x38
     /* 8827C 8008767C 27A40038 */  addiu      $a0, $sp, 0x38
     /* 88280 80087680 2405004C */  addiu      $a1, $zero, 0x4C
-    /* 88284 80087684 0C0223FE */  jal        func_80088FF8
+    /* 88284 80087684 0C0223FE */  jal        __rmonSendReply
     /* 88288 80087688 24060002 */   addiu     $a2, $zero, 0x2
   .L8008768C:
     /* 8828C 8008768C 10000012 */  b          .L800876D8
@@ -745,7 +753,7 @@ glabel func_8008745C
     /* 882B0 800876B0 24060001 */  addiu      $a2, $zero, 0x1
     /* 882B4 800876B4 A3AE0088 */  sb         $t6, 0x88($sp)
     /* 882B8 800876B8 8F38000C */  lw         $t8, 0xC($t9)
-    /* 882BC 800876BC 0C0223FE */  jal        func_80088FF8
+    /* 882BC 800876BC 0C0223FE */  jal        __rmonSendReply
     /* 882C0 800876C0 AFB80090 */   sw        $t8, 0x90($sp)
     /* 882C4 800876C4 12200003 */  beqz       $s1, .L800876D4
     /* 882C8 800876C8 00000000 */   nop
@@ -760,9 +768,10 @@ glabel func_8008745C
     /* 882E4 800876E4 8FB20020 */  lw         $s2, 0x20($sp)
     /* 882E8 800876E8 03E00008 */  jr         $ra
     /* 882EC 800876EC 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_8008745C
+endlabel __rmonRunThread
 
-glabel func_800876F0
+/* libultra: debugger request, only sends an answer with the thread number. */
+glabel __rmonAckThread
     /* 882F0 800876F0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 882F4 800876F4 AFA40030 */  sw         $a0, 0x30($sp)
     /* 882F8 800876F8 8FAE0030 */  lw         $t6, 0x30($sp)
@@ -775,14 +784,14 @@ glabel func_800876F0
     /* 88314 80087714 A3AF0020 */  sb         $t7, 0x20($sp)
     /* 88318 80087718 8DD8000C */  lw         $t8, 0xC($t6)
     /* 8831C 8008771C 24060001 */  addiu      $a2, $zero, 0x1
-    /* 88320 80087720 0C0223FE */  jal        func_80088FF8
+    /* 88320 80087720 0C0223FE */  jal        __rmonSendReply
     /* 88324 80087724 AFB80028 */   sw        $t8, 0x28($sp)
     /* 88328 80087728 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 8832C 8008772C 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 88330 80087730 00001025 */  or         $v0, $zero, $zero
     /* 88334 80087734 03E00008 */  jr         $ra
     /* 88338 80087738 00000000 */   nop
-endlabel func_800876F0
+endlabel __rmonAckThread
 
 /* Nintendo's rmon debug monitor. Development library code. */
 glabel rmonMain
@@ -818,10 +827,10 @@ glabel rmonMain
     /* 883B0 800877B0 25CEFD88 */  addiu      $t6, $t6, %lo(D_800CFD88)
     /* 883B4 800877B4 25CF4000 */  addiu      $t7, $t6, 0x4000
     /* 883B8 800877B8 3C04800D */  lui        $a0, %hi(D_800CFBB8)
-    /* 883BC 800877BC 3C068008 */  lui        $a2, %hi(func_80082F10)
+    /* 883BC 800877BC 3C068008 */  lui        $a2, %hi(__rmonIOhandler)
     /* 883C0 800877C0 241800FF */  addiu      $t8, $zero, 0xFF
     /* 883C4 800877C4 AFB80014 */  sw         $t8, 0x14($sp)
-    /* 883C8 800877C8 24C62F10 */  addiu      $a2, $a2, %lo(func_80082F10)
+    /* 883C8 800877C8 24C62F10 */  addiu      $a2, $a2, %lo(__rmonIOhandler)
     /* 883CC 800877CC 2484FBB8 */  addiu      $a0, $a0, %lo(D_800CFBB8)
     /* 883D0 800877D0 AFAF0010 */  sw         $t7, 0x10($sp)
     /* 883D4 800877D4 00002825 */  or         $a1, $zero, $zero
@@ -854,7 +863,8 @@ glabel func_80087818
     /* 88434 80087834 00000000 */   nop
 endlabel func_80087818
 
-glabel func_80087838
+/* libultra: debugger request, only sends an answer. */
+glabel __rmonAck
     /* 88438 80087838 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 8843C 8008783C AFA40028 */  sw         $a0, 0x28($sp)
     /* 88440 80087840 8FAE0028 */  lw         $t6, 0x28($sp)
@@ -865,12 +875,12 @@ glabel func_80087838
     /* 88454 80087854 A7A0001E */  sh         $zero, 0x1E($sp)
     /* 88458 80087858 24050010 */  addiu      $a1, $zero, 0x10
     /* 8845C 8008785C 24060001 */  addiu      $a2, $zero, 0x1
-    /* 88460 80087860 0C0223FE */  jal        func_80088FF8
+    /* 88460 80087860 0C0223FE */  jal        __rmonSendReply
     /* 88464 80087864 A3AF001C */   sb        $t7, 0x1C($sp)
     /* 88468 80087868 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 8846C 8008786C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 88470 80087870 00001025 */  or         $v0, $zero, $zero
     /* 88474 80087874 03E00008 */  jr         $ra
     /* 88478 80087878 00000000 */   nop
-endlabel func_80087838
+endlabel __rmonAck
     /* 8847C 8008787C 00000000 */  nop

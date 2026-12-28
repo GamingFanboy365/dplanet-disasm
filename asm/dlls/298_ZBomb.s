@@ -16,32 +16,32 @@ dll_header_end
 
 dll_got
 got_import func_800267A4, 0x10
-got_import func_80030EF0, 0x14
+got_import objAddToGroup, 0x14
 got_import dllLoad, 0x18
 got_import gDLL_newday, 0x1C
-got_import func_80023914, 0x20
-got_import func_8001621C, 0x24
+got_import objGetPlayer, 0x20
+got_import vec3fDistance, 0x24
 got_import gDLL_amsfx, 0x28
 got_import D_8008C950, 0x2C
 got_import mathRnd, 0x30
 got_import gDLL_partfx, 0x34
 got_import func_80026160, 0x38
-got_import func_8003168C, 0x3C
-got_import func_8002683C, 0x40
-got_import func_80026128, 0x44
-got_import func_8002674C, 0x48
+got_import objSendMessage, 0x3C
+got_import objSetHitCylinder, 0x40
+got_import objSetAttack, 0x44
+got_import objHitsOn, 0x48
 got_import D_8008C958, 0x4C
-got_import func_80010D50, 0x50
+got_import joyGetPressed, 0x50
 got_import vec3fRotate, 0x54
-got_import func_80025F40, 0x58
-got_import func_800162C8, 0x5C
-got_import func_80036FBC, 0x60
-got_import func_80035000, 0x64
+got_import objGetHit, 0x58
+got_import vec3fDistanceSquaredXZ, 0x5C
+got_import objSetNextColour, 0x60
+got_import objDrawModel, 0x64
 got_import gDLL_modgfx, 0x68
 got_import dllFree, 0x6C
 got_import gDLL_camcontrol, 0x70
-got_import func_8001125C, 0x74
-got_import func_80031DD8, 0x78
+got_import joyMaskButtons, 0x74
+got_import objGetAngleTo, 0x78
 dll_gp_relocs
     .word ZBomb_setup
     .word ZBomb_control
@@ -92,7 +92,7 @@ glabel ZBomb_setup
 /* 0078 */ lw     $gp, 0x20($sp)
 /* 007C */ or     $a0, $s1, $zero
 /* 0080 */ addiu  $a1, $zero, 0x12
-/* 0084 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0084 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0088 */ jalr   $t9
 /* 008C */ nop
 /* 0090 */ lw     $a2, 0x2C($sp)
@@ -206,13 +206,13 @@ glabel ZBomb_control
 /* 021C */ nop
 /* 0220 */ lw     $gp, 0x30($sp)
 /* 0224 */ lw     $s1, 0xB8($s0)
-/* 0228 */ lw     $t9, GOT_func_80023914($gp)
+/* 0228 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
 /* 0234 */ lw     $gp, 0x30($sp)
 /* 0238 */ sw     $v0, 0x7C($sp)
 /* 023C */ lw     $t0, 0xB8($v0)
-/* 0240 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0240 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0244 */ addiu  $a1, $s0, 0x18
 /* 0248 */ sw     $a1, 0x44($sp)
 /* 024C */ addiu  $a0, $v0, 0x18
@@ -346,7 +346,7 @@ glabel ZBomb_control
 /* 0440 */ nop
 /* 0444 */ bc1fl  .L46C
 /* 0448 */ trunc.w.s $f16, $f0
-/* 044C */ lw     $t9, GOT_func_8003168C($gp)
+/* 044C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0450 */ ori    $a1, $a1, 0x4
 /* 0454 */ or     $a2, $s0, $zero
 /* 0458 */ jalr   $t9
@@ -355,7 +355,7 @@ glabel ZBomb_control
 /* 0464 */ lwc1   $f0, 0xC($s1)
 /* 0468 */ trunc.w.s $f16, $f0
 .L46C:
-/* 046C */ lw     $t9, GOT_func_8002683C($gp)
+/* 046C */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 0470 */ or     $a0, $s0, $zero
 /* 0474 */ addiu  $a2, $zero, -0x5
 /* 0478 */ mfc1   $a1, $f16
@@ -366,14 +366,14 @@ glabel ZBomb_control
 /* 048C */ lw     $gp, 0x30($sp)
 /* 0490 */ or     $a0, $s0, $zero
 /* 0494 */ addiu  $a1, $zero, 0xF
-/* 0498 */ lw     $t9, GOT_func_80026128($gp)
+/* 0498 */ lw     $t9, GOT_objSetAttack($gp)
 /* 049C */ addiu  $a2, $zero, 0x1
 /* 04A0 */ or     $a3, $zero, $zero
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
 /* 04AC */ lw     $gp, 0x30($sp)
 /* 04B0 */ or     $a0, $s0, $zero
-/* 04B4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 04B4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 04B8 */ jalr   $t9
 /* 04BC */ nop
 /* 04C0 */ b      .LD44
@@ -396,7 +396,7 @@ glabel ZBomb_control
 /* 0500 */ sw     $t1, 0x0($s1)
 /* 0504 */ sw     $zero, 0x0($s1)
 /* 0508 */ sh     $zero, 0x14($s1)
-/* 050C */ lw     $t9, GOT_func_8002674C($gp)
+/* 050C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0510 */ or     $a0, $s0, $zero
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
@@ -466,7 +466,7 @@ glabel ZBomb_control
 /* 060C */ sb     $zero, 0x2B($s1)
 /* 0610 */ sh     $zero, 0x14($s1)
 /* 0614 */ sh     $t1, 0x1E($s1)
-/* 0618 */ lw     $t9, GOT_func_8002683C($gp)
+/* 0618 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 061C */ or     $a0, $s0, $zero
 /* 0620 */ addiu  $a1, $zero, 0x5
 /* 0624 */ addiu  $a2, $zero, -0x5
@@ -504,7 +504,7 @@ glabel ZBomb_control
 .L69C:
 /* 069C */ bnel   $t6, $zero, .L6C8
 /* 06A0 */ lwc1   $f0, 0x14($s0)
-/* 06A4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 06A4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 06A8 */ or     $a0, $s0, $zero
 /* 06AC */ jalr   $t9
 /* 06B0 */ nop
@@ -538,7 +538,7 @@ glabel ZBomb_control
 /* 0718 */ lbu    $t2, 0xAF($s0)
 /* 071C */ ori    $t3, $t2, 0x8
 /* 0720 */ sb     $t3, 0xAF($s0)
-/* 0724 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0724 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 0728 */ jalr   $t9
 /* 072C */ nop
 /* 0730 */ andi   $t4, $v0, 0x8000
@@ -557,7 +557,7 @@ glabel ZBomb_control
 /* 0760 */ andi   $t8, $t7, 0xFFFF
 /* 0764 */ sw     $zero, 0x0($s1)
 /* 0768 */ or     $a3, $t9, $t8
-/* 076C */ lw     $t9, GOT_func_8003168C($gp)
+/* 076C */ lw     $t9, GOT_objSendMessage($gp)
 /* 0770 */ lw     $a0, 0x7C($sp)
 /* 0774 */ ori    $a1, $a1, 0x10
 /* 0778 */ jalr   $t9
@@ -692,7 +692,7 @@ glabel ZBomb_control
 /* 0968 */ or     $a0, $s0, $zero
 /* 096C */ bnez   $t6, .LA4C
 /* 0970 */ nop
-/* 0974 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0974 */ lw     $t9, GOT_objGetHit($gp)
 /* 0978 */ or     $a1, $zero, $zero
 /* 097C */ or     $a2, $zero, $zero
 /* 0980 */ jalr   $t9
@@ -757,7 +757,7 @@ glabel ZBomb_control
 /* 0A68 */ subu   $t0, $t7, $t8
 /* 0A6C */ bne    $v0, $at, .LAD8
 /* 0A70 */ sh     $t0, 0x1E($s1)
-/* 0A74 */ lw     $t9, GOT_func_80026128($gp)
+/* 0A74 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0A78 */ addiu  $a1, $zero, 0xF
 /* 0A7C */ addiu  $a2, $zero, 0x3
 /* 0A80 */ jalr   $t9
@@ -778,7 +778,7 @@ glabel ZBomb_control
 /* 0ABC */ add.s  $f8, $f0, $f6
 /* 0AC0 */ swc1   $f8, 0x28($s0)
 .LAC4:
-/* 0AC4 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0AC4 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0AC8 */ or     $a0, $s0, $zero
 /* 0ACC */ jalr   $t9
 /* 0AD0 */ nop
@@ -878,7 +878,7 @@ glabel ZBomb_control
 /* 0C40 */ swc1   $f4, 0x2C($s0)
 /* 0C44 */ sb     $zero, 0x27($s1)
 /* 0C48 */ sw     $zero, 0xE0($s0)
-/* 0C4C */ lw     $t9, GOT_func_8002674C($gp)
+/* 0C4C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0C50 */ jalr   $t9
 /* 0C54 */ nop
 /* 0C58 */ lbu    $t3, 0xAF($s0)
@@ -905,7 +905,7 @@ glabel ZBomb_control
 /* 0CA4 */ subu   $t9, $t5, $t6
 /* 0CA8 */ beqz   $t7, .LD44
 /* 0CAC */ sh     $t9, 0x1A($s1)
-/* 0CB0 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0CB0 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0CB4 */ lw     $a1, 0x78($sp)
 /* 0CB8 */ lw     $a0, 0x44($sp)
 /* 0CBC */ jalr   $t9
@@ -929,7 +929,7 @@ glabel ZBomb_control
 /* 0D04 */ sh     $t0, 0x14($s1)
 /* 0D08 */ sb     $zero, 0x27($s1)
 /* 0D0C */ sw     $zero, 0xE0($s0)
-/* 0D10 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0D10 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0D14 */ or     $a0, $s0, $zero
 /* 0D18 */ jalr   $t9
 /* 0D1C */ nop
@@ -1012,7 +1012,7 @@ glabel ZBomb_print
 /* 0E24 */ sb     $zero, 0x2A($v0)
 /* 0E28 */ andi   $a3, $zero, 0xFF
 .LE2C:
-/* 0E2C */ lw     $t9, GOT_func_80036FBC($gp)
+/* 0E2C */ lw     $t9, GOT_objSetNextColour($gp)
 /* 0E30 */ addiu  $a0, $zero, 0xC8
 /* 0E34 */ addiu  $a1, $zero, 0x1E
 /* 0E38 */ jalr   $t9
@@ -1036,14 +1036,14 @@ glabel ZBomb_print
 /* 0E7C */ sb     $zero, 0x2A($v0)
 /* 0E80 */ andi   $a3, $zero, 0xFF
 .LE84:
-/* 0E84 */ lw     $t9, GOT_func_80036FBC($gp)
+/* 0E84 */ lw     $t9, GOT_objSetNextColour($gp)
 /* 0E88 */ addiu  $a0, $zero, 0xC8
 /* 0E8C */ addiu  $a1, $zero, 0x1E
 /* 0E90 */ jalr   $t9
 /* 0E94 */ addiu  $a2, $zero, 0x1E
 /* 0E98 */ lw     $gp, 0x20($sp)
 .LE9C:
-/* 0E9C */ lw     $t9, GOT_func_80035000($gp)
+/* 0E9C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0EA0 */ lui    $at, 0x3F80
 /* 0EA4 */ mtc1   $at, $f4
 /* 0EA8 */ lw     $t2, 0x38($sp)
@@ -1147,7 +1147,7 @@ glabel ZBomb_func_F98
 /* 0FFC */ lw     $t1, 0xE0($a3)
 /* 1000 */ bnel   $t1, $zero, .L1054
 /* 1004 */ or     $v0, $v1, $zero
-/* 1008 */ lw     $t9, GOT_func_8001125C($gp)
+/* 1008 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 100C */ or     $a0, $zero, $zero
 /* 1010 */ ori    $a1, $zero, 0x8000
 /* 1014 */ jalr   $t9
@@ -1155,7 +1155,7 @@ glabel ZBomb_func_F98
 /* 101C */ lw     $gp, 0x18($sp)
 /* 1020 */ lw     $a0, 0x30($sp)
 /* 1024 */ lw     $a1, 0x34($sp)
-/* 1028 */ lw     $t9, GOT_func_80031DD8($gp)
+/* 1028 */ lw     $t9, GOT_objGetAngleTo($gp)
 /* 102C */ addiu  $a2, $sp, 0x28
 /* 1030 */ jalr   $t9
 /* 1034 */ nop

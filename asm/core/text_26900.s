@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80025D00
+/* Allocates the buffers of the object collision code; called by objInit. */
+glabel hitInit
     /* 26900 80025D00 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 26904 80025D04 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 26908 80025D08 240400A0 */  addiu      $a0, $zero, 0xA0
@@ -54,13 +55,13 @@ glabel func_80025D00
     /* 269B0 80025DB0 3C014000 */  lui        $at, (0x40000000 >> 16)
     /* 269B4 80025DB4 44812000 */  mtc1       $at, $f4
     /* 269B8 80025DB8 3C01800B */  lui        $at, %hi(D_800B1990)
-    /* 269BC 80025DBC 0C00A364 */  jal        func_80028D90
+    /* 269BC 80025DBC 0C00A364 */  jal        hitClearExtraObjects
     /* 269C0 80025DC0 E4241990 */   swc1      $f4, %lo(D_800B1990)($at)
     /* 269C4 80025DC4 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 269C8 80025DC8 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 269CC 80025DCC 03E00008 */  jr         $ra
     /* 269D0 80025DD0 00000000 */   nop
-endlabel func_80025D00
+endlabel hitInit
 
 glabel func_80025DD4
     /* 269D4 80025DD4 3C0E800B */  lui        $t6, %hi(D_800B1998)
@@ -72,7 +73,8 @@ glabel func_80025DD4
     /* 269EC 80025DEC 00000000 */   nop
 endlabel func_80025DD4
 
-glabel func_80025DF0
+/* Marks all 30 entries of a collision list free. */
+glabel hitClearLines
     /* 269F0 80025DF0 3C04800B */  lui        $a0, %hi(D_800B199C)
     /* 269F4 80025DF4 2484199C */  addiu      $a0, $a0, %lo(D_800B199C)
     /* 269F8 80025DF8 8C8E0000 */  lw         $t6, 0x0($a0)
@@ -100,9 +102,10 @@ glabel func_80025DF0
     /* 26A4C 80025E4C AC201998 */  sw         $zero, %lo(D_800B1998)($at)
     /* 26A50 80025E50 03E00008 */  jr         $ra
     /* 26A54 80025E54 00000000 */   nop
-endlabel func_80025DF0
+endlabel hitClearLines
 
-glabel func_80025E58
+/* Runs the control of objects that others can stand on first, then refreshes their matrices. */
+glabel objControlMovers
     /* 26A58 80025E58 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 26A5C 80025E5C AFB40028 */  sw         $s4, 0x28($sp)
     /* 26A60 80025E60 3C14800B */  lui        $s4, %hi(D_800B1998)
@@ -149,7 +152,7 @@ glabel func_80025E58
   .L80025EF8:
     /* 26AF8 80025EF8 24050001 */  addiu      $a1, $zero, 0x1
     /* 26AFC 80025EFC 01505821 */  addu       $t3, $t2, $s0
-    /* 26B00 80025F00 0C00AD04 */  jal        func_8002B410
+    /* 26B00 80025F00 0C00AD04 */  jal        objMoverBuildMatrices
     /* 26B04 80025F04 8D640000 */   lw        $a0, 0x0($t3)
     /* 26B08 80025F08 8E8C0000 */  lw         $t4, 0x0($s4)
     /* 26B0C 80025F0C 26310001 */  addiu      $s1, $s1, 0x1
@@ -166,9 +169,10 @@ glabel func_80025E58
     /* 26B34 80025F34 8FB40028 */  lw         $s4, 0x28($sp)
     /* 26B38 80025F38 03E00008 */  jr         $ra
     /* 26B3C 80025F3C 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80025E58
+endlabel objControlMovers
 
-glabel func_80025F40
+/* Strongest hit an object took this frame: who, where and how much damage. */
+glabel objGetHit
     /* 26B40 80025F40 AFA50004 */  sw         $a1, 0x4($sp)
     /* 26B44 80025F44 AFA60008 */  sw         $a2, 0x8($sp)
     /* 26B48 80025F48 AFA7000C */  sw         $a3, 0xC($sp)
@@ -233,9 +237,10 @@ glabel func_80025F40
   .L80026014:
     /* 26C14 80026014 03E00008 */  jr         $ra
     /* 26C18 80026018 00000000 */   nop
-endlabel func_80025F40
+endlabel objGetHit
 
-glabel func_8002601C
+/* Same as objGetHit, and also returns the position of the hit. */
+glabel objGetHitAt
     /* 26C1C 8002601C AFA50004 */  sw         $a1, 0x4($sp)
     /* 26C20 80026020 AFA60008 */  sw         $a2, 0x8($sp)
     /* 26C24 80026024 AFA7000C */  sw         $a3, 0xC($sp)
@@ -313,9 +318,10 @@ glabel func_8002601C
   .L80026120:
     /* 26D20 80026120 03E00008 */  jr         $ra
     /* 26D24 80026124 00000000 */   nop
-endlabel func_8002601C
+endlabel objGetHitAt
 
-glabel func_80026128
+/* Sets attack type, strength and the joint bit in the hit data. */
+glabel objSetAttack
     /* 26D28 80026128 8C820054 */  lw         $v0, 0x54($a0)
     /* 26D2C 8002612C 2401FFFF */  addiu      $at, $zero, -0x1
     /* 26D30 80026130 10400009 */  beqz       $v0, .L80026158
@@ -331,7 +337,7 @@ glabel func_80026128
   .L80026158:
     /* 26D58 80026158 03E00008 */  jr         $ra
     /* 26D5C 8002615C 00000000 */   nop
-endlabel func_80026128
+endlabel objSetAttack
 
 glabel func_80026160
     /* 26D60 80026160 8C820054 */  lw         $v0, 0x54($a0)
@@ -346,7 +352,8 @@ glabel func_80026160
     /* 26D80 80026180 00000000 */   nop
 endlabel func_80026160
 
-glabel func_80026184
+/* Adds an object to the list of those standing on a mover. */
+glabel objAddRider
     /* 26D84 80026184 00A03025 */  or         $a2, $a1, $zero
     /* 26D88 80026188 8C820058 */  lw         $v0, 0x58($a0)
     /* 26D8C 8002618C 8043010F */  lb         $v1, 0x10F($v0)
@@ -375,9 +382,10 @@ glabel func_80026184
   .L800261E0:
     /* 26DE0 800261E0 03E00008 */  jr         $ra
     /* 26DE4 800261E4 00000000 */   nop
-endlabel func_80026184
+endlabel objAddRider
 
-glabel func_800261E8
+/* Records a hit on an object at a given position, or makes an existing one stronger. */
+glabel objAddHitAt
     /* 26DE8 800261E8 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 26DEC 800261EC AFB00004 */  sw         $s0, 0x4($sp)
     /* 26DF0 800261F0 00078600 */  sll        $s0, $a3, 24
@@ -480,9 +488,10 @@ glabel func_800261E8
     /* 26F50 80026350 8FB00004 */  lw         $s0, 0x4($sp)
     /* 26F54 80026354 03E00008 */  jr         $ra
     /* 26F58 80026358 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800261E8
+endlabel objAddHitAt
 
-glabel func_8002635C
+/* Records a hit on an object at its own position. */
+glabel objAddHit
     /* 26F5C 8002635C 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 26F60 80026360 AFB00004 */  sw         $s0, 0x4($sp)
     /* 26F64 80026364 00078600 */  sll        $s0, $a3, 24
@@ -585,9 +594,10 @@ glabel func_8002635C
     /* 270C4 800264C4 8FB00004 */  lw         $s0, 0x4($sp)
     /* 270C8 800264C8 03E00008 */  jr         $ra
     /* 270CC 800264CC 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8002635C
+endlabel objAddHit
 
-glabel func_800264D0
+/* Fills the collision state of an object from its definition: shape, radius, height, flags. */
+glabel objInitHitState
     /* 270D0 800264D0 8C820054 */  lw         $v0, 0x54($a0)
     /* 270D4 800264D4 10400067 */  beqz       $v0, .L80026674
     /* 270D8 800264D8 00000000 */   nop
@@ -705,9 +715,10 @@ glabel func_800264D0
   .L80026674:
     /* 27274 80026674 03E00008 */  jr         $ra
     /* 27278 80026678 00000000 */   nop
-endlabel func_800264D0
+endlabel objInitHitState
 
-glabel func_8002667C
+/* Reserves the collision state (0xA4 bytes) of an object and fills it in. */
+glabel objAllocHitState
     /* 2727C 8002667C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 27280 80026680 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 27284 80026684 AFA40020 */  sw         $a0, 0x20($sp)
@@ -717,7 +728,7 @@ glabel func_8002667C
     /* 27294 80026694 244E00A4 */  addiu      $t6, $v0, 0xA4
     /* 27298 80026698 AC820054 */  sw         $v0, 0x54($a0)
     /* 2729C 8002669C AFAE0024 */  sw         $t6, 0x24($sp)
-    /* 272A0 800266A0 0C009934 */  jal        func_800264D0
+    /* 272A0 800266A0 0C009934 */  jal        objInitHitState
     /* 272A4 800266A4 AFA2001C */   sw        $v0, 0x1C($sp)
     /* 272A8 800266A8 8FA3001C */  lw         $v1, 0x1C($sp)
     /* 272AC 800266AC 240F0001 */  addiu      $t7, $zero, 0x1
@@ -734,9 +745,10 @@ glabel func_8002667C
     /* 272D4 800266D4 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 272D8 800266D8 03E00008 */  jr         $ra
     /* 272DC 800266DC 00000000 */   nop
-endlabel func_8002667C
+endlabel objAllocHitState
 
-glabel func_800266E0
+/* The old positions in the hit data become the current position. */
+glabel objHitsResetPosition
     /* 272E0 800266E0 8C820054 */  lw         $v0, 0x54($a0)
     /* 272E4 800266E4 1040000D */  beqz       $v0, .L8002671C
     /* 272E8 800266E8 00000000 */   nop
@@ -755,9 +767,10 @@ glabel func_800266E0
   .L8002671C:
     /* 2731C 8002671C 03E00008 */  jr         $ra
     /* 27320 80026720 00000000 */   nop
-endlabel func_800266E0
+endlabel objHitsResetPosition
 
-glabel func_80026724
+/* Bit 0 of the hit flags. */
+glabel objHitsAreOn
     /* 27324 80026724 8C830054 */  lw         $v1, 0x54($a0)
     /* 27328 80026728 00001025 */  or         $v0, $zero, $zero
     /* 2732C 8002672C 10600005 */  beqz       $v1, .L80026744
@@ -769,9 +782,10 @@ glabel func_80026724
   .L80026744:
     /* 27344 80026744 03E00008 */  jr         $ra
     /* 27348 80026748 00000000 */   nop
-endlabel func_80026724
+endlabel objHitsAreOn
 
-glabel func_8002674C
+/* Sets bit 0 of the hit flags and resets the old positions. */
+glabel objHitsOn
     /* 2734C 8002674C 8C820054 */  lw         $v0, 0x54($a0)
     /* 27350 80026750 10400012 */  beqz       $v0, .L8002679C
     /* 27354 80026754 00000000 */   nop
@@ -795,7 +809,7 @@ glabel func_8002674C
   .L8002679C:
     /* 2739C 8002679C 03E00008 */  jr         $ra
     /* 273A0 800267A0 00000000 */   nop
-endlabel func_8002674C
+endlabel objHitsOn
 
 glabel func_800267A4
     /* 273A4 800267A4 8C820054 */  lw         $v0, 0x54($a0)
@@ -809,7 +823,8 @@ glabel func_800267A4
     /* 273C0 800267C0 00000000 */   nop
 endlabel func_800267A4
 
-glabel func_800267C4
+/* Clears bit 0x40 of the hit flags and resets the old positions. */
+glabel objHitsClearFlag40
     /* 273C4 800267C4 8C820054 */  lw         $v0, 0x54($a0)
     /* 273C8 800267C8 10400012 */  beqz       $v0, .L80026814
     /* 273CC 800267CC 00000000 */   nop
@@ -833,7 +848,7 @@ glabel func_800267C4
   .L80026814:
     /* 27414 80026814 03E00008 */  jr         $ra
     /* 27418 80026818 00000000 */   nop
-endlabel func_800267C4
+endlabel objHitsClearFlag40
 
 glabel func_8002681C
     /* 2741C 8002681C 8C820054 */  lw         $v0, 0x54($a0)
@@ -847,7 +862,8 @@ glabel func_8002681C
     /* 27438 80026838 00000000 */   nop
 endlabel func_8002681C
 
-glabel func_8002683C
+/* Changes radius, bottom and top of an object's collision cylinder. */
+glabel objSetHitCylinder
     /* 2743C 8002683C AFA50004 */  sw         $a1, 0x4($sp)
     /* 27440 80026840 00057400 */  sll        $t6, $a1, 16
     /* 27444 80026844 AFA60008 */  sw         $a2, 0x8($sp)
@@ -918,9 +934,10 @@ glabel func_8002683C
   .L80026938:
     /* 27538 80026938 03E00008 */  jr         $ra
     /* 2753C 8002693C 00000000 */   nop
-endlabel func_8002683C
+endlabel objSetHitCylinder
 
-glabel func_80026940
+/* Changes the radius of an object's collision sphere. */
+glabel objSetHitRadius
     /* 27540 80026940 AFA50004 */  sw         $a1, 0x4($sp)
     /* 27544 80026944 00057400 */  sll        $t6, $a1, 16
     /* 27548 80026948 000E2C03 */  sra        $a1, $t6, 16
@@ -958,7 +975,7 @@ glabel func_80026940
   .L800269C4:
     /* 275C4 800269C4 03E00008 */  jr         $ra
     /* 275C8 800269C8 00000000 */   nop
-endlabel func_80026940
+endlabel objSetHitRadius
 
 glabel func_800269CC
     /* 275CC 800269CC 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -986,7 +1003,8 @@ glabel func_800269CC
     /* 2761C 80026A1C 27BD0018 */   addiu     $sp, $sp, 0x18
 endlabel func_800269CC
 
-glabel func_80026A20
+/* Reserves the buffer (300 bytes) for the hit data of an animation. */
+glabel objAllocHitEvents
     /* 27620 80026A20 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 27624 80026A24 AFB00020 */  sw         $s0, 0x20($sp)
     /* 27628 80026A28 00C08025 */  or         $s0, $a2, $zero
@@ -1019,7 +1037,7 @@ glabel func_80026A20
     /* 2768C 80026A8C 8FA60028 */  lw         $a2, 0x28($sp)
     /* 27690 80026A90 02003825 */  or         $a3, $s0, $zero
     /* 27694 80026A94 AFA00010 */  sw         $zero, 0x10($sp)
-    /* 27698 80026A98 0C009AAE */  jal        func_80026AB8
+    /* 27698 80026A98 0C009AAE */  jal        objLoadHitEvents
     /* 2769C 80026A9C AFA30034 */   sw        $v1, 0x34($sp)
     /* 276A0 80026AA0 8FA20034 */  lw         $v0, 0x34($sp)
   .L80026AA4:
@@ -1028,9 +1046,10 @@ glabel func_80026A20
     /* 276AC 80026AAC 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 276B0 80026AB0 03E00008 */  jr         $ra
     /* 276B4 80026AB4 00000000 */   nop
-endlabel func_80026A20
+endlabel objAllocHitEvents
 
-glabel func_80026AB8
+/* Reads the hit data of an animation from OBJHITS.bin (file 0x45). */
+glabel objLoadHitEvents
     /* 276B8 80026AB8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 276BC 80026ABC AFB00018 */  sw         $s0, 0x18($sp)
     /* 276C0 80026AC0 00E08025 */  or         $s0, $a3, $zero
@@ -1067,7 +1086,7 @@ glabel func_80026AB8
   .L80026B38:
     /* 27738 80026B38 17200005 */  bnez       $t9, .L80026B50
     /* 2773C 80026B3C 00000000 */   nop
-    /* 27740 80026B40 0C0049B8 */  jal        func_800126E0
+    /* 27740 80026B40 0C0049B8 */  jal        queueReadFilePart
     /* 27744 80026B44 8E040008 */   lw        $a0, 0x8($s0)
     /* 27748 80026B48 1000000A */  b          .L80026B74
     /* 2774C 80026B4C 8FBF001C */   lw        $ra, 0x1C($sp)
@@ -1088,9 +1107,10 @@ glabel func_80026AB8
     /* 27778 80026B78 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 2777C 80026B7C 03E00008 */  jr         $ra
     /* 27780 80026B80 00000000 */   nop
-endlabel func_80026AB8
+endlabel objLoadHitEvents
 
-glabel func_80026B84
+/* Resets the matrices of a moving platform. */
+glabel objMoverReset
     /* 27784 80026B84 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 27788 80026B88 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 2778C 80026B8C 8C820058 */  lw         $v0, 0x58($a0)
@@ -1103,19 +1123,20 @@ glabel func_80026B84
     /* 277A8 80026BA8 A1EE010D */  sb         $t6, 0x10D($t7)
     /* 277AC 80026BAC 8C980058 */  lw         $t8, 0x58($a0)
     /* 277B0 80026BB0 A300010F */  sb         $zero, 0x10F($t8)
-    /* 277B4 80026BB4 0C00AD04 */  jal        func_8002B410
+    /* 277B4 80026BB4 0C00AD04 */  jal        objMoverBuildMatrices
     /* 277B8 80026BB8 AFA40018 */   sw        $a0, 0x18($sp)
     /* 277BC 80026BBC 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 277C0 80026BC0 0C00AD04 */  jal        func_8002B410
+    /* 277C0 80026BC0 0C00AD04 */  jal        objMoverBuildMatrices
     /* 277C4 80026BC4 24050001 */   addiu     $a1, $zero, 0x1
     /* 277C8 80026BC8 8FBF0014 */  lw         $ra, 0x14($sp)
   .L80026BCC:
     /* 277CC 80026BCC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 277D0 80026BD0 03E00008 */  jr         $ra
     /* 277D4 80026BD4 00000000 */   nop
-endlabel func_80026B84
+endlabel objMoverReset
 
-glabel func_80026BD8
+/* Places the platform data (0x110 bytes) behind the object and resets it. */
+glabel objMoverInit
     /* 277D8 80026BD8 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 277DC 80026BDC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 277E0 80026BE0 AFA40018 */  sw         $a0, 0x18($sp)
@@ -1124,22 +1145,23 @@ glabel func_80026BD8
     /* 277EC 80026BEC 8FA40018 */  lw         $a0, 0x18($sp)
     /* 277F0 80026BF0 244E0110 */  addiu      $t6, $v0, 0x110
     /* 277F4 80026BF4 AC820058 */  sw         $v0, 0x58($a0)
-    /* 277F8 80026BF8 0C009AE1 */  jal        func_80026B84
+    /* 277F8 80026BF8 0C009AE1 */  jal        objMoverReset
     /* 277FC 80026BFC AFAE001C */   sw        $t6, 0x1C($sp)
     /* 27800 80026C00 8FA2001C */  lw         $v0, 0x1C($sp)
     /* 27804 80026C04 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 27808 80026C08 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 2780C 80026C0C 03E00008 */  jr         $ra
     /* 27810 80026C10 00000000 */   nop
-endlabel func_80026BD8
+endlabel objMoverInit
 
-glabel func_80026C14
+/* Collects up to 40 objects that others can stand on and clears their hit results. */
+glabel objListMovers
     /* 27814 80026C14 27BDFFB0 */  addiu      $sp, $sp, -0x50
     /* 27818 80026C18 AFB00018 */  sw         $s0, 0x18($sp)
     /* 2781C 80026C1C 00808025 */  or         $s0, $a0, $zero
     /* 27820 80026C20 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 27824 80026C24 27A40038 */  addiu      $a0, $sp, 0x38
-    /* 27828 80026C28 0C008454 */  jal        func_80021150
+    /* 27828 80026C28 0C008454 */  jal        objGetList
     /* 2782C 80026C2C 27A5003C */   addiu     $a1, $sp, 0x3C
     /* 27830 80026C30 3C07800B */  lui        $a3, %hi(D_800B1998)
     /* 27834 80026C34 24E71998 */  addiu      $a3, $a3, %lo(D_800B1998)
@@ -1263,9 +1285,10 @@ glabel func_80026C14
     /* 279E8 80026DE8 27BD0050 */  addiu      $sp, $sp, 0x50
     /* 279EC 80026DEC 03E00008 */  jr         $ra
     /* 279F0 80026DF0 00000000 */   nop
-endlabel func_80026C14
+endlabel objListMovers
 
-glabel func_80026DF4
+/* Plays the animation, sounds and effect that a table gives for the hit body part. */
+glabel objReactToHit
     /* 279F4 80026DF4 27BDFF78 */  addiu      $sp, $sp, -0x88
     /* 279F8 80026DF8 AFB30034 */  sw         $s3, 0x34($sp)
     /* 279FC 80026DFC AFB20030 */  sw         $s2, 0x30($sp)
@@ -1296,7 +1319,7 @@ glabel func_80026DF4
     /* 27A60 80026E60 11200007 */  beqz       $t1, .L80026E80
     /* 27A64 80026E64 00003825 */   or        $a3, $zero, $zero
     /* 27A68 80026E68 8D450000 */  lw         $a1, 0x0($t2)
-    /* 27A6C 80026E6C 0C009042 */  jal        func_80024108
+    /* 27A6C 80026E6C 0C009042 */  jal        objAdvanceAnim
     /* 27A70 80026E70 8CC6C958 */   lw        $a2, %lo(D_8008C958)($a2)
     /* 27A74 80026E74 50400003 */  beql       $v0, $zero, .L80026E84
     /* 27A78 80026E78 27AB007C */   addiu     $t3, $sp, 0x7C
@@ -1312,7 +1335,7 @@ glabel func_80026DF4
     /* 27A98 80026E98 02602025 */  or         $a0, $s3, $zero
     /* 27A9C 80026E9C 00002825 */  or         $a1, $zero, $zero
     /* 27AA0 80026EA0 27A6005C */  addiu      $a2, $sp, 0x5C
-    /* 27AA4 80026EA4 0C009807 */  jal        func_8002601C
+    /* 27AA4 80026EA4 0C009807 */  jal        objGetHitAt
     /* 27AA8 80026EA8 00003825 */   or        $a3, $zero, $zero
     /* 27AAC 80026EAC 104000CA */  beqz       $v0, .L800271D8
     /* 27AB0 80026EB0 C7A4007C */   lwc1      $f4, 0x7C($sp)
@@ -1516,7 +1539,7 @@ glabel func_80026DF4
     /* 27DAC 800271AC 24060000 */  addiu      $a2, $zero, 0x0
     /* 27DB0 800271B0 04A2000A */  bltzl      $a1, .L800271DC
     /* 27DB4 800271B4 93A20097 */   lbu       $v0, 0x97($sp)
-    /* 27DB8 800271B8 0C008F4C */  jal        func_80023D30
+    /* 27DB8 800271B8 0C008F4C */  jal        objSetAnim
     /* 27DBC 800271BC 00003825 */   or        $a3, $zero, $zero
     /* 27DC0 800271C0 8FAF0068 */  lw         $t7, 0x68($sp)
     /* 27DC4 800271C4 8FA80098 */  lw         $t0, 0x98($sp)
@@ -1535,9 +1558,10 @@ glabel func_80026DF4
     /* 27DF0 800271F0 8FB40038 */  lw         $s4, 0x38($sp)
     /* 27DF4 800271F4 03E00008 */  jr         $ra
     /* 27DF8 800271F8 27BD0088 */   addiu     $sp, $sp, 0x88
-endlabel func_80026DF4
+endlabel objReactToHit
 
-glabel func_800271FC
+/* Object against object collision for the frame: sorts by position, then tests pairs that overlap. */
+glabel hitDetectAll
     /* 27DFC 800271FC 27BDF660 */  addiu      $sp, $sp, -0x9A0
     /* 27E00 80027200 AFB00030 */  sw         $s0, 0x30($sp)
     /* 27E04 80027204 00808025 */  or         $s0, $a0, $zero
@@ -1552,7 +1576,7 @@ glabel func_800271FC
     /* 27E28 80027228 AFB10034 */  sw         $s1, 0x34($sp)
     /* 27E2C 8002722C F7B40028 */  sdc1       $f20, 0x28($sp)
     /* 27E30 80027230 27A4007C */  addiu      $a0, $sp, 0x7C
-    /* 27E34 80027234 0C008454 */  jal        func_80021150
+    /* 27E34 80027234 0C008454 */  jal        objGetList
     /* 27E38 80027238 27A50080 */   addiu     $a1, $sp, 0x80
     /* 27E3C 8002723C 3C01800A */  lui        $at, %hi(D_80099AD0)
     /* 27E40 80027240 C4249AD0 */  lwc1       $f4, %lo(D_80099AD0)($at)
@@ -1634,7 +1658,7 @@ glabel func_800271FC
   .L80027360:
     /* 27F60 80027360 3C04800B */  lui        $a0, %hi(D_800B23B8)
     /* 27F64 80027364 248423B8 */  addiu      $a0, $a0, %lo(D_800B23B8)
-    /* 27F68 80027368 0C00ADF3 */  jal        func_8002B7CC
+    /* 27F68 80027368 0C00ADF3 */  jal        hitSortShell
     /* 27F6C 8002736C 02E02825 */   or        $a1, $s7, $zero
     /* 27F70 80027370 24180001 */  addiu      $t8, $zero, 0x1
     /* 27F74 80027374 2AE10002 */  slti       $at, $s7, 0x2
@@ -1793,7 +1817,7 @@ glabel func_800271FC
     /* 281B0 800275B0 AFAD0014 */  sw         $t5, 0x14($sp)
     /* 281B4 800275B4 AFB90010 */  sw         $t9, 0x10($sp)
     /* 281B8 800275B8 02402825 */  or         $a1, $s2, $zero
-    /* 281BC 800275BC 0C009F6B */  jal        func_80027DAC
+    /* 281BC 800275BC 0C009F6B */  jal        hitCheckJoints
     /* 281C0 800275C0 AFA0001C */   sw        $zero, 0x1C($sp)
     /* 281C4 800275C4 1000002F */  b          .L80027684
     /* 281C8 800275C8 86650058 */   lh        $a1, 0x58($s3)
@@ -1812,7 +1836,7 @@ glabel func_800271FC
     /* 281F8 800275F8 AFAF0010 */  sw         $t7, 0x10($sp)
     /* 281FC 800275FC 02002825 */  or         $a1, $s0, $zero
     /* 28200 80027600 27A7055C */  addiu      $a3, $sp, 0x55C
-    /* 28204 80027604 0C009F6B */  jal        func_80027DAC
+    /* 28204 80027604 0C009F6B */  jal        hitCheckJoints
     /* 28208 80027608 AFA0001C */   sw        $zero, 0x1C($sp)
     /* 2820C 8002760C 1000001D */  b          .L80027684
     /* 28210 80027610 86650058 */   lh        $a1, 0x58($s3)
@@ -1835,7 +1859,7 @@ glabel func_800271FC
     /* 28248 80027648 02402025 */  or         $a0, $s2, $zero
     /* 2824C 8002764C 02002825 */  or         $a1, $s0, $zero
     /* 28250 80027650 00003825 */  or         $a3, $zero, $zero
-    /* 28254 80027654 0C00A701 */  jal        func_80029C04
+    /* 28254 80027654 0C00A701 */  jal        hitCheckSpheres
     /* 28258 80027658 AFA00018 */   sw        $zero, 0x18($sp)
     /* 2825C 8002765C 10000009 */  b          .L80027684
     /* 28260 80027660 86650058 */   lh        $a1, 0x58($s3)
@@ -1846,7 +1870,7 @@ glabel func_800271FC
     /* 28270 80027670 13200004 */  beqz       $t9, .L80027684
     /* 28274 80027674 02402025 */   or        $a0, $s2, $zero
   .L80027678:
-    /* 28278 80027678 0C00A08E */  jal        func_80028238
+    /* 28278 80027678 0C00A08E */  jal        hitCheckShapes
     /* 2827C 8002767C 02002825 */   or        $a1, $s0, $zero
     /* 28280 80027680 86650058 */  lh         $a1, 0x58($s3)
   .L80027684:
@@ -1890,7 +1914,7 @@ glabel func_800271FC
   .L80027710:
     /* 28310 80027710 C424C958 */  lwc1       $f4, %lo(D_8008C958)($at)
     /* 28314 80027714 02402025 */  or         $a0, $s2, $zero
-    /* 28318 80027718 0C00A373 */  jal        func_80028DCC
+    /* 28318 80027718 0C00A373 */  jal        hitCheckAttack
     /* 2831C 8002771C E7A40010 */   swc1      $f4, 0x10($sp)
   .L80027720:
     /* 28320 80027720 26940001 */  addiu      $s4, $s4, 0x1
@@ -1976,7 +2000,7 @@ glabel func_800271FC
     /* 28440 80027840 8E660018 */  lw         $a2, 0x18($s3)
     /* 28444 80027844 AFA20018 */  sw         $v0, 0x18($sp)
     /* 28448 80027848 AFB80014 */  sw         $t8, 0x14($sp)
-    /* 2844C 8002784C 0C001140 */  jal        func_80004500
+    /* 2844C 8002784C 0C001140 */  jal        carrierToWorld
     /* 28450 80027850 AFAE0010 */   sw        $t6, 0x10($sp)
     /* 28454 80027854 10000008 */  b          .L80027878
     /* 28458 80027858 866F0058 */   lh        $t7, 0x58($s3)
@@ -2024,7 +2048,7 @@ glabel func_800271FC
     /* 284F0 800278F0 16D7FFC1 */  bne        $s6, $s7, .L800277F8
     /* 284F4 800278F4 AFAE0068 */   sw        $t6, 0x68($sp)
   .L800278F8:
-    /* 284F8 800278F8 0C00A364 */  jal        func_80028D90
+    /* 284F8 800278F8 0C00A364 */  jal        hitClearExtraObjects
     /* 284FC 800278FC 00000000 */   nop
     /* 28500 80027900 8FBF0054 */  lw         $ra, 0x54($sp)
     /* 28504 80027904 D7B40028 */  ldc1       $f20, 0x28($sp)
@@ -2039,7 +2063,7 @@ glabel func_800271FC
     /* 28528 80027928 8FBE0050 */  lw         $fp, 0x50($sp)
     /* 2852C 8002792C 03E00008 */  jr         $ra
     /* 28530 80027930 27BD09A0 */   addiu     $sp, $sp, 0x9A0
-endlabel func_800271FC
+endlabel hitDetectAll
 
 glabel func_80027934
     /* 28534 80027934 27BDFE80 */  addiu      $sp, $sp, -0x180
@@ -2271,20 +2295,20 @@ glabel func_80027934
     /* 28890 80027C90 02802825 */  or         $a1, $s4, $zero
     /* 28894 80027C94 02A03025 */  or         $a2, $s5, $zero
     /* 28898 80027C98 27A70130 */  addiu      $a3, $sp, 0x130
-    /* 2889C 80027C9C 0C014D0E */  jal        func_80053438
+    /* 2889C 80027C9C 0C014D0E */  jal        geomBoxOfSpheres
     /* 288A0 80027CA0 AFB00010 */   sw        $s0, 0x10($sp)
     /* 288A4 80027CA4 8FB1016C */  lw         $s1, 0x16C($sp)
     /* 288A8 80027CA8 8FB30184 */  lw         $s3, 0x184($sp)
     /* 288AC 80027CAC 02402825 */  or         $a1, $s2, $zero
     /* 288B0 80027CB0 922600A1 */  lbu        $a2, 0xA1($s1)
-    /* 288B4 80027CB4 0C014DD4 */  jal        func_80053750
+    /* 288B4 80027CB4 0C014DD4 */  jal        hitTrackCollect
     /* 288B8 80027CB8 02602025 */   or        $a0, $s3, $zero
     /* 288BC 80027CBC 02602025 */  or         $a0, $s3, $zero
     /* 288C0 80027CC0 02802825 */  or         $a1, $s4, $zero
     /* 288C4 80027CC4 02A03025 */  or         $a2, $s5, $zero
     /* 288C8 80027CC8 02003825 */  or         $a3, $s0, $zero
     /* 288CC 80027CCC AFB60010 */  sw         $s6, 0x10($sp)
-    /* 288D0 80027CD0 0C015427 */  jal        func_8005509C
+    /* 288D0 80027CD0 0C015427 */  jal        hitTrackMoveSpheres
     /* 288D4 80027CD4 AFA00014 */   sw        $zero, 0x14($sp)
     /* 288D8 80027CD8 304300FF */  andi       $v1, $v0, 0xFF
     /* 288DC 80027CDC 10600027 */  beqz       $v1, .L80027D7C
@@ -2347,7 +2371,8 @@ glabel func_80027934
     /* 289A8 80027DA8 27BD0180 */   addiu     $sp, $sp, 0x180
 endlabel func_80027934
 
-glabel func_80027DAC
+/* Tests an object with jointed collision against another one and pushes them apart. */
+glabel hitCheckJoints
     /* 289AC 80027DAC 27BDFF10 */  addiu      $sp, $sp, -0xF0
     /* 289B0 80027DB0 AFB10040 */  sw         $s1, 0x40($sp)
     /* 289B4 80027DB4 AFB0003C */  sw         $s0, 0x3C($sp)
@@ -2417,7 +2442,7 @@ glabel func_80027DAC
     /* 28AB4 80027EB4 AFAB001C */  sw         $t3, 0x1C($sp)
     /* 28AB8 80027EB8 AFB90018 */  sw         $t9, 0x18($sp)
     /* 28ABC 80027EBC 44073000 */  mfc1       $a3, $f6
-    /* 28AC0 80027EC0 0C00B7EE */  jal        func_8002DFB8
+    /* 28AC0 80027EC0 0C00B7EE */  jal        hitSphereSkeleton
     /* 28AC4 80027EC4 AFB80014 */   sw        $t8, 0x14($sp)
     /* 28AC8 80027EC8 8FA30058 */  lw         $v1, 0x58($sp)
     /* 28ACC 80027ECC 104000D5 */  beqz       $v0, .L80028224
@@ -2450,7 +2475,7 @@ glabel func_80027DAC
     /* 28B34 80027F34 AFAE0018 */  sw         $t6, 0x18($sp)
     /* 28B38 80027F38 AFAF0014 */  sw         $t7, 0x14($sp)
     /* 28B3C 80027F3C 44058000 */  mfc1       $a1, $f16
-    /* 28B40 80027F40 0C00B437 */  jal        func_8002D0DC
+    /* 28B40 80027F40 0C00B437 */  jal        hitRespondSphere
     /* 28B44 80027F44 E7B20020 */   swc1      $f18, 0x20($sp)
     /* 28B48 80027F48 C7A400D8 */  lwc1       $f4, 0xD8($sp)
     /* 28B4C 80027F4C 02202025 */  or         $a0, $s1, $zero
@@ -2458,7 +2483,7 @@ glabel func_80027DAC
     /* 28B54 80027F54 8FA600D0 */  lw         $a2, 0xD0($sp)
     /* 28B58 80027F58 8FA700D4 */  lw         $a3, 0xD4($sp)
     /* 28B5C 80027F5C AFA00014 */  sw         $zero, 0x14($sp)
-    /* 28B60 80027F60 0C00A1F9 */  jal        func_800287E4
+    /* 28B60 80027F60 0C00A1F9 */  jal        hitPushApart
     /* 28B64 80027F64 E7A40010 */   swc1      $f4, 0x10($sp)
     /* 28B68 80027F68 100000AF */  b          .L80028228
     /* 28B6C 80027F6C 8FBF0044 */   lw        $ra, 0x44($sp)
@@ -2513,7 +2538,7 @@ glabel func_80027DAC
     /* 28C2C 8002802C AFAA0028 */  sw         $t2, 0x28($sp)
     /* 28C30 80028030 468021A0 */  cvt.s.w    $f6, $f4
     /* 28C34 80028034 46060200 */  add.s      $f8, $f0, $f6
-    /* 28C38 80028038 0C00B8F4 */  jal        func_8002E3D0
+    /* 28C38 80028038 0C00B8F4 */  jal        hitCylinderSkeleton
     /* 28C3C 8002803C E7A80024 */   swc1      $f8, 0x24($sp)
     /* 28C40 80028040 8FA30058 */  lw         $v1, 0x58($sp)
     /* 28C44 80028044 10400077 */  beqz       $v0, .L80028224
@@ -2546,7 +2571,7 @@ glabel func_80027DAC
     /* 28CAC 800280AC AFB80018 */  sw         $t8, 0x18($sp)
     /* 28CB0 800280B0 AFAE0014 */  sw         $t6, 0x14($sp)
     /* 28CB4 800280B4 44059000 */  mfc1       $a1, $f18
-    /* 28CB8 800280B8 0C00B5A7 */  jal        func_8002D69C
+    /* 28CB8 800280B8 0C00B5A7 */  jal        hitRespondCylinder
     /* 28CBC 800280BC E7A40020 */   swc1      $f4, 0x20($sp)
     /* 28CC0 800280C0 C7A600D8 */  lwc1       $f6, 0xD8($sp)
     /* 28CC4 800280C4 02202025 */  or         $a0, $s1, $zero
@@ -2554,7 +2579,7 @@ glabel func_80027DAC
     /* 28CCC 800280CC 8FA600D0 */  lw         $a2, 0xD0($sp)
     /* 28CD0 800280D0 8FA700D4 */  lw         $a3, 0xD4($sp)
     /* 28CD4 800280D4 AFA00014 */  sw         $zero, 0x14($sp)
-    /* 28CD8 800280D8 0C00A1F9 */  jal        func_800287E4
+    /* 28CD8 800280D8 0C00A1F9 */  jal        hitPushApart
     /* 28CDC 800280DC E7A60010 */   swc1      $f6, 0x10($sp)
     /* 28CE0 800280E0 10000051 */  b          .L80028228
     /* 28CE4 800280E4 8FBF0044 */   lw        $ra, 0x44($sp)
@@ -2572,7 +2597,7 @@ glabel func_80027DAC
     /* 28D10 80028110 8FA600F8 */  lw         $a2, 0xF8($sp)
     /* 28D14 80028114 AFAB0010 */  sw         $t3, 0x10($sp)
     /* 28D18 80028118 AFAA0014 */  sw         $t2, 0x14($sp)
-    /* 28D1C 8002811C 0C009F6B */  jal        func_80027DAC
+    /* 28D1C 8002811C 0C009F6B */  jal        hitCheckJoints
     /* 28D20 80028120 AFAD0018 */   sw        $t5, 0x18($sp)
     /* 28D24 80028124 10000040 */  b          .L80028228
     /* 28D28 80028128 8FBF0044 */   lw        $ra, 0x44($sp)
@@ -2584,7 +2609,7 @@ glabel func_80027DAC
     /* 28D3C 8002813C AFA90054 */  sw         $t1, 0x54($sp)
     /* 28D40 80028140 AFA700FC */  sw         $a3, 0xFC($sp)
     /* 28D44 80028144 AFA30058 */  sw         $v1, 0x58($sp)
-    /* 28D48 80028148 0C00BD26 */  jal        func_8002F498
+    /* 28D48 80028148 0C00BD26 */  jal        hitBuildBoneBoxes
     /* 28D4C 8002814C AFAF0010 */   sw        $t7, 0x10($sp)
     /* 28D50 80028150 8FA90054 */  lw         $t1, 0x54($sp)
     /* 28D54 80028154 27AE0068 */  addiu      $t6, $sp, 0x68
@@ -2592,7 +2617,7 @@ glabel func_80027DAC
     /* 28D5C 8002815C 8D250014 */  lw         $a1, 0x14($t1)
     /* 28D60 80028160 8D260000 */  lw         $a2, 0x0($t1)
     /* 28D64 80028164 8CA40000 */  lw         $a0, 0x0($a1)
-    /* 28D68 80028168 0C00BD26 */  jal        func_8002F498
+    /* 28D68 80028168 0C00BD26 */  jal        hitBuildBoneBoxes
     /* 28D6C 8002816C AFAE0010 */   sw        $t6, 0x10($sp)
     /* 28D70 80028170 8FA30058 */  lw         $v1, 0x58($sp)
     /* 28D74 80028174 8FB90104 */  lw         $t9, 0x104($sp)
@@ -2619,7 +2644,7 @@ glabel func_80027DAC
     /* 28DC8 800281C8 8FA700FC */  lw         $a3, 0xFC($sp)
     /* 28DCC 800281CC AFAD0028 */  sw         $t5, 0x28($sp)
     /* 28DD0 800281D0 AFAE0030 */  sw         $t6, 0x30($sp)
-    /* 28DD4 800281D4 0C00BE66 */  jal        func_8002F998
+    /* 28DD4 800281D4 0C00BE66 */  jal        hitCheckBoneBoxes
     /* 28DD8 800281D8 AFAA0024 */   sw        $t2, 0x24($sp)
     /* 28DDC 800281DC 10400011 */  beqz       $v0, .L80028224
     /* 28DE0 800281E0 02202025 */   or        $a0, $s1, $zero
@@ -2628,7 +2653,7 @@ glabel func_80027DAC
     /* 28DEC 800281EC 02002825 */  or         $a1, $s0, $zero
     /* 28DF0 800281F0 8FA600F8 */  lw         $a2, 0xF8($sp)
     /* 28DF4 800281F4 8FA700E8 */  lw         $a3, 0xE8($sp)
-    /* 28DF8 800281F8 0C00C289 */  jal        func_80030A24
+    /* 28DF8 800281F8 0C00C289 */  jal        hitAverageNormals
     /* 28DFC 800281FC AFA00010 */   sw        $zero, 0x10($sp)
     /* 28E00 80028200 C7A800D8 */  lwc1       $f8, 0xD8($sp)
     /* 28E04 80028204 240C0001 */  addiu      $t4, $zero, 0x1
@@ -2637,7 +2662,7 @@ glabel func_80027DAC
     /* 28E10 80028210 02202825 */  or         $a1, $s1, $zero
     /* 28E14 80028214 8FA600D0 */  lw         $a2, 0xD0($sp)
     /* 28E18 80028218 8FA700D4 */  lw         $a3, 0xD4($sp)
-    /* 28E1C 8002821C 0C00A1F9 */  jal        func_800287E4
+    /* 28E1C 8002821C 0C00A1F9 */  jal        hitPushApart
     /* 28E20 80028220 E7A80010 */   swc1      $f8, 0x10($sp)
   .L80028224:
     /* 28E24 80028224 8FBF0044 */  lw         $ra, 0x44($sp)
@@ -2646,9 +2671,10 @@ glabel func_80027DAC
     /* 28E2C 8002822C 8FB10040 */  lw         $s1, 0x40($sp)
     /* 28E30 80028230 03E00008 */  jr         $ra
     /* 28E34 80028234 27BD00F0 */   addiu     $sp, $sp, 0xF0
-endlabel func_80027DAC
+endlabel hitCheckJoints
 
-glabel func_80028238
+/* Tests two spheres or cylinders against each other and pushes the objects apart. */
+glabel hitCheckShapes
     /* 28E38 80028238 27BDFF58 */  addiu      $sp, $sp, -0xA8
     /* 28E3C 8002823C AFBF001C */  sw         $ra, 0x1C($sp)
     /* 28E40 80028240 8C880054 */  lw         $t0, 0x54($a0)
@@ -2939,14 +2965,14 @@ glabel func_80028238
     /* 2926C 8002866C E7B000A4 */  swc1       $f16, 0xA4($sp)
     /* 29270 80028670 AFA90054 */  sw         $t1, 0x54($sp)
     /* 29274 80028674 AFA80058 */  sw         $t0, 0x58($sp)
-    /* 29278 80028678 0C0098D7 */  jal        func_8002635C
+    /* 29278 80028678 0C0098D7 */  jal        objAddHit
     /* 2927C 8002867C AFA00010 */   sw        $zero, 0x10($sp)
     /* 29280 80028680 8FA90054 */  lw         $t1, 0x54($sp)
     /* 29284 80028684 8FA400A8 */  lw         $a0, 0xA8($sp)
     /* 29288 80028688 8FA500AC */  lw         $a1, 0xAC($sp)
     /* 2928C 8002868C 8126005D */  lb         $a2, 0x5D($t1)
     /* 29290 80028690 8127005E */  lb         $a3, 0x5E($t1)
-    /* 29294 80028694 0C0098D7 */  jal        func_8002635C
+    /* 29294 80028694 0C0098D7 */  jal        objAddHit
     /* 29298 80028698 AFA00010 */   sw        $zero, 0x10($sp)
     /* 2929C 8002869C 8FA90054 */  lw         $t1, 0x54($sp)
     /* 292A0 800286A0 8FA80058 */  lw         $t0, 0x58($sp)
@@ -3028,16 +3054,17 @@ glabel func_80028238
     /* 293C0 800287C0 44074000 */  mfc1       $a3, $f8
     /* 293C4 800287C4 E7A8006C */  swc1       $f8, 0x6C($sp)
     /* 293C8 800287C8 E7AA0068 */  swc1       $f10, 0x68($sp)
-    /* 293CC 800287CC 0C00A1F9 */  jal        func_800287E4
+    /* 293CC 800287CC 0C00A1F9 */  jal        hitPushApart
     /* 293D0 800287D0 E7AA0010 */   swc1      $f10, 0x10($sp)
     /* 293D4 800287D4 8FBF001C */  lw         $ra, 0x1C($sp)
   .L800287D8:
     /* 293D8 800287D8 27BD00A8 */  addiu      $sp, $sp, 0xA8
     /* 293DC 800287DC 03E00008 */  jr         $ra
     /* 293E0 800287E0 00000000 */   nop
-endlabel func_80028238
+endlabel hitCheckShapes
 
-glabel func_800287E4
+/* Moves two touching objects apart; the player gives way first. */
+glabel hitPushApart
     /* 293E4 800287E4 27BDFF88 */  addiu      $sp, $sp, -0x78
     /* 293E8 800287E8 AFB00028 */  sw         $s0, 0x28($sp)
     /* 293EC 800287EC 44877000 */  mtc1       $a3, $f14
@@ -3046,7 +3073,7 @@ glabel func_800287E4
     /* 293F8 800287F8 AFA60080 */  sw         $a2, 0x80($sp)
     /* 293FC 800287FC 02002025 */  or         $a0, $s0, $zero
     /* 29400 80028800 AFA5007C */  sw         $a1, 0x7C($sp)
-    /* 29404 80028804 0C00CA01 */  jal        func_80032804
+    /* 29404 80028804 0C00CA01 */  jal        objRunContactCallbacks
     /* 29408 80028808 E7AE0084 */   swc1      $f14, 0x84($sp)
     /* 2940C 8002880C 8E080054 */  lw         $t0, 0x54($s0)
     /* 29410 80028810 8FA5007C */  lw         $a1, 0x7C($sp)
@@ -3076,7 +3103,7 @@ glabel func_800287E4
     /* 29470 80028870 AFA5007C */  sw         $a1, 0x7C($sp)
     /* 29474 80028874 AFA80064 */  sw         $t0, 0x64($sp)
     /* 29478 80028878 AFA90060 */  sw         $t1, 0x60($sp)
-    /* 2947C 8002887C 0C001184 */  jal        func_80004610
+    /* 2947C 8002887C 0C001184 */  jal        carrierFromWorldDir
     /* 29480 80028880 E7AE0084 */   swc1      $f14, 0x84($sp)
     /* 29484 80028884 8FA5007C */  lw         $a1, 0x7C($sp)
     /* 29488 80028888 8FA80064 */  lw         $t0, 0x64($sp)
@@ -3103,7 +3130,7 @@ glabel func_800287E4
     /* 294D4 800288D4 AFA5007C */  sw         $a1, 0x7C($sp)
     /* 294D8 800288D8 AFA80064 */  sw         $t0, 0x64($sp)
     /* 294DC 800288DC AFA90060 */  sw         $t1, 0x60($sp)
-    /* 294E0 800288E0 0C001184 */  jal        func_80004610
+    /* 294E0 800288E0 0C001184 */  jal        carrierFromWorldDir
     /* 294E4 800288E4 E7AE0084 */   swc1      $f14, 0x84($sp)
     /* 294E8 800288E8 8FA5007C */  lw         $a1, 0x7C($sp)
     /* 294EC 800288EC 8FA80064 */  lw         $t0, 0x64($sp)
@@ -3394,9 +3421,10 @@ glabel func_800287E4
     /* 29920 80028D20 27BD0078 */  addiu      $sp, $sp, 0x78
     /* 29924 80028D24 03E00008 */  jr         $ra
     /* 29928 80028D28 00000000 */   nop
-endlabel func_800287E4
+endlabel hitPushApart
 
-glabel func_80028D2C
+/* Puts an object into the first free place of a list of 5 for the next hit test. */
+glabel hitAddExtraObject
     /* 2992C 80028D2C 3C0E8009 */  lui        $t6, %hi(D_800916E0)
     /* 29930 80028D30 8DCE16E0 */  lw         $t6, %lo(D_800916E0)($t6)
     /* 29934 80028D34 3C038009 */  lui        $v1, %hi(D_800916E0)
@@ -3425,9 +3453,10 @@ glabel func_80028D2C
     /* 29984 80028D84 AD240000 */  sw         $a0, 0x0($t1)
     /* 29988 80028D88 03E00008 */  jr         $ra
     /* 2998C 80028D8C 00000000 */   nop
-endlabel func_80028D2C
+endlabel hitAddExtraObject
 
-glabel func_80028D90
+/* Clears the list of 5 objects. */
+glabel hitClearExtraObjects
     /* 29990 80028D90 24020001 */  addiu      $v0, $zero, 0x1
     /* 29994 80028D94 3C0F8009 */  lui        $t7, %hi(D_800916E0)
     /* 29998 80028D98 3C018009 */  lui        $at, %hi(D_800916E0)
@@ -3443,9 +3472,10 @@ glabel func_80028D90
     /* 299C0 80028DC0 00000000 */   nop
     /* 299C4 80028DC4 03E00008 */  jr         $ra
     /* 299C8 80028DC8 00000000 */   nop
-endlabel func_80028D90
+endlabel hitClearExtraObjects
 
-glabel func_80028DCC
+/* Tests the attack spheres of an object, and of what it holds, against another object. */
+glabel hitCheckAttack
     /* 299CC 80028DCC 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 299D0 80028DD0 AFBF0024 */  sw         $ra, 0x24($sp)
     /* 299D4 80028DD4 AFA40048 */  sw         $a0, 0x48($sp)
@@ -3639,7 +3669,7 @@ glabel func_80028DCC
     /* 29CA4 800290A4 8FA5004C */  lw         $a1, 0x4C($sp)
     /* 29CA8 800290A8 00184102 */  srl        $t0, $t8, 4
     /* 29CAC 800290AC AFA80018 */  sw         $t0, 0x18($sp)
-    /* 29CB0 800290B0 0C00A701 */  jal        func_80029C04
+    /* 29CB0 800290B0 0C00A701 */  jal        hitCheckSpheres
     /* 29CB4 800290B4 24070001 */   addiu     $a3, $zero, 0x1
     /* 29CB8 800290B8 A3A2002F */  sb         $v0, 0x2F($sp)
   .L800290BC:
@@ -3661,7 +3691,7 @@ glabel func_80028DCC
     /* 29CF8 800290F8 8FA60048 */  lw         $a2, 0x48($sp)
     /* 29CFC 800290FC 24070001 */  addiu      $a3, $zero, 0x1
     /* 29D00 80029100 31CC000F */  andi       $t4, $t6, 0xF
-    /* 29D04 80029104 0C00A701 */  jal        func_80029C04
+    /* 29D04 80029104 0C00A701 */  jal        hitCheckSpheres
     /* 29D08 80029108 AFAC0018 */   sw        $t4, 0x18($sp)
     /* 29D0C 8002910C A3A2002F */  sb         $v0, 0x2F($sp)
   .L80029110:
@@ -3682,7 +3712,7 @@ glabel func_80028DCC
     /* 29D44 80029144 8FA60050 */  lw         $a2, 0x50($sp)
     /* 29D48 80029148 8FA7003C */  lw         $a3, 0x3C($sp)
     /* 29D4C 8002914C AFA80010 */  sw         $t0, 0x10($sp)
-    /* 29D50 80029150 0C00A527 */  jal        func_8002949C
+    /* 29D50 80029150 0C00A527 */  jal        hitCheckAttackSwept
     /* 29D54 80029154 E7A40014 */   swc1      $f4, 0x14($sp)
   .L80029158:
     /* 29D58 80029158 8FAA004C */  lw         $t2, 0x4C($sp)
@@ -3856,7 +3886,7 @@ glabel func_80028DCC
     /* 29FE0 800293E0 8FA50048 */  lw         $a1, 0x48($sp)
     /* 29FE4 800293E4 00195102 */  srl        $t2, $t9, 4
     /* 29FE8 800293E8 AFAA0018 */  sw         $t2, 0x18($sp)
-    /* 29FEC 800293EC 0C00A701 */  jal        func_80029C04
+    /* 29FEC 800293EC 0C00A701 */  jal        hitCheckSpheres
     /* 29FF0 800293F0 24070001 */   addiu     $a3, $zero, 0x1
     /* 29FF4 800293F4 A3A2002F */  sb         $v0, 0x2F($sp)
   .L800293F8:
@@ -3878,7 +3908,7 @@ glabel func_80028DCC
     /* 2A034 80029434 8FA6004C */  lw         $a2, 0x4C($sp)
     /* 2A038 80029438 24070001 */  addiu      $a3, $zero, 0x1
     /* 2A03C 8002943C 31EE000F */  andi       $t6, $t7, 0xF
-    /* 2A040 80029440 0C00A701 */  jal        func_80029C04
+    /* 2A040 80029440 0C00A701 */  jal        hitCheckSpheres
     /* 2A044 80029444 AFAE0018 */   sw        $t6, 0x18($sp)
     /* 2A048 80029448 A3A2002F */  sb         $v0, 0x2F($sp)
   .L8002944C:
@@ -3897,7 +3927,7 @@ glabel func_80028DCC
     /* 2A078 80029478 8FA60054 */  lw         $a2, 0x54($sp)
     /* 2A07C 8002947C 8FA70038 */  lw         $a3, 0x38($sp)
     /* 2A080 80029480 AFAA0010 */  sw         $t2, 0x10($sp)
-    /* 2A084 80029484 0C00A527 */  jal        func_8002949C
+    /* 2A084 80029484 0C00A527 */  jal        hitCheckAttackSwept
     /* 2A088 80029488 E7A60014 */   swc1      $f6, 0x14($sp)
   .L8002948C:
     /* 2A08C 8002948C 8FBF0024 */  lw         $ra, 0x24($sp)
@@ -3905,9 +3935,10 @@ glabel func_80028DCC
     /* 2A090 80029490 27BD0048 */  addiu      $sp, $sp, 0x48
     /* 2A094 80029494 03E00008 */  jr         $ra
     /* 2A098 80029498 00000000 */   nop
-endlabel func_80028DCC
+endlabel hitCheckAttack
 
-glabel func_8002949C
+/* Repeats an attack test at points between two animation frames. */
+glabel hitCheckAttackSwept
     /* 2A09C 8002949C 27BDFD70 */  addiu      $sp, $sp, -0x290
     /* 2A0A0 800294A0 AFB70054 */  sw         $s7, 0x54($sp)
     /* 2A0A4 800294A4 AFB30044 */  sw         $s3, 0x44($sp)
@@ -4012,7 +4043,7 @@ glabel func_8002949C
     /* 2A21C 8002961C AFAB0264 */  sw         $t3, 0x264($sp)
     /* 2A220 80029620 AFAA0074 */  sw         $t2, 0x74($sp)
     /* 2A224 80029624 AFA80248 */  sw         $t0, 0x248($sp)
-    /* 2A228 80029628 0C00650F */  jal        func_8001943C
+    /* 2A228 80029628 0C00650F */  jal        objGetMatrix
     /* 2A22C 8002962C AFA20070 */   sw        $v0, 0x70($sp)
     /* 2A230 80029630 8FA80298 */  lw         $t0, 0x298($sp)
     /* 2A234 80029634 240D1000 */  addiu      $t5, $zero, 0x1000
@@ -4121,7 +4152,7 @@ glabel func_8002949C
     /* 2A3C0 800297C0 00028102 */  srl        $s0, $v0, 4
     /* 2A3C4 800297C4 3052000F */  andi       $s2, $v0, 0xF
     /* 2A3C8 800297C8 AFAC0010 */  sw         $t4, 0x10($sp)
-    /* 2A3CC 800297CC 0C00A685 */  jal        func_80029A14
+    /* 2A3CC 800297CC 0C00A685 */  jal        animCopyState
     /* 2A3D0 800297D0 26D6000C */   addiu     $s6, $s6, 0xC
     /* 2A3D4 800297D4 12400003 */  beqz       $s2, .L800297E4
     /* 2A3D8 800297D8 2402FFFF */   addiu     $v0, $zero, -0x1
@@ -4182,7 +4213,7 @@ glabel func_8002949C
     /* 2A4B0 800298B0 02202825 */  or         $a1, $s1, $zero
     /* 2A4B4 800298B4 02E03025 */  or         $a2, $s7, $zero
     /* 2A4B8 800298B8 00003825 */  or         $a3, $zero, $zero
-    /* 2A4BC 800298BC 0C006B11 */  jal        func_8001AC44
+    /* 2A4BC 800298BC 0C006B11 */  jal        modelUpdateHitSpheresMasked
     /* 2A4C0 800298C0 E7AA0018 */   swc1      $f10, 0x18($sp)
     /* 2A4C4 800298C4 AFA00010 */  sw         $zero, 0x10($sp)
     /* 2A4C8 800298C8 AFB00014 */  sw         $s0, 0x14($sp)
@@ -4192,7 +4223,7 @@ glabel func_8002949C
     /* 2A4D8 800298D8 000C7102 */  srl        $t6, $t4, 4
     /* 2A4DC 800298DC AFAE0018 */  sw         $t6, 0x18($sp)
     /* 2A4E0 800298E0 02E03025 */  or         $a2, $s7, $zero
-    /* 2A4E4 800298E4 0C00A701 */  jal        func_80029C04
+    /* 2A4E4 800298E4 0C00A701 */  jal        hitCheckSpheres
     /* 2A4E8 800298E8 24070001 */   addiu     $a3, $zero, 0x1
     /* 2A4EC 800298EC 0040A825 */  or         $s5, $v0, $zero
   .L800298F0:
@@ -4203,7 +4234,7 @@ glabel func_8002949C
     /* 2A500 80029900 1240001A */  beqz       $s2, .L8002996C
     /* 2A504 80029904 27A40150 */   addiu     $a0, $sp, 0x150
     /* 2A508 80029908 8FA50190 */  lw         $a1, 0x190($sp)
-    /* 2A50C 8002990C 0C005439 */  jal        func_800150E4
+    /* 2A50C 8002990C 0C005439 */  jal        mtxfMulAffine
     /* 2A510 80029910 27A60110 */   addiu     $a2, $sp, 0x110
     /* 2A514 80029914 8FB80070 */  lw         $t8, 0x70($sp)
     /* 2A518 80029918 8FA40244 */  lw         $a0, 0x244($sp)
@@ -4214,7 +4245,7 @@ glabel func_8002949C
     /* 2A52C 8002992C AFB90010 */  sw         $t9, 0x10($sp)
     /* 2A530 80029930 C6F00008 */  lwc1       $f16, 0x8($s7)
     /* 2A534 80029934 27A70110 */  addiu      $a3, $sp, 0x110
-    /* 2A538 80029938 0C006B11 */  jal        func_8001AC44
+    /* 2A538 80029938 0C006B11 */  jal        modelUpdateHitSpheresMasked
     /* 2A53C 8002993C E7B00018 */   swc1      $f16, 0x18($sp)
     /* 2A540 80029940 AFA00010 */  sw         $zero, 0x10($sp)
     /* 2A544 80029944 AFB20014 */  sw         $s2, 0x14($sp)
@@ -4224,7 +4255,7 @@ glabel func_8002949C
     /* 2A554 80029954 31AC000F */  andi       $t4, $t5, 0xF
     /* 2A558 80029958 AFAC0018 */  sw         $t4, 0x18($sp)
     /* 2A55C 8002995C 02E03025 */  or         $a2, $s7, $zero
-    /* 2A560 80029960 0C00A701 */  jal        func_80029C04
+    /* 2A560 80029960 0C00A701 */  jal        hitCheckSpheres
     /* 2A564 80029964 24070001 */   addiu     $a3, $zero, 0x1
     /* 2A568 80029968 0040A825 */  or         $s5, $v0, $zero
   .L8002996C:
@@ -4274,9 +4305,10 @@ glabel func_8002949C
     /* 2A608 80029A08 8FBE0058 */  lw         $fp, 0x58($sp)
     /* 2A60C 80029A0C 03E00008 */  jr         $ra
     /* 2A610 80029A10 27BD0290 */   addiu     $sp, $sp, 0x290
-endlabel func_8002949C
+endlabel hitCheckAttackSwept
 
-glabel func_80029A14
+/* Copies what is needed of an animation state to work it out at another time. */
+glabel animCopyState
     /* 2A614 80029A14 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 2A618 80029A18 AFB00018 */  sw         $s0, 0x18($sp)
     /* 2A61C 80029A1C 44876000 */  mtc1       $a3, $f12
@@ -4312,14 +4344,14 @@ glabel func_80029A14
   .L80029A90:
     /* 2A690 80029A90 8E0B0034 */  lw         $t3, 0x34($s0)
     /* 2A694 80029A94 24060001 */  addiu      $a2, $zero, 0x1
-    /* 2A698 80029A98 0C006875 */  jal        func_8001A1D4
+    /* 2A698 80029A98 0C006875 */  jal        modelPrepareFrames
     /* 2A69C 80029A9C ACEB0034 */   sw        $t3, 0x34($a3)
     /* 2A6A0 80029AA0 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 2A6A4 80029AA4 8FB00018 */  lw         $s0, 0x18($sp)
     /* 2A6A8 80029AA8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 2A6AC 80029AAC 03E00008 */  jr         $ra
     /* 2A6B0 80029AB0 00000000 */   nop
-endlabel func_80029A14
+endlabel animCopyState
 
 glabel func_80029AB4
     /* 2A6B4 80029AB4 18A0001F */  blez       $a1, .L80029B34
@@ -4419,7 +4451,8 @@ glabel func_80029AB4
     /* 2A800 80029C00 00000000 */   nop
 endlabel func_80029AB4
 
-glabel func_80029C04
+/* Tests the moving hit spheres of one model against another object and records hits. */
+glabel hitCheckSpheres
     /* 2A804 80029C04 27BDFE20 */  addiu      $sp, $sp, -0x1E0
     /* 2A808 80029C08 AFA701EC */  sw         $a3, 0x1EC($sp)
     /* 2A80C 80029C0C 00076E00 */  sll        $t5, $a3, 24
@@ -5476,7 +5509,7 @@ glabel func_80029C04
     /* 2B728 8002AB28 E7A20014 */  swc1       $f2, 0x14($sp)
     /* 2B72C 8002AB2C AFB30010 */  sw         $s3, 0x10($sp)
     /* 2B730 8002AB30 8FA401E4 */  lw         $a0, 0x1E4($sp)
-    /* 2B734 8002AB34 0C00987A */  jal        func_800261E8
+    /* 2B734 8002AB34 0C00987A */  jal        objAddHitAt
     /* 2B738 8002AB38 8FA501E0 */   lw        $a1, 0x1E0($sp)
     /* 2B73C 8002AB3C 8FA800E0 */  lw         $t0, 0xE0($sp)
     /* 2B740 8002AB40 8FA900DC */  lw         $t1, 0xDC($sp)
@@ -5575,14 +5608,14 @@ glabel func_80029C04
     /* 2B890 8002AC90 AFA900DC */  sw         $t1, 0xDC($sp)
     /* 2B894 8002AC94 AFB30010 */  sw         $s3, 0x10($sp)
     /* 2B898 8002AC98 8FA401E4 */  lw         $a0, 0x1E4($sp)
-    /* 2B89C 8002AC9C 0C0098D7 */  jal        func_8002635C
+    /* 2B89C 8002AC9C 0C0098D7 */  jal        objAddHit
     /* 2B8A0 8002ACA0 01E02825 */   or        $a1, $t7, $zero
     /* 2B8A4 8002ACA4 8FA900DC */  lw         $t1, 0xDC($sp)
     /* 2B8A8 8002ACA8 8FA401E0 */  lw         $a0, 0x1E0($sp)
     /* 2B8AC 8002ACAC 8FA501E4 */  lw         $a1, 0x1E4($sp)
     /* 2B8B0 8002ACB0 8126005D */  lb         $a2, 0x5D($t1)
     /* 2B8B4 8002ACB4 8127005E */  lb         $a3, 0x5E($t1)
-    /* 2B8B8 8002ACB8 0C0098D7 */  jal        func_8002635C
+    /* 2B8B8 8002ACB8 0C0098D7 */  jal        objAddHit
     /* 2B8BC 8002ACBC AFB70010 */   sw        $s7, 0x10($sp)
     /* 2B8C0 8002ACC0 C7A601A8 */  lwc1       $f6, 0x1A8($sp)
     /* 2B8C4 8002ACC4 C7A801A0 */  lwc1       $f8, 0x1A0($sp)
@@ -5593,7 +5626,7 @@ glabel func_80029C04
     /* 2B8D8 8002ACD8 E7A40010 */  swc1       $f4, 0x10($sp)
     /* 2B8DC 8002ACDC 8FA401E0 */  lw         $a0, 0x1E0($sp)
     /* 2B8E0 8002ACE0 8FA501E4 */  lw         $a1, 0x1E4($sp)
-    /* 2B8E4 8002ACE4 0C00A1F9 */  jal        func_800287E4
+    /* 2B8E4 8002ACE4 0C00A1F9 */  jal        hitPushApart
     /* 2B8E8 8002ACE8 AFA00014 */   sw        $zero, 0x14($sp)
     /* 2B8EC 8002ACEC 10000001 */  b          .L8002ACF4
     /* 2B8F0 8002ACF0 24020001 */   addiu     $v0, $zero, 0x1
@@ -5616,9 +5649,10 @@ glabel func_80029C04
     /* 2B930 8002AD30 8FBE0078 */  lw         $fp, 0x78($sp)
     /* 2B934 8002AD34 03E00008 */  jr         $ra
     /* 2B938 8002AD38 27BD01E0 */   addiu     $sp, $sp, 0x1E0
-endlabel func_80029C04
+endlabel hitCheckSpheres
 
-glabel func_8002AD3C
+/* Tests a line between two points against an object's hit spheres. */
+glabel hitCheckLine
     /* 2B93C 8002AD3C 27BDFF00 */  addiu      $sp, $sp, -0x100
     /* 2B940 8002AD40 AFBF005C */  sw         $ra, 0x5C($sp)
     /* 2B944 8002AD44 AFB50058 */  sw         $s5, 0x58($sp)
@@ -6004,7 +6038,7 @@ glabel func_8002AD3C
     /* 2BEC4 8002B2C4 8FB50058 */  lw         $s5, 0x58($sp)
     /* 2BEC8 8002B2C8 03E00008 */  jr         $ra
     /* 2BECC 8002B2CC 27BD0100 */   addiu     $sp, $sp, 0x100
-endlabel func_8002AD3C
+endlabel hitCheckLine
 
 glabel func_8002B2D0
     /* 2BED0 8002B2D0 27BDFF20 */  addiu      $sp, $sp, -0xE0
@@ -6102,7 +6136,8 @@ glabel func_8002B2D0
     /* 2C00C 8002B40C 27BD00E0 */   addiu     $sp, $sp, 0xE0
 endlabel func_8002B2D0
 
-glabel func_8002B410
+/* Builds the two matrices of a moving platform from rotation and position. */
+glabel objMoverBuildMatrices
     /* 2C010 8002B410 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 2C014 8002B414 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 2C018 8002B418 00803025 */  or         $a2, $a0, $zero
@@ -6215,7 +6250,7 @@ glabel func_8002B410
     /* 2C198 8002B598 27BD0040 */  addiu      $sp, $sp, 0x40
     /* 2C19C 8002B59C 03E00008 */  jr         $ra
     /* 2C1A0 8002B5A0 00000000 */   nop
-endlabel func_8002B410
+endlabel objMoverBuildMatrices
 
 glabel func_8002B5A4
     /* 2C1A4 8002B5A4 AFA40000 */  sw         $a0, 0x0($sp)
@@ -6317,7 +6352,8 @@ glabel func_8002B68C
     /* 2C2E8 8002B6E8 00000000 */   nop
 endlabel func_8002B68C
 
-glabel func_8002B6EC
+/* Counts down 30 entries of 0x3C bytes and stores the frame time. */
+glabel hitTimersUpdate
     /* 2C2EC 8002B6EC 3C06800B */  lui        $a2, %hi(D_800B199C)
     /* 2C2F0 8002B6F0 00001025 */  or         $v0, $zero, $zero
     /* 2C2F4 8002B6F4 24C6199C */  addiu      $a2, $a2, %lo(D_800B199C)
@@ -6344,9 +6380,10 @@ glabel func_8002B6EC
     /* 2C340 8002B740 E4241990 */  swc1       $f4, %lo(D_800B1990)($at)
     /* 2C344 8002B744 03E00008 */  jr         $ra
     /* 2C348 8002B748 00000000 */   nop
-endlabel func_8002B6EC
+endlabel hitTimersUpdate
 
-glabel func_8002B74C
+/* Insertion sort of a list by the field at 4. */
+glabel hitSortInsertion
     /* 2C34C 8002B74C 28A10002 */  slti       $at, $a1, 0x2
     /* 2C350 8002B750 1420001C */  bnez       $at, .L8002B7C4
     /* 2C354 8002B754 24020001 */   addiu     $v0, $zero, 0x1
@@ -6383,9 +6420,10 @@ glabel func_8002B74C
   .L8002B7C4:
     /* 2C3C4 8002B7C4 03E00008 */  jr         $ra
     /* 2C3C8 8002B7C8 00000000 */   nop
-endlabel func_8002B74C
+endlabel hitSortInsertion
 
-glabel func_8002B7CC
+/* Shell sort of a list by the field at 4. */
+glabel hitSortShell
     /* 2C3CC 8002B7CC 00803025 */  or         $a2, $a0, $zero
     /* 2C3D0 8002B7D0 24A3FFFF */  addiu      $v1, $a1, -0x1
     /* 2C3D4 8002B7D4 24010009 */  addiu      $at, $zero, 0x9
@@ -6478,9 +6516,10 @@ glabel func_8002B7CC
   .L8002B908:
     /* 2C508 8002B908 03E00008 */  jr         $ra
     /* 2C50C 8002B90C 00000000 */   nop
-endlabel func_8002B7CC
+endlabel hitSortShell
 
-glabel func_8002B910
+/* Closest points and distance of two line segments with changing radius. */
+glabel geomCapsulePair
     /* 2C510 8002B910 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 2C514 8002B914 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 2C518 8002B918 AFB00018 */  sw         $s0, 0x18($sp)
@@ -6528,7 +6567,7 @@ glabel func_8002B910
     /* 2C5B4 8002B9B4 E7B00030 */  swc1       $f16, 0x30($sp)
     /* 2C5B8 8002B9B8 460A4101 */  sub.s      $f4, $f8, $f10
     /* 2C5BC 8002B9BC AFA70074 */  sw         $a3, 0x74($sp)
-    /* 2C5C0 8002B9C0 0C0059A5 */  jal        func_80016694
+    /* 2C5C0 8002B9C0 0C0059A5 */  jal        vec3fCrossCopy
     /* 2C5C4 8002B9C4 E7A40060 */   swc1      $f4, 0x60($sp)
     /* 2C5C8 8002B9C8 C6020000 */  lwc1       $f2, 0x0($s0)
     /* 2C5CC 8002B9CC C60E0004 */  lwc1       $f14, 0x4($s0)
@@ -6581,7 +6620,7 @@ glabel func_8002B910
     /* 2C688 8002BA88 46065102 */  mul.s      $f4, $f10, $f6
     /* 2C68C 8002BA8C E7B00030 */  swc1       $f16, 0x30($sp)
     /* 2C690 8002BA90 46082280 */  add.s      $f10, $f4, $f8
-    /* 2C694 8002BA94 0C00596D */  jal        func_800165B4
+    /* 2C694 8002BA94 0C00596D */  jal        vec3fLength
     /* 2C698 8002BA98 E7AA0048 */   swc1      $f10, 0x48($sp)
     /* 2C69C 8002BA9C 8FA3009C */  lw         $v1, 0x9C($sp)
     /* 2C6A0 8002BAA0 8FA40094 */  lw         $a0, 0x94($sp)
@@ -6653,7 +6692,7 @@ glabel func_8002B910
   .L8002BB9C:
     /* 2C79C 8002BB9C 51000054 */  beql       $t0, $zero, .L8002BCF0
     /* 2C7A0 8002BBA0 01001025 */   or        $v0, $t0, $zero
-    /* 2C7A4 8002BBA4 0C005988 */  jal        func_80016620
+    /* 2C7A4 8002BBA4 0C005988 */  jal        vec3fCross
     /* 2C7A8 8002BBA8 AFA80064 */   sw        $t0, 0x64($sp)
     /* 2C7AC 8002BBAC C7A4004C */  lwc1       $f4, 0x4C($sp)
     /* 2C7B0 8002BBB0 C60A0000 */  lwc1       $f10, 0x0($s0)
@@ -6673,7 +6712,7 @@ glabel func_8002B910
     /* 2C7E8 8002BBE8 46002207 */  neg.s      $f8, $f4
     /* 2C7EC 8002BBEC 460A4183 */  div.s      $f6, $f8, $f10
     /* 2C7F0 8002BBF0 E5260000 */  swc1       $f6, 0x0($t1)
-    /* 2C7F4 8002BBF4 0C005988 */  jal        func_80016620
+    /* 2C7F4 8002BBF4 0C005988 */  jal        vec3fCross
     /* 2C7F8 8002BBF8 8FA5006C */   lw        $a1, 0x6C($sp)
     /* 2C7FC 8002BBFC C7A4004C */  lwc1       $f4, 0x4C($sp)
     /* 2C800 8002BC00 C6080000 */  lwc1       $f8, 0x0($s0)
@@ -6744,9 +6783,10 @@ glabel func_8002B910
     /* 2C8F8 8002BCF8 27BD0068 */  addiu      $sp, $sp, 0x68
     /* 2C8FC 8002BCFC 03E00008 */  jr         $ra
     /* 2C900 8002BD00 00000000 */   nop
-endlabel func_8002B910
+endlabel geomCapsulePair
 
-glabel func_8002BD04
+/* Does a sphere touch a segment whose radius changes from one end to the other? */
+glabel geomSphereCapsule
     /* 2C904 8002BD04 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 2C908 8002BD08 AFA50034 */  sw         $a1, 0x34($sp)
     /* 2C90C 8002BD0C 8FA50050 */  lw         $a1, 0x50($sp)
@@ -6881,9 +6921,10 @@ glabel func_8002BD04
   .L8002BF04:
     /* 2CB04 8002BF04 03E00008 */  jr         $ra
     /* 2CB08 8002BF08 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_8002BD04
+endlabel geomSphereCapsule
 
-glabel func_8002BF0C
+/* geomSphereCapsule seen from above, without height. */
+glabel geomCircleCapsule
     /* 2CB0C 8002BF0C 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 2CB10 8002BF10 44856000 */  mtc1       $a1, $f12
     /* 2CB14 8002BF14 8FA50048 */  lw         $a1, 0x48($sp)
@@ -6997,7 +7038,7 @@ glabel func_8002BF0C
   .L8002C0BC:
     /* 2CCBC 8002C0BC 03E00008 */  jr         $ra
     /* 2CCC0 8002C0C0 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8002BF0C
+endlabel geomCircleCapsule
 
 glabel func_8002C0C4
     /* 2CCC4 8002C0C4 27BDFFC8 */  addiu      $sp, $sp, -0x38
@@ -7008,10 +7049,10 @@ glabel func_8002C0C4
     /* 2CCD8 8002C0D8 AFA70044 */  sw         $a3, 0x44($sp)
     /* 2CCDC 8002C0DC 27A40048 */  addiu      $a0, $sp, 0x48
     /* 2CCE0 8002C0E0 27A50038 */  addiu      $a1, $sp, 0x38
-    /* 2CCE4 8002C0E4 0C0059E7 */  jal        func_8001679C
+    /* 2CCE4 8002C0E4 0C0059E7 */  jal        vec3fSub
     /* 2CCE8 8002C0E8 27A60020 */   addiu     $a2, $sp, 0x20
     /* 2CCEC 8002C0EC 27A40020 */  addiu      $a0, $sp, 0x20
-    /* 2CCF0 8002C0F0 0C005960 */  jal        func_80016580
+    /* 2CCF0 8002C0F0 0C005960 */  jal        vec3fDot
     /* 2CCF4 8002C0F4 27A50054 */   addiu     $a1, $sp, 0x54
     /* 2CCF8 8002C0F8 44806000 */  mtc1       $zero, $f12
     /* 2CCFC 8002C0FC 8FA3006C */  lw         $v1, 0x6C($sp)
@@ -7029,7 +7070,7 @@ glabel func_8002C0C4
     /* 2CD2C 8002C12C 4502001A */  bc1fl      .L8002C198
     /* 2CD30 8002C130 C7A20068 */   lwc1      $f2, 0x68($sp)
     /* 2CD34 8002C134 44060000 */  mfc1       $a2, $f0
-    /* 2CD38 8002C138 0C0059F5 */  jal        func_800167D4
+    /* 2CD38 8002C138 0C0059F5 */  jal        vec3fAddScaled
     /* 2CD3C 8002C13C 27A7002C */   addiu     $a3, $sp, 0x2C
     /* 2CD40 8002C140 8FA3006C */  lw         $v1, 0x6C($sp)
     /* 2CD44 8002C144 C7A60064 */  lwc1       $f6, 0x64($sp)
@@ -7063,7 +7104,7 @@ glabel func_8002C0C4
     /* 2CDB0 8002C1B0 00000000 */  nop
     /* 2CDB4 8002C1B4 4500000C */  bc1f       .L8002C1E8
     /* 2CDB8 8002C1B8 00000000 */   nop
-    /* 2CDBC 8002C1BC 0C00596D */  jal        func_800165B4
+    /* 2CDBC 8002C1BC 0C00596D */  jal        vec3fLength
     /* 2CDC0 8002C1C0 E46C0000 */   swc1      $f12, 0x0($v1)
     /* 2CDC4 8002C1C4 C7A80060 */  lwc1       $f8, 0x60($sp)
     /* 2CDC8 8002C1C8 00001025 */  or         $v0, $zero, $zero
@@ -7094,7 +7135,7 @@ glabel func_8002C0C4
     /* 2CE28 8002C228 E7AA0020 */  swc1       $f10, 0x20($sp)
     /* 2CE2C 8002C22C 46103280 */  add.s      $f10, $f6, $f16
     /* 2CE30 8002C230 E7B20024 */  swc1       $f18, 0x24($sp)
-    /* 2CE34 8002C234 0C00596D */  jal        func_800165B4
+    /* 2CE34 8002C234 0C00596D */  jal        vec3fLength
     /* 2CE38 8002C238 E7AA0028 */   swc1      $f10, 0x28($sp)
     /* 2CE3C 8002C23C C7A80060 */  lwc1       $f8, 0x60($sp)
     /* 2CE40 8002C240 C7A40064 */  lwc1       $f4, 0x64($sp)
@@ -7115,7 +7156,8 @@ glabel func_8002C0C4
     /* 2CE74 8002C274 00000000 */   nop
 endlabel func_8002C0C4
 
-glabel func_8002C278
+/* Runs geomCapsulePair for two bones given by their end points and radii. */
+glabel hitCheckBonePair
     /* 2CE78 8002C278 27BDFF88 */  addiu      $sp, $sp, -0x78
     /* 2CE7C 8002C27C AFBF0044 */  sw         $ra, 0x44($sp)
     /* 2CE80 8002C280 AFA40078 */  sw         $a0, 0x78($sp)
@@ -7196,7 +7238,7 @@ glabel func_8002C278
     /* 2CFA8 8002C3A8 E7A40024 */  swc1       $f4, 0x24($sp)
     /* 2CFAC 8002C3AC E7A8001C */  swc1       $f8, 0x1C($sp)
     /* 2CFB0 8002C3B0 AFB90034 */  sw         $t9, 0x34($sp)
-    /* 2CFB4 8002C3B4 0C00AE44 */  jal        func_8002B910
+    /* 2CFB4 8002C3B4 0C00AE44 */  jal        geomCapsulePair
     /* 2CFB8 8002C3B8 AFA80038 */   sw        $t0, 0x38($sp)
     /* 2CFBC 8002C3BC 10400008 */  beqz       $v0, .L8002C3E0
     /* 2CFC0 8002C3C0 8FBF0044 */   lw        $ra, 0x44($sp)
@@ -7213,7 +7255,7 @@ glabel func_8002C278
   .L8002C3E4:
     /* 2CFE4 8002C3E4 03E00008 */  jr         $ra
     /* 2CFE8 8002C3E8 27BD0078 */   addiu     $sp, $sp, 0x78
-endlabel func_8002C278
+endlabel hitCheckBonePair
 
 glabel func_8002C3EC
     /* 2CFEC 8002C3EC 27BDFF90 */  addiu      $sp, $sp, -0x70
@@ -7241,7 +7283,7 @@ glabel func_8002C3EC
     /* 2D044 8002C444 AFAE0010 */  sw         $t6, 0x10($sp)
     /* 2D048 8002C448 E7A40014 */  swc1       $f4, 0x14($sp)
     /* 2D04C 8002C44C E7A60018 */  swc1       $f6, 0x18($sp)
-    /* 2D050 8002C450 0C00AF41 */  jal        func_8002BD04
+    /* 2D050 8002C450 0C00AF41 */  jal        geomSphereCapsule
     /* 2D054 8002C454 E7A8001C */   swc1      $f8, 0x1C($sp)
     /* 2D058 8002C458 C7A00098 */  lwc1       $f0, 0x98($sp)
     /* 2D05C 8002C45C C7AA0064 */  lwc1       $f10, 0x64($sp)
@@ -7380,7 +7422,8 @@ glabel func_8002C3EC
     /* 2D254 8002C654 27BD0070 */   addiu     $sp, $sp, 0x70
 endlabel func_8002C3EC
 
-glabel func_8002C658
+/* Surface direction of such a segment at a point. */
+glabel geomCapsuleNormal
     /* 2D258 8002C658 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 2D25C 8002C65C F7B40010 */  sdc1       $f20, 0x10($sp)
     /* 2D260 8002C660 AFB10020 */  sw         $s1, 0x20($sp)
@@ -7408,7 +7451,7 @@ glabel func_8002C658
     /* 2D2B8 8002C6B8 C4E80008 */  lwc1       $f8, 0x8($a3)
     /* 2D2BC 8002C6BC C6260008 */  lwc1       $f6, 0x8($s1)
     /* 2D2C0 8002C6C0 46083281 */  sub.s      $f10, $f6, $f8
-    /* 2D2C4 8002C6C4 0C0059C2 */  jal        func_80016708
+    /* 2D2C4 8002C6C4 0C0059C2 */  jal        vec3fNormalise
     /* 2D2C8 8002C6C8 E60A0008 */   swc1      $f10, 0x8($s0)
     /* 2D2CC 8002C6CC 10000076 */  b          .L8002C8A8
     /* 2D2D0 8002C6D0 02001025 */   or        $v0, $s0, $zero
@@ -7430,7 +7473,7 @@ glabel func_8002C658
     /* 2D30C 8002C70C C4E40008 */  lwc1       $f4, 0x8($a3)
     /* 2D310 8002C710 C6320008 */  lwc1       $f18, 0x8($s1)
     /* 2D314 8002C714 46049181 */  sub.s      $f6, $f18, $f4
-    /* 2D318 8002C718 0C0059C2 */  jal        func_80016708
+    /* 2D318 8002C718 0C0059C2 */  jal        vec3fNormalise
     /* 2D31C 8002C71C E6060008 */   swc1      $f6, 0x8($s0)
     /* 2D320 8002C720 10000061 */  b          .L8002C8A8
     /* 2D324 8002C724 02001025 */   or        $v0, $s0, $zero
@@ -7447,12 +7490,12 @@ glabel func_8002C658
     /* 2D34C 8002C74C C60A0008 */  lwc1       $f10, 0x8($s0)
     /* 2D350 8002C750 C4E80008 */  lwc1       $f8, 0x8($a3)
     /* 2D354 8002C754 460A4401 */  sub.s      $f16, $f8, $f10
-    /* 2D358 8002C758 0C0059C2 */  jal        func_80016708
+    /* 2D358 8002C758 0C0059C2 */  jal        vec3fNormalise
     /* 2D35C 8002C75C E7B00068 */   swc1      $f16, 0x68($sp)
     /* 2D360 8002C760 4406A000 */  mfc1       $a2, $f20
     /* 2D364 8002C764 02002025 */  or         $a0, $s0, $zero
     /* 2D368 8002C768 27A50060 */  addiu      $a1, $sp, 0x60
-    /* 2D36C 8002C76C 0C0059F5 */  jal        func_800167D4
+    /* 2D36C 8002C76C 0C0059F5 */  jal        vec3fAddScaled
     /* 2D370 8002C770 27A70030 */   addiu     $a3, $sp, 0x30
     /* 2D374 8002C774 C6320000 */  lwc1       $f18, 0x0($s1)
     /* 2D378 8002C778 C7A40030 */  lwc1       $f4, 0x30($sp)
@@ -7467,7 +7510,7 @@ glabel func_8002C658
     /* 2D39C 8002C79C E7B00058 */  swc1       $f16, 0x58($sp)
     /* 2D3A0 8002C7A0 C6320008 */  lwc1       $f18, 0x8($s1)
     /* 2D3A4 8002C7A4 46049181 */  sub.s      $f6, $f18, $f4
-    /* 2D3A8 8002C7A8 0C0059C2 */  jal        func_80016708
+    /* 2D3A8 8002C7A8 0C0059C2 */  jal        vec3fNormalise
     /* 2D3AC 8002C7AC E7A6005C */   swc1      $f6, 0x5C($sp)
     /* 2D3B0 8002C7B0 C7A00084 */  lwc1       $f0, 0x84($sp)
     /* 2D3B4 8002C7B4 C7A20080 */  lwc1       $f2, 0x80($sp)
@@ -7502,9 +7545,9 @@ glabel func_8002C658
     /* 2D424 8002C824 E7B00068 */  swc1       $f16, 0x68($sp)
     /* 2D428 8002C828 46069202 */  mul.s      $f8, $f18, $f6
     /* 2D42C 8002C82C 44064000 */  mfc1       $a2, $f8
-    /* 2D430 8002C830 0C0059F5 */  jal        func_800167D4
+    /* 2D430 8002C830 0C0059F5 */  jal        vec3fAddScaled
     /* 2D434 8002C834 00000000 */   nop
-    /* 2D438 8002C838 0C0059C2 */  jal        func_80016708
+    /* 2D438 8002C838 0C0059C2 */  jal        vec3fNormalise
     /* 2D43C 8002C83C 02202025 */   or        $a0, $s1, $zero
     /* 2D440 8002C840 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* 2D444 8002C844 44815000 */  mtc1       $at, $f10
@@ -7522,14 +7565,14 @@ glabel func_8002C658
     /* 2D474 8002C874 46004282 */  mul.s      $f10, $f8, $f0
     /* 2D478 8002C878 E7A40060 */  swc1       $f4, 0x60($sp)
     /* 2D47C 8002C87C E7A60064 */  swc1       $f6, 0x64($sp)
-    /* 2D480 8002C880 0C005988 */  jal        func_80016620
+    /* 2D480 8002C880 0C005988 */  jal        vec3fCross
     /* 2D484 8002C884 E7AA0068 */   swc1      $f10, 0x68($sp)
-    /* 2D488 8002C888 0C0059C2 */  jal        func_80016708
+    /* 2D488 8002C888 0C0059C2 */  jal        vec3fNormalise
     /* 2D48C 8002C88C 27A4003C */   addiu     $a0, $sp, 0x3C
     /* 2D490 8002C890 8FB0008C */  lw         $s0, 0x8C($sp)
     /* 2D494 8002C894 27A4003C */  addiu      $a0, $sp, 0x3C
     /* 2D498 8002C898 02202825 */  or         $a1, $s1, $zero
-    /* 2D49C 8002C89C 0C005988 */  jal        func_80016620
+    /* 2D49C 8002C89C 0C005988 */  jal        vec3fCross
     /* 2D4A0 8002C8A0 02003025 */   or        $a2, $s0, $zero
     /* 2D4A4 8002C8A4 02001025 */  or         $v0, $s0, $zero
   .L8002C8A8:
@@ -7539,9 +7582,10 @@ glabel func_8002C658
     /* 2D4B4 8002C8B4 8FB10020 */  lw         $s1, 0x20($sp)
     /* 2D4B8 8002C8B8 03E00008 */  jr         $ra
     /* 2D4BC 8002C8BC 27BD0070 */   addiu     $sp, $sp, 0x70
-endlabel func_8002C658
+endlabel geomCapsuleNormal
 
-glabel func_8002C8C0
+/* Moves a sphere to the surface of such a segment. */
+glabel geomPushFromCapsule
     /* 2D4C0 8002C8C0 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 2D4C4 8002C8C4 AFB20020 */  sw         $s2, 0x20($sp)
     /* 2D4C8 8002C8C8 AFB1001C */  sw         $s1, 0x1C($sp)
@@ -7571,7 +7615,7 @@ glabel func_8002C8C0
     /* 2D528 8002C928 C6460008 */  lwc1       $f6, 0x8($s2)
     /* 2D52C 8002C92C 46083281 */  sub.s      $f10, $f6, $f8
     /* 2D530 8002C930 E60A0008 */  swc1       $f10, 0x8($s0)
-    /* 2D534 8002C934 0C0059C2 */  jal        func_80016708
+    /* 2D534 8002C934 0C0059C2 */  jal        vec3fNormalise
     /* 2D538 8002C938 E7AC004C */   swc1      $f12, 0x4C($sp)
     /* 2D53C 8002C93C C7A0005C */  lwc1       $f0, 0x5C($sp)
     /* 2D540 8002C940 C7AC004C */  lwc1       $f12, 0x4C($sp)
@@ -7621,7 +7665,7 @@ glabel func_8002C8C0
     /* 2D5EC 8002C9EC C4480008 */  lwc1       $f8, 0x8($v0)
     /* 2D5F0 8002C9F0 46083281 */  sub.s      $f10, $f6, $f8
     /* 2D5F4 8002C9F4 E60A0008 */  swc1       $f10, 0x8($s0)
-    /* 2D5F8 8002C9F8 0C0059C2 */  jal        func_80016708
+    /* 2D5F8 8002C9F8 0C0059C2 */  jal        vec3fNormalise
     /* 2D5FC 8002C9FC E7AC004C */   swc1      $f12, 0x4C($sp)
     /* 2D600 8002CA00 C7AC004C */  lwc1       $f12, 0x4C($sp)
     /* 2D604 8002CA04 C7B00060 */  lwc1       $f16, 0x60($sp)
@@ -7684,7 +7728,7 @@ glabel func_8002C8C0
     /* 2D6E4 8002CAE4 46008482 */  mul.s      $f18, $f16, $f0
     /* 2D6E8 8002CAE8 E7A60038 */  swc1       $f6, 0x38($sp)
     /* 2D6EC 8002CAEC E7AA003C */  swc1       $f10, 0x3C($sp)
-    /* 2D6F0 8002CAF0 0C0059F5 */  jal        func_800167D4
+    /* 2D6F0 8002CAF0 0C0059F5 */  jal        vec3fAddScaled
     /* 2D6F4 8002CAF4 E7B20040 */   swc1      $f18, 0x40($sp)
     /* 2D6F8 8002CAF8 C6440000 */  lwc1       $f4, 0x0($s2)
     /* 2D6FC 8002CAFC C7A6002C */  lwc1       $f6, 0x2C($sp)
@@ -7699,7 +7743,7 @@ glabel func_8002C8C0
     /* 2D720 8002CB20 C7A60034 */  lwc1       $f6, 0x34($sp)
     /* 2D724 8002CB24 C6440008 */  lwc1       $f4, 0x8($s2)
     /* 2D728 8002CB28 46062201 */  sub.s      $f8, $f4, $f6
-    /* 2D72C 8002CB2C 0C0059C2 */  jal        func_80016708
+    /* 2D72C 8002CB2C 0C0059C2 */  jal        vec3fNormalise
     /* 2D730 8002CB30 E6080008 */   swc1      $f8, 0x8($s0)
     /* 2D734 8002CB34 C7AE0050 */  lwc1       $f14, 0x50($sp)
     /* 2D738 8002CB38 C7B20064 */  lwc1       $f18, 0x64($sp)
@@ -7742,9 +7786,10 @@ glabel func_8002C8C0
     /* 2D7C8 8002CBC8 8FB20020 */  lw         $s2, 0x20($sp)
     /* 2D7CC 8002CBCC 03E00008 */  jr         $ra
     /* 2D7D0 8002CBD0 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_8002C8C0
+endlabel geomPushFromCapsule
 
-glabel func_8002CBD4
+/* geomPushFromCapsule without height. */
+glabel geomPushFromCapsuleFlat
     /* 2D7D4 8002CBD4 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 2D7D8 8002CBD8 AFB20020 */  sw         $s2, 0x20($sp)
     /* 2D7DC 8002CBDC AFB1001C */  sw         $s1, 0x1C($sp)
@@ -7770,7 +7815,7 @@ glabel func_8002CBD4
     /* 2D82C 8002CC2C C64A0008 */  lwc1       $f10, 0x8($s2)
     /* 2D830 8002CC30 46125101 */  sub.s      $f4, $f10, $f18
     /* 2D834 8002CC34 E6040008 */  swc1       $f4, 0x8($s0)
-    /* 2D838 8002CC38 0C0059C2 */  jal        func_80016708
+    /* 2D838 8002CC38 0C0059C2 */  jal        vec3fNormalise
     /* 2D83C 8002CC3C E7AC004C */   swc1      $f12, 0x4C($sp)
     /* 2D840 8002CC40 C7A0005C */  lwc1       $f0, 0x5C($sp)
     /* 2D844 8002CC44 C7AC004C */  lwc1       $f12, 0x4C($sp)
@@ -7817,7 +7862,7 @@ glabel func_8002CBD4
     /* 2D8E4 8002CCE4 C4440008 */  lwc1       $f4, 0x8($v0)
     /* 2D8E8 8002CCE8 46049181 */  sub.s      $f6, $f18, $f4
     /* 2D8EC 8002CCEC E6060008 */  swc1       $f6, 0x8($s0)
-    /* 2D8F0 8002CCF0 0C0059C2 */  jal        func_80016708
+    /* 2D8F0 8002CCF0 0C0059C2 */  jal        vec3fNormalise
     /* 2D8F4 8002CCF4 E7AC004C */   swc1      $f12, 0x4C($sp)
     /* 2D8F8 8002CCF8 C7AC004C */  lwc1       $f12, 0x4C($sp)
     /* 2D8FC 8002CCFC C7A80060 */  lwc1       $f8, 0x60($sp)
@@ -7881,7 +7926,7 @@ glabel func_8002CBD4
     /* 2D9E0 8002CDE0 46004282 */  mul.s      $f10, $f8, $f0
     /* 2D9E4 8002CDE4 E7B20038 */  swc1       $f18, 0x38($sp)
     /* 2D9E8 8002CDE8 E7A6003C */  swc1       $f6, 0x3C($sp)
-    /* 2D9EC 8002CDEC 0C0059F5 */  jal        func_800167D4
+    /* 2D9EC 8002CDEC 0C0059F5 */  jal        vec3fAddScaled
     /* 2D9F0 8002CDF0 E7AA0040 */   swc1      $f10, 0x40($sp)
     /* 2D9F4 8002CDF4 C6520000 */  lwc1       $f18, 0x0($s2)
     /* 2D9F8 8002CDF8 C7A4002C */  lwc1       $f4, 0x2C($sp)
@@ -7894,7 +7939,7 @@ glabel func_8002CBD4
     /* 2DA14 8002CE14 C7AA0034 */  lwc1       $f10, 0x34($sp)
     /* 2DA18 8002CE18 C6480008 */  lwc1       $f8, 0x8($s2)
     /* 2DA1C 8002CE1C 460A4481 */  sub.s      $f18, $f8, $f10
-    /* 2DA20 8002CE20 0C0059C2 */  jal        func_80016708
+    /* 2DA20 8002CE20 0C0059C2 */  jal        vec3fNormalise
     /* 2DA24 8002CE24 E6120008 */   swc1      $f18, 0x8($s0)
     /* 2DA28 8002CE28 C7AE0050 */  lwc1       $f14, 0x50($sp)
     /* 2DA2C 8002CE2C C7A80064 */  lwc1       $f8, 0x64($sp)
@@ -7937,7 +7982,7 @@ glabel func_8002CBD4
     /* 2DABC 8002CEBC 8FB20020 */  lw         $s2, 0x20($sp)
     /* 2DAC0 8002CEC0 03E00008 */  jr         $ra
     /* 2DAC4 8002CEC4 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_8002CBD4
+endlabel geomPushFromCapsuleFlat
 
 glabel func_8002CEC8
     /* 2DAC8 8002CEC8 27BDFFD8 */  addiu      $sp, $sp, -0x28
@@ -8078,7 +8123,8 @@ glabel func_8002CEC8
     /* 2DCD8 8002D0D8 27BD0028 */   addiu     $sp, $sp, 0x28
 endlabel func_8002CEC8
 
-glabel func_8002D0DC
+/* Works out how far a sphere must move out of the bones it touches. */
+glabel hitRespondSphere
     /* 2DCDC 8002D0DC 27BDFEF0 */  addiu      $sp, $sp, -0x110
     /* 2DCE0 8002D0E0 F7B60038 */  sdc1       $f22, 0x38($sp)
     /* 2DCE4 8002D0E4 AFB00048 */  sw         $s0, 0x48($sp)
@@ -8126,7 +8172,7 @@ glabel func_8002D0DC
     /* 2DD8C 8002D18C C4C40088 */  lwc1       $f4, 0x88($a2)
     /* 2DD90 8002D190 C4D20014 */  lwc1       $f18, 0x14($a2)
     /* 2DD94 8002D194 46049181 */  sub.s      $f6, $f18, $f4
-    /* 2DD98 8002D198 0C00596D */  jal        func_800165B4
+    /* 2DD98 8002D198 0C00596D */  jal        vec3fLength
     /* 2DD9C 8002D19C E7A600F0 */   swc1      $f6, 0xF0($sp)
     /* 2DDA0 8002D1A0 8FA80110 */  lw         $t0, 0x110($sp)
     /* 2DDA4 8002D1A4 E7A00084 */  swc1       $f0, 0x84($sp)
@@ -8179,9 +8225,9 @@ glabel func_8002D0DC
     /* 2DE60 8002D260 014E5821 */  addu       $t3, $t2, $t6
     /* 2DE64 8002D264 C5700000 */  lwc1       $f16, 0x0($t3)
     /* 2DE68 8002D268 AFBE001C */  sw         $fp, 0x1C($sp)
-    /* 2DE6C 8002D26C 0C00B196 */  jal        func_8002C658
+    /* 2DE6C 8002D26C 0C00B196 */  jal        geomCapsuleNormal
     /* 2DE70 8002D270 E7B00018 */   swc1      $f16, 0x18($sp)
-    /* 2DE74 8002D274 0C0059C2 */  jal        func_80016708
+    /* 2DE74 8002D274 0C0059C2 */  jal        vec3fNormalise
     /* 2DE78 8002D278 00402025 */   or        $a0, $v0, $zero
     /* 2DE7C 8002D27C 8E130028 */  lw         $s3, 0x28($s0)
     /* 2DE80 8002D280 2417FFFF */  addiu      $s7, $zero, -0x1
@@ -8209,7 +8255,7 @@ glabel func_8002D0DC
     /* 2DED4 8002D2D4 03324821 */  addu       $t1, $t9, $s2
     /* 2DED8 8002D2D8 C5260000 */  lwc1       $f6, 0x0($t1)
     /* 2DEDC 8002D2DC AFB60020 */  sw         $s6, 0x20($sp)
-    /* 2DEE0 8002D2E0 0C00B230 */  jal        func_8002C8C0
+    /* 2DEE0 8002D2E0 0C00B230 */  jal        geomPushFromCapsule
     /* 2DEE4 8002D2E4 E7A6001C */   swc1      $f6, 0x1C($sp)
     /* 2DEE8 8002D2E8 C6080024 */  lwc1       $f8, 0x24($s0)
     /* 2DEEC 8002D2EC 46144283 */  div.s      $f10, $f8, $f20
@@ -8258,10 +8304,10 @@ glabel func_8002D0DC
     /* 2DF98 8002D398 01EAC021 */  addu       $t8, $t7, $t2
     /* 2DF9C 8002D39C C7040000 */  lwc1       $f4, 0x0($t8)
     /* 2DFA0 8002D3A0 AFBE001C */  sw         $fp, 0x1C($sp)
-    /* 2DFA4 8002D3A4 0C00B196 */  jal        func_8002C658
+    /* 2DFA4 8002D3A4 0C00B196 */  jal        geomCapsuleNormal
     /* 2DFA8 8002D3A8 E7A40018 */   swc1      $f4, 0x18($sp)
     /* 2DFAC 8002D3AC 00408825 */  or         $s1, $v0, $zero
-    /* 2DFB0 8002D3B0 0C0059C2 */  jal        func_80016708
+    /* 2DFB0 8002D3B0 0C0059C2 */  jal        vec3fNormalise
     /* 2DFB4 8002D3B4 00402025 */   or        $a0, $v0, $zero
     /* 2DFB8 8002D3B8 C7A60104 */  lwc1       $f6, 0x104($sp)
     /* 2DFBC 8002D3BC C6280000 */  lwc1       $f8, 0x0($s1)
@@ -8282,7 +8328,7 @@ glabel func_8002D0DC
   .L8002D3F8:
     /* 2DFF8 8002D3F8 27B00104 */  addiu      $s0, $sp, 0x104
     /* 2DFFC 8002D3FC 27B600B8 */  addiu      $s6, $sp, 0xB8
-    /* 2E000 8002D400 0C0059C2 */  jal        func_80016708
+    /* 2E000 8002D400 0C0059C2 */  jal        vec3fNormalise
     /* 2E004 8002D404 02002025 */   or        $a0, $s0, $zero
     /* 2E008 8002D408 C7B000DC */  lwc1       $f16, 0xDC($sp)
     /* 2E00C 8002D40C C7B20090 */  lwc1       $f18, 0x90($sp)
@@ -8296,7 +8342,7 @@ glabel func_8002D0DC
     /* 2E02C 8002D42C 27A400F8 */  addiu      $a0, $sp, 0xF8
     /* 2E030 8002D430 46128101 */  sub.s      $f4, $f16, $f18
     /* 2E034 8002D434 E7AA00FC */  swc1       $f10, 0xFC($sp)
-    /* 2E038 8002D438 0C00596D */  jal        func_800165B4
+    /* 2E038 8002D438 0C00596D */  jal        vec3fLength
     /* 2E03C 8002D43C E7A40100 */   swc1      $f4, 0x100($sp)
     /* 2E040 8002D440 8FB90110 */  lw         $t9, 0x110($sp)
     /* 2E044 8002D444 C7A600DC */  lwc1       $f6, 0xDC($sp)
@@ -8312,7 +8358,7 @@ glabel func_8002D0DC
     /* 2E06C 8002D46C E7A400FC */  swc1       $f4, 0xFC($sp)
     /* 2E070 8002D470 C7280008 */  lwc1       $f8, 0x8($t9)
     /* 2E074 8002D474 46083281 */  sub.s      $f10, $f6, $f8
-    /* 2E078 8002D478 0C0059C2 */  jal        func_80016708
+    /* 2E078 8002D478 0C0059C2 */  jal        vec3fNormalise
     /* 2E07C 8002D47C E7AA0100 */   swc1      $f10, 0x100($sp)
     /* 2E080 8002D480 C7A20084 */  lwc1       $f2, 0x84($sp)
     /* 2E084 8002D484 4602A03C */  c.lt.s     $f20, $f2
@@ -8331,7 +8377,7 @@ glabel func_8002D0DC
     /* 2E0B8 8002D4B8 46004282 */  mul.s      $f10, $f8, $f0
     /* 2E0BC 8002D4BC E7B200E8 */  swc1       $f18, 0xE8($sp)
     /* 2E0C0 8002D4C0 E7A600EC */  swc1       $f6, 0xEC($sp)
-    /* 2E0C4 8002D4C4 0C005A08 */  jal        func_80016820
+    /* 2E0C4 8002D4C4 0C005A08 */  jal        vec3fReflectFacing
     /* 2E0C8 8002D4C8 E7AA00F0 */   swc1      $f10, 0xF0($sp)
     /* 2E0CC 8002D4CC 10000005 */  b          .L8002D4E4
     /* 2E0D0 8002D4D0 C7B000DC */   lwc1      $f16, 0xDC($sp)
@@ -8381,7 +8427,7 @@ glabel func_8002D0DC
     /* 2E174 8002D574 01F2C021 */  addu       $t8, $t7, $s2
     /* 2E178 8002D578 C70A0000 */  lwc1       $f10, 0x0($t8)
     /* 2E17C 8002D57C AFB60020 */  sw         $s6, 0x20($sp)
-    /* 2E180 8002D580 0C00B230 */  jal        func_8002C8C0
+    /* 2E180 8002D580 0C00B230 */  jal        geomPushFromCapsule
     /* 2E184 8002D584 E7AA001C */   swc1      $f10, 0x1C($sp)
     /* 2E188 8002D588 C4500000 */  lwc1       $f16, 0x0($v0)
     /* 2E18C 8002D58C C6120024 */  lwc1       $f18, 0x24($s0)
@@ -8454,9 +8500,10 @@ glabel func_8002D0DC
     /* 2E290 8002D690 8FBE0068 */  lw         $fp, 0x68($sp)
     /* 2E294 8002D694 03E00008 */  jr         $ra
     /* 2E298 8002D698 27BD0110 */   addiu     $sp, $sp, 0x110
-endlabel func_8002D0DC
+endlabel hitRespondSphere
 
-glabel func_8002D69C
+/* Same as hitRespondSphere for an upright cylinder. */
+glabel hitRespondCylinder
     /* 2E29C 8002D69C 27BDFEF0 */  addiu      $sp, $sp, -0x110
     /* 2E2A0 8002D6A0 F7B60038 */  sdc1       $f22, 0x38($sp)
     /* 2E2A4 8002D6A4 AFB00048 */  sw         $s0, 0x48($sp)
@@ -8498,7 +8545,7 @@ glabel func_8002D69C
     /* 2E334 8002D734 C4C60094 */  lwc1       $f6, 0x94($a2)
     /* 2E338 8002D738 C4C40020 */  lwc1       $f4, 0x20($a2)
     /* 2E33C 8002D73C 46062201 */  sub.s      $f8, $f4, $f6
-    /* 2E340 8002D740 0C00596D */  jal        func_800165B4
+    /* 2E340 8002D740 0C00596D */  jal        vec3fLength
     /* 2E344 8002D744 E7A800F0 */   swc1      $f8, 0xF0($sp)
     /* 2E348 8002D748 8FA80110 */  lw         $t0, 0x110($sp)
     /* 2E34C 8002D74C E7A00084 */  swc1       $f0, 0x84($sp)
@@ -8558,9 +8605,9 @@ glabel func_8002D69C
     /* 2E424 8002D824 014E5821 */  addu       $t3, $t2, $t6
     /* 2E428 8002D828 C5640000 */  lwc1       $f4, 0x0($t3)
     /* 2E42C 8002D82C AFBE001C */  sw         $fp, 0x1C($sp)
-    /* 2E430 8002D830 0C00B196 */  jal        func_8002C658
+    /* 2E430 8002D830 0C00B196 */  jal        geomCapsuleNormal
     /* 2E434 8002D834 E7A40018 */   swc1      $f4, 0x18($sp)
-    /* 2E438 8002D838 0C0059C2 */  jal        func_80016708
+    /* 2E438 8002D838 0C0059C2 */  jal        vec3fNormalise
     /* 2E43C 8002D83C 00402025 */   or        $a0, $v0, $zero
     /* 2E440 8002D840 8E130028 */  lw         $s3, 0x28($s0)
     /* 2E444 8002D844 2417FFFF */  addiu      $s7, $zero, -0x1
@@ -8588,7 +8635,7 @@ glabel func_8002D69C
     /* 2E498 8002D898 03324821 */  addu       $t1, $t9, $s2
     /* 2E49C 8002D89C C5280000 */  lwc1       $f8, 0x0($t1)
     /* 2E4A0 8002D8A0 AFB60020 */  sw         $s6, 0x20($sp)
-    /* 2E4A4 8002D8A4 0C00B2F5 */  jal        func_8002CBD4
+    /* 2E4A4 8002D8A4 0C00B2F5 */  jal        geomPushFromCapsuleFlat
     /* 2E4A8 8002D8A8 E7A8001C */   swc1      $f8, 0x1C($sp)
     /* 2E4AC 8002D8AC C6100024 */  lwc1       $f16, 0x24($s0)
     /* 2E4B0 8002D8B0 46148283 */  div.s      $f10, $f16, $f20
@@ -8637,10 +8684,10 @@ glabel func_8002D69C
     /* 2E55C 8002D95C 01EAC021 */  addu       $t8, $t7, $t2
     /* 2E560 8002D960 C7120000 */  lwc1       $f18, 0x0($t8)
     /* 2E564 8002D964 AFBE001C */  sw         $fp, 0x1C($sp)
-    /* 2E568 8002D968 0C00B196 */  jal        func_8002C658
+    /* 2E568 8002D968 0C00B196 */  jal        geomCapsuleNormal
     /* 2E56C 8002D96C E7B20018 */   swc1      $f18, 0x18($sp)
     /* 2E570 8002D970 00408825 */  or         $s1, $v0, $zero
-    /* 2E574 8002D974 0C0059C2 */  jal        func_80016708
+    /* 2E574 8002D974 0C0059C2 */  jal        vec3fNormalise
     /* 2E578 8002D978 00402025 */   or        $a0, $v0, $zero
     /* 2E57C 8002D97C C7A80104 */  lwc1       $f8, 0x104($sp)
     /* 2E580 8002D980 C6300000 */  lwc1       $f16, 0x0($s1)
@@ -8661,7 +8708,7 @@ glabel func_8002D69C
   .L8002D9BC:
     /* 2E5BC 8002D9BC 27B00104 */  addiu      $s0, $sp, 0x104
     /* 2E5C0 8002D9C0 27B600B8 */  addiu      $s6, $sp, 0xB8
-    /* 2E5C4 8002D9C4 0C0059C2 */  jal        func_80016708
+    /* 2E5C4 8002D9C4 0C0059C2 */  jal        vec3fNormalise
     /* 2E5C8 8002D9C8 02002025 */   or        $a0, $s0, $zero
     /* 2E5CC 8002D9CC C7A400DC */  lwc1       $f4, 0xDC($sp)
     /* 2E5D0 8002D9D0 C7A60090 */  lwc1       $f6, 0x90($sp)
@@ -8672,7 +8719,7 @@ glabel func_8002D69C
     /* 2E5E4 8002D9E4 27A400F8 */  addiu      $a0, $sp, 0xF8
     /* 2E5E8 8002D9E8 46104281 */  sub.s      $f10, $f8, $f16
     /* 2E5EC 8002D9EC E7B200F8 */  swc1       $f18, 0xF8($sp)
-    /* 2E5F0 8002D9F0 0C00596D */  jal        func_800165B4
+    /* 2E5F0 8002D9F0 0C00596D */  jal        vec3fLength
     /* 2E5F4 8002D9F4 E7AA0100 */   swc1      $f10, 0x100($sp)
     /* 2E5F8 8002D9F8 8FB90110 */  lw         $t9, 0x110($sp)
     /* 2E5FC 8002D9FC C7A400DC */  lwc1       $f4, 0xDC($sp)
@@ -8685,7 +8732,7 @@ glabel func_8002D69C
     /* 2E618 8002DA18 E7B200F8 */  swc1       $f18, 0xF8($sp)
     /* 2E61C 8002DA1C C7300008 */  lwc1       $f16, 0x8($t9)
     /* 2E620 8002DA20 46104281 */  sub.s      $f10, $f8, $f16
-    /* 2E624 8002DA24 0C0059C2 */  jal        func_80016708
+    /* 2E624 8002DA24 0C0059C2 */  jal        vec3fNormalise
     /* 2E628 8002DA28 E7AA0100 */   swc1      $f10, 0x100($sp)
     /* 2E62C 8002DA2C C7AC0084 */  lwc1       $f12, 0x84($sp)
     /* 2E630 8002DA30 C7A2012C */  lwc1       $f2, 0x12C($sp)
@@ -8721,7 +8768,7 @@ glabel func_8002D69C
     /* 2E6A8 8002DAA8 46002182 */  mul.s      $f6, $f4, $f0
     /* 2E6AC 8002DAAC E7A800E8 */  swc1       $f8, 0xE8($sp)
     /* 2E6B0 8002DAB0 E7AA00EC */  swc1       $f10, 0xEC($sp)
-    /* 2E6B4 8002DAB4 0C005A08 */  jal        func_80016820
+    /* 2E6B4 8002DAB4 0C005A08 */  jal        vec3fReflectFacing
     /* 2E6B8 8002DAB8 E7A600F0 */   swc1      $f6, 0xF0($sp)
     /* 2E6BC 8002DABC 10000005 */  b          .L8002DAD4
     /* 2E6C0 8002DAC0 C7B200DC */   lwc1      $f18, 0xDC($sp)
@@ -8771,7 +8818,7 @@ glabel func_8002D69C
     /* 2E764 8002DB64 01F2C021 */  addu       $t8, $t7, $s2
     /* 2E768 8002DB68 C7060000 */  lwc1       $f6, 0x0($t8)
     /* 2E76C 8002DB6C AFB60020 */  sw         $s6, 0x20($sp)
-    /* 2E770 8002DB70 0C00B2F5 */  jal        func_8002CBD4
+    /* 2E770 8002DB70 0C00B2F5 */  jal        geomPushFromCapsuleFlat
     /* 2E774 8002DB74 E7A6001C */   swc1      $f6, 0x1C($sp)
     /* 2E778 8002DB78 C4520000 */  lwc1       $f18, 0x0($v0)
     /* 2E77C 8002DB7C C6080024 */  lwc1       $f8, 0x24($s0)
@@ -8830,9 +8877,10 @@ glabel func_8002D69C
     /* 2E84C 8002DC4C 8FBE0068 */  lw         $fp, 0x68($sp)
     /* 2E850 8002DC50 03E00008 */  jr         $ra
     /* 2E854 8002DC54 27BD0110 */   addiu     $sp, $sp, 0x110
-endlabel func_8002D69C
+endlabel hitRespondCylinder
 
-glabel func_8002DC58
+/* Tests the bones of two models against each other. */
+glabel hitCheckSkeletons
     /* 2E858 8002DC58 27BDFEF8 */  addiu      $sp, $sp, -0x108
     /* 2E85C 8002DC5C AFB60088 */  sw         $s6, 0x88($sp)
     /* 2E860 8002DC60 AFB50084 */  sw         $s5, 0x84($sp)
@@ -8996,7 +9044,7 @@ glabel func_8002DC58
     /* 2EAD0 8002DED0 AFA30104 */  sw         $v1, 0x104($sp)
     /* 2EAD4 8002DED4 AFAF004C */  sw         $t7, 0x4C($sp)
     /* 2EAD8 8002DED8 AFAE0048 */  sw         $t6, 0x48($sp)
-    /* 2EADC 8002DEDC 0C00B09E */  jal        func_8002C278
+    /* 2EADC 8002DEDC 0C00B09E */  jal        hitCheckBonePair
     /* 2EAE0 8002DEE0 E7A60044 */   swc1      $f6, 0x44($sp)
     /* 2EAE4 8002DEE4 8FA30104 */  lw         $v1, 0x104($sp)
     /* 2EAE8 8002DEE8 8FA80100 */  lw         $t0, 0x100($sp)
@@ -9055,9 +9103,10 @@ glabel func_8002DC58
     /* 2EBAC 8002DFAC 8FBE0090 */  lw         $fp, 0x90($sp)
     /* 2EBB0 8002DFB0 03E00008 */  jr         $ra
     /* 2EBB4 8002DFB4 27BD0108 */   addiu     $sp, $sp, 0x108
-endlabel func_8002DC58
+endlabel hitCheckSkeletons
 
-glabel func_8002DFB8
+/* Tests a sphere against the bones of a model and lists those it touches. */
+glabel hitSphereSkeleton
     /* 2EBB8 8002DFB8 27BDFEE0 */  addiu      $sp, $sp, -0x120
     /* 2EBBC 8002DFBC F7BA0050 */  sdc1       $f26, 0x50($sp)
     /* 2EBC0 8002DFC0 AFB40078 */  sw         $s4, 0x78($sp)
@@ -9232,7 +9281,7 @@ glabel func_8002DFB8
     /* 2EE58 8002E258 AFAB0028 */  sw         $t3, 0x28($sp)
     /* 2EE5C 8002E25C AFAA0024 */  sw         $t2, 0x24($sp)
     /* 2EE60 8002E260 AFA90020 */  sw         $t1, 0x20($sp)
-    /* 2EE64 8002E264 0C00AF41 */  jal        func_8002BD04
+    /* 2EE64 8002E264 0C00AF41 */  jal        geomSphereCapsule
     /* 2EE68 8002E268 E7AA001C */   swc1      $f10, 0x1C($sp)
     /* 2EE6C 8002E26C 5040003C */  beql       $v0, $zero, .L8002E360
     /* 2EE70 8002E270 2673FFFF */   addiu     $s3, $s3, -0x1
@@ -9329,9 +9378,10 @@ glabel func_8002DFB8
     /* 2EFC4 8002E3C4 8FBE0088 */  lw         $fp, 0x88($sp)
     /* 2EFC8 8002E3C8 03E00008 */  jr         $ra
     /* 2EFCC 8002E3CC 27BD0120 */   addiu     $sp, $sp, 0x120
-endlabel func_8002DFB8
+endlabel hitSphereSkeleton
 
-glabel func_8002E3D0
+/* Tests an upright cylinder against the bones of a model. */
+glabel hitCylinderSkeleton
     /* 2EFD0 8002E3D0 27BDFED8 */  addiu      $sp, $sp, -0x128
     /* 2EFD4 8002E3D4 F7BA0050 */  sdc1       $f26, 0x50($sp)
     /* 2EFD8 8002E3D8 AFB60080 */  sw         $s6, 0x80($sp)
@@ -9535,7 +9585,7 @@ glabel func_8002E3D0
     /* 2F2D0 8002E6D0 E7A2001C */  swc1       $f2, 0x1C($sp)
     /* 2F2D4 8002E6D4 AFB80020 */  sw         $t8, 0x20($sp)
     /* 2F2D8 8002E6D8 AFB90024 */  sw         $t9, 0x24($sp)
-    /* 2F2DC 8002E6DC 0C00AFC3 */  jal        func_8002BF0C
+    /* 2F2DC 8002E6DC 0C00AFC3 */  jal        geomCircleCapsule
     /* 2F2E0 8002E6E0 AFA80028 */   sw        $t0, 0x28($sp)
     /* 2F2E4 8002E6E4 5040003D */  beql       $v0, $zero, .L8002E7DC
     /* 2F2E8 8002E6E8 2673FFFF */   addiu     $s3, $s3, -0x1
@@ -9633,9 +9683,10 @@ glabel func_8002E3D0
     /* 2F440 8002E840 8FBE0088 */  lw         $fp, 0x88($sp)
     /* 2F444 8002E844 03E00008 */  jr         $ra
     /* 2F448 8002E848 27BD0128 */   addiu     $sp, $sp, 0x128
-endlabel func_8002E3D0
+endlabel hitCylinderSkeleton
 
-glabel func_8002E84C
+/* Copies a box record: corners, link, type 1. */
+glabel boxCopy
     /* 2F44C 8002E84C C4A40018 */  lwc1       $f4, 0x18($a1)
     /* 2F450 8002E850 240E0001 */  addiu      $t6, $zero, 0x1
     /* 2F454 8002E854 E4840018 */  swc1       $f4, 0x18($a0)
@@ -9652,9 +9703,10 @@ glabel func_8002E84C
     /* 2F480 8002E880 E492002C */  swc1       $f18, 0x2C($a0)
     /* 2F484 8002E884 03E00008 */  jr         $ra
     /* 2F488 8002E888 00000000 */   nop
-endlabel func_8002E84C
+endlabel boxCopy
 
-glabel func_8002E88C
+/* Is any part of the first vector smaller than that of the second? */
+glabel vec3fAnyLess
     /* 2F48C 8002E88C C4840000 */  lwc1       $f4, 0x0($a0)
     /* 2F490 8002E890 C4A60000 */  lwc1       $f6, 0x0($a1)
     /* 2F494 8002E894 00001025 */  or         $v0, $zero, $zero
@@ -9688,9 +9740,10 @@ glabel func_8002E88C
   .L8002E8FC:
     /* 2F4FC 8002E8FC 03E00008 */  jr         $ra
     /* 2F500 8002E900 00000000 */   nop
-endlabel func_8002E88C
+endlabel vec3fAnyLess
 
-glabel func_8002E904
+/* Do two boxes overlap on all axes? */
+glabel boxOverlap
     /* 2F504 8002E904 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 2F508 8002E908 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 2F50C 8002E90C AFA40018 */  sw         $a0, 0x18($sp)
@@ -9698,13 +9751,13 @@ glabel func_8002E904
     /* 2F514 8002E914 8FA40018 */  lw         $a0, 0x18($sp)
     /* 2F518 8002E918 8FA5001C */  lw         $a1, 0x1C($sp)
     /* 2F51C 8002E91C 24840018 */  addiu      $a0, $a0, 0x18
-    /* 2F520 8002E920 0C00BA23 */  jal        func_8002E88C
+    /* 2F520 8002E920 0C00BA23 */  jal        vec3fAnyLess
     /* 2F524 8002E924 24A50024 */   addiu     $a1, $a1, 0x24
     /* 2F528 8002E928 14400007 */  bnez       $v0, .L8002E948
     /* 2F52C 8002E92C 8FA4001C */   lw        $a0, 0x1C($sp)
     /* 2F530 8002E930 8FA50018 */  lw         $a1, 0x18($sp)
     /* 2F534 8002E934 24840018 */  addiu      $a0, $a0, 0x18
-    /* 2F538 8002E938 0C00BA23 */  jal        func_8002E88C
+    /* 2F538 8002E938 0C00BA23 */  jal        vec3fAnyLess
     /* 2F53C 8002E93C 24A50024 */   addiu     $a1, $a1, 0x24
     /* 2F540 8002E940 50400004 */  beql       $v0, $zero, .L8002E954
     /* 2F544 8002E944 24020001 */   addiu     $v0, $zero, 0x1
@@ -9717,9 +9770,10 @@ glabel func_8002E904
     /* 2F558 8002E958 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 2F55C 8002E95C 03E00008 */  jr         $ra
     /* 2F560 8002E960 00000000 */   nop
-endlabel func_8002E904
+endlabel boxOverlap
 
-glabel func_8002E964
+/* Does a moving interval stay outside a fixed one? */
+glabel sweepMissesRange
     /* 2F564 8002E964 AFA60008 */  sw         $a2, 0x8($sp)
     /* 2F568 8002E968 AFA7000C */  sw         $a3, 0xC($sp)
     /* 2F56C 8002E96C 460E6181 */  sub.s      $f6, $f12, $f14
@@ -9767,9 +9821,10 @@ glabel func_8002E964
   .L8002EA04:
     /* 2F604 8002EA04 03E00008 */  jr         $ra
     /* 2F608 8002EA08 00000000 */   nop
-endlabel func_8002E964
+endlabel sweepMissesRange
 
-glabel func_8002EA0C
+/* Do two moving intervals miss each other? */
+glabel sweepMissesSweep
     /* 2F60C 8002EA0C AFA60008 */  sw         $a2, 0x8($sp)
     /* 2F610 8002EA10 AFA7000C */  sw         $a3, 0xC($sp)
     /* 2F614 8002EA14 C7A40010 */  lwc1       $f4, 0x10($sp)
@@ -9824,9 +9879,10 @@ glabel func_8002EA0C
   .L8002EAC8:
     /* 2F6C8 8002EAC8 03E00008 */  jr         $ra
     /* 2F6CC 8002EACC 00000000 */   nop
-endlabel func_8002EA0C
+endlabel sweepMissesSweep
 
-glabel func_8002EAD0
+/* Can a moving sphere touch a box (three axes)? */
+glabel sweptSphereTouchesBox
     /* 2F6D0 8002EAD0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 2F6D4 8002EAD4 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 2F6D8 8002EAD8 AFA50024 */  sw         $a1, 0x24($sp)
@@ -9842,7 +9898,7 @@ glabel func_8002EAD0
     /* 2F700 8002EB00 AFA40020 */  sw         $a0, 0x20($sp)
     /* 2F704 8002EB04 C7AE002C */  lwc1       $f14, 0x2C($sp)
     /* 2F708 8002EB08 8FA70030 */  lw         $a3, 0x30($sp)
-    /* 2F70C 8002EB0C 0C00BA59 */  jal        func_8002E964
+    /* 2F70C 8002EB0C 0C00BA59 */  jal        sweepMissesRange
     /* 2F710 8002EB10 E7A60014 */   swc1      $f6, 0x14($sp)
     /* 2F714 8002EB14 2C580001 */  sltiu      $t8, $v0, 0x1
     /* 2F718 8002EB18 03001025 */  or         $v0, $t8, $zero
@@ -9858,7 +9914,7 @@ glabel func_8002EAD0
     /* 2F740 8002EB40 AFA40020 */  sw         $a0, 0x20($sp)
     /* 2F744 8002EB44 C7AE002C */  lwc1       $f14, 0x2C($sp)
     /* 2F748 8002EB48 8FA70030 */  lw         $a3, 0x30($sp)
-    /* 2F74C 8002EB4C 0C00BA59 */  jal        func_8002E964
+    /* 2F74C 8002EB4C 0C00BA59 */  jal        sweepMissesRange
     /* 2F750 8002EB50 E7AA0014 */   swc1      $f10, 0x14($sp)
     /* 2F754 8002EB54 2C490001 */  sltiu      $t1, $v0, 0x1
     /* 2F758 8002EB58 01201025 */  or         $v0, $t1, $zero
@@ -9873,7 +9929,7 @@ glabel func_8002EAD0
     /* 2F77C 8002EB7C C492002C */  lwc1       $f18, 0x2C($a0)
     /* 2F780 8002EB80 C7AE002C */  lwc1       $f14, 0x2C($sp)
     /* 2F784 8002EB84 8FA70030 */  lw         $a3, 0x30($sp)
-    /* 2F788 8002EB88 0C00BA59 */  jal        func_8002E964
+    /* 2F788 8002EB88 0C00BA59 */  jal        sweepMissesRange
     /* 2F78C 8002EB8C E7B20014 */   swc1      $f18, 0x14($sp)
     /* 2F790 8002EB90 2C4C0001 */  sltiu      $t4, $v0, 0x1
     /* 2F794 8002EB94 01801025 */  or         $v0, $t4, $zero
@@ -9882,9 +9938,10 @@ glabel func_8002EAD0
     /* 2F79C 8002EB9C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 2F7A0 8002EBA0 03E00008 */  jr         $ra
     /* 2F7A4 8002EBA4 00000000 */   nop
-endlabel func_8002EAD0
+endlabel sweptSphereTouchesBox
 
-glabel func_8002EBA8
+/* Can two moving spheres touch (three axes)? */
+glabel sweptSpheresTouch
     /* 2F7A8 8002EBA8 27BDFFC0 */  addiu      $sp, $sp, -0x40
     /* 2F7AC 8002EBAC F7B60028 */  sdc1       $f22, 0x28($sp)
     /* 2F7B0 8002EBB0 F7B40020 */  sdc1       $f20, 0x20($sp)
@@ -9921,7 +9978,7 @@ glabel func_8002EBA8
     /* 2F82C 8002EC2C 46002306 */  mov.s      $f12, $f4
     /* 2F830 8002EC30 4600A386 */  mov.s      $f14, $f20
     /* 2F834 8002EC34 E7AA001C */  swc1       $f10, 0x1C($sp)
-    /* 2F838 8002EC38 0C00BA83 */  jal        func_8002EA0C
+    /* 2F838 8002EC38 0C00BA83 */  jal        sweepMissesSweep
     /* 2F83C 8002EC3C E7A80018 */   swc1      $f8, 0x18($sp)
     /* 2F840 8002EC40 50400014 */  beql       $v0, $zero, .L8002EC94
     /* 2F844 8002EC44 8FAA0040 */   lw        $t2, 0x40($sp)
@@ -9938,7 +9995,7 @@ glabel func_8002EBA8
     /* 2F86C 8002EC6C 4407A000 */  mfc1       $a3, $f20
     /* 2F870 8002EC70 4600B386 */  mov.s      $f14, $f22
     /* 2F874 8002EC74 E7B2001C */  swc1       $f18, 0x1C($sp)
-    /* 2F878 8002EC78 0C00BA83 */  jal        func_8002EA0C
+    /* 2F878 8002EC78 0C00BA83 */  jal        sweepMissesSweep
     /* 2F87C 8002EC7C E7B00018 */   swc1      $f16, 0x18($sp)
     /* 2F880 8002EC80 50400004 */  beql       $v0, $zero, .L8002EC94
     /* 2F884 8002EC84 8FAA0040 */   lw        $t2, 0x40($sp)
@@ -9973,7 +10030,7 @@ glabel func_8002EBA8
     /* 2F8F4 8002ECF4 46004306 */  mov.s      $f12, $f8
     /* 2F8F8 8002ECF8 4600A386 */  mov.s      $f14, $f20
     /* 2F8FC 8002ECFC E7A6001C */  swc1       $f6, 0x1C($sp)
-    /* 2F900 8002ED00 0C00BA83 */  jal        func_8002EA0C
+    /* 2F900 8002ED00 0C00BA83 */  jal        sweepMissesSweep
     /* 2F904 8002ED04 E7A40018 */   swc1      $f4, 0x18($sp)
     /* 2F908 8002ED08 50400014 */  beql       $v0, $zero, .L8002ED5C
     /* 2F90C 8002ED0C 8FB80040 */   lw        $t8, 0x40($sp)
@@ -9990,7 +10047,7 @@ glabel func_8002EBA8
     /* 2F934 8002ED34 4407A000 */  mfc1       $a3, $f20
     /* 2F938 8002ED38 4600B386 */  mov.s      $f14, $f22
     /* 2F93C 8002ED3C E7B2001C */  swc1       $f18, 0x1C($sp)
-    /* 2F940 8002ED40 0C00BA83 */  jal        func_8002EA0C
+    /* 2F940 8002ED40 0C00BA83 */  jal        sweepMissesSweep
     /* 2F944 8002ED44 E7B00018 */   swc1      $f16, 0x18($sp)
     /* 2F948 8002ED48 50400004 */  beql       $v0, $zero, .L8002ED5C
     /* 2F94C 8002ED4C 8FB80040 */   lw        $t8, 0x40($sp)
@@ -10025,7 +10082,7 @@ glabel func_8002EBA8
     /* 2F9BC 8002EDBC 46002306 */  mov.s      $f12, $f4
     /* 2F9C0 8002EDC0 4600A386 */  mov.s      $f14, $f20
     /* 2F9C4 8002EDC4 E7AA001C */  swc1       $f10, 0x1C($sp)
-    /* 2F9C8 8002EDC8 0C00BA83 */  jal        func_8002EA0C
+    /* 2F9C8 8002EDC8 0C00BA83 */  jal        sweepMissesSweep
     /* 2F9CC 8002EDCC E7A80018 */   swc1      $f8, 0x18($sp)
     /* 2F9D0 8002EDD0 50400014 */  beql       $v0, $zero, .L8002EE24
     /* 2F9D4 8002EDD4 24020001 */   addiu     $v0, $zero, 0x1
@@ -10042,7 +10099,7 @@ glabel func_8002EBA8
     /* 2F9FC 8002EDFC 4407A000 */  mfc1       $a3, $f20
     /* 2FA00 8002EE00 4600B386 */  mov.s      $f14, $f22
     /* 2FA04 8002EE04 E7B2001C */  swc1       $f18, 0x1C($sp)
-    /* 2FA08 8002EE08 0C00BA83 */  jal        func_8002EA0C
+    /* 2FA08 8002EE08 0C00BA83 */  jal        sweepMissesSweep
     /* 2FA0C 8002EE0C E7B00018 */   swc1      $f16, 0x18($sp)
     /* 2FA10 8002EE10 50400004 */  beql       $v0, $zero, .L8002EE24
     /* 2FA14 8002EE14 24020001 */   addiu     $v0, $zero, 0x1
@@ -10055,7 +10112,7 @@ glabel func_8002EBA8
     /* 2FA2C 8002EE2C D7B60028 */  ldc1       $f22, 0x28($sp)
     /* 2FA30 8002EE30 03E00008 */  jr         $ra
     /* 2FA34 8002EE34 27BD0040 */   addiu     $sp, $sp, 0x40
-endlabel func_8002EBA8
+endlabel sweptSpheresTouch
 
 glabel func_8002EE38
     /* 2FA38 8002EE38 27BDFFD8 */  addiu      $sp, $sp, -0x28
@@ -10089,7 +10146,7 @@ glabel func_8002EE38
     /* 2FAA8 8002EEA8 E7A80010 */  swc1       $f8, 0x10($sp)
     /* 2FAAC 8002EEAC C7AE0040 */  lwc1       $f14, 0x40($sp)
     /* 2FAB0 8002EEB0 8FA70044 */  lw         $a3, 0x44($sp)
-    /* 2FAB4 8002EEB4 0C00BA59 */  jal        func_8002E964
+    /* 2FAB4 8002EEB4 0C00BA59 */  jal        sweepMissesRange
     /* 2FAB8 8002EEB8 E7AA0014 */   swc1      $f10, 0x14($sp)
     /* 2FABC 8002EEBC 5040000E */  beql       $v0, $zero, .L8002EEF8
     /* 2FAC0 8002EEC0 8FAA0028 */   lw        $t2, 0x28($sp)
@@ -10100,7 +10157,7 @@ glabel func_8002EE38
     /* 2FAD0 8002EED0 C50C0000 */  lwc1       $f12, 0x0($t0)
     /* 2FAD4 8002EED4 8D260000 */  lw         $a2, 0x0($t1)
     /* 2FAD8 8002EED8 E7B00014 */  swc1       $f16, 0x14($sp)
-    /* 2FADC 8002EEDC 0C00BA59 */  jal        func_8002E964
+    /* 2FADC 8002EEDC 0C00BA59 */  jal        sweepMissesRange
     /* 2FAE0 8002EEE0 E7A60010 */   swc1      $f6, 0x10($sp)
     /* 2FAE4 8002EEE4 50400004 */  beql       $v0, $zero, .L8002EEF8
     /* 2FAE8 8002EEE8 8FAA0028 */   lw        $t2, 0x28($sp)
@@ -10131,7 +10188,7 @@ glabel func_8002EE38
     /* 2FB48 8002EF48 E7A80010 */  swc1       $f8, 0x10($sp)
     /* 2FB4C 8002EF4C C7AE0040 */  lwc1       $f14, 0x40($sp)
     /* 2FB50 8002EF50 8FA70044 */  lw         $a3, 0x44($sp)
-    /* 2FB54 8002EF54 0C00BA59 */  jal        func_8002E964
+    /* 2FB54 8002EF54 0C00BA59 */  jal        sweepMissesRange
     /* 2FB58 8002EF58 E7AA0014 */   swc1      $f10, 0x14($sp)
     /* 2FB5C 8002EF5C 5040000E */  beql       $v0, $zero, .L8002EF98
     /* 2FB60 8002EF60 8FB80028 */   lw        $t8, 0x28($sp)
@@ -10142,7 +10199,7 @@ glabel func_8002EE38
     /* 2FB70 8002EF70 C5CC0004 */  lwc1       $f12, 0x4($t6)
     /* 2FB74 8002EF74 8DE60004 */  lw         $a2, 0x4($t7)
     /* 2FB78 8002EF78 E7B00014 */  swc1       $f16, 0x14($sp)
-    /* 2FB7C 8002EF7C 0C00BA59 */  jal        func_8002E964
+    /* 2FB7C 8002EF7C 0C00BA59 */  jal        sweepMissesRange
     /* 2FB80 8002EF80 E7A60010 */   swc1      $f6, 0x10($sp)
     /* 2FB84 8002EF84 50400004 */  beql       $v0, $zero, .L8002EF98
     /* 2FB88 8002EF88 8FB80028 */   lw        $t8, 0x28($sp)
@@ -10173,7 +10230,7 @@ glabel func_8002EE38
     /* 2FBE8 8002EFE8 E7AA0010 */  swc1       $f10, 0x10($sp)
     /* 2FBEC 8002EFEC C7AE0040 */  lwc1       $f14, 0x40($sp)
     /* 2FBF0 8002EFF0 8FA70044 */  lw         $a3, 0x44($sp)
-    /* 2FBF4 8002EFF4 0C00BA59 */  jal        func_8002E964
+    /* 2FBF4 8002EFF4 0C00BA59 */  jal        sweepMissesRange
     /* 2FBF8 8002EFF8 E7A60014 */   swc1      $f6, 0x14($sp)
     /* 2FBFC 8002EFFC 5040000E */  beql       $v0, $zero, .L8002F038
     /* 2FC00 8002F000 24020001 */   addiu     $v0, $zero, 0x1
@@ -10184,7 +10241,7 @@ glabel func_8002EE38
     /* 2FC10 8002F010 C54C0008 */  lwc1       $f12, 0x8($t2)
     /* 2FC14 8002F014 8D660008 */  lw         $a2, 0x8($t3)
     /* 2FC18 8002F018 E7B00014 */  swc1       $f16, 0x14($sp)
-    /* 2FC1C 8002F01C 0C00BA59 */  jal        func_8002E964
+    /* 2FC1C 8002F01C 0C00BA59 */  jal        sweepMissesRange
     /* 2FC20 8002F020 E7A80010 */   swc1      $f8, 0x10($sp)
     /* 2FC24 8002F024 50400004 */  beql       $v0, $zero, .L8002F038
     /* 2FC28 8002F028 24020001 */   addiu     $v0, $zero, 0x1
@@ -10199,7 +10256,8 @@ glabel func_8002EE38
     /* 2FC48 8002F048 00000000 */   nop
 endlabel func_8002EE38
 
-glabel func_8002F04C
+/* Box around two spheres. */
+glabel boxFromSpheres
     /* 2FC4C 8002F04C 44876000 */  mtc1       $a3, $f12
     /* 2FC50 8002F050 C7AE0010 */  lwc1       $f14, 0x10($sp)
     /* 2FC54 8002F054 C4C40000 */  lwc1       $f4, 0x0($a2)
@@ -10276,9 +10334,10 @@ glabel func_8002F04C
   .L8002F15C:
     /* 2FD5C 8002F15C 03E00008 */  jr         $ra
     /* 2FD60 8002F160 00000000 */   nop
-endlabel func_8002F04C
+endlabel boxFromSpheres
 
-glabel func_8002F164
+/* Enlarges a box so that it holds another one. */
+glabel boxGrow
     /* 2FD64 8002F164 C4800018 */  lwc1       $f0, 0x18($a0)
     /* 2FD68 8002F168 C4A40018 */  lwc1       $f4, 0x18($a1)
     /* 2FD6C 8002F16C 4600203C */  c.lt.s     $f4, $f0
@@ -10329,9 +10388,10 @@ glabel func_8002F164
   .L8002F20C:
     /* 2FE0C 8002F20C 03E00008 */  jr         $ra
     /* 2FE10 8002F210 00000000 */   nop
-endlabel func_8002F164
+endlabel boxGrow
 
-glabel func_8002F214
+/* Product of the three side lengths of a box. */
+glabel boxVolume
     /* 2FE14 8002F214 C4840018 */  lwc1       $f4, 0x18($a0)
     /* 2FE18 8002F218 C4860024 */  lwc1       $f6, 0x24($a0)
     /* 2FE1C 8002F21C C48A001C */  lwc1       $f10, 0x1C($a0)
@@ -10346,9 +10406,10 @@ glabel func_8002F214
     /* 2FE40 8002F240 00000000 */  nop
     /* 2FE44 8002F244 03E00008 */  jr         $ra
     /* 2FE48 8002F248 00000000 */   nop
-endlabel func_8002F214
+endlabel boxVolume
 
-glabel func_8002F24C
+/* Lists the numbers of all boxes that overlap a given box. */
+glabel boxFindOverlapping
     /* 2FE4C 8002F24C 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 2FE50 8002F250 AFB40028 */  sw         $s4, 0x28($sp)
     /* 2FE54 8002F254 AFB30024 */  sw         $s3, 0x24($sp)
@@ -10365,7 +10426,7 @@ glabel func_8002F24C
     /* 2FE80 8002F280 128E000C */  beq        $s4, $t6, .L8002F2B4
     /* 2FE84 8002F284 02002025 */   or        $a0, $s0, $zero
   .L8002F288:
-    /* 2FE88 8002F288 0C00BA41 */  jal        func_8002E904
+    /* 2FE88 8002F288 0C00BA41 */  jal        boxOverlap
     /* 2FE8C 8002F28C 02602825 */   or        $a1, $s3, $zero
     /* 2FE90 8002F290 50400004 */  beql       $v0, $zero, .L8002F2A4
     /* 2FE94 8002F294 8E0F0034 */   lw        $t7, 0x34($s0)
@@ -10387,9 +10448,10 @@ glabel func_8002F24C
     /* 2FECC 8002F2CC 8FB40028 */  lw         $s4, 0x28($sp)
     /* 2FED0 8002F2D0 03E00008 */  jr         $ra
     /* 2FED4 8002F2D4 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_8002F24C
+endlabel boxFindOverlapping
 
-glabel func_8002F2D8
+/* Does a box touch a sphere? */
+glabel boxTouchesSphere
     /* 2FED8 8002F2D8 44856000 */  mtc1       $a1, $f12
     /* 2FEDC 8002F2DC 44809000 */  mtc1       $zero, $f18
     /* 2FEE0 8002F2E0 00000000 */  nop
@@ -10465,9 +10527,10 @@ glabel func_8002F2D8
   .L8002F3D4:
     /* 2FFD4 8002F3D4 03E00008 */  jr         $ra
     /* 2FFD8 8002F3D8 00000000 */   nop
-endlabel func_8002F2D8
+endlabel boxTouchesSphere
 
-glabel func_8002F3DC
+/* Does a box touch a circle, seen from above? */
+glabel boxTouchesCircle
     /* 2FFDC 8002F3DC 44856000 */  mtc1       $a1, $f12
     /* 2FFE0 8002F3E0 44809000 */  mtc1       $zero, $f18
     /* 2FFE4 8002F3E4 00000000 */  nop
@@ -10522,9 +10585,10 @@ glabel func_8002F3DC
   .L8002F490:
     /* 30090 8002F490 03E00008 */  jr         $ra
     /* 30094 8002F494 00000000 */   nop
-endlabel func_8002F3DC
+endlabel boxTouchesCircle
 
-glabel func_8002F498
+/* Builds the boxes around the bones of a model, limb by limb. */
+glabel hitBuildBoneBoxes
     /* 30098 8002F498 27BDFE10 */  addiu      $sp, $sp, -0x1F0
     /* 3009C 8002F49C AFB50028 */  sw         $s5, 0x28($sp)
     /* 300A0 8002F4A0 AFB40024 */  sw         $s4, 0x24($sp)
@@ -10803,7 +10867,7 @@ glabel func_8002F498
     /* 304A4 8002F8A4 AFA20040 */  sw         $v0, 0x40($sp)
     /* 304A8 8002F8A8 AFA801E0 */  sw         $t0, 0x1E0($sp)
     /* 304AC 8002F8AC AFAB01EC */  sw         $t3, 0x1EC($sp)
-    /* 304B0 8002F8B0 0C00BC59 */  jal        func_8002F164
+    /* 304B0 8002F8B0 0C00BC59 */  jal        boxGrow
     /* 304B4 8002F8B4 AFAC0048 */   sw        $t4, 0x48($sp)
     /* 304B8 8002F8B8 8FA20040 */  lw         $v0, 0x40($sp)
     /* 304BC 8002F8BC 8E790020 */  lw         $t9, 0x20($s3)
@@ -10866,9 +10930,10 @@ glabel func_8002F498
     /* 3058C 8002F98C 8FB50028 */  lw         $s5, 0x28($sp)
     /* 30590 8002F990 03E00008 */  jr         $ra
     /* 30594 8002F994 27BD01F0 */   addiu     $sp, $sp, 0x1F0
-endlabel func_8002F498
+endlabel hitBuildBoneBoxes
 
-glabel func_8002F998
+/* Tests the bone boxes of two models and then the bones in them. */
+glabel hitCheckBoneBoxes
     /* 30598 8002F998 27BDFEB0 */  addiu      $sp, $sp, -0x150
     /* 3059C 8002F99C AFB1008C */  sw         $s1, 0x8C($sp)
     /* 305A0 8002F9A0 8FB10160 */  lw         $s1, 0x160($sp)
@@ -10892,11 +10957,11 @@ glabel func_8002F998
     /* 305E8 8002F9E8 AFA60158 */  sw         $a2, 0x158($sp)
     /* 305EC 8002F9EC AFA7015C */  sw         $a3, 0x15C($sp)
     /* 305F0 8002F9F0 02202025 */  or         $a0, $s1, $zero
-    /* 305F4 8002F9F4 0C00BC85 */  jal        func_8002F214
+    /* 305F4 8002F9F4 0C00BC85 */  jal        boxVolume
     /* 305F8 8002F9F8 AFA00118 */   sw        $zero, 0x118($sp)
     /* 305FC 8002F9FC 8FB0017C */  lw         $s0, 0x17C($sp)
     /* 30600 8002FA00 46000506 */  mov.s      $f20, $f0
-    /* 30604 8002FA04 0C00BC85 */  jal        func_8002F214
+    /* 30604 8002FA04 0C00BC85 */  jal        boxVolume
     /* 30608 8002FA08 02002025 */   or        $a0, $s0, $zero
     /* 3060C 8002FA0C 4600A103 */  div.s      $f4, $f20, $f0
     /* 30610 8002FA10 3C014080 */  lui        $at, (0x40800000 >> 16)
@@ -10914,7 +10979,7 @@ glabel func_8002F998
     /* 30640 8002FA40 00000000 */   nop
     /* 30644 8002FA44 8FB20164 */  lw         $s2, 0x164($sp)
     /* 30648 8002FA48 AFA90118 */  sw         $t1, 0x118($sp)
-    /* 3064C 8002FA4C 0C00BC93 */  jal        func_8002F24C
+    /* 3064C 8002FA4C 0C00BC93 */  jal        boxFindOverlapping
     /* 30650 8002FA50 02403025 */   or        $a2, $s2, $zero
     /* 30654 8002FA54 8FAE0168 */  lw         $t6, 0x168($sp)
     /* 30658 8002FA58 8FA80150 */  lw         $t0, 0x150($sp)
@@ -10961,7 +11026,7 @@ glabel func_8002F998
     /* 306F4 8002FAF4 ADA00000 */   sw        $zero, 0x0($t5)
     /* 306F8 8002FAF8 8FA40178 */  lw         $a0, 0x178($sp)
     /* 306FC 8002FAFC AFA2013C */  sw         $v0, 0x13C($sp)
-    /* 30700 8002FB00 0C00BC93 */  jal        func_8002F24C
+    /* 30700 8002FB00 0C00BC93 */  jal        boxFindOverlapping
     /* 30704 8002FB04 AFA90118 */   sw        $t1, 0x118($sp)
     /* 30708 8002FB08 8FA80150 */  lw         $t0, 0x150($sp)
     /* 3070C 8002FB0C 1000000E */  b          .L8002FB48
@@ -11247,7 +11312,7 @@ glabel func_8002F998
     /* 30B24 8002FF24 AFB00014 */  sw         $s0, 0x14($sp)
     /* 30B28 8002FF28 E7B40018 */  swc1       $f20, 0x18($sp)
     /* 30B2C 8002FF2C E7A2001C */  swc1       $f2, 0x1C($sp)
-    /* 30B30 8002FF30 0C00BAEA */  jal        func_8002EBA8
+    /* 30B30 8002FF30 0C00BAEA */  jal        sweptSpheresTouch
     /* 30B34 8002FF34 AFA90118 */   sw        $t1, 0x118($sp)
     /* 30B38 8002FF38 8FA80150 */  lw         $t0, 0x150($sp)
     /* 30B3C 8002FF3C 1040007B */  beqz       $v0, .L8003012C
@@ -11300,7 +11365,7 @@ glabel func_8002F998
     /* 30BF8 8002FFF8 AFA90118 */  sw         $t1, 0x118($sp)
     /* 30BFC 8002FFFC AFAC004C */  sw         $t4, 0x4C($sp)
     /* 30C00 80030000 AFB90048 */  sw         $t9, 0x48($sp)
-    /* 30C04 80030004 0C00B09E */  jal        func_8002C278
+    /* 30C04 80030004 0C00B09E */  jal        hitCheckBonePair
     /* 30C08 80030008 E7B00044 */   swc1      $f16, 0x44($sp)
     /* 30C0C 8003000C 24030001 */  addiu      $v1, $zero, 0x1
     /* 30C10 80030010 8FA80150 */  lw         $t0, 0x150($sp)
@@ -11483,7 +11548,7 @@ glabel func_8002F998
     /* 30EA8 800302A8 8FBE00A8 */  lw         $fp, 0xA8($sp)
     /* 30EAC 800302AC 03E00008 */  jr         $ra
     /* 30EB0 800302B0 27BD0150 */   addiu     $sp, $sp, 0x150
-endlabel func_8002F998
+endlabel hitCheckBoneBoxes
 
 glabel func_800302B4
     /* 30EB4 800302B4 27BDFFD8 */  addiu      $sp, $sp, -0x28
@@ -11505,7 +11570,7 @@ glabel func_800302B4
     /* 30EF4 800302F4 8FA50034 */   lw        $a1, 0x34($sp)
     /* 30EF8 800302F8 C7A40040 */  lwc1       $f4, 0x40($sp)
     /* 30EFC 800302FC AFA20024 */  sw         $v0, 0x24($sp)
-    /* 30F00 80030300 0C00BC13 */  jal        func_8002F04C
+    /* 30F00 80030300 0C00BC13 */  jal        boxFromSpheres
     /* 30F04 80030304 E7A40010 */   swc1      $f4, 0x10($sp)
     /* 30F08 80030308 8FA90030 */  lw         $t1, 0x30($sp)
     /* 30F0C 8003030C 8FA30028 */  lw         $v1, 0x28($sp)
@@ -11567,7 +11632,7 @@ glabel func_80030338
     /* 30FD8 800303D8 8FA601E0 */  lw         $a2, 0x1E0($sp)
     /* 30FDC 800303DC 461AD782 */  mul.s      $f30, $f26, $f26
     /* 30FE0 800303E0 4405F000 */  mfc1       $a1, $f30
-    /* 30FE4 800303E4 0C00BCB6 */  jal        func_8002F2D8
+    /* 30FE4 800303E4 0C00BCB6 */  jal        boxTouchesSphere
     /* 30FE8 800303E8 00000000 */   nop
     /* 30FEC 800303EC 104000E3 */  beqz       $v0, .L8003077C
     /* 30FF0 800303F0 8FB901DC */   lw        $t9, 0x1DC($sp)
@@ -11653,7 +11718,7 @@ glabel func_80030338
     /* 31108 80030508 8FB901DC */   lw        $t9, 0x1DC($sp)
     /* 3110C 8003050C 1320000B */  beqz       $t9, .L8003053C
     /* 31110 80030510 8FA401A0 */   lw        $a0, 0x1A0($sp)
-    /* 31114 80030514 0C00BA13 */  jal        func_8002E84C
+    /* 31114 80030514 0C00BA13 */  jal        boxCopy
     /* 31118 80030518 8FA501DC */   lw        $a1, 0x1DC($sp)
     /* 3111C 8003051C 8FA901A0 */  lw         $t1, 0x1A0($sp)
     /* 31120 80030520 8FAB00D8 */  lw         $t3, 0xD8($sp)
@@ -11744,7 +11809,7 @@ glabel func_80030338
     /* 31268 80030668 AFAF0028 */  sw         $t7, 0x28($sp)
     /* 3126C 8003066C AFAE0024 */  sw         $t6, 0x24($sp)
     /* 31270 80030670 AFAD0020 */  sw         $t5, 0x20($sp)
-    /* 31274 80030674 0C00AF41 */  jal        func_8002BD04
+    /* 31274 80030674 0C00AF41 */  jal        geomSphereCapsule
     /* 31278 80030678 E7A8001C */   swc1      $f8, 0x1C($sp)
     /* 3127C 8003067C 10400022 */  beqz       $v0, .L80030708
     /* 31280 80030680 27B800D8 */   addiu     $t8, $sp, 0xD8
@@ -11762,7 +11827,7 @@ glabel func_80030338
     /* 312B0 800306B0 8FA401A0 */  lw         $a0, 0x1A0($sp)
     /* 312B4 800306B4 02402825 */  or         $a1, $s2, $zero
     /* 312B8 800306B8 02203025 */  or         $a2, $s1, $zero
-    /* 312BC 800306BC 0C00BC13 */  jal        func_8002F04C
+    /* 312BC 800306BC 0C00BC13 */  jal        boxFromSpheres
     /* 312C0 800306C0 E7A00010 */   swc1      $f0, 0x10($sp)
     /* 312C4 800306C4 8FAB01A0 */  lw         $t3, 0x1A0($sp)
     /* 312C8 800306C8 240AFFFD */  addiu      $t2, $zero, -0x3
@@ -11836,7 +11901,8 @@ glabel func_80030338
     /* 313C0 800307C0 27BD01D0 */   addiu     $sp, $sp, 0x1D0
 endlabel func_80030338
 
-glabel func_800307C4
+/* Moves the joint matrices of all objects when the map origin moves. */
+glabel objShiftMatrices
     /* 313C4 800307C4 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 313C8 800307C8 F7B60018 */  sdc1       $f22, 0x18($sp)
     /* 313CC 800307CC F7B40010 */  sdc1       $f20, 0x10($sp)
@@ -11846,7 +11912,7 @@ glabel func_800307C4
     /* 313DC 800307DC AFB10028 */  sw         $s1, 0x28($sp)
     /* 313E0 800307E0 AFB00024 */  sw         $s0, 0x24($sp)
     /* 313E4 800307E4 27A40038 */  addiu      $a0, $sp, 0x38
-    /* 313E8 800307E8 0C008454 */  jal        func_80021150
+    /* 313E8 800307E8 0C008454 */  jal        objGetList
     /* 313EC 800307EC 27A50034 */   addiu     $a1, $sp, 0x34
     /* 313F0 800307F0 8FA40038 */  lw         $a0, 0x38($sp)
     /* 313F4 800307F4 8FAE0034 */  lw         $t6, 0x34($sp)
@@ -11870,7 +11936,7 @@ glabel func_800307C4
     /* 31438 80030838 8FAC0034 */   lw        $t4, 0x34($sp)
     /* 3143C 8003083C 4405A000 */  mfc1       $a1, $f20
     /* 31440 80030840 4406B000 */  mfc1       $a2, $f22
-    /* 31444 80030844 0C00C265 */  jal        func_80030994
+    /* 31444 80030844 0C00C265 */  jal        modelShiftMatrices
     /* 31448 80030848 00000000 */   nop
     /* 3144C 8003084C 8FAC0034 */  lw         $t4, 0x34($sp)
   .L80030850:
@@ -11887,13 +11953,13 @@ glabel func_800307C4
     /* 31474 80030874 8FB10028 */  lw         $s1, 0x28($sp)
     /* 31478 80030878 03E00008 */  jr         $ra
     /* 3147C 8003087C 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_800307C4
+endlabel objShiftMatrices
 
 glabel func_80030880
     /* 31480 80030880 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 31484 80030884 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 31488 80030888 27A40028 */  addiu      $a0, $sp, 0x28
-    /* 3148C 8003088C 0C008454 */  jal        func_80021150
+    /* 3148C 8003088C 0C008454 */  jal        objGetList
     /* 31490 80030890 27A50024 */   addiu     $a1, $sp, 0x24
     /* 31494 80030894 8FAE0028 */  lw         $t6, 0x28($sp)
     /* 31498 80030898 8FAF0024 */  lw         $t7, 0x24($sp)
@@ -11967,7 +12033,8 @@ glabel func_80030880
     /* 31590 80030990 00000000 */   nop
 endlabel func_80030880
 
-glabel func_80030994
+/* Adds an x and z offset to every joint matrix of a model. */
+glabel modelShiftMatrices
     /* 31594 80030994 44856000 */  mtc1       $a1, $f12
     /* 31598 80030998 44867000 */  mtc1       $a2, $f14
     /* 3159C 8003099C 00000000 */  nop
@@ -12007,9 +12074,10 @@ glabel func_80030994
   .L80030A1C:
     /* 3161C 80030A1C 03E00008 */  jr         $ra
     /* 31620 80030A20 00000000 */   nop
-endlabel func_80030994
+endlabel modelShiftMatrices
 
-glabel func_80030A24
+/* Scales the found push vectors and adds them; can drop the height. */
+glabel hitAverageNormals
     /* 31624 80030A24 AFA40000 */  sw         $a0, 0x0($sp)
     /* 31628 80030A28 44876000 */  mtc1       $a3, $f12
     /* 3162C 80030A2C 44801000 */  mtc1       $zero, $f2
@@ -12063,9 +12131,10 @@ glabel func_80030A24
   .L80030AE4:
     /* 316E4 80030AE4 03E00008 */  jr         $ra
     /* 316E8 80030AE8 00000000 */   nop
-endlabel func_80030A24
+endlabel hitAverageNormals
 
-glabel func_80030AEC
+/* Collision of two round objects with their masses and speeds. */
+glabel objBounceApart
     /* 316EC 80030AEC 27BDFF38 */  addiu      $sp, $sp, -0xC8
     /* 316F0 80030AF0 AFB10020 */  sw         $s1, 0x20($sp)
     /* 316F4 80030AF4 AFB0001C */  sw         $s0, 0x1C($sp)
@@ -12077,14 +12146,14 @@ glabel func_80030AEC
     /* 3170C 80030B0C 02002025 */  or         $a0, $s0, $zero
     /* 31710 80030B10 27A500C4 */  addiu      $a1, $sp, 0xC4
     /* 31714 80030B14 27A60098 */  addiu      $a2, $sp, 0x98
-    /* 31718 80030B18 0C00C38B */  jal        func_80030E2C
+    /* 31718 80030B18 0C00C38B */  jal        objGetBounceState
     /* 3171C 80030B1C 27A70080 */   addiu     $a3, $sp, 0x80
     /* 31720 80030B20 27B90038 */  addiu      $t9, $sp, 0x38
     /* 31724 80030B24 AFB90010 */  sw         $t9, 0x10($sp)
     /* 31728 80030B28 02202025 */  or         $a0, $s1, $zero
     /* 3172C 80030B2C 27A500C0 */  addiu      $a1, $sp, 0xC0
     /* 31730 80030B30 27A6008C */  addiu      $a2, $sp, 0x8C
-    /* 31734 80030B34 0C00C38B */  jal        func_80030E2C
+    /* 31734 80030B34 0C00C38B */  jal        objGetBounceState
     /* 31738 80030B38 27A70074 */   addiu     $a3, $sp, 0x74
     /* 3173C 80030B3C C7A40074 */  lwc1       $f4, 0x74($sp)
     /* 31740 80030B40 C7A60080 */  lwc1       $f6, 0x80($sp)
@@ -12096,7 +12165,7 @@ glabel func_80030AEC
     /* 31758 80030B58 460A4101 */  sub.s      $f4, $f8, $f10
     /* 3175C 80030B5C E7B20050 */  swc1       $f18, 0x50($sp)
     /* 31760 80030B60 E7B00054 */  swc1       $f16, 0x54($sp)
-    /* 31764 80030B64 0C0059C2 */  jal        func_80016708
+    /* 31764 80030B64 0C0059C2 */  jal        vec3fNormalise
     /* 31768 80030B68 E7A40058 */   swc1      $f4, 0x58($sp)
     /* 3176C 80030B6C C60600A8 */  lwc1       $f6, 0xA8($s0)
     /* 31770 80030B70 C62800A8 */  lwc1       $f8, 0xA8($s1)
@@ -12284,9 +12353,10 @@ glabel func_80030AEC
     /* 31A20 80030E20 8FB10020 */  lw         $s1, 0x20($sp)
     /* 31A24 80030E24 03E00008 */  jr         $ra
     /* 31A28 80030E28 27BD00C8 */   addiu     $sp, $sp, 0xC8
-endlabel func_80030AEC
+endlabel objBounceApart
 
-glabel func_80030E2C
+/* Mass (from the radius), speed and position of an object for objBounceApart. */
+glabel objGetBounceState
     /* 31A2C 80030E2C C48000A8 */  lwc1       $f0, 0xA8($a0)
     /* 31A30 80030E30 3C01800A */  lui        $at, %hi(D_80099AF4)
     /* 31A34 80030E34 46000102 */  mul.s      $f4, $f0, $f0
@@ -12323,5 +12393,5 @@ glabel func_80030E2C
     /* 31AB0 80030EB0 E4D20008 */  swc1       $f18, 0x8($a2)
     /* 31AB4 80030EB4 03E00008 */  jr         $ra
     /* 31AB8 80030EB8 00000000 */   nop
-endlabel func_80030E2C
+endlabel objGetBounceState
     /* 31ABC 80030EBC 00000000 */  nop

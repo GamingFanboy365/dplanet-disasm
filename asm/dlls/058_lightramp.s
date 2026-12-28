@@ -1,41 +1,42 @@
-# DLL 58 (id 0x3A): unk
+# DLL 58 (id 0x3A): lightramp (blends four light ramps between colours)
 # text 0x1500, rodata 0x0, data 0x20, bss 0xC0
 .include "dll.inc"
 
 dll_header 5, 1, 1
-dll_ctor   dll58_ctor
-dll_dtor   dll58_dtor
-dll_export dll58_func_18  # 0
-dll_export dll58_func_264  # 1
-dll_export dll58_func_8A4  # 2
-dll_export dll58_func_14D4  # 3
-dll_export dll58_func_14E0  # 4
+dll_ctor   lightramp_ctor
+dll_dtor   lightramp_dtor
+dll_export lightrampInit  # 0
+dll_export lightrampStart  # 1
+dll_export lightrampUpdate  # 2
+dll_export lightramp_func_14D4  # 3
+dll_export lightramp_func_14E0  # 4
 dll_header_end
 
 dll_got
-got_import func_8001D548, 0x10
+got_import lightMakeRamp2, 0x10
 got_import gDLL_gameplay, 0x14
 dll_gp_relocs
-    .word dll58_func_18
-    .word dll58_func_264
-    .word dll58_func_8A4
+    .word lightrampInit
+    .word lightrampStart
+    .word lightrampUpdate
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll58_ctor
+glabel lightramp_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll58_dtor
+glabel lightramp_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Sets the start colours of four light ramps and makes them.
 # export 0
-glabel dll58_func_18
+glabel lightrampInit
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -108,7 +109,7 @@ glabel dll58_func_18
 /* 012C */ sb     $t2, 0xBB($s0)
 /* 0130 */ sb     $v1, 0xBC($s0)
 /* 0134 */ sb     $v1, 0xBD($s0)
-/* 0138 */ lw     $t9, GOT_func_8001D548($gp)
+/* 0138 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 013C */ andi   $t6, $v1, 0xFF
 /* 0140 */ andi   $t7, $t2, 0xFF
 /* 0144 */ addiu  $t8, $zero, 0xE
@@ -125,7 +126,7 @@ glabel dll58_func_18
 /* 0170 */ lw     $gp, 0x28($sp)
 /* 0174 */ lbu    $t3, 0x5D($s0)
 /* 0178 */ sw     $t9, 0x10($sp)
-/* 017C */ lw     $t9, GOT_func_8001D548($gp)
+/* 017C */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 0180 */ addiu  $t4, $zero, 0xD
 /* 0184 */ sw     $t4, 0x18($sp)
 /* 0188 */ lbu    $a0, 0x58($s0)
@@ -138,7 +139,7 @@ glabel dll58_func_18
 /* 01A4 */ lw     $gp, 0x28($sp)
 /* 01A8 */ lbu    $t5, 0x8C($s0)
 /* 01AC */ lbu    $t6, 0x8D($s0)
-/* 01B0 */ lw     $t9, GOT_func_8001D548($gp)
+/* 01B0 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 01B4 */ addiu  $t7, $zero, 0xC
 /* 01B8 */ sw     $t7, 0x18($sp)
 /* 01BC */ lbu    $a0, 0x88($s0)
@@ -153,7 +154,7 @@ glabel dll58_func_18
 /* 01E0 */ lw     $gp, 0x28($sp)
 /* 01E4 */ lbu    $t8, 0xBC($s0)
 /* 01E8 */ sw     $t9, 0x14($sp)
-/* 01EC */ lw     $t9, GOT_func_8001D548($gp)
+/* 01EC */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 01F0 */ addiu  $t3, $zero, 0xB
 /* 01F4 */ sw     $t3, 0x18($sp)
 /* 01F8 */ lbu    $a0, 0xB8($s0)
@@ -166,7 +167,7 @@ glabel dll58_func_18
 /* 0214 */ lw     $gp, 0x28($sp)
 /* 0218 */ addiu  $t4, $zero, 0xF0
 /* 021C */ addiu  $t5, $zero, 0xFF
-/* 0220 */ lw     $t9, GOT_func_8001D548($gp)
+/* 0220 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 0224 */ addiu  $t6, $zero, 0xA
 /* 0228 */ sw     $t6, 0x18($sp)
 /* 022C */ sw     $t5, 0x14($sp)
@@ -184,8 +185,9 @@ glabel dll58_func_18
 /* 025C */ jr     $ra
 /* 0260 */ nop
 
+# Starts to blend a ramp to the two colours of an effect record.
 # export 1
-glabel dll58_func_264
+glabel lightrampStart
 /* 0264 */ lui    $gp, 0x0
 /* 0268 */ ori    $gp, $gp, 0x0
 /* 026C */ nop
@@ -615,8 +617,9 @@ glabel dll58_func_264
 /* 089C */ jr     $ra
 /* 08A0 */ addiu  $sp, $sp, 0x20
 
+# Per frame: blends the four ramps and makes them again.
 # export 2
-glabel dll58_func_8A4
+glabel lightrampUpdate
 /* 08A4 */ lui    $gp, 0x0
 /* 08A8 */ ori    $gp, $gp, 0x0
 /* 08AC */ nop
@@ -998,7 +1001,7 @@ glabel dll58_func_8A4
 /* 0E28 */ sb     $t4, 0x15($v0)
 /* 0E2C */ sw     $zero, 0x0($s0)
 /* 0E30 */ sw     $t9, 0x18($sp)
-/* 0E34 */ lw     $t9, GOT_func_8001D548($gp)
+/* 0E34 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 0E38 */ andi   $t8, $t4, 0xFF
 /* 0E3C */ addiu  $t3, $zero, 0xFF
 /* 0E40 */ sw     $t3, 0x1C($sp)
@@ -1058,7 +1061,7 @@ glabel dll58_func_8A4
 /* 0F0C */ bltz   $t6, .LEFC
 /* 0F10 */ nop
 .LF14:
-/* 0F14 */ lw     $t9, GOT_func_8001D548($gp)
+/* 0F14 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 0F18 */ ctc1   $t5, $31
 /* 0F1C */ sw     $t6, 0x1C($sp)
 /* 0F20 */ sb     $t1, 0x5C($sp)
@@ -1421,7 +1424,7 @@ glabel dll58_func_8A4
 /* 1450 */ sb     $t4, 0x15($v0)
 /* 1454 */ sw     $zero, 0x0($s0)
 .L1458:
-/* 1458 */ lw     $t9, GOT_func_8001D548($gp)
+/* 1458 */ lw     $t9, GOT_lightMakeRamp2($gp)
 /* 145C */ sw     $t1, 0x10($sp)
 /* 1460 */ sw     $t2, 0x14($sp)
 /* 1464 */ sw     $t7, 0x18($sp)
@@ -1455,13 +1458,13 @@ glabel dll58_func_8A4
 /* 14D0 */ addiu  $sp, $sp, 0x60
 
 # export 3
-glabel dll58_func_14D4
+glabel lightramp_func_14D4
 /* 14D4 */ sw     $a0, 0x0($sp)
 /* 14D8 */ jr     $ra
 /* 14DC */ nop
 
 # export 4
-glabel dll58_func_14E0
+glabel lightramp_func_14E0
 /* 14E0 */ sw     $a0, 0x0($sp)
 /* 14E4 */ sw     $a1, 0x4($sp)
 /* 14E8 */ sw     $a2, 0x8($sp)

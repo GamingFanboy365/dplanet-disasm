@@ -15,11 +15,11 @@ dll_export CCnewseqobject_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80031080, 0x20
+got_import objRemoveFromGroup, 0x20
 dll_gp_relocs
     .word CCnewseqobject_setup
     .word CCnewseqobject_control
@@ -65,7 +65,7 @@ glabel CCnewseqobject_setup
 /* 0068 */ addiu  $at, $zero, -0x1
 /* 006C */ beq    $a0, $at, .LA4
 /* 0070 */ nop
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ sw     $v1, 0x24($sp)
 /* 007C */ sw     $a2, 0x28($sp)
 /* 0080 */ jalr   $t9
@@ -78,7 +78,7 @@ glabel CCnewseqobject_setup
 /* 009C */ ori    $t1, $t0, 0x1
 /* 00A0 */ sb     $t1, 0x0($v1)
 .LA4:
-/* 00A4 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 00A4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 00A8 */ or     $a0, $a2, $zero
 /* 00AC */ addiu  $a1, $zero, 0x11
 /* 00B0 */ jalr   $t9
@@ -114,7 +114,7 @@ glabel CCnewseqobject_control
 /* 011C */ andi   $t9, $v0, 0x1
 /* 0120 */ beql   $t9, $zero, .L148
 /* 0124 */ andi   $t0, $v0, 0x8
-/* 0128 */ lw     $t9, GOT_func_80014670($gp)
+/* 0128 */ lw     $t9, GOT_bitTableSet($gp)
 /* 012C */ lh     $a0, 0x1A($s0)
 /* 0130 */ or     $a1, $zero, $zero
 /* 0134 */ jalr   $t9
@@ -125,7 +125,7 @@ glabel CCnewseqobject_control
 .L148:
 /* 0148 */ beqz   $t0, .L168
 /* 014C */ nop
-/* 0150 */ lw     $t9, GOT_func_80014670($gp)
+/* 0150 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0154 */ lh     $a0, 0x18($s0)
 /* 0158 */ addiu  $a1, $zero, 0x1
 /* 015C */ jalr   $t9
@@ -164,7 +164,7 @@ glabel CCnewseqobject_control
 /* 01D8 */ andi   $t0, $v0, 0x2
 /* 01DC */ beql   $t0, $zero, .L204
 /* 01E0 */ andi   $t1, $v0, 0x10
-/* 01E4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E8 */ lh     $a0, 0x1A($s0)
 /* 01EC */ or     $a1, $zero, $zero
 /* 01F0 */ jalr   $t9
@@ -175,7 +175,7 @@ glabel CCnewseqobject_control
 .L204:
 /* 0204 */ beql   $t1, $zero, .L228
 /* 0208 */ lw     $t2, 0x24($sp)
-/* 020C */ lw     $t9, GOT_func_80014670($gp)
+/* 020C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0210 */ lh     $a0, 0x18($s0)
 /* 0214 */ addiu  $a1, $zero, 0x1
 /* 0218 */ jalr   $t9
@@ -192,7 +192,7 @@ glabel CCnewseqobject_control
 /* 023C */ addiu  $at, $zero, -0x1
 /* 0240 */ beql   $a0, $at, .L260
 /* 0244 */ lh     $a0, 0x18($s0)
-/* 0248 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0248 */ lw     $t9, GOT_bitTableGet($gp)
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ beqz   $v0, .L2F8
@@ -202,7 +202,7 @@ glabel CCnewseqobject_control
 /* 0260 */ addiu  $at, $zero, -0x1
 /* 0264 */ beql   $a0, $at, .L284
 /* 0268 */ lbu    $v0, 0x1D($s0)
-/* 026C */ lw     $t9, GOT_func_800147EC($gp)
+/* 026C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0270 */ jalr   $t9
 /* 0274 */ nop
 /* 0278 */ bnez   $v0, .L2F8
@@ -212,7 +212,7 @@ glabel CCnewseqobject_control
 /* 0284 */ andi   $t9, $v0, 0x4
 /* 0288 */ beql   $t9, $zero, .L2B0
 /* 028C */ andi   $t6, $v0, 0x20
-/* 0290 */ lw     $t9, GOT_func_80014670($gp)
+/* 0290 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0294 */ lh     $a0, 0x1A($s0)
 /* 0298 */ or     $a1, $zero, $zero
 /* 029C */ jalr   $t9
@@ -223,7 +223,7 @@ glabel CCnewseqobject_control
 .L2B0:
 /* 02B0 */ beqz   $t6, .L2D0
 /* 02B4 */ nop
-/* 02B8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02B8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02BC */ lh     $a0, 0x18($s0)
 /* 02C0 */ addiu  $a1, $zero, 0x1
 /* 02C4 */ jalr   $t9
@@ -271,7 +271,7 @@ glabel CCnewseqobject_free
 /* 0340 */ sw     $ra, 0x1C($sp)
 /* 0344 */ sw     $gp, 0x18($sp)
 /* 0348 */ sw     $a1, 0x24($sp)
-/* 034C */ lw     $t9, GOT_func_80031080($gp)
+/* 034C */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0350 */ addiu  $a1, $zero, 0x11
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
@@ -327,7 +327,7 @@ glabel CCnewseqobject_func_394
 /* 03FC */ b      .L448
 /* 0400 */ addu   $v0, $v1, $s1
 .L404:
-/* 0404 */ lw     $t9, GOT_func_80014670($gp)
+/* 0404 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0408 */ lh     $a0, 0x1A($s2)
 /* 040C */ or     $a1, $zero, $zero
 /* 0410 */ jalr   $t9
@@ -337,7 +337,7 @@ glabel CCnewseqobject_func_394
 /* 0420 */ b      .L448
 /* 0424 */ addu   $v0, $v1, $s1
 .L428:
-/* 0428 */ lw     $t9, GOT_func_80014670($gp)
+/* 0428 */ lw     $t9, GOT_bitTableSet($gp)
 /* 042C */ lh     $a0, 0x18($s2)
 /* 0430 */ addiu  $a1, $zero, 0x1
 /* 0434 */ jalr   $t9

@@ -42,7 +42,7 @@ glabel func_8006376C
     /* 64380 80063780 0C0203BC */  jal        osWritebackDCache
     /* 64384 80063784 8FA5001C */   lw        $a1, 0x1C($sp)
     /* 64388 80063788 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 6438C 8006378C 0C02043C */  jal        func_800810F0
+    /* 6438C 8006378C 0C02043C */  jal        osWriteHost
     /* 64390 80063790 8FA5001C */   lw        $a1, 0x1C($sp)
     /* 64394 80063794 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 64398 80063798 27BD0018 */  addiu      $sp, $sp, 0x18
@@ -59,7 +59,7 @@ glabel func_800637A4
     /* 643B8 800637B8 0C01F440 */  jal        osInvalDCache
     /* 643BC 800637BC 8FA5001C */   lw        $a1, 0x1C($sp)
     /* 643C0 800637C0 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 643C4 800637C4 0C0204A8 */  jal        func_800812A0
+    /* 643C4 800637C4 0C0204A8 */  jal        osReadHost
     /* 643C8 800637C8 8FA5001C */   lw        $a1, 0x1C($sp)
     /* 643CC 800637CC 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 643D0 800637D0 27BD0018 */  addiu      $sp, $sp, 0x18

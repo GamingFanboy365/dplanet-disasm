@@ -19,20 +19,20 @@ dll_export FlameObject_func_5F0  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import func_8002394C, 0x1C
-got_import func_80023914, 0x20
-got_import func_800162C8, 0x24
+got_import objGetPlayer, 0x20
+got_import vec3fDistanceSquaredXZ, 0x24
 got_import gDLL_hud, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 got_import gDLL_partfx, 0x30
 got_import mathRnd, 0x34
 got_import D_8008C958, 0x38
 got_import gDLL_amsfx, 0x3C
-got_import func_80035000, 0x40
-got_import func_80031080, 0x44
+got_import objDrawModel, 0x40
+got_import objRemoveFromGroup, 0x44
 dll_gp_relocs
     .word FlameObject_setup
     .word FlameObject_control
@@ -72,7 +72,7 @@ glabel FlameObject_setup
 /* 004C */ sh     $t7, 0x0($a0)
 /* 0050 */ sb     $zero, 0x0($v0)
 /* 0054 */ swc1   $f4, 0xC($v0)
-/* 0058 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0058 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 005C */ addiu  $a1, $zero, 0x30
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
@@ -125,7 +125,7 @@ glabel FlameObject_control
 /* 0110 */ addiu  $at, $zero, -0x1
 /* 0114 */ beql   $a0, $at, .L140
 /* 0118 */ addiu  $t2, $zero, 0x1
-/* 011C */ lw     $t9, GOT_func_800147EC($gp)
+/* 011C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ beqz   $v0, .L13C
@@ -145,13 +145,13 @@ glabel FlameObject_control
 /* 0154 */ lw     $gp, 0x30($sp)
 /* 0158 */ beqz   $v0, .L430
 /* 015C */ or     $s0, $v0, $zero
-/* 0160 */ lw     $t9, GOT_func_80023914($gp)
+/* 0160 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
 /* 016C */ lw     $gp, 0x30($sp)
 /* 0170 */ addiu  $a0, $v0, 0x18
 /* 0174 */ addiu  $a1, $s4, 0x18
-/* 0178 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0178 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 017C */ jalr   $t9
 /* 0180 */ nop
 /* 0184 */ lbu    $v0, 0x18($s2)
@@ -182,7 +182,7 @@ glabel FlameObject_control
 /* 01E8 */ nop
 /* 01EC */ beqz   $v0, .L430
 /* 01F0 */ lw     $gp, 0x30($sp)
-/* 01F4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01F4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01F8 */ addiu  $a0, $zero, 0x46E
 /* 01FC */ lhu    $a1, 0x1A($s2)
 /* 0200 */ jalr   $t9
@@ -270,7 +270,7 @@ glabel FlameObject_control
 /* 033C */ lh     $a0, 0x32($t6)
 /* 0340 */ beql   $a0, $at, .L360
 /* 0344 */ addiu  $t7, $zero, 0x4
-/* 0348 */ lw     $t9, GOT_func_80014670($gp)
+/* 0348 */ lw     $t9, GOT_bitTableSet($gp)
 /* 034C */ addiu  $a1, $zero, 0x1
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
@@ -364,7 +364,7 @@ glabel FlameObject_print
 /* 047C */ lui    $at, 0x3F80
 /* 0480 */ beql   $t6, $zero, .L4A4
 /* 0484 */ lw     $ra, 0x24($sp)
-/* 0488 */ lw     $t9, GOT_func_80035000($gp)
+/* 0488 */ lw     $t9, GOT_objDrawModel($gp)
 /* 048C */ mtc1   $at, $f18
 /* 0490 */ sw     $t7, 0x10($sp)
 /* 0494 */ jalr   $t9
@@ -385,7 +385,7 @@ glabel FlameObject_free
 /* 04C0 */ sw     $ra, 0x1C($sp)
 /* 04C4 */ sw     $gp, 0x18($sp)
 /* 04C8 */ sw     $a1, 0x24($sp)
-/* 04CC */ lw     $t9, GOT_func_80031080($gp)
+/* 04CC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 04D0 */ addiu  $a1, $zero, 0x30
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop

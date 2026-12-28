@@ -16,12 +16,12 @@ dll_header_end
 
 dll_got
 got_import func_80023A00, 0x10
-got_import func_800147EC, 0x14
-got_import func_80023A18, 0x18
-got_import func_80014670, 0x1C
-got_import func_80035000, 0x20
-got_import func_8004454C, 0x24
-got_import func_80044BB0, 0x28
+got_import bitTableGet, 0x14
+got_import objSetModelNo, 0x18
+got_import bitTableSet, 0x1C
+got_import objDrawModel, 0x20
+got_import trackFindBlock, 0x24
+got_import trackGetBlockByIndex, 0x28
 dll_gp_relocs
     .word CFBlastedRoof_setup
     .word CFBlastedRoof_control
@@ -74,21 +74,21 @@ glabel CFBlastedRoof_setup
 /* 0084 */ lh     $a0, 0x20($s2)
 /* 0088 */ beq    $a0, $at, .LC4
 /* 008C */ nop
-/* 0090 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0090 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
 /* 009C */ lw     $gp, 0x20($sp)
 /* 00A0 */ andi   $t9, $v0, 0xFF
 /* 00A4 */ beqz   $t9, .LC4
 /* 00A8 */ sb     $v0, 0x5($s0)
-/* 00AC */ lw     $t9, GOT_func_80023A18($gp)
+/* 00AC */ lw     $t9, GOT_objSetModelNo($gp)
 /* 00B0 */ or     $a0, $s1, $zero
 /* 00B4 */ andi   $a1, $v0, 0xFF
 /* 00B8 */ jalr   $t9
 /* 00BC */ nop
 /* 00C0 */ lw     $gp, 0x20($sp)
 .LC4:
-/* 00C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 00C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 00C8 */ addiu  $a0, $zero, 0x2DE
 /* 00CC */ addiu  $a1, $zero, 0x1
 /* 00D0 */ jalr   $t9
@@ -97,7 +97,7 @@ glabel CFBlastedRoof_setup
 /* 00DC */ lw     $gp, 0x20($sp)
 /* 00E0 */ sll    $t1, $t0, 8
 /* 00E4 */ sh     $t1, 0x0($s1)
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ lh     $a0, 0x1E($s2)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -143,7 +143,7 @@ glabel CFBlastedRoof_control
 /* 0184 */ lh     $s7, 0x1A($s4)
 /* 0188 */ bnel   $t6, $zero, .L3AC
 /* 018C */ lw     $ra, 0x3C($sp)
-/* 0190 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0190 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0194 */ lh     $a0, 0x1E($s4)
 /* 0198 */ jalr   $t9
 /* 019C */ nop
@@ -178,7 +178,7 @@ glabel CFBlastedRoof_control
 /* 0208 */ or     $a0, $zero, $zero
 /* 020C */ bnez   $s7, .L230
 /* 0210 */ nop
-/* 0214 */ lw     $t9, GOT_func_80014670($gp)
+/* 0214 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0218 */ lh     $a0, 0x1E($s4)
 /* 021C */ addiu  $a1, $zero, 0x1
 /* 0220 */ jalr   $t9
@@ -212,14 +212,14 @@ glabel CFBlastedRoof_control
 /* 0280 */ sll    $t4, $t3, 2
 /* 0284 */ addu   $t5, $s0, $t4
 /* 0288 */ sw     $a3, 0x0($t5)
-/* 028C */ lw     $t9, GOT_func_80014670($gp)
+/* 028C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0290 */ lbu    $a0, 0x5($s1)
 /* 0294 */ jalr   $t9
 /* 0298 */ addiu  $a0, $a0, 0x2DE
 /* 029C */ lw     $gp, 0x34($sp)
 /* 02A0 */ lbu    $a0, 0x5($s1)
 /* 02A4 */ addiu  $a1, $zero, 0x1
-/* 02A8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02A8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02AC */ addiu  $a0, $a0, 0x2DF
 /* 02B0 */ jalr   $t9
 /* 02B4 */ nop
@@ -227,7 +227,7 @@ glabel CFBlastedRoof_control
 /* 02BC */ lw     $gp, 0x34($sp)
 /* 02C0 */ beq    $fp, $a0, .L2DC
 /* 02C4 */ nop
-/* 02C8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02C8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02CC */ lbu    $a1, 0x5($s1)
 /* 02D0 */ jalr   $t9
 /* 02D4 */ addiu  $a1, $a1, 0x1
@@ -240,7 +240,7 @@ glabel CFBlastedRoof_control
 /* 02EC */ slt    $at, $v0, $s7
 /* 02F0 */ bnez   $at, .L370
 /* 02F4 */ or     $a2, $v0, $zero
-/* 02F8 */ lw     $t9, GOT_func_80014670($gp)
+/* 02F8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02FC */ addiu  $a0, $a2, 0x2DF
 /* 0300 */ or     $a1, $zero, $zero
 /* 0304 */ jalr   $t9
@@ -248,7 +248,7 @@ glabel CFBlastedRoof_control
 /* 030C */ lw     $gp, 0x34($sp)
 /* 0310 */ lh     $a0, 0x1E($s4)
 /* 0314 */ addiu  $a1, $zero, 0x1
-/* 0318 */ lw     $t9, GOT_func_80014670($gp)
+/* 0318 */ lw     $t9, GOT_bitTableSet($gp)
 /* 031C */ jalr   $t9
 /* 0320 */ nop
 /* 0324 */ lw     $gp, 0x34($sp)
@@ -261,7 +261,7 @@ glabel CFBlastedRoof_control
 /* 0340 */ lw     $gp, 0x34($sp)
 /* 0344 */ or     $a0, $s2, $zero
 /* 0348 */ addiu  $a1, $zero, 0x2
-/* 034C */ lw     $t9, GOT_func_80023A18($gp)
+/* 034C */ lw     $t9, GOT_objSetModelNo($gp)
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x34($sp)
@@ -273,7 +273,7 @@ glabel CFBlastedRoof_control
 .L370:
 /* 0370 */ addiu  $t8, $v0, 0x1
 /* 0374 */ sb     $t8, 0x5($s1)
-/* 0378 */ lw     $t9, GOT_func_80023A18($gp)
+/* 0378 */ lw     $t9, GOT_objSetModelNo($gp)
 /* 037C */ andi   $a1, $t8, 0xFF
 /* 0380 */ or     $a0, $s2, $zero
 /* 0384 */ jalr   $t9
@@ -331,7 +331,7 @@ glabel CFBlastedRoof_print
 /* 042C */ lui    $at, 0x3F80
 /* 0430 */ mtc1   $at, $f4
 /* 0434 */ sw     $t9, 0x10($sp)
-/* 0438 */ lw     $t9, GOT_func_80035000($gp)
+/* 0438 */ lw     $t9, GOT_objDrawModel($gp)
 /* 043C */ swc1   $f4, 0x14($sp)
 /* 0440 */ jalr   $t9
 /* 0444 */ nop
@@ -373,7 +373,7 @@ glabel CFBlastedRoof_func_490
 /* 04A4 */ or     $s0, $a1, $zero
 /* 04A8 */ sw     $ra, 0x1C($sp)
 /* 04AC */ sw     $gp, 0x18($sp)
-/* 04B0 */ lw     $t9, GOT_func_8004454C($gp)
+/* 04B0 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 04B4 */ lwc1   $f12, 0xC($a0)
 /* 04B8 */ lwc1   $f14, 0x10($a0)
 /* 04BC */ lw     $a2, 0x14($a0)
@@ -381,7 +381,7 @@ glabel CFBlastedRoof_func_490
 /* 04C4 */ sw     $zero, 0x20($sp)
 /* 04C8 */ lw     $gp, 0x18($sp)
 /* 04CC */ or     $a0, $v0, $zero
-/* 04D0 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 04D0 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 04D4 */ jalr   $t9
 /* 04D8 */ nop
 /* 04DC */ lw     $gp, 0x18($sp)

@@ -15,29 +15,29 @@ dll_export SHkillermushroo_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import func_80026160, 0x14
 got_import gDLL_amsfx, 0x18
 got_import D_8008C958, 0x1C
-got_import func_8001621C, 0x20
-got_import func_8002635C, 0x24
+got_import vec3fDistance, 0x20
+got_import objAddHit, 0x24
 got_import gDLL_partfx, 0x28
 got_import D_8008C950, 0x2C
-got_import func_80023BF8, 0x30
+got_import objSetTargetArea, 0x30
 got_import mathRnd, 0x34
 got_import gDLL_expgfx, 0x38
-got_import func_80023C6C, 0x3C
-got_import func_8003168C, 0x40
+got_import objResetTargetArea, 0x3C
+got_import objSendMessage, 0x40
 got_import func_800267A4, 0x44
 got_import sqrtf, 0x48
-got_import func_80025F40, 0x4C
-got_import func_80014670, 0x50
-got_import func_80023D30, 0x54
-got_import func_80024108, 0x58
-got_import func_80035000, 0x5C
-got_import func_80031F6C, 0x60
-got_import func_8002674C, 0x64
-got_import func_800264D0, 0x68
+got_import objGetHit, 0x4C
+got_import bitTableSet, 0x50
+got_import objSetAnim, 0x54
+got_import objAdvanceAnim, 0x58
+got_import objDrawModel, 0x5C
+got_import objGetAttachPoint, 0x60
+got_import objHitsOn, 0x64
+got_import objInitHitState, 0x68
 dll_gp_relocs
     .word SHkillermushroo_setup
     .word SHkillermushroo_control
@@ -119,7 +119,7 @@ glabel SHkillermushroo_control
 /* 00DC */ sw     $ra, 0x34($sp)
 /* 00E0 */ sw     $gp, 0x30($sp)
 /* 00E4 */ sw     $s0, 0x28($sp)
-/* 00E8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00E8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00EC */ lw     $s0, 0xB8($s1)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
@@ -191,7 +191,7 @@ glabel SHkillermushroo_control
 /* 01F0 */ andi   $t8, $t7, 0x1
 /* 01F4 */ bnel   $t8, $zero, .L298
 /* 01F8 */ lbu    $t6, 0x3B($s0)
-/* 01FC */ lw     $t9, GOT_func_8001621C($gp)
+/* 01FC */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0200 */ lw     $a1, 0x80($sp)
 /* 0204 */ addiu  $a0, $s1, 0x18
 /* 0208 */ jalr   $t9
@@ -218,7 +218,7 @@ glabel SHkillermushroo_control
 /* 025C */ nop
 /* 0260 */ bnez   $v0, .L294
 /* 0264 */ lw     $gp, 0x30($sp)
-/* 0268 */ lw     $t9, GOT_func_8002635C($gp)
+/* 0268 */ lw     $t9, GOT_objAddHit($gp)
 /* 026C */ lw     $a0, 0x80($sp)
 /* 0270 */ or     $a1, $s1, $zero
 /* 0274 */ addiu  $a2, $zero, 0x15
@@ -364,7 +364,7 @@ glabel SHkillermushroo_control
 /* 047C */ add.s  $f8, $f10, $f6
 /* 0480 */ bnez   $t7, .L520
 /* 0484 */ swc1   $f8, 0x2C($s0)
-/* 0488 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0488 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 048C */ lw     $a1, 0x80($sp)
 /* 0490 */ addiu  $a0, $s1, 0x18
 /* 0494 */ jalr   $t9
@@ -391,7 +391,7 @@ glabel SHkillermushroo_control
 /* 04E8 */ nop
 /* 04EC */ bnez   $v0, .L520
 /* 04F0 */ lw     $gp, 0x30($sp)
-/* 04F4 */ lw     $t9, GOT_func_8002635C($gp)
+/* 04F4 */ lw     $t9, GOT_objAddHit($gp)
 /* 04F8 */ lw     $a0, 0x80($sp)
 /* 04FC */ or     $a1, $s1, $zero
 /* 0500 */ addiu  $a2, $zero, 0x15
@@ -561,7 +561,7 @@ glabel SHkillermushroo_control
 /* 0760 */ bc1f   .L7E4
 /* 0764 */ nop
 /* 0768 */ sw     $t9, 0x14($sp)
-/* 076C */ lw     $t9, GOT_func_80023BF8($gp)
+/* 076C */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 0770 */ or     $a2, $zero, $zero
 /* 0774 */ or     $a3, $zero, $zero
 /* 0778 */ jalr   $t9
@@ -612,7 +612,7 @@ glabel SHkillermushroo_control
 /* 0828 */ lw     $gp, 0x30($sp)
 /* 082C */ sb     $zero, 0x3A($s0)
 /* 0830 */ or     $a0, $s1, $zero
-/* 0834 */ lw     $t9, GOT_func_80023C6C($gp)
+/* 0834 */ lw     $t9, GOT_objResetTargetArea($gp)
 /* 0838 */ jalr   $t9
 /* 083C */ nop
 /* 0840 */ lw     $a0, 0x34($s0)
@@ -670,7 +670,7 @@ glabel SHkillermushroo_control
 /* 0908 */ andi   $t5, $t4, 0x1
 /* 090C */ beql   $t5, $zero, .L960
 /* 0910 */ lbu    $t0, 0xAF($s1)
-/* 0914 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0914 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0918 */ ori    $a1, $a1, 0xA
 /* 091C */ or     $a2, $s1, $zero
 /* 0920 */ jalr   $t9
@@ -722,7 +722,7 @@ glabel SHkillermushroo_control
 /* 09CC */ lw     $gp, 0x30($sp)
 /* 09D0 */ addiu  $t3, $zero, 0x1
 /* 09D4 */ sb     $t3, 0x3A($s0)
-/* 09D8 */ lw     $t9, GOT_func_80023C6C($gp)
+/* 09D8 */ lw     $t9, GOT_objResetTargetArea($gp)
 /* 09DC */ or     $a0, $s1, $zero
 /* 09E0 */ jalr   $t9
 /* 09E4 */ nop
@@ -826,7 +826,7 @@ glabel SHkillermushroo_control
 /* 0B5C */ nop
 /* 0B60 */ lw     $gp, 0x30($sp)
 .LB64:
-/* 0B64 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0B64 */ lw     $t9, GOT_objGetHit($gp)
 /* 0B68 */ or     $a0, $s1, $zero
 /* 0B6C */ addiu  $a1, $sp, 0x7C
 /* 0B70 */ addiu  $a2, $sp, 0x78
@@ -860,7 +860,7 @@ glabel SHkillermushroo_control
 /* 0BE0 */ lh     $a0, 0x1C($t5)
 /* 0BE4 */ beql   $a0, $at, .LC04
 /* 0BE8 */ lw     $a0, 0x34($s0)
-/* 0BEC */ lw     $t9, GOT_func_80014670($gp)
+/* 0BEC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0BF0 */ addiu  $a1, $zero, 0x1
 /* 0BF4 */ jalr   $t9
 /* 0BF8 */ nop
@@ -891,7 +891,7 @@ glabel SHkillermushroo_control
 /* 0C50 */ lh     $a1, 0x0($t1)
 /* 0C54 */ beq    $t3, $a1, .LC78
 /* 0C58 */ nop
-/* 0C5C */ lw     $t9, GOT_func_80023D30($gp)
+/* 0C5C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0C60 */ or     $a0, $s1, $zero
 /* 0C64 */ addiu  $a2, $zero, 0x0
 /* 0C68 */ jalr   $t9
@@ -900,7 +900,7 @@ glabel SHkillermushroo_control
 /* 0C74 */ lbu    $v1, 0x3A($s0)
 .LC78:
 /* 0C78 */ lw     $t5, GOT_data($gp)
-/* 0C7C */ lw     $t9, GOT_func_80024108($gp)
+/* 0C7C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0C80 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0C84 */ sll    $t4, $v1, 2
 /* 0C88 */ addiu  $t5, $t5, %lo(data_18)
@@ -946,7 +946,7 @@ glabel SHkillermushroo_print
 /* 0D08 */ lw     $t7, 0x40($sp)
 /* 0D0C */ beqz   $t6, .LD60
 /* 0D10 */ lui    $at, 0x3F80
-/* 0D14 */ lw     $t9, GOT_func_80035000($gp)
+/* 0D14 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0D18 */ mtc1   $at, $f4
 /* 0D1C */ sw     $t7, 0x10($sp)
 /* 0D20 */ sw     $v0, 0x2C($sp)
@@ -956,7 +956,7 @@ glabel SHkillermushroo_print
 /* 0D30 */ lw     $gp, 0x20($sp)
 /* 0D34 */ lw     $v0, 0x2C($sp)
 /* 0D38 */ lw     $a0, 0x30($sp)
-/* 0D3C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0D3C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0D40 */ addiu  $t8, $v0, 0x28
 /* 0D44 */ sw     $t8, 0x10($sp)
 /* 0D48 */ or     $a1, $zero, $zero
@@ -1093,13 +1093,13 @@ glabel SHkillermushroo_func_DE4
 /* 0F24 */ swc1   $f0, 0x4($s1)
 /* 0F28 */ swc1   $f10, 0x10($s1)
 .LF2C:
-/* 0F2C */ lw     $t9, GOT_func_8002674C($gp)
+/* 0F2C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0F30 */ or     $a0, $s0, $zero
 /* 0F34 */ jalr   $t9
 /* 0F38 */ nop
 /* 0F3C */ lw     $gp, 0x20($sp)
 /* 0F40 */ or     $a0, $s0, $zero
-/* 0F44 */ lw     $t9, GOT_func_800264D0($gp)
+/* 0F44 */ lw     $t9, GOT_objInitHitState($gp)
 /* 0F48 */ jalr   $t9
 /* 0F4C */ nop
 /* 0F50 */ lw     $gp, 0x20($sp)

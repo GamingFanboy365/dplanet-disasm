@@ -16,22 +16,22 @@ dll_export SpellOverlay_func_514  # 7
 dll_header_end
 
 dll_got
-got_import func_800015C0, 0x10
-got_import func_800016B8, 0x14
+got_import camSetNear, 0x10
+got_import camSetNearDefault, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80023914, 0x1C
-got_import func_80022338, 0x20
+got_import objGetPlayer, 0x1C
+got_import objDelete, 0x20
 got_import D_8008C950, 0x24
 got_import func_80060B20, 0x28
-got_import func_800037D8, 0x2C
+got_import camGetActive, 0x2C
 got_import func_800013F0, 0x30
 got_import camSetActive, 0x34
 got_import D_80092A70, 0x38
 got_import D_80092A74, 0x3C
-got_import func_80001400, 0x40
-got_import func_800021A0, 0x44
-got_import func_80035000, 0x48
-got_import func_800348A0, 0x4C
+got_import camSetFov, 0x40
+got_import camApply, 0x44
+got_import objDrawModel, 0x48
+got_import objFindTexture, 0x4C
 dll_gp_relocs
     .word SpellOverlay_ctor
     .word SpellOverlay_dtor
@@ -54,7 +54,7 @@ glabel SpellOverlay_ctor
 /* 0010 */ sw     $ra, 0x1C($sp)
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
-/* 001C */ lw     $t9, GOT_func_800015C0($gp)
+/* 001C */ lw     $t9, GOT_camSetNear($gp)
 /* 0020 */ lw     $at, GOT_data($gp)
 /* 0024 */ jalr   $t9
 /* 0028 */ lwc1   $f12, %lo(data_8)($at)
@@ -72,7 +72,7 @@ glabel SpellOverlay_dtor
 /* 0050 */ sw     $ra, 0x1C($sp)
 /* 0054 */ sw     $gp, 0x18($sp)
 /* 0058 */ sw     $a0, 0x20($sp)
-/* 005C */ lw     $t9, GOT_func_800016B8($gp)
+/* 005C */ lw     $t9, GOT_camSetNearDefault($gp)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $gp, 0x18($sp)
@@ -195,7 +195,7 @@ glabel SpellOverlay_print
 /* 0200 */ sw     $a1, 0x44($sp)
 /* 0204 */ sw     $a2, 0x48($sp)
 /* 0208 */ sw     $a3, 0x4C($sp)
-/* 020C */ lw     $t9, GOT_func_80023914($gp)
+/* 020C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0210 */ lw     $t0, 0xB8($s0)
 /* 0214 */ jalr   $t9
 /* 0218 */ sw     $t0, 0x30($sp)
@@ -213,7 +213,7 @@ glabel SpellOverlay_print
 /* 0248 */ bgezl  $v1, .L288
 /* 024C */ addiu  $at, $zero, 0xFF
 /* 0250 */ sh     $zero, 0x4($t0)
-/* 0254 */ lw     $t9, GOT_func_80022338($gp)
+/* 0254 */ lw     $t9, GOT_objDelete($gp)
 /* 0258 */ sw     $t0, 0x30($sp)
 /* 025C */ sw     $a2, 0x2C($sp)
 /* 0260 */ sh     $t6, 0x36($sp)
@@ -267,7 +267,7 @@ glabel SpellOverlay_print
 /* 0304 */ jalr   $t9
 /* 0308 */ addiu  $a0, $a0, %lo(ro_10)
 /* 030C */ lw     $gp, 0x20($sp)
-/* 0310 */ lw     $t9, GOT_func_800037D8($gp)
+/* 0310 */ lw     $t9, GOT_camGetActive($gp)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x20($sp)
@@ -281,7 +281,7 @@ glabel SpellOverlay_print
 /* 033C */ jalr   $t9
 /* 0340 */ nop
 /* 0344 */ lw     $gp, 0x20($sp)
-/* 0348 */ lw     $t9, GOT_func_800037D8($gp)
+/* 0348 */ lw     $t9, GOT_camGetActive($gp)
 /* 034C */ jalr   $t9
 /* 0350 */ nop
 /* 0354 */ lw     $gp, 0x20($sp)
@@ -298,7 +298,7 @@ glabel SpellOverlay_print
 /* 0380 */ sh     $zero, 0x0($v0)
 /* 0384 */ swc1   $f10, 0x2C($v0)
 /* 0388 */ swc1   $f8, 0x14($v0)
-/* 038C */ lw     $t9, GOT_func_80001400($gp)
+/* 038C */ lw     $t9, GOT_camSetFov($gp)
 /* 0390 */ lui    $at, 0x4220
 /* 0394 */ mtc1   $at, $f12
 /* 0398 */ jalr   $t9
@@ -325,7 +325,7 @@ glabel SpellOverlay_print
 /* 03EC */ swc1   $f6, 0x18($s0)
 /* 03F0 */ lwc1   $f8, 0x0($v1)
 /* 03F4 */ swc1   $f8, 0x20($s0)
-/* 03F8 */ lw     $t9, GOT_func_800021A0($gp)
+/* 03F8 */ lw     $t9, GOT_camApply($gp)
 /* 03FC */ lw     $a1, 0x48($sp)
 /* 0400 */ lw     $a0, 0x44($sp)
 /* 0404 */ jalr   $t9
@@ -333,7 +333,7 @@ glabel SpellOverlay_print
 /* 040C */ lw     $gp, 0x20($sp)
 /* 0410 */ lui    $at, 0x3F80
 /* 0414 */ mtc1   $at, $f10
-/* 0418 */ lw     $t9, GOT_func_80035000($gp)
+/* 0418 */ lw     $t9, GOT_objDrawModel($gp)
 /* 041C */ lw     $t7, 0x50($sp)
 /* 0420 */ or     $a0, $s0, $zero
 /* 0424 */ lw     $a1, 0x44($sp)
@@ -349,13 +349,13 @@ glabel SpellOverlay_print
 /* 044C */ nop
 /* 0450 */ lw     $gp, 0x20($sp)
 /* 0454 */ lwc1   $f12, 0x38($sp)
-/* 0458 */ lw     $t9, GOT_func_80001400($gp)
+/* 0458 */ lw     $t9, GOT_camSetFov($gp)
 /* 045C */ jalr   $t9
 /* 0460 */ nop
 /* 0464 */ lw     $gp, 0x20($sp)
 /* 0468 */ lw     $a0, 0x44($sp)
 /* 046C */ lw     $a1, 0x48($sp)
-/* 0470 */ lw     $t9, GOT_func_800021A0($gp)
+/* 0470 */ lw     $t9, GOT_camApply($gp)
 /* 0474 */ jalr   $t9
 /* 0478 */ nop
 /* 047C */ lw     $gp, 0x20($sp)
@@ -460,7 +460,7 @@ glabel SpellOverlay_func_5AC
 /* 05C0 */ sw     $gp, 0x18($sp)
 /* 05C4 */ sw     $a1, 0x2C($sp)
 /* 05C8 */ sw     $a2, 0x30($sp)
-/* 05CC */ lw     $t9, GOT_func_800348A0($gp)
+/* 05CC */ lw     $t9, GOT_objFindTexture($gp)
 /* 05D0 */ lw     $a1, 0x2C($sp)
 /* 05D4 */ or     $a2, $zero, $zero
 /* 05D8 */ jalr   $t9

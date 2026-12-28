@@ -15,11 +15,11 @@ dll_export VFP_ObjCreator_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C958, 0x14
-got_import func_800233F4, 0x18
+got_import objNewPlacement, 0x18
 got_import mathRnd, 0x1C
-got_import func_800213EC, 0x20
+got_import objCreate, 0x20
 got_import gDLL_partfx, 0x24
 got_import vec3fRotate, 0x28
 got_import gDLL_amsfx, 0x2C
@@ -88,7 +88,7 @@ glabel VFP_ObjCreator_control
 /* 00B8 */ b      .L69C
 /* 00BC */ lw     $ra, 0x34($sp)
 .LC0:
-/* 00C0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C4 */ lh     $a0, 0x0($s0)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
@@ -114,7 +114,7 @@ glabel VFP_ObjCreator_control
 /* 0118 */ addiu  $a0, $zero, 0x28
 /* 011C */ addiu  $a1, $zero, 0x263
 /* 0120 */ sh     $t4, 0x4($s0)
-/* 0124 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0124 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ lw     $gp, 0x30($sp)
@@ -185,7 +185,7 @@ glabel VFP_ObjCreator_control
 /* 0234 */ addiu  $t2, $v0, 0x5DC
 /* 0238 */ sh     $t2, 0x1C($s1)
 /* 023C */ sb     $zero, 0x24($s1)
-/* 0240 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0240 */ lw     $t9, GOT_objCreate($gp)
 /* 0244 */ lw     $t3, 0x30($s2)
 /* 0248 */ lb     $a2, 0xAC($s2)
 /* 024C */ or     $a0, $s1, $zero
@@ -254,7 +254,7 @@ glabel VFP_ObjCreator_control
 /* 0344 */ addiu  $a0, $zero, 0x18
 /* 0348 */ addiu  $a1, $zero, 0x3A0
 /* 034C */ sh     $t1, 0x4($s0)
-/* 0350 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0350 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0354 */ jalr   $t9
 /* 0358 */ nop
 /* 035C */ lw     $gp, 0x30($sp)
@@ -291,7 +291,7 @@ glabel VFP_ObjCreator_control
 /* 03D8 */ sb     $v1, 0x7($s0)
 /* 03DC */ or     $a0, $s0, $zero
 /* 03E0 */ swc1   $f18, 0x10($s0)
-/* 03E4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 03E4 */ lw     $t9, GOT_objCreate($gp)
 /* 03E8 */ lb     $a2, 0xAC($s2)
 /* 03EC */ sw     $zero, 0x10($sp)
 /* 03F0 */ addiu  $a1, $zero, 0x5
@@ -360,7 +360,7 @@ glabel VFP_ObjCreator_control
 /* 04E4 */ addiu  $a0, $zero, 0x24
 /* 04E8 */ addiu  $a1, $zero, 0x549
 /* 04EC */ sh     $t8, 0x4($s0)
-/* 04F0 */ lw     $t9, GOT_func_800233F4($gp)
+/* 04F0 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 04F4 */ jalr   $t9
 /* 04F8 */ nop
 /* 04FC */ lwc1   $f16, 0x8($s1)
@@ -383,7 +383,7 @@ glabel VFP_ObjCreator_control
 /* 0540 */ sh     $a3, 0x1E($v0)
 /* 0544 */ sh     $a3, 0x20($v0)
 /* 0548 */ sb     $t1, 0x7($v0)
-/* 054C */ lw     $t9, GOT_func_800213EC($gp)
+/* 054C */ lw     $t9, GOT_objCreate($gp)
 /* 0550 */ lw     $t2, 0x30($s2)
 /* 0554 */ lb     $a2, 0xAC($s2)
 /* 0558 */ jalr   $t9

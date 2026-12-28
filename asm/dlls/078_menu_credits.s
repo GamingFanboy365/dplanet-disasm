@@ -5,31 +5,31 @@
 dll_header 3, 1, 1
 dll_ctor   menu_credits_ctor
 dll_dtor   menu_credits_dtor
-dll_export menu_credits_func_D4  # 0
+dll_export menuCreditsUpdate  # 0
 dll_export menu_credits_func_568  # 1
-dll_export menu_credits_func_570  # 2
+dll_export menuCreditsDraw  # 2
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
 got_import gDLL_gametext, 0x14
-got_import func_8003DA40, 0x18
+got_import texFree, 0x18
 got_import mmFree, 0x1C
 got_import D_8008C958, 0x20
-got_import func_8005D6C8, 0x24
+got_import viGetSize, 0x24
 got_import fontSetWindowCoords, 0x28
-got_import func_8000E7D8, 0x2C
-got_import func_8000DB50, 0x30
+got_import fontClearWindow, 0x2C
+got_import fontSetWindowFont, 0x30
 got_import func_8003825C, 0x34
 got_import fontSetWindowTextColour, 0x38
 got_import func_8000DBCC, 0x3C
-got_import func_8000E49C, 0x40
-got_import func_8000EF18, 0x44
+got_import fontAddText, 0x40
+got_import fontDrawWindow, 0x44
 dll_gp_relocs
     .word menu_credits_ctor
     .word menu_credits_dtor
-    .word menu_credits_func_D4
-    .word menu_credits_func_570
+    .word menuCreditsUpdate
+    .word menuCreditsDraw
 dll_data_relocs
 dll_got_end
 
@@ -77,7 +77,7 @@ glabel menu_credits_dtor
 /* 0090 */ sw     $ra, 0x1C($sp)
 /* 0094 */ sw     $gp, 0x18($sp)
 /* 0098 */ sw     $a0, 0x20($sp)
-/* 009C */ lw     $t9, GOT_func_8003DA40($gp)
+/* 009C */ lw     $t9, GOT_texFree($gp)
 /* 00A0 */ lw     $a0, GOT_bss($gp)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ lw     $a0, %lo(bss_0)($a0)
@@ -92,8 +92,9 @@ glabel menu_credits_dtor
 /* 00CC */ jr     $ra
 /* 00D0 */ nop
 
+# Per frame: times and opacity of ten pages.
 # export 0
-glabel menu_credits_func_D4
+glabel menuCreditsUpdate
 /* 00D4 */ lui    $gp, 0x0
 /* 00D8 */ ori    $gp, $gp, 0x0
 /* 00DC */ nop
@@ -419,8 +420,9 @@ glabel menu_credits_func_568
 /* 0568 */ jr     $ra
 /* 056C */ nop
 
+# Draws the open page.
 # export 2
-glabel menu_credits_func_570
+glabel menuCreditsDraw
 /* 0570 */ lui    $gp, 0x0
 /* 0574 */ ori    $gp, $gp, 0x0
 /* 0578 */ nop
@@ -443,12 +445,12 @@ glabel menu_credits_func_570
 /* 05BC */ addiu  $at, $zero, 0xA
 /* 05C0 */ beql   $t6, $at, .L890
 /* 05C4 */ lw     $ra, 0x44($sp)
-/* 05C8 */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 05C8 */ lw     $t9, GOT_viGetSize($gp)
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ lw     $gp, 0x40($sp)
 /* 05D8 */ or     $s0, $v0, $zero
-/* 05DC */ lw     $t9, GOT_func_8005D6C8($gp)
+/* 05DC */ lw     $t9, GOT_viGetSize($gp)
 /* 05E0 */ jalr   $t9
 /* 05E4 */ nop
 /* 05E8 */ lw     $gp, 0x40($sp)
@@ -462,13 +464,13 @@ glabel menu_credits_func_570
 /* 0608 */ andi   $a3, $s0, 0xFFFF
 /* 060C */ lw     $gp, 0x40($sp)
 /* 0610 */ addiu  $a0, $zero, 0x1
-/* 0614 */ lw     $t9, GOT_func_8000E7D8($gp)
+/* 0614 */ lw     $t9, GOT_fontClearWindow($gp)
 /* 0618 */ jalr   $t9
 /* 061C */ nop
 /* 0620 */ lw     $gp, 0x40($sp)
 /* 0624 */ addiu  $a0, $zero, 0x1
 /* 0628 */ addiu  $a1, $zero, 0x1
-/* 062C */ lw     $t9, GOT_func_8000DB50($gp)
+/* 062C */ lw     $t9, GOT_fontSetWindowFont($gp)
 /* 0630 */ jalr   $t9
 /* 0634 */ nop
 /* 0638 */ lbu    $t0, 0x0($s1)
@@ -566,7 +568,7 @@ glabel menu_credits_func_570
 /* 0794 */ lw     $gp, 0x40($sp)
 /* 0798 */ lb     $t2, 0x8($s0)
 /* 079C */ lw     $t1, 0x8($t9)
-/* 07A0 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 07A0 */ lw     $t9, GOT_fontAddText($gp)
 /* 07A4 */ sll    $t3, $t2, 2
 /* 07A8 */ addu   $t4, $t1, $t3
 /* 07AC */ lw     $a3, 0x0($t4)
@@ -595,7 +597,7 @@ glabel menu_credits_func_570
 /* 0808 */ sll    $t1, $t2, 2
 /* 080C */ addiu  $t4, $zero, 0x2
 /* 0810 */ addu   $t3, $t9, $t1
-/* 0814 */ lw     $t9, GOT_func_8000E49C($gp)
+/* 0814 */ lw     $t9, GOT_fontAddText($gp)
 /* 0818 */ lw     $a3, 0x0($t3)
 /* 081C */ sw     $s2, 0x14($sp)
 /* 0820 */ sw     $t4, 0x10($sp)
@@ -620,7 +622,7 @@ glabel menu_credits_func_570
 /* 0868 */ bnel   $at, $zero, .L6D8
 /* 086C */ sll    $t3, $t0, 2
 .L870:
-/* 0870 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0870 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0874 */ lw     $a0, 0x48($sp)
 /* 0878 */ or     $a1, $zero, $zero
 /* 087C */ or     $a2, $zero, $zero

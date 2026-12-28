@@ -15,12 +15,12 @@ dll_export VFP_SpellPlace_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
-got_import func_8001621C, 0x18
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
+got_import vec3fDistance, 0x18
 got_import gDLL_gameplay, 0x1C
 got_import gDLL_hud, 0x20
-got_import func_80014670, 0x24
+got_import bitTableSet, 0x24
 dll_gp_relocs
     .word VFP_SpellPlace_setup
     .word VFP_SpellPlace_control
@@ -57,7 +57,7 @@ glabel VFP_SpellPlace_setup
 /* 0044 */ sh     $t6, 0x0($v1)
 /* 0048 */ lh     $t7, 0x20($a1)
 /* 004C */ sh     $t7, 0x2($v1)
-/* 0050 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0050 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0054 */ lh     $a0, 0x2($v1)
 /* 0058 */ sw     $a2, 0x28($sp)
 /* 005C */ jalr   $t9
@@ -66,7 +66,7 @@ glabel VFP_SpellPlace_setup
 /* 0068 */ lw     $v1, 0x24($sp)
 /* 006C */ bnez   $v0, .L98
 /* 0070 */ lw     $a2, 0x28($sp)
-/* 0074 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0074 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0078 */ lh     $a0, 0x0($v1)
 /* 007C */ sw     $a2, 0x28($sp)
 /* 0080 */ jalr   $t9
@@ -100,12 +100,12 @@ glabel VFP_SpellPlace_control
 /* 00D8 */ sw     $ra, 0x1C($sp)
 /* 00DC */ sw     $gp, 0x18($sp)
 /* 00E0 */ sw     $a0, 0x20($sp)
-/* 00E4 */ lw     $t9, GOT_func_80023914($gp)
+/* 00E4 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00E8 */ jalr   $t9
 /* 00EC */ nop
 /* 00F0 */ beqz   $v0, .L19C
 /* 00F4 */ lw     $gp, 0x18($sp)
-/* 00F8 */ lw     $t9, GOT_func_8001621C($gp)
+/* 00F8 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00FC */ lw     $a0, 0x20($sp)
 /* 0100 */ addiu  $a1, $v0, 0x18
 /* 0104 */ jalr   $t9
@@ -202,14 +202,14 @@ glabel VFP_SpellPlace_func_204
 /* 021C */ sw     $ra, 0x24($sp)
 /* 0220 */ sw     $gp, 0x20($sp)
 /* 0224 */ sw     $s0, 0x18($sp)
-/* 0228 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0228 */ lw     $t9, GOT_bitTableGet($gp)
 /* 022C */ lw     $s0, 0xB8($s1)
 /* 0230 */ jalr   $t9
 /* 0234 */ lh     $a0, 0x2($s0)
 /* 0238 */ lw     $gp, 0x20($sp)
 /* 023C */ lh     $a0, 0x0($s0)
 /* 0240 */ sh     $v0, 0x2A($sp)
-/* 0244 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0244 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0248 */ jalr   $t9
 /* 024C */ nop
 /* 0250 */ sll    $t7, $v0, 16
@@ -232,7 +232,7 @@ glabel VFP_SpellPlace_func_204
 /* 0294 */ nop
 /* 0298 */ beqz   $v0, .L2CC
 /* 029C */ lw     $gp, 0x20($sp)
-/* 02A0 */ lw     $t9, GOT_func_80014670($gp)
+/* 02A0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 02A4 */ lh     $a0, 0x0($s0)
 /* 02A8 */ addiu  $a1, $zero, 0x1
 /* 02AC */ jalr   $t9
@@ -261,14 +261,14 @@ glabel VFP_SpellPlace_func_2E0
 /* 02F8 */ sw     $ra, 0x24($sp)
 /* 02FC */ sw     $gp, 0x20($sp)
 /* 0300 */ sw     $s0, 0x18($sp)
-/* 0304 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0304 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0308 */ lw     $s0, 0xB8($s1)
 /* 030C */ jalr   $t9
 /* 0310 */ lh     $a0, 0x2($s0)
 /* 0314 */ lw     $gp, 0x20($sp)
 /* 0318 */ lh     $a0, 0x0($s0)
 /* 031C */ sh     $v0, 0x2A($sp)
-/* 0320 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0320 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ sll    $t7, $v0, 16
@@ -291,7 +291,7 @@ glabel VFP_SpellPlace_func_2E0
 /* 0370 */ nop
 /* 0374 */ beqz   $v0, .L3A8
 /* 0378 */ lw     $gp, 0x20($sp)
-/* 037C */ lw     $t9, GOT_func_80014670($gp)
+/* 037C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0380 */ lh     $a0, 0x0($s0)
 /* 0384 */ addiu  $a1, $zero, 0x1
 /* 0388 */ jalr   $t9

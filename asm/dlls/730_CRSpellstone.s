@@ -17,15 +17,15 @@ dll_export CRSpellstone_func_334  # 8
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
-got_import func_80022274, 0x1C
-got_import func_80023914, 0x20
-got_import func_8001621C, 0x24
+got_import objAddToGroup, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
+got_import objListRemove, 0x1C
+got_import objGetPlayer, 0x20
+got_import vec3fDistance, 0x24
 got_import gDLL_animseq, 0x28
-got_import func_80035000, 0x2C
-got_import func_80031080, 0x30
+got_import objDrawModel, 0x2C
+got_import objRemoveFromGroup, 0x30
 dll_gp_relocs
     .word CRSpellstone_setup
     .word CRSpellstone_control
@@ -57,7 +57,7 @@ glabel CRSpellstone_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x2C($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
-/* 0038 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0038 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 003C */ lw     $t6, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x28($sp)
 /* 0044 */ addiu  $a1, $zero, 0x20
@@ -99,7 +99,7 @@ glabel CRSpellstone_control
 /* 00C8 */ addiu  $t8, $t7, 0x100
 /* 00CC */ sh     $t8, 0x0($s0)
 .LD0:
-/* 00D0 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D0 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D4 */ lh     $a0, 0x1E($s1)
 /* 00D8 */ sw     $v0, 0x2C($sp)
 /* 00DC */ jalr   $t9
@@ -110,7 +110,7 @@ glabel CRSpellstone_control
 /* 00F0 */ lw     $t1, GOT_data($gp)
 /* 00F4 */ addiu  $a1, $zero, 0x1
 /* 00F8 */ sll    $t0, $t9, 1
-/* 00FC */ lw     $t9, GOT_func_80014670($gp)
+/* 00FC */ lw     $t9, GOT_bitTableSet($gp)
 /* 0100 */ addiu  $t1, $t1, %lo(data_0)
 /* 0104 */ addu   $t2, $t0, $t1
 /* 0108 */ jalr   $t9
@@ -120,13 +120,13 @@ glabel CRSpellstone_control
 /* 0118 */ or     $a0, $s0, $zero
 /* 011C */ ori    $t4, $t3, 0x4000
 /* 0120 */ sh     $t4, 0x6($s0)
-/* 0124 */ lw     $t9, GOT_func_80022274($gp)
+/* 0124 */ lw     $t9, GOT_objListRemove($gp)
 /* 0128 */ jalr   $t9
 /* 012C */ nop
 /* 0130 */ b      .L204
 /* 0134 */ lw     $gp, 0x20($sp)
 .L138:
-/* 0138 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0138 */ lw     $t9, GOT_bitTableGet($gp)
 /* 013C */ lh     $a0, 0x20($s1)
 /* 0140 */ jalr   $t9
 /* 0144 */ nop
@@ -136,7 +136,7 @@ glabel CRSpellstone_control
 /* 0154 */ or     $a0, $s0, $zero
 /* 0158 */ ori    $t6, $t5, 0x4000
 /* 015C */ sh     $t6, 0x6($s0)
-/* 0160 */ lw     $t9, GOT_func_80022274($gp)
+/* 0160 */ lw     $t9, GOT_objListRemove($gp)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
 /* 016C */ lw     $gp, 0x20($sp)
@@ -146,13 +146,13 @@ glabel CRSpellstone_control
 /* 0178 */ lbu    $t8, 0x0($t7)
 /* 017C */ bnel   $t8, $at, .L208
 /* 0180 */ lw     $ra, 0x24($sp)
-/* 0184 */ lw     $t9, GOT_func_80023914($gp)
+/* 0184 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ lw     $gp, 0x20($sp)
 /* 0194 */ addiu  $a0, $s0, 0x18
 /* 0198 */ addiu  $a1, $v0, 0x18
-/* 019C */ lw     $t9, GOT_func_8001621C($gp)
+/* 019C */ lw     $t9, GOT_vec3fDistance($gp)
 /* 01A0 */ jalr   $t9
 /* 01A4 */ nop
 /* 01A8 */ lui    $at, 0x42D2
@@ -162,7 +162,7 @@ glabel CRSpellstone_control
 /* 01B8 */ nop
 /* 01BC */ bc1fl  .L208
 /* 01C0 */ lw     $ra, 0x24($sp)
-/* 01C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01C8 */ lh     $a0, 0x1E($s1)
 /* 01CC */ addiu  $a1, $zero, 0x1
 /* 01D0 */ jalr   $t9
@@ -209,7 +209,7 @@ glabel CRSpellstone_print
 /* 0254 */ lui    $at, 0x3F80
 /* 0258 */ beql   $t7, $zero, .L27C
 /* 025C */ lw     $ra, 0x24($sp)
-/* 0260 */ lw     $t9, GOT_func_80035000($gp)
+/* 0260 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0264 */ mtc1   $at, $f18
 /* 0268 */ sw     $t8, 0x10($sp)
 /* 026C */ jalr   $t9
@@ -230,7 +230,7 @@ glabel CRSpellstone_free
 /* 0298 */ sw     $ra, 0x1C($sp)
 /* 029C */ sw     $gp, 0x18($sp)
 /* 02A0 */ sw     $a1, 0x24($sp)
-/* 02A4 */ lw     $t9, GOT_func_80031080($gp)
+/* 02A4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 02A8 */ addiu  $a1, $zero, 0x20
 /* 02AC */ jalr   $t9
 /* 02B0 */ nop

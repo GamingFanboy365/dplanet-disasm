@@ -5,9 +5,9 @@
 dll_header 4, 1, 0
 dll_ctor   dll103_ctor
 dll_dtor   dll103_dtor
-dll_export dll103_func_18  # 0
-dll_export dll103_func_98  # 1
-dll_export dll103_func_1A4  # 2
+dll_export cam103Start  # 0
+dll_export cam103Update  # 1
+dll_export cam103End  # 2
 dll_export dll103_func_1E4  # 3
 dll_header_end
 
@@ -18,9 +18,9 @@ got_import sinCosF_A, 0x18
 got_import sinCosF_B, 0x1C
 got_import mmFree, 0x20
 dll_gp_relocs
-    .word dll103_func_18
-    .word dll103_func_98
-    .word dll103_func_1A4
+    .word cam103Start
+    .word cam103Update
+    .word cam103End
 dll_data_relocs
 dll_got_end
 
@@ -36,8 +36,9 @@ glabel dll103_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Allocates the record; height 200 below the player.
 # export 0
-glabel dll103_func_18
+glabel cam103Start
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -71,8 +72,9 @@ glabel dll103_func_18
 /* 0090 */ jr     $ra
 /* 0094 */ addiu  $sp, $sp, 0x20
 
+# Per frame: looks straight up or down with a fixed angle.
 # export 1
-glabel dll103_func_98
+glabel cam103Update
 /* 0098 */ lui    $gp, 0x0
 /* 009C */ ori    $gp, $gp, 0x0
 /* 00A0 */ nop
@@ -142,8 +144,9 @@ glabel dll103_func_98
 /* 019C */ jr     $ra
 /* 01A0 */ addiu  $sp, $sp, 0x28
 
+# Frees the record.
 # export 2
-glabel dll103_func_1A4
+glabel cam103End
 /* 01A4 */ lui    $gp, 0x0
 /* 01A8 */ ori    $gp, $gp, 0x0
 /* 01AC */ nop

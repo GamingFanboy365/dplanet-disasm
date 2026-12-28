@@ -18,8 +18,8 @@ dll_export FlameThrowerSpe_func_B9C  # 9
 dll_header_end
 
 dll_got
-got_import func_800233F4, 0x10
-got_import func_800213EC, 0x14
+got_import objNewPlacement, 0x10
+got_import objCreate, 0x14
 got_import mathRnd, 0x18
 got_import func_8002394C, 0x1C
 got_import mtxfFromTransform, 0x20
@@ -30,9 +30,9 @@ got_import arctan2f, 0x30
 got_import sqrtf, 0x34
 got_import D_8008C958, 0x38
 got_import sinCosF_A, 0x3C
-got_import func_80035000, 0x40
+got_import objDrawModel, 0x40
 got_import gDLL_expgfx, 0x44
-got_import func_80022338, 0x48
+got_import objDelete, 0x48
 dll_gp_relocs
     .word FlameThrowerSpe_setup
     .word FlameThrowerSpe_control
@@ -101,7 +101,7 @@ glabel FlameThrowerSpe_setup
 /* 00C0 */ or     $s1, $s5, $zero
 /* 00C4 */ or     $s2, $s5, $zero
 .LC8:
-/* 00C8 */ lw     $t9, GOT_func_800233F4($gp)
+/* 00C8 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 00CC */ addiu  $a0, $zero, 0x24
 /* 00D0 */ addiu  $a1, $zero, 0x1B7
 /* 00D4 */ jalr   $t9
@@ -109,7 +109,7 @@ glabel FlameThrowerSpe_setup
 /* 00DC */ lw     $gp, 0x4C($sp)
 /* 00E0 */ or     $a0, $v0, $zero
 /* 00E4 */ addiu  $a1, $zero, 0x5
-/* 00E8 */ lw     $t9, GOT_func_800213EC($gp)
+/* 00E8 */ lw     $t9, GOT_objCreate($gp)
 /* 00EC */ addiu  $a2, $zero, -0x1
 /* 00F0 */ addiu  $a3, $zero, -0x1
 /* 00F4 */ jalr   $t9
@@ -729,7 +729,7 @@ glabel FlameThrowerSpe_print
 /* 0A0C */ addiu  $sp, $sp, -0x28
 /* 0A10 */ sw     $ra, 0x24($sp)
 /* 0A14 */ sw     $gp, 0x20($sp)
-/* 0A18 */ lw     $t9, GOT_func_80035000($gp)
+/* 0A18 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0A1C */ lw     $t6, 0x38($sp)
 /* 0A20 */ lui    $at, 0x3F80
 /* 0A24 */ mtc1   $at, $f18
@@ -773,7 +773,7 @@ glabel FlameThrowerSpe_free
 /* 0AAC */ or     $s1, $t0, $zero
 /* 0AB0 */ addiu  $s2, $zero, 0x4
 .LAB4:
-/* 0AB4 */ lw     $t9, GOT_func_80022338($gp)
+/* 0AB4 */ lw     $t9, GOT_objDelete($gp)
 /* 0AB8 */ lw     $a0, 0x4($s1)
 /* 0ABC */ jalr   $t9
 /* 0AC0 */ nop

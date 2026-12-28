@@ -15,13 +15,13 @@ dll_export DRProjectileSwi_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80025F40, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x10
+got_import objGetHit, 0x14
+got_import bitTableSet, 0x18
 got_import mathRnd, 0x1C
-got_import func_80035000, 0x20
+got_import objDrawModel, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_800348A0, 0x28
+got_import objFindTexture, 0x28
 got_import func_80060B20, 0x2C
 dll_gp_relocs
     .word DRProjectileSwi_setup
@@ -100,7 +100,7 @@ glabel DRProjectileSwi_setup
 /* 00E0 */ nop
 /* 00E4 */ sb     $t1, 0x19($a3)
 .LE8:
-/* 00E8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00E8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00EC */ lh     $a0, 0x1E($a3)
 /* 00F0 */ sw     $a3, 0x2C($sp)
 /* 00F4 */ jalr   $t9
@@ -114,7 +114,7 @@ glabel DRProjectileSwi_setup
 /* 0114 */ andi   $t6, $t5, 0xFFBF
 /* 0118 */ or     $t7, $t4, $t6
 /* 011C */ sb     $t7, 0x0($v1)
-/* 0120 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0120 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0124 */ lh     $a0, 0x20($a3)
 /* 0128 */ jalr   $t9
 /* 012C */ nop
@@ -179,7 +179,7 @@ glabel DRProjectileSwi_control
 /* 0204 */ sll    $t8, $t6, 17
 /* 0208 */ bltz   $t8, .L244
 /* 020C */ nop
-/* 0210 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0210 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0214 */ lh     $a0, 0x1E($s1)
 /* 0218 */ jalr   $t9
 /* 021C */ nop
@@ -193,7 +193,7 @@ glabel DRProjectileSwi_control
 /* 023C */ b      .L330
 /* 0240 */ sb     $t4, 0x0($s0)
 .L244:
-/* 0244 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0244 */ lw     $t9, GOT_objGetHit($gp)
 /* 0248 */ or     $a1, $zero, $zero
 /* 024C */ or     $a2, $zero, $zero
 /* 0250 */ jalr   $t9
@@ -202,14 +202,14 @@ glabel DRProjectileSwi_control
 /* 025C */ bne    $v0, $at, .L280
 /* 0260 */ lw     $gp, 0x20($sp)
 /* 0264 */ lhu    $a1, 0x0($s0)
-/* 0268 */ lw     $t9, GOT_func_80014670($gp)
+/* 0268 */ lw     $t9, GOT_bitTableSet($gp)
 /* 026C */ lh     $a0, 0x20($s1)
 /* 0270 */ srl    $t5, $a1, 15
 /* 0274 */ jalr   $t9
 /* 0278 */ xori   $a1, $t5, 0x1
 /* 027C */ lw     $gp, 0x20($sp)
 .L280:
-/* 0280 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0280 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0284 */ lh     $a0, 0x20($s1)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
@@ -282,7 +282,7 @@ glabel DRProjectileSwi_print
 /* 0374 */ lui    $at, 0x3F80
 /* 0378 */ beql   $t6, $zero, .L39C
 /* 037C */ lw     $ra, 0x24($sp)
-/* 0380 */ lw     $t9, GOT_func_80035000($gp)
+/* 0380 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0384 */ mtc1   $at, $f18
 /* 0388 */ sw     $t7, 0x10($sp)
 /* 038C */ jalr   $t9
@@ -347,7 +347,7 @@ glabel DRProjectileSwi_func_3DC
 /* 0444 */ nop
 /* 0448 */ lw     $gp, 0x28($sp)
 .L44C:
-/* 044C */ lw     $t9, GOT_func_800348A0($gp)
+/* 044C */ lw     $t9, GOT_objFindTexture($gp)
 /* 0450 */ lw     $a0, 0x30($sp)
 /* 0454 */ or     $a1, $zero, $zero
 /* 0458 */ jalr   $t9

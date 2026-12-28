@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_800112F0
+/* Raw SI transfer of a 64-byte command block for GameCube controllers. */
+glabel gcJoyTransfer
     /* 11EF0 800112F0 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 11EF4 800112F4 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 11EF8 800112F8 AFA40020 */  sw         $a0, 0x20($sp)
@@ -37,6 +38,6 @@ glabel func_800112F0
     /* 11F5C 8001135C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 11F60 80011360 03E00008 */  jr         $ra
     /* 11F64 80011364 00000000 */   nop
-endlabel func_800112F0
+endlabel gcJoyTransfer
     /* 11F68 80011368 00000000 */  nop
     /* 11F6C 8001136C 00000000 */  nop

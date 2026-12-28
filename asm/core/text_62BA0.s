@@ -106,9 +106,9 @@ glabel diThreadMain
   .L800620F8:
     /* 62CF8 800620F8 0C01884F */  jal        diStopThreads
     /* 62CFC 800620FC 02128024 */   and       $s0, $s0, $s2
-    /* 62D00 80062100 0C018B2E */  jal        func_80062CB8
+    /* 62D00 80062100 0C018B2E */  jal        diScreenInit
     /* 62D04 80062104 00000000 */   nop
-    /* 62D08 80062108 0C018869 */  jal        func_800621A4
+    /* 62D08 80062108 0C018869 */  jal        diHandleFault
     /* 62D0C 8006210C 00000000 */   nop
     /* 62D10 80062110 1000FFEF */  b          .L800620D0
     /* 62D14 80062114 02602025 */   or        $a0, $s3, $zero
@@ -157,7 +157,8 @@ glabel diStopThreads
     /* 62DA0 800621A0 27BD0020 */   addiu     $sp, $sp, 0x20
 endlabel diStopThreads
 
-glabel func_800621A4
+/* Finds the thread that crashed and shows its state. */
+glabel diHandleFault
     /* 62DA4 800621A4 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 62DA8 800621A8 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 62DAC 800621AC 0C01FA14 */  jal        __osGetActiveQueue
@@ -205,7 +206,7 @@ glabel func_800621A4
     /* 62E48 80062248 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 62E4C 8006224C 03E00008 */  jr         $ra
     /* 62E50 80062250 00000000 */   nop
-endlabel func_800621A4
+endlabel diHandleFault
 
 /* First crash page, "CPU + DLL INFO". */
 glabel diShowCpuInfo
@@ -248,14 +249,14 @@ glabel diShowCpuInfo
     /* 62EE0 800622E0 AFD90000 */  sw         $t9, 0x0($fp)
     /* 62EE4 800622E4 24C6B34C */  addiu      $a2, $a2, %lo(D_8009B34C)
     /* 62EE8 800622E8 240400CC */  addiu      $a0, $zero, 0xCC
-    /* 62EEC 800622EC 0C018BCD */  jal        func_80062F34
+    /* 62EEC 800622EC 0C018BCD */  jal        diPrintAt
     /* 62EF0 800622F0 240500D6 */   addiu     $a1, $zero, 0xD6
     /* 62EF4 800622F4 AFC00000 */  sw         $zero, 0x0($fp)
     /* 62EF8 800622F8 3C06800A */  lui        $a2, %hi(D_8009B35C)
     /* 62EFC 800622FC 24C6B35C */  addiu      $a2, $a2, %lo(D_8009B35C)
     /* 62F00 80062300 8E070014 */  lw         $a3, 0x14($s0)
     /* 62F04 80062304 24040010 */  addiu      $a0, $zero, 0x10
-    /* 62F08 80062308 0C018BCD */  jal        func_80062F34
+    /* 62F08 80062308 0C018BCD */  jal        diPrintAt
     /* 62F0C 8006230C 24050018 */   addiu     $a1, $zero, 0x18
     /* 62F10 80062310 240A0003 */  addiu      $t2, $zero, 0x3
     /* 62F14 80062314 AFCA0000 */  sw         $t2, 0x0($fp)
@@ -264,7 +265,7 @@ glabel diShowCpuInfo
     /* 62F20 80062320 8E6700FC */  lw         $a3, 0xFC($s3)
     /* 62F24 80062324 24C6B370 */  addiu      $a2, $a2, %lo(D_8009B370)
     /* 62F28 80062328 24040010 */  addiu      $a0, $zero, 0x10
-    /* 62F2C 8006232C 0C018BCD */  jal        func_80062F34
+    /* 62F2C 8006232C 0C018BCD */  jal        diPrintAt
     /* 62F30 80062330 24050022 */   addiu     $a1, $zero, 0x22
     /* 62F34 80062334 12360013 */  beq        $s1, $s6, .L80062384
     /* 62F38 80062338 240B0005 */   addiu     $t3, $zero, 0x5
@@ -283,7 +284,7 @@ glabel diShowCpuInfo
     /* 62F6C 8006236C 00EC3823 */  subu       $a3, $a3, $t4
   .L80062370:
     /* 62F70 80062370 24C6B37C */  addiu      $a2, $a2, %lo(D_8009B37C)
-    /* 62F74 80062374 0C018BCD */  jal        func_80062F34
+    /* 62F74 80062374 0C018BCD */  jal        diPrintAt
     /* 62F78 80062378 AFB10010 */   sw        $s1, 0x10($sp)
     /* 62F7C 8006237C 240E0003 */  addiu      $t6, $zero, 0x3
     /* 62F80 80062380 AFCE0000 */  sw         $t6, 0x0($fp)
@@ -299,32 +300,32 @@ glabel diShowCpuInfo
     /* 62FA4 800623A4 24C6B398 */  addiu      $a2, $a2, %lo(D_8009B398)
     /* 62FA8 800623A8 24040010 */  addiu      $a0, $zero, 0x10
     /* 62FAC 800623AC 2405002E */  addiu      $a1, $zero, 0x2E
-    /* 62FB0 800623B0 0C018BCD */  jal        func_80062F34
+    /* 62FB0 800623B0 0C018BCD */  jal        diPrintAt
     /* 62FB4 800623B4 AFA90010 */   sw        $t1, 0x10($sp)
     /* 62FB8 800623B8 1000000A */  b          .L800623E4
     /* 62FBC 800623BC 00000000 */   nop
   .L800623C0:
     /* 62FC0 800623C0 3C06800A */  lui        $a2, %hi(D_8009B3B0)
-    /* 62FC4 800623C4 0C018BCD */  jal        func_80062F34
+    /* 62FC4 800623C4 0C018BCD */  jal        diPrintAt
     /* 62FC8 800623C8 24C6B3B0 */   addiu     $a2, $a2, %lo(D_8009B3B0)
     /* 62FCC 800623CC 3C078009 */  lui        $a3, %hi(D_80093404)
     /* 62FD0 800623D0 24E73404 */  addiu      $a3, $a3, %lo(D_80093404)
     /* 62FD4 800623D4 240400A8 */  addiu      $a0, $zero, 0xA8
     /* 62FD8 800623D8 2405002E */  addiu      $a1, $zero, 0x2E
-    /* 62FDC 800623DC 0C018BF0 */  jal        func_80062FC0
+    /* 62FDC 800623DC 0C018BF0 */  jal        diPrintFlags
     /* 62FE0 800623E0 8E660100 */   lw        $a2, 0x100($s3)
   .L800623E4:
     /* 62FE4 800623E4 3C06800A */  lui        $a2, %hi(D_8009B3C0)
     /* 62FE8 800623E8 24C6B3C0 */  addiu      $a2, $a2, %lo(D_8009B3C0)
     /* 62FEC 800623EC 24040010 */  addiu      $a0, $zero, 0x10
     /* 62FF0 800623F0 24050034 */  addiu      $a1, $zero, 0x34
-    /* 62FF4 800623F4 0C018BCD */  jal        func_80062F34
+    /* 62FF4 800623F4 0C018BCD */  jal        diPrintAt
     /* 62FF8 800623F8 8E6700F8 */   lw        $a3, 0xF8($s3)
     /* 62FFC 800623FC 3C06800A */  lui        $a2, %hi(D_8009B3CC)
     /* 63000 80062400 24C6B3CC */  addiu      $a2, $a2, %lo(D_8009B3CC)
     /* 63004 80062404 24040010 */  addiu      $a0, $zero, 0x10
     /* 63008 80062408 2405003A */  addiu      $a1, $zero, 0x3A
-    /* 6300C 8006240C 0C018BCD */  jal        func_80062F34
+    /* 6300C 8006240C 0C018BCD */  jal        diPrintAt
     /* 63010 80062410 8E670104 */   lw        $a3, 0x104($s3)
     /* 63014 80062414 240A0005 */  addiu      $t2, $zero, 0x5
     /* 63018 80062418 1256001F */  beq        $s2, $s6, .L80062498
@@ -344,19 +345,19 @@ glabel diShowCpuInfo
   .L80062450:
     /* 63050 80062450 3C06800A */  lui        $a2, %hi(D_8009B3DC)
     /* 63054 80062454 24C6B3DC */  addiu      $a2, $a2, %lo(D_8009B3DC)
-    /* 63058 80062458 0C018BCD */  jal        func_80062F34
+    /* 63058 80062458 0C018BCD */  jal        diPrintAt
     /* 6305C 8006245C AFB20010 */   sw        $s2, 0x10($sp)
     /* 63060 80062460 3C06800A */  lui        $a2, %hi(D_8009B3F8)
     /* 63064 80062464 24C6B3F8 */  addiu      $a2, $a2, %lo(D_8009B3F8)
     /* 63068 80062468 24040010 */  addiu      $a0, $zero, 0x10
     /* 6306C 8006246C 2405004C */  addiu      $a1, $zero, 0x4C
-    /* 63070 80062470 0C018BCD */  jal        func_80062F34
+    /* 63070 80062470 0C018BCD */  jal        diPrintAt
     /* 63074 80062474 8FA70078 */   lw        $a3, 0x78($sp)
     /* 63078 80062478 3C06800A */  lui        $a2, %hi(D_8009B408)
     /* 6307C 8006247C 24C6B408 */  addiu      $a2, $a2, %lo(D_8009B408)
     /* 63080 80062480 24040010 */  addiu      $a0, $zero, 0x10
     /* 63084 80062484 24050052 */  addiu      $a1, $zero, 0x52
-    /* 63088 80062488 0C018BCD */  jal        func_80062F34
+    /* 63088 80062488 0C018BCD */  jal        diPrintAt
     /* 6308C 8006248C 8FA70074 */   lw        $a3, 0x74($sp)
     /* 63090 80062490 1000000A */  b          .L800624BC
     /* 63094 80062494 24190004 */   addiu     $t9, $zero, 0x4
@@ -367,7 +368,7 @@ glabel diShowCpuInfo
     /* 630A4 800624A4 24C6B418 */  addiu      $a2, $a2, %lo(D_8009B418)
     /* 630A8 800624A8 8E6700E4 */  lw         $a3, 0xE4($s3)
     /* 630AC 800624AC 24040010 */  addiu      $a0, $zero, 0x10
-    /* 630B0 800624B0 0C018BCD */  jal        func_80062F34
+    /* 630B0 800624B0 0C018BCD */  jal        diPrintAt
     /* 630B4 800624B4 24050040 */   addiu     $a1, $zero, 0x40
     /* 630B8 800624B8 24190004 */  addiu      $t9, $zero, 0x4
   .L800624BC:
@@ -386,7 +387,7 @@ glabel diShowCpuInfo
     /* 630E8 800624E8 00F13821 */  addu       $a3, $a3, $s1
     /* 630EC 800624EC 8CE737DC */  lw         $a3, %lo(D_800937DC)($a3)
     /* 630F0 800624F0 24C6B424 */  addiu      $a2, $a2, %lo(D_8009B424)
-    /* 630F4 800624F4 0C018BCD */  jal        func_80062F34
+    /* 630F4 800624F4 0C018BCD */  jal        diPrintAt
     /* 630F8 800624F8 AFA20010 */   sw        $v0, 0x10($sp)
     /* 630FC 800624FC 26520006 */  addiu      $s2, $s2, 0x6
   .L80062500:
@@ -406,7 +407,7 @@ glabel diShowCpuInfo
     /* 63134 80062534 24C6B440 */  addiu      $a2, $a2, %lo(D_8009B440)
     /* 63138 80062538 02402825 */  or         $a1, $s2, $zero
     /* 6313C 8006253C 24040010 */  addiu      $a0, $zero, 0x10
-    /* 63140 80062540 0C018BCD */  jal        func_80062F34
+    /* 63140 80062540 0C018BCD */  jal        diPrintAt
     /* 63144 80062544 AFB90014 */   sw        $t9, 0x14($sp)
     /* 63148 80062548 8E6D0024 */  lw         $t5, 0x24($s3)
     /* 6314C 8006254C 8E67001C */  lw         $a3, 0x1C($s3)
@@ -417,7 +418,7 @@ glabel diShowCpuInfo
     /* 63160 80062560 24C6B458 */  addiu      $a2, $a2, %lo(D_8009B458)
     /* 63164 80062564 02402825 */  or         $a1, $s2, $zero
     /* 63168 80062568 24040010 */  addiu      $a0, $zero, 0x10
-    /* 6316C 8006256C 0C018BCD */  jal        func_80062F34
+    /* 6316C 8006256C 0C018BCD */  jal        diPrintAt
     /* 63170 80062570 AFAF0014 */   sw        $t7, 0x14($sp)
     /* 63174 80062574 8E6B003C */  lw         $t3, 0x3C($s3)
     /* 63178 80062578 8E670034 */  lw         $a3, 0x34($s3)
@@ -428,7 +429,7 @@ glabel diShowCpuInfo
     /* 6318C 8006258C 24C6B470 */  addiu      $a2, $a2, %lo(D_8009B470)
     /* 63190 80062590 02402825 */  or         $a1, $s2, $zero
     /* 63194 80062594 24040010 */  addiu      $a0, $zero, 0x10
-    /* 63198 80062598 0C018BCD */  jal        func_80062F34
+    /* 63198 80062598 0C018BCD */  jal        diPrintAt
     /* 6319C 8006259C AFAD0014 */   sw        $t5, 0x14($sp)
     /* 631A0 800625A0 8E690054 */  lw         $t1, 0x54($s3)
     /* 631A4 800625A4 8E67004C */  lw         $a3, 0x4C($s3)
@@ -439,7 +440,7 @@ glabel diShowCpuInfo
     /* 631B8 800625B8 24C6B488 */  addiu      $a2, $a2, %lo(D_8009B488)
     /* 631BC 800625BC 02402825 */  or         $a1, $s2, $zero
     /* 631C0 800625C0 24040010 */  addiu      $a0, $zero, 0x10
-    /* 631C4 800625C4 0C018BCD */  jal        func_80062F34
+    /* 631C4 800625C4 0C018BCD */  jal        diPrintAt
     /* 631C8 800625C8 AFAB0014 */   sw        $t3, 0x14($sp)
     /* 631CC 800625CC 8E79006C */  lw         $t9, 0x6C($s3)
     /* 631D0 800625D0 8E670064 */  lw         $a3, 0x64($s3)
@@ -450,7 +451,7 @@ glabel diShowCpuInfo
     /* 631E4 800625E4 24C6B4A0 */  addiu      $a2, $a2, %lo(D_8009B4A0)
     /* 631E8 800625E8 02402825 */  or         $a1, $s2, $zero
     /* 631EC 800625EC 24040010 */  addiu      $a0, $zero, 0x10
-    /* 631F0 800625F0 0C018BCD */  jal        func_80062F34
+    /* 631F0 800625F0 0C018BCD */  jal        diPrintAt
     /* 631F4 800625F4 AFA90014 */   sw        $t1, 0x14($sp)
     /* 631F8 800625F8 8E6F0084 */  lw         $t7, 0x84($s3)
     /* 631FC 800625FC 8E67007C */  lw         $a3, 0x7C($s3)
@@ -461,7 +462,7 @@ glabel diShowCpuInfo
     /* 63210 80062610 24C6B4B8 */  addiu      $a2, $a2, %lo(D_8009B4B8)
     /* 63214 80062614 02402825 */  or         $a1, $s2, $zero
     /* 63218 80062618 24040010 */  addiu      $a0, $zero, 0x10
-    /* 6321C 8006261C 0C018BCD */  jal        func_80062F34
+    /* 6321C 8006261C 0C018BCD */  jal        diPrintAt
     /* 63220 80062620 AFB90014 */   sw        $t9, 0x14($sp)
     /* 63224 80062624 8E6D009C */  lw         $t5, 0x9C($s3)
     /* 63228 80062628 8E670094 */  lw         $a3, 0x94($s3)
@@ -472,7 +473,7 @@ glabel diShowCpuInfo
     /* 6323C 8006263C 24C6B4D0 */  addiu      $a2, $a2, %lo(D_8009B4D0)
     /* 63240 80062640 02402825 */  or         $a1, $s2, $zero
     /* 63244 80062644 24040010 */  addiu      $a0, $zero, 0x10
-    /* 63248 80062648 0C018BCD */  jal        func_80062F34
+    /* 63248 80062648 0C018BCD */  jal        diPrintAt
     /* 6324C 8006264C AFAF0014 */   sw        $t7, 0x14($sp)
     /* 63250 80062650 8E6B00B4 */  lw         $t3, 0xB4($s3)
     /* 63254 80062654 8E6700AC */  lw         $a3, 0xAC($s3)
@@ -483,7 +484,7 @@ glabel diShowCpuInfo
     /* 63268 80062668 24C6B4E8 */  addiu      $a2, $a2, %lo(D_8009B4E8)
     /* 6326C 8006266C 02402825 */  or         $a1, $s2, $zero
     /* 63270 80062670 24040010 */  addiu      $a0, $zero, 0x10
-    /* 63274 80062674 0C018BCD */  jal        func_80062F34
+    /* 63274 80062674 0C018BCD */  jal        diPrintAt
     /* 63278 80062678 AFAD0014 */   sw        $t5, 0x14($sp)
     /* 6327C 8006267C 8E6900CC */  lw         $t1, 0xCC($s3)
     /* 63280 80062680 8E6700C4 */  lw         $a3, 0xC4($s3)
@@ -494,22 +495,22 @@ glabel diShowCpuInfo
     /* 63294 80062694 24C6B500 */  addiu      $a2, $a2, %lo(D_8009B500)
     /* 63298 80062698 02402825 */  or         $a1, $s2, $zero
     /* 6329C 8006269C 24040010 */  addiu      $a0, $zero, 0x10
-    /* 632A0 800626A0 0C018BCD */  jal        func_80062F34
+    /* 632A0 800626A0 0C018BCD */  jal        diPrintAt
     /* 632A4 800626A4 AFAB0014 */   sw        $t3, 0x14($sp)
     /* 632A8 800626A8 3C06800A */  lui        $a2, %hi(D_8009B518)
     /* 632AC 800626AC 26450006 */  addiu      $a1, $s2, 0x6
     /* 632B0 800626B0 24C6B518 */  addiu      $a2, $a2, %lo(D_8009B518)
     /* 632B4 800626B4 24040010 */  addiu      $a0, $zero, 0x10
-    /* 632B8 800626B8 0C018BCD */  jal        func_80062F34
+    /* 632B8 800626B8 0C018BCD */  jal        diPrintAt
     /* 632BC 800626BC 8E6700DC */   lw        $a3, 0xDC($s3)
     /* 632C0 800626C0 3C06800A */  lui        $a2, %hi(D_8009B520)
     /* 632C4 800626C4 AFC00000 */  sw         $zero, 0x0($fp)
     /* 632C8 800626C8 24C6B520 */  addiu      $a2, $a2, %lo(D_8009B520)
     /* 632CC 800626CC 24040060 */  addiu      $a0, $zero, 0x60
-    /* 632D0 800626D0 0C018BCD */  jal        func_80062F34
+    /* 632D0 800626D0 0C018BCD */  jal        diPrintAt
     /* 632D4 800626D4 240500DC */   addiu     $a1, $zero, 0xDC
   .L800626D8:
-    /* 632D8 800626D8 0C018AFF */  jal        func_80062BFC
+    /* 632D8 800626D8 0C018AFF */  jal        diReadJoy
     /* 632DC 800626DC 00000000 */   nop
     /* 632E0 800626E0 3C0D800C */  lui        $t5, %hi(D_800BFE10)
     /* 632E4 800626E4 95ADFE10 */  lhu        $t5, %lo(D_800BFE10)($t5)
@@ -579,20 +580,20 @@ glabel diShowStackTrace
     /* 633D0 800627D0 AEC90000 */  sw         $t1, 0x0($s6)
     /* 633D4 800627D4 24C6B540 */  addiu      $a2, $a2, %lo(D_8009B540)
     /* 633D8 800627D8 240400DC */  addiu      $a0, $zero, 0xDC
-    /* 633DC 800627DC 0C018BCD */  jal        func_80062F34
+    /* 633DC 800627DC 0C018BCD */  jal        diPrintAt
     /* 633E0 800627E0 240500D6 */   addiu     $a1, $zero, 0xD6
     /* 633E4 800627E4 AEC00000 */  sw         $zero, 0x0($s6)
     /* 633E8 800627E8 3C06800A */  lui        $a2, %hi(D_8009B54C)
     /* 633EC 800627EC 24C6B54C */  addiu      $a2, $a2, %lo(D_8009B54C)
     /* 633F0 800627F0 8E670014 */  lw         $a3, 0x14($s3)
     /* 633F4 800627F4 24040010 */  addiu      $a0, $zero, 0x10
-    /* 633F8 800627F8 0C018BCD */  jal        func_80062F34
+    /* 633F8 800627F8 0C018BCD */  jal        diPrintAt
     /* 633FC 800627FC 24050018 */   addiu     $a1, $zero, 0x18
     /* 63400 80062800 3C06800A */  lui        $a2, %hi(D_8009B560)
     /* 63404 80062804 AEC00000 */  sw         $zero, 0x0($s6)
     /* 63408 80062808 24C6B560 */  addiu      $a2, $a2, %lo(D_8009B560)
     /* 6340C 8006280C 24040050 */  addiu      $a0, $zero, 0x50
-    /* 63410 80062810 0C018BCD */  jal        func_80062F34
+    /* 63410 80062810 0C018BCD */  jal        diPrintAt
     /* 63414 80062814 240500DC */   addiu     $a1, $zero, 0xDC
     /* 63418 80062818 26620020 */  addiu      $v0, $s3, 0x20
     /* 6341C 8006281C 8C5100E4 */  lw         $s1, 0xE4($v0)
@@ -603,12 +604,12 @@ glabel diShowStackTrace
     /* 63430 80062830 AECE0000 */  sw         $t6, 0x0($s6)
     /* 63434 80062834 24C6B580 */  addiu      $a2, $a2, %lo(D_8009B580)
     /* 63438 80062838 24040010 */  addiu      $a0, $zero, 0x10
-    /* 6343C 8006283C 0C018BCD */  jal        func_80062F34
+    /* 6343C 8006283C 0C018BCD */  jal        diPrintAt
     /* 63440 80062840 24050024 */   addiu     $a1, $zero, 0x24
     /* 63444 80062844 3C06800A */  lui        $a2, %hi(D_8009B58C)
     /* 63448 80062848 24C6B58C */  addiu      $a2, $a2, %lo(D_8009B58C)
     /* 6344C 8006284C 240400C8 */  addiu      $a0, $zero, 0xC8
-    /* 63450 80062850 0C018BCD */  jal        func_80062F34
+    /* 63450 80062850 0C018BCD */  jal        diPrintAt
     /* 63454 80062854 24050024 */   addiu     $a1, $zero, 0x24
     /* 63458 80062858 24180002 */  addiu      $t8, $zero, 0x2
     /* 6345C 8006285C 3C06800A */  lui        $a2, %hi(D_8009B59C)
@@ -618,7 +619,7 @@ glabel diShowStackTrace
     /* 6346C 8006286C 2405002A */  addiu      $a1, $zero, 0x2A
     /* 63470 80062870 00003825 */  or         $a3, $zero, $zero
     /* 63474 80062874 AFB00010 */  sw         $s0, 0x10($sp)
-    /* 63478 80062878 0C018BCD */  jal        func_80062F34
+    /* 63478 80062878 0C018BCD */  jal        diPrintAt
     /* 6347C 8006287C AFB20014 */   sw        $s2, 0x14($sp)
     /* 63480 80062880 02202025 */  or         $a0, $s1, $zero
     /* 63484 80062884 27A50054 */  addiu      $a1, $sp, 0x54
@@ -632,13 +633,13 @@ glabel diShowStackTrace
     /* 634A4 800628A4 AECF0000 */  sw         $t7, 0x0($s6)
     /* 634A8 800628A8 24C6B5AC */  addiu      $a2, $a2, %lo(D_8009B5AC)
     /* 634AC 800628AC 240400C8 */  addiu      $a0, $zero, 0xC8
-    /* 634B0 800628B0 0C018BCD */  jal        func_80062F34
+    /* 634B0 800628B0 0C018BCD */  jal        diPrintAt
     /* 634B4 800628B4 2405002A */   addiu     $a1, $zero, 0x2A
     /* 634B8 800628B8 3C06800A */  lui        $a2, %hi(D_8009B5B0)
     /* 634BC 800628BC 24C6B5B0 */  addiu      $a2, $a2, %lo(D_8009B5B0)
     /* 634C0 800628C0 240400F0 */  addiu      $a0, $zero, 0xF0
     /* 634C4 800628C4 2405002A */  addiu      $a1, $zero, 0x2A
-    /* 634C8 800628C8 0C018BCD */  jal        func_80062F34
+    /* 634C8 800628C8 0C018BCD */  jal        diPrintAt
     /* 634CC 800628CC 8FA70054 */   lw        $a3, 0x54($sp)
     /* 634D0 800628D0 24190002 */  addiu      $t9, $zero, 0x2
     /* 634D4 800628D4 AED90000 */  sw         $t9, 0x0($s6)
@@ -704,7 +705,7 @@ glabel diShowStackTrace
     /* 635AC 800629AC 02602825 */  or         $a1, $s3, $zero
     /* 635B0 800629B0 02803825 */  or         $a3, $s4, $zero
     /* 635B4 800629B4 AFB10010 */  sw         $s1, 0x10($sp)
-    /* 635B8 800629B8 0C018BCD */  jal        func_80062F34
+    /* 635B8 800629B8 0C018BCD */  jal        diPrintAt
     /* 635BC 800629BC AFB20014 */   sw        $s2, 0x14($sp)
     /* 635C0 800629C0 02202025 */  or         $a0, $s1, $zero
     /* 635C4 800629C4 27A50054 */  addiu      $a1, $sp, 0x54
@@ -718,13 +719,13 @@ glabel diShowStackTrace
     /* 635E4 800629E4 AECD0000 */  sw         $t5, 0x0($s6)
     /* 635E8 800629E8 24C6B5C8 */  addiu      $a2, $a2, %lo(D_8009B5C8)
     /* 635EC 800629EC 240400C8 */  addiu      $a0, $zero, 0xC8
-    /* 635F0 800629F0 0C018BCD */  jal        func_80062F34
+    /* 635F0 800629F0 0C018BCD */  jal        diPrintAt
     /* 635F4 800629F4 02602825 */   or        $a1, $s3, $zero
     /* 635F8 800629F8 3C06800A */  lui        $a2, %hi(D_8009B5CC)
     /* 635FC 800629FC 24C6B5CC */  addiu      $a2, $a2, %lo(D_8009B5CC)
     /* 63600 80062A00 240400F0 */  addiu      $a0, $zero, 0xF0
     /* 63604 80062A04 02602825 */  or         $a1, $s3, $zero
-    /* 63608 80062A08 0C018BCD */  jal        func_80062F34
+    /* 63608 80062A08 0C018BCD */  jal        diPrintAt
     /* 6360C 80062A0C 8FA70054 */   lw        $a3, 0x54($sp)
     /* 63610 80062A10 240E0002 */  addiu      $t6, $zero, 0x2
     /* 63614 80062A14 AECE0000 */  sw         $t6, 0x0($s6)
@@ -748,7 +749,7 @@ glabel diShowStackTrace
     /* 63648 80062A48 3C10800C */  lui        $s0, %hi(D_800BFE10)
     /* 6364C 80062A4C 2610FE10 */  addiu      $s0, $s0, %lo(D_800BFE10)
   .L80062A50:
-    /* 63650 80062A50 0C018AFF */  jal        func_80062BFC
+    /* 63650 80062A50 0C018AFF */  jal        diReadJoy
     /* 63654 80062A54 00000000 */   nop
     /* 63658 80062A58 96090000 */  lhu        $t1, 0x0($s0)
     /* 6365C 80062A5C 1120FFFC */  beqz       $t1, .L80062A50
@@ -793,7 +794,7 @@ glabel diShowFpuInfo
     /* 636E8 80062AE8 AC3837F0 */  sw         $t8, %lo(D_800937F0)($at)
     /* 636EC 80062AEC 24C6B5D4 */  addiu      $a2, $a2, %lo(D_8009B5D4)
     /* 636F0 80062AF0 240400F4 */  addiu      $a0, $zero, 0xF4
-    /* 636F4 80062AF4 0C018BCD */  jal        func_80062F34
+    /* 636F4 80062AF4 0C018BCD */  jal        diPrintAt
     /* 636F8 80062AF8 240500D6 */   addiu     $a1, $zero, 0xD6
     /* 636FC 80062AFC 3C018009 */  lui        $at, %hi(D_800937F0)
     /* 63700 80062B00 AC2037F0 */  sw         $zero, %lo(D_800937F0)($at)
@@ -801,7 +802,7 @@ glabel diShowFpuInfo
     /* 63708 80062B08 24C6B5E0 */  addiu      $a2, $a2, %lo(D_8009B5E0)
     /* 6370C 80062B0C 8E070014 */  lw         $a3, 0x14($s0)
     /* 63710 80062B10 24040010 */  addiu      $a0, $zero, 0x10
-    /* 63714 80062B14 0C018BCD */  jal        func_80062F34
+    /* 63714 80062B14 0C018BCD */  jal        diPrintAt
     /* 63718 80062B18 24050018 */   addiu     $a1, $zero, 0x18
     /* 6371C 80062B1C 24190003 */  addiu      $t9, $zero, 0x3
     /* 63720 80062B20 3C018009 */  lui        $at, %hi(D_800937F0)
@@ -812,7 +813,7 @@ glabel diShowFpuInfo
     /* 63734 80062B34 24C6B5F4 */  addiu      $a2, $a2, %lo(D_8009B5F4)
     /* 63738 80062B38 AFA2002C */  sw         $v0, 0x2C($sp)
     /* 6373C 80062B3C 24040010 */  addiu      $a0, $zero, 0x10
-    /* 63740 80062B40 0C018BCD */  jal        func_80062F34
+    /* 63740 80062B40 0C018BCD */  jal        diPrintAt
     /* 63744 80062B44 24050022 */   addiu     $a1, $zero, 0x22
     /* 63748 80062B48 8FA2002C */  lw         $v0, 0x2C($sp)
     /* 6374C 80062B4C 3C108009 */  lui        $s0, %hi(D_800937F0)
@@ -821,25 +822,25 @@ glabel diShowFpuInfo
     /* 63758 80062B58 24E736C8 */  addiu      $a3, $a3, %lo(D_800936C8)
     /* 6375C 80062B5C 24040010 */  addiu      $a0, $zero, 0x10
     /* 63760 80062B60 24050028 */  addiu      $a1, $zero, 0x28
-    /* 63764 80062B64 0C018BF0 */  jal        func_80062FC0
+    /* 63764 80062B64 0C018BF0 */  jal        diPrintFlags
     /* 63768 80062B68 8C46010C */   lw        $a2, 0x10C($v0)
     /* 6376C 80062B6C 24080002 */  addiu      $t0, $zero, 0x2
     /* 63770 80062B70 3C06800A */  lui        $a2, %hi(D_8009B604)
     /* 63774 80062B74 AE080000 */  sw         $t0, 0x0($s0)
     /* 63778 80062B78 24C6B604 */  addiu      $a2, $a2, %lo(D_8009B604)
     /* 6377C 80062B7C 24040010 */  addiu      $a0, $zero, 0x10
-    /* 63780 80062B80 0C018BCD */  jal        func_80062F34
+    /* 63780 80062B80 0C018BCD */  jal        diPrintAt
     /* 63784 80062B84 24050032 */   addiu     $a1, $zero, 0x32
     /* 63788 80062B88 3C06800A */  lui        $a2, %hi(D_8009B620)
     /* 6378C 80062B8C AE000000 */  sw         $zero, 0x0($s0)
     /* 63790 80062B90 24C6B620 */  addiu      $a2, $a2, %lo(D_8009B620)
     /* 63794 80062B94 24040050 */  addiu      $a0, $zero, 0x50
-    /* 63798 80062B98 0C018BCD */  jal        func_80062F34
+    /* 63798 80062B98 0C018BCD */  jal        diPrintAt
     /* 6379C 80062B9C 240500DC */   addiu     $a1, $zero, 0xDC
     /* 637A0 80062BA0 3C10800C */  lui        $s0, %hi(D_800BFE10)
     /* 637A4 80062BA4 2610FE10 */  addiu      $s0, $s0, %lo(D_800BFE10)
   .L80062BA8:
-    /* 637A8 80062BA8 0C018AFF */  jal        func_80062BFC
+    /* 637A8 80062BA8 0C018AFF */  jal        diReadJoy
     /* 637AC 80062BAC 00000000 */   nop
     /* 637B0 80062BB0 96090000 */  lhu        $t1, 0x0($s0)
     /* 637B4 80062BB4 1120FFFC */  beqz       $t1, .L80062BA8
@@ -862,7 +863,8 @@ glabel diShowFpuInfo
     /* 637F8 80062BF8 27BD0038 */   addiu     $sp, $sp, 0x38
 endlabel diShowFpuInfo
 
-glabel func_80062BFC
+/* Reads the controller while a crash screen is shown. */
+glabel diReadJoy
     /* 637FC 80062BFC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 63800 80062C00 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 63804 80062C04 3C04800C */  lui        $a0, %hi(D_800BFDE0)
@@ -910,9 +912,10 @@ glabel func_80062BFC
     /* 638AC 80062CAC 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 638B0 80062CB0 03E00008 */  jr         $ra
     /* 638B4 80062CB4 00000000 */   nop
-endlabel func_80062BFC
+endlabel diReadJoy
 
-glabel func_80062CB8
+/* Prepares the crash screen by video mode and clears it. */
+glabel diScreenInit
     /* 638B8 80062CB8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 638BC 80062CBC AFBF001C */  sw         $ra, 0x1C($sp)
     /* 638C0 80062CC0 AFB10018 */  sw         $s1, 0x18($sp)
@@ -948,16 +951,17 @@ glabel func_80062CB8
     /* 6392C 80062D2C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 63930 80062D30 03E00008 */  jr         $ra
     /* 63934 80062D34 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_80062CB8
+endlabel diScreenInit
 
-glabel func_80062D38
+/* Draws a letter of the crash screen into the picture buffer. */
+glabel diDrawChar
     /* 63938 80062D38 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 6393C 80062D3C AFB00018 */  sw         $s0, 0x18($sp)
     /* 63940 80062D40 00C08025 */  or         $s0, $a2, $zero
     /* 63944 80062D44 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 63948 80062D48 AFA40020 */  sw         $a0, 0x20($sp)
     /* 6394C 80062D4C AFA50024 */  sw         $a1, 0x24($sp)
-    /* 63950 80062D50 0C0175B2 */  jal        func_8005D6C8
+    /* 63950 80062D50 0C0175B2 */  jal        viGetSize
     /* 63954 80062D54 00000000 */   nop
     /* 63958 80062D58 8FAE0024 */  lw         $t6, 0x24($sp)
     /* 6395C 80062D5C 304BFFFF */  andi       $t3, $v0, 0xFFFF
@@ -1021,9 +1025,10 @@ glabel func_80062D38
     /* 63A2C 80062E2C 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 63A30 80062E30 03E00008 */  jr         $ra
     /* 63A34 80062E34 00000000 */   nop
-endlabel func_80062D38
+endlabel diDrawChar
 
-glabel func_80062E38
+/* Draws a text on the crash screen, with tab and line feed. */
+glabel diDrawText
     /* 63A38 80062E38 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 63A3C 80062E3C AFB20020 */  sw         $s2, 0x20($sp)
     /* 63A40 80062E40 AFB1001C */  sw         $s1, 0x1C($sp)
@@ -1073,7 +1078,7 @@ glabel func_80062E38
     /* 63AE0 80062EE0 02402825 */  or         $a1, $s2, $zero
     /* 63AE4 80062EE4 00007812 */  mflo       $t7
     /* 63AE8 80062EE8 02AF3021 */  addu       $a2, $s5, $t7
-    /* 63AEC 80062EEC 0C018B4E */  jal        func_80062D38
+    /* 63AEC 80062EEC 0C018B4E */  jal        diDrawChar
     /* 63AF0 80062EF0 24C6FF5B */   addiu     $a2, $a2, -0xA5
     /* 63AF4 80062EF4 26100008 */  addiu      $s0, $s0, 0x8
   .L80062EF8:
@@ -1094,9 +1099,10 @@ glabel func_80062E38
     /* 63B28 80062F28 8FB60030 */  lw         $s6, 0x30($sp)
     /* 63B2C 80062F2C 03E00008 */  jr         $ra
     /* 63B30 80062F30 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80062E38
+endlabel diDrawText
 
-glabel func_80062F34
+/* Formatted text at a position of the crash screen. */
+glabel diPrintAt
     /* 63B34 80062F34 27BDFEE0 */  addiu      $sp, $sp, -0x120
     /* 63B38 80062F38 AFA7012C */  sw         $a3, 0x12C($sp)
     /* 63B3C 80062F3C 00A03825 */  or         $a3, $a1, $zero
@@ -1107,7 +1113,7 @@ glabel func_80062F34
     /* 63B50 80062F50 27A4001C */  addiu      $a0, $sp, 0x1C
     /* 63B54 80062F54 8FA50128 */  lw         $a1, 0x128($sp)
     /* 63B58 80062F58 27A6012C */  addiu      $a2, $sp, 0x12C
-    /* 63B5C 80062F5C 0C017DC3 */  jal        func_8005F70C
+    /* 63B5C 80062F5C 0C017DC3 */  jal        vsprintf
     /* 63B60 80062F60 AFA70124 */   sw        $a3, 0x124($sp)
     /* 63B64 80062F64 3C028009 */  lui        $v0, %hi(D_800937F4)
     /* 63B68 80062F68 8C4237F4 */  lw         $v0, %lo(D_800937F4)($v0)
@@ -1128,16 +1134,17 @@ glabel func_80062F34
     /* 63BA0 80062FA0 01C03825 */  or         $a3, $t6, $zero
   .L80062FA4:
     /* 63BA4 80062FA4 00E02825 */  or         $a1, $a3, $zero
-    /* 63BA8 80062FA8 0C018B8E */  jal        func_80062E38
+    /* 63BA8 80062FA8 0C018B8E */  jal        diDrawText
     /* 63BAC 80062FAC 27A6001C */   addiu     $a2, $sp, 0x1C
   .L80062FB0:
     /* 63BB0 80062FB0 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 63BB4 80062FB4 27BD0120 */  addiu      $sp, $sp, 0x120
     /* 63BB8 80062FB8 03E00008 */  jr         $ra
     /* 63BBC 80062FBC 00000000 */   nop
-endlabel func_80062F34
+endlabel diPrintAt
 
-glabel func_80062FC0
+/* Prints the names of the bits that are set in a register. */
+glabel diPrintFlags
     /* 63BC0 80062FC0 27BDFEC0 */  addiu      $sp, $sp, -0x140
     /* 63BC4 80062FC4 AFB50028 */  sw         $s5, 0x28($sp)
     /* 63BC8 80062FC8 AFB10018 */  sw         $s1, 0x18($sp)
@@ -1201,7 +1208,7 @@ glabel func_80062FC0
     /* 63C9C 8006309C 02202025 */   or        $a0, $s1, $zero
     /* 63CA0 800630A0 8FA40140 */  lw         $a0, 0x140($sp)
     /* 63CA4 800630A4 8FA50144 */  lw         $a1, 0x144($sp)
-    /* 63CA8 800630A8 0C018BCD */  jal        func_80062F34
+    /* 63CA8 800630A8 0C018BCD */  jal        diPrintAt
     /* 63CAC 800630AC 02203025 */   or        $a2, $s1, $zero
     /* 63CB0 800630B0 8FBF002C */  lw         $ra, 0x2C($sp)
     /* 63CB4 800630B4 8FB00014 */  lw         $s0, 0x14($sp)
@@ -1212,12 +1219,12 @@ glabel func_80062FC0
     /* 63CC8 800630C8 8FB50028 */  lw         $s5, 0x28($sp)
     /* 63CCC 800630CC 03E00008 */  jr         $ra
     /* 63CD0 800630D0 27BD0140 */   addiu     $sp, $sp, 0x140
-endlabel func_80062FC0
+endlabel diPrintFlags
 
 glabel func_800630D4
     /* 63CD4 800630D4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 63CD8 800630D8 AFBF0014 */  sw         $ra, 0x14($sp)
-    /* 63CDC 800630DC 0C0175B2 */  jal        func_8005D6C8
+    /* 63CDC 800630DC 0C0175B2 */  jal        viGetSize
     /* 63CE0 800630E0 00000000 */   nop
     /* 63CE4 800630E4 00027C02 */  srl        $t7, $v0, 16
     /* 63CE8 800630E8 31F8FFFF */  andi       $t8, $t7, 0xFFFF
@@ -1241,7 +1248,8 @@ glabel func_800630D4
     /* 63D28 80063128 00000000 */   nop
 endlabel func_800630D4
 
-glabel func_8006312C
+/* Keeps the last ten steps (kind and address) for the crash screen. */
+glabel diRecordStep
     /* 63D2C 8006312C 3C068009 */  lui        $a2, %hi(D_80093808)
     /* 63D30 80063130 24C63808 */  addiu      $a2, $a2, %lo(D_80093808)
     /* 63D34 80063134 90CE0000 */  lbu        $t6, 0x0($a2)
@@ -1291,7 +1299,7 @@ glabel func_8006312C
     /* 63DD4 800631D4 ADA50000 */  sw         $a1, 0x0($t5)
     /* 63DD8 800631D8 03E00008 */  jr         $ra
     /* 63DDC 800631DC 00000000 */   nop
-endlabel func_8006312C
+endlabel diRecordStep
 
 glabel func_800631E0
     /* 63DE0 800631E0 3C038009 */  lui        $v1, %hi(D_80093804)

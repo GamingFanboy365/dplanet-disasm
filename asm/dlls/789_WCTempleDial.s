@@ -15,14 +15,14 @@ dll_export WCTempleDial_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import D_8008C958, 0x14
 got_import gDLL_amsfx, 0x18
-got_import func_80014670, 0x1C
-got_import func_80035000, 0x20
-got_import func_8004454C, 0x24
-got_import func_80044BB0, 0x28
-got_import func_8004A284, 0x2C
+got_import bitTableSet, 0x1C
+got_import objDrawModel, 0x20
+got_import trackFindBlock, 0x24
+got_import trackGetBlockByIndex, 0x28
+got_import blockFindShapeByTag, 0x2C
 got_import func_8004A2CC, 0x30
 dll_gp_relocs
     .word WCTempleDial_setup
@@ -97,7 +97,7 @@ glabel WCTempleDial_setup
 /* 00CC */ sw     $a1, 0x34($sp)
 .LD0:
 /* 00D0 */ lw     $t5, 0x10($s2)
-/* 00D4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00D4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00D8 */ addu   $t6, $t5, $s1
 /* 00DC */ jalr   $t9
 /* 00E0 */ lh     $a0, 0x0($t6)
@@ -112,7 +112,7 @@ glabel WCTempleDial_setup
 /* 0100 */ addiu  $s0, $s0, 0x1
 /* 0104 */ bne    $s0, $s3, .LD0
 /* 0108 */ addiu  $s1, $s1, 0x2
-/* 010C */ lw     $t9, GOT_func_800147EC($gp)
+/* 010C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0110 */ lw     $t1, 0x34($sp)
 /* 0114 */ jalr   $t9
 /* 0118 */ lh     $a0, 0x1E($t1)
@@ -225,7 +225,7 @@ glabel WCTempleDial_control
 /* 02A0 */ bnel   $t3, $zero, .L3E8
 /* 02A4 */ addiu  $s0, $s0, 0x1
 /* 02A8 */ lw     $t4, 0x10($s1)
-/* 02AC */ lw     $t9, GOT_func_800147EC($gp)
+/* 02AC */ lw     $t9, GOT_bitTableGet($gp)
 /* 02B0 */ sll    $t5, $s0, 1
 /* 02B4 */ addu   $t6, $t4, $t5
 /* 02B8 */ jalr   $t9
@@ -254,7 +254,7 @@ glabel WCTempleDial_control
 /* 0308 */ addiu  $s2, $zero, 0x6
 .L30C:
 /* 030C */ lw     $t0, 0x10($s1)
-/* 0310 */ lw     $t9, GOT_func_80014670($gp)
+/* 0310 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0314 */ or     $a1, $zero, $zero
 /* 0318 */ addu   $t1, $t0, $s0
 /* 031C */ jalr   $t9
@@ -326,7 +326,7 @@ glabel WCTempleDial_control
 /* 0410 */ lw     $gp, 0x40($sp)
 /* 0414 */ bnel   $t2, $at, .L444
 /* 0418 */ lw     $ra, 0x44($sp)
-/* 041C */ lw     $t9, GOT_func_80014670($gp)
+/* 041C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0420 */ lw     $t3, 0x4C($sp)
 /* 0424 */ addiu  $a1, $zero, 0x1
 /* 0428 */ jalr   $t9
@@ -366,7 +366,7 @@ glabel WCTempleDial_print
 /* 0490 */ lui    $at, 0x3F80
 /* 0494 */ beql   $t6, $zero, .L4B8
 /* 0498 */ lw     $ra, 0x24($sp)
-/* 049C */ lw     $t9, GOT_func_80035000($gp)
+/* 049C */ lw     $t9, GOT_objDrawModel($gp)
 /* 04A0 */ mtc1   $at, $f18
 /* 04A4 */ sw     $t7, 0x10($sp)
 /* 04A8 */ jalr   $t9
@@ -425,14 +425,14 @@ glabel WCTempleDial_func_51C
 /* 0548 */ sw     $s1, 0x1C($sp)
 /* 054C */ sw     $s0, 0x18($sp)
 /* 0550 */ sw     $a1, 0x3C($sp)
-/* 0554 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0554 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0558 */ lwc1   $f12, 0xC($a0)
 /* 055C */ lwc1   $f14, 0x10($a0)
 /* 0560 */ jalr   $t9
 /* 0564 */ lw     $a2, 0x14($a0)
 /* 0568 */ lw     $gp, 0x30($sp)
 /* 056C */ or     $a0, $v0, $zero
-/* 0570 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0570 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0574 */ jalr   $t9
 /* 0578 */ nop
 /* 057C */ lw     $gp, 0x30($sp)
@@ -442,7 +442,7 @@ glabel WCTempleDial_func_51C
 /* 058C */ addiu  $s4, $zero, 0x4
 /* 0590 */ addiu  $s3, $zero, 0x100
 .L594:
-/* 0594 */ lw     $t9, GOT_func_8004A284($gp)
+/* 0594 */ lw     $t9, GOT_blockFindShapeByTag($gp)
 /* 0598 */ or     $a0, $s2, $zero
 /* 059C */ or     $a1, $s0, $zero
 /* 05A0 */ jalr   $t9

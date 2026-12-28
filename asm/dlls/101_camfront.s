@@ -1,14 +1,14 @@
-# DLL 101 (id 0x65): unk
+# DLL 101 (id 0x65): camfront (camera mode: stands in front of the player)
 # text 0x320, rodata 0x0, data 0x0, bss 0x10
 .include "dll.inc"
 
 dll_header 4, 1, 0
-dll_ctor   dll101_ctor
-dll_dtor   dll101_dtor
-dll_export dll101_func_18  # 0
-dll_export dll101_func_17C  # 1
-dll_export dll101_func_2C4  # 2
-dll_export dll101_func_304  # 3
+dll_ctor   camfront_ctor
+dll_dtor   camfront_dtor
+dll_export camFrontStart  # 0
+dll_export camFrontUpdate  # 1
+dll_export camFrontEnd  # 2
+dll_export camfront_func_304  # 3
 dll_header_end
 
 dll_got
@@ -19,26 +19,27 @@ got_import sinCosF_B, 0x1C
 got_import sqrtf, 0x20
 got_import mmFree, 0x24
 dll_gp_relocs
-    .word dll101_func_18
-    .word dll101_func_17C
-    .word dll101_func_2C4
+    .word camFrontStart
+    .word camFrontUpdate
+    .word camFrontEnd
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel dll101_ctor
+glabel camfront_ctor
 /* 0000 */ sw     $a0, 0x0($sp)
 /* 0004 */ jr     $ra
 /* 0008 */ nop
 
-glabel dll101_dtor
+glabel camfront_dtor
 /* 000C */ sw     $a0, 0x0($sp)
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Keeps a place and a distance.
 # export 0
-glabel dll101_func_18
+glabel camFrontStart
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -133,8 +134,9 @@ glabel dll101_func_18
 /* 0174 */ jr     $ra
 /* 0178 */ addiu  $sp, $sp, 0x48
 
+# Per frame: stands before the player and looks at him.
 # export 1
-glabel dll101_func_17C
+glabel camFrontUpdate
 /* 017C */ lui    $gp, 0x0
 /* 0180 */ ori    $gp, $gp, 0x0
 /* 0184 */ nop
@@ -219,8 +221,9 @@ glabel dll101_func_17C
 /* 02BC */ jr     $ra
 /* 02C0 */ addiu  $sp, $sp, 0x38
 
+# Frees the record.
 # export 2
-glabel dll101_func_2C4
+glabel camFrontEnd
 /* 02C4 */ lui    $gp, 0x0
 /* 02C8 */ ori    $gp, $gp, 0x0
 /* 02CC */ nop
@@ -239,7 +242,7 @@ glabel dll101_func_2C4
 /* 0300 */ nop
 
 # export 3
-glabel dll101_func_304
+glabel camfront_func_304
 /* 0304 */ sw     $a0, 0x0($sp)
 /* 0308 */ sw     $a1, 0x4($sp)
 /* 030C */ jr     $ra

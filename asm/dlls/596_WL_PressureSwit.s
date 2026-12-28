@@ -15,15 +15,15 @@ dll_export WL_PressureSwit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
-got_import func_8001621C, 0x18
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
+got_import vec3fDistance, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_gameplay, 0x20
 got_import func_8002394C, 0x24
-got_import func_80014670, 0x28
+got_import bitTableSet, 0x28
 got_import D_8008C958, 0x2C
-got_import func_80035000, 0x30
+got_import objDrawModel, 0x30
 dll_gp_relocs
     .word WL_PressureSwit_setup
     .word WL_PressureSwit_control
@@ -62,7 +62,7 @@ glabel WL_PressureSwit_setup
 /* 004C */ lb     $t7, 0x18($a1)
 /* 0050 */ sll    $t8, $t7, 8
 /* 0054 */ sh     $t8, 0x0($a2)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ lh     $a0, 0x1C($a1)
 /* 0060 */ sw     $a2, 0x28($sp)
 /* 0064 */ sw     $a1, 0x2C($sp)
@@ -98,13 +98,13 @@ glabel WL_PressureSwit_control
 /* 00CC */ sw     $ra, 0x34($sp)
 /* 00D0 */ sw     $gp, 0x30($sp)
 /* 00D4 */ sw     $s1, 0x2C($sp)
-/* 00D8 */ lw     $t9, GOT_func_80023914($gp)
+/* 00D8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x30($sp)
 /* 00E8 */ lw     $t6, 0x4C($s0)
 /* 00EC */ addiu  $a0, $s0, 0x18
-/* 00F0 */ lw     $t9, GOT_func_8001621C($gp)
+/* 00F0 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00F4 */ sw     $t6, 0x4C($sp)
 /* 00F8 */ lw     $s1, 0xB8($s0)
 /* 00FC */ sb     $zero, 0x46($sp)
@@ -211,7 +211,7 @@ glabel WL_PressureSwit_control
 /* 0274 */ nop
 /* 0278 */ beqz   $v0, .L2B8
 /* 027C */ lw     $gp, 0x30($sp)
-/* 0280 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0280 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0284 */ lw     $a0, 0x3C($sp)
 /* 0288 */ addiu  $a1, $v0, 0x18
 /* 028C */ jalr   $t9
@@ -259,7 +259,7 @@ glabel WL_PressureSwit_control
 /* 0330 */ nop
 /* 0334 */ bc1f   .L358
 /* 0338 */ nop
-/* 033C */ lw     $t9, GOT_func_80014670($gp)
+/* 033C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0340 */ addiu  $a0, $zero, 0x905
 /* 0344 */ addiu  $a1, $zero, 0x1
 /* 0348 */ jalr   $t9
@@ -267,13 +267,13 @@ glabel WL_PressureSwit_control
 /* 0350 */ b      .L3BC
 /* 0354 */ lw     $gp, 0x30($sp)
 .L358:
-/* 0358 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0358 */ lw     $t9, GOT_bitTableGet($gp)
 /* 035C */ addiu  $a0, $zero, 0x905
 /* 0360 */ jalr   $t9
 /* 0364 */ nop
 /* 0368 */ beqz   $v0, .L3BC
 /* 036C */ lw     $gp, 0x30($sp)
-/* 0370 */ lw     $t9, GOT_func_80014670($gp)
+/* 0370 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0374 */ addiu  $a0, $zero, 0x905
 /* 0378 */ or     $a1, $zero, $zero
 /* 037C */ jalr   $t9
@@ -281,13 +281,13 @@ glabel WL_PressureSwit_control
 /* 0384 */ b      .L3BC
 /* 0388 */ lw     $gp, 0x30($sp)
 .L38C:
-/* 038C */ lw     $t9, GOT_func_800147EC($gp)
+/* 038C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0390 */ addiu  $a0, $zero, 0x905
 /* 0394 */ jalr   $t9
 /* 0398 */ nop
 /* 039C */ beqz   $v0, .L3BC
 /* 03A0 */ lw     $gp, 0x30($sp)
-/* 03A4 */ lw     $t9, GOT_func_80014670($gp)
+/* 03A4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03A8 */ addiu  $a0, $zero, 0x905
 /* 03AC */ or     $a1, $zero, $zero
 /* 03B0 */ jalr   $t9
@@ -324,7 +324,7 @@ glabel WL_PressureSwit_control
 /* 0424 */ nop
 /* 0428 */ swc1   $f0, 0x10($s0)
 .L42C:
-/* 042C */ lw     $t9, GOT_func_80014670($gp)
+/* 042C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0430 */ lh     $a0, 0x1C($v1)
 /* 0434 */ sb     $v0, 0x47($sp)
 /* 0438 */ jalr   $t9
@@ -345,7 +345,7 @@ glabel WL_PressureSwit_control
 /* 0470 */ bc1f   .L49C
 /* 0474 */ nop
 /* 0478 */ swc1   $f0, 0x10($s0)
-/* 047C */ lw     $t9, GOT_func_80014670($gp)
+/* 047C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0480 */ lh     $a0, 0x1C($v1)
 /* 0484 */ sb     $v0, 0x47($sp)
 /* 0488 */ jalr   $t9
@@ -376,7 +376,7 @@ glabel WL_PressureSwit_control
 /* 04E4 */ addiu  $v0, $zero, 0x1
 .L4E8:
 /* 04E8 */ lw     $t7, 0x4C($sp)
-/* 04EC */ lw     $t9, GOT_func_80014670($gp)
+/* 04EC */ lw     $t9, GOT_bitTableSet($gp)
 /* 04F0 */ or     $a1, $zero, $zero
 /* 04F4 */ lh     $a0, 0x1C($t7)
 /* 04F8 */ jalr   $t9
@@ -443,7 +443,7 @@ glabel WL_PressureSwit_print
 /* 05C4 */ lui    $at, 0x3F80
 /* 05C8 */ beql   $t6, $zero, .L5EC
 /* 05CC */ lw     $ra, 0x24($sp)
-/* 05D0 */ lw     $t9, GOT_func_80035000($gp)
+/* 05D0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05D4 */ mtc1   $at, $f18
 /* 05D8 */ sw     $t7, 0x10($sp)
 /* 05DC */ jalr   $t9

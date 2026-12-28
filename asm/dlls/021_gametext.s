@@ -7,17 +7,17 @@ dll_ctor   gametext_ctor
 dll_dtor   gametext_dtor
 dll_export gametext_func_160  # 0
 dll_export gametext_func_17C  # 1
-dll_export gametext_func_198  # 2
-dll_export gametext_func_224  # 3
-dll_export gametext_func_240  # 4
-dll_export gametext_func_420  # 5
+dll_export gametextSetLanguage  # 2
+dll_export gametextGetLanguage  # 3
+dll_export gametextLoad  # 4
+dll_export gametextLoadLine  # 5
 dll_header_end
 
 dll_got
 got_import mmAlloc, 0x10
-got_import func_800126E0, 0x14
+got_import queueReadFilePart, 0x14
 got_import mmFree, 0x18
-got_func   gametext_func_198, 0x1C
+got_func   gametextSetLanguage, 0x1C
 got_import strlen, 0x20
 got_import bcopy, 0x24
 dll_gp_relocs
@@ -25,10 +25,10 @@ dll_gp_relocs
     .word gametext_dtor
     .word gametext_func_160
     .word gametext_func_17C
-    .word gametext_func_198
-    .word gametext_func_224
-    .word gametext_func_240
-    .word gametext_func_420
+    .word gametextSetLanguage
+    .word gametextGetLanguage
+    .word gametextLoad
+    .word gametextLoadLine
 dll_data_relocs
 dll_got_end
 
@@ -50,7 +50,7 @@ glabel gametext_ctor
 /* 0030 */ lw     $gp, 0x18($sp)
 /* 0034 */ sw     $v0, 0x24($sp)
 /* 0038 */ or     $a0, $v0, $zero
-/* 003C */ lw     $t9, GOT_func_800126E0($gp)
+/* 003C */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0040 */ addiu  $a1, $zero, 0x14
 /* 0044 */ or     $a2, $zero, $zero
 /* 0048 */ jalr   $t9
@@ -94,7 +94,7 @@ glabel gametext_ctor
 /* 00E0 */ addu   $t2, $a1, $v0
 /* 00E4 */ addiu  $t3, $t2, 0x4
 /* 00E8 */ sll    $t4, $a1, 2
-/* 00EC */ lw     $t9, GOT_gametext_func_198($gp)
+/* 00EC */ lw     $t9, GOT_gametextSetLanguage($gp)
 /* 00F0 */ subu   $t4, $t4, $a1
 /* 00F4 */ sw     $t3, %lo(bss_14)($at)
 /* 00F8 */ lw     $at, GOT_bss($gp)
@@ -146,8 +146,9 @@ glabel gametext_func_17C
 /* 0190 */ jr     $ra
 /* 0194 */ nop
 
+# Loads the table of the language from GAMETEXT.tab.
 # export 2
-glabel gametext_func_198
+glabel gametextSetLanguage
 /* 0198 */ lui    $gp, 0x0
 /* 019C */ ori    $gp, $gp, 0x0
 /* 01A0 */ nop
@@ -168,7 +169,7 @@ glabel gametext_func_198
 /* 01DC */ beql   $t6, $t7, .L218
 /* 01E0 */ lw     $ra, 0x1C($sp)
 /* 01E4 */ sb     $t8, 0x0($v0)
-/* 01E8 */ lw     $t9, GOT_func_800126E0($gp)
+/* 01E8 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 01EC */ lw     $a0, GOT_bss($gp)
 /* 01F0 */ addiu  $a1, $zero, 0x14
 /* 01F4 */ jalr   $t9
@@ -185,8 +186,9 @@ glabel gametext_func_198
 /* 021C */ jr     $ra
 /* 0220 */ nop
 
+# Number of the language in use.
 # export 3
-glabel gametext_func_224
+glabel gametextGetLanguage
 /* 0224 */ lui    $gp, 0x0
 /* 0228 */ ori    $gp, $gp, 0x0
 /* 022C */ nop
@@ -195,8 +197,9 @@ glabel gametext_func_224
 /* 0238 */ jr     $ra
 /* 023C */ nop
 
+# Loads all lines of a text and makes a table of their addresses.
 # export 4
-glabel gametext_func_240
+glabel gametextLoad
 /* 0240 */ lui    $gp, 0x0
 /* 0244 */ ori    $gp, $gp, 0x0
 /* 0248 */ nop
@@ -270,7 +273,7 @@ glabel gametext_func_240
 /* 0354 */ lhu    $a3, 0x0($t7)
 /* 0358 */ sll    $t9, $t4, 1
 /* 035C */ addu   $a2, $t9, $t5
-/* 0360 */ lw     $t9, GOT_func_800126E0($gp)
+/* 0360 */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 0364 */ lw     $a0, 0x4($v0)
 /* 0368 */ sw     $v0, 0x3C($sp)
 /* 036C */ jalr   $t9
@@ -323,8 +326,9 @@ glabel gametext_func_240
 /* 0418 */ jr     $ra
 /* 041C */ nop
 
+# Loads one line of a text into its own memory.
 # export 5
-glabel gametext_func_420
+glabel gametextLoadLine
 /* 0420 */ lui    $gp, 0x0
 /* 0424 */ ori    $gp, $gp, 0x0
 /* 0428 */ nop
@@ -356,7 +360,7 @@ glabel gametext_func_420
 /* 0490 */ addiu  $a1, $zero, 0x13
 /* 0494 */ addu   $t0, $t9, $v1
 /* 0498 */ lhu    $a2, 0x0($t0)
-/* 049C */ lw     $t9, GOT_func_800126E0($gp)
+/* 049C */ lw     $t9, GOT_queueReadFilePart($gp)
 /* 04A0 */ addu   $t3, $t2, $v1
 /* 04A4 */ sll    $t1, $a2, 1
 /* 04A8 */ or     $a2, $t1, $zero

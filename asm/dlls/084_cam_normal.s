@@ -5,15 +5,15 @@
 dll_header 9, 1, 1
 dll_ctor   cam_normal_ctor
 dll_dtor   cam_normal_dtor
-dll_export cam_normal_func_A8  # 0
-dll_export cam_normal_func_860  # 1
-dll_export cam_normal_func_B70  # 2
-dll_export cam_normal_func_BD4  # 3
-dll_export cam_normal_func_ED4  # 4
-dll_export cam_normal_func_11F0  # 5
-dll_export cam_normal_func_12E8  # 6
-dll_export cam_normal_func_19E8  # 7
-dll_export cam_normal_func_1A58  # 8
+dll_export camNormalStart  # 0
+dll_export camNormalUpdate  # 1
+dll_export camNormalEnd  # 2
+dll_export camNormalSetValues  # 3
+dll_export camNormalKeepDistance  # 4
+dll_export camNormalAimPitch  # 5
+dll_export camNormalKeepHeight  # 6
+dll_export camNormalGetValues  # 7
+dll_export camNormalCollide  # 8
 dll_header_end
 
 dll_got
@@ -25,45 +25,45 @@ got_import sinCosF_B, 0x20
 got_import gDLL_camcontrol, 0x24
 got_import arctan2f, 0x28
 got_import D_8008C958, 0x2C
-got_func   cam_normal_func_ED4, 0x30
-got_func   cam_normal_func_1A58, 0x34
-got_func   cam_normal_func_12E8, 0x38
-got_func   cam_normal_func_11F0, 0x3C
+got_func   camNormalKeepDistance, 0x30
+got_func   camNormalCollide, 0x34
+got_func   camNormalKeepHeight, 0x38
+got_func   camNormalAimPitch, 0x3C
 got_import sqrtf, 0x40
 got_import mtxfFromInverseTransform, 0x44
 got_import mtxfTransformPoint, 0x48
 got_import D_8008C950, 0x4C
-got_import func_80053438, 0x50
-got_import func_80053750, 0x54
-got_import func_8005509C, 0x58
-got_import func_80057F1C, 0x5C
-got_import func_80004C5C, 0x60
-got_import func_80007EE0, 0x64
-got_import func_80008048, 0x68
-got_import func_8000896C, 0x6C
-got_import func_80007E2C, 0x70
-got_import func_80010D50, 0x74
-got_import func_800147EC, 0x78
+got_import geomBoxOfSpheres, 0x50
+got_import hitTrackCollect, 0x54
+got_import hitTrackMoveSpheres, 0x58
+got_import hitTrackGetHeights, 0x5C
+got_import curveEvalHermite, 0x60
+got_import voxWorldToCell, 0x64
+got_import voxLineOfSight, 0x68
+got_import voxCircleSearch, 0x6C
+got_import voxCellToWorld, 0x70
+got_import joyGetPressed, 0x74
+got_import bitTableGet, 0x78
 dll_gp_relocs
     .word cam_normal_ctor
     .word cam_normal_dtor
-    .word cam_normal_func_A8
-    .word cam_normal_func_860
-    .word cam_normal_func_B70
-    .word cam_normal_func_BD4
-    .word cam_normal_func_ED4
-    .word cam_normal_func_11F0
-    .word cam_normal_func_12E8
-    .word cam_normal_func_19E8
-    .word cam_normal_func_1A58
-    .word cam_normal_func_1DEC
-    .word cam_normal_func_1FFC
-    .word cam_normal_func_22D0
-    .word cam_normal_func_2388
-    .word cam_normal_func_250C
-    .word cam_normal_func_26E4
-    .word cam_normal_func_29B4
-    .word cam_normal_func_2A5C
+    .word camNormalStart
+    .word camNormalUpdate
+    .word camNormalEnd
+    .word camNormalSetValues
+    .word camNormalKeepDistance
+    .word camNormalAimPitch
+    .word camNormalKeepHeight
+    .word camNormalGetValues
+    .word camNormalCollide
+    .word camNormalBlendValues
+    .word camNormalAvoidWalls
+    .word camNormalAimYaw
+    .word camNormalTurnAside
+    .word camNormalFindHeight
+    .word camNormalCheckButtons
+    .word camNormalRotate
+    .word camNormalPlaceBehind
 dll_data_relocs
 dll_got_end
 
@@ -115,8 +115,9 @@ glabel cam_normal_dtor
 /* 00A0 */ jr     $ra
 /* 00A4 */ nop
 
+# Sets position and values by the way the mode was entered.
 # export 0
-glabel cam_normal_func_A8
+glabel camNormalStart
 /* 00A8 */ lui    $gp, 0x0
 /* 00AC */ ori    $gp, $gp, 0x0
 /* 00B0 */ nop
@@ -329,7 +330,7 @@ glabel cam_normal_func_A8
 /* 03C0 */ lw     $t9, GOT_text($gp)
 /* 03C4 */ or     $a0, $s1, $zero
 /* 03C8 */ or     $a1, $s2, $zero
-/* 03CC */ addiu  $t9, $t9, %lo(cam_normal_func_2A5C)
+/* 03CC */ addiu  $t9, $t9, %lo(camNormalPlaceBehind)
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ lw     $gp, 0x28($sp)
@@ -641,8 +642,9 @@ glabel cam_normal_func_A8
 /* 0858 */ jr     $ra
 /* 085C */ addiu  $sp, $sp, 0x58
 
+# Per frame: distance, walls, height, angles and buttons.
 # export 1
-glabel cam_normal_func_860
+glabel camNormalUpdate
 /* 0860 */ lui    $gp, 0x0
 /* 0864 */ ori    $gp, $gp, 0x0
 /* 0868 */ nop
@@ -737,27 +739,27 @@ glabel cam_normal_func_860
 /* 09B8 */ lw     $t9, GOT_text($gp)
 /* 09BC */ sb     $zero, 0x118($s0)
 /* 09C0 */ or     $a0, $s0, $zero
-/* 09C4 */ addiu  $t9, $t9, %lo(cam_normal_func_1DEC)
+/* 09C4 */ addiu  $t9, $t9, %lo(camNormalBlendValues)
 /* 09C8 */ jalr   $t9
 /* 09CC */ nop
 /* 09D0 */ lw     $gp, 0x28($sp)
 /* 09D4 */ or     $a0, $s0, $zero
 /* 09D8 */ or     $a1, $s1, $zero
-/* 09DC */ lw     $t9, GOT_cam_normal_func_ED4($gp)
+/* 09DC */ lw     $t9, GOT_camNormalKeepDistance($gp)
 /* 09E0 */ jalr   $t9
 /* 09E4 */ nop
 /* 09E8 */ lw     $gp, 0x28($sp)
 /* 09EC */ or     $a0, $s0, $zero
 /* 09F0 */ or     $a1, $s1, $zero
 /* 09F4 */ lw     $t9, GOT_text($gp)
-/* 09F8 */ addiu  $t9, $t9, %lo(cam_normal_func_1FFC)
+/* 09F8 */ addiu  $t9, $t9, %lo(camNormalAvoidWalls)
 /* 09FC */ jalr   $t9
 /* 0A00 */ nop
 /* 0A04 */ lw     $gp, 0x28($sp)
 /* 0A08 */ or     $a0, $s0, $zero
 /* 0A0C */ addiu  $a1, $zero, 0x3
 /* 0A10 */ lw     $v0, GOT_bss($gp)
-/* 0A14 */ lw     $t9, GOT_cam_normal_func_1A58($gp)
+/* 0A14 */ lw     $t9, GOT_camNormalCollide($gp)
 /* 0A18 */ addiu  $a2, $zero, 0x3
 /* 0A1C */ lw     $v0, %lo(bss_0)($v0)
 /* 0A20 */ addiu  $t3, $v0, 0xA4
@@ -772,7 +774,7 @@ glabel cam_normal_func_860
 /* 0A44 */ swc1   $f8, 0xA4($s0)
 /* 0A48 */ swc1   $f10, 0xA8($s0)
 /* 0A4C */ swc1   $f16, 0xAC($s0)
-/* 0A50 */ lw     $t9, GOT_cam_normal_func_12E8($gp)
+/* 0A50 */ lw     $t9, GOT_camNormalKeepHeight($gp)
 /* 0A54 */ lw     $v0, %lo(bss_0)($v0)
 /* 0A58 */ or     $a0, $s0, $zero
 /* 0A5C */ or     $a1, $s1, $zero
@@ -782,7 +784,7 @@ glabel cam_normal_func_860
 /* 0A6C */ lw     $gp, 0x28($sp)
 /* 0A70 */ or     $a0, $s0, $zero
 /* 0A74 */ addiu  $a1, $zero, 0x1
-/* 0A78 */ lw     $t9, GOT_cam_normal_func_1A58($gp)
+/* 0A78 */ lw     $t9, GOT_camNormalCollide($gp)
 /* 0A7C */ addiu  $a2, $zero, 0x5
 /* 0A80 */ or     $a3, $zero, $zero
 /* 0A84 */ jalr   $t9
@@ -809,13 +811,13 @@ glabel cam_normal_func_860
 /* 0AD8 */ lw     $a1, 0x48($sp)
 /* 0ADC */ lw     $t9, GOT_text($gp)
 /* 0AE0 */ lw     $a2, 0x40($sp)
-/* 0AE4 */ addiu  $t9, $t9, %lo(cam_normal_func_22D0)
+/* 0AE4 */ addiu  $t9, $t9, %lo(camNormalAimYaw)
 /* 0AE8 */ jalr   $t9
 /* 0AEC */ nop
 /* 0AF0 */ lw     $gp, 0x28($sp)
 /* 0AF4 */ or     $a0, $s0, $zero
 /* 0AF8 */ lw     $a1, 0x10($s1)
-/* 0AFC */ lw     $t9, GOT_cam_normal_func_11F0($gp)
+/* 0AFC */ lw     $t9, GOT_camNormalAimPitch($gp)
 /* 0B00 */ lw     $a2, 0x3C($sp)
 /* 0B04 */ jalr   $t9
 /* 0B08 */ nop
@@ -823,7 +825,7 @@ glabel cam_normal_func_860
 /* 0B10 */ or     $a0, $s0, $zero
 /* 0B14 */ or     $a1, $s1, $zero
 /* 0B18 */ lw     $t9, GOT_text($gp)
-/* 0B1C */ addiu  $t9, $t9, %lo(cam_normal_func_26E4)
+/* 0B1C */ addiu  $t9, $t9, %lo(camNormalCheckButtons)
 /* 0B20 */ jalr   $t9
 /* 0B24 */ nop
 /* 0B28 */ lh     $v0, 0x4($s0)
@@ -846,8 +848,9 @@ glabel cam_normal_func_860
 /* 0B68 */ jr     $ra
 /* 0B6C */ addiu  $sp, $sp, 0x50
 
+# Keeps position and angles of the camera.
 # export 2
-glabel cam_normal_func_B70
+glabel camNormalEnd
 /* 0B70 */ lui    $gp, 0x0
 /* 0B74 */ ori    $gp, $gp, 0x0
 /* 0B78 */ nop
@@ -874,8 +877,9 @@ glabel cam_normal_func_B70
 /* 0BCC */ jr     $ra
 /* 0BD0 */ nop
 
+# Starts the change to other distances, heights and view angle.
 # export 3
-glabel cam_normal_func_BD4
+glabel camNormalSetValues
 /* 0BD4 */ lui    $gp, 0x0
 /* 0BD8 */ ori    $gp, $gp, 0x0
 /* 0BDC */ nop
@@ -1081,8 +1085,9 @@ glabel cam_normal_func_BD4
 /* 0ECC */ jr     $ra
 /* 0ED0 */ addiu  $sp, $sp, 0x20
 
+# Keeps the camera between the smallest and the largest distance.
 # export 4
-glabel cam_normal_func_ED4
+glabel camNormalKeepDistance
 /* 0ED4 */ lui    $gp, 0x0
 /* 0ED8 */ ori    $gp, $gp, 0x0
 /* 0EDC */ nop
@@ -1154,7 +1159,7 @@ glabel cam_normal_func_ED4
 /* 0FDC */ lw     $t9, GOT_text($gp)
 /* 0FE0 */ or     $a0, $s0, $zero
 /* 0FE4 */ lw     $a1, 0x54($sp)
-/* 0FE8 */ addiu  $t9, $t9, %lo(cam_normal_func_2A5C)
+/* 0FE8 */ addiu  $t9, $t9, %lo(camNormalPlaceBehind)
 /* 0FEC */ jalr   $t9
 /* 0FF0 */ nop
 /* 0FF4 */ lw     $gp, 0x20($sp)
@@ -1292,8 +1297,9 @@ glabel cam_normal_func_ED4
 /* 11E8 */ jr     $ra
 /* 11EC */ nop
 
+# Turns up or down to the player.
 # export 5
-glabel cam_normal_func_11F0
+glabel camNormalAimPitch
 /* 11F0 */ lui    $gp, 0x0
 /* 11F4 */ ori    $gp, $gp, 0x0
 /* 11F8 */ nop
@@ -1361,8 +1367,9 @@ glabel cam_normal_func_11F0
 /* 12E0 */ jr     $ra
 /* 12E4 */ addiu  $sp, $sp, 0x20
 
+# Keeps the height, with slope of the ground, floor and ceiling.
 # export 6
-glabel cam_normal_func_12E8
+glabel camNormalKeepHeight
 /* 12E8 */ lui    $gp, 0x0
 /* 12EC */ ori    $gp, $gp, 0x0
 /* 12F0 */ nop
@@ -1840,8 +1847,9 @@ glabel cam_normal_func_12E8
 /* 19E0 */ jr     $ra
 /* 19E4 */ nop
 
+# Returns distances, heights and height of the target.
 # export 7
-glabel cam_normal_func_19E8
+glabel camNormalGetValues
 /* 19E8 */ lui    $gp, 0x0
 /* 19EC */ ori    $gp, $gp, 0x0
 /* 19F0 */ nop
@@ -1874,8 +1882,9 @@ glabel cam_normal_func_19E8
 /* 1A50 */ jr     $ra
 /* 1A54 */ nop
 
+# Tests the camera against the track; gives floor and ceiling.
 # export 8
-glabel cam_normal_func_1A58
+glabel camNormalCollide
 /* 1A58 */ lui    $gp, 0x0
 /* 1A5C */ ori    $gp, $gp, 0x0
 /* 1A60 */ nop
@@ -1904,7 +1913,7 @@ glabel cam_normal_func_1A58
 /* 1ABC */ addiu  $a1, $s0, 0xA4
 /* 1AC0 */ addiu  $a2, $s0, 0xC
 /* 1AC4 */ sb     $t0, 0x88($s0)
-/* 1AC8 */ lw     $t9, GOT_func_80053438($gp)
+/* 1AC8 */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 1ACC */ addiu  $t1, $zero, 0x1
 /* 1AD0 */ sw     $t1, 0x10($sp)
 /* 1AD4 */ sw     $a2, 0x58($sp)
@@ -1915,14 +1924,14 @@ glabel cam_normal_func_1A58
 /* 1AE8 */ lw     $gp, 0x40($sp)
 /* 1AEC */ lw     $a0, 0x64($sp)
 /* 1AF0 */ addiu  $a1, $sp, 0x68
-/* 1AF4 */ lw     $t9, GOT_func_80053750($gp)
+/* 1AF4 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 1AF8 */ addiu  $a2, $zero, 0x1
 /* 1AFC */ jalr   $t9
 /* 1B00 */ nop
 /* 1B04 */ lw     $gp, 0x40($sp)
 /* 1B08 */ addiu  $t2, $s0, 0x34
 /* 1B0C */ sw     $t2, 0x10($sp)
-/* 1B10 */ lw     $t9, GOT_func_8005509C($gp)
+/* 1B10 */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 1B14 */ lw     $a0, 0x64($sp)
 /* 1B18 */ lw     $a1, 0x5C($sp)
 /* 1B1C */ lw     $a2, 0x58($sp)
@@ -1937,7 +1946,7 @@ glabel cam_normal_func_1A58
 /* 1B3C */ andi   $t4, $t3, 0x2
 /* 1B40 */ beql   $t4, $zero, .L1DD4
 /* 1B44 */ lw     $ra, 0x44($sp)
-/* 1B48 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 1B48 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 1B4C */ lw     $a1, 0xC($s0)
 /* 1B50 */ lw     $a2, 0x10($s0)
 /* 1B54 */ lw     $a3, 0x14($s0)
@@ -2121,7 +2130,8 @@ glabel cam_normal_func_1A58
 /* 1DE4 */ jr     $ra
 /* 1DE8 */ addiu  $sp, $sp, 0x98
 
-glabel cam_normal_func_1DEC
+# Per frame: step of the change to other values.
+glabel camNormalBlendValues
 /* 1DEC */ lui    $gp, 0x0
 /* 1DF0 */ ori    $gp, $gp, 0x0
 /* 1DF4 */ nop
@@ -2149,7 +2159,7 @@ glabel cam_normal_func_1DEC
 /* 1E4C */ lh     $t0, 0x84($v0)
 .L1E50:
 /* 1E50 */ mtc1   $zero, $f2
-/* 1E54 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1E54 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1E58 */ subu   $t8, $t0, $a3
 /* 1E5C */ mtc1   $t8, $f4
 /* 1E60 */ mtc1   $t0, $f8
@@ -2257,7 +2267,8 @@ glabel cam_normal_func_1DEC
 /* 1FF4 */ jr     $ra
 /* 1FF8 */ nop
 
-glabel cam_normal_func_1FFC
+# Goes round or above when something hides the player.
+glabel camNormalAvoidWalls
 /* 1FFC */ lui    $gp, 0x0
 /* 2000 */ ori    $gp, $gp, 0x0
 /* 2004 */ nop
@@ -2285,21 +2296,21 @@ glabel cam_normal_func_1FFC
 /* 205C */ lw     $gp, 0x20($sp)
 /* 2060 */ lw     $a0, 0x68($sp)
 /* 2064 */ addiu  $a1, $sp, 0x5C
-/* 2068 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 2068 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 206C */ addiu  $a0, $a0, 0xC
 /* 2070 */ jalr   $t9
 /* 2074 */ nop
 /* 2078 */ lw     $gp, 0x20($sp)
 /* 207C */ lw     $a0, 0x6C($sp)
 /* 2080 */ addiu  $a1, $sp, 0x54
-/* 2084 */ lw     $t9, GOT_func_80007EE0($gp)
+/* 2084 */ lw     $t9, GOT_voxWorldToCell($gp)
 /* 2088 */ addiu  $a0, $a0, 0xC
 /* 208C */ jalr   $t9
 /* 2090 */ nop
 /* 2094 */ lw     $gp, 0x20($sp)
 /* 2098 */ lh     $t1, 0x56($sp)
 /* 209C */ addiu  $a0, $sp, 0x5C
-/* 20A0 */ lw     $t9, GOT_func_80008048($gp)
+/* 20A0 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 20A4 */ addiu  $t2, $t1, 0x2
 /* 20A8 */ sh     $t2, 0x56($sp)
 /* 20AC */ addiu  $a1, $sp, 0x54
@@ -2344,7 +2355,7 @@ glabel cam_normal_func_1FFC
 /* 2148 */ lw     $t9, GOT_text($gp)
 /* 214C */ lw     $t2, 0x6C($sp)
 /* 2150 */ lw     $a0, 0x68($sp)
-/* 2154 */ addiu  $t9, $t9, %lo(cam_normal_func_2388)
+/* 2154 */ addiu  $t9, $t9, %lo(camNormalTurnAside)
 /* 2158 */ addiu  $a1, $sp, 0x5C
 /* 215C */ addiu  $a2, $sp, 0x54
 /* 2160 */ jalr   $t9
@@ -2355,7 +2366,7 @@ glabel cam_normal_func_1FFC
 /* 2170 */ lw     $t9, GOT_text($gp)
 /* 2174 */ lw     $t3, 0x6C($sp)
 /* 2178 */ addiu  $a1, $sp, 0x5C
-/* 217C */ addiu  $t9, $t9, %lo(cam_normal_func_2388)
+/* 217C */ addiu  $t9, $t9, %lo(camNormalTurnAside)
 /* 2180 */ addiu  $a2, $sp, 0x54
 /* 2184 */ jalr   $t9
 /* 2188 */ lh     $a3, 0x0($t3)
@@ -2375,7 +2386,7 @@ glabel cam_normal_func_1FFC
 /* 21BC */ lw     $t9, GOT_text($gp)
 /* 21C0 */ lw     $t5, 0x6C($sp)
 /* 21C4 */ addiu  $a2, $sp, 0x54
-/* 21C8 */ addiu  $t9, $t9, %lo(cam_normal_func_250C)
+/* 21C8 */ addiu  $t9, $t9, %lo(camNormalFindHeight)
 /* 21CC */ jalr   $t9
 /* 21D0 */ lw     $a3, 0x10($t5)
 /* 21D4 */ lw     $gp, 0x20($sp)
@@ -2409,7 +2420,7 @@ glabel cam_normal_func_1FFC
 /* 223C */ lw     $t9, GOT_text($gp)
 /* 2240 */ lw     $a2, 0x48($sp)
 /* 2244 */ lw     $a3, 0x40($sp)
-/* 2248 */ addiu  $t9, $t9, %lo(cam_normal_func_29B4)
+/* 2248 */ addiu  $t9, $t9, %lo(camNormalRotate)
 /* 224C */ jalr   $t9
 /* 2250 */ sw     $v1, 0x10($sp)
 /* 2254 */ lw     $gp, 0x20($sp)
@@ -2446,7 +2457,8 @@ glabel cam_normal_func_1FFC
 /* 22C8 */ jr     $ra
 /* 22CC */ nop
 
-glabel cam_normal_func_22D0
+# Turns to the player.
+glabel camNormalAimYaw
 /* 22D0 */ lui    $gp, 0x0
 /* 22D4 */ ori    $gp, $gp, 0x0
 /* 22D8 */ nop
@@ -2495,7 +2507,8 @@ glabel cam_normal_func_22D0
 /* 2380 */ jr     $ra
 /* 2384 */ addiu  $sp, $sp, 0x20
 
-glabel cam_normal_func_2388
+# Adds speed to one side to get a free line of sight.
+glabel camNormalTurnAside
 /* 2388 */ lui    $gp, 0x0
 /* 238C */ ori    $gp, $gp, 0x0
 /* 2390 */ nop
@@ -2505,7 +2518,7 @@ glabel cam_normal_func_2388
 /* 23A0 */ sw     $a0, 0x40($sp)
 /* 23A4 */ sw     $a2, 0x48($sp)
 /* 23A8 */ sw     $a3, 0x4C($sp)
-/* 23AC */ lw     $t9, GOT_func_8000896C($gp)
+/* 23AC */ lw     $t9, GOT_voxCircleSearch($gp)
 /* 23B0 */ lw     $a0, 0x48($sp)
 /* 23B4 */ addiu  $a2, $sp, 0x24
 /* 23B8 */ jalr   $t9
@@ -2604,7 +2617,8 @@ glabel cam_normal_func_24F0
 /* 2504 */ jr     $ra
 /* 2508 */ nop
 
-glabel cam_normal_func_250C
+# Searches up or down for a height with a free line of sight.
+glabel camNormalFindHeight
 /* 250C */ lui    $gp, 0x0
 /* 2510 */ ori    $gp, $gp, 0x0
 /* 2514 */ nop
@@ -2654,7 +2668,7 @@ glabel cam_normal_func_250C
 .L25C0:
 /* 25C0 */ addu   $s0, $v0, $s2
 .L25C4:
-/* 25C4 */ lw     $t9, GOT_func_80008048($gp)
+/* 25C4 */ lw     $t9, GOT_voxLineOfSight($gp)
 /* 25C8 */ addiu  $t1, $zero, 0x1
 /* 25CC */ sw     $t1, 0x10($sp)
 /* 25D0 */ or     $a0, $s6, $zero
@@ -2679,7 +2693,7 @@ glabel cam_normal_func_250C
 /* 2614 */ addiu  $at, $zero, 0x1
 /* 2618 */ bnel   $s4, $at, .L265C
 /* 261C */ addiu  $at, $zero, -0x1
-/* 2620 */ lw     $t9, GOT_func_80007E2C($gp)
+/* 2620 */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 2624 */ addiu  $a0, $sp, 0x48
 /* 2628 */ or     $a1, $s6, $zero
 /* 262C */ jalr   $t9
@@ -2697,7 +2711,7 @@ glabel cam_normal_func_250C
 .L265C:
 /* 265C */ bne    $s4, $at, .L269C
 /* 2660 */ addiu  $t7, $s0, 0x1
-/* 2664 */ lw     $t9, GOT_func_80007E2C($gp)
+/* 2664 */ lw     $t9, GOT_voxCellToWorld($gp)
 /* 2668 */ addiu  $a0, $sp, 0x48
 /* 266C */ or     $a1, $s6, $zero
 /* 2670 */ jalr   $t9
@@ -2732,7 +2746,8 @@ glabel cam_normal_func_250C
 /* 26DC */ jr     $ra
 /* 26E0 */ addiu  $sp, $sp, 0x70
 
-glabel cam_normal_func_26E4
+# Changes to target, look or attention mode by the buttons.
+glabel camNormalCheckButtons
 /* 26E4 */ lui    $gp, 0x0
 /* 26E8 */ ori    $gp, $gp, 0x0
 /* 26EC */ nop
@@ -2743,7 +2758,7 @@ glabel cam_normal_func_26E4
 /* 2700 */ lw     $t6, 0xC0($a1)
 /* 2704 */ bnel   $t6, $zero, .L29A8
 /* 2708 */ lw     $ra, 0x2C($sp)
-/* 270C */ lw     $t9, GOT_func_80010D50($gp)
+/* 270C */ lw     $t9, GOT_joyGetPressed($gp)
 /* 2710 */ or     $a0, $zero, $zero
 /* 2714 */ sw     $a1, 0x54($sp)
 /* 2718 */ jalr   $t9
@@ -2764,7 +2779,7 @@ glabel cam_normal_func_26E4
 /* 2750 */ andi   $t2, $t1, 0x2
 /* 2754 */ bnel   $t2, $zero, .L283C
 /* 2758 */ andi   $t6, $a2, 0x8
-/* 275C */ lw     $t9, GOT_func_800147EC($gp)
+/* 275C */ lw     $t9, GOT_bitTableGet($gp)
 /* 2760 */ addiu  $a0, $zero, 0x4AD
 /* 2764 */ sw     $a1, 0x54($sp)
 /* 2768 */ jalr   $t9
@@ -2927,7 +2942,8 @@ glabel cam_normal_func_26E4
 /* 29AC */ jr     $ra
 /* 29B0 */ nop
 
-glabel cam_normal_func_29B4
+# Turns the place of the camera around the player.
+glabel camNormalRotate
 /* 29B4 */ lui    $gp, 0x0
 /* 29B8 */ ori    $gp, $gp, 0x0
 /* 29BC */ nop
@@ -2971,7 +2987,8 @@ glabel cam_normal_func_29B4
 /* 2A54 */ jr     $ra
 /* 2A58 */ addiu  $sp, $sp, 0x28
 
-glabel cam_normal_func_2A5C
+# Puts the camera behind the player, with a test against walls.
+glabel camNormalPlaceBehind
 /* 2A5C */ lui    $gp, 0x0
 /* 2A60 */ ori    $gp, $gp, 0x0
 /* 2A64 */ nop
@@ -3008,7 +3025,7 @@ glabel cam_normal_func_2A5C
 /* 2AE0 */ lwc1   $f8, 0x18($s0)
 /* 2AE4 */ mul.s  $f16, $f10, $f0
 /* 2AE8 */ lw     $v0, GOT_bss($gp)
-/* 2AEC */ lw     $t9, GOT_func_80053438($gp)
+/* 2AEC */ lw     $t9, GOT_geomBoxOfSpheres($gp)
 /* 2AF0 */ lui    $at, 0x4090
 /* 2AF4 */ lw     $v0, %lo(bss_0)($v0)
 /* 2AF8 */ addiu  $t6, $zero, -0x1
@@ -3045,14 +3062,14 @@ glabel cam_normal_func_2A5C
 /* 2B74 */ lw     $gp, 0x20($sp)
 /* 2B78 */ or     $a0, $s0, $zero
 /* 2B7C */ addiu  $a1, $sp, 0x9C
-/* 2B80 */ lw     $t9, GOT_func_80053750($gp)
+/* 2B80 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 2B84 */ or     $a2, $zero, $zero
 /* 2B88 */ jalr   $t9
 /* 2B8C */ nop
 /* 2B90 */ lw     $gp, 0x20($sp)
 /* 2B94 */ addiu  $t9, $sp, 0x30
 /* 2B98 */ sw     $t9, 0x10($sp)
-/* 2B9C */ lw     $t9, GOT_func_8005509C($gp)
+/* 2B9C */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 2BA0 */ or     $a0, $s0, $zero
 /* 2BA4 */ addiu  $a1, $sp, 0xC0
 /* 2BA8 */ addiu  $a2, $sp, 0xB4

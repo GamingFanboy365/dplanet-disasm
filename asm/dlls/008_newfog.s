@@ -5,54 +5,54 @@
 dll_header 13, 1, 1
 dll_ctor   newfog_ctor
 dll_dtor   newfog_dtor
-dll_export newfog_func_A0  # 0
-dll_export newfog_func_464  # 1
-dll_export newfog_func_5AC  # 2
-dll_export newfog_func_1234  # 3
+dll_export newfogStart  # 0
+dll_export newfogReset  # 1
+dll_export newfogUpdate  # 2
+dll_export newfogSetForSnow  # 3
 dll_export newfog_func_139C  # 4
-dll_export newfog_func_13AC  # 5
-dll_export newfog_func_1764  # 6
-dll_export newfog_func_22FC  # 7
-dll_export newfog_func_2350  # 8
+dll_export newfogSetSkyColour  # 5
+dll_export newfogTintLight  # 6
+dll_export newfogGetColour  # 7
+dll_export newfogGetRange  # 8
 dll_export newfog_func_18C0  # 9
-dll_export newfog_func_14B0  # 10
-dll_export newfog_func_1608  # 11
-dll_export newfog_func_18C8  # 12
+dll_export newfogSetMain  # 10
+dll_export newfogSetSecond  # 11
+dll_export newfogGetSkyOpacity  # 12
 dll_header_end
 
 dll_got
 got_import D_80092A7C, 0x10
 got_import mmFree, 0x14
 got_import gDLL_gameplay, 0x18
-got_import func_80000860, 0x1C
+got_import envFxActionStart, 0x1C
 got_import mmAlloc, 0x20
 got_import bzero, 0x24
-got_import func_8001F81C, 0x28
-got_import func_80003800, 0x2C
+got_import lightGetAmbient, 0x28
+got_import camGetView, 0x2C
 got_import vec3fRotate, 0x30
 got_import D_8008C958, 0x34
 got_import gDLL_newday, 0x38
-got_import func_80004E90, 0x3C
+got_import curveEvalCatmullRom, 0x3C
 got_import arctan2f, 0x40
 got_import mathRnd, 0x44
-got_import func_800417C8, 0x48
-got_import func_80041328, 0x4C
-got_func   newfog_func_22FC, 0x50
+got_import dlSetFogColour, 0x48
+got_import dlSetPrimColour, 0x4C
+got_func   newfogGetColour, 0x50
 dll_gp_relocs
     .word newfog_ctor
-    .word newfog_func_A0
-    .word newfog_func_464
-    .word newfog_func_5AC
-    .word newfog_func_1234
-    .word newfog_func_13AC
-    .word newfog_func_14B0
-    .word newfog_func_1608
-    .word newfog_func_1764
-    .word newfog_func_18C8
-    .word newfog_func_1964
-    .word newfog_func_1F58
-    .word newfog_func_22FC
-    .word newfog_func_2350
+    .word newfogStart
+    .word newfogReset
+    .word newfogUpdate
+    .word newfogSetForSnow
+    .word newfogSetSkyColour
+    .word newfogSetMain
+    .word newfogSetSecond
+    .word newfogTintLight
+    .word newfogGetSkyOpacity
+    .word newfogBlend
+    .word newfogLoadRecord
+    .word newfogGetColour
+    .word newfogGetRange
 dll_data_relocs
 dll_got_end
 
@@ -104,8 +104,9 @@ glabel newfog_dtor
 /* 0098 */ jr     $ra
 /* 009C */ nop
 
+# Starts a fog record of ENVFXACT in one of two places.
 # export 0
-glabel newfog_func_A0
+glabel newfogStart
 /* 00A0 */ lui    $gp, 0x0
 /* 00A4 */ ori    $gp, $gp, 0x0
 /* 00A8 */ nop
@@ -160,7 +161,7 @@ glabel newfog_func_A0
 /* 0164 */ lw     $t9, GOT_text($gp)
 /* 0168 */ or     $a0, $s0, $zero
 /* 016C */ sw     $a3, 0x20($sp)
-/* 0170 */ addiu  $t9, $t9, %lo(newfog_func_1F58)
+/* 0170 */ addiu  $t9, $t9, %lo(newfogLoadRecord)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
 /* 017C */ lbu    $a0, 0x58($s0)
@@ -188,7 +189,7 @@ glabel newfog_func_A0
 .L1D0:
 /* 01D0 */ beqz   $t2, .L1F8
 /* 01D4 */ addiu  $t1, $zero, 0x1
-/* 01D8 */ lw     $t9, GOT_func_80000860($gp)
+/* 01D8 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 01DC */ or     $a0, $zero, $zero
 /* 01E0 */ or     $a1, $zero, $zero
 /* 01E4 */ addiu  $a2, $zero, 0x9
@@ -366,8 +367,9 @@ glabel newfog_func_A0
 /* 045C */ jr     $ra
 /* 0460 */ nop
 
+# Clears both fog records.
 # export 1
-glabel newfog_func_464
+glabel newfogReset
 /* 0464 */ lui    $gp, 0x0
 /* 0468 */ ori    $gp, $gp, 0x0
 /* 046C */ nop
@@ -433,7 +435,7 @@ glabel newfog_func_464
 /* 0554 */ lw     $t6, %lo(data_10)($t6)
 /* 0558 */ beql   $t6, $zero, .L584
 /* 055C */ addiu  $s0, $s0, 0x4
-/* 0560 */ lw     $t9, GOT_func_80000860($gp)
+/* 0560 */ lw     $t9, GOT_envFxActionStart($gp)
 /* 0564 */ or     $a1, $zero, $zero
 /* 0568 */ addiu  $a2, $zero, 0x9
 /* 056C */ jalr   $t9
@@ -454,8 +456,9 @@ glabel newfog_func_464
 /* 05A4 */ jr     $ra
 /* 05A8 */ addiu  $sp, $sp, 0x30
 
+# Per frame: blends the fog colour and range, by time of day and view.
 # export 2
-glabel newfog_func_5AC
+glabel newfogUpdate
 /* 05AC */ lui    $gp, 0x0
 /* 05B0 */ ori    $gp, $gp, 0x0
 /* 05B4 */ nop
@@ -499,7 +502,7 @@ glabel newfog_func_5AC
 /* 064C */ sw     $t8, 0x4($t3)
 /* 0650 */ addiu  $t6, $t6, %lo(data_2C)
 /* 0654 */ sw     $at, 0x8($t3)
-/* 0658 */ lw     $t9, GOT_func_8001F81C($gp)
+/* 0658 */ lw     $t9, GOT_lightGetAmbient($gp)
 /* 065C */ swc1   $f30, 0xA0($sp)
 /* 0660 */ lwr    $at, 0x2($t6)
 /* 0664 */ mov.s  $f24, $f30
@@ -554,7 +557,7 @@ glabel newfog_func_5AC
 /* 0728 */ swc1   $f14, 0x38($v0)
 /* 072C */ sb     $zero, %lo(data_30)($at)
 .L730:
-/* 0730 */ lw     $t9, GOT_func_80003800($gp)
+/* 0730 */ lw     $t9, GOT_camGetView($gp)
 /* 0734 */ jalr   $t9
 /* 0738 */ nop
 /* 073C */ lui    $at, 0xBF80
@@ -658,7 +661,7 @@ glabel newfog_func_5AC
 /* 08B4 */ andi   $t8, $a3, 0x10
 /* 08B8 */ lw     $t9, GOT_text($gp)
 /* 08BC */ lw     $a0, 0x118($sp)
-/* 08C0 */ addiu  $t9, $t9, %lo(newfog_func_1964)
+/* 08C0 */ addiu  $t9, $t9, %lo(newfogBlend)
 /* 08C4 */ jalr   $t9
 /* 08C8 */ nop
 /* 08CC */ lw     $a2, 0x0($s3)
@@ -799,7 +802,7 @@ glabel newfog_func_5AC
 /* 0ABC */ div.s  $f20, $f6, $f2
 .LAC0:
 /* 0AC0 */ lw     $t5, 0x0($s3)
-/* 0AC4 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0AC4 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0AC8 */ sll    $s0, $v0, 2
 /* 0ACC */ mfc1   $a1, $f20
 /* 0AD0 */ addu   $a0, $t5, $s0
@@ -808,7 +811,7 @@ glabel newfog_func_5AC
 /* 0ADC */ lw     $gp, 0x64($sp)
 /* 0AE0 */ lw     $t3, 0x0($s3)
 /* 0AE4 */ mfc1   $a1, $f20
-/* 0AE8 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0AE8 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0AEC */ addu   $a0, $t3, $s0
 /* 0AF0 */ mov.s  $f24, $f0
 /* 0AF4 */ addiu  $a0, $a0, 0x9C
@@ -817,7 +820,7 @@ glabel newfog_func_5AC
 /* 0B00 */ lw     $gp, 0x64($sp)
 /* 0B04 */ lw     $t4, 0x0($s3)
 /* 0B08 */ mfc1   $a1, $f20
-/* 0B0C */ lw     $t9, GOT_func_80004E90($gp)
+/* 0B0C */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0B10 */ addu   $a0, $t4, $s0
 /* 0B14 */ mov.s  $f26, $f0
 /* 0B18 */ addiu  $a0, $a0, 0xC8
@@ -826,7 +829,7 @@ glabel newfog_func_5AC
 /* 0B24 */ lw     $gp, 0x64($sp)
 /* 0B28 */ lw     $t8, 0x0($s3)
 /* 0B2C */ mfc1   $a1, $f20
-/* 0B30 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0B30 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0B34 */ addu   $a0, $t8, $s0
 /* 0B38 */ mov.s  $f28, $f0
 /* 0B3C */ addiu  $a0, $a0, 0x1FC
@@ -835,7 +838,7 @@ glabel newfog_func_5AC
 /* 0B48 */ lw     $gp, 0x64($sp)
 /* 0B4C */ lw     $t2, 0x0($s3)
 /* 0B50 */ mfc1   $a1, $f20
-/* 0B54 */ lw     $t9, GOT_func_80004E90($gp)
+/* 0B54 */ lw     $t9, GOT_curveEvalCatmullRom($gp)
 /* 0B58 */ addu   $a0, $t2, $s0
 /* 0B5C */ mov.s  $f22, $f0
 /* 0B60 */ addiu  $a0, $a0, 0x228
@@ -1309,8 +1312,9 @@ glabel newfog_func_5AC
 /* 122C */ jr     $ra
 /* 1230 */ addiu  $sp, $sp, 0x120
 
+# Fog for clouds and rain: near limit a little nearer, opacity 0x37.
 # export 3
-glabel newfog_func_1234
+glabel newfogSetForSnow
 /* 1234 */ lui    $gp, 0x0
 /* 1238 */ ori    $gp, $gp, 0x0
 /* 123C */ nop
@@ -1326,7 +1330,7 @@ glabel newfog_func_1234
 /* 1264 */ beql   $v0, $zero, .L1390
 /* 1268 */ lw     $ra, 0x24($sp)
 /* 126C */ lw     $at, GOT_bss($gp)
-/* 1270 */ lw     $t9, GOT_func_800417C8($gp)
+/* 1270 */ lw     $t9, GOT_dlSetFogColour($gp)
 /* 1274 */ lw     $a0, 0x28($sp)
 /* 1278 */ sb     $t6, %lo(bss_8)($at)
 /* 127C */ lbu    $a3, 0x2F($v0)
@@ -1416,8 +1420,9 @@ glabel newfog_func_139C
 /* 13A4 */ jr     $ra
 /* 13A8 */ nop
 
+# Colour that is mixed into the sky, stronger with near fog.
 # export 5
-glabel newfog_func_13AC
+glabel newfogSetSkyColour
 /* 13AC */ lui    $gp, 0x0
 /* 13B0 */ ori    $gp, $gp, 0x0
 /* 13B4 */ nop
@@ -1468,7 +1473,7 @@ glabel newfog_func_13AC
 /* 1460 */ sll    $t1, $t0, 16
 /* 1464 */ sra    $t0, $t1, 16
 .L1468:
-/* 1468 */ lw     $t9, GOT_func_80041328($gp)
+/* 1468 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 146C */ lbu    $a1, 0x27($v0)
 /* 1470 */ lbu    $a2, 0x2B($v0)
 /* 1474 */ lbu    $a3, 0x2F($v0)
@@ -1477,7 +1482,7 @@ glabel newfog_func_13AC
 /* 1480 */ b      .L14A0
 /* 1484 */ lw     $gp, 0x20($sp)
 .L1488:
-/* 1488 */ lw     $t9, GOT_func_80041328($gp)
+/* 1488 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 148C */ addiu  $a2, $zero, 0xFF
 /* 1490 */ addiu  $a3, $zero, 0xFF
 /* 1494 */ jalr   $t9
@@ -1490,8 +1495,9 @@ glabel newfog_func_13AC
 /* 14A8 */ jr     $ra
 /* 14AC */ nop
 
+# Writes colour and range of the main fog to the display list.
 # export 10
-glabel newfog_func_14B0
+glabel newfogSetMain
 /* 14B0 */ lui    $gp, 0x0
 /* 14B4 */ ori    $gp, $gp, 0x0
 /* 14B8 */ nop
@@ -1512,7 +1518,7 @@ glabel newfog_func_14B0
 /* 14F4 */ beql   $v1, $t6, .L15FC
 /* 14F8 */ lw     $ra, 0x24($sp)
 /* 14FC */ sb     $v1, 0x0($t1)
-/* 1500 */ lw     $t9, GOT_func_800417C8($gp)
+/* 1500 */ lw     $t9, GOT_dlSetFogColour($gp)
 /* 1504 */ lbu    $a3, 0x2F($v0)
 /* 1508 */ lbu    $a2, 0x2B($v0)
 /* 150C */ lbu    $a1, 0x27($v0)
@@ -1585,8 +1591,9 @@ glabel newfog_func_14B0
 /* 1600 */ jr     $ra
 /* 1604 */ nop
 
+# Writes colour and range of the second fog to the display list.
 # export 11
-glabel newfog_func_1608
+glabel newfogSetSecond
 /* 1608 */ lui    $gp, 0x0
 /* 160C */ ori    $gp, $gp, 0x0
 /* 1610 */ nop
@@ -1608,7 +1615,7 @@ glabel newfog_func_1608
 /* 1650 */ lw     $ra, 0x24($sp)
 /* 1654 */ lw     $v0, 0x4($t0)
 /* 1658 */ sb     $v1, 0x0($t1)
-/* 165C */ lw     $t9, GOT_func_800417C8($gp)
+/* 165C */ lw     $t9, GOT_dlSetFogColour($gp)
 /* 1660 */ lbu    $a3, 0x2F($v0)
 /* 1664 */ lbu    $a2, 0x2B($v0)
 /* 1668 */ lbu    $a1, 0x27($v0)
@@ -1681,8 +1688,9 @@ glabel newfog_func_1608
 /* 175C */ jr     $ra
 /* 1760 */ nop
 
+# Mixes a quarter of the fog colour into a light colour.
 # export 6
-glabel newfog_func_1764
+glabel newfogTintLight
 /* 1764 */ lui    $gp, 0x0
 /* 1768 */ ori    $gp, $gp, 0x0
 /* 176C */ nop
@@ -1708,7 +1716,7 @@ glabel newfog_func_1764
 /* 17B8 */ lw     $t8, 0x4C($sp)
 /* 17BC */ lw     $v0, 0x0($t7)
 /* 17C0 */ lw     $t0, 0x0($t9)
-/* 17C4 */ lw     $t9, GOT_newfog_func_22FC($gp)
+/* 17C4 */ lw     $t9, GOT_newfogGetColour($gp)
 /* 17C8 */ lw     $v1, 0x0($t8)
 /* 17CC */ addiu  $a0, $sp, 0x44
 /* 17D0 */ addiu  $a1, $sp, 0x40
@@ -1778,8 +1786,9 @@ glabel newfog_func_18C0
 /* 18C0 */ jr     $ra
 /* 18C4 */ nop
 
+# 0 to 255 from the near limit of the fog.
 # export 12
-glabel newfog_func_18C8
+glabel newfogGetSkyOpacity
 /* 18C8 */ lui    $gp, 0x0
 /* 18CC */ ori    $gp, $gp, 0x0
 /* 18D0 */ nop
@@ -1824,7 +1833,8 @@ glabel newfog_func_18C8
 /* 195C */ jr     $ra
 /* 1960 */ nop
 
-glabel newfog_func_1964
+# Steps all values of a fog record from the old to the new ones.
+glabel newfogBlend
 /* 1964 */ lui    $gp, 0x0
 /* 1968 */ ori    $gp, $gp, 0x0
 /* 196C */ nop
@@ -2224,7 +2234,8 @@ glabel newfog_func_1964
 /* 1F50 */ jr     $ra
 /* 1F54 */ nop
 
-glabel newfog_func_1F58
+# Fills the target values of a fog record.
+glabel newfogLoadRecord
 /* 1F58 */ lui    $gp, 0x0
 /* 1F5C */ ori    $gp, $gp, 0x0
 /* 1F60 */ nop
@@ -2479,8 +2490,9 @@ glabel newfog_func_1F58
 /* 22F4 */ jr     $ra
 /* 22F8 */ nop
 
+# Colour of the main fog and how far it is blended in.
 # export 7
-glabel newfog_func_22FC
+glabel newfogGetColour
 /* 22FC */ lui    $gp, 0x0
 /* 2300 */ ori    $gp, $gp, 0x0
 /* 2304 */ nop
@@ -2504,8 +2516,9 @@ glabel newfog_func_22FC
 /* 2348 */ jr     $ra
 /* 234C */ nop
 
+# Near and far limit of the main fog.
 # export 8
-glabel newfog_func_2350
+glabel newfogGetRange
 /* 2350 */ lui    $gp, 0x0
 /* 2354 */ ori    $gp, $gp, 0x0
 /* 2358 */ nop

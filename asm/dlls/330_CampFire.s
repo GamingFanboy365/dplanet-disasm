@@ -15,19 +15,19 @@ dll_export CampFire_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
+got_import bitTableGet, 0x10
 got_import gDLL_amsfx, 0x14
-got_import func_80023914, 0x18
-got_import func_80026128, 0x1C
+got_import objGetPlayer, 0x18
+got_import objSetAttack, 0x1C
 got_import gDLL_modgfx, 0x20
 got_import dllLoad, 0x24
 got_import dllFree, 0x28
-got_import func_8001621C, 0x2C
-got_import func_80022338, 0x30
-got_import func_800233F4, 0x34
+got_import vec3fDistance, 0x2C
+got_import objDelete, 0x30
+got_import objNewPlacement, 0x34
 got_import mathRnd, 0x38
-got_import func_800213EC, 0x3C
-got_import func_80035000, 0x40
+got_import objCreate, 0x3C
+got_import objDrawModel, 0x40
 got_import gDLL_expgfx, 0x44
 dll_gp_relocs
     .word CampFire_setup
@@ -78,7 +78,7 @@ glabel CampFire_setup
 /* 0074 */ swc1   $f16, 0x8($s0)
 /* 0078 */ sw     $zero, 0xE0($s0)
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ sw     $a1, 0x3C($sp)
 /* 0084 */ sw     $v1, 0x30($sp)
 /* 0088 */ jalr   $t9
@@ -97,7 +97,7 @@ glabel CampFire_setup
 /* 00B8 */ lh     $a0, 0x4($v1)
 /* 00BC */ beql   $a0, $at, .LF8
 /* 00C0 */ lbu    $t1, 0x1B($a1)
-/* 00C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00C8 */ sw     $v1, 0x30($sp)
 /* 00CC */ sw     $a1, 0x3C($sp)
 /* 00D0 */ jalr   $t9
@@ -195,14 +195,14 @@ glabel CampFire_control
 /* 0228 */ sw     $ra, 0x2C($sp)
 /* 022C */ sw     $gp, 0x28($sp)
 /* 0230 */ sw     $s0, 0x20($sp)
-/* 0234 */ lw     $t9, GOT_func_80023914($gp)
+/* 0234 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0238 */ lw     $t6, 0xB8($s1)
 /* 023C */ jalr   $t9
 /* 0240 */ sw     $t6, 0x54($sp)
 /* 0244 */ lw     $gp, 0x28($sp)
 /* 0248 */ sw     $v0, 0x4C($sp)
 /* 024C */ lw     $t7, 0x4C($s1)
-/* 0250 */ lw     $t9, GOT_func_80026128($gp)
+/* 0250 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0254 */ or     $a0, $s1, $zero
 /* 0258 */ addiu  $a1, $zero, 0xB
 /* 025C */ addiu  $a2, $zero, 0x1
@@ -305,7 +305,7 @@ glabel CampFire_control
 /* 03DC */ addiu  $t0, $zero, 0x1
 /* 03E0 */ sw     $t0, 0xE0($s1)
 .L3E4:
-/* 03E4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 03E4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 03E8 */ lw     $a0, 0x4C($sp)
 /* 03EC */ addiu  $a1, $s1, 0x18
 /* 03F0 */ jalr   $t9
@@ -327,7 +327,7 @@ glabel CampFire_control
 /* 0430 */ nop
 /* 0434 */ bc1fl  .L570
 /* 0438 */ lw     $ra, 0x2C($sp)
-/* 043C */ lw     $t9, GOT_func_80022338($gp)
+/* 043C */ lw     $t9, GOT_objDelete($gp)
 /* 0440 */ jalr   $t9
 /* 0444 */ nop
 /* 0448 */ lw     $t4, 0x54($sp)
@@ -352,7 +352,7 @@ glabel CampFire_control
 .L490:
 /* 0490 */ beql   $v0, $zero, .L570
 /* 0494 */ lw     $ra, 0x2C($sp)
-/* 0498 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0498 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 049C */ addiu  $a0, $zero, 0x28
 /* 04A0 */ addiu  $a1, $zero, 0x263
 /* 04A4 */ jalr   $t9
@@ -398,7 +398,7 @@ glabel CampFire_control
 /* 0540 */ sh     $v0, 0x18($s0)
 /* 0544 */ sh     $v0, 0x1A($s0)
 /* 0548 */ sh     $t4, 0x1C($s0)
-/* 054C */ lw     $t9, GOT_func_800213EC($gp)
+/* 054C */ lw     $t9, GOT_objCreate($gp)
 /* 0550 */ lw     $t5, 0x30($s1)
 /* 0554 */ lb     $a2, 0xAC($s1)
 /* 0558 */ jalr   $t9
@@ -433,7 +433,7 @@ glabel CampFire_print
 /* 05AC */ lui    $at, 0x3F80
 /* 05B0 */ beql   $t6, $zero, .L5D4
 /* 05B4 */ lw     $ra, 0x24($sp)
-/* 05B8 */ lw     $t9, GOT_func_80035000($gp)
+/* 05B8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05BC */ mtc1   $at, $f18
 /* 05C0 */ sw     $t7, 0x10($sp)
 /* 05C4 */ jalr   $t9

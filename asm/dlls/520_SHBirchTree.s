@@ -15,24 +15,24 @@ dll_export SHBirchTree_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023D30, 0x10
-got_import func_80024108, 0x14
-got_import func_8002683C, 0x18
+got_import objSetAnim, 0x10
+got_import objAdvanceAnim, 0x14
+got_import objSetHitCylinder, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80025F40, 0x20
+got_import objGetHit, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_8002635C, 0x28
-got_import func_80023914, 0x2C
+got_import objAddHit, 0x28
+got_import objGetPlayer, 0x2C
 got_import sqrtf, 0x30
 got_import mathRnd, 0x34
 got_import gDLL_partfx, 0x38
 got_import func_80036F6C, 0x3C
-got_import func_80035000, 0x40
-got_import func_80031F6C, 0x44
-got_import func_80014670, 0x48
+got_import objDrawModel, 0x40
+got_import objGetAttachPoint, 0x44
+got_import bitTableSet, 0x48
 got_import D_8008C950, 0x4C
-got_import func_800233F4, 0x50
-got_import func_800213EC, 0x54
+got_import objNewPlacement, 0x50
+got_import objCreate, 0x54
 dll_gp_relocs
     .word SHBirchTree_setup
     .word SHBirchTree_control
@@ -101,13 +101,13 @@ glabel SHBirchTree_setup
 /* 00B8 */ lwc1   $f0, 0x1C($s0)
 /* 00BC */ swc1   $f0, 0x8($s1)
 /* 00C0 */ swc1   $f0, 0x8($s2)
-/* 00C4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 00C4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x20($sp)
 /* 00D4 */ lui    $at, 0x3F80
 /* 00D8 */ mtc1   $at, $f0
-/* 00DC */ lw     $t9, GOT_func_80024108($gp)
+/* 00DC */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 00E0 */ or     $a0, $s2, $zero
 /* 00E4 */ mfc1   $a1, $f0
 /* 00E8 */ mfc1   $a2, $f0
@@ -122,7 +122,7 @@ glabel SHBirchTree_setup
 /* 010C */ lw     $gp, 0x20($sp)
 /* 0110 */ or     $a0, $s2, $zero
 /* 0114 */ mul.s  $f4, $f0, $f18
-/* 0118 */ lw     $t9, GOT_func_8002683C($gp)
+/* 0118 */ lw     $t9, GOT_objSetHitCylinder($gp)
 /* 011C */ addiu  $a2, $zero, -0x5
 /* 0120 */ trunc.w.s $f16, $f10
 /* 0124 */ trunc.w.s $f6, $f4
@@ -166,7 +166,7 @@ glabel SHBirchTree_control
 /* 01AC */ sw     $s2, 0x30($sp)
 /* 01B0 */ sw     $s1, 0x2C($sp)
 /* 01B4 */ sw     $s0, 0x28($sp)
-/* 01B8 */ lw     $t9, GOT_func_80024108($gp)
+/* 01B8 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 01BC */ lw     $s2, 0xB8($s3)
 /* 01C0 */ lw     $a2, GOT_D_8008C958($gp)
 /* 01C4 */ or     $a0, $s3, $zero
@@ -221,7 +221,7 @@ glabel SHBirchTree_control
 .L280:
 /* 0280 */ beqz   $t1, .L3FC
 /* 0284 */ or     $a0, $s3, $zero
-/* 0288 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0288 */ lw     $t9, GOT_objGetHit($gp)
 /* 028C */ addiu  $a1, $sp, 0xA4
 /* 0290 */ addiu  $a2, $sp, 0x78
 /* 0294 */ jalr   $t9
@@ -305,7 +305,7 @@ glabel SHBirchTree_control
 /* 03C0 */ slti   $at, $v0, 0x2
 /* 03C4 */ bnez   $at, .L3EC
 /* 03C8 */ lw     $gp, 0x38($sp)
-/* 03CC */ lw     $t9, GOT_func_8002635C($gp)
+/* 03CC */ lw     $t9, GOT_objAddHit($gp)
 /* 03D0 */ lw     $a0, 0x18($s0)
 /* 03D4 */ sw     $zero, 0x10($sp)
 /* 03D8 */ or     $a1, $s3, $zero
@@ -320,7 +320,7 @@ glabel SHBirchTree_control
 /* 03F4 */ bne    $s1, $at, .L3A0
 /* 03F8 */ addiu  $s0, $s0, 0x4
 .L3FC:
-/* 03FC */ lw     $t9, GOT_func_80023914($gp)
+/* 03FC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0400 */ jalr   $t9
 /* 0404 */ nop
 /* 0408 */ lwc1   $f18, 0xC($s3)
@@ -608,7 +608,7 @@ glabel SHBirchTree_print
 /* 0828 */ lw     $gp, 0x38($sp)
 /* 082C */ lui    $at, 0x3F80
 /* 0830 */ mtc1   $at, $f4
-/* 0834 */ lw     $t9, GOT_func_80035000($gp)
+/* 0834 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0838 */ lw     $t7, 0x50($sp)
 /* 083C */ or     $a0, $s5, $zero
 /* 0840 */ or     $a1, $s0, $zero
@@ -627,7 +627,7 @@ glabel SHBirchTree_print
 /* 0874 */ addiu  $s3, $s4, 0x2C
 /* 0878 */ addiu  $s4, $zero, 0x3
 .L87C:
-/* 087C */ lw     $t9, GOT_func_80031F6C($gp)
+/* 087C */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0880 */ or     $a0, $s5, $zero
 /* 0884 */ or     $a1, $s0, $zero
 /* 0888 */ or     $a2, $s1, $zero
@@ -913,7 +913,7 @@ glabel SHBirchTree_func_BAC
 /* 0C84 */ lw     $gp, 0x28($sp)
 /* 0C88 */ addiu  $a0, $zero, 0x7A
 /* 0C8C */ addiu  $a1, $zero, 0x1
-/* 0C90 */ lw     $t9, GOT_func_80014670($gp)
+/* 0C90 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0C94 */ jalr   $t9
 /* 0C98 */ nop
 /* 0C9C */ b      .LE44
@@ -949,7 +949,7 @@ glabel SHBirchTree_func_BAC
 /* 0D10 */ lw     $gp, 0x28($sp)
 /* 0D14 */ addiu  $a0, $zero, 0x7D
 /* 0D18 */ addiu  $a1, $zero, 0x1
-/* 0D1C */ lw     $t9, GOT_func_80014670($gp)
+/* 0D1C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0D20 */ jalr   $t9
 /* 0D24 */ nop
 /* 0D28 */ b      .LE44
@@ -985,7 +985,7 @@ glabel SHBirchTree_func_BAC
 /* 0D9C */ lw     $gp, 0x28($sp)
 /* 0DA0 */ addiu  $a0, $zero, 0x7E
 /* 0DA4 */ addiu  $a1, $zero, 0x1
-/* 0DA8 */ lw     $t9, GOT_func_80014670($gp)
+/* 0DA8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0DAC */ jalr   $t9
 /* 0DB0 */ nop
 /* 0DB4 */ b      .LE44
@@ -1021,7 +1021,7 @@ glabel SHBirchTree_func_BAC
 /* 0E28 */ lw     $gp, 0x28($sp)
 /* 0E2C */ addiu  $a0, $zero, 0x7F
 /* 0E30 */ addiu  $a1, $zero, 0x1
-/* 0E34 */ lw     $t9, GOT_func_80014670($gp)
+/* 0E34 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0E38 */ jalr   $t9
 /* 0E3C */ nop
 /* 0E40 */ lw     $gp, 0x28($sp)
@@ -1140,7 +1140,7 @@ glabel SHBirchTree_func_FB4
 /* 0FD8 */ sw     $a2, 0x38($sp)
 /* 0FDC */ sw     $a3, 0x3C($sp)
 /* 0FE0 */ lw     $t6, 0x30($sp)
-/* 0FE4 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0FE4 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0FE8 */ addiu  $a0, $zero, 0x2C
 /* 0FEC */ lw     $a2, 0x4C($t6)
 /* 0FF0 */ addiu  $a1, $zero, 0x210
@@ -1194,7 +1194,7 @@ glabel SHBirchTree_func_FB4
 /* 10B0 */ sw     $zero, 0x18($s0)
 /* 10B4 */ sb     $v1, 0x28($s0)
 /* 10B8 */ lw     $t2, 0x30($sp)
-/* 10BC */ lw     $t9, GOT_func_800213EC($gp)
+/* 10BC */ lw     $t9, GOT_objCreate($gp)
 /* 10C0 */ or     $a0, $s0, $zero
 /* 10C4 */ lw     $t3, 0x30($t2)
 /* 10C8 */ addiu  $a1, $zero, 0x5

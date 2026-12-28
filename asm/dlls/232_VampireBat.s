@@ -17,25 +17,25 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
+got_import objSetAnim, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
-got_import func_80024108, 0x2C
+got_import objAdvanceAnim, 0x2C
 got_import sqrtf, 0x30
-got_import func_800588D4, 0x34
+got_import hitTrackHeightBelow, 0x34
 got_import gDLL_partfx, 0x38
 got_import gDLL_objfsa, 0x3C
-got_import func_80035000, 0x40
-got_import func_80031080, 0x44
-got_import func_80022338, 0x48
+got_import objDrawModel, 0x40
+got_import objRemoveFromGroup, 0x44
+got_import objDelete, 0x48
 got_import mathRnd, 0x4C
-got_import func_80016348, 0x50
-got_import func_800239C0, 0x54
-got_import func_800162F8, 0x58
+got_import arctan2Table, 0x50
+got_import objMove, 0x54
+got_import sinTable, 0x58
 got_import func_800162F4, 0x5C
-got_import func_80031700, 0x60
+got_import objSendMessageToAll, 0x60
 dll_gp_relocs
     .word VampireBat_func_0
     .word VampireBat_ctor
@@ -173,7 +173,7 @@ glabel VampireBat_setup
 /* 01A4 */ swc1   $f0, 0x18($s0)
 /* 01A8 */ swc1   $f0, 0x1C($s0)
 /* 01AC */ swc1   $f10, 0x8($s0)
-/* 01B0 */ lw     $t9, GOT_func_80023D30($gp)
+/* 01B0 */ lw     $t9, GOT_objSetAnim($gp)
 /* 01B4 */ or     $a1, $zero, $zero
 /* 01B8 */ or     $a3, $zero, $zero
 /* 01BC */ jalr   $t9
@@ -231,7 +231,7 @@ glabel VampireBat_control
 /* 027C */ lw     $t3, 0x64($s0)
 /* 0280 */ lw     $s1, 0xB8($s0)
 /* 0284 */ lw     $v1, 0x4C($s0)
-/* 0288 */ lw     $t9, GOT_func_80023914($gp)
+/* 0288 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 028C */ sw     $t3, 0x84($sp)
 /* 0290 */ lw     $t0, 0x3F4($s1)
 /* 0294 */ sw     $v1, 0x8C($sp)
@@ -299,7 +299,7 @@ glabel VampireBat_control
 /* 0380 */ nop
 /* 0384 */ mov.s  $f0, $f2
 .L388:
-/* 0388 */ lw     $t9, GOT_func_80024108($gp)
+/* 0388 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 038C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0390 */ mfc1   $a1, $f0
 /* 0394 */ sw     $t0, 0x7C($sp)
@@ -382,7 +382,7 @@ glabel VampireBat_control
 /* 04B4 */ lw     $a2, 0x10($s0)
 /* 04B8 */ lw     $a1, 0xC($s0)
 /* 04BC */ sw     $t9, 0x10($sp)
-/* 04C0 */ lw     $t9, GOT_func_800588D4($gp)
+/* 04C0 */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 04C4 */ sw     $t0, 0x7C($sp)
 /* 04C8 */ sw     $zero, 0x14($sp)
 /* 04CC */ jalr   $t9
@@ -630,7 +630,7 @@ glabel VampireBat_print
 /* 0860 */ lui    $at, 0x3F80
 /* 0864 */ bnel   $t7, $zero, .L888
 /* 0868 */ lw     $ra, 0x24($sp)
-/* 086C */ lw     $t9, GOT_func_80035000($gp)
+/* 086C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0870 */ mtc1   $at, $f18
 /* 0874 */ sw     $t8, 0x10($sp)
 /* 0878 */ jalr   $t9
@@ -652,7 +652,7 @@ glabel VampireBat_free
 /* 08A8 */ sw     $gp, 0x18($sp)
 /* 08AC */ sw     $a1, 0x2C($sp)
 /* 08B0 */ or     $a3, $a0, $zero
-/* 08B4 */ lw     $t9, GOT_func_80031080($gp)
+/* 08B4 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 08B8 */ lw     $t6, 0xB8($a3)
 /* 08BC */ sw     $a3, 0x28($sp)
 /* 08C0 */ or     $a0, $a3, $zero
@@ -664,7 +664,7 @@ glabel VampireBat_free
 /* 08D8 */ lw     $a0, 0xC8($a3)
 /* 08DC */ beqz   $a0, .L900
 /* 08E0 */ nop
-/* 08E4 */ lw     $t9, GOT_func_80022338($gp)
+/* 08E4 */ lw     $t9, GOT_objDelete($gp)
 /* 08E8 */ sw     $a3, 0x28($sp)
 /* 08EC */ jalr   $t9
 /* 08F0 */ nop
@@ -921,7 +921,7 @@ glabel VampireBat_func_AB8
 /* 0C70 */ swc1   $f2, 0x2C($a0)
 /* 0C74 */ lwc1   $f14, 0x2C($a0)
 .LC78:
-/* 0C78 */ lw     $t9, GOT_func_80016348($gp)
+/* 0C78 */ lw     $t9, GOT_arctan2Table($gp)
 /* 0C7C */ lh     $t0, 0x0($a0)
 /* 0C80 */ lwc1   $f12, 0x24($a0)
 /* 0C84 */ sw     $a0, 0x28($sp)
@@ -941,7 +941,7 @@ glabel VampireBat_func_AB8
 /* 0CBC */ sra    $t1, $t9, 2
 /* 0CC0 */ addu   $t2, $v1, $t1
 /* 0CC4 */ sh     $t2, 0x4($a0)
-/* 0CC8 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0CC8 */ lw     $t9, GOT_objMove($gp)
 /* 0CCC */ lw     $a2, 0x28($a0)
 /* 0CD0 */ lw     $a3, 0x2C($a0)
 /* 0CD4 */ jalr   $t9
@@ -989,7 +989,7 @@ glabel VampireBat_func_CF0
 /* 0D70 */ sra    $t9, $a0, 16
 /* 0D74 */ mul.s  $f16, $f6, $f10
 /* 0D78 */ or     $a0, $t9, $zero
-/* 0D7C */ lw     $t9, GOT_func_800162F8($gp)
+/* 0D7C */ lw     $t9, GOT_sinTable($gp)
 /* 0D80 */ jalr   $t9
 /* 0D84 */ swc1   $f16, 0x20($sp)
 /* 0D88 */ lwc1   $f18, 0x20($sp)
@@ -1128,7 +1128,7 @@ glabel VampireBat_func_EC8
 /* 0F80 */ lw     $a1, 0x24($s0)
 /* 0F84 */ addu   $t8, $t5, $t7
 /* 0F88 */ sh     $t8, 0x4($s0)
-/* 0F8C */ lw     $t9, GOT_func_800239C0($gp)
+/* 0F8C */ lw     $t9, GOT_objMove($gp)
 /* 0F90 */ sw     $v0, 0x28($sp)
 /* 0F94 */ jalr   $t9
 /* 0F98 */ nop
@@ -1142,14 +1142,14 @@ glabel VampireBat_func_EC8
 /* 0FB8 */ or     $v0, $zero, $zero
 /* 0FBC */ bc1f   .LFF8
 /* 0FC0 */ nop
-/* 0FC4 */ lw     $t9, GOT_func_80031700($gp)
+/* 0FC4 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0FC8 */ or     $a2, $s0, $zero
 /* 0FCC */ lui    $a3, 0xE
 /* 0FD0 */ jalr   $t9
 /* 0FD4 */ sw     $s0, 0x10($sp)
 /* 0FD8 */ lw     $gp, 0x20($sp)
 /* 0FDC */ or     $a0, $s0, $zero
-/* 0FE0 */ lw     $t9, GOT_func_80022338($gp)
+/* 0FE0 */ lw     $t9, GOT_objDelete($gp)
 /* 0FE4 */ jalr   $t9
 /* 0FE8 */ nop
 /* 0FEC */ lw     $gp, 0x20($sp)

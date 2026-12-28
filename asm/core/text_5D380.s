@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8005C780
+/* Allocates and empties the footprint list and loads textures 0x18, 0x19 and 0x1A. */
+glabel footprintInit
     /* 5D380 8005C780 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5D384 8005C784 3C07800C */  lui        $a3, %hi(D_800BCC10)
     /* 5D388 8005C788 24E7CC10 */  addiu      $a3, $a3, %lo(D_800BCC10)
@@ -143,9 +144,10 @@ glabel func_8005C780
     /* 5D58C 8005C98C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 5D590 8005C990 03E00008 */  jr         $ra
     /* 5D594 8005C994 00000000 */   nop
-endlabel func_8005C780
+endlabel footprintInit
 
-glabel func_8005C998
+/* Empties the footprint list. */
+glabel footprintClear
     /* 5D598 8005C998 3C03800C */  lui        $v1, %hi(D_800BB590)
     /* 5D59C 8005C99C 3C04800C */  lui        $a0, %hi(D_800BCC10)
     /* 5D5A0 8005C9A0 2484CC10 */  addiu      $a0, $a0, %lo(D_800BCC10)
@@ -196,24 +198,26 @@ glabel func_8005C998
     /* 5D650 8005CA50 A020CC60 */  sb         $zero, %lo(D_800BCC60)($at)
     /* 5D654 8005CA54 03E00008 */  jr         $ra
     /* 5D658 8005CA58 00000000 */   nop
-endlabel func_8005C998
+endlabel footprintClear
 
-glabel func_8005CA5C
+/* Switches footprints on or off; off also clears them. */
+glabel footprintSetEnabled
     /* 5D65C 8005CA5C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5D660 8005CA60 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5D664 8005CA64 3C01800C */  lui        $at, %hi(D_800BCC78)
     /* 5D668 8005CA68 14800003 */  bnez       $a0, .L8005CA78
     /* 5D66C 8005CA6C A024CC78 */   sb        $a0, %lo(D_800BCC78)($at)
-    /* 5D670 8005CA70 0C017266 */  jal        func_8005C998
+    /* 5D670 8005CA70 0C017266 */  jal        footprintClear
     /* 5D674 8005CA74 00000000 */   nop
   .L8005CA78:
     /* 5D678 8005CA78 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 5D67C 8005CA7C 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 5D680 8005CA80 03E00008 */  jr         $ra
     /* 5D684 8005CA84 00000000 */   nop
-endlabel func_8005CA5C
+endlabel footprintSetEnabled
 
-glabel func_8005CA88
+/* Asks for a footprint of an object at a position. */
+glabel footprintAdd
     /* 5D688 8005CA88 AFA60008 */  sw         $a2, 0x8($sp)
     /* 5D68C 8005CA8C 30CE00FF */  andi       $t6, $a2, 0xFF
     /* 5D690 8005CA90 01C03025 */  or         $a2, $t6, $zero
@@ -249,9 +253,10 @@ glabel func_8005CA88
   .L8005CB08:
     /* 5D708 8005CB08 03E00008 */  jr         $ra
     /* 5D70C 8005CB0C 00000000 */   nop
-endlabel func_8005CA88
+endlabel footprintAdd
 
-glabel func_8005CB10
+/* Writes the display lists of an object's footprints. */
+glabel footprintDrawAll
     /* 5D710 8005CB10 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 5D714 8005CB14 AFB10028 */  sw         $s1, 0x28($sp)
     /* 5D718 8005CB18 AFB00024 */  sw         $s0, 0x24($sp)
@@ -279,7 +284,7 @@ glabel func_8005CB10
     /* 5D764 8005CB64 240E0001 */  addiu      $t6, $zero, 0x1
     /* 5D768 8005CB68 AFAE0018 */  sw         $t6, 0x18($sp)
     /* 5D76C 8005CB6C AFA00010 */  sw         $zero, 0x10($sp)
-    /* 5D770 8005CB70 0C00F863 */  jal        func_8003E18C
+    /* 5D770 8005CB70 0C00F863 */  jal        texSetup
     /* 5D774 8005CB74 AFA00014 */   sw        $zero, 0x14($sp)
     /* 5D778 8005CB78 3C05800C */  lui        $a1, %hi(D_800BB590)
     /* 5D77C 8005CB7C 3C07800C */  lui        $a3, %hi(D_800BB590)
@@ -349,9 +354,10 @@ glabel func_8005CB10
     /* 5D868 8005CC68 8FB10028 */  lw         $s1, 0x28($sp)
     /* 5D86C 8005CC6C 03E00008 */  jr         $ra
     /* 5D870 8005CC70 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_8005CB10
+endlabel footprintDrawAll
 
-glabel func_8005CC74
+/* Makes the footprints that were asked for and draws them all. */
+glabel footprintDraw
     /* 5D874 8005CC74 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 5D878 8005CC78 AFB20020 */  sw         $s2, 0x20($sp)
     /* 5D87C 8005CC7C 00A09025 */  or         $s2, $a1, $zero
@@ -394,7 +400,7 @@ glabel func_8005CC74
     /* 5D908 8005CD08 3C018009 */  lui        $at, %hi(D_80092A74)
     /* 5D90C 8005CD0C C42A2A74 */  lwc1       $f10, %lo(D_80092A74)($at)
     /* 5D910 8005CD10 00002025 */  or         $a0, $zero, $zero
-    /* 5D914 8005CD14 0C01737F */  jal        func_8005CDFC
+    /* 5D914 8005CD14 0C01737F */  jal        footprintShift
     /* 5D918 8005CD18 E44A0004 */   swc1      $f10, 0x4($v0)
   .L8005CD1C:
     /* 5D91C 8005CD1C 3C10800C */  lui        $s0, %hi(D_800BCC18)
@@ -407,7 +413,7 @@ glabel func_8005CC74
     /* 5D934 8005CD34 26100014 */   addiu     $s0, $s0, 0x14
     /* 5D938 8005CD38 16420003 */  bne        $s2, $v0, .L8005CD48
     /* 5D93C 8005CD3C 02402025 */   or        $a0, $s2, $zero
-    /* 5D940 8005CD40 0C0173D3 */  jal        func_8005CF4C
+    /* 5D940 8005CD40 0C0173D3 */  jal        footprintMake
     /* 5D944 8005CD44 02002825 */   or        $a1, $s0, $zero
   .L8005CD48:
     /* 5D948 8005CD48 26100014 */  addiu      $s0, $s0, 0x14
@@ -415,7 +421,7 @@ glabel func_8005CC74
     /* 5D94C 8005CD4C 5611FFF8 */  bnel       $s0, $s1, .L8005CD30
     /* 5D950 8005CD50 8E020010 */   lw        $v0, 0x10($s0)
     /* 5D954 8005CD54 8FA40028 */  lw         $a0, 0x28($sp)
-    /* 5D958 8005CD58 0C0172C4 */  jal        func_8005CB10
+    /* 5D958 8005CD58 0C0172C4 */  jal        footprintDrawAll
     /* 5D95C 8005CD5C 02402825 */   or        $a1, $s2, $zero
     /* 5D960 8005CD60 3C018009 */  lui        $at, %hi(D_80092FFC)
     /* 5D964 8005CD64 AC202FFC */  sw         $zero, %lo(D_80092FFC)($at)
@@ -426,9 +432,10 @@ glabel func_8005CC74
     /* 5D974 8005CD74 8FB20020 */  lw         $s2, 0x20($sp)
     /* 5D978 8005CD78 03E00008 */  jr         $ra
     /* 5D97C 8005CD7C 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8005CC74
+endlabel footprintDraw
 
-glabel func_8005CD80
+/* Fades every footprint by 5 of 200. */
+glabel footprintFade
     /* 5D980 8005CD80 3C03800C */  lui        $v1, %hi(D_800BB590)
     /* 5D984 8005CD84 3C04800C */  lui        $a0, %hi(D_800BB5A8)
     /* 5D988 8005CD88 3C07800C */  lui        $a3, %hi(D_800BCC28)
@@ -463,9 +470,10 @@ glabel func_8005CD80
     /* 5D9F0 8005CDF0 24630090 */   addiu     $v1, $v1, 0x90
     /* 5D9F4 8005CDF4 03E00008 */  jr         $ra
     /* 5D9F8 8005CDF8 00000000 */   nop
-endlabel func_8005CD80
+endlabel footprintFade
 
-glabel func_8005CDFC
+/* Moves all footprints when the map origin moves. */
+glabel footprintShift
     /* 5D9FC 8005CDFC AFA40000 */  sw         $a0, 0x0($sp)
     /* 5DA00 8005CE00 3C03800C */  lui        $v1, %hi(D_800BB590)
     /* 5DA04 8005CE04 3C08800C */  lui        $t0, %hi(D_800BCC10)
@@ -552,9 +560,10 @@ glabel func_8005CDFC
     /* 5DB40 8005CF40 8C6E0084 */   lw        $t6, 0x84($v1)
     /* 5DB44 8005CF44 03E00008 */  jr         $ra
     /* 5DB48 8005CF48 00000000 */   nop
-endlabel func_8005CDFC
+endlabel footprintShift
 
-glabel func_8005CF4C
+/* Places a footprint flat on the ground under a foot. */
+glabel footprintMake
     /* 5DB4C 8005CF4C 27BDFF38 */  addiu      $sp, $sp, -0xC8
     /* 5DB50 8005CF50 F7B40020 */  sdc1       $f20, 0x20($sp)
     /* 5DB54 8005CF54 AFBE0048 */  sw         $fp, 0x48($sp)
@@ -613,7 +622,7 @@ glabel func_8005CF4C
     /* 5DC24 8005D024 44065000 */  mfc1       $a2, $f10
     /* 5DC28 8005D028 00000000 */  nop
     /* 5DC2C 8005D02C 00065C00 */  sll        $t3, $a2, 16
-    /* 5DC30 8005D030 0C01475A */  jal        func_80051D68
+    /* 5DC30 8005D030 0C01475A */  jal        geomGroundUnder
     /* 5DC34 8005D034 000B3403 */   sra       $a2, $t3, 16
     /* 5DC38 8005D038 104000CD */  beqz       $v0, .L8005D370
     /* 5DC3C 8005D03C C7AE006C */   lwc1      $f14, 0x6C($sp)
@@ -798,7 +807,7 @@ glabel func_8005CF4C
     /* 5DEF4 8005D2F4 AF2A0004 */  sw         $t2, 0x4($t9)
     /* 5DEF8 8005D2F8 27A400B8 */  addiu      $a0, $sp, 0xB8
     /* 5DEFC 8005D2FC 02A02825 */  or         $a1, $s5, $zero
-    /* 5DF00 8005D300 0C01063A */  jal        func_800418E8
+    /* 5DF00 8005D300 0C01063A */  jal        dlTriangles
     /* 5DF04 8005D304 24060002 */   addiu     $a2, $zero, 0x2
     /* 5DF08 8005D308 3C068009 */  lui        $a2, %hi(D_80093000)
     /* 5DF0C 8005D30C 8CC63000 */  lw         $a2, %lo(D_80093000)($a2)
@@ -826,7 +835,7 @@ glabel func_8005CF4C
     /* 5DF60 8005D360 3C018009 */  lui        $at, %hi(D_80093000)
     /* 5DF64 8005D364 AC263000 */  sw         $a2, %lo(D_80093000)($at)
   .L8005D368:
-    /* 5DF68 8005D368 0C017360 */  jal        func_8005CD80
+    /* 5DF68 8005D368 0C017360 */  jal        footprintFade
     /* 5DF6C 8005D36C 00000000 */   nop
   .L8005D370:
     /* 5DF70 8005D370 8FBF004C */  lw         $ra, 0x4C($sp)
@@ -842,7 +851,7 @@ glabel func_8005CF4C
     /* 5DF98 8005D398 8FBE0048 */  lw         $fp, 0x48($sp)
     /* 5DF9C 8005D39C 03E00008 */  jr         $ra
     /* 5DFA0 8005D3A0 27BD00C8 */   addiu     $sp, $sp, 0xC8
-endlabel func_8005CF4C
+endlabel footprintMake
 
 glabel func_8005D3A4
     /* 5DFA4 8005D3A4 2C810006 */  sltiu      $at, $a0, 0x6
@@ -954,7 +963,7 @@ glabel viInit
     /* 5E114 8005D514 1443FFF3 */  bne        $v0, $v1, .L8005D4E4
     /* 5E118 8005D518 AC49FFE4 */   sw        $t1, -0x1C($v0)
   .L8005D51C:
-    /* 5E11C 8005D51C 0C017676 */  jal        func_8005D9D8
+    /* 5E11C 8005D51C 0C017676 */  jal        viResetTiming
     /* 5E120 8005D520 00000000 */   nop
     /* 5E124 8005D524 0C017594 */  jal        func_8005D650
     /* 5E128 8005D528 8FA40018 */   lw        $a0, 0x18($sp)
@@ -986,13 +995,13 @@ glabel viInit
     /* 5E18C 8005D58C 24050280 */  addiu      $a1, $zero, 0x280
     /* 5E190 8005D590 240601E0 */  addiu      $a2, $zero, 0x1E0
   .L8005D594:
-    /* 5E194 8005D594 0C017630 */  jal        func_8005D8C0
+    /* 5E194 8005D594 0C017630 */  jal        viSetBuffers
     /* 5E198 8005D598 8FA40020 */   lw        $a0, 0x20($sp)
     /* 5E19C 8005D59C 24080001 */  addiu      $t0, $zero, 0x1
     /* 5E1A0 8005D5A0 3C01800C */  lui        $at, %hi(D_800BCE0C)
     /* 5E1A4 8005D5A4 0C017732 */  jal        viSwapFb
     /* 5E1A8 8005D5A8 AC28CE0C */   sw        $t0, %lo(D_800BCE0C)($at)
-    /* 5E1AC 8005D5AC 0C0175D7 */  jal        func_8005D75C
+    /* 5E1AC 8005D5AC 0C0175D7 */  jal        viMakeMode
     /* 5E1B0 8005D5B0 00000000 */   nop
     /* 5E1B4 8005D5B4 2409000C */  addiu      $t1, $zero, 0xC
     /* 5E1B8 8005D5B8 3C01800C */  lui        $at, %hi(D_800BCE14)
@@ -1079,7 +1088,8 @@ glabel viGetFbSize
     /* 5E2C4 8005D6C4 00000000 */   nop
 endlabel viGetFbSize
 
-glabel func_8005D6C8
+/* Height and width of the current screen in one word. */
+glabel viGetSize
     /* 5E2C8 8005D6C8 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5E2CC 8005D6CC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5E2D0 8005D6D0 0C016F0E */  jal        func_8005BC38
@@ -1105,9 +1115,10 @@ glabel func_8005D6C8
   .L8005D71C:
     /* 5E31C 8005D71C 03E00008 */  jr         $ra
     /* 5E320 8005D720 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8005D6C8
+endlabel viGetSize
 
-glabel func_8005D724
+/* Height and width of the other of the two screen buffers. */
+glabel viGetOtherSize
     /* 5E324 8005D724 3C03800C */  lui        $v1, %hi(D_800BCE0C)
     /* 5E328 8005D728 8C63CE0C */  lw         $v1, %lo(D_800BCE0C)($v1)
     /* 5E32C 8005D72C 3C19800C */  lui        $t9, %hi(D_800BCDF8)
@@ -1122,9 +1133,10 @@ glabel func_8005D724
     /* 5E350 8005D750 03081025 */  or         $v0, $t8, $t0
     /* 5E354 8005D754 03E00008 */  jr         $ra
     /* 5E358 8005D758 00000000 */   nop
-endlabel func_8005D724
+endlabel viGetOtherSize
 
-glabel func_8005D75C
+/* Copies the video mode table for the TV type and changes its lines and offset. */
+glabel viMakeMode
     /* 5E35C 8005D75C 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5E360 8005D760 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5E364 8005D764 3C028000 */  lui        $v0, %hi(osTvType)
@@ -1220,9 +1232,10 @@ glabel func_8005D75C
     /* 5E4B4 8005D8B4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 5E4B8 8005D8B8 03E00008 */  jr         $ra
     /* 5E4BC 8005D8BC 00000000 */   nop
-endlabel func_8005D75C
+endlabel viMakeMode
 
-glabel func_8005D8C0
+/* Chooses the addresses of the picture buffers by memory size and mode. */
+glabel viSetBuffers
     /* 5E4C0 8005D8C0 3C07800C */  lui        $a3, %hi(D_800BCDF0)
     /* 5E4C4 8005D8C4 3C08800C */  lui        $t0, %hi(D_800BCDF8)
     /* 5E4C8 8005D8C8 2508CDF8 */  addiu      $t0, $t0, %lo(D_800BCDF8)
@@ -1295,9 +1308,10 @@ glabel func_8005D8C0
     /* 5E5CC 8005D9CC AC293010 */  sw         $t1, %lo(D_80093010)($at)
     /* 5E5D0 8005D9D0 03E00008 */  jr         $ra
     /* 5E5D4 8005D9D4 00000000 */   nop
-endlabel func_8005D8C0
+endlabel viSetBuffers
 
-glabel func_8005D9D8
+/* Sets the counters of the frame timing to 0, 2 and 1. */
+glabel viResetTiming
     /* 5E5D8 8005D9D8 3C01800C */  lui        $at, %hi(D_800BCE58)
     /* 5E5DC 8005D9DC A020CE58 */  sb         $zero, %lo(D_800BCE58)($at)
     /* 5E5E0 8005D9E0 3C01800C */  lui        $at, %hi(D_800BCE59)
@@ -1308,7 +1322,7 @@ glabel func_8005D9D8
     /* 5E5F4 8005D9F4 A02FCE34 */  sb         $t7, %lo(D_800BCE34)($at)
     /* 5E5F8 8005D9F8 03E00008 */  jr         $ra
     /* 5E5FC 8005D9FC 00000000 */   nop
-endlabel func_8005D9D8
+endlabel viResetTiming
 
 glabel func_8005DA00
     /* 5E600 8005DA00 3C01800C */  lui        $at, %hi(D_800BCE34)
@@ -1317,7 +1331,8 @@ glabel func_8005DA00
     /* 5E60C 8005DA0C 00000000 */   nop
 endlabel func_8005DA00
 
-glabel func_8005DA10
+/* Shows the finished picture and waits for the frame rate; returns the frames passed. */
+glabel viSwap
     /* 5E610 8005DA10 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 5E614 8005DA14 AFB10018 */  sw         $s1, 0x18($sp)
     /* 5E618 8005DA18 3C03800C */  lui        $v1, %hi(D_800BCE14)
@@ -1469,7 +1484,7 @@ glabel func_8005DA10
   .L8005DC30:
     /* 5E830 8005DC30 0C004080 */  jal        func_80010200
     /* 5E834 8005DC34 00000000 */   nop
-    /* 5E838 8005DC38 0C0177BA */  jal        func_8005DEE8
+    /* 5E838 8005DC38 0C0177BA */  jal        viReadDepths
     /* 5E83C 8005DC3C 00000000 */   nop
     /* 5E840 8005DC40 02202025 */  or         $a0, $s1, $zero
     /* 5E844 8005DC44 00002825 */  or         $a1, $zero, $zero
@@ -1481,7 +1496,7 @@ glabel func_8005DA10
     /* 5E85C 8005DC5C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 5E860 8005DC60 03E00008 */  jr         $ra
     /* 5E864 8005DC64 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8005DA10
+endlabel viSwap
 
 glabel func_8005DC68
     /* 5E868 8005DC68 03E00008 */  jr         $ra
@@ -1494,7 +1509,8 @@ glabel func_8005DC70
     /* 5E878 8005DC78 00000000 */   nop
 endlabel func_8005DC70
 
-glabel func_8005DC7C
+/* Average: a sum divided by the number of frames. */
+glabel viGetAverage
     /* 5E87C 8005DC7C 3C0E800C */  lui        $t6, %hi(D_800BCE28)
     /* 5E880 8005DC80 3C0F800C */  lui        $t7, %hi(D_800BCE59)
     /* 5E884 8005DC84 91EFCE59 */  lbu        $t7, %lo(D_800BCE59)($t7)
@@ -1515,7 +1531,7 @@ glabel func_8005DC7C
     /* 5E8BC 8005DCBC 00000000 */  nop
     /* 5E8C0 8005DCC0 03E00008 */  jr         $ra
     /* 5E8C4 8005DCC4 00000000 */   nop
-endlabel func_8005DC7C
+endlabel viGetAverage
 
 /* DKR 71% (fb_swap). */
 glabel viSwapFb
@@ -1560,7 +1576,8 @@ glabel func_8005DD3C
     /* 5E948 8005DD48 00000000 */   nop
 endlabel func_8005DD3C
 
-glabel func_8005DD4C
+/* Asks for the depth at a screen position; gives last frame's answer. */
+glabel viReadDepth
     /* 5E94C 8005DD4C 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 5E950 8005DD50 3C0C800C */  lui        $t4, %hi(D_800BCE18)
     /* 5E954 8005DD54 3C0D800C */  lui        $t5, %hi(D_800BCE22)
@@ -1613,7 +1630,7 @@ glabel func_8005DD4C
     /* 5EA04 8005DE04 AFA7001C */  sw         $a3, 0x1C($sp)
     /* 5EA08 8005DE08 8FA50034 */  lw         $a1, 0x34($sp)
     /* 5EA0C 8005DE0C 8FA40030 */  lw         $a0, 0x30($sp)
-    /* 5EA10 8005DE10 0C0177A5 */  jal        func_8005DE94
+    /* 5EA10 8005DE10 0C0177A5 */  jal        viIsOnScreen
     /* 5EA14 8005DE14 AFA90024 */   sw        $t1, 0x24($sp)
     /* 5EA18 8005DE18 8FA7001C */  lw         $a3, 0x1C($sp)
     /* 5EA1C 8005DE1C 8FA90024 */  lw         $t1, 0x24($sp)
@@ -1648,9 +1665,10 @@ glabel func_8005DD4C
     /* 5EA88 8005DE88 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 5EA8C 8005DE8C 03E00008 */  jr         $ra
     /* 5EA90 8005DE90 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_8005DD4C
+endlabel viReadDepth
 
-glabel func_8005DE94
+/* Is a point inside the current screen size? */
+glabel viIsOnScreen
     /* 5EA94 8005DE94 28820000 */  slti       $v0, $a0, 0x0
     /* 5EA98 8005DE98 38420001 */  xori       $v0, $v0, 0x1
     /* 5EA9C 8005DE9C 10400010 */  beqz       $v0, .L8005DEE0
@@ -1673,9 +1691,10 @@ glabel func_8005DE94
   .L8005DEE0:
     /* 5EAE0 8005DEE0 03E00008 */  jr         $ra
     /* 5EAE4 8005DEE4 00000000 */   nop
-endlabel func_8005DE94
+endlabel viIsOnScreen
 
-glabel func_8005DEE8
+/* Reads the asked depth values out of the depth buffer. */
+glabel viReadDepths
     /* 5EAE8 8005DEE8 3C08800C */  lui        $t0, %hi(D_800BCE20)
     /* 5EAEC 8005DEEC 3C09800C */  lui        $t1, %hi(D_800BCE22)
     /* 5EAF0 8005DEF0 2529CE22 */  addiu      $t1, $t1, %lo(D_800BCE22)
@@ -1732,9 +1751,10 @@ glabel func_8005DEE8
     /* 5EBB0 8005DFB0 A1A00000 */  sb         $zero, 0x0($t5)
     /* 5EBB4 8005DFB4 03E00008 */  jr         $ra
     /* 5EBB8 8005DFB8 00000000 */   nop
-endlabel func_8005DEE8
+endlabel viReadDepths
 
-glabel func_8005DFBC
+/* Changes between the normal and the high resolution mode. */
+glabel viSetHighRes
     /* 5EBBC 8005DFBC 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5EBC0 8005DFC0 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 5EBC4 8005DFC4 10800016 */  beqz       $a0, .L8005E020
@@ -1745,9 +1765,9 @@ glabel func_8005DFBC
     /* 5EBD8 8005DFD8 24423020 */  addiu      $v0, $v0, %lo(D_80093020)
     /* 5EBDC 8005DFDC 8C450038 */  lw         $a1, 0x38($v0)
     /* 5EBE0 8005DFE0 8C46003C */  lw         $a2, 0x3C($v0)
-    /* 5EBE4 8005DFE4 0C017630 */  jal        func_8005D8C0
+    /* 5EBE4 8005DFE4 0C017630 */  jal        viSetBuffers
     /* 5EBE8 8005DFE8 24040001 */   addiu     $a0, $zero, 0x1
-    /* 5EBEC 8005DFEC 0C0175D7 */  jal        func_8005D75C
+    /* 5EBEC 8005DFEC 0C0175D7 */  jal        viMakeMode
     /* 5EBF0 8005DFF0 00000000 */   nop
     /* 5EBF4 8005DFF4 240E000C */  addiu      $t6, $zero, 0xC
     /* 5EBF8 8005DFF8 3C01800C */  lui        $at, %hi(D_800BCE14)
@@ -1767,9 +1787,9 @@ glabel func_8005DFBC
     /* 5EC2C 8005E02C 24423020 */  addiu      $v0, $v0, %lo(D_80093020)
     /* 5EC30 8005E030 8C450000 */  lw         $a1, 0x0($v0)
     /* 5EC34 8005E034 8C460004 */  lw         $a2, 0x4($v0)
-    /* 5EC38 8005E038 0C017630 */  jal        func_8005D8C0
+    /* 5EC38 8005E038 0C017630 */  jal        viSetBuffers
     /* 5EC3C 8005E03C 24040001 */   addiu     $a0, $zero, 0x1
-    /* 5EC40 8005E040 0C0175D7 */  jal        func_8005D75C
+    /* 5EC40 8005E040 0C0175D7 */  jal        viMakeMode
     /* 5EC44 8005E044 00000000 */   nop
     /* 5EC48 8005E048 2418000C */  addiu      $t8, $zero, 0xC
     /* 5EC4C 8005E04C 3C01800C */  lui        $at, %hi(D_800BCE14)
@@ -1786,9 +1806,10 @@ glabel func_8005DFBC
     /* 5EC74 8005E074 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 5EC78 8005E078 03E00008 */  jr         $ra
     /* 5EC7C 8005E07C 00000000 */   nop
-endlabel func_8005DFBC
+endlabel viSetHighRes
 
-glabel func_8005E080
+/* Moves the picture on the TV for the screen position option. */
+glabel viSetOffset
     /* 5EC80 8005E080 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 5EC84 8005E084 AFA40018 */  sw         $a0, 0x18($sp)
     /* 5EC88 8005E088 AFA5001C */  sw         $a1, 0x1C($sp)
@@ -1891,7 +1912,7 @@ glabel func_8005E080
     /* 5EDF4 8005E1F4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 5EDF8 8005E1F8 03E00008 */  jr         $ra
     /* 5EDFC 8005E1FC 00000000 */   nop
-endlabel func_8005E080
+endlabel viSetOffset
 
 /* DKR 97%. */
 glabel osCreateViManager
@@ -1958,7 +1979,7 @@ glabel osCreateViManager
     /* 5EEEC 8005E2EC 2463E0A8 */  addiu      $v1, $v1, %lo(D_800BE0A8)
     /* 5EEF0 8005E2F0 24090001 */  addiu      $t1, $zero, 0x1
     /* 5EEF4 8005E2F4 254AE0A8 */  addiu      $t2, $t2, %lo(D_800BE0A8)
-    /* 5EEF8 8005E2F8 3C068006 */  lui        $a2, %hi(func_8005E380)
+    /* 5EEF8 8005E2F8 3C068006 */  lui        $a2, %hi(viMgrMain)
     /* 5EEFC 8005E2FC AFA2002C */  sw         $v0, 0x2C($sp)
     /* 5EF00 8005E300 AE090000 */  sw         $t1, 0x0($s0)
     /* 5EF04 8005E304 AE040004 */  sw         $a0, 0x4($s0)
@@ -1967,7 +1988,7 @@ glabel osCreateViManager
     /* 5EF10 8005E310 AE000010 */  sw         $zero, 0x10($s0)
     /* 5EF14 8005E314 AE000014 */  sw         $zero, 0x14($s0)
     /* 5EF18 8005E318 AE000018 */  sw         $zero, 0x18($s0)
-    /* 5EF1C 8005E31C 24C6E380 */  addiu      $a2, $a2, %lo(func_8005E380)
+    /* 5EF1C 8005E31C 24C6E380 */  addiu      $a2, $a2, %lo(viMgrMain)
     /* 5EF20 8005E320 AFAA0010 */  sw         $t2, 0x10($sp)
     /* 5EF24 8005E324 00002825 */  or         $a1, $zero, $zero
     /* 5EF28 8005E328 02003825 */  or         $a3, $s0, $zero
@@ -1995,7 +2016,8 @@ glabel osCreateViManager
     /* 5EF7C 8005E37C 00000000 */   nop
 endlabel osCreateViManager
 
-glabel func_8005E380
+/* libultra: thread of the video manager. */
+glabel viMgrMain
     /* 5EF80 8005E380 27BDFFA0 */  addiu      $sp, $sp, -0x60
     /* 5EF84 8005E384 AFBF003C */  sw         $ra, 0x3C($sp)
     /* 5EF88 8005E388 AFBE0038 */  sw         $fp, 0x38($sp)
@@ -2121,9 +2143,10 @@ glabel func_8005E380
     /* 5F144 8005E544 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 5F148 8005E548 03E00008 */  jr         $ra
     /* 5F14C 8005E54C 27BD0060 */   addiu     $sp, $sp, 0x60
-endlabel func_8005E380
+endlabel viMgrMain
 
-glabel func_8005E550
+/* Like guPerspectiveF, with the limit 0xFFFF and 131072 / (near + far) for the perspective norm. */
+glabel mtxfPerspective
     /* 5F150 8005E550 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 5F154 8005E554 AFA60038 */  sw         $a2, 0x38($sp)
     /* 5F158 8005E558 00803025 */  or         $a2, $a0, $zero
@@ -2267,9 +2290,10 @@ glabel func_8005E550
     /* 5F364 8005E764 27BD0030 */  addiu      $sp, $sp, 0x30
     /* 5F368 8005E768 03E00008 */  jr         $ra
     /* 5F36C 8005E76C 00000000 */   nop
-endlabel func_8005E550
+endlabel mtxfPerspective
 
-glabel func_8005E770
+/* Like guPerspective: mtxfPerspective, then to fixed point. */
+glabel mtxPerspective
     /* 5F370 8005E770 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 5F374 8005E774 44866000 */  mtc1       $a2, $f12
     /* 5F378 8005E778 44877000 */  mtc1       $a3, $f14
@@ -2283,7 +2307,7 @@ glabel func_8005E770
     /* 5F398 8005E798 27A40028 */  addiu      $a0, $sp, 0x28
     /* 5F39C 8005E79C E7A40010 */  swc1       $f4, 0x10($sp)
     /* 5F3A0 8005E7A0 E7A60014 */  swc1       $f6, 0x14($sp)
-    /* 5F3A4 8005E7A4 0C017954 */  jal        func_8005E550
+    /* 5F3A4 8005E7A4 0C017954 */  jal        mtxfPerspective
     /* 5F3A8 8005E7A8 E7A80018 */   swc1      $f8, 0x18($sp)
     /* 5F3AC 8005E7AC 27A40028 */  addiu      $a0, $sp, 0x28
     /* 5F3B0 8005E7B0 0C01FF78 */  jal        guMtxF2L
@@ -2292,6 +2316,6 @@ glabel func_8005E770
     /* 5F3BC 8005E7BC 27BD0068 */  addiu      $sp, $sp, 0x68
     /* 5F3C0 8005E7C0 03E00008 */  jr         $ra
     /* 5F3C4 8005E7C4 00000000 */   nop
-endlabel func_8005E770
+endlabel mtxPerspective
     /* 5F3C8 8005E7C8 00000000 */  nop
     /* 5F3CC 8005E7CC 00000000 */  nop

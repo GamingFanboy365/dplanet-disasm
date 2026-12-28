@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_80017C20
+/* Loads MODELS.tab (file 0x2E) and allocates the caches for models and animations. */
+glabel modelInit
     /* 18820 80017C20 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 18824 80017C24 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 18828 80017C28 24040230 */  addiu      $a0, $zero, 0x230
@@ -76,24 +77,26 @@ glabel func_80017C20
     /* 18920 80017D20 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 18924 80017D24 03E00008 */  jr         $ra
     /* 18928 80017D28 00000000 */   nop
-endlabel func_80017C20
+endlabel modelInit
 
-glabel func_80017D2C
+/* Queues a model and returns the pointer. */
+glabel modelLoadNow
     /* 1892C 80017D2C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 18930 80017D30 00A03025 */  or         $a2, $a1, $zero
     /* 18934 80017D34 00802825 */  or         $a1, $a0, $zero
     /* 18938 80017D38 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 1893C 80017D3C AFA40020 */  sw         $a0, 0x20($sp)
-    /* 18940 80017D40 0C004A33 */  jal        func_800128CC
+    /* 18940 80017D40 0C004A33 */  jal        queueLoadModel
     /* 18944 80017D44 27A4001C */   addiu     $a0, $sp, 0x1C
     /* 18948 80017D48 8FA2001C */  lw         $v0, 0x1C($sp)
     /* 1894C 80017D4C 8FBF0014 */  lw         $ra, 0x14($sp)
     /* 18950 80017D50 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 18954 80017D54 03E00008 */  jr         $ra
     /* 18958 80017D58 00000000 */   nop
-endlabel func_80017D2C
+endlabel modelLoadNow
 
-glabel func_80017D5C
+/* Turns a number into a model through MODELIND.bin, then finds it in the cache or loads it from MODELS.bin (file 0x2F). */
+glabel modelLoadActual
     /* 1895C 80017D5C 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 18960 80017D60 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 18964 80017D64 AFB00018 */  sw         $s0, 0x18($sp)
@@ -137,7 +140,7 @@ glabel func_80017D5C
     /* 189F0 80017DF0 00000000 */   nop
     /* 189F4 80017DF4 8C500004 */  lw         $s0, 0x4($v0)
     /* 189F8 80017DF8 00003025 */  or         $a2, $zero, $zero
-    /* 189FC 80017DFC 0C0060C5 */  jal        func_80018314
+    /* 189FC 80017DFC 0C0060C5 */  jal        modelCreateInstance
     /* 18A00 80017E00 02002025 */   or        $a0, $s0, $zero
     /* 18A04 80017E04 1040000E */  beqz       $v0, .L80017E40
     /* 18A08 80017E08 00402025 */   or        $a0, $v0, $zero
@@ -145,13 +148,13 @@ glabel func_80017D5C
     /* 18A10 80017E10 27190001 */  addiu      $t9, $t8, 0x1
     /* 18A14 80017E14 A2190072 */  sb         $t9, 0x72($s0)
     /* 18A18 80017E18 8C450028 */  lw         $a1, 0x28($v0)
-    /* 18A1C 80017E1C 0C0063E0 */  jal        func_80018F80
+    /* 18A1C 80017E1C 0C0063E0 */  jal        modelInitAnimState
     /* 18A20 80017E20 AFA20034 */   sw        $v0, 0x34($sp)
     /* 18A24 80017E24 8FA40034 */  lw         $a0, 0x34($sp)
     /* 18A28 80017E28 8C85002C */  lw         $a1, 0x2C($a0)
     /* 18A2C 80017E2C 10A00004 */  beqz       $a1, .L80017E40
     /* 18A30 80017E30 00000000 */   nop
-    /* 18A34 80017E34 0C0063E0 */  jal        func_80018F80
+    /* 18A34 80017E34 0C0063E0 */  jal        modelInitAnimState
     /* 18A38 80017E38 AFA40034 */   sw        $a0, 0x34($sp)
     /* 18A3C 80017E3C 8FA40034 */  lw         $a0, 0x34($sp)
   .L80017E40:
@@ -225,7 +228,7 @@ glabel func_80017D5C
     /* 18B38 80017F38 AFA20044 */  sw         $v0, 0x44($sp)
     /* 18B3C 80017F3C 8FA40058 */  lw         $a0, 0x58($sp)
     /* 18B40 80017F40 87A5003E */  lh         $a1, 0x3E($sp)
-    /* 18B44 80017F44 0C0062F6 */  jal        func_80018BD8
+    /* 18B44 80017F44 0C0062F6 */  jal        modelGetAnimTableSize
     /* 18B48 80017F48 87A60042 */   lh        $a2, 0x42($sp)
     /* 18B4C 80017F4C 8FB80044 */  lw         $t8, 0x44($sp)
     /* 18B50 80017F50 24050009 */  addiu      $a1, $zero, 0x9
@@ -278,7 +281,7 @@ glabel func_80017D5C
     /* 18BFC 80017FFC 8FA40024 */  lw         $a0, 0x24($sp)
     /* 18C00 80018000 02002825 */  or         $a1, $s0, $zero
     /* 18C04 80018004 8FA60028 */  lw         $a2, 0x28($sp)
-    /* 18C08 80018008 0C00E92D */  jal        func_8003A4B4
+    /* 18C08 80018008 0C00E92D */  jal        rzipUnpack
     /* 18C0C 8001800C 24840008 */   addiu     $a0, $a0, 0x8
     /* 18C10 80018010 8E0C0000 */  lw         $t4, 0x0($s0)
     /* 18C14 80018014 8E0D0004 */  lw         $t5, 0x4($s0)
@@ -379,7 +382,7 @@ glabel func_80017D5C
     /* 18D68 80018168 348E8000 */  ori        $t6, $a0, 0x8000
     /* 18D6C 8001816C 000E2023 */  negu       $a0, $t6
     /* 18D70 80018170 AFA60020 */  sw         $a2, 0x20($sp)
-    /* 18D74 80018174 0C00F36A */  jal        func_8003CDA8
+    /* 18D74 80018174 0C00F36A */  jal        texLoadActual
     /* 18D78 80018178 00002825 */   or        $a1, $zero, $zero
     /* 18D7C 8001817C 8FA60020 */  lw         $a2, 0x20($sp)
     /* 18D80 80018180 8E180000 */  lw         $t8, 0x0($s0)
@@ -420,30 +423,30 @@ glabel func_80017D5C
     /* 18DFC 800181FC 1420FFF9 */  bnez       $at, .L800181E4
     /* 18E00 80018200 24420010 */   addiu     $v0, $v0, 0x10
   .L80018204:
-    /* 18E04 80018204 0C0061B3 */  jal        func_800186CC
+    /* 18E04 80018204 0C0061B3 */  jal        modelLinkTextures
     /* 18E08 80018208 02002025 */   or        $a0, $s0, $zero
     /* 18E0C 8001820C 8FA40044 */  lw         $a0, 0x44($sp)
     /* 18E10 80018210 0C005E71 */  jal        mmAlign8
     /* 18E14 80018214 00902021 */   addu      $a0, $a0, $s0
     /* 18E18 80018218 02002025 */  or         $a0, $s0, $zero
     /* 18E1C 8001821C 8FA50058 */  lw         $a1, 0x58($sp)
-    /* 18E20 80018220 0C006326 */  jal        func_80018C98
+    /* 18E20 80018220 0C006326 */  jal        modelLoadAnimTable
     /* 18E24 80018224 00403025 */   or        $a2, $v0, $zero
     /* 18E28 80018228 14400022 */  bnez       $v0, .L800182B4
     /* 18E2C 8001822C 02002025 */   or        $a0, $s0, $zero
     /* 18E30 80018230 8FA5005C */  lw         $a1, 0x5C($sp)
-    /* 18E34 80018234 0C0060C5 */  jal        func_80018314
+    /* 18E34 80018234 0C0060C5 */  jal        modelCreateInstance
     /* 18E38 80018238 24060001 */   addiu     $a2, $zero, 0x1
     /* 18E3C 8001823C 1040001D */  beqz       $v0, .L800182B4
     /* 18E40 80018240 00402025 */   or        $a0, $v0, $zero
     /* 18E44 80018244 8C450028 */  lw         $a1, 0x28($v0)
-    /* 18E48 80018248 0C0063E0 */  jal        func_80018F80
+    /* 18E48 80018248 0C0063E0 */  jal        modelInitAnimState
     /* 18E4C 8001824C AFA20034 */   sw        $v0, 0x34($sp)
     /* 18E50 80018250 8FA40034 */  lw         $a0, 0x34($sp)
     /* 18E54 80018254 8C85002C */  lw         $a1, 0x2C($a0)
     /* 18E58 80018258 10A00004 */  beqz       $a1, .L8001826C
     /* 18E5C 8001825C 00000000 */   nop
-    /* 18E60 80018260 0C0063E0 */  jal        func_80018F80
+    /* 18E60 80018260 0C0063E0 */  jal        modelInitAnimState
     /* 18E64 80018264 AFA40034 */   sw        $a0, 0x34($sp)
     /* 18E68 80018268 8FA40034 */  lw         $a0, 0x34($sp)
   .L8001826C:
@@ -485,7 +488,7 @@ glabel func_80017D5C
     /* 18EEC 800182EC 256C0001 */  addiu      $t4, $t3, 0x1
     /* 18EF0 800182F0 AC4C0000 */  sw         $t4, 0x0($v0)
   .L800182F4:
-    /* 18EF4 800182F4 0C0062C5 */  jal        func_80018B14
+    /* 18EF4 800182F4 0C0062C5 */  jal        modelFree
     /* 18EF8 800182F8 02002025 */   or        $a0, $s0, $zero
     /* 18EFC 800182FC 00001025 */  or         $v0, $zero, $zero
   .L80018300:
@@ -494,9 +497,10 @@ glabel func_80017D5C
     /* 18F08 80018308 27BD0058 */  addiu      $sp, $sp, 0x58
     /* 18F0C 8001830C 03E00008 */  jr         $ra
     /* 18F10 80018310 00000000 */   nop
-endlabel func_80017D5C
+endlabel modelLoadActual
 
-glabel func_80018314
+/* Allocates what one object needs of a model: matrices, vertex copies, animation states. */
+glabel modelCreateInstance
     /* 18F14 80018314 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 18F18 80018318 AFB20020 */  sw         $s2, 0x20($sp)
     /* 18F1C 8001831C 00809025 */  or         $s2, $a0, $zero
@@ -519,7 +523,7 @@ glabel func_80018314
     /* 18F5C 8001835C 0007782B */  sltu       $t7, $zero, $a3
     /* 18F60 80018360 01E03825 */  or         $a3, $t7, $zero
   .L80018364:
-    /* 18F64 80018364 0C0061F9 */  jal        func_800187E4
+    /* 18F64 80018364 0C0061F9 */  jal        modelGetInstanceSize
     /* 18F68 80018368 27A60030 */   addiu     $a2, $sp, 0x30
     /* 18F6C 8001836C AFA20058 */  sw         $v0, 0x58($sp)
     /* 18F70 80018370 00402025 */  or         $a0, $v0, $zero
@@ -751,9 +755,10 @@ glabel func_80018314
     /* 192C0 800186C0 8FB20020 */  lw         $s2, 0x20($sp)
     /* 192C4 800186C4 03E00008 */  jr         $ra
     /* 192C8 800186C8 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel func_80018314
+endlabel modelCreateInstance
 
-glabel func_800186CC
+/* Turns the texture numbers in a model's display list into addresses. */
+glabel modelLinkTextures
     /* 192CC 800186CC 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 192D0 800186D0 AFB00004 */  sw         $s0, 0x4($sp)
     /* 192D4 800186D4 8485006C */  lh         $a1, 0x6C($a0)
@@ -833,9 +838,10 @@ glabel func_800186CC
     /* 193D8 800187D8 8FB00004 */  lw         $s0, 0x4($sp)
     /* 193DC 800187DC 03E00008 */  jr         $ra
     /* 193E0 800187E0 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800186CC
+endlabel modelLinkTextures
 
-glabel func_800187E4
+/* Works out the bytes modelCreateInstance needs. */
+glabel modelGetInstanceSize
     /* 193E4 800187E4 848E0066 */  lh         $t6, 0x66($a0)
     /* 193E8 800187E8 24190080 */  addiu      $t9, $zero, 0x80
     /* 193EC 800187EC 240B0068 */  addiu      $t3, $zero, 0x68
@@ -938,7 +944,7 @@ glabel func_800187E4
     /* 19544 80018944 25220010 */  addiu      $v0, $t1, 0x10
     /* 19548 80018948 03E00008 */  jr         $ra
     /* 1954C 8001894C 00000000 */   nop
-endlabel func_800187E4
+endlabel modelGetInstanceSize
 
 glabel func_80018950
     /* 19550 80018950 908E0075 */  lbu        $t6, 0x75($a0)
@@ -994,7 +1000,8 @@ glabel func_800189A8
     /* 195FC 800189FC 00000000 */   nop
 endlabel func_800189A8
 
-glabel func_80018A00
+/* Frees an instance and drops a reference to the model. */
+glabel modelFreeInstance
     /* 19600 80018A00 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 19604 80018A04 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 19608 80018A08 00803025 */  or         $a2, $a0, $zero
@@ -1062,7 +1069,7 @@ glabel func_80018A00
     /* 196F0 80018AF0 8CEE0000 */  lw         $t6, 0x0($a3)
     /* 196F4 80018AF4 00A02025 */  or         $a0, $a1, $zero
     /* 196F8 80018AF8 01CA6821 */  addu       $t5, $t6, $t2
-    /* 196FC 80018AFC 0C0062C5 */  jal        func_80018B14
+    /* 196FC 80018AFC 0C0062C5 */  jal        modelFree
     /* 19700 80018B00 ADA80004 */   sw        $t0, 0x4($t5)
   .L80018B04:
     /* 19704 80018B04 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -1070,9 +1077,10 @@ glabel func_80018A00
     /* 19708 80018B08 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 1970C 80018B0C 03E00008 */  jr         $ra
     /* 19710 80018B10 00000000 */   nop
-endlabel func_80018A00
+endlabel modelFreeInstance
 
-glabel func_80018B14
+/* Frees the textures and animations of a model and the model itself. */
+glabel modelFree
     /* 19714 80018B14 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 19718 80018B18 AFB20020 */  sw         $s2, 0x20($sp)
     /* 1971C 80018B1C 00809025 */  or         $s2, $a0, $zero
@@ -1090,7 +1098,7 @@ glabel func_80018B14
     /* 19748 80018B48 8DE40000 */  lw         $a0, 0x0($t7)
     /* 1974C 80018B4C 50800005 */  beql       $a0, $zero, .L80018B64
     /* 19750 80018B50 26100001 */   addiu     $s0, $s0, 0x1
-    /* 19754 80018B54 0C00F690 */  jal        func_8003DA40
+    /* 19754 80018B54 0C00F690 */  jal        texFree
     /* 19758 80018B58 00000000 */   nop
     /* 1975C 80018B5C 92420073 */  lbu        $v0, 0x73($s2)
     /* 19760 80018B60 26100001 */  addiu      $s0, $s0, 0x1
@@ -1110,7 +1118,7 @@ glabel func_80018B14
     /* 19790 80018B90 8E480010 */  lw         $t0, 0x10($s2)
   .L80018B94:
     /* 19794 80018B94 01114821 */  addu       $t1, $t0, $s1
-    /* 19798 80018B98 0C0064E2 */  jal        func_80019388
+    /* 19798 80018B98 0C0064E2 */  jal        animFree
     /* 1979C 80018B9C 8D240000 */   lw        $a0, 0x0($t1)
     /* 197A0 80018BA0 864A0066 */  lh         $t2, 0x66($s2)
     /* 197A4 80018BA4 26100001 */  addiu      $s0, $s0, 0x1
@@ -1127,9 +1135,10 @@ glabel func_80018B14
     /* 197CC 80018BCC 8FB20020 */  lw         $s2, 0x20($sp)
     /* 197D0 80018BD0 03E00008 */  jr         $ra
     /* 197D4 80018BD4 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_80018B14
+endlabel modelFree
 
-glabel func_80018BD8
+/* Room needed for the animation list and AMAP (file 0x35) data of a model. */
+glabel modelGetAnimTableSize
     /* 197D8 80018BD8 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 197DC 80018BDC AFBF0014 */  sw         $ra, 0x14($sp)
     /* 197E0 80018BE0 AFA40028 */  sw         $a0, 0x28($sp)
@@ -1183,9 +1192,10 @@ glabel func_80018BD8
     /* 1988C 80018C8C 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 19890 80018C90 03E00008 */  jr         $ra
     /* 19894 80018C94 00000000 */   nop
-endlabel func_80018BD8
+endlabel modelGetAnimTableSize
 
-glabel func_80018C98
+/* Reads the animation list of a model from MODANIM (files 0x31, 0x32) and loads the animations. */
+glabel modelLoadAnimTable
     /* 19898 80018C98 27BDFFA0 */  addiu      $sp, $sp, -0x60
     /* 1989C 80018C9C AFB30020 */  sw         $s3, 0x20($sp)
     /* 198A0 80018CA0 AFB2001C */  sw         $s2, 0x1C($sp)
@@ -1339,7 +1349,7 @@ glabel func_80018C98
     /* 19AC0 80018EC0 00003025 */  or         $a2, $zero, $zero
     /* 19AC4 80018EC4 1104001D */  beq        $t0, $a0, .L80018F3C
     /* 19AC8 80018EC8 02403825 */   or        $a3, $s2, $zero
-    /* 19ACC 80018ECC 0C006459 */  jal        func_80019164
+    /* 19ACC 80018ECC 0C006459 */  jal        animLoadActual
     /* 19AD0 80018ED0 AFA30028 */   sw        $v1, 0x28($sp)
     /* 19AD4 80018ED4 8FA30028 */  lw         $v1, 0x28($sp)
     /* 19AD8 80018ED8 8E590010 */  lw         $t9, 0x10($s2)
@@ -1358,7 +1368,7 @@ glabel func_80018C98
   .L80018F0C:
     /* 19B0C 80018F0C 01D07821 */  addu       $t7, $t6, $s0
     /* 19B10 80018F10 8DE40000 */  lw         $a0, 0x0($t7)
-    /* 19B14 80018F14 0C0064E2 */  jal        func_80019388
+    /* 19B14 80018F14 0C0064E2 */  jal        animFree
     /* 19B18 80018F18 AFA20050 */   sw        $v0, 0x50($sp)
     /* 19B1C 80018F1C 8FA20050 */  lw         $v0, 0x50($sp)
     /* 19B20 80018F20 26100004 */  addiu      $s0, $s0, 0x4
@@ -1390,9 +1400,10 @@ glabel func_80018C98
     /* 19B74 80018F74 8FB30020 */  lw         $s3, 0x20($sp)
     /* 19B78 80018F78 03E00008 */  jr         $ra
     /* 19B7C 80018F7C 27BD0060 */   addiu     $sp, $sp, 0x60
-endlabel func_80018C98
+endlabel modelLoadAnimTable
 
-glabel func_80018F80
+/* Sets an animation state to the first frame of animation 0. */
+glabel modelInitAnimState
     /* 19B80 80018F80 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 19B84 80018F84 AFB00014 */  sw         $s0, 0x14($sp)
     /* 19B88 80018F88 44800000 */  mtc1       $zero, $f0
@@ -1420,25 +1431,25 @@ glabel func_80018F80
     /* 19BE0 80018FE0 960F0044 */   lhu       $t7, 0x44($s0)
     /* 19BE4 80018FE4 8E390030 */  lw         $t9, 0x30($s1)
     /* 19BE8 80018FE8 8E06001C */  lw         $a2, 0x1C($s0)
-    /* 19BEC 80018FEC 0C006459 */  jal        func_80019164
+    /* 19BEC 80018FEC 0C006459 */  jal        animLoadActual
     /* 19BF0 80018FF0 87240000 */   lh        $a0, 0x0($t9)
     /* 19BF4 80018FF4 8E280030 */  lw         $t0, 0x30($s1)
     /* 19BF8 80018FF8 00002825 */  or         $a1, $zero, $zero
     /* 19BFC 80018FFC 8E060020 */  lw         $a2, 0x20($s0)
     /* 19C00 80019000 02203825 */  or         $a3, $s1, $zero
-    /* 19C04 80019004 0C006459 */  jal        func_80019164
+    /* 19C04 80019004 0C006459 */  jal        animLoadActual
     /* 19C08 80019008 85040000 */   lh        $a0, 0x0($t0)
     /* 19C0C 8001900C 8E290030 */  lw         $t1, 0x30($s1)
     /* 19C10 80019010 00002825 */  or         $a1, $zero, $zero
     /* 19C14 80019014 8E060024 */  lw         $a2, 0x24($s0)
     /* 19C18 80019018 02203825 */  or         $a3, $s1, $zero
-    /* 19C1C 8001901C 0C006459 */  jal        func_80019164
+    /* 19C1C 8001901C 0C006459 */  jal        animLoadActual
     /* 19C20 80019020 85240000 */   lh        $a0, 0x0($t1)
     /* 19C24 80019024 8E2A0030 */  lw         $t2, 0x30($s1)
     /* 19C28 80019028 00002825 */  or         $a1, $zero, $zero
     /* 19C2C 8001902C 8E060028 */  lw         $a2, 0x28($s0)
     /* 19C30 80019030 02203825 */  or         $a3, $s1, $zero
-    /* 19C34 80019034 0C006459 */  jal        func_80019164
+    /* 19C34 80019034 0C006459 */  jal        animLoadActual
     /* 19C38 80019038 85440000 */   lh        $a0, 0x0($t2)
     /* 19C3C 8001903C 300BFFFF */  andi       $t3, $zero, 0xFFFF
     /* 19C40 80019040 000B6080 */  sll        $t4, $t3, 2
@@ -1500,9 +1511,10 @@ glabel func_80018F80
     /* 19D0C 8001910C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 19D10 80019110 03E00008 */  jr         $ra
     /* 19D14 80019114 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_80018F80
+endlabel modelInitAnimState
 
-glabel func_80019118
+/* Loads an animation through the asset thread. */
+glabel animLoad
     /* 19D18 80019118 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 19D1C 8001911C AFA5002C */  sw         $a1, 0x2C($sp)
     /* 19D20 80019120 AFA60030 */  sw         $a2, 0x30($sp)
@@ -1515,16 +1527,17 @@ glabel func_80019118
     /* 19D3C 8001913C 8FAE0034 */  lw         $t6, 0x34($sp)
     /* 19D40 80019140 AFA00024 */  sw         $zero, 0x24($sp)
     /* 19D44 80019144 27A40024 */  addiu      $a0, $sp, 0x24
-    /* 19D48 80019148 0C004A50 */  jal        func_80012940
+    /* 19D48 80019148 0C004A50 */  jal        queueLoadAnim
     /* 19D4C 8001914C AFAE0010 */   sw        $t6, 0x10($sp)
     /* 19D50 80019150 8FA20024 */  lw         $v0, 0x24($sp)
     /* 19D54 80019154 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 19D58 80019158 27BD0028 */  addiu      $sp, $sp, 0x28
     /* 19D5C 8001915C 03E00008 */  jr         $ra
     /* 19D60 80019160 00000000 */   nop
-endlabel func_80019118
+endlabel animLoad
 
-glabel func_80019164
+/* Finds an animation in the cache or loads it from ANIM.bin (files 0x33, 0x34) with its AMAP part. */
+glabel animLoadActual
     /* 19D64 80019164 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 19D68 80019168 AFB00014 */  sw         $s0, 0x14($sp)
     /* 19D6C 8001916C 00048400 */  sll        $s0, $a0, 16
@@ -1672,9 +1685,10 @@ glabel func_80019164
     /* 19F7C 8001937C 8FB10018 */  lw         $s1, 0x18($sp)
     /* 19F80 80019380 03E00008 */  jr         $ra
     /* 19F84 80019384 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_80019164
+endlabel animLoadActual
 
-glabel func_80019388
+/* Drops a reference to an animation; the last one frees it. */
+glabel animFree
     /* 19F88 80019388 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 19F8C 8001938C AFBF0014 */  sw         $ra, 0x14($sp)
     /* 19F90 80019390 00803025 */  or         $a2, $a0, $zero
@@ -1725,9 +1739,10 @@ glabel func_80019388
     /* 1A030 80019430 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 1A034 80019434 03E00008 */  jr         $ra
     /* 1A038 80019438 00000000 */   nop
-endlabel func_80019388
+endlabel animFree
 
-glabel func_8001943C
+/* World matrix of an object relative to the map origin; identity if it is out of range. */
+glabel objGetMatrix
     /* 1A03C 8001943C 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 1A040 80019440 AFB10018 */  sw         $s1, 0x18($sp)
     /* 1A044 80019444 AFB00014 */  sw         $s0, 0x14($sp)
@@ -1812,7 +1827,7 @@ glabel func_8001943C
     /* 1A174 80019574 00022400 */  sll        $a0, $v0, 16
     /* 1A178 80019578 00044C03 */  sra        $t1, $a0, 16
     /* 1A17C 8001957C 01202025 */  or         $a0, $t1, $zero
-    /* 1A180 80019580 0C0056EE */  jal        func_80015BB8
+    /* 1A180 80019580 0C0056EE */  jal        mtxfPreRotateY
     /* 1A184 80019584 02202825 */   or        $a1, $s1, $zero
     /* 1A188 80019588 3C013F80 */  lui        $at, (0x3F800000 >> 16)
   .L8001958C:
@@ -1823,7 +1838,7 @@ glabel func_8001943C
     /* 1A19C 8001959C 45030005 */  bc1tl      .L800195B4
     /* 1A1A0 800195A0 8E0A0030 */   lw        $t2, 0x30($s0)
     /* 1A1A4 800195A4 44051000 */  mfc1       $a1, $f2
-    /* 1A1A8 800195A8 0C005623 */  jal        func_8001588C
+    /* 1A1A8 800195A8 0C005623 */  jal        mtxfScaleY
     /* 1A1AC 800195AC 02202025 */   or        $a0, $s1, $zero
     /* 1A1B0 800195B0 8E0A0030 */  lw         $t2, 0x30($s0)
   .L800195B4:
@@ -1846,9 +1861,10 @@ glabel func_8001943C
     /* 1A1EC 800195EC 8FB10018 */  lw         $s1, 0x18($sp)
     /* 1A1F0 800195F0 03E00008 */  jr         $ra
     /* 1A1F4 800195F4 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_8001943C
+endlabel objGetMatrix
 
-glabel func_800195F8
+/* Joint matrices without animation: scale and joint offsets only. */
+glabel modelMakeBindPose
     /* 1A1F8 800195F8 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 1A1FC 800195FC AFB00004 */  sw         $s0, 0x4($sp)
     /* 1A200 80019600 00E08025 */  or         $s0, $a3, $zero
@@ -1931,9 +1947,10 @@ glabel func_800195F8
     /* 1A324 80019724 8FB00004 */  lw         $s0, 0x4($sp)
     /* 1A328 80019728 03E00008 */  jr         $ra
     /* 1A32C 8001972C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800195F8
+endlabel modelMakeBindPose
 
-glabel func_80019730
+/* Works out the joint matrices of a model instance for this frame. */
+glabel modelAnimate
     /* 1A330 80019730 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 1A334 80019734 AFB30038 */  sw         $s3, 0x38($sp)
     /* 1A338 80019738 AFB20034 */  sw         $s2, 0x34($sp)
@@ -1946,7 +1963,7 @@ glabel func_80019730
     /* 1A354 80019754 AFA5006C */  sw         $a1, 0x6C($sp)
     /* 1A358 80019758 02402025 */  or         $a0, $s2, $zero
     /* 1A35C 8001975C 02002825 */  or         $a1, $s0, $zero
-    /* 1A360 80019760 0C006990 */  jal        func_8001A640
+    /* 1A360 80019760 0C006990 */  jal        modelCollectJointChanges
     /* 1A364 80019764 8FA6006C */   lw        $a2, 0x6C($sp)
     /* 1A368 80019768 960E0034 */  lhu        $t6, 0x34($s0)
     /* 1A36C 8001976C 02002025 */  or         $a0, $s0, $zero
@@ -1968,7 +1985,7 @@ glabel func_80019730
     /* 1A3AC 800197AC AFAB0018 */  sw         $t3, 0x18($sp)
     /* 1A3B0 800197B0 AFAA0014 */  sw         $t2, 0x14($sp)
     /* 1A3B4 800197B4 00003025 */  or         $a2, $zero, $zero
-    /* 1A3B8 800197B8 0C0068FF */  jal        func_8001A3FC
+    /* 1A3B8 800197B8 0C0068FF */  jal        modelGetRootOffset
     /* 1A3BC 800197BC E7A40010 */   swc1      $f4, 0x10($sp)
     /* 1A3C0 800197C0 87AC0044 */  lh         $t4, 0x44($sp)
     /* 1A3C4 800197C4 87AD0046 */  lh         $t5, 0x46($sp)
@@ -1990,7 +2007,7 @@ glabel func_80019730
     /* 1A400 80019800 53200007 */  beql       $t9, $zero, .L80019820
     /* 1A404 80019804 80C90063 */   lb        $t1, 0x63($a2)
     /* 1A408 80019808 8E470098 */  lw         $a3, 0x98($s2)
-    /* 1A40C 8001980C 0C00666A */  jal        func_800199A8
+    /* 1A40C 8001980C 0C00666A */  jal        modelAnimateState
     /* 1A410 80019810 AFA80010 */   sw        $t0, 0x10($sp)
     /* 1A414 80019814 10000057 */  b          .L80019974
     /* 1A418 80019818 8FAC0060 */   lw        $t4, 0x60($sp)
@@ -2016,7 +2033,7 @@ glabel func_80019730
     /* 1A464 80019864 02602025 */  or         $a0, $s3, $zero
     /* 1A468 80019868 02002825 */  or         $a1, $s0, $zero
     /* 1A46C 8001986C 02203025 */  or         $a2, $s1, $zero
-    /* 1A470 80019870 0C0067F0 */  jal        func_80019FC0
+    /* 1A470 80019870 0C0067F0 */  jal        modelAnimateBlend
     /* 1A474 80019874 AFAF0024 */   sw        $t7, 0x24($sp)
     /* 1A478 80019878 8E47009C */  lw         $a3, 0x9C($s2)
     /* 1A47C 8001987C 8FA60058 */  lw         $a2, 0x58($sp)
@@ -2031,7 +2048,7 @@ glabel func_80019730
     /* 1A4A0 800198A0 84C9005A */  lh         $t1, 0x5A($a2)
     /* 1A4A4 800198A4 02602025 */  or         $a0, $s3, $zero
     /* 1A4A8 800198A8 02002825 */  or         $a1, $s0, $zero
-    /* 1A4AC 800198AC 0C0067F0 */  jal        func_80019FC0
+    /* 1A4AC 800198AC 0C0067F0 */  jal        modelAnimateBlend
     /* 1A4B0 800198B0 AFA90024 */   sw        $t1, 0x24($sp)
     /* 1A4B4 800198B4 8E470098 */  lw         $a3, 0x98($s2)
     /* 1A4B8 800198B8 8FAC0058 */  lw         $t4, 0x58($sp)
@@ -2046,7 +2063,7 @@ glabel func_80019730
     /* 1A4DC 800198DC 02602025 */  or         $a0, $s3, $zero
     /* 1A4E0 800198E0 02002825 */  or         $a1, $s0, $zero
     /* 1A4E4 800198E4 02203025 */  or         $a2, $s1, $zero
-    /* 1A4E8 800198E8 0C0067F0 */  jal        func_80019FC0
+    /* 1A4E8 800198E8 0C0067F0 */  jal        modelAnimateBlend
     /* 1A4EC 800198EC AFAD0024 */   sw        $t5, 0x24($sp)
     /* 1A4F0 800198F0 8E470098 */  lw         $a3, 0x98($s2)
     /* 1A4F4 800198F4 240E007F */  addiu      $t6, $zero, 0x7F
@@ -2062,13 +2079,13 @@ glabel func_80019730
     /* 1A51C 8001991C 02602025 */  or         $a0, $s3, $zero
     /* 1A520 80019920 02002825 */  or         $a1, $s0, $zero
     /* 1A524 80019924 02203025 */  or         $a2, $s1, $zero
-    /* 1A528 80019928 0C0067F0 */  jal        func_80019FC0
+    /* 1A528 80019928 0C0067F0 */  jal        modelAnimateBlend
     /* 1A52C 8001992C AFA80024 */   sw        $t0, 0x24($sp)
     /* 1A530 80019930 10000010 */  b          .L80019974
     /* 1A534 80019934 8FAC0060 */   lw        $t4, 0x60($sp)
   .L80019938:
     /* 1A538 80019938 8E470098 */  lw         $a3, 0x98($s2)
-    /* 1A53C 8001993C 0C00666A */  jal        func_800199A8
+    /* 1A53C 8001993C 0C00666A */  jal        modelAnimateState
     /* 1A540 80019940 AFA90010 */   sw        $t1, 0x10($sp)
     /* 1A544 80019944 8E06002C */  lw         $a2, 0x2C($s0)
     /* 1A548 80019948 50C0000A */  beql       $a2, $zero, .L80019974
@@ -2079,7 +2096,7 @@ glabel func_80019730
     /* 1A55C 8001995C 05400004 */  bltz       $t2, .L80019970
     /* 1A560 80019960 240BFFFF */   addiu     $t3, $zero, -0x1
     /* 1A564 80019964 8E47009C */  lw         $a3, 0x9C($s2)
-    /* 1A568 80019968 0C00666A */  jal        func_800199A8
+    /* 1A568 80019968 0C00666A */  jal        modelAnimateState
     /* 1A56C 8001996C AFAB0010 */   sw        $t3, 0x10($sp)
   .L80019970:
     /* 1A570 80019970 8FAC0060 */  lw         $t4, 0x60($sp)
@@ -2088,7 +2105,7 @@ glabel func_80019730
     /* 1A578 80019978 000C6880 */  sll        $t5, $t4, 2
     /* 1A57C 8001997C 020D7021 */  addu       $t6, $s0, $t5
     /* 1A580 80019980 8DC4000C */  lw         $a0, 0xC($t6)
-    /* 1A584 80019984 0C000F22 */  jal        func_80003C88
+    /* 1A584 80019984 0C000F22 */  jal        mtxfQueue
     /* 1A588 80019988 91E5006F */   lbu       $a1, 0x6F($t7)
     /* 1A58C 8001998C 8FBF003C */  lw         $ra, 0x3C($sp)
     /* 1A590 80019990 8FB0002C */  lw         $s0, 0x2C($sp)
@@ -2097,9 +2114,10 @@ glabel func_80019730
     /* 1A59C 8001999C 8FB30038 */  lw         $s3, 0x38($sp)
     /* 1A5A0 800199A0 03E00008 */  jr         $ra
     /* 1A5A4 800199A4 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel func_80019730
+endlabel modelAnimate
 
-glabel func_800199A8
+/* Joint matrices from one animation state, with its blend partners. */
+glabel modelAnimateState
     /* 1A5A8 800199A8 27BDFF10 */  addiu      $sp, $sp, -0xF0
     /* 1A5AC 800199AC AFB2002C */  sw         $s2, 0x2C($sp)
     /* 1A5B0 800199B0 44876000 */  mtc1       $a3, $f12
@@ -2174,7 +2192,7 @@ glabel func_800199A8
     /* 1A6BC 80019ABC 02602025 */  or         $a0, $s3, $zero
     /* 1A6C0 80019AC0 02A02825 */  or         $a1, $s5, $zero
     /* 1A6C4 80019AC4 24060002 */  addiu      $a2, $zero, 0x2
-    /* 1A6C8 80019AC8 0C006875 */  jal        func_8001A1D4
+    /* 1A6C8 80019AC8 0C006875 */  jal        modelPrepareFrames
     /* 1A6CC 80019ACC A7B800C4 */   sh        $t8, 0xC4($sp)
     /* 1A6D0 80019AD0 82420063 */  lb         $v0, 0x63($s2)
     /* 1A6D4 80019AD4 27A400EC */  addiu      $a0, $sp, 0xEC
@@ -2266,7 +2284,7 @@ glabel func_800199A8
     /* 1A80C 80019C0C 94EE0048 */  lhu        $t6, 0x48($a3)
     /* 1A810 80019C10 A7AE00B2 */  sh         $t6, 0xB2($sp)
   .L80019C14:
-    /* 1A814 80019C14 0C006875 */  jal        func_8001A1D4
+    /* 1A814 80019C14 0C006875 */  jal        modelPrepareFrames
     /* 1A818 80019C18 A7A300C4 */   sh        $v1, 0xC4($sp)
     /* 1A81C 80019C1C 926F006F */  lbu        $t7, 0x6F($s3)
     /* 1A820 80019C20 8E670020 */  lw         $a3, 0x20($s3)
@@ -2478,7 +2496,7 @@ glabel func_800199A8
     /* 1AB30 80019F30 02602025 */  or         $a0, $s3, $zero
     /* 1AB34 80019F34 02A02825 */  or         $a1, $s5, $zero
     /* 1AB38 80019F38 02203025 */  or         $a2, $s1, $zero
-    /* 1AB3C 80019F3C 0C006875 */  jal        func_8001A1D4
+    /* 1AB3C 80019F3C 0C006875 */  jal        modelPrepareFrames
     /* 1AB40 80019F40 A7AC00C4 */   sh        $t4, 0xC4($sp)
     /* 1AB44 80019F44 82420063 */  lb         $v0, 0x63($s2)
     /* 1AB48 80019F48 27A400EC */  addiu      $a0, $sp, 0xEC
@@ -2514,9 +2532,10 @@ glabel func_800199A8
     /* 1ABB4 80019FB4 8FB50038 */  lw         $s5, 0x38($sp)
     /* 1ABB8 80019FB8 03E00008 */  jr         $ra
     /* 1ABBC 80019FBC 27BD00F0 */   addiu     $sp, $sp, 0xF0
-endlabel func_800199A8
+endlabel modelAnimateState
 
-glabel func_80019FC0
+/* Joint matrices from two chosen slots of an animation state. */
+glabel modelAnimateBlend
     /* 1ABC0 80019FC0 27BDFF58 */  addiu      $sp, $sp, -0xA8
     /* 1ABC4 80019FC4 AFB00024 */  sw         $s0, 0x24($sp)
     /* 1ABC8 80019FC8 44876000 */  mtc1       $a3, $f12
@@ -2620,7 +2639,7 @@ glabel func_80019FC0
     /* 1AD40 8001A140 A7A20090 */  sh         $v0, 0x90($sp)
   .L8001A144:
     /* 1AD44 8001A144 AFA700B0 */  sw         $a3, 0xB0($sp)
-    /* 1AD48 8001A148 0C006875 */  jal        func_8001A1D4
+    /* 1AD48 8001A148 0C006875 */  jal        modelPrepareFrames
     /* 1AD4C 8001A14C AFA80034 */   sw        $t0, 0x34($sp)
     /* 1AD50 8001A150 8FB00034 */  lw         $s0, 0x34($sp)
     /* 1AD54 8001A154 8FA700B0 */  lw         $a3, 0xB0($sp)
@@ -2657,9 +2676,10 @@ glabel func_80019FC0
     /* 1ADC8 8001A1C8 8FB10028 */  lw         $s1, 0x28($sp)
     /* 1ADCC 8001A1CC 03E00008 */  jr         $ra
     /* 1ADD0 8001A1D0 27BD00A8 */   addiu     $sp, $sp, 0xA8
-endlabel func_80019FC0
+endlabel modelAnimateBlend
 
-glabel func_8001A1D4
+/* Copies joint maps and works out the frame addresses for each animation in use. */
+glabel modelPrepareFrames
     /* 1ADD4 8001A1D4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 1ADD8 8001A1D8 AFB30014 */  sw         $s3, 0x14($sp)
     /* 1ADDC 8001A1DC AFB20010 */  sw         $s2, 0x10($sp)
@@ -2808,9 +2828,10 @@ glabel func_8001A1D4
     /* 1AFF0 8001A3F0 8FB30014 */  lw         $s3, 0x14($sp)
     /* 1AFF4 8001A3F4 03E00008 */  jr         $ra
     /* 1AFF8 8001A3F8 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8001A1D4
+endlabel modelPrepareFrames
 
-glabel func_8001A3FC
+/* Position and turn of the root joint at a point of an animation. */
+glabel modelGetRootOffset
     /* 1AFFC 8001A3FC 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 1B000 8001A400 AFB00018 */  sw         $s0, 0x18($sp)
     /* 1B004 8001A404 44876000 */  mtc1       $a3, $f12
@@ -2905,7 +2926,7 @@ glabel func_8001A3FC
     /* 1B14C 8001A54C AC99002C */  sw         $t9, 0x2C($a0)
     /* 1B150 8001A550 AFA80028 */  sw         $t0, 0x28($sp)
     /* 1B154 8001A554 AFA40044 */  sw         $a0, 0x44($sp)
-    /* 1B158 8001A558 0C0072A9 */  jal        func_8001CAA4
+    /* 1B158 8001A558 0C0072A9 */  jal        animDecodeRoot
     /* 1B15C 8001A55C 8FA60060 */   lw        $a2, 0x60($sp)
     /* 1B160 8001A560 8FA40044 */  lw         $a0, 0x44($sp)
     /* 1B164 8001A564 8FA80028 */  lw         $t0, 0x28($sp)
@@ -2963,9 +2984,10 @@ glabel func_8001A3FC
     /* 1B234 8001A634 8FB00018 */  lw         $s0, 0x18($sp)
     /* 1B238 8001A638 03E00008 */  jr         $ra
     /* 1B23C 8001A63C 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_8001A3FC
+endlabel modelGetRootOffset
 
-glabel func_8001A640
+/* Lists the extra joint rotations, scales and offsets an object has set. */
+glabel modelCollectJointChanges
     /* 1B240 8001A640 00803825 */  or         $a3, $a0, $zero
     /* 1B244 8001A644 90CE0071 */  lbu        $t6, 0x71($a2)
     /* 1B248 8001A648 3C0D800B */  lui        $t5, %hi(D_800B17D0)
@@ -3151,9 +3173,10 @@ glabel func_8001A640
     /* 1B4E0 8001A8E0 A5F80000 */  sh         $t8, 0x0($t7)
     /* 1B4E4 8001A8E4 03E00008 */  jr         $ra
     /* 1B4E8 8001A8E8 00000000 */   nop
-endlabel func_8001A640
+endlabel modelCollectJointChanges
 
-glabel func_8001A8EC
+/* Moves the hit spheres of a model with its joints. */
+glabel modelUpdateHitSpheres
     /* 1B4EC 8001A8EC 27BDFF68 */  addiu      $sp, $sp, -0x98
     /* 1B4F0 8001A8F0 AFB7004C */  sw         $s7, 0x4C($sp)
     /* 1B4F4 8001A8F4 AFB60048 */  sw         $s6, 0x48($sp)
@@ -3342,7 +3365,7 @@ glabel func_8001A8EC
     /* 1B7B0 8001ABB0 AFAB0014 */  sw         $t3, 0x14($sp)
     /* 1B7B4 8001ABB4 AFAA0010 */  sw         $t2, 0x10($sp)
     /* 1B7B8 8001ABB8 AFA40018 */  sw         $a0, 0x18($sp)
-    /* 1B7BC 8001ABBC 0C001140 */  jal        func_80004500
+    /* 1B7BC 8001ABBC 0C001140 */  jal        carrierToWorld
     /* 1B7C0 8001ABC0 24470004 */   addiu     $a3, $v0, 0x4
     /* 1B7C4 8001ABC4 8EAC0024 */  lw         $t4, 0x24($s5)
     /* 1B7C8 8001ABC8 C7D00000 */  lwc1       $f16, 0x0($fp)
@@ -3378,9 +3401,10 @@ glabel func_8001A8EC
     /* 1B838 8001AC38 8FBE0050 */  lw         $fp, 0x50($sp)
     /* 1B83C 8001AC3C 03E00008 */  jr         $ra
     /* 1B840 8001AC40 27BD0098 */   addiu     $sp, $sp, 0x98
-endlabel func_8001A8EC
+endlabel modelUpdateHitSpheres
 
-glabel func_8001AC44
+/* modelUpdateHitSpheres for a chosen group of spheres. */
+glabel modelUpdateHitSpheresMasked
     /* 1B844 8001AC44 27BDFFA8 */  addiu      $sp, $sp, -0x58
     /* 1B848 8001AC48 AFB7004C */  sw         $s7, 0x4C($sp)
     /* 1B84C 8001AC4C AFB3003C */  sw         $s3, 0x3C($sp)
@@ -3489,7 +3513,7 @@ glabel func_8001AC44
     /* 1B9DC 8001ADDC AFA90014 */  sw         $t1, 0x14($sp)
     /* 1B9E0 8001ADE0 AFAA0010 */  sw         $t2, 0x10($sp)
     /* 1B9E4 8001ADE4 AFA40018 */  sw         $a0, 0x18($sp)
-    /* 1B9E8 8001ADE8 0C001140 */  jal        func_80004500
+    /* 1B9E8 8001ADE8 0C001140 */  jal        carrierToWorld
     /* 1B9EC 8001ADEC 24470004 */   addiu     $a3, $v0, 0x4
     /* 1B9F0 8001ADF0 8E6B0024 */  lw         $t3, 0x24($s3)
     /* 1B9F4 8001ADF4 3C018009 */  lui        $at, %hi(D_80092A70)
@@ -3526,9 +3550,10 @@ glabel func_8001AC44
     /* 1BA68 8001AE68 8FBE0050 */  lw         $fp, 0x50($sp)
     /* 1BA6C 8001AE6C 03E00008 */  jr         $ra
     /* 1BA70 8001AE70 27BD0058 */   addiu     $sp, $sp, 0x58
-endlabel func_8001AC44
+endlabel modelUpdateHitSpheresMasked
 
-glabel func_8001AE74
+/* Ends the vertex morphs in all three layers. */
+glabel modelResetMorphs
     /* 1BA74 8001AE74 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 1BA78 8001AE78 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 1BA7C 8001AE7C 8C8E0000 */  lw         $t6, 0x0($a0)
@@ -3541,7 +3566,7 @@ glabel func_8001AE74
     /* 1BA98 8001AE98 8FBF001C */   lw        $ra, 0x1C($sp)
     /* 1BA9C 8001AE9C AFA00010 */  sw         $zero, 0x10($sp)
     /* 1BAA0 8001AEA0 AFB80014 */  sw         $t8, 0x14($sp)
-    /* 1BAA4 8001AEA4 0C006BC1 */  jal        func_8001AF04
+    /* 1BAA4 8001AEA4 0C006BC1 */  jal        modelSetMorph
     /* 1BAA8 8001AEA8 AFA40020 */   sw        $a0, 0x20($sp)
     /* 1BAAC 8001AEAC 24190001 */  addiu      $t9, $zero, 0x1
     /* 1BAB0 8001AEB0 24080007 */  addiu      $t0, $zero, 0x7
@@ -3550,7 +3575,7 @@ glabel func_8001AE74
     /* 1BABC 8001AEBC 8FA40020 */  lw         $a0, 0x20($sp)
     /* 1BAC0 8001AEC0 2405FFFF */  addiu      $a1, $zero, -0x1
     /* 1BAC4 8001AEC4 2406FFFF */  addiu      $a2, $zero, -0x1
-    /* 1BAC8 8001AEC8 0C006BC1 */  jal        func_8001AF04
+    /* 1BAC8 8001AEC8 0C006BC1 */  jal        modelSetMorph
     /* 1BACC 8001AECC 24070000 */   addiu     $a3, $zero, 0x0
     /* 1BAD0 8001AED0 24090002 */  addiu      $t1, $zero, 0x2
     /* 1BAD4 8001AED4 240A0007 */  addiu      $t2, $zero, 0x7
@@ -3559,16 +3584,17 @@ glabel func_8001AE74
     /* 1BAE0 8001AEE0 8FA40020 */  lw         $a0, 0x20($sp)
     /* 1BAE4 8001AEE4 2405FFFF */  addiu      $a1, $zero, -0x1
     /* 1BAE8 8001AEE8 2406FFFF */  addiu      $a2, $zero, -0x1
-    /* 1BAEC 8001AEEC 0C006BC1 */  jal        func_8001AF04
+    /* 1BAEC 8001AEEC 0C006BC1 */  jal        modelSetMorph
     /* 1BAF0 8001AEF0 24070000 */   addiu     $a3, $zero, 0x0
     /* 1BAF4 8001AEF4 8FBF001C */  lw         $ra, 0x1C($sp)
   .L8001AEF8:
     /* 1BAF8 8001AEF8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 1BAFC 8001AEFC 03E00008 */  jr         $ra
     /* 1BB00 8001AF00 00000000 */   nop
-endlabel func_8001AE74
+endlabel modelResetMorphs
 
-glabel func_8001AF04
+/* Starts a morph from one shape to another in a layer, with a speed. */
+glabel modelSetMorph
     /* 1BB04 8001AF04 44876000 */  mtc1       $a3, $f12
     /* 1BB08 8001AF08 8FA70010 */  lw         $a3, 0x10($sp)
     /* 1BB0C 8001AF0C 28E10003 */  slti       $at, $a3, 0x3
@@ -3624,9 +3650,10 @@ glabel func_8001AF04
   .L8001AFC4:
     /* 1BBC4 8001AFC4 03E00008 */  jr         $ra
     /* 1BBC8 8001AFC8 00000000 */   nop
-endlabel func_8001AF04
+endlabel modelSetMorph
 
-glabel func_8001AFCC
+/* Sets how far the morph of a layer has got. */
+glabel modelSetMorphAmount
     /* 1BBCC 8001AFCC 44866000 */  mtc1       $a2, $f12
     /* 1BBD0 8001AFD0 28A10003 */  slti       $at, $a1, 0x3
     /* 1BBD4 8001AFD4 1020000C */  beqz       $at, .L8001B008
@@ -3645,9 +3672,10 @@ glabel func_8001AFCC
   .L8001B008:
     /* 1BC08 8001B008 03E00008 */  jr         $ra
     /* 1BC0C 8001B00C 00000000 */   nop
-endlabel func_8001AFCC
+endlabel modelSetMorphAmount
 
-glabel func_8001B010
+/* Is any morph layer active? */
+glabel modelIsMorphing
     /* 1BC10 8001B010 8C8E0000 */  lw         $t6, 0x0($a0)
     /* 1BC14 8001B014 00001025 */  or         $v0, $zero, $zero
     /* 1BC18 8001B018 8DCF001C */  lw         $t7, 0x1C($t6)
@@ -3681,9 +3709,10 @@ glabel func_8001B010
     /* 1BC78 8001B078 00001025 */  or         $v0, $zero, $zero
     /* 1BC7C 8001B07C 03E00008 */  jr         $ra
     /* 1BC80 8001B080 00000000 */   nop
-endlabel func_8001B010
+endlabel modelIsMorphing
 
-glabel func_8001B084
+/* Moves every morph layer on by its speed. */
+glabel modelTickMorphs
     /* 1BC84 8001B084 44856000 */  mtc1       $a1, $f12
     /* 1BC88 8001B088 00001025 */  or         $v0, $zero, $zero
     /* 1BC8C 8001B08C 8C8E0000 */  lw         $t6, 0x0($a0)
@@ -3719,9 +3748,10 @@ glabel func_8001B084
   .L8001B0F8:
     /* 1BCF8 8001B0F8 03E00008 */  jr         $ra
     /* 1BCFC 8001B0FC 00000000 */   nop
-endlabel func_8001B084
+endlabel modelTickMorphs
 
-glabel func_8001B100
+/* Writes the morphed vertices if a layer has changed. */
+glabel modelApplyMorphs
     /* 1BD00 8001B100 27BDFF60 */  addiu      $sp, $sp, -0xA0
     /* 1BD04 8001B104 AFB10034 */  sw         $s1, 0x34($sp)
     /* 1BD08 8001B108 00808825 */  or         $s1, $a0, $zero
@@ -3949,7 +3979,7 @@ glabel func_8001B100
     /* 1C02C 8001B42C AFAA0018 */  sw         $t2, 0x18($sp)
     /* 1C030 8001B430 AFA80014 */  sw         $t0, 0x14($sp)
     /* 1C034 8001B434 AFA90010 */  sw         $t1, 0x10($sp)
-    /* 1C038 8001B438 0C0080BA */  jal        func_800202E8
+    /* 1C038 8001B438 0C0080BA */  jal        modelBlendVertices
     /* 1C03C 8001B43C AFB80020 */   sw        $t8, 0x20($sp)
     /* 1C040 8001B440 3C013F80 */  lui        $at, (0x3F800000 >> 16)
     /* 1C044 8001B444 3C1F8009 */  lui        $ra, %hi(D_8008EAC8)
@@ -3977,7 +4007,7 @@ glabel func_8001B100
     /* 1C090 8001B490 8FB40040 */  lw         $s4, 0x40($sp)
     /* 1C094 8001B494 03E00008 */  jr         $ra
     /* 1C098 8001B498 27BD00A0 */   addiu     $sp, $sp, 0xA0
-endlabel func_8001B100
+endlabel modelApplyMorphs
 
 glabel func_8001B49C
     /* 1C09C 8001B49C 3C03800B */  lui        $v1, %hi(D_800B17AC)
@@ -5392,7 +5422,8 @@ glabel func_8001BF70
     /* 1D4D0 8001C8D0 E6F60034 */   swc1      $f22, 0x34($s7)
 endlabel func_8001BF70
 
-glabel func_8001C8D4
+/* Turns a list of float matrices into fixed point in place. */
+glabel mtxfListToMtx
     /* 1D4D4 8001C8D4 3C014780 */  lui        $at, (0x47800000 >> 16)
     /* 1D4D8 8001C8D8 44816800 */  mtc1       $at, $f13
     /* 1D4DC 8001C8DC 24090001 */  addiu      $t1, $zero, 0x1
@@ -5512,9 +5543,10 @@ glabel func_8001C8D4
   .L8001CA9C:
     /* 1D69C 8001CA9C 03E00008 */  jr         $ra
     /* 1D6A0 8001CAA0 00000000 */   nop
-endlabel func_8001C8D4
+endlabel mtxfListToMtx
 
-glabel func_8001CAA4
+/* Reads the root joint's values out of the packed animation stream; used by modelGetRootOffset. */
+glabel animDecodeRoot
     /* 1D6A4 8001CAA4 27BDFFD8 */  addiu      $sp, $sp, -0x28
     /* 1D6A8 8001CAA8 AFBF0000 */  sw         $ra, 0x0($sp)
     /* 1D6AC 8001CAAC AFB00004 */  sw         $s0, 0x4($sp)
@@ -5673,6 +5705,6 @@ glabel func_8001CAA4
     /* 1D8EC 8001CCEC 8FB70020 */  lw         $s7, 0x20($sp)
     /* 1D8F0 8001CCF0 03E00008 */  jr         $ra
     /* 1D8F4 8001CCF4 27BD0028 */   addiu     $sp, $sp, 0x28
-endlabel func_8001CAA4
+endlabel animDecodeRoot
     /* 1D8F8 8001CCF8 00000000 */  nop
     /* 1D8FC 8001CCFC 00000000 */  nop

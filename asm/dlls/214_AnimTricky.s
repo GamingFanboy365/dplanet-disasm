@@ -18,8 +18,8 @@ dll_got
 got_import func_80023A00, 0x10
 got_import gDLL_animseq, 0x14
 got_import D_8008C950, 0x18
-got_import func_80021150, 0x1C
-got_import func_80035000, 0x20
+got_import objGetList, 0x1C
+got_import objDrawModel, 0x20
 got_import gDLL_amsfx, 0x24
 got_import gDLL_amseq2, 0x28
 dll_gp_relocs
@@ -183,7 +183,7 @@ glabel AnimTricky_control
 /* 0214 */ bnel   $t2, $t3, .L308
 /* 0218 */ lw     $ra, 0x1C($sp)
 /* 021C */ lw     $a2, 0xB8($v0)
-/* 0220 */ lw     $t9, GOT_func_80021150($gp)
+/* 0220 */ lw     $t9, GOT_objGetList($gp)
 /* 0224 */ addiu  $a1, $sp, 0x30
 /* 0228 */ lb     $s0, 0x63($a2)
 /* 022C */ jalr   $t9
@@ -272,7 +272,7 @@ glabel AnimTricky_print
 /* 0344 */ lui    $at, 0x3F80
 /* 0348 */ beql   $t6, $zero, .L36C
 /* 034C */ lw     $ra, 0x24($sp)
-/* 0350 */ lw     $t9, GOT_func_80035000($gp)
+/* 0350 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0354 */ mtc1   $at, $f18
 /* 0358 */ sw     $t7, 0x10($sp)
 /* 035C */ jalr   $t9

@@ -5,55 +5,55 @@
 dll_header 9, 1, 0
 dll_ctor   objcollide_ctor
 dll_dtor   objcollide_dtor
-dll_export objcollide_func_18  # 0
-dll_export objcollide_func_84  # 1
-dll_export objcollide_func_C0  # 2
-dll_export objcollide_func_1E8  # 3
-dll_export objcollide_func_5A8  # 4
-dll_export objcollide_func_624  # 5
-dll_export objcollide_func_C7C  # 6
-dll_export objcollide_func_FB8  # 7
-dll_export objcollide_func_DF4  # 8
+dll_export objcollideInit  # 0
+dll_export objcollideSetLinePoints  # 1
+dll_export objcollideSetSpheres  # 2
+dll_export objcollideFindBounds  # 3
+dll_export objcollideCollect  # 4
+dll_export objcollideRun  # 5
+dll_export objcollideGetHeights  # 6
+dll_export objcollideReset  # 7
+dll_export objcollideFindFloor  # 8
 dll_header_end
 
 dll_got
 got_import bzero, 0x10
-got_import func_80004500, 0x14
+got_import carrierToWorld, 0x14
 got_import mtxfTransformPoint, 0x18
 got_import sqrtf, 0x1C
-got_import func_80053750, 0x20
-got_func   objcollide_func_FB8, 0x24
+got_import hitTrackCollect, 0x20
+got_func   objcollideReset, 0x24
 got_import bcopy, 0x28
-got_import func_80004588, 0x2C
-got_import func_80057F1C, 0x30
-got_func   objcollide_func_C7C, 0x34
+got_import carrierFromWorld, 0x2C
+got_import hitTrackGetHeights, 0x30
+got_func   objcollideGetHeights, 0x34
 got_import mtxfFromTransform, 0x38
-got_import func_80059C40, 0x3C
-got_import func_8005509C, 0x40
+got_import hitLinesMove, 0x3C
+got_import hitTrackMoveSpheres, 0x40
 got_import mtxfFromInverseTransform, 0x44
 got_import arctan2f, 0x48
 got_import D_8008C950, 0x4C
-got_import func_80026184, 0x50
+got_import objAddRider, 0x50
 dll_gp_relocs
-    .word objcollide_func_18
-    .word objcollide_func_1E8
-    .word objcollide_func_5A8
-    .word objcollide_func_624
-    .word objcollide_func_A74
-    .word objcollide_func_B68
-    .word objcollide_func_C7C
-    .word objcollide_func_DF4
-    .word objcollide_func_FB8
-    .word objcollide_func_1148
-    .word objcollide_func_11E0
-    .word objcollide_func_1278
-    .word objcollide_func_151C
-    .word objcollide_func_15C0
-    .word objcollide_func_1AA0
-    .word objcollide_func_1BA8
-    .word objcollide_func_1D60
-    .word objcollide_func_214C
-    .word objcollide_func_2394
+    .word objcollideInit
+    .word objcollideFindBounds
+    .word objcollideCollect
+    .word objcollideRun
+    .word objcollideMoveLinePoints
+    .word objcollideMoveSpheres
+    .word objcollideGetHeights
+    .word objcollideFindFloor
+    .word objcollideReset
+    .word objcollideMakeWorldMatrix
+    .word objcollideMakeLocalMatrix
+    .word objcollideTestLines
+    .word objcollideTestSpheres
+    .word objcollideScanHeights
+    .word objcollideSnapToFloor
+    .word objcollideFollowSlope
+    .word objcollidePlaceFromSpheres
+    .word objcollidePlaceOnFloor
+    .word objcollideTiltFromFeet
 dll_data_relocs
 dll_got_end
 
@@ -69,8 +69,9 @@ glabel objcollide_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# Clears the record and sets type and flags.
 # export 0
-glabel objcollide_func_18
+glabel objcollideInit
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop
@@ -99,8 +100,9 @@ glabel objcollide_func_18
 /* 007C */ jr     $ra
 /* 0080 */ addiu  $sp, $sp, 0x20
 
+# Points that are checked as lines from the old to the new place.
 # export 1
-glabel objcollide_func_84
+glabel objcollideSetLinePoints
 /* 0084 */ lbu    $t6, 0x258($a0)
 /* 0088 */ andi   $t9, $a1, 0xF
 /* 008C */ lw     $t2, 0x0($a0)
@@ -117,8 +119,9 @@ glabel objcollide_func_84
 /* 00B8 */ jr     $ra
 /* 00BC */ nop
 
+# Centres and radii of the spheres.
 # export 2
-glabel objcollide_func_C0
+glabel objcollideSetSpheres
 /* 00C0 */ sw     $a3, 0xC($sp)
 /* 00C4 */ lbu    $t6, 0x258($a0)
 /* 00C8 */ andi   $t9, $a1, 0xF
@@ -199,8 +202,9 @@ glabel objcollide_func_C0
 /* 01E0 */ jr     $ra
 /* 01E4 */ nop
 
+# Box around all spheres, old and new, for the triangle search.
 # export 3
-glabel objcollide_func_1E8
+glabel objcollideFindBounds
 /* 01E8 */ lui    $gp, 0x0
 /* 01EC */ ori    $gp, $gp, 0x0
 /* 01F0 */ nop
@@ -237,7 +241,7 @@ glabel objcollide_func_1E8
 /* 026C */ lw     $t9, 0x30($s0)
 /* 0270 */ addiu  $a3, $s0, 0x18
 /* 0274 */ sw     $t9, 0x18($sp)
-/* 0278 */ lw     $t9, GOT_func_80004500($gp)
+/* 0278 */ lw     $t9, GOT_carrierToWorld($gp)
 /* 027C */ jalr   $t9
 /* 0280 */ nop
 /* 0284 */ lw     $gp, 0x78($sp)
@@ -245,7 +249,7 @@ glabel objcollide_func_1E8
 /* 028C */ or     $a1, $s7, $zero
 /* 0290 */ lw     $t9, GOT_text($gp)
 /* 0294 */ addiu  $a2, $sp, 0x110
-/* 0298 */ addiu  $t9, $t9, %lo(objcollide_func_1148)
+/* 0298 */ addiu  $t9, $t9, %lo(objcollideMakeWorldMatrix)
 /* 029C */ jalr   $t9
 /* 02A0 */ nop
 /* 02A4 */ lbu    $v0, 0x258($s7)
@@ -460,8 +464,9 @@ glabel objcollide_func_1E8
 /* 05A0 */ jr     $ra
 /* 05A4 */ addiu  $sp, $sp, 0x150
 
+# Collects the triangles in the box.
 # export 4
-glabel objcollide_func_5A8
+glabel objcollideCollect
 /* 05A8 */ lui    $gp, 0x0
 /* 05AC */ ori    $gp, $gp, 0x0
 /* 05B0 */ nop
@@ -487,7 +492,7 @@ glabel objcollide_func_5A8
 /* 05F8 */ ori    $t8, $a2, 0x20
 /* 05FC */ andi   $a2, $t8, 0xFF
 .L600:
-/* 0600 */ lw     $t9, GOT_func_80053750($gp)
+/* 0600 */ lw     $t9, GOT_hitTrackCollect($gp)
 /* 0604 */ addiu  $a1, $a3, 0x23C
 /* 0608 */ jalr   $t9
 /* 060C */ nop
@@ -498,8 +503,9 @@ glabel objcollide_func_5A8
 /* 061C */ jr     $ra
 /* 0620 */ nop
 
+# Tests lines and spheres, moves the object out and lays it on the ground.
 # export 5
-glabel objcollide_func_624
+glabel objcollideRun
 /* 0624 */ lui    $gp, 0x0
 /* 0628 */ ori    $gp, $gp, 0x0
 /* 062C */ nop
@@ -535,14 +541,14 @@ glabel objcollide_func_624
 /* 06A4 */ lw     $t9, GOT_text($gp)
 /* 06A8 */ or     $a0, $s0, $zero
 /* 06AC */ or     $a1, $s1, $zero
-/* 06B0 */ addiu  $t9, $t9, %lo(objcollide_func_A74)
+/* 06B0 */ addiu  $t9, $t9, %lo(objcollideMoveLinePoints)
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
 /* 06BC */ lw     $gp, 0x30($sp)
 /* 06C0 */ or     $a0, $s0, $zero
 /* 06C4 */ or     $a1, $s1, $zero
 /* 06C8 */ lw     $t9, GOT_text($gp)
-/* 06CC */ addiu  $t9, $t9, %lo(objcollide_func_1278)
+/* 06CC */ addiu  $t9, $t9, %lo(objcollideTestLines)
 /* 06D0 */ jalr   $t9
 /* 06D4 */ nop
 /* 06D8 */ lwc1   $f12, 0xC($s0)
@@ -556,7 +562,7 @@ glabel objcollide_func_624
 /* 06F8 */ lw     $gp, 0x30($sp)
 /* 06FC */ addiu  $a3, $s0, 0x18
 /* 0700 */ sw     $t9, 0x18($sp)
-/* 0704 */ lw     $t9, GOT_func_80004500($gp)
+/* 0704 */ lw     $t9, GOT_carrierToWorld($gp)
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lw     $gp, 0x30($sp)
@@ -568,14 +574,14 @@ glabel objcollide_func_624
 /* 0724 */ lw     $t9, GOT_text($gp)
 /* 0728 */ or     $a0, $s0, $zero
 /* 072C */ or     $a1, $s1, $zero
-/* 0730 */ addiu  $t9, $t9, %lo(objcollide_func_B68)
+/* 0730 */ addiu  $t9, $t9, %lo(objcollideMoveSpheres)
 /* 0734 */ jalr   $t9
 /* 0738 */ nop
 /* 073C */ lw     $gp, 0x30($sp)
 /* 0740 */ or     $a0, $s0, $zero
 /* 0744 */ or     $a1, $s1, $zero
 /* 0748 */ lw     $t9, GOT_text($gp)
-/* 074C */ addiu  $t9, $t9, %lo(objcollide_func_151C)
+/* 074C */ addiu  $t9, $t9, %lo(objcollideTestSpheres)
 /* 0750 */ jalr   $t9
 /* 0754 */ nop
 /* 0758 */ lw     $t1, 0x0($s1)
@@ -592,7 +598,7 @@ glabel objcollide_func_624
 /* 0780 */ lw     $t9, GOT_text($gp)
 /* 0784 */ or     $a0, $s0, $zero
 /* 0788 */ or     $a1, $s1, $zero
-/* 078C */ addiu  $t9, $t9, %lo(objcollide_func_214C)
+/* 078C */ addiu  $t9, $t9, %lo(objcollidePlaceOnFloor)
 /* 0790 */ jalr   $t9
 /* 0794 */ nop
 /* 0798 */ b      .L7DC
@@ -601,7 +607,7 @@ glabel objcollide_func_624
 /* 07A0 */ lw     $t9, GOT_text($gp)
 /* 07A4 */ or     $a0, $s0, $zero
 /* 07A8 */ or     $a1, $s1, $zero
-/* 07AC */ addiu  $t9, $t9, %lo(objcollide_func_2394)
+/* 07AC */ addiu  $t9, $t9, %lo(objcollideTiltFromFeet)
 /* 07B0 */ jalr   $t9
 /* 07B4 */ nop
 /* 07B8 */ b      .L7DC
@@ -610,7 +616,7 @@ glabel objcollide_func_624
 /* 07C0 */ lw     $t9, GOT_text($gp)
 /* 07C4 */ or     $a0, $s0, $zero
 /* 07C8 */ or     $a1, $s1, $zero
-/* 07CC */ addiu  $t9, $t9, %lo(objcollide_func_1D60)
+/* 07CC */ addiu  $t9, $t9, %lo(objcollidePlaceFromSpheres)
 /* 07D0 */ jalr   $t9
 /* 07D4 */ nop
 /* 07D8 */ lw     $gp, 0x30($sp)
@@ -622,7 +628,7 @@ glabel objcollide_func_624
 /* 07EC */ lw     $t9, GOT_text($gp)
 /* 07F0 */ or     $a0, $s0, $zero
 /* 07F4 */ or     $a1, $s1, $zero
-/* 07F8 */ addiu  $t9, $t9, %lo(objcollide_func_1AA0)
+/* 07F8 */ addiu  $t9, $t9, %lo(objcollideSnapToFloor)
 /* 07FC */ jalr   $t9
 /* 0800 */ nop
 /* 0804 */ lw     $gp, 0x30($sp)
@@ -634,7 +640,7 @@ glabel objcollide_func_624
 /* 0818 */ lw     $t9, GOT_text($gp)
 /* 081C */ or     $a0, $s0, $zero
 /* 0820 */ or     $a1, $s1, $zero
-/* 0824 */ addiu  $t9, $t9, %lo(objcollide_func_1BA8)
+/* 0824 */ addiu  $t9, $t9, %lo(objcollideFollowSlope)
 /* 0828 */ jalr   $t9
 /* 082C */ nop
 /* 0830 */ lw     $gp, 0x30($sp)
@@ -646,7 +652,7 @@ glabel objcollide_func_624
 /* 0844 */ lw     $t9, GOT_text($gp)
 /* 0848 */ or     $a0, $s0, $zero
 /* 084C */ or     $a1, $s1, $zero
-/* 0850 */ addiu  $t9, $t9, %lo(objcollide_func_15C0)
+/* 0850 */ addiu  $t9, $t9, %lo(objcollideScanHeights)
 /* 0854 */ jalr   $t9
 /* 0858 */ nop
 /* 085C */ lw     $gp, 0x30($sp)
@@ -726,7 +732,7 @@ glabel objcollide_func_624
 .L968:
 /* 0968 */ bne    $v0, $at, .LA14
 /* 096C */ nop
-/* 0970 */ lw     $t9, GOT_objcollide_func_FB8($gp)
+/* 0970 */ lw     $t9, GOT_objcollideReset($gp)
 /* 0974 */ or     $a0, $s0, $zero
 /* 0978 */ or     $a1, $s1, $zero
 /* 097C */ jalr   $t9
@@ -739,7 +745,7 @@ glabel objcollide_func_624
 /* 0998 */ lw     $t9, GOT_text($gp)
 /* 099C */ or     $a0, $s0, $zero
 /* 09A0 */ or     $a1, $s1, $zero
-/* 09A4 */ addiu  $t9, $t9, %lo(objcollide_func_B68)
+/* 09A4 */ addiu  $t9, $t9, %lo(objcollideMoveSpheres)
 /* 09A8 */ jalr   $t9
 /* 09AC */ nop
 /* 09B0 */ lbu    $a2, 0x258($s1)
@@ -761,7 +767,7 @@ glabel objcollide_func_624
 /* 09F0 */ lw     $t9, GOT_text($gp)
 /* 09F4 */ or     $a0, $s0, $zero
 /* 09F8 */ or     $a1, $s1, $zero
-/* 09FC */ addiu  $t9, $t9, %lo(objcollide_func_15C0)
+/* 09FC */ addiu  $t9, $t9, %lo(objcollideScanHeights)
 /* 0A00 */ jalr   $t9
 /* 0A04 */ nop
 /* 0A08 */ lw     $gp, 0x30($sp)
@@ -769,7 +775,7 @@ glabel objcollide_func_624
 /* 0A0C */ b      .LA30
 /* 0A10 */ lwc1   $f14, 0x1C($s0)
 .LA14:
-/* 0A14 */ lw     $t9, GOT_objcollide_func_FB8($gp)
+/* 0A14 */ lw     $t9, GOT_objcollideReset($gp)
 /* 0A18 */ or     $a0, $s0, $zero
 /* 0A1C */ or     $a1, $s1, $zero
 /* 0A20 */ jalr   $t9
@@ -781,7 +787,7 @@ glabel objcollide_func_624
 /* 0A34 */ lw     $a2, 0x20($s0)
 /* 0A38 */ addiu  $t2, $s0, 0x10
 /* 0A3C */ addiu  $t3, $s0, 0x14
-/* 0A40 */ lw     $t9, GOT_func_80004588($gp)
+/* 0A40 */ lw     $t9, GOT_carrierFromWorld($gp)
 /* 0A44 */ sw     $t3, 0x14($sp)
 /* 0A48 */ sw     $t2, 0x10($sp)
 /* 0A4C */ lw     $t4, 0x30($s0)
@@ -795,7 +801,8 @@ glabel objcollide_func_624
 /* 0A6C */ jr     $ra
 /* 0A70 */ addiu  $sp, $sp, 0x40
 
-glabel objcollide_func_A74
+# Puts the line points at the object's place.
+glabel objcollideMoveLinePoints
 /* 0A74 */ lui    $gp, 0x0
 /* 0A78 */ ori    $gp, $gp, 0x0
 /* 0A7C */ nop
@@ -814,7 +821,7 @@ glabel objcollide_func_A74
 /* 0AB0 */ lw     $t9, GOT_text($gp)
 /* 0AB4 */ or     $a1, $s5, $zero
 /* 0AB8 */ or     $a2, $s6, $zero
-/* 0ABC */ addiu  $t9, $t9, %lo(objcollide_func_11E0)
+/* 0ABC */ addiu  $t9, $t9, %lo(objcollideMakeLocalMatrix)
 /* 0AC0 */ jalr   $t9
 /* 0AC4 */ nop
 /* 0AC8 */ lbu    $t6, 0x258($s5)
@@ -860,7 +867,8 @@ glabel objcollide_func_A74
 /* 0B60 */ jr     $ra
 /* 0B64 */ addiu  $sp, $sp, 0xA8
 
-glabel objcollide_func_B68
+# Puts the spheres at the object's place.
+glabel objcollideMoveSpheres
 /* 0B68 */ lui    $gp, 0x0
 /* 0B6C */ ori    $gp, $gp, 0x0
 /* 0B70 */ nop
@@ -881,7 +889,7 @@ glabel objcollide_func_B68
 /* 0BAC */ lw     $t9, GOT_text($gp)
 /* 0BB0 */ or     $a1, $s6, $zero
 /* 0BB4 */ or     $a2, $s7, $zero
-/* 0BB8 */ addiu  $t9, $t9, %lo(objcollide_func_1148)
+/* 0BB8 */ addiu  $t9, $t9, %lo(objcollideMakeWorldMatrix)
 /* 0BBC */ jalr   $t9
 /* 0BC0 */ nop
 /* 0BC4 */ lbu    $t6, 0x258($s6)
@@ -933,8 +941,9 @@ glabel objcollide_func_B68
 /* 0C74 */ jr     $ra
 /* 0C78 */ addiu  $sp, $sp, 0xB0
 
+# Heights of the ground at a point, kept until the next object.
 # export 6
-glabel objcollide_func_C7C
+glabel objcollideGetHeights
 /* 0C7C */ lui    $gp, 0x0
 /* 0C80 */ ori    $gp, $gp, 0x0
 /* 0C84 */ nop
@@ -960,7 +969,7 @@ glabel objcollide_func_C7C
 .LCD4:
 /* 0CD4 */ addiu  $v0, $zero, -0x1
 .LCD8:
-/* 0CD8 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 0CD8 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 0CDC */ lw     $a2, 0x1C($a0)
 /* 0CE0 */ sw     $zero, 0x18($sp)
 /* 0CE4 */ sw     $v0, 0x14($sp)
@@ -1035,8 +1044,9 @@ glabel objcollide_func_C7C
 /* 0DEC */ jr     $ra
 /* 0DF0 */ addiu  $sp, $sp, 0x50
 
+# First upward surface below a height.
 # export 8
-glabel objcollide_func_DF4
+glabel objcollideFindFloor
 /* 0DF4 */ lui    $gp, 0x0
 /* 0DF8 */ ori    $gp, $gp, 0x0
 /* 0DFC */ nop
@@ -1046,7 +1056,7 @@ glabel objcollide_func_DF4
 /* 0E0C */ sw     $ra, 0x24($sp)
 /* 0E10 */ sw     $gp, 0x20($sp)
 /* 0E14 */ sw     $a2, 0x50($sp)
-/* 0E18 */ lw     $t9, GOT_objcollide_func_C7C($gp)
+/* 0E18 */ lw     $t9, GOT_objcollideGetHeights($gp)
 /* 0E1C */ mfc1   $a1, $f12
 /* 0E20 */ mfc1   $a2, $f14
 /* 0E24 */ addiu  $t6, $zero, 0x1
@@ -1161,8 +1171,9 @@ glabel objcollide_func_DF4
 /* 0FB0 */ jr     $ra
 /* 0FB4 */ nop
 
+# Puts all points at the object, so that a jump is not tested as a movement.
 # export 7
-glabel objcollide_func_FB8
+glabel objcollideReset
 /* 0FB8 */ lui    $gp, 0x0
 /* 0FBC */ ori    $gp, $gp, 0x0
 /* 0FC0 */ nop
@@ -1176,7 +1187,7 @@ glabel objcollide_func_FB8
 /* 0FE0 */ lw     $a2, 0x14($a0)
 /* 0FE4 */ addiu  $t6, $a0, 0x1C
 /* 0FE8 */ addiu  $t7, $a0, 0x20
-/* 0FEC */ lw     $t9, GOT_func_80004500($gp)
+/* 0FEC */ lw     $t9, GOT_carrierToWorld($gp)
 /* 0FF0 */ sw     $t7, 0x14($sp)
 /* 0FF4 */ sw     $t6, 0x10($sp)
 /* 0FF8 */ lw     $t8, 0x30($a0)
@@ -1270,7 +1281,8 @@ glabel objcollide_func_FB8
 /* 1140 */ jr     $ra
 /* 1144 */ nop
 
-glabel objcollide_func_1148
+# Matrix from the angles and world position of the object.
+glabel objcollideMakeWorldMatrix
 /* 1148 */ lui    $gp, 0x0
 /* 114C */ ori    $gp, $gp, 0x0
 /* 1150 */ nop
@@ -1312,7 +1324,8 @@ glabel objcollide_func_1148
 /* 11D8 */ jr     $ra
 /* 11DC */ nop
 
-glabel objcollide_func_11E0
+# Matrix from the angles and own position of the object.
+glabel objcollideMakeLocalMatrix
 /* 11E0 */ lui    $gp, 0x0
 /* 11E4 */ ori    $gp, $gp, 0x0
 /* 11E8 */ nop
@@ -1354,7 +1367,8 @@ glabel objcollide_func_11E0
 /* 1270 */ jr     $ra
 /* 1274 */ nop
 
-glabel objcollide_func_1278
+# Tests the line points with hitLinesMove and takes the mean as new place.
+glabel objcollideTestLines
 /* 1278 */ lui    $gp, 0x0
 /* 127C */ ori    $gp, $gp, 0x0
 /* 1280 */ nop
@@ -1395,7 +1409,7 @@ glabel objcollide_func_1278
 /* 1308 */ addiu  $a3, $zero, 0x2
 .L130C:
 /* 130C */ lw     $t0, 0xDC($s3)
-/* 1310 */ lw     $t9, GOT_func_80059C40($gp)
+/* 1310 */ lw     $t9, GOT_hitLinesMove($gp)
 /* 1314 */ addiu  $t3, $zero, -0x1
 /* 1318 */ addu   $t1, $t0, $s1
 /* 131C */ lw     $a2, 0x0($t1)
@@ -1486,7 +1500,7 @@ glabel objcollide_func_1278
 /* 1454 */ lw     $t9, GOT_text($gp)
 /* 1458 */ addiu  $s5, $sp, 0x90
 /* 145C */ or     $a2, $s5, $zero
-/* 1460 */ addiu  $t9, $t9, %lo(objcollide_func_11E0)
+/* 1460 */ addiu  $t9, $t9, %lo(objcollideMakeLocalMatrix)
 /* 1464 */ or     $a0, $s2, $zero
 /* 1468 */ jalr   $t9
 /* 146C */ or     $a1, $s3, $zero
@@ -1536,7 +1550,8 @@ glabel objcollide_func_1278
 /* 1514 */ jr     $ra
 /* 1518 */ addiu  $sp, $sp, 0xD0
 
-glabel objcollide_func_151C
+# Tests the spheres with hitTrackMoveSpheres.
+glabel objcollideTestSpheres
 /* 151C */ lui    $gp, 0x0
 /* 1520 */ ori    $gp, $gp, 0x0
 /* 1524 */ nop
@@ -1553,7 +1568,7 @@ glabel objcollide_func_151C
 /* 1550 */ addiu  $t9, $s0, 0x68
 /* 1554 */ lbu    $a3, 0x258($s0)
 /* 1558 */ sw     $t9, 0x10($sp)
-/* 155C */ lw     $t9, GOT_func_8005509C($gp)
+/* 155C */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 1560 */ sra    $t8, $a3, 4
 /* 1564 */ or     $a3, $t8, $zero
 /* 1568 */ jalr   $t9
@@ -1580,7 +1595,8 @@ glabel objcollide_func_151C
 /* 15B8 */ jr     $ra
 /* 15BC */ nop
 
-glabel objcollide_func_15C0
+# Nearest surfaces below and above each sphere.
+glabel objcollideScanHeights
 /* 15C0 */ lui    $gp, 0x0
 /* 15C4 */ ori    $gp, $gp, 0x0
 /* 15C8 */ nop
@@ -1615,7 +1631,7 @@ glabel objcollide_func_15C0
 .L1634:
 /* 1634 */ lw     $a1, 0x8($t5)
 /* 1638 */ lw     $a2, 0x10($t5)
-/* 163C */ lw     $t9, GOT_objcollide_func_C7C($gp)
+/* 163C */ lw     $t9, GOT_objcollideGetHeights($gp)
 /* 1640 */ sw     $ra, 0x48($sp)
 /* 1644 */ sw     $t5, 0x44($sp)
 /* 1648 */ sw     $t4, 0x58($sp)
@@ -1922,7 +1938,8 @@ glabel objcollide_func_15C0
 /* 1A98 */ jr     $ra
 /* 1A9C */ addiu  $sp, $sp, 0x68
 
-glabel objcollide_func_1AA0
+# Lays the object on the ground a short way below.
+glabel objcollideSnapToFloor
 /* 1AA0 */ lui    $gp, 0x0
 /* 1AA4 */ ori    $gp, $gp, 0x0
 /* 1AA8 */ nop
@@ -1933,7 +1950,7 @@ glabel objcollide_func_1AA0
 /* 1ABC */ or     $s1, $a0, $zero
 /* 1AC0 */ sw     $ra, 0x2C($sp)
 /* 1AC4 */ sw     $gp, 0x28($sp)
-/* 1AC8 */ lw     $t9, GOT_objcollide_func_C7C($gp)
+/* 1AC8 */ lw     $t9, GOT_objcollideGetHeights($gp)
 /* 1ACC */ lw     $a1, 0x8($s0)
 /* 1AD0 */ lw     $a2, 0x10($s0)
 /* 1AD4 */ sw     $zero, 0x10($sp)
@@ -1993,7 +2010,8 @@ glabel objcollide_func_1AA0
 /* 1BA0 */ jr     $ra
 /* 1BA4 */ addiu  $sp, $sp, 0x50
 
-glabel objcollide_func_1BA8
+# Turns two tilt angles to the slope of the ground a part each frame.
+glabel objcollideFollowSlope
 /* 1BA8 */ lui    $gp, 0x0
 /* 1BAC */ ori    $gp, $gp, 0x0
 /* 1BB0 */ nop
@@ -2107,7 +2125,8 @@ glabel objcollide_func_1BA8
 /* 1D58 */ jr     $ra
 /* 1D5C */ nop
 
-glabel objcollide_func_1D60
+# Position and angles of the object from 2 or 4 spheres.
+glabel objcollidePlaceFromSpheres
 /* 1D60 */ lui    $gp, 0x0
 /* 1D64 */ ori    $gp, $gp, 0x0
 /* 1D68 */ nop
@@ -2373,7 +2392,8 @@ glabel objcollide_func_1D60
 /* 2144 */ jr     $ra
 /* 2148 */ addiu  $sp, $sp, 0x118
 
-glabel objcollide_func_214C
+# Position from the first sphere, laid on the ground.
+glabel objcollidePlaceOnFloor
 /* 214C */ lui    $gp, 0x0
 /* 2150 */ ori    $gp, $gp, 0x0
 /* 2154 */ nop
@@ -2413,7 +2433,7 @@ glabel objcollide_func_214C
 .L21D4:
 /* 21D4 */ swc1   $f16, 0x18($s1)
 /* 21D8 */ swc1   $f18, 0x20($s1)
-/* 21DC */ lw     $t9, GOT_objcollide_func_C7C($gp)
+/* 21DC */ lw     $t9, GOT_objcollideGetHeights($gp)
 /* 21E0 */ mfc1   $a1, $f16
 /* 21E4 */ mfc1   $a2, $f18
 /* 21E8 */ swc1   $f18, 0xC0($sp)
@@ -2479,7 +2499,7 @@ glabel objcollide_func_214C
 /* 22CC */ lw     $a0, 0xD4($s0)
 /* 22D0 */ beql   $a0, $zero, .L22FC
 /* 22D4 */ lb     $t9, 0x25C($s0)
-/* 22D8 */ lw     $t9, GOT_func_80026184($gp)
+/* 22D8 */ lw     $t9, GOT_objAddRider($gp)
 /* 22DC */ or     $a1, $s1, $zero
 /* 22E0 */ swc1   $f16, 0xC4($sp)
 /* 22E4 */ jalr   $t9
@@ -2497,7 +2517,7 @@ glabel objcollide_func_214C
 /* 2310 */ swc1   $f16, 0xB0($sp)
 /* 2314 */ lwc1   $f6, 0x48($s0)
 /* 2318 */ swc1   $f18, 0xB8($sp)
-/* 231C */ lw     $t9, GOT_func_8005509C($gp)
+/* 231C */ lw     $t9, GOT_hitTrackMoveSpheres($gp)
 /* 2320 */ swc1   $f6, 0xB4($sp)
 /* 2324 */ lwc1   $f8, 0xAC($s0)
 /* 2328 */ addiu  $t2, $sp, 0x40
@@ -2529,7 +2549,8 @@ glabel objcollide_func_214C
 /* 238C */ jr     $ra
 /* 2390 */ addiu  $sp, $sp, 0xD0
 
-glabel objcollide_func_2394
+# Height and tilt from the ground below four spheres.
+glabel objcollideTiltFromFeet
 /* 2394 */ lui    $gp, 0x0
 /* 2398 */ ori    $gp, $gp, 0x0
 /* 239C */ nop
@@ -2564,7 +2585,7 @@ glabel objcollide_func_2394
 /* 2410 */ addiu  $s1, $zero, 0xE
 /* 2414 */ lwc1   $f4, 0x3C($s4)
 .L2418:
-/* 2418 */ lw     $t9, GOT_func_80057F1C($gp)
+/* 2418 */ lw     $t9, GOT_hitTrackGetHeights($gp)
 /* 241C */ addiu  $t7, $sp, 0x6C
 /* 2420 */ swc1   $f4, 0x0($s2)
 /* 2424 */ lw     $a3, 0x40($s4)

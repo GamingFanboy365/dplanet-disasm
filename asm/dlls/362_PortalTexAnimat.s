@@ -15,13 +15,13 @@ dll_export PortalTexAnimat_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_8004454C, 0x10
-got_import func_80044BB0, 0x14
-got_import func_8004A528, 0x18
-got_import func_800147EC, 0x1C
-got_import func_80023914, 0x20
-got_import func_8001621C, 0x24
-got_import func_80035000, 0x28
+got_import trackFindBlock, 0x10
+got_import trackGetBlockByIndex, 0x14
+got_import blockCountVertices, 0x18
+got_import bitTableGet, 0x1C
+got_import objGetPlayer, 0x20
+got_import vec3fDistance, 0x24
+got_import objDrawModel, 0x28
 got_import mmFree, 0x2C
 dll_gp_relocs
     .word PortalTexAnimat_setup
@@ -82,7 +82,7 @@ glabel PortalTexAnimat_control
 /* 0090 */ sw     $s2, 0x1C($sp)
 /* 0094 */ sw     $s1, 0x18($sp)
 /* 0098 */ sw     $s0, 0x14($sp)
-/* 009C */ lw     $t9, GOT_func_8004454C($gp)
+/* 009C */ lw     $t9, GOT_trackFindBlock($gp)
 /* 00A0 */ lw     $s1, 0x4C($a0)
 /* 00A4 */ lw     $s0, 0xB8($a0)
 /* 00A8 */ lwc1   $f12, 0xC($a0)
@@ -92,7 +92,7 @@ glabel PortalTexAnimat_control
 /* 00B8 */ sw     $a0, 0x28($sp)
 /* 00BC */ lw     $gp, 0x20($sp)
 /* 00C0 */ or     $a0, $v0, $zero
-/* 00C4 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 00C4 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x20($sp)
@@ -111,7 +111,7 @@ glabel PortalTexAnimat_control
 /* 0100 */ lb     $t9, 0x1E($s1)
 /* 0104 */ sb     $t9, 0x16($s0)
 /* 0108 */ andi   $a1, $t9, 0xFF
-/* 010C */ lw     $t9, GOT_func_8004A528($gp)
+/* 010C */ lw     $t9, GOT_blockCountVertices($gp)
 /* 0110 */ lw     $a0, 0x28($sp)
 /* 0114 */ jalr   $t9
 /* 0118 */ nop
@@ -157,7 +157,7 @@ glabel PortalTexAnimat_control
 /* 01AC */ b      .L1C8
 /* 01B0 */ sb     $t5, 0x17($s0)
 .L1B4:
-/* 01B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x20($sp)
@@ -189,13 +189,13 @@ glabel PortalTexAnimat_control
 .L224:
 /* 0224 */ beql   $t1, $zero, .L2FC
 /* 0228 */ lw     $ra, 0x24($sp)
-/* 022C */ lw     $t9, GOT_func_80023914($gp)
+/* 022C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0230 */ jalr   $t9
 /* 0234 */ nop
 /* 0238 */ lw     $gp, 0x20($sp)
 /* 023C */ lw     $a0, 0x28($sp)
 /* 0240 */ addiu  $a1, $v0, 0x18
-/* 0244 */ lw     $t9, GOT_func_8001621C($gp)
+/* 0244 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 0248 */ addiu  $a0, $a0, 0x18
 /* 024C */ jalr   $t9
 /* 0250 */ nop
@@ -345,7 +345,7 @@ glabel PortalTexAnimat_print
 /* 0440 */ lui    $at, 0x3F80
 /* 0444 */ beql   $t6, $zero, .L468
 /* 0448 */ lw     $ra, 0x24($sp)
-/* 044C */ lw     $t9, GOT_func_80035000($gp)
+/* 044C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0450 */ mtc1   $at, $f18
 /* 0454 */ sw     $t7, 0x10($sp)
 /* 0458 */ jalr   $t9

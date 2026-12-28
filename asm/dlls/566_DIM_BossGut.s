@@ -16,10 +16,10 @@ dll_header_end
 
 dll_got
 got_import func_80023A00, 0x10
-got_import func_80023D30, 0x14
+got_import objSetAnim, 0x14
 got_import D_8008C958, 0x18
-got_import func_80024108, 0x1C
-got_import func_80035000, 0x20
+got_import objAdvanceAnim, 0x1C
+got_import objDrawModel, 0x20
 dll_gp_relocs
     .word DIM_BossGut_setup
     .word DIM_BossGut_print
@@ -62,13 +62,13 @@ glabel DIM_BossGut_setup
 /* 0064 */ or     $a3, $zero, $zero
 /* 0068 */ addiu  $t6, $t6, %lo(DIM_BossGut_func_194)
 /* 006C */ sw     $t6, 0xBC($a0)
-/* 0070 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0070 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
 /* 007C */ lw     $gp, 0x18($sp)
 /* 0080 */ lui    $a1, 0x3BA3
 /* 0084 */ ori    $a1, $a1, 0xD70A
-/* 0088 */ lw     $t9, GOT_func_80024108($gp)
+/* 0088 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 008C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0090 */ lw     $a0, 0x20($sp)
 /* 0094 */ or     $a3, $zero, $zero
@@ -109,7 +109,7 @@ glabel DIM_BossGut_print
 /* 00FC */ ori    $a1, $a1, 0xD70A
 /* 0100 */ beqz   $t6, .L150
 /* 0104 */ lw     $a0, 0x28($sp)
-/* 0108 */ lw     $t9, GOT_func_80024108($gp)
+/* 0108 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 010C */ lw     $a2, GOT_D_8008C958($gp)
 /* 0110 */ or     $a3, $zero, $zero
 /* 0114 */ jalr   $t9
@@ -117,7 +117,7 @@ glabel DIM_BossGut_print
 /* 011C */ lw     $gp, 0x20($sp)
 /* 0120 */ lui    $at, 0x3F80
 /* 0124 */ mtc1   $at, $f4
-/* 0128 */ lw     $t9, GOT_func_80035000($gp)
+/* 0128 */ lw     $t9, GOT_objDrawModel($gp)
 /* 012C */ lw     $t7, 0x38($sp)
 /* 0130 */ lw     $a0, 0x28($sp)
 /* 0134 */ lw     $a1, 0x2C($sp)

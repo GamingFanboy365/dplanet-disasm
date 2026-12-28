@@ -15,16 +15,16 @@ dll_export WGsunDialVane_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_800348A0, 0x14
+got_import bitTableGet, 0x10
+got_import objFindTexture, 0x14
 got_import func_80060B20, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80035000, 0x20
-got_import func_80014670, 0x24
-got_import func_80023914, 0x28
-got_import func_8001625C, 0x2C
-got_import func_80010D50, 0x30
-got_import func_8001125C, 0x34
+got_import objDrawModel, 0x20
+got_import bitTableSet, 0x24
+got_import objGetPlayer, 0x28
+got_import vec3fDistanceSquared, 0x2C
+got_import joyGetPressed, 0x30
+got_import joyMaskButtons, 0x34
 dll_gp_relocs
     .word WGsunDialVane_setup
     .word WGsunDialVane_control
@@ -62,7 +62,7 @@ glabel WGsunDialVane_setup
 /* 0048 */ lh     $a2, 0x1A($t6)
 /* 004C */ beql   $a2, $at, .L90
 /* 0050 */ sb     $zero, 0x0($v1)
-/* 0054 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0054 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0058 */ or     $a0, $a2, $zero
 /* 005C */ sw     $v1, 0x20($sp)
 /* 0060 */ jalr   $t9
@@ -89,7 +89,7 @@ glabel WGsunDialVane_setup
 /* 00A8 */ sw     $t2, 0xBC($a3)
 /* 00AC */ sll    $t1, $t0, 8
 /* 00B0 */ sh     $t1, 0x0($a3)
-/* 00B4 */ lw     $t9, GOT_func_800348A0($gp)
+/* 00B4 */ lw     $t9, GOT_objFindTexture($gp)
 /* 00B8 */ or     $a1, $zero, $zero
 /* 00BC */ or     $a2, $zero, $zero
 /* 00C0 */ jalr   $t9
@@ -129,7 +129,7 @@ glabel WGsunDialVane_control
 /* 0138 */ addiu  $at, $zero, -0x1
 /* 013C */ beql   $a0, $at, .L164
 /* 0140 */ lbu    $t8, 0x1($s1)
-/* 0144 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0144 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0148 */ jalr   $t9
 /* 014C */ nop
 /* 0150 */ beqz   $v0, .L160
@@ -201,7 +201,7 @@ glabel WGsunDialVane_print
 /* 022C */ lui    $at, 0x3F80
 /* 0230 */ beql   $t6, $zero, .L254
 /* 0234 */ lw     $ra, 0x24($sp)
-/* 0238 */ lw     $t9, GOT_func_80035000($gp)
+/* 0238 */ lw     $t9, GOT_objDrawModel($gp)
 /* 023C */ mtc1   $at, $f18
 /* 0240 */ sw     $t7, 0x10($sp)
 /* 0244 */ jalr   $t9
@@ -273,7 +273,7 @@ glabel WGsunDialVane_func_294
 /* 031C */ jr     $t6
 /* 0320 */ nop
 .L324:
-/* 0324 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0324 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0328 */ lh     $a0, 0x18($s6)
 /* 032C */ jalr   $t9
 /* 0330 */ nop
@@ -300,7 +300,7 @@ glabel WGsunDialVane_func_294
 /* 0378 */ lh     $a0, 0x1A($s6)
 /* 037C */ beql   $s3, $a0, .L39C
 /* 0380 */ lbu    $t0, 0x98($s4)
-/* 0384 */ lw     $t9, GOT_func_80014670($gp)
+/* 0384 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0388 */ addiu  $a1, $zero, 0x1
 /* 038C */ jalr   $t9
 /* 0390 */ nop
@@ -315,13 +315,13 @@ glabel WGsunDialVane_func_294
 /* 03B0 */ b      .L4A8
 /* 03B4 */ lbu    $v1, 0x0($s5)
 .L3B8:
-/* 03B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 03B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
 /* 03C4 */ lw     $gp, 0x30($sp)
 /* 03C8 */ addiu  $a0, $s0, 0x18
 /* 03CC */ addiu  $a1, $v0, 0x18
-/* 03D0 */ lw     $t9, GOT_func_8001625C($gp)
+/* 03D0 */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ trunc.w.s $f4, $f0
@@ -335,14 +335,14 @@ glabel WGsunDialVane_func_294
 /* 03FC */ slti   $at, $s0, 0xBB8
 /* 0400 */ beqz   $at, .L444
 /* 0404 */ lw     $gp, 0x30($sp)
-/* 0408 */ lw     $t9, GOT_func_80010D50($gp)
+/* 0408 */ lw     $t9, GOT_joyGetPressed($gp)
 /* 040C */ or     $a0, $zero, $zero
 /* 0410 */ jalr   $t9
 /* 0414 */ nop
 /* 0418 */ andi   $t2, $v0, 0x8000
 /* 041C */ beqz   $t2, .L444
 /* 0420 */ lw     $gp, 0x30($sp)
-/* 0424 */ lw     $t9, GOT_func_8001125C($gp)
+/* 0424 */ lw     $t9, GOT_joyMaskButtons($gp)
 /* 0428 */ or     $a0, $zero, $zero
 /* 042C */ ori    $a1, $zero, 0x8000
 /* 0430 */ jalr   $t9

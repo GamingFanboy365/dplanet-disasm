@@ -19,18 +19,18 @@ got_import mmAlloc, 0x10
 got_import bzero, 0x14
 got_import gDLL_curves, 0x18
 got_import gDLL_amsfx, 0x1C
-got_import func_8002601C, 0x20
-got_import func_80026128, 0x24
-got_import func_8002674C, 0x28
+got_import objGetHitAt, 0x20
+got_import objSetAttack, 0x24
+got_import objHitsOn, 0x28
 got_import sinCosF_A, 0x2C
 got_import gDLL_partfx, 0x30
-got_import func_80023914, 0x34
+got_import objGetPlayer, 0x34
 got_import sqrtf, 0x38
-got_import func_80031080, 0x3C
+got_import objRemoveFromGroup, 0x3C
 got_import mmFree, 0x40
-got_import func_800053B0, 0x44
+got_import curveMoveAdvance, 0x44
 got_import D_8008C958, 0x48
-got_import func_800239C0, 0x4C
+got_import objMove, 0x4C
 dll_gp_relocs
     .word SwarmBaddie_setup
     .word SwarmBaddie_control
@@ -182,7 +182,7 @@ glabel SwarmBaddie_control
 /* 01F8 */ addiu  $t7, $sp, 0x54
 /* 01FC */ lw     $t6, 0x0($s0)
 /* 0200 */ sw     $t9, 0x18($sp)
-/* 0204 */ lw     $t9, GOT_func_8002601C($gp)
+/* 0204 */ lw     $t9, GOT_objGetHitAt($gp)
 /* 0208 */ addiu  $t8, $sp, 0x50
 /* 020C */ sw     $t8, 0x14($sp)
 /* 0210 */ sw     $t7, 0x10($sp)
@@ -199,7 +199,7 @@ glabel SwarmBaddie_control
 /* 023C */ nop
 /* 0240 */ swc1   $f4, 0x18($s0)
 .L244:
-/* 0244 */ lw     $t9, GOT_func_80026128($gp)
+/* 0244 */ lw     $t9, GOT_objSetAttack($gp)
 /* 0248 */ or     $a0, $s1, $zero
 /* 024C */ addiu  $a1, $zero, 0xA
 /* 0250 */ addiu  $a2, $zero, 0x1
@@ -207,7 +207,7 @@ glabel SwarmBaddie_control
 /* 0258 */ or     $a3, $zero, $zero
 /* 025C */ lw     $gp, 0x30($sp)
 /* 0260 */ or     $a0, $s1, $zero
-/* 0264 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0264 */ lw     $t9, GOT_objHitsOn($gp)
 /* 0268 */ jalr   $t9
 /* 026C */ nop
 /* 0270 */ lui    $at, 0x3F80
@@ -309,7 +309,7 @@ glabel SwarmBaddie_control
 /* 03E0 */ jalr   $t9
 /* 03E4 */ nop
 /* 03E8 */ lw     $gp, 0x30($sp)
-/* 03EC */ lw     $t9, GOT_func_80023914($gp)
+/* 03EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x30($sp)
@@ -453,7 +453,7 @@ glabel SwarmBaddie_free
 /* 05E4 */ sw     $ra, 0x1C($sp)
 /* 05E8 */ sw     $gp, 0x18($sp)
 /* 05EC */ sw     $a1, 0x2C($sp)
-/* 05F0 */ lw     $t9, GOT_func_80031080($gp)
+/* 05F0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 05F4 */ lw     $v0, 0xB8($a0)
 /* 05F8 */ addiu  $a1, $zero, 0x4
 /* 05FC */ jalr   $t9
@@ -529,7 +529,7 @@ glabel SwarmBaddie_func_6C8
 /* 06E8 */ sw     $ra, 0x2C($sp)
 /* 06EC */ sw     $gp, 0x28($sp)
 /* 06F0 */ sw     $s1, 0x20($sp)
-/* 06F4 */ lw     $t9, GOT_func_800053B0($gp)
+/* 06F4 */ lw     $t9, GOT_curveMoveAdvance($gp)
 /* 06F8 */ lw     $s1, 0x0($s2)
 /* 06FC */ lw     $a1, 0x8($s2)
 /* 0700 */ jalr   $t9
@@ -695,7 +695,7 @@ glabel SwarmBaddie_func_6C8
 /* 0954 */ lwc1   $f6, 0x24($s0)
 /* 0958 */ lwc1   $f16, 0x28($s0)
 /* 095C */ lwc1   $f0, 0x0($s1)
-/* 0960 */ lw     $t9, GOT_func_800239C0($gp)
+/* 0960 */ lw     $t9, GOT_objMove($gp)
 /* 0964 */ or     $a0, $s0, $zero
 /* 0968 */ mul.s  $f8, $f6, $f0
 /* 096C */ nop

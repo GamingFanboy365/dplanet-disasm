@@ -14,7 +14,7 @@ dll_got
 got_import D_8008C958, 0x10
 got_import D_8008C950, 0x14
 got_import sinCosF_A, 0x18
-got_import func_80023914, 0x1C
+got_import objGetPlayer, 0x1C
 got_import mathRnd, 0x20
 got_import vec3fRotate, 0x24
 got_import gDLL_expgfx, 0x28
@@ -152,7 +152,7 @@ glabel partfx_1850_func_194
 /* 01AC */ sw     $a0, 0xB0($sp)
 /* 01B0 */ sw     $a1, 0xB4($sp)
 /* 01B4 */ sw     $a3, 0xBC($sp)
-/* 01B8 */ lw     $t9, GOT_func_80023914($gp)
+/* 01B8 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 01BC */ sw     $a2, 0xB8($sp)
 /* 01C0 */ jalr   $t9
 /* 01C4 */ nop

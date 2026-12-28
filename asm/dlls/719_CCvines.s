@@ -19,20 +19,20 @@ dll_export CCvines_func_514  # 10
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
+got_import objAddToGroup, 0x10
 got_import gDLL_walkgroups, 0x14
-got_import func_800147EC, 0x18
+got_import bitTableGet, 0x18
 got_import func_8002394C, 0x1C
-got_import func_80023914, 0x20
-got_import func_800162C8, 0x24
+got_import objGetPlayer, 0x20
+got_import vec3fDistanceSquaredXZ, 0x24
 got_import gDLL_hud, 0x28
-got_import func_80014670, 0x2C
+got_import bitTableSet, 0x2C
 got_import mathRnd, 0x30
 got_import vec3fRotate, 0x34
 got_import gDLL_partfx, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_amsfx, 0x40
-got_import func_80031080, 0x44
+got_import objRemoveFromGroup, 0x44
 dll_gp_relocs
     .word CCvines_setup
     .word CCvines_control
@@ -68,7 +68,7 @@ glabel CCvines_setup
 /* 0040 */ addiu  $a1, $zero, 0x30
 /* 0044 */ sb     $zero, 0x0($v0)
 /* 0048 */ swc1   $f4, 0xC($v0)
-/* 004C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 004C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0050 */ jalr   $t9
 /* 0054 */ nop
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -119,7 +119,7 @@ glabel CCvines_control
 /* 00FC */ addiu  $at, $zero, -0x1
 /* 0100 */ beql   $a0, $at, .L12C
 /* 0104 */ addiu  $t2, $zero, 0x1
-/* 0108 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0108 */ lw     $t9, GOT_bitTableGet($gp)
 /* 010C */ jalr   $t9
 /* 0110 */ nop
 /* 0114 */ beqz   $v0, .L128
@@ -139,13 +139,13 @@ glabel CCvines_control
 /* 0140 */ lw     $gp, 0x30($sp)
 /* 0144 */ beqz   $v0, .L394
 /* 0148 */ or     $s0, $v0, $zero
-/* 014C */ lw     $t9, GOT_func_80023914($gp)
+/* 014C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x30($sp)
 /* 015C */ addiu  $a0, $v0, 0x18
 /* 0160 */ addiu  $a1, $s1, 0x18
-/* 0164 */ lw     $t9, GOT_func_800162C8($gp)
+/* 0164 */ lw     $t9, GOT_vec3fDistanceSquaredXZ($gp)
 /* 0168 */ jalr   $t9
 /* 016C */ nop
 /* 0170 */ lbu    $v0, 0x18($s2)
@@ -176,7 +176,7 @@ glabel CCvines_control
 /* 01D4 */ nop
 /* 01D8 */ beqz   $v0, .L394
 /* 01DC */ lw     $gp, 0x30($sp)
-/* 01E0 */ lw     $t9, GOT_func_80014670($gp)
+/* 01E0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 01E4 */ addiu  $a0, $zero, 0x46E
 /* 01E8 */ lhu    $a1, 0x1A($s2)
 /* 01EC */ jalr   $t9
@@ -283,7 +283,7 @@ glabel CCvines_control
 /* 036C */ lh     $a0, 0x32($t7)
 /* 0370 */ beql   $a0, $at, .L390
 /* 0374 */ addiu  $t8, $zero, 0x4
-/* 0378 */ lw     $t9, GOT_func_80014670($gp)
+/* 0378 */ lw     $t9, GOT_bitTableSet($gp)
 /* 037C */ addiu  $a1, $zero, 0x1
 /* 0380 */ jalr   $t9
 /* 0384 */ nop
@@ -325,7 +325,7 @@ glabel CCvines_free
 /* 03E4 */ sw     $ra, 0x1C($sp)
 /* 03E8 */ sw     $gp, 0x18($sp)
 /* 03EC */ sw     $a1, 0x24($sp)
-/* 03F0 */ lw     $t9, GOT_func_80031080($gp)
+/* 03F0 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 03F4 */ addiu  $a1, $zero, 0x30
 /* 03F8 */ jalr   $t9
 /* 03FC */ nop

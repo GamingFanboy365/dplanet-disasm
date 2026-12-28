@@ -15,13 +15,13 @@ dll_export DBMagicBridge_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80059038, 0x14
-got_import func_80023914, 0x18
-got_import func_80014670, 0x1C
-got_import func_80035000, 0x20
+got_import bitTableGet, 0x10
+got_import hitLinesEnable, 0x14
+got_import objGetPlayer, 0x18
+got_import bitTableSet, 0x1C
+got_import objDrawModel, 0x20
 got_import D_8008C950, 0x24
-got_import func_800348A0, 0x28
+got_import objFindTexture, 0x28
 got_import sinCosF_A, 0x2C
 dll_gp_relocs
     .word DBMagicBridge_setup
@@ -194,7 +194,7 @@ glabel DBMagicBridge_setup
 /* 0218 */ addiu  $t7, $zero, 0xA
 /* 021C */ sb     $t7, 0x4F($s0)
 /* 0220 */ swc1   $f8, 0x0($s0)
-/* 0224 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0224 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0228 */ lh     $a0, 0x1E($s1)
 /* 022C */ jalr   $t9
 /* 0230 */ nop
@@ -215,7 +215,7 @@ glabel DBMagicBridge_setup
 /* 0264 */ addiu  $t7, $zero, 0x1
 /* 0268 */ sb     $t6, 0x50($s1)
 /* 026C */ sb     $t7, 0x40($s1)
-/* 0270 */ lw     $t9, GOT_func_80059038($gp)
+/* 0270 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 0274 */ sw     $a3, 0x2C($sp)
 /* 0278 */ addiu  $a0, $zero, 0x11
 /* 027C */ or     $a1, $zero, $zero
@@ -247,7 +247,7 @@ glabel DBMagicBridge_control
 /* 02D0 */ sw     $s0, 0x14($sp)
 /* 02D4 */ sw     $a0, 0x38($sp)
 /* 02D8 */ lw     $t6, 0x38($sp)
-/* 02DC */ lw     $t9, GOT_func_80023914($gp)
+/* 02DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 02E0 */ lw     $t7, 0x4C($t6)
 /* 02E4 */ jalr   $t9
 /* 02E8 */ sw     $t7, 0x34($sp)
@@ -281,7 +281,7 @@ glabel DBMagicBridge_control
 /* 0358 */ lw     $gp, 0x18($sp)
 /* 035C */ lw     $t2, 0x34($sp)
 /* 0360 */ sw     $v0, 0x28($sp)
-/* 0364 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0364 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0368 */ lh     $a0, 0x1A($t2)
 /* 036C */ jalr   $t9
 /* 0370 */ nop
@@ -312,7 +312,7 @@ glabel DBMagicBridge_control
 /* 03CC */ nop
 /* 03D0 */ bc1fl  .L410
 /* 03D4 */ lw     $ra, 0x1C($sp)
-/* 03D8 */ lw     $t9, GOT_func_80014670($gp)
+/* 03D8 */ lw     $t9, GOT_bitTableSet($gp)
 /* 03DC */ lw     $t7, 0x34($sp)
 /* 03E0 */ addiu  $a1, $zero, 0x1
 /* 03E4 */ jalr   $t9
@@ -320,7 +320,7 @@ glabel DBMagicBridge_control
 /* 03EC */ b      .L40C
 /* 03F0 */ lw     $gp, 0x18($sp)
 .L3F4:
-/* 03F4 */ lw     $t9, GOT_func_80059038($gp)
+/* 03F4 */ lw     $t9, GOT_hitLinesEnable($gp)
 /* 03F8 */ addiu  $a0, $zero, 0x11
 /* 03FC */ or     $a1, $zero, $zero
 /* 0400 */ jalr   $t9
@@ -353,7 +353,7 @@ glabel DBMagicBridge_print
 /* 044C */ lui    $at, 0x3F80
 /* 0450 */ beql   $t6, $zero, .L474
 /* 0454 */ lw     $ra, 0x24($sp)
-/* 0458 */ lw     $t9, GOT_func_80035000($gp)
+/* 0458 */ lw     $t9, GOT_objDrawModel($gp)
 /* 045C */ mtc1   $at, $f18
 /* 0460 */ sw     $t7, 0x10($sp)
 /* 0464 */ jalr   $t9
@@ -503,7 +503,7 @@ glabel DBMagicBridge_func_620
 /* 0648 */ sw     $a1, 0x2C($sp)
 /* 064C */ or     $s0, $zero, $zero
 .L650:
-/* 0650 */ lw     $t9, GOT_func_800348A0($gp)
+/* 0650 */ lw     $t9, GOT_objFindTexture($gp)
 /* 0654 */ or     $a0, $s1, $zero
 /* 0658 */ or     $a1, $s0, $zero
 /* 065C */ jalr   $t9
@@ -534,7 +534,7 @@ glabel DBMagicBridge_func_620
 /* 06B8 */ addiu  $s0, $zero, 0xA
 /* 06BC */ addiu  $s2, $zero, 0x14
 .L6C0:
-/* 06C0 */ lw     $t9, GOT_func_800348A0($gp)
+/* 06C0 */ lw     $t9, GOT_objFindTexture($gp)
 /* 06C4 */ or     $a0, $s1, $zero
 /* 06C8 */ or     $a1, $s0, $zero
 /* 06CC */ jalr   $t9

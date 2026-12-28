@@ -15,11 +15,11 @@ dll_export DR_SupPortal_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
-got_import func_80014670, 0x18
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
+got_import bitTableSet, 0x18
 got_import gDLL_gameplay, 0x1C
-got_import func_8004D1D4, 0x20
+got_import mapWarp, 0x20
 got_import gDLL_animseq, 0x24
 dll_gp_relocs
     .word DR_SupPortal_setup
@@ -58,7 +58,7 @@ glabel DR_SupPortal_setup
 /* 004C */ lh     $t8, 0x1C($a1)
 /* 0050 */ sll    $t9, $t8, 8
 /* 0054 */ sh     $t9, 0x2($a2)
-/* 0058 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0058 */ lw     $t9, GOT_bitTableGet($gp)
 /* 005C */ lh     $a0, 0x1E($a1)
 /* 0060 */ sw     $a2, 0x28($sp)
 /* 0064 */ sw     $a1, 0x2C($sp)
@@ -76,7 +76,7 @@ glabel DR_SupPortal_setup
 /* 0094 */ ori    $t4, $t3, 0x10
 /* 0098 */ sb     $t4, 0x4($v1)
 .L9C:
-/* 009C */ lw     $t9, GOT_func_800147EC($gp)
+/* 009C */ lw     $t9, GOT_bitTableGet($gp)
 /* 00A0 */ lh     $a0, 0x20($a1)
 /* 00A4 */ sw     $a2, 0x28($sp)
 /* 00A8 */ jalr   $t9
@@ -111,20 +111,20 @@ glabel DR_SupPortal_control
 /* 0110 */ sw     $ra, 0x24($sp)
 /* 0114 */ sw     $gp, 0x20($sp)
 /* 0118 */ sw     $s0, 0x18($sp)
-/* 011C */ lw     $t9, GOT_func_80023914($gp)
+/* 011C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x20($sp)
 /* 012C */ sw     $v0, 0x34($sp)
 /* 0130 */ lw     $t6, 0x4C($s1)
-/* 0134 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0134 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0138 */ lw     $s0, 0xB8($s1)
 /* 013C */ addiu  $a0, $zero, 0x783
 /* 0140 */ jalr   $t9
 /* 0144 */ sw     $t6, 0x2C($sp)
 /* 0148 */ beqz   $v0, .L1D0
 /* 014C */ lw     $gp, 0x20($sp)
-/* 0150 */ lw     $t9, GOT_func_80014670($gp)
+/* 0150 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0154 */ addiu  $a0, $zero, 0x783
 /* 0158 */ or     $a1, $zero, $zero
 /* 015C */ jalr   $t9
@@ -152,7 +152,7 @@ glabel DR_SupPortal_control
 /* 01B4 */ lw     $gp, 0x20($sp)
 /* 01B8 */ addiu  $a0, $zero, 0x58
 /* 01BC */ addiu  $a1, $zero, 0x1
-/* 01C0 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 01C0 */ lw     $t9, GOT_mapWarp($gp)
 /* 01C4 */ jalr   $t9
 /* 01C8 */ nop
 /* 01CC */ lw     $gp, 0x20($sp)
@@ -234,7 +234,7 @@ glabel DR_SupPortal_control
 /* 02EC */ b      .L340
 /* 02F0 */ sb     $t4, 0x4($s0)
 .L2F4:
-/* 02F4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 02F4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 02F8 */ lw     $t5, 0x2C($sp)
 /* 02FC */ jalr   $t9
 /* 0300 */ lh     $a0, 0x20($t5)
@@ -245,7 +245,7 @@ glabel DR_SupPortal_control
 /* 0314 */ andi   $t1, $t0, 0xFFDF
 /* 0318 */ or     $t9, $t8, $t1
 /* 031C */ sb     $t9, 0x4($s0)
-/* 0320 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0320 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0324 */ lw     $t2, 0x2C($sp)
 /* 0328 */ jalr   $t9
 /* 032C */ lh     $a0, 0x20($t2)
@@ -325,7 +325,7 @@ glabel DR_SupPortal_func_3AC
 /* 0404 */ lbu    $t7, 0x8E($s0)
 /* 0408 */ bnel   $s2, $t7, .L430
 /* 040C */ addiu  $s1, $s1, 0x1
-/* 0410 */ lw     $t9, GOT_func_80014670($gp)
+/* 0410 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0414 */ lh     $a0, 0x1E($s4)
 /* 0418 */ addiu  $a1, $zero, 0x1
 /* 041C */ jalr   $t9
@@ -338,13 +338,13 @@ glabel DR_SupPortal_func_3AC
 /* 0434 */ bnez   $at, .L404
 /* 0438 */ addiu  $s0, $s0, 0x1
 .L43C:
-/* 043C */ lw     $t9, GOT_func_800147EC($gp)
+/* 043C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0440 */ addiu  $a0, $zero, 0x783
 /* 0444 */ jalr   $t9
 /* 0448 */ nop
 /* 044C */ beqz   $v0, .L4D4
 /* 0450 */ lw     $gp, 0x28($sp)
-/* 0454 */ lw     $t9, GOT_func_80014670($gp)
+/* 0454 */ lw     $t9, GOT_bitTableSet($gp)
 /* 0458 */ addiu  $a0, $zero, 0x783
 /* 045C */ or     $a1, $zero, $zero
 /* 0460 */ jalr   $t9
@@ -372,7 +372,7 @@ glabel DR_SupPortal_func_3AC
 /* 04B8 */ lw     $gp, 0x28($sp)
 /* 04BC */ addiu  $a0, $zero, 0x58
 /* 04C0 */ addiu  $a1, $zero, 0x1
-/* 04C4 */ lw     $t9, GOT_func_8004D1D4($gp)
+/* 04C4 */ lw     $t9, GOT_mapWarp($gp)
 /* 04C8 */ jalr   $t9
 /* 04CC */ nop
 /* 04D0 */ lw     $gp, 0x28($sp)

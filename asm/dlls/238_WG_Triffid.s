@@ -17,22 +17,22 @@ dll_header_end
 dll_got
 got_import gDLL_baddiecontrol, 0x10
 got_import bzero, 0x14
-got_import func_80023D30, 0x18
+got_import objSetAnim, 0x18
 got_import func_800267A4, 0x1C
-got_import func_80023914, 0x20
+got_import objGetPlayer, 0x20
 got_import gDLL_animseq, 0x24
 got_import D_8008C958, 0x28
-got_import func_80024108, 0x2C
+got_import objAdvanceAnim, 0x2C
 got_import sqrtf, 0x30
 got_import gDLL_partfx, 0x34
 got_import gDLL_objfsa, 0x38
-got_import func_80035000, 0x3C
-got_import func_80031080, 0x40
-got_import func_80022338, 0x44
-got_import func_8002674C, 0x48
-got_import func_80026128, 0x4C
-got_import func_80028D2C, 0x50
-got_import func_80031700, 0x54
+got_import objDrawModel, 0x3C
+got_import objRemoveFromGroup, 0x40
+got_import objDelete, 0x44
+got_import objHitsOn, 0x48
+got_import objSetAttack, 0x4C
+got_import hitAddExtraObject, 0x50
+got_import objSendMessageToAll, 0x54
 got_import D_8008C950, 0x58
 dll_gp_relocs
     .word WG_Triffid_func_0
@@ -151,7 +151,7 @@ glabel WG_Triffid_setup
 /* 0160 */ addiu  $t4, $zero, 0x1
 /* 0164 */ sb     $t4, 0x4($v0)
 /* 0168 */ swc1   $f0, 0x0($v0)
-/* 016C */ lw     $t9, GOT_func_80023D30($gp)
+/* 016C */ lw     $t9, GOT_objSetAnim($gp)
 /* 0170 */ mfc1   $a2, $f0
 /* 0174 */ or     $a0, $s1, $zero
 /* 0178 */ or     $a1, $zero, $zero
@@ -201,7 +201,7 @@ glabel WG_Triffid_control
 /* 021C */ lw     $t1, 0x4($t7)
 /* 0220 */ sw     $at, 0x0($t6)
 /* 0224 */ sw     $t1, 0x4($t6)
-/* 0228 */ lw     $t9, GOT_func_80023914($gp)
+/* 0228 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 022C */ lw     $s4, 0xB8($s2)
 /* 0230 */ lw     $s0, 0x4C($s2)
 /* 0234 */ jalr   $t9
@@ -245,7 +245,7 @@ glabel WG_Triffid_control
 /* 02C8 */ nop
 /* 02CC */ beqz   $v0, .L694
 /* 02D0 */ lw     $gp, 0x40($sp)
-/* 02D4 */ lw     $t9, GOT_func_80024108($gp)
+/* 02D4 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 02D8 */ lw     $a2, GOT_D_8008C958($gp)
 /* 02DC */ or     $a0, $s2, $zero
 /* 02E0 */ lw     $a1, 0x0($s3)
@@ -526,7 +526,7 @@ glabel WG_Triffid_print
 /* 06EC */ lui    $at, 0x3F80
 /* 06F0 */ bnel   $t7, $zero, .L714
 /* 06F4 */ lw     $ra, 0x24($sp)
-/* 06F8 */ lw     $t9, GOT_func_80035000($gp)
+/* 06F8 */ lw     $t9, GOT_objDrawModel($gp)
 /* 06FC */ mtc1   $at, $f18
 /* 0700 */ sw     $t8, 0x10($sp)
 /* 0704 */ jalr   $t9
@@ -548,7 +548,7 @@ glabel WG_Triffid_free
 /* 0734 */ sw     $gp, 0x18($sp)
 /* 0738 */ sw     $a1, 0x2C($sp)
 /* 073C */ or     $a3, $a0, $zero
-/* 0740 */ lw     $t9, GOT_func_80031080($gp)
+/* 0740 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0744 */ lw     $t6, 0xB8($a3)
 /* 0748 */ sw     $a3, 0x28($sp)
 /* 074C */ or     $a0, $a3, $zero
@@ -560,7 +560,7 @@ glabel WG_Triffid_free
 /* 0764 */ lw     $a0, 0xC8($a3)
 /* 0768 */ beqz   $a0, .L78C
 /* 076C */ nop
-/* 0770 */ lw     $t9, GOT_func_80022338($gp)
+/* 0770 */ lw     $t9, GOT_objDelete($gp)
 /* 0774 */ sw     $a3, 0x28($sp)
 /* 0778 */ jalr   $t9
 /* 077C */ nop
@@ -621,19 +621,19 @@ glabel WG_Triffid_func_7E8
 /* 0834 */ sb     $zero, 0x4($s1)
 /* 0838 */ or     $a0, $s0, $zero
 /* 083C */ swc1   $f0, 0x0($s1)
-/* 0840 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0840 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0844 */ mfc1   $a2, $f0
 /* 0848 */ or     $a1, $zero, $zero
 /* 084C */ jalr   $t9
 /* 0850 */ or     $a3, $zero, $zero
 /* 0854 */ lw     $gp, 0x20($sp)
 /* 0858 */ or     $a0, $s0, $zero
-/* 085C */ lw     $t9, GOT_func_8002674C($gp)
+/* 085C */ lw     $t9, GOT_objHitsOn($gp)
 /* 0860 */ jalr   $t9
 /* 0864 */ nop
 /* 0868 */ lw     $gp, 0x20($sp)
 .L86C:
-/* 086C */ lw     $t9, GOT_func_80026128($gp)
+/* 086C */ lw     $t9, GOT_objSetAttack($gp)
 /* 0870 */ or     $a0, $s0, $zero
 /* 0874 */ addiu  $a1, $zero, 0xA
 /* 0878 */ addiu  $a2, $zero, 0x1
@@ -647,7 +647,7 @@ glabel WG_Triffid_func_7E8
 /* 0898 */ addiu  $t0, $zero, 0x1
 /* 089C */ or     $a0, $s0, $zero
 /* 08A0 */ sb     $t0, 0x5E($t1)
-/* 08A4 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 08A4 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 08A8 */ jalr   $t9
 /* 08AC */ nop
 /* 08B0 */ lw     $t2, 0x2C($sp)
@@ -701,18 +701,18 @@ glabel WG_Triffid_func_90C
 /* 0964 */ or     $a1, $zero, $zero
 /* 0968 */ addiu  $a2, $zero, 0x0
 /* 096C */ swc1   $f4, 0x0($s1)
-/* 0970 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0970 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0974 */ or     $a3, $zero, $zero
 /* 0978 */ jalr   $t9
 /* 097C */ nop
 /* 0980 */ lw     $gp, 0x20($sp)
 /* 0984 */ or     $a0, $s0, $zero
-/* 0988 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0988 */ lw     $t9, GOT_objHitsOn($gp)
 /* 098C */ jalr   $t9
 /* 0990 */ nop
 /* 0994 */ lw     $gp, 0x20($sp)
 .L998:
-/* 0998 */ lw     $t9, GOT_func_80026128($gp)
+/* 0998 */ lw     $t9, GOT_objSetAttack($gp)
 /* 099C */ or     $a0, $s0, $zero
 /* 09A0 */ addiu  $a1, $zero, 0xA
 /* 09A4 */ addiu  $a2, $zero, 0x1
@@ -726,7 +726,7 @@ glabel WG_Triffid_func_90C
 /* 09C4 */ addiu  $t0, $zero, 0x1
 /* 09C8 */ or     $a0, $s0, $zero
 /* 09CC */ sb     $t0, 0x5E($t1)
-/* 09D0 */ lw     $t9, GOT_func_80028D2C($gp)
+/* 09D0 */ lw     $t9, GOT_hitAddExtraObject($gp)
 /* 09D4 */ jalr   $t9
 /* 09D8 */ nop
 /* 09DC */ lh     $t2, 0xA0($s0)
@@ -783,7 +783,7 @@ glabel WG_Triffid_func_A50
 /* 0A9C */ addiu  $a2, $zero, 0x0
 /* 0AA0 */ or     $a3, $zero, $zero
 /* 0AA4 */ swc1   $f4, 0x0($v1)
-/* 0AA8 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0AA8 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0AAC */ sw     $a0, 0x28($sp)
 /* 0AB0 */ sw     $v1, 0x20($sp)
 /* 0AB4 */ jalr   $t9
@@ -851,7 +851,7 @@ glabel WG_Triffid_func_B54
 /* 0B9C */ beql   $t7, $zero, .LC2C
 /* 0BA0 */ lw     $t4, 0x54($s0)
 /* 0BA4 */ sb     $zero, 0x4($v0)
-/* 0BA8 */ lw     $t9, GOT_func_80031700($gp)
+/* 0BA8 */ lw     $t9, GOT_objSendMessageToAll($gp)
 /* 0BAC */ sw     $v1, 0x2C($sp)
 /* 0BB0 */ sw     $s0, 0x10($sp)
 /* 0BB4 */ jalr   $t9
@@ -901,7 +901,7 @@ glabel WG_Triffid_func_B54
 /* 0C58 */ lbu    $t7, 0x36($s0)
 /* 0C5C */ bnel   $t7, $zero, .LC7C
 /* 0C60 */ or     $v0, $zero, $zero
-/* 0C64 */ lw     $t9, GOT_func_80022338($gp)
+/* 0C64 */ lw     $t9, GOT_objDelete($gp)
 /* 0C68 */ or     $a0, $s0, $zero
 /* 0C6C */ jalr   $t9
 /* 0C70 */ nop

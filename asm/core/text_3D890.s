@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8003CC90
+/* Allocates the texture list and loads files 0x25, 0x26 and 0x28 (TEX0.tab, TEXTABLE, TEX1.tab). */
+glabel texInit
     /* 3D890 8003CC90 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3D894 8003CC94 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3D898 8003CC98 240415E0 */  addiu      $a0, $zero, 0x15E0
@@ -65,7 +66,7 @@ glabel func_8003CC90
     /* 3D960 8003CD60 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3D964 8003CD64 03E00008 */  jr         $ra
     /* 3D968 8003CD68 00000000 */   nop
-endlabel func_8003CC90
+endlabel texInit
 
 glabel func_8003CD6C
     /* 3D96C 8003CD6C 3C018009 */  lui        $at, %hi(D_80092A40)
@@ -79,7 +80,7 @@ glabel func_8003CD7C
     /* 3D980 8003CD80 AFBF0014 */  sw         $ra, 0x14($sp)
     /* 3D984 8003CD84 00802825 */  or         $a1, $a0, $zero
     /* 3D988 8003CD88 AFA0001C */  sw         $zero, 0x1C($sp)
-    /* 3D98C 8003CD8C 0C0049FC */  jal        func_800127F0
+    /* 3D98C 8003CD8C 0C0049FC */  jal        queueLoadTexture
     /* 3D990 8003CD90 27A4001C */   addiu     $a0, $sp, 0x1C
     /* 3D994 8003CD94 8FA2001C */  lw         $v0, 0x1C($sp)
     /* 3D998 8003CD98 8FBF0014 */  lw         $ra, 0x14($sp)
@@ -88,7 +89,8 @@ glabel func_8003CD7C
     /* 3D9A4 8003CDA4 00000000 */   nop
 endlabel func_8003CD7C
 
-glabel func_8003CDA8
+/* Finds a texture in memory or reads and unpacks it. */
+glabel texLoadActual
     /* 3D9A8 8003CDA8 27BDFF88 */  addiu      $sp, $sp, -0x78
     /* 3D9AC 8003CDAC AFBF003C */  sw         $ra, 0x3C($sp)
     /* 3D9B0 8003CDB0 AFBE0038 */  sw         $fp, 0x38($sp)
@@ -187,7 +189,7 @@ glabel func_8003CDA8
     /* 3DB04 8003CF04 24060001 */  addiu      $a2, $zero, 0x1
     /* 3DB08 8003CF08 AD800000 */  sw         $zero, 0x0($t4)
     /* 3DB0C 8003CF0C AFB00058 */  sw         $s0, 0x58($sp)
-    /* 3DB10 8003CF10 0C00E913 */  jal        func_8003A44C
+    /* 3DB10 8003CF10 0C00E913 */  jal        rzipReadFileSize
     /* 3DB14 8003CF14 8FA40074 */   lw        $a0, 0x74($sp)
     /* 3DB18 8003CF18 3C0D800B */  lui        $t5, %hi(D_800B49C0)
     /* 3DB1C 8003CF1C 8DAD49C0 */  lw         $t5, %lo(D_800B49C0)($t5)
@@ -255,7 +257,7 @@ glabel func_8003CDA8
     /* 3DC00 8003D000 03283021 */   addu      $a2, $t9, $t0
     /* 3DC04 8003D004 02602025 */  or         $a0, $s3, $zero
     /* 3DC08 8003D008 02002825 */  or         $a1, $s0, $zero
-    /* 3DC0C 8003D00C 0C00E92D */  jal        func_8003A4B4
+    /* 3DC0C 8003D00C 0C00E92D */  jal        rzipUnpack
     /* 3DC10 8003D010 02803025 */   or        $a2, $s4, $zero
     /* 3DC14 8003D014 AE000014 */  sw         $zero, 0x14($s0)
     /* 3DC18 8003D018 8FA90040 */  lw         $t1, 0x40($sp)
@@ -277,12 +279,12 @@ glabel func_8003CDA8
     /* 3DC4C 8003D04C 0C005E69 */  jal        func_800179A4
     /* 3DC50 8003D050 A60C0010 */   sh        $t4, 0x10($s0)
     /* 3DC54 8003D054 02002025 */  or         $a0, $s0, $zero
-    /* 3DC58 8003D058 0C00F453 */  jal        func_8003D14C
+    /* 3DC58 8003D058 0C00F453 */  jal        texBuildDisplayList
     /* 3DC5C 8003D05C 00402825 */   or        $a1, $v0, $zero
     /* 3DC60 8003D060 00502823 */  subu       $a1, $v0, $s0
     /* 3DC64 8003D064 24A50008 */  addiu      $a1, $a1, 0x8
     /* 3DC68 8003D068 02002025 */  or         $a0, $s0, $zero
-    /* 3DC6C 8003D06C 0C005AED */  jal        func_80016BB4
+    /* 3DC6C 8003D06C 0C005AED */  jal        mmRealloc
     /* 3DC70 8003D070 00003025 */   or        $a2, $zero, $zero
   .L8003D074:
     /* 3DC74 8003D074 02DE082A */  slt        $at, $s6, $fp
@@ -344,9 +346,10 @@ glabel func_8003CDA8
     /* 3DD40 8003D140 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 3DD44 8003D144 03E00008 */  jr         $ra
     /* 3DD48 8003D148 27BD0078 */   addiu     $sp, $sp, 0x78
-endlabel func_8003CDA8
+endlabel texLoadActual
 
-glabel func_8003D14C
+/* Writes the load commands of a texture and of its half-size copy or detail. */
+glabel texBuildDisplayList
     /* 3DD4C 8003D14C 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 3DD50 8003D150 AFB00020 */  sw         $s0, 0x20($sp)
     /* 3DD54 8003D154 00808025 */  or         $s0, $a0, $zero
@@ -365,7 +368,7 @@ glabel func_8003D14C
     /* 3DD84 8003D184 00003025 */  or         $a2, $zero, $zero
     /* 3DD88 8003D188 00003825 */  or         $a3, $zero, $zero
   .L8003D18C:
-    /* 3DD8C 8003D18C 0C00F495 */  jal        func_8003D254
+    /* 3DD8C 8003D18C 0C00F495 */  jal        texWriteLoadCommands
     /* 3DD90 8003D190 AFA00010 */   sw        $zero, 0x10($sp)
     /* 3DD94 8003D194 8FB80034 */  lw         $t8, 0x34($sp)
     /* 3DD98 8003D198 8E190008 */  lw         $t9, 0x8($s0)
@@ -391,7 +394,7 @@ glabel func_8003D14C
     /* 3DDE8 8003D1E8 01CD3823 */  subu       $a3, $t6, $t5
     /* 3DDEC 8003D1EC 000778C3 */  sra        $t7, $a3, 3
     /* 3DDF0 8003D1F0 01E03825 */  or         $a3, $t7, $zero
-    /* 3DDF4 8003D1F4 0C00F495 */  jal        func_8003D254
+    /* 3DDF4 8003D1F4 0C00F495 */  jal        texWriteLoadCommands
     /* 3DDF8 8003D1F8 24060001 */   addiu     $a2, $zero, 0x1
     /* 3DDFC 8003D1FC 10000010 */  b          .L8003D240
     /* 3DE00 8003D200 8FA20034 */   lw        $v0, 0x34($sp)
@@ -402,14 +405,14 @@ glabel func_8003D14C
     /* 3DE10 8003D210 AFB80010 */  sw         $t8, 0x10($sp)
     /* 3DE14 8003D214 02002825 */  or         $a1, $s0, $zero
     /* 3DE18 8003D218 24060001 */  addiu      $a2, $zero, 0x1
-    /* 3DE1C 8003D21C 0C00F495 */  jal        func_8003D254
+    /* 3DE1C 8003D21C 0C00F495 */  jal        texWriteLoadCommands
     /* 3DE20 8003D220 24070080 */   addiu     $a3, $zero, 0x80
     /* 3DE24 8003D224 10000006 */  b          .L8003D240
     /* 3DE28 8003D228 8FA20034 */   lw        $v0, 0x34($sp)
   .L8003D22C:
     /* 3DE2C 8003D22C 24060001 */  addiu      $a2, $zero, 0x1
     /* 3DE30 8003D230 24070100 */  addiu      $a3, $zero, 0x100
-    /* 3DE34 8003D234 0C00F495 */  jal        func_8003D254
+    /* 3DE34 8003D234 0C00F495 */  jal        texWriteLoadCommands
     /* 3DE38 8003D238 AFA00010 */   sw        $zero, 0x10($sp)
   .L8003D23C:
     /* 3DE3C 8003D23C 8FA20034 */  lw         $v0, 0x34($sp)
@@ -419,9 +422,10 @@ glabel func_8003D14C
     /* 3DE48 8003D248 27BD0038 */  addiu      $sp, $sp, 0x38
     /* 3DE4C 8003D24C 03E00008 */  jr         $ra
     /* 3DE50 8003D250 00000000 */   nop
-endlabel func_8003D14C
+endlabel texBuildDisplayList
 
-glabel func_8003D254
+/* Load, tile and size commands for one texture by its format. */
+glabel texWriteLoadCommands
     /* 3DE54 8003D254 27BDFF50 */  addiu      $sp, $sp, -0xB0
     /* 3DE58 8003D258 AFB10018 */  sw         $s1, 0x18($sp)
     /* 3DE5C 8003D25C 00A08825 */  or         $s1, $a1, $zero
@@ -954,9 +958,10 @@ glabel func_8003D254
     /* 3E634 8003DA34 8FB10018 */  lw         $s1, 0x18($sp)
     /* 3E638 8003DA38 03E00008 */  jr         $ra
     /* 3E63C 8003DA3C 27BD00B0 */   addiu     $sp, $sp, 0xB0
-endlabel func_8003D254
+endlabel texWriteLoadCommands
 
-glabel func_8003DA40
+/* Counts a texture's users down and frees it with all its frames. */
+glabel texFree
     /* 3E640 8003DA40 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 3E644 8003DA44 AFB50028 */  sw         $s5, 0x28($sp)
     /* 3E648 8003DA48 0080A825 */  or         $s5, $a0, $zero
@@ -1037,7 +1042,7 @@ glabel func_8003DA40
     /* 3E750 8003DB50 8FB50028 */  lw         $s5, 0x28($sp)
     /* 3E754 8003DB54 03E00008 */  jr         $ra
     /* 3E758 8003DB58 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_8003DA40
+endlabel texFree
 
 glabel func_8003DB5C
     /* 3E75C 8003DB5C 3C018009 */  lui        $at, %hi(D_80092A48)
@@ -1090,7 +1095,8 @@ glabel func_8003DBCC
     /* 3E800 8003DC00 00000000 */   nop
 endlabel func_8003DBCC
 
-glabel func_8003DC04
+/* Display list set-up for a texture of a map block, by the shape's flags. */
+glabel texSetupBlock
     /* 3E804 8003DC04 27BDFF78 */  addiu      $sp, $sp, -0x88
     /* 3E808 8003DC08 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 3E80C 8003DC0C AFA40088 */  sw         $a0, 0x88($sp)
@@ -1243,7 +1249,7 @@ glabel func_8003DC04
     /* 3EA1C 8003DE1C 000B6A03 */  sra        $t5, $t3, 8
     /* 3EA20 8003DE20 31A500FF */  andi       $a1, $t5, 0xFF
     /* 3EA24 8003DE24 30A600FF */  andi       $a2, $a1, 0xFF
-    /* 3EA28 8003DE28 0C010568 */  jal        func_800415A0
+    /* 3EA28 8003DE28 0C010568 */  jal        dlSetEnvColourAlways
     /* 3EA2C 8003DE2C 30A700FF */   andi      $a3, $a1, 0xFF
   .L8003DE30:
     /* 3EA30 8003DE30 8FAE008C */  lw         $t6, 0x8C($sp)
@@ -1400,7 +1406,7 @@ glabel func_8003DC04
     /* 3EC44 8003E044 AFA50028 */  sw         $a1, 0x28($sp)
     /* 3EC48 8003E048 AFA6007C */  sw         $a2, 0x7C($sp)
     /* 3EC4C 8003E04C AFA70024 */  sw         $a3, 0x24($sp)
-    /* 3EC50 8003E050 0C010484 */  jal        func_80041210
+    /* 3EC50 8003E050 0C010484 */  jal        dlSetGeometryMode
     /* 3EC54 8003E054 AFA80048 */   sw        $t0, 0x48($sp)
     /* 3EC58 8003E058 8FA50028 */  lw         $a1, 0x28($sp)
     /* 3EC5C 8003E05C 8FA6007C */  lw         $a2, 0x7C($sp)
@@ -1424,7 +1430,7 @@ glabel func_8003DC04
     /* 3ECA0 8003E0A0 AFA50028 */  sw         $a1, 0x28($sp)
     /* 3ECA4 8003E0A4 AFA6007C */  sw         $a2, 0x7C($sp)
     /* 3ECA8 8003E0A8 AFA70024 */  sw         $a3, 0x24($sp)
-    /* 3ECAC 8003E0AC 0C010410 */  jal        func_80041040
+    /* 3ECAC 8003E0AC 0C010410 */  jal        dlSetCombine
     /* 3ECB0 8003E0B0 AFA80048 */   sw        $t0, 0x48($sp)
     /* 3ECB4 8003E0B4 8FA50028 */  lw         $a1, 0x28($sp)
     /* 3ECB8 8003E0B8 8FA6007C */  lw         $a2, 0x7C($sp)
@@ -1458,7 +1464,7 @@ glabel func_8003DC04
     /* 3ED1C 8003E11C 8FAB0054 */   lw        $t3, 0x54($sp)
     /* 3ED20 8003E120 AFA20020 */  sw         $v0, 0x20($sp)
     /* 3ED24 8003E124 AFA50028 */  sw         $a1, 0x28($sp)
-    /* 3ED28 8003E128 0C010446 */  jal        func_80041118
+    /* 3ED28 8003E128 0C010446 */  jal        dlSetOtherMode
     /* 3ED2C 8003E12C AFA6007C */   sw        $a2, 0x7C($sp)
     /* 3ED30 8003E130 8FA20020 */  lw         $v0, 0x20($sp)
     /* 3ED34 8003E134 8FA50028 */  lw         $a1, 0x28($sp)
@@ -1486,9 +1492,10 @@ glabel func_8003DC04
     /* 3ED80 8003E180 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 3ED84 8003E184 03E00008 */  jr         $ra
     /* 3ED88 8003E188 27BD0088 */   addiu     $sp, $sp, 0x88
-endlabel func_8003DC04
+endlabel texSetupBlock
 
-glabel func_8003E18C
+/* Display list set-up for a texture with frame, combine and render mode by flags. */
+glabel texSetup
     /* 3ED8C 8003E18C 27BDFF80 */  addiu      $sp, $sp, -0x80
     /* 3ED90 8003E190 AFBF001C */  sw         $ra, 0x1C($sp)
     /* 3ED94 8003E194 AFA40080 */  sw         $a0, 0x80($sp)
@@ -1633,7 +1640,7 @@ glabel func_8003E18C
     /* 3EF80 8003E380 2419007F */  addiu      $t9, $zero, 0x7F
     /* 3EF84 8003E384 AFB90010 */  sw         $t9, 0x10($sp)
     /* 3EF88 8003E388 2406007F */  addiu      $a2, $zero, 0x7F
-    /* 3EF8C 8003E38C 0C010520 */  jal        func_80041480
+    /* 3EF8C 8003E38C 0C010520 */  jal        dlSetEnvColour
     /* 3EF90 8003E390 2407007F */   addiu     $a3, $zero, 0x7F
     /* 3EF94 8003E394 8FAD0084 */  lw         $t5, 0x84($sp)
     /* 3EF98 8003E398 10000027 */  b          .L8003E438
@@ -1662,7 +1669,7 @@ glabel func_8003E18C
     /* 3EFF0 8003E3F0 31E500FF */  andi       $a1, $t7, 0xFF
     /* 3EFF4 8003E3F4 30A600FF */  andi       $a2, $a1, 0xFF
     /* 3EFF8 8003E3F8 30A700FF */  andi       $a3, $a1, 0xFF
-    /* 3EFFC 8003E3FC 0C010568 */  jal        func_800415A0
+    /* 3EFFC 8003E3FC 0C010568 */  jal        dlSetEnvColourAlways
     /* 3F000 8003E400 AFA00010 */   sw        $zero, 0x10($sp)
     /* 3F004 8003E404 8FB90084 */  lw         $t9, 0x84($sp)
     /* 3F008 8003E408 1000000B */  b          .L8003E438
@@ -1674,7 +1681,7 @@ glabel func_8003E18C
     /* 3F01C 8003E41C AFAE0010 */  sw         $t6, 0x10($sp)
     /* 3F020 8003E420 240500A0 */  addiu      $a1, $zero, 0xA0
     /* 3F024 8003E424 240600A0 */  addiu      $a2, $zero, 0xA0
-    /* 3F028 8003E428 0C010520 */  jal        func_80041480
+    /* 3F028 8003E428 0C010520 */  jal        dlSetEnvColour
     /* 3F02C 8003E42C 240700A0 */   addiu     $a3, $zero, 0xA0
     /* 3F030 8003E430 8FAC0084 */  lw         $t4, 0x84($sp)
     /* 3F034 8003E434 85830006 */  lh         $v1, 0x6($t4)
@@ -1780,7 +1787,7 @@ glabel func_8003E18C
     /* 3F188 8003E588 27A4004C */  addiu      $a0, $sp, 0x4C
     /* 3F18C 8003E58C AFA30024 */  sw         $v1, 0x24($sp)
     /* 3F190 8003E590 AFA60074 */  sw         $a2, 0x74($sp)
-    /* 3F194 8003E594 0C010484 */  jal        func_80041210
+    /* 3F194 8003E594 0C010484 */  jal        dlSetGeometryMode
     /* 3F198 8003E598 AFA80040 */   sw        $t0, 0x40($sp)
     /* 3F19C 8003E59C 8FA30024 */  lw         $v1, 0x24($sp)
     /* 3F1A0 8003E5A0 8FA60074 */  lw         $a2, 0x74($sp)
@@ -1796,7 +1803,7 @@ glabel func_8003E18C
     /* 3F1C8 8003E5C8 8FB8004C */  lw         $t8, 0x4C($sp)
     /* 3F1CC 8003E5CC 01AE7021 */  addu       $t6, $t5, $t6
     /* 3F1D0 8003E5D0 8DCF0004 */  lw         $t7, 0x4($t6)
-    /* 3F1D4 8003E5D4 0C010410 */  jal        func_80041040
+    /* 3F1D4 8003E5D4 0C010410 */  jal        dlSetCombine
     /* 3F1D8 8003E5D8 AF0F0004 */   sw        $t7, 0x4($t8)
     /* 3F1DC 8003E5DC 8FA30024 */  lw         $v1, 0x24($sp)
     /* 3F1E0 8003E5E0 8FA60074 */  lw         $a2, 0x74($sp)
@@ -1818,7 +1825,7 @@ glabel func_8003E18C
     /* 3F220 8003E620 35CF8000 */  ori        $t7, $t6, 0x8000
     /* 3F224 8003E624 ADAF0000 */  sw         $t7, 0x0($t5)
   .L8003E628:
-    /* 3F228 8003E628 0C010446 */  jal        func_80041118
+    /* 3F228 8003E628 0C010446 */  jal        dlSetOtherMode
     /* 3F22C 8003E62C 27A4004C */   addiu     $a0, $sp, 0x4C
     /* 3F230 8003E630 8FB8004C */  lw         $t8, 0x4C($sp)
   .L8003E634:
@@ -1827,9 +1834,10 @@ glabel func_8003E18C
     /* 3F23C 8003E63C 8FBF001C */  lw         $ra, 0x1C($sp)
     /* 3F240 8003E640 03E00008 */  jr         $ra
     /* 3F244 8003E644 27BD0080 */   addiu     $sp, $sp, 0x80
-endlabel func_8003E18C
+endlabel texSetup
 
-glabel func_8003E648
+/* Moves the frame counter of an animated texture: loop, back and forth, or at random. */
+glabel texAnimate
     /* 3F248 8003E648 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 3F24C 8003E64C AFB00018 */  sw         $s0, 0x18($sp)
     /* 3F250 8003E650 00808025 */  or         $s0, $a0, $zero
@@ -2021,7 +2029,7 @@ glabel func_8003E648
     /* 3F4F8 8003E8F8 27BD0020 */  addiu      $sp, $sp, 0x20
     /* 3F4FC 8003E8FC 03E00008 */  jr         $ra
     /* 3F500 8003E900 00000000 */   nop
-endlabel func_8003E648
+endlabel texAnimate
 
 glabel func_8003E904
     /* 3F504 8003E904 18A00013 */  blez       $a1, .L8003E954
@@ -2101,7 +2109,8 @@ glabel func_8003E9D0
     /* 3F5EC 8003E9EC 00000000 */   nop
 endlabel func_8003E9D0
 
-glabel func_8003E9F0
+/* Runs the picture effect that is asked for on the finished frame. */
+glabel pictureEffectRun
     /* 3F5F0 8003E9F0 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3F5F4 8003E9F4 3C038009 */  lui        $v1, %hi(D_80092A50)
     /* 3F5F8 8003E9F8 24632A50 */  addiu      $v1, $v1, %lo(D_80092A50)
@@ -2122,7 +2131,7 @@ glabel func_8003E9F0
     /* 3F634 8003EA34 3C01800B */  lui        $at, %hi(D_800B49E0)
     /* 3F638 8003EA38 AC2249E0 */  sw         $v0, %lo(D_800B49E0)($at)
   .L8003EA3C:
-    /* 3F63C 8003EA3C 0C001293 */  jal        func_80004A4C
+    /* 3F63C 8003EA3C 0C001293 */  jal        camGetBarHeight
     /* 3F640 8003EA40 00000000 */   nop
     /* 3F644 8003EA44 3C038009 */  lui        $v1, %hi(D_80092A50)
     /* 3F648 8003EA48 24632A50 */  addiu      $v1, $v1, %lo(D_80092A50)
@@ -2130,7 +2139,7 @@ glabel func_8003E9F0
     /* 3F650 8003EA50 8CA52A54 */  lw         $a1, %lo(D_80092A54)($a1)
     /* 3F654 8003EA54 8C660000 */  lw         $a2, 0x0($v1)
     /* 3F658 8003EA58 8FA40018 */  lw         $a0, 0x18($sp)
-    /* 3F65C 8003EA5C 0C00FF9C */  jal        func_8003FE70
+    /* 3F65C 8003EA5C 0C00FF9C */  jal        pictureEffectApply
     /* 3F660 8003EA60 00403825 */   or        $a3, $v0, $zero
     /* 3F664 8003EA64 3C038009 */  lui        $v1, %hi(D_80092A50)
     /* 3F668 8003EA68 24632A50 */  addiu      $v1, $v1, %lo(D_80092A50)
@@ -2158,9 +2167,10 @@ glabel func_8003E9F0
     /* 3F6B4 8003EAB4 27BD0018 */  addiu      $sp, $sp, 0x18
     /* 3F6B8 8003EAB8 03E00008 */  jr         $ra
     /* 3F6BC 8003EABC 00000000 */   nop
-endlabel func_8003E9F0
+endlabel pictureEffectRun
 
-glabel func_8003EAC0
+/* Copies a line shifted sideways, with a soft edge. */
+glabel pictureShiftLine
     /* 3F6C0 8003EAC0 27BDFFD0 */  addiu      $sp, $sp, -0x30
     /* 3F6C4 8003EAC4 AFB10018 */  sw         $s1, 0x18($sp)
     /* 3F6C8 8003EAC8 AFB00014 */  sw         $s0, 0x14($sp)
@@ -2176,7 +2186,7 @@ glabel func_8003EAC0
     /* 3F6F0 8003EAF0 01D12021 */  addu       $a0, $t6, $s1
     /* 3F6F4 8003EAF4 AFA40028 */  sw         $a0, 0x28($sp)
     /* 3F6F8 8003EAF8 8FA50030 */  lw         $a1, 0x30($sp)
-    /* 3F6FC 8003EAFC 0C00FB23 */  jal        func_8003EC8C
+    /* 3F6FC 8003EAFC 0C00FB23 */  jal        pictureMovePixels
     /* 3F700 8003EB00 01F03023 */   subu      $a2, $t7, $s0
     /* 3F704 8003EB04 26050001 */  addiu      $a1, $s0, 0x1
     /* 3F708 8003EB08 0005C040 */  sll        $t8, $a1, 1
@@ -2196,7 +2206,7 @@ glabel func_8003EAC0
     /* 3F738 8003EB38 00074040 */  sll        $t0, $a3, 1
     /* 3F73C 8003EB3C 03282023 */  subu       $a0, $t9, $t0
     /* 3F740 8003EB40 95460002 */  lhu        $a2, 0x2($t2)
-    /* 3F744 8003EB44 0C00FCB1 */  jal        func_8003F2C4
+    /* 3F744 8003EB44 0C00FCB1 */  jal        pictureBlendPixels
     /* 3F748 8003EB48 00002825 */   or        $a1, $zero, $zero
     /* 3F74C 8003EB4C 1000001D */  b          .L8003EBC4
     /* 3F750 8003EB50 8FBF001C */   lw        $ra, 0x1C($sp)
@@ -2208,7 +2218,7 @@ glabel func_8003EAC0
     /* 3F764 8003EB64 01903023 */  subu       $a2, $t4, $s0
     /* 3F768 8003EB68 AFA60024 */  sw         $a2, 0x24($sp)
     /* 3F76C 8003EB6C AFA20028 */  sw         $v0, 0x28($sp)
-    /* 3F770 8003EB70 0C00FB23 */  jal        func_8003EC8C
+    /* 3F770 8003EB70 0C00FB23 */  jal        pictureMovePixels
     /* 3F774 8003EB74 004B2821 */   addu      $a1, $v0, $t3
     /* 3F778 8003EB78 8FA60024 */  lw         $a2, 0x24($sp)
     /* 3F77C 8003EB7C 8FA50028 */  lw         $a1, 0x28($sp)
@@ -2228,7 +2238,7 @@ glabel func_8003EAC0
     /* 3F7AC 8003EBAC 01F1C021 */  addu       $t8, $t7, $s1
     /* 3F7B0 8003EBB0 03192023 */  subu       $a0, $t8, $t9
     /* 3F7B4 8003EBB4 9485FFFC */  lhu        $a1, -0x4($a0)
-    /* 3F7B8 8003EBB8 0C00FCB1 */  jal        func_8003F2C4
+    /* 3F7B8 8003EBB8 0C00FCB1 */  jal        pictureBlendPixels
     /* 3F7BC 8003EBBC 00003025 */   or        $a2, $zero, $zero
     /* 3F7C0 8003EBC0 8FBF001C */  lw         $ra, 0x1C($sp)
   .L8003EBC4:
@@ -2236,9 +2246,10 @@ glabel func_8003EAC0
     /* 3F7C8 8003EBC8 8FB10018 */  lw         $s1, 0x18($sp)
     /* 3F7CC 8003EBCC 03E00008 */  jr         $ra
     /* 3F7D0 8003EBD0 27BD0030 */   addiu     $sp, $sp, 0x30
-endlabel func_8003EAC0
+endlabel pictureShiftLine
 
-glabel func_8003EBD4
+/* Stretches each line of the frame about its middle and mixes it in. */
+glabel pictureStretch
     /* 3F7D4 8003EBD4 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 3F7D8 8003EBD8 AFBF0034 */  sw         $ra, 0x34($sp)
     /* 3F7DC 8003EBDC AFB60030 */  sw         $s6, 0x30($sp)
@@ -2249,7 +2260,7 @@ glabel func_8003EBD4
     /* 3F7F0 8003EBF0 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 3F7F4 8003EBF4 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3F7F8 8003EBF8 00802825 */  or         $a1, $a0, $zero
-    /* 3F7FC 8003EBFC 0C0175B2 */  jal        func_8005D6C8
+    /* 3F7FC 8003EBFC 0C0175B2 */  jal        viGetSize
     /* 3F800 8003EC00 AFA50038 */   sw        $a1, 0x38($sp)
     /* 3F804 8003EC04 8FA50038 */  lw         $a1, 0x38($sp)
     /* 3F808 8003EC08 3043FFFF */  andi       $v1, $v0, 0xFFFF
@@ -2269,7 +2280,7 @@ glabel func_8003EBD4
     /* 3F83C 8003EC3C 02B02021 */  addu       $a0, $s5, $s0
     /* 3F840 8003EC40 02C02825 */  or         $a1, $s6, $zero
     /* 3F844 8003EC44 02803025 */  or         $a2, $s4, $zero
-    /* 3F848 8003EC48 0C00FC7B */  jal        func_8003F1EC
+    /* 3F848 8003EC48 0C00FC7B */  jal        pictureStretchLine
     /* 3F84C 8003EC4C 02203825 */   or        $a3, $s1, $zero
     /* 3F850 8003EC50 02401025 */  or         $v0, $s2, $zero
     /* 3F854 8003EC54 02138021 */  addu       $s0, $s0, $s3
@@ -2287,9 +2298,10 @@ glabel func_8003EBD4
     /* 3F880 8003EC80 8FB60030 */  lw         $s6, 0x30($sp)
     /* 3F884 8003EC84 03E00008 */  jr         $ra
     /* 3F888 8003EC88 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_8003EBD4
+endlabel pictureStretch
 
-glabel func_8003EC8C
+/* Moves 16-bit pixels, also when the areas overlap. */
+glabel pictureMovePixels
     /* 3F88C 8003EC8C 0085082B */  sltu       $at, $a0, $a1
     /* 3F890 8003EC90 1020000D */  beqz       $at, .L8003ECC8
     /* 3F894 8003EC94 00061840 */   sll       $v1, $a2, 1
@@ -2323,9 +2335,10 @@ glabel func_8003EC8C
   .L8003ECF8:
     /* 3F8F8 8003ECF8 03E00008 */  jr         $ra
     /* 3F8FC 8003ECFC 00000000 */   nop
-endlabel func_8003EC8C
+endlabel pictureMovePixels
 
-glabel func_8003ED00
+/* Like pictureMovePixels, with darker pixels at both ends. */
+glabel pictureMovePixelsSoft
     /* 3F900 8003ED00 0085082B */  sltu       $at, $a0, $a1
     /* 3F904 8003ED04 10200044 */  beqz       $at, .L8003EE18
     /* 3F908 8003ED08 00061040 */   sll       $v0, $a2, 1
@@ -2471,9 +2484,10 @@ glabel func_8003ED00
     /* 3FB24 8003EF24 A48F0000 */  sh         $t7, 0x0($a0)
     /* 3FB28 8003EF28 03E00008 */  jr         $ra
     /* 3FB2C 8003EF2C 00000000 */   nop
-endlabel func_8003ED00
+endlabel pictureMovePixelsSoft
 
-glabel func_8003EF30
+/* Shifts every line by the difference of two sine waves. */
+glabel pictureWave
     /* 3FB30 8003EF30 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 3FB34 8003EF34 AFBE0038 */  sw         $fp, 0x38($sp)
     /* 3FB38 8003EF38 AFB00018 */  sw         $s0, 0x18($sp)
@@ -2489,7 +2503,7 @@ glabel func_8003EF30
     /* 3FB60 8003EF60 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 3FB64 8003EF64 AFA5004C */  sw         $a1, 0x4C($sp)
     /* 3FB68 8003EF68 AFA60050 */  sw         $a2, 0x50($sp)
-    /* 3FB6C 8003EF6C 0C0175B2 */  jal        func_8005D6C8
+    /* 3FB6C 8003EF6C 0C0175B2 */  jal        viGetSize
     /* 3FB70 8003EF70 00000000 */   nop
     /* 3FB74 8003EF74 00021C03 */  sra        $v1, $v0, 16
     /* 3FB78 8003EF78 3C14800C */  lui        $s4, %hi(D_800BCCAC)
@@ -2559,9 +2573,10 @@ glabel func_8003EF30
     /* 3FC68 8003F068 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 3FC6C 8003F06C 03E00008 */  jr         $ra
     /* 3FC70 8003F070 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_8003EF30
+endlabel pictureWave
 
-glabel func_8003F074
+/* Squeezes a line about its middle. */
+glabel pictureSqueezeLine
     /* 3FC74 8003F074 27BDFAA8 */  addiu      $sp, $sp, -0x558
     /* 3FC78 8003F078 AFB20020 */  sw         $s2, 0x20($sp)
     /* 3FC7C 8003F07C AFB1001C */  sw         $s1, 0x1C($sp)
@@ -2648,7 +2663,7 @@ glabel func_8003F074
     /* 3FDA0 8003F1A0 024FC021 */  addu       $t8, $s2, $t7
     /* 3FDA4 8003F1A4 97060002 */  lhu        $a2, 0x2($t8)
     /* 3FDA8 8003F1A8 AFA70038 */  sw         $a3, 0x38($sp)
-    /* 3FDAC 8003F1AC 0C00FCB1 */  jal        func_8003F2C4
+    /* 3FDAC 8003F1AC 0C00FCB1 */  jal        pictureBlendPixels
     /* 3FDB0 8003F1B0 00002825 */   or        $a1, $zero, $zero
     /* 3FDB4 8003F1B4 8FAC002C */  lw         $t4, 0x2C($sp)
     /* 3FDB8 8003F1B8 0011C840 */  sll        $t9, $s1, 1
@@ -2656,7 +2671,7 @@ glabel func_8003F074
     /* 3FDC0 8003F1C0 016C2023 */  subu       $a0, $t3, $t4
     /* 3FDC4 8003F1C4 8FA70038 */  lw         $a3, 0x38($sp)
     /* 3FDC8 8003F1C8 9485FFFC */  lhu        $a1, -0x4($a0)
-    /* 3FDCC 8003F1CC 0C00FCB1 */  jal        func_8003F2C4
+    /* 3FDCC 8003F1CC 0C00FCB1 */  jal        pictureBlendPixels
     /* 3FDD0 8003F1D0 00003025 */   or        $a2, $zero, $zero
     /* 3FDD4 8003F1D4 8FBF0024 */  lw         $ra, 0x24($sp)
     /* 3FDD8 8003F1D8 8FB00018 */  lw         $s0, 0x18($sp)
@@ -2664,9 +2679,10 @@ glabel func_8003F074
     /* 3FDE0 8003F1E0 8FB20020 */  lw         $s2, 0x20($sp)
     /* 3FDE4 8003F1E4 03E00008 */  jr         $ra
     /* 3FDE8 8003F1E8 27BD0558 */   addiu     $sp, $sp, 0x558
-endlabel func_8003F074
+endlabel pictureSqueezeLine
 
-glabel func_8003F1EC
+/* Stretches a line and mixes it half and half with the last one. */
+glabel pictureStretchLine
     /* 3FDEC 8003F1EC 27BDFAC0 */  addiu      $sp, $sp, -0x540
     /* 3FDF0 8003F1F0 AFB00018 */  sw         $s0, 0x18($sp)
     /* 3FDF4 8003F1F4 00C08025 */  or         $s0, $a2, $zero
@@ -2726,9 +2742,10 @@ glabel func_8003F1EC
     /* 3FEB8 8003F2B8 27BD0540 */  addiu      $sp, $sp, 0x540
     /* 3FEBC 8003F2BC 03E00008 */  jr         $ra
     /* 3FEC0 8003F2C0 00000000 */   nop
-endlabel func_8003F1EC
+endlabel pictureStretchLine
 
-glabel func_8003F2C4
+/* Writes a run of pixels that goes from one colour to another. */
+glabel pictureBlendPixels
     /* 3FEC4 8003F2C4 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* 3FEC8 8003F2C8 AFB30014 */  sw         $s3, 0x14($sp)
     /* 3FECC 8003F2CC AFA5001C */  sw         $a1, 0x1C($sp)
@@ -2858,7 +2875,7 @@ glabel func_8003F2C4
     /* 4009C 8003F49C 8FB30014 */  lw         $s3, 0x14($sp)
     /* 400A0 8003F4A0 03E00008 */  jr         $ra
     /* 400A4 8003F4A4 27BD0018 */   addiu     $sp, $sp, 0x18
-endlabel func_8003F2C4
+endlabel pictureBlendPixels
 
 glabel func_8003F4A8
     /* 400A8 8003F4A8 3C018009 */  lui        $at, %hi(D_80092A50)
@@ -2869,7 +2886,8 @@ glabel func_8003F4A8
     /* 400BC 8003F4BC 00000000 */   nop
 endlabel func_8003F4A8
 
-glabel func_8003F4C0
+/* Replaces each pixel by the smallest channels of its neighbours. */
+glabel pictureSmallest
     /* 400C0 8003F4C0 27BDFF98 */  addiu      $sp, $sp, -0x68
     /* 400C4 8003F4C4 AFB70034 */  sw         $s7, 0x34($sp)
     /* 400C8 8003F4C8 0080B825 */  or         $s7, $a0, $zero
@@ -2882,7 +2900,7 @@ glabel func_8003F4C0
     /* 400E4 8003F4E4 AFB20020 */  sw         $s2, 0x20($sp)
     /* 400E8 8003F4E8 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 400EC 8003F4EC AFB00018 */  sw         $s0, 0x18($sp)
-    /* 400F0 8003F4F0 0C0175B2 */  jal        func_8005D6C8
+    /* 400F0 8003F4F0 0C0175B2 */  jal        viGetSize
     /* 400F4 8003F4F4 00000000 */   nop
     /* 400F8 8003F4F8 00021C03 */  sra        $v1, $v0, 16
     /* 400FC 8003F4FC 3056FFFF */  andi       $s6, $v0, 0xFFFF
@@ -2983,9 +3001,10 @@ glabel func_8003F4C0
     /* 40254 8003F654 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 40258 8003F658 03E00008 */  jr         $ra
     /* 4025C 8003F65C 27BD0068 */   addiu     $sp, $sp, 0x68
-endlabel func_8003F4C0
+endlabel pictureSmallest
 
-glabel func_8003F660
+/* Replaces each pixel by the average of its four neighbours. */
+glabel pictureBlur
     /* 40260 8003F660 27BDFFB8 */  addiu      $sp, $sp, -0x48
     /* 40264 8003F664 AFB70034 */  sw         $s7, 0x34($sp)
     /* 40268 8003F668 AFB30024 */  sw         $s3, 0x24($sp)
@@ -3001,7 +3020,7 @@ glabel func_8003F660
     /* 40290 8003F690 AFB5002C */  sw         $s5, 0x2C($sp)
     /* 40294 8003F694 AFB40028 */  sw         $s4, 0x28($sp)
     /* 40298 8003F698 AFB20020 */  sw         $s2, 0x20($sp)
-    /* 4029C 8003F69C 0C0175B2 */  jal        func_8005D6C8
+    /* 4029C 8003F69C 0C0175B2 */  jal        viGetSize
     /* 402A0 8003F6A0 00000000 */   nop
     /* 402A4 8003F6A4 304BFFFF */  andi       $t3, $v0, 0xFFFF
     /* 402A8 8003F6A8 00022403 */  sra        $a0, $v0, 16
@@ -3147,7 +3166,7 @@ glabel func_8003F660
     /* 404B8 8003F8B8 97270000 */  lhu        $a3, 0x0($t9)
     /* 404BC 8003F8BC 95E50000 */  lhu        $a1, 0x0($t7)
     /* 404C0 8003F8C0 9604FFFE */  lhu        $a0, -0x2($s0)
-    /* 404C4 8003F8C4 0C00FEE2 */  jal        func_8003FB88
+    /* 404C4 8003F8C4 0C00FEE2 */  jal        pixelAverage4
     /* 404C8 8003F8C8 96060002 */   lhu       $a2, 0x2($s0)
     /* 404CC 8003F8CC 0055C024 */  and        $t8, $v0, $s5
     /* 404D0 8003F8D0 26310001 */  addiu      $s1, $s1, 0x1
@@ -3175,9 +3194,10 @@ glabel func_8003F660
     /* 4051C 8003F91C 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 40520 8003F920 03E00008 */  jr         $ra
     /* 40524 8003F924 27BD0048 */   addiu     $sp, $sp, 0x48
-endlabel func_8003F660
+endlabel pictureBlur
 
-glabel func_8003F928
+/* Average of 3 x 3 pixels. */
+glabel pixelAverage9
     /* 40528 8003F928 94860004 */  lhu        $a2, 0x4($a0)
     /* 4052C 8003F92C 94870000 */  lhu        $a3, 0x0($a0)
     /* 40530 8003F930 94880002 */  lhu        $t0, 0x2($a0)
@@ -3269,9 +3289,10 @@ glabel func_8003F928
   .L8003FA80:
     /* 40680 8003FA80 03E00008 */  jr         $ra
     /* 40684 8003FA84 00000000 */   nop
-endlabel func_8003F928
+endlabel pixelAverage9
 
-glabel func_8003FA88
+/* First pixel plus the differences of two pairs, by channel. */
+glabel pixelAddDifferences
     /* 40688 8003FA88 AFA40000 */  sw         $a0, 0x0($sp)
     /* 4068C 8003FA8C 308EFFFF */  andi       $t6, $a0, 0xFFFF
     /* 40690 8003FA90 AFA50004 */  sw         $a1, 0x4($sp)
@@ -3336,9 +3357,10 @@ glabel func_8003FA88
     /* 4077C 8003FB7C 01E01025 */  or         $v0, $t7, $zero
     /* 40780 8003FB80 03E00008 */  jr         $ra
     /* 40784 8003FB84 00000000 */   nop
-endlabel func_8003FA88
+endlabel pixelAddDifferences
 
-glabel func_8003FB88
+/* Average of four pixels, by channel. */
+glabel pixelAverage4
     /* 40788 8003FB88 AFA40000 */  sw         $a0, 0x0($sp)
     /* 4078C 8003FB8C 308EFFFF */  andi       $t6, $a0, 0xFFFF
     /* 40790 8003FB90 AFA50004 */  sw         $a1, 0x4($sp)
@@ -3384,9 +3406,10 @@ glabel func_8003FB88
     /* 40830 8003FC30 01A01025 */  or         $v0, $t5, $zero
     /* 40834 8003FC34 03E00008 */  jr         $ra
     /* 40838 8003FC38 00000000 */   nop
-endlabel func_8003FB88
+endlabel pixelAverage4
 
-glabel func_8003FC3C
+/* Average of four pixels by halving twice. */
+glabel pixelAverage4Fast
     /* 4083C 8003FC3C AFA40000 */  sw         $a0, 0x0($sp)
     /* 40840 8003FC40 308EFFFF */  andi       $t6, $a0, 0xFFFF
     /* 40844 8003FC44 AFA50004 */  sw         $a1, 0x4($sp)
@@ -3419,9 +3442,10 @@ glabel func_8003FC3C
     /* 408B0 8003FCB0 01801025 */  or         $v0, $t4, $zero
     /* 408B4 8003FCB4 03E00008 */  jr         $ra
     /* 408B8 8003FCB8 00000000 */   nop
-endlabel func_8003FC3C
+endlabel pixelAverage4Fast
 
-glabel func_8003FCBC
+/* Largest value of each channel of two pixels. */
+glabel pixelBrightest
     /* 408BC 8003FCBC AFA40000 */  sw         $a0, 0x0($sp)
     /* 408C0 8003FCC0 308EFFFF */  andi       $t6, $a0, 0xFFFF
     /* 408C4 8003FCC4 AFA50004 */  sw         $a1, 0x4($sp)
@@ -3462,7 +3486,7 @@ glabel func_8003FCBC
     /* 4093C 8003FD3C 03201025 */  or         $v0, $t9, $zero
     /* 40940 8003FD40 03E00008 */  jr         $ra
     /* 40944 8003FD44 00000000 */   nop
-endlabel func_8003FCBC
+endlabel pixelBrightest
 
 glabel func_8003FD48
     /* 40948 8003FD48 AFA40000 */  sw         $a0, 0x0($sp)
@@ -3551,7 +3575,8 @@ glabel func_8003FD48
     /* 40A6C 8003FE6C 00000000 */   nop
 endlabel func_8003FD48
 
-glabel func_8003FE70
+/* Chooses the picture effect by number. */
+glabel pictureEffectApply
     /* 40A70 8003FE70 27BDFF90 */  addiu      $sp, $sp, -0x70
     /* 40A74 8003FE74 AFB60038 */  sw         $s6, 0x38($sp)
     /* 40A78 8003FE78 AFB10024 */  sw         $s1, 0x24($sp)
@@ -3581,7 +3606,7 @@ glabel func_8003FE70
     /* 40AD8 8003FED8 00000000 */   nop
     /* 40ADC 8003FEDC 00001825 */  or         $v1, $zero, $zero
   .L8003FEE0:
-    /* 40AE0 8003FEE0 0C0175B2 */  jal        func_8005D6C8
+    /* 40AE0 8003FEE0 0C0175B2 */  jal        viGetSize
     /* 40AE4 8003FEE4 AFA30068 */   sw        $v1, 0x68($sp)
     /* 40AE8 8003FEE8 3050FFFF */  andi       $s0, $v0, 0xFFFF
     /* 40AEC 8003FEEC 0C00DE49 */  jal        rcpWaitGfxTask
@@ -3605,12 +3630,12 @@ glabel func_8003FE70
     /* 40B30 8003FF30 8E240000 */  lw         $a0, 0x0($s1)
     /* 40B34 8003FF34 8EA50000 */  lw         $a1, 0x0($s5)
     /* 40B38 8003FF38 02003025 */  or         $a2, $s0, $zero
-    /* 40B3C 8003FF3C 0C0103BF */  jal        func_80040EFC
+    /* 40B3C 8003FF3C 0C0103BF */  jal        pictureSetBits
     /* 40B40 8003FF40 02403825 */   or        $a3, $s2, $zero
     /* 40B44 8003FF44 8E240000 */  lw         $a0, 0x0($s1)
     /* 40B48 8003FF48 02002825 */  or         $a1, $s0, $zero
     /* 40B4C 8003FF4C 02403025 */  or         $a2, $s2, $zero
-    /* 40B50 8003FF50 0C010248 */  jal        func_80040920
+    /* 40B50 8003FF50 0C010248 */  jal        pictureClearRandomBits
     /* 40B54 8003FF54 2407000A */   addiu     $a3, $zero, 0xA
     /* 40B58 8003FF58 10000042 */  b          .L80040064
     /* 40B5C 8003FF5C 00000000 */   nop
@@ -3622,7 +3647,7 @@ glabel func_8003FE70
     /* 40B70 8003FF70 8E240000 */  lw         $a0, 0x0($s1)
     /* 40B74 8003FF74 8EA50000 */  lw         $a1, 0x0($s5)
     /* 40B78 8003FF78 02003025 */  or         $a2, $s0, $zero
-    /* 40B7C 8003FF7C 0C0103BF */  jal        func_80040EFC
+    /* 40B7C 8003FF7C 0C0103BF */  jal        pictureSetBits
     /* 40B80 8003FF80 02403825 */   or        $a3, $s2, $zero
     /* 40B84 8003FF84 8E240000 */  lw         $a0, 0x0($s1)
     /* 40B88 8003FF88 02002825 */  or         $a1, $s0, $zero
@@ -3638,7 +3663,7 @@ glabel func_8003FE70
     /* 40BAC 8003FFAC 8E240000 */  lw         $a0, 0x0($s1)
     /* 40BB0 8003FFB0 8EA50000 */  lw         $a1, 0x0($s5)
     /* 40BB4 8003FFB4 02003025 */  or         $a2, $s0, $zero
-    /* 40BB8 8003FFB8 0C0103BF */  jal        func_80040EFC
+    /* 40BB8 8003FFB8 0C0103BF */  jal        pictureSetBits
     /* 40BBC 8003FFBC 02403825 */   or        $a3, $s2, $zero
     /* 40BC0 8003FFC0 8E240000 */  lw         $a0, 0x0($s1)
     /* 40BC4 8003FFC4 02002825 */  or         $a1, $s0, $zero
@@ -3655,7 +3680,7 @@ glabel func_8003FE70
     /* 40BEC 8003FFEC 8E240000 */  lw         $a0, 0x0($s1)
     /* 40BF0 8003FFF0 8EA50000 */  lw         $a1, 0x0($s5)
     /* 40BF4 8003FFF4 02003025 */  or         $a2, $s0, $zero
-    /* 40BF8 8003FFF8 0C0103BF */  jal        func_80040EFC
+    /* 40BF8 8003FFF8 0C0103BF */  jal        pictureSetBits
     /* 40BFC 8003FFFC 02403825 */   or        $a3, $s2, $zero
     /* 40C00 80040000 8E240000 */  lw         $a0, 0x0($s1)
     /* 40C04 80040004 02002825 */  or         $a1, $s0, $zero
@@ -3755,7 +3780,7 @@ glabel func_8003FE70
     /* 40D4C 8004014C 8E240000 */  lw         $a0, 0x0($s1)
     /* 40D50 80040150 8EA50000 */  lw         $a1, 0x0($s5)
     /* 40D54 80040154 02403825 */  or         $a3, $s2, $zero
-    /* 40D58 80040158 0C0100EB */  jal        func_800403AC
+    /* 40D58 80040158 0C0100EB */  jal        pictureFadeInto
     /* 40D5C 8004015C AFA30010 */   sw        $v1, 0x10($sp)
     /* 40D60 80040160 10000056 */  b          .L800402BC
     /* 40D64 80040164 02604025 */   or        $t0, $s3, $zero
@@ -3811,7 +3836,7 @@ glabel func_8003FE70
     /* 40E14 80040214 00000000 */   nop
     /* 40E18 80040218 0006000D */  break      6
   .L8004021C:
-    /* 40E1C 8004021C 0C01021C */  jal        func_80040870
+    /* 40E1C 8004021C 0C01021C */  jal        pictureCopyColumns
     /* 40E20 80040220 00000000 */   nop
     /* 40E24 80040224 10000025 */  b          .L800402BC
     /* 40E28 80040228 02604025 */   or        $t0, $s3, $zero
@@ -3819,7 +3844,7 @@ glabel func_8003FE70
     /* 40E2C 8004022C 8E240000 */  lw         $a0, 0x0($s1)
     /* 40E30 80040230 8EA50000 */  lw         $a1, 0x0($s5)
     /* 40E34 80040234 02403025 */  or         $a2, $s2, $zero
-    /* 40E38 80040238 0C010334 */  jal        func_80040CD0
+    /* 40E38 80040238 0C010334 */  jal        pictureSpreadBits
     /* 40E3C 8004023C 02003825 */   or        $a3, $s0, $zero
     /* 40E40 80040240 1000001E */  b          .L800402BC
     /* 40E44 80040244 02604025 */   or        $t0, $s3, $zero
@@ -3839,14 +3864,14 @@ glabel func_8003FE70
     /* 40E74 80040274 00002025 */  or         $a0, $zero, $zero
   .L80040278:
     /* 40E78 80040278 03C03025 */  or         $a2, $fp, $zero
-    /* 40E7C 8004027C 0C00FD98 */  jal        func_8003F660
+    /* 40E7C 8004027C 0C00FD98 */  jal        pictureBlur
     /* 40E80 80040280 8FA7007C */   lw        $a3, 0x7C($sp)
     /* 40E84 80040284 1000000D */  b          .L800402BC
     /* 40E88 80040288 02604025 */   or        $t0, $s3, $zero
   .L8004028C:
     /* 40E8C 8004028C 8E240000 */  lw         $a0, 0x0($s1)
     /* 40E90 80040290 8EA50000 */  lw         $a1, 0x0($s5)
-    /* 40E94 80040294 0C0100EB */  jal        func_800403AC
+    /* 40E94 80040294 0C0100EB */  jal        pictureFadeInto
     /* 40E98 80040298 AFA90010 */   sw        $t1, 0x10($sp)
     /* 40E9C 8004029C 10000007 */  b          .L800402BC
     /* 40EA0 800402A0 02604025 */   or        $t0, $s3, $zero
@@ -3854,7 +3879,7 @@ glabel func_8003FE70
     /* 40EA4 800402A4 00002025 */  or         $a0, $zero, $zero
     /* 40EA8 800402A8 02E02825 */  or         $a1, $s7, $zero
     /* 40EAC 800402AC 03C03025 */  or         $a2, $fp, $zero
-    /* 40EB0 800402B0 0C00FD98 */  jal        func_8003F660
+    /* 40EB0 800402B0 0C00FD98 */  jal        pictureBlur
     /* 40EB4 800402B4 8FA7007C */   lw        $a3, 0x7C($sp)
   jlabel .L800402B8
     /* 40EB8 800402B8 02604025 */  or         $t0, $s3, $zero
@@ -3876,9 +3901,10 @@ glabel func_8003FE70
     /* 40EEC 800402EC 8FBE0040 */  lw         $fp, 0x40($sp)
     /* 40EF0 800402F0 03E00008 */  jr         $ra
     /* 40EF4 800402F4 27BD0070 */   addiu     $sp, $sp, 0x70
-endlabel func_8003FE70
+endlabel pictureEffectApply
 
-glabel func_800402F8
+/* Copies one bit of every pixel from one picture to another. */
+glabel pictureCopyBit
     /* 40EF8 800402F8 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 40EFC 800402FC AFB00004 */  sw         $s0, 0x4($sp)
     /* 40F00 80040300 00A08025 */  or         $s0, $a1, $zero
@@ -3915,7 +3941,7 @@ glabel func_800402F8
     /* 40F6C 8004036C 8FB00004 */  lw         $s0, 0x4($sp)
     /* 40F70 80040370 03E00008 */  jr         $ra
     /* 40F74 80040374 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_800402F8
+endlabel pictureCopyBit
 
 glabel func_80040378
     /* 40F78 80040378 27BDFFE8 */  addiu      $sp, $sp, -0x18
@@ -3933,7 +3959,8 @@ glabel func_80040378
     /* 40FA8 800403A8 00000000 */   nop
 endlabel func_80040378
 
-glabel func_800403AC
+/* Moves one picture a step towards another. */
+glabel pictureFadeInto
     /* 40FAC 800403AC 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 40FB0 800403B0 AFB1000C */  sw         $s1, 0xC($sp)
     /* 40FB4 800403B4 AFB00008 */  sw         $s0, 0x8($sp)
@@ -3985,9 +4012,10 @@ glabel func_800403AC
     /* 4105C 8004045C 8FB1000C */  lw         $s1, 0xC($sp)
     /* 41060 80040460 03E00008 */  jr         $ra
     /* 41064 80040464 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_800403AC
+endlabel pictureFadeInto
 
-glabel func_80040468
+/* Moves two pictures a step towards each other. */
+glabel pictureFadeBoth
     /* 41068 80040468 27BDFFE0 */  addiu      $sp, $sp, -0x20
     /* 4106C 8004046C AFB1000C */  sw         $s1, 0xC($sp)
     /* 41070 80040470 AFB00008 */  sw         $s0, 0x8($sp)
@@ -4066,7 +4094,7 @@ glabel func_80040468
     /* 41184 80040584 8FB5001C */  lw         $s5, 0x1C($sp)
     /* 41188 80040588 03E00008 */  jr         $ra
     /* 4118C 8004058C 27BD0020 */   addiu     $sp, $sp, 0x20
-endlabel func_80040468
+endlabel pictureFadeBoth
 
 glabel func_80040590
     /* 41190 80040590 27BDFF90 */  addiu      $sp, $sp, -0x70
@@ -4082,7 +4110,7 @@ glabel func_80040590
     /* 411B8 800405B8 AFB1001C */  sw         $s1, 0x1C($sp)
     /* 411BC 800405BC AFB00018 */  sw         $s0, 0x18($sp)
     /* 411C0 800405C0 AFA40070 */  sw         $a0, 0x70($sp)
-    /* 411C4 800405C4 0C0175B2 */  jal        func_8005D6C8
+    /* 411C4 800405C4 0C0175B2 */  jal        viGetSize
     /* 411C8 800405C8 00000000 */   nop
     /* 411CC 800405CC 00021C03 */  sra        $v1, $v0, 16
     /* 411D0 800405D0 3C15800C */  lui        $s5, %hi(D_800BCCA8)
@@ -4151,7 +4179,7 @@ glabel func_80040590
     /* 412B4 800406B4 97060000 */  lhu        $a2, 0x0($t8)
     /* 412B8 800406B8 95C50000 */  lhu        $a1, 0x0($t6)
     /* 412BC 800406BC 02742021 */  addu       $a0, $s3, $s4
-    /* 412C0 800406C0 0C00FCB1 */  jal        func_8003F2C4
+    /* 412C0 800406C0 0C00FCB1 */  jal        pictureBlendPixels
     /* 412C4 800406C4 02403825 */   or        $a3, $s2, $zero
     /* 412C8 800406C8 02F41021 */  addu       $v0, $s7, $s4
     /* 412CC 800406CC 00118040 */  sll        $s0, $s1, 1
@@ -4161,7 +4189,7 @@ glabel func_80040590
     /* 412DC 800406DC 95460000 */  lhu        $a2, 0x0($t2)
     /* 412E0 800406E0 95250000 */  lhu        $a1, 0x0($t1)
     /* 412E4 800406E4 00502023 */  subu       $a0, $v0, $s0
-    /* 412E8 800406E8 0C00FCB1 */  jal        func_8003F2C4
+    /* 412E8 800406E8 0C00FCB1 */  jal        pictureBlendPixels
     /* 412EC 800406EC 02403825 */   or        $a3, $s2, $zero
     /* 412F0 800406F0 8FAB006C */  lw         $t3, 0x6C($sp)
     /* 412F4 800406F4 02152021 */  addu       $a0, $s0, $s5
@@ -4270,7 +4298,8 @@ glabel func_80040754
     /* 4146C 8004086C 00000000 */   nop
 endlabel func_80040754
 
-glabel func_80040870
+/* Copies a strip of columns from one picture to another. */
+glabel pictureCopyColumns
     /* 41470 80040870 27BDFFF0 */  addiu      $sp, $sp, -0x10
     /* 41474 80040874 AFB1000C */  sw         $s1, 0xC($sp)
     /* 41478 80040878 AFB00008 */  sw         $s0, 0x8($sp)
@@ -4321,9 +4350,10 @@ glabel func_80040870
     /* 41514 80040914 8FB1000C */  lw         $s1, 0xC($sp)
     /* 41518 80040918 03E00008 */  jr         $ra
     /* 4151C 8004091C 27BD0010 */   addiu     $sp, $sp, 0x10
-endlabel func_80040870
+endlabel pictureCopyColumns
 
-glabel func_80040920
+/* Clears the lowest bit of random pixels. */
+glabel pictureClearRandomBits
     /* 41520 80040920 27BDFFC8 */  addiu      $sp, $sp, -0x38
     /* 41524 80040924 AFB5002C */  sw         $s5, 0x2C($sp)
     /* 41528 80040928 AFB40028 */  sw         $s4, 0x28($sp)
@@ -4370,7 +4400,7 @@ glabel func_80040920
     /* 415C4 800409C4 8FB60030 */  lw         $s6, 0x30($sp)
     /* 415C8 800409C8 03E00008 */  jr         $ra
     /* 415CC 800409CC 27BD0038 */   addiu     $sp, $sp, 0x38
-endlabel func_80040920
+endlabel pictureClearRandomBits
 
 glabel func_800409D0
     /* 415D0 800409D0 0006C843 */  sra        $t9, $a2, 1
@@ -4499,7 +4529,8 @@ glabel func_80040B34
     /* 41788 80040B88 00000000 */   nop
 endlabel func_80040B34
 
-glabel func_80040B8C
+/* Copies the pixels whose lowest bit is clear in a third picture. */
+glabel pictureCopyUnmarked
     /* 4178C 80040B8C 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* 41790 80040B90 AFB00004 */  sw         $s0, 0x4($sp)
     /* 41794 80040B94 00808025 */  or         $s0, $a0, $zero
@@ -4592,9 +4623,10 @@ glabel func_80040B8C
     /* 418C4 80040CC4 8FB00004 */  lw         $s0, 0x4($sp)
     /* 418C8 80040CC8 03E00008 */  jr         $ra
     /* 418CC 80040CCC 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_80040B8C
+endlabel pictureCopyUnmarked
 
-glabel func_80040CD0
+/* Lets cleared pixels spread to those beside them. */
+glabel pictureSpreadBits
     /* 418D0 80040CD0 27BDF590 */  addiu      $sp, $sp, -0xA70
     /* 418D4 80040CD4 AFB40028 */  sw         $s4, 0x28($sp)
     /* 418D8 80040CD8 AFB1001C */  sw         $s1, 0x1C($sp)
@@ -4745,9 +4777,10 @@ glabel func_80040CD0
     /* 41AF0 80040EF0 8FBE0038 */  lw         $fp, 0x38($sp)
     /* 41AF4 80040EF4 03E00008 */  jr         $ra
     /* 41AF8 80040EF8 27BD0A70 */   addiu     $sp, $sp, 0xA70
-endlabel func_80040CD0
+endlabel pictureSpreadBits
 
-glabel func_80040EFC
+/* Sets the lowest bit of all pixels of two pictures. */
+glabel pictureSetBits
     /* 41AFC 80040EFC 00C70019 */  multu      $a2, $a3
     /* 41B00 80040F00 00001025 */  or         $v0, $zero, $zero
     /* 41B04 80040F04 00001812 */  mflo       $v1
@@ -4801,7 +4834,7 @@ glabel func_80040EFC
   .L80040FBC:
     /* 41BBC 80040FBC 03E00008 */  jr         $ra
     /* 41BC0 80040FC0 00000000 */   nop
-endlabel func_80040EFC
+endlabel pictureSetBits
     /* 41BC4 80040FC4 00000000 */  nop
     /* 41BC8 80040FC8 00000000 */  nop
     /* 41BCC 80040FCC 00000000 */  nop

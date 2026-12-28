@@ -5,12 +5,12 @@
 dll_header 8, 1, 1
 dll_ctor   projgfx_ctor
 dll_dtor   projgfx_dtor
-dll_export projgfx_func_98  # 0
-dll_export projgfx_func_114  # 1
-dll_export projgfx_func_1464  # 2
+dll_export projgfxReset  # 0
+dll_export projgfxCreate  # 1
+dll_export projgfxUpdate  # 2
 dll_export projgfx_func_2BE4  # 3
-dll_export projgfx_func_2BEC  # 4
-dll_export projgfx_func_2C7C  # 5
+dll_export projgfxFreeObject  # 4
+dll_export projgfxDraw  # 5
 dll_export projgfx_func_3654  # 6
 dll_export projgfx_func_3748  # 7
 dll_header_end
@@ -18,43 +18,43 @@ dll_header_end
 dll_got
 got_import mmAlloc, 0x10
 got_import func_8003CD7C, 0x14
-got_import func_80004F90, 0x18
-got_import func_80004B78, 0x1C
-got_import func_80005E60, 0x20
+got_import curveCoefCatmullRom, 0x18
+got_import curveCoefBSpline, 0x1C
+got_import curveSample3Accel, 0x20
 got_import arctan2f, 0x24
 got_import vec3fRotate, 0x28
 got_import gDLL_partfx, 0x2C
 got_import gDLL_amsfx, 0x30
 got_import dllLoad, 0x34
 got_import dllFree, 0x38
-got_import func_800233F4, 0x3C
-got_import func_800213EC, 0x40
-got_import func_80022338, 0x44
-got_import func_80041210, 0x48
-got_import func_80041480, 0x4C
-got_import func_80041328, 0x50
-got_import func_80041118, 0x54
-got_import func_80041040, 0x58
-got_import func_8003E648, 0x5C
-got_import func_8003E18C, 0x60
-got_import func_800032C4, 0x64
-got_import func_800418E8, 0x68
+got_import objNewPlacement, 0x3C
+got_import objCreate, 0x40
+got_import objDelete, 0x44
+got_import dlSetGeometryMode, 0x48
+got_import dlSetEnvColour, 0x4C
+got_import dlSetPrimColour, 0x50
+got_import dlSetOtherMode, 0x54
+got_import dlSetCombine, 0x58
+got_import texAnimate, 0x5C
+got_import texSetup, 0x60
+got_import camPushTransform, 0x64
+got_import dlTriangles, 0x68
 got_import gDLL_newlfx, 0x6C
 got_import mmFree, 0x70
-got_import func_8003DA40, 0x74
+got_import texFree, 0x74
 dll_gp_relocs
     .word projgfx_ctor
     .word projgfx_dtor
-    .word projgfx_func_98
-    .word projgfx_func_114
-    .word projgfx_func_1464
-    .word projgfx_func_2BEC
-    .word projgfx_func_2C7C
-    .word projgfx_func_344C
+    .word projgfxReset
+    .word projgfxCreate
+    .word projgfxUpdate
+    .word projgfxFreeObject
+    .word projgfxDraw
+    .word projgfxFree
     .word projgfx_func_3654
-    .word projgfx_func_3774
-    .word projgfx_func_3B60
-    .word projgfx_func_3BC8
+    .word projgfxUpdateLight
+    .word projgfxFindFree
+    .word projgfxStraightLine
 dll_data_relocs
     .word data_C30
     .word data_C34
@@ -198,7 +198,7 @@ glabel projgfx_dtor
 /* 006C */ lw     $t9, GOT_text($gp)
 /* 0070 */ or     $a0, $zero, $zero
 /* 0074 */ addiu  $a1, $zero, 0x1
-/* 0078 */ addiu  $t9, $t9, %lo(projgfx_func_344C)
+/* 0078 */ addiu  $t9, $t9, %lo(projgfxFree)
 /* 007C */ jalr   $t9
 /* 0080 */ nop
 /* 0084 */ lw     $gp, 0x18($sp)
@@ -207,8 +207,9 @@ glabel projgfx_dtor
 /* 0090 */ jr     $ra
 /* 0094 */ nop
 
+# Clears the list of 30 effects.
 # export 0
-glabel projgfx_func_98
+glabel projgfxReset
 /* 0098 */ lui    $gp, 0x0
 /* 009C */ ori    $gp, $gp, 0x0
 /* 00A0 */ nop
@@ -218,7 +219,7 @@ glabel projgfx_func_98
 /* 00B0 */ lw     $t9, GOT_text($gp)
 /* 00B4 */ or     $a0, $zero, $zero
 /* 00B8 */ addiu  $a1, $zero, 0x1
-/* 00BC */ addiu  $t9, $t9, %lo(projgfx_func_344C)
+/* 00BC */ addiu  $t9, $t9, %lo(projgfxFree)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -242,8 +243,9 @@ glabel projgfx_func_98
 /* 010C */ jr     $ra
 /* 0110 */ nop
 
+# Allocates an effect and works out its curve through the given points.
 # export 1
-glabel projgfx_func_114
+glabel projgfxCreate
 /* 0114 */ lui    $gp, 0x0
 /* 0118 */ ori    $gp, $gp, 0x0
 /* 011C */ nop
@@ -271,7 +273,7 @@ glabel projgfx_func_114
 /* 0174 */ addiu  $t7, $t7, %lo(data_1330)
 /* 0178 */ lw     $at, 0x0($t7)
 /* 017C */ lw     $t3, 0x4($t7)
-/* 0180 */ addiu  $t9, $t9, %lo(projgfx_func_3B60)
+/* 0180 */ addiu  $t9, $t9, %lo(projgfxFindFree)
 /* 0184 */ sw     $at, 0x0($t6)
 /* 0188 */ sw     $t3, 0x4($t6)
 /* 018C */ lw     $t3, 0xC($t7)
@@ -669,8 +671,8 @@ glabel projgfx_func_114
 /* 0784 */ blez   $v0, .L9B8
 /* 0788 */ nop
 /* 078C */ sw     $zero, 0x120($sp)
-/* 0790 */ lw     $s6, GOT_func_80004F90($gp)
-/* 0794 */ lw     $s3, GOT_func_80004B78($gp)
+/* 0790 */ lw     $s6, GOT_curveCoefCatmullRom($gp)
+/* 0794 */ lw     $s3, GOT_curveCoefBSpline($gp)
 /* 0798 */ lw     $v0, 0x124($s7)
 .L79C:
 /* 079C */ lw     $t2, 0x120($sp)
@@ -701,7 +703,7 @@ glabel projgfx_func_114
 /* 0800 */ addu   $t6, $t9, $v0
 /* 0804 */ sw     $t6, 0x18($sp)
 /* 0808 */ lw     $t7, 0xD0($s7)
-/* 080C */ lw     $t9, GOT_func_80005E60($gp)
+/* 080C */ lw     $t9, GOT_curveSample3Accel($gp)
 /* 0810 */ addu   $t3, $t7, $v0
 /* 0814 */ sw     $t3, 0x1C($sp)
 /* 0818 */ lw     $t4, 0xD4($s7)
@@ -750,7 +752,7 @@ glabel projgfx_func_114
 /* 08C0 */ lw     $t9, GOT_text($gp)
 /* 08C4 */ sw     $t2, 0x120($sp)
 /* 08C8 */ addu   $t3, $t7, $v0
-/* 08CC */ addiu  $t9, $t9, %lo(projgfx_func_3BC8)
+/* 08CC */ addiu  $t9, $t9, %lo(projgfxStraightLine)
 /* 08D0 */ sw     $t3, 0x20($sp)
 /* 08D4 */ sw     $t0, 0x90($sp)
 /* 08D8 */ jalr   $t9
@@ -790,7 +792,7 @@ glabel projgfx_func_114
 /* 095C */ sw     $t0, 0x90($sp)
 /* 0960 */ addu   $t9, $t5, $v0
 /* 0964 */ sw     $t9, 0x20($sp)
-/* 0968 */ lw     $t9, GOT_func_80005E60($gp)
+/* 0968 */ lw     $t9, GOT_curveSample3Accel($gp)
 /* 096C */ sw     $s6, 0x28($sp)
 /* 0970 */ sw     $t6, 0x24($sp)
 /* 0974 */ jalr   $t9
@@ -1483,7 +1485,7 @@ glabel projgfx_func_114
 /* 1380 */ lw     $t9, GOT_text($gp)
 /* 1384 */ or     $a1, $zero, $zero
 /* 1388 */ addiu  $a2, $s7, 0xEC
-/* 138C */ addiu  $t9, $t9, %lo(projgfx_func_3774)
+/* 138C */ addiu  $t9, $t9, %lo(projgfxUpdateLight)
 /* 1390 */ jalr   $t9
 /* 1394 */ sw     $t0, 0x90($sp)
 /* 1398 */ lw     $t0, 0x90($sp)
@@ -1540,8 +1542,9 @@ glabel projgfx_func_114
 /* 145C */ jr     $ra
 /* 1460 */ addiu  $sp, $sp, 0x128
 
+# Per frame: runs along the curve, scrolls, moves and ends the effects.
 # export 2
-glabel projgfx_func_1464
+glabel projgfxUpdate
 /* 1464 */ lui    $gp, 0x0
 /* 1468 */ ori    $gp, $gp, 0x0
 /* 146C */ nop
@@ -2442,7 +2445,7 @@ glabel projgfx_func_1464
 /* 2184 */ lbu    $t8, %lo(data_1320)($t8)
 /* 2188 */ bnel   $t8, $zero, .L2200
 /* 218C */ lbu    $t4, 0x15B($s1)
-/* 2190 */ lw     $t9, GOT_func_800233F4($gp)
+/* 2190 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 2194 */ addiu  $a0, $zero, 0x20
 /* 2198 */ addiu  $a1, $zero, 0x66
 /* 219C */ jalr   $t9
@@ -2463,7 +2466,7 @@ glabel projgfx_func_1464
 /* 21D8 */ addiu  $a3, $zero, -0x1
 /* 21DC */ lbu    $t7, 0x15C($t6)
 /* 21E0 */ sb     $t7, 0x19($v0)
-/* 21E4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 21E4 */ lw     $t9, GOT_objCreate($gp)
 /* 21E8 */ sw     $zero, 0x10($sp)
 /* 21EC */ jalr   $t9
 /* 21F0 */ nop
@@ -2512,7 +2515,7 @@ glabel projgfx_func_1464
 /* 2290 */ lw     $t9, GOT_text($gp)
 /* 2294 */ lbu    $a0, 0x149($s1)
 /* 2298 */ or     $a1, $zero, $zero
-/* 229C */ addiu  $t9, $t9, %lo(projgfx_func_344C)
+/* 229C */ addiu  $t9, $t9, %lo(projgfxFree)
 /* 22A0 */ jalr   $t9
 /* 22A4 */ nop
 /* 22A8 */ b      .L2BA0
@@ -2795,7 +2798,7 @@ glabel projgfx_func_1464
 /* 26B0 */ nop
 /* 26B4 */ bc1fl  .L2764
 /* 26B8 */ lw     $a0, 0xAC($s1)
-/* 26BC */ lw     $t9, GOT_func_800233F4($gp)
+/* 26BC */ lw     $t9, GOT_objNewPlacement($gp)
 /* 26C0 */ addiu  $a0, $zero, 0x20
 /* 26C4 */ addiu  $a1, $zero, 0x66
 /* 26C8 */ jalr   $t9
@@ -2826,7 +2829,7 @@ glabel projgfx_func_1464
 /* 2728 */ addiu  $t7, $zero, 0x5
 /* 272C */ sb     $t7, 0x1A($v0)
 .L2730:
-/* 2730 */ lw     $t9, GOT_func_800213EC($gp)
+/* 2730 */ lw     $t9, GOT_objCreate($gp)
 /* 2734 */ addiu  $a2, $zero, -0x1
 /* 2738 */ addiu  $a3, $zero, -0x1
 /* 273C */ jalr   $t9
@@ -2876,7 +2879,7 @@ glabel projgfx_func_1464
 /* 27E4 */ addiu  $at, $zero, 0xFF
 /* 27E8 */ bnel   $t4, $at, .L2878
 /* 27EC */ andi   $t6, $v1, 0x1
-/* 27F0 */ lw     $t9, GOT_func_80022338($gp)
+/* 27F0 */ lw     $t9, GOT_objDelete($gp)
 /* 27F4 */ jalr   $t9
 /* 27F8 */ nop
 /* 27FC */ lw     $t9, 0x0($s4)
@@ -2897,7 +2900,7 @@ glabel projgfx_func_1464
 /* 2834 */ addiu  $at, $zero, 0xFF
 /* 2838 */ bnel   $t7, $at, .L2878
 /* 283C */ andi   $t6, $v1, 0x1
-/* 2840 */ lw     $t9, GOT_func_80022338($gp)
+/* 2840 */ lw     $t9, GOT_objDelete($gp)
 /* 2844 */ jalr   $t9
 /* 2848 */ nop
 /* 284C */ lw     $t4, 0x0($s4)
@@ -3115,7 +3118,7 @@ glabel projgfx_func_1464
 /* 2B7C */ lw     $t9, GOT_text($gp)
 /* 2B80 */ swc1   $f20, 0x90($sp)
 /* 2B84 */ sh     $zero, 0x8C($sp)
-/* 2B88 */ addiu  $t9, $t9, %lo(projgfx_func_3774)
+/* 2B88 */ addiu  $t9, $t9, %lo(projgfxUpdateLight)
 /* 2B8C */ sh     $zero, 0x8A($sp)
 /* 2B90 */ sh     $zero, 0x88($sp)
 /* 2B94 */ jalr   $t9
@@ -3146,8 +3149,9 @@ glabel projgfx_func_2BE4
 /* 2BE4 */ jr     $ra
 /* 2BE8 */ nop
 
+# Ends the effects of an object.
 # export 4
-glabel projgfx_func_2BEC
+glabel projgfxFreeObject
 /* 2BEC */ lui    $gp, 0x0
 /* 2BF0 */ ori    $gp, $gp, 0x0
 /* 2BF4 */ nop
@@ -3172,7 +3176,7 @@ glabel projgfx_func_2BEC
 /* 2C3C */ lw     $t9, GOT_text($gp)
 /* 2C40 */ lbu    $a0, 0x149($v0)
 /* 2C44 */ or     $a1, $zero, $zero
-/* 2C48 */ addiu  $t9, $t9, %lo(projgfx_func_344C)
+/* 2C48 */ addiu  $t9, $t9, %lo(projgfxFree)
 /* 2C4C */ jalr   $t9
 /* 2C50 */ nop
 /* 2C54 */ lw     $gp, 0x20($sp)
@@ -3187,8 +3191,9 @@ glabel projgfx_func_2BEC
 /* 2C74 */ jr     $ra
 /* 2C78 */ addiu  $sp, $sp, 0x28
 
+# Draws the effects of one of four layers.
 # export 5
-glabel projgfx_func_2C7C
+glabel projgfxDraw
 /* 2C7C */ lui    $gp, 0x0
 /* 2C80 */ ori    $gp, $gp, 0x0
 /* 2C84 */ nop
@@ -3236,7 +3241,7 @@ glabel projgfx_func_2C7C
 /* 2D28 */ ori    $t1, $t1, 0x5
 /* 2D2C */ sw     $t1, 0x4($v0)
 /* 2D30 */ sw     $t0, 0x0($v0)
-/* 2D34 */ lw     $t9, GOT_func_80041210($gp)
+/* 2D34 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 2D38 */ addiu  $t2, $zero, 0x1
 /* 2D3C */ sw     $t2, 0xA4($sp)
 /* 2D40 */ jalr   $t9
@@ -3244,7 +3249,7 @@ glabel projgfx_func_2C7C
 /* 2D48 */ lw     $gp, 0x5C($sp)
 /* 2D4C */ addiu  $t3, $zero, 0xFF
 /* 2D50 */ sw     $t3, 0x10($sp)
-/* 2D54 */ lw     $t9, GOT_func_80041480($gp)
+/* 2D54 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 2D58 */ or     $a0, $s3, $zero
 /* 2D5C */ addiu  $a1, $zero, 0xFF
 /* 2D60 */ addiu  $a2, $zero, 0xFF
@@ -3253,7 +3258,7 @@ glabel projgfx_func_2C7C
 /* 2D6C */ lw     $gp, 0x5C($sp)
 /* 2D70 */ addiu  $t4, $zero, 0xFF
 /* 2D74 */ sw     $t4, 0x10($sp)
-/* 2D78 */ lw     $t9, GOT_func_80041328($gp)
+/* 2D78 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 2D7C */ or     $a0, $s3, $zero
 /* 2D80 */ addiu  $a1, $zero, 0xFF
 /* 2D84 */ addiu  $a2, $zero, 0xFF
@@ -3321,7 +3326,7 @@ glabel projgfx_func_2C7C
 /* 2E68 */ ori    $t4, $t4, 0x2C80
 /* 2E6C */ sw     $t4, 0x0($v0)
 /* 2E70 */ sw     $t5, 0x4($v0)
-/* 2E74 */ lw     $t9, GOT_func_80041118($gp)
+/* 2E74 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 2E78 */ or     $a0, $s3, $zero
 /* 2E7C */ jalr   $t9
 /* 2E80 */ nop
@@ -3333,7 +3338,7 @@ glabel projgfx_func_2C7C
 /* 2E98 */ ori    $t6, $t6, 0x1803
 /* 2E9C */ sw     $t6, 0x0($v0)
 /* 2EA0 */ sw     $t7, 0x4($v0)
-/* 2EA4 */ lw     $t9, GOT_func_80041040($gp)
+/* 2EA4 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 2EA8 */ or     $a0, $s3, $zero
 /* 2EAC */ jalr   $t9
 /* 2EB0 */ nop
@@ -3345,7 +3350,7 @@ glabel projgfx_func_2C7C
 /* 2EC4 */ ori    $t9, $t9, 0x4340
 /* 2EC8 */ sw     $t9, 0x4($v0)
 /* 2ECC */ sw     $t8, 0x0($v0)
-/* 2ED0 */ lw     $t9, GOT_func_80041118($gp)
+/* 2ED0 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 2ED4 */ or     $a0, $s3, $zero
 /* 2ED8 */ jalr   $t9
 /* 2EDC */ nop
@@ -3357,7 +3362,7 @@ glabel projgfx_func_2C7C
 /* 2EF4 */ ori    $t0, $t0, 0x1803
 /* 2EF8 */ sw     $t0, 0x0($v0)
 /* 2EFC */ sw     $t1, 0x4($v0)
-/* 2F00 */ lw     $t9, GOT_func_80041040($gp)
+/* 2F00 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 2F04 */ or     $a0, $s3, $zero
 /* 2F08 */ jalr   $t9
 /* 2F0C */ nop
@@ -3376,7 +3381,7 @@ glabel projgfx_func_2C7C
 /* 2F3C */ ori    $t4, $t4, 0x2C80
 /* 2F40 */ sw     $t4, 0x0($v0)
 /* 2F44 */ sw     $t5, 0x4($v0)
-/* 2F48 */ lw     $t9, GOT_func_80041118($gp)
+/* 2F48 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 2F4C */ or     $a0, $s3, $zero
 /* 2F50 */ jalr   $t9
 /* 2F54 */ nop
@@ -3388,7 +3393,7 @@ glabel projgfx_func_2C7C
 /* 2F6C */ ori    $t6, $t6, 0x1803
 /* 2F70 */ sw     $t6, 0x0($v0)
 /* 2F74 */ sw     $t7, 0x4($v0)
-/* 2F78 */ lw     $t9, GOT_func_80041040($gp)
+/* 2F78 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 2F7C */ or     $a0, $s3, $zero
 /* 2F80 */ jalr   $t9
 /* 2F84 */ nop
@@ -3400,7 +3405,7 @@ glabel projgfx_func_2C7C
 /* 2F98 */ ori    $t9, $t9, 0x4B50
 /* 2F9C */ sw     $t9, 0x4($v0)
 /* 2FA0 */ sw     $t8, 0x0($v0)
-/* 2FA4 */ lw     $t9, GOT_func_80041118($gp)
+/* 2FA4 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 2FA8 */ or     $a0, $s3, $zero
 /* 2FAC */ jalr   $t9
 /* 2FB0 */ nop
@@ -3412,14 +3417,14 @@ glabel projgfx_func_2C7C
 /* 2FC8 */ ori    $t0, $t0, 0x1803
 /* 2FCC */ sw     $t0, 0x0($v0)
 /* 2FD0 */ sw     $t1, 0x4($v0)
-/* 2FD4 */ lw     $t9, GOT_func_80041040($gp)
+/* 2FD4 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 2FD8 */ or     $a0, $s3, $zero
 /* 2FDC */ jalr   $t9
 /* 2FE0 */ nop
 /* 2FE4 */ lw     $gp, 0x5C($sp)
 .L2FE8:
 /* 2FE8 */ lw     $t2, 0x74($sp)
-/* 2FEC */ lw     $t9, GOT_func_8003E648($gp)
+/* 2FEC */ lw     $t9, GOT_texAnimate($gp)
 /* 2FF0 */ addiu  $a1, $sp, 0xA0
 /* 2FF4 */ lw     $s2, 0x0($t2)
 /* 2FF8 */ lw     $a0, 0xB8($s2)
@@ -3429,7 +3434,7 @@ glabel projgfx_func_2C7C
 /* 3008 */ lw     $gp, 0x5C($sp)
 /* 300C */ or     $a0, $s3, $zero
 /* 3010 */ lw     $s2, 0x0($t3)
-/* 3014 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 3014 */ lw     $t9, GOT_texSetup($gp)
 /* 3018 */ or     $a2, $zero, $zero
 /* 301C */ lw     $t4, 0x11C($s2)
 /* 3020 */ lw     $a1, 0xB8($s2)
@@ -3471,7 +3476,7 @@ glabel projgfx_func_2C7C
 /* 30AC */ beqz   $v1, .L3108
 /* 30B0 */ andi   $t2, $v0, 0x2
 /* 30B4 */ lwc1   $f10, 0xF8($s2)
-/* 30B8 */ lw     $t9, GOT_func_800032C4($gp)
+/* 30B8 */ lw     $t9, GOT_camPushTransform($gp)
 /* 30BC */ mfc1   $a3, $f20
 /* 30C0 */ swc1   $f10, 0xC4($sp)
 /* 30C4 */ lwc1   $f16, 0xFC($s2)
@@ -3558,7 +3563,7 @@ glabel projgfx_func_2C7C
 /* 31FC */ sh     $zero, 0xD2($sp)
 /* 3200 */ sh     $zero, 0xD0($sp)
 .L3204:
-/* 3204 */ lw     $t9, GOT_func_800032C4($gp)
+/* 3204 */ lw     $t9, GOT_camPushTransform($gp)
 /* 3208 */ lw     $a1, 0x10C($sp)
 /* 320C */ swc1   $f24, 0x10($sp)
 /* 3210 */ jalr   $t9
@@ -3576,7 +3581,7 @@ glabel projgfx_func_2C7C
 /* 323C */ lbu    $t0, 0x153($s2)
 /* 3240 */ lwc1   $f6, 0x18($v1)
 /* 3244 */ lwc1   $f10, 0xAC($sp)
-/* 3248 */ lw     $t9, GOT_func_800032C4($gp)
+/* 3248 */ lw     $t9, GOT_camPushTransform($gp)
 /* 324C */ add.s  $f8, $f4, $f6
 /* 3250 */ lwc1   $f4, 0xB0($sp)
 /* 3254 */ mfc1   $a3, $f20
@@ -3655,7 +3660,7 @@ glabel projgfx_func_2C7C
 /* 336C */ bnez   $at, .L339C
 /* 3370 */ nop
 .L3374:
-/* 3374 */ lw     $t9, GOT_func_800418E8($gp)
+/* 3374 */ lw     $t9, GOT_dlTriangles($gp)
 /* 3378 */ or     $a0, $s3, $zero
 /* 337C */ or     $a1, $s1, $zero
 /* 3380 */ jalr   $t9
@@ -3666,7 +3671,7 @@ glabel projgfx_func_2C7C
 /* 3394 */ beqz   $at, .L3374
 /* 3398 */ addiu  $s1, $s1, 0x100
 .L339C:
-/* 339C */ lw     $t9, GOT_func_800418E8($gp)
+/* 339C */ lw     $t9, GOT_dlTriangles($gp)
 /* 33A0 */ or     $a0, $s3, $zero
 /* 33A4 */ or     $a1, $s1, $zero
 /* 33A8 */ jalr   $t9
@@ -3713,7 +3718,8 @@ glabel projgfx_func_2C7C
 /* 3444 */ jr     $ra
 /* 3448 */ addiu  $sp, $sp, 0x108
 
-glabel projgfx_func_344C
+# Ends an effect by its number, or all.
+glabel projgfxFree
 /* 344C */ lui    $gp, 0x0
 /* 3450 */ ori    $gp, $gp, 0x0
 /* 3454 */ nop
@@ -3803,7 +3809,7 @@ glabel projgfx_func_344C
 .L3594:
 /* 3594 */ beqz   $a0, .L35B0
 /* 3598 */ nop
-/* 359C */ lw     $t9, GOT_func_80022338($gp)
+/* 359C */ lw     $t9, GOT_objDelete($gp)
 /* 35A0 */ jalr   $t9
 /* 35A4 */ nop
 /* 35A8 */ lw     $gp, 0x3C($sp)
@@ -3820,7 +3826,7 @@ glabel projgfx_func_344C
 /* 35D0 */ lw     $a0, 0xB8($s0)
 /* 35D4 */ beql   $a0, $zero, .L35F4
 /* 35D8 */ sw     $zero, 0xB8($s0)
-/* 35DC */ lw     $t9, GOT_func_8003DA40($gp)
+/* 35DC */ lw     $t9, GOT_texFree($gp)
 /* 35E0 */ jalr   $t9
 /* 35E4 */ nop
 /* 35E8 */ lw     $gp, 0x3C($sp)
@@ -3938,7 +3944,8 @@ glabel projgfx_func_3748
 /* 376C */ jr     $ra
 /* 3770 */ nop
 
-glabel projgfx_func_3774
+# Starts, moves or ends the light of an effect.
+glabel projgfxUpdateLight
 /* 3774 */ lui    $gp, 0x0
 /* 3778 */ ori    $gp, $gp, 0x0
 /* 377C */ nop
@@ -4202,7 +4209,8 @@ glabel projgfx_func_3774
 /* 3B58 */ jr     $ra
 /* 3B5C */ addiu  $sp, $sp, 0x30
 
-glabel projgfx_func_3B60
+# First free place in the list, or -1.
+glabel projgfxFindFree
 /* 3B60 */ lui    $gp, 0x0
 /* 3B64 */ ori    $gp, $gp, 0x0
 /* 3B68 */ nop
@@ -4234,7 +4242,8 @@ glabel projgfx_func_3B60
 /* 3BC0 */ jr     $ra
 /* 3BC4 */ nop
 
-glabel projgfx_func_3BC8
+# Points on a straight line, with speeds of 0.
+glabel projgfxStraightLine
 /* 3BC8 */ lui    $gp, 0x0
 /* 3BCC */ ori    $gp, $gp, 0x0
 /* 3BD0 */ nop

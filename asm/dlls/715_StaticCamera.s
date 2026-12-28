@@ -15,9 +15,9 @@ dll_export StaticCamera_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80030EF0, 0x10
-got_import func_80035000, 0x14
-got_import func_80031080, 0x18
+got_import objAddToGroup, 0x10
+got_import objDrawModel, 0x14
+got_import objRemoveFromGroup, 0x18
 dll_gp_relocs
     .word StaticCamera_setup
     .word StaticCamera_print
@@ -69,7 +69,7 @@ glabel StaticCamera_setup
 /* 0080 */ swc1   $f6, 0x4($v0)
 /* 0084 */ bnez   $a2, .LA0
 /* 0088 */ sb     $zero, 0x1($v0)
-/* 008C */ lw     $t9, GOT_func_80030EF0($gp)
+/* 008C */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0090 */ addiu  $a1, $zero, 0x8
 /* 0094 */ jalr   $t9
 /* 0098 */ nop
@@ -105,7 +105,7 @@ glabel StaticCamera_print
 /* 00E8 */ lui    $at, 0x3F80
 /* 00EC */ beql   $t6, $zero, .L110
 /* 00F0 */ lw     $ra, 0x24($sp)
-/* 00F4 */ lw     $t9, GOT_func_80035000($gp)
+/* 00F4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 00F8 */ mtc1   $at, $f18
 /* 00FC */ sw     $t7, 0x10($sp)
 /* 0100 */ jalr   $t9
@@ -126,7 +126,7 @@ glabel StaticCamera_free
 /* 012C */ sw     $ra, 0x1C($sp)
 /* 0130 */ sw     $gp, 0x18($sp)
 /* 0134 */ sw     $a1, 0x24($sp)
-/* 0138 */ lw     $t9, GOT_func_80031080($gp)
+/* 0138 */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 013C */ addiu  $a1, $zero, 0x8
 /* 0140 */ jalr   $t9
 /* 0144 */ nop

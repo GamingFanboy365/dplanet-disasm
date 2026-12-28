@@ -5,49 +5,49 @@
 dll_header 15, 1, 0
 dll_ctor   race_ctor
 dll_dtor   race_dtor
-dll_export race_func_64  # 0
-dll_export race_func_80  # 1
-dll_export race_func_150  # 2
-dll_export race_func_200  # 3
-dll_export race_func_9B0  # 4
-dll_export race_func_119C  # 5
+dll_export raceClear  # 0
+dll_export raceAddPoint  # 1
+dll_export raceRemovePoint  # 2
+dll_export raceFindSection  # 3
+dll_export raceUpdateProgress  # 4
+dll_export raceMoveAlong  # 5
 dll_export race_func_15B4  # 6
-dll_export race_func_15D0  # 7
-dll_export race_func_1F60  # 8
-dll_export race_func_EF0  # 9
-dll_export race_func_EA4  # 10
-dll_export race_func_FB4  # 11
-dll_export race_func_1100  # 12
-dll_export race_func_1028  # 13
-dll_export race_func_FDC  # 14
+dll_export raceChooseNext  # 7
+dll_export raceFindPoint  # 8
+dll_export raceCountPoints  # 9
+dll_export raceAddRacer  # 10
+dll_export raceGetRacers  # 11
+dll_export raceGetPosition  # 12
+dll_export raceGetLeader  # 13
+dll_export raceSwapLists  # 14
 dll_header_end
 
 dll_got
-got_func   race_func_64, 0x10
-got_func   race_func_1F60, 0x14
+got_func   raceClear, 0x10
+got_func   raceFindPoint, 0x14
 got_import sinCosF_A, 0x18
 got_import sinCosF_B, 0x1C
 got_import sqrtf, 0x20
 got_import arctan2f, 0x24
-got_import func_80004C5C, 0x28
+got_import curveEvalHermite, 0x28
 got_import mathRnd, 0x2C
 dll_gp_relocs
     .word race_ctor
-    .word race_func_64
-    .word race_func_80
-    .word race_func_150
-    .word race_func_200
-    .word race_func_9B0
-    .word race_func_EA4
-    .word race_func_EF0
-    .word race_func_FB4
-    .word race_func_FDC
-    .word race_func_1028
-    .word race_func_1100
-    .word race_func_119C
-    .word race_func_15D0
-    .word race_func_1758
-    .word race_func_1F60
+    .word raceClear
+    .word raceAddPoint
+    .word raceRemovePoint
+    .word raceFindSection
+    .word raceUpdateProgress
+    .word raceAddRacer
+    .word raceCountPoints
+    .word raceGetRacers
+    .word raceSwapLists
+    .word raceGetLeader
+    .word raceGetPosition
+    .word raceMoveAlong
+    .word raceChooseNext
+    .word raceEvalSection
+    .word raceFindPoint
 dll_data_relocs
 dll_got_end
 
@@ -61,7 +61,7 @@ glabel race_ctor
 /* 0010 */ sw     $ra, 0x1C($sp)
 /* 0014 */ sw     $gp, 0x18($sp)
 /* 0018 */ sw     $a0, 0x20($sp)
-/* 001C */ lw     $t9, GOT_race_func_64($gp)
+/* 001C */ lw     $t9, GOT_raceClear($gp)
 /* 0020 */ jalr   $t9
 /* 0024 */ nop
 /* 0028 */ lw     $gp, 0x18($sp)
@@ -82,8 +82,9 @@ glabel race_dtor
 /* 005C */ jr     $ra
 /* 0060 */ nop
 
+# No race points.
 # export 0
-glabel race_func_64
+glabel raceClear
 /* 0064 */ lui    $gp, 0x0
 /* 0068 */ ori    $gp, $gp, 0x0
 /* 006C */ nop
@@ -92,8 +93,9 @@ glabel race_func_64
 /* 0078 */ jr     $ra
 /* 007C */ nop
 
+# Adds a race point, sorted by its number.
 # export 1
-glabel race_func_80
+glabel raceAddPoint
 /* 0080 */ lui    $gp, 0x0
 /* 0084 */ ori    $gp, $gp, 0x0
 /* 0088 */ nop
@@ -151,8 +153,9 @@ glabel race_func_80
 /* 0148 */ jr     $ra
 /* 014C */ nop
 
+# Takes a race point out of the list.
 # export 2
-glabel race_func_150
+glabel raceRemovePoint
 /* 0150 */ lui    $gp, 0x0
 /* 0154 */ ori    $gp, $gp, 0x0
 /* 0158 */ nop
@@ -203,8 +206,9 @@ glabel race_func_150
 /* 01F8 */ jr     $ra
 /* 01FC */ nop
 
+# Finds between which race points an object is.
 # export 3
-glabel race_func_200
+glabel raceFindSection
 /* 0200 */ lui    $gp, 0x0
 /* 0204 */ ori    $gp, $gp, 0x0
 /* 0208 */ nop
@@ -244,7 +248,7 @@ glabel race_func_200
 /* 028C */ sb     $zero, -0x1($a0)
 /* 0290 */ or     $s2, $zero, $zero
 .L294:
-/* 0294 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 0294 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 0298 */ lw     $t7, 0x2D4($sp)
 /* 029C */ addiu  $a1, $sp, 0x258
 /* 02A0 */ jalr   $t9
@@ -370,7 +374,7 @@ glabel race_func_200
 /* 044C */ beqz   $s0, .L968
 /* 0450 */ or     $s2, $s0, $zero
 .L454:
-/* 0454 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 0454 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 0458 */ lw     $a0, 0x20($s2)
 /* 045C */ or     $a1, $s7, $zero
 /* 0460 */ jalr   $t9
@@ -665,7 +669,7 @@ glabel race_func_200
 /* 08AC */ bnez   $t5, .L960
 /* 08B0 */ nop
 .L8B4:
-/* 08B4 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 08B4 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 08B8 */ lw     $a0, 0x18($s2)
 /* 08BC */ or     $a1, $s7, $zero
 /* 08C0 */ jalr   $t9
@@ -684,7 +688,7 @@ glabel race_func_200
 /* 08F4 */ addiu  $s5, $s5, 0x1
 /* 08F8 */ addiu  $s4, $s4, 0x4
 .L8FC:
-/* 08FC */ lw     $t9, GOT_race_func_1F60($gp)
+/* 08FC */ lw     $t9, GOT_raceFindPoint($gp)
 /* 0900 */ lw     $a0, 0x20($s2)
 /* 0904 */ or     $a1, $s7, $zero
 /* 0908 */ jalr   $t9
@@ -734,8 +738,9 @@ glabel race_func_200
 /* 09A8 */ jr     $ra
 /* 09AC */ addiu  $sp, $sp, 0x2D0
 
+# Moves an object's progress over the next race points and counts it.
 # export 4
-glabel race_func_9B0
+glabel raceUpdateProgress
 /* 09B0 */ lui    $gp, 0x0
 /* 09B4 */ ori    $gp, $gp, 0x0
 /* 09B8 */ nop
@@ -758,7 +763,7 @@ glabel race_func_9B0
 /* 09F8 */ sw     $v0, 0x18($a3)
 /* 09FC */ or     $a2, $v0, $zero
 .LA00:
-/* 0A00 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 0A00 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 0A04 */ or     $a0, $a2, $zero
 /* 0A08 */ addiu  $a1, $sp, 0x50
 /* 0A0C */ jalr   $t9
@@ -830,7 +835,7 @@ glabel race_func_9B0
 /* 0B08 */ b      .LE94
 /* 0B0C */ lbu    $v0, 0x29($v1)
 .LB10:
-/* 0B10 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 0B10 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 0B14 */ sw     $v1, 0x5C($sp)
 /* 0B18 */ sw     $a3, 0x8C($sp)
 /* 0B1C */ swc1   $f2, 0x44($sp)
@@ -1071,8 +1076,9 @@ glabel race_func_9B0
 /* 0E9C */ jr     $ra
 /* 0EA0 */ nop
 
+# Adds a racer to the list of this frame.
 # export 10
-glabel race_func_EA4
+glabel raceAddRacer
 /* 0EA4 */ lui    $gp, 0x0
 /* 0EA8 */ ori    $gp, $gp, 0x0
 /* 0EAC */ nop
@@ -1094,8 +1100,9 @@ glabel race_func_EA4
 /* 0EE8 */ jr     $ra
 /* 0EEC */ nop
 
+# Counts the race points up to the end and resets the position.
 # export 9
-glabel race_func_EF0
+glabel raceCountPoints
 /* 0EF0 */ lui    $gp, 0x0
 /* 0EF4 */ ori    $gp, $gp, 0x0
 /* 0EF8 */ nop
@@ -1107,7 +1114,7 @@ glabel race_func_EF0
 /* 0F10 */ sw     $ra, 0x24($sp)
 /* 0F14 */ sw     $gp, 0x20($sp)
 /* 0F18 */ sw     $s0, 0x14($sp)
-/* 0F1C */ lw     $t9, GOT_race_func_1F60($gp)
+/* 0F1C */ lw     $t9, GOT_raceFindPoint($gp)
 /* 0F20 */ lw     $a0, 0x10($s1)
 /* 0F24 */ or     $a1, $s2, $zero
 /* 0F28 */ jalr   $t9
@@ -1124,7 +1131,7 @@ glabel race_func_EF0
 /* 0F50 */ bltzl  $t6, .LF90
 /* 0F54 */ lw     $t0, 0x10($s1)
 .LF58:
-/* 0F58 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 0F58 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 0F5C */ lw     $a0, 0x18($s0)
 /* 0F60 */ or     $a1, $s2, $zero
 /* 0F64 */ jalr   $t9
@@ -1150,8 +1157,9 @@ glabel race_func_EF0
 /* 0FAC */ jr     $ra
 /* 0FB0 */ addiu  $sp, $sp, 0x30
 
+# List and number of racers of the last frame.
 # export 11
-glabel race_func_FB4
+glabel raceGetRacers
 /* 0FB4 */ lui    $gp, 0x0
 /* 0FB8 */ ori    $gp, $gp, 0x0
 /* 0FBC */ nop
@@ -1163,8 +1171,9 @@ glabel race_func_FB4
 /* 0FD4 */ jr     $ra
 /* 0FD8 */ nop
 
+# Swaps the two lists of racers.
 # export 14
-glabel race_func_FDC
+glabel raceSwapLists
 /* 0FDC */ lui    $gp, 0x0
 /* 0FE0 */ ori    $gp, $gp, 0x0
 /* 0FE4 */ nop
@@ -1185,8 +1194,9 @@ glabel race_func_FDC
 /* 1020 */ jr     $ra
 /* 1024 */ nop
 
+# Racer that has a given place.
 # export 13
-glabel race_func_1028
+glabel raceGetLeader
 /* 1028 */ lui    $gp, 0x0
 /* 102C */ ori    $gp, $gp, 0x0
 /* 1030 */ nop
@@ -1250,8 +1260,9 @@ glabel race_func_1028
 /* 10F8 */ jr     $ra
 /* 10FC */ addiu  $sp, $sp, 0x8
 
+# Place of a racer in the race.
 # export 12
-glabel race_func_1100
+glabel raceGetPosition
 /* 1100 */ lui    $gp, 0x0
 /* 1104 */ ori    $gp, $gp, 0x0
 /* 1108 */ nop
@@ -1297,8 +1308,9 @@ glabel race_func_1100
 /* 1194 */ jr     $ra
 /* 1198 */ nop
 
+# Moves a racer a distance along the points.
 # export 5
-glabel race_func_119C
+glabel raceMoveAlong
 /* 119C */ lui    $gp, 0x0
 /* 11A0 */ ori    $gp, $gp, 0x0
 /* 11A4 */ nop
@@ -1336,7 +1348,7 @@ glabel race_func_119C
 /* 1220 */ b      .L156C
 /* 1224 */ addiu  $v0, $zero, 0x1
 .L1228:
-/* 1228 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 1228 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 122C */ addiu  $a1, $sp, 0x90
 /* 1230 */ jalr   $t9
 /* 1234 */ nop
@@ -1369,7 +1381,7 @@ glabel race_func_119C
 /* 1294 */ lw     $t9, GOT_text($gp)
 /* 1298 */ mtc1   $zero, $f0
 /* 129C */ addiu  $t1, $sp, 0xD0
-/* 12A0 */ addiu  $t9, $t9, %lo(race_func_1758)
+/* 12A0 */ addiu  $t9, $t9, %lo(raceEvalSection)
 /* 12A4 */ sw     $t1, 0x10($sp)
 /* 12A8 */ or     $a1, $s1, $zero
 /* 12AC */ or     $a2, $s7, $zero
@@ -1420,7 +1432,7 @@ glabel race_func_119C
 /* 1358 */ mov.s  $f20, $f0
 /* 135C */ addiu  $s2, $zero, 0x1
 .L1360:
-/* 1360 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1360 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1364 */ mfc1   $a1, $f20
 /* 1368 */ or     $a0, $s7, $zero
 /* 136C */ jalr   $t9
@@ -1428,7 +1440,7 @@ glabel race_func_119C
 /* 1374 */ lw     $gp, 0x74($sp)
 /* 1378 */ mfc1   $a1, $f20
 /* 137C */ mov.s  $f24, $f0
-/* 1380 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 1380 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 1384 */ or     $a0, $fp, $zero
 /* 1388 */ addiu  $a2, $sp, 0xB4
 /* 138C */ jalr   $t9
@@ -1436,7 +1448,7 @@ glabel race_func_119C
 /* 1394 */ lw     $gp, 0x74($sp)
 /* 1398 */ mfc1   $a1, $f20
 /* 139C */ mov.s  $f30, $f0
-/* 13A0 */ lw     $t9, GOT_func_80004C5C($gp)
+/* 13A0 */ lw     $t9, GOT_curveEvalHermite($gp)
 /* 13A4 */ addiu  $a0, $sp, 0xD0
 /* 13A8 */ addiu  $a2, $sp, 0xB0
 /* 13AC */ jalr   $t9
@@ -1588,8 +1600,9 @@ glabel race_func_15B4
 /* 15C8 */ jr     $ra
 /* 15CC */ nop
 
+# Random side offset and next point for a racer.
 # export 7
-glabel race_func_15D0
+glabel raceChooseNext
 /* 15D0 */ lui    $gp, 0x0
 /* 15D4 */ ori    $gp, $gp, 0x0
 /* 15D8 */ nop
@@ -1599,7 +1612,7 @@ glabel race_func_15D0
 /* 15E8 */ sw     $ra, 0x1C($sp)
 /* 15EC */ sw     $gp, 0x18($sp)
 /* 15F0 */ sw     $a2, 0x40($sp)
-/* 15F4 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 15F4 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 15F8 */ addiu  $a1, $sp, 0x30
 /* 15FC */ jalr   $t9
 /* 1600 */ nop
@@ -1646,7 +1659,7 @@ glabel race_func_15D0
 /* 16A4 */ lw     $a0, 0x20($a2)
 /* 16A8 */ beql   $a0, $zero, .L16E0
 /* 16AC */ lw     $a0, 0x40($sp)
-/* 16B0 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 16B0 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 16B4 */ addiu  $a1, $sp, 0x30
 /* 16B8 */ sw     $zero, 0x34($sp)
 /* 16BC */ jalr   $t9
@@ -1696,7 +1709,8 @@ glabel race_func_15D0
 /* 1750 */ jr     $ra
 /* 1754 */ nop
 
-glabel race_func_1758
+# Position and speed on the curve between two race points.
+glabel raceEvalSection
 /* 1758 */ lui    $gp, 0x0
 /* 175C */ ori    $gp, $gp, 0x0
 /* 1760 */ nop
@@ -1728,7 +1742,7 @@ glabel race_func_1758
 /* 17C8 */ b      .L1F18
 /* 17CC */ or     $v0, $zero, $zero
 .L17D0:
-/* 17D0 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 17D0 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 17D4 */ sll    $s1, $s2, 2
 /* 17D8 */ addiu  $s3, $sp, 0xD4
 /* 17DC */ sw     $s0, 0xAC($sp)
@@ -1742,7 +1756,7 @@ glabel race_func_1758
 /* 17FC */ negu   $t8, $s1
 /* 1800 */ addu   $t9, $s0, $t8
 /* 1804 */ lw     $a0, 0x24($t9)
-/* 1808 */ lw     $t9, GOT_race_func_1F60($gp)
+/* 1808 */ lw     $t9, GOT_raceFindPoint($gp)
 /* 180C */ or     $a1, $s3, $zero
 /* 1810 */ jalr   $t9
 /* 1814 */ nop
@@ -2234,8 +2248,9 @@ glabel race_func_1758
 /* 1F58 */ jr     $ra
 /* 1F5C */ addiu  $sp, $sp, 0xD8
 
+# Finds a race point by its number (binary search).
 # export 8
-glabel race_func_1F60
+glabel raceFindPoint
 /* 1F60 */ lui    $gp, 0x0
 /* 1F64 */ ori    $gp, $gp, 0x0
 /* 1F68 */ nop

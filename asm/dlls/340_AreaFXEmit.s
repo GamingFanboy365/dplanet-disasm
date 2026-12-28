@@ -15,8 +15,8 @@ dll_export AreaFXEmit_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80023914, 0x14
+got_import bitTableGet, 0x10
+got_import objGetPlayer, 0x14
 got_import sqrtf, 0x18
 got_import D_8008C950, 0x1C
 got_import gDLL_expgfx, 0x20
@@ -112,7 +112,7 @@ glabel AreaFXEmit_setup
 /* 0104 */ addiu  $at, $zero, -0x1
 /* 0108 */ beql   $a0, $at, .L138
 /* 010C */ lw     $ra, 0x1C($sp)
-/* 0110 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0110 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0114 */ sw     $v1, 0x24($sp)
 /* 0118 */ jalr   $t9
 /* 011C */ nop
@@ -138,7 +138,7 @@ glabel AreaFXEmit_control
 /* 0158 */ or     $s0, $a0, $zero
 /* 015C */ sw     $ra, 0x1C($sp)
 /* 0160 */ sw     $gp, 0x18($sp)
-/* 0164 */ lw     $t9, GOT_func_80023914($gp)
+/* 0164 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0168 */ lw     $v1, 0xB8($s0)
 /* 016C */ jalr   $t9
 /* 0170 */ sw     $v1, 0x34($sp)
@@ -150,7 +150,7 @@ glabel AreaFXEmit_control
 /* 0188 */ addiu  $at, $zero, -0x1
 /* 018C */ beql   $a0, $at, .L1BC
 /* 0190 */ lh     $t6, 0x12($v1)
-/* 0194 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0194 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0198 */ sw     $v1, 0x34($sp)
 /* 019C */ sw     $v0, 0x20($sp)
 /* 01A0 */ jalr   $t9
@@ -163,7 +163,7 @@ glabel AreaFXEmit_control
 .L1BC:
 /* 01BC */ bnel   $t6, $zero, .L374
 /* 01C0 */ lw     $ra, 0x1C($sp)
-/* 01C4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01C4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01C8 */ lh     $a0, 0x10($v1)
 /* 01CC */ sw     $a1, 0x20($sp)
 /* 01D0 */ jalr   $t9

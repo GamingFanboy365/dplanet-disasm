@@ -15,27 +15,27 @@ dll_export SB_ShipGun_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80034804, 0x14
-got_import func_80021150, 0x18
-got_import func_80023D30, 0x1C
+got_import objGetPlayer, 0x10
+got_import objFindJoint, 0x14
+got_import objGetList, 0x18
+got_import objSetAnim, 0x1C
 got_import D_8008C950, 0x20
-got_import func_80024108, 0x24
+got_import objAdvanceAnim, 0x24
 got_import gDLL_amsfx, 0x28
-got_import func_80025F40, 0x2C
+got_import objGetHit, 0x2C
 got_import gDLL_partfx, 0x30
 got_import arctan2f, 0x34
 got_import sqrtf, 0x38
-got_import func_80004464, 0x3C
+got_import objGetWorldPosition, 0x3C
 got_import vec3fRotate, 0x40
-got_import func_800233F4, 0x44
-got_import func_800213EC, 0x48
-got_import func_800013BC, 0x4C
-got_import func_80003B70, 0x50
-got_import func_80014670, 0x54
-got_import func_80022338, 0x58
+got_import objNewPlacement, 0x44
+got_import objCreate, 0x48
+got_import camEnableShakeOffset, 0x4C
+got_import camSetShake, 0x50
+got_import bitTableSet, 0x54
+got_import objDelete, 0x58
 got_import func_80036F6C, 0x5C
-got_import func_80035000, 0x60
+got_import objDrawModel, 0x60
 got_import gDLL_expgfx, 0x64
 dll_gp_relocs
     .word SB_ShipGun_control
@@ -81,13 +81,13 @@ glabel SB_ShipGun_control
 /* 0058 */ sw     $gp, 0x30($sp)
 /* 005C */ sw     $s1, 0x28($sp)
 /* 0060 */ sw     $s0, 0x24($sp)
-/* 0064 */ lw     $t9, GOT_func_80023914($gp)
+/* 0064 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0068 */ jalr   $t9
 /* 006C */ nop
 /* 0070 */ lw     $gp, 0x30($sp)
 /* 0074 */ sw     $v0, 0xD4($sp)
 /* 0078 */ lw     $t6, 0x4C($s2)
-/* 007C */ lw     $t9, GOT_func_80034804($gp)
+/* 007C */ lw     $t9, GOT_objFindJoint($gp)
 /* 0080 */ lw     $s1, 0xB8($s2)
 /* 0084 */ or     $a0, $s2, $zero
 /* 0088 */ or     $a1, $zero, $zero
@@ -110,7 +110,7 @@ glabel SB_ShipGun_control
 .LCC:
 /* 00CC */ bnel   $t2, $zero, .L138
 /* 00D0 */ lw     $t8, 0x30($s2)
-/* 00D4 */ lw     $t9, GOT_func_80021150($gp)
+/* 00D4 */ lw     $t9, GOT_objGetList($gp)
 /* 00D8 */ addiu  $a0, $sp, 0x74
 /* 00DC */ addiu  $a1, $sp, 0x70
 /* 00E0 */ jalr   $t9
@@ -181,7 +181,7 @@ glabel SB_ShipGun_control
 /* 01C8 */ beq    $t7, $at, .L1EC
 /* 01CC */ nop
 /* 01D0 */ mtc1   $zero, $f0
-/* 01D4 */ lw     $t9, GOT_func_80023D30($gp)
+/* 01D4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 01D8 */ addiu  $a1, $zero, 0x1
 /* 01DC */ mfc1   $a2, $f0
 /* 01E0 */ jalr   $t9
@@ -201,7 +201,7 @@ glabel SB_ShipGun_control
 /* 0214 */ nop
 /* 0218 */ add.s  $f4, $f4, $f6
 .L21C:
-/* 021C */ lw     $t9, GOT_func_80024108($gp)
+/* 021C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0220 */ mfc1   $a2, $f4
 /* 0224 */ or     $a3, $zero, $zero
 /* 0228 */ jalr   $t9
@@ -288,7 +288,7 @@ glabel SB_ShipGun_control
 /* 0348 */ beq    $t1, $at, .L36C
 /* 034C */ nop
 /* 0350 */ mtc1   $zero, $f0
-/* 0354 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0354 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0358 */ addiu  $a1, $zero, 0x1
 /* 035C */ mfc1   $a2, $f0
 /* 0360 */ jalr   $t9
@@ -308,7 +308,7 @@ glabel SB_ShipGun_control
 /* 0394 */ nop
 /* 0398 */ add.s  $f8, $f8, $f10
 .L39C:
-/* 039C */ lw     $t9, GOT_func_80024108($gp)
+/* 039C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 03A0 */ mfc1   $a2, $f8
 /* 03A4 */ or     $a3, $zero, $zero
 /* 03A8 */ jalr   $t9
@@ -326,7 +326,7 @@ glabel SB_ShipGun_control
 /* 03D0 */ or     $a0, $s2, $zero
 /* 03D4 */ beql   $t5, $zero, .L3F8
 /* 03D8 */ lw     $v0, 0x54($s2)
-/* 03DC */ lw     $t9, GOT_func_80023D30($gp)
+/* 03DC */ lw     $t9, GOT_objSetAnim($gp)
 /* 03E0 */ or     $a1, $zero, $zero
 /* 03E4 */ lui    $a2, 0x3F00
 /* 03E8 */ jalr   $t9
@@ -341,7 +341,7 @@ glabel SB_ShipGun_control
 /* 0408 */ or     $a3, $zero, $zero
 /* 040C */ ori    $t6, $t9, 0x1
 /* 0410 */ sh     $t6, 0x58($v0)
-/* 0414 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0414 */ lw     $t9, GOT_objGetHit($gp)
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ beqz   $v0, .L568
@@ -506,7 +506,7 @@ glabel SB_ShipGun_control
 /* 067C */ lh     $t2, 0x8($s1)
 /* 0680 */ bgezl  $t2, .LB2C
 /* 0684 */ lw     $ra, 0x34($sp)
-/* 0688 */ lw     $t9, GOT_func_80004464($gp)
+/* 0688 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 068C */ addiu  $a1, $sp, 0x98
 /* 0690 */ addiu  $a2, $sp, 0x94
 /* 0694 */ jalr   $t9
@@ -537,7 +537,7 @@ glabel SB_ShipGun_control
 /* 06F8 */ lw     $gp, 0x30($sp)
 /* 06FC */ addiu  $a0, $zero, 0x18
 /* 0700 */ addiu  $a1, $zero, 0x113
-/* 0704 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0704 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0708 */ jalr   $t9
 /* 070C */ nop
 /* 0710 */ lwc1   $f10, 0x84($sp)
@@ -565,7 +565,7 @@ glabel SB_ShipGun_control
 /* 0768 */ sb     $t6, 0x6($v0)
 /* 076C */ sb     $t7, 0x7($v0)
 /* 0770 */ swc1   $f10, 0x10($v0)
-/* 0774 */ lw     $t9, GOT_func_800213EC($gp)
+/* 0774 */ lw     $t9, GOT_objCreate($gp)
 /* 0778 */ sw     $zero, 0x10($sp)
 /* 077C */ jalr   $t9
 /* 0780 */ nop
@@ -641,11 +641,11 @@ glabel SB_ShipGun_control
 /* 0898 */ sw     $t8, 0xDC($s0)
 /* 089C */ lw     $t1, 0x0($s1)
 /* 08A0 */ sw     $t1, 0xE0($s0)
-/* 08A4 */ lw     $t9, GOT_func_800013BC($gp)
+/* 08A4 */ lw     $t9, GOT_camEnableShakeOffset($gp)
 /* 08A8 */ jalr   $t9
 /* 08AC */ nop
 /* 08B0 */ lw     $gp, 0x30($sp)
-/* 08B4 */ lw     $t9, GOT_func_80003B70($gp)
+/* 08B4 */ lw     $t9, GOT_camSetShake($gp)
 /* 08B8 */ lw     $at, GOT_ro($gp)
 /* 08BC */ jalr   $t9
 /* 08C0 */ lwc1   $f12, %lo(ro_14)($at)
@@ -687,7 +687,7 @@ glabel SB_ShipGun_control
 /* 0948 */ addiu  $a3, $sp, 0x90
 /* 094C */ andi   $t1, $t8, 0xFFFE
 /* 0950 */ sh     $t1, 0x58($v0)
-/* 0954 */ lw     $t9, GOT_func_80004464($gp)
+/* 0954 */ lw     $t9, GOT_objGetWorldPosition($gp)
 /* 0958 */ jalr   $t9
 /* 095C */ nop
 /* 0960 */ lh     $t2, 0xA0($s2)
@@ -700,7 +700,7 @@ glabel SB_ShipGun_control
 /* 0978 */ addiu  $at, $zero, 0x1
 /* 097C */ bne    $t9, $at, .L9FC
 /* 0980 */ nop
-/* 0984 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0984 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0988 */ addiu  $a0, $zero, 0x18
 /* 098C */ addiu  $a1, $zero, 0x12F
 /* 0990 */ jalr   $t9
@@ -724,7 +724,7 @@ glabel SB_ShipGun_control
 /* 09D8 */ sb     $v1, 0x6($v0)
 /* 09DC */ sb     $v1, 0x7($v0)
 /* 09E0 */ swc1   $f8, 0x10($v0)
-/* 09E4 */ lw     $t9, GOT_func_800213EC($gp)
+/* 09E4 */ lw     $t9, GOT_objCreate($gp)
 /* 09E8 */ sw     $zero, 0x10($sp)
 /* 09EC */ addiu  $a3, $zero, -0x1
 /* 09F0 */ jalr   $t9
@@ -747,7 +747,7 @@ glabel SB_ShipGun_control
 /* 0A30 */ lw     $gp, 0x30($sp)
 /* 0A34 */ lw     $t6, 0xCC($sp)
 /* 0A38 */ addiu  $a1, $zero, 0x1
-/* 0A3C */ lw     $t9, GOT_func_80014670($gp)
+/* 0A3C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0A40 */ lb     $a0, 0x19($t6)
 /* 0A44 */ jalr   $t9
 /* 0A48 */ addiu  $a0, $a0, 0x906
@@ -761,7 +761,7 @@ glabel SB_ShipGun_control
 /* 0A68 */ addiu  $t7, $v0, -0x1
 /* 0A6C */ sb     $t7, 0xE($s1)
 .LA70:
-/* 0A70 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0A70 */ lw     $t9, GOT_objSetAnim($gp)
 /* 0A74 */ addiu  $a1, $zero, 0x1
 /* 0A78 */ lui    $a2, 0x3F80
 /* 0A7C */ jalr   $t9
@@ -795,7 +795,7 @@ glabel SB_ShipGun_control
 /* 0AE8 */ nop
 /* 0AEC */ add.s  $f10, $f10, $f4
 .LAF0:
-/* 0AF0 */ lw     $t9, GOT_func_80024108($gp)
+/* 0AF0 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0AF4 */ mfc1   $a2, $f10
 /* 0AF8 */ or     $a3, $zero, $zero
 /* 0AFC */ jalr   $t9
@@ -805,7 +805,7 @@ glabel SB_ShipGun_control
 /* 0B0C */ b      .LB28
 /* 0B10 */ sb     $zero, 0xC($s1)
 .LB14:
-/* 0B14 */ lw     $t9, GOT_func_80022338($gp)
+/* 0B14 */ lw     $t9, GOT_objDelete($gp)
 /* 0B18 */ or     $a0, $s2, $zero
 /* 0B1C */ jalr   $t9
 /* 0B20 */ nop
@@ -887,7 +887,7 @@ glabel SB_ShipGun_print
 /* 0C28 */ or     $a2, $t4, $zero
 /* 0C2C */ lw     $gp, 0x20($sp)
 .LC30:
-/* 0C30 */ lw     $t9, GOT_func_80035000($gp)
+/* 0C30 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0C34 */ lui    $at, 0x3F80
 /* 0C38 */ mtc1   $at, $f4
 /* 0C3C */ lw     $t5, 0x38($sp)

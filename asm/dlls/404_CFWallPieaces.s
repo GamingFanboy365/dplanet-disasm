@@ -18,8 +18,8 @@ dll_header_end
 dll_got
 got_import D_8008C950, 0x10
 got_import D_8008C958, 0x14
-got_import func_80035000, 0x18
-got_import func_800588D4, 0x1C
+got_import objDrawModel, 0x18
+got_import hitTrackHeightBelow, 0x1C
 got_import mathRnd, 0x20
 dll_gp_relocs
     .word CFWallPieaces_setup
@@ -384,7 +384,7 @@ glabel CFWallPieaces_print
 /* 04E4 */ lui    $at, 0x3F80
 /* 04E8 */ beql   $t6, $zero, .L50C
 /* 04EC */ lw     $ra, 0x24($sp)
-/* 04F0 */ lw     $t9, GOT_func_80035000($gp)
+/* 04F0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 04F4 */ mtc1   $at, $f18
 /* 04F8 */ sw     $t7, 0x10($sp)
 /* 04FC */ jalr   $t9
@@ -504,7 +504,7 @@ glabel CFWallPieaces_func_564
 /* 0688 */ sll    $t6, $v0, 16
 /* 068C */ lwc1   $f10, 0x10($a0)
 /* 0690 */ mtc1   $at, $f4
-/* 0694 */ lw     $t9, GOT_func_800588D4($gp)
+/* 0694 */ lw     $t9, GOT_hitTrackHeightBelow($gp)
 /* 0698 */ lw     $a1, 0xC($a0)
 /* 069C */ sub.s  $f18, $f10, $f4
 /* 06A0 */ lw     $a3, 0x14($a0)

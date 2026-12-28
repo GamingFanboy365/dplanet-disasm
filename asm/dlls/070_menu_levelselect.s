@@ -7,7 +7,7 @@ dll_ctor   menu_levelselect_ctor
 dll_dtor   menu_levelselect_dtor
 dll_export menu_levelselect_func_18  # 0
 dll_export menu_levelselect_func_24  # 1
-dll_export menu_levelselect_func_2C  # 2
+dll_export menuLevelselectDraw  # 2
 dll_header_end
 
 dll_got
@@ -16,11 +16,11 @@ got_import gDLL_screen, 0x14
 got_import dllMissingImport_321, 0x18
 got_import gDLL_amseq2, 0x1C
 got_import gDLL_gameplay, 0x20
-got_import func_8000EF18, 0x24
-got_import func_800141A4, 0x28
+got_import fontDrawWindow, 0x24
+got_import mainStartMap, 0x28
 dll_gp_relocs
-    .word menu_levelselect_func_2C
-    .word menu_levelselect_func_B58
+    .word menuLevelselectDraw
+    .word menuLevelselectStart
 dll_data_relocs
 dll_got_end
 
@@ -47,8 +47,9 @@ glabel menu_levelselect_func_24
 /* 0024 */ jr     $ra
 /* 0028 */ nop
 
+# Draws the list of places and starts the chosen one.
 # export 2
-glabel menu_levelselect_func_2C
+glabel menuLevelselectDraw
 /* 002C */ lui    $gp, 0x0
 /* 0030 */ ori    $gp, $gp, 0x0
 /* 0034 */ nop
@@ -322,7 +323,7 @@ glabel menu_levelselect_func_2C
 /* 0418 */ lw     $t9, GOT_text($gp)
 /* 041C */ or     $a0, $zero, $zero
 /* 0420 */ or     $a1, $zero, $zero
-/* 0424 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0424 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0428 */ jalr   $t9
 /* 042C */ addiu  $a2, $zero, 0x1
 /* 0430 */ b      .LB44
@@ -331,7 +332,7 @@ glabel menu_levelselect_func_2C
 /* 0438 */ lw     $t9, GOT_text($gp)
 /* 043C */ addiu  $a0, $zero, 0x7
 /* 0440 */ or     $a1, $zero, $zero
-/* 0444 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0444 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0448 */ jalr   $t9
 /* 044C */ or     $a2, $zero, $zero
 /* 0450 */ b      .LB44
@@ -340,7 +341,7 @@ glabel menu_levelselect_func_2C
 /* 0458 */ lw     $t9, GOT_text($gp)
 /* 045C */ addiu  $a0, $zero, 0xE
 /* 0460 */ addiu  $a1, $zero, 0x1
-/* 0464 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0464 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0468 */ jalr   $t9
 /* 046C */ addiu  $a2, $zero, 0x1
 /* 0470 */ b      .LB44
@@ -349,7 +350,7 @@ glabel menu_levelselect_func_2C
 /* 0478 */ lw     $t9, GOT_text($gp)
 /* 047C */ addiu  $a0, $zero, 0x13
 /* 0480 */ or     $a1, $zero, $zero
-/* 0484 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0484 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0488 */ jalr   $t9
 /* 048C */ or     $a2, $zero, $zero
 /* 0490 */ b      .LB44
@@ -358,7 +359,7 @@ glabel menu_levelselect_func_2C
 /* 0498 */ lw     $t9, GOT_text($gp)
 /* 049C */ addiu  $a0, $zero, 0x1A
 /* 04A0 */ or     $a1, $zero, $zero
-/* 04A4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 04A4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 04A8 */ jalr   $t9
 /* 04AC */ or     $a2, $zero, $zero
 /* 04B0 */ b      .LB44
@@ -377,7 +378,7 @@ glabel menu_levelselect_func_2C
 /* 04D8 */ lw     $t9, GOT_text($gp)
 /* 04DC */ addiu  $a0, $zero, 0xC
 /* 04E0 */ or     $a1, $zero, $zero
-/* 04E4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 04E4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 04E8 */ jalr   $t9
 /* 04EC */ addiu  $a2, $zero, 0x1
 /* 04F0 */ b      .LB44
@@ -396,7 +397,7 @@ glabel menu_levelselect_func_2C
 /* 0518 */ lw     $t9, GOT_text($gp)
 /* 051C */ addiu  $a0, $zero, 0xA
 /* 0520 */ or     $a1, $zero, $zero
-/* 0524 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0524 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0528 */ jalr   $t9
 /* 052C */ or     $a2, $zero, $zero
 /* 0530 */ b      .LB44
@@ -405,7 +406,7 @@ glabel menu_levelselect_func_2C
 /* 0538 */ lw     $t9, GOT_text($gp)
 /* 053C */ addiu  $a0, $zero, 0x24
 /* 0540 */ addiu  $a1, $zero, 0x1
-/* 0544 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0544 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0548 */ jalr   $t9
 /* 054C */ or     $a2, $zero, $zero
 /* 0550 */ b      .LB44
@@ -414,7 +415,7 @@ glabel menu_levelselect_func_2C
 /* 0558 */ lw     $t9, GOT_text($gp)
 /* 055C */ addiu  $a0, $zero, 0x25
 /* 0560 */ or     $a1, $zero, $zero
-/* 0564 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0564 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0568 */ jalr   $t9
 /* 056C */ addiu  $a2, $zero, 0x1
 /* 0570 */ b      .LB44
@@ -423,7 +424,7 @@ glabel menu_levelselect_func_2C
 /* 0578 */ lw     $t9, GOT_text($gp)
 /* 057C */ addiu  $a0, $zero, 0x23
 /* 0580 */ or     $a1, $zero, $zero
-/* 0584 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0584 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0588 */ jalr   $t9
 /* 058C */ or     $a2, $zero, $zero
 /* 0590 */ b      .LB44
@@ -432,7 +433,7 @@ glabel menu_levelselect_func_2C
 /* 0598 */ lw     $t9, GOT_text($gp)
 /* 059C */ addiu  $a0, $zero, 0x6
 /* 05A0 */ or     $a1, $zero, $zero
-/* 05A4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 05A4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 05A8 */ jalr   $t9
 /* 05AC */ addiu  $a2, $zero, 0x1
 /* 05B0 */ b      .LB44
@@ -441,7 +442,7 @@ glabel menu_levelselect_func_2C
 /* 05B8 */ lw     $t9, GOT_text($gp)
 /* 05BC */ addiu  $a0, $zero, 0x12
 /* 05C0 */ or     $a1, $zero, $zero
-/* 05C4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 05C4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 05C8 */ jalr   $t9
 /* 05CC */ addiu  $a2, $zero, 0x1
 /* 05D0 */ b      .LB44
@@ -450,7 +451,7 @@ glabel menu_levelselect_func_2C
 /* 05D8 */ lw     $t9, GOT_text($gp)
 /* 05DC */ addiu  $a0, $zero, 0x1D
 /* 05E0 */ or     $a1, $zero, $zero
-/* 05E4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 05E4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 05E8 */ jalr   $t9
 /* 05EC */ addiu  $a2, $zero, 0x1
 /* 05F0 */ b      .LB44
@@ -459,7 +460,7 @@ glabel menu_levelselect_func_2C
 /* 05F8 */ lw     $t9, GOT_text($gp)
 /* 05FC */ addiu  $a0, $zero, 0x9
 /* 0600 */ or     $a1, $zero, $zero
-/* 0604 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0604 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0608 */ jalr   $t9
 /* 060C */ addiu  $a2, $zero, 0x1
 /* 0610 */ b      .LB44
@@ -468,7 +469,7 @@ glabel menu_levelselect_func_2C
 /* 0618 */ lw     $t9, GOT_text($gp)
 /* 061C */ addiu  $a0, $zero, 0x1F
 /* 0620 */ or     $a1, $zero, $zero
-/* 0624 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0624 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0628 */ jalr   $t9
 /* 062C */ addiu  $a2, $zero, 0x1
 /* 0630 */ b      .LB44
@@ -477,7 +478,7 @@ glabel menu_levelselect_func_2C
 /* 0638 */ lw     $t9, GOT_text($gp)
 /* 063C */ addiu  $a0, $zero, 0x27
 /* 0640 */ or     $a1, $zero, $zero
-/* 0644 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0644 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0648 */ jalr   $t9
 /* 064C */ or     $a2, $zero, $zero
 /* 0650 */ b      .LB44
@@ -486,7 +487,7 @@ glabel menu_levelselect_func_2C
 /* 0658 */ lw     $t9, GOT_text($gp)
 /* 065C */ addiu  $a0, $zero, 0x20
 /* 0660 */ or     $a1, $zero, $zero
-/* 0664 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0664 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0668 */ jalr   $t9
 /* 066C */ addiu  $a2, $zero, 0x1
 /* 0670 */ b      .LB44
@@ -495,7 +496,7 @@ glabel menu_levelselect_func_2C
 /* 0678 */ lw     $t9, GOT_text($gp)
 /* 067C */ addiu  $a0, $zero, 0x29
 /* 0680 */ or     $a1, $zero, $zero
-/* 0684 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0684 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0688 */ jalr   $t9
 /* 068C */ addiu  $a2, $zero, 0x1
 /* 0690 */ b      .LB44
@@ -504,7 +505,7 @@ glabel menu_levelselect_func_2C
 /* 0698 */ lw     $t9, GOT_text($gp)
 /* 069C */ addiu  $a0, $zero, 0x22
 /* 06A0 */ or     $a1, $zero, $zero
-/* 06A4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 06A4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 06A8 */ jalr   $t9
 /* 06AC */ addiu  $a2, $zero, 0x1
 /* 06B0 */ b      .LB44
@@ -513,7 +514,7 @@ glabel menu_levelselect_func_2C
 /* 06B8 */ lw     $t9, GOT_text($gp)
 /* 06BC */ addiu  $a0, $zero, 0x28
 /* 06C0 */ or     $a1, $zero, $zero
-/* 06C4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 06C4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 06C8 */ jalr   $t9
 /* 06CC */ or     $a2, $zero, $zero
 /* 06D0 */ b      .LB44
@@ -522,7 +523,7 @@ glabel menu_levelselect_func_2C
 /* 06D8 */ lw     $t9, GOT_text($gp)
 /* 06DC */ addiu  $a0, $zero, 0x21
 /* 06E0 */ or     $a1, $zero, $zero
-/* 06E4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 06E4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 06E8 */ jalr   $t9
 /* 06EC */ or     $a2, $zero, $zero
 /* 06F0 */ b      .LB44
@@ -531,7 +532,7 @@ glabel menu_levelselect_func_2C
 /* 06F8 */ lw     $t9, GOT_text($gp)
 /* 06FC */ addiu  $a0, $zero, 0x2A
 /* 0700 */ or     $a1, $zero, $zero
-/* 0704 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0704 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0708 */ jalr   $t9
 /* 070C */ or     $a2, $zero, $zero
 /* 0710 */ b      .LB44
@@ -540,7 +541,7 @@ glabel menu_levelselect_func_2C
 /* 0718 */ lw     $t9, GOT_text($gp)
 /* 071C */ addiu  $a0, $zero, 0x1C
 /* 0720 */ or     $a1, $zero, $zero
-/* 0724 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0724 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0728 */ jalr   $t9
 /* 072C */ addiu  $a2, $zero, 0x1
 /* 0730 */ b      .LB44
@@ -559,7 +560,7 @@ glabel menu_levelselect_func_2C
 /* 0758 */ lw     $t9, GOT_text($gp)
 /* 075C */ addiu  $a0, $zero, 0x2B
 /* 0760 */ or     $a1, $zero, $zero
-/* 0764 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0764 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0768 */ jalr   $t9
 /* 076C */ addiu  $a2, $zero, 0x1
 /* 0770 */ b      .LB44
@@ -573,7 +574,7 @@ glabel menu_levelselect_func_2C
 /* 0788 */ lw     $t9, GOT_text($gp)
 /* 078C */ addiu  $a0, $zero, 0x2C
 /* 0790 */ or     $a1, $zero, $zero
-/* 0794 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 0794 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0798 */ jalr   $t9
 /* 079C */ or     $a2, $zero, $zero
 /* 07A0 */ b      .LB28
@@ -582,7 +583,7 @@ glabel menu_levelselect_func_2C
 /* 07A8 */ lw     $t9, GOT_text($gp)
 /* 07AC */ addiu  $a0, $zero, 0x17
 /* 07B0 */ or     $a1, $zero, $zero
-/* 07B4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 07B4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 07B8 */ jalr   $t9
 /* 07BC */ or     $a2, $zero, $zero
 /* 07C0 */ b      .LB44
@@ -591,7 +592,7 @@ glabel menu_levelselect_func_2C
 /* 07C8 */ lw     $t9, GOT_text($gp)
 /* 07CC */ addiu  $a0, $zero, 0x15
 /* 07D0 */ or     $a1, $zero, $zero
-/* 07D4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 07D4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 07D8 */ jalr   $t9
 /* 07DC */ addiu  $a2, $zero, 0x1
 /* 07E0 */ b      .LB44
@@ -600,7 +601,7 @@ glabel menu_levelselect_func_2C
 /* 07E8 */ lw     $t9, GOT_text($gp)
 /* 07EC */ addiu  $a0, $zero, 0x4
 /* 07F0 */ or     $a1, $zero, $zero
-/* 07F4 */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 07F4 */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 07F8 */ jalr   $t9
 /* 07FC */ addiu  $a2, $zero, 0x1
 /* 0800 */ b      .LB44
@@ -632,7 +633,7 @@ glabel menu_levelselect_func_2C
 /* 0860 */ lw     $t9, GOT_text($gp)
 /* 0864 */ addiu  $a0, $zero, 0x24
 /* 0868 */ addiu  $a1, $zero, 0x5
-/* 086C */ addiu  $t9, $t9, %lo(menu_levelselect_func_B58)
+/* 086C */ addiu  $t9, $t9, %lo(menuLevelselectStart)
 /* 0870 */ jalr   $t9
 /* 0874 */ addiu  $a2, $zero, 0x1
 /* 0878 */ b      .LB44
@@ -816,7 +817,7 @@ glabel menu_levelselect_func_2C
 /* 0B20 */ lw     $at, GOT_data($gp)
 /* 0B24 */ sw     $zero, %lo(data_D48)($at)
 .LB28:
-/* 0B28 */ lw     $t9, GOT_func_8000EF18($gp)
+/* 0B28 */ lw     $t9, GOT_fontDrawWindow($gp)
 /* 0B2C */ lw     $a0, 0x30($sp)
 /* 0B30 */ or     $a1, $zero, $zero
 /* 0B34 */ or     $a2, $zero, $zero
@@ -830,7 +831,8 @@ glabel menu_levelselect_func_2C
 /* 0B50 */ jr     $ra
 /* 0B54 */ addiu  $sp, $sp, 0x30
 
-glabel menu_levelselect_func_B58
+# Makes a new game and starts at a place.
+glabel menuLevelselectStart
 /* 0B58 */ lui    $gp, 0x0
 /* 0B5C */ ori    $gp, $gp, 0x0
 /* 0B60 */ nop
@@ -863,7 +865,7 @@ glabel menu_levelselect_func_B58
 /* 0BCC */ lw     $gp, 0x20($sp)
 /* 0BD0 */ lw     $a0, 0x28($sp)
 /* 0BD4 */ lw     $a1, 0x2C($sp)
-/* 0BD8 */ lw     $t9, GOT_func_800141A4($gp)
+/* 0BD8 */ lw     $t9, GOT_mainStartMap($gp)
 /* 0BDC */ lw     $a2, 0x30($sp)
 /* 0BE0 */ addiu  $a3, $zero, 0x1
 /* 0BE4 */ jalr   $t9

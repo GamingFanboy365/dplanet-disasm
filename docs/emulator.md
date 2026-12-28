@@ -22,7 +22,7 @@ crashes, hangs or stays blank. Both use `tools/emulator.py`
 `build/dino.z64` and the original dump show a black screen in an emulator.
 This is not a fault of the build.
 
-`func_800145AC` in the core reads four bytes at `0xBC000000`, on the cartridge
+`mainCheckDevCart` in the core reads four bytes at `0xBC000000`, on the cartridge
 bus but outside the game's ROM. If they are not `LSFS` or `MPFS`, it clears the
 first 4 MB of RAM, itself included. Two DLLs contain the same check: 3
 (`animseq`) and 210 (`Sabre`). It is probably there so that the game only runs

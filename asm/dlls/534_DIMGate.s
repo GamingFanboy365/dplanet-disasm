@@ -15,13 +15,13 @@ dll_export DIMGate_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
-got_import func_80023D30, 0x14
-got_import func_8001621C, 0x18
+got_import objGetPlayer, 0x10
+got_import objSetAnim, 0x14
+got_import vec3fDistance, 0x18
 got_import D_8008C958, 0x1C
-got_import func_80024108, 0x20
+got_import objAdvanceAnim, 0x20
 got_import func_800269CC, 0x24
-got_import func_80035000, 0x28
+got_import objDrawModel, 0x28
 dll_gp_relocs
     .word DIMGate_setup
     .word DIMGate_control
@@ -69,7 +69,7 @@ glabel DIMGate_control
 /* 0068 */ or     $s0, $a0, $zero
 /* 006C */ sw     $ra, 0x1C($sp)
 /* 0070 */ sw     $gp, 0x18($sp)
-/* 0074 */ lw     $t9, GOT_func_80023914($gp)
+/* 0074 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0078 */ jalr   $t9
 /* 007C */ nop
 /* 0080 */ sw     $v0, 0x20($sp)
@@ -87,14 +87,14 @@ glabel DIMGate_control
 /* 00B0 */ or     $a0, $s0, $zero
 /* 00B4 */ beq    $t8, $at, .LD4
 /* 00B8 */ nop
-/* 00BC */ lw     $t9, GOT_func_80023D30($gp)
+/* 00BC */ lw     $t9, GOT_objSetAnim($gp)
 /* 00C0 */ addiu  $a1, $zero, 0x2
 /* 00C4 */ addiu  $a2, $zero, 0x0
 /* 00C8 */ jalr   $t9
 /* 00CC */ or     $a3, $zero, $zero
 /* 00D0 */ lw     $gp, 0x18($sp)
 .LD4:
-/* 00D4 */ lw     $t9, GOT_func_8001621C($gp)
+/* 00D4 */ lw     $t9, GOT_vec3fDistance($gp)
 /* 00D8 */ lw     $a1, 0x20($sp)
 /* 00DC */ addiu  $a0, $s0, 0x18
 /* 00E0 */ jalr   $t9
@@ -108,7 +108,7 @@ glabel DIMGate_control
 /* 0100 */ or     $a0, $s0, $zero
 /* 0104 */ bc1fl  .L12C
 /* 0108 */ c.lt.s $f2, $f0
-/* 010C */ lw     $t9, GOT_func_80024108($gp)
+/* 010C */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0110 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0114 */ or     $a3, $zero, $zero
 /* 0118 */ jalr   $t9
@@ -122,7 +122,7 @@ glabel DIMGate_control
 /* 0134 */ or     $a0, $s0, $zero
 /* 0138 */ bc1fl  .L15C
 /* 013C */ lui    $at, 0x3F00
-/* 0140 */ lw     $t9, GOT_func_80024108($gp)
+/* 0140 */ lw     $t9, GOT_objAdvanceAnim($gp)
 /* 0144 */ lw     $a2, GOT_D_8008C958($gp)
 /* 0148 */ or     $a3, $zero, $zero
 /* 014C */ jalr   $t9
@@ -188,7 +188,7 @@ glabel DIMGate_print
 /* 0210 */ lui    $at, 0x3F80
 /* 0214 */ beql   $t6, $zero, .L238
 /* 0218 */ lw     $ra, 0x24($sp)
-/* 021C */ lw     $t9, GOT_func_80035000($gp)
+/* 021C */ lw     $t9, GOT_objDrawModel($gp)
 /* 0220 */ mtc1   $at, $f18
 /* 0224 */ sw     $t7, 0x10($sp)
 /* 0228 */ jalr   $t9

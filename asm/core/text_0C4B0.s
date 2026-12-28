@@ -6,7 +6,8 @@
 
 .section .text, "ax"
 
-glabel func_8000B8B0
+/* Sets start, length in bits and position of a bit stream. */
+glabel bitStreamInit
     /* C4B0 8000B8B0 000670C3 */  sra        $t6, $a2, 3
     /* C4B4 8000B8B4 30CF0007 */  andi       $t7, $a2, 0x7
     /* C4B8 8000B8B8 11E00003 */  beqz       $t7, .L8000B8C8
@@ -21,9 +22,10 @@ glabel func_8000B8B0
     /* C4D8 8000B8D8 00801025 */  or         $v0, $a0, $zero
     /* C4DC 8000B8DC 03E00008 */  jr         $ra
     /* C4E0 8000B8E0 00000000 */   nop
-endlabel func_8000B8B0
+endlabel bitStreamInit
 
-glabel func_8000B8E4
+/* Reads up to 32 bits from a bit stream. */
+glabel bitStreamRead
     /* C4E4 8000B8E4 AFA50004 */  sw         $a1, 0x4($sp)
     /* C4E8 8000B8E8 30AE00FF */  andi       $t6, $a1, 0xFF
     /* C4EC 8000B8EC 01C02825 */  or         $a1, $t6, $zero
@@ -62,9 +64,10 @@ glabel func_8000B8E4
   .L8000B968:
     /* C568 8000B968 03E00008 */  jr         $ra
     /* C56C 8000B96C 00000000 */   nop
-endlabel func_8000B8E4
+endlabel bitStreamRead
 
-glabel func_8000B970
+/* Writes up to 32 bits to a bit stream. */
+glabel bitStreamWrite
     /* C570 8000B970 27BDFFF8 */  addiu      $sp, $sp, -0x8
     /* C574 8000B974 AFB00004 */  sw         $s0, 0x4($sp)
     /* C578 8000B978 AFA60010 */  sw         $a2, 0x10($sp)
@@ -113,22 +116,23 @@ glabel func_8000B970
   .L8000BA18:
     /* C618 8000BA18 03E00008 */  jr         $ra
     /* C61C 8000BA1C 27BD0008 */   addiu     $sp, $sp, 0x8
-endlabel func_8000B970
+endlabel bitStreamWrite
 
-glabel func_8000BA20
+/* Goes to the end of a bit stream and writes. */
+glabel bitStreamAppend
     /* C620 8000BA20 27BDFFE8 */  addiu      $sp, $sp, -0x18
     /* C624 8000BA24 AFA60020 */  sw         $a2, 0x20($sp)
     /* C628 8000BA28 30CE00FF */  andi       $t6, $a2, 0xFF
     /* C62C 8000BA2C 01C03025 */  or         $a2, $t6, $zero
     /* C630 8000BA30 AFBF0014 */  sw         $ra, 0x14($sp)
     /* C634 8000BA34 8C820008 */  lw         $v0, 0x8($a0)
-    /* C638 8000BA38 0C002E5C */  jal        func_8000B970
+    /* C638 8000BA38 0C002E5C */  jal        bitStreamWrite
     /* C63C 8000BA3C AC820010 */   sw        $v0, 0x10($a0)
     /* C640 8000BA40 8FBF0014 */  lw         $ra, 0x14($sp)
     /* C644 8000BA44 27BD0018 */  addiu      $sp, $sp, 0x18
     /* C648 8000BA48 03E00008 */  jr         $ra
     /* C64C 8000BA4C 00000000 */   nop
-endlabel func_8000BA20
+endlabel bitStreamAppend
 
 glabel func_8000BA50
     /* C650 8000BA50 AC850010 */  sw         $a1, 0x10($a0)

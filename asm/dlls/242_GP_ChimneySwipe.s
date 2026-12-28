@@ -15,21 +15,21 @@ dll_export GP_ChimneySwipe_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80014670, 0x14
-got_import func_8000FB1C, 0x18
+got_import bitTableGet, 0x10
+got_import bitTableSet, 0x14
+got_import timerIsFinished, 0x18
 got_import gDLL_baddiecontrol, 0x1C
-got_import func_80023D30, 0x20
+got_import objSetAnim, 0x20
 got_import bzero, 0x24
 got_import func_800267A4, 0x28
-got_import func_80031980, 0x2C
+got_import objPopMessage, 0x2C
 got_import D_8008C958, 0x30
 got_import gDLL_objfsa, 0x34
-got_import func_80035000, 0x38
-got_import func_80031080, 0x3C
-got_import func_80022338, 0x40
-got_import func_80023914, 0x44
-got_import func_8003168C, 0x48
+got_import objDrawModel, 0x38
+got_import objRemoveFromGroup, 0x3C
+got_import objDelete, 0x40
+got_import objGetPlayer, 0x44
+got_import objSendMessage, 0x48
 dll_gp_relocs
     .word GP_ChimneySwipe_func_0
     .word GP_ChimneySwipe_ctor
@@ -97,7 +97,7 @@ glabel GP_ChimneySwipe_func_80
 /* 00A8 */ sw     $a0, 0x28($sp)
 /* 00AC */ sw     $a2, 0x30($sp)
 /* 00B0 */ lw     $v0, 0xB8($a1)
-/* 00B4 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00B4 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00B8 */ addiu  $a0, $zero, 0x8F6
 /* 00BC */ lw     $t0, 0x3F4($v0)
 /* 00C0 */ sw     $a3, 0x30($sp)
@@ -107,7 +107,7 @@ glabel GP_ChimneySwipe_func_80
 /* 00D0 */ lw     $a3, 0x30($sp)
 /* 00D4 */ beqz   $v0, .L100
 /* 00D8 */ lw     $t0, 0x20($sp)
-/* 00DC */ lw     $t9, GOT_func_80014670($gp)
+/* 00DC */ lw     $t9, GOT_bitTableSet($gp)
 /* 00E0 */ addiu  $a0, $zero, 0x8F6
 /* 00E4 */ or     $a1, $zero, $zero
 /* 00E8 */ sw     $a3, 0x30($sp)
@@ -149,7 +149,7 @@ glabel GP_ChimneySwipe_func_80
 /* 0164 */ b      .L1A0
 /* 0168 */ or     $v0, $zero, $zero
 .L16C:
-/* 016C */ lw     $t9, GOT_func_8000FB1C($gp)
+/* 016C */ lw     $t9, GOT_timerIsFinished($gp)
 /* 0170 */ sw     $t0, 0x20($sp)
 /* 0174 */ jalr   $t9
 /* 0178 */ nop
@@ -216,7 +216,7 @@ glabel GP_ChimneySwipe_setup
 /* 024C */ or     $a3, $zero, $zero
 /* 0250 */ addiu  $t3, $t3, %lo(GP_ChimneySwipe_func_80)
 /* 0254 */ sw     $t3, 0xBC($s1)
-/* 0258 */ lw     $t9, GOT_func_80023D30($gp)
+/* 0258 */ lw     $t9, GOT_objSetAnim($gp)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ lw     $gp, 0x30($sp)
@@ -275,7 +275,7 @@ glabel GP_ChimneySwipe_func_2EC
 /* 0330 */ sw     $s3, 0x20($sp)
 /* 0334 */ sw     $s2, 0x1C($sp)
 /* 0338 */ sw     $s1, 0x18($sp)
-/* 033C */ lw     $t9, GOT_func_80031980($gp)
+/* 033C */ lw     $t9, GOT_objPopMessage($gp)
 /* 0340 */ sw     $zero, 0x44($sp)
 /* 0344 */ or     $a0, $s5, $zero
 /* 0348 */ or     $a1, $s6, $zero
@@ -306,7 +306,7 @@ glabel GP_ChimneySwipe_func_2EC
 /* 03A4 */ sb     $s4, 0x3($s0)
 /* 03A8 */ sb     $zero, 0x3($s0)
 .L3AC:
-/* 03AC */ lw     $t9, GOT_func_80031980($gp)
+/* 03AC */ lw     $t9, GOT_objPopMessage($gp)
 /* 03B0 */ or     $a1, $s6, $zero
 /* 03B4 */ or     $a2, $s7, $zero
 /* 03B8 */ jalr   $t9
@@ -449,7 +449,7 @@ glabel GP_ChimneySwipe_print
 /* 05A8 */ lui    $at, 0x3F80
 /* 05AC */ bnel   $t7, $zero, .L5D0
 /* 05B0 */ lw     $ra, 0x24($sp)
-/* 05B4 */ lw     $t9, GOT_func_80035000($gp)
+/* 05B4 */ lw     $t9, GOT_objDrawModel($gp)
 /* 05B8 */ mtc1   $at, $f18
 /* 05BC */ sw     $t8, 0x10($sp)
 /* 05C0 */ jalr   $t9
@@ -471,7 +471,7 @@ glabel GP_ChimneySwipe_free
 /* 05F0 */ sw     $gp, 0x18($sp)
 /* 05F4 */ sw     $a1, 0x2C($sp)
 /* 05F8 */ or     $a3, $a0, $zero
-/* 05FC */ lw     $t9, GOT_func_80031080($gp)
+/* 05FC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 0600 */ lw     $t6, 0xB8($a3)
 /* 0604 */ sw     $a3, 0x28($sp)
 /* 0608 */ or     $a0, $a3, $zero
@@ -483,7 +483,7 @@ glabel GP_ChimneySwipe_free
 /* 0620 */ lw     $a0, 0xC8($a3)
 /* 0624 */ beqz   $a0, .L648
 /* 0628 */ nop
-/* 062C */ lw     $t9, GOT_func_80022338($gp)
+/* 062C */ lw     $t9, GOT_objDelete($gp)
 /* 0630 */ sw     $a3, 0x28($sp)
 /* 0634 */ jalr   $t9
 /* 0638 */ nop
@@ -536,12 +536,12 @@ glabel GP_ChimneySwipe_func_6A4
 /* 06D0 */ lw     $t7, 0x3F4($v0)
 /* 06D4 */ sw     $t7, 0x20($sp)
 /* 06D8 */ sb     $zero, 0x341($a1)
-/* 06DC */ lw     $t9, GOT_func_800147EC($gp)
+/* 06DC */ lw     $t9, GOT_bitTableGet($gp)
 /* 06E0 */ jalr   $t9
 /* 06E4 */ nop
 /* 06E8 */ beqz   $v0, .L708
 /* 06EC */ lw     $gp, 0x18($sp)
-/* 06F0 */ lw     $t9, GOT_func_80014670($gp)
+/* 06F0 */ lw     $t9, GOT_bitTableSet($gp)
 /* 06F4 */ addiu  $a0, $zero, 0x7EB
 /* 06F8 */ addiu  $a1, $zero, 0x1
 /* 06FC */ jalr   $t9
@@ -553,13 +553,13 @@ glabel GP_ChimneySwipe_func_6A4
 /* 0710 */ lbu    $t9, 0x3($t8)
 /* 0714 */ bnel   $t9, $at, .L750
 /* 0718 */ or     $v0, $zero, $zero
-/* 071C */ lw     $t9, GOT_func_80023914($gp)
+/* 071C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0720 */ jalr   $t9
 /* 0724 */ nop
 /* 0728 */ lw     $gp, 0x18($sp)
 /* 072C */ lui    $a1, 0x6
 /* 0730 */ ori    $a1, $a1, 0x4
-/* 0734 */ lw     $t9, GOT_func_8003168C($gp)
+/* 0734 */ lw     $t9, GOT_objSendMessage($gp)
 /* 0738 */ or     $a0, $v0, $zero
 /* 073C */ lw     $a2, 0x28($sp)
 /* 0740 */ jalr   $t9

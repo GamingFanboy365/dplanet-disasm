@@ -15,15 +15,15 @@ dll_export CCguardgiving_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80031238, 0x14
-got_import func_80023BF8, 0x18
+got_import bitTableGet, 0x10
+got_import objFindNearestInGroup, 0x14
+got_import objSetTargetArea, 0x18
 got_import gDLL_animseq, 0x1C
-got_import func_80032538, 0x20
+got_import objIsActivated, 0x20
 got_import gDLL_hud, 0x24
-got_import func_80014670, 0x28
-got_import func_80023914, 0x2C
-got_import func_80036438, 0x30
+got_import bitTableSet, 0x28
+got_import objGetPlayer, 0x2C
+got_import objUpdateDefPoints, 0x30
 dll_gp_relocs
     .word CCguardgiving_setup
     .word CCguardgiving_control
@@ -58,7 +58,7 @@ glabel CCguardgiving_setup
 /* 0040 */ lw     $v1, 0xB8($a1)
 /* 0044 */ addiu  $a0, $zero, 0x82F
 /* 0048 */ sw     $zero, 0x4($v1)
-/* 004C */ lw     $t9, GOT_func_800147EC($gp)
+/* 004C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0050 */ sw     $v1, 0x24($sp)
 /* 0054 */ jalr   $t9
 /* 0058 */ nop
@@ -71,7 +71,7 @@ glabel CCguardgiving_setup
 /* 0074 */ b      .LB8
 /* 0078 */ sb     $t7, 0x1($v1)
 .L7C:
-/* 007C */ lw     $t9, GOT_func_800147EC($gp)
+/* 007C */ lw     $t9, GOT_bitTableGet($gp)
 /* 0080 */ addiu  $a0, $zero, 0x88
 /* 0084 */ sw     $v1, 0x24($sp)
 /* 0088 */ jalr   $t9
@@ -113,7 +113,7 @@ glabel CCguardgiving_control
 /* 0104 */ lw     $v0, 0x4($s1)
 /* 0108 */ bnel   $v0, $zero, .L160
 /* 010C */ lwc1   $f6, 0xC($v0)
-/* 0110 */ lw     $t9, GOT_func_80031238($gp)
+/* 0110 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0114 */ addiu  $a0, $zero, 0x4
 /* 0118 */ or     $a1, $s0, $zero
 /* 011C */ jalr   $t9
@@ -121,7 +121,7 @@ glabel CCguardgiving_control
 /* 0124 */ lw     $gp, 0x28($sp)
 /* 0128 */ beqz   $v0, .L658
 /* 012C */ sw     $v0, 0x4($s1)
-/* 0130 */ lw     $t9, GOT_func_80023BF8($gp)
+/* 0130 */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 0134 */ addiu  $t6, $zero, 0x2
 /* 0138 */ sw     $t6, 0x14($sp)
 /* 013C */ or     $a0, $s0, $zero
@@ -191,7 +191,7 @@ glabel CCguardgiving_control
 /* 0234 */ jr     $t3
 /* 0238 */ nop
 .L23C:
-/* 023C */ lw     $t9, GOT_func_80032538($gp)
+/* 023C */ lw     $t9, GOT_objIsActivated($gp)
 /* 0240 */ or     $a0, $s0, $zero
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
@@ -228,7 +228,7 @@ glabel CCguardgiving_control
 /* 02BC */ lw     $gp, 0x28($sp)
 /* 02C0 */ addiu  $t1, $zero, 0x1
 /* 02C4 */ sb     $t1, 0x0($s1)
-/* 02C8 */ lw     $t9, GOT_func_80023BF8($gp)
+/* 02C8 */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 02CC */ addiu  $t2, $zero, 0x3
 /* 02D0 */ sw     $t2, 0x14($sp)
 /* 02D4 */ sw     $zero, 0x10($sp)
@@ -261,7 +261,7 @@ glabel CCguardgiving_control
 /* 033C */ lw     $gp, 0x28($sp)
 /* 0340 */ addiu  $t7, $zero, 0x2
 /* 0344 */ sb     $t7, 0x0($s1)
-/* 0348 */ lw     $t9, GOT_func_80023BF8($gp)
+/* 0348 */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 034C */ addiu  $t8, $zero, 0x2
 /* 0350 */ sw     $t8, 0x14($sp)
 /* 0354 */ sw     $zero, 0x10($sp)
@@ -273,7 +273,7 @@ glabel CCguardgiving_control
 /* 036C */ lw     $gp, 0x28($sp)
 /* 0370 */ addiu  $a0, $zero, 0x88
 /* 0374 */ addiu  $a1, $zero, 0x1
-/* 0378 */ lw     $t9, GOT_func_80014670($gp)
+/* 0378 */ lw     $t9, GOT_bitTableSet($gp)
 /* 037C */ jalr   $t9
 /* 0380 */ nop
 /* 0384 */ b      .L658
@@ -310,7 +310,7 @@ glabel CCguardgiving_control
 /* 03F8 */ beq    $v0, $at, .L658
 /* 03FC */ lw     $gp, 0x28($sp)
 /* 0400 */ sb     $zero, 0x0($s1)
-/* 0404 */ lw     $t9, GOT_func_80023BF8($gp)
+/* 0404 */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 0408 */ addiu  $t6, $zero, 0x2
 /* 040C */ sw     $t6, 0x14($sp)
 /* 0410 */ sw     $zero, 0x10($sp)
@@ -322,7 +322,7 @@ glabel CCguardgiving_control
 /* 0428 */ b      .L658
 /* 042C */ lw     $gp, 0x28($sp)
 .L430:
-/* 0430 */ lw     $t9, GOT_func_80032538($gp)
+/* 0430 */ lw     $t9, GOT_objIsActivated($gp)
 /* 0434 */ or     $a0, $s0, $zero
 /* 0438 */ jalr   $t9
 /* 043C */ nop
@@ -351,7 +351,7 @@ glabel CCguardgiving_control
 /* 0494 */ lw     $gp, 0x28($sp)
 /* 0498 */ addiu  $t2, $zero, 0x3
 /* 049C */ sb     $t2, 0x0($s1)
-/* 04A0 */ lw     $t9, GOT_func_80023BF8($gp)
+/* 04A0 */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 04A4 */ addiu  $t3, $zero, 0x3
 /* 04A8 */ sw     $t3, 0x14($sp)
 /* 04AC */ sw     $zero, 0x10($sp)
@@ -372,7 +372,7 @@ glabel CCguardgiving_control
 /* 04E4 */ nop
 /* 04E8 */ beqz   $v0, .L5C0
 /* 04EC */ lw     $gp, 0x28($sp)
-/* 04F0 */ lw     $t9, GOT_func_80023914($gp)
+/* 04F0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 04F4 */ jalr   $t9
 /* 04F8 */ nop
 /* 04FC */ sw     $v0, 0x38($sp)
@@ -407,7 +407,7 @@ glabel CCguardgiving_control
 /* 0570 */ lw     $gp, 0x28($sp)
 /* 0574 */ addiu  $t3, $zero, 0x4
 /* 0578 */ sb     $t3, 0x0($s1)
-/* 057C */ lw     $t9, GOT_func_80023BF8($gp)
+/* 057C */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 0580 */ addiu  $t4, $zero, 0x2
 /* 0584 */ sw     $t4, 0x14($sp)
 /* 0588 */ sw     $zero, 0x10($sp)
@@ -419,7 +419,7 @@ glabel CCguardgiving_control
 /* 05A0 */ lw     $gp, 0x28($sp)
 /* 05A4 */ addiu  $a0, $zero, 0x82F
 /* 05A8 */ addiu  $a1, $zero, 0x1
-/* 05AC */ lw     $t9, GOT_func_80014670($gp)
+/* 05AC */ lw     $t9, GOT_bitTableSet($gp)
 /* 05B0 */ jalr   $t9
 /* 05B4 */ nop
 /* 05B8 */ b      .L658
@@ -436,7 +436,7 @@ glabel CCguardgiving_control
 /* 05E0 */ lw     $gp, 0x28($sp)
 /* 05E4 */ addiu  $t7, $zero, 0x2
 /* 05E8 */ sb     $t7, 0x0($s1)
-/* 05EC */ lw     $t9, GOT_func_80023BF8($gp)
+/* 05EC */ lw     $t9, GOT_objSetTargetArea($gp)
 /* 05F0 */ addiu  $t8, $zero, 0x2
 /* 05F4 */ sw     $t8, 0x14($sp)
 /* 05F8 */ sw     $zero, 0x10($sp)
@@ -448,7 +448,7 @@ glabel CCguardgiving_control
 /* 0610 */ b      .L658
 /* 0614 */ lw     $gp, 0x28($sp)
 .L618:
-/* 0618 */ lw     $t9, GOT_func_80032538($gp)
+/* 0618 */ lw     $t9, GOT_objIsActivated($gp)
 /* 061C */ or     $a0, $s0, $zero
 /* 0620 */ jalr   $t9
 /* 0624 */ nop
@@ -488,7 +488,7 @@ glabel CCguardgiving_update
 /* 0698 */ lw     $t9, 0x74($a0)
 /* 069C */ beql   $t9, $zero, .L6B8
 /* 06A0 */ lw     $ra, 0x1C($sp)
-/* 06A4 */ lw     $t9, GOT_func_80036438($gp)
+/* 06A4 */ lw     $t9, GOT_objUpdateDefPoints($gp)
 /* 06A8 */ jalr   $t9
 /* 06AC */ nop
 /* 06B0 */ lw     $gp, 0x18($sp)

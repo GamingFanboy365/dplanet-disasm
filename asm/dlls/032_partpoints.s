@@ -1,53 +1,53 @@
-# DLL 32 (id 0x20): scaledump (prints float arrays as C source ("static float scal[]={"); a developer tool)
+# DLL 32 (id 0x20): partpoints (particle effects around enemies; also holds unused strings that would dump float arrays as C source)
 # text 0x1E30, rodata 0x60, data 0x1870, bss 0x20
 .include "dll.inc"
 
 dll_header 6, 1, 1
-dll_ctor   scaledump_ctor
-dll_dtor   scaledump_dtor
-dll_export scaledump_func_2C8  # 0
-dll_export scaledump_func_2D0  # 1
-dll_export scaledump_func_2DC  # 2
-dll_export scaledump_func_4B0  # 3
-dll_export scaledump_func_92C  # 4
-dll_export scaledump_func_1314  # 5
+dll_ctor   partpoints_ctor
+dll_dtor   partpoints_dtor
+dll_export partpoints_func_2C8  # 0
+dll_export partpoints_func_2D0  # 1
+dll_export partpointsPartfxAtJoints  # 2
+dll_export partpointsPartfxAtHeight  # 3
+dll_export partpointsDrawJointSheets  # 4
+dll_export partpointsPartfxOnParts  # 5
 dll_header_end
 
 dll_got
 got_import func_8003CD7C, 0x10
 got_import mmAlloc, 0x14
 got_import mmFree, 0x18
-got_import func_8003DA40, 0x1C
+got_import texFree, 0x1C
 got_import D_80092A70, 0x20
 got_import mtxfTransformPoint, 0x24
 got_import D_80092A74, 0x28
 got_import gDLL_partfx, 0x2C
 got_import mathRnd, 0x30
-got_import func_800147EC, 0x34
-got_import func_80014670, 0x38
+got_import bitTableGet, 0x34
+got_import bitTableSet, 0x38
 got_import D_8008C950, 0x3C
 got_import D_8008C958, 0x40
 got_import gDLL_amsfx, 0x44
-got_import func_80041328, 0x48
-got_import func_8003E18C, 0x4C
-got_import func_800032C4, 0x50
-got_import func_80041210, 0x54
-got_import func_80041480, 0x58
-got_import func_80041040, 0x5C
-got_import func_80041118, 0x60
-got_import func_800418E8, 0x64
-got_import func_80023914, 0x68
-got_import func_80003800, 0x6C
+got_import dlSetPrimColour, 0x48
+got_import texSetup, 0x4C
+got_import camPushTransform, 0x50
+got_import dlSetGeometryMode, 0x54
+got_import dlSetEnvColour, 0x58
+got_import dlSetCombine, 0x5C
+got_import dlSetOtherMode, 0x60
+got_import dlTriangles, 0x64
+got_import objGetPlayer, 0x68
+got_import camGetView, 0x6C
 got_import sqrtf, 0x70
 got_import vec3fRotate, 0x74
 dll_gp_relocs
-    .word scaledump_ctor
-    .word scaledump_dtor
-    .word scaledump_func_2DC
-    .word scaledump_func_4B0
-    .word scaledump_func_92C
-    .word scaledump_func_1314
-    .word scaledump_func_1D3C
+    .word partpoints_ctor
+    .word partpoints_dtor
+    .word partpointsPartfxAtJoints
+    .word partpointsPartfxAtHeight
+    .word partpointsDrawJointSheets
+    .word partpointsPartfxOnParts
+    .word partpointsIsFacing
 dll_data_relocs
     .word data_C30
     .word data_C34
@@ -157,7 +157,7 @@ dll_got_end
 
 dll_text
 
-glabel scaledump_ctor
+glabel partpoints_ctor
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -295,7 +295,7 @@ glabel scaledump_ctor
 /* 0210 */ jr     $ra
 /* 0214 */ nop
 
-glabel scaledump_dtor
+glabel partpoints_dtor
 /* 0218 */ lui    $gp, 0x0
 /* 021C */ ori    $gp, $gp, 0x0
 /* 0220 */ nop
@@ -325,7 +325,7 @@ glabel scaledump_dtor
 /* 0278 */ lw     $a0, %lo(data_1828)($a0)
 /* 027C */ beqz   $a0, .L294
 /* 0280 */ nop
-/* 0284 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 0284 */ lw     $t9, GOT_texFree($gp)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x20($sp)
@@ -334,7 +334,7 @@ glabel scaledump_dtor
 /* 0298 */ lw     $a0, %lo(data_182C)($a0)
 /* 029C */ beql   $a0, $zero, .L2B8
 /* 02A0 */ lw     $ra, 0x24($sp)
-/* 02A4 */ lw     $t9, GOT_func_8003DA40($gp)
+/* 02A4 */ lw     $t9, GOT_texFree($gp)
 /* 02A8 */ jalr   $t9
 /* 02AC */ nop
 /* 02B0 */ lw     $gp, 0x20($sp)
@@ -346,18 +346,19 @@ glabel scaledump_dtor
 /* 02C4 */ addiu  $sp, $sp, 0x28
 
 # export 0
-glabel scaledump_func_2C8
+glabel partpoints_func_2C8
 /* 02C8 */ jr     $ra
 /* 02CC */ nop
 
 # export 1
-glabel scaledump_func_2D0
+glabel partpoints_func_2D0
 /* 02D0 */ sw     $a0, 0x0($sp)
 /* 02D4 */ jr     $ra
 /* 02D8 */ nop
 
+# Starts a particle effect at each joint of an object.
 # export 2
-glabel scaledump_func_2DC
+glabel partpointsPartfxAtJoints
 /* 02DC */ lui    $gp, 0x0
 /* 02E0 */ ori    $gp, $gp, 0x0
 /* 02E4 */ nop
@@ -478,8 +479,9 @@ glabel scaledump_func_2DC
 /* 04A8 */ jr     $ra
 /* 04AC */ addiu  $sp, $sp, 0x88
 
+# Starts particles at points of a model above, below or near a height.
 # export 3
-glabel scaledump_func_4B0
+glabel partpointsPartfxAtHeight
 /* 04B0 */ lui    $gp, 0x0
 /* 04B4 */ ori    $gp, $gp, 0x0
 /* 04B8 */ nop
@@ -779,8 +781,9 @@ glabel scaledump_func_4B0
 /* 0924 */ jr     $ra
 /* 0928 */ addiu  $sp, $sp, 0xC0
 
+# Draws scrolling textured squares around the joints of an object.
 # export 4
-glabel scaledump_func_92C
+glabel partpointsDrawJointSheets
 /* 092C */ lui    $gp, 0x0
 /* 0930 */ ori    $gp, $gp, 0x0
 /* 0934 */ nop
@@ -803,13 +806,13 @@ glabel scaledump_func_92C
 /* 0978 */ sdc1   $f20, 0x20($sp)
 /* 097C */ sw     $a0, 0xD0($sp)
 /* 0980 */ sw     $a1, 0xD4($sp)
-/* 0984 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0984 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0988 */ addiu  $a0, $zero, 0x468
 /* 098C */ jalr   $t9
 /* 0990 */ nop
 /* 0994 */ beqz   $v0, .L9C0
 /* 0998 */ lw     $gp, 0x64($sp)
-/* 099C */ lw     $t9, GOT_func_80014670($gp)
+/* 099C */ lw     $t9, GOT_bitTableSet($gp)
 /* 09A0 */ addiu  $a0, $zero, 0x468
 /* 09A4 */ or     $a1, $zero, $zero
 /* 09A8 */ jalr   $t9
@@ -1228,7 +1231,7 @@ glabel scaledump_func_92C
 /* 0FD8 */ swc1   $f18, 0xC4($sp)
 /* 0FDC */ lwc1   $f8, 0x14($s6)
 /* 0FE0 */ sw     $t9, 0x10($sp)
-/* 0FE4 */ lw     $t9, GOT_func_80041328($gp)
+/* 0FE4 */ lw     $t9, GOT_dlSetPrimColour($gp)
 /* 0FE8 */ addiu  $a3, $zero, 0xFF
 /* 0FEC */ swc1   $f4, 0xBC($sp)
 /* 0FF0 */ jalr   $t9
@@ -1283,7 +1286,7 @@ glabel scaledump_func_92C
 /* 10B4 */ nop
 /* 10B8 */ beqz   $v0, .L10F0
 /* 10BC */ lw     $gp, 0x64($sp)
-/* 10C0 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 10C0 */ lw     $t9, GOT_texSetup($gp)
 /* 10C4 */ lw     $a1, GOT_data($gp)
 /* 10C8 */ lw     $a0, 0xD0($sp)
 /* 10CC */ or     $a2, $zero, $zero
@@ -1296,7 +1299,7 @@ glabel scaledump_func_92C
 /* 10E8 */ b      .L111C
 /* 10EC */ lw     $gp, 0x64($sp)
 .L10F0:
-/* 10F0 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 10F0 */ lw     $t9, GOT_texSetup($gp)
 /* 10F4 */ lw     $a1, GOT_data($gp)
 /* 10F8 */ lw     $a0, 0xD0($sp)
 /* 10FC */ or     $a2, $zero, $zero
@@ -1322,7 +1325,7 @@ glabel scaledump_func_92C
 /* 1148 */ b      .L117C
 /* 114C */ sh     $zero, %lo(data_1848)($at)
 .L1150:
-/* 1150 */ lw     $t9, GOT_func_8003E18C($gp)
+/* 1150 */ lw     $t9, GOT_texSetup($gp)
 /* 1154 */ lw     $a1, GOT_data($gp)
 /* 1158 */ lw     $a0, 0xD0($sp)
 /* 115C */ or     $a2, $zero, $zero
@@ -1334,7 +1337,7 @@ glabel scaledump_func_92C
 /* 1174 */ lw     $a1, %lo(data_1828)($a1)
 /* 1178 */ lw     $gp, 0x64($sp)
 .L117C:
-/* 117C */ lw     $t9, GOT_func_800032C4($gp)
+/* 117C */ lw     $t9, GOT_camPushTransform($gp)
 /* 1180 */ mtc1   $zero, $f6
 /* 1184 */ mfc1   $a3, $f26
 /* 1188 */ lw     $a0, 0xD0($sp)
@@ -1351,13 +1354,13 @@ glabel scaledump_func_92C
 /* 11B4 */ lui    $t6, 0xD900
 /* 11B8 */ sw     $t6, 0x0($v0)
 /* 11BC */ sw     $t8, 0x4($v0)
-/* 11C0 */ lw     $t9, GOT_func_80041210($gp)
+/* 11C0 */ lw     $t9, GOT_dlSetGeometryMode($gp)
 /* 11C4 */ jalr   $t9
 /* 11C8 */ nop
 /* 11CC */ lw     $gp, 0x64($sp)
 /* 11D0 */ addiu  $t1, $zero, 0xFF
 /* 11D4 */ sw     $t1, 0x10($sp)
-/* 11D8 */ lw     $t9, GOT_func_80041480($gp)
+/* 11D8 */ lw     $t9, GOT_dlSetEnvColour($gp)
 /* 11DC */ lw     $a0, 0xD0($sp)
 /* 11E0 */ addiu  $a1, $zero, 0xFF
 /* 11E4 */ addiu  $a2, $zero, 0xFF
@@ -1372,7 +1375,7 @@ glabel scaledump_func_92C
 /* 1208 */ ori    $t5, $t5, 0x1803
 /* 120C */ sw     $t5, 0x0($v0)
 /* 1210 */ sw     $t3, 0x4($v0)
-/* 1214 */ lw     $t9, GOT_func_80041040($gp)
+/* 1214 */ lw     $t9, GOT_dlSetCombine($gp)
 /* 1218 */ jalr   $t9
 /* 121C */ nop
 /* 1220 */ lw     $gp, 0x64($sp)
@@ -1384,7 +1387,7 @@ glabel scaledump_func_92C
 /* 1238 */ ori    $t9, $t9, 0x2C80
 /* 123C */ sw     $t9, 0x0($v0)
 /* 1240 */ sw     $t7, 0x4($v0)
-/* 1244 */ lw     $t9, GOT_func_80041118($gp)
+/* 1244 */ lw     $t9, GOT_dlSetOtherMode($gp)
 /* 1248 */ jalr   $t9
 /* 124C */ nop
 /* 1250 */ lw     $gp, 0x64($sp)
@@ -1407,7 +1410,7 @@ glabel scaledump_func_92C
 /* 1290 */ lw     $t4, 0x0($s1)
 /* 1294 */ addu   $t6, $t4, $s2
 /* 1298 */ sw     $t6, 0x4($v0)
-/* 129C */ lw     $t9, GOT_func_800418E8($gp)
+/* 129C */ lw     $t9, GOT_dlTriangles($gp)
 /* 12A0 */ or     $a1, $s3, $zero
 /* 12A4 */ addiu  $a2, $zero, 0x20
 /* 12A8 */ jalr   $t9
@@ -1438,8 +1441,9 @@ glabel scaledump_func_92C
 /* 130C */ jr     $ra
 /* 1310 */ addiu  $sp, $sp, 0xD0
 
+# Starts particles on some parts of the model.
 # export 5
-glabel scaledump_func_1314
+glabel partpointsPartfxOnParts
 /* 1314 */ lui    $gp, 0x0
 /* 1318 */ ori    $gp, $gp, 0x0
 /* 131C */ nop
@@ -1474,7 +1478,7 @@ glabel scaledump_func_1314
 /* 1390 */ lw     $t9, 0x4($t6)
 /* 1394 */ sw     $t9, 0x4($s4)
 /* 1398 */ lw     $at, 0x8($t6)
-/* 139C */ lw     $t9, GOT_func_80023914($gp)
+/* 139C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 13A0 */ sw     $at, 0x8($s4)
 /* 13A4 */ lw     $at, 0x0($t1)
 /* 13A8 */ sw     $at, 0x0($s0)
@@ -1496,7 +1500,7 @@ glabel scaledump_func_1314
 /* 13E8 */ mtc1   $at, $f24
 /* 13EC */ addu   $t9, $t7, $t6
 /* 13F0 */ lw     $s3, 0x0($t9)
-/* 13F4 */ lw     $t9, GOT_func_80003800($gp)
+/* 13F4 */ lw     $t9, GOT_camGetView($gp)
 /* 13F8 */ sh     $zero, 0xD8($sp)
 /* 13FC */ sh     $zero, 0xDC($sp)
 /* 1400 */ sh     $zero, 0xDA($sp)
@@ -1562,7 +1566,7 @@ glabel scaledump_func_1314
 /* 14E8 */ lw     $t9, GOT_text($gp)
 /* 14EC */ mtc1   $zero, $f22
 /* 14F0 */ addiu  $s6, $sp, 0xD8
-/* 14F4 */ addiu  $t9, $t9, %lo(scaledump_func_1D3C)
+/* 14F4 */ addiu  $t9, $t9, %lo(partpointsIsFacing)
 /* 14F8 */ or     $a0, $s4, $zero
 /* 14FC */ or     $a1, $s0, $zero
 /* 1500 */ jalr   $t9
@@ -2109,7 +2113,8 @@ glabel scaledump_func_1314
 /* 1D34 */ jr     $ra
 /* 1D38 */ addiu  $sp, $sp, 0xF8
 
-glabel scaledump_func_1D3C
+# Compares two directions against a limit angle.
+glabel partpointsIsFacing
 /* 1D3C */ lui    $gp, 0x0
 /* 1D40 */ ori    $gp, $gp, 0x0
 /* 1D44 */ nop

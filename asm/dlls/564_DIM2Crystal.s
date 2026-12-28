@@ -15,24 +15,24 @@ dll_export DIM2Crystal_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_800348A0, 0x10
-got_import gDLL_dll57, 0x14
+got_import objFindTexture, 0x10
+got_import gDLL_flicker, 0x14
 got_import mtxfFromTransform, 0x18
 got_import mtxfTransformPoint, 0x1C
 got_import D_80092A70, 0x20
 got_import D_80092A74, 0x24
-got_import func_80002D14, 0x28
-got_import func_80002E94, 0x2C
-got_import func_8005DD4C, 0x30
-got_import func_800036A4, 0x34
+got_import camProject, 0x28
+got_import camToScreen, 0x2C
+got_import viReadDepth, 0x30
+got_import camGetDirectionFrom, 0x34
 got_import D_8008C950, 0x38
-got_import func_8005DE94, 0x3C
+got_import viIsOnScreen, 0x3C
 got_import gDLL_partfx, 0x40
 got_import mathRnd, 0x44
-got_import func_80023914, 0x48
-got_import func_8001625C, 0x4C
+got_import objGetPlayer, 0x48
+got_import vec3fDistanceSquared, 0x4C
 got_import D_8008C958, 0x50
-got_import func_80035000, 0x54
+got_import objDrawModel, 0x54
 dll_gp_relocs
     .word DIM2Crystal_setup
     .word DIM2Crystal_control
@@ -113,7 +113,7 @@ glabel DIM2Crystal_control
 /* 00E0 */ or     $s0, $a0, $zero
 /* 00E4 */ sw     $ra, 0x2C($sp)
 /* 00E8 */ sw     $gp, 0x28($sp)
-/* 00EC */ lw     $t9, GOT_func_800348A0($gp)
+/* 00EC */ lw     $t9, GOT_objFindTexture($gp)
 /* 00F0 */ sw     $zero, 0xDC($sp)
 /* 00F4 */ sw     $zero, 0xD8($sp)
 /* 00F8 */ sw     $zero, 0xD4($sp)
@@ -128,7 +128,7 @@ glabel DIM2Crystal_control
 /* 011C */ sw     $t6, 0xE0($sp)
 /* 0120 */ beqz   $v0, .L520
 /* 0124 */ lw     $gp, 0x28($sp)
-/* 0128 */ lw     $t9, GOT_gDLL_dll57($gp)
+/* 0128 */ lw     $t9, GOT_gDLL_flicker($gp)
 /* 012C */ addiu  $t7, $sp, 0xCC
 /* 0130 */ addiu  $t8, $sp, 0xC8
 /* 0134 */ lw     $t9, 0x0($t9)
@@ -138,7 +138,7 @@ glabel DIM2Crystal_control
 /* 0144 */ lw     $t0, 0x0($t9)
 /* 0148 */ addiu  $a0, $sp, 0xDC
 /* 014C */ addiu  $a1, $sp, 0xD8
-/* 0150 */ lw     $t9, 0xC($t0)  # gDLL_dll57[2]
+/* 0150 */ lw     $t9, 0xC($t0)  # gDLL_flicker[2]
 /* 0154 */ addiu  $a2, $sp, 0xD4
 /* 0158 */ addiu  $a3, $sp, 0xD0
 /* 015C */ jalr   $t9
@@ -468,7 +468,7 @@ glabel DIM2Crystal_control
 /* 0614 */ lwc1   $f4, 0xC4($sp)
 /* 0618 */ lwc1   $f16, 0xBC($sp)
 /* 061C */ lw     $at, GOT_D_80092A70($gp)
-/* 0620 */ lw     $t9, GOT_func_80002D14($gp)
+/* 0620 */ lw     $t9, GOT_camProject($gp)
 /* 0624 */ lwc1   $f14, 0xC0($sp)
 /* 0628 */ lwc1   $f18, 0x0($at)
 /* 062C */ lw     $at, GOT_D_80092A74($gp)
@@ -488,7 +488,7 @@ glabel DIM2Crystal_control
 /* 0664 */ lw     $gp, 0x28($sp)
 /* 0668 */ addiu  $t6, $sp, 0x64
 /* 066C */ sw     $t6, 0x10($sp)
-/* 0670 */ lw     $t9, GOT_func_80002E94($gp)
+/* 0670 */ lw     $t9, GOT_camToScreen($gp)
 /* 0674 */ lwc1   $f12, 0x58($sp)
 /* 0678 */ lwc1   $f14, 0x54($sp)
 /* 067C */ lw     $a2, 0x50($sp)
@@ -498,14 +498,14 @@ glabel DIM2Crystal_control
 /* 068C */ lw     $gp, 0x28($sp)
 /* 0690 */ lw     $a0, 0x68($sp)
 /* 0694 */ lw     $a1, 0x64($sp)
-/* 0698 */ lw     $t9, GOT_func_8005DD4C($gp)
+/* 0698 */ lw     $t9, GOT_viReadDepth($gp)
 /* 069C */ or     $a2, $s0, $zero
 /* 06A0 */ jalr   $t9
 /* 06A4 */ nop
 /* 06A8 */ lw     $gp, 0x28($sp)
 /* 06AC */ addiu  $t7, $sp, 0x3C
 /* 06B0 */ addiu  $t8, $sp, 0x38
-/* 06B4 */ lw     $t9, GOT_func_800036A4($gp)
+/* 06B4 */ lw     $t9, GOT_camGetDirectionFrom($gp)
 /* 06B8 */ lwc1   $f14, 0xC0($sp)
 /* 06BC */ sw     $v0, 0x5C($sp)
 /* 06C0 */ sw     $t8, 0x14($sp)
@@ -528,7 +528,7 @@ glabel DIM2Crystal_control
 /* 0704 */ addiu  $t9, $sp, 0x50
 /* 0708 */ add.s  $f16, $f10, $f16
 /* 070C */ sw     $t9, 0x14($sp)
-/* 0710 */ lw     $t9, GOT_func_80002D14($gp)
+/* 0710 */ lw     $t9, GOT_camProject($gp)
 /* 0714 */ add.s  $f12, $f12, $f8
 /* 0718 */ mfc1   $a2, $f16
 /* 071C */ addiu  $t0, $sp, 0x54
@@ -539,7 +539,7 @@ glabel DIM2Crystal_control
 /* 0730 */ lw     $gp, 0x28($sp)
 /* 0734 */ addiu  $t1, $sp, 0x60
 /* 0738 */ sw     $t1, 0x14($sp)
-/* 073C */ lw     $t9, GOT_func_80002E94($gp)
+/* 073C */ lw     $t9, GOT_camToScreen($gp)
 /* 0740 */ lwc1   $f12, 0x58($sp)
 /* 0744 */ lwc1   $f14, 0x54($sp)
 /* 0748 */ lw     $a2, 0x50($sp)
@@ -557,7 +557,7 @@ glabel DIM2Crystal_control
 /* 0778 */ b      .L814
 /* 077C */ sb     $t4, 0x14($t2)
 .L780:
-/* 0780 */ lw     $t9, GOT_func_8005DE94($gp)
+/* 0780 */ lw     $t9, GOT_viIsOnScreen($gp)
 /* 0784 */ lw     $a0, 0x68($sp)
 /* 0788 */ lw     $a1, 0x64($sp)
 /* 078C */ jalr   $t9
@@ -596,13 +596,13 @@ glabel DIM2Crystal_control
 /* 080C */ addiu  $t0, $v0, 0x3C
 /* 0810 */ sb     $t0, 0x14($t1)
 .L814:
-/* 0814 */ lw     $t9, GOT_func_80023914($gp)
+/* 0814 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0818 */ jalr   $t9
 /* 081C */ nop
 /* 0820 */ lw     $gp, 0x28($sp)
 /* 0824 */ addiu  $a0, $v0, 0x18
 /* 0828 */ addiu  $a1, $s0, 0x18
-/* 082C */ lw     $t9, GOT_func_8001625C($gp)
+/* 082C */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 0830 */ jalr   $t9
 /* 0834 */ nop
 /* 0838 */ lw     $gp, 0x28($sp)
@@ -668,7 +668,7 @@ glabel DIM2Crystal_print
 /* 090C */ lui    $at, 0x3F80
 /* 0910 */ beql   $t6, $zero, .L934
 /* 0914 */ lw     $ra, 0x24($sp)
-/* 0918 */ lw     $t9, GOT_func_80035000($gp)
+/* 0918 */ lw     $t9, GOT_objDrawModel($gp)
 /* 091C */ mtc1   $at, $f18
 /* 0920 */ sw     $t7, 0x10($sp)
 /* 0924 */ jalr   $t9

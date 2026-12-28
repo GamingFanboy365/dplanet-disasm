@@ -18,24 +18,24 @@ dll_export GroundAnimator_func_E38  # 9
 dll_header_end
 
 dll_got
-got_import func_800147EC, 0x10
-got_import func_80030EF0, 0x14
+got_import bitTableGet, 0x10
+got_import objAddToGroup, 0x14
 got_import dllLoad, 0x18
 got_import dllFree, 0x1C
-got_import func_80023914, 0x20
-got_import func_80016298, 0x24
+got_import objGetPlayer, 0x20
+got_import vec3fDistanceXZ, 0x24
 got_import gDLL_animseq, 0x28
-got_import func_8004454C, 0x2C
-got_import func_8004A528, 0x30
+got_import trackFindBlock, 0x2C
+got_import blockCountVertices, 0x30
 got_import mmAlloc, 0x34
-got_import func_80031238, 0x38
-got_import func_80044BB0, 0x3C
-got_import func_80014670, 0x40
+got_import objFindNearestInGroup, 0x38
+got_import trackGetBlockByIndex, 0x3C
+got_import bitTableSet, 0x40
 got_import gDLL_amsfx, 0x44
 got_import func_8002394C, 0x48
-got_import func_8001625C, 0x4C
+got_import vec3fDistanceSquared, 0x4C
 got_import mmFree, 0x50
-got_import func_80031080, 0x54
+got_import objRemoveFromGroup, 0x54
 got_import gDLL_modgfx, 0x58
 got_import D_80092A70, 0x5C
 got_import func_8001647C, 0x60
@@ -110,7 +110,7 @@ glabel GroundAnimator_setup
 /* 00BC */ lbu    $t3, 0x25($a2)
 /* 00C0 */ beql   $t3, $zero, .L164
 /* 00C4 */ lw     $ra, 0x1C($sp)
-/* 00C8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 00C8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 00CC */ lh     $a0, 0x18($a2)
 /* 00D0 */ sw     $a3, 0x28($sp)
 /* 00D4 */ sw     $a2, 0x2C($sp)
@@ -137,7 +137,7 @@ glabel GroundAnimator_setup
 /* 0128 */ ori    $t9, $v0, 0x20
 /* 012C */ sb     $t9, 0x26($v1)
 .L130:
-/* 0130 */ lw     $t9, GOT_func_80030EF0($gp)
+/* 0130 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 0134 */ or     $a0, $a3, $zero
 /* 0138 */ addiu  $a1, $zero, 0x33
 /* 013C */ jalr   $t9
@@ -228,13 +228,13 @@ glabel GroundAnimator_control
 .L27C:
 /* 027C */ beql   $t8, $zero, .L2F4
 /* 0280 */ lw     $t7, 0x94($sp)
-/* 0284 */ lw     $t9, GOT_func_80023914($gp)
+/* 0284 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x38($sp)
 /* 0294 */ lw     $a0, 0xA0($sp)
 /* 0298 */ addiu  $a1, $v0, 0x18
-/* 029C */ lw     $t9, GOT_func_80016298($gp)
+/* 029C */ lw     $t9, GOT_vec3fDistanceXZ($gp)
 /* 02A0 */ addiu  $a0, $a0, 0x18
 /* 02A4 */ jalr   $t9
 /* 02A8 */ nop
@@ -261,7 +261,7 @@ glabel GroundAnimator_control
 /* 02F8 */ lbu    $t8, 0x25($t7)
 /* 02FC */ beql   $t8, $zero, .L938
 /* 0300 */ lw     $ra, 0x3C($sp)
-/* 0304 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0304 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0308 */ lwc1   $f12, 0xC($t6)
 /* 030C */ lwc1   $f14, 0x10($t6)
 /* 0310 */ jalr   $t9
@@ -301,7 +301,7 @@ glabel GroundAnimator_control
 /* 038C */ lw     $t7, 0x0($s0)
 /* 0390 */ bnel   $t7, $zero, .L400
 /* 0394 */ lh     $t6, 0x20($s0)
-/* 0398 */ lw     $t9, GOT_func_8004A528($gp)
+/* 0398 */ lw     $t9, GOT_blockCountVertices($gp)
 /* 039C */ lw     $t8, 0x94($sp)
 /* 03A0 */ lw     $a0, 0xA0($sp)
 /* 03A4 */ jalr   $t9
@@ -333,7 +333,7 @@ glabel GroundAnimator_control
 /* 0408 */ lw     $a0, 0x4($s0)
 /* 040C */ bnel   $a0, $zero, .L4A8
 /* 0410 */ lhu    $t7, 0xB0($a0)
-/* 0414 */ lw     $t9, GOT_func_80031238($gp)
+/* 0414 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0418 */ addiu  $a0, $zero, 0x5
 /* 041C */ lw     $a1, 0xA0($sp)
 /* 0420 */ jalr   $t9
@@ -377,7 +377,7 @@ glabel GroundAnimator_control
 /* 04B0 */ nop
 /* 04B4 */ sw     $zero, 0x4($s0)
 .L4B8:
-/* 04B8 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 04B8 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 04BC */ or     $a0, $s2, $zero
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
@@ -428,7 +428,7 @@ glabel GroundAnimator_control
 /* 0574 */ lw     $t1, 0x98($sp)
 /* 0578 */ lw     $t7, 0x94($sp)
 .L57C:
-/* 057C */ lw     $t9, GOT_func_80014670($gp)
+/* 057C */ lw     $t9, GOT_bitTableSet($gp)
 /* 0580 */ addiu  $a1, $zero, 0x1
 /* 0584 */ lh     $a0, 0x18($t7)
 /* 0588 */ jalr   $t9
@@ -648,7 +648,7 @@ glabel GroundAnimator_control
 /* 0894 */ andi   $t7, $t6, 0x2
 /* 0898 */ bnel   $t7, $zero, .L938
 /* 089C */ lw     $ra, 0x3C($sp)
-/* 08A0 */ lw     $t9, GOT_func_80023914($gp)
+/* 08A0 */ lw     $t9, GOT_objGetPlayer($gp)
 /* 08A4 */ jalr   $t9
 /* 08A8 */ nop
 /* 08AC */ lw     $gp, 0x38($sp)
@@ -659,7 +659,7 @@ glabel GroundAnimator_control
 /* 08C0 */ lw     $gp, 0x38($sp)
 /* 08C4 */ beqz   $v0, .L934
 /* 08C8 */ or     $s0, $v0, $zero
-/* 08CC */ lw     $t9, GOT_func_8001625C($gp)
+/* 08CC */ lw     $t9, GOT_vec3fDistanceSquared($gp)
 /* 08D0 */ lw     $a0, 0xA0($sp)
 /* 08D4 */ addiu  $a1, $s1, 0x18
 /* 08D8 */ jalr   $t9
@@ -731,7 +731,7 @@ glabel GroundAnimator_free
 /* 09B4 */ nop
 /* 09B8 */ lw     $gp, 0x18($sp)
 .L9BC:
-/* 09BC */ lw     $t9, GOT_func_80031080($gp)
+/* 09BC */ lw     $t9, GOT_objRemoveFromGroup($gp)
 /* 09C0 */ lw     $a0, 0x20($sp)
 /* 09C4 */ addiu  $a1, $zero, 0x33
 /* 09C8 */ jalr   $t9
@@ -780,7 +780,7 @@ glabel GroundAnimator_func_A28
 /* 0A54 */ sdc1   $f22, 0x20($sp)
 /* 0A58 */ sdc1   $f20, 0x18($sp)
 /* 0A5C */ or     $a3, $a1, $zero
-/* 0A60 */ lw     $t9, GOT_func_8004454C($gp)
+/* 0A60 */ lw     $t9, GOT_trackFindBlock($gp)
 /* 0A64 */ lwc1   $f12, 0xC($s0)
 /* 0A68 */ lwc1   $f14, 0x10($s0)
 /* 0A6C */ lw     $a2, 0x14($s0)
@@ -788,7 +788,7 @@ glabel GroundAnimator_func_A28
 /* 0A74 */ sw     $a3, 0x74($sp)
 /* 0A78 */ lw     $gp, 0x38($sp)
 /* 0A7C */ or     $a0, $v0, $zero
-/* 0A80 */ lw     $t9, GOT_func_80044BB0($gp)
+/* 0A80 */ lw     $t9, GOT_trackGetBlockByIndex($gp)
 /* 0A84 */ jalr   $t9
 /* 0A88 */ nop
 /* 0A8C */ lw     $gp, 0x38($sp)

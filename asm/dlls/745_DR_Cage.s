@@ -16,24 +16,24 @@ dll_export DR_Cage_func_DEC  # 7
 dll_header_end
 
 dll_got
-got_import func_8002674C, 0x10
-got_import func_800147EC, 0x14
-got_import func_80014670, 0x18
-got_import func_800233F4, 0x1C
-got_import func_800213EC, 0x20
+got_import objHitsOn, 0x10
+got_import bitTableGet, 0x14
+got_import bitTableSet, 0x18
+got_import objNewPlacement, 0x1C
+got_import objCreate, 0x20
 got_import gDLL_amsfx, 0x24
-got_import func_80031238, 0x28
-got_import func_800311E4, 0x2C
+got_import objFindNearestInGroup, 0x28
+got_import objGetGroup, 0x2C
 got_import sqrtf, 0x30
 got_import arctan2f, 0x34
 got_import sinCosF_A, 0x38
 got_import D_8008C958, 0x3C
 got_import mathRnd, 0x40
-got_import func_80025F40, 0x44
-got_import func_80023914, 0x48
-got_import func_80035000, 0x4C
-got_import func_80031F6C, 0x50
-got_import func_80022338, 0x54
+got_import objGetHit, 0x44
+got_import objGetPlayer, 0x48
+got_import objDrawModel, 0x4C
+got_import objGetAttachPoint, 0x50
+got_import objDelete, 0x54
 got_import func_80060B20, 0x58
 dll_gp_relocs
     .word DR_Cage_setup
@@ -67,14 +67,14 @@ glabel DR_Cage_setup
 /* 002C */ sw     $gp, 0x18($sp)
 /* 0030 */ sw     $a1, 0x2C($sp)
 /* 0034 */ sw     $a2, 0x30($sp)
-/* 0038 */ lw     $t9, GOT_func_8002674C($gp)
+/* 0038 */ lw     $t9, GOT_objHitsOn($gp)
 /* 003C */ lw     $v1, 0xB8($a0)
 /* 0040 */ sw     $a0, 0x28($sp)
 /* 0044 */ jalr   $t9
 /* 0048 */ sw     $v1, 0x24($sp)
 /* 004C */ lw     $gp, 0x18($sp)
 /* 0050 */ lw     $t6, 0x2C($sp)
-/* 0054 */ lw     $t9, GOT_func_800147EC($gp)
+/* 0054 */ lw     $t9, GOT_bitTableGet($gp)
 /* 0058 */ lh     $a0, 0x1E($t6)
 /* 005C */ jalr   $t9
 /* 0060 */ nop
@@ -88,7 +88,7 @@ glabel DR_Cage_setup
 /* 0080 */ b      .LA8
 /* 0084 */ sb     $t9, 0x14($v1)
 .L88:
-/* 0088 */ lw     $t9, GOT_func_80014670($gp)
+/* 0088 */ lw     $t9, GOT_bitTableSet($gp)
 /* 008C */ addiu  $a0, $zero, 0x7AA
 /* 0090 */ addiu  $a1, $zero, 0x5
 /* 0094 */ jalr   $t9
@@ -142,7 +142,7 @@ glabel DR_Cage_control
 /* 0144 */ lw     $t7, 0x0($s1)
 /* 0148 */ bnel   $t7, $zero, .L1CC
 /* 014C */ lw     $t3, 0x14($s1)
-/* 0150 */ lw     $t9, GOT_func_800233F4($gp)
+/* 0150 */ lw     $t9, GOT_objNewPlacement($gp)
 /* 0154 */ addiu  $a0, $zero, 0x20
 /* 0158 */ addiu  $a1, $zero, 0x477
 /* 015C */ jalr   $t9
@@ -162,7 +162,7 @@ glabel DR_Cage_control
 /* 0194 */ swc1   $f8, 0xC($v0)
 /* 0198 */ lwc1   $f10, 0x14($s0)
 /* 019C */ swc1   $f10, 0x10($v0)
-/* 01A0 */ lw     $t9, GOT_func_800213EC($gp)
+/* 01A0 */ lw     $t9, GOT_objCreate($gp)
 /* 01A4 */ lw     $t0, 0x30($s0)
 /* 01A8 */ jalr   $t9
 /* 01AC */ sw     $t0, 0x10($sp)
@@ -177,7 +177,7 @@ glabel DR_Cage_control
 /* 01CC */ srl    $t4, $t3, 31
 /* 01D0 */ bnel   $t4, $zero, .L920
 /* 01D4 */ lw     $ra, 0x34($sp)
-/* 01D8 */ lw     $t9, GOT_func_800147EC($gp)
+/* 01D8 */ lw     $t9, GOT_bitTableGet($gp)
 /* 01DC */ lw     $t5, 0x90($sp)
 /* 01E0 */ jalr   $t9
 /* 01E4 */ lh     $a0, 0x1E($t5)
@@ -204,7 +204,7 @@ glabel DR_Cage_control
 /* 0238 */ nop
 /* 023C */ lw     $gp, 0x30($sp)
 .L240:
-/* 0240 */ lw     $t9, GOT_func_80031238($gp)
+/* 0240 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 0244 */ addiu  $a0, $zero, 0xB
 /* 0248 */ or     $a1, $s0, $zero
 /* 024C */ jalr   $t9
@@ -219,7 +219,7 @@ glabel DR_Cage_control
 /* 0270 */ b      .L91C
 /* 0274 */ sw     $zero, 0x4($s1)
 .L278:
-/* 0278 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0278 */ lw     $t9, GOT_objGetGroup($gp)
 /* 027C */ addiu  $a0, $zero, 0x19
 /* 0280 */ addiu  $a1, $sp, 0x7C
 /* 0284 */ jalr   $t9
@@ -634,7 +634,7 @@ glabel DR_Cage_control
 /* 087C */ div    $zero, $t0, $a3
 /* 0880 */ mflo   $t9
 /* 0884 */ sh     $t9, 0x2($t1)
-/* 0888 */ lw     $t9, GOT_func_80031238($gp)
+/* 0888 */ lw     $t9, GOT_objFindNearestInGroup($gp)
 /* 088C */ bnez   $a3, .L898
 /* 0890 */ nop
 /* 0894 */ break  7
@@ -712,7 +712,7 @@ glabel DR_Cage_update
 /* 0990 */ or     $a2, $zero, $zero
 /* 0994 */ andi   $t4, $t3, 0xFFBF
 /* 0998 */ sb     $t4, 0x14($s0)
-/* 099C */ lw     $t9, GOT_func_80025F40($gp)
+/* 099C */ lw     $t9, GOT_objGetHit($gp)
 /* 09A0 */ sw     $a0, 0x50($sp)
 /* 09A4 */ sw     $v1, 0x44($sp)
 /* 09A8 */ jalr   $t9
@@ -722,13 +722,13 @@ glabel DR_Cage_update
 /* 09B8 */ lw     $v1, 0x44($sp)
 /* 09BC */ bne    $v0, $at, .LA10
 /* 09C0 */ lw     $a0, 0x50($sp)
-/* 09C4 */ lw     $t9, GOT_func_80014670($gp)
+/* 09C4 */ lw     $t9, GOT_bitTableSet($gp)
 /* 09C8 */ lh     $a0, 0x1E($v1)
 /* 09CC */ addiu  $a1, $zero, 0x1
 /* 09D0 */ jalr   $t9
 /* 09D4 */ nop
 /* 09D8 */ lw     $gp, 0x28($sp)
-/* 09DC */ lw     $t9, GOT_func_80023914($gp)
+/* 09DC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 09E0 */ jalr   $t9
 /* 09E4 */ nop
 /* 09E8 */ beqz   $v0, .LA00
@@ -818,7 +818,7 @@ glabel DR_Cage_print
 /* 0B18 */ lw     $a1, 0x34($sp)
 /* 0B1C */ beqz   $t6, .LC08
 /* 0B20 */ lw     $a2, 0x38($sp)
-/* 0B24 */ lw     $t9, GOT_func_80035000($gp)
+/* 0B24 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0B28 */ lui    $at, 0x3F80
 /* 0B2C */ mtc1   $at, $f4
 /* 0B30 */ lw     $t7, 0x40($sp)
@@ -835,7 +835,7 @@ glabel DR_Cage_print
 /* 0B5C */ lw     $a3, 0x3C($sp)
 /* 0B60 */ beqz   $a0, .LC08
 /* 0B64 */ lw     $t8, 0x40($sp)
-/* 0B68 */ lw     $t9, GOT_func_80035000($gp)
+/* 0B68 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0B6C */ lui    $at, 0x3F80
 /* 0B70 */ mtc1   $at, $f6
 /* 0B74 */ sw     $t8, 0x10($sp)
@@ -857,7 +857,7 @@ glabel DR_Cage_print
 /* 0BB4 */ lw     $t1, 0x0($v0)
 /* 0BB8 */ lh     $t2, 0x4($t1)
 /* 0BBC */ sh     $t2, 0x4($s0)
-/* 0BC0 */ lw     $t9, GOT_func_80031F6C($gp)
+/* 0BC0 */ lw     $t9, GOT_objGetAttachPoint($gp)
 /* 0BC4 */ lw     $a0, 0x0($v0)
 /* 0BC8 */ sw     $zero, 0x14($sp)
 /* 0BCC */ jalr   $t9
@@ -865,7 +865,7 @@ glabel DR_Cage_print
 /* 0BD4 */ lw     $gp, 0x20($sp)
 /* 0BD8 */ lui    $at, 0x3F80
 /* 0BDC */ mtc1   $at, $f8
-/* 0BE0 */ lw     $t9, GOT_func_80035000($gp)
+/* 0BE0 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0BE4 */ lw     $t4, 0x40($sp)
 /* 0BE8 */ or     $a0, $s0, $zero
 /* 0BEC */ lw     $a1, 0x34($sp)
@@ -904,7 +904,7 @@ glabel DR_Cage_free
 /* 0C5C */ lw     $v1, 0x0($v0)
 /* 0C60 */ sw     $zero, 0xC4($v1)
 .LC64:
-/* 0C64 */ lw     $t9, GOT_func_80022338($gp)
+/* 0C64 */ lw     $t9, GOT_objDelete($gp)
 /* 0C68 */ lw     $a0, 0x0($v0)
 /* 0C6C */ jalr   $t9
 /* 0C70 */ nop
@@ -973,7 +973,7 @@ glabel DR_Cage_func_CAC
 /* 0D48 */ sh     $t9, 0x0($v0)
 /* 0D4C */ sw     $zero, 0x4($v1)
 .LD50:
-/* 0D50 */ lw     $t9, GOT_func_800311E4($gp)
+/* 0D50 */ lw     $t9, GOT_objGetGroup($gp)
 /* 0D54 */ addiu  $a0, $zero, 0x19
 /* 0D58 */ addiu  $a1, $sp, 0x24
 /* 0D5C */ jalr   $t9

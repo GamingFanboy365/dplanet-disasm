@@ -15,14 +15,14 @@ dll_export SC_totempole_getStateSize  # 6
 dll_header_end
 
 dll_got
-got_import func_80023914, 0x10
+got_import objGetPlayer, 0x10
 got_import sqrtf, 0x14
 got_import gDLL_amseq2, 0x18
 got_import gDLL_amsfx, 0x1C
 got_import gDLL_newday, 0x20
-got_import func_80025F40, 0x24
-got_import func_80035000, 0x28
-got_import func_80021150, 0x2C
+got_import objGetHit, 0x24
+got_import objDrawModel, 0x28
+got_import objGetList, 0x2C
 dll_gp_relocs
     .word SC_totempole_setup
     .word SC_totempole_control
@@ -105,7 +105,7 @@ glabel SC_totempole_control
 /* 00E4 */ lw     $gp, 0x30($sp)
 /* 00E8 */ sw     $v0, 0xC($s0)
 .LEC:
-/* 00EC */ lw     $t9, GOT_func_80023914($gp)
+/* 00EC */ lw     $t9, GOT_objGetPlayer($gp)
 /* 00F0 */ jalr   $t9
 /* 00F4 */ nop
 /* 00F8 */ lwc1   $f4, 0xC($s1)
@@ -277,7 +277,7 @@ glabel SC_totempole_control
 /* 036C */ or     $a0, $s1, $zero
 /* 0370 */ bnel   $t4, $at, .L3C4
 /* 0374 */ lhu    $t0, 0x0($s0)
-/* 0378 */ lw     $t9, GOT_func_80025F40($gp)
+/* 0378 */ lw     $t9, GOT_objGetHit($gp)
 /* 037C */ addiu  $a1, $sp, 0x48
 /* 0380 */ addiu  $a2, $sp, 0x54
 /* 0384 */ jalr   $t9
@@ -324,7 +324,7 @@ glabel SC_totempole_print
 /* 0408 */ lui    $at, 0x3F80
 /* 040C */ beql   $t6, $zero, .L430
 /* 0410 */ lw     $ra, 0x24($sp)
-/* 0414 */ lw     $t9, GOT_func_80035000($gp)
+/* 0414 */ lw     $t9, GOT_objDrawModel($gp)
 /* 0418 */ mtc1   $at, $f18
 /* 041C */ sw     $t7, 0x10($sp)
 /* 0420 */ jalr   $t9
@@ -389,7 +389,7 @@ glabel SC_totempole_func_4C8
 /* 04D8 */ sw     $ra, 0x1C($sp)
 /* 04DC */ sw     $gp, 0x18($sp)
 /* 04E0 */ or     $a3, $a0, $zero
-/* 04E4 */ lw     $t9, GOT_func_80021150($gp)
+/* 04E4 */ lw     $t9, GOT_objGetList($gp)
 /* 04E8 */ addiu  $a0, $sp, 0x30
 /* 04EC */ addiu  $a1, $sp, 0x2C
 /* 04F0 */ jalr   $t9
