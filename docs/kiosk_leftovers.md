@@ -115,7 +115,7 @@ heroes. There is no Fox. Scenes 2, 7, 9, 10 and 17 have no drawings, and one of 
 |---|---:|---|
 | 1 | 18 | In a canyon a CloudRunner flies towards Krystal and Kyte. An angular spaceship shoots it down. Dying, it says that General Scales and his army are in the fortress and that Kyte's mother needs her |
 | 3 | 1 | In a tunnel Krystal says that General Scales "doesn't have technology like this!" |
-| 4 | 22 | From a hiding place they see Scales ask the CloudRunner Queen for the SpellStone. "You will never know." She is struck down and dies; her last words to Krystal are to "remember the Krazoa". Kyte is beside herself. A hovering robot shoots Krystal |
+| 4 | 22 | From a hiding place they see Scales ask the CloudRunner Queen for the SpellStone. "You will never know." She is struck down and dies; her last words are: "No Krystal, your time has arrived. You must revive the Krazoa. Remember the Krazoa." Kyte is beside herself. A hovering robot shoots Krystal |
 | 5 or 6 | 3 | Krystal wakes up in a cell. A spiny Guardian is a prisoner too |
 | 8 | 5 | She frees him. He could have freed himself: "I needed to know you could be trusted". He is blind |
 | 11 | 6 | Kyte tells of her uncle, cast out of the tribe long ago because he wanted the fortress for himself. He now helps Scales, and Krystal has just helped him escape |
