@@ -81,26 +81,26 @@ dll_gp_relocs
     .word RobotPatrol_control
     .word RobotPatrol_print
     .word RobotPatrol_free
-    .word RobotPatrol_func_BE0
-    .word RobotPatrol_func_10F8
-    .word RobotPatrol_func_1330
-    .word RobotPatrol_func_13A8
-    .word RobotPatrol_func_158C
-    .word RobotPatrol_func_1608
-    .word RobotPatrol_func_18B4
-    .word RobotPatrol_func_1B84
-    .word RobotPatrol_func_1C08
-    .word RobotPatrol_func_1FF4
-    .word RobotPatrol_func_2020
-    .word RobotPatrol_func_20EC
-    .word RobotPatrol_func_22B0
-    .word RobotPatrol_func_2BCC
-    .word RobotPatrol_func_2E68
-    .word RobotPatrol_func_3188
-    .word RobotPatrol_func_33D4
-    .word RobotPatrol_func_378C
-    .word RobotPatrol_func_37EC
-    .word RobotPatrol_func_38D4
+    .word RobotPatrol_updateState
+    .word RobotPatrol_lookForPlayer
+    .word RobotPatrol_initMovement
+    .word RobotPatrol_updateMovement
+    .word RobotPatrol_steer
+    .word RobotPatrol_brake
+    .word RobotPatrol_flyTo
+    .word RobotPatrol_initJets
+    .word RobotPatrol_updateJets
+    .word RobotPatrol_initGun
+    .word RobotPatrol_updateGun
+    .word RobotPatrol_shoot
+    .word RobotPatrol_drawBeam
+    .word RobotPatrol_traceBeam
+    .word RobotPatrol_aimGun
+    .word RobotPatrol_createLight
+    .word RobotPatrol_updateLight
+    .word RobotPatrol_removeLight
+    .word RobotPatrol_readPad
+    .word RobotPatrol_flyToRoutePoint
 dll_data_relocs
 dll_got_end
 
@@ -193,7 +193,7 @@ glabel RobotPatrol_setup
 /* 0128 */ addiu  $a1, $zero, 0x1CC
 /* 012C */ lw     $t8, GOT_text($gp)
 /* 0130 */ or     $a0, $s0, $zero
-/* 0134 */ addiu  $t8, $t8, %lo(RobotPatrol_func_39F0)
+/* 0134 */ addiu  $t8, $t8, %lo(RobotPatrol_seqCallback)
 /* 0138 */ sw     $t8, 0xBC($s1)
 /* 013C */ lw     $t9, GOT_bzero($gp)
 /* 0140 */ jalr   $t9
@@ -216,7 +216,7 @@ glabel RobotPatrol_setup
 /* 0184 */ lw     $t9, GOT_text($gp)
 /* 0188 */ or     $a0, $s1, $zero
 /* 018C */ lwc1   $f4, %lo(ro_0)($at)
-/* 0190 */ addiu  $t9, $t9, %lo(RobotPatrol_func_1330)
+/* 0190 */ addiu  $t9, $t9, %lo(RobotPatrol_initMovement)
 /* 0194 */ or     $a1, $s0, $zero
 /* 0198 */ addiu  $a2, $s0, 0x8C
 /* 019C */ jalr   $t9
@@ -226,7 +226,7 @@ glabel RobotPatrol_setup
 /* 01AC */ or     $a1, $s0, $zero
 /* 01B0 */ lw     $t9, GOT_text($gp)
 /* 01B4 */ addiu  $a2, $s0, 0x11C
-/* 01B8 */ addiu  $t9, $t9, %lo(RobotPatrol_func_1B84)
+/* 01B8 */ addiu  $t9, $t9, %lo(RobotPatrol_initJets)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x20($sp)
@@ -234,7 +234,7 @@ glabel RobotPatrol_setup
 /* 01CC */ or     $a1, $s0, $zero
 /* 01D0 */ lw     $t9, GOT_text($gp)
 /* 01D4 */ addiu  $a2, $s0, 0x1A4
-/* 01D8 */ addiu  $t9, $t9, %lo(RobotPatrol_func_3188)
+/* 01D8 */ addiu  $t9, $t9, %lo(RobotPatrol_createLight)
 /* 01DC */ jalr   $t9
 /* 01E0 */ nop
 /* 01E4 */ lw     $gp, 0x20($sp)
@@ -242,7 +242,7 @@ glabel RobotPatrol_setup
 /* 01EC */ or     $a1, $s0, $zero
 /* 01F0 */ lw     $t9, GOT_text($gp)
 /* 01F4 */ addiu  $a2, $s0, 0x150
-/* 01F8 */ addiu  $t9, $t9, %lo(RobotPatrol_func_1FF4)
+/* 01F8 */ addiu  $t9, $t9, %lo(RobotPatrol_initGun)
 /* 01FC */ jalr   $t9
 /* 0200 */ nop
 /* 0204 */ lw     $gp, 0x20($sp)
@@ -276,7 +276,7 @@ glabel RobotPatrol_control
 /* 0268 */ lw     $t9, GOT_text($gp)
 /* 026C */ lw     $s2, 0xB8($s0)
 /* 0270 */ or     $a0, $s0, $zero
-/* 0274 */ addiu  $t9, $t9, %lo(RobotPatrol_func_37EC)
+/* 0274 */ addiu  $t9, $t9, %lo(RobotPatrol_readPad)
 /* 0278 */ addiu  $a2, $zero, 0x2
 /* 027C */ jalr   $t9
 /* 0280 */ addiu  $a1, $s2, 0x7C
@@ -286,7 +286,7 @@ glabel RobotPatrol_control
 /* 0290 */ lw     $t9, GOT_text($gp)
 /* 0294 */ or     $a0, $s0, $zero
 /* 0298 */ or     $a1, $s2, $zero
-/* 029C */ addiu  $t9, $t9, %lo(RobotPatrol_func_13A8)
+/* 029C */ addiu  $t9, $t9, %lo(RobotPatrol_updateMovement)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x30($sp)
@@ -381,7 +381,7 @@ glabel RobotPatrol_control
 /* 0408 */ or     $a1, $s2, $zero
 /* 040C */ lw     $t9, GOT_text($gp)
 /* 0410 */ addiu  $a2, $s2, 0x11C
-/* 0414 */ addiu  $t9, $t9, %lo(RobotPatrol_func_1C08)
+/* 0414 */ addiu  $t9, $t9, %lo(RobotPatrol_updateJets)
 /* 0418 */ jalr   $t9
 /* 041C */ nop
 /* 0420 */ lw     $gp, 0x30($sp)
@@ -389,7 +389,7 @@ glabel RobotPatrol_control
 /* 0428 */ or     $a1, $s2, $zero
 /* 042C */ lw     $t9, GOT_text($gp)
 /* 0430 */ addiu  $a2, $s2, 0x1A4
-/* 0434 */ addiu  $t9, $t9, %lo(RobotPatrol_func_33D4)
+/* 0434 */ addiu  $t9, $t9, %lo(RobotPatrol_updateLight)
 /* 0438 */ jalr   $t9
 /* 043C */ nop
 /* 0440 */ lw     $gp, 0x30($sp)
@@ -397,7 +397,7 @@ glabel RobotPatrol_control
 /* 0448 */ or     $a1, $s2, $zero
 /* 044C */ lw     $t9, GOT_text($gp)
 /* 0450 */ addiu  $a2, $s2, 0x150
-/* 0454 */ addiu  $t9, $t9, %lo(RobotPatrol_func_2020)
+/* 0454 */ addiu  $t9, $t9, %lo(RobotPatrol_updateGun)
 /* 0458 */ jalr   $t9
 /* 045C */ nop
 /* 0460 */ lw     $gp, 0x30($sp)
@@ -841,7 +841,7 @@ glabel RobotPatrol_print
 /* 0ADC */ lw     $t9, GOT_text($gp)
 /* 0AE0 */ or     $a1, $s2, $zero
 /* 0AE4 */ lw     $a2, 0xC4($sp)
-/* 0AE8 */ addiu  $t9, $t9, %lo(RobotPatrol_func_22B0)
+/* 0AE8 */ addiu  $t9, $t9, %lo(RobotPatrol_drawBeam)
 /* 0AEC */ lw     $a3, 0xC8($sp)
 /* 0AF0 */ jalr   $t9
 /* 0AF4 */ sw     $t6, 0x14($sp)
@@ -889,7 +889,7 @@ glabel RobotPatrol_free
 /* 0B90 */ lw     $t9, GOT_text($gp)
 /* 0B94 */ lw     $a3, 0x2C($sp)
 /* 0B98 */ addiu  $a2, $a1, 0x1A4
-/* 0B9C */ addiu  $t9, $t9, %lo(RobotPatrol_func_378C)
+/* 0B9C */ addiu  $t9, $t9, %lo(RobotPatrol_removeLight)
 /* 0BA0 */ jalr   $t9
 /* 0BA4 */ nop
 /* 0BA8 */ lw     $gp, 0x18($sp)
@@ -913,7 +913,8 @@ glabel RobotPatrol_getStateSize
 /* 0BD8 */ jr     $ra
 /* 0BDC */ nop
 
-glabel RobotPatrol_func_BE0
+# patrols by the controller's route points; if it sees the player chases and shoots
+glabel RobotPatrol_updateState
 /* 0BE0 */ lui    $gp, 0x0
 /* 0BE4 */ ori    $gp, $gp, 0x0
 /* 0BE8 */ nop
@@ -1048,7 +1049,7 @@ glabel RobotPatrol_func_BE0
 /* 0DD8 */ lw     $t9, GOT_text($gp)
 /* 0DDC */ addiu  $a0, $a0, 0x150
 /* 0DE0 */ addiu  $a1, $zero, 0x2
-/* 0DE4 */ addiu  $t9, $t9, %lo(RobotPatrol_func_3178)
+/* 0DE4 */ addiu  $t9, $t9, %lo(RobotPatrol_setGunTarget)
 /* 0DE8 */ jalr   $t9
 /* 0DEC */ lw     $a2, 0x6C($sp)
 /* 0DF0 */ lw     $gp, 0x30($sp)
@@ -1057,7 +1058,7 @@ glabel RobotPatrol_func_BE0
 /* 0DFC */ lw     $t9, GOT_text($gp)
 /* 0E00 */ or     $a2, $s0, $zero
 /* 0E04 */ or     $a3, $zero, $zero
-/* 0E08 */ addiu  $t9, $t9, %lo(RobotPatrol_func_158C)
+/* 0E08 */ addiu  $t9, $t9, %lo(RobotPatrol_steer)
 /* 0E0C */ jalr   $t9
 /* 0E10 */ nop
 /* 0E14 */ beqz   $v0, .L10E4
@@ -1077,7 +1078,7 @@ glabel RobotPatrol_func_BE0
 /* 0E48 */ lw     $t9, GOT_text($gp)
 /* 0E4C */ lw     $a1, 0x80($sp)
 /* 0E50 */ or     $a2, $s0, $zero
-/* 0E54 */ addiu  $t9, $t9, %lo(RobotPatrol_func_158C)
+/* 0E54 */ addiu  $t9, $t9, %lo(RobotPatrol_steer)
 /* 0E58 */ jalr   $t9
 /* 0E5C */ addiu  $a3, $zero, 0x1
 /* 0E60 */ lui    $at, 0x4396
@@ -1115,7 +1116,7 @@ glabel RobotPatrol_func_BE0
 /* 0ED8 */ lw     $t9, GOT_text($gp)
 /* 0EDC */ lw     $a1, 0x80($sp)
 /* 0EE0 */ or     $a2, $s0, $zero
-/* 0EE4 */ addiu  $t9, $t9, %lo(RobotPatrol_func_158C)
+/* 0EE4 */ addiu  $t9, $t9, %lo(RobotPatrol_steer)
 /* 0EE8 */ jalr   $t9
 /* 0EEC */ addiu  $a3, $zero, 0x1
 /* 0EF0 */ lui    $at, 0x4396
@@ -1177,7 +1178,7 @@ glabel RobotPatrol_func_BE0
 /* 0FBC */ lw     $t9, GOT_text($gp)
 /* 0FC0 */ or     $a0, $s1, $zero
 /* 0FC4 */ or     $a1, $s0, $zero
-/* 0FC8 */ addiu  $t9, $t9, %lo(RobotPatrol_func_38D4)
+/* 0FC8 */ addiu  $t9, $t9, %lo(RobotPatrol_flyToRoutePoint)
 /* 0FCC */ jalr   $t9
 /* 0FD0 */ lw     $a2, 0x80($sp)
 /* 0FD4 */ lbu    $v0, 0x1D($s0)
@@ -1211,7 +1212,7 @@ glabel RobotPatrol_func_BE0
 /* 103C */ lw     $t9, GOT_text($gp)
 /* 1040 */ or     $a0, $s1, $zero
 /* 1044 */ or     $a1, $s0, $zero
-/* 1048 */ addiu  $t9, $t9, %lo(RobotPatrol_func_10F8)
+/* 1048 */ addiu  $t9, $t9, %lo(RobotPatrol_lookForPlayer)
 /* 104C */ jalr   $t9
 /* 1050 */ nop
 /* 1054 */ lbu    $t8, 0x1E($s0)
@@ -1258,7 +1259,8 @@ glabel RobotPatrol_func_BE0
 /* 10F0 */ jr     $ra
 /* 10F4 */ addiu  $sp, $sp, 0x78
 
-glabel RobotPatrol_func_10F8
+# in the light cone, near and in sight: state 2
+glabel RobotPatrol_lookForPlayer
 /* 10F8 */ lui    $gp, 0x0
 /* 10FC */ ori    $gp, $gp, 0x0
 /* 1100 */ nop
@@ -1407,7 +1409,8 @@ glabel RobotPatrol_func_10F8
 /* 1328 */ jr     $ra
 /* 132C */ addiu  $sp, $sp, 0x80
 
-glabel RobotPatrol_func_1330
+# mass, thrust and float height
+glabel RobotPatrol_initMovement
 /* 1330 */ lui    $gp, 0x0
 /* 1334 */ ori    $gp, $gp, 0x0
 /* 1338 */ nop
@@ -1439,7 +1442,8 @@ glabel RobotPatrol_func_1330
 /* 13A0 */ jr     $ra
 /* 13A4 */ nop
 
-glabel RobotPatrol_func_13A8
+# forces of drag and thrust, then new speed
+glabel RobotPatrol_updateMovement
 /* 13A8 */ lui    $gp, 0x0
 /* 13AC */ ori    $gp, $gp, 0x0
 /* 13B0 */ nop
@@ -1513,7 +1517,7 @@ glabel RobotPatrol_func_13A8
 /* 14B4 */ swc1   $f4, 0x18($a2)
 /* 14B8 */ swc1   $f6, 0x1C($a2)
 /* 14BC */ swc1   $f8, 0x20($a2)
-/* 14C0 */ addiu  $t9, $t9, %lo(RobotPatrol_func_BE0)
+/* 14C0 */ addiu  $t9, $t9, %lo(RobotPatrol_updateState)
 /* 14C4 */ jalr   $t9
 /* 14C8 */ sw     $a2, 0x28($sp)
 /* 14CC */ lw     $a2, 0x28($sp)
@@ -1565,7 +1569,8 @@ glabel RobotPatrol_func_13A8
 /* 1584 */ jr     $ra
 /* 1588 */ addiu  $sp, $sp, 0x20
 
-glabel RobotPatrol_func_158C
+# mode 0 brakes, mode 1 flies to the point
+glabel RobotPatrol_steer
 /* 158C */ lui    $gp, 0x0
 /* 1590 */ ori    $gp, $gp, 0x0
 /* 1594 */ nop
@@ -1582,7 +1587,7 @@ glabel RobotPatrol_func_158C
 .L15C0:
 /* 15C0 */ lw     $t9, GOT_text($gp)
 /* 15C4 */ lw     $a2, 0x28($sp)
-/* 15C8 */ addiu  $t9, $t9, %lo(RobotPatrol_func_1608)
+/* 15C8 */ addiu  $t9, $t9, %lo(RobotPatrol_brake)
 /* 15CC */ jalr   $t9
 /* 15D0 */ addiu  $a2, $a2, 0x58
 /* 15D4 */ b      .L15F8
@@ -1590,7 +1595,7 @@ glabel RobotPatrol_func_158C
 .L15DC:
 /* 15DC */ lw     $t9, GOT_text($gp)
 /* 15E0 */ lw     $a2, 0x28($sp)
-/* 15E4 */ addiu  $t9, $t9, %lo(RobotPatrol_func_18B4)
+/* 15E4 */ addiu  $t9, $t9, %lo(RobotPatrol_flyTo)
 /* 15E8 */ jalr   $t9
 /* 15EC */ addiu  $a2, $a2, 0x58
 /* 15F0 */ b      .L15F8
@@ -1601,7 +1606,8 @@ glabel RobotPatrol_func_158C
 /* 1600 */ jr     $ra
 /* 1604 */ nop
 
-glabel RobotPatrol_func_1608
+# thrust against the speed until it stands; then true
+glabel RobotPatrol_brake
 /* 1608 */ lui    $gp, 0x0
 /* 160C */ ori    $gp, $gp, 0x0
 /* 1610 */ nop
@@ -1783,7 +1789,8 @@ glabel RobotPatrol_func_1608
 /* 18AC */ jr     $ra
 /* 18B0 */ nop
 
-glabel RobotPatrol_func_18B4
+# thrust to the point, turned round in time to stop there
+glabel RobotPatrol_flyTo
 /* 18B4 */ lui    $gp, 0x0
 /* 18B8 */ ori    $gp, $gp, 0x0
 /* 18BC */ nop
@@ -1977,7 +1984,8 @@ glabel RobotPatrol_func_18B4
 /* 1B7C */ jr     $ra
 /* 1B80 */ addiu  $sp, $sp, 0x58
 
-glabel RobotPatrol_func_1B84
+# copies the four directions of the jets
+glabel RobotPatrol_initJets
 /* 1B84 */ lui    $gp, 0x0
 /* 1B88 */ ori    $gp, $gp, 0x0
 /* 1B8C */ nop
@@ -2013,7 +2021,8 @@ glabel RobotPatrol_func_1B84
 /* 1C00 */ jr     $ra
 /* 1C04 */ nop
 
-glabel RobotPatrol_func_1C08
+# particles and glow of the jets that push now
+glabel RobotPatrol_updateJets
 /* 1C08 */ lui    $gp, 0x0
 /* 1C0C */ ori    $gp, $gp, 0x0
 /* 1C10 */ nop
@@ -2285,7 +2294,8 @@ glabel RobotPatrol_func_1C08
 /* 1FEC */ jr     $ra
 /* 1FF0 */ addiu  $sp, $sp, 0xB0
 
-glabel RobotPatrol_func_1FF4
+# start values of the gun
+glabel RobotPatrol_initGun
 /* 1FF4 */ lui    $gp, 0x0
 /* 1FF8 */ ori    $gp, $gp, 0x0
 /* 1FFC */ nop
@@ -2298,7 +2308,8 @@ glabel RobotPatrol_func_1FF4
 /* 2018 */ jr     $ra
 /* 201C */ nop
 
-glabel RobotPatrol_func_2020
+# aims once per round of the animation
+glabel RobotPatrol_updateGun
 /* 2020 */ lui    $gp, 0x0
 /* 2024 */ ori    $gp, $gp, 0x0
 /* 2028 */ nop
@@ -2313,7 +2324,7 @@ glabel RobotPatrol_func_2020
 /* 204C */ lw     $t9, GOT_text($gp)
 /* 2050 */ or     $a2, $s0, $zero
 /* 2054 */ sw     $a0, 0x20($sp)
-/* 2058 */ addiu  $t9, $t9, %lo(RobotPatrol_func_2E68)
+/* 2058 */ addiu  $t9, $t9, %lo(RobotPatrol_aimGun)
 /* 205C */ jalr   $t9
 /* 2060 */ nop
 /* 2064 */ lw     $gp, 0x18($sp)
@@ -2354,7 +2365,8 @@ glabel RobotPatrol_func_2020
 /* 20E4 */ jr     $ra
 /* 20E8 */ nop
 
-glabel RobotPatrol_func_20EC
+# if turned to the target: sound, projectile 0x2007 and particle at the hit point
+glabel RobotPatrol_shoot
 /* 20EC */ lui    $gp, 0x0
 /* 20F0 */ ori    $gp, $gp, 0x0
 /* 20F4 */ nop
@@ -2473,7 +2485,8 @@ glabel RobotPatrol_func_20EC
 /* 22A8 */ jr     $ra
 /* 22AC */ nop
 
-glabel RobotPatrol_func_22B0
+# draws the red aiming beam from the gun; shoots when a shot is due
+glabel RobotPatrol_drawBeam
 /* 22B0 */ lui    $gp, 0x0
 /* 22B4 */ ori    $gp, $gp, 0x0
 /* 22B8 */ nop
@@ -2607,7 +2620,7 @@ glabel RobotPatrol_func_22B0
 /* 24AC */ mul.s  $f4, $f16, $f2
 /* 24B0 */ swc1   $f8, 0x38($s0)
 /* 24B4 */ lwc1   $f6, 0x38($s0)
-/* 24B8 */ addiu  $t9, $t9, %lo(RobotPatrol_func_2BCC)
+/* 24B8 */ addiu  $t9, $t9, %lo(RobotPatrol_traceBeam)
 /* 24BC */ swc1   $f18, 0x3C($s0)
 /* 24C0 */ mul.s  $f8, $f6, $f0
 /* 24C4 */ addiu  $a1, $sp, 0xE4
@@ -3044,7 +3057,7 @@ glabel RobotPatrol_func_22B0
 /* 2B70 */ lw     $t9, GOT_text($gp)
 /* 2B74 */ lw     $a0, 0xF0($sp)
 /* 2B78 */ or     $a1, $s0, $zero
-/* 2B7C */ addiu  $t9, $t9, %lo(RobotPatrol_func_20EC)
+/* 2B7C */ addiu  $t9, $t9, %lo(RobotPatrol_shoot)
 /* 2B80 */ jalr   $t9
 /* 2B84 */ nop
 /* 2B88 */ lw     $gp, 0x28($sp)
@@ -3067,7 +3080,8 @@ glabel RobotPatrol_func_22B0
 /* 2BC4 */ jr     $ra
 /* 2BC8 */ addiu  $sp, $sp, 0xF0
 
-glabel RobotPatrol_func_2BCC
+# end of the beam at the target, a wall or its full length
+glabel RobotPatrol_traceBeam
 /* 2BCC */ lui    $gp, 0x0
 /* 2BD0 */ ori    $gp, $gp, 0x0
 /* 2BD4 */ nop
@@ -3242,7 +3256,8 @@ glabel RobotPatrol_func_2BCC
 /* 2E60 */ jr     $ra
 /* 2E64 */ addiu  $sp, $sp, 0x98
 
-glabel RobotPatrol_func_2E68
+# turns head and gun to where the target will be, or looks around
+glabel RobotPatrol_aimGun
 /* 2E68 */ lui    $gp, 0x0
 /* 2E6C */ ori    $gp, $gp, 0x0
 /* 2E70 */ nop
@@ -3453,13 +3468,15 @@ glabel RobotPatrol_func_2E68
 /* 3170 */ jr     $ra
 /* 3174 */ addiu  $sp, $sp, 0x58
 
-glabel RobotPatrol_func_3178
+# sets the mode of the gun and its target
+glabel RobotPatrol_setGunTarget
 /* 3178 */ sb     $a1, 0x4F($a0)
 /* 317C */ sw     $a2, 0x0($a0)
 /* 3180 */ jr     $ra
 /* 3184 */ nop
 
-glabel RobotPatrol_func_3188
+# makes its RobotBeam object with the light spot
+glabel RobotPatrol_createLight
 /* 3188 */ lui    $gp, 0x0
 /* 318C */ ori    $gp, $gp, 0x0
 /* 3190 */ nop
@@ -3609,7 +3626,8 @@ glabel RobotPatrol_func_3188
 /* 33CC */ jr     $ra
 /* 33D0 */ addiu  $sp, $sp, 0x80
 
-glabel RobotPatrol_func_33D4
+# swings the light cone, ends it at walls, pulses the colour
+glabel RobotPatrol_updateLight
 /* 33D4 */ lui    $gp, 0x0
 /* 33D8 */ ori    $gp, $gp, 0x0
 /* 33DC */ nop
@@ -3862,7 +3880,8 @@ glabel RobotPatrol_func_33D4
 /* 3784 */ jr     $ra
 /* 3788 */ addiu  $sp, $sp, 0x80
 
-glabel RobotPatrol_func_378C
+# removes the RobotBeam object
+glabel RobotPatrol_removeLight
 /* 378C */ lui    $gp, 0x0
 /* 3790 */ ori    $gp, $gp, 0x0
 /* 3794 */ nop
@@ -3889,7 +3908,8 @@ glabel RobotPatrol_func_378C
 /* 37E4 */ jr     $ra
 /* 37E8 */ nop
 
-glabel RobotPatrol_func_37EC
+# reads stick and buttons of controller 3; nothing uses them any more
+glabel RobotPatrol_readPad
 /* 37EC */ lui    $gp, 0x0
 /* 37F0 */ ori    $gp, $gp, 0x0
 /* 37F4 */ nop
@@ -3949,7 +3969,8 @@ glabel RobotPatrol_func_37EC
 /* 38CC */ jr     $ra
 /* 38D0 */ addiu  $sp, $sp, 0x28
 
-glabel RobotPatrol_func_38D4
+# flies to its route point and works out direction and distance
+glabel RobotPatrol_flyToRoutePoint
 /* 38D4 */ lui    $gp, 0x0
 /* 38D8 */ ori    $gp, $gp, 0x0
 /* 38DC */ nop
@@ -3977,7 +3998,7 @@ glabel RobotPatrol_func_38D4
 /* 3934 */ or     $a0, $s0, $zero
 /* 3938 */ swc1   $f4, 0x58($s1)
 /* 393C */ lwc1   $f6, 0x10($s0)
-/* 3940 */ addiu  $t9, $t9, %lo(RobotPatrol_func_158C)
+/* 3940 */ addiu  $t9, $t9, %lo(RobotPatrol_steer)
 /* 3944 */ or     $a2, $s1, $zero
 /* 3948 */ swc1   $f6, 0x5C($s1)
 /* 394C */ lwc1   $f8, 0x10($v0)
@@ -4023,7 +4044,8 @@ glabel RobotPatrol_func_38D4
 /* 39E8 */ jr     $ra
 /* 39EC */ addiu  $sp, $sp, 0x38
 
-glabel RobotPatrol_func_39F0
+# only clears one field of the sequence data
+glabel RobotPatrol_seqCallback
 /* 39F0 */ sw     $a0, 0x0($sp)
 /* 39F4 */ sw     $a1, 0x4($sp)
 /* 39F8 */ sw     $a3, 0xC($sp)

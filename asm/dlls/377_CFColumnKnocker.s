@@ -30,7 +30,7 @@ dll_gp_relocs
     .word CFColumnKnocker_update
     .word CFColumnKnocker_print
     .word CFColumnKnocker_free
-    .word CFColumnKnocker_func_484
+    .word CFColumnKnocker_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -62,7 +62,7 @@ glabel CFColumnKnocker_setup
 /* 0044 */ lw     $t7, GOT_text($gp)
 /* 0048 */ or     $a0, $a2, $zero
 /* 004C */ sw     $t6, 0x24($sp)
-/* 0050 */ addiu  $t7, $t7, %lo(CFColumnKnocker_func_484)
+/* 0050 */ addiu  $t7, $t7, %lo(CFColumnKnocker_seqCallback)
 /* 0054 */ sw     $t7, 0xBC($a2)
 /* 0058 */ lw     $t9, GOT_objAllocMessages($gp)
 /* 005C */ sw     $a2, 0x28($sp)
@@ -359,7 +359,8 @@ glabel CFColumnKnocker_getStateSize
 /* 047C */ jr     $ra
 /* 0480 */ nop
 
-glabel CFColumnKnocker_func_484
+# dust while its counter is over 100; stops the sequence when hit
+glabel CFColumnKnocker_seqCallback
 /* 0484 */ lui    $gp, 0x0
 /* 0488 */ ori    $gp, $gp, 0x0
 /* 048C */ nop

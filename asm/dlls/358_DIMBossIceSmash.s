@@ -30,7 +30,7 @@ dll_gp_relocs
     .word DIMBossIceSmash_control
     .word DIMBossIceSmash_print
     .word DIMBossIceSmash_free
-    .word DIMBossIceSmash_func_B6C
+    .word DIMBossIceSmash_start
 dll_data_relocs
 dll_got_end
 
@@ -183,7 +183,7 @@ glabel DIMBossIceSmash_setup
 /* 01F8 */ lw     $t9, GOT_text($gp)
 /* 01FC */ lw     $a0, 0x60($sp)
 /* 0200 */ or     $a1, $s0, $zero
-/* 0204 */ addiu  $t9, $t9, %lo(DIMBossIceSmash_func_B6C)
+/* 0204 */ addiu  $t9, $t9, %lo(DIMBossIceSmash_start)
 /* 0208 */ jalr   $t9
 /* 020C */ lw     $a2, 0x64($sp)
 /* 0210 */ lw     $gp, 0x20($sp)
@@ -838,7 +838,8 @@ glabel DIMBossIceSmash_getStateSize
 /* 0B64 */ jr     $ra
 /* 0B68 */ nop
 
-glabel DIMBossIceSmash_func_B6C
+# place relative to a parent point, speed, turn and acceleration from the placement
+glabel DIMBossIceSmash_start
 /* 0B6C */ lui    $gp, 0x0
 /* 0B70 */ ori    $gp, $gp, 0x0
 /* 0B74 */ nop

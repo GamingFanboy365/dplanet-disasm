@@ -12,7 +12,7 @@ dll_export ScorpionRobot_print  # 3
 dll_export ScorpionRobot_free  # 4
 dll_export ScorpionRobot_getModelFlags  # 5
 dll_export ScorpionRobot_getStateSize  # 6
-dll_export ScorpionRobot_func_A8C  # 7
+dll_export ScorpionRobot_getSpinAngle  # 7
 dll_header_end
 
 dll_got
@@ -45,7 +45,7 @@ got_import angleDiff, 0x74
 got_import bitTableSet, 0x78
 got_import objSendMessageToAll, 0x7C
 dll_gp_relocs
-    .word ScorpionRobot_func_0
+    .word ScorpionRobot_initStates
     .word ScorpionRobot_ctor
     .word ScorpionRobot_setup
     .word ScorpionRobot_control
@@ -53,20 +53,21 @@ dll_gp_relocs
     .word ScorpionRobot_free
     .word ScorpionRobot_func_AA0
     .word ScorpionRobot_func_B00
-    .word ScorpionRobot_func_B44
-    .word ScorpionRobot_func_100C
-    .word ScorpionRobot_func_1100
-    .word ScorpionRobot_func_12F4
-    .word ScorpionRobot_func_16E0
-    .word ScorpionRobot_func_18D4
-    .word ScorpionRobot_func_1A28
-    .word ScorpionRobot_func_1B94
+    .word ScorpionRobot_moveStatePatrol
+    .word ScorpionRobot_moveStateWait
+    .word ScorpionRobot_moveStateOpen
+    .word ScorpionRobot_moveStateFight
+    .word ScorpionRobot_moveStateClose
+    .word ScorpionRobot_moveStateHurt
+    .word ScorpionRobot_moveStateDie
+    .word ScorpionRobot_moveStateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel ScorpionRobot_func_0
+# fills the tables of 8 move states and 1 logic state
+glabel ScorpionRobot_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -82,14 +83,14 @@ glabel ScorpionRobot_func_0
 /* 0030 */ lw     $t3, GOT_text($gp)
 /* 0034 */ lw     $t4, GOT_text($gp)
 /* 0038 */ lw     $at, GOT_bss($gp)
-/* 003C */ addiu  $t6, $t6, %lo(ScorpionRobot_func_B44)
-/* 0040 */ addiu  $t7, $t7, %lo(ScorpionRobot_func_100C)
-/* 0044 */ addiu  $t8, $t8, %lo(ScorpionRobot_func_1100)
-/* 0048 */ addiu  $t9, $t9, %lo(ScorpionRobot_func_12F4)
-/* 004C */ addiu  $t0, $t0, %lo(ScorpionRobot_func_16E0)
-/* 0050 */ addiu  $t1, $t1, %lo(ScorpionRobot_func_18D4)
-/* 0054 */ addiu  $t2, $t2, %lo(ScorpionRobot_func_1A28)
-/* 0058 */ addiu  $t3, $t3, %lo(ScorpionRobot_func_1B94)
+/* 003C */ addiu  $t6, $t6, %lo(ScorpionRobot_moveStatePatrol)
+/* 0040 */ addiu  $t7, $t7, %lo(ScorpionRobot_moveStateWait)
+/* 0044 */ addiu  $t8, $t8, %lo(ScorpionRobot_moveStateOpen)
+/* 0048 */ addiu  $t9, $t9, %lo(ScorpionRobot_moveStateFight)
+/* 004C */ addiu  $t0, $t0, %lo(ScorpionRobot_moveStateClose)
+/* 0050 */ addiu  $t1, $t1, %lo(ScorpionRobot_moveStateHurt)
+/* 0054 */ addiu  $t2, $t2, %lo(ScorpionRobot_moveStateDie)
+/* 0058 */ addiu  $t3, $t3, %lo(ScorpionRobot_moveStateDead)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -98,7 +99,7 @@ glabel ScorpionRobot_func_0
 /* 0070 */ sw     $t1, 0x14($v0)
 /* 0074 */ sw     $t2, 0x18($v0)
 /* 0078 */ sw     $t3, 0x1C($v0)
-/* 007C */ addiu  $t4, $t4, %lo(ScorpionRobot_func_1D08)
+/* 007C */ addiu  $t4, $t4, %lo(ScorpionRobot_stateEmpty)
 /* 0080 */ sw     $t4, %lo(bss_20)($at)
 /* 0084 */ jr     $ra
 /* 0088 */ nop
@@ -112,7 +113,7 @@ glabel ScorpionRobot_ctor
 /* 00A0 */ sw     $gp, 0x18($sp)
 /* 00A4 */ sw     $a0, 0x20($sp)
 /* 00A8 */ lw     $t9, GOT_text($gp)
-/* 00AC */ addiu  $t9, $t9, %lo(ScorpionRobot_func_0)
+/* 00AC */ addiu  $t9, $t9, %lo(ScorpionRobot_initStates)
 /* 00B0 */ jalr   $t9
 /* 00B4 */ nop
 /* 00B8 */ lw     $gp, 0x18($sp)
@@ -792,8 +793,9 @@ glabel ScorpionRobot_func_A10
 /* 0A84 */ jr     $ra
 /* 0A88 */ nop
 
+# returns the angle the spin speed is added to every frame
 # export 7
-glabel ScorpionRobot_func_A8C
+glabel ScorpionRobot_getSpinAngle
 /* 0A8C */ lw     $v1, 0xB8($a0)
 /* 0A90 */ lw     $a1, 0x3F4($v1)
 /* 0A94 */ lh     $v0, 0x8($a1)
@@ -847,7 +849,8 @@ glabel ScorpionRobot_func_B00
 /* 0B3C */ jr     $ra
 /* 0B40 */ nop
 
-glabel ScorpionRobot_func_B44
+# move state 0: rolls along a curve while spinning; player in range: state 2; no curve: state 1
+glabel ScorpionRobot_moveStatePatrol
 /* 0B44 */ lui    $gp, 0x0
 /* 0B48 */ ori    $gp, $gp, 0x0
 /* 0B4C */ nop
@@ -1171,7 +1174,8 @@ glabel ScorpionRobot_func_B44
 /* 1004 */ jr     $ra
 /* 1008 */ addiu  $sp, $sp, 0x60
 
-glabel ScorpionRobot_func_100C
+# move state 1: stands still until the player is in range, then state 2
+glabel ScorpionRobot_moveStateWait
 /* 100C */ lui    $gp, 0x0
 /* 1010 */ ori    $gp, $gp, 0x0
 /* 1014 */ nop
@@ -1236,7 +1240,8 @@ glabel ScorpionRobot_func_100C
 /* 10F8 */ jr     $ra
 /* 10FC */ addiu  $sp, $sp, 0x30
 
-glabel ScorpionRobot_func_1100
+# move state 2: brakes, animation 0 with sound 0x6E4, then state 3
+glabel ScorpionRobot_moveStateOpen
 /* 1100 */ lui    $gp, 0x0
 /* 1104 */ ori    $gp, $gp, 0x0
 /* 1108 */ nop
@@ -1365,7 +1370,8 @@ glabel ScorpionRobot_func_1100
 /* 12EC */ jr     $ra
 /* 12F0 */ addiu  $sp, $sp, 0x38
 
-glabel ScorpionRobot_func_12F4
+# move state 3: turns to the target (animations 6, 7), now and then animation 3 and a shot (only a sound)
+glabel ScorpionRobot_moveStateFight
 /* 12F4 */ lui    $gp, 0x0
 /* 12F8 */ ori    $gp, $gp, 0x0
 /* 12FC */ nop
@@ -1629,7 +1635,8 @@ glabel ScorpionRobot_func_12F4
 /* 16D8 */ jr     $ra
 /* 16DC */ addiu  $sp, $sp, 0x40
 
-glabel ScorpionRobot_func_16E0
+# move state 4: animation 2 with sound 0x6E4, then state 0
+glabel ScorpionRobot_moveStateClose
 /* 16E0 */ lui    $gp, 0x0
 /* 16E4 */ ori    $gp, $gp, 0x0
 /* 16E8 */ nop
@@ -1758,7 +1765,8 @@ glabel ScorpionRobot_func_16E0
 /* 18CC */ jr     $ra
 /* 18D0 */ addiu  $sp, $sp, 0x38
 
-glabel ScorpionRobot_func_18D4
+# move state 5: animation 4, then state 3
+glabel ScorpionRobot_moveStateHurt
 /* 18D4 */ lui    $gp, 0x0
 /* 18D8 */ ori    $gp, $gp, 0x0
 /* 18DC */ nop
@@ -1847,7 +1855,8 @@ glabel ScorpionRobot_func_18D4
 /* 1A20 */ jr     $ra
 /* 1A24 */ addiu  $sp, $sp, 0x28
 
-glabel ScorpionRobot_func_1A28
+# move state 6: life 0; animation 5 while slowing down, then state 7
+glabel ScorpionRobot_moveStateDie
 /* 1A28 */ lui    $gp, 0x0
 /* 1A2C */ ori    $gp, $gp, 0x0
 /* 1A30 */ nop
@@ -1942,7 +1951,8 @@ glabel ScorpionRobot_func_1A28
 /* 1B8C */ jr     $ra
 /* 1B90 */ addiu  $sp, $sp, 0x28
 
-glabel ScorpionRobot_func_1B94
+# move state 7: item, particles, game bit, message to all, fades out
+glabel ScorpionRobot_moveStateDead
 /* 1B94 */ lui    $gp, 0x0
 /* 1B98 */ ori    $gp, $gp, 0x0
 /* 1B9C */ nop
@@ -2041,7 +2051,8 @@ glabel ScorpionRobot_func_1B94
 /* 1D00 */ jr     $ra
 /* 1D04 */ addiu  $sp, $sp, 0x38
 
-glabel ScorpionRobot_func_1D08
+# only logic state: returns 0
+glabel ScorpionRobot_stateEmpty
 /* 1D08 */ sw     $a0, 0x0($sp)
 /* 1D0C */ sw     $a1, 0x4($sp)
 /* 1D10 */ sw     $a2, 0x8($sp)

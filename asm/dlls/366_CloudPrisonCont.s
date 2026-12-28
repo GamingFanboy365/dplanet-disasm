@@ -100,7 +100,7 @@ glabel CloudPrisonCont_control
 /* 00E8 */ sw     $v0, 0x0($v1)
 /* 00EC */ lw     $t9, GOT_text($gp)
 /* 00F0 */ or     $a0, $s2, $zero
-/* 00F4 */ addiu  $t9, $t9, %lo(CloudPrisonCont_func_3C0)
+/* 00F4 */ addiu  $t9, $t9, %lo(CloudPrisonCont_emptyStart)
 /* 00F8 */ jalr   $t9
 /* 00FC */ nop
 /* 0100 */ lw     $gp, 0x28($sp)
@@ -312,7 +312,8 @@ glabel CloudPrisonCont_getStateSize
 /* 03B8 */ jr     $ra
 /* 03BC */ nop
 
-glabel CloudPrisonCont_func_3C0
+# called once when route tag 8 exists; does nothing
+glabel CloudPrisonCont_emptyStart
 /* 03C0 */ sw     $a0, 0x0($sp)
 /* 03C4 */ jr     $ra
 /* 03C8 */ nop

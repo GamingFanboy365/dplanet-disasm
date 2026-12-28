@@ -45,9 +45,9 @@ dll_gp_relocs
     .word Blue_bean_control
     .word Blue_bean_print
     .word Blue_bean_free
-    .word Blue_bean_func_1284
-    .word Blue_bean_func_1304
-    .word Blue_bean_func_1544
+    .word Blue_bean_collect
+    .word Blue_bean_alignToSurface
+    .word Blue_bean_collide
 dll_data_relocs
 dll_got_end
 
@@ -218,7 +218,7 @@ glabel Blue_bean_control
 /* 0248 */ lw     $t9, GOT_text($gp)
 /* 024C */ or     $a0, $s0, $zero
 /* 0250 */ lw     $a1, 0x134($sp)
-/* 0254 */ addiu  $t9, $t9, %lo(Blue_bean_func_1284)
+/* 0254 */ addiu  $t9, $t9, %lo(Blue_bean_collect)
 /* 0258 */ jalr   $t9
 /* 025C */ or     $a2, $s1, $zero
 /* 0260 */ lbu    $t7, 0x2A($s1)
@@ -306,7 +306,7 @@ glabel Blue_bean_control
 /* 0394 */ lw     $t9, GOT_text($gp)
 /* 0398 */ or     $a0, $s0, $zero
 /* 039C */ multu  $t8, $t6
-/* 03A0 */ addiu  $t9, $t9, %lo(Blue_bean_func_1544)
+/* 03A0 */ addiu  $t9, $t9, %lo(Blue_bean_collide)
 /* 03A4 */ mflo   $t7
 /* 03A8 */ addu   $t4, $t0, $t7
 /* 03AC */ jalr   $t9
@@ -643,7 +643,7 @@ glabel Blue_bean_control
 /* 088C */ sll    $t0, $v0, 2
 /* 0890 */ addu   $t7, $t6, $t0
 /* 0894 */ lw     $t4, 0x0($t7)
-/* 0898 */ addiu  $t9, $t9, %lo(Blue_bean_func_1304)
+/* 0898 */ addiu  $t9, $t9, %lo(Blue_bean_alignToSurface)
 /* 089C */ addiu  $a2, $zero, 0x1
 /* 08A0 */ lwc1   $f10, 0x0($t4)
 /* 08A4 */ addiu  $a3, $sp, 0x4C
@@ -811,7 +811,7 @@ glabel Blue_bean_control
 /* 0B18 */ lw     $t9, GOT_text($gp)
 /* 0B1C */ mtc1   $zero, $f18
 /* 0B20 */ or     $a2, $zero, $zero
-/* 0B24 */ addiu  $t9, $t9, %lo(Blue_bean_func_1304)
+/* 0B24 */ addiu  $t9, $t9, %lo(Blue_bean_alignToSurface)
 /* 0B28 */ addiu  $a3, $sp, 0x4C
 /* 0B2C */ jalr   $t9
 /* 0B30 */ swc1   $f18, 0xC($s1)
@@ -896,7 +896,7 @@ glabel Blue_bean_control
 /* 0C50 */ addu   $t9, $t1, $t7
 /* 0C54 */ lw     $a1, 0x0($t9)
 /* 0C58 */ lw     $t9, GOT_text($gp)
-/* 0C5C */ addiu  $t9, $t9, %lo(Blue_bean_func_1304)
+/* 0C5C */ addiu  $t9, $t9, %lo(Blue_bean_alignToSurface)
 /* 0C60 */ jalr   $t9
 /* 0C64 */ nop
 /* 0C68 */ b      .LC78
@@ -979,7 +979,7 @@ glabel Blue_bean_control
 /* 0D88 */ lw     $t9, GOT_text($gp)
 /* 0D8C */ or     $a0, $s0, $zero
 /* 0D90 */ lw     $a1, 0x134($sp)
-/* 0D94 */ addiu  $t9, $t9, %lo(Blue_bean_func_1284)
+/* 0D94 */ addiu  $t9, $t9, %lo(Blue_bean_collect)
 /* 0D98 */ jalr   $t9
 /* 0D9C */ or     $a2, $s1, $zero
 /* 0DA0 */ lw     $gp, 0x30($sp)
@@ -1220,7 +1220,7 @@ glabel Blue_bean_control
 /* 1134 */ lw     $t9, GOT_text($gp)
 /* 1138 */ or     $a0, $s0, $zero
 /* 113C */ lw     $a1, 0x134($sp)
-/* 1140 */ addiu  $t9, $t9, %lo(Blue_bean_func_1284)
+/* 1140 */ addiu  $t9, $t9, %lo(Blue_bean_collect)
 /* 1144 */ jalr   $t9
 /* 1148 */ or     $a2, $s1, $zero
 /* 114C */ lw     $gp, 0x30($sp)
@@ -1323,7 +1323,8 @@ glabel Blue_bean_getStateSize
 /* 127C */ jr     $ra
 /* 1280 */ nop
 
-glabel Blue_bean_func_1284
+# gives the player the scarab amount of its type; the object goes after 80 ticks
+glabel Blue_bean_collect
 /* 1284 */ lui    $gp, 0x0
 /* 1288 */ ori    $gp, $gp, 0x0
 /* 128C */ nop
@@ -1357,7 +1358,8 @@ glabel Blue_bean_func_1284
 /* 12FC */ jr     $ra
 /* 1300 */ nop
 
-glabel Blue_bean_func_1304
+# turns it to the ground below, to a wall it hit, or away from a wall
+glabel Blue_bean_alignToSurface
 /* 1304 */ lui    $gp, 0x0
 /* 1308 */ ori    $gp, $gp, 0x0
 /* 130C */ nop
@@ -1511,7 +1513,8 @@ glabel Blue_bean_func_1304
 /* 153C */ jr     $ra
 /* 1540 */ addiu  $sp, $sp, 0x68
 
-glabel Blue_bean_func_1544
+# sphere test from the last place; moves it to the contact and returns 1
+glabel Blue_bean_collide
 /* 1544 */ lui    $gp, 0x0
 /* 1548 */ ori    $gp, $gp, 0x0
 /* 154C */ nop

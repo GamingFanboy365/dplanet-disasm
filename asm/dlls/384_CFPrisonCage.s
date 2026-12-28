@@ -27,7 +27,7 @@ dll_gp_relocs
     .word CFPrisonCage_setup
     .word CFPrisonCage_control
     .word CFPrisonCage_print
-    .word CFPrisonCage_func_26C
+    .word CFPrisonCage_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -68,7 +68,7 @@ glabel CFPrisonCage_setup
 /* 0068 */ lbu    $t6, 0x1A($a2)
 /* 006C */ addiu  $t8, $zero, 0x1
 /* 0070 */ addiu  $at, $zero, 0x128
-/* 0074 */ addiu  $t9, $t9, %lo(CFPrisonCage_func_26C)
+/* 0074 */ addiu  $t9, $t9, %lo(CFPrisonCage_seqCallback)
 /* 0078 */ sll    $t7, $t6, 8
 /* 007C */ sh     $t7, 0x0($s0)
 /* 0080 */ sw     $t8, 0xDC($s0)
@@ -221,7 +221,8 @@ glabel CFPrisonCage_getStateSize
 /* 0264 */ jr     $ra
 /* 0268 */ nop
 
-glabel CFPrisonCage_func_26C
+# opens with item 0x44 (or message 0xA0005) and stays open by its bit
+glabel CFPrisonCage_seqCallback
 /* 026C */ lui    $gp, 0x0
 /* 0270 */ ori    $gp, $gp, 0x0
 /* 0274 */ nop

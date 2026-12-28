@@ -32,8 +32,8 @@ dll_gp_relocs
     .word CFWindLift_control
     .word CFWindLift_print
     .word CFWindLift_free
-    .word CFWindLift_func_880
-    .word CFWindLift_func_F0C
+    .word CFWindLift_liftObject
+    .word CFWindLift_resetRider
 dll_data_relocs
 dll_got_end
 
@@ -96,7 +96,7 @@ glabel CFWindLift_setup
 /* 00B4 */ lw     $t9, GOT_text($gp)
 /* 00B8 */ or     $a0, $s1, $zero
 /* 00BC */ lw     $a1, 0x0($s2)
-/* 00C0 */ addiu  $t9, $t9, %lo(CFWindLift_func_F0C)
+/* 00C0 */ addiu  $t9, $t9, %lo(CFWindLift_resetRider)
 /* 00C4 */ jalr   $t9
 /* 00C8 */ nop
 /* 00CC */ addiu  $s0, $s0, 0x18
@@ -376,7 +376,7 @@ glabel CFWindLift_control
 /* 04D4 */ sw     $t8, 0x14($sp)
 /* 04D8 */ sw     $t5, 0x10($sp)
 /* 04DC */ lw     $t7, 0x0($s3)
-/* 04E0 */ addiu  $t9, $t9, %lo(CFWindLift_func_880)
+/* 04E0 */ addiu  $t9, $t9, %lo(CFWindLift_liftObject)
 /* 04E4 */ or     $a1, $s0, $zero
 /* 04E8 */ addiu  $a2, $s3, 0x1C
 /* 04EC */ lw     $a3, 0x6C($sp)
@@ -486,7 +486,7 @@ glabel CFWindLift_control
 /* 0664 */ lw     $t9, GOT_text($gp)
 /* 0668 */ or     $s1, $s0, $zero
 /* 066C */ addiu  $a0, $v0, 0x1C
-/* 0670 */ addiu  $t9, $t9, %lo(CFWindLift_func_F0C)
+/* 0670 */ addiu  $t9, $t9, %lo(CFWindLift_resetRider)
 /* 0674 */ jalr   $t9
 /* 0678 */ lw     $a1, 0x0($s3)
 /* 067C */ lw     $gp, 0x40($sp)
@@ -520,7 +520,7 @@ glabel CFWindLift_control
 /* 06E4 */ sw     $zero, 0x14($sp)
 /* 06E8 */ sw     $t8, 0x10($sp)
 /* 06EC */ lw     $t7, 0x0($s3)
-/* 06F0 */ addiu  $t9, $t9, %lo(CFWindLift_func_880)
+/* 06F0 */ addiu  $t9, $t9, %lo(CFWindLift_liftObject)
 /* 06F4 */ addiu  $a2, $v0, 0x1C
 /* 06F8 */ lw     $a3, 0x6C($sp)
 /* 06FC */ addiu  $s6, $s6, 0x4
@@ -648,7 +648,8 @@ glabel CFWindLift_getStateSize
 /* 0878 */ jr     $ra
 /* 087C */ nop
 
-glabel CFWindLift_func_880
+# carries an object up in the air stream, or lets it down; tells it on entry and at the exit
+glabel CFWindLift_liftObject
 /* 0880 */ lui    $gp, 0x0
 /* 0884 */ ori    $gp, $gp, 0x0
 /* 0888 */ nop
@@ -1110,7 +1111,8 @@ glabel CFWindLift_func_880
 /* 0F04 */ jr     $ra
 /* 0F08 */ nop
 
-glabel CFWindLift_func_F0C
+# clears the data kept for one carried object
+glabel CFWindLift_resetRider
 /* 0F0C */ lui    $gp, 0x0
 /* 0F10 */ ori    $gp, $gp, 0x0
 /* 0F14 */ nop

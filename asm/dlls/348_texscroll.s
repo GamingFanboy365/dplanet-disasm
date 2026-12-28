@@ -26,7 +26,7 @@ dll_gp_relocs
     .word texscroll_setup
     .word texscroll_control
     .word texscroll_print
-    .word texscroll_func_588
+    .word texscroll_findTexture
 dll_data_relocs
 dll_got_end
 
@@ -70,7 +70,7 @@ glabel texscroll_setup
 /* 0070 */ lw     $t9, GOT_text($gp)
 /* 0074 */ or     $a1, $a3, $zero
 /* 0078 */ sw     $a3, 0x24($sp)
-/* 007C */ addiu  $t9, $t9, %lo(texscroll_func_588)
+/* 007C */ addiu  $t9, $t9, %lo(texscroll_findTexture)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $a3, 0x24($sp)
@@ -142,7 +142,7 @@ glabel texscroll_control
 /* 0178 */ lw     $t9, GOT_text($gp)
 /* 017C */ or     $a0, $s0, $zero
 /* 0180 */ or     $a1, $s6, $zero
-/* 0184 */ addiu  $t9, $t9, %lo(texscroll_func_588)
+/* 0184 */ addiu  $t9, $t9, %lo(texscroll_findTexture)
 /* 0188 */ jalr   $t9
 /* 018C */ nop
 /* 0190 */ lw     $gp, 0x34($sp)
@@ -445,7 +445,8 @@ glabel texscroll_getStateSize
 /* 0580 */ jr     $ra
 /* 0584 */ nop
 
-glabel texscroll_func_588
+# finds the place of its texture in the list of the map block
+glabel texscroll_findTexture
 /* 0588 */ lui    $gp, 0x0
 /* 058C */ ori    $gp, $gp, 0x0
 /* 0590 */ nop

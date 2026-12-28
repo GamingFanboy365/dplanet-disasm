@@ -41,7 +41,7 @@ got_import gDLL_expgfx, 0x68
 dll_gp_relocs
     .word CFTreasureChest_shared_setup
     .word CFTreasureChest_shared_control
-    .word CFTreasureChest_shared_func_1D34
+    .word CFTreasureChest_shared_seqCallback
     .word CFTreasureChest_shared_print
     .word CFTreasureChest_shared_free
 dll_data_relocs
@@ -166,7 +166,7 @@ glabel CFTreasureChest_shared_setup
 /* 0198 */ lw     $t9, GOT_text($gp)
 /* 019C */ sh     $t7, 0x2($a2)
 /* 01A0 */ lh     $t8, 0x1C($a1)
-/* 01A4 */ addiu  $t9, $t9, %lo(CFTreasureChest_shared_func_1D34)
+/* 01A4 */ addiu  $t9, $t9, %lo(CFTreasureChest_shared_seqCallback)
 /* 01A8 */ swc1   $f2, 0x8($a2)
 /* 01AC */ sw     $t9, 0xBC($a2)
 /* 01B0 */ b      .L7BC
@@ -253,7 +253,7 @@ glabel CFTreasureChest_shared_setup
 /* 02E0 */ swc1   $f8, 0x14($a2)
 .L2E4:
 /* 02E4 */ lw     $t3, GOT_text($gp)
-/* 02E8 */ addiu  $t3, $t3, %lo(CFTreasureChest_shared_func_1D34)
+/* 02E8 */ addiu  $t3, $t3, %lo(CFTreasureChest_shared_seqCallback)
 /* 02EC */ b      .L7BC
 /* 02F0 */ sw     $t3, 0xBC($a2)
 .L2F4:
@@ -410,7 +410,7 @@ glabel CFTreasureChest_shared_setup
 /* 0534 */ sll    $t6, $t5, 8
 /* 0538 */ sh     $t6, 0x0($a2)
 /* 053C */ lh     $t7, 0x1A($a1)
-/* 0540 */ addiu  $t9, $t9, %lo(CFTreasureChest_shared_func_1D34)
+/* 0540 */ addiu  $t9, $t9, %lo(CFTreasureChest_shared_seqCallback)
 /* 0544 */ sh     $t7, 0x2($a2)
 /* 0548 */ lh     $t8, 0x1C($a1)
 /* 054C */ swc1   $f2, 0x8($a2)
@@ -429,7 +429,7 @@ glabel CFTreasureChest_shared_setup
 /* 057C */ sh     $t3, 0x0($a2)
 /* 0580 */ lh     $t4, 0x1A($a1)
 /* 0584 */ addiu  $t6, $zero, 0x64
-/* 0588 */ addiu  $t7, $t7, %lo(CFTreasureChest_shared_func_1D34)
+/* 0588 */ addiu  $t7, $t7, %lo(CFTreasureChest_shared_seqCallback)
 /* 058C */ sh     $t4, 0x2($a2)
 /* 0590 */ lh     $t5, 0x1C($a1)
 /* 0594 */ sh     $t5, 0x4($a2)
@@ -447,7 +447,7 @@ glabel CFTreasureChest_shared_setup
 /* 05C0 */ sh     $t9, 0x0($a2)
 /* 05C4 */ lh     $t0, 0x1A($a1)
 /* 05C8 */ mtc1   $at, $f12
-/* 05CC */ addiu  $t2, $t2, %lo(CFTreasureChest_shared_func_1D34)
+/* 05CC */ addiu  $t2, $t2, %lo(CFTreasureChest_shared_seqCallback)
 /* 05D0 */ sh     $t0, 0x2($a2)
 /* 05D4 */ lh     $t1, 0x1C($a1)
 /* 05D8 */ sw     $zero, 0xDC($a2)
@@ -497,7 +497,7 @@ glabel CFTreasureChest_shared_setup
 /* 067C */ swc1   $f4, 0x28($v1)
 /* 0680 */ swc1   $f6, 0xC($v1)
 /* 0684 */ swc1   $f16, 0x20($v1)
-/* 0688 */ addiu  $t3, $t3, %lo(CFTreasureChest_shared_func_1D34)
+/* 0688 */ addiu  $t3, $t3, %lo(CFTreasureChest_shared_seqCallback)
 /* 068C */ sh     $zero, 0x4($a2)
 /* 0690 */ b      .L7BC
 /* 0694 */ sw     $t3, 0xBC($a2)
@@ -512,7 +512,7 @@ glabel CFTreasureChest_shared_setup
 /* 06B4 */ lw     $t6, GOT_text($gp)
 /* 06B8 */ swc1   $f8, 0x4($v1)
 /* 06BC */ lwc1   $f10, 0xC($a1)
-/* 06C0 */ addiu  $t6, $t6, %lo(CFTreasureChest_shared_func_1D34)
+/* 06C0 */ addiu  $t6, $t6, %lo(CFTreasureChest_shared_seqCallback)
 /* 06C4 */ swc1   $f10, 0x8($v1)
 /* 06C8 */ lwc1   $f18, 0x10($a1)
 /* 06CC */ swc1   $f0, 0x18($v1)
@@ -550,7 +550,7 @@ glabel CFTreasureChest_shared_setup
 /* 0748 */ addiu  $t7, $zero, 0x1
 /* 074C */ sh     $v0, 0x34($v1)
 /* 0750 */ sb     $t7, 0x3F($v1)
-/* 0754 */ addiu  $t8, $t8, %lo(CFTreasureChest_shared_func_1D34)
+/* 0754 */ addiu  $t8, $t8, %lo(CFTreasureChest_shared_seqCallback)
 /* 0758 */ b      .L7BC
 /* 075C */ sw     $t8, 0xBC($a2)
 .L760:
@@ -2026,7 +2026,8 @@ glabel CFTreasureChest_shared_update
 /* 1D2C */ jr     $ra
 /* 1D30 */ nop
 
-glabel CFTreasureChest_shared_func_1D34
+# by object: event 1 starts particle 0x44; chest 0x2B7 opens at once if its bit is set
+glabel CFTreasureChest_shared_seqCallback
 /* 1D34 */ lui    $gp, 0x0
 /* 1D38 */ ori    $gp, $gp, 0x0
 /* 1D3C */ nop

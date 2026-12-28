@@ -5,14 +5,14 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx14_ctor
 dll_dtor   projgfx14_dtor
-dll_export projgfx14_func_18  # 0
+dll_export projgfx14_createArcBetween  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx14_func_18
+    .word projgfx14_createArcBetween
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx14_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon between the two points in arg6 with 2 units of random bend
 # export 0
-glabel projgfx14_func_18
+glabel projgfx14_createArcBetween
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

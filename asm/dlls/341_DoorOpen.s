@@ -54,7 +54,7 @@ glabel DoorOpen_setup
 /* 003C */ lw     $t6, GOT_text($gp)
 /* 0040 */ lw     $at, GOT_ro($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
-/* 0048 */ addiu  $t6, $t6, %lo(DoorOpen_func_2D0)
+/* 0048 */ addiu  $t6, $t6, %lo(DoorOpen_seqCallback)
 /* 004C */ sw     $t6, 0xBC($a2)
 /* 0050 */ lh     $t7, 0x1C($a1)
 /* 0054 */ lwc1   $f8, %lo(ro_0)($at)
@@ -239,7 +239,8 @@ glabel DoorOpen_getStateSize
 /* 02C8 */ jr     $ra
 /* 02CC */ nop
 
-glabel DoorOpen_func_2D0
+# clears sequence command 1, does nothing else
+glabel DoorOpen_seqCallback
 /* 02D0 */ sw     $a0, 0x0($sp)
 /* 02D4 */ sw     $a1, 0x4($sp)
 /* 02D8 */ sw     $a3, 0xC($sp)

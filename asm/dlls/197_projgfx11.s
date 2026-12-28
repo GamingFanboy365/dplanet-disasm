@@ -5,14 +5,14 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx11_ctor
 dll_dtor   projgfx11_dtor
-dll_export projgfx11_func_18  # 0
+dll_export projgfx11_createBeamToPoint  # 0
 dll_header_end
 
 dll_got
 got_import vec3fRotate, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx11_func_18
+    .word projgfx11_createBeamToPoint
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx11_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon that arches from the object, or an offset turned by arg2, to the point arg2
 # export 0
-glabel projgfx11_func_18
+glabel projgfx11_createBeamToPoint
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

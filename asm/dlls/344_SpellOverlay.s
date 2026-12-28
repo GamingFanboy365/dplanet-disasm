@@ -12,7 +12,7 @@ dll_export SpellOverlay_print  # 3
 dll_export SpellOverlay_free  # 4
 dll_export SpellOverlay_getModelFlags  # 5
 dll_export SpellOverlay_getStateSize  # 6
-dll_export SpellOverlay_func_514  # 7
+dll_export SpellOverlay_startFadeOut  # 7
 dll_header_end
 
 dll_got
@@ -39,8 +39,8 @@ dll_gp_relocs
     .word SpellOverlay_control
     .word SpellOverlay_print
     .word SpellOverlay_free
-    .word SpellOverlay_func_514
-    .word SpellOverlay_func_5AC
+    .word SpellOverlay_startFadeOut
+    .word SpellOverlay_animateTexture
 dll_data_relocs
 dll_got_end
 
@@ -167,7 +167,7 @@ glabel SpellOverlay_control
 /* 01A8 */ lw     $t9, GOT_text($gp)
 /* 01AC */ addiu  $a1, $zero, 0x1
 /* 01B0 */ addiu  $a2, $zero, 0x3
-/* 01B4 */ addiu  $t9, $t9, %lo(SpellOverlay_func_5AC)
+/* 01B4 */ addiu  $t9, $t9, %lo(SpellOverlay_animateTexture)
 /* 01B8 */ jalr   $t9
 /* 01BC */ nop
 /* 01C0 */ lw     $gp, 0x18($sp)
@@ -408,8 +408,9 @@ glabel SpellOverlay_getStateSize
 /* 050C */ jr     $ra
 /* 0510 */ nop
 
+# speed becomes negative, plays the end sound; false if it is fading out already
 # export 7
-glabel SpellOverlay_func_514
+glabel SpellOverlay_startFadeOut
 /* 0514 */ lui    $gp, 0x0
 /* 0518 */ ori    $gp, $gp, 0x0
 /* 051C */ nop
@@ -451,7 +452,8 @@ glabel SpellOverlay_func_514
 /* 05A4 */ jr     $ra
 /* 05A8 */ nop
 
-glabel SpellOverlay_func_5AC
+# flag 1 scrolls across, 2 scrolls down, 4 runs through the frames
+glabel SpellOverlay_animateTexture
 /* 05AC */ lui    $gp, 0x0
 /* 05B0 */ ori    $gp, $gp, 0x0
 /* 05B4 */ nop

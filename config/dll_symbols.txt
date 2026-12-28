@@ -2019,3 +2019,1106 @@
 708:text:1388 Nurse_logicNone # the only logic state, does nothing
 707:text:18 KamerianBoss_enableHitSphere # sets the size of hit sphere 0-2 in the model (0x18, 0x18, 0x2C) at the end of an opening animation
 707:text:84 KamerianBoss_disableHitSphere # sets the size of hit sphere n in the model to 0
+180:text:18 modgfx76_createFragments # throws triangles with the texture of the object's model or of a block surface (arg1), plus 5 of particle effect 5
+181:text:18 modgfx77_createDragonBreath # effect that VFPDragBreath plays: 8 points, sound A7E, light 48/49, sound A7F, particles 3A0, fade
+182:text:18 modgfx78_createLavaStar # one spinning triangle, colour orange or blue by arg1, grows and moves up; used by VFP_lavastar
+183:text:18 modgfx79_createLightFlash # 8-point shape scaled with the object, switches an environment light by object number on and off, loops till ended
+184:text:18 modgfx80_createTallTube # 14-point tube that grows to 130 times its height, texture scrolls up or down by arg5; used by GroundAnimator
+185:text:18 modgfx81_createSlimTube # as modgfx80 with two thirds of the width
+187:text:18 projgfx01_createThreeBolts # three ribbons with random bends from the trail point of arg6 to the point arg2
+188:text:18 projgfx02_createOutwardArc # ribbon from 30 to 110 units around the object in a random direction
+189:text:18 projgfx03_createColouredBeam # ribbon between the object and a turned offset; colour by type 0-5 and 10; used by CFMainCrystal
+190:text:18 projgfx04_createFallingBolt # random bent ribbon from 125 to 80 units above the object; loaded by CFLevelControl
+191:text:18 projgfx05_createSmallArc # ribbon 10 units high with random bends at the point arg2
+192:text:18 projgfx06_createCloudBolt # lightning of newclouds: type 1 from 390 units down, type 2 a branch from the same start, type 0 from 100 down
+193:text:18 projgfx07_createLaserShot # straight ribbon from point arg2 to point arg6 with particles; fired by the robots
+194:text:18 projgfx08_createSkyLightning # bolt from 425 units above to 280 below with random bends, then a flash of the sky (newcloudsFlash)
+195:text:18 projgfx09_createRisingSpiral # ribbon through 8 points on a spiral of radius 20 and height 80 around the object
+196:text:18 projgfx10_createBeamToPlayer # ribbon that arches from the object to the player
+197:text:18 projgfx11_createBeamToPoint # ribbon that arches from the object, or an offset turned by arg2, to the point arg2
+198:text:18 projgfx12_createRisingSpiral # as projgfx09, but tied to the object and with texture 0x89
+199:text:18 projgfx13_createCageLightning # bolt from 325 units above to the object, random start, flash of the sky; used by SB_KyteCage
+200:text:18 projgfx14_createArcBetween # ribbon between the two points in arg6 with 2 units of random bend
+201:text:18 projgfx15_createCageSpark # short fixed arc with random bends at the object; SB_KyteCage plays it after the bolt
+202:text:18 projgfx16_createWallCurrent # ribbon from 60 units left to right with random heights; used by WL_Wallpower
+203:text:18 projgfx17_createShakyBeam # ribbon from the object to the point arg2 with 10 units of random bend
+204:text:18 projgfx18_createRoomBolt # type 0 from a fixed place in the world, types 1-4 from the four corners to the object; used by WMinroom
+205:text:18 projgfx19_createCoilBolt # type 0 from 35 units above the object to arg6, types 1-4 from the four corners; used by EneryCoil
+206:text:18 projgfx20_createLongBeam # straight ribbon 530 units along x
+207:text:18 projgfx21_createShortBeam # straight ribbon from 130 units on x back to the object
+208:text:18 projgfx22_createForwardBeam # ribbon 140 units along z at height 25 with random bends
+209:text:18 dll209_createBeamToPlayer # ribbon from a random point 80 units around the object to the player; a projgfx script at the end of the list
+210:text:0 Sabre_initStateTable # called by the constructor: fills the table of 81 state functions and the one of the second machine
+210:text:11A0 Sabre_updateStep # one time step: pads, state machine, damage by the kind of ground, speed limits, movement
+210:text:1BC0 Sabre_updateWeaponModel # attaches the weapon to hand or back by its state and changes its model
+210:text:1CA8 Sabre_updateTarget # takes over the object the camera is locked on, or the nearest enemy when the fight lock is set
+210:text:1DDC Sabre_handleMessages # messages: use a spell, target gone, thrown back, item collected, object to lift
+210:text:24FC Sabre_canAim # true in the states stand, turn and run
+210:text:2534 Sabre_handleHits # reaction to a hit by its type: state, sound, sparks when invulnerable, health
+210:text:363C Sabre_drawEffects # effects when drawn: breath, spell drain of magic, model fade, splashes
+210:text:3B40 Sabre_drawSweepVolume # draws a red see-through body whose lower edge sinks from 40 units height with the sweep effect
+210:text:3F64 Sabre_createWeapon # export: makes the weapon object as child and shows its first animation if there is none
+210:text:4038 Sabre_createSidekick # export: calls up sidekick number arg2 and remembers it in game bits 0x2DA
+210:text:4114 Sabre_getRope # export: the rope object, if a rope is what was found in reach
+210:text:413C Sabre_isAwayFromLedges # export: 1 if what was found in reach is no ledge, drop or gap (codes 4, 5, 9, 10, 17)
+210:text:4198 Sabre_getCarriedObjectId # export: object number of the thing carried while flag 0x10000 is set
+210:text:41CC Sabre_canPutDown # export: 1 if the place in front of the hero is free for the thing carried
+210:text:41F4 Sabre_emitBreath # particle C9 at attach point 8 while the count 8A6 lasts; the count comes back at intervals
+210:text:43EC Sabre_teleport # export: sets all copies of the position, resets collision, state stand
+210:text:44A4 Sabre_query # export: answers a question by number: can be attacked, gait, spell, food bags, mount ...
+210:text:4634 Sabre_command # export: carries out a command by number: volume entered, state change, restart, flags
+210:text:47B8 Sabre_checkPutDownRoom # tests a sphere 15 units in front and sets the flag for no room
+210:text:4910 Sabre_seqCallback # callback of animseq while a cutscene plays: walks to the start place and carries out its commands
+210:text:60A8 Sabre_seqEndCallback # end of a cutscene: hits on, collision reset, shaking subtitles off, first model
+210:text:618C Sabre_runStates # hands the pad to objfsaUpdate, runs a pending restart and drops over a ledge when one is found
+210:text:63F0 Sabre_scaleTime # slow motion: eases the time factor down to a value or back to 1 and scales the frame time
+210:text:64B4 Sabre_updateWeaponKrystal # Krystal: draws the weapon or puts it away with a second animation and tells the weapon to fold
+210:text:692C Sabre_updateWeaponSabre # the same for Sabre, with sounds for the sword
+210:text:6DD8 Sabre_useSpell # turns the spell of a game bit on or off, or sets the function that fires it
+210:text:7180 Sabre_updateFace # head movement and blinking; eyes closed when the health is 0
+210:text:7260 Sabre_resetCollision # takes the present position as the old one for all collision checks
+210:text:7300 Sabre_measureLedgeUp # distance and height of a ledge above; answers grab (32-64 high) or step up (up to 32)
+210:text:75B0 Sabre_measureLedgeDown # depth of a drop ahead; answers jump when running, else climb down
+210:text:77DC Sabre_measurePushBlock # keeps side and contact point of a block to push, relative to the block
+210:text:78A8 Sabre_measureLadder # number of rungs, spacing and plane of a ladder
+210:text:7AAC Sabre_measureClimbWall # plane, limits and surface of a wall that can be climbed
+210:text:7B98 Sabre_keepLinePlane # keeps the plane of the line where the way along a curve begins
+210:text:7BC4 Sabre_measureRope # place on the rope above, height difference and direction to it
+210:text:7CF8 Sabre_getStickDirection # direction in the world in which the stick points
+210:text:7DA0 Sabre_getMoveDirection # direction of the speed, or of the view when standing
+210:text:7E6C Sabre_findAction # looks for lines, mounts and ropes ahead and returns the code of the possible action
+210:text:8AE0 Sabre_blendAnimToDistance # blends two animations so that their root movement fits a measured distance
+210:text:8EA4 Sabre_followMount # puts the rider at the seat of the mount, copies angles and speed
+210:text:90A0 Sabre_fireProjball # spell 0x2D: creates a projball flying to the target or to the aim point
+210:text:955C Sabre_throwGrenade # spell 0x777: creates a grenade, speed by the charge of the weapon
+210:text:98CC Sabre_fireIcebeam # spell 0x5CE: creates an icebeam with effects 0x1043 and 0x1044; never reached, iceblast objects are used
+210:text:9E00 Sabre_emitSweepParticles # particles at the height of the sweep effect; ends the effect
+210:text:9F1C Sabre_gameOver # goes to the restart point if there is one, else opens menu 9
+210:text:A018 Sabre_getDefaultState # returns 1, the state stand; used after hits
+210:text:A024 Sabre_stopMoving # sets all speeds to 0
+210:text:A058 Sabre_measureAnims # setup: measures root offsets of the climbing animations
+210:text:A3E4 Sabre_stateStart # state 0: goes to stand
+210:text:A3FC Sabre_stateStand # state 1: stands, checks all actions; also the check for LSFS/MPFS outside the ROM
+210:text:A8CC Sabre_stateIdleAnim # state 2: plays an idle animation once, any stick input ends it
+210:text:AA80 Sabre_stateTurn # state 3: turns on the spot with animations for left and right
+210:text:AE34 Sabre_stateRun # state 4: walk to run by speed; after 180 frames at full speed it gets faster
+210:text:B4C8 Sabre_endRun # end of state run: footstep sounds back to the run set
+210:text:B4E0 Sabre_statePickUp # state 5: turns to an object and lifts it
+210:text:B73C Sabre_statePutDown # state 6: sets the carried object down when standing
+210:text:B864 Sabre_stateDropMoving # state 7: lets go of the carried object out of the movement
+210:text:BA38 Sabre_checkActions # state 8 and helper of stand, turn, run: item use, action found ahead, spells, attack
+210:text:C1F4 Sabre_checkFall # state 9 and helper: fall when the ground is over 20 units below for 3 frames
+210:text:C264 Sabre_stateHop # state 10: small jump, up 2.6 and forward 0.72, animation 0x426
+210:text:C3D0 Sabre_stateJump # state 11: long jump over a gap, can end at a ledge or a climbing wall
+210:text:CAA8 Sabre_stateFallInPit # state 12: falls into a death volume, restart after 31 frames
+210:text:CC24 Sabre_stateFall # state 13: fall and landing; costs 4 or 8 health when it was long
+210:text:D3E4 Sabre_stateFallDead # state 14: lies dead after a fall; gets up when health is above 0
+210:text:D480 Sabre_stateWaitRestart # state 15: stands still while the restart fade runs
+210:text:D510 Sabre_easeStickSpeed # brings the wanted speed towards the strength of the stick
+210:text:D5F0 Sabre_stateCatchLedge # state 16: catches a ledge at the end of a jump, then hangs
+210:text:D788 Sabre_stateClimbDown # state 17: climbs backwards over an edge until it hangs
+210:text:DC10 Sabre_stateClimbUp # state 18: climbs a step up to 32 units, or out of water, animation by height
+210:text:E14C Sabre_stateHang # state 19: jumps to a ledge 32-64 high, hangs, pulls up or lets go by the stick
+210:text:EB1C Sabre_stateDropFromLedge # state 20: lets go of a ledge, falls and lands
+210:text:EF8C Sabre_emptyEndCallback # end function of state 20, empty
+210:text:EF9C Sabre_emptyState21 # state 21: returns 0
+210:text:EFB4 Sabre_holdStill # state 22 and helper: no speed, no gravity, no carrier change while an animation moves the hero
+210:text:F00C Sabre_stateLadderMount # state 23: gets on a ladder from above or below, animation fitted to the rungs
+210:text:F690 Sabre_stateLadderClimb # state 24: climbs a ladder rung by rung, off at top and bottom, A slides down
+210:text:1034C Sabre_stateLadderSlide # state 25: slides down a ladder and brakes before the ground
+210:text:10898 Sabre_stateCatchWall # state 26: catches a climbing wall at the end of a jump
+210:text:10A0C Sabre_stateWallMount # state 27: gets on a climbing wall
+210:text:10E94 Sabre_stateWallClimb # state 28: climbs a wall in 8 directions, tests that wall is there at 4 points
+210:text:11C60 Sabre_stateWallTopOut # state 29: climbs over the top of the wall
+210:text:1209C Sabre_stateWallStepOff # state 30: steps off the wall at the bottom
+210:text:12514 Sabre_endClimb # end function of the climbing states: normal camera after a hit
+210:text:125BC Sabre_stateSplash # state 31: falls into water: three splashes and rings, particles, comes up again
+210:text:128F4 Sabre_addWaterCurrent # adds the push of the current objects in group 0x16 near the hero
+210:text:12BF0 Sabre_stateTreadWater # state 32: floats upright; cutscene 11 after 120 frames in dangerous water
+210:text:13524 Sabre_stateSwim # state 33: swims with the stick, rings at hands and feet, can climb out
+210:text:13D08 Sabre_stateMount # state 34: gets on a bike, EarthWarrior, CloudRunner or log; camera by the kind
+210:text:1426C Sabre_stateWaitGamebit # state 35: does nothing until game bit 0x2D0 is set
+210:text:142C4 Sabre_stateRide # state 36: rides, leans by the values of the mount
+210:text:146D8 Sabre_stateRideLog # state 37: rides the log BWLog with paddle animations and sounds
+210:text:14B70 Sabre_endRide # end function of the riding states: shadow and joints back to normal
+210:text:14BE8 Sabre_stateDismount # state 38: gets off to the left or right and frees the mount
+210:text:151A0 Sabre_stateFollowCurve # state 39: moves with the stick along a curve of type 0x1F with entry and exit animation
+210:text:15744 Sabre_stateShoveBlock # state 40: one shove with voice, side of the block kept for WCPushBlock
+210:text:158E0 Sabre_statePushBlock # state 41: holds a block with A, pushes and pulls it by the stick
+210:text:16204 Sabre_endPushBlock # end function of state 41: clears flag 0x4000
+210:text:16220 Sabre_stateCollectFirst # state 42: new item: shrinks it, fades out and plays a cutscene
+210:text:164DC Sabre_stateCollect # state 43: item owned before: shrinks it to nothing
+210:text:1660C Sabre_endCollect # end function of the collecting states: hits on again
+210:text:16648 Sabre_stateRopeGrab # state 44: jumps up to a rope and hangs; stick up goes on, down lets go
+210:text:16EB4 Sabre_stateRopeMove # state 45: moves hand over hand along a rope, turns round, A lets go
+210:text:178A0 Sabre_stateRopeLetGo # state 46: resets collision, then falls
+210:text:178EC Sabre_stateThrowBall # state 47: throws the SidekickBall forward
+210:text:17A88 Sabre_stateHurtBack # state 48: hit type 5: animation 0x88 with its own movement
+210:text:17B5C Sabre_stateHurtStill # state 49: hit type 21: animation 0x42F on the spot
+210:text:17C14 Sabre_stateKnockedDown # state 50: hit type 4: turned to the attacker, falls down and gets up, or dies
+210:text:17DA8 Sabre_stateKnockedOver # state 51: hit type 23: as knocked down with animations 0x44C and 0x44D
+210:text:17EF0 Sabre_stateDie # state 52: game over and cutscene 8
+210:text:17F90 Sabre_stateFightStand # state 53: stands turned to the enemy
+210:text:180D4 Sabre_stateFightWalk # state 54: walks and side-steps turned to the enemy
+210:text:18630 Sabre_stateAttack # state 55: one attack of the weapon table; A in time goes on to the next of the combination
+210:text:18DB0 Sabre_endAttack # end function of state attack: trail of the weapon off
+210:text:18E10 Sabre_checkFightButtons # state 56 and helper: A attack, B dodge, stand when there is no enemy
+210:text:18E80 Sabre_checkAttackButton # state 57 and helper: A starts a free attack
+210:text:18EAC Sabre_stateAimSpell # state 58: aims, charges the weapon while A is held and fires the spell; magic 1, 3 or 9
+210:text:1A9D4 Sabre_getAimPoint # point on the screen from the two aiming values
+210:text:1AAD8 Sabre_endAimSpell # end function of state 58: sounds, camera, iceblast objects and joint back
+210:text:1AC3C Sabre_startFightAttack # state 59: picks the first attack by the stick, spell if one is chosen
+210:text:1ADA4 Sabre_startFreeAttack # state 60: picks an attack without target, by the kind of a near object of group 0x3F
+210:text:1AFF8 Sabre_startDodge # state 61: picks dodge left, right, back, the forward attack or the stand-still one by the stick
+210:text:1B0A8 Sabre_stateDodgeStill # state 62: B without stick, animation 0xF8; probably a guard
+210:text:1B1E8 Sabre_stateDodgeLeft # state 63: dodge for stick left, invulnerable
+210:text:1B414 Sabre_stateDodgeRight # state 64: dodge for stick right, invulnerable
+210:text:1B640 Sabre_stateDodgeForward # state 65: dodge with animation 0x96, that of the forward attack; no state leads here
+210:text:1B878 Sabre_stateDodgeBack # state 66: dodge for stick back, invulnerable
+210:text:1BAC8 Sabre_endDodge # end function of the dodges: invulnerable flag off
+210:text:1BAE8 Sabre_stateTargetStand # state 67: stands turned to a target that is no enemy
+210:text:1BC14 Sabre_emptyStateHidden # state 68: returns 0; set while the hero is hidden
+210:text:1BC2C Sabre_stateTargetWalk # state 69: walks turned to a target that is no enemy
+210:text:1BEBC Sabre_stateRideCloudrunner # state 70: rider animation 0x300 set by SB_Cloudrunner, buttons blocked
+210:text:1BF8C Sabre_endRideCloudrunner # end function of state 70: shadow back
+210:text:1BFAC Sabre_stateAnimE # state 71: plays animation 0xE once, then state 72; only by command 6, which nothing sends
+210:text:1C02C Sabre_stateWaitAnim # state 72: waits at least 31 frames and for the end of the animation
+210:text:1C07C Sabre_stateLifted # state 73: carried up with a given speed, as by CFWindLift
+210:text:1C230 Sabre_statePulled # state 74: drawn through the air to an object
+210:text:1C460 Sabre_stateFightPause # state 75: short pause after a dodge, new input ends it
+210:text:1C564 Sabre_stateFightReset # state 76: fight pose, speed 0, then fight stand
+210:text:1C620 Sabre_stateThrownBack # state 77: flies back, lands, gets up or dies
+210:text:1C9D8 Sabre_stateThrownDead # state 78: lies dead after being thrown back; up again when health is above 0
+210:text:1CA44 Sabre_stateHurt # state 79: usual reaction to a hit, animation 0xA2
+210:text:1CB3C Sabre_stateHurtStrong # state 80: reaction to hit types 10 and 12, animation 0xA3
+210:text:1CC34 Sabre_emptyLogicState # only state of the second machine: returns 0
+210:text:1CC4C Sabre_getMount # export: the thing ridden
+210:text:1CC5C Sabre_ignorePad # export: flag 0x200000: the hero does not read the pad
+210:text:1CC94 Sabre_skipCarrierUpdate # export: no change of the carrier in this frame
+210:text:1CCB0 Sabre_getSpell # export: game bit number of the spell in use, or -1
+210:text:1CCC0 Sabre_setSpell # export: calls useSpell
+210:text:1CD04 Sabre_setHealth # export: health, 0 to maximum
+210:text:1CD3C Sabre_setMaxHealth # export: maximum of health, at most 80
+210:text:1CD6C Sabre_addHealth # export: adds to health within 0 and maximum
+210:text:1CDAC Sabre_addMaxHealth # export: adds to the maximum of health, at most 80
+210:text:1CDE4 Sabre_getHealth # export: health
+210:text:1CDF8 Sabre_getMaxHealth # export: maximum of health
+210:text:1CE0C Sabre_setMaxMagic # export: maximum of magic, at most 100; only with a spell owned
+210:text:1CE48 Sabre_addMaxMagic # export: adds to the maximum of magic, at most 100
+210:text:1CE8C Sabre_getMaxMagic # export: maximum of magic, 0 without spells
+210:text:1CEB4 Sabre_setMagic # export: magic, 0 to maximum
+210:text:1CEFC Sabre_addMagic # export: adds to magic within 0 and maximum, sound for a gain
+210:text:1CFA4 Sabre_getMagic # export: magic, 0 without spells
+210:text:1CFCC Sabre_getGroundType # export: kind of ground underfoot, or -1 in the air
+210:text:1CFF4 Sabre_getAimAngles # export: the two aiming values as angles
+210:text:1D04C Sabre_setScarabs # export: number of scarabs, 0 to 999
+210:text:1D07C Sabre_addScarabs # export: adds scarabs up to 999 and keeps the count in game bits; D-pad up does this too
+210:text:1D128 Sabre_getScarabs # export: number of scarabs
+210:text:1D13C Sabre_takeScarabGain # export: the last gain, then clears it (for the HUD)
+210:text:1D154 Sabre_takeOutWeapon # export: asks for the weapon, at once or with animation
+210:text:1D178 Sabre_putAwayWeapon # export: asks to put the weapon away, at once or with animation
+210:text:1D198 Sabre_isTakingOutWeapon # export: true if the wish is 2, weapon out with animation
+210:text:1D1B0 Sabre_setWeaponWish # export: sets the wish for the weapon (0, 1 away; 2, 4 out)
+210:text:1D1C0 Sabre_getWeaponWish # export: the wish for the weapon
+210:text:1D1D0 Sabre_getField864 # export: field 0x864, which this DLL never sets
+210:text:1D1E0 Sabre_getLedgeDistance # export: distance to the drop ahead, 100000 if none
+210:text:1D1F0 Sabre_getHeldItem # export: gives the item being collected or held, true if there is one
+210:text:1D210 Sabre_setHeldItem # export: sets the item held, blocks HUD buttons and puts the weapon away
+210:text:1D288 Sabre_getCarriedObject # export: gives the object carried, true if there is one
+210:text:1D2A8 Sabre_setCarriedObject # export: picks up the object, or lets go with 0
+210:text:1D368 Sabre_getSlowMotion # export: time factor and mode of the slow motion
+210:text:1D380 Sabre_setSlowMotion # export: mode of the slow motion, as used by the magic bridges
+210:text:1D390 Sabre_testSpiritBits # export: tests the flags saved in bits 0x489, while one is set the body gives off particles
+210:text:1D3A4 Sabre_setSpiritBits # export: sets or clears these flags; shrines set them, WL_seqpoint clears them
+210:text:1D40C Sabre_ownsSpell # export: is spell number 0-7 owned
+210:text:1D438 Sabre_setSpellOwned # export: sets whether a spell is owned, with its game bit
+210:text:1D4E0 Sabre_setHidden # export: state 68 and not drawn, or back to stand
+210:text:1D588 Sabre_returnOneExport35 # export: returns 1
+210:text:1D598 Sabre_isHidden # export: true while hidden
+210:text:1D5B0 Sabre_getJumpPhase # export: 1 jump, 2 fall, 3 landing, else 0
+210:text:1D5C0 Sabre_isInWater # export: true in the states 32 and 33
+210:text:1D5E8 Sabre_isShoving # export: true while this block gets a shove, gives the side
+210:text:1D620 Sabre_isOnGround # export: ground contact flag
+210:text:1D638 Sabre_setFightLock # export: fight stance towards the nearest enemy without lock-on; used by DIM_Boss
+210:text:1D668 Sabre_setLiftSpeed # export: speed up or down for state 73
+210:text:1D680 Sabre_setPull # export: object that pulls the hero (state 74) with two values, or off
+210:text:1D6E0 Sabre_setPose # export: sets position and angles from outside, not drawn by the normal pass meanwhile
+210:text:1D754 Sabre_clearField854 # export: sets field 0x854 to 0
+210:text:1D768 Sabre_getTarget # export: the target object
+210:text:1D778 Sabre_getLookRecord # export: record of head and eyes
+210:text:1D788 Sabre_getForwardSpeed # export: forward speed
+210:text:1D798 Sabre_getFootsteps # export: footstep sounds, volume and the foot positions
+210:text:1D7C4 Sabre_getCollision # export: collision record
+210:text:1D7D4 Sabre_setJointEffect # export: particle effect to start at the joints in the next draw
+210:text:1D7F0 Sabre_setPush # export: extra forward and side speed for the next frame
+210:text:1D820 Sabre_getOfferedItem # export: number of the item shown to a character, or -1
+210:text:1D85C Sabre_answerOffer # export: answer of the character: 1 taken, 2 refused
+210:text:1D880 Sabre_getAimScreenPoint # export: aiming point on the screen while aiming
+210:text:1D8B8 Sabre_startSweep # export: starts the sweep effect (drawSweepVolume and its particles)
+210:text:1D8EC Sabre_fadeModelTextures # runs nine textures of the third model one after another up or down
+210:text:1DAB0 Sabre_releaseFirefly # creates a FireFlyLantern 15 units above; used for the items 0x13D and 0x5D6
+210:text:1DB6C Sabre_placeSeqBeforeObject # shifts the cutscene so that the hero stands in front of the character
+210:text:1DC48 Sabre_createIceblasts # creates up to three iceblast objects
+210:text:1DD94 Sabre_createLight # creates an LFXEmitter with a light number at the hero
+210:text:1DE50 Sabre_emptyFadeStart # empty; called when the model-changing spell starts
+210:text:1DE64 Sabre_emptyFadeEnd # empty; called when that spell ends
+210:text:1D4C8 Sabre_isBlinking # export: true while the eyelids move down (blink field of the look record is 1)
+211:text:1064 Tricky_returnZeroExport7 # returns 0
+211:text:1074 Tricky_emptyExport8 # empty
+211:text:108C Tricky_emptyExport9 # empty
+211:text:109C Tricky_emptyExport10 # empty
+211:text:10B4 Tricky_getSpeed # export: walking speed; read by expgfxUpdate
+211:text:10C4 Tricky_returnZeroExport12 # returns 0
+211:text:10D4 Tricky_getCommands # export: bits of the commands possible now, by game bits and offers of objects; -1 without Tricky
+211:text:1230 Tricky_getCommand # export: number of the command he carries out, shown by the HUD
+211:text:1248 Tricky_offerCommand # export: an object near the hero makes command 0-5 possible for this frame
+211:text:1270 Tricky_getFood # export: byte 0 of the helper record: food, 2 more per meal, used up by digging
+211:text:1284 Tricky_getFlameEnergy # export: byte 1 of the helper record, one less for each flame
+211:text:1298 Tricky_getFoodAndFlameEnergy # export: sum of the first two bytes of the helper record
+211:text:12B4 Tricky_setFlameEnergy # export: sets byte 1 of the helper record
+211:text:12C8 Tricky_returnOneExport19 # returns 1
+211:text:12D8 Tricky_emptyExport20 # empty
+211:text:12F0 Tricky_setDistract # export: starts distracting the given object, or ends it; used by enemies and cannons
+211:text:1398 Tricky_waitAtObject # export: goes to an object and waits there (state 13)
+211:text:1408 Tricky_startDistract # looks for a route point of kind 3 near the object and picks state 5, 6 or 7 by it
+211:text:14E8 Tricky_isDistracting # export: true when he has reached the place in the states 5 to 7
+211:text:1550 Tricky_isGuarding # export: true in state 11; used by TrickyGuard
+211:text:1578 Tricky_callBack # export: ends the command and returns to the hero
+211:text:1624 Tricky_seqCallback # runs while animseq controls him: flame on and off, call button ends states 5 and 6
+211:text:183C Tricky_stateStart # state 0: waits until he stands in a walk group, then follows
+211:text:18C4 Tricky_stateFollow # state 1: follows the hero, eats, whines when hungry; flames after long hitting with the sword
+211:text:1F3C Tricky_stateDigGround # state 2: digs at a GroundAnimator; needs enough digs before (byte 2 of the record) and food
+211:text:23B8 Tricky_stateDigWall # state 3: digs through a WallAnimator and walks out on the other side
+211:text:2928 Tricky_emptyState4 # state 4, never set
+211:text:2938 Tricky_stateDistractStand # state 5: leaves the walk group to stand at the point, until called back
+211:text:2B50 Tricky_stateDistractSequence # state 6: goes to the point and plays sequence 4 there
+211:text:2C64 Tricky_stateDistractRun # state 7: runs round a circle of route points with voices, until called back
+211:text:3188 Tricky_stateWarp # state 8: goes to a TrickyWarp, sinks away and rises at the place of its record
+211:text:3560 Tricky_emptyState9 # state 9, never set
+211:text:3570 Tricky_updateFlame # flame on at a quarter of the animation, asks the target if it burns, off at 80 percent
+211:text:3664 Tricky_stateFlame # state 10: goes to an object that burns or melts and breathes fire at it
+211:text:3A78 Tricky_findEnemyToGuard # enemy in the guarded walk group that is nearest to the guard place
+211:text:3C1C Tricky_isEnemyLeft # is the object still in the group of enemies?
+211:text:3CAC Tricky_stateGuard # state 11: guards a place: goes to enemies in it, growls or flames, comes back
+211:text:4340 Tricky_stateFind # state 12: goes within 15 units of a mushroom or tumbleweed and stands
+211:text:43AC Tricky_stateWait # state 13: goes to a pressure pad and waits on it
+211:text:4418 Tricky_stateFetchBall # state 14: runs after the SidekickBall, brings it to the hero and throws it back
+211:text:47E8 Tricky_stateCircle # state 15: walks round an object at 50 units, never set
+211:text:4974 Tricky_stateGrowlAtEnemy # state 16: an enemy within 150 units of the hero: goes to it, growls, flames by command
+211:text:4C94 Tricky_stateGrowlAtSandGrabber # state 17: growls at a SandGrabber, flames by command, then follows again
+211:text:4F3C Tricky_walkStraight # walks to a point without route search; returns 0 when there
+211:text:507C Tricky_startJump # animation 15h towards the next route point, speed 1.5, voice
+211:text:514C Tricky_startClimbUp # animation 17h or 18h, movement scaled to the height of the next route point
+211:text:52B8 Tricky_startClimbDown # animation 19h, movement scaled to the depth of the next route point
+211:text:53E4 Tricky_moveToTarget # walks by walk groups and route points, jumps and climbs; 0 arrived, 1 on the way, 2 no way
+211:text:7188 Tricky_storeJointPositions # positions of the attach points 1 to 4 and of the mouth (5)
+211:text:726C Tricky_emitDigParticles # particles CA and CB at the two front feet
+211:text:74C4 Tricky_drawWarpTube # red see-through tube and particle 1B6 while he warps
+211:text:7794 Tricky_findRouteStarts # the four nearest route points that belong to the given walk group
+211:text:7A7C Tricky_getNextRoutePoint # next point on the way to the walk group of the target; keeps the last answer
+211:text:7BAC Tricky_chooseRouteStart # searches a route from all four points in turns; number of the first that reaches the target
+211:text:7DB8 Tricky_getSearchedPoint # next point out of a complete route search
+211:text:7EFC Tricky_getNeighbourPoint # linked point in the wanted walk group, the nearest to the hero of several
+211:text:8114 Tricky_checkPointBits # returns the route point if its two game bits allow it, else 0
+211:text:81A8 Tricky_rememberTarget # keeps the target place of this frame
+211:text:81D8 Tricky_getTargetSpeed # how fast the target moves away, from the place of the last frame
+211:text:82B8 Tricky_resetToFollow # state 1, no command
+211:text:8308 Tricky_setAnim # changes the animation; between the running ones at most every 20 frames
+211:text:83BC Tricky_stand # standing animation, in deep water the swimming one
+211:text:8470 Tricky_stepTowards # one step to a point, animation by speed, swims in deep water
+211:text:871C Tricky_turnAlongPoint # turns along the direction of a route point, whichever way is nearer
+211:text:87E4 Tricky_turnToMovement # turns to the direction of the movement
+211:text:885C Tricky_turnToTarget # turns to the target place
+211:text:88F4 Tricky_turnToAngle # turns by at most 1000h per call
+211:text:8974 Tricky_advanceCurve # moves the point on the curve on until it is far enough ahead
+211:text:8A94 Tricky_finishCurve # moves the point on the curve to the end of the piece
+211:text:8B5C Tricky_playSequence # stands and plays one of his sequences
+211:text:8BEC Tricky_updateCollision # falling, hits, collision; walks through an object that blocks him for 20 frames
+211:text:8ED0 Tricky_speedUp # speed plus 0.02 per frame up to a limit
+211:text:8F18 Tricky_takeCommandTarget # target: the object of group 33h nearest to the hero
+211:text:8F84 Tricky_getDirection # direction from an object to a point on the ground plane
+211:text:9024 Tricky_setTargetPlace # sets the place to go to
+211:text:9050 Tricky_startFlame # loads a modgfx DLL, creates three flameblast objects and an FXEmit
+211:text:9200 Tricky_drawFlame # flame particles at the mouth; at the end voice and 20 particles 533
+211:text:940C Tricky_endFlame # deletes the flame objects again
+211:text:94BC Tricky_findEnemyNear # nearest living enemy within a distance that is no command target itself
+211:text:95E0 Tricky_playVoice # sound with movement of the jaw
+211:text:9668 Tricky_isSwimming # is the water deeper than 5 units?
+212:text:8E8 Kyte_seqCallback # stands at 0xBC of the object: runs during sequences, reads the sequence's events, moves shadow; back to state 0
+212:text:A94 Kyte_seqEndCallback # put into the sequence record at 0xF4: clears command timer, look and spot flags
+212:text:AB4 Kyte_returnZeroExport7 # returns 0
+212:text:AC4 Kyte_emptyExport8 # does nothing
+212:text:ADC Kyte_emptyExport9 # does nothing
+212:text:AEC Kyte_emptyExport10 # does nothing
+212:text:B04 Kyte_returnZeroExport11 # returns 0.0; Tricky's version gives his field 0x20
+212:text:B24 Kyte_returnZeroExport12 # returns 0
+212:text:B34 Kyte_takeCommands # gives the mask of commands possible now (for the HUD) and sets it back to 1; -1 without bit 0x3CB
+212:text:B94 Kyte_offerCommand # marks command n as possible now, if its game bit is set
+212:text:C04 Kyte_getStat0 # first byte of the helper record from gameplayGetHelperStats
+212:text:C18 Kyte_getEnergy # second byte of the helper record: fireflies add to it, each flame takes one
+212:text:C2C Kyte_getStatSum # sum of the first two bytes of the helper record
+212:text:C48 Kyte_setEnergy # writes the second byte of the helper record
+212:text:C5C Kyte_stopFlame # sets the flame timer (0x194 + 0x30) to -1, which ends the flame; returns 1
+212:text:C74 Kyte_emptyExport20 # does nothing
+212:text:C8C Kyte_emptyExport21 # does nothing; Tricky's version sets the enemy to distract
+212:text:C9C Kyte_emptyExport22 # does nothing
+212:text:CAC Kyte_isDistracting # flag 0x200000 of the present curve spot; cannons and laser aim at the helper while it is set
+212:text:CCC Kyte_returnZeroExport25 # returns 0
+212:text:CDC Kyte_emptyExport23 # does nothing
+212:text:CE8 Kyte_startOnCurve # state 0: finds a start spot (group in bit 0x46E), starts the curve and goes to state 1
+212:text:F08 Kyte_makePlayerPoint # builds a curve point at the player's place between his two neighbour points, so that Kyte flies by him
+212:text:1134 Kyte_findPointNearPlayer # nearest visible curve point before or behind the player that runs in his direction
+212:text:1404 Kyte_chooseNextPoint # next curve point: link in the wanted group, else route search, else any link; remembers the last answer
+212:text:1730 Kyte_chooseRoutePoint # searches a route over the curve points to a target point and returns its next point
+212:text:18F8 Kyte_chooseGroupPoint # among links, two levels deep, of the wanted group picks the one nearest to the player; those in view count more
+212:text:1D2C Kyte_chooseNearestLink # picks the linked curve point nearest to the player
+212:text:1F14 Kyte_findSpotObject # nearest object of group 0x30 whose type mask (its export 10) fits
+212:text:200C Kyte_initMovement # sets up the movement record with the three ways to move and their speeds
+212:text:20A4 Kyte_moveOnCurve # advances along the curve, keeps the height, calls the present way to move and changes it by speed
+212:text:27D8 Kyte_moveFlying # way to move 0: turns and tilts along the path, banks in turns, animation by climb
+212:text:2B58 Kyte_moveSlow # way to move 1: levels out, turns a quarter of the way at a time
+212:text:2DA4 Kyte_moveGrounded # way to move 2: level, keeps to the ground, step animation by speed
+212:text:300C Kyte_placeShadow # puts the shadow under the object: place of the object, height over the ground
+212:text:3098 Kyte_turnHead # turns head, and with flag 2 the body, to the player or the nearest object of a group
+212:text:319C Kyte_applySpotFlags # acts by the flags of the curve point's kind: way to move, look, waiting time, eat firefly, use perch or object
+212:text:35C0 Kyte_updateSpotAction # counts the waiting time at a spot, starts its sequence, starts and ends the flame
+212:text:3A2C Kyte_startFlame # needs energy, takes one; loads DLL 0x104A and creates three flame objects and a fourth at Kyte, for 500 ticks
+212:text:3C4C Kyte_findDistractSpot # nearest curve spot, within 700, of the kinds 21, 9, 8 and 22 to an enemy
+212:text:3D30 Kyte_drawFlame # per drawn frame: keeps the flame object at the mouth with particles; once a puff when it ends
+212:text:3F44 Kyte_endFlame # frees the effect DLL and the four flame objects
+212:text:3FF4 Kyte_setCommand # notes the command that is carried out and its target group, sets the active flag
+212:text:4020 Kyte_clearCommand # clears the active flag if the group is the one of the command
+212:text:4040 Kyte_getCommand # gives the active command, prints " COMMAND ACTIVE "
+212:text:40BC Kyte_isCommandUnlocked # looks up the game bit of command n in a table and tests it
+215:text:0 ClubSharpClaw_initStates # fills the two tables: 25 move states (animation) and 14 logic states (decisions)
+215:text:A30 ClubSharpClaw_getState # returns the number of the logic state
+215:text:A40 ClubSharpClaw_receiveOrder # order from another SharpClaw: 1 = wait, 2 = own turn; stored in 0xA of the extra record
+215:text:A88 ClubSharpClaw_seqCallback # at 0xBC of the object: runs in sequences, reads events 1-3, looks for a target, walks to its place
+215:text:E88 ClubSharpClaw_updateCommon # every frame: angle to player, messages, footsteps, blinking, takes hits, blocks and counts them
+215:text:14C0 ClubSharpClaw_updateFight # while it has a target: head to it, gives up when lost, runs the state machines
+215:text:17A0 ClubSharpClaw_lookForTarget # used in sequences: if a target is found, sets it and starts the fight
+215:text:18EC ClubSharpClaw_updatePatrol # no fight: walks its curve or stands, and looks for a target
+215:text:1E2C ClubSharpClaw_playFootsteps # animation events 1 and 2: step sound by the ground's material, with random pitch
+215:text:2044 ClubSharpClaw_hitEffect # particles and sounds of a hit; another set, with DLL 0x1002, for a blocked one
+215:text:2534 ClubSharpClaw_orderOthers # sends an order to all other objects of 8 kinds that are in the fight state 12
+215:text:267C ClubSharpClaw_orderOne # sends an order to the first other one in fight state 12; returns 1 if there was one
+215:text:27C4 ClubSharpClaw_moveStateIdle # move state 0: stands, sometimes one of four other idle animations; ends when the stick is pushed
+215:text:298C ClubSharpClaw_moveStateWalk # move state 1: turns and walks by the stick, three animations by speed, other set on patrol
+215:text:2B54 ClubSharpClaw_moveStateWaitTurn # move state 2: stands facing the enemy, backs off within 80; 1 of 5 times there gives the wait order and attacks
+215:text:2D54 ClubSharpClaw_moveStateReady # move state 3: ready stance towards the enemy, ends at once when he is very near
+215:text:2EA8 ClubSharpClaw_moveStateJumpForward # move state 4: animation 0x102 with speed 1 forward and a sound
+215:text:2F98 ClubSharpClaw_moveStateJumpBack # move state 5: animation 0x103 with speed -1 and a sound
+215:text:3090 ClubSharpClaw_moveStateStepRight # move state 6: sideways, chosen when the side at angle -90 is free
+215:text:3178 ClubSharpClaw_moveStateStepLeft # move state 7: sideways, chosen when the side at angle +90 is free
+215:text:3260 ClubSharpClaw_moveStateTurnBackRight # move state 8: turns by -0x4000, chosen when the player is behind on that side
+215:text:330C ClubSharpClaw_moveStateTurnBackLeft # move state 9: turns by +0x4000, chosen when the player is behind on that side
+215:text:33B8 ClubSharpClaw_moveStateTurnLeft # move state 10: animation 0x12C, turns to the enemy who is at +45 to +90 degrees
+215:text:34A0 ClubSharpClaw_moveStateTurnRight # move state 11: animation 0x12F, turns to the enemy who is at -90 to -45 degrees
+215:text:3588 ClubSharpClaw_moveStateNoticeTaunt # move state 12: animation 0x12D with voice at the start of a fight
+215:text:36C4 ClubSharpClaw_moveStateUnseenTaunt # move state 13: animation 0x123 with voice, when the camera is not locked on it
+215:text:3800 ClubSharpClaw_moveStateWaitTaunt # move state 14: animation 0x12E with voice, after seven moves without the camera locked on it
+215:text:393C ClubSharpClaw_moveStateBlock # move state 15: animation 0x124; hits from the front do no damage in this state
+215:text:3A24 ClubSharpClaw_moveStateHeavyAttack # move state 16: attack kind 11, animation 0x106, the slowest of three
+215:text:3B84 ClubSharpClaw_moveStateAttackA # move state 17: attack kind 10, animation 0x107
+215:text:3CE8 ClubSharpClaw_moveStateAttackB # move state 18: attack kind 10, animation 0x108
+215:text:3E4C ClubSharpClaw_moveStateHurt # move state 19: animation by the part that was hit
+215:text:3F1C ClubSharpClaw_moveStateFrozen # move state 20: all speeds and the animation speed 0
+215:text:3F4C ClubSharpClaw_moveStateKnockedDown # move state 21: animation 0x12A; state 7 follows it with getting up
+215:text:4008 ClubSharpClaw_moveStateGetUp # move state 22: animation 0x12B after being knocked down
+215:text:40C4 ClubSharpClaw_moveStateDie # move state 23: animation 0x101, two sounds, drops the item at 30%
+215:text:424C ClubSharpClaw_moveStateAppear # move state 24: comes back with sound, particle flag 0x100 and full visibility
+215:text:433C ClubSharpClaw_stateNotice # state 0: turns to the target, after 4 ticks goes to state 3
+215:text:4408 ClubSharpClaw_stateAppear # state 1: runs move state 24, then state 0
+215:text:447C ClubSharpClaw_statePatrol # state 2: empty, the work is done by updatePatrol
+215:text:4494 ClubSharpClaw_stateStartFight # state 3: taunt or voice by placement flags 1 and 2, then state 4
+215:text:4574 ClubSharpClaw_stateCheckRange # state 4: enemy within 0.55 of the range: state 5, else chase in state 11
+215:text:4600 ClubSharpClaw_stateEnterFight # state 5: a taunt if the camera is not locked on it, then fight state 12
+215:text:46F8 ClubSharpClaw_stateToCheckRange # state 6: goes to state 4 at once
+215:text:4710 ClubSharpClaw_stateHurt # state 7: waits out hit or freezing, then retreat 8, fight 12 or death 9
+215:text:4858 ClubSharpClaw_stateRetreat # state 8: jumps back, then fight state 12
+215:text:48CC ClubSharpClaw_stateDie # state 9: runs move state 23, tells the player, then state 10
+215:text:49E4 ClubSharpClaw_stateDead # state 10: sets its game bits, does nothing more
+215:text:4A5C ClubSharpClaw_stateChase # state 11: walks to the enemy by a voxel path; near him state 5
+215:text:4CA4 ClubSharpClaw_stateFight # state 12: picks turns, steps, jumps and attacks by angle, distance and free sides
+215:text:5398 ClubSharpClaw_stateDistracted # state 13: follows Tricky or Kyte until the player attacks it
+216:text:0 SandEels_initStates # fills the tables of 14 move states and 8 logic states
+216:text:87C SandEels_getMoveState # returns the number of the move state
+216:text:88C SandEels_receiveOrder # order 0x80 from outside: go back under the ground (move state 2, state 4)
+216:text:908 SandEels_updateCommon # every frame: distance to the target, messages, takes and counts hits, hit particles
+216:text:CE8 SandEels_updateFight # noise now and then while it creeps or waits; runs the state machines
+216:text:EBC SandEels_lookForTarget # hidden: looks for a target within 55, half or full range by flags 4 and 8; then comes out
+216:text:10D8 SandEels_updateHeadPoints # after drawing: place of the head for sand effects, and start and direction of the spit
+216:text:1374 SandEels_sandEffects # carries out the effect bits: spit, sand particles by ground material, camera shake
+216:text:16C4 SandEels_createSpit # creates object 0x64 at the mouth with a speed and itself as owner
+216:text:1790 SandEels_moveStateRise # move state 0: comes out of the ground (animation 8) with camera shake
+216:text:19F4 SandEels_moveStateRiseFast # move state 1: as 0 with animation 11 and higher speed
+216:text:1C34 SandEels_moveStateWithdraw # move state 2: goes into the ground, forgets the target, becomes hidden
+216:text:1DEC SandEels_moveStateDuck # move state 3: animation 4 with shake; cannot be hit; used after two quick hits
+216:text:1F74 SandEels_moveStateBurrow # move state 4: animation 9, moves forward by the stick with sand particles only at its head
+216:text:20B4 SandEels_moveStateAttackA # move state 5: attack kind 10 with animation 6 or 10, moves up to the enemy if it can move
+216:text:2354 SandEels_moveStateAttackB # move state 6: attack kind 10 with animation 7 or 3, moves up to the enemy if it can move
+216:text:2620 SandEels_moveStateCreep # move state 7: animation 15, moves to the enemy in pushes, faster when he is far
+216:text:2778 SandEels_moveStateWait # move state 8: animation 5, only turns to the enemy
+216:text:2834 SandEels_moveStateSpit # move state 9: animation 10; its event lets a spit object go
+216:text:2964 SandEels_moveStateHurt # move state 10: animation 0 with hit and voice sounds
+216:text:2B64 SandEels_moveStateDive # move state 11: animation 2, goes under the ground at the start of the chase
+216:text:2CA4 SandEels_moveStateRecoil # move state 12: goes down after certain hits, sliding backwards if it can move
+216:text:2E78 SandEels_moveStateDie # move state 13: animation 1, sounds, drops the item
+216:text:309C SandEels_stateRise # state 0: comes out, fast or slow by its speed setting; then creeps or fights by distance
+216:text:32E4 SandEels_stateHurt # state 1: waits out the hit; no life left: state 2, else fight state 7
+216:text:33A8 SandEels_stateDie # state 2: runs move state 13, tells all others, then state 3
+216:text:34A0 SandEels_stateDead # state 3: sets its game bits
+216:text:3524 SandEels_stateWithdraw # state 4: starts move state 2, back under the ground
+216:text:3580 SandEels_stateDuck # state 5: move state 3, then comes out again and fights
+216:text:3638 SandEels_stateBurrowToEnemy # state 6: dives and follows the enemy by a voxel path under the ground, comes out within 110
+216:text:396C SandEels_stateFight # state 7: near: two attacks in turn; far: creeps, if it cannot move, a fixed row of 7 attacks, waits and spits
+217:text:0 GuardClaw_initStates # fills the tables of 14 move states and 4 logic states
+217:text:7D0 GuardClaw_getMoveState # returns the number of the move state
+217:text:7E0 GuardClaw_receiveOrder # order 0x80 = distracted, 0x81 = distraction over (move state 13), 0x82 = life 0
+217:text:884 GuardClaw_setLetPass # sets or clears flag 0x10, with which it steps aside and stays there
+217:text:8B4 GuardClaw_seqCallback # at 0xBC of the object: runs in sequences, reads events 1 and 2, guards or walks to its place
+217:text:C34 GuardClaw_setState # sets the logic state 0-3 with its collision flag, target flag and game bit
+217:text:D80 GuardClaw_updateCommon # every frame: messages, distraction by Tricky or Kyte, target, distance to its post, music, head and eyes
+217:text:1128 GuardClaw_updateGuard # target in range: picks the logic state by the flags, blocks the way, offers the distract command
+217:text:1520 GuardClaw_updateIdle # target out of range: logic state 0, measures how far beside its post it stands
+217:text:1760 GuardClaw_moveStateStand # move state 0: animation 4, no movement
+217:text:17E0 GuardClaw_moveStateIdleA # move state 1: animation 5, one of 7 times when idle
+217:text:1860 GuardClaw_moveStateIdleB # move state 2: animation 6 with a sound, one of 7 times when idle
+217:text:191C GuardClaw_moveStateStepRight # move state 3: sideways to angle -90, faster the further away its place is
+217:text:1AD4 GuardClaw_moveStateStepLeft # move state 4: sideways to angle +90, faster the further away its place is
+217:text:1C8C GuardClaw_moveStateLeapRight # move state 5: long step sideways with attack kind 12, if more than 65 away from its place
+217:text:1DD8 GuardClaw_moveStateLeapLeft # move state 6: long step sideways with attack kind 11, if more than 65 away from its place
+217:text:1F24 GuardClaw_moveStateTaunt # move state 7: animation 7 with one of three voices, once when it stands in the way
+217:text:1FF8 GuardClaw_moveStateStrikeLeft # move state 8: attack kind 11 of strength 4, target within 56 on the side of angle +
+217:text:20E0 GuardClaw_moveStateStrikeRight # move state 9: attack kind 12 of strength 4, target within 56 on the side of angle -
+217:text:21C8 GuardClaw_moveStateStepAside # move state 10: steps to the free side, towards the helper if there is one
+217:text:2564 GuardClaw_moveStateDistractStart # move state 11: animation 12 after stepping aside for the helper
+217:text:25E4 GuardClaw_moveStateDistracted # move state 12: animation 11, repeated while the helper distracts it
+217:text:2664 GuardClaw_moveStateDistractEnd # move state 13: animation 12 from its end, when the distraction is over
+217:text:26E0 GuardClaw_stateIdle # state 0: steps back to its post, now and then another idle animation
+217:text:2890 GuardClaw_stateGuard # state 1: steps so that it stands in the target's way; strikes if near, taunts once
+217:text:2C6C GuardClaw_stateDistracted # state 2: steps aside once, then move states 11 and 12
+217:text:2D74 GuardClaw_setDrawCallback # stores a function and a value; print calls the function after drawing
+217:text:2D8C GuardClaw_stateLetPass # state 3: steps aside once and stays there
+218:text:0 WaterBaddie_initStates # fills the tables of 3 move states and 5 logic states
+218:text:9B0 WaterBaddie_getMoveState # returns the number of the move state
+218:text:9C0 WaterBaddie_emptyExport8 # does nothing; orders from outside go here in other enemies
+218:text:9D0 WaterBaddie_seqCallback # at 0xBC of the object: runs in sequences, looks for a target, walks to its place
+218:text:C6C WaterBaddie_updateCommon # every frame: distance, blinking, floating, water effects, messages, hits with particles
+218:text:1088 WaterBaddie_updateFight # with a target: drops it if lost, runs the state machines
+218:text:1238 WaterBaddie_updatePatrol # without a target: patrol state 3 if it has a curve, looks for a target
+218:text:13DC WaterBaddie_floatOnWater # bobs around the water height, leans in turns, tilts when it rises or sinks
+218:text:16FC WaterBaddie_waterEffects # wake while swimming, rings and splash sounds when it bobs, only near the surface
+218:text:1C48 WaterBaddie_moveStateFaceEnemy # move state 0: no side speed, turns to the enemy
+218:text:1CA4 WaterBaddie_moveStateSwim # move state 1: turn and speed from the stick
+218:text:1D04 WaterBaddie_moveStatePushed # move state 2: once gets a push of 4 up or down
+218:text:1D8C WaterBaddie_stateHurt # state 0: move state 2 for 200 ticks, then state 4; no life left: state 1
+218:text:1E50 WaterBaddie_stateDie # state 1: tells the player, sounds, fades; then state 2
+218:text:1F70 WaterBaddie_stateDead # state 2: sets its game bits and drops the item
+218:text:203C WaterBaddie_statePatrol # state 3: swims along its curve, dives slightly at times with a sound
+218:text:247C WaterBaddie_stateToPatrol # state 4: goes to state 3 at once
+219:text:0 WallCrawler_initStates # fills the tables of 4 move states and 6 logic states
+219:text:4AC WallCrawler_getMoveState # returns the number of the move state
+219:text:4BC WallCrawler_emptyExport8 # does nothing; orders from outside go here in other enemies
+219:text:4CC WallCrawler_seqCallback # at 0xBC of the object: runs in sequences, crawls, fights or walks to its place
+219:text:768 WallCrawler_updateCommon # every frame: distance, blinking, music, messages, hits; a hit makes the player its target
+219:text:964 WallCrawler_updateFight # drops a lost target, runs the state machines; called from sequences only
+219:text:AFC WallCrawler_followCurve # moves along its curve at speed 0.1 with all three angles from the curve's direction
+219:text:C44 WallCrawler_moveStateStand # move state 0: no speed, leans with the ground, turns to the enemy
+219:text:CC4 WallCrawler_moveStateCrawl # move state 1: animation 0, turn and speed from the stick, leans with the ground
+219:text:D94 WallCrawler_moveStateStop # move state 2: no speed, leans with the ground
+219:text:DD4 WallCrawler_moveStateFadeOut # move state 3: lowers its visibility to 0, then sets its game bits
+219:text:E70 WallCrawler_stateStart # state 0: goes to state 5 at once
+219:text:E88 WallCrawler_stateHurt # state 1: no life left: state 2, else state 5
+219:text:EB0 WallCrawler_stateDie # state 2: starts fading out, tells the player, then state 3
+219:text:FA8 WallCrawler_stateDead # state 3: drops the item once, does nothing more
+219:text:1010 WallCrawler_statePounce # state 4: speed 5 up and forward from within 50 of the enemy, dying away; then state 5
+219:text:10F4 WallCrawler_stateChase # state 5: follows the enemy by a voxel path; within 50 state 4
+220:text:704 Chuka_receiveOrder # order 0x80 from its projectile that hit: plays sound 0x492
+220:text:778 Chuka_throwIceBall # creates object 0x2CB with a speed that reaches the player in 42 ticks
+220:text:8A4 Chuka_vanish # switches hits off, hides the object and sets flag 2, with which control does nothing
+221:text:398 IceBall_hitTarget # hit the player or helper: shake, sound, splinters, order 0x80 to its owner if he still exists
+221:text:620 IceBall_hitGround # hit the scenery: splinters, sound, shake
+221:text:77C IceBall_objectExists # looks an object pointer up in the object list
+222:text:0 SnowWormSmall_initStates # fills the tables of 7 move states and 6 logic states
+222:text:7B0 SnowWormSmall_getMoveState # returns the number of the move state
+222:text:7C4 SnowWormSmall_receiveOrder # 0x80 = its spit hit: sound and back into the ground; 0x81 = may come out (clears flag 4)
+222:text:8B8 SnowWormSmall_updateCommon # every frame: distance, music, messages, hits with particles
+222:text:BF8 SnowWormSmall_updateFight # out of the ground: effects, stays in place, turns to the enemy, runs the state machines
+222:text:D0C SnowWormSmall_lookForTarget # hidden: comes out if it finds a target; else a quiet noise now and then if the player is within 400
+222:text:F50 SnowWormSmall_doEffects # carries out the effect bits: spit, snow particles, burst of particles
+222:text:106C SnowWormSmall_createSpit # creates object 0x30A flying in an arc to the target, time by distance; allows for PAL (50 frames)
+222:text:11E4 SnowWormSmall_countOthers # other objects 0x306: how many, highest move state, how many spit (state 4)
+222:text:132C SnowWormSmall_wakeOthers # sends order 0x81 to all other objects 0x306
+222:text:13F8 SnowWormSmall_moveStateRise # move state 0: animation 11, comes out with snow particles, becomes visible and can be hit
+222:text:164C SnowWormSmall_moveStateWithdraw # move state 1: animation 14, goes into the ground, forgets the target
+222:text:17DC SnowWormSmall_moveStateBite # move state 2: attack with animation 6 or 7; wakes the others
+222:text:1A1C SnowWormSmall_moveStateWait # move state 3: animation 5, stands
+222:text:1B04 SnowWormSmall_moveStateSpit # move state 4: animation 10; its event lets a spit object go; wakes the others
+222:text:1C80 SnowWormSmall_moveStateHurt # move state 5: animation 0 with hit and voice sounds; wakes the others
+222:text:20A4 SnowWormSmall_stateRise # state 0: runs move state 0, then fight state 5
+222:text:2134 SnowWormSmall_stateHurt # state 1: no life left: state 2; else after the animation fight state 5
+222:text:2170 SnowWormSmall_stateDie # state 2: runs move state 6, tells all others, then state 3
+222:text:227C SnowWormSmall_stateDead # state 3: sets its game bits
+222:text:2318 SnowWormSmall_stateWithdraw # state 4: starts move state 1, back into the ground
+222:text:2390 SnowWormSmall_stateFight # state 5: target lost: state 4; else spits, bites or waits by chance and by what the others do
+223:text:1B4 CannonClaw_remove # sets 0xDC, switches the target flag and the hits off; print then draws nothing
+224:text:0 RopeBaddie_initStates # fills the tables of 10 move states and 6 logic states
+224:text:694 RopeBaddie_updateCommon # messages and hits; hit type 15 makes the player its target
+224:text:794 RopeBaddie_checkTargetLost # with a target: hits on, forgets the target if it is lost
+224:text:830 RopeBaddie_lookForTarget # without a target: hits off, takes a target in range
+224:text:8CC RopeBaddie_findRope # takes the nearest rope (group 0x19) within 200, gets on it and picks a place to walk to
+224:text:AE4 RopeBaddie_attachToRope # reads ends, height and direction of the rope and which way the enemy faces
+224:text:C10 RopeBaddie_getRopeSlope # slope of the rope at its place, from two points close by; sign by its direction
+224:text:D48 RopeBaddie_clampToRope # keeps its place on the rope between 0.3 and 6.7; returns 1 at an end
+224:text:DAC RopeBaddie_playHurtSound # plays sound 0x482
+224:text:E08 RopeBaddie_playStepSound # animation event 0: plays sound 0x768
+224:text:EA0 RopeBaddie_moveStatePatrol # move state 0: walks to its goal on the rope, then turns; turns sooner to a far target behind it
+224:text:10C4 RopeBaddie_moveStateApproach # move state 1: walks to or away from the enemy; at the rope's end it attacks
+224:text:1218 RopeBaddie_moveStateTurn # move state 2: turns round on the rope and picks the next goal, nearer to the enemy
+224:text:1514 RopeBaddie_moveStateAfterTurn # move state 3: animation 2 after turning, then move state 0
+224:text:15D0 RopeBaddie_moveStateToWait # move state 4: animation 5 after an attack, then move state 5
+224:text:168C RopeBaddie_moveStateWait # move state 5: animation 6 with a sound between attacks
+224:text:1768 RopeBaddie_moveStateAttack # move state 6: attack kind 9 with animation 1 or 4, then move state 4
+224:text:1974 RopeBaddie_moveStateHurt # move state 7: animation 7 with sound, lines up with the rope, then move state 0
+224:text:1AA4 RopeBaddie_moveStateDie # move state 8: animation 8; its event drops the item
+224:text:1BAC RopeBaddie_moveStateAppear # move state 9: comes back with sound, particle flag 0x100 and full visibility
+224:text:1CBC RopeBaddie_statePatrol # state 0: when the enemy is on the same rope: turns to him, then fight state 2
+224:text:1E10 RopeBaddie_stateAppear # state 1: runs move state 9, then state 0
+224:text:1E84 RopeBaddie_stateFight # state 2: keeps 45 away from the enemy and attacks there; back to state 0 if he leaves the rope
+224:text:2174 RopeBaddie_stateHurt # state 3: no life left: state 4, else state 0
+224:text:219C RopeBaddie_stateDie # state 4: runs move state 8 until invisible, then state 5
+224:text:2264 RopeBaddie_stateDead # state 5: sets its game bits
+225:text:5C8 SabreBaddie_seqCallback # at 0xBC of the object: runs in sequences, fights or walks to its place
+225:text:864 SabreBaddie_updateCommon # every frame: distance, blinking, music, held sword, messages, hits
+225:text:A84 SabreBaddie_updateFight # with a target: drops it if lost, runs the state machines
+225:text:C10 SabreBaddie_lookForTarget # without a target: takes one in range and starts the fight, unless flag 2 is set
+225:text:D08 SabreBaddie_moveStateStand # move state 0: animation 0x89, turns to the enemy
+225:text:DB4 SabreBaddie_moveStateWalk # move state 1: turn and speed from the stick, three animations by speed
+225:text:F38 SabreBaddie_moveStateReady # move state 2: ready stance towards the enemy, ends at once when he is within 26
+225:text:10EC SabreBaddie_moveStateJumpForward # move state 3: animation 0x90 with speed 1
+225:text:11A4 SabreBaddie_moveStateJumpBack # move state 4: animation 0x91 with speed -1
+225:text:1264 SabreBaddie_moveStateStepRight # move state 5: sideways, chosen when the side at angle -90 is free
+225:text:134C SabreBaddie_moveStateStepLeft # move state 6: sideways, chosen when the side at angle +90 is free
+225:text:1434 SabreBaddie_moveStateTurnLeft # move state 7: turns to the enemy who is on the side of angle +
+225:text:151C SabreBaddie_moveStateTurnRight # move state 8: turns to the enemy who is on the side of angle -
+225:text:1604 SabreBaddie_moveStateAttackA # move state 9: attack kind 11, animation 0x9E, two sounds at times from a table
+225:text:1878 SabreBaddie_moveStateAttackB # move state 10: attack kind 11, animation 0x9A, two sounds at times from a table
+225:text:1AEC SabreBaddie_moveStateAttackC # move state 11: attack kind 11, animation 0x9B, two sounds at times from a table
+225:text:1D60 SabreBaddie_moveStateHurt # move state 12: animation 0xA2 with sound 0x66B
+225:text:1E60 SabreBaddie_moveStateDie # move state 13: animation 0x8B, sets its game bits
+225:text:1F20 SabreBaddie_stateStart # state 0: goes to state 6 at once
+225:text:1F38 SabreBaddie_stateHurt # state 1: life under 5: bit 0x391, life 1, state 2; else retreat 3 or fight 7
+225:text:2010 SabreBaddie_stateBeaten # state 2: does nothing; entered when its life fell below 5
+225:text:2028 SabreBaddie_stateRetreat # state 3: jumps back, then fight state 7
+225:text:209C SabreBaddie_stateDie # state 4: runs move state 13; when nearly invisible tells the player, then state 5
+225:text:21F8 SabreBaddie_stateChase # state 6: follows the enemy by a voxel path; in range fight state 7
+225:text:2404 SabreBaddie_stateFight # state 7: picks steps, jumps, turns and three attacks by angle, distance and free sides
+226:text:5DC TumbleWeedBush_forgetTumbleweed # clears the entry of a tumbleweed in its list of 3 or 4
+226:text:620 TumbleWeedBush_growTumbleweed # creates a tumbleweed at a free place of the bush if there are less than 7; kind 1 only at night
+227:text:420 Tumbleweed_doEffects # carries out the effect bits: burst with sound, particles, end (state 4)
+227:text:658 Tumbleweed_updateChaser # kind 1: grows at night, rolls after the player when he is near, leaves a twig when hit
+227:text:C04 Tumbleweed_updateRoller # other kinds: hangs until hit, then rolls away from player or Tricky, or to a target or its home
+227:text:171C Tumbleweed_getState # returns field 0x270: 0 grows, 1 hangs, 2 rolls, 3 twig, 4 ends, 5 is pulled, 6 shrinks
+227:text:172C Tumbleweed_setHome # stores the x and z to which it rolls back
+227:text:174C Tumbleweed_shakeOff # state 1: lets go of the bush and starts to roll
+227:text:17C0 Tumbleweed_pullTo # speed that brings it to a point in 50 ticks; state 5
+227:text:1828 Tumbleweed_isPulled # returns if its state is 5
+227:text:1840 Tumbleweed_setTarget # stores an object to which it rolls
+227:text:1850 Tumbleweed_rollAndBounce # limits speed, moves and spins it, gravity, bounces from the ground with sound by height
+227:text:1D64 Tumbleweed_updateTwig # twig: can be picked up, then keeps telling the player to hold it; returns 1 while not held
+227:text:1FA0 Tumbleweed_checkPickup # returns 1 when the player presses A at the twig
+227:text:2038 Tumbleweed_createTwig # creates the twig object of its kind at its place and angles
+228:text:5D4 Caictua_getMoveState # returns the number of the move state
+228:text:5E8 Caictua_receiveOrder # order 0x81: clears flag 4, with which it takes no target
+228:text:618 Caictua_updateCommon # every frame: distance, music, messages, hits with particles
+228:text:938 Caictua_calcTurnStep # change of turning speed that starts and stops smoothly at a given acceleration
+228:text:AA0 Caictua_calcLaunchAngle # angle for a throw to a point from distance, height, speed and gravity; lower or higher solution
+228:text:D08 Caictua_updateFight # turns to the player with calcTurnStep, runs the state machines
+228:text:EC0 Caictua_lookForTarget # takes a target in range; also counts the time until it comes back to life
+228:text:10BC Caictua_shootSpines # creates object 0x372 at both attach points, aimed ahead of the moving target
+228:text:1394 Caictua_wakeOthers # sends order 0x81 to all other objects 0x371
+228:text:1460 Caictua_moveStateAim # move state 0: waits 120-240 ticks, shoots if the player is in front and in line of sight
+228:text:16B0 Caictua_moveStateShoot # move state 1: animation 0; its event shoots the spines with a sound
+228:text:17B4 Caictua_moveStateHurt # move state 2: animation 0 with sound; wakes the others
+228:text:1888 Caictua_moveStateDie # move state 3: particles and sound, fades out, sets its game bits, starts the return timer
+228:text:1A74 Caictua_stateStart # state 0: goes to fight state 5 as soon as there is a target
+228:text:1AF0 Caictua_stateDie # state 2: runs move state 3, tells all others, then state 3
+228:text:1C14 Caictua_stateCalm # state 4: target lost: clears its counters and goes back to move state 0
+228:text:1C58 Caictua_stateFight # state 5: goes to move state 0 again; target lost: state 4
+229:text:0 BassaltWeavel_initStates # fills the tables of 1 move state and 10 logic states
+229:text:24C BassaltWeavel_putJointsOnGround # sets the height of each joint to the ground below it
+229:text:9DC BassaltWeavel_poseStraight # pose 0: joints in a row, 9 apart, along its direction
+229:text:ACC BassaltWeavel_poseTurn # pose 1: a wave of up to 8 height runs along the body while it turns to a new direction
+229:text:CE4 BassaltWeavel_poseCurlUp # pose 2: from the straight row to a circle of radius 12
+229:text:F60 BassaltWeavel_poseWheel # pose 3: joints on a circle that rolls on by 2 pi times 12 per turn
+229:text:10F4 BassaltWeavel_poseUncurl # pose 4: from the circle back to the straight row
+229:text:136C BassaltWeavel_poseRaise # pose 5: lifts the front part and turns it sideways
+229:text:1580 BassaltWeavel_poseLook # pose 6: moves the lifted front from one side and height to another
+229:text:1868 BassaltWeavel_poseLower # pose 7: puts the lifted front down in the new direction
+229:text:1A74 BassaltWeavel_initPoses # fills the table of 8 pose functions
+229:text:1AF0 BassaltWeavel_pitchJoint # tilts a joint along the line to the next one
+229:text:1B78 BassaltWeavel_buildPose # before drawing: calls the pose function for each joint, ground, tilt, then makes the matrices
+229:text:1FD8 BassaltWeavel_getMoveState # returns the number of the move state
+229:text:1FEC BassaltWeavel_emptyExport8 # does nothing; orders from outside go here in other enemies
+229:text:2000 BassaltWeavel_moveStateNormal # the only move state: hits on, attack kind 10 on contact, collision
+229:text:20C8 BassaltWeavel_stateStart # state 0: clears speeds and move state, goes to state 1
+229:text:20F8 BassaltWeavel_stateIdle # state 1: straight; with a target state 6, else by chance looks round (2) or turns (5)
+229:text:21B8 BassaltWeavel_stateRaise # state 2: lifts its front to a random side and height, then state 3
+229:text:22C0 BassaltWeavel_stateLook # state 3: looks to random sides again and again, ends 1 of 3 times with state 4
+229:text:2410 BassaltWeavel_stateLower # state 4: puts its front down, then state 1
+229:text:247C BassaltWeavel_stateTurn # state 5: turns by a random angle, then state 1
+229:text:25A8 BassaltWeavel_isWayBlocked # line test from its place to a point x, z
+229:text:2640 BassaltWeavel_stateAim # state 6: turns in steps to the voxel path to its enemy; when in line, state 7
+229:text:29E4 BassaltWeavel_stateCurlUp # state 7: turns the rest of the way and curls up, unless the way is blocked; then state 8
+229:text:2C60 BassaltWeavel_stateRoll # state 8: rolls on turn by turn until the enemy is no longer ahead, then state 9; blocked: state 1
+229:text:2E8C BassaltWeavel_stateUncurl # state 9: uncurls, then aims again in state 6
+230:text:1BC SandGrabber_touchPlayer # contact callback for the player: message 0x60004 (damage 1) and a sound
+230:text:A1C SandGrabber_moveStateHide # move state 0: undrawn; turns to the nearest object in range and grabs for it (state 1)
+230:text:BFC SandGrabber_moveStateGrab # move state 1: animation 2 or 3 by distance with attack; calls export 23 of a caught helper
+230:text:E70 SandGrabber_moveStateDie # move state 2: animation 1 with sound, then move state 3
+230:text:FB0 SandGrabber_moveStateFadeOut # move state 3: tells all others, drops the item, particles, fades and deletes itself
+230:text:10F4 SandGrabber_emptyState # returns 0; stands as a state in the logic table
+231:text:0 Tentacle_initStates # fills the tables of 1 move state and 3 logic states
+231:text:3F8 Tentacle_easeAngle # angle between two angles on a cosine curve
+231:text:49C Tentacle_poseIdle # places the 15 points of one arm: slow swaying
+231:text:788 Tentacle_poseAttack # as poseIdle, but the arm nearest to the player lashes at him
+231:text:B60 Tentacle_blendPose # mixes two poses of an arm
+231:text:C8C Tentacle_updateArms # every frame: picks the arm nearest to the player, poses the three arms, writes their hit spheres
+231:text:1314 Tentacle_touchPlayer # contact callback for the player: sends him message 0x60004
+231:text:1B28 Tentacle_drawSegment # one segment of an arm as a flat textured strip facing the camera
+231:text:2300 Tentacle_drawArms # sorts the segments of the three arms by depth and draws them
+231:text:2724 Tentacle_moveStateActive # only move state: attack kind 10 all the time
+231:text:27C8 Tentacle_stateStart # state 0: goes to state 1 as soon as there is a target
+231:text:280C Tentacle_stateWait # state 1: target closer than its range: state 2
+231:text:2868 Tentacle_stateAttack # state 2: arms lash (see updateArms) until the target is out of range again
+232:text:0 VampireBat_initStates # fills the tables of 2 move states and 5 logic states
+232:text:95C VampireBat_moveStateFly # move state 0: only sets action kind 1; the logic states do the flying
+232:text:978 VampireBat_moveStateHurt # move state 1: hits off, bounces back, random tumbling, logic state 3
+232:text:AB8 VampireBat_flyToPoint # speeds up towards the point in its record, brakes, max speed 6, turns to the flight direction
+232:text:CF0 VampireBat_stateCircle # state 1: flies to random points on a circle round its place; player in range: state 2
+232:text:E3C VampireBat_stateChase # state 2: flies to a point 30 above its target; no target: state 1
+232:text:EC8 VampireBat_stateFall # state 3: falls tumbling; on the ground it tells all others and is deleted
+232:text:100C VampireBat_stateDead # state 4: drops the item and particles, mode 0
+233:text:0 BigScorpionRobo_initStates # fills the tables of 7 move states and 1 logic state
+233:text:AAC BigScorpionRobo_isInRange # 1 if two objects are not further apart than arg2
+233:text:B28 BigScorpionRobo_spinUp # raises the spin speed (added to an angle every frame) up to 0x10E1
+233:text:B88 BigScorpionRobo_spinDown # lowers the spin speed by 40 a frame down to 0
+233:text:BCC BigScorpionRobo_moveStateWait # move state 0: closed; player in range becomes its target, then state 1
+233:text:CC0 BigScorpionRobo_moveStateOpen # move state 1: animation 0 with sound 0x6E4, then state 2
+233:text:E48 BigScorpionRobo_moveStateFight # move state 2: turns to the target (animations 6, 7) and shoots at random times; out of range: 3
+233:text:11CC BigScorpionRobo_moveStateClose # move state 3: animation 2 with sound 0x6E4, then state 0
+233:text:1358 BigScorpionRobo_moveStateHurt # move state 4: set by a hit; animation 4, then state 2
+233:text:14A4 BigScorpionRobo_moveStateDie # move state 5: set after 6 hits; animation 5, then state 6
+233:text:161C BigScorpionRobo_moveStateDead # move state 6: explosion, item, game bit, message to all, camera shake, fades out
+233:text:18DC BigScorpionRobo_stateEmpty # only logic state: returns 0
+234:text:0 ScorpionRobot_initStates # fills the tables of 8 move states and 1 logic state
+234:text:A8C ScorpionRobot_getSpinAngle # returns the angle the spin speed is added to every frame
+234:text:B44 ScorpionRobot_moveStatePatrol # move state 0: rolls along a curve while spinning; player in range: state 2; no curve: state 1
+234:text:100C ScorpionRobot_moveStateWait # move state 1: stands still until the player is in range, then state 2
+234:text:1100 ScorpionRobot_moveStateOpen # move state 2: brakes, animation 0 with sound 0x6E4, then state 3
+234:text:12F4 ScorpionRobot_moveStateFight # move state 3: turns to the target (animations 6, 7), now and then animation 3 and a shot (only a sound)
+234:text:16E0 ScorpionRobot_moveStateClose # move state 4: animation 2 with sound 0x6E4, then state 0
+234:text:18D4 ScorpionRobot_moveStateHurt # move state 5: animation 4, then state 3
+234:text:1A28 ScorpionRobot_moveStateDie # move state 6: life 0; animation 5 while slowing down, then state 7
+234:text:1B94 ScorpionRobot_moveStateDead # move state 7: item, particles, game bit, message to all, fades out
+234:text:1D08 ScorpionRobot_stateEmpty # only logic state: returns 0
+235:text:230 Swoop_handleMessages # messages of a trigger (object 0x230): 0x80 allows the attack on the player, 0x81 ends it
+235:text:344 Swoop_hitEffect # particles 0x323 and 0x324 at the hit point, kind chosen by the player's export 19 (0 to 3)
+235:text:840 Swoop_drawPathPiece # draws one yellow strip, 10 high, between two points
+235:text:9AC Swoop_curveLength # length of a curve piece with 4 control points, measured in arg4 steps
+235:text:B9C Swoop_drawPath # draws a cross at the start and the curve piece in 2 to 16 strips, more when the camera is near
+235:text:129C Swoop_flyAlongCurve # follows the placed curve with banking; faster when going down
+235:text:1714 Swoop_isMovingAway # keeps the distance of its claws to the target point; 1 if it got longer
+235:text:17F0 Swoop_flyToPoint # steers to a point, speeds up to 17; missed after it was within 350: state 0
+235:text:1BE0 Swoop_drift # dead: slows down sideways, vertical speed plus 0.1 a frame
+235:text:1CC0 Swoop_moveStateFlyRound # move state 0: follows its curve; after a wait attacks the player (1, once by bit 0x779) or object 0x484 (6)
+235:text:1E74 Swoop_moveStateAttackPlayer # move state 1: flies at the player; closer than 20: state 2; not allowed any more: state 0
+235:text:2058 Swoop_moveStateAttackHighTop # move state 6: dives on a computed curve to object 0x484, hits it, flies off to state 0
+235:text:2880 Swoop_moveStateCarryPlayer # move state 2: holds the player at its claws along the curve until the time is up, then state 3
+235:text:2A94 Swoop_moveStateLetGo # move state 3: frees the player (export 33 with 0), then state 0
+235:text:2BC4 Swoop_moveStateDie # move state 4: life 0; animation 3, then state 5
+235:text:2CFC Swoop_moveStateDead # move state 5: drops the item, particles, message to all, fades out
+236:text:0 WG_PollenPod_initStates # fills the tables of 4 move states and 1 logic state
+236:text:7F8 WG_PollenPod_shootPollen # creates one pollen (object 0x47B) 16 in front with speed 4 in a slightly random direction
+236:text:A20 WG_PollenPod_moveStateWait # move state 0: still; player in range: state 1
+236:text:B44 WG_PollenPod_moveStateShoot # move state 1: shoots one pollen, once; no way back to state 0
+236:text:C60 WG_PollenPod_moveStateDie # move state 2: life 0; hits off, animation 0 to its end, then state 3
+236:text:D64 WG_PollenPod_moveStateDead # move state 3: message to all, item, particles, fades out and is deleted
+236:text:EA0 WG_PollenPod_stateEmpty # only logic state: returns 0
+237:text:0 WG_PollenCannon_initStates # fills the table of the five state functions and the default logic state
+237:text:E28 WG_PollenCannon_firePollen # creates object 0x47B at the muzzle with the aimed speed and keeps its pointer
+237:text:10B4 WG_PollenCannon_stateWaitTarget # state 0: idle until a target is near and no earlier shot is counted
+237:text:11F8 WG_PollenCannon_stateFire # state 1: speeds up the animation, fires past 45 percent of it, then goes to state 2
+237:text:1438 WG_PollenCannon_stateReload # state 2: waits 600 ticks, then back to state 0
+237:text:1584 WG_PollenCannon_stateDying # state 3: death animation with two sounds, hits off, then state 4
+237:text:170C WG_PollenCannon_stateDead # state 4: drops its item, fades out, sets its bit and deletes itself
+238:text:7E8 WG_Triffid_stateWaitTarget # state 0: idle until it has a target
+238:text:90C WG_Triffid_stateAttack # state 1: plays its animation once with the hit area on, then state 0
+238:text:A50 WG_Triffid_stateDying # state 2: death animation without hits, then state 3
+238:text:B54 WG_Triffid_stateDead # state 3: drops its item, fades out and deletes itself
+239:text:954 WG_Tentacle_stateAttack # state 1: sound 0xB04 and one animation with the hit area on, then state 0
+240:text:B4 Skeetla_contactCallback # contact callback with the player: switches to state 2 (bounce back)
+240:text:97C Skeetla_makeWallMatrix # builds the rotation for drawing from its speed and the normal of the surface it sits on
+240:text:D08 Skeetla_planeFromPoints # normalised normal and distance of the plane through three points
+240:text:F04 Skeetla_steerTo # turns its speed towards a point by a factor and keeps it in the plane it crawls on
+240:text:11F4 Skeetla_attachToSurface # takes over a new surface normal, turns the speed along the edge and moves onto the surface
+240:text:13C0 Skeetla_crawlOnTrack # moves along the track geometry round inner and outer edges; falls if there is no surface
+240:text:18D8 Skeetla_crawlInBox # moves on the six faces of its wall box, changes face at an allowed edge and sets the angles
+240:text:21C8 Skeetla_fall # gravity and drag until a sphere test hits the track, then attaches there
+240:text:235C Skeetla_move # chooses box crawling, track crawling or falling
+240:text:23E8 Skeetla_stateCrawl # state 0: starts at speed 2.6 along its angle and crawls on without a target
+240:text:2594 Skeetla_stateChase # state 1: heads for the player if inside its box, else for random points; flees if bit 0x698 is set
+240:text:2A10 Skeetla_stateBounceOff # state 2: hits off, speed 4.2 away from the player for 60 ticks, then state 1
+240:text:2C38 Skeetla_stateDying # state 3: thrown back, bounces off the box walls and fades with the animation, then deletes itself
+240:text:2F1C Skeetla_stateDead # state 4: drops its item, particles, sets its bit
+240:text:2FE8 Skeetla_logicIdle # only state of the logic machine; does nothing
+241:text:10C SkeetlaWall_getBox # gives its position plus and minus six byte extents and a mask of the edges that may be crossed
+242:text:0 GP_ChimneySwipe_initStates # fills in the one movement state and the logic state
+242:text:80 GP_ChimneySwipe_seqCallback # sequence callback: event 1 holds the sequence until the timer is finished; clears bit 0x8F6
+242:text:2EC GP_ChimneySwipe_handleMessages # messages 0x80/0x81 from a trigger cylinder: something inside yes/no
+242:text:6A4 GP_ChimneySwipe_stateIdle # passes bit 0x8F6 on to 0x7EB; sends the player message 0x60004 while the trigger is active
+243:text:0 Lunaimar_initStates # fills the tables of the six movement and six logic states
+243:text:6D8 Lunaimar_getMoveState # returns the number of the movement state
+243:text:6EC Lunaimar_emptyExport8 # does nothing
+243:text:700 Lunaimar_handleHits # messages, damage by the side it was hit from, blood particles, fading of the shield object
+243:text:C44 Lunaimar_updateActive # while visible: picks player or sidekick as target, turns to it, runs the state machines
+243:text:EEC Lunaimar_updateHidden # while hidden: random noises and particles; appears when it finds a target
+243:text:11C0 Lunaimar_handleAnimEvents # animation events: sounds, particles, spitting
+243:text:1484 Lunaimar_spit # creates a LunaimarSpit that flies to the target
+243:text:1614 Lunaimar_showShield # hit from a guarded side: sound, particles, creates its LunaimarShield object at full opacity
+243:text:1780 Lunaimar_stateAppear # state 0: animation 4, hits on, sets its bit; visible from then on
+243:text:18F0 Lunaimar_stateHide # state 1: animation 5 with hits off, then clears target and bit and is hidden
+243:text:19F8 Lunaimar_stateIdle # state 2: one of five random animations with hits on, between attacks
+243:text:1B40 Lunaimar_stateAttack # state 3: attack animation 6 or 7
+243:text:1C48 Lunaimar_stateHurt # state 4: animation 3 with two sounds
+243:text:1D58 Lunaimar_stateDying # state 5: animation 5 with death sounds; drops its item
+243:text:2020 Lunaimar_logicDying # logic 2: starts state 5 with hits off; deletes itself afterwards if it has no placement
+243:text:2170 Lunaimar_logicHide # logic 4: starts state 1
+243:text:21CC Lunaimar_logicFight # logic 5: back to hiding if the target is lost, else idle or, by a percentage of the placement, attack
+244:text:5AC LunaimarSpit_burst # on a hit: invisible, no more damage, 25 particles, sound, gone after 120 ticks
+245:text:A5C BalloonBaddie_move # follows its curve, or flies to the player (60 above) or back; bobs, speed limit 0.5, faces the player
+246:text:6C8 SwarmBaddie_move # follows its curve or flies to the player (30 above); speed limit 0.8, wobbles
+247:text:A5C PinPonBaddie_move # follows its curve, or flies to the player (60 above) or back; bobs, speed limit 0.5, faces the player
+249:text:854 WispBaddie_move # follows its curve at a pulsing speed or flies to the player, up and down by 40; speed limit 2.1
+251:text:B08 sword_setStaffAnimSpeed # staff only: sets the speed of its animation (above 0 extends it, below 0 folds it)
+251:text:B30 sword_foldStaff # staff only: animation speed -0.15
+251:text:B64 sword_updateTrail # adds to the trail of the blade while the trail is switched on
+251:text:BC0 sword_draw # draws the trail; after a contact shows sparks and plays a sound by the surface type
+251:text:D98 sword_toggleTrail # flips the bit that switches the trail on
+251:text:DB0 sword_setTrailOn # switches the trail on or off
+251:text:DE0 sword_setField8C # stores a value of the attack table that the sword itself never reads
+251:text:DF0 sword_setCharge # charge of the spell shot; at most 255
+251:text:E0C sword_setTrailRange # part of the swing (from, to) in which the trail is visible
+251:text:E2C sword_addCharge # adds to the charge, kept within 0 to 255
+251:text:E64 sword_getCharge # returns the charge
+251:text:E74 sword_getTrailType # 1 while the player has item 0x2D selected; picks trail texture and hit colour
+251:text:E84 sword_getEndPoints # copies two points of the state; nothing in the DLL fills them
+251:text:EC0 sword_addTrailPoints # blade ends from the curve of the animation, with extra points in between for fast swings
+251:text:1F78 sword_trailAlpha # returns the alpha inside the visible part of the swing, else 0
+251:text:1FC4 sword_drawTrail # turns the ring buffer of points into vertices and draws the textured ribbon
+251:text:25A8 sword_trailTexCoords # texture coordinates of the trail points: 0 or 0x400 by the side
+255:text:9F0 projball_homeOnTarget # turns its flight direction a limited step towards the target point; speed stays 5
+256:text:B58 FlameThrowerSpe_setPose # sets position and two angles
+256:text:B8C FlameThrowerSpe_setOn # switches the flame on or off
+257:text:1144 EneryCoil_clampHeight # keeps it between its lowest and highest place and stops its speed there
+257:text:11C8 EneryCoil_isRaised # is it fully up and active (state 3)?
+260:text:13C Pollen_burst # creates six PollenFragments (0x482) with random speeds
+264:text:118 KamerianFlame_emitTrail # particle 0x680 at three places along the way of the last frame
+267:text:278 checkpoint4_emptyExport7 # does nothing
+271:text:4A8 InfoPoint_seqCallback # sequence events 1 and 2 show and hide the text
+271:text:520 InfoPoint_pulseTexture # moves the frame of a texture up and down between 0 and 0x100; debug print "Anim"
+272:text:B24 CFPrisonKey_seqCallback # sequence command 1: throws the item out in a fixed direction
+272:text:BF8 CFPrisonKey_animate # idle animation by type: spin, bob, rattle, sparkles, shadow
+272:text:10C8 CFPrisonKey_bounce # flight and bouncing on the ground until it has come to rest
+272:text:1304 CFPrisonKey_collect # sets its bits and gives the item to player or sidekick by the kind in the definition
+272:text:1780 CFPrisonKey_isCollected # returns the collected flag
+272:text:178C CFPrisonKey_setPaused # stops its control while set
+272:text:179C CFPrisonKey_getHitZone # hit zone it lies in, looked up once
+272:text:1804 CFPrisonKey_setHidden # hides it: neither drawn nor controlled
+272:text:1814 CFPrisonKey_isHidden # returns the hidden flag
+272:text:1824 CFPrisonKey_throw # gives it a speed and up to 8 bounces
+272:text:1854 CFPrisonKey_setPosition # moves it and saves the place in the map data
+274:text:1190 DIMPushBlock_push # moves with the pusher's animation, keeps corners out of walls, tells the pusher how far it is off
+274:text:176C DIMPushBlock_isInReach # is an object within the reach of the block?
+274:text:1814 DIMPushBlock_setFlagBit # sets bit n of a mask; nothing else in the DLL reads it
+274:text:1834 DIMPushBlock_isAtWall # has a corner touched the target wall (flag 1)?
+274:text:184C DIMPushBlock_getAnimStep # advances the animation and gives back the way it moves
+274:text:18C8 DIMPushBlock_handleMessages # 0xE deletes it, 0xF0003 sets an object, 0x40001 sets a value of the shrine columns
+274:text:1A24 DIMPushBlock_seqCallback # blends from the sequence place to its own; shrine column: pushed off by object 0x26 on it
+274:text:1D18 DIMPushBlock_collideCorners # tests the four corners against hit lines, moves the block out and sets its bit at the target
+274:text:2020 DIMPushBlock_makeMatrix # matrix from its angles and position
+274:text:20A0 DIMPushBlock_initShrineColumn # NWSH_colpush: start values of the glow; clears its bit
+274:text:225C DIMPushBlock_updateShrineColumn # NWSH_colpush: glows brighter near its goal, then sets its bit, bursts, shrinks and sinks
+274:text:27C8 DIMPushBlock_updateSlidingBlock # VFP_Block2: slides on by itself until x -15870, stops while an object of the player (export 66, no. 10) exists
+274:text:2A74 DIMPushBlock_checkSplash # DIM2IceBlock: on first contact with water plays a sound and sets bit 0x272
+275:text:89C SC_warppoint_seqCallback # sequence command 1: warps to its target
+279:text:39C CFCageDoor_seqCallback # decides by its type (bit, player near, in front, object near) if it opens, plays door events
+279:text:1034 CFCageDoor_toggleSideBit # flips a bit for the side of the door the camera is on
+280:text:1A4 SidekickBall_collide # runs the collision for the ball
+280:text:250 SidekickBall_fly # gravity, bouncing with sound, rolling; returns 1 when it lies on walkable ground
+280:text:A88 SidekickBall_throw # state 2 with the given speed, visible; hits on after 30 ticks
+280:text:ADC SidekickBall_pickUp # state 0: hidden and without hits
+280:text:B3C SidekickBall_isLying # is it in state 1?
+283:text:438 KrazoaText_draw # draws the word centred, 18 pixels per letter
+283:text:564 KrazoaText_loadLetters # loads a texture for each letter A to Z of the word
+283:text:61C KrazoaText_freeLetters # frees the letter textures
+284:text:508 LevelName_seqCallback # event 1 sets its bit, marks it as done and ends the sequence
+285:text:49C KamSwitch_setState # sets on or off with its texture and, if wanted, the sound
+287:text:628 WCTemplePressur_addObject # remembers an object standing on the plate and its place
+287:text:694 WCTemplePressur_isPressed # does a remembered object still stand in its place? forgets the others
+287:text:718 WCTemplePressur_seqCallback # command 1 updates the remembered places, command 2 resets place and bit
+289:text:4E0 CClogpush_disablePrompt # flags of both objects so that it cannot be used
+290:text:5F8 MagicPlant_createDust # creates the MagicDust object it holds
+290:text:6CC MagicPlant_updateGrowing # state 0: grows with its timer; when done makes the dust and goes to state 1
+290:text:7E8 MagicPlant_updateRipe # state 1: waits for a hit, then sound, sparks and state 4; hums when the player is near
+290:text:C00 MagicPlant_updateRelease # state 4: throws the dust out late in the animation, then state 2
+290:text:E04 MagicPlant_updateWither # state 2: fades out after its animation, then state 3
+290:text:ED8 MagicPlant_updateReturn # state 3: fades in again and starts the timer for growing
+290:text:F94 MagicPlant_getGrowth # part of the growing time that has passed, 0 to 1
+291:text:F9C MagicDust_collect # gives its amount of magic to the player and lets the dust end in 180 ticks
+294:text:6C curveFish_startCurve # finds the water height, starts on its curve and reads speeds and size from the placement
+294:text:968 curveFish_caught # hit by the net: gives a fish (or sets bit 0x2B7 for object 0x280) and hides it
+295:text:DC0 SmallBasket_checkPickUp # A pressed at it: hides the button from others, hits off, returns 1
+295:text:E78 SmallBasket_collideThrown # sphere test from the last place; stops at the wall and returns 1
+295:text:1104 SmallBasket_dropContents # creates what is inside: scorpion, scarabs or food; type 7 decides by the player's life
+295:text:2024 SmallBasket_checkBroken # on a hit: pieces, sound, drops the contents, away for 50 ticks
+296:text:C50 MediumBasket_dropContents # creates what is inside: scorpion, scarabs, food, or sets a bit
+297:text:1284 Blue_bean_collect # gives the player the scarab amount of its type; the object goes after 80 ticks
+297:text:1304 Blue_bean_alignToSurface # turns it to the ground below, to a wall it hit, or away from a wall
+297:text:1544 Blue_bean_collide # sphere test from the last place; moves it to the contact and returns 1
+298:text:F98 ZBomb_checkPickUp # A pressed at it: hides the button from others, returns 1
+298:text:1064 ZBomb_returnOne # always 1; called at each explosion, result not used
+300:text:884 foodbag_getField1 # returns byte 1 of its state
+302:text:344 Fall_Ladders_checkBits # plays sequence 0 or 1 when its two bits differ
+302:text:42C Fall_Ladders_emptySeqCallback # sequence callback that does nothing
+303:text:238 FireFlyLantern_seqCallback # event 1 releases one of its fireflies; keeps the others at the lantern
+303:text:39C FireFlyLantern_createFireFly # creates a LanternFireFly (0x43C) at the lantern
+304:text:984 LanternFireFly_shiftPath # moves its spline points on by one, takes the new target and picks the speed
+304:text:AB0 LanternFireFly_pickTarget # random next point around its centre
+304:text:BE0 LanternFireFly_setTarget # sets a given world point as next target
+304:text:C3C LanternFireFly_release # lets it fly around the player: sound, life time, counts bit 0x698 up
+304:text:E54 LanternFireFly_setCentre # point it flies around
+305:text:4D4 PortalSpellDoor_createAnim # creates the PortalDoorAnim object (0x479) at the door
+306:text:6E0 MMP_Bridge_seqCallback # event 1 starts the bridge anew with its waiting time, then runs control
+306:text:7FC MMP_Bridge_scrollTextures # moves the textures of 20 parts and the two wave phases
+306:text:95C MMP_Bridge_waveVertices # bends the edges by a sine wave and fades the segments in one after the other
+307:text:33C KT_RexDoorPlaye_seqCallback # door sequence: waits for one or two bits, opens, shuts when the bit is cleared
+307:text:6E4 KT_RexDoorPlaye_toggleSideBit # flips a bit for the side of the door the camera is on
+308:text:4C8 CFPrisonLock_seqCallback # command 1 sets its bit, command 2 jumps to a frame of the sequence
+309:text:47C KD_Sequences_seqCallback # event 1 sets its bit, event 2 warps to a map
+310:text:394 CCnewseqobject_seqCallback # event 0 clears a bit, event 1 sets one; marks the sequence as played
+311:text:37C IMMultiSeq_seqCallback # stops the running sequence as soon as the bit of the next one has its value
+312:text:3FC NWMultiSeq_seqCallback # stops the running sequence as soon as the bit of the next one is set
+314:text:590 foodbagGeneral_hasBag # has the player any food bag?
+314:text:5B4 foodbagGeneral_findNearest # passes on to foodbagFindNearest with its list of thrown food
+314:text:5FC foodbagGeneral_removeThrown # passes on to foodbagRemoveThrown
+314:text:650 foodbagGeneral_setEatAtOnce # switches the bits 0x383/0x384 (eat food at once or store it); returns the old mode
+314:text:708 foodbagGeneral_addFood # eats it if wanted and hungry or if there is no bag or no room, else stores it
+314:text:7E0 foodbagGeneral_takeFood # takes the food of a game bit out of the bag
+314:text:83C foodbagGeneral_updateSize # asks for the size of the bags found
+314:text:890 foodbagGeneral_eat # adds the life of a food to the player's, up to the maximum, with a sound
+314:text:A0C foodbagGeneral_getSize # returns the number of places in the bag
+314:text:A1C foodbagGeneral_countFood # number of places taken up to the first empty one
+314:text:A74 foodbagGeneral_getMessageNo # number 0x444 to 0x447 for the bit of a food, from a table; same kind as the first-pick-up number
+315:text:440 sidefoodbagGene_findNearest # passes on to foodbagFindNearest with its list of thrown food
+315:text:488 sidefoodbagGene_removeThrown # passes on to foodbagRemoveThrown
+315:text:530 sidefoodbagGene_addFood # puts food in the sidekick's bag
+316:text:B4C fruit_fallToWater # falls until the water, splashes, then bobs up and down
+316:text:C94 fruit_fallToGround # falls to the ground, bounces with two thirds of the speed, comes to rest
+316:text:DB0 fruit_landFirst # first contact: new start height and angles for the next arc
+316:text:E44 fruit_landAgain # later contact: new start of the arc
+316:text:EB8 fruit_solveFallTime # root of the quadratic: time at which a drop is reached
+316:text:10D0 fruit_clearTree # forgets the tree it hangs on
+316:text:10E0 fruit_getState # returns the state 0 to 6
+316:text:10F0 fruit_checkPickUp # player within 15 (30 with height): collects it, the first time with a message
+316:text:1244 fruit_collect # gives the food kind to the player's food bag and removes the fruit
+316:text:12D4 fruit_startFall # state 4: food kind by ripeness, leaves the tree, finds the ground, rustling sound
+316:text:151C fruit_growBud # scale by its age while it is a bud
+316:text:1568 fruit_setFullSize # scale of the definition
+316:text:157C fruit_grow # size and colour of the growing fruit by its age
+316:text:16A0 fruit_setRipe # full size and ripe texture
+316:text:1740 fruit_updateShadow # strength of the shadow by height above ground and state
+316:text:18C8 fruit_remove # deletes it if created by code, else hides it without hits
+316:text:193C fruit_setPosition # moves it as long as it hangs on the tree
+316:text:1980 fruit_getFoodKind # food bit for unripe, ripe or old; other bits for object 0x210
+316:text:1A0C fruit_knockOffBud # state 5: hit as bud or blossom; bursts and is gone
+316:text:1A84 fruit_dropPetals # eight particles 0x55A
+317:text:914 DB_fruittree_removeFruit # a fruit tells the tree that it is gone
+317:text:954 DB_fruittree_createFruit # makes a fruit of a given age at a place of the tree or a random free one
+318:text:84 fish_startSwim # finds the water surface; works out speeds and the arcs of the jump from the placement
+318:text:F74 fish_canJump # is it at full speed with no wall in the way of its jump?
+318:text:10BC fish_swimRandom # now and then a random turn or loss of speed
+318:text:11C8 fish_swim # turns, brakes or speeds up, moves on and turns away at walls
+318:text:1880 fish_avoidWall # side to turn to, taken from the place of the wall ahead
+318:text:1978 fish_updateJump # state 6: arc through the air, splash and rings where it leaves and enters the water
+318:text:1EF4 fish_updateDive # state 5: dips down and comes up as run-up for the jump
+318:text:2150 fish_caught # hit by the net: gives a fish (or sets bit 0x2B7 for object 0x280) and starts anew
+319:text:C0 fishingnet_setVisible # sets the flag that it is drawn
+319:text:DC fishingnet_draw # lies between two points of the holder's hands; draws the net and the fish in it
+319:text:304 fishingnet_getPose # copies its angles and place into an object
+319:text:338 fishingnet_command # states 1 taken out, 2 caught, 4, 8 put away; 0x20/0x40 hits on/off; returns the state
+319:text:4D4 fishingnet_query # 0: nothing caught just now? 1: out or put away?
+324:text:164 curve_emptyExport7 # does nothing
+324:text:170 curve_getUnusedNumber # returns a value that is -1 from the constructor on and never changes
+325:text:9B4 Trigger_runCommands # runs up to eight commands by enter (1), leave (-1), inside (2) or outside (-2) and their flags
+325:text:1754 Trigger_emptyCommand15 # command 15 does nothing
+325:text:1764 Trigger_changeBit # command 18: clears, sets or inverts a game bit
+325:text:17FC Trigger_toggleBitOfValue # command 33: flips one binary digit of a game bit's value
+325:text:1868 Trigger_loadTextures # command 21: queues the textures of a list that are not loaded yet
+325:text:1920 Trigger_freeTextures # command 22: frees the loaded textures of a list
+325:text:19C0 Trigger_initPoint # TriggerPoint: radius, and a model to show it
+325:text:1AFC Trigger_updatePoint # TriggerPoint: target within the radius of the point or of a curve, now and last frame
+325:text:1CE8 Trigger_initCylinder # TriggerCylinder: square of the radius
+325:text:1D18 Trigger_updateCylinder # TriggerCylinder: distance on the ground and height, now and last frame
+325:text:1EE0 Trigger_initPlane # TriggerPlane: plane and bounding box from angles and size
+325:text:23A8 Trigger_updatePlane # TriggerPlane: side of the plane now and last frame; crossing must lie in the box
+325:text:260C Trigger_initArea # TriggerArea: two angles from the placement
+325:text:2630 Trigger_updateArea # TriggerArea: target inside the box now and last frame
+325:text:273C Trigger_isInArea # is a point inside the turned box?
+325:text:2884 Trigger_toLocal # turns a world point into the axes of the trigger
+325:text:29C0 Trigger_runLinked # command 12: runs the commands of all triggers with a given number
+325:text:2B10 Trigger_emptyInitCurve # TriggerCurve needs no start values
+325:text:2B20 Trigger_updateCurve # TriggerCurve: target inside the closed curve now and last frame
+328:text:3AC fire_handleMessages # 0x50001 lights it, 0x50002 adds sparks and sound, 0x50003 puts it out, 0x60001/2 change the hit area
+328:text:87C fire_seqCallback # handles messages; type 0 loses its hit area when its bit was already set
+331:text:1D34 CFTreasureChest_shared_seqCallback # by object: event 1 starts particle 0x44; chest 0x2B7 opens at once if its bit is set
+332:text:6C0 FXEmit_seqCallback # event 1 one burst, event 2 on or off; turns and emits while on
+332:text:8E8 FXEmit_emit # starts its particle, modgfx or projgfx effect with the flags of the placement
+335:text:B48 dll335_emptySeqCallback # sequence callback that does nothing
+338:text:5AC LFXEmitter_copySettings # copies a light description with its two sets of values
+338:text:6B8 LFXEmitter_getLight # number of its light, or -1
+338:text:6DC LFXEmitter_setRange # sets the range of its light if it has one
+340:text:414 AreaFXEmit_seqCallback # event 1 lets it emit once
+340:text:4BC AreaFXEmit_emit # starts its particle, modgfx or projgfx effect at random points of the turned box
+340:text:D40 AreaFXEmit_emitCount # starts a given number of particles at random points of the box
+341:text:2D0 DoorOpen_seqCallback # clears sequence command 1, does nothing else
+342:text:5E8 LaserEmitter_emit # loads its modgfx effect (number + 0x1000), starts it once and frees it
+344:text:514 SpellOverlay_startFadeOut # speed becomes negative, plays the end sound; false if it is fading out already
+344:text:5AC SpellOverlay_animateTexture # flag 1 scrolls across, 2 scrolls down, 4 runs through the frames
+347:text:1BC texscroll2_apply # finds the shapes with its one or two textures in the map block and sets their scrolling
+347:text:468 texscroll2_setSpeedY # stores the second speed and has it applied again
+348:text:588 texscroll_findTexture # finds the place of its texture in the list of the map block
+349:text:C98 WaveAnimator_buildTables # shared tables of wave height, colour by height and index for the grid
+349:text:1268 WaveAnimator_calmTo # the waves sink slowly to a given part of their height
+349:text:128C WaveAnimator_fadeTexture # flag 2: the second texture fades in as the waves sink
+349:text:12A8 WaveAnimator_fadeColour # flag 4: the colour changes as the waves sink; the three values given are never read
+350:text:808 AlphaAnimator_apply # writes the opacity to the vertices of its shapes, evenly or by distance; hides them at 0
+350:text:C8C AlphaAnimator_measure # stores the distance of each vertex of its shapes
+351:text:A28 GroundAnimator_measure # stores the weight of each vertex by its distance from the middle
+351:text:C90 GroundAnimator_dig # digger in reach: deepens the hole by 35, returns the depth; -1 if too far away
+351:text:DFC GroundAnimator_isDug # has the hole its full depth?
+351:text:E38 GroundAnimator_getType # returns a byte from the placement
+352:text:1008 CrackAnimator_measure # stores the distance of each vertex from the line of the crack
+352:text:11A0 CrackAnimator_checkPlayer # player crosses the crack: message 0x60003 with a point 20 beside it; with bit 0x1D9 set only bit 0x468
+353:text:3E8 HitAnimator_apply # turns the hits (and with flag 2 the drawing) of its shapes on or off
+354:text:2AC VisAnimator_apply # shows or hides the shapes with one of its up to three numbers
+355:text:7F4 WallAnimator_measure # finds the nearest vertex and stores the weight of the others around it
+355:text:B54 WallAnimator_dig # digger in reach: 60 of 3000 further, returns the part done
+355:text:C20 WallAnimator_isDug # is the wall dug through (3000)?
+355:text:C3C WallAnimator_getType # returns a byte from the placement
+356:text:1174 XYZAnimator_apply # moves the vertices and bounds of its shapes, evenly or by distance
+356:text:17EC XYZAnimator_measure # stores the distance of each vertex of its shapes
+356:text:1A04 XYZAnimator_saveShapes # keeps the first positions and bounds of its shapes
+357:text:1C8 ExplodeAnimator_burst # particles at random places of a box with random speed
+358:text:B6C DIMBossIceSmash_start # place relative to a parent point, speed, turn and acceleration from the placement
+359:text:440 dll359_seqCallback # command 1 sets its bit and blows up, command 2 only sets the bit
+359:text:514 dll359_explode # starts the three effects 0x100C, 0x100B and 0x100A
+360:text:3CC TDtextureCreato_calcShift # shift of the texture at a point, so that it seems to lie behind the surface
+360:text:610 TDtextureCreato_crossProduct # cross product of two directions with length 1
+360:text:6F8 TDtextureCreato_findVertices # first and last vertex of its shape in the map block
+360:text:7D8 TDtextureCreato_getVertices # address in the copy of the vertices that is not drawn now
+360:text:874 TDtextureCreato_measureShape # largest extent in x, y, z and texture; called by nothing
+362:text:310 PortalTexAnimat_apply # writes the opacity to all vertices of its shapes; hides them at 0
+364:text:178 FEseqobject_seqCallback # sets bit 0x75, particles, and passes messages on to the SB_ShipHead
+365:text:E4 dll365_seqCallback # only clears one field of the sequence data
+366:text:3C0 CloudPrisonCont_emptyStart # called once when route tag 8 exists; does nothing
+367:text:728 CloudShipContro_countGuards # counts the guards of the table whose route can be found
+367:text:7F0 CloudShipContro_updateGuards # answers the guards' messages: hello, next route point, gone
+367:text:9DC CloudShipContro_startSpecial # marks one more walker when route tag 2 exists
+367:text:A3C CloudShipContro_updateSpecial # same as for the guards for route tag 2; reports the end of the route to another object
+367:text:D64 CloudShipContro_chooseNextPoint # next route point: along the tag, or one of the ways of a kind but not back
+368:text:424 dll368_seqCallback # type 0 fades out and in around a sequence and sets bit 0x41; type 6 sets the camera
+369:text:4D0 CFGuardian_seqCallback # turns the neck to the player; command 2 makes six bone dusts, 3 ends the sequence
+369:text:678 CFGuardian_updateState # states 0 to 14: walks its ways, rides the wind lift, talks and takes item 0x2E8
+369:text:1B8C CFGuardian_createDust # creates six BoneDust objects around it
+369:text:1D84 CFGuardian_updateDust # circles the dust objects around it and deletes the finished ones
+369:text:1FF0 CFGuardian_poseFromPoint # copies place and direction of a route point
+369:text:2020 CFGuardian_findRoutePoint # nearest route point of a kind and way
+369:text:2104 CFGuardian_moveTo # moves straight to a point and turns; true when there
+369:text:2348 CFGuardian_walkRoute # walks to the start of a way and along it; true at the end
+369:text:25AC CFGuardian_startRoute # starts moving along a way
+369:text:2638 CFGuardian_advanceRoute # one step along the way; true at the end
+369:text:26F0 CFGuardian_empty26F0 # does nothing
+369:text:26F8 CFGuardian_empty26F8 # does nothing
+369:text:2700 CFGuardian_lookUp # value from a table of threes by key and column, or -1
+369:text:2770 CFGuardian_empty2770 # does nothing
+369:text:2778 CFGuardian_isIdle # is it not walking a way now?
+369:text:2790 CFGuardian_playAnimSounds # sounds for the events of the animation; returns the step number
+370:text:880 CFWindLift_liftObject # carries an object up in the air stream, or lets it down; tells it on entry and at the exit
+370:text:F0C CFWindLift_resetRider # clears the data kept for one carried object
+371:text:380 CFPowerBase_seqCallback # answers the main crystal's question for its number once its sequence is far enough
+372:text:288 CFMainCrystal_updateMain # asks for the three bases and the other crystal, draws the beams, sounds and light; hurts who is near
+372:text:11B8 CFMainCrystal_updateOther # type 1: turns and answers message 0x110004
+373:text:E9C CFCloudBaby_seqCallback # looks at the player or sidekick, eats the food, sends back state 4 when used with A
+373:text:12A4 CFCloudBaby_isNotFlying # is it not on its way out yet?
+373:text:12BC CFCloudBaby_release # sends it off if it is in state 6
+373:text:12EC CFCloudBaby_turnTo # turns to an object with head and body and the turning animation
+373:text:15A8 CFCloudBaby_moveTo # moves straight to a point; true when there
+373:text:1464 CFCloudBaby_startRoute # starts moving along a route
+373:text:14F0 CFCloudBaby_advanceRoute # one step along the route; true at the end
+373:text:1730 CFCloudBaby_findRoutePoint # nearest route point of a kind and way
+373:text:180C CFCloudBaby_flyRoute # flies to the start of the route and along it, leans into turns; true at the end
+373:text:1B88 CFCloudBaby_flyCurve # starts or follows a curve from its place to a route point; true at the end
+373:text:1DB0 CFCloudBaby_measureCurve # length of the curve by adding up short pieces
+373:text:1FA0 CFCloudBaby_startFlight # sets up the curve to the nearest route point
+373:text:2050 CFCloudBaby_checkSidekick # sidekick is busy (its export 24): remembers the state and goes to state 5
+375:text:4B8 CFPrisonGuard_seqCallback # sees the player in reach unless item 0x40 is on; waits, or starts the alarm sequence
+376:text:8F4 CFPrisonUncle_seqCallback # command 2 makes a BoneDust above it once
+376:text:9F8 CFPrisonUncle_resetHead # sets the turn of its first joint to 0
+376:text:A3C CFPrisonUncle_turnHead # turns the head to an object
+377:text:484 CFColumnKnocker_seqCallback # dust while its counter is over 100; stops the sequence when hit
+378:text:16C CFScalesGalleon_seqCallback # shows it at the first event and counts its timer down
+380:text:BE0 RobotPatrol_updateState # patrols by the controller's route points; if it sees the player chases and shoots
+380:text:10F8 RobotPatrol_lookForPlayer # in the light cone, near and in sight: state 2
+380:text:1330 RobotPatrol_initMovement # mass, thrust and float height
+380:text:13A8 RobotPatrol_updateMovement # forces of drag and thrust, then new speed
+380:text:158C RobotPatrol_steer # mode 0 brakes, mode 1 flies to the point
+380:text:1608 RobotPatrol_brake # thrust against the speed until it stands; then true
+380:text:18B4 RobotPatrol_flyTo # thrust to the point, turned round in time to stop there
+380:text:1B84 RobotPatrol_initJets # copies the four directions of the jets
+380:text:1C08 RobotPatrol_updateJets # particles and glow of the jets that push now
+380:text:1FF4 RobotPatrol_initGun # start values of the gun
+380:text:2020 RobotPatrol_updateGun # aims once per round of the animation
+380:text:20EC RobotPatrol_shoot # if turned to the target: sound, projectile 0x2007 and particle at the hit point
+380:text:22B0 RobotPatrol_drawBeam # draws the red aiming beam from the gun; shoots when a shot is due
+380:text:2BCC RobotPatrol_traceBeam # end of the beam at the target, a wall or its full length
+380:text:2E68 RobotPatrol_aimGun # turns head and gun to where the target will be, or looks around
+380:text:3178 RobotPatrol_setGunTarget # sets the mode of the gun and its target
+380:text:3188 RobotPatrol_createLight # makes its RobotBeam object with the light spot
+380:text:33D4 RobotPatrol_updateLight # swings the light cone, ends it at walls, pulses the colour
+380:text:378C RobotPatrol_removeLight # removes the RobotBeam object
+380:text:37EC RobotPatrol_readPad # reads stick and buttons of controller 3; nothing uses them any more
+380:text:38D4 RobotPatrol_flyToRoutePoint # flies to its route point and works out direction and distance
+380:text:39F0 RobotPatrol_seqCallback # only clears one field of the sequence data
+381:text:BC4 RobotAnimPatrol_seqCallback # moves with the sequence, stops and shoots when it sees the player, then slips back on its way
+381:text:16FC RobotAnimPatrol_seesPlayer # is the player within 300 and in the light cone?
+381:text:1928 RobotAnimPatrol_shoot # sound, projectile 0x2007 and particle at the hit point
+381:text:1B08 RobotAnimPatrol_updateGun # animation; aims once per round
+381:text:1BD4 RobotAnimPatrol_aimGun # tilts the gun to the target and allows a shot
+381:text:1D04 RobotAnimPatrol_updateLight # ends the light cone at walls and scrolls its texture
+381:text:1F60 RobotAnimPatrol_drawBeam # draws the red aiming beam; shoots when allowed
+381:text:24E8 RobotAnimPatrol_traceBeam # end of the beam at the target, a wall or its full length
+381:text:2784 RobotAnimPatrol_handleMessages # 0xF: caught by a wind lift, 0x10: thrown out, falls
+381:text:2890 RobotAnimPatrol_crash # tumbles down for about 180 ticks with smoke and bumps, explodes and sets its bit
+381:text:2E9C RobotAnimPatrol_clearSparks # no sparks
+381:text:2EAC RobotAnimPatrol_startSparks # hit: 8 to 12 trails of sparks from the point of the hit for 400 ticks
+381:text:3040 RobotAnimPatrol_updateSparks # trails wander around the body; true when over
+381:text:334C RobotAnimPatrol_anglesFromVector # direction as two angles
+381:text:33E8 RobotAnimPatrol_vectorFromAngles # point on a ball from two angles
+381:text:34D4 RobotAnimPatrol_createLight # makes a moving LFXEmitter
+381:text:35B0 RobotAnimPatrol_placeLight # sets place and speed of such a light
+383:text:19C CFPerch_seqCallback # ends the sequence when bit 0x4D is set
+384:text:26C CFPrisonCage_seqCallback # opens with item 0x44 (or message 0xA0005) and stays open by its bit
+385:text:110 dll385_seqCallback # only resets two fields of the sequence data
+386:text:38C CFWindSwitch_seqCallback # command 1 turns the bit of the switch over

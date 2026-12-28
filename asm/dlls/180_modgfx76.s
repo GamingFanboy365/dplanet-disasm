@@ -5,7 +5,7 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx76_ctor
 dll_dtor   modgfx76_dtor
-dll_export modgfx76_func_18  # 0
+dll_export modgfx76_createFragments  # 0
 dll_header_end
 
 dll_got
@@ -16,7 +16,7 @@ got_import trackGetBlockByIndex, 0x1C
 got_import vec3fRotate, 0x20
 got_import gDLL_partfx, 0x24
 dll_gp_relocs
-    .word modgfx76_func_18
+    .word modgfx76_createFragments
 dll_data_relocs
 dll_got_end
 
@@ -32,8 +32,9 @@ glabel modgfx76_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# throws triangles with the texture of the object's model or of a block surface (arg1), plus 5 of particle effect 5
 # export 0
-glabel modgfx76_func_18
+glabel modgfx76_createFragments
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

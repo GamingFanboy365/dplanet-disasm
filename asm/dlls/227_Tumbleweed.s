@@ -12,12 +12,12 @@ dll_export Tumbleweed_print  # 3
 dll_export Tumbleweed_free  # 4
 dll_export Tumbleweed_getModelFlags  # 5
 dll_export Tumbleweed_getStateSize  # 6
-dll_export Tumbleweed_func_171C  # 7
-dll_export Tumbleweed_func_172C  # 8
-dll_export Tumbleweed_func_174C  # 9
-dll_export Tumbleweed_func_17C0  # 10
-dll_export Tumbleweed_func_1828  # 11
-dll_export Tumbleweed_func_1840  # 12
+dll_export Tumbleweed_getState  # 7
+dll_export Tumbleweed_setHome  # 8
+dll_export Tumbleweed_shakeOff  # 9
+dll_export Tumbleweed_pullTo  # 10
+dll_export Tumbleweed_isPulled  # 11
+dll_export Tumbleweed_setTarget  # 12
 dll_header_end
 
 dll_got
@@ -51,17 +51,17 @@ got_import objCreate, 0x78
 dll_gp_relocs
     .word Tumbleweed_setup
     .word Tumbleweed_control
-    .word Tumbleweed_func_420
-    .word Tumbleweed_func_658
-    .word Tumbleweed_func_C04
+    .word Tumbleweed_doEffects
+    .word Tumbleweed_updateChaser
+    .word Tumbleweed_updateRoller
     .word Tumbleweed_print
     .word Tumbleweed_free
-    .word Tumbleweed_func_174C
-    .word Tumbleweed_func_17C0
-    .word Tumbleweed_func_1850
-    .word Tumbleweed_func_1D64
-    .word Tumbleweed_func_1FA0
-    .word Tumbleweed_func_2038
+    .word Tumbleweed_shakeOff
+    .word Tumbleweed_pullTo
+    .word Tumbleweed_rollAndBounce
+    .word Tumbleweed_updateTwig
+    .word Tumbleweed_checkPickup
+    .word Tumbleweed_createTwig
 dll_data_relocs
 dll_got_end
 
@@ -318,7 +318,7 @@ glabel Tumbleweed_control
 .L394:
 /* 0394 */ lw     $t9, GOT_text($gp)
 /* 0398 */ or     $a0, $s0, $zero
-/* 039C */ addiu  $t9, $t9, %lo(Tumbleweed_func_658)
+/* 039C */ addiu  $t9, $t9, %lo(Tumbleweed_updateChaser)
 /* 03A0 */ jalr   $t9
 /* 03A4 */ nop
 /* 03A8 */ b      .L3C8
@@ -326,14 +326,14 @@ glabel Tumbleweed_control
 .L3B0:
 /* 03B0 */ lw     $t9, GOT_text($gp)
 /* 03B4 */ or     $a0, $s0, $zero
-/* 03B8 */ addiu  $t9, $t9, %lo(Tumbleweed_func_C04)
+/* 03B8 */ addiu  $t9, $t9, %lo(Tumbleweed_updateRoller)
 /* 03BC */ jalr   $t9
 /* 03C0 */ nop
 /* 03C4 */ lw     $gp, 0x18($sp)
 .L3C8:
 /* 03C8 */ lw     $t9, GOT_text($gp)
 /* 03CC */ or     $a0, $s0, $zero
-/* 03D0 */ addiu  $t9, $t9, %lo(Tumbleweed_func_420)
+/* 03D0 */ addiu  $t9, $t9, %lo(Tumbleweed_doEffects)
 /* 03D4 */ jalr   $t9
 /* 03D8 */ nop
 /* 03DC */ lw     $t7, 0x24($sp)
@@ -355,7 +355,8 @@ glabel Tumbleweed_control
 /* 0418 */ jr     $ra
 /* 041C */ nop
 
-glabel Tumbleweed_func_420
+# carries out the effect bits: burst with sound, particles, end (state 4)
+glabel Tumbleweed_doEffects
 /* 0420 */ lui    $gp, 0x0
 /* 0424 */ ori    $gp, $gp, 0x0
 /* 0428 */ nop
@@ -509,7 +510,8 @@ glabel Tumbleweed_func_420
 /* 0650 */ jr     $ra
 /* 0654 */ addiu  $sp, $sp, 0x40
 
-glabel Tumbleweed_func_658
+# kind 1: grows at night, rolls after the player when he is near, leaves a twig when hit
+glabel Tumbleweed_updateChaser
 /* 0658 */ lui    $gp, 0x0
 /* 065C */ ori    $gp, $gp, 0x0
 /* 0660 */ nop
@@ -770,7 +772,7 @@ glabel Tumbleweed_func_658
 /* 0A18 */ lw     $t9, GOT_text($gp)
 /* 0A1C */ or     $a0, $s0, $zero
 /* 0A20 */ or     $a1, $s1, $zero
-/* 0A24 */ addiu  $t9, $t9, %lo(Tumbleweed_func_1850)
+/* 0A24 */ addiu  $t9, $t9, %lo(Tumbleweed_rollAndBounce)
 /* 0A28 */ jalr   $t9
 /* 0A2C */ nop
 /* 0A30 */ lw     $gp, 0x20($sp)
@@ -816,7 +818,7 @@ glabel Tumbleweed_func_658
 .LAD0:
 /* 0AD0 */ lw     $t9, GOT_text($gp)
 /* 0AD4 */ or     $a0, $s0, $zero
-/* 0AD8 */ addiu  $t9, $t9, %lo(Tumbleweed_func_2038)
+/* 0AD8 */ addiu  $t9, $t9, %lo(Tumbleweed_createTwig)
 /* 0ADC */ jalr   $t9
 /* 0AE0 */ nop
 /* 0AE4 */ b      .LBF0
@@ -827,7 +829,7 @@ glabel Tumbleweed_func_658
 /* 0AF4 */ mtc1   $zero, $f2
 /* 0AF8 */ lw     $t9, GOT_text($gp)
 /* 0AFC */ or     $a0, $s0, $zero
-/* 0B00 */ addiu  $t9, $t9, %lo(Tumbleweed_func_1D64)
+/* 0B00 */ addiu  $t9, $t9, %lo(Tumbleweed_updateTwig)
 /* 0B04 */ jalr   $t9
 /* 0B08 */ nop
 /* 0B0C */ beqz   $v0, .LBF0
@@ -867,7 +869,7 @@ glabel Tumbleweed_func_658
 /* 0B88 */ lw     $t9, GOT_text($gp)
 /* 0B8C */ swc1   $f2, 0x2C($s0)
 /* 0B90 */ div.s  $f18, $f10, $f6
-/* 0B94 */ addiu  $t9, $t9, %lo(Tumbleweed_func_1850)
+/* 0B94 */ addiu  $t9, $t9, %lo(Tumbleweed_rollAndBounce)
 /* 0B98 */ or     $a0, $s0, $zero
 /* 0B9C */ or     $a1, $s1, $zero
 /* 0BA0 */ jalr   $t9
@@ -899,7 +901,8 @@ glabel Tumbleweed_func_658
 /* 0BFC */ jr     $ra
 /* 0C00 */ addiu  $sp, $sp, 0x50
 
-glabel Tumbleweed_func_C04
+# other kinds: hangs until hit, then rolls away from player or Tricky, or to a target or its home
+glabel Tumbleweed_updateRoller
 /* 0C04 */ lui    $gp, 0x0
 /* 0C08 */ ori    $gp, $gp, 0x0
 /* 0C0C */ nop
@@ -1274,7 +1277,7 @@ glabel Tumbleweed_func_C04
 /* 1170 */ lw     $t9, GOT_text($gp)
 /* 1174 */ or     $a0, $s0, $zero
 /* 1178 */ or     $a1, $s1, $zero
-/* 117C */ addiu  $t9, $t9, %lo(Tumbleweed_func_1850)
+/* 117C */ addiu  $t9, $t9, %lo(Tumbleweed_rollAndBounce)
 /* 1180 */ jalr   $t9
 /* 1184 */ nop
 /* 1188 */ lw     $gp, 0x20($sp)
@@ -1320,7 +1323,7 @@ glabel Tumbleweed_func_C04
 .L1228:
 /* 1228 */ lw     $t9, GOT_text($gp)
 /* 122C */ or     $a0, $s0, $zero
-/* 1230 */ addiu  $t9, $t9, %lo(Tumbleweed_func_2038)
+/* 1230 */ addiu  $t9, $t9, %lo(Tumbleweed_createTwig)
 /* 1234 */ jalr   $t9
 /* 1238 */ nop
 /* 123C */ b      .L1504
@@ -1331,7 +1334,7 @@ glabel Tumbleweed_func_C04
 /* 124C */ addiu  $at, $zero, 0x5
 /* 1250 */ lw     $t9, GOT_text($gp)
 /* 1254 */ or     $a0, $s0, $zero
-/* 1258 */ addiu  $t9, $t9, %lo(Tumbleweed_func_1D64)
+/* 1258 */ addiu  $t9, $t9, %lo(Tumbleweed_updateTwig)
 /* 125C */ jalr   $t9
 /* 1260 */ nop
 /* 1264 */ beqz   $v0, .L1504
@@ -1371,7 +1374,7 @@ glabel Tumbleweed_func_C04
 /* 12E0 */ lw     $t9, GOT_text($gp)
 /* 12E4 */ swc1   $f2, 0x2C($s0)
 /* 12E8 */ div.s  $f4, $f8, $f10
-/* 12EC */ addiu  $t9, $t9, %lo(Tumbleweed_func_1850)
+/* 12EC */ addiu  $t9, $t9, %lo(Tumbleweed_rollAndBounce)
 /* 12F0 */ or     $a0, $s0, $zero
 /* 12F4 */ or     $a1, $s1, $zero
 /* 12F8 */ jalr   $t9
@@ -1672,15 +1675,17 @@ glabel Tumbleweed_getStateSize
 /* 1714 */ jr     $ra
 /* 1718 */ nop
 
+# returns field 0x270: 0 grows, 1 hangs, 2 rolls, 3 twig, 4 ends, 5 is pulled, 6 shrinks
 # export 7
-glabel Tumbleweed_func_171C
+glabel Tumbleweed_getState
 /* 171C */ lw     $v1, 0xB8($a0)
 /* 1720 */ lbu    $v0, 0x270($v1)
 /* 1724 */ jr     $ra
 /* 1728 */ nop
 
+# stores the x and z to which it rolls back
 # export 8
-glabel Tumbleweed_func_172C
+glabel Tumbleweed_setHome
 /* 172C */ mtc1   $a1, $f12
 /* 1730 */ mtc1   $a2, $f14
 /* 1734 */ nop
@@ -1690,8 +1695,9 @@ glabel Tumbleweed_func_172C
 /* 1744 */ jr     $ra
 /* 1748 */ nop
 
+# state 1: lets go of the bush and starts to roll
 # export 9
-glabel Tumbleweed_func_174C
+glabel Tumbleweed_shakeOff
 /* 174C */ lui    $gp, 0x0
 /* 1750 */ ori    $gp, $gp, 0x0
 /* 1754 */ nop
@@ -1723,8 +1729,9 @@ glabel Tumbleweed_func_174C
 /* 17B8 */ jr     $ra
 /* 17BC */ nop
 
+# speed that brings it to a point in 50 ticks; state 5
 # export 10
-glabel Tumbleweed_func_17C0
+glabel Tumbleweed_pullTo
 /* 17C0 */ lui    $gp, 0x0
 /* 17C4 */ ori    $gp, $gp, 0x0
 /* 17C8 */ nop
@@ -1752,8 +1759,9 @@ glabel Tumbleweed_func_17C0
 /* 1820 */ jr     $ra
 /* 1824 */ nop
 
+# returns if its state is 5
 # export 11
-glabel Tumbleweed_func_1828
+glabel Tumbleweed_isPulled
 /* 1828 */ lw     $v1, 0xB8($a0)
 /* 182C */ lbu    $v0, 0x270($v1)
 /* 1830 */ xori   $t6, $v0, 0x5
@@ -1761,14 +1769,16 @@ glabel Tumbleweed_func_1828
 /* 1838 */ jr     $ra
 /* 183C */ nop
 
+# stores an object to which it rolls
 # export 12
-glabel Tumbleweed_func_1840
+glabel Tumbleweed_setTarget
 /* 1840 */ lw     $v0, 0xB8($a0)
 /* 1844 */ sw     $a1, 0x280($v0)
 /* 1848 */ jr     $ra
 /* 184C */ nop
 
-glabel Tumbleweed_func_1850
+# limits speed, moves and spins it, gravity, bounces from the ground with sound by height
+glabel Tumbleweed_rollAndBounce
 /* 1850 */ lui    $gp, 0x0
 /* 1854 */ ori    $gp, $gp, 0x0
 /* 1858 */ nop
@@ -2118,7 +2128,8 @@ glabel Tumbleweed_func_1850
 /* 1D5C */ jr     $ra
 /* 1D60 */ nop
 
-glabel Tumbleweed_func_1D64
+# twig: can be picked up, then keeps telling the player to hold it; returns 1 while not held
+glabel Tumbleweed_updateTwig
 /* 1D64 */ lui    $gp, 0x0
 /* 1D68 */ ori    $gp, $gp, 0x0
 /* 1D6C */ nop
@@ -2139,7 +2150,7 @@ glabel Tumbleweed_func_1D64
 /* 1DA8 */ nop
 /* 1DAC */ lw     $t9, GOT_text($gp)
 /* 1DB0 */ or     $a0, $s1, $zero
-/* 1DB4 */ addiu  $t9, $t9, %lo(Tumbleweed_func_1FA0)
+/* 1DB4 */ addiu  $t9, $t9, %lo(Tumbleweed_checkPickup)
 /* 1DB8 */ jalr   $t9
 /* 1DBC */ nop
 /* 1DC0 */ lw     $gp, 0x30($sp)
@@ -2271,7 +2282,8 @@ glabel Tumbleweed_func_1D64
 /* 1F98 */ jr     $ra
 /* 1F9C */ addiu  $sp, $sp, 0x50
 
-glabel Tumbleweed_func_1FA0
+# returns 1 when the player presses A at the twig
+glabel Tumbleweed_checkPickup
 /* 1FA0 */ lui    $gp, 0x0
 /* 1FA4 */ ori    $gp, $gp, 0x0
 /* 1FA8 */ nop
@@ -2312,7 +2324,8 @@ glabel Tumbleweed_func_1FA0
 /* 2030 */ jr     $ra
 /* 2034 */ nop
 
-glabel Tumbleweed_func_2038
+# creates the twig object of its kind at its place and angles
+glabel Tumbleweed_createTwig
 /* 2038 */ lui    $gp, 0x0
 /* 203C */ ori    $gp, $gp, 0x0
 /* 2040 */ nop

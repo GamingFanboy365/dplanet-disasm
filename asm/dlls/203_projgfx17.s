@@ -5,7 +5,7 @@
 dll_header 1, 1, 1
 dll_ctor   projgfx17_ctor
 dll_dtor   projgfx17_dtor
-dll_export projgfx17_func_18  # 0
+dll_export projgfx17_createShakyBeam  # 0
 dll_header_end
 
 dll_got
@@ -13,7 +13,7 @@ got_import vec3fRotate, 0x10
 got_import mathRnd, 0x14
 got_import gDLL_projgfx, 0x18
 dll_gp_relocs
-    .word projgfx17_func_18
+    .word projgfx17_createShakyBeam
 dll_data_relocs
 dll_got_end
 
@@ -29,8 +29,9 @@ glabel projgfx17_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon from the object to the point arg2 with 10 units of random bend
 # export 0
-glabel projgfx17_func_18
+glabel projgfx17_createShakyBeam
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

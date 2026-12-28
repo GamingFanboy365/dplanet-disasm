@@ -12,7 +12,7 @@ dll_export texscroll2_print  # 3
 dll_export texscroll2_free  # 4
 dll_export texscroll2_getModelFlags  # 5
 dll_export texscroll2_getStateSize  # 6
-dll_export texscroll2_func_468  # 7
+dll_export texscroll2_setSpeedY  # 7
 dll_header_end
 
 dll_got
@@ -27,7 +27,7 @@ dll_gp_relocs
     .word texscroll2_setup
     .word texscroll2_control
     .word texscroll2_print
-    .word texscroll2_func_1BC
+    .word texscroll2_apply
 dll_data_relocs
 dll_got_end
 
@@ -63,7 +63,7 @@ glabel texscroll2_setup
 /* 0054 */ sb     $t9, 0xC($a3)
 /* 0058 */ lw     $t9, GOT_text($gp)
 /* 005C */ or     $a1, $a3, $zero
-/* 0060 */ addiu  $t9, $t9, %lo(texscroll2_func_1BC)
+/* 0060 */ addiu  $t9, $t9, %lo(texscroll2_apply)
 /* 0064 */ jalr   $t9
 /* 0068 */ nop
 /* 006C */ lw     $gp, 0x18($sp)
@@ -108,7 +108,7 @@ glabel texscroll2_control
 /* 00F4 */ lw     $t9, GOT_text($gp)
 /* 00F8 */ or     $a0, $a3, $zero
 /* 00FC */ or     $a1, $s0, $zero
-/* 0100 */ addiu  $t9, $t9, %lo(texscroll2_func_1BC)
+/* 0100 */ addiu  $t9, $t9, %lo(texscroll2_apply)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ lw     $gp, 0x18($sp)
@@ -174,7 +174,8 @@ glabel texscroll2_getStateSize
 /* 01B4 */ jr     $ra
 /* 01B8 */ nop
 
-glabel texscroll2_func_1BC
+# finds the shapes with its one or two textures in the map block and sets their scrolling
+glabel texscroll2_apply
 /* 01BC */ lui    $gp, 0x0
 /* 01C0 */ ori    $gp, $gp, 0x0
 /* 01C4 */ nop
@@ -360,8 +361,9 @@ glabel texscroll2_func_1BC
 /* 0460 */ jr     $ra
 /* 0464 */ addiu  $sp, $sp, 0x58
 
+# stores the second speed and has it applied again
 # export 7
-glabel texscroll2_func_468
+glabel texscroll2_setSpeedY
 /* 0468 */ sw     $a1, 0x4($sp)
 /* 046C */ sll    $t6, $a1, 24
 /* 0470 */ sra    $a1, $t6, 24

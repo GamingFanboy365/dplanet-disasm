@@ -41,7 +41,7 @@ dll_gp_relocs
     .word MagicDust_setup
     .word MagicDust_control
     .word MagicDust_print
-    .word MagicDust_func_F9C
+    .word MagicDust_collect
 dll_data_relocs
 dll_got_end
 
@@ -358,7 +358,7 @@ glabel MagicDust_control
 /* 0470 */ lw     $t9, GOT_text($gp)
 /* 0474 */ or     $a0, $s0, $zero
 /* 0478 */ lw     $a1, 0x9C($sp)
-/* 047C */ addiu  $t9, $t9, %lo(MagicDust_func_F9C)
+/* 047C */ addiu  $t9, $t9, %lo(MagicDust_collect)
 /* 0480 */ jalr   $t9
 /* 0484 */ or     $a2, $s1, $zero
 /* 0488 */ lbu    $t3, 0x272($s1)
@@ -1003,7 +1003,7 @@ glabel MagicDust_control
 /* 0E18 */ lw     $t9, GOT_text($gp)
 /* 0E1C */ or     $a0, $s0, $zero
 /* 0E20 */ lw     $a1, 0x9C($sp)
-/* 0E24 */ addiu  $t9, $t9, %lo(MagicDust_func_F9C)
+/* 0E24 */ addiu  $t9, $t9, %lo(MagicDust_collect)
 /* 0E28 */ jalr   $t9
 /* 0E2C */ or     $a2, $s1, $zero
 /* 0E30 */ lw     $gp, 0x30($sp)
@@ -1118,7 +1118,8 @@ glabel MagicDust_getStateSize
 /* 0F94 */ jr     $ra
 /* 0F98 */ nop
 
-glabel MagicDust_func_F9C
+# gives its amount of magic to the player and lets the dust end in 180 ticks
+glabel MagicDust_collect
 /* 0F9C */ lui    $gp, 0x0
 /* 0FA0 */ ori    $gp, $gp, 0x0
 /* 0FA4 */ nop

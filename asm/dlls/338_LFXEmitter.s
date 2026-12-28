@@ -12,8 +12,8 @@ dll_export LFXEmitter_print  # 3
 dll_export LFXEmitter_free  # 4
 dll_export LFXEmitter_getModelFlags  # 5
 dll_export LFXEmitter_getStateSize  # 6
-dll_export LFXEmitter_func_6B8  # 7
-dll_export LFXEmitter_func_6DC  # 8
+dll_export LFXEmitter_getLight  # 7
+dll_export LFXEmitter_setRange  # 8
 dll_header_end
 
 dll_got
@@ -35,7 +35,7 @@ dll_gp_relocs
     .word LFXEmitter_setup
     .word LFXEmitter_control
     .word LFXEmitter_free
-    .word LFXEmitter_func_6DC
+    .word LFXEmitter_setRange
 dll_data_relocs
 dll_got_end
 
@@ -297,7 +297,7 @@ glabel LFXEmitter_control
 /* 03AC */ lw     $t9, GOT_text($gp)
 /* 03B0 */ lw     $a0, GOT_bss($gp)
 /* 03B4 */ or     $a1, $v0, $zero
-/* 03B8 */ addiu  $t9, $t9, %lo(LFXEmitter_func_5AC)
+/* 03B8 */ addiu  $t9, $t9, %lo(LFXEmitter_copySettings)
 /* 03BC */ jalr   $t9
 /* 03C0 */ addiu  $a0, $a0, %lo(bss_0)
 /* 03C4 */ lw     $gp, 0x28($sp)
@@ -328,7 +328,7 @@ glabel LFXEmitter_control
 /* 0420 */ sw     $a0, 0x30($sp)
 /* 0424 */ lw     $t9, GOT_text($gp)
 /* 0428 */ lw     $a1, GOT_bss($gp)
-/* 042C */ addiu  $t9, $t9, %lo(LFXEmitter_func_5AC)
+/* 042C */ addiu  $t9, $t9, %lo(LFXEmitter_copySettings)
 /* 0430 */ jalr   $t9
 /* 0434 */ addiu  $a1, $a1, %lo(bss_0)
 /* 0438 */ lw     $t3, 0x108($s0)
@@ -445,7 +445,8 @@ glabel LFXEmitter_getStateSize
 /* 05A4 */ jr     $ra
 /* 05A8 */ nop
 
-glabel LFXEmitter_func_5AC
+# copies a light description with its two sets of values
+glabel LFXEmitter_copySettings
 /* 05AC */ lhu    $t6, 0x0($a0)
 /* 05B0 */ addiu  $v0, $zero, 0x2
 /* 05B4 */ addu   $a2, $a0, $v0
@@ -514,8 +515,9 @@ glabel LFXEmitter_func_5AC
 /* 06B0 */ jr     $ra
 /* 06B4 */ nop
 
+# number of its light, or -1
 # export 7
-glabel LFXEmitter_func_6B8
+glabel LFXEmitter_getLight
 /* 06B8 */ lw     $v0, 0xB8($a0)
 /* 06BC */ lw     $v1, 0x108($v0)
 /* 06C0 */ addiu  $v0, $zero, -0x1
@@ -527,8 +529,9 @@ glabel LFXEmitter_func_6B8
 /* 06D4 */ jr     $ra
 /* 06D8 */ nop
 
+# sets the range of its light if it has one
 # export 8
-glabel LFXEmitter_func_6DC
+glabel LFXEmitter_setRange
 /* 06DC */ lui    $gp, 0x0
 /* 06E0 */ ori    $gp, $gp, 0x0
 /* 06E4 */ nop

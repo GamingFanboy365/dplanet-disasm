@@ -27,7 +27,7 @@ got_import objDrawModel, 0x30
 dll_gp_relocs
     .word CannonClaw_setup
     .word CannonClaw_control
-    .word CannonClaw_func_1B4
+    .word CannonClaw_remove
     .word CannonClaw_print
 dll_data_relocs
 dll_got_end
@@ -129,7 +129,7 @@ glabel CannonClaw_control
 .L148:
 /* 0148 */ lw     $t9, GOT_text($gp)
 /* 014C */ or     $a0, $s0, $zero
-/* 0150 */ addiu  $t9, $t9, %lo(CannonClaw_func_1B4)
+/* 0150 */ addiu  $t9, $t9, %lo(CannonClaw_remove)
 /* 0154 */ jalr   $t9
 /* 0158 */ nop
 /* 015C */ b      .L1A0
@@ -146,7 +146,7 @@ glabel CannonClaw_control
 /* 0184 */ lw     $gp, 0x18($sp)
 /* 0188 */ lw     $t9, GOT_text($gp)
 /* 018C */ or     $a0, $s0, $zero
-/* 0190 */ addiu  $t9, $t9, %lo(CannonClaw_func_1B4)
+/* 0190 */ addiu  $t9, $t9, %lo(CannonClaw_remove)
 /* 0194 */ jalr   $t9
 /* 0198 */ nop
 /* 019C */ lw     $gp, 0x18($sp)
@@ -158,7 +158,8 @@ glabel CannonClaw_control
 /* 01AC */ jr     $ra
 /* 01B0 */ nop
 
-glabel CannonClaw_func_1B4
+# sets 0xDC, switches the target flag and the hits off; print then draws nothing
+glabel CannonClaw_remove
 /* 01B4 */ lui    $gp, 0x0
 /* 01B8 */ ori    $gp, $gp, 0x0
 /* 01BC */ nop

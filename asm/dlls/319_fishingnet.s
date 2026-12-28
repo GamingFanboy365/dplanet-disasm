@@ -12,11 +12,11 @@ dll_export fishingnet_print  # 3
 dll_export fishingnet_free  # 4
 dll_export fishingnet_getModelFlags  # 5
 dll_export fishingnet_getStateSize  # 6
-dll_export fishingnet_func_C0  # 7
-dll_export fishingnet_func_DC  # 8
-dll_export fishingnet_func_304  # 9
-dll_export fishingnet_func_338  # 10
-dll_export fishingnet_func_4D4  # 11
+dll_export fishingnet_setVisible  # 7
+dll_export fishingnet_draw  # 8
+dll_export fishingnet_getPose  # 9
+dll_export fishingnet_command  # 10
+dll_export fishingnet_query  # 11
 dll_header_end
 
 dll_got
@@ -29,8 +29,8 @@ got_import objGetAttachPoint, 0x24
 got_import objGetPlayer, 0x28
 dll_gp_relocs
     .word fishingnet_setup
-    .word fishingnet_func_DC
-    .word fishingnet_func_338
+    .word fishingnet_draw
+    .word fishingnet_command
 dll_data_relocs
 dll_got_end
 
@@ -109,8 +109,9 @@ glabel fishingnet_getStateSize
 /* 00B8 */ jr     $ra
 /* 00BC */ nop
 
+# sets the flag that it is drawn
 # export 7
-glabel fishingnet_func_C0
+glabel fishingnet_setVisible
 /* 00C0 */ sw     $a1, 0x4($sp)
 /* 00C4 */ andi   $t6, $a1, 0xFF
 /* 00C8 */ or     $a1, $t6, $zero
@@ -119,8 +120,9 @@ glabel fishingnet_func_C0
 /* 00D4 */ jr     $ra
 /* 00D8 */ nop
 
+# lies between two points of the holder's hands; draws the net and the fish in it
 # export 8
-glabel fishingnet_func_DC
+glabel fishingnet_draw
 /* 00DC */ lui    $gp, 0x0
 /* 00E0 */ ori    $gp, $gp, 0x0
 /* 00E4 */ nop
@@ -262,8 +264,9 @@ glabel fishingnet_func_DC
 /* 02FC */ jr     $ra
 /* 0300 */ addiu  $sp, $sp, 0x40
 
+# copies its angles and place into an object
 # export 9
-glabel fishingnet_func_304
+glabel fishingnet_getPose
 /* 0304 */ lh     $t6, 0x0($a0)
 /* 0308 */ lw     $v0, 0xB8($a0)
 /* 030C */ sh     $t6, 0x0($a1)
@@ -278,8 +281,9 @@ glabel fishingnet_func_304
 /* 0330 */ jr     $ra
 /* 0334 */ nop
 
+# states 1 taken out, 2 caught, 4, 8 put away; 0x20/0x40 hits on/off; returns the state
 # export 10
-glabel fishingnet_func_338
+glabel fishingnet_command
 /* 0338 */ lui    $gp, 0x0
 /* 033C */ ori    $gp, $gp, 0x0
 /* 0340 */ nop
@@ -396,8 +400,9 @@ glabel fishingnet_func_338
 /* 04CC */ jr     $ra
 /* 04D0 */ nop
 
+# 0: nothing caught just now? 1: out or put away?
 # export 11
-glabel fishingnet_func_4D4
+glabel fishingnet_query
 /* 04D4 */ beqz   $a1, .L4F0
 /* 04D8 */ lw     $v1, 0xB8($a0)
 /* 04DC */ addiu  $at, $zero, 0x1

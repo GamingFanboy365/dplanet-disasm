@@ -27,11 +27,11 @@ dll_gp_relocs
     .word TDtextureCreato_setup
     .word TDtextureCreato_control
     .word TDtextureCreato_print
-    .word TDtextureCreato_func_3CC
-    .word TDtextureCreato_func_610
-    .word TDtextureCreato_func_6F8
-    .word TDtextureCreato_func_7D8
-    .word TDtextureCreato_func_874
+    .word TDtextureCreato_calcShift
+    .word TDtextureCreato_crossProduct
+    .word TDtextureCreato_findVertices
+    .word TDtextureCreato_getVertices
+    .word TDtextureCreato_measureShape
 dll_data_relocs
 dll_got_end
 
@@ -175,14 +175,14 @@ glabel TDtextureCreato_control
 /* 01E4 */ lw     $t9, GOT_text($gp)
 /* 01E8 */ or     $a0, $s6, $zero
 /* 01EC */ addiu  $a1, $sp, 0x90
-/* 01F0 */ addiu  $t9, $t9, %lo(TDtextureCreato_func_6F8)
+/* 01F0 */ addiu  $t9, $t9, %lo(TDtextureCreato_findVertices)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ addiu  $a2, $sp, 0x8C
 /* 01FC */ lw     $gp, 0x58($sp)
 /* 0200 */ lw     $a1, 0x90($sp)
 /* 0204 */ or     $a0, $s6, $zero
 /* 0208 */ lw     $t9, GOT_text($gp)
-/* 020C */ addiu  $t9, $t9, %lo(TDtextureCreato_func_7D8)
+/* 020C */ addiu  $t9, $t9, %lo(TDtextureCreato_getVertices)
 /* 0210 */ jalr   $t9
 /* 0214 */ nop
 /* 0218 */ lw     $s1, 0x90($sp)
@@ -215,7 +215,7 @@ glabel TDtextureCreato_control
 /* 0280 */ mtc1   $t9, $f18
 /* 0284 */ lw     $t9, GOT_text($gp)
 /* 0288 */ cvt.s.w $f4, $f18
-/* 028C */ addiu  $t9, $t9, %lo(TDtextureCreato_func_3CC)
+/* 028C */ addiu  $t9, $t9, %lo(TDtextureCreato_calcShift)
 /* 0290 */ add.s  $f6, $f4, $f22
 /* 0294 */ swc1   $f6, 0xA4($sp)
 /* 0298 */ lwc1   $f8, 0x20($s3)
@@ -314,7 +314,8 @@ glabel TDtextureCreato_getStateSize
 /* 03C4 */ jr     $ra
 /* 03C8 */ nop
 
-glabel TDtextureCreato_func_3CC
+# shift of the texture at a point, so that it seems to lie behind the surface
+glabel TDtextureCreato_calcShift
 /* 03CC */ lui    $gp, 0x0
 /* 03D0 */ ori    $gp, $gp, 0x0
 /* 03D4 */ nop
@@ -342,7 +343,7 @@ glabel TDtextureCreato_func_3CC
 /* 042C */ lw     $t9, GOT_text($gp)
 /* 0430 */ sw     $at, 0x0($sp)
 /* 0434 */ lw     $a1, 0x4($v0)
-/* 0438 */ addiu  $t9, $t9, %lo(TDtextureCreato_func_610)
+/* 0438 */ addiu  $t9, $t9, %lo(TDtextureCreato_crossProduct)
 /* 043C */ lw     $a0, 0x0($sp)
 /* 0440 */ sw     $a1, 0x4($sp)
 /* 0444 */ lw     $at, 0x8($v0)
@@ -468,7 +469,8 @@ glabel TDtextureCreato_func_3CC
 /* 0608 */ jr     $ra
 /* 060C */ addiu  $sp, $sp, 0x58
 
-glabel TDtextureCreato_func_610
+# cross product of two directions with length 1
+glabel TDtextureCreato_crossProduct
 /* 0610 */ lui    $gp, 0x0
 /* 0614 */ ori    $gp, $gp, 0x0
 /* 0618 */ nop
@@ -530,7 +532,8 @@ glabel TDtextureCreato_func_610
 /* 06F0 */ jr     $ra
 /* 06F4 */ nop
 
-glabel TDtextureCreato_func_6F8
+# first and last vertex of its shape in the map block
+glabel TDtextureCreato_findVertices
 /* 06F8 */ lui    $gp, 0x0
 /* 06FC */ ori    $gp, $gp, 0x0
 /* 0700 */ nop
@@ -592,7 +595,8 @@ glabel TDtextureCreato_func_6F8
 /* 07D0 */ jr     $ra
 /* 07D4 */ addiu  $sp, $sp, 0x28
 
-glabel TDtextureCreato_func_7D8
+# address in the copy of the vertices that is not drawn now
+glabel TDtextureCreato_getVertices
 /* 07D8 */ lui    $gp, 0x0
 /* 07DC */ ori    $gp, $gp, 0x0
 /* 07E0 */ nop
@@ -636,7 +640,8 @@ glabel TDtextureCreato_func_7D8
 /* 086C */ jr     $ra
 /* 0870 */ nop
 
-glabel TDtextureCreato_func_874
+# largest extent in x, y, z and texture; called by nothing
+glabel TDtextureCreato_measureShape
 /* 0874 */ lui    $gp, 0x0
 /* 0878 */ ori    $gp, $gp, 0x0
 /* 087C */ nop

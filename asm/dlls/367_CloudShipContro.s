@@ -29,11 +29,11 @@ dll_gp_relocs
     .word CloudShipContro_control
     .word CloudShipContro_print
     .word CloudShipContro_free
-    .word CloudShipContro_func_728
-    .word CloudShipContro_func_7F0
-    .word CloudShipContro_func_9DC
-    .word CloudShipContro_func_A3C
-    .word CloudShipContro_func_D64
+    .word CloudShipContro_countGuards
+    .word CloudShipContro_updateGuards
+    .word CloudShipContro_startSpecial
+    .word CloudShipContro_updateSpecial
+    .word CloudShipContro_chooseNextPoint
 dll_data_relocs
 dll_got_end
 
@@ -125,7 +125,7 @@ glabel CloudShipContro_control
 /* 0128 */ nop
 /* 012C */ lw     $t9, GOT_text($gp)
 /* 0130 */ or     $a0, $s3, $zero
-/* 0134 */ addiu  $t9, $t9, %lo(CloudShipContro_func_728)
+/* 0134 */ addiu  $t9, $t9, %lo(CloudShipContro_countGuards)
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ lw     $gp, 0x3C($sp)
@@ -137,7 +137,7 @@ glabel CloudShipContro_control
 /* 0154 */ sb     $zero, 0x0($s1)
 /* 0158 */ lw     $t9, GOT_text($gp)
 /* 015C */ or     $a0, $s3, $zero
-/* 0160 */ addiu  $t9, $t9, %lo(CloudShipContro_func_9DC)
+/* 0160 */ addiu  $t9, $t9, %lo(CloudShipContro_startSpecial)
 /* 0164 */ jalr   $t9
 /* 0168 */ nop
 /* 016C */ lw     $gp, 0x3C($sp)
@@ -445,7 +445,7 @@ glabel CloudShipContro_control
 /* 05A8 */ nop
 /* 05AC */ lw     $t9, GOT_text($gp)
 /* 05B0 */ or     $a0, $s3, $zero
-/* 05B4 */ addiu  $t9, $t9, %lo(CloudShipContro_func_7F0)
+/* 05B4 */ addiu  $t9, $t9, %lo(CloudShipContro_updateGuards)
 /* 05B8 */ jalr   $t9
 /* 05BC */ nop
 /* 05C0 */ lw     $gp, 0x3C($sp)
@@ -457,7 +457,7 @@ glabel CloudShipContro_control
 /* 05D4 */ nop
 /* 05D8 */ lw     $t9, GOT_text($gp)
 /* 05DC */ or     $a0, $s3, $zero
-/* 05E0 */ addiu  $t9, $t9, %lo(CloudShipContro_func_A3C)
+/* 05E0 */ addiu  $t9, $t9, %lo(CloudShipContro_updateSpecial)
 /* 05E4 */ jalr   $t9
 /* 05E8 */ nop
 /* 05EC */ lw     $gp, 0x3C($sp)
@@ -558,7 +558,8 @@ glabel CloudShipContro_getStateSize
 /* 0720 */ jr     $ra
 /* 0724 */ nop
 
-glabel CloudShipContro_func_728
+# counts the guards of the table whose route can be found
+glabel CloudShipContro_countGuards
 /* 0728 */ lui    $gp, 0x0
 /* 072C */ ori    $gp, $gp, 0x0
 /* 0730 */ nop
@@ -613,7 +614,8 @@ glabel CloudShipContro_func_728
 /* 07E8 */ jr     $ra
 /* 07EC */ addiu  $sp, $sp, 0x30
 
-glabel CloudShipContro_func_7F0
+# answers the guards' messages: hello, next route point, gone
+glabel CloudShipContro_updateGuards
 /* 07F0 */ lui    $gp, 0x0
 /* 07F4 */ ori    $gp, $gp, 0x0
 /* 07F8 */ nop
@@ -701,7 +703,7 @@ glabel CloudShipContro_func_7F0
 /* 092C */ lw     $t9, GOT_text($gp)
 /* 0930 */ or     $a0, $s0, $zero
 /* 0934 */ or     $a1, $zero, $zero
-/* 0938 */ addiu  $t9, $t9, %lo(CloudShipContro_func_D64)
+/* 0938 */ addiu  $t9, $t9, %lo(CloudShipContro_chooseNextPoint)
 /* 093C */ jalr   $t9
 /* 0940 */ lb     $a2, 0xC($s0)
 /* 0944 */ lw     $gp, 0x34($sp)
@@ -748,7 +750,8 @@ glabel CloudShipContro_func_7F0
 /* 09D4 */ jr     $ra
 /* 09D8 */ addiu  $sp, $sp, 0x48
 
-glabel CloudShipContro_func_9DC
+# marks one more walker when route tag 2 exists
+glabel CloudShipContro_startSpecial
 /* 09DC */ lui    $gp, 0x0
 /* 09E0 */ ori    $gp, $gp, 0x0
 /* 09E4 */ nop
@@ -775,7 +778,8 @@ glabel CloudShipContro_func_9DC
 /* 0A34 */ jr     $ra
 /* 0A38 */ nop
 
-glabel CloudShipContro_func_A3C
+# same as for the guards for route tag 2; reports the end of the route to another object
+glabel CloudShipContro_updateSpecial
 /* 0A3C */ lui    $gp, 0x0
 /* 0A40 */ ori    $gp, $gp, 0x0
 /* 0A44 */ nop
@@ -937,7 +941,7 @@ glabel CloudShipContro_func_A3C
 /* 0C94 */ lw     $t9, GOT_text($gp)
 /* 0C98 */ or     $a0, $s0, $zero
 /* 0C9C */ or     $a1, $zero, $zero
-/* 0CA0 */ addiu  $t9, $t9, %lo(CloudShipContro_func_D64)
+/* 0CA0 */ addiu  $t9, $t9, %lo(CloudShipContro_chooseNextPoint)
 /* 0CA4 */ jalr   $t9
 /* 0CA8 */ lb     $a2, 0xC($s0)
 /* 0CAC */ lw     $gp, 0x44($sp)
@@ -993,7 +997,8 @@ glabel CloudShipContro_func_A3C
 /* 0D5C */ jr     $ra
 /* 0D60 */ addiu  $sp, $sp, 0x88
 
-glabel CloudShipContro_func_D64
+# next route point: along the tag, or one of the ways of a kind but not back
+glabel CloudShipContro_chooseNextPoint
 /* 0D64 */ lui    $gp, 0x0
 /* 0D68 */ ori    $gp, $gp, 0x0
 /* 0D6C */ nop

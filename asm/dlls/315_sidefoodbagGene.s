@@ -13,10 +13,10 @@ dll_export sidefoodbagGene_free  # 4
 dll_export sidefoodbagGene_getModelFlags  # 5
 dll_export sidefoodbagGene_getStateSize  # 6
 dll_export sidefoodbagGene_func_41C  # 7
-dll_export sidefoodbagGene_func_440  # 8
-dll_export sidefoodbagGene_func_488  # 9
+dll_export sidefoodbagGene_findNearest  # 8
+dll_export sidefoodbagGene_removeThrown  # 9
 dll_export sidefoodbagGene_func_4DC  # 10
-dll_export sidefoodbagGene_func_530  # 11
+dll_export sidefoodbagGene_addFood  # 11
 dll_export sidefoodbagGene_func_594  # 12
 dll_header_end
 
@@ -27,16 +27,16 @@ got_import bitTableSet, 0x18
 got_import gDLL_hud, 0x1C
 got_func   sidefoodbagGene_func_4DC, 0x20
 got_func   sidefoodbagGene_func_594, 0x24
-got_func   sidefoodbagGene_func_530, 0x28
+got_func   sidefoodbagGene_addFood, 0x28
 got_import dllFree, 0x2C
 dll_gp_relocs
     .word sidefoodbagGene_setup
     .word sidefoodbagGene_control
     .word sidefoodbagGene_free
-    .word sidefoodbagGene_func_440
-    .word sidefoodbagGene_func_488
+    .word sidefoodbagGene_findNearest
+    .word sidefoodbagGene_removeThrown
     .word sidefoodbagGene_func_4DC
-    .word sidefoodbagGene_func_530
+    .word sidefoodbagGene_addFood
     .word sidefoodbagGene_func_594
 dll_data_relocs
 dll_got_end
@@ -272,7 +272,7 @@ glabel sidefoodbagGene_control
 /* 0344 */ lw     $gp, 0x30($sp)
 /* 0348 */ beqz   $v0, .L368
 /* 034C */ andi   $v1, $v0, 0xFFFF
-/* 0350 */ lw     $t9, GOT_sidefoodbagGene_func_530($gp)
+/* 0350 */ lw     $t9, GOT_sidefoodbagGene_addFood($gp)
 /* 0354 */ lw     $a0, 0x48($sp)
 /* 0358 */ or     $a1, $v1, $zero
 /* 035C */ jalr   $t9
@@ -353,8 +353,9 @@ glabel sidefoodbagGene_func_41C
 /* 0438 */ jr     $ra
 /* 043C */ nop
 
+# passes on to foodbagFindNearest with its list of thrown food
 # export 8
-glabel sidefoodbagGene_func_440
+glabel sidefoodbagGene_findNearest
 /* 0440 */ lui    $gp, 0x0
 /* 0444 */ ori    $gp, $gp, 0x0
 /* 0448 */ nop
@@ -374,8 +375,9 @@ glabel sidefoodbagGene_func_440
 /* 0480 */ jr     $ra
 /* 0484 */ nop
 
+# passes on to foodbagRemoveThrown
 # export 9
-glabel sidefoodbagGene_func_488
+glabel sidefoodbagGene_removeThrown
 /* 0488 */ lui    $gp, 0x0
 /* 048C */ ori    $gp, $gp, 0x0
 /* 0490 */ nop
@@ -422,8 +424,9 @@ glabel sidefoodbagGene_func_4DC
 /* 0528 */ jr     $ra
 /* 052C */ addiu  $sp, $sp, 0x28
 
+# puts food in the sidekick's bag
 # export 11
-glabel sidefoodbagGene_func_530
+glabel sidefoodbagGene_addFood
 /* 0530 */ lui    $gp, 0x0
 /* 0534 */ ori    $gp, $gp, 0x0
 /* 0538 */ nop

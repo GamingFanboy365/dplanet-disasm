@@ -47,27 +47,28 @@ got_import gDLL_partfx, 0x80
 got_import bitTableSet, 0x84
 got_import objSendMessageToAll, 0x88
 dll_gp_relocs
-    .word BigScorpionRobo_func_0
+    .word BigScorpionRobo_initStates
     .word BigScorpionRobo_ctor
     .word BigScorpionRobo_setup
     .word BigScorpionRobo_control
     .word BigScorpionRobo_print
     .word BigScorpionRobo_free
-    .word BigScorpionRobo_func_B28
-    .word BigScorpionRobo_func_B88
-    .word BigScorpionRobo_func_BCC
-    .word BigScorpionRobo_func_CC0
-    .word BigScorpionRobo_func_E48
-    .word BigScorpionRobo_func_11CC
-    .word BigScorpionRobo_func_1358
-    .word BigScorpionRobo_func_14A4
-    .word BigScorpionRobo_func_161C
+    .word BigScorpionRobo_spinUp
+    .word BigScorpionRobo_spinDown
+    .word BigScorpionRobo_moveStateWait
+    .word BigScorpionRobo_moveStateOpen
+    .word BigScorpionRobo_moveStateFight
+    .word BigScorpionRobo_moveStateClose
+    .word BigScorpionRobo_moveStateHurt
+    .word BigScorpionRobo_moveStateDie
+    .word BigScorpionRobo_moveStateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel BigScorpionRobo_func_0
+# fills the tables of 7 move states and 1 logic state
+glabel BigScorpionRobo_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -82,13 +83,13 @@ glabel BigScorpionRobo_func_0
 /* 002C */ lw     $t2, GOT_text($gp)
 /* 0030 */ lw     $t3, GOT_text($gp)
 /* 0034 */ lw     $at, GOT_bss($gp)
-/* 0038 */ addiu  $t6, $t6, %lo(BigScorpionRobo_func_BCC)
-/* 003C */ addiu  $t7, $t7, %lo(BigScorpionRobo_func_CC0)
-/* 0040 */ addiu  $t8, $t8, %lo(BigScorpionRobo_func_E48)
-/* 0044 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_11CC)
-/* 0048 */ addiu  $t0, $t0, %lo(BigScorpionRobo_func_1358)
-/* 004C */ addiu  $t1, $t1, %lo(BigScorpionRobo_func_14A4)
-/* 0050 */ addiu  $t2, $t2, %lo(BigScorpionRobo_func_161C)
+/* 0038 */ addiu  $t6, $t6, %lo(BigScorpionRobo_moveStateWait)
+/* 003C */ addiu  $t7, $t7, %lo(BigScorpionRobo_moveStateOpen)
+/* 0040 */ addiu  $t8, $t8, %lo(BigScorpionRobo_moveStateFight)
+/* 0044 */ addiu  $t9, $t9, %lo(BigScorpionRobo_moveStateClose)
+/* 0048 */ addiu  $t0, $t0, %lo(BigScorpionRobo_moveStateHurt)
+/* 004C */ addiu  $t1, $t1, %lo(BigScorpionRobo_moveStateDie)
+/* 0050 */ addiu  $t2, $t2, %lo(BigScorpionRobo_moveStateDead)
 /* 0054 */ sw     $t6, 0x0($v0)
 /* 0058 */ sw     $t7, 0x4($v0)
 /* 005C */ sw     $t8, 0x8($v0)
@@ -96,7 +97,7 @@ glabel BigScorpionRobo_func_0
 /* 0064 */ sw     $t0, 0x10($v0)
 /* 0068 */ sw     $t1, 0x14($v0)
 /* 006C */ sw     $t2, 0x18($v0)
-/* 0070 */ addiu  $t3, $t3, %lo(BigScorpionRobo_func_18DC)
+/* 0070 */ addiu  $t3, $t3, %lo(BigScorpionRobo_stateEmpty)
 /* 0074 */ sw     $t3, %lo(bss_1C)($at)
 /* 0078 */ jr     $ra
 /* 007C */ nop
@@ -110,7 +111,7 @@ glabel BigScorpionRobo_ctor
 /* 0094 */ sw     $gp, 0x18($sp)
 /* 0098 */ sw     $a0, 0x20($sp)
 /* 009C */ lw     $t9, GOT_text($gp)
-/* 00A0 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_0)
+/* 00A0 */ addiu  $t9, $t9, %lo(BigScorpionRobo_initStates)
 /* 00A4 */ jalr   $t9
 /* 00A8 */ nop
 /* 00AC */ lw     $gp, 0x18($sp)
@@ -795,7 +796,8 @@ glabel BigScorpionRobo_getStateSize
 /* 0AA4 */ jr     $ra
 /* 0AA8 */ nop
 
-glabel BigScorpionRobo_func_AAC
+# 1 if two objects are not further apart than arg2
+glabel BigScorpionRobo_isInRange
 /* 0AAC */ mtc1   $a2, $f14
 /* 0AB0 */ nop
 /* 0AB4 */ beqz   $a0, .LAC4
@@ -831,7 +833,8 @@ glabel BigScorpionRobo_func_AAC
 /* 0B20 */ jr     $ra
 /* 0B24 */ nop
 
-glabel BigScorpionRobo_func_B28
+# raises the spin speed (added to an angle every frame) up to 0x10E1
+glabel BigScorpionRobo_spinUp
 /* 0B28 */ lui    $gp, 0x0
 /* 0B2C */ ori    $gp, $gp, 0x0
 /* 0B30 */ nop
@@ -858,7 +861,8 @@ glabel BigScorpionRobo_func_B28
 /* 0B80 */ jr     $ra
 /* 0B84 */ nop
 
-glabel BigScorpionRobo_func_B88
+# lowers the spin speed by 40 a frame down to 0
+glabel BigScorpionRobo_spinDown
 /* 0B88 */ lui    $gp, 0x0
 /* 0B8C */ ori    $gp, $gp, 0x0
 /* 0B90 */ nop
@@ -878,7 +882,8 @@ glabel BigScorpionRobo_func_B88
 /* 0BC4 */ jr     $ra
 /* 0BC8 */ nop
 
-glabel BigScorpionRobo_func_BCC
+# move state 0: closed; player in range becomes its target, then state 1
+glabel BigScorpionRobo_moveStateWait
 /* 0BCC */ lui    $gp, 0x0
 /* 0BD0 */ ori    $gp, $gp, 0x0
 /* 0BD4 */ nop
@@ -913,7 +918,7 @@ glabel BigScorpionRobo_func_BCC
 .LC48:
 /* 0C48 */ lw     $t9, GOT_text($gp)
 /* 0C4C */ mfc1   $a2, $f4
-/* 0C50 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_AAC)
+/* 0C50 */ addiu  $t9, $t9, %lo(BigScorpionRobo_isInRange)
 /* 0C54 */ jalr   $t9
 /* 0C58 */ nop
 /* 0C5C */ beqz   $v0, .LCA8
@@ -943,7 +948,8 @@ glabel BigScorpionRobo_func_BCC
 /* 0CB8 */ jr     $ra
 /* 0CBC */ addiu  $sp, $sp, 0x30
 
-glabel BigScorpionRobo_func_CC0
+# move state 1: animation 0 with sound 0x6E4, then state 2
+glabel BigScorpionRobo_moveStateOpen
 /* 0CC0 */ lui    $gp, 0x0
 /* 0CC4 */ ori    $gp, $gp, 0x0
 /* 0CC8 */ nop
@@ -1034,7 +1040,7 @@ glabel BigScorpionRobo_func_CC0
 .LE18:
 /* 0E18 */ lw     $t9, GOT_text($gp)
 /* 0E1C */ or     $a0, $s1, $zero
-/* 0E20 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_B88)
+/* 0E20 */ addiu  $t9, $t9, %lo(BigScorpionRobo_spinDown)
 /* 0E24 */ jalr   $t9
 /* 0E28 */ nop
 /* 0E2C */ lw     $gp, 0x30($sp)
@@ -1045,7 +1051,8 @@ glabel BigScorpionRobo_func_CC0
 /* 0E40 */ jr     $ra
 /* 0E44 */ addiu  $sp, $sp, 0x38
 
-glabel BigScorpionRobo_func_E48
+# move state 2: turns to the target (animations 6, 7) and shoots at random times; out of range: 3
+glabel BigScorpionRobo_moveStateFight
 /* 0E48 */ lui    $gp, 0x0
 /* 0E4C */ ori    $gp, $gp, 0x0
 /* 0E50 */ nop
@@ -1247,7 +1254,7 @@ glabel BigScorpionRobo_func_E48
 /* 1138 */ lw     $at, GOT_ro($gp)
 /* 113C */ lw     $t9, GOT_text($gp)
 /* 1140 */ lwc1   $f16, %lo(ro_14)($at)
-/* 1144 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_AAC)
+/* 1144 */ addiu  $t9, $t9, %lo(BigScorpionRobo_isInRange)
 /* 1148 */ mul.s  $f18, $f4, $f16
 /* 114C */ mfc1   $a2, $f18
 /* 1150 */ jalr   $t9
@@ -1272,7 +1279,7 @@ glabel BigScorpionRobo_func_E48
 .L119C:
 /* 119C */ lw     $t9, GOT_text($gp)
 /* 11A0 */ or     $a0, $s1, $zero
-/* 11A4 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_B88)
+/* 11A4 */ addiu  $t9, $t9, %lo(BigScorpionRobo_spinDown)
 /* 11A8 */ jalr   $t9
 /* 11AC */ nop
 /* 11B0 */ lw     $gp, 0x30($sp)
@@ -1283,7 +1290,8 @@ glabel BigScorpionRobo_func_E48
 /* 11C4 */ jr     $ra
 /* 11C8 */ addiu  $sp, $sp, 0x40
 
-glabel BigScorpionRobo_func_11CC
+# move state 3: animation 2 with sound 0x6E4, then state 0
+glabel BigScorpionRobo_moveStateClose
 /* 11CC */ lui    $gp, 0x0
 /* 11D0 */ ori    $gp, $gp, 0x0
 /* 11D4 */ nop
@@ -1375,7 +1383,7 @@ glabel BigScorpionRobo_func_11CC
 .L1328:
 /* 1328 */ lw     $t9, GOT_text($gp)
 /* 132C */ or     $a0, $s1, $zero
-/* 1330 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_B28)
+/* 1330 */ addiu  $t9, $t9, %lo(BigScorpionRobo_spinUp)
 /* 1334 */ jalr   $t9
 /* 1338 */ nop
 /* 133C */ lw     $gp, 0x30($sp)
@@ -1386,7 +1394,8 @@ glabel BigScorpionRobo_func_11CC
 /* 1350 */ jr     $ra
 /* 1354 */ addiu  $sp, $sp, 0x38
 
-glabel BigScorpionRobo_func_1358
+# move state 4: set by a hit; animation 4, then state 2
+glabel BigScorpionRobo_moveStateHurt
 /* 1358 */ lui    $gp, 0x0
 /* 135C */ ori    $gp, $gp, 0x0
 /* 1360 */ nop
@@ -1462,7 +1471,7 @@ glabel BigScorpionRobo_func_1358
 .L1474:
 /* 1474 */ lw     $t9, GOT_text($gp)
 /* 1478 */ or     $a0, $s1, $zero
-/* 147C */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_B88)
+/* 147C */ addiu  $t9, $t9, %lo(BigScorpionRobo_spinDown)
 /* 1480 */ jalr   $t9
 /* 1484 */ nop
 /* 1488 */ lw     $gp, 0x20($sp)
@@ -1473,7 +1482,8 @@ glabel BigScorpionRobo_func_1358
 /* 149C */ jr     $ra
 /* 14A0 */ addiu  $sp, $sp, 0x28
 
-glabel BigScorpionRobo_func_14A4
+# move state 5: set after 6 hits; animation 5, then state 6
+glabel BigScorpionRobo_moveStateDie
 /* 14A4 */ lui    $gp, 0x0
 /* 14A8 */ ori    $gp, $gp, 0x0
 /* 14AC */ nop
@@ -1561,7 +1571,7 @@ glabel BigScorpionRobo_func_14A4
 .L15EC:
 /* 15EC */ lw     $t9, GOT_text($gp)
 /* 15F0 */ or     $a0, $s0, $zero
-/* 15F4 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_B88)
+/* 15F4 */ addiu  $t9, $t9, %lo(BigScorpionRobo_spinDown)
 /* 15F8 */ jalr   $t9
 /* 15FC */ nop
 /* 1600 */ lw     $gp, 0x28($sp)
@@ -1572,7 +1582,8 @@ glabel BigScorpionRobo_func_14A4
 /* 1614 */ jr     $ra
 /* 1618 */ nop
 
-glabel BigScorpionRobo_func_161C
+# move state 6: explosion, item, game bit, message to all, camera shake, fades out
+glabel BigScorpionRobo_moveStateDead
 /* 161C */ lui    $gp, 0x0
 /* 1620 */ ori    $gp, $gp, 0x0
 /* 1624 */ nop
@@ -1744,7 +1755,7 @@ glabel BigScorpionRobo_func_161C
 .L18A8:
 /* 18A8 */ lw     $t9, GOT_text($gp)
 /* 18AC */ lw     $a0, 0x38($sp)
-/* 18B0 */ addiu  $t9, $t9, %lo(BigScorpionRobo_func_B88)
+/* 18B0 */ addiu  $t9, $t9, %lo(BigScorpionRobo_spinDown)
 /* 18B4 */ jalr   $t9
 /* 18B8 */ nop
 /* 18BC */ lw     $gp, 0x30($sp)
@@ -1756,7 +1767,8 @@ glabel BigScorpionRobo_func_161C
 /* 18D4 */ jr     $ra
 /* 18D8 */ addiu  $sp, $sp, 0x40
 
-glabel BigScorpionRobo_func_18DC
+# only logic state: returns 0
+glabel BigScorpionRobo_stateEmpty
 /* 18DC */ sw     $a0, 0x0($sp)
 /* 18E0 */ sw     $a1, 0x4($sp)
 /* 18E4 */ sw     $a2, 0x8($sp)

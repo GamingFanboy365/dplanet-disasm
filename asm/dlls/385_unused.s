@@ -54,7 +54,7 @@ glabel dll385_setup
 /* 0050 */ lw     $gp, 0x18($sp)
 /* 0054 */ lw     $t7, 0x20($sp)
 /* 0058 */ lw     $t6, GOT_text($gp)
-/* 005C */ addiu  $t6, $t6, %lo(dll385_func_110)
+/* 005C */ addiu  $t6, $t6, %lo(dll385_seqCallback)
 /* 0060 */ sw     $t6, 0xBC($t7)
 /* 0064 */ lw     $ra, 0x1C($sp)
 /* 0068 */ jr     $ra
@@ -119,7 +119,8 @@ glabel dll385_getStateSize
 /* 0108 */ jr     $ra
 /* 010C */ nop
 
-glabel dll385_func_110
+# only resets two fields of the sequence data
+glabel dll385_seqCallback
 /* 0110 */ sw     $a0, 0x0($sp)
 /* 0114 */ sw     $a1, 0x4($sp)
 /* 0118 */ sw     $a3, 0xC($sp)

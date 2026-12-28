@@ -29,9 +29,9 @@ dll_gp_relocs
     .word AreaFXEmit_setup
     .word AreaFXEmit_control
     .word AreaFXEmit_free
-    .word AreaFXEmit_func_414
-    .word AreaFXEmit_func_4BC
-    .word AreaFXEmit_func_D40
+    .word AreaFXEmit_seqCallback
+    .word AreaFXEmit_emit
+    .word AreaFXEmit_emitCount
 dll_data_relocs
 dll_got_end
 
@@ -59,7 +59,7 @@ glabel AreaFXEmit_setup
 /* 0034 */ lw     $t6, GOT_text($gp)
 /* 0038 */ lw     $v1, 0xB8($a0)
 /* 003C */ lw     $at, GOT_ro($gp)
-/* 0040 */ addiu  $t6, $t6, %lo(AreaFXEmit_func_414)
+/* 0040 */ addiu  $t6, $t6, %lo(AreaFXEmit_seqCallback)
 /* 0044 */ sw     $t6, 0xBC($a0)
 /* 0048 */ lb     $t7, 0x18($a1)
 /* 004C */ sll    $t8, $t7, 2
@@ -246,7 +246,7 @@ glabel AreaFXEmit_control
 /* 02F4 */ lw     $t9, GOT_text($gp)
 /* 02F8 */ or     $a0, $s0, $zero
 /* 02FC */ addiu  $a1, $zero, 0x23
-/* 0300 */ addiu  $t9, $t9, %lo(AreaFXEmit_func_D40)
+/* 0300 */ addiu  $t9, $t9, %lo(AreaFXEmit_emitCount)
 /* 0304 */ jalr   $t9
 /* 0308 */ sw     $v1, 0x34($sp)
 /* 030C */ lw     $gp, 0x18($sp)
@@ -255,7 +255,7 @@ glabel AreaFXEmit_control
 /* 0314 */ lw     $t9, GOT_text($gp)
 /* 0318 */ or     $a0, $s0, $zero
 /* 031C */ sw     $v1, 0x34($sp)
-/* 0320 */ addiu  $t9, $t9, %lo(AreaFXEmit_func_4BC)
+/* 0320 */ addiu  $t9, $t9, %lo(AreaFXEmit_emit)
 /* 0324 */ jalr   $t9
 /* 0328 */ nop
 /* 032C */ lw     $gp, 0x18($sp)
@@ -336,7 +336,8 @@ glabel AreaFXEmit_getStateSize
 /* 040C */ jr     $ra
 /* 0410 */ nop
 
-glabel AreaFXEmit_func_414
+# event 1 lets it emit once
+glabel AreaFXEmit_seqCallback
 /* 0414 */ lui    $gp, 0x0
 /* 0418 */ ori    $gp, $gp, 0x0
 /* 041C */ nop
@@ -362,7 +363,7 @@ glabel AreaFXEmit_func_414
 /* 0468 */ addiu  $s0, $s0, 0x1
 /* 046C */ lw     $t9, GOT_text($gp)
 /* 0470 */ or     $a0, $s2, $zero
-/* 0474 */ addiu  $t9, $t9, %lo(AreaFXEmit_func_4BC)
+/* 0474 */ addiu  $t9, $t9, %lo(AreaFXEmit_emit)
 /* 0478 */ jalr   $t9
 /* 047C */ nop
 /* 0480 */ lw     $gp, 0x28($sp)
@@ -383,7 +384,8 @@ glabel AreaFXEmit_func_414
 /* 04B4 */ jr     $ra
 /* 04B8 */ addiu  $sp, $sp, 0x30
 
-glabel AreaFXEmit_func_4BC
+# starts its particle, modgfx or projgfx effect at random points of the turned box
+glabel AreaFXEmit_emit
 /* 04BC */ lui    $gp, 0x0
 /* 04C0 */ ori    $gp, $gp, 0x0
 /* 04C4 */ nop
@@ -951,7 +953,8 @@ glabel AreaFXEmit_func_4BC
 /* 0D38 */ jr     $ra
 /* 0D3C */ addiu  $sp, $sp, 0x78
 
-glabel AreaFXEmit_func_D40
+# starts a given number of particles at random points of the box
+glabel AreaFXEmit_emitCount
 /* 0D40 */ lui    $gp, 0x0
 /* 0D44 */ ori    $gp, $gp, 0x0
 /* 0D48 */ nop

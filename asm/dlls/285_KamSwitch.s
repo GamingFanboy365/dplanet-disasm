@@ -27,7 +27,7 @@ dll_gp_relocs
     .word KamSwitch_setup
     .word KamSwitch_control
     .word KamSwitch_print
-    .word KamSwitch_func_49C
+    .word KamSwitch_setState
 dll_data_relocs
 dll_got_end
 
@@ -123,7 +123,7 @@ glabel KamSwitch_setup
 /* 0130 */ lw     $t9, GOT_text($gp)
 /* 0134 */ or     $a0, $s0, $zero
 /* 0138 */ addiu  $a1, $zero, 0x1
-/* 013C */ addiu  $t9, $t9, %lo(KamSwitch_func_49C)
+/* 013C */ addiu  $t9, $t9, %lo(KamSwitch_setState)
 /* 0140 */ or     $a2, $zero, $zero
 /* 0144 */ jalr   $t9
 /* 0148 */ sw     $a3, 0x2C($sp)
@@ -134,7 +134,7 @@ glabel KamSwitch_setup
 /* 0158 */ lw     $t9, GOT_text($gp)
 /* 015C */ or     $a0, $s0, $zero
 /* 0160 */ or     $a1, $zero, $zero
-/* 0164 */ addiu  $t9, $t9, %lo(KamSwitch_func_49C)
+/* 0164 */ addiu  $t9, $t9, %lo(KamSwitch_setState)
 /* 0168 */ or     $a2, $zero, $zero
 /* 016C */ jalr   $t9
 /* 0170 */ sw     $a3, 0x2C($sp)
@@ -182,7 +182,7 @@ glabel KamSwitch_control
 /* 0204 */ lw     $t9, GOT_text($gp)
 /* 0208 */ lw     $a0, 0x28($sp)
 /* 020C */ or     $a1, $zero, $zero
-/* 0210 */ addiu  $t9, $t9, %lo(KamSwitch_func_49C)
+/* 0210 */ addiu  $t9, $t9, %lo(KamSwitch_setState)
 /* 0214 */ jalr   $t9
 /* 0218 */ addiu  $a2, $zero, 0x1
 /* 021C */ lw     $gp, 0x20($sp)
@@ -239,7 +239,7 @@ glabel KamSwitch_control
 /* 02D8 */ lw     $t9, GOT_text($gp)
 /* 02DC */ lw     $a0, 0x28($sp)
 /* 02E0 */ or     $a1, $zero, $zero
-/* 02E4 */ addiu  $t9, $t9, %lo(KamSwitch_func_49C)
+/* 02E4 */ addiu  $t9, $t9, %lo(KamSwitch_setState)
 /* 02E8 */ jalr   $t9
 /* 02EC */ addiu  $a2, $zero, 0x1
 /* 02F0 */ lw     $gp, 0x20($sp)
@@ -254,7 +254,7 @@ glabel KamSwitch_control
 /* 0310 */ lw     $t9, GOT_text($gp)
 /* 0314 */ lw     $a0, 0x28($sp)
 /* 0318 */ addiu  $a1, $zero, 0x1
-/* 031C */ addiu  $t9, $t9, %lo(KamSwitch_func_49C)
+/* 031C */ addiu  $t9, $t9, %lo(KamSwitch_setState)
 /* 0320 */ jalr   $t9
 /* 0324 */ addiu  $a2, $zero, 0x1
 /* 0328 */ lw     $gp, 0x20($sp)
@@ -371,7 +371,8 @@ glabel KamSwitch_getStateSize
 /* 0494 */ jr     $ra
 /* 0498 */ nop
 
-glabel KamSwitch_func_49C
+# sets on or off with its texture and, if wanted, the sound
+glabel KamSwitch_setState
 /* 049C */ lui    $gp, 0x0
 /* 04A0 */ ori    $gp, $gp, 0x0
 /* 04A4 */ nop

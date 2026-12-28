@@ -12,26 +12,26 @@ dll_export Kyte_print  # 3
 dll_export Kyte_free  # 4
 dll_export Kyte_getModelFlags  # 5
 dll_export Kyte_getStateSize  # 6
-dll_export Kyte_func_AB4  # 7
-dll_export Kyte_func_AC4  # 8
-dll_export Kyte_func_ADC  # 9
-dll_export Kyte_func_AEC  # 10
-dll_export Kyte_func_B04  # 11
-dll_export Kyte_func_B24  # 12
-dll_export Kyte_func_B34  # 13
-dll_export Kyte_func_B94  # 14
-dll_export Kyte_func_C04  # 15
-dll_export Kyte_func_C18  # 16
-dll_export Kyte_func_C2C  # 17
-dll_export Kyte_func_C48  # 18
-dll_export Kyte_func_C5C  # 19
-dll_export Kyte_func_C74  # 20
-dll_export Kyte_func_C8C  # 21
-dll_export Kyte_func_C9C  # 22
-dll_export Kyte_func_CDC  # 23
-dll_export Kyte_func_CAC  # 24
-dll_export Kyte_func_CCC  # 25
-dll_export Kyte_func_4040  # 26
+dll_export Kyte_returnZeroExport7  # 7
+dll_export Kyte_emptyExport8  # 8
+dll_export Kyte_emptyExport9  # 9
+dll_export Kyte_emptyExport10  # 10
+dll_export Kyte_returnZeroExport11  # 11
+dll_export Kyte_returnZeroExport12  # 12
+dll_export Kyte_takeCommands  # 13
+dll_export Kyte_offerCommand  # 14
+dll_export Kyte_getStat0  # 15
+dll_export Kyte_getEnergy  # 16
+dll_export Kyte_getStatSum  # 17
+dll_export Kyte_setEnergy  # 18
+dll_export Kyte_stopFlame  # 19
+dll_export Kyte_emptyExport20  # 20
+dll_export Kyte_emptyExport21  # 21
+dll_export Kyte_emptyExport22  # 22
+dll_export Kyte_emptyExport23  # 23
+dll_export Kyte_isDistracting  # 24
+dll_export Kyte_returnZeroExport25  # 25
+dll_export Kyte_getCommand  # 26
 dll_header_end
 
 dll_got
@@ -54,7 +54,7 @@ got_import objRemoveFromGroup, 0x4C
 got_import func_800395D8, 0x50
 got_import func_800267A4, 0x54
 got_import objFindJoint, 0x58
-got_func   Kyte_func_B94, 0x5C
+got_func   Kyte_offerCommand, 0x5C
 got_import gDLL_curves, 0x60
 got_import vec3fRotate, 0x64
 got_import hitLinesMove, 0x68
@@ -93,34 +93,34 @@ dll_gp_relocs
     .word Kyte_control
     .word Kyte_print
     .word Kyte_free
-    .word Kyte_func_8E8
-    .word Kyte_func_B04
-    .word Kyte_func_B34
-    .word Kyte_func_B94
-    .word Kyte_func_CE8
-    .word Kyte_func_F08
-    .word Kyte_func_1134
-    .word Kyte_func_1404
-    .word Kyte_func_1730
+    .word Kyte_seqCallback
+    .word Kyte_returnZeroExport11
+    .word Kyte_takeCommands
+    .word Kyte_offerCommand
+    .word Kyte_startOnCurve
+    .word Kyte_makePlayerPoint
+    .word Kyte_findPointNearPlayer
+    .word Kyte_chooseNextPoint
+    .word Kyte_chooseRoutePoint
     .word Kyte_func_1864
-    .word Kyte_func_18F8
-    .word Kyte_func_1D2C
-    .word Kyte_func_1F14
-    .word Kyte_func_200C
-    .word Kyte_func_20A4
-    .word Kyte_func_27D8
-    .word Kyte_func_2B58
-    .word Kyte_func_2DA4
-    .word Kyte_func_300C
-    .word Kyte_func_3098
-    .word Kyte_func_319C
-    .word Kyte_func_35C0
-    .word Kyte_func_3A2C
-    .word Kyte_func_3C4C
-    .word Kyte_func_3D30
-    .word Kyte_func_3F44
-    .word Kyte_func_4040
-    .word Kyte_func_40BC
+    .word Kyte_chooseGroupPoint
+    .word Kyte_chooseNearestLink
+    .word Kyte_findSpotObject
+    .word Kyte_initMovement
+    .word Kyte_moveOnCurve
+    .word Kyte_moveFlying
+    .word Kyte_moveSlow
+    .word Kyte_moveGrounded
+    .word Kyte_placeShadow
+    .word Kyte_turnHead
+    .word Kyte_applySpotFlags
+    .word Kyte_updateSpotAction
+    .word Kyte_startFlame
+    .word Kyte_findDistractSpot
+    .word Kyte_drawFlame
+    .word Kyte_endFlame
+    .word Kyte_getCommand
+    .word Kyte_isCommandUnlocked
 dll_data_relocs
     .word data_A4
     .word data_BC
@@ -155,7 +155,7 @@ glabel Kyte_setup
 /* 0044 */ lw     $t6, GOT_text($gp)
 /* 0048 */ lw     $s0, 0xB8($a2)
 /* 004C */ or     $a0, $a2, $zero
-/* 0050 */ addiu  $t6, $t6, %lo(Kyte_func_8E8)
+/* 0050 */ addiu  $t6, $t6, %lo(Kyte_seqCallback)
 /* 0054 */ sw     $t6, 0xBC($a2)
 /* 0058 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 005C */ sw     $a2, 0x20($sp)
@@ -254,7 +254,7 @@ glabel Kyte_control
 .L1C0:
 /* 01C0 */ lw     $t9, GOT_text($gp)
 /* 01C4 */ lw     $a0, 0x78($sp)
-/* 01C8 */ addiu  $t9, $t9, %lo(Kyte_func_CE8)
+/* 01C8 */ addiu  $t9, $t9, %lo(Kyte_startOnCurve)
 /* 01CC */ jalr   $t9
 /* 01D0 */ lw     $a1, 0xB8($a0)
 /* 01D4 */ b      .L624
@@ -294,7 +294,7 @@ glabel Kyte_control
 /* 0254 */ or     $a1, $zero, $zero
 /* 0258 */ lw     $t9, GOT_text($gp)
 /* 025C */ lh     $a2, 0x56($sp)
-/* 0260 */ addiu  $t9, $t9, %lo(Kyte_func_3FF4)
+/* 0260 */ addiu  $t9, $t9, %lo(Kyte_setCommand)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ b      .L324
@@ -327,7 +327,7 @@ glabel Kyte_control
 /* 02CC */ lw     $t9, GOT_text($gp)
 /* 02D0 */ sw     $t0, 0x1D4($s1)
 /* 02D4 */ lw     $a0, 0x64($sp)
-/* 02D8 */ addiu  $t9, $t9, %lo(Kyte_func_3C4C)
+/* 02D8 */ addiu  $t9, $t9, %lo(Kyte_findDistractSpot)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ beqz   $v0, .L324
@@ -342,7 +342,7 @@ glabel Kyte_control
 /* 0308 */ lw     $a1, 0x6C($sp)
 /* 030C */ lw     $t9, GOT_text($gp)
 /* 0310 */ lh     $a2, 0x56($sp)
-/* 0314 */ addiu  $t9, $t9, %lo(Kyte_func_3FF4)
+/* 0314 */ addiu  $t9, $t9, %lo(Kyte_setCommand)
 /* 0318 */ jalr   $t9
 /* 031C */ nop
 /* 0320 */ lw     $gp, 0x28($sp)
@@ -447,7 +447,7 @@ glabel Kyte_control
 /* 0490 */ lw     $t9, GOT_text($gp)
 /* 0494 */ or     $a0, $s1, $zero
 /* 0498 */ or     $a1, $s2, $zero
-/* 049C */ addiu  $t9, $t9, %lo(Kyte_func_F08)
+/* 049C */ addiu  $t9, $t9, %lo(Kyte_makePlayerPoint)
 /* 04A0 */ jalr   $t9
 /* 04A4 */ nop
 /* 04A8 */ b      .L4B4
@@ -470,7 +470,7 @@ glabel Kyte_control
 /* 04E0 */ lw     $t9, GOT_text($gp)
 /* 04E4 */ or     $a0, $s1, $zero
 /* 04E8 */ lw     $a1, 0xAC($s1)
-/* 04EC */ addiu  $t9, $t9, %lo(Kyte_func_1404)
+/* 04EC */ addiu  $t9, $t9, %lo(Kyte_chooseNextPoint)
 /* 04F0 */ addiu  $a2, $sp, 0x6C
 /* 04F4 */ jalr   $t9
 /* 04F8 */ lw     $a3, 0x88($s1)
@@ -488,7 +488,7 @@ glabel Kyte_control
 /* 0524 */ lw     $t9, GOT_text($gp)
 /* 0528 */ lw     $a1, 0xA8($s1)
 /* 052C */ addiu  $a2, $sp, 0x6C
-/* 0530 */ addiu  $t9, $t9, %lo(Kyte_func_1404)
+/* 0530 */ addiu  $t9, $t9, %lo(Kyte_chooseNextPoint)
 /* 0534 */ jalr   $t9
 /* 0538 */ lw     $a3, 0x88($s1)
 /* 053C */ lw     $t7, 0x0($s0)
@@ -504,7 +504,7 @@ glabel Kyte_control
 /* 0560 */ lw     $t9, GOT_text($gp)
 /* 0564 */ addiu  $s0, $s1, 0x148
 /* 0568 */ or     $a1, $s0, $zero
-/* 056C */ addiu  $t9, $t9, %lo(Kyte_func_3098)
+/* 056C */ addiu  $t9, $t9, %lo(Kyte_turnHead)
 /* 0570 */ jalr   $t9
 /* 0574 */ lw     $a0, 0x78($sp)
 /* 0578 */ lw     $gp, 0x28($sp)
@@ -513,7 +513,7 @@ glabel Kyte_control
 /* 0584 */ lw     $t9, GOT_text($gp)
 /* 0588 */ lw     $a3, 0x120($s1)
 /* 058C */ sw     $a1, 0x34($sp)
-/* 0590 */ addiu  $t9, $t9, %lo(Kyte_func_20A4)
+/* 0590 */ addiu  $t9, $t9, %lo(Kyte_moveOnCurve)
 /* 0594 */ lw     $a0, 0x78($sp)
 /* 0598 */ lw     $a2, 0x38($sp)
 /* 059C */ jalr   $t9
@@ -528,7 +528,7 @@ glabel Kyte_control
 /* 05C0 */ lw     $t9, GOT_text($gp)
 /* 05C4 */ lw     $a1, 0x34($sp)
 /* 05C8 */ or     $a2, $s0, $zero
-/* 05CC */ addiu  $t9, $t9, %lo(Kyte_func_35C0)
+/* 05CC */ addiu  $t9, $t9, %lo(Kyte_updateSpotAction)
 /* 05D0 */ jalr   $t9
 /* 05D4 */ addiu  $a3, $s1, 0x194
 /* 05D8 */ beqz   $v0, .L60C
@@ -538,7 +538,7 @@ glabel Kyte_control
 /* 05E4 */ lw     $t9, GOT_text($gp)
 /* 05E8 */ addiu  $t3, $s1, 0x194
 /* 05EC */ lb     $a3, 0x1A($t2)
-/* 05F0 */ addiu  $t9, $t9, %lo(Kyte_func_319C)
+/* 05F0 */ addiu  $t9, $t9, %lo(Kyte_applySpotFlags)
 /* 05F4 */ sw     $t3, 0x10($sp)
 /* 05F8 */ lw     $a0, 0x78($sp)
 /* 05FC */ lw     $a1, 0x34($sp)
@@ -548,14 +548,14 @@ glabel Kyte_control
 .L60C:
 /* 060C */ lw     $t9, GOT_text($gp)
 /* 0610 */ lw     $a0, 0x78($sp)
-/* 0614 */ addiu  $t9, $t9, %lo(Kyte_func_300C)
+/* 0614 */ addiu  $t9, $t9, %lo(Kyte_placeShadow)
 /* 0618 */ jalr   $t9
 /* 061C */ nop
 /* 0620 */ lw     $gp, 0x28($sp)
 .L624:
 /* 0624 */ lw     $t9, GOT_text($gp)
 /* 0628 */ addiu  $a0, $zero, 0x2
-/* 062C */ addiu  $t9, $t9, %lo(Kyte_func_40BC)
+/* 062C */ addiu  $t9, $t9, %lo(Kyte_isCommandUnlocked)
 /* 0630 */ jalr   $t9
 /* 0634 */ nop
 /* 0638 */ beqz   $v0, .L684
@@ -698,7 +698,7 @@ glabel Kyte_print
 /* 0834 */ lw     $t9, GOT_text($gp)
 /* 0838 */ or     $a0, $s2, $zero
 /* 083C */ addiu  $a1, $s1, 0x194
-/* 0840 */ addiu  $t9, $t9, %lo(Kyte_func_3D30)
+/* 0840 */ addiu  $t9, $t9, %lo(Kyte_drawFlame)
 /* 0844 */ jalr   $t9
 /* 0848 */ nop
 /* 084C */ lw     $gp, 0x28($sp)
@@ -751,7 +751,8 @@ glabel Kyte_getStateSize
 /* 08E0 */ jr     $ra
 /* 08E4 */ nop
 
-glabel Kyte_func_8E8
+# stands at 0xBC of the object: runs during sequences, reads the sequence's events, moves shadow; back to state 0
+glabel Kyte_seqCallback
 /* 08E8 */ lui    $gp, 0x0
 /* 08EC */ ori    $gp, $gp, 0x0
 /* 08F0 */ nop
@@ -802,13 +803,13 @@ glabel Kyte_func_8E8
 /* 09A0 */ lw     $t2, GOT_text($gp)
 /* 09A4 */ lh     $t3, 0x7A($s0)
 /* 09A8 */ lw     $t9, GOT_text($gp)
-/* 09AC */ addiu  $t2, $t2, %lo(Kyte_func_A94)
+/* 09AC */ addiu  $t2, $t2, %lo(Kyte_seqEndCallback)
 /* 09B0 */ andi   $t4, $t3, 0xFFFB
 /* 09B4 */ sw     $t2, 0xF4($s0)
 /* 09B8 */ sh     $t4, 0x7A($s0)
 /* 09BC */ lbu    $t5, 0x5($v1)
 /* 09C0 */ lw     $a3, 0x120($v1)
-/* 09C4 */ addiu  $t9, $t9, %lo(Kyte_func_20A4)
+/* 09C4 */ addiu  $t9, $t9, %lo(Kyte_moveOnCurve)
 /* 09C8 */ jalr   $t9
 /* 09CC */ sw     $t5, 0x10($sp)
 /* 09D0 */ lw     $gp, 0x28($sp)
@@ -848,7 +849,7 @@ glabel Kyte_func_8E8
 /* 0A40 */ lw     $a3, %lo(data_168)($a3)
 /* 0A44 */ beq    $a3, $at, .LA64
 /* 0A48 */ nop
-/* 0A4C */ lw     $t9, GOT_Kyte_func_B94($gp)
+/* 0A4C */ lw     $t9, GOT_Kyte_offerCommand($gp)
 /* 0A50 */ lw     $at, GOT_data($gp)
 /* 0A54 */ or     $a1, $a3, $zero
 /* 0A58 */ jalr   $t9
@@ -857,7 +858,7 @@ glabel Kyte_func_8E8
 .LA64:
 /* 0A64 */ lw     $t9, GOT_text($gp)
 /* 0A68 */ or     $a0, $s1, $zero
-/* 0A6C */ addiu  $t9, $t9, %lo(Kyte_func_300C)
+/* 0A6C */ addiu  $t9, $t9, %lo(Kyte_placeShadow)
 /* 0A70 */ jalr   $t9
 /* 0A74 */ nop
 /* 0A78 */ lw     $gp, 0x28($sp)
@@ -868,7 +869,8 @@ glabel Kyte_func_8E8
 /* 0A8C */ jr     $ra
 /* 0A90 */ addiu  $sp, $sp, 0x38
 
-glabel Kyte_func_A94
+# put into the sequence record at 0xF4: clears command timer, look and spot flags
+glabel Kyte_seqEndCallback
 /* 0A94 */ sw     $a1, 0x4($sp)
 /* 0A98 */ sw     $a2, 0x8($sp)
 /* 0A9C */ lw     $v0, 0xB8($a0)
@@ -878,15 +880,17 @@ glabel Kyte_func_A94
 /* 0AAC */ jr     $ra
 /* 0AB0 */ nop
 
+# returns 0
 # export 7
-glabel Kyte_func_AB4
+glabel Kyte_returnZeroExport7
 /* 0AB4 */ sw     $a0, 0x0($sp)
 /* 0AB8 */ or     $v0, $zero, $zero
 /* 0ABC */ jr     $ra
 /* 0AC0 */ nop
 
+# does nothing
 # export 8
-glabel Kyte_func_AC4
+glabel Kyte_emptyExport8
 /* 0AC4 */ sw     $a0, 0x0($sp)
 /* 0AC8 */ sw     $a1, 0x4($sp)
 /* 0ACC */ sw     $a2, 0x8($sp)
@@ -894,15 +898,17 @@ glabel Kyte_func_AC4
 /* 0AD4 */ jr     $ra
 /* 0AD8 */ nop
 
+# does nothing
 # export 9
-glabel Kyte_func_ADC
+glabel Kyte_emptyExport9
 /* 0ADC */ sw     $a0, 0x0($sp)
 /* 0AE0 */ sw     $a1, 0x4($sp)
 /* 0AE4 */ jr     $ra
 /* 0AE8 */ nop
 
+# does nothing
 # export 10
-glabel Kyte_func_AEC
+glabel Kyte_emptyExport10
 /* 0AEC */ sw     $a0, 0x0($sp)
 /* 0AF0 */ sw     $a1, 0x4($sp)
 /* 0AF4 */ sw     $a2, 0x8($sp)
@@ -910,8 +916,9 @@ glabel Kyte_func_AEC
 /* 0AFC */ jr     $ra
 /* 0B00 */ nop
 
+# returns 0.0; Tricky's version gives his field 0x20
 # export 11
-glabel Kyte_func_B04
+glabel Kyte_returnZeroExport11
 /* 0B04 */ lui    $gp, 0x0
 /* 0B08 */ ori    $gp, $gp, 0x0
 /* 0B0C */ nop
@@ -921,15 +928,17 @@ glabel Kyte_func_B04
 /* 0B1C */ jr     $ra
 /* 0B20 */ nop
 
+# returns 0
 # export 12
-glabel Kyte_func_B24
+glabel Kyte_returnZeroExport12
 /* 0B24 */ sw     $a0, 0x0($sp)
 /* 0B28 */ or     $v0, $zero, $zero
 /* 0B2C */ jr     $ra
 /* 0B30 */ nop
 
+# gives the mask of commands possible now (for the HUD) and sets it back to 1; -1 without bit 0x3CB
 # export 13
-glabel Kyte_func_B34
+glabel Kyte_takeCommands
 /* 0B34 */ lui    $gp, 0x0
 /* 0B38 */ ori    $gp, $gp, 0x0
 /* 0B3C */ nop
@@ -957,8 +966,9 @@ glabel Kyte_func_B34
 /* 0B8C */ jr     $ra
 /* 0B90 */ nop
 
+# marks command n as possible now, if its game bit is set
 # export 14
-glabel Kyte_func_B94
+glabel Kyte_offerCommand
 /* 0B94 */ lui    $gp, 0x0
 /* 0B98 */ ori    $gp, $gp, 0x0
 /* 0B9C */ nop
@@ -971,7 +981,7 @@ glabel Kyte_func_B94
 /* 0BB8 */ lw     $t9, GOT_text($gp)
 /* 0BBC */ andi   $a0, $a1, 0xFF
 /* 0BC0 */ sw     $v1, 0x24($sp)
-/* 0BC4 */ addiu  $t9, $t9, %lo(Kyte_func_40BC)
+/* 0BC4 */ addiu  $t9, $t9, %lo(Kyte_isCommandUnlocked)
 /* 0BC8 */ jalr   $t9
 /* 0BCC */ sw     $a1, 0x2C($sp)
 /* 0BD0 */ lw     $gp, 0x18($sp)
@@ -989,24 +999,27 @@ glabel Kyte_func_B94
 /* 0BFC */ jr     $ra
 /* 0C00 */ nop
 
+# first byte of the helper record from gameplayGetHelperStats
 # export 15
-glabel Kyte_func_C04
+glabel Kyte_getStat0
 /* 0C04 */ lw     $v1, 0xB8($a0)
 /* 0C08 */ lw     $t6, 0x0($v1)
 /* 0C0C */ lbu    $v0, 0x0($t6)
 /* 0C10 */ jr     $ra
 /* 0C14 */ nop
 
+# second byte of the helper record: fireflies add to it, each flame takes one
 # export 16
-glabel Kyte_func_C18
+glabel Kyte_getEnergy
 /* 0C18 */ lw     $v1, 0xB8($a0)
 /* 0C1C */ lw     $t6, 0x0($v1)
 /* 0C20 */ lbu    $v0, 0x1($t6)
 /* 0C24 */ jr     $ra
 /* 0C28 */ nop
 
+# sum of the first two bytes of the helper record
 # export 17
-glabel Kyte_func_C2C
+glabel Kyte_getStatSum
 /* 0C2C */ lw     $v1, 0xB8($a0)
 /* 0C30 */ lw     $a1, 0x0($v1)
 /* 0C34 */ lbu    $t6, 0x0($a1)
@@ -1015,16 +1028,18 @@ glabel Kyte_func_C2C
 /* 0C40 */ jr     $ra
 /* 0C44 */ nop
 
+# writes the second byte of the helper record
 # export 18
-glabel Kyte_func_C48
+glabel Kyte_setEnergy
 /* 0C48 */ lw     $v0, 0xB8($a0)
 /* 0C4C */ lw     $t6, 0x0($v0)
 /* 0C50 */ sb     $a1, 0x1($t6)
 /* 0C54 */ jr     $ra
 /* 0C58 */ nop
 
+# sets the flame timer (0x194 + 0x30) to -1, which ends the flame; returns 1
 # export 19
-glabel Kyte_func_C5C
+glabel Kyte_stopFlame
 /* 0C5C */ lw     $v1, 0xB8($a0)
 /* 0C60 */ addiu  $t6, $zero, -0x1
 /* 0C64 */ addiu  $v0, $zero, 0x1
@@ -1032,8 +1047,9 @@ glabel Kyte_func_C5C
 /* 0C6C */ jr     $ra
 /* 0C70 */ nop
 
+# does nothing
 # export 20
-glabel Kyte_func_C74
+glabel Kyte_emptyExport20
 /* 0C74 */ sw     $a0, 0x0($sp)
 /* 0C78 */ sw     $a1, 0x4($sp)
 /* 0C7C */ sw     $a2, 0x8($sp)
@@ -1041,22 +1057,25 @@ glabel Kyte_func_C74
 /* 0C84 */ jr     $ra
 /* 0C88 */ nop
 
+# does nothing; Tricky's version sets the enemy to distract
 # export 21
-glabel Kyte_func_C8C
+glabel Kyte_emptyExport21
 /* 0C8C */ sw     $a0, 0x0($sp)
 /* 0C90 */ sw     $a2, 0x8($sp)
 /* 0C94 */ jr     $ra
 /* 0C98 */ nop
 
+# does nothing
 # export 22
-glabel Kyte_func_C9C
+glabel Kyte_emptyExport22
 /* 0C9C */ sw     $a0, 0x0($sp)
 /* 0CA0 */ sw     $a1, 0x4($sp)
 /* 0CA4 */ jr     $ra
 /* 0CA8 */ nop
 
+# flag 0x200000 of the present curve spot; cannons and laser aim at the helper while it is set
 # export 24
-glabel Kyte_func_CAC
+glabel Kyte_isDistracting
 /* 0CAC */ lw     $v1, 0xB8($a0)
 /* 0CB0 */ lui    $at, 0x20
 /* 0CB4 */ lw     $a1, 0x1C8($v1)
@@ -1066,20 +1085,23 @@ glabel Kyte_func_CAC
 /* 0CC4 */ jr     $ra
 /* 0CC8 */ nop
 
+# returns 0
 # export 25
-glabel Kyte_func_CCC
+glabel Kyte_returnZeroExport25
 /* 0CCC */ sw     $a0, 0x0($sp)
 /* 0CD0 */ or     $v0, $zero, $zero
 /* 0CD4 */ jr     $ra
 /* 0CD8 */ nop
 
+# does nothing
 # export 23
-glabel Kyte_func_CDC
+glabel Kyte_emptyExport23
 /* 0CDC */ sw     $a0, 0x0($sp)
 /* 0CE0 */ jr     $ra
 /* 0CE4 */ nop
 
-glabel Kyte_func_CE8
+# state 0: finds a start spot (group in bit 0x46E), starts the curve and goes to state 1
+glabel Kyte_startOnCurve
 /* 0CE8 */ lui    $gp, 0x0
 /* 0CEC */ ori    $gp, $gp, 0x0
 /* 0CF0 */ nop
@@ -1172,7 +1194,7 @@ glabel Kyte_func_CE8
 /* 0E3C */ lw     $t9, GOT_text($gp)
 /* 0E40 */ sb     $zero, 0x22C($s1)
 /* 0E44 */ sb     $zero, 0x5($s1)
-/* 0E48 */ addiu  $t9, $t9, %lo(Kyte_func_1404)
+/* 0E48 */ addiu  $t9, $t9, %lo(Kyte_chooseNextPoint)
 /* 0E4C */ sw     $zero, 0x88($s1)
 /* 0E50 */ jalr   $t9
 /* 0E54 */ or     $a3, $zero, $zero
@@ -1182,7 +1204,7 @@ glabel Kyte_func_CE8
 /* 0E64 */ lw     $t9, GOT_text($gp)
 /* 0E68 */ or     $a0, $s1, $zero
 /* 0E6C */ or     $a1, $v0, $zero
-/* 0E70 */ addiu  $t9, $t9, %lo(Kyte_func_1404)
+/* 0E70 */ addiu  $t9, $t9, %lo(Kyte_chooseNextPoint)
 /* 0E74 */ jalr   $t9
 /* 0E78 */ addiu  $a2, $sp, 0x3C
 /* 0E7C */ lw     $gp, 0x20($sp)
@@ -1201,7 +1223,7 @@ glabel Kyte_func_CE8
 /* 0EB0 */ lw     $t9, GOT_text($gp)
 /* 0EB4 */ lw     $a2, GOT_data($gp)
 /* 0EB8 */ lw     $a0, 0x40($sp)
-/* 0EBC */ addiu  $t9, $t9, %lo(Kyte_func_200C)
+/* 0EBC */ addiu  $t9, $t9, %lo(Kyte_initMovement)
 /* 0EC0 */ addiu  $a1, $s1, 0x118
 /* 0EC4 */ addiu  $a3, $zero, 0x2
 /* 0EC8 */ jalr   $t9
@@ -1223,7 +1245,8 @@ glabel Kyte_func_CE8
 /* 0F00 */ jr     $ra
 /* 0F04 */ addiu  $sp, $sp, 0x40
 
-glabel Kyte_func_F08
+# builds a curve point at the player's place between his two neighbour points, so that Kyte flies by him
+glabel Kyte_makePlayerPoint
 /* 0F08 */ lui    $gp, 0x0
 /* 0F0C */ ori    $gp, $gp, 0x0
 /* 0F10 */ nop
@@ -1236,7 +1259,7 @@ glabel Kyte_func_F08
 /* 0F2C */ lw     $t9, GOT_text($gp)
 /* 0F30 */ lw     $a0, 0x5C($sp)
 /* 0F34 */ lbu    $a1, 0x8B($s0)
-/* 0F38 */ addiu  $t9, $t9, %lo(Kyte_func_1134)
+/* 0F38 */ addiu  $t9, $t9, %lo(Kyte_findPointNearPlayer)
 /* 0F3C */ jalr   $t9
 /* 0F40 */ addiu  $a2, $zero, 0x1
 /* 0F44 */ lw     $gp, 0x18($sp)
@@ -1245,7 +1268,7 @@ glabel Kyte_func_F08
 /* 0F50 */ lw     $t9, GOT_text($gp)
 /* 0F54 */ lw     $a0, 0x5C($sp)
 /* 0F58 */ or     $a2, $zero, $zero
-/* 0F5C */ addiu  $t9, $t9, %lo(Kyte_func_1134)
+/* 0F5C */ addiu  $t9, $t9, %lo(Kyte_findPointNearPlayer)
 /* 0F60 */ jalr   $t9
 /* 0F64 */ nop
 /* 0F68 */ lw     $a3, 0x54($sp)
@@ -1260,7 +1283,7 @@ glabel Kyte_func_F08
 /* 0F88 */ lw     $t9, GOT_text($gp)
 /* 0F8C */ or     $a2, $zero, $zero
 /* 0F90 */ xori   $t6, $a1, 0x1
-/* 0F94 */ addiu  $t9, $t9, %lo(Kyte_func_1134)
+/* 0F94 */ addiu  $t9, $t9, %lo(Kyte_findPointNearPlayer)
 /* 0F98 */ jalr   $t9
 /* 0F9C */ andi   $a1, $t6, 0xFF
 /* 0FA0 */ lw     $gp, 0x18($sp)
@@ -1269,7 +1292,7 @@ glabel Kyte_func_F08
 /* 0FAC */ lw     $t9, GOT_text($gp)
 /* 0FB0 */ xori   $t8, $a1, 0x1
 /* 0FB4 */ andi   $a1, $t8, 0xFF
-/* 0FB8 */ addiu  $t9, $t9, %lo(Kyte_func_1134)
+/* 0FB8 */ addiu  $t9, $t9, %lo(Kyte_findPointNearPlayer)
 /* 0FBC */ lw     $a0, 0x5C($sp)
 /* 0FC0 */ jalr   $t9
 /* 0FC4 */ addiu  $a2, $zero, 0x1
@@ -1372,7 +1395,8 @@ glabel Kyte_func_F08
 /* 112C */ jr     $ra
 /* 1130 */ nop
 
-glabel Kyte_func_1134
+# nearest visible curve point before or behind the player that runs in his direction
+glabel Kyte_findPointNearPlayer
 /* 1134 */ lui    $gp, 0x0
 /* 1138 */ ori    $gp, $gp, 0x0
 /* 113C */ nop
@@ -1564,7 +1588,8 @@ glabel Kyte_func_1134
 /* 13FC */ jr     $ra
 /* 1400 */ addiu  $sp, $sp, 0xC8
 
-glabel Kyte_func_1404
+# next curve point: link in the wanted group, else route search, else any link; remembers the last answer
+glabel Kyte_chooseNextPoint
 /* 1404 */ lui    $gp, 0x0
 /* 1408 */ ori    $gp, $gp, 0x0
 /* 140C */ nop
@@ -1629,7 +1654,7 @@ glabel Kyte_func_1404
 /* 14F0 */ lw     $t9, GOT_text($gp)
 /* 14F4 */ lhu    $t0, 0x4($s1)
 /* 14F8 */ addiu  $a0, $s0, 0x1D8
-/* 14FC */ addiu  $t9, $t9, %lo(Kyte_func_4020)
+/* 14FC */ addiu  $t9, $t9, %lo(Kyte_clearCommand)
 /* 1500 */ sw     $t0, 0x0($t1)
 /* 1504 */ jalr   $t9
 /* 1508 */ lw     $a1, 0x238($s0)
@@ -1646,7 +1671,7 @@ glabel Kyte_func_1404
 /* 1530 */ lw     $t9, GOT_text($gp)
 /* 1534 */ or     $a0, $s0, $zero
 /* 1538 */ lw     $a1, 0x34($sp)
-/* 153C */ addiu  $t9, $t9, %lo(Kyte_func_18F8)
+/* 153C */ addiu  $t9, $t9, %lo(Kyte_chooseGroupPoint)
 /* 1540 */ jalr   $t9
 /* 1544 */ lw     $a3, 0x3C($sp)
 /* 1548 */ lw     $gp, 0x20($sp)
@@ -1692,7 +1717,7 @@ glabel Kyte_func_1404
 /* 15E0 */ lw     $t9, GOT_text($gp)
 /* 15E4 */ lw     $t1, 0x0($t0)
 /* 15E8 */ addiu  $a0, $s0, 0x1D8
-/* 15EC */ addiu  $t9, $t9, %lo(Kyte_func_4020)
+/* 15EC */ addiu  $t9, $t9, %lo(Kyte_clearCommand)
 /* 15F0 */ sh     $t1, 0x112($s0)
 /* 15F4 */ jalr   $t9
 /* 15F8 */ sw     $v0, 0x28($sp)
@@ -1704,7 +1729,7 @@ glabel Kyte_func_1404
 /* 160C */ nop
 /* 1610 */ lw     $t9, GOT_text($gp)
 /* 1614 */ or     $a0, $s0, $zero
-/* 1618 */ addiu  $t9, $t9, %lo(Kyte_func_1730)
+/* 1618 */ addiu  $t9, $t9, %lo(Kyte_chooseRoutePoint)
 /* 161C */ jalr   $t9
 /* 1620 */ nop
 /* 1624 */ lw     $gp, 0x20($sp)
@@ -1716,7 +1741,7 @@ glabel Kyte_func_1404
 /* 1638 */ lw     $t9, GOT_text($gp)
 /* 163C */ or     $a0, $s0, $zero
 /* 1640 */ addiu  $a2, $zero, -0x1
-/* 1644 */ addiu  $t9, $t9, %lo(Kyte_func_18F8)
+/* 1644 */ addiu  $t9, $t9, %lo(Kyte_chooseGroupPoint)
 /* 1648 */ jalr   $t9
 /* 164C */ lw     $a3, 0x3C($sp)
 /* 1650 */ lw     $gp, 0x20($sp)
@@ -1725,7 +1750,7 @@ glabel Kyte_func_1404
 /* 165C */ lw     $t9, GOT_text($gp)
 /* 1660 */ lw     $t2, 0x38($sp)
 /* 1664 */ or     $a0, $s0, $zero
-/* 1668 */ addiu  $t9, $t9, %lo(Kyte_func_1D2C)
+/* 1668 */ addiu  $t9, $t9, %lo(Kyte_chooseNearestLink)
 /* 166C */ lw     $a1, 0x34($sp)
 /* 1670 */ lw     $a3, 0x3C($sp)
 /* 1674 */ jalr   $t9
@@ -1736,7 +1761,7 @@ glabel Kyte_func_1404
 /* 1688 */ lw     $t9, GOT_text($gp)
 /* 168C */ or     $a0, $s0, $zero
 /* 1690 */ lw     $a1, 0x34($sp)
-/* 1694 */ addiu  $t9, $t9, %lo(Kyte_func_1D2C)
+/* 1694 */ addiu  $t9, $t9, %lo(Kyte_chooseNearestLink)
 /* 1698 */ addiu  $a2, $zero, -0x1
 /* 169C */ jalr   $t9
 /* 16A0 */ lw     $a3, 0x3C($sp)
@@ -1751,7 +1776,7 @@ glabel Kyte_func_1404
 /* 16C0 */ lw     $t9, GOT_text($gp)
 /* 16C4 */ addiu  $a0, $s0, 0x1D8
 /* 16C8 */ sw     $t3, 0x0($t4)
-/* 16CC */ addiu  $t9, $t9, %lo(Kyte_func_4020)
+/* 16CC */ addiu  $t9, $t9, %lo(Kyte_clearCommand)
 /* 16D0 */ jalr   $t9
 /* 16D4 */ lw     $a1, 0x238($s0)
 /* 16D8 */ lw     $gp, 0x20($sp)
@@ -1779,7 +1804,8 @@ glabel Kyte_func_1404
 /* 1728 */ jr     $ra
 /* 172C */ addiu  $sp, $sp, 0x30
 
-glabel Kyte_func_1730
+# searches a route over the curve points to a target point and returns its next point
+glabel Kyte_chooseRoutePoint
 /* 1730 */ lui    $gp, 0x0
 /* 1734 */ ori    $gp, $gp, 0x0
 /* 1738 */ nop
@@ -1906,7 +1932,8 @@ glabel Kyte_func_1864
 /* 18F0 */ jr     $ra
 /* 18F4 */ nop
 
-glabel Kyte_func_18F8
+# among links, two levels deep, of the wanted group picks the one nearest to the player; those in view count more
+glabel Kyte_chooseGroupPoint
 /* 18F8 */ lui    $gp, 0x0
 /* 18FC */ ori    $gp, $gp, 0x0
 /* 1900 */ nop
@@ -2198,7 +2225,8 @@ glabel Kyte_func_18F8
 /* 1D24 */ jr     $ra
 /* 1D28 */ addiu  $sp, $sp, 0xB8
 
-glabel Kyte_func_1D2C
+# picks the linked curve point nearest to the player
+glabel Kyte_chooseNearestLink
 /* 1D2C */ lui    $gp, 0x0
 /* 1D30 */ ori    $gp, $gp, 0x0
 /* 1D34 */ nop
@@ -2331,7 +2359,8 @@ glabel Kyte_func_1D2C
 /* 1F0C */ jr     $ra
 /* 1F10 */ addiu  $sp, $sp, 0x78
 
-glabel Kyte_func_1F14
+# nearest object of group 0x30 whose type mask (its export 10) fits
+glabel Kyte_findSpotObject
 /* 1F14 */ lui    $gp, 0x0
 /* 1F18 */ ori    $gp, $gp, 0x0
 /* 1F1C */ nop
@@ -2399,7 +2428,8 @@ glabel Kyte_func_1F14
 /* 2004 */ jr     $ra
 /* 2008 */ addiu  $sp, $sp, 0x58
 
-glabel Kyte_func_200C
+# sets up the movement record with the three ways to move and their speeds
+glabel Kyte_initMovement
 /* 200C */ lui    $gp, 0x0
 /* 2010 */ ori    $gp, $gp, 0x0
 /* 2014 */ nop
@@ -2430,16 +2460,17 @@ glabel Kyte_func_200C
 /* 2078 */ swc1   $f4, 0x14($a1)
 /* 207C */ swc1   $f6, 0x18($a1)
 /* 2080 */ swc1   $f8, 0x4($a2)
-/* 2084 */ addiu  $t9, $t9, %lo(Kyte_func_27D8)
-/* 2088 */ addiu  $t0, $t0, %lo(Kyte_func_2B58)
-/* 208C */ addiu  $t1, $t1, %lo(Kyte_func_2DA4)
+/* 2084 */ addiu  $t9, $t9, %lo(Kyte_moveFlying)
+/* 2088 */ addiu  $t0, $t0, %lo(Kyte_moveSlow)
+/* 208C */ addiu  $t1, $t1, %lo(Kyte_moveGrounded)
 /* 2090 */ sw     $t9, 0x0($v0)
 /* 2094 */ sw     $t0, 0x4($v0)
 /* 2098 */ sw     $t1, 0x8($v0)
 /* 209C */ jr     $ra
 /* 20A0 */ nop
 
-glabel Kyte_func_20A4
+# advances along the curve, keeps the height, calls the present way to move and changes it by speed
+glabel Kyte_moveOnCurve
 /* 20A4 */ lui    $gp, 0x0
 /* 20A8 */ ori    $gp, $gp, 0x0
 /* 20AC */ nop
@@ -2551,7 +2582,7 @@ glabel Kyte_func_20A4
 /* 2238 */ lw     $t9, GOT_text($gp)
 /* 223C */ or     $a0, $s1, $zero
 /* 2240 */ addiu  $a1, $zero, 0x4
-/* 2244 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 2244 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 2248 */ jalr   $t9
 /* 224C */ swc1   $f16, 0x58($sp)
 /* 2250 */ lw     $gp, 0x30($sp)
@@ -2936,7 +2967,8 @@ glabel Kyte_func_20A4
 /* 27D0 */ jr     $ra
 /* 27D4 */ addiu  $sp, $sp, 0xA8
 
-glabel Kyte_func_27D8
+# way to move 0: turns and tilts along the path, banks in turns, animation by climb
+glabel Kyte_moveFlying
 /* 27D8 */ lui    $gp, 0x0
 /* 27DC */ ori    $gp, $gp, 0x0
 /* 27E0 */ nop
@@ -3177,7 +3209,8 @@ glabel Kyte_func_27D8
 /* 2B50 */ jr     $ra
 /* 2B54 */ addiu  $sp, $sp, 0x48
 
-glabel Kyte_func_2B58
+# way to move 1: levels out, turns a quarter of the way at a time
+glabel Kyte_moveSlow
 /* 2B58 */ lui    $gp, 0x0
 /* 2B5C */ ori    $gp, $gp, 0x0
 /* 2B60 */ nop
@@ -3338,7 +3371,8 @@ glabel Kyte_func_2B58
 /* 2D9C */ jr     $ra
 /* 2DA0 */ addiu  $sp, $sp, 0x38
 
-glabel Kyte_func_2DA4
+# way to move 2: level, keeps to the ground, step animation by speed
+glabel Kyte_moveGrounded
 /* 2DA4 */ lui    $gp, 0x0
 /* 2DA8 */ ori    $gp, $gp, 0x0
 /* 2DAC */ nop
@@ -3505,7 +3539,8 @@ glabel Kyte_func_2DA4
 /* 3004 */ jr     $ra
 /* 3008 */ addiu  $sp, $sp, 0x48
 
-glabel Kyte_func_300C
+# puts the shadow under the object: place of the object, height over the ground
+glabel Kyte_placeShadow
 /* 300C */ lui    $gp, 0x0
 /* 3010 */ ori    $gp, $gp, 0x0
 /* 3014 */ nop
@@ -3543,7 +3578,8 @@ glabel Kyte_func_300C
 /* 3090 */ jr     $ra
 /* 3094 */ nop
 
-glabel Kyte_func_3098
+# turns head, and with flag 2 the body, to the player or the nearest object of a group
+glabel Kyte_turnHead
 /* 3098 */ lui    $gp, 0x0
 /* 309C */ ori    $gp, $gp, 0x0
 /* 30A0 */ nop
@@ -3615,7 +3651,8 @@ glabel Kyte_func_3098
 /* 3194 */ jr     $ra
 /* 3198 */ addiu  $sp, $sp, 0x30
 
-glabel Kyte_func_319C
+# acts by the flags of the curve point's kind: way to move, look, waiting time, eat firefly, use perch or object
+glabel Kyte_applySpotFlags
 /* 319C */ lui    $gp, 0x0
 /* 31A0 */ ori    $gp, $gp, 0x0
 /* 31A4 */ nop
@@ -3732,7 +3769,7 @@ glabel Kyte_func_319C
 /* 3328 */ lw     $t9, GOT_text($gp)
 /* 332C */ lw     $a0, 0x50($sp)
 /* 3330 */ addiu  $a1, $zero, 0x8
-/* 3334 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 3334 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 3338 */ jalr   $t9
 /* 333C */ sw     $t0, 0x4C($sp)
 /* 3340 */ lw     $gp, 0x18($sp)
@@ -3775,7 +3812,7 @@ glabel Kyte_func_319C
 /* 33C8 */ lw     $t9, GOT_text($gp)
 /* 33CC */ lw     $a0, 0x50($sp)
 /* 33D0 */ addiu  $a1, $zero, 0x10
-/* 33D4 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 33D4 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 33D8 */ jalr   $t9
 /* 33DC */ sw     $t0, 0x4C($sp)
 /* 33E0 */ lw     $gp, 0x18($sp)
@@ -3810,7 +3847,7 @@ glabel Kyte_func_319C
 /* 3448 */ lw     $t9, GOT_text($gp)
 /* 344C */ lw     $a0, 0x50($sp)
 /* 3450 */ addiu  $a1, $zero, 0x20
-/* 3454 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 3454 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 3458 */ jalr   $t9
 /* 345C */ sw     $t0, 0x4C($sp)
 /* 3460 */ lw     $gp, 0x18($sp)
@@ -3867,7 +3904,7 @@ glabel Kyte_func_319C
 /* 351C */ addiu  $a1, $zero, 0x4
 /* 3520 */ ori    $t7, $t8, 0x80
 /* 3524 */ sh     $t7, 0x2C($s0)
-/* 3528 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 3528 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 352C */ sw     $t0, 0x4C($sp)
 /* 3530 */ jalr   $t9
 /* 3534 */ lw     $a0, 0x50($sp)
@@ -3911,7 +3948,8 @@ glabel Kyte_func_319C
 /* 35B8 */ jr     $ra
 /* 35BC */ nop
 
-glabel Kyte_func_35C0
+# counts the waiting time at a spot, starts its sequence, starts and ends the flame
+glabel Kyte_updateSpotAction
 /* 35C0 */ lui    $gp, 0x0
 /* 35C4 */ ori    $gp, $gp, 0x0
 /* 35C8 */ nop
@@ -3957,7 +3995,7 @@ glabel Kyte_func_35C0
 /* 3668 */ lw     $t9, GOT_text($gp)
 /* 366C */ addiu  $a0, $t0, 0x1D8
 /* 3670 */ lw     $a1, 0x238($t0)
-/* 3674 */ addiu  $t9, $t9, %lo(Kyte_func_4020)
+/* 3674 */ addiu  $t9, $t9, %lo(Kyte_clearCommand)
 /* 3678 */ jalr   $t9
 /* 367C */ nop
 /* 3680 */ lw     $gp, 0x18($sp)
@@ -4078,14 +4116,14 @@ glabel Kyte_func_35C0
 /* 3830 */ lw     $t9, GOT_text($gp)
 /* 3834 */ or     $a0, $a3, $zero
 /* 3838 */ or     $a1, $s0, $zero
-/* 383C */ addiu  $t9, $t9, %lo(Kyte_func_3F44)
+/* 383C */ addiu  $t9, $t9, %lo(Kyte_endFlame)
 /* 3840 */ jalr   $t9
 /* 3844 */ nop
 /* 3848 */ lw     $gp, 0x18($sp)
 /* 384C */ lw     $a0, 0x40($sp)
 /* 3850 */ addiu  $a1, $zero, 0x2
 /* 3854 */ lw     $t9, GOT_text($gp)
-/* 3858 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 3858 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 385C */ jalr   $t9
 /* 3860 */ nop
 /* 3864 */ beqz   $v0, .L388C
@@ -4120,7 +4158,7 @@ glabel Kyte_func_35C0
 /* 38CC */ lw     $t9, GOT_text($gp)
 /* 38D0 */ or     $a0, $a3, $zero
 /* 38D4 */ addiu  $a1, $zero, 0x2
-/* 38D8 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 38D8 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 38DC */ jalr   $t9
 /* 38E0 */ nop
 /* 38E4 */ beqz   $v0, .L3930
@@ -4128,7 +4166,7 @@ glabel Kyte_func_35C0
 /* 38EC */ lw     $t9, GOT_text($gp)
 /* 38F0 */ lw     $a0, 0x40($sp)
 /* 38F4 */ or     $a1, $s0, $zero
-/* 38F8 */ addiu  $t9, $t9, %lo(Kyte_func_3A2C)
+/* 38F8 */ addiu  $t9, $t9, %lo(Kyte_startFlame)
 /* 38FC */ jalr   $t9
 /* 3900 */ sw     $v0, 0x3C($sp)
 /* 3904 */ lw     $gp, 0x18($sp)
@@ -4188,7 +4226,7 @@ glabel Kyte_func_35C0
 /* 39D4 */ lw     $t9, GOT_text($gp)
 /* 39D8 */ lw     $a0, 0x40($sp)
 /* 39DC */ addiu  $a1, $zero, 0x8
-/* 39E0 */ addiu  $t9, $t9, %lo(Kyte_func_1F14)
+/* 39E0 */ addiu  $t9, $t9, %lo(Kyte_findSpotObject)
 /* 39E4 */ jalr   $t9
 /* 39E8 */ nop
 /* 39EC */ beqz   $v0, .L3A14
@@ -4210,7 +4248,8 @@ glabel Kyte_func_35C0
 /* 3A24 */ jr     $ra
 /* 3A28 */ nop
 
-glabel Kyte_func_3A2C
+# needs energy, takes one; loads DLL 0x104A and creates three flame objects and a fourth at Kyte, for 500 ticks
+glabel Kyte_startFlame
 /* 3A2C */ lui    $gp, 0x0
 /* 3A30 */ ori    $gp, $gp, 0x0
 /* 3A34 */ nop
@@ -4352,7 +4391,8 @@ glabel Kyte_func_3A2C
 /* 3C44 */ jr     $ra
 /* 3C48 */ addiu  $sp, $sp, 0x40
 
-glabel Kyte_func_3C4C
+# nearest curve spot, within 700, of the kinds 21, 9, 8 and 22 to an enemy
+glabel Kyte_findDistractSpot
 /* 3C4C */ lui    $gp, 0x0
 /* 3C50 */ ori    $gp, $gp, 0x0
 /* 3C54 */ nop
@@ -4414,7 +4454,8 @@ glabel Kyte_func_3C4C
 /* 3D28 */ jr     $ra
 /* 3D2C */ addiu  $sp, $sp, 0x40
 
-glabel Kyte_func_3D30
+# per drawn frame: keeps the flame object at the mouth with particles; once a puff when it ends
+glabel Kyte_drawFlame
 /* 3D30 */ lui    $gp, 0x0
 /* 3D34 */ ori    $gp, $gp, 0x0
 /* 3D38 */ nop
@@ -4554,7 +4595,8 @@ glabel Kyte_func_3D30
 /* 3F3C */ jr     $ra
 /* 3F40 */ addiu  $sp, $sp, 0x60
 
-glabel Kyte_func_3F44
+# frees the effect DLL and the four flame objects
+glabel Kyte_endFlame
 /* 3F44 */ lui    $gp, 0x0
 /* 3F48 */ ori    $gp, $gp, 0x0
 /* 3F4C */ nop
@@ -4602,7 +4644,8 @@ glabel Kyte_func_3F44
 /* 3FEC */ jr     $ra
 /* 3FF0 */ addiu  $sp, $sp, 0x28
 
-glabel Kyte_func_3FF4
+# notes the command that is carried out and its target group, sets the active flag
+glabel Kyte_setCommand
 /* 3FF4 */ sw     $a2, 0x8($sp)
 /* 3FF8 */ sll    $t6, $a2, 16
 /* 3FFC */ sra    $a2, $t6, 16
@@ -4615,7 +4658,8 @@ glabel Kyte_func_3FF4
 /* 4018 */ jr     $ra
 /* 401C */ nop
 
-glabel Kyte_func_4020
+# clears the active flag if the group is the one of the command
+glabel Kyte_clearCommand
 /* 4020 */ lw     $t6, 0x4($a0)
 /* 4024 */ bne    $a1, $t6, .L4038
 /* 4028 */ nop
@@ -4626,8 +4670,9 @@ glabel Kyte_func_4020
 /* 4038 */ jr     $ra
 /* 403C */ nop
 
+# gives the active command, prints " COMMAND ACTIVE "
 # export 26
-glabel Kyte_func_4040
+glabel Kyte_getCommand
 /* 4040 */ lui    $gp, 0x0
 /* 4044 */ ori    $gp, $gp, 0x0
 /* 4048 */ nop
@@ -4662,7 +4707,8 @@ glabel Kyte_func_4040
 /* 40B4 */ jr     $ra
 /* 40B8 */ nop
 
-glabel Kyte_func_40BC
+# looks up the game bit of command n in a table and tests it
+glabel Kyte_isCommandUnlocked
 /* 40BC */ lui    $gp, 0x0
 /* 40C0 */ ori    $gp, $gp, 0x0
 /* 40C4 */ nop

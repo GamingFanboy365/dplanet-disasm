@@ -41,8 +41,8 @@ dll_gp_relocs
     .word CrackAnimator_setup
     .word CrackAnimator_control
     .word CrackAnimator_free
-    .word CrackAnimator_func_1008
-    .word CrackAnimator_func_11A0
+    .word CrackAnimator_measure
+    .word CrackAnimator_checkPlayer
 dll_data_relocs
 dll_got_end
 
@@ -167,7 +167,7 @@ glabel CrackAnimator_setup
 /* 01AC */ lw     $a0, 0x20($sp)
 /* 01B0 */ lw     $t9, GOT_text($gp)
 /* 01B4 */ or     $a1, $s0, $zero
-/* 01B8 */ addiu  $t9, $t9, %lo(CrackAnimator_func_1008)
+/* 01B8 */ addiu  $t9, $t9, %lo(CrackAnimator_measure)
 /* 01BC */ jalr   $t9
 /* 01C0 */ nop
 /* 01C4 */ lw     $gp, 0x18($sp)
@@ -887,7 +887,7 @@ glabel CrackAnimator_control
 /* 0C4C */ lw     $t9, GOT_text($gp)
 /* 0C50 */ or     $a0, $s5, $zero
 /* 0C54 */ or     $a1, $s0, $zero
-/* 0C58 */ addiu  $t9, $t9, %lo(CrackAnimator_func_11A0)
+/* 0C58 */ addiu  $t9, $t9, %lo(CrackAnimator_checkPlayer)
 /* 0C5C */ jalr   $t9
 /* 0C60 */ nop
 /* 0C64 */ b      .LEBC
@@ -1159,7 +1159,8 @@ glabel CrackAnimator_getStateSize
 /* 1000 */ jr     $ra
 /* 1004 */ nop
 
-glabel CrackAnimator_func_1008
+# stores the distance of each vertex from the line of the crack
+glabel CrackAnimator_measure
 /* 1008 */ lui    $gp, 0x0
 /* 100C */ ori    $gp, $gp, 0x0
 /* 1010 */ nop
@@ -1269,7 +1270,8 @@ glabel CrackAnimator_func_1008
 /* 1198 */ jr     $ra
 /* 119C */ addiu  $sp, $sp, 0x48
 
-glabel CrackAnimator_func_11A0
+# player crosses the crack: message 0x60003 with a point 20 beside it; with bit 0x1D9 set only bit 0x468
+glabel CrackAnimator_checkPlayer
 /* 11A0 */ lui    $gp, 0x0
 /* 11A4 */ ori    $gp, $gp, 0x0
 /* 11A8 */ nop

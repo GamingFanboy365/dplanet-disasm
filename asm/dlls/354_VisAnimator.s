@@ -89,7 +89,7 @@ glabel VisAnimator_setup
 /* 00D4 */ lw     $t9, GOT_text($gp)
 /* 00D8 */ or     $a1, $s1, $zero
 /* 00DC */ or     $a2, $s0, $zero
-/* 00E0 */ addiu  $t9, $t9, %lo(VisAnimator_func_2AC)
+/* 00E0 */ addiu  $t9, $t9, %lo(VisAnimator_apply)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ or     $a3, $s2, $zero
 /* 00EC */ lw     $gp, 0x20($sp)
@@ -176,7 +176,7 @@ glabel VisAnimator_control
 /* 0218 */ lw     $t9, GOT_text($gp)
 /* 021C */ lw     $a0, 0x24($sp)
 /* 0220 */ or     $a2, $s0, $zero
-/* 0224 */ addiu  $t9, $t9, %lo(VisAnimator_func_2AC)
+/* 0224 */ addiu  $t9, $t9, %lo(VisAnimator_apply)
 /* 0228 */ jalr   $t9
 /* 022C */ lw     $a3, 0x2C($sp)
 /* 0230 */ lbu    $t9, 0x0($s0)
@@ -228,7 +228,8 @@ glabel VisAnimator_getStateSize
 /* 02A4 */ jr     $ra
 /* 02A8 */ nop
 
-glabel VisAnimator_func_2AC
+# shows or hides the shapes with one of its up to three numbers
+glabel VisAnimator_apply
 /* 02AC */ addiu  $sp, $sp, -0x8
 /* 02B0 */ sw     $s0, 0x4($sp)
 /* 02B4 */ or     $s0, $a2, $zero

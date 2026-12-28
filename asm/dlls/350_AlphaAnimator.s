@@ -32,10 +32,10 @@ got_import D_80092A74, 0x44
 got_import sqrtf, 0x48
 dll_gp_relocs
     .word AlphaAnimator_control
-    .word AlphaAnimator_func_808
+    .word AlphaAnimator_apply
     .word AlphaAnimator_print
     .word AlphaAnimator_free
-    .word AlphaAnimator_func_C8C
+    .word AlphaAnimator_measure
 dll_data_relocs
 dll_got_end
 
@@ -181,7 +181,7 @@ glabel AlphaAnimator_control
 /* 01E4 */ lw     $a0, 0x58($sp)
 /* 01E8 */ lw     $t9, GOT_text($gp)
 /* 01EC */ or     $a1, $s0, $zero
-/* 01F0 */ addiu  $t9, $t9, %lo(AlphaAnimator_func_C8C)
+/* 01F0 */ addiu  $t9, $t9, %lo(AlphaAnimator_measure)
 /* 01F4 */ jalr   $t9
 /* 01F8 */ nop
 /* 01FC */ lw     $gp, 0x30($sp)
@@ -189,7 +189,7 @@ glabel AlphaAnimator_control
 /* 0200 */ lw     $t9, GOT_text($gp)
 /* 0204 */ or     $a0, $s0, $zero
 /* 0208 */ or     $a1, $s1, $zero
-/* 020C */ addiu  $t9, $t9, %lo(AlphaAnimator_func_808)
+/* 020C */ addiu  $t9, $t9, %lo(AlphaAnimator_apply)
 /* 0210 */ jalr   $t9
 /* 0214 */ lw     $a2, 0x4C($sp)
 /* 0218 */ lw     $gp, 0x30($sp)
@@ -198,7 +198,7 @@ glabel AlphaAnimator_control
 /* 0224 */ lw     $t9, GOT_text($gp)
 /* 0228 */ lh     $t1, 0x30($a2)
 /* 022C */ or     $a1, $s1, $zero
-/* 0230 */ addiu  $t9, $t9, %lo(AlphaAnimator_func_808)
+/* 0230 */ addiu  $t9, $t9, %lo(AlphaAnimator_apply)
 /* 0234 */ xori   $t2, $t1, 0x1
 /* 0238 */ jalr   $t9
 /* 023C */ sh     $t2, 0x30($a2)
@@ -586,7 +586,7 @@ glabel AlphaAnimator_control
 /* 07D8 */ lw     $t9, GOT_text($gp)
 /* 07DC */ or     $a0, $s0, $zero
 /* 07E0 */ or     $a1, $s1, $zero
-/* 07E4 */ addiu  $t9, $t9, %lo(AlphaAnimator_func_808)
+/* 07E4 */ addiu  $t9, $t9, %lo(AlphaAnimator_apply)
 /* 07E8 */ jalr   $t9
 /* 07EC */ lw     $a2, 0x4C($sp)
 /* 07F0 */ lw     $gp, 0x30($sp)
@@ -598,7 +598,8 @@ glabel AlphaAnimator_control
 /* 0800 */ jr     $ra
 /* 0804 */ addiu  $sp, $sp, 0x58
 
-glabel AlphaAnimator_func_808
+# writes the opacity to the vertices of its shapes, evenly or by distance; hides them at 0
+glabel AlphaAnimator_apply
 /* 0808 */ lui    $gp, 0x0
 /* 080C */ ori    $gp, $gp, 0x0
 /* 0810 */ nop
@@ -929,7 +930,8 @@ glabel AlphaAnimator_getStateSize
 /* 0C84 */ jr     $ra
 /* 0C88 */ nop
 
-glabel AlphaAnimator_func_C8C
+# stores the distance of each vertex of its shapes
+glabel AlphaAnimator_measure
 /* 0C8C */ lui    $gp, 0x0
 /* 0C90 */ ori    $gp, $gp, 0x0
 /* 0C94 */ nop

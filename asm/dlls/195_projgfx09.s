@@ -5,13 +5,13 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx09_ctor
 dll_dtor   projgfx09_dtor
-dll_export projgfx09_func_18  # 0
+dll_export projgfx09_createRisingSpiral  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_projgfx, 0x10
 dll_gp_relocs
-    .word projgfx09_func_18
+    .word projgfx09_createRisingSpiral
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel projgfx09_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon through 8 points on a spiral of radius 20 and height 80 around the object
 # export 0
-glabel projgfx09_func_18
+glabel projgfx09_createRisingSpiral
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

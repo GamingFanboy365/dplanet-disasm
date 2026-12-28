@@ -47,7 +47,7 @@ dll_gp_relocs
     .word ZBomb_control
     .word ZBomb_print
     .word ZBomb_free
-    .word ZBomb_func_F98
+    .word ZBomb_checkPickUp
 dll_data_relocs
 dll_got_end
 
@@ -231,7 +231,7 @@ glabel ZBomb_control
 /* 0280 */ or     $a2, $s1, $zero
 /* 0284 */ ori    $t4, $t3, 0x8
 /* 0288 */ sb     $t4, 0xAF($s0)
-/* 028C */ addiu  $t9, $t9, %lo(ZBomb_func_1064)
+/* 028C */ addiu  $t9, $t9, %lo(ZBomb_returnOne)
 /* 0290 */ jalr   $t9
 /* 0294 */ lw     $a1, 0x7C($sp)
 /* 0298 */ mtc1   $zero, $f6
@@ -488,7 +488,7 @@ glabel ZBomb_control
 /* 065C */ lw     $t9, GOT_text($gp)
 /* 0660 */ or     $a0, $s0, $zero
 /* 0664 */ lw     $a1, 0x7C($sp)
-/* 0668 */ addiu  $t9, $t9, %lo(ZBomb_func_F98)
+/* 0668 */ addiu  $t9, $t9, %lo(ZBomb_checkPickUp)
 /* 066C */ jalr   $t9
 /* 0670 */ or     $a2, $s1, $zero
 /* 0674 */ lw     $gp, 0x30($sp)
@@ -738,7 +738,7 @@ glabel ZBomb_control
 /* 0A20 */ or     $a0, $s0, $zero
 /* 0A24 */ ori    $t5, $t4, 0x8
 /* 0A28 */ sb     $t5, 0xAF($s0)
-/* 0A2C */ addiu  $t9, $t9, %lo(ZBomb_func_1064)
+/* 0A2C */ addiu  $t9, $t9, %lo(ZBomb_returnOne)
 /* 0A30 */ lw     $a1, 0x7C($sp)
 /* 0A34 */ jalr   $t9
 /* 0A38 */ or     $a2, $s1, $zero
@@ -847,7 +847,7 @@ glabel ZBomb_control
 /* 0BC8 */ or     $a0, $s0, $zero
 /* 0BCC */ ori    $t0, $t8, 0x8
 /* 0BD0 */ sb     $t0, 0xAF($s0)
-/* 0BD4 */ addiu  $t9, $t9, %lo(ZBomb_func_1064)
+/* 0BD4 */ addiu  $t9, $t9, %lo(ZBomb_returnOne)
 /* 0BD8 */ lw     $a1, 0x7C($sp)
 /* 0BDC */ jalr   $t9
 /* 0BE0 */ or     $a2, $s1, $zero
@@ -1118,7 +1118,8 @@ glabel ZBomb_getStateSize
 /* 0F90 */ jr     $ra
 /* 0F94 */ nop
 
-glabel ZBomb_func_F98
+# A pressed at it: hides the button from others, returns 1
+glabel ZBomb_checkPickUp
 /* 0F98 */ lui    $gp, 0x0
 /* 0F9C */ ori    $gp, $gp, 0x0
 /* 0FA0 */ nop
@@ -1172,7 +1173,8 @@ glabel ZBomb_func_F98
 /* 105C */ jr     $ra
 /* 1060 */ nop
 
-glabel ZBomb_func_1064
+# always 1; called at each explosion, result not used
+glabel ZBomb_returnOne
 /* 1064 */ sw     $a0, 0x0($sp)
 /* 1068 */ sw     $a1, 0x4($sp)
 /* 106C */ sw     $a2, 0x8($sp)

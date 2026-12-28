@@ -5,7 +5,7 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx02_ctor
 dll_dtor   projgfx02_dtor
-dll_export projgfx02_func_18  # 0
+dll_export projgfx02_createOutwardArc  # 0
 dll_header_end
 
 dll_got
@@ -13,7 +13,7 @@ got_import gDLL_projgfx, 0x10
 got_import mathRnd, 0x14
 got_import vec3fRotate, 0x18
 dll_gp_relocs
-    .word projgfx02_func_18
+    .word projgfx02_createOutwardArc
 dll_data_relocs
 dll_got_end
 
@@ -29,8 +29,9 @@ glabel projgfx02_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon from 30 to 110 units around the object in a random direction
 # export 0
-glabel projgfx02_func_18
+glabel projgfx02_createOutwardArc
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

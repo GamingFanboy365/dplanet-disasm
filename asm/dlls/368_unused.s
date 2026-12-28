@@ -30,7 +30,7 @@ dll_gp_relocs
     .word dll368_setup
     .word dll368_control
     .word dll368_print
-    .word dll368_func_424
+    .word dll368_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -59,7 +59,7 @@ glabel dll368_setup
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ sh     $zero, 0x0($a0)
 /* 0040 */ addiu  $a1, $zero, 0x2
-/* 0044 */ addiu  $t6, $t6, %lo(dll368_func_424)
+/* 0044 */ addiu  $t6, $t6, %lo(dll368_seqCallback)
 /* 0048 */ sw     $t6, 0xBC($a0)
 /* 004C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0050 */ jalr   $t9
@@ -337,7 +337,8 @@ glabel dll368_getStateSize
 /* 041C */ jr     $ra
 /* 0420 */ nop
 
-glabel dll368_func_424
+# type 0 fades out and in around a sequence and sets bit 0x41; type 6 sets the camera
+glabel dll368_seqCallback
 /* 0424 */ lui    $gp, 0x0
 /* 0428 */ ori    $gp, $gp, 0x0
 /* 042C */ nop

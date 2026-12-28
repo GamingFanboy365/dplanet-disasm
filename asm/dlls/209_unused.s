@@ -5,7 +5,7 @@
 dll_header 1, 1, 0
 dll_ctor   dll209_ctor
 dll_dtor   dll209_dtor
-dll_export dll209_func_18  # 0
+dll_export dll209_createBeamToPlayer  # 0
 dll_header_end
 
 dll_got
@@ -15,7 +15,7 @@ got_import mathRnd, 0x18
 got_import vec3fRotate, 0x1C
 got_import gDLL_projgfx, 0x20
 dll_gp_relocs
-    .word dll209_func_18
+    .word dll209_createBeamToPlayer
 dll_data_relocs
 dll_got_end
 
@@ -31,8 +31,9 @@ glabel dll209_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon from a random point 80 units around the object to the player; a projgfx script at the end of the list
 # export 0
-glabel dll209_func_18
+glabel dll209_createBeamToPlayer
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

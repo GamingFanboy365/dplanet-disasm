@@ -36,7 +36,7 @@ dll_gp_relocs
     .word LevelName_control
     .word LevelName_print
     .word LevelName_free
-    .word LevelName_func_508
+    .word LevelName_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -73,7 +73,7 @@ glabel LevelName_setup
 /* 0058 */ lw     $t8, 0x28($sp)
 /* 005C */ lw     $t7, GOT_text($gp)
 /* 0060 */ lw     $t0, GOT_gDLL_gametext($gp)
-/* 0064 */ addiu  $t7, $t7, %lo(LevelName_func_508)
+/* 0064 */ addiu  $t7, $t7, %lo(LevelName_seqCallback)
 /* 0068 */ sw     $t7, 0xBC($t8)
 /* 006C */ lw     $t0, 0x0($t0)
 /* 0070 */ lw     $t9, 0x2C($sp)
@@ -402,7 +402,8 @@ glabel LevelName_getStateSize
 /* 0500 */ jr     $ra
 /* 0504 */ nop
 
-glabel LevelName_func_508
+# event 1 sets its bit, marks it as done and ends the sequence
+glabel LevelName_seqCallback
 /* 0508 */ lui    $gp, 0x0
 /* 050C */ ori    $gp, $gp, 0x0
 /* 0510 */ nop

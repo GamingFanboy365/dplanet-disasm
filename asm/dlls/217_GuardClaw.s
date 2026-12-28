@@ -12,10 +12,10 @@ dll_export GuardClaw_print  # 3
 dll_export GuardClaw_free  # 4
 dll_export GuardClaw_getModelFlags  # 5
 dll_export GuardClaw_getStateSize  # 6
-dll_export GuardClaw_func_7D0  # 7
-dll_export GuardClaw_func_7E0  # 8
-dll_export GuardClaw_func_2D74  # 9
-dll_export GuardClaw_func_884  # 10
+dll_export GuardClaw_getMoveState  # 7
+dll_export GuardClaw_receiveOrder  # 8
+dll_export GuardClaw_setDrawCallback  # 9
+dll_export GuardClaw_setLetPass  # 10
 dll_header_end
 
 dll_got
@@ -33,7 +33,7 @@ got_import objDelete, 0x38
 got_import D_8008C958, 0x3C
 got_import gDLL_objcollide, 0x40
 got_import func_8002394C, 0x44
-got_func   GuardClaw_func_7E0, 0x48
+got_func   GuardClaw_receiveOrder, 0x48
 got_import objGetPlayer, 0x4C
 got_import sqrtf, 0x50
 got_import gDLL_amseq2, 0x54
@@ -46,43 +46,44 @@ got_import objSetAnim, 0x6C
 got_import hitAddExtraObject, 0x70
 got_import mathRnd, 0x74
 dll_gp_relocs
-    .word GuardClaw_func_0
+    .word GuardClaw_initStates
     .word GuardClaw_ctor
     .word GuardClaw_setup
     .word GuardClaw_control
     .word GuardClaw_update
     .word GuardClaw_print
     .word GuardClaw_free
-    .word GuardClaw_func_7E0
-    .word GuardClaw_func_8B4
-    .word GuardClaw_func_C34
-    .word GuardClaw_func_D80
-    .word GuardClaw_func_1128
-    .word GuardClaw_func_1520
-    .word GuardClaw_func_1760
-    .word GuardClaw_func_17E0
-    .word GuardClaw_func_1860
-    .word GuardClaw_func_191C
-    .word GuardClaw_func_1AD4
-    .word GuardClaw_func_1C8C
-    .word GuardClaw_func_1DD8
-    .word GuardClaw_func_1F24
-    .word GuardClaw_func_1FF8
-    .word GuardClaw_func_20E0
-    .word GuardClaw_func_21C8
-    .word GuardClaw_func_2564
-    .word GuardClaw_func_25E4
-    .word GuardClaw_func_2664
-    .word GuardClaw_func_26E0
-    .word GuardClaw_func_2890
-    .word GuardClaw_func_2C6C
-    .word GuardClaw_func_2D8C
+    .word GuardClaw_receiveOrder
+    .word GuardClaw_seqCallback
+    .word GuardClaw_setState
+    .word GuardClaw_updateCommon
+    .word GuardClaw_updateGuard
+    .word GuardClaw_updateIdle
+    .word GuardClaw_moveStateStand
+    .word GuardClaw_moveStateIdleA
+    .word GuardClaw_moveStateIdleB
+    .word GuardClaw_moveStateStepRight
+    .word GuardClaw_moveStateStepLeft
+    .word GuardClaw_moveStateLeapRight
+    .word GuardClaw_moveStateLeapLeft
+    .word GuardClaw_moveStateTaunt
+    .word GuardClaw_moveStateStrikeLeft
+    .word GuardClaw_moveStateStrikeRight
+    .word GuardClaw_moveStateStepAside
+    .word GuardClaw_moveStateDistractStart
+    .word GuardClaw_moveStateDistracted
+    .word GuardClaw_moveStateDistractEnd
+    .word GuardClaw_stateIdle
+    .word GuardClaw_stateGuard
+    .word GuardClaw_stateDistracted
+    .word GuardClaw_stateLetPass
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel GuardClaw_func_0
+# fills the tables of 14 move states and 4 logic states
+glabel GuardClaw_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -98,14 +99,14 @@ glabel GuardClaw_func_0
 /* 0030 */ lw     $t1, GOT_text($gp)
 /* 0034 */ lw     $t2, GOT_text($gp)
 /* 0038 */ lw     $t3, GOT_text($gp)
-/* 003C */ addiu  $t6, $t6, %lo(GuardClaw_func_1760)
-/* 0040 */ addiu  $t7, $t7, %lo(GuardClaw_func_17E0)
-/* 0044 */ addiu  $t8, $t8, %lo(GuardClaw_func_1860)
-/* 0048 */ addiu  $t9, $t9, %lo(GuardClaw_func_191C)
-/* 004C */ addiu  $t0, $t0, %lo(GuardClaw_func_1AD4)
-/* 0050 */ addiu  $t1, $t1, %lo(GuardClaw_func_1C8C)
-/* 0054 */ addiu  $t2, $t2, %lo(GuardClaw_func_1DD8)
-/* 0058 */ addiu  $t3, $t3, %lo(GuardClaw_func_1F24)
+/* 003C */ addiu  $t6, $t6, %lo(GuardClaw_moveStateStand)
+/* 0040 */ addiu  $t7, $t7, %lo(GuardClaw_moveStateIdleA)
+/* 0044 */ addiu  $t8, $t8, %lo(GuardClaw_moveStateIdleB)
+/* 0048 */ addiu  $t9, $t9, %lo(GuardClaw_moveStateStepRight)
+/* 004C */ addiu  $t0, $t0, %lo(GuardClaw_moveStateStepLeft)
+/* 0050 */ addiu  $t1, $t1, %lo(GuardClaw_moveStateLeapRight)
+/* 0054 */ addiu  $t2, $t2, %lo(GuardClaw_moveStateLeapLeft)
+/* 0058 */ addiu  $t3, $t3, %lo(GuardClaw_moveStateTaunt)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -124,16 +125,16 @@ glabel GuardClaw_func_0
 /* 0098 */ lw     $t1, GOT_text($gp)
 /* 009C */ lw     $t2, GOT_text($gp)
 /* 00A0 */ lw     $t3, GOT_text($gp)
-/* 00A4 */ addiu  $t4, $t4, %lo(GuardClaw_func_1FF8)
-/* 00A8 */ addiu  $t5, $t5, %lo(GuardClaw_func_20E0)
-/* 00AC */ addiu  $t6, $t6, %lo(GuardClaw_func_21C8)
-/* 00B0 */ addiu  $t7, $t7, %lo(GuardClaw_func_2564)
-/* 00B4 */ addiu  $t8, $t8, %lo(GuardClaw_func_25E4)
-/* 00B8 */ addiu  $t9, $t9, %lo(GuardClaw_func_2664)
-/* 00BC */ addiu  $t0, $t0, %lo(GuardClaw_func_26E0)
-/* 00C0 */ addiu  $t1, $t1, %lo(GuardClaw_func_2890)
-/* 00C4 */ addiu  $t2, $t2, %lo(GuardClaw_func_2C6C)
-/* 00C8 */ addiu  $t3, $t3, %lo(GuardClaw_func_2D8C)
+/* 00A4 */ addiu  $t4, $t4, %lo(GuardClaw_moveStateStrikeLeft)
+/* 00A8 */ addiu  $t5, $t5, %lo(GuardClaw_moveStateStrikeRight)
+/* 00AC */ addiu  $t6, $t6, %lo(GuardClaw_moveStateStepAside)
+/* 00B0 */ addiu  $t7, $t7, %lo(GuardClaw_moveStateDistractStart)
+/* 00B4 */ addiu  $t8, $t8, %lo(GuardClaw_moveStateDistracted)
+/* 00B8 */ addiu  $t9, $t9, %lo(GuardClaw_moveStateDistractEnd)
+/* 00BC */ addiu  $t0, $t0, %lo(GuardClaw_stateIdle)
+/* 00C0 */ addiu  $t1, $t1, %lo(GuardClaw_stateGuard)
+/* 00C4 */ addiu  $t2, $t2, %lo(GuardClaw_stateDistracted)
+/* 00C8 */ addiu  $t3, $t3, %lo(GuardClaw_stateLetPass)
 /* 00CC */ sw     $t4, 0x20($v0)
 /* 00D0 */ sw     $t5, 0x24($v0)
 /* 00D4 */ sw     $t6, 0x28($v0)
@@ -156,7 +157,7 @@ glabel GuardClaw_ctor
 /* 0110 */ sw     $gp, 0x18($sp)
 /* 0114 */ sw     $a0, 0x20($sp)
 /* 0118 */ lw     $t9, GOT_text($gp)
-/* 011C */ addiu  $t9, $t9, %lo(GuardClaw_func_0)
+/* 011C */ addiu  $t9, $t9, %lo(GuardClaw_initStates)
 /* 0120 */ jalr   $t9
 /* 0124 */ nop
 /* 0128 */ lw     $gp, 0x18($sp)
@@ -216,7 +217,7 @@ glabel GuardClaw_setup
 /* 01E4 */ lw     $t4, GOT_text($gp)
 /* 01E8 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 01EC */ or     $a2, $zero, $zero
-/* 01F0 */ addiu  $t4, $t4, %lo(GuardClaw_func_8B4)
+/* 01F0 */ addiu  $t4, $t4, %lo(GuardClaw_seqCallback)
 /* 01F4 */ sw     $t4, 0xBC($s0)
 /* 01F8 */ sh     $zero, 0x268($s1)
 /* 01FC */ lw     $t5, 0x0($t5)
@@ -310,7 +311,7 @@ glabel GuardClaw_control
 /* 0344 */ lw     $t9, GOT_text($gp)
 /* 0348 */ or     $a1, $s1, $zero
 /* 034C */ or     $a2, $s1, $zero
-/* 0350 */ addiu  $t9, $t9, %lo(GuardClaw_func_C34)
+/* 0350 */ addiu  $t9, $t9, %lo(GuardClaw_setState)
 /* 0354 */ jalr   $t9
 /* 0358 */ or     $a3, $zero, $zero
 /* 035C */ lhu    $t3, 0x3B2($s1)
@@ -403,7 +404,7 @@ glabel GuardClaw_control
 /* 04A0 */ lw     $t9, GOT_text($gp)
 /* 04A4 */ or     $a0, $s0, $zero
 /* 04A8 */ or     $a1, $s1, $zero
-/* 04AC */ addiu  $t9, $t9, %lo(GuardClaw_func_D80)
+/* 04AC */ addiu  $t9, $t9, %lo(GuardClaw_updateCommon)
 /* 04B0 */ jalr   $t9
 /* 04B4 */ or     $a2, $s1, $zero
 /* 04B8 */ lhu    $t5, 0x3E2($s1)
@@ -429,7 +430,7 @@ glabel GuardClaw_control
 /* 0500 */ lw     $t9, GOT_text($gp)
 /* 0504 */ or     $a0, $s0, $zero
 /* 0508 */ or     $a1, $s1, $zero
-/* 050C */ addiu  $t9, $t9, %lo(GuardClaw_func_1128)
+/* 050C */ addiu  $t9, $t9, %lo(GuardClaw_updateGuard)
 /* 0510 */ jalr   $t9
 /* 0514 */ or     $a2, $s1, $zero
 /* 0518 */ b      .L53C
@@ -438,7 +439,7 @@ glabel GuardClaw_control
 /* 0520 */ lw     $t9, GOT_text($gp)
 /* 0524 */ or     $a0, $s0, $zero
 /* 0528 */ or     $a1, $s1, $zero
-/* 052C */ addiu  $t9, $t9, %lo(GuardClaw_func_1520)
+/* 052C */ addiu  $t9, $t9, %lo(GuardClaw_updateIdle)
 /* 0530 */ jalr   $t9
 /* 0534 */ or     $a2, $s1, $zero
 /* 0538 */ lw     $gp, 0x20($sp)
@@ -629,15 +630,17 @@ glabel GuardClaw_getStateSize
 /* 07C8 */ jr     $ra
 /* 07CC */ nop
 
+# returns the number of the move state
 # export 7
-glabel GuardClaw_func_7D0
+glabel GuardClaw_getMoveState
 /* 07D0 */ lw     $v1, 0xB8($a0)
 /* 07D4 */ lh     $v0, 0x26C($v1)
 /* 07D8 */ jr     $ra
 /* 07DC */ nop
 
+# order 0x80 = distracted, 0x81 = distraction over (move state 13), 0x82 = life 0
 # export 8
-glabel GuardClaw_func_7E0
+glabel GuardClaw_receiveOrder
 /* 07E0 */ lui    $gp, 0x0
 /* 07E4 */ ori    $gp, $gp, 0x0
 /* 07E8 */ nop
@@ -685,8 +688,9 @@ glabel GuardClaw_func_7E0
 /* 087C */ jr     $ra
 /* 0880 */ nop
 
+# sets or clears flag 0x10, with which it steps aside and stays there
 # export 10
-glabel GuardClaw_func_884
+glabel GuardClaw_setLetPass
 /* 0884 */ beqz   $a1, .L89C
 /* 0888 */ lw     $v0, 0xB8($a0)
 /* 088C */ lbu    $t6, 0x3B0($v0)
@@ -701,7 +705,8 @@ glabel GuardClaw_func_884
 /* 08AC */ jr     $ra
 /* 08B0 */ nop
 
-glabel GuardClaw_func_8B4
+# at 0xBC of the object: runs in sequences, reads events 1 and 2, guards or walks to its place
+glabel GuardClaw_seqCallback
 /* 08B4 */ lui    $gp, 0x0
 /* 08B8 */ ori    $gp, $gp, 0x0
 /* 08BC */ nop
@@ -806,7 +811,7 @@ glabel GuardClaw_func_8B4
 /* 0A28 */ lw     $t9, GOT_text($gp)
 /* 0A2C */ or     $a0, $s2, $zero
 /* 0A30 */ or     $a1, $s1, $zero
-/* 0A34 */ addiu  $t9, $t9, %lo(GuardClaw_func_D80)
+/* 0A34 */ addiu  $t9, $t9, %lo(GuardClaw_updateCommon)
 /* 0A38 */ jalr   $t9
 /* 0A3C */ or     $a2, $s1, $zero
 /* 0A40 */ lh     $a0, 0x3A0($s1)
@@ -849,7 +854,7 @@ glabel GuardClaw_func_8B4
 /* 0AD0 */ lw     $t9, GOT_text($gp)
 /* 0AD4 */ sh     $zero, 0x7A($s0)
 /* 0AD8 */ or     $a0, $s2, $zero
-/* 0ADC */ addiu  $t9, $t9, %lo(GuardClaw_func_1128)
+/* 0ADC */ addiu  $t9, $t9, %lo(GuardClaw_updateGuard)
 /* 0AE0 */ jalr   $t9
 /* 0AE4 */ or     $a1, $s1, $zero
 /* 0AE8 */ lbu    $t1, 0x3B4($s1)
@@ -917,7 +922,7 @@ glabel GuardClaw_func_8B4
 /* 0BD0 */ lw     $t9, GOT_text($gp)
 /* 0BD4 */ or     $a2, $s1, $zero
 /* 0BD8 */ andi   $t5, $t4, 0xFFBF
-/* 0BDC */ addiu  $t9, $t9, %lo(GuardClaw_func_1520)
+/* 0BDC */ addiu  $t9, $t9, %lo(GuardClaw_updateIdle)
 /* 0BE0 */ jalr   $t9
 /* 0BE4 */ sh     $t5, 0x7A($s0)
 /* 0BE8 */ lw     $gp, 0x28($sp)
@@ -944,7 +949,8 @@ glabel GuardClaw_func_8B4
 /* 0C2C */ jr     $ra
 /* 0C30 */ addiu  $sp, $sp, 0x38
 
-glabel GuardClaw_func_C34
+# sets the logic state 0-3 with its collision flag, target flag and game bit
+glabel GuardClaw_setState
 /* 0C34 */ lui    $gp, 0x0
 /* 0C38 */ ori    $gp, $gp, 0x0
 /* 0C3C */ nop
@@ -1033,7 +1039,8 @@ glabel GuardClaw_func_C34
 /* 0D78 */ jr     $ra
 /* 0D7C */ addiu  $sp, $sp, 0x28
 
-glabel GuardClaw_func_D80
+# every frame: messages, distraction by Tricky or Kyte, target, distance to its post, music, head and eyes
+glabel GuardClaw_updateCommon
 /* 0D80 */ lui    $gp, 0x0
 /* 0D84 */ ori    $gp, $gp, 0x0
 /* 0D88 */ nop
@@ -1086,7 +1093,7 @@ glabel GuardClaw_func_D80
 /* 0E3C */ lbu    $t4, 0xD($t3)
 /* 0E40 */ bnez   $t4, .LE68
 /* 0E44 */ nop
-/* 0E48 */ lw     $t9, GOT_GuardClaw_func_7E0($gp)
+/* 0E48 */ lw     $t9, GOT_GuardClaw_receiveOrder($gp)
 /* 0E4C */ lw     $a0, 0x60($sp)
 /* 0E50 */ addiu  $a1, $zero, 0x80
 /* 0E54 */ jalr   $t9
@@ -1100,7 +1107,7 @@ glabel GuardClaw_func_D80
 /* 0E70 */ lbu    $t6, 0xD($t5)
 /* 0E74 */ beql   $t6, $zero, .LE9C
 /* 0E78 */ lw     $t7, 0x5C($sp)
-/* 0E7C */ lw     $t9, GOT_GuardClaw_func_7E0($gp)
+/* 0E7C */ lw     $t9, GOT_GuardClaw_receiveOrder($gp)
 /* 0E80 */ lw     $a0, 0x60($sp)
 /* 0E84 */ addiu  $a1, $zero, 0x81
 /* 0E88 */ jalr   $t9
@@ -1282,7 +1289,8 @@ glabel GuardClaw_func_D80
 /* 1120 */ jr     $ra
 /* 1124 */ addiu  $sp, $sp, 0x60
 
-glabel GuardClaw_func_1128
+# target in range: picks the logic state by the flags, blocks the way, offers the distract command
+glabel GuardClaw_updateGuard
 /* 1128 */ lui    $gp, 0x0
 /* 112C */ ori    $gp, $gp, 0x0
 /* 1130 */ nop
@@ -1367,7 +1375,7 @@ glabel GuardClaw_func_1128
 /* 1268 */ lw     $t9, GOT_text($gp)
 /* 126C */ or     $a1, $s1, $zero
 /* 1270 */ or     $a2, $s2, $zero
-/* 1274 */ addiu  $t9, $t9, %lo(GuardClaw_func_C34)
+/* 1274 */ addiu  $t9, $t9, %lo(GuardClaw_setState)
 /* 1278 */ jalr   $t9
 /* 127C */ addiu  $a3, $zero, 0x3
 /* 1280 */ lw     $gp, 0x38($sp)
@@ -1385,7 +1393,7 @@ glabel GuardClaw_func_1128
 /* 12A8 */ lw     $t9, GOT_text($gp)
 /* 12AC */ or     $a1, $s1, $zero
 /* 12B0 */ or     $a2, $s2, $zero
-/* 12B4 */ addiu  $t9, $t9, %lo(GuardClaw_func_C34)
+/* 12B4 */ addiu  $t9, $t9, %lo(GuardClaw_setState)
 /* 12B8 */ jalr   $t9
 /* 12BC */ addiu  $a3, $zero, 0x2
 /* 12C0 */ lw     $gp, 0x38($sp)
@@ -1401,7 +1409,7 @@ glabel GuardClaw_func_1128
 /* 12E0 */ lw     $t9, GOT_text($gp)
 /* 12E4 */ or     $a1, $s1, $zero
 /* 12E8 */ or     $a2, $s2, $zero
-/* 12EC */ addiu  $t9, $t9, %lo(GuardClaw_func_C34)
+/* 12EC */ addiu  $t9, $t9, %lo(GuardClaw_setState)
 /* 12F0 */ jalr   $t9
 /* 12F4 */ addiu  $a3, $zero, 0x1
 /* 12F8 */ lw     $gp, 0x38($sp)
@@ -1549,7 +1557,8 @@ glabel GuardClaw_func_1128
 /* 1518 */ jr     $ra
 /* 151C */ addiu  $sp, $sp, 0x60
 
-glabel GuardClaw_func_1520
+# target out of range: logic state 0, measures how far beside its post it stands
+glabel GuardClaw_updateIdle
 /* 1520 */ lui    $gp, 0x0
 /* 1524 */ ori    $gp, $gp, 0x0
 /* 1528 */ nop
@@ -1628,7 +1637,7 @@ glabel GuardClaw_func_1520
 /* 1648 */ lw     $t9, GOT_text($gp)
 /* 164C */ or     $a1, $s1, $zero
 /* 1650 */ or     $a2, $s2, $zero
-/* 1654 */ addiu  $t9, $t9, %lo(GuardClaw_func_C34)
+/* 1654 */ addiu  $t9, $t9, %lo(GuardClaw_setState)
 /* 1658 */ jalr   $t9
 /* 165C */ or     $a3, $zero, $zero
 /* 1660 */ lw     $gp, 0x38($sp)
@@ -1697,7 +1706,8 @@ glabel GuardClaw_func_1520
 /* 1758 */ jr     $ra
 /* 175C */ addiu  $sp, $sp, 0x60
 
-glabel GuardClaw_func_1760
+# move state 0: animation 4, no movement
+glabel GuardClaw_moveStateStand
 /* 1760 */ lui    $gp, 0x0
 /* 1764 */ ori    $gp, $gp, 0x0
 /* 1768 */ nop
@@ -1732,7 +1742,8 @@ glabel GuardClaw_func_1760
 /* 17D8 */ jr     $ra
 /* 17DC */ nop
 
-glabel GuardClaw_func_17E0
+# move state 1: animation 5, one of 7 times when idle
+glabel GuardClaw_moveStateIdleA
 /* 17E0 */ lui    $gp, 0x0
 /* 17E4 */ ori    $gp, $gp, 0x0
 /* 17E8 */ nop
@@ -1767,7 +1778,8 @@ glabel GuardClaw_func_17E0
 /* 1858 */ jr     $ra
 /* 185C */ nop
 
-glabel GuardClaw_func_1860
+# move state 2: animation 6 with a sound, one of 7 times when idle
+glabel GuardClaw_moveStateIdleB
 /* 1860 */ lui    $gp, 0x0
 /* 1864 */ ori    $gp, $gp, 0x0
 /* 1868 */ nop
@@ -1817,7 +1829,8 @@ glabel GuardClaw_func_1860
 /* 1914 */ jr     $ra
 /* 1918 */ addiu  $sp, $sp, 0x28
 
-glabel GuardClaw_func_191C
+# move state 3: sideways to angle -90, faster the further away its place is
+glabel GuardClaw_moveStateStepRight
 /* 191C */ lui    $gp, 0x0
 /* 1920 */ ori    $gp, $gp, 0x0
 /* 1924 */ nop
@@ -1934,7 +1947,8 @@ glabel GuardClaw_func_191C
 /* 1ACC */ jr     $ra
 /* 1AD0 */ addiu  $sp, $sp, 0x38
 
-glabel GuardClaw_func_1AD4
+# move state 4: sideways to angle +90, faster the further away its place is
+glabel GuardClaw_moveStateStepLeft
 /* 1AD4 */ lui    $gp, 0x0
 /* 1AD8 */ ori    $gp, $gp, 0x0
 /* 1ADC */ nop
@@ -2051,7 +2065,8 @@ glabel GuardClaw_func_1AD4
 /* 1C84 */ jr     $ra
 /* 1C88 */ addiu  $sp, $sp, 0x38
 
-glabel GuardClaw_func_1C8C
+# move state 5: long step sideways with attack kind 12, if more than 65 away from its place
+glabel GuardClaw_moveStateLeapRight
 /* 1C8C */ lui    $gp, 0x0
 /* 1C90 */ ori    $gp, $gp, 0x0
 /* 1C94 */ nop
@@ -2137,7 +2152,8 @@ glabel GuardClaw_func_1C8C
 /* 1DD0 */ jr     $ra
 /* 1DD4 */ addiu  $sp, $sp, 0x30
 
-glabel GuardClaw_func_1DD8
+# move state 6: long step sideways with attack kind 11, if more than 65 away from its place
+glabel GuardClaw_moveStateLeapLeft
 /* 1DD8 */ lui    $gp, 0x0
 /* 1DDC */ ori    $gp, $gp, 0x0
 /* 1DE0 */ nop
@@ -2223,7 +2239,8 @@ glabel GuardClaw_func_1DD8
 /* 1F1C */ jr     $ra
 /* 1F20 */ addiu  $sp, $sp, 0x30
 
-glabel GuardClaw_func_1F24
+# move state 7: animation 7 with one of three voices, once when it stands in the way
+glabel GuardClaw_moveStateTaunt
 /* 1F24 */ lui    $gp, 0x0
 /* 1F28 */ ori    $gp, $gp, 0x0
 /* 1F2C */ nop
@@ -2279,7 +2296,8 @@ glabel GuardClaw_func_1F24
 /* 1FF0 */ jr     $ra
 /* 1FF4 */ addiu  $sp, $sp, 0x28
 
-glabel GuardClaw_func_1FF8
+# move state 8: attack kind 11 of strength 4, target within 56 on the side of angle +
+glabel GuardClaw_moveStateStrikeLeft
 /* 1FF8 */ lui    $gp, 0x0
 /* 1FFC */ ori    $gp, $gp, 0x0
 /* 2000 */ nop
@@ -2340,7 +2358,8 @@ glabel GuardClaw_func_1FF8
 /* 20D8 */ jr     $ra
 /* 20DC */ addiu  $sp, $sp, 0x28
 
-glabel GuardClaw_func_20E0
+# move state 9: attack kind 12 of strength 4, target within 56 on the side of angle -
+glabel GuardClaw_moveStateStrikeRight
 /* 20E0 */ lui    $gp, 0x0
 /* 20E4 */ ori    $gp, $gp, 0x0
 /* 20E8 */ nop
@@ -2401,7 +2420,8 @@ glabel GuardClaw_func_20E0
 /* 21C0 */ jr     $ra
 /* 21C4 */ addiu  $sp, $sp, 0x28
 
-glabel GuardClaw_func_21C8
+# move state 10: steps to the free side, towards the helper if there is one
+glabel GuardClaw_moveStateStepAside
 /* 21C8 */ lui    $gp, 0x0
 /* 21CC */ ori    $gp, $gp, 0x0
 /* 21D0 */ nop
@@ -2643,7 +2663,8 @@ glabel GuardClaw_func_21C8
 /* 255C */ jr     $ra
 /* 2560 */ addiu  $sp, $sp, 0x50
 
-glabel GuardClaw_func_2564
+# move state 11: animation 12 after stepping aside for the helper
+glabel GuardClaw_moveStateDistractStart
 /* 2564 */ lui    $gp, 0x0
 /* 2568 */ ori    $gp, $gp, 0x0
 /* 256C */ nop
@@ -2678,7 +2699,8 @@ glabel GuardClaw_func_2564
 /* 25DC */ jr     $ra
 /* 25E0 */ nop
 
-glabel GuardClaw_func_25E4
+# move state 12: animation 11, repeated while the helper distracts it
+glabel GuardClaw_moveStateDistracted
 /* 25E4 */ lui    $gp, 0x0
 /* 25E8 */ ori    $gp, $gp, 0x0
 /* 25EC */ nop
@@ -2713,7 +2735,8 @@ glabel GuardClaw_func_25E4
 /* 265C */ jr     $ra
 /* 2660 */ nop
 
-glabel GuardClaw_func_2664
+# move state 13: animation 12 from its end, when the distraction is over
+glabel GuardClaw_moveStateDistractEnd
 /* 2664 */ lui    $gp, 0x0
 /* 2668 */ ori    $gp, $gp, 0x0
 /* 266C */ nop
@@ -2747,7 +2770,8 @@ glabel GuardClaw_func_2664
 /* 26D8 */ jr     $ra
 /* 26DC */ nop
 
-glabel GuardClaw_func_26E0
+# state 0: steps back to its post, now and then another idle animation
+glabel GuardClaw_stateIdle
 /* 26E0 */ lui    $gp, 0x0
 /* 26E4 */ ori    $gp, $gp, 0x0
 /* 26E8 */ nop
@@ -2864,7 +2888,8 @@ glabel GuardClaw_func_26E0
 /* 2888 */ jr     $ra
 /* 288C */ nop
 
-glabel GuardClaw_func_2890
+# state 1: steps so that it stands in the target's way; strikes if near, taunts once
+glabel GuardClaw_stateGuard
 /* 2890 */ lui    $gp, 0x0
 /* 2894 */ ori    $gp, $gp, 0x0
 /* 2898 */ nop
@@ -3125,7 +3150,8 @@ glabel GuardClaw_func_2890
 /* 2C64 */ jr     $ra
 /* 2C68 */ addiu  $sp, $sp, 0x48
 
-glabel GuardClaw_func_2C6C
+# state 2: steps aside once, then move states 11 and 12
+glabel GuardClaw_stateDistracted
 /* 2C6C */ lui    $gp, 0x0
 /* 2C70 */ ori    $gp, $gp, 0x0
 /* 2C74 */ nop
@@ -3199,8 +3225,9 @@ glabel GuardClaw_func_2C6C
 /* 2D6C */ jr     $ra
 /* 2D70 */ nop
 
+# stores a function and a value; print calls the function after drawing
 # export 9
-glabel GuardClaw_func_2D74
+glabel GuardClaw_setDrawCallback
 /* 2D74 */ lw     $v0, 0xB8($a0)
 /* 2D78 */ lw     $v1, 0x3F4($v0)
 /* 2D7C */ sw     $a1, 0x4($v1)
@@ -3208,7 +3235,8 @@ glabel GuardClaw_func_2D74
 /* 2D84 */ jr     $ra
 /* 2D88 */ nop
 
-glabel GuardClaw_func_2D8C
+# state 3: steps aside once and stays there
+glabel GuardClaw_stateLetPass
 /* 2D8C */ lui    $gp, 0x0
 /* 2D90 */ ori    $gp, $gp, 0x0
 /* 2D94 */ nop

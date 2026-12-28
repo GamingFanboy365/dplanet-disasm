@@ -27,7 +27,7 @@ dll_gp_relocs
     .word KD_Sequences_control
     .word KD_Sequences_print
     .word KD_Sequences_free
-    .word KD_Sequences_func_47C
+    .word KD_Sequences_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -59,7 +59,7 @@ glabel KD_Sequences_setup
 /* 0044 */ lw     $t8, GOT_text($gp)
 /* 0048 */ lw     $t1, 0x50($a2)
 /* 004C */ sll    $t7, $t6, 8
-/* 0050 */ addiu  $t8, $t8, %lo(KD_Sequences_func_47C)
+/* 0050 */ addiu  $t8, $t8, %lo(KD_Sequences_seqCallback)
 /* 0054 */ sh     $t7, 0x0($a2)
 /* 0058 */ sw     $t8, 0xBC($a2)
 /* 005C */ lb     $t9, 0x1F($a3)
@@ -362,7 +362,8 @@ glabel KD_Sequences_getStateSize
 /* 0474 */ jr     $ra
 /* 0478 */ nop
 
-glabel KD_Sequences_func_47C
+# event 1 sets its bit, event 2 warps to a map
+glabel KD_Sequences_seqCallback
 /* 047C */ lui    $gp, 0x0
 /* 0480 */ ori    $gp, $gp, 0x0
 /* 0484 */ nop

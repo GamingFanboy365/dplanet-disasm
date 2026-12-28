@@ -12,9 +12,9 @@ dll_export SidekickBall_print  # 3
 dll_export SidekickBall_free  # 4
 dll_export SidekickBall_getModelFlags  # 5
 dll_export SidekickBall_getStateSize  # 6
-dll_export SidekickBall_func_A88  # 7
-dll_export SidekickBall_func_ADC  # 8
-dll_export SidekickBall_func_B3C  # 9
+dll_export SidekickBall_throw  # 7
+dll_export SidekickBall_pickUp  # 8
+dll_export SidekickBall_isLying  # 9
 dll_header_end
 
 dll_got
@@ -37,13 +37,13 @@ got_import objDelete, 0x4C
 got_import objDrawModel, 0x50
 dll_gp_relocs
     .word SidekickBall_setup
-    .word SidekickBall_func_1A4
-    .word SidekickBall_func_250
+    .word SidekickBall_collide
+    .word SidekickBall_fly
     .word SidekickBall_control
     .word SidekickBall_print
     .word SidekickBall_free
-    .word SidekickBall_func_A88
-    .word SidekickBall_func_ADC
+    .word SidekickBall_throw
+    .word SidekickBall_pickUp
 dll_data_relocs
 dll_got_end
 
@@ -162,7 +162,8 @@ glabel SidekickBall_setup
 /* 019C */ jr     $ra
 /* 01A0 */ addiu  $sp, $sp, 0x40
 
-glabel SidekickBall_func_1A4
+# runs the collision for the ball
+glabel SidekickBall_collide
 /* 01A4 */ lui    $gp, 0x0
 /* 01A8 */ ori    $gp, $gp, 0x0
 /* 01AC */ nop
@@ -207,7 +208,8 @@ glabel SidekickBall_func_1A4
 /* 0248 */ jr     $ra
 /* 024C */ nop
 
-glabel SidekickBall_func_250
+# gravity, bouncing with sound, rolling; returns 1 when it lies on walkable ground
+glabel SidekickBall_fly
 /* 0250 */ lui    $gp, 0x0
 /* 0254 */ ori    $gp, $gp, 0x0
 /* 0258 */ nop
@@ -246,7 +248,7 @@ glabel SidekickBall_func_250
 /* 02DC */ or     $a0, $s0, $zero
 /* 02E0 */ or     $a1, $s1, $zero
 /* 02E4 */ lw     $t9, GOT_text($gp)
-/* 02E8 */ addiu  $t9, $t9, %lo(SidekickBall_func_1A4)
+/* 02E8 */ addiu  $t9, $t9, %lo(SidekickBall_collide)
 /* 02EC */ jalr   $t9
 /* 02F0 */ nop
 /* 02F4 */ lb     $t6, 0x25D($s1)
@@ -582,7 +584,7 @@ glabel SidekickBall_control
 .L7D4:
 /* 07D4 */ lw     $t9, GOT_text($gp)
 /* 07D8 */ or     $a0, $s4, $zero
-/* 07DC */ addiu  $t9, $t9, %lo(SidekickBall_func_250)
+/* 07DC */ addiu  $t9, $t9, %lo(SidekickBall_fly)
 /* 07E0 */ jalr   $t9
 /* 07E4 */ nop
 /* 07E8 */ lw     $gp, 0x30($sp)
@@ -668,7 +670,7 @@ glabel SidekickBall_control
 /* 0914 */ lw     $t9, GOT_text($gp)
 /* 0918 */ or     $a0, $s4, $zero
 /* 091C */ or     $a1, $s1, $zero
-/* 0920 */ addiu  $t9, $t9, %lo(SidekickBall_func_1A4)
+/* 0920 */ addiu  $t9, $t9, %lo(SidekickBall_collide)
 /* 0924 */ jalr   $t9
 /* 0928 */ nop
 /* 092C */ lw     $gp, 0x30($sp)
@@ -777,8 +779,9 @@ glabel SidekickBall_getStateSize
 /* 0A80 */ jr     $ra
 /* 0A84 */ nop
 
+# state 2 with the given speed, visible; hits on after 30 ticks
 # export 7
-glabel SidekickBall_func_A88
+glabel SidekickBall_throw
 /* 0A88 */ lui    $gp, 0x0
 /* 0A8C */ ori    $gp, $gp, 0x0
 /* 0A90 */ nop
@@ -801,8 +804,9 @@ glabel SidekickBall_func_A88
 /* 0AD4 */ jr     $ra
 /* 0AD8 */ nop
 
+# state 0: hidden and without hits
 # export 8
-glabel SidekickBall_func_ADC
+glabel SidekickBall_pickUp
 /* 0ADC */ lui    $gp, 0x0
 /* 0AE0 */ ori    $gp, $gp, 0x0
 /* 0AE4 */ nop
@@ -828,8 +832,9 @@ glabel SidekickBall_func_ADC
 /* 0B34 */ jr     $ra
 /* 0B38 */ addiu  $sp, $sp, 0x28
 
+# is it in state 1?
 # export 9
-glabel SidekickBall_func_B3C
+glabel SidekickBall_isLying
 /* 0B3C */ lw     $v1, 0xB8($a0)
 /* 0B40 */ lbu    $v0, 0x26C($v1)
 /* 0B44 */ xori   $t6, $v0, 0x1

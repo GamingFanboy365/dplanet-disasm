@@ -5,14 +5,14 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx15_ctor
 dll_dtor   projgfx15_dtor
-dll_export projgfx15_func_18  # 0
+dll_export projgfx15_createCageSpark  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx15_func_18
+    .word projgfx15_createCageSpark
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx15_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# short fixed arc with random bends at the object; SB_KyteCage plays it after the bolt
 # export 0
-glabel projgfx15_func_18
+glabel projgfx15_createCageSpark
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

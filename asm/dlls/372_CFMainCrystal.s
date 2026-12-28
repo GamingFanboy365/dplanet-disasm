@@ -39,8 +39,8 @@ dll_gp_relocs
     .word CFMainCrystal_control
     .word CFMainCrystal_print
     .word CFMainCrystal_free
-    .word CFMainCrystal_func_288
-    .word CFMainCrystal_func_11B8
+    .word CFMainCrystal_updateMain
+    .word CFMainCrystal_updateOther
 dll_data_relocs
 dll_got_end
 
@@ -131,14 +131,14 @@ glabel CFMainCrystal_control
 /* 0120 */ lw     $ra, 0x1C($sp)
 .L124:
 /* 0124 */ lw     $t9, GOT_text($gp)
-/* 0128 */ addiu  $t9, $t9, %lo(CFMainCrystal_func_288)
+/* 0128 */ addiu  $t9, $t9, %lo(CFMainCrystal_updateMain)
 /* 012C */ jalr   $t9
 /* 0130 */ nop
 /* 0134 */ b      .L150
 /* 0138 */ lw     $gp, 0x18($sp)
 .L13C:
 /* 013C */ lw     $t9, GOT_text($gp)
-/* 0140 */ addiu  $t9, $t9, %lo(CFMainCrystal_func_11B8)
+/* 0140 */ addiu  $t9, $t9, %lo(CFMainCrystal_updateOther)
 /* 0144 */ jalr   $t9
 /* 0148 */ nop
 /* 014C */ lw     $gp, 0x18($sp)
@@ -240,7 +240,8 @@ glabel CFMainCrystal_getStateSize
 /* 0280 */ jr     $ra
 /* 0284 */ nop
 
-glabel CFMainCrystal_func_288
+# asks for the three bases and the other crystal, draws the beams, sounds and light; hurts who is near
+glabel CFMainCrystal_updateMain
 /* 0288 */ lui    $gp, 0x0
 /* 028C */ ori    $gp, $gp, 0x0
 /* 0290 */ nop
@@ -1267,7 +1268,8 @@ glabel CFMainCrystal_func_288
 /* 11B0 */ jr     $ra
 /* 11B4 */ addiu  $sp, $sp, 0xA8
 
-glabel CFMainCrystal_func_11B8
+# type 1: turns and answers message 0x110004
+glabel CFMainCrystal_updateOther
 /* 11B8 */ lui    $gp, 0x0
 /* 11BC */ ori    $gp, $gp, 0x0
 /* 11C0 */ nop

@@ -26,7 +26,7 @@ dll_gp_relocs
     .word IMMultiSeq_control
     .word IMMultiSeq_print
     .word IMMultiSeq_free
-    .word IMMultiSeq_func_37C
+    .word IMMultiSeq_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -61,7 +61,7 @@ glabel IMMultiSeq_setup
 /* 0050 */ sw     $t6, 0x34($sp)
 /* 0054 */ lbu    $t7, 0x28($s3)
 /* 0058 */ lhu    $t0, 0xB0($a0)
-/* 005C */ addiu  $t9, $t9, %lo(IMMultiSeq_func_37C)
+/* 005C */ addiu  $t9, $t9, %lo(IMMultiSeq_seqCallback)
 /* 0060 */ sll    $t8, $t7, 8
 /* 0064 */ ori    $t1, $t0, 0x6000
 /* 0068 */ sh     $t8, 0x0($a0)
@@ -292,7 +292,8 @@ glabel IMMultiSeq_getStateSize
 /* 0374 */ jr     $ra
 /* 0378 */ nop
 
-glabel IMMultiSeq_func_37C
+# stops the running sequence as soon as the bit of the next one has its value
+glabel IMMultiSeq_seqCallback
 /* 037C */ lui    $gp, 0x0
 /* 0380 */ ori    $gp, $gp, 0x0
 /* 0384 */ nop

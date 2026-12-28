@@ -30,8 +30,8 @@ dll_gp_relocs
     .word dll359_control
     .word dll359_print
     .word dll359_free
-    .word dll359_func_440
-    .word dll359_func_514
+    .word dll359_seqCallback
+    .word dll359_explode
 dll_data_relocs
 dll_got_end
 
@@ -70,7 +70,7 @@ glabel dll359_setup
 /* 0060 */ lw     $a2, 0x2C($sp)
 /* 0064 */ lw     $t6, GOT_text($gp)
 /* 0068 */ lw     $v0, 0x24($sp)
-/* 006C */ addiu  $t6, $t6, %lo(dll359_func_440)
+/* 006C */ addiu  $t6, $t6, %lo(dll359_seqCallback)
 /* 0070 */ sw     $t6, 0xBC($a0)
 /* 0074 */ lbu    $t7, 0x18($a2)
 /* 0078 */ sll    $t8, $t7, 8
@@ -158,7 +158,7 @@ glabel dll359_control
 /* 01A8 */ lw     $t9, GOT_text($gp)
 /* 01AC */ addiu  $t8, $zero, 0x2
 /* 01B0 */ sb     $t8, 0x0($a3)
-/* 01B4 */ addiu  $t9, $t9, %lo(dll359_func_514)
+/* 01B4 */ addiu  $t9, $t9, %lo(dll359_explode)
 /* 01B8 */ jalr   $t9
 /* 01BC */ lw     $a0, 0x28($sp)
 /* 01C0 */ b      .L344
@@ -352,7 +352,8 @@ glabel dll359_getStateSize
 /* 0438 */ jr     $ra
 /* 043C */ nop
 
-glabel dll359_func_440
+# command 1 sets its bit and blows up, command 2 only sets the bit
+glabel dll359_seqCallback
 /* 0440 */ lui    $gp, 0x0
 /* 0444 */ ori    $gp, $gp, 0x0
 /* 0448 */ nop
@@ -384,7 +385,7 @@ glabel dll359_func_440
 .L4B0:
 /* 04B0 */ lw     $t9, GOT_text($gp)
 /* 04B4 */ or     $a0, $a3, $zero
-/* 04B8 */ addiu  $t9, $t9, %lo(dll359_func_514)
+/* 04B8 */ addiu  $t9, $t9, %lo(dll359_explode)
 /* 04BC */ jalr   $t9
 /* 04C0 */ nop
 /* 04C4 */ b      .L4FC
@@ -411,7 +412,8 @@ glabel dll359_func_440
 /* 050C */ jr     $ra
 /* 0510 */ addiu  $sp, $sp, 0x20
 
-glabel dll359_func_514
+# starts the three effects 0x100C, 0x100B and 0x100A
+glabel dll359_explode
 /* 0514 */ lui    $gp, 0x0
 /* 0518 */ ori    $gp, $gp, 0x0
 /* 051C */ nop

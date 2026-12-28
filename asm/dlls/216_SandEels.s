@@ -12,8 +12,8 @@ dll_export SandEels_print  # 3
 dll_export SandEels_free  # 4
 dll_export SandEels_getModelFlags  # 5
 dll_export SandEels_getStateSize  # 6
-dll_export SandEels_func_87C  # 7
-dll_export SandEels_func_88C  # 8
+dll_export SandEels_getMoveState  # 7
+dll_export SandEels_receiveOrder  # 8
 dll_header_end
 
 dll_got
@@ -52,48 +52,49 @@ got_import objSendMessageToAll, 0x8C
 got_import bcopy, 0x90
 got_import voxPathUpdate, 0x94
 dll_gp_relocs
-    .word SandEels_func_0
+    .word SandEels_initStates
     .word SandEels_ctor
     .word SandEels_setup
     .word SandEels_control
     .word SandEels_update
     .word SandEels_print
     .word SandEels_free
-    .word SandEels_func_88C
-    .word SandEels_func_908
-    .word SandEels_func_CE8
-    .word SandEels_func_EBC
-    .word SandEels_func_10D8
-    .word SandEels_func_1374
-    .word SandEels_func_16C4
-    .word SandEels_func_1790
-    .word SandEels_func_19F4
-    .word SandEels_func_1C34
-    .word SandEels_func_1DEC
-    .word SandEels_func_1F74
-    .word SandEels_func_20B4
-    .word SandEels_func_2354
-    .word SandEels_func_2620
-    .word SandEels_func_2778
-    .word SandEels_func_2834
-    .word SandEels_func_2964
-    .word SandEels_func_2B64
-    .word SandEels_func_2CA4
-    .word SandEels_func_2E78
-    .word SandEels_func_309C
-    .word SandEels_func_32E4
-    .word SandEels_func_33A8
-    .word SandEels_func_34A0
-    .word SandEels_func_3524
-    .word SandEels_func_3580
-    .word SandEels_func_3638
-    .word SandEels_func_396C
+    .word SandEels_receiveOrder
+    .word SandEels_updateCommon
+    .word SandEels_updateFight
+    .word SandEels_lookForTarget
+    .word SandEels_updateHeadPoints
+    .word SandEels_sandEffects
+    .word SandEels_createSpit
+    .word SandEels_moveStateRise
+    .word SandEels_moveStateRiseFast
+    .word SandEels_moveStateWithdraw
+    .word SandEels_moveStateDuck
+    .word SandEels_moveStateBurrow
+    .word SandEels_moveStateAttackA
+    .word SandEels_moveStateAttackB
+    .word SandEels_moveStateCreep
+    .word SandEels_moveStateWait
+    .word SandEels_moveStateSpit
+    .word SandEels_moveStateHurt
+    .word SandEels_moveStateDive
+    .word SandEels_moveStateRecoil
+    .word SandEels_moveStateDie
+    .word SandEels_stateRise
+    .word SandEels_stateHurt
+    .word SandEels_stateDie
+    .word SandEels_stateDead
+    .word SandEels_stateWithdraw
+    .word SandEels_stateDuck
+    .word SandEels_stateBurrowToEnemy
+    .word SandEels_stateFight
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel SandEels_func_0
+# fills the tables of 14 move states and 8 logic states
+glabel SandEels_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -104,8 +105,8 @@ glabel SandEels_func_0
 /* 001C */ lw     $t6, GOT_text($gp)
 /* 0020 */ lw     $t7, GOT_text($gp)
 /* 0024 */ lw     $t8, GOT_text($gp)
-/* 0028 */ addiu  $t6, $t6, %lo(SandEels_func_1790)
-/* 002C */ addiu  $t7, $t7, %lo(SandEels_func_19F4)
+/* 0028 */ addiu  $t6, $t6, %lo(SandEels_moveStateRise)
+/* 002C */ addiu  $t7, $t7, %lo(SandEels_moveStateRiseFast)
 /* 0030 */ sw     $t6, 0x0($v0)
 /* 0034 */ sw     $t7, 0x4($v0)
 /* 0038 */ lw     $t9, GOT_text($gp)
@@ -117,16 +118,16 @@ glabel SandEels_func_0
 /* 0050 */ lw     $t5, GOT_text($gp)
 /* 0054 */ lw     $t6, GOT_text($gp)
 /* 0058 */ lw     $t7, GOT_text($gp)
-/* 005C */ addiu  $t8, $t8, %lo(SandEels_func_1C34)
-/* 0060 */ addiu  $t9, $t9, %lo(SandEels_func_1DEC)
-/* 0064 */ addiu  $t0, $t0, %lo(SandEels_func_1F74)
-/* 0068 */ addiu  $t1, $t1, %lo(SandEels_func_20B4)
-/* 006C */ addiu  $t2, $t2, %lo(SandEels_func_2354)
-/* 0070 */ addiu  $t3, $t3, %lo(SandEels_func_2620)
-/* 0074 */ addiu  $t4, $t4, %lo(SandEels_func_2778)
-/* 0078 */ addiu  $t5, $t5, %lo(SandEels_func_2834)
-/* 007C */ addiu  $t6, $t6, %lo(SandEels_func_2964)
-/* 0080 */ addiu  $t7, $t7, %lo(SandEels_func_2B64)
+/* 005C */ addiu  $t8, $t8, %lo(SandEels_moveStateWithdraw)
+/* 0060 */ addiu  $t9, $t9, %lo(SandEels_moveStateDuck)
+/* 0064 */ addiu  $t0, $t0, %lo(SandEels_moveStateBurrow)
+/* 0068 */ addiu  $t1, $t1, %lo(SandEels_moveStateAttackA)
+/* 006C */ addiu  $t2, $t2, %lo(SandEels_moveStateAttackB)
+/* 0070 */ addiu  $t3, $t3, %lo(SandEels_moveStateCreep)
+/* 0074 */ addiu  $t4, $t4, %lo(SandEels_moveStateWait)
+/* 0078 */ addiu  $t5, $t5, %lo(SandEels_moveStateSpit)
+/* 007C */ addiu  $t6, $t6, %lo(SandEels_moveStateHurt)
+/* 0080 */ addiu  $t7, $t7, %lo(SandEels_moveStateDive)
 /* 0084 */ sw     $t8, 0x8($v0)
 /* 0088 */ sw     $t9, 0xC($v0)
 /* 008C */ sw     $t0, 0x10($v0)
@@ -147,16 +148,16 @@ glabel SandEels_func_0
 /* 00C8 */ lw     $t5, GOT_text($gp)
 /* 00CC */ lw     $t6, GOT_text($gp)
 /* 00D0 */ lw     $t7, GOT_text($gp)
-/* 00D4 */ addiu  $t8, $t8, %lo(SandEels_func_2CA4)
-/* 00D8 */ addiu  $t9, $t9, %lo(SandEels_func_2E78)
-/* 00DC */ addiu  $t0, $t0, %lo(SandEels_func_309C)
-/* 00E0 */ addiu  $t1, $t1, %lo(SandEels_func_32E4)
-/* 00E4 */ addiu  $t2, $t2, %lo(SandEels_func_33A8)
-/* 00E8 */ addiu  $t3, $t3, %lo(SandEels_func_34A0)
-/* 00EC */ addiu  $t4, $t4, %lo(SandEels_func_3524)
-/* 00F0 */ addiu  $t5, $t5, %lo(SandEels_func_3580)
-/* 00F4 */ addiu  $t6, $t6, %lo(SandEels_func_3638)
-/* 00F8 */ addiu  $t7, $t7, %lo(SandEels_func_396C)
+/* 00D4 */ addiu  $t8, $t8, %lo(SandEels_moveStateRecoil)
+/* 00D8 */ addiu  $t9, $t9, %lo(SandEels_moveStateDie)
+/* 00DC */ addiu  $t0, $t0, %lo(SandEels_stateRise)
+/* 00E0 */ addiu  $t1, $t1, %lo(SandEels_stateHurt)
+/* 00E4 */ addiu  $t2, $t2, %lo(SandEels_stateDie)
+/* 00E8 */ addiu  $t3, $t3, %lo(SandEels_stateDead)
+/* 00EC */ addiu  $t4, $t4, %lo(SandEels_stateWithdraw)
+/* 00F0 */ addiu  $t5, $t5, %lo(SandEels_stateDuck)
+/* 00F4 */ addiu  $t6, $t6, %lo(SandEels_stateBurrowToEnemy)
+/* 00F8 */ addiu  $t7, $t7, %lo(SandEels_stateFight)
 /* 00FC */ sw     $t8, 0x30($v0)
 /* 0100 */ sw     $t9, 0x34($v0)
 /* 0104 */ sw     $t0, 0x0($v1)
@@ -179,7 +180,7 @@ glabel SandEels_ctor
 /* 0140 */ sw     $gp, 0x18($sp)
 /* 0144 */ sw     $a0, 0x20($sp)
 /* 0148 */ lw     $t9, GOT_text($gp)
-/* 014C */ addiu  $t9, $t9, %lo(SandEels_func_0)
+/* 014C */ addiu  $t9, $t9, %lo(SandEels_initStates)
 /* 0150 */ jalr   $t9
 /* 0154 */ nop
 /* 0158 */ lw     $gp, 0x18($sp)
@@ -408,14 +409,14 @@ glabel SandEels_control
 /* 0494 */ lw     $t9, GOT_text($gp)
 /* 0498 */ or     $a0, $s0, $zero
 /* 049C */ or     $a1, $s1, $zero
-/* 04A0 */ addiu  $t9, $t9, %lo(SandEels_func_908)
+/* 04A0 */ addiu  $t9, $t9, %lo(SandEels_updateCommon)
 /* 04A4 */ jalr   $t9
 /* 04A8 */ or     $a2, $s1, $zero
 /* 04AC */ lw     $gp, 0x30($sp)
 /* 04B0 */ or     $a0, $s0, $zero
 /* 04B4 */ or     $a1, $s1, $zero
 /* 04B8 */ lw     $t9, GOT_text($gp)
-/* 04BC */ addiu  $t9, $t9, %lo(SandEels_func_1374)
+/* 04BC */ addiu  $t9, $t9, %lo(SandEels_sandEffects)
 /* 04C0 */ jalr   $t9
 /* 04C4 */ nop
 /* 04C8 */ lh     $t0, 0x3B6($s1)
@@ -425,7 +426,7 @@ glabel SandEels_control
 /* 04D8 */ lw     $t9, GOT_text($gp)
 /* 04DC */ or     $a0, $s0, $zero
 /* 04E0 */ or     $a1, $s1, $zero
-/* 04E4 */ addiu  $t9, $t9, %lo(SandEels_func_EBC)
+/* 04E4 */ addiu  $t9, $t9, %lo(SandEels_lookForTarget)
 /* 04E8 */ jalr   $t9
 /* 04EC */ or     $a2, $s1, $zero
 /* 04F0 */ b      .L514
@@ -434,7 +435,7 @@ glabel SandEels_control
 /* 04F8 */ lw     $t9, GOT_text($gp)
 /* 04FC */ or     $a0, $s0, $zero
 /* 0500 */ or     $a1, $s1, $zero
-/* 0504 */ addiu  $t9, $t9, %lo(SandEels_func_CE8)
+/* 0504 */ addiu  $t9, $t9, %lo(SandEels_updateFight)
 /* 0508 */ jalr   $t9
 /* 050C */ or     $a2, $s1, $zero
 /* 0510 */ lw     $gp, 0x30($sp)
@@ -571,7 +572,7 @@ glabel SandEels_print
 /* 06E8 */ or     $a0, $s1, $zero
 /* 06EC */ or     $a1, $s0, $zero
 /* 06F0 */ lw     $t9, GOT_text($gp)
-/* 06F4 */ addiu  $t9, $t9, %lo(SandEels_func_10D8)
+/* 06F4 */ addiu  $t9, $t9, %lo(SandEels_updateHeadPoints)
 /* 06F8 */ jalr   $t9
 /* 06FC */ nop
 /* 0700 */ lhu    $v0, 0x3B2($s0)
@@ -683,15 +684,17 @@ glabel SandEels_getStateSize
 /* 0874 */ jr     $ra
 /* 0878 */ nop
 
+# returns the number of the move state
 # export 7
-glabel SandEels_func_87C
+glabel SandEels_getMoveState
 /* 087C */ lw     $v1, 0xB8($a0)
 /* 0880 */ lh     $v0, 0x26C($v1)
 /* 0884 */ jr     $ra
 /* 0888 */ nop
 
+# order 0x80 from outside: go back under the ground (move state 2, state 4)
 # export 8
-glabel SandEels_func_88C
+glabel SandEels_receiveOrder
 /* 088C */ lui    $gp, 0x0
 /* 0890 */ ori    $gp, $gp, 0x0
 /* 0894 */ nop
@@ -725,7 +728,8 @@ glabel SandEels_func_88C
 /* 0900 */ jr     $ra
 /* 0904 */ nop
 
-glabel SandEels_func_908
+# every frame: distance to the target, messages, takes and counts hits, hit particles
+glabel SandEels_updateCommon
 /* 0908 */ lui    $gp, 0x0
 /* 090C */ ori    $gp, $gp, 0x0
 /* 0910 */ nop
@@ -983,7 +987,8 @@ glabel SandEels_func_908
 /* 0CE0 */ jr     $ra
 /* 0CE4 */ addiu  $sp, $sp, 0x98
 
-glabel SandEels_func_CE8
+# noise now and then while it creeps or waits; runs the state machines
+glabel SandEels_updateFight
 /* 0CE8 */ lui    $gp, 0x0
 /* 0CEC */ ori    $gp, $gp, 0x0
 /* 0CF0 */ nop
@@ -1107,7 +1112,8 @@ glabel SandEels_func_CE8
 /* 0EB4 */ jr     $ra
 /* 0EB8 */ addiu  $sp, $sp, 0x38
 
-glabel SandEels_func_EBC
+# hidden: looks for a target within 55, half or full range by flags 4 and 8; then comes out
+glabel SandEels_lookForTarget
 /* 0EBC */ lui    $gp, 0x0
 /* 0EC0 */ ori    $gp, $gp, 0x0
 /* 0EC4 */ nop
@@ -1251,7 +1257,8 @@ glabel SandEels_func_EBC
 /* 10D0 */ jr     $ra
 /* 10D4 */ addiu  $sp, $sp, 0x48
 
-glabel SandEels_func_10D8
+# after drawing: place of the head for sand effects, and start and direction of the spit
+glabel SandEels_updateHeadPoints
 /* 10D8 */ lui    $gp, 0x0
 /* 10DC */ ori    $gp, $gp, 0x0
 /* 10E0 */ nop
@@ -1426,7 +1433,8 @@ glabel SandEels_func_10D8
 /* 136C */ jr     $ra
 /* 1370 */ addiu  $sp, $sp, 0xB8
 
-glabel SandEels_func_1374
+# carries out the effect bits: spit, sand particles by ground material, camera shake
+glabel SandEels_sandEffects
 /* 1374 */ lui    $gp, 0x0
 /* 1378 */ ori    $gp, $gp, 0x0
 /* 137C */ nop
@@ -1488,7 +1496,7 @@ glabel SandEels_func_1374
 /* 1450 */ lw     $t9, GOT_text($gp)
 /* 1454 */ or     $a0, $s6, $zero
 /* 1458 */ or     $a1, $s7, $zero
-/* 145C */ addiu  $t9, $t9, %lo(SandEels_func_16C4)
+/* 145C */ addiu  $t9, $t9, %lo(SandEels_createSpit)
 /* 1460 */ jalr   $t9
 /* 1464 */ nop
 /* 1468 */ lbu    $t6, 0x44($s7)
@@ -1653,7 +1661,8 @@ glabel SandEels_func_1374
 /* 16BC */ jr     $ra
 /* 16C0 */ addiu  $sp, $sp, 0x60
 
-glabel SandEels_func_16C4
+# creates object 0x64 at the mouth with a speed and itself as owner
+glabel SandEels_createSpit
 /* 16C4 */ lui    $gp, 0x0
 /* 16C8 */ ori    $gp, $gp, 0x0
 /* 16CC */ nop
@@ -1707,7 +1716,8 @@ glabel SandEels_func_16C4
 /* 1788 */ jr     $ra
 /* 178C */ nop
 
-glabel SandEels_func_1790
+# move state 0: comes out of the ground (animation 8) with camera shake
+glabel SandEels_moveStateRise
 /* 1790 */ lui    $gp, 0x0
 /* 1794 */ ori    $gp, $gp, 0x0
 /* 1798 */ nop
@@ -1868,7 +1878,8 @@ glabel SandEels_func_1790
 /* 19EC */ jr     $ra
 /* 19F0 */ addiu  $sp, $sp, 0x40
 
-glabel SandEels_func_19F4
+# move state 1: as 0 with animation 11 and higher speed
+glabel SandEels_moveStateRiseFast
 /* 19F4 */ lui    $gp, 0x0
 /* 19F8 */ ori    $gp, $gp, 0x0
 /* 19FC */ nop
@@ -2020,7 +2031,8 @@ glabel SandEels_func_19F4
 /* 1C2C */ jr     $ra
 /* 1C30 */ addiu  $sp, $sp, 0x40
 
-glabel SandEels_func_1C34
+# move state 2: goes into the ground, forgets the target, becomes hidden
+glabel SandEels_moveStateWithdraw
 /* 1C34 */ lui    $gp, 0x0
 /* 1C38 */ ori    $gp, $gp, 0x0
 /* 1C3C */ nop
@@ -2135,7 +2147,8 @@ glabel SandEels_func_1C34
 /* 1DE4 */ jr     $ra
 /* 1DE8 */ addiu  $sp, $sp, 0x38
 
-glabel SandEels_func_1DEC
+# move state 3: animation 4 with shake; cannot be hit; used after two quick hits
+glabel SandEels_moveStateDuck
 /* 1DEC */ lui    $gp, 0x0
 /* 1DF0 */ ori    $gp, $gp, 0x0
 /* 1DF4 */ nop
@@ -2238,7 +2251,8 @@ glabel SandEels_func_1DEC
 /* 1F6C */ jr     $ra
 /* 1F70 */ addiu  $sp, $sp, 0x40
 
-glabel SandEels_func_1F74
+# move state 4: animation 9, moves forward by the stick with sand particles only at its head
+glabel SandEels_moveStateBurrow
 /* 1F74 */ lui    $gp, 0x0
 /* 1F78 */ ori    $gp, $gp, 0x0
 /* 1F7C */ nop
@@ -2322,7 +2336,8 @@ glabel SandEels_func_1F74
 /* 20AC */ jr     $ra
 /* 20B0 */ nop
 
-glabel SandEels_func_20B4
+# move state 5: attack kind 10 with animation 6 or 10, moves up to the enemy if it can move
+glabel SandEels_moveStateAttackA
 /* 20B4 */ lui    $gp, 0x0
 /* 20B8 */ ori    $gp, $gp, 0x0
 /* 20BC */ nop
@@ -2501,7 +2516,8 @@ glabel SandEels_func_20B4
 /* 234C */ jr     $ra
 /* 2350 */ addiu  $sp, $sp, 0x38
 
-glabel SandEels_func_2354
+# move state 6: attack kind 10 with animation 7 or 3, moves up to the enemy if it can move
+glabel SandEels_moveStateAttackB
 /* 2354 */ lui    $gp, 0x0
 /* 2358 */ ori    $gp, $gp, 0x0
 /* 235C */ nop
@@ -2691,7 +2707,8 @@ glabel SandEels_func_2354
 /* 2618 */ jr     $ra
 /* 261C */ addiu  $sp, $sp, 0x38
 
-glabel SandEels_func_2620
+# move state 7: animation 15, moves to the enemy in pushes, faster when he is far
+glabel SandEels_moveStateCreep
 /* 2620 */ lui    $gp, 0x0
 /* 2624 */ ori    $gp, $gp, 0x0
 /* 2628 */ nop
@@ -2786,7 +2803,8 @@ glabel SandEels_func_2620
 /* 2770 */ jr     $ra
 /* 2774 */ nop
 
-glabel SandEels_func_2778
+# move state 8: animation 5, only turns to the enemy
+glabel SandEels_moveStateWait
 /* 2778 */ lui    $gp, 0x0
 /* 277C */ ori    $gp, $gp, 0x0
 /* 2780 */ nop
@@ -2836,7 +2854,8 @@ glabel SandEels_func_2778
 /* 282C */ jr     $ra
 /* 2830 */ nop
 
-glabel SandEels_func_2834
+# move state 9: animation 10; its event lets a spit object go
+glabel SandEels_moveStateSpit
 /* 2834 */ lui    $gp, 0x0
 /* 2838 */ ori    $gp, $gp, 0x0
 /* 283C */ nop
@@ -2916,7 +2935,8 @@ glabel SandEels_func_2834
 /* 295C */ jr     $ra
 /* 2960 */ nop
 
-glabel SandEels_func_2964
+# move state 10: animation 0 with hit and voice sounds
+glabel SandEels_moveStateHurt
 /* 2964 */ lui    $gp, 0x0
 /* 2968 */ ori    $gp, $gp, 0x0
 /* 296C */ nop
@@ -3050,7 +3070,8 @@ glabel SandEels_func_2964
 /* 2B5C */ jr     $ra
 /* 2B60 */ addiu  $sp, $sp, 0x38
 
-glabel SandEels_func_2B64
+# move state 11: animation 2, goes under the ground at the start of the chase
+glabel SandEels_moveStateDive
 /* 2B64 */ lui    $gp, 0x0
 /* 2B68 */ ori    $gp, $gp, 0x0
 /* 2B6C */ nop
@@ -3137,7 +3158,8 @@ glabel SandEels_func_2B64
 /* 2C9C */ jr     $ra
 /* 2CA0 */ nop
 
-glabel SandEels_func_2CA4
+# move state 12: goes down after certain hits, sliding backwards if it can move
+glabel SandEels_moveStateRecoil
 /* 2CA4 */ lui    $gp, 0x0
 /* 2CA8 */ ori    $gp, $gp, 0x0
 /* 2CAC */ nop
@@ -3259,7 +3281,8 @@ glabel SandEels_func_2CA4
 /* 2E70 */ jr     $ra
 /* 2E74 */ addiu  $sp, $sp, 0x38
 
-glabel SandEels_func_2E78
+# move state 13: animation 1, sounds, drops the item
+glabel SandEels_moveStateDie
 /* 2E78 */ lui    $gp, 0x0
 /* 2E7C */ ori    $gp, $gp, 0x0
 /* 2E80 */ nop
@@ -3401,7 +3424,8 @@ glabel SandEels_func_2E78
 /* 3094 */ jr     $ra
 /* 3098 */ addiu  $sp, $sp, 0x40
 
-glabel SandEels_func_309C
+# state 0: comes out, fast or slow by its speed setting; then creeps or fights by distance
+glabel SandEels_stateRise
 /* 309C */ lui    $gp, 0x0
 /* 30A0 */ ori    $gp, $gp, 0x0
 /* 30A4 */ nop
@@ -3561,7 +3585,8 @@ glabel SandEels_func_309C
 /* 32DC */ jr     $ra
 /* 32E0 */ nop
 
-glabel SandEels_func_32E4
+# state 1: waits out the hit; no life left: state 2, else fight state 7
+glabel SandEels_stateHurt
 /* 32E4 */ lui    $gp, 0x0
 /* 32E8 */ ori    $gp, $gp, 0x0
 /* 32EC */ nop
@@ -3617,7 +3642,8 @@ glabel SandEels_func_32E4
 /* 33A0 */ jr     $ra
 /* 33A4 */ nop
 
-glabel SandEels_func_33A8
+# state 2: runs move state 13, tells all others, then state 3
+glabel SandEels_stateDie
 /* 33A8 */ lui    $gp, 0x0
 /* 33AC */ ori    $gp, $gp, 0x0
 /* 33B0 */ nop
@@ -3685,7 +3711,8 @@ glabel SandEels_func_33A8
 /* 3498 */ jr     $ra
 /* 349C */ nop
 
-glabel SandEels_func_34A0
+# state 3: sets its game bits
+glabel SandEels_stateDead
 /* 34A0 */ lui    $gp, 0x0
 /* 34A4 */ ori    $gp, $gp, 0x0
 /* 34A8 */ nop
@@ -3721,7 +3748,8 @@ glabel SandEels_func_34A0
 /* 351C */ jr     $ra
 /* 3520 */ nop
 
-glabel SandEels_func_3524
+# state 4: starts move state 2, back under the ground
+glabel SandEels_stateWithdraw
 /* 3524 */ lui    $gp, 0x0
 /* 3528 */ ori    $gp, $gp, 0x0
 /* 352C */ nop
@@ -3747,7 +3775,8 @@ glabel SandEels_func_3524
 /* 3578 */ jr     $ra
 /* 357C */ nop
 
-glabel SandEels_func_3580
+# state 5: move state 3, then comes out again and fights
+glabel SandEels_stateDuck
 /* 3580 */ lui    $gp, 0x0
 /* 3584 */ ori    $gp, $gp, 0x0
 /* 3588 */ nop
@@ -3799,7 +3828,8 @@ glabel SandEels_func_3580
 /* 3630 */ jr     $ra
 /* 3634 */ nop
 
-glabel SandEels_func_3638
+# state 6: dives and follows the enemy by a voxel path under the ground, comes out within 110
+glabel SandEels_stateBurrowToEnemy
 /* 3638 */ lui    $gp, 0x0
 /* 363C */ ori    $gp, $gp, 0x0
 /* 3640 */ nop
@@ -4019,7 +4049,8 @@ glabel SandEels_func_3638
 /* 3964 */ jr     $ra
 /* 3968 */ addiu  $sp, $sp, 0x48
 
-glabel SandEels_func_396C
+# state 7: near: two attacks in turn; far: creeps, if it cannot move, a fixed row of 7 attacks, waits and spits
+glabel SandEels_stateFight
 /* 396C */ lui    $gp, 0x0
 /* 3970 */ ori    $gp, $gp, 0x0
 /* 3974 */ nop

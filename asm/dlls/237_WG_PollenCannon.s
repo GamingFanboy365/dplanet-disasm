@@ -44,25 +44,26 @@ got_import D_8008C950, 0x74
 got_import objSendMessageToAll, 0x78
 got_import bitTableSet, 0x7C
 dll_gp_relocs
-    .word WG_PollenCannon_func_0
+    .word WG_PollenCannon_initStates
     .word WG_PollenCannon_ctor
     .word WG_PollenCannon_setup
     .word WG_PollenCannon_func_1F8
     .word WG_PollenCannon_control
     .word WG_PollenCannon_print
     .word WG_PollenCannon_free
-    .word WG_PollenCannon_func_E28
-    .word WG_PollenCannon_func_10B4
-    .word WG_PollenCannon_func_11F8
-    .word WG_PollenCannon_func_1438
-    .word WG_PollenCannon_func_1584
-    .word WG_PollenCannon_func_170C
+    .word WG_PollenCannon_firePollen
+    .word WG_PollenCannon_stateWaitTarget
+    .word WG_PollenCannon_stateFire
+    .word WG_PollenCannon_stateReload
+    .word WG_PollenCannon_stateDying
+    .word WG_PollenCannon_stateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel WG_PollenCannon_func_0
+# fills the table of the five state functions and the default logic state
+glabel WG_PollenCannon_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -75,11 +76,11 @@ glabel WG_PollenCannon_func_0
 /* 0024 */ lw     $t0, GOT_text($gp)
 /* 0028 */ lw     $t1, GOT_text($gp)
 /* 002C */ lw     $at, GOT_bss($gp)
-/* 0030 */ addiu  $t6, $t6, %lo(WG_PollenCannon_func_10B4)
-/* 0034 */ addiu  $t7, $t7, %lo(WG_PollenCannon_func_11F8)
-/* 0038 */ addiu  $t8, $t8, %lo(WG_PollenCannon_func_1438)
-/* 003C */ addiu  $t9, $t9, %lo(WG_PollenCannon_func_1584)
-/* 0040 */ addiu  $t0, $t0, %lo(WG_PollenCannon_func_170C)
+/* 0030 */ addiu  $t6, $t6, %lo(WG_PollenCannon_stateWaitTarget)
+/* 0034 */ addiu  $t7, $t7, %lo(WG_PollenCannon_stateFire)
+/* 0038 */ addiu  $t8, $t8, %lo(WG_PollenCannon_stateReload)
+/* 003C */ addiu  $t9, $t9, %lo(WG_PollenCannon_stateDying)
+/* 0040 */ addiu  $t0, $t0, %lo(WG_PollenCannon_stateDead)
 /* 0044 */ sw     $t6, 0x0($v0)
 /* 0048 */ sw     $t7, 0x4($v0)
 /* 004C */ sw     $t8, 0x8($v0)
@@ -99,7 +100,7 @@ glabel WG_PollenCannon_ctor
 /* 007C */ sw     $gp, 0x18($sp)
 /* 0080 */ sw     $a0, 0x20($sp)
 /* 0084 */ lw     $t9, GOT_text($gp)
-/* 0088 */ addiu  $t9, $t9, %lo(WG_PollenCannon_func_0)
+/* 0088 */ addiu  $t9, $t9, %lo(WG_PollenCannon_initStates)
 /* 008C */ jalr   $t9
 /* 0090 */ nop
 /* 0094 */ lw     $gp, 0x18($sp)
@@ -1031,7 +1032,8 @@ glabel WG_PollenCannon_getStateSize
 /* 0E20 */ jr     $ra
 /* 0E24 */ nop
 
-glabel WG_PollenCannon_func_E28
+# creates object 0x47B at the muzzle with the aimed speed and keeps its pointer
+glabel WG_PollenCannon_firePollen
 /* 0E28 */ lui    $gp, 0x0
 /* 0E2C */ ori    $gp, $gp, 0x0
 /* 0E30 */ nop
@@ -1198,7 +1200,8 @@ glabel WG_PollenCannon_func_E28
 /* 10AC */ jr     $ra
 /* 10B0 */ addiu  $sp, $sp, 0x58
 
-glabel WG_PollenCannon_func_10B4
+# state 0: idle until a target is near and no earlier shot is counted
+glabel WG_PollenCannon_stateWaitTarget
 /* 10B4 */ lui    $gp, 0x0
 /* 10B8 */ ori    $gp, $gp, 0x0
 /* 10BC */ nop
@@ -1283,7 +1286,8 @@ glabel WG_PollenCannon_func_10B4
 /* 11F0 */ jr     $ra
 /* 11F4 */ addiu  $sp, $sp, 0x28
 
-glabel WG_PollenCannon_func_11F8
+# state 1: speeds up the animation, fires past 45 percent of it, then goes to state 2
+glabel WG_PollenCannon_stateFire
 /* 11F8 */ lui    $gp, 0x0
 /* 11FC */ ori    $gp, $gp, 0x0
 /* 1200 */ nop
@@ -1396,7 +1400,7 @@ glabel WG_PollenCannon_func_11F8
 /* 13A8 */ or     $a0, $s0, $zero
 /* 13AC */ lw     $a1, 0x3C($sp)
 /* 13B0 */ lw     $t9, GOT_text($gp)
-/* 13B4 */ addiu  $t9, $t9, %lo(WG_PollenCannon_func_E28)
+/* 13B4 */ addiu  $t9, $t9, %lo(WG_PollenCannon_firePollen)
 /* 13B8 */ jalr   $t9
 /* 13BC */ nop
 /* 13C0 */ lw     $gp, 0x30($sp)
@@ -1432,7 +1436,8 @@ glabel WG_PollenCannon_func_11F8
 /* 1430 */ jr     $ra
 /* 1434 */ addiu  $sp, $sp, 0x40
 
-glabel WG_PollenCannon_func_1438
+# state 2: waits 600 ticks, then back to state 0
+glabel WG_PollenCannon_stateReload
 /* 1438 */ lui    $gp, 0x0
 /* 143C */ ori    $gp, $gp, 0x0
 /* 1440 */ nop
@@ -1520,7 +1525,8 @@ glabel WG_PollenCannon_func_1438
 /* 157C */ jr     $ra
 /* 1580 */ addiu  $sp, $sp, 0x28
 
-glabel WG_PollenCannon_func_1584
+# state 3: death animation with two sounds, hits off, then state 4
+glabel WG_PollenCannon_stateDying
 /* 1584 */ lui    $gp, 0x0
 /* 1588 */ ori    $gp, $gp, 0x0
 /* 158C */ nop
@@ -1622,7 +1628,8 @@ glabel WG_PollenCannon_func_1584
 /* 1704 */ jr     $ra
 /* 1708 */ addiu  $sp, $sp, 0x38
 
-glabel WG_PollenCannon_func_170C
+# state 4: drops its item, fades out, sets its bit and deletes itself
+glabel WG_PollenCannon_stateDead
 /* 170C */ lui    $gp, 0x0
 /* 1710 */ ori    $gp, $gp, 0x0
 /* 1714 */ nop

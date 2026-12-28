@@ -12,19 +12,19 @@ dll_export sword_print  # 3
 dll_export sword_free  # 4
 dll_export sword_getModelFlags  # 5
 dll_export sword_getStateSize  # 6
-dll_export sword_func_B08  # 7
-dll_export sword_func_B30  # 8
-dll_export sword_func_B64  # 9
-dll_export sword_func_BC0  # 10
-dll_export sword_func_D98  # 11
-dll_export sword_func_DB0  # 12
-dll_export sword_func_DE0  # 13
-dll_export sword_func_DF0  # 14
-dll_export sword_func_E2C  # 15
-dll_export sword_func_E64  # 16
-dll_export sword_func_E84  # 17
-dll_export sword_func_E0C  # 18
-dll_export sword_func_E74  # 19
+dll_export sword_setStaffAnimSpeed  # 7
+dll_export sword_foldStaff  # 8
+dll_export sword_updateTrail  # 9
+dll_export sword_draw  # 10
+dll_export sword_toggleTrail  # 11
+dll_export sword_setTrailOn  # 12
+dll_export sword_setField8C  # 13
+dll_export sword_setCharge  # 14
+dll_export sword_addCharge  # 15
+dll_export sword_getCharge  # 16
+dll_export sword_getEndPoints  # 17
+dll_export sword_setTrailRange  # 18
+dll_export sword_getTrailType  # 19
 dll_header_end
 
 dll_got
@@ -57,12 +57,12 @@ dll_gp_relocs
     .word sword_setup
     .word sword_control
     .word sword_free
-    .word sword_func_B30
-    .word sword_func_B64
-    .word sword_func_BC0
-    .word sword_func_EC0
-    .word sword_func_1F78
-    .word sword_func_1FC4
+    .word sword_foldStaff
+    .word sword_updateTrail
+    .word sword_draw
+    .word sword_addTrailPoints
+    .word sword_trailAlpha
+    .word sword_drawTrail
 dll_data_relocs
 dll_got_end
 
@@ -854,8 +854,9 @@ glabel sword_getStateSize
 /* 0B00 */ jr     $ra
 /* 0B04 */ nop
 
+# staff only: sets the speed of its animation (above 0 extends it, below 0 folds it)
 # export 7
-glabel sword_func_B08
+glabel sword_setStaffAnimSpeed
 /* 0B08 */ mtc1   $a1, $f12
 /* 0B0C */ nop
 /* 0B10 */ lh     $t6, 0x46($a0)
@@ -868,8 +869,9 @@ glabel sword_func_B08
 /* 0B28 */ jr     $ra
 /* 0B2C */ nop
 
+# staff only: animation speed -0.15
 # export 8
-glabel sword_func_B30
+glabel sword_foldStaff
 /* 0B30 */ lui    $gp, 0x0
 /* 0B34 */ ori    $gp, $gp, 0x0
 /* 0B38 */ nop
@@ -885,8 +887,9 @@ glabel sword_func_B30
 /* 0B5C */ jr     $ra
 /* 0B60 */ nop
 
+# adds to the trail of the blade while the trail is switched on
 # export 9
-glabel sword_func_B64
+glabel sword_updateTrail
 /* 0B64 */ lui    $gp, 0x0
 /* 0B68 */ ori    $gp, $gp, 0x0
 /* 0B6C */ nop
@@ -902,7 +905,7 @@ glabel sword_func_B64
 /* 0B94 */ lw     $ra, 0x1C($sp)
 /* 0B98 */ lw     $t9, GOT_text($gp)
 /* 0B9C */ or     $a1, $t6, $zero
-/* 0BA0 */ addiu  $t9, $t9, %lo(sword_func_EC0)
+/* 0BA0 */ addiu  $t9, $t9, %lo(sword_addTrailPoints)
 /* 0BA4 */ jalr   $t9
 /* 0BA8 */ nop
 /* 0BAC */ lw     $gp, 0x18($sp)
@@ -912,8 +915,9 @@ glabel sword_func_B64
 /* 0BB8 */ jr     $ra
 /* 0BBC */ nop
 
+# draws the trail; after a contact shows sparks and plays a sound by the surface type
 # export 10
-glabel sword_func_BC0
+glabel sword_draw
 /* 0BC0 */ lui    $gp, 0x0
 /* 0BC4 */ ori    $gp, $gp, 0x0
 /* 0BC8 */ nop
@@ -957,7 +961,7 @@ glabel sword_func_BC0
 /* 0C58 */ lw     $t9, GOT_text($gp)
 /* 0C5C */ lw     $t2, 0xA4($sp)
 /* 0C60 */ lw     $t3, 0xA8($sp)
-/* 0C64 */ addiu  $t9, $t9, %lo(sword_func_1FC4)
+/* 0C64 */ addiu  $t9, $t9, %lo(sword_drawTrail)
 /* 0C68 */ lw     $a3, 0xA0($sp)
 /* 0C6C */ sw     $v1, 0x94($sp)
 /* 0C70 */ sw     $t2, 0x10($sp)
@@ -1039,8 +1043,9 @@ glabel sword_func_BC0
 /* 0D90 */ jr     $ra
 /* 0D94 */ nop
 
+# flips the bit that switches the trail on
 # export 11
-glabel sword_func_D98
+glabel sword_toggleTrail
 /* 0D98 */ lw     $v0, 0xB8($a0)
 /* 0D9C */ lbu    $t6, 0x84($v0)
 /* 0DA0 */ xori   $t7, $t6, 0x1
@@ -1048,8 +1053,9 @@ glabel sword_func_D98
 /* 0DA8 */ jr     $ra
 /* 0DAC */ nop
 
+# switches the trail on or off
 # export 12
-glabel sword_func_DB0
+glabel sword_setTrailOn
 /* 0DB0 */ beqz   $a1, .LDC8
 /* 0DB4 */ lw     $v0, 0xB8($a0)
 /* 0DB8 */ lbu    $t6, 0x84($v0)
@@ -1064,15 +1070,17 @@ glabel sword_func_DB0
 /* 0DD8 */ jr     $ra
 /* 0DDC */ nop
 
+# stores a value of the attack table that the sword itself never reads
 # export 13
-glabel sword_func_DE0
+glabel sword_setField8C
 /* 0DE0 */ lw     $v0, 0xB8($a0)
 /* 0DE4 */ sh     $a1, 0x8C($v0)
 /* 0DE8 */ jr     $ra
 /* 0DEC */ nop
 
+# charge of the spell shot; at most 255
 # export 14
-glabel sword_func_DF0
+glabel sword_setCharge
 /* 0DF0 */ slti   $at, $a1, 0x100
 /* 0DF4 */ bnez   $at, .LE00
 /* 0DF8 */ lw     $v0, 0xB8($a0)
@@ -1082,8 +1090,9 @@ glabel sword_func_DF0
 /* 0E04 */ jr     $ra
 /* 0E08 */ nop
 
+# part of the swing (from, to) in which the trail is visible
 # export 18
-glabel sword_func_E0C
+glabel sword_setTrailRange
 /* 0E0C */ mtc1   $a1, $f12
 /* 0E10 */ mtc1   $a2, $f14
 /* 0E14 */ nop
@@ -1093,8 +1102,9 @@ glabel sword_func_E0C
 /* 0E24 */ jr     $ra
 /* 0E28 */ nop
 
+# adds to the charge, kept within 0 to 255
 # export 15
-glabel sword_func_E2C
+glabel sword_addCharge
 /* 0E2C */ lw     $v0, 0xB8($a0)
 /* 0E30 */ lh     $t6, 0x72($v0)
 /* 0E34 */ addu   $t7, $t6, $a1
@@ -1112,22 +1122,25 @@ glabel sword_func_E2C
 /* 0E5C */ jr     $ra
 /* 0E60 */ nop
 
+# returns the charge
 # export 16
-glabel sword_func_E64
+glabel sword_getCharge
 /* 0E64 */ lw     $v1, 0xB8($a0)
 /* 0E68 */ lh     $v0, 0x72($v1)
 /* 0E6C */ jr     $ra
 /* 0E70 */ nop
 
+# 1 while the player has item 0x2D selected; picks trail texture and hit colour
 # export 19
-glabel sword_func_E74
+glabel sword_getTrailType
 /* 0E74 */ lw     $v1, 0xB8($a0)
 /* 0E78 */ lb     $v0, 0x8F($v1)
 /* 0E7C */ jr     $ra
 /* 0E80 */ nop
 
+# copies two points of the state; nothing in the DLL fills them
 # export 17
-glabel sword_func_E84
+glabel sword_getEndPoints
 /* 0E84 */ lw     $v0, 0xB8($a0)
 /* 0E88 */ lwc1   $f4, 0x18($v0)
 /* 0E8C */ swc1   $f4, 0x0($a1)
@@ -1144,7 +1157,8 @@ glabel sword_func_E84
 /* 0EB8 */ jr     $ra
 /* 0EBC */ nop
 
-glabel sword_func_EC0
+# blade ends from the curve of the animation, with extra points in between for fast swings
+glabel sword_addTrailPoints
 /* 0EC0 */ lui    $gp, 0x0
 /* 0EC4 */ ori    $gp, $gp, 0x0
 /* 0EC8 */ nop
@@ -1665,7 +1679,7 @@ glabel sword_func_EC0
 /* 166C */ mtc1   $t4, $f4
 /* 1670 */ lw     $a2, 0x60($s1)
 /* 1674 */ mul.s  $f6, $f10, $f26
-/* 1678 */ addiu  $t9, $t9, %lo(sword_func_1F78)
+/* 1678 */ addiu  $t9, $t9, %lo(sword_trailAlpha)
 /* 167C */ cvt.s.w $f4, $f4
 /* 1680 */ add.s  $f12, $f8, $f6
 /* 1684 */ mfc1   $a3, $f4
@@ -1754,7 +1768,7 @@ glabel sword_func_EC0
 /* 17C8 */ lw     $t9, GOT_text($gp)
 /* 17CC */ lwc1   $f12, 0x98($sp)
 /* 17D0 */ mtc1   $t5, $f10
-/* 17D4 */ addiu  $t9, $t9, %lo(sword_func_1F78)
+/* 17D4 */ addiu  $t9, $t9, %lo(sword_trailAlpha)
 /* 17D8 */ lwc1   $f14, 0x5C($s1)
 /* 17DC */ cvt.s.w $f10, $f10
 /* 17E0 */ lw     $a2, 0x60($s1)
@@ -2120,7 +2134,7 @@ glabel sword_func_EC0
 /* 1D38 */ lw     $t9, GOT_text($gp)
 /* 1D3C */ lwc1   $f12, 0x70($sp)
 /* 1D40 */ mtc1   $t4, $f6
-/* 1D44 */ addiu  $t9, $t9, %lo(sword_func_1F78)
+/* 1D44 */ addiu  $t9, $t9, %lo(sword_trailAlpha)
 /* 1D48 */ lwc1   $f14, 0x5C($s1)
 /* 1D4C */ cvt.s.w $f6, $f6
 /* 1D50 */ lw     $a2, 0x60($s1)
@@ -2179,7 +2193,7 @@ glabel sword_func_EC0
 /* 1E20 */ lw     $t9, GOT_text($gp)
 /* 1E24 */ lwc1   $f12, 0x70($sp)
 /* 1E28 */ mtc1   $t4, $f10
-/* 1E2C */ addiu  $t9, $t9, %lo(sword_func_1F78)
+/* 1E2C */ addiu  $t9, $t9, %lo(sword_trailAlpha)
 /* 1E30 */ lwc1   $f14, 0x5C($s1)
 /* 1E34 */ cvt.s.w $f10, $f10
 /* 1E38 */ lw     $a2, 0x60($s1)
@@ -2267,7 +2281,8 @@ glabel sword_func_EC0
 /* 1F70 */ jr     $ra
 /* 1F74 */ addiu  $sp, $sp, 0x180
 
-glabel sword_func_1F78
+# returns the alpha inside the visible part of the swing, else 0
+glabel sword_trailAlpha
 /* 1F78 */ lui    $gp, 0x0
 /* 1F7C */ ori    $gp, $gp, 0x0
 /* 1F80 */ nop
@@ -2289,7 +2304,8 @@ glabel sword_func_1F78
 /* 1FBC */ jr     $ra
 /* 1FC0 */ nop
 
-glabel sword_func_1FC4
+# turns the ring buffer of points into vertices and draws the textured ribbon
+glabel sword_drawTrail
 /* 1FC4 */ lui    $gp, 0x0
 /* 1FC8 */ ori    $gp, $gp, 0x0
 /* 1FCC */ nop
@@ -2419,7 +2435,7 @@ glabel sword_func_1FC4
 /* 21A8 */ lh     $a1, 0x80($s0)
 /* 21AC */ addiu  $t7, $sp, 0x1B8
 /* 21B0 */ addiu  $t8, $sp, 0x8C
-/* 21B4 */ addiu  $t9, $t9, %lo(sword_func_25A8)
+/* 21B4 */ addiu  $t9, $t9, %lo(sword_trailTexCoords)
 /* 21B8 */ addiu  $s2, $zero, 0x24
 /* 21BC */ sw     $t8, 0x14($sp)
 /* 21C0 */ sw     $t7, 0x10($sp)
@@ -2688,7 +2704,8 @@ glabel sword_func_1FC4
 /* 25A0 */ jr     $ra
 /* 25A4 */ addiu  $sp, $sp, 0x318
 
-glabel sword_func_25A8
+# texture coordinates of the trail points: 0 or 0x400 by the side
+glabel sword_trailTexCoords
 /* 25A8 */ addiu  $sp, $sp, -0x8
 /* 25AC */ sw     $s0, 0x4($sp)
 /* 25B0 */ or     $s0, $a1, $zero

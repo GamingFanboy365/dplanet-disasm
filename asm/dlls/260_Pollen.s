@@ -35,7 +35,7 @@ got_import objDrawModel, 0x50
 got_import func_800013D0, 0x54
 dll_gp_relocs
     .word Pollen_setup
-    .word Pollen_func_13C
+    .word Pollen_burst
     .word Pollen_control
     .word Pollen_update
     .word Pollen_print
@@ -132,7 +132,8 @@ glabel Pollen_setup
 /* 0134 */ jr     $ra
 /* 0138 */ addiu  $sp, $sp, 0x28
 
-glabel Pollen_func_13C
+# creates six PollenFragments (0x482) with random speeds
+glabel Pollen_burst
 /* 013C */ lui    $gp, 0x0
 /* 0140 */ ori    $gp, $gp, 0x0
 /* 0144 */ nop
@@ -404,7 +405,7 @@ glabel Pollen_control
 .L540:
 /* 0540 */ lw     $t9, GOT_text($gp)
 /* 0544 */ or     $a0, $s3, $zero
-/* 0548 */ addiu  $t9, $t9, %lo(Pollen_func_13C)
+/* 0548 */ addiu  $t9, $t9, %lo(Pollen_burst)
 /* 054C */ jalr   $t9
 /* 0550 */ nop
 /* 0554 */ lw     $gp, 0x38($sp)

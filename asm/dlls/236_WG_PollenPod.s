@@ -40,23 +40,24 @@ got_import hitAddExtraObject, 0x64
 got_import objSendMessageToAll, 0x68
 got_import D_8008C950, 0x6C
 dll_gp_relocs
-    .word WG_PollenPod_func_0
+    .word WG_PollenPod_initStates
     .word WG_PollenPod_ctor
     .word WG_PollenPod_setup
     .word WG_PollenPod_control
     .word WG_PollenPod_print
     .word WG_PollenPod_free
-    .word WG_PollenPod_func_7F8
-    .word WG_PollenPod_func_A20
-    .word WG_PollenPod_func_B44
-    .word WG_PollenPod_func_C60
-    .word WG_PollenPod_func_D64
+    .word WG_PollenPod_shootPollen
+    .word WG_PollenPod_moveStateWait
+    .word WG_PollenPod_moveStateShoot
+    .word WG_PollenPod_moveStateDie
+    .word WG_PollenPod_moveStateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel WG_PollenPod_func_0
+# fills the tables of 4 move states and 1 logic state
+glabel WG_PollenPod_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -68,15 +69,15 @@ glabel WG_PollenPod_func_0
 /* 0020 */ lw     $t9, GOT_text($gp)
 /* 0024 */ lw     $t0, GOT_text($gp)
 /* 0028 */ lw     $at, GOT_bss($gp)
-/* 002C */ addiu  $t6, $t6, %lo(WG_PollenPod_func_A20)
-/* 0030 */ addiu  $t7, $t7, %lo(WG_PollenPod_func_B44)
-/* 0034 */ addiu  $t8, $t8, %lo(WG_PollenPod_func_C60)
-/* 0038 */ addiu  $t9, $t9, %lo(WG_PollenPod_func_D64)
+/* 002C */ addiu  $t6, $t6, %lo(WG_PollenPod_moveStateWait)
+/* 0030 */ addiu  $t7, $t7, %lo(WG_PollenPod_moveStateShoot)
+/* 0034 */ addiu  $t8, $t8, %lo(WG_PollenPod_moveStateDie)
+/* 0038 */ addiu  $t9, $t9, %lo(WG_PollenPod_moveStateDead)
 /* 003C */ sw     $t6, 0x0($v0)
 /* 0040 */ sw     $t7, 0x4($v0)
 /* 0044 */ sw     $t8, 0x8($v0)
 /* 0048 */ sw     $t9, 0xC($v0)
-/* 004C */ addiu  $t0, $t0, %lo(WG_PollenPod_func_EA0)
+/* 004C */ addiu  $t0, $t0, %lo(WG_PollenPod_stateEmpty)
 /* 0050 */ sw     $t0, %lo(bss_10)($at)
 /* 0054 */ jr     $ra
 /* 0058 */ nop
@@ -90,7 +91,7 @@ glabel WG_PollenPod_ctor
 /* 0070 */ sw     $gp, 0x18($sp)
 /* 0074 */ sw     $a0, 0x20($sp)
 /* 0078 */ lw     $t9, GOT_text($gp)
-/* 007C */ addiu  $t9, $t9, %lo(WG_PollenPod_func_0)
+/* 007C */ addiu  $t9, $t9, %lo(WG_PollenPod_initStates)
 /* 0080 */ jalr   $t9
 /* 0084 */ nop
 /* 0088 */ lw     $gp, 0x18($sp)
@@ -608,7 +609,8 @@ glabel WG_PollenPod_getStateSize
 /* 07F0 */ jr     $ra
 /* 07F4 */ nop
 
-glabel WG_PollenPod_func_7F8
+# creates one pollen (object 0x47B) 16 in front with speed 4 in a slightly random direction
+glabel WG_PollenPod_shootPollen
 /* 07F8 */ lui    $gp, 0x0
 /* 07FC */ ori    $gp, $gp, 0x0
 /* 0800 */ nop
@@ -750,7 +752,8 @@ glabel WG_PollenPod_func_7F8
 /* 0A18 */ jr     $ra
 /* 0A1C */ addiu  $sp, $sp, 0x58
 
-glabel WG_PollenPod_func_A20
+# move state 0: still; player in range: state 1
+glabel WG_PollenPod_moveStateWait
 /* 0A20 */ lui    $gp, 0x0
 /* 0A24 */ ori    $gp, $gp, 0x0
 /* 0A28 */ nop
@@ -827,7 +830,8 @@ glabel WG_PollenPod_func_A20
 /* 0B3C */ jr     $ra
 /* 0B40 */ addiu  $sp, $sp, 0x28
 
-glabel WG_PollenPod_func_B44
+# move state 1: shoots one pollen, once; no way back to state 0
+glabel WG_PollenPod_moveStateShoot
 /* 0B44 */ lui    $gp, 0x0
 /* 0B48 */ ori    $gp, $gp, 0x0
 /* 0B4C */ nop
@@ -890,7 +894,7 @@ glabel WG_PollenPod_func_B44
 /* 0C2C */ lw     $t9, GOT_text($gp)
 /* 0C30 */ sb     $t5, 0x6($s1)
 /* 0C34 */ lw     $a1, 0x2C($sp)
-/* 0C38 */ addiu  $t9, $t9, %lo(WG_PollenPod_func_7F8)
+/* 0C38 */ addiu  $t9, $t9, %lo(WG_PollenPod_shootPollen)
 /* 0C3C */ jalr   $t9
 /* 0C40 */ or     $a0, $s0, $zero
 /* 0C44 */ lw     $gp, 0x20($sp)
@@ -902,7 +906,8 @@ glabel WG_PollenPod_func_B44
 /* 0C58 */ jr     $ra
 /* 0C5C */ addiu  $sp, $sp, 0x30
 
-glabel WG_PollenPod_func_C60
+# move state 2: life 0; hits off, animation 0 to its end, then state 3
+glabel WG_PollenPod_moveStateDie
 /* 0C60 */ lui    $gp, 0x0
 /* 0C64 */ ori    $gp, $gp, 0x0
 /* 0C68 */ nop
@@ -971,7 +976,8 @@ glabel WG_PollenPod_func_C60
 /* 0D5C */ jr     $ra
 /* 0D60 */ nop
 
-glabel WG_PollenPod_func_D64
+# move state 3: message to all, item, particles, fades out and is deleted
+glabel WG_PollenPod_moveStateDead
 /* 0D64 */ lui    $gp, 0x0
 /* 0D68 */ ori    $gp, $gp, 0x0
 /* 0D6C */ nop
@@ -1056,7 +1062,8 @@ glabel WG_PollenPod_func_D64
 /* 0E98 */ jr     $ra
 /* 0E9C */ nop
 
-glabel WG_PollenPod_func_EA0
+# only logic state: returns 0
+glabel WG_PollenPod_stateEmpty
 /* 0EA0 */ sw     $a0, 0x0($sp)
 /* 0EA4 */ sw     $a1, 0x4($sp)
 /* 0EA8 */ sw     $a2, 0x8($sp)

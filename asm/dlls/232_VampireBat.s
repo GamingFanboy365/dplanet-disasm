@@ -37,25 +37,26 @@ got_import sinTable, 0x58
 got_import func_800162F4, 0x5C
 got_import objSendMessageToAll, 0x60
 dll_gp_relocs
-    .word VampireBat_func_0
+    .word VampireBat_initStates
     .word VampireBat_ctor
     .word VampireBat_setup
     .word VampireBat_control
     .word VampireBat_print
     .word VampireBat_free
-    .word VampireBat_func_978
+    .word VampireBat_moveStateHurt
     .word VampireBat_func_A88
-    .word VampireBat_func_AB8
-    .word VampireBat_func_CF0
-    .word VampireBat_func_E3C
-    .word VampireBat_func_EC8
-    .word VampireBat_func_100C
+    .word VampireBat_flyToPoint
+    .word VampireBat_stateCircle
+    .word VampireBat_stateChase
+    .word VampireBat_stateFall
+    .word VampireBat_stateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel VampireBat_func_0
+# fills the tables of 2 move states and 5 logic states
+glabel VampireBat_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -70,13 +71,13 @@ glabel VampireBat_func_0
 /* 002C */ lw     $t0, GOT_text($gp)
 /* 0030 */ lw     $t1, GOT_text($gp)
 /* 0034 */ lw     $t2, GOT_text($gp)
-/* 0038 */ addiu  $t6, $t6, %lo(VampireBat_func_95C)
-/* 003C */ addiu  $t7, $t7, %lo(VampireBat_func_978)
+/* 0038 */ addiu  $t6, $t6, %lo(VampireBat_moveStateFly)
+/* 003C */ addiu  $t7, $t7, %lo(VampireBat_moveStateHurt)
 /* 0040 */ addiu  $t8, $t8, %lo(VampireBat_func_A88)
-/* 0044 */ addiu  $t9, $t9, %lo(VampireBat_func_CF0)
-/* 0048 */ addiu  $t0, $t0, %lo(VampireBat_func_E3C)
-/* 004C */ addiu  $t1, $t1, %lo(VampireBat_func_EC8)
-/* 0050 */ addiu  $t2, $t2, %lo(VampireBat_func_100C)
+/* 0044 */ addiu  $t9, $t9, %lo(VampireBat_stateCircle)
+/* 0048 */ addiu  $t0, $t0, %lo(VampireBat_stateChase)
+/* 004C */ addiu  $t1, $t1, %lo(VampireBat_stateFall)
+/* 0050 */ addiu  $t2, $t2, %lo(VampireBat_stateDead)
 /* 0054 */ sw     $t6, 0x0($v0)
 /* 0058 */ sw     $t7, 0x4($v0)
 /* 005C */ sw     $t8, 0x0($v1)
@@ -96,7 +97,7 @@ glabel VampireBat_ctor
 /* 008C */ sw     $gp, 0x18($sp)
 /* 0090 */ sw     $a0, 0x20($sp)
 /* 0094 */ lw     $t9, GOT_text($gp)
-/* 0098 */ addiu  $t9, $t9, %lo(VampireBat_func_0)
+/* 0098 */ addiu  $t9, $t9, %lo(VampireBat_initStates)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ lw     $gp, 0x18($sp)
@@ -702,7 +703,8 @@ glabel VampireBat_getStateSize
 /* 0954 */ jr     $ra
 /* 0958 */ nop
 
-glabel VampireBat_func_95C
+# move state 0: only sets action kind 1; the logic states do the flying
+glabel VampireBat_moveStateFly
 /* 095C */ sw     $a0, 0x0($sp)
 /* 0960 */ sw     $a2, 0x8($sp)
 /* 0964 */ addiu  $t6, $zero, 0x1
@@ -711,7 +713,8 @@ glabel VampireBat_func_95C
 /* 0970 */ jr     $ra
 /* 0974 */ nop
 
-glabel VampireBat_func_978
+# move state 1: hits off, bounces back, random tumbling, logic state 3
+glabel VampireBat_moveStateHurt
 /* 0978 */ lui    $gp, 0x0
 /* 097C */ ori    $gp, $gp, 0x0
 /* 0980 */ nop
@@ -796,7 +799,8 @@ glabel VampireBat_func_A88
 /* 0AB0 */ jr     $ra
 /* 0AB4 */ nop
 
-glabel VampireBat_func_AB8
+# speeds up towards the point in its record, brakes, max speed 6, turns to the flight direction
+glabel VampireBat_flyToPoint
 /* 0AB8 */ lui    $gp, 0x0
 /* 0ABC */ ori    $gp, $gp, 0x0
 /* 0AC0 */ nop
@@ -952,7 +956,8 @@ glabel VampireBat_func_AB8
 /* 0CE8 */ jr     $ra
 /* 0CEC */ nop
 
-glabel VampireBat_func_CF0
+# state 1: flies to random points on a circle round its place; player in range: state 2
+glabel VampireBat_stateCircle
 /* 0CF0 */ lui    $gp, 0x0
 /* 0CF4 */ ori    $gp, $gp, 0x0
 /* 0CF8 */ nop
@@ -1019,7 +1024,7 @@ glabel VampireBat_func_CF0
 /* 0DE8 */ mul.s  $f6, $f0, $f8
 /* 0DEC */ or     $a1, $s0, $zero
 /* 0DF0 */ lw     $t9, GOT_text($gp)
-/* 0DF4 */ addiu  $t9, $t9, %lo(VampireBat_func_AB8)
+/* 0DF4 */ addiu  $t9, $t9, %lo(VampireBat_flyToPoint)
 /* 0DF8 */ add.s  $f16, $f6, $f10
 /* 0DFC */ swc1   $f16, 0x14($s0)
 /* 0E00 */ jalr   $t9
@@ -1039,7 +1044,8 @@ glabel VampireBat_func_CF0
 /* 0E34 */ jr     $ra
 /* 0E38 */ addiu  $sp, $sp, 0x30
 
-glabel VampireBat_func_E3C
+# state 2: flies to a point 30 above its target; no target: state 1
+glabel VampireBat_stateChase
 /* 0E3C */ lui    $gp, 0x0
 /* 0E40 */ ori    $gp, $gp, 0x0
 /* 0E44 */ nop
@@ -1063,7 +1069,7 @@ glabel VampireBat_func_E3C
 /* 0E88 */ lw     $t9, GOT_text($gp)
 /* 0E8C */ or     $a1, $a2, $zero
 /* 0E90 */ lwc1   $f6, 0x10($t6)
-/* 0E94 */ addiu  $t9, $t9, %lo(VampireBat_func_AB8)
+/* 0E94 */ addiu  $t9, $t9, %lo(VampireBat_flyToPoint)
 /* 0E98 */ add.s  $f10, $f6, $f8
 /* 0E9C */ swc1   $f10, 0x10($a2)
 /* 0EA0 */ lw     $t7, 0x2C8($a3)
@@ -1078,7 +1084,8 @@ glabel VampireBat_func_E3C
 /* 0EC0 */ jr     $ra
 /* 0EC4 */ nop
 
-glabel VampireBat_func_EC8
+# state 3: falls tumbling; on the ground it tells all others and is deleted
+glabel VampireBat_stateFall
 /* 0EC8 */ lui    $gp, 0x0
 /* 0ECC */ ori    $gp, $gp, 0x0
 /* 0ED0 */ nop
@@ -1162,7 +1169,8 @@ glabel VampireBat_func_EC8
 /* 1004 */ jr     $ra
 /* 1008 */ nop
 
-glabel VampireBat_func_100C
+# state 4: drops the item and particles, mode 0
+glabel VampireBat_stateDead
 /* 100C */ lui    $gp, 0x0
 /* 1010 */ ori    $gp, $gp, 0x0
 /* 1014 */ nop

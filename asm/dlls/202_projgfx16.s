@@ -5,14 +5,14 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx16_ctor
 dll_dtor   projgfx16_dtor
-dll_export projgfx16_func_18  # 0
+dll_export projgfx16_createWallCurrent  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx16_func_18
+    .word projgfx16_createWallCurrent
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx16_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon from 60 units left to right with random heights; used by WL_Wallpower
 # export 0
-glabel projgfx16_func_18
+glabel projgfx16_createWallCurrent
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

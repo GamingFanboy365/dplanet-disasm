@@ -99,7 +99,7 @@ glabel HitAnimator_setup
 /* 00EC */ lw     $t9, GOT_text($gp)
 /* 00F0 */ or     $a1, $s2, $zero
 /* 00F4 */ or     $a2, $s0, $zero
-/* 00F8 */ addiu  $t9, $t9, %lo(HitAnimator_func_3E8)
+/* 00F8 */ addiu  $t9, $t9, %lo(HitAnimator_apply)
 /* 00FC */ jalr   $t9
 /* 0100 */ or     $a3, $s1, $zero
 /* 0104 */ lw     $gp, 0x20($sp)
@@ -251,7 +251,7 @@ glabel HitAnimator_control
 /* 0314 */ lw     $t9, GOT_text($gp)
 /* 0318 */ or     $a1, $s2, $zero
 /* 031C */ or     $a2, $s0, $zero
-/* 0320 */ addiu  $t9, $t9, %lo(HitAnimator_func_3E8)
+/* 0320 */ addiu  $t9, $t9, %lo(HitAnimator_apply)
 /* 0324 */ jalr   $t9
 /* 0328 */ or     $a3, $s1, $zero
 /* 032C */ lbu    $t7, 0x1($s0)
@@ -320,7 +320,8 @@ glabel HitAnimator_getStateSize
 /* 03E0 */ jr     $ra
 /* 03E4 */ nop
 
-glabel HitAnimator_func_3E8
+# turns the hits (and with flag 2 the drawing) of its shapes on or off
+glabel HitAnimator_apply
 /* 03E8 */ sw     $a1, 0x4($sp)
 /* 03EC */ lh     $t6, 0x36($a0)
 /* 03F0 */ lw     $v1, 0xC($a0)

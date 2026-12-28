@@ -12,8 +12,8 @@ dll_export BassaltWeavel_print  # 3
 dll_export BassaltWeavel_free  # 4
 dll_export BassaltWeavel_getModelFlags  # 5
 dll_export BassaltWeavel_getStateSize  # 6
-dll_export BassaltWeavel_func_1FD8  # 7
-dll_export BassaltWeavel_func_1FEC  # 8
+dll_export BassaltWeavel_getMoveState  # 7
+dll_export BassaltWeavel_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -49,42 +49,43 @@ got_import voxPathUpdate, 0x80
 got_import angleDiff, 0x84
 got_import objMove, 0x88
 dll_gp_relocs
-    .word BassaltWeavel_func_0
+    .word BassaltWeavel_initStates
     .word BassaltWeavel_ctor
     .word BassaltWeavel_setup
-    .word BassaltWeavel_func_24C
+    .word BassaltWeavel_putJointsOnGround
     .word BassaltWeavel_control
-    .word BassaltWeavel_func_9DC
-    .word BassaltWeavel_func_ACC
-    .word BassaltWeavel_func_CE4
-    .word BassaltWeavel_func_F60
-    .word BassaltWeavel_func_10F4
-    .word BassaltWeavel_func_136C
-    .word BassaltWeavel_func_1580
-    .word BassaltWeavel_func_1868
-    .word BassaltWeavel_func_1A74
-    .word BassaltWeavel_func_1AF0
-    .word BassaltWeavel_func_1B78
+    .word BassaltWeavel_poseStraight
+    .word BassaltWeavel_poseTurn
+    .word BassaltWeavel_poseCurlUp
+    .word BassaltWeavel_poseWheel
+    .word BassaltWeavel_poseUncurl
+    .word BassaltWeavel_poseRaise
+    .word BassaltWeavel_poseLook
+    .word BassaltWeavel_poseLower
+    .word BassaltWeavel_initPoses
+    .word BassaltWeavel_pitchJoint
+    .word BassaltWeavel_buildPose
     .word BassaltWeavel_print
     .word BassaltWeavel_free
-    .word BassaltWeavel_func_2000
-    .word BassaltWeavel_func_20C8
-    .word BassaltWeavel_func_20F8
-    .word BassaltWeavel_func_21B8
-    .word BassaltWeavel_func_22C0
-    .word BassaltWeavel_func_2410
-    .word BassaltWeavel_func_247C
-    .word BassaltWeavel_func_25A8
-    .word BassaltWeavel_func_2640
-    .word BassaltWeavel_func_29E4
-    .word BassaltWeavel_func_2C60
-    .word BassaltWeavel_func_2E8C
+    .word BassaltWeavel_moveStateNormal
+    .word BassaltWeavel_stateStart
+    .word BassaltWeavel_stateIdle
+    .word BassaltWeavel_stateRaise
+    .word BassaltWeavel_stateLook
+    .word BassaltWeavel_stateLower
+    .word BassaltWeavel_stateTurn
+    .word BassaltWeavel_isWayBlocked
+    .word BassaltWeavel_stateAim
+    .word BassaltWeavel_stateCurlUp
+    .word BassaltWeavel_stateRoll
+    .word BassaltWeavel_stateUncurl
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel BassaltWeavel_func_0
+# fills the tables of 1 move state and 10 logic states
+glabel BassaltWeavel_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -93,7 +94,7 @@ glabel BassaltWeavel_func_0
 /* 0014 */ lw     $t6, GOT_text($gp)
 /* 0018 */ lw     $at, GOT_bss($gp)
 /* 001C */ lw     $t7, GOT_text($gp)
-/* 0020 */ addiu  $t6, $t6, %lo(BassaltWeavel_func_2000)
+/* 0020 */ addiu  $t6, $t6, %lo(BassaltWeavel_moveStateNormal)
 /* 0024 */ sw     $t6, %lo(bss_0)($at)
 /* 0028 */ lw     $t8, GOT_text($gp)
 /* 002C */ lw     $t9, GOT_text($gp)
@@ -104,16 +105,16 @@ glabel BassaltWeavel_func_0
 /* 0040 */ lw     $t4, GOT_text($gp)
 /* 0044 */ lw     $t5, GOT_text($gp)
 /* 0048 */ lw     $t6, GOT_text($gp)
-/* 004C */ addiu  $t7, $t7, %lo(BassaltWeavel_func_20C8)
-/* 0050 */ addiu  $t8, $t8, %lo(BassaltWeavel_func_20F8)
-/* 0054 */ addiu  $t9, $t9, %lo(BassaltWeavel_func_21B8)
-/* 0058 */ addiu  $t0, $t0, %lo(BassaltWeavel_func_22C0)
-/* 005C */ addiu  $t1, $t1, %lo(BassaltWeavel_func_2410)
-/* 0060 */ addiu  $t2, $t2, %lo(BassaltWeavel_func_247C)
-/* 0064 */ addiu  $t3, $t3, %lo(BassaltWeavel_func_2640)
-/* 0068 */ addiu  $t4, $t4, %lo(BassaltWeavel_func_29E4)
-/* 006C */ addiu  $t5, $t5, %lo(BassaltWeavel_func_2C60)
-/* 0070 */ addiu  $t6, $t6, %lo(BassaltWeavel_func_2E8C)
+/* 004C */ addiu  $t7, $t7, %lo(BassaltWeavel_stateStart)
+/* 0050 */ addiu  $t8, $t8, %lo(BassaltWeavel_stateIdle)
+/* 0054 */ addiu  $t9, $t9, %lo(BassaltWeavel_stateRaise)
+/* 0058 */ addiu  $t0, $t0, %lo(BassaltWeavel_stateLook)
+/* 005C */ addiu  $t1, $t1, %lo(BassaltWeavel_stateLower)
+/* 0060 */ addiu  $t2, $t2, %lo(BassaltWeavel_stateTurn)
+/* 0064 */ addiu  $t3, $t3, %lo(BassaltWeavel_stateAim)
+/* 0068 */ addiu  $t4, $t4, %lo(BassaltWeavel_stateCurlUp)
+/* 006C */ addiu  $t5, $t5, %lo(BassaltWeavel_stateRoll)
+/* 0070 */ addiu  $t6, $t6, %lo(BassaltWeavel_stateUncurl)
 /* 0074 */ sw     $t7, 0x0($v0)
 /* 0078 */ sw     $t8, 0x4($v0)
 /* 007C */ sw     $t9, 0x8($v0)
@@ -136,12 +137,12 @@ glabel BassaltWeavel_ctor
 /* 00B8 */ sw     $gp, 0x18($sp)
 /* 00BC */ sw     $a0, 0x20($sp)
 /* 00C0 */ lw     $t9, GOT_text($gp)
-/* 00C4 */ addiu  $t9, $t9, %lo(BassaltWeavel_func_0)
+/* 00C4 */ addiu  $t9, $t9, %lo(BassaltWeavel_initStates)
 /* 00C8 */ jalr   $t9
 /* 00CC */ nop
 /* 00D0 */ lw     $gp, 0x18($sp)
 /* 00D4 */ lw     $t9, GOT_text($gp)
-/* 00D8 */ addiu  $t9, $t9, %lo(BassaltWeavel_func_1A74)
+/* 00D8 */ addiu  $t9, $t9, %lo(BassaltWeavel_initPoses)
 /* 00DC */ jalr   $t9
 /* 00E0 */ nop
 /* 00E4 */ lw     $gp, 0x18($sp)
@@ -242,7 +243,8 @@ glabel BassaltWeavel_setup
 /* 0244 */ jr     $ra
 /* 0248 */ addiu  $sp, $sp, 0x38
 
-glabel BassaltWeavel_func_24C
+# sets the height of each joint to the ground below it
+glabel BassaltWeavel_putJointsOnGround
 /* 024C */ lui    $gp, 0x0
 /* 0250 */ ori    $gp, $gp, 0x0
 /* 0254 */ nop
@@ -755,7 +757,8 @@ glabel BassaltWeavel_update
 /* 09D4 */ jr     $ra
 /* 09D8 */ nop
 
-glabel BassaltWeavel_func_9DC
+# pose 0: joints in a row, 9 apart, along its direction
+glabel BassaltWeavel_poseStraight
 /* 09DC */ lui    $gp, 0x0
 /* 09E0 */ ori    $gp, $gp, 0x0
 /* 09E4 */ nop
@@ -817,7 +820,8 @@ glabel BassaltWeavel_func_9DC
 /* 0AC4 */ jr     $ra
 /* 0AC8 */ addiu  $sp, $sp, 0x28
 
-glabel BassaltWeavel_func_ACC
+# pose 1: a wave of up to 8 height runs along the body while it turns to a new direction
+glabel BassaltWeavel_poseTurn
 /* 0ACC */ lui    $gp, 0x0
 /* 0AD0 */ ori    $gp, $gp, 0x0
 /* 0AD4 */ nop
@@ -956,7 +960,8 @@ glabel BassaltWeavel_func_ACC
 /* 0CDC */ jr     $ra
 /* 0CE0 */ addiu  $sp, $sp, 0x48
 
-glabel BassaltWeavel_func_CE4
+# pose 2: from the straight row to a circle of radius 12
+glabel BassaltWeavel_poseCurlUp
 /* 0CE4 */ lui    $gp, 0x0
 /* 0CE8 */ ori    $gp, $gp, 0x0
 /* 0CEC */ nop
@@ -1119,7 +1124,8 @@ glabel BassaltWeavel_func_CE4
 /* 0F58 */ jr     $ra
 /* 0F5C */ addiu  $sp, $sp, 0x58
 
-glabel BassaltWeavel_func_F60
+# pose 3: joints on a circle that rolls on by 2 pi times 12 per turn
+glabel BassaltWeavel_poseWheel
 /* 0F60 */ lui    $gp, 0x0
 /* 0F64 */ ori    $gp, $gp, 0x0
 /* 0F68 */ nop
@@ -1222,7 +1228,8 @@ glabel BassaltWeavel_func_F60
 /* 10EC */ jr     $ra
 /* 10F0 */ addiu  $sp, $sp, 0x40
 
-glabel BassaltWeavel_func_10F4
+# pose 4: from the circle back to the straight row
+glabel BassaltWeavel_poseUncurl
 /* 10F4 */ lui    $gp, 0x0
 /* 10F8 */ ori    $gp, $gp, 0x0
 /* 10FC */ nop
@@ -1384,7 +1391,8 @@ glabel BassaltWeavel_func_10F4
 /* 1364 */ jr     $ra
 /* 1368 */ addiu  $sp, $sp, 0x58
 
-glabel BassaltWeavel_func_136C
+# pose 5: lifts the front part and turns it sideways
+glabel BassaltWeavel_poseRaise
 /* 136C */ lui    $gp, 0x0
 /* 1370 */ ori    $gp, $gp, 0x0
 /* 1374 */ nop
@@ -1522,7 +1530,8 @@ glabel BassaltWeavel_func_136C
 /* 1578 */ jr     $ra
 /* 157C */ addiu  $sp, $sp, 0x50
 
-glabel BassaltWeavel_func_1580
+# pose 6: moves the lifted front from one side and height to another
+glabel BassaltWeavel_poseLook
 /* 1580 */ lui    $gp, 0x0
 /* 1584 */ ori    $gp, $gp, 0x0
 /* 1588 */ nop
@@ -1713,7 +1722,8 @@ glabel BassaltWeavel_func_1580
 /* 1860 */ jr     $ra
 /* 1864 */ addiu  $sp, $sp, 0x60
 
-glabel BassaltWeavel_func_1868
+# pose 7: puts the lifted front down in the new direction
+glabel BassaltWeavel_poseLower
 /* 1868 */ lui    $gp, 0x0
 /* 186C */ ori    $gp, $gp, 0x0
 /* 1870 */ nop
@@ -1849,7 +1859,8 @@ glabel BassaltWeavel_func_1868
 /* 1A6C */ jr     $ra
 /* 1A70 */ addiu  $sp, $sp, 0x50
 
-glabel BassaltWeavel_func_1A74
+# fills the table of 8 pose functions
+glabel BassaltWeavel_initPoses
 /* 1A74 */ lui    $gp, 0x0
 /* 1A78 */ ori    $gp, $gp, 0x0
 /* 1A7C */ nop
@@ -1863,14 +1874,14 @@ glabel BassaltWeavel_func_1A74
 /* 1A9C */ lw     $t1, GOT_text($gp)
 /* 1AA0 */ lw     $t2, GOT_text($gp)
 /* 1AA4 */ lw     $t3, GOT_text($gp)
-/* 1AA8 */ addiu  $t6, $t6, %lo(BassaltWeavel_func_9DC)
-/* 1AAC */ addiu  $t7, $t7, %lo(BassaltWeavel_func_ACC)
-/* 1AB0 */ addiu  $t8, $t8, %lo(BassaltWeavel_func_CE4)
-/* 1AB4 */ addiu  $t9, $t9, %lo(BassaltWeavel_func_F60)
-/* 1AB8 */ addiu  $t0, $t0, %lo(BassaltWeavel_func_10F4)
-/* 1ABC */ addiu  $t1, $t1, %lo(BassaltWeavel_func_136C)
-/* 1AC0 */ addiu  $t2, $t2, %lo(BassaltWeavel_func_1580)
-/* 1AC4 */ addiu  $t3, $t3, %lo(BassaltWeavel_func_1868)
+/* 1AA8 */ addiu  $t6, $t6, %lo(BassaltWeavel_poseStraight)
+/* 1AAC */ addiu  $t7, $t7, %lo(BassaltWeavel_poseTurn)
+/* 1AB0 */ addiu  $t8, $t8, %lo(BassaltWeavel_poseCurlUp)
+/* 1AB4 */ addiu  $t9, $t9, %lo(BassaltWeavel_poseWheel)
+/* 1AB8 */ addiu  $t0, $t0, %lo(BassaltWeavel_poseUncurl)
+/* 1ABC */ addiu  $t1, $t1, %lo(BassaltWeavel_poseRaise)
+/* 1AC0 */ addiu  $t2, $t2, %lo(BassaltWeavel_poseLook)
+/* 1AC4 */ addiu  $t3, $t3, %lo(BassaltWeavel_poseLower)
 /* 1AC8 */ sw     $t6, 0x0($v0)
 /* 1ACC */ sw     $t7, 0x4($v0)
 /* 1AD0 */ sw     $t8, 0x8($v0)
@@ -1882,7 +1893,8 @@ glabel BassaltWeavel_func_1A74
 /* 1AE8 */ jr     $ra
 /* 1AEC */ nop
 
-glabel BassaltWeavel_func_1AF0
+# tilts a joint along the line to the next one
+glabel BassaltWeavel_pitchJoint
 /* 1AF0 */ lui    $gp, 0x0
 /* 1AF4 */ ori    $gp, $gp, 0x0
 /* 1AF8 */ nop
@@ -1918,7 +1930,8 @@ glabel BassaltWeavel_func_1AF0
 /* 1B70 */ jr     $ra
 /* 1B74 */ addiu  $sp, $sp, 0x28
 
-glabel BassaltWeavel_func_1B78
+# before drawing: calls the pose function for each joint, ground, tilt, then makes the matrices
+glabel BassaltWeavel_buildPose
 /* 1B78 */ lui    $gp, 0x0
 /* 1B7C */ ori    $gp, $gp, 0x0
 /* 1B80 */ nop
@@ -1998,7 +2011,7 @@ glabel BassaltWeavel_func_1B78
 /* 1C9C */ lw     $t9, GOT_text($gp)
 /* 1CA0 */ or     $a0, $s4, $zero
 /* 1CA4 */ lw     $a1, 0x54($sp)
-/* 1CA8 */ addiu  $t9, $t9, %lo(BassaltWeavel_func_24C)
+/* 1CA8 */ addiu  $t9, $t9, %lo(BassaltWeavel_putJointsOnGround)
 /* 1CAC */ jalr   $t9
 /* 1CB0 */ nop
 /* 1CB4 */ lw     $t5, 0x50($sp)
@@ -2026,7 +2039,7 @@ glabel BassaltWeavel_func_1B78
 /* 1D08 */ lw     $t9, GOT_text($gp)
 /* 1D0C */ or     $a0, $s2, $zero
 /* 1D10 */ or     $a1, $s0, $zero
-/* 1D14 */ addiu  $t9, $t9, %lo(BassaltWeavel_func_1AF0)
+/* 1D14 */ addiu  $t9, $t9, %lo(BassaltWeavel_pitchJoint)
 /* 1D18 */ jalr   $t9
 /* 1D1C */ nop
 /* 1D20 */ or     $v0, $s1, $zero
@@ -2138,7 +2151,7 @@ glabel BassaltWeavel_print
 /* 1EA0 */ sw     $a3, 0x34($sp)
 /* 1EA4 */ lw     $t9, GOT_text($gp)
 /* 1EA8 */ sw     $a0, 0x28($sp)
-/* 1EAC */ addiu  $t9, $t9, %lo(BassaltWeavel_func_1B78)
+/* 1EAC */ addiu  $t9, $t9, %lo(BassaltWeavel_buildPose)
 /* 1EB0 */ jalr   $t9
 /* 1EB4 */ nop
 /* 1EB8 */ lb     $t6, 0x3F($sp)
@@ -2226,23 +2239,26 @@ glabel BassaltWeavel_getStateSize
 /* 1FD0 */ jr     $ra
 /* 1FD4 */ nop
 
+# returns the number of the move state
 # export 7
-glabel BassaltWeavel_func_1FD8
+glabel BassaltWeavel_getMoveState
 /* 1FD8 */ sw     $a1, 0x4($sp)
 /* 1FDC */ lw     $v1, 0xB8($a0)
 /* 1FE0 */ lh     $v0, 0x26C($v1)
 /* 1FE4 */ jr     $ra
 /* 1FE8 */ nop
 
+# does nothing; orders from outside go here in other enemies
 # export 8
-glabel BassaltWeavel_func_1FEC
+glabel BassaltWeavel_emptyExport8
 /* 1FEC */ sw     $a0, 0x0($sp)
 /* 1FF0 */ sw     $a1, 0x4($sp)
 /* 1FF4 */ sw     $a2, 0x8($sp)
 /* 1FF8 */ jr     $ra
 /* 1FFC */ nop
 
-glabel BassaltWeavel_func_2000
+# the only move state: hits on, attack kind 10 on contact, collision
+glabel BassaltWeavel_moveStateNormal
 /* 2000 */ lui    $gp, 0x0
 /* 2004 */ ori    $gp, $gp, 0x0
 /* 2008 */ nop
@@ -2295,7 +2311,8 @@ glabel BassaltWeavel_func_2000
 /* 20C0 */ jr     $ra
 /* 20C4 */ nop
 
-glabel BassaltWeavel_func_20C8
+# state 0: clears speeds and move state, goes to state 1
+glabel BassaltWeavel_stateStart
 /* 20C8 */ lui    $gp, 0x0
 /* 20CC */ ori    $gp, $gp, 0x0
 /* 20D0 */ nop
@@ -2309,7 +2326,8 @@ glabel BassaltWeavel_func_20C8
 /* 20F0 */ jr     $ra
 /* 20F4 */ nop
 
-glabel BassaltWeavel_func_20F8
+# state 1: straight; with a target state 6, else by chance looks round (2) or turns (5)
+glabel BassaltWeavel_stateIdle
 /* 20F8 */ lui    $gp, 0x0
 /* 20FC */ ori    $gp, $gp, 0x0
 /* 2100 */ nop
@@ -2363,7 +2381,8 @@ glabel BassaltWeavel_func_20F8
 /* 21B0 */ jr     $ra
 /* 21B4 */ nop
 
-glabel BassaltWeavel_func_21B8
+# state 2: lifts its front to a random side and height, then state 3
+glabel BassaltWeavel_stateRaise
 /* 21B8 */ lui    $gp, 0x0
 /* 21BC */ ori    $gp, $gp, 0x0
 /* 21C0 */ nop
@@ -2433,7 +2452,8 @@ glabel BassaltWeavel_func_21B8
 /* 22B8 */ jr     $ra
 /* 22BC */ addiu  $sp, $sp, 0x28
 
-glabel BassaltWeavel_func_22C0
+# state 3: looks to random sides again and again, ends 1 of 3 times with state 4
+glabel BassaltWeavel_stateLook
 /* 22C0 */ lui    $gp, 0x0
 /* 22C4 */ ori    $gp, $gp, 0x0
 /* 22C8 */ nop
@@ -2523,7 +2543,8 @@ glabel BassaltWeavel_func_22C0
 /* 2408 */ jr     $ra
 /* 240C */ addiu  $sp, $sp, 0x28
 
-glabel BassaltWeavel_func_2410
+# state 4: puts its front down, then state 1
+glabel BassaltWeavel_stateLower
 /* 2410 */ lui    $gp, 0x0
 /* 2414 */ ori    $gp, $gp, 0x0
 /* 2418 */ nop
@@ -2554,7 +2575,8 @@ glabel BassaltWeavel_func_2410
 /* 2474 */ jr     $ra
 /* 2478 */ nop
 
-glabel BassaltWeavel_func_247C
+# state 5: turns by a random angle, then state 1
+glabel BassaltWeavel_stateTurn
 /* 247C */ lui    $gp, 0x0
 /* 2480 */ ori    $gp, $gp, 0x0
 /* 2484 */ nop
@@ -2637,7 +2659,8 @@ glabel BassaltWeavel_func_247C
 /* 25A0 */ jr     $ra
 /* 25A4 */ addiu  $sp, $sp, 0x28
 
-glabel BassaltWeavel_func_25A8
+# line test from its place to a point x, z
+glabel BassaltWeavel_isWayBlocked
 /* 25A8 */ lui    $gp, 0x0
 /* 25AC */ ori    $gp, $gp, 0x0
 /* 25B0 */ nop
@@ -2677,7 +2700,8 @@ glabel BassaltWeavel_func_25A8
 /* 2638 */ jr     $ra
 /* 263C */ nop
 
-glabel BassaltWeavel_func_2640
+# state 6: turns in steps to the voxel path to its enemy; when in line, state 7
+glabel BassaltWeavel_stateAim
 /* 2640 */ lui    $gp, 0x0
 /* 2644 */ ori    $gp, $gp, 0x0
 /* 2648 */ nop
@@ -2759,7 +2783,7 @@ glabel BassaltWeavel_func_2640
 /* 276C */ lw     $a0, 0x40($sp)
 /* 2770 */ lw     $a1, 0x18($v0)
 /* 2774 */ lw     $a2, 0x20($v0)
-/* 2778 */ addiu  $t9, $t9, %lo(BassaltWeavel_func_25A8)
+/* 2778 */ addiu  $t9, $t9, %lo(BassaltWeavel_isWayBlocked)
 /* 277C */ sw     $a3, 0x38($sp)
 /* 2780 */ jalr   $t9
 /* 2784 */ sw     $v1, 0x3C($sp)
@@ -2928,7 +2952,8 @@ glabel BassaltWeavel_func_2640
 /* 29DC */ jr     $ra
 /* 29E0 */ nop
 
-glabel BassaltWeavel_func_29E4
+# state 7: turns the rest of the way and curls up, unless the way is blocked; then state 8
+glabel BassaltWeavel_stateCurlUp
 /* 29E4 */ lui    $gp, 0x0
 /* 29E8 */ ori    $gp, $gp, 0x0
 /* 29EC */ nop
@@ -2999,7 +3024,7 @@ glabel BassaltWeavel_func_29E4
 /* 2AF0 */ lw     $t9, GOT_text($gp)
 /* 2AF4 */ lwc1   $f2, %lo(ro_48)($at)
 /* 2AF8 */ or     $a0, $s1, $zero
-/* 2AFC */ addiu  $t9, $t9, %lo(BassaltWeavel_func_25A8)
+/* 2AFC */ addiu  $t9, $t9, %lo(BassaltWeavel_isWayBlocked)
 /* 2B00 */ mul.s  $f6, $f4, $f2
 /* 2B04 */ nop
 /* 2B08 */ mul.s  $f16, $f0, $f2
@@ -3091,7 +3116,8 @@ glabel BassaltWeavel_func_29E4
 /* 2C58 */ jr     $ra
 /* 2C5C */ addiu  $sp, $sp, 0x48
 
-glabel BassaltWeavel_func_2C60
+# state 8: rolls on turn by turn until the enemy is no longer ahead, then state 9; blocked: state 1
+glabel BassaltWeavel_stateRoll
 /* 2C60 */ lui    $gp, 0x0
 /* 2C64 */ ori    $gp, $gp, 0x0
 /* 2C68 */ nop
@@ -3206,7 +3232,7 @@ glabel BassaltWeavel_func_2C60
 /* 2E10 */ lw     $t9, GOT_text($gp)
 /* 2E14 */ lwc1   $f2, %lo(ro_54)($at)
 /* 2E18 */ or     $a0, $s0, $zero
-/* 2E1C */ addiu  $t9, $t9, %lo(BassaltWeavel_func_25A8)
+/* 2E1C */ addiu  $t9, $t9, %lo(BassaltWeavel_isWayBlocked)
 /* 2E20 */ mul.s  $f8, $f6, $f2
 /* 2E24 */ nop
 /* 2E28 */ mul.s  $f18, $f0, $f2
@@ -3237,7 +3263,8 @@ glabel BassaltWeavel_func_2C60
 /* 2E84 */ jr     $ra
 /* 2E88 */ addiu  $sp, $sp, 0x48
 
-glabel BassaltWeavel_func_2E8C
+# state 9: uncurls, then aims again in state 6
+glabel BassaltWeavel_stateUncurl
 /* 2E8C */ lui    $gp, 0x0
 /* 2E90 */ ori    $gp, $gp, 0x0
 /* 2E94 */ nop

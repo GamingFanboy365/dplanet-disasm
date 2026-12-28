@@ -12,8 +12,8 @@ dll_export Caictua_print  # 3
 dll_export Caictua_free  # 4
 dll_export Caictua_getModelFlags  # 5
 dll_export Caictua_getStateSize  # 6
-dll_export Caictua_func_5D4  # 7
-dll_export Caictua_func_5E8  # 8
+dll_export Caictua_getMoveState  # 7
+dll_export Caictua_receiveOrder  # 8
 dll_header_end
 
 dll_got
@@ -55,22 +55,22 @@ dll_gp_relocs
     .word Caictua_control
     .word Caictua_print
     .word Caictua_free
-    .word Caictua_func_618
-    .word Caictua_func_938
-    .word Caictua_func_AA0
-    .word Caictua_func_D08
-    .word Caictua_func_EC0
-    .word Caictua_func_10BC
-    .word Caictua_func_1394
-    .word Caictua_func_1460
-    .word Caictua_func_16B0
-    .word Caictua_func_17B4
-    .word Caictua_func_1888
-    .word Caictua_func_1A74
-    .word Caictua_func_1AF0
+    .word Caictua_updateCommon
+    .word Caictua_calcTurnStep
+    .word Caictua_calcLaunchAngle
+    .word Caictua_updateFight
+    .word Caictua_lookForTarget
+    .word Caictua_shootSpines
+    .word Caictua_wakeOthers
+    .word Caictua_moveStateAim
+    .word Caictua_moveStateShoot
+    .word Caictua_moveStateHurt
+    .word Caictua_moveStateDie
+    .word Caictua_stateStart
+    .word Caictua_stateDie
     .word Caictua_func_1BAC
-    .word Caictua_func_1C14
-    .word Caictua_func_1C58
+    .word Caictua_stateCalm
+    .word Caictua_stateFight
 dll_data_relocs
 dll_got_end
 
@@ -94,16 +94,16 @@ glabel Caictua_func_0
 /* 0038 */ lw     $t3, GOT_text($gp)
 /* 003C */ lw     $t4, GOT_text($gp)
 /* 0040 */ lw     $t5, GOT_text($gp)
-/* 0044 */ addiu  $t6, $t6, %lo(Caictua_func_1460)
-/* 0048 */ addiu  $t7, $t7, %lo(Caictua_func_16B0)
-/* 004C */ addiu  $t8, $t8, %lo(Caictua_func_17B4)
-/* 0050 */ addiu  $t9, $t9, %lo(Caictua_func_1888)
-/* 0054 */ addiu  $t0, $t0, %lo(Caictua_func_1A74)
+/* 0044 */ addiu  $t6, $t6, %lo(Caictua_moveStateAim)
+/* 0048 */ addiu  $t7, $t7, %lo(Caictua_moveStateShoot)
+/* 004C */ addiu  $t8, $t8, %lo(Caictua_moveStateHurt)
+/* 0050 */ addiu  $t9, $t9, %lo(Caictua_moveStateDie)
+/* 0054 */ addiu  $t0, $t0, %lo(Caictua_stateStart)
 /* 0058 */ addiu  $t1, $t1, %lo(Caictua_func_1AB4)
-/* 005C */ addiu  $t2, $t2, %lo(Caictua_func_1AF0)
+/* 005C */ addiu  $t2, $t2, %lo(Caictua_stateDie)
 /* 0060 */ addiu  $t3, $t3, %lo(Caictua_func_1BAC)
-/* 0064 */ addiu  $t4, $t4, %lo(Caictua_func_1C14)
-/* 0068 */ addiu  $t5, $t5, %lo(Caictua_func_1C58)
+/* 0064 */ addiu  $t4, $t4, %lo(Caictua_stateCalm)
+/* 0068 */ addiu  $t5, $t5, %lo(Caictua_stateFight)
 /* 006C */ sw     $t6, 0x0($v0)
 /* 0070 */ sw     $t7, 0x4($v0)
 /* 0074 */ sw     $t8, 0x8($v0)
@@ -305,7 +305,7 @@ glabel Caictua_control
 /* 0348 */ lw     $t9, GOT_text($gp)
 /* 034C */ or     $a0, $s1, $zero
 /* 0350 */ or     $a1, $s0, $zero
-/* 0354 */ addiu  $t9, $t9, %lo(Caictua_func_618)
+/* 0354 */ addiu  $t9, $t9, %lo(Caictua_updateCommon)
 /* 0358 */ jalr   $t9
 /* 035C */ or     $a2, $s0, $zero
 /* 0360 */ lh     $t7, 0x3B6($s0)
@@ -343,7 +343,7 @@ glabel Caictua_control
 /* 03D4 */ lw     $t9, GOT_text($gp)
 /* 03D8 */ or     $a0, $s1, $zero
 /* 03DC */ or     $a1, $s0, $zero
-/* 03E0 */ addiu  $t9, $t9, %lo(Caictua_func_EC0)
+/* 03E0 */ addiu  $t9, $t9, %lo(Caictua_lookForTarget)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ or     $a2, $s0, $zero
 /* 03EC */ b      .L410
@@ -352,7 +352,7 @@ glabel Caictua_control
 /* 03F4 */ lw     $t9, GOT_text($gp)
 /* 03F8 */ or     $a0, $s1, $zero
 /* 03FC */ or     $a1, $s0, $zero
-/* 0400 */ addiu  $t9, $t9, %lo(Caictua_func_D08)
+/* 0400 */ addiu  $t9, $t9, %lo(Caictua_updateFight)
 /* 0404 */ jalr   $t9
 /* 0408 */ or     $a2, $s0, $zero
 /* 040C */ lw     $gp, 0x20($sp)
@@ -491,16 +491,18 @@ glabel Caictua_getStateSize
 /* 05CC */ jr     $ra
 /* 05D0 */ nop
 
+# returns the number of the move state
 # export 7
-glabel Caictua_func_5D4
+glabel Caictua_getMoveState
 /* 05D4 */ sw     $a1, 0x4($sp)
 /* 05D8 */ lw     $v1, 0xB8($a0)
 /* 05DC */ lh     $v0, 0x26C($v1)
 /* 05E0 */ jr     $ra
 /* 05E4 */ nop
 
+# order 0x81: clears flag 4, with which it takes no target
 # export 8
-glabel Caictua_func_5E8
+glabel Caictua_receiveOrder
 /* 05E8 */ sw     $a1, 0x4($sp)
 /* 05EC */ andi   $t6, $a1, 0xFF
 /* 05F0 */ or     $a1, $t6, $zero
@@ -515,7 +517,8 @@ glabel Caictua_func_5E8
 /* 0610 */ jr     $ra
 /* 0614 */ nop
 
-glabel Caictua_func_618
+# every frame: distance, music, messages, hits with particles
+glabel Caictua_updateCommon
 /* 0618 */ lui    $gp, 0x0
 /* 061C */ ori    $gp, $gp, 0x0
 /* 0620 */ nop
@@ -722,7 +725,8 @@ glabel Caictua_func_618
 /* 0930 */ jr     $ra
 /* 0934 */ addiu  $sp, $sp, 0x70
 
-glabel Caictua_func_938
+# change of turning speed that starts and stops smoothly at a given acceleration
+glabel Caictua_calcTurnStep
 /* 0938 */ lui    $gp, 0x0
 /* 093C */ ori    $gp, $gp, 0x0
 /* 0940 */ nop
@@ -825,7 +829,8 @@ glabel Caictua_func_938
 /* 0A98 */ jr     $ra
 /* 0A9C */ addiu  $sp, $sp, 0x10
 
-glabel Caictua_func_AA0
+# angle for a throw to a point from distance, height, speed and gravity; lower or higher solution
+glabel Caictua_calcLaunchAngle
 /* 0AA0 */ lui    $gp, 0x0
 /* 0AA4 */ ori    $gp, $gp, 0x0
 /* 0AA8 */ nop
@@ -992,7 +997,8 @@ glabel Caictua_func_AA0
 /* 0D00 */ jr     $ra
 /* 0D04 */ addiu  $sp, $sp, 0xA8
 
-glabel Caictua_func_D08
+# turns to the player with calcTurnStep, runs the state machines
+glabel Caictua_updateFight
 /* 0D08 */ lui    $gp, 0x0
 /* 0D0C */ ori    $gp, $gp, 0x0
 /* 0D10 */ nop
@@ -1045,7 +1051,7 @@ glabel Caictua_func_D08
 /* 0DC4 */ lw     $t9, GOT_text($gp)
 /* 0DC8 */ sw     $v1, 0x28($sp)
 /* 0DCC */ mtc1   $t7, $f16
-/* 0DD0 */ addiu  $t9, $t9, %lo(Caictua_func_938)
+/* 0DD0 */ addiu  $t9, $t9, %lo(Caictua_calcTurnStep)
 /* 0DD4 */ lui    $a2, 0x4234
 /* 0DD8 */ cvt.s.w $f16, $f16
 /* 0DDC */ mfc1   $a1, $f16
@@ -1106,7 +1112,8 @@ glabel Caictua_func_D08
 /* 0EB8 */ jr     $ra
 /* 0EBC */ addiu  $sp, $sp, 0x30
 
-glabel Caictua_func_EC0
+# takes a target in range; also counts the time until it comes back to life
+glabel Caictua_lookForTarget
 /* 0EC0 */ lui    $gp, 0x0
 /* 0EC4 */ ori    $gp, $gp, 0x0
 /* 0EC8 */ nop
@@ -1242,7 +1249,8 @@ glabel Caictua_func_EC0
 /* 10B4 */ jr     $ra
 /* 10B8 */ addiu  $sp, $sp, 0x50
 
-glabel Caictua_func_10BC
+# creates object 0x372 at both attach points, aimed ahead of the moving target
+glabel Caictua_shootSpines
 /* 10BC */ lui    $gp, 0x0
 /* 10C0 */ ori    $gp, $gp, 0x0
 /* 10C4 */ nop
@@ -1344,7 +1352,7 @@ glabel Caictua_func_10BC
 /* 1238 */ mfc1   $a2, $f28
 /* 123C */ sw     $zero, 0x20($sp)
 /* 1240 */ div.s  $f0, $f2, $f4
-/* 1244 */ addiu  $t9, $t9, %lo(Caictua_func_AA0)
+/* 1244 */ addiu  $t9, $t9, %lo(Caictua_calcLaunchAngle)
 /* 1248 */ swc1   $f20, 0x18($sp)
 /* 124C */ mov.s  $f12, $f26
 /* 1250 */ mul.s  $f8, $f0, $f6
@@ -1430,7 +1438,8 @@ glabel Caictua_func_10BC
 /* 138C */ jr     $ra
 /* 1390 */ addiu  $sp, $sp, 0xA8
 
-glabel Caictua_func_1394
+# sends order 0x81 to all other objects 0x371
+glabel Caictua_wakeOthers
 /* 1394 */ lui    $gp, 0x0
 /* 1398 */ ori    $gp, $gp, 0x0
 /* 139C */ nop
@@ -1486,7 +1495,8 @@ glabel Caictua_func_1394
 /* 1458 */ jr     $ra
 /* 145C */ addiu  $sp, $sp, 0x38
 
-glabel Caictua_func_1460
+# move state 0: waits 120-240 ticks, shoots if the player is in front and in line of sight
+glabel Caictua_moveStateAim
 /* 1460 */ lui    $gp, 0x0
 /* 1464 */ ori    $gp, $gp, 0x0
 /* 1468 */ nop
@@ -1643,7 +1653,8 @@ glabel Caictua_func_1460
 /* 16A8 */ jr     $ra
 /* 16AC */ nop
 
-glabel Caictua_func_16B0
+# move state 1: animation 0; its event shoots the spines with a sound
+glabel Caictua_moveStateShoot
 /* 16B0 */ lui    $gp, 0x0
 /* 16B4 */ ori    $gp, $gp, 0x0
 /* 16B8 */ nop
@@ -1681,7 +1692,7 @@ glabel Caictua_func_16B0
 /* 1734 */ addiu  $at, $zero, -0x41
 /* 1738 */ and    $t1, $v0, $at
 /* 173C */ sw     $t1, 0x308($s0)
-/* 1740 */ addiu  $t9, $t9, %lo(Caictua_func_10BC)
+/* 1740 */ addiu  $t9, $t9, %lo(Caictua_shootSpines)
 /* 1744 */ lw     $a1, 0x34($sp)
 /* 1748 */ jalr   $t9
 /* 174C */ lw     $a0, 0x38($sp)
@@ -1713,7 +1724,8 @@ glabel Caictua_func_16B0
 /* 17AC */ jr     $ra
 /* 17B0 */ addiu  $sp, $sp, 0x38
 
-glabel Caictua_func_17B4
+# move state 2: animation 0 with sound; wakes the others
+glabel Caictua_moveStateHurt
 /* 17B4 */ lui    $gp, 0x0
 /* 17B8 */ ori    $gp, $gp, 0x0
 /* 17BC */ nop
@@ -1744,7 +1756,7 @@ glabel Caictua_func_17B4
 /* 181C */ swc1   $f4, 0x298($s0)
 /* 1820 */ lw     $t9, GOT_text($gp)
 /* 1824 */ lw     $a0, 0x30($sp)
-/* 1828 */ addiu  $t9, $t9, %lo(Caictua_func_1394)
+/* 1828 */ addiu  $t9, $t9, %lo(Caictua_wakeOthers)
 /* 182C */ jalr   $t9
 /* 1830 */ nop
 /* 1834 */ lw     $gp, 0x28($sp)
@@ -1770,7 +1782,8 @@ glabel Caictua_func_17B4
 /* 1880 */ jr     $ra
 /* 1884 */ nop
 
-glabel Caictua_func_1888
+# move state 3: particles and sound, fades out, sets its game bits, starts the return timer
+glabel Caictua_moveStateDie
 /* 1888 */ lui    $gp, 0x0
 /* 188C */ ori    $gp, $gp, 0x0
 /* 1890 */ nop
@@ -1900,7 +1913,8 @@ glabel Caictua_func_1888
 /* 1A6C */ jr     $ra
 /* 1A70 */ addiu  $sp, $sp, 0x40
 
-glabel Caictua_func_1A74
+# state 0: goes to fight state 5 as soon as there is a target
+glabel Caictua_stateStart
 /* 1A74 */ lui    $gp, 0x0
 /* 1A78 */ ori    $gp, $gp, 0x0
 /* 1A7C */ nop
@@ -1938,7 +1952,8 @@ glabel Caictua_func_1AB4
 /* 1AE8 */ jr     $ra
 /* 1AEC */ nop
 
-glabel Caictua_func_1AF0
+# state 2: runs move state 3, tells all others, then state 3
+glabel Caictua_stateDie
 /* 1AF0 */ lui    $gp, 0x0
 /* 1AF4 */ ori    $gp, $gp, 0x0
 /* 1AF8 */ nop
@@ -2020,7 +2035,8 @@ glabel Caictua_func_1BAC
 /* 1C0C */ jr     $ra
 /* 1C10 */ nop
 
-glabel Caictua_func_1C14
+# state 4: target lost: clears its counters and goes back to move state 0
+glabel Caictua_stateCalm
 /* 1C14 */ lui    $gp, 0x0
 /* 1C18 */ ori    $gp, $gp, 0x0
 /* 1C1C */ nop
@@ -2040,7 +2056,8 @@ glabel Caictua_func_1C14
 /* 1C50 */ jr     $ra
 /* 1C54 */ nop
 
-glabel Caictua_func_1C58
+# state 5: goes to move state 0 again; target lost: state 4
+glabel Caictua_stateFight
 /* 1C58 */ lui    $gp, 0x0
 /* 1C5C */ ori    $gp, $gp, 0x0
 /* 1C60 */ nop

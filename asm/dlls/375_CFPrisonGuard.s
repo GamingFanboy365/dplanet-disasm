@@ -36,7 +36,7 @@ dll_gp_relocs
     .word CFPrisonGuard_update
     .word CFPrisonGuard_print
     .word CFPrisonGuard_free
-    .word CFPrisonGuard_func_4B8
+    .word CFPrisonGuard_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -69,7 +69,7 @@ glabel CFPrisonGuard_setup
 /* 0048 */ lw     $t9, GOT_text($gp)
 /* 004C */ sb     $t6, 0xC($v1)
 /* 0050 */ lb     $t7, 0x18($a3)
-/* 0054 */ addiu  $t9, $t9, %lo(CFPrisonGuard_func_4B8)
+/* 0054 */ addiu  $t9, $t9, %lo(CFPrisonGuard_seqCallback)
 /* 0058 */ sw     $t9, 0xBC($a2)
 /* 005C */ sll    $t8, $t7, 8
 /* 0060 */ sh     $t8, 0x0($a2)
@@ -382,7 +382,8 @@ glabel CFPrisonGuard_getStateSize
 /* 04B0 */ jr     $ra
 /* 04B4 */ nop
 
-glabel CFPrisonGuard_func_4B8
+# sees the player in reach unless item 0x40 is on; waits, or starts the alarm sequence
+glabel CFPrisonGuard_seqCallback
 /* 04B8 */ lui    $gp, 0x0
 /* 04BC */ ori    $gp, $gp, 0x0
 /* 04C0 */ nop

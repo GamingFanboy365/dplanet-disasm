@@ -45,7 +45,7 @@ dll_gp_relocs
     .word MediumBasket_control
     .word MediumBasket_print
     .word MediumBasket_free
-    .word MediumBasket_func_C50
+    .word MediumBasket_dropContents
 dll_data_relocs
 dll_got_end
 
@@ -529,7 +529,7 @@ glabel MediumBasket_control
 /* 0708 */ lw     $t9, GOT_text($gp)
 /* 070C */ sb     $zero, 0x17($s0)
 /* 0710 */ lw     $a1, 0x98($sp)
-/* 0714 */ addiu  $t9, $t9, %lo(MediumBasket_func_C50)
+/* 0714 */ addiu  $t9, $t9, %lo(MediumBasket_dropContents)
 /* 0718 */ or     $a0, $s1, $zero
 /* 071C */ jalr   $t9
 /* 0720 */ or     $a2, $s0, $zero
@@ -901,7 +901,8 @@ glabel MediumBasket_getStateSize
 /* 0C48 */ jr     $ra
 /* 0C4C */ nop
 
-glabel MediumBasket_func_C50
+# creates what is inside: scorpion, scarabs, food, or sets a bit
+glabel MediumBasket_dropContents
 /* 0C50 */ lui    $gp, 0x0
 /* 0C54 */ ori    $gp, $gp, 0x0
 /* 0C58 */ nop

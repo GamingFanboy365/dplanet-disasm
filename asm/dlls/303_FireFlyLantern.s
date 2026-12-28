@@ -26,8 +26,8 @@ dll_gp_relocs
     .word FireFlyLantern_setup
     .word FireFlyLantern_control
     .word FireFlyLantern_free
-    .word FireFlyLantern_func_238
-    .word FireFlyLantern_func_39C
+    .word FireFlyLantern_seqCallback
+    .word FireFlyLantern_createFireFly
 dll_data_relocs
 dll_got_end
 
@@ -60,7 +60,7 @@ glabel FireFlyLantern_setup
 /* 0048 */ sw     $a2, 0x38($sp)
 /* 004C */ lw     $t6, GOT_text($gp)
 /* 0050 */ lw     $s2, 0xB8($s3)
-/* 0054 */ addiu  $t6, $t6, %lo(FireFlyLantern_func_238)
+/* 0054 */ addiu  $t6, $t6, %lo(FireFlyLantern_seqCallback)
 /* 0058 */ sw     $t6, 0xBC($s3)
 /* 005C */ lw     $t9, GOT_objGetPlayer($gp)
 /* 0060 */ jalr   $t9
@@ -88,7 +88,7 @@ glabel FireFlyLantern_setup
 .LB0:
 /* 00B0 */ lw     $t9, GOT_text($gp)
 /* 00B4 */ or     $a0, $s3, $zero
-/* 00B8 */ addiu  $t9, $t9, %lo(FireFlyLantern_func_39C)
+/* 00B8 */ addiu  $t9, $t9, %lo(FireFlyLantern_createFireFly)
 /* 00BC */ jalr   $t9
 /* 00C0 */ nop
 /* 00C4 */ lw     $gp, 0x28($sp)
@@ -207,7 +207,8 @@ glabel FireFlyLantern_getStateSize
 /* 0230 */ jr     $ra
 /* 0234 */ nop
 
-glabel FireFlyLantern_func_238
+# event 1 releases one of its fireflies; keeps the others at the lantern
+glabel FireFlyLantern_seqCallback
 /* 0238 */ lui    $gp, 0x0
 /* 023C */ ori    $gp, $gp, 0x0
 /* 0240 */ nop
@@ -305,7 +306,8 @@ glabel FireFlyLantern_func_238
 /* 0394 */ jr     $ra
 /* 0398 */ addiu  $sp, $sp, 0x38
 
-glabel FireFlyLantern_func_39C
+# creates a LanternFireFly (0x43C) at the lantern
+glabel FireFlyLantern_createFireFly
 /* 039C */ lui    $gp, 0x0
 /* 03A0 */ ori    $gp, $gp, 0x0
 /* 03A4 */ nop

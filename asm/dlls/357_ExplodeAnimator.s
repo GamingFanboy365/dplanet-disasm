@@ -25,7 +25,7 @@ dll_gp_relocs
     .word ExplodeAnimator_setup
     .word ExplodeAnimator_control
     .word ExplodeAnimator_free
-    .word ExplodeAnimator_func_1C8
+    .word ExplodeAnimator_burst
 dll_data_relocs
 dll_got_end
 
@@ -114,7 +114,7 @@ glabel ExplodeAnimator_control
 /* 0114 */ lw     $t9, GOT_text($gp)
 /* 0118 */ sb     $t0, 0x2($v1)
 /* 011C */ lw     $a1, 0x20($sp)
-/* 0120 */ addiu  $t9, $t9, %lo(ExplodeAnimator_func_1C8)
+/* 0120 */ addiu  $t9, $t9, %lo(ExplodeAnimator_burst)
 /* 0124 */ jalr   $t9
 /* 0128 */ lw     $a0, 0x28($sp)
 /* 012C */ lw     $gp, 0x18($sp)
@@ -174,7 +174,8 @@ glabel ExplodeAnimator_getStateSize
 /* 01C0 */ jr     $ra
 /* 01C4 */ nop
 
-glabel ExplodeAnimator_func_1C8
+# particles at random places of a box with random speed
+glabel ExplodeAnimator_burst
 /* 01C8 */ lui    $gp, 0x0
 /* 01CC */ ori    $gp, $gp, 0x0
 /* 01D0 */ nop

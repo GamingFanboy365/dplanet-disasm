@@ -12,8 +12,8 @@ dll_export CFCloudBaby_print  # 3
 dll_export CFCloudBaby_free  # 4
 dll_export CFCloudBaby_getModelFlags  # 5
 dll_export CFCloudBaby_getStateSize  # 6
-dll_export CFCloudBaby_func_12A4  # 7
-dll_export CFCloudBaby_func_12BC  # 8
+dll_export CFCloudBaby_isNotFlying  # 7
+dll_export CFCloudBaby_release  # 8
 dll_header_end
 
 dll_got
@@ -62,17 +62,17 @@ dll_gp_relocs
     .word CFCloudBaby_control
     .word CFCloudBaby_print
     .word CFCloudBaby_free
-    .word CFCloudBaby_func_E9C
-    .word CFCloudBaby_func_12EC
-    .word CFCloudBaby_func_1464
-    .word CFCloudBaby_func_14F0
-    .word CFCloudBaby_func_15A8
-    .word CFCloudBaby_func_1730
-    .word CFCloudBaby_func_180C
-    .word CFCloudBaby_func_1B88
-    .word CFCloudBaby_func_1DB0
-    .word CFCloudBaby_func_1FA0
-    .word CFCloudBaby_func_2050
+    .word CFCloudBaby_seqCallback
+    .word CFCloudBaby_turnTo
+    .word CFCloudBaby_startRoute
+    .word CFCloudBaby_advanceRoute
+    .word CFCloudBaby_moveTo
+    .word CFCloudBaby_findRoutePoint
+    .word CFCloudBaby_flyRoute
+    .word CFCloudBaby_flyCurve
+    .word CFCloudBaby_measureCurve
+    .word CFCloudBaby_startFlight
+    .word CFCloudBaby_checkSidekick
 dll_data_relocs
 dll_got_end
 
@@ -114,7 +114,7 @@ glabel CFCloudBaby_setup
 /* 006C */ or     $a0, $s0, $zero
 /* 0070 */ addiu  $a1, $zero, 0x22
 /* 0074 */ lw     $t6, GOT_text($gp)
-/* 0078 */ addiu  $t6, $t6, %lo(CFCloudBaby_func_E9C)
+/* 0078 */ addiu  $t6, $t6, %lo(CFCloudBaby_seqCallback)
 /* 007C */ sw     $t6, 0xBC($s0)
 /* 0080 */ lw     $t7, 0x2C($sp)
 /* 0084 */ lbu    $t8, 0x1D($t7)
@@ -224,7 +224,7 @@ glabel CFCloudBaby_control
 /* 0214 */ lw     $t9, GOT_text($gp)
 /* 0218 */ or     $a0, $s1, $zero
 /* 021C */ lui    $a1, 0x4040
-/* 0220 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_1FA0)
+/* 0220 */ addiu  $t9, $t9, %lo(CFCloudBaby_startFlight)
 /* 0224 */ jalr   $t9
 /* 0228 */ nop
 /* 022C */ lw     $gp, 0x30($sp)
@@ -315,7 +315,7 @@ glabel CFCloudBaby_control
 /* 0368 */ lw     $t9, GOT_text($gp)
 /* 036C */ swc1   $f4, 0x10($sp)
 /* 0370 */ lwc1   $f6, 0x88($s0)
-/* 0374 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_180C)
+/* 0374 */ addiu  $t9, $t9, %lo(CFCloudBaby_flyRoute)
 /* 0378 */ or     $a0, $s1, $zero
 /* 037C */ addiu  $a1, $s0, 0x10C
 /* 0380 */ lui    $a2, 0x4040
@@ -415,7 +415,7 @@ glabel CFCloudBaby_control
 /* 04D4 */ lw     $t9, GOT_text($gp)
 /* 04D8 */ or     $a0, $s1, $zero
 /* 04DC */ or     $a1, $s0, $zero
-/* 04E0 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_2050)
+/* 04E0 */ addiu  $t9, $t9, %lo(CFCloudBaby_checkSidekick)
 /* 04E4 */ jalr   $t9
 /* 04E8 */ nop
 /* 04EC */ lw     $gp, 0x30($sp)
@@ -505,7 +505,7 @@ glabel CFCloudBaby_control
 /* 062C */ lw     $t9, GOT_text($gp)
 /* 0630 */ or     $a0, $s1, $zero
 /* 0634 */ lw     $a1, 0x5C($sp)
-/* 0638 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_12EC)
+/* 0638 */ addiu  $t9, $t9, %lo(CFCloudBaby_turnTo)
 /* 063C */ jalr   $t9
 /* 0640 */ or     $a2, $s0, $zero
 /* 0644 */ lw     $gp, 0x30($sp)
@@ -538,7 +538,7 @@ glabel CFCloudBaby_control
 /* 06A4 */ lw     $t9, GOT_text($gp)
 /* 06A8 */ or     $a0, $s1, $zero
 /* 06AC */ or     $a1, $s0, $zero
-/* 06B0 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_2050)
+/* 06B0 */ addiu  $t9, $t9, %lo(CFCloudBaby_checkSidekick)
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
 /* 06BC */ b      .LD30
@@ -712,7 +712,7 @@ glabel CFCloudBaby_control
 /* 0950 */ lw     $a1, 0x100($s0)
 /* 0954 */ lw     $a2, 0x104($s0)
 /* 0958 */ lw     $a3, 0x108($s0)
-/* 095C */ addiu  $t9, $t9, %lo(CFCloudBaby_func_15A8)
+/* 095C */ addiu  $t9, $t9, %lo(CFCloudBaby_moveTo)
 /* 0960 */ or     $a0, $s1, $zero
 /* 0964 */ jalr   $t9
 /* 0968 */ swc1   $f16, 0x10($sp)
@@ -747,7 +747,7 @@ glabel CFCloudBaby_control
 /* 09D0 */ or     $a0, $s1, $zero
 /* 09D4 */ andi   $t7, $t6, 0xFFF7
 /* 09D8 */ sb     $t7, 0xAF($s1)
-/* 09DC */ addiu  $t9, $t9, %lo(CFCloudBaby_func_12EC)
+/* 09DC */ addiu  $t9, $t9, %lo(CFCloudBaby_turnTo)
 /* 09E0 */ lw     $a1, 0x58($sp)
 /* 09E4 */ jalr   $t9
 /* 09E8 */ or     $a2, $s0, $zero
@@ -757,7 +757,7 @@ glabel CFCloudBaby_control
 /* 09F4 */ lw     $t9, GOT_text($gp)
 /* 09F8 */ or     $a0, $s1, $zero
 /* 09FC */ lw     $a1, 0x5C($sp)
-/* 0A00 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_12EC)
+/* 0A00 */ addiu  $t9, $t9, %lo(CFCloudBaby_turnTo)
 /* 0A04 */ jalr   $t9
 /* 0A08 */ or     $a2, $s0, $zero
 /* 0A0C */ b      .LD30
@@ -957,7 +957,7 @@ glabel CFCloudBaby_control
 /* 0CE8 */ lw     $t9, GOT_text($gp)
 /* 0CEC */ or     $a0, $s1, $zero
 /* 0CF0 */ lw     $a1, 0x5C($sp)
-/* 0CF4 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_12EC)
+/* 0CF4 */ addiu  $t9, $t9, %lo(CFCloudBaby_turnTo)
 /* 0CF8 */ jalr   $t9
 /* 0CFC */ or     $a2, $s0, $zero
 /* 0D00 */ b      .LD30
@@ -969,7 +969,7 @@ glabel CFCloudBaby_control
 /* 0D14 */ lw     $t9, GOT_text($gp)
 /* 0D18 */ or     $a0, $s1, $zero
 /* 0D1C */ lw     $a1, 0x5C($sp)
-/* 0D20 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_12EC)
+/* 0D20 */ addiu  $t9, $t9, %lo(CFCloudBaby_turnTo)
 /* 0D24 */ jalr   $t9
 /* 0D28 */ or     $a2, $s0, $zero
 /* 0D2C */ lw     $gp, 0x30($sp)
@@ -1085,7 +1085,8 @@ glabel CFCloudBaby_getStateSize
 /* 0E94 */ jr     $ra
 /* 0E98 */ nop
 
-glabel CFCloudBaby_func_E9C
+# looks at the player or sidekick, eats the food, sends back state 4 when used with A
+glabel CFCloudBaby_seqCallback
 /* 0E9C */ lui    $gp, 0x0
 /* 0EA0 */ ori    $gp, $gp, 0x0
 /* 0EA4 */ nop
@@ -1360,8 +1361,9 @@ glabel CFCloudBaby_func_E9C
 /* 129C */ jr     $ra
 /* 12A0 */ addiu  $sp, $sp, 0x50
 
+# is it not on its way out yet?
 # export 7
-glabel CFCloudBaby_func_12A4
+glabel CFCloudBaby_isNotFlying
 /* 12A4 */ lw     $v1, 0xB8($a0)
 /* 12A8 */ lbu    $v0, 0x214($v1)
 /* 12AC */ andi   $t6, $v0, 0x1
@@ -1369,8 +1371,9 @@ glabel CFCloudBaby_func_12A4
 /* 12B4 */ jr     $ra
 /* 12B8 */ nop
 
+# sends it off if it is in state 6
 # export 8
-glabel CFCloudBaby_func_12BC
+glabel CFCloudBaby_release
 /* 12BC */ lw     $v1, 0xB8($a0)
 /* 12C0 */ addiu  $at, $zero, 0x6
 /* 12C4 */ addiu  $t7, $zero, 0x1
@@ -1385,7 +1388,8 @@ glabel CFCloudBaby_func_12BC
 /* 12E4 */ jr     $ra
 /* 12E8 */ nop
 
-glabel CFCloudBaby_func_12EC
+# turns to an object with head and body and the turning animation
+glabel CFCloudBaby_turnTo
 /* 12EC */ lui    $gp, 0x0
 /* 12F0 */ ori    $gp, $gp, 0x0
 /* 12F4 */ nop
@@ -1488,7 +1492,8 @@ glabel CFCloudBaby_func_12EC
 /* 145C */ jr     $ra
 /* 1460 */ nop
 
-glabel CFCloudBaby_func_1464
+# starts moving along a route
+glabel CFCloudBaby_startRoute
 /* 1464 */ lui    $gp, 0x0
 /* 1468 */ ori    $gp, $gp, 0x0
 /* 146C */ nop
@@ -1527,7 +1532,8 @@ glabel CFCloudBaby_func_1464
 /* 14E8 */ jr     $ra
 /* 14EC */ nop
 
-glabel CFCloudBaby_func_14F0
+# one step along the route; true at the end
+glabel CFCloudBaby_advanceRoute
 /* 14F0 */ lui    $gp, 0x0
 /* 14F4 */ ori    $gp, $gp, 0x0
 /* 14F8 */ nop
@@ -1577,7 +1583,8 @@ glabel CFCloudBaby_func_14F0
 /* 15A0 */ jr     $ra
 /* 15A4 */ addiu  $sp, $sp, 0x28
 
-glabel CFCloudBaby_func_15A8
+# moves straight to a point; true when there
+glabel CFCloudBaby_moveTo
 /* 15A8 */ lui    $gp, 0x0
 /* 15AC */ ori    $gp, $gp, 0x0
 /* 15B0 */ nop
@@ -1681,7 +1688,8 @@ glabel CFCloudBaby_func_15A8
 /* 1728 */ jr     $ra
 /* 172C */ nop
 
-glabel CFCloudBaby_func_1730
+# nearest route point of a kind and way
+glabel CFCloudBaby_findRoutePoint
 /* 1730 */ lui    $gp, 0x0
 /* 1734 */ ori    $gp, $gp, 0x0
 /* 1738 */ nop
@@ -1741,7 +1749,8 @@ glabel CFCloudBaby_func_1730
 /* 1804 */ jr     $ra
 /* 1808 */ nop
 
-glabel CFCloudBaby_func_180C
+# flies to the start of the route and along it, leans into turns; true at the end
+glabel CFCloudBaby_flyRoute
 /* 180C */ lui    $gp, 0x0
 /* 1810 */ ori    $gp, $gp, 0x0
 /* 1814 */ nop
@@ -1773,7 +1782,7 @@ glabel CFCloudBaby_func_180C
 /* 1878 */ lw     $t9, GOT_text($gp)
 /* 187C */ or     $a0, $s0, $zero
 /* 1880 */ or     $a1, $zero, $zero
-/* 1884 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_1B88)
+/* 1884 */ addiu  $t9, $t9, %lo(CFCloudBaby_flyCurve)
 /* 1888 */ addiu  $a2, $v0, 0x4
 /* 188C */ addiu  $a3, $v0, 0x34
 /* 1890 */ swc1   $f12, 0x10($sp)
@@ -1785,7 +1794,7 @@ glabel CFCloudBaby_func_180C
 /* 18A8 */ lw     $t9, GOT_text($gp)
 /* 18AC */ lui    $at, 0x4348
 /* 18B0 */ mtc1   $at, $f8
-/* 18B4 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_1464)
+/* 18B4 */ addiu  $t9, $t9, %lo(CFCloudBaby_startRoute)
 /* 18B8 */ or     $a0, $s0, $zero
 /* 18BC */ lw     $a1, 0x4C($sp)
 /* 18C0 */ or     $a2, $zero, $zero
@@ -1802,7 +1811,7 @@ glabel CFCloudBaby_func_180C
 /* 18E8 */ lw     $t9, GOT_text($gp)
 /* 18EC */ mfc1   $a2, $f12
 /* 18F0 */ or     $a0, $s0, $zero
-/* 18F4 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_14F0)
+/* 18F4 */ addiu  $t9, $t9, %lo(CFCloudBaby_advanceRoute)
 /* 18F8 */ lw     $a1, 0x4C($sp)
 /* 18FC */ jalr   $t9
 /* 1900 */ swc1   $f14, 0x38($sp)
@@ -1981,7 +1990,8 @@ glabel CFCloudBaby_func_180C
 /* 1B80 */ jr     $ra
 /* 1B84 */ nop
 
-glabel CFCloudBaby_func_1B88
+# starts or follows a curve from its place to a route point; true at the end
+glabel CFCloudBaby_flyCurve
 /* 1B88 */ lui    $gp, 0x0
 /* 1B8C */ ori    $gp, $gp, 0x0
 /* 1B90 */ nop
@@ -2034,7 +2044,7 @@ glabel CFCloudBaby_func_1B88
 /* 1C4C */ lw     $t9, GOT_text($gp)
 /* 1C50 */ lw     $a1, 0x38($sp)
 /* 1C54 */ or     $a0, $s0, $zero
-/* 1C58 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_1DB0)
+/* 1C58 */ addiu  $t9, $t9, %lo(CFCloudBaby_measureCurve)
 /* 1C5C */ jalr   $t9
 /* 1C60 */ addiu  $a2, $s0, 0xC
 /* 1C64 */ lw     $gp, 0x28($sp)
@@ -2125,7 +2135,8 @@ glabel CFCloudBaby_func_1B88
 /* 1DA8 */ jr     $ra
 /* 1DAC */ addiu  $sp, $sp, 0x58
 
-glabel CFCloudBaby_func_1DB0
+# length of the curve by adding up short pieces
+glabel CFCloudBaby_measureCurve
 /* 1DB0 */ lui    $gp, 0x0
 /* 1DB4 */ ori    $gp, $gp, 0x0
 /* 1DB8 */ nop
@@ -2253,7 +2264,8 @@ glabel CFCloudBaby_func_1DB0
 /* 1F98 */ jr     $ra
 /* 1F9C */ addiu  $sp, $sp, 0xB8
 
-glabel CFCloudBaby_func_1FA0
+# sets up the curve to the nearest route point
+glabel CFCloudBaby_startFlight
 /* 1FA0 */ lui    $gp, 0x0
 /* 1FA4 */ ori    $gp, $gp, 0x0
 /* 1FA8 */ nop
@@ -2277,7 +2289,7 @@ glabel CFCloudBaby_func_1FA0
 /* 1FF0 */ lw     $t9, GOT_text($gp)
 /* 1FF4 */ or     $a0, $s0, $zero
 /* 1FF8 */ or     $a1, $zero, $zero
-/* 1FFC */ addiu  $t9, $t9, %lo(CFCloudBaby_func_1730)
+/* 1FFC */ addiu  $t9, $t9, %lo(CFCloudBaby_findRoutePoint)
 /* 2000 */ or     $a3, $zero, $zero
 /* 2004 */ jalr   $t9
 /* 2008 */ addiu  $a2, $a2, 0x10
@@ -2287,7 +2299,7 @@ glabel CFCloudBaby_func_1FA0
 /* 2018 */ lw     $t9, GOT_text($gp)
 /* 201C */ or     $a0, $s0, $zero
 /* 2020 */ or     $a1, $v0, $zero
-/* 2024 */ addiu  $t9, $t9, %lo(CFCloudBaby_func_1B88)
+/* 2024 */ addiu  $t9, $t9, %lo(CFCloudBaby_flyCurve)
 /* 2028 */ lw     $a2, 0x2C($sp)
 /* 202C */ addiu  $a3, $a3, 0x34
 /* 2030 */ jalr   $t9
@@ -2299,7 +2311,8 @@ glabel CFCloudBaby_func_1FA0
 /* 2048 */ jr     $ra
 /* 204C */ nop
 
-glabel CFCloudBaby_func_2050
+# sidekick is busy (its export 24): remembers the state and goes to state 5
+glabel CFCloudBaby_checkSidekick
 /* 2050 */ lui    $gp, 0x0
 /* 2054 */ ori    $gp, $gp, 0x0
 /* 2058 */ nop

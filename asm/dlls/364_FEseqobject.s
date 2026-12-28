@@ -28,7 +28,7 @@ dll_gp_relocs
     .word FEseqobject_setup
     .word FEseqobject_control
     .word FEseqobject_print
-    .word FEseqobject_func_178
+    .word FEseqobject_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -57,7 +57,7 @@ glabel FEseqobject_setup
 /* 0038 */ lw     $t6, GOT_text($gp)
 /* 003C */ sh     $zero, 0x0($a0)
 /* 0040 */ addiu  $a1, $zero, 0xA
-/* 0044 */ addiu  $t6, $t6, %lo(FEseqobject_func_178)
+/* 0044 */ addiu  $t6, $t6, %lo(FEseqobject_seqCallback)
 /* 0048 */ sw     $t6, 0xBC($a0)
 /* 004C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0050 */ jalr   $t9
@@ -155,7 +155,8 @@ glabel FEseqobject_getStateSize
 /* 0170 */ jr     $ra
 /* 0174 */ nop
 
-glabel FEseqobject_func_178
+# sets bit 0x75, particles, and passes messages on to the SB_ShipHead
+glabel FEseqobject_seqCallback
 /* 0178 */ lui    $gp, 0x0
 /* 017C */ ori    $gp, $gp, 0x0
 /* 0180 */ nop

@@ -37,7 +37,7 @@ dll_gp_relocs
     .word WispBaddie_setup
     .word WispBaddie_control
     .word WispBaddie_free
-    .word WispBaddie_func_854
+    .word WispBaddie_move
 dll_data_relocs
 dll_got_end
 
@@ -521,7 +521,7 @@ glabel WispBaddie_control
 /* 070C */ lw     $t9, GOT_text($gp)
 /* 0710 */ or     $a0, $s1, $zero
 /* 0714 */ or     $a1, $s0, $zero
-/* 0718 */ addiu  $t9, $t9, %lo(WispBaddie_func_854)
+/* 0718 */ addiu  $t9, $t9, %lo(WispBaddie_move)
 /* 071C */ jalr   $t9
 /* 0720 */ nop
 /* 0724 */ lw     $gp, 0x30($sp)
@@ -619,7 +619,8 @@ glabel WispBaddie_getStateSize
 /* 084C */ jr     $ra
 /* 0850 */ nop
 
-glabel WispBaddie_func_854
+# follows its curve at a pulsing speed or flies to the player, up and down by 40; speed limit 2.1
+glabel WispBaddie_move
 /* 0854 */ lui    $gp, 0x0
 /* 0858 */ ori    $gp, $gp, 0x0
 /* 085C */ nop

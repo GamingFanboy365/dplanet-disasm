@@ -12,8 +12,8 @@ dll_export WallCrawler_print  # 3
 dll_export WallCrawler_free  # 4
 dll_export WallCrawler_getModelFlags  # 5
 dll_export WallCrawler_getStateSize  # 6
-dll_export WallCrawler_func_4AC  # 7
-dll_export WallCrawler_func_4BC  # 8
+dll_export WallCrawler_getMoveState  # 7
+dll_export WallCrawler_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -38,31 +38,32 @@ got_import objSendMessage, 0x54
 got_import bcopy, 0x58
 got_import voxPathUpdate, 0x5C
 dll_gp_relocs
-    .word WallCrawler_func_0
+    .word WallCrawler_initStates
     .word WallCrawler_ctor
     .word WallCrawler_setup
     .word WallCrawler_control
     .word WallCrawler_update
     .word WallCrawler_print
     .word WallCrawler_free
-    .word WallCrawler_func_4CC
-    .word WallCrawler_func_768
-    .word WallCrawler_func_964
-    .word WallCrawler_func_AFC
-    .word WallCrawler_func_C44
-    .word WallCrawler_func_CC4
-    .word WallCrawler_func_D94
-    .word WallCrawler_func_DD4
-    .word WallCrawler_func_EB0
-    .word WallCrawler_func_FA8
-    .word WallCrawler_func_1010
-    .word WallCrawler_func_10F4
+    .word WallCrawler_seqCallback
+    .word WallCrawler_updateCommon
+    .word WallCrawler_updateFight
+    .word WallCrawler_followCurve
+    .word WallCrawler_moveStateStand
+    .word WallCrawler_moveStateCrawl
+    .word WallCrawler_moveStateStop
+    .word WallCrawler_moveStateFadeOut
+    .word WallCrawler_stateDie
+    .word WallCrawler_stateDead
+    .word WallCrawler_statePounce
+    .word WallCrawler_stateChase
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel WallCrawler_func_0
+# fills the tables of 4 move states and 6 logic states
+glabel WallCrawler_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -80,16 +81,16 @@ glabel WallCrawler_func_0
 /* 0038 */ lw     $t3, GOT_text($gp)
 /* 003C */ lw     $t4, GOT_text($gp)
 /* 0040 */ lw     $t5, GOT_text($gp)
-/* 0044 */ addiu  $t6, $t6, %lo(WallCrawler_func_C44)
-/* 0048 */ addiu  $t7, $t7, %lo(WallCrawler_func_CC4)
-/* 004C */ addiu  $t8, $t8, %lo(WallCrawler_func_D94)
-/* 0050 */ addiu  $t9, $t9, %lo(WallCrawler_func_DD4)
-/* 0054 */ addiu  $t0, $t0, %lo(WallCrawler_func_E70)
-/* 0058 */ addiu  $t1, $t1, %lo(WallCrawler_func_E88)
-/* 005C */ addiu  $t2, $t2, %lo(WallCrawler_func_EB0)
-/* 0060 */ addiu  $t3, $t3, %lo(WallCrawler_func_FA8)
-/* 0064 */ addiu  $t4, $t4, %lo(WallCrawler_func_1010)
-/* 0068 */ addiu  $t5, $t5, %lo(WallCrawler_func_10F4)
+/* 0044 */ addiu  $t6, $t6, %lo(WallCrawler_moveStateStand)
+/* 0048 */ addiu  $t7, $t7, %lo(WallCrawler_moveStateCrawl)
+/* 004C */ addiu  $t8, $t8, %lo(WallCrawler_moveStateStop)
+/* 0050 */ addiu  $t9, $t9, %lo(WallCrawler_moveStateFadeOut)
+/* 0054 */ addiu  $t0, $t0, %lo(WallCrawler_stateStart)
+/* 0058 */ addiu  $t1, $t1, %lo(WallCrawler_stateHurt)
+/* 005C */ addiu  $t2, $t2, %lo(WallCrawler_stateDie)
+/* 0060 */ addiu  $t3, $t3, %lo(WallCrawler_stateDead)
+/* 0064 */ addiu  $t4, $t4, %lo(WallCrawler_statePounce)
+/* 0068 */ addiu  $t5, $t5, %lo(WallCrawler_stateChase)
 /* 006C */ sw     $t6, 0x0($v0)
 /* 0070 */ sw     $t7, 0x4($v0)
 /* 0074 */ sw     $t8, 0x8($v0)
@@ -112,7 +113,7 @@ glabel WallCrawler_ctor
 /* 00B0 */ sw     $gp, 0x18($sp)
 /* 00B4 */ sw     $a0, 0x20($sp)
 /* 00B8 */ lw     $t9, GOT_text($gp)
-/* 00BC */ addiu  $t9, $t9, %lo(WallCrawler_func_0)
+/* 00BC */ addiu  $t9, $t9, %lo(WallCrawler_initStates)
 /* 00C0 */ jalr   $t9
 /* 00C4 */ nop
 /* 00C8 */ lw     $gp, 0x18($sp)
@@ -176,7 +177,7 @@ glabel WallCrawler_setup
 /* 0194 */ lw     $t8, GOT_text($gp)
 /* 0198 */ lw     $t0, GOT_gDLL_objfsa($gp)
 /* 019C */ or     $a2, $zero, $zero
-/* 01A0 */ addiu  $t8, $t8, %lo(WallCrawler_func_4CC)
+/* 01A0 */ addiu  $t8, $t8, %lo(WallCrawler_seqCallback)
 /* 01A4 */ sw     $t8, 0xBC($a0)
 /* 01A8 */ lw     $t0, 0x0($t0)
 /* 01AC */ lw     $t1, 0x0($t0)
@@ -266,7 +267,7 @@ glabel WallCrawler_control
 /* 02E4 */ lw     $t9, GOT_text($gp)
 /* 02E8 */ or     $a0, $s1, $zero
 /* 02EC */ or     $a1, $s0, $zero
-/* 02F0 */ addiu  $t9, $t9, %lo(WallCrawler_func_768)
+/* 02F0 */ addiu  $t9, $t9, %lo(WallCrawler_updateCommon)
 /* 02F4 */ jalr   $t9
 /* 02F8 */ or     $a2, $s0, $zero
 /* 02FC */ lw     $gp, 0x38($sp)
@@ -274,7 +275,7 @@ glabel WallCrawler_control
 /* 0304 */ or     $a1, $s0, $zero
 /* 0308 */ lw     $t9, GOT_text($gp)
 /* 030C */ or     $a2, $s0, $zero
-/* 0310 */ addiu  $t9, $t9, %lo(WallCrawler_func_AFC)
+/* 0310 */ addiu  $t9, $t9, %lo(WallCrawler_followCurve)
 /* 0314 */ jalr   $t9
 /* 0318 */ nop
 /* 031C */ lw     $gp, 0x38($sp)
@@ -397,21 +398,24 @@ glabel WallCrawler_getStateSize
 /* 04A4 */ jr     $ra
 /* 04A8 */ nop
 
+# returns the number of the move state
 # export 7
-glabel WallCrawler_func_4AC
+glabel WallCrawler_getMoveState
 /* 04AC */ lw     $v1, 0xB8($a0)
 /* 04B0 */ lh     $v0, 0x26C($v1)
 /* 04B4 */ jr     $ra
 /* 04B8 */ nop
 
+# does nothing; orders from outside go here in other enemies
 # export 8
-glabel WallCrawler_func_4BC
+glabel WallCrawler_emptyExport8
 /* 04BC */ sw     $a0, 0x0($sp)
 /* 04C0 */ sw     $a1, 0x4($sp)
 /* 04C4 */ jr     $ra
 /* 04C8 */ nop
 
-glabel WallCrawler_func_4CC
+# at 0xBC of the object: runs in sequences, crawls, fights or walks to its place
+glabel WallCrawler_seqCallback
 /* 04CC */ lui    $gp, 0x0
 /* 04D0 */ ori    $gp, $gp, 0x0
 /* 04D4 */ nop
@@ -454,7 +458,7 @@ glabel WallCrawler_func_4CC
 /* 0560 */ lw     $t9, GOT_text($gp)
 /* 0564 */ or     $a0, $s1, $zero
 /* 0568 */ or     $a1, $s0, $zero
-/* 056C */ addiu  $t9, $t9, %lo(WallCrawler_func_768)
+/* 056C */ addiu  $t9, $t9, %lo(WallCrawler_updateCommon)
 /* 0570 */ jalr   $t9
 /* 0574 */ or     $a2, $s0, $zero
 /* 0578 */ lh     $a0, 0x3A0($s0)
@@ -493,7 +497,7 @@ glabel WallCrawler_func_4CC
 /* 05F4 */ lw     $t9, GOT_text($gp)
 /* 05F8 */ sh     $zero, 0x7A($a1)
 /* 05FC */ or     $a0, $s1, $zero
-/* 0600 */ addiu  $t9, $t9, %lo(WallCrawler_func_964)
+/* 0600 */ addiu  $t9, $t9, %lo(WallCrawler_updateFight)
 /* 0604 */ or     $a2, $s0, $zero
 /* 0608 */ jalr   $t9
 /* 060C */ or     $a3, $s0, $zero
@@ -564,7 +568,7 @@ glabel WallCrawler_func_4CC
 /* 0700 */ or     $a1, $s0, $zero
 /* 0704 */ sh     $t7, 0x7A($v0)
 /* 0708 */ lh     $t8, 0x7A($v0)
-/* 070C */ addiu  $t9, $t9, %lo(WallCrawler_func_AFC)
+/* 070C */ addiu  $t9, $t9, %lo(WallCrawler_followCurve)
 /* 0710 */ or     $a2, $s0, $zero
 /* 0714 */ andi   $t0, $t8, 0xFFBF
 /* 0718 */ jalr   $t9
@@ -592,7 +596,8 @@ glabel WallCrawler_func_4CC
 /* 0760 */ jr     $ra
 /* 0764 */ addiu  $sp, $sp, 0x38
 
-glabel WallCrawler_func_768
+# every frame: distance, blinking, music, messages, hits; a hit makes the player its target
+glabel WallCrawler_updateCommon
 /* 0768 */ lui    $gp, 0x0
 /* 076C */ ori    $gp, $gp, 0x0
 /* 0770 */ nop
@@ -725,7 +730,8 @@ glabel WallCrawler_func_768
 /* 095C */ jr     $ra
 /* 0960 */ addiu  $sp, $sp, 0x58
 
-glabel WallCrawler_func_964
+# drops a lost target, runs the state machines; called from sequences only
+glabel WallCrawler_updateFight
 /* 0964 */ lui    $gp, 0x0
 /* 0968 */ ori    $gp, $gp, 0x0
 /* 096C */ nop
@@ -832,7 +838,8 @@ glabel WallCrawler_func_964
 /* 0AF4 */ jr     $ra
 /* 0AF8 */ addiu  $sp, $sp, 0x38
 
-glabel WallCrawler_func_AFC
+# moves along its curve at speed 0.1 with all three angles from the curve's direction
+glabel WallCrawler_followCurve
 /* 0AFC */ lui    $gp, 0x0
 /* 0B00 */ ori    $gp, $gp, 0x0
 /* 0B04 */ nop
@@ -919,7 +926,8 @@ glabel WallCrawler_func_AFC
 /* 0C3C */ jr     $ra
 /* 0C40 */ addiu  $sp, $sp, 0x28
 
-glabel WallCrawler_func_C44
+# move state 0: no speed, leans with the ground, turns to the enemy
+glabel WallCrawler_moveStateStand
 /* 0C44 */ lui    $gp, 0x0
 /* 0C48 */ ori    $gp, $gp, 0x0
 /* 0C4C */ nop
@@ -953,7 +961,8 @@ glabel WallCrawler_func_C44
 /* 0CBC */ jr     $ra
 /* 0CC0 */ nop
 
-glabel WallCrawler_func_CC4
+# move state 1: animation 0, turn and speed from the stick, leans with the ground
+glabel WallCrawler_moveStateCrawl
 /* 0CC4 */ lui    $gp, 0x0
 /* 0CC8 */ ori    $gp, $gp, 0x0
 /* 0CCC */ nop
@@ -1008,7 +1017,8 @@ glabel WallCrawler_func_CC4
 /* 0D8C */ jr     $ra
 /* 0D90 */ addiu  $sp, $sp, 0x30
 
-glabel WallCrawler_func_D94
+# move state 2: no speed, leans with the ground
+glabel WallCrawler_moveStateStop
 /* 0D94 */ lui    $gp, 0x0
 /* 0D98 */ ori    $gp, $gp, 0x0
 /* 0D9C */ nop
@@ -1026,7 +1036,8 @@ glabel WallCrawler_func_D94
 /* 0DCC */ jr     $ra
 /* 0DD0 */ nop
 
-glabel WallCrawler_func_DD4
+# move state 3: lowers its visibility to 0, then sets its game bits
+glabel WallCrawler_moveStateFadeOut
 /* 0DD4 */ lui    $gp, 0x0
 /* 0DD8 */ ori    $gp, $gp, 0x0
 /* 0DDC */ nop
@@ -1070,7 +1081,8 @@ glabel WallCrawler_func_DD4
 /* 0E68 */ jr     $ra
 /* 0E6C */ nop
 
-glabel WallCrawler_func_E70
+# state 0: goes to state 5 at once
+glabel WallCrawler_stateStart
 /* 0E70 */ sw     $a0, 0x0($sp)
 /* 0E74 */ sw     $a1, 0x4($sp)
 /* 0E78 */ sw     $a2, 0x8($sp)
@@ -1078,7 +1090,8 @@ glabel WallCrawler_func_E70
 /* 0E80 */ jr     $ra
 /* 0E84 */ nop
 
-glabel WallCrawler_func_E88
+# state 1: no life left: state 2, else state 5
+glabel WallCrawler_stateHurt
 /* 0E88 */ sw     $a0, 0x0($sp)
 /* 0E8C */ sw     $a2, 0x8($sp)
 /* 0E90 */ lb     $t6, 0x348($a1)
@@ -1091,7 +1104,8 @@ glabel WallCrawler_func_E88
 /* 0EA8 */ jr     $ra
 /* 0EAC */ nop
 
-glabel WallCrawler_func_EB0
+# state 2: starts fading out, tells the player, then state 3
+glabel WallCrawler_stateDie
 /* 0EB0 */ lui    $gp, 0x0
 /* 0EB4 */ ori    $gp, $gp, 0x0
 /* 0EB8 */ nop
@@ -1158,7 +1172,8 @@ glabel WallCrawler_func_EB0
 /* 0FA0 */ jr     $ra
 /* 0FA4 */ nop
 
-glabel WallCrawler_func_FA8
+# state 3: drops the item once, does nothing more
+glabel WallCrawler_stateDead
 /* 0FA8 */ lui    $gp, 0x0
 /* 0FAC */ ori    $gp, $gp, 0x0
 /* 0FB0 */ nop
@@ -1187,7 +1202,8 @@ glabel WallCrawler_func_FA8
 /* 1008 */ jr     $ra
 /* 100C */ nop
 
-glabel WallCrawler_func_1010
+# state 4: speed 5 up and forward from within 50 of the enemy, dying away; then state 5
+glabel WallCrawler_statePounce
 /* 1010 */ lui    $gp, 0x0
 /* 1014 */ ori    $gp, $gp, 0x0
 /* 1018 */ nop
@@ -1249,7 +1265,8 @@ glabel WallCrawler_func_1010
 /* 10EC */ jr     $ra
 /* 10F0 */ nop
 
-glabel WallCrawler_func_10F4
+# state 5: follows the enemy by a voxel path; within 50 state 4
+glabel WallCrawler_stateChase
 /* 10F4 */ lui    $gp, 0x0
 /* 10F8 */ ori    $gp, $gp, 0x0
 /* 10FC */ nop

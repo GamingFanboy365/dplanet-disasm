@@ -12,7 +12,7 @@ dll_export Chuka_print  # 3
 dll_export Chuka_free  # 4
 dll_export Chuka_getModelFlags  # 5
 dll_export Chuka_getStateSize  # 6
-dll_export Chuka_func_704  # 7
+dll_export Chuka_receiveOrder  # 7
 dll_header_end
 
 dll_got
@@ -35,9 +35,9 @@ dll_gp_relocs
     .word Chuka_setup
     .word Chuka_control
     .word Chuka_print
-    .word Chuka_func_704
-    .word Chuka_func_778
-    .word Chuka_func_8A4
+    .word Chuka_receiveOrder
+    .word Chuka_throwIceBall
+    .word Chuka_vanish
 dll_data_relocs
 dll_got_end
 
@@ -87,7 +87,7 @@ glabel Chuka_setup
 /* 008C */ lw     $t9, GOT_text($gp)
 /* 0090 */ or     $a0, $a3, $zero
 /* 0094 */ or     $a1, $a2, $zero
-/* 0098 */ addiu  $t9, $t9, %lo(Chuka_func_8A4)
+/* 0098 */ addiu  $t9, $t9, %lo(Chuka_vanish)
 /* 009C */ jalr   $t9
 /* 00A0 */ nop
 /* 00A4 */ b      .L108
@@ -359,7 +359,7 @@ glabel Chuka_control
 /* 0484 */ lw     $gp, 0x30($sp)
 /* 0488 */ or     $a0, $s1, $zero
 /* 048C */ lw     $t9, GOT_text($gp)
-/* 0490 */ addiu  $t9, $t9, %lo(Chuka_func_778)
+/* 0490 */ addiu  $t9, $t9, %lo(Chuka_throwIceBall)
 /* 0494 */ jalr   $t9
 /* 0498 */ nop
 /* 049C */ b      .L570
@@ -440,7 +440,7 @@ glabel Chuka_control
 /* 05B4 */ lw     $t9, GOT_text($gp)
 /* 05B8 */ or     $a0, $s1, $zero
 /* 05BC */ or     $a1, $s0, $zero
-/* 05C0 */ addiu  $t9, $t9, %lo(Chuka_func_8A4)
+/* 05C0 */ addiu  $t9, $t9, %lo(Chuka_vanish)
 /* 05C4 */ jalr   $t9
 /* 05C8 */ nop
 /* 05CC */ lw     $gp, 0x30($sp)
@@ -540,8 +540,9 @@ glabel Chuka_getStateSize
 /* 06FC */ jr     $ra
 /* 0700 */ nop
 
+# order 0x80 from its projectile that hit: plays sound 0x492
 # export 7
-glabel Chuka_func_704
+glabel Chuka_receiveOrder
 /* 0704 */ lui    $gp, 0x0
 /* 0708 */ ori    $gp, $gp, 0x0
 /* 070C */ nop
@@ -573,7 +574,8 @@ glabel Chuka_func_704
 /* 0770 */ jr     $ra
 /* 0774 */ nop
 
-glabel Chuka_func_778
+# creates object 0x2CB with a speed that reaches the player in 42 ticks
+glabel Chuka_throwIceBall
 /* 0778 */ lui    $gp, 0x0
 /* 077C */ ori    $gp, $gp, 0x0
 /* 0780 */ nop
@@ -652,7 +654,8 @@ glabel Chuka_func_778
 /* 089C */ jr     $ra
 /* 08A0 */ nop
 
-glabel Chuka_func_8A4
+# switches hits off, hides the object and sets flag 2, with which control does nothing
+glabel Chuka_vanish
 /* 08A4 */ lui    $gp, 0x0
 /* 08A8 */ ori    $gp, $gp, 0x0
 /* 08AC */ nop

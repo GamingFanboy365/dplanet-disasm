@@ -36,7 +36,7 @@ dll_gp_relocs
     .word InfoPoint_control
     .word InfoPoint_print
     .word InfoPoint_free
-    .word InfoPoint_func_520
+    .word InfoPoint_pulseTexture
 dll_data_relocs
 dll_got_end
 
@@ -79,7 +79,7 @@ glabel InfoPoint_setup
 /* 0070 */ lw     $t6, GOT_text($gp)
 /* 0074 */ lw     $t7, GOT_data($gp)
 /* 0078 */ lw     $t9, GOT_gDLL_gametext($gp)
-/* 007C */ addiu  $t6, $t6, %lo(InfoPoint_func_4A8)
+/* 007C */ addiu  $t6, $t6, %lo(InfoPoint_seqCallback)
 /* 0080 */ sw     $t6, 0xBC($s1)
 /* 0084 */ addiu  $t7, $t7, %lo(data_0)
 /* 0088 */ sw     $t7, 0x8($s0)
@@ -209,7 +209,7 @@ glabel InfoPoint_print
 /* 0248 */ lw     $t9, GOT_text($gp)
 /* 024C */ or     $a0, $s1, $zero
 /* 0250 */ addiu  $a1, $zero, 0x1
-/* 0254 */ addiu  $t9, $t9, %lo(InfoPoint_func_520)
+/* 0254 */ addiu  $t9, $t9, %lo(InfoPoint_pulseTexture)
 /* 0258 */ jalr   $t9
 /* 025C */ addiu  $a2, $s4, 0x18
 /* 0260 */ lh     $v0, 0x16($s4)
@@ -373,7 +373,8 @@ glabel InfoPoint_getStateSize
 /* 04A0 */ jr     $ra
 /* 04A4 */ nop
 
-glabel InfoPoint_func_4A8
+# sequence events 1 and 2 show and hide the text
+glabel InfoPoint_seqCallback
 /* 04A8 */ sw     $a1, 0x4($sp)
 /* 04AC */ sw     $a3, 0xC($sp)
 /* 04B0 */ lbu    $a1, 0x98($a2)
@@ -410,7 +411,8 @@ glabel InfoPoint_func_4A8
 /* 0518 */ jr     $ra
 /* 051C */ nop
 
-glabel InfoPoint_func_520
+# moves the frame of a texture up and down between 0 and 0x100; debug print "Anim"
+glabel InfoPoint_pulseTexture
 /* 0520 */ lui    $gp, 0x0
 /* 0524 */ ori    $gp, $gp, 0x0
 /* 0528 */ nop

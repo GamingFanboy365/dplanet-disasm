@@ -42,9 +42,9 @@ dll_gp_relocs
     .word CFPrisonUncle_setup
     .word CFPrisonUncle_control
     .word CFPrisonUncle_print
-    .word CFPrisonUncle_func_8F4
-    .word CFPrisonUncle_func_9F8
-    .word CFPrisonUncle_func_A3C
+    .word CFPrisonUncle_seqCallback
+    .word CFPrisonUncle_resetHead
+    .word CFPrisonUncle_turnHead
 dll_data_relocs
 dll_got_end
 
@@ -83,7 +83,7 @@ glabel CFPrisonUncle_setup
 /* 0060 */ lw     $t6, GOT_text($gp)
 /* 0064 */ lw     $v0, 0xB8($a2)
 /* 0068 */ addiu  $t8, $zero, 0x1D1
-/* 006C */ addiu  $t6, $t6, %lo(CFPrisonUncle_func_8F4)
+/* 006C */ addiu  $t6, $t6, %lo(CFPrisonUncle_seqCallback)
 /* 0070 */ sw     $t6, 0xBC($a2)
 /* 0074 */ sw     $t7, 0x4C($v0)
 /* 0078 */ sw     $t8, 0x50($v0)
@@ -194,7 +194,7 @@ glabel CFPrisonUncle_control
 /* 01FC */ or     $a0, $s1, $zero
 /* 0200 */ lw     $a1, 0x58($sp)
 /* 0204 */ lw     $t9, GOT_text($gp)
-/* 0208 */ addiu  $t9, $t9, %lo(CFPrisonUncle_func_A3C)
+/* 0208 */ addiu  $t9, $t9, %lo(CFPrisonUncle_turnHead)
 /* 020C */ jalr   $t9
 /* 0210 */ nop
 /* 0214 */ lw     $gp, 0x30($sp)
@@ -244,7 +244,7 @@ glabel CFPrisonUncle_control
 .L2BC:
 /* 02BC */ lw     $t9, GOT_text($gp)
 /* 02C0 */ or     $a0, $s1, $zero
-/* 02C4 */ addiu  $t9, $t9, %lo(CFPrisonUncle_func_9F8)
+/* 02C4 */ addiu  $t9, $t9, %lo(CFPrisonUncle_resetHead)
 /* 02C8 */ jalr   $t9
 /* 02CC */ nop
 /* 02D0 */ lw     $gp, 0x30($sp)
@@ -279,7 +279,7 @@ glabel CFPrisonUncle_control
 /* 0340 */ lw     $t9, GOT_text($gp)
 /* 0344 */ or     $a0, $s1, $zero
 /* 0348 */ lw     $a1, 0x58($sp)
-/* 034C */ addiu  $t9, $t9, %lo(CFPrisonUncle_func_A3C)
+/* 034C */ addiu  $t9, $t9, %lo(CFPrisonUncle_turnHead)
 /* 0350 */ jalr   $t9
 /* 0354 */ nop
 /* 0358 */ lw     $gp, 0x30($sp)
@@ -675,7 +675,8 @@ glabel CFPrisonUncle_getStateSize
 /* 08EC */ jr     $ra
 /* 08F0 */ nop
 
-glabel CFPrisonUncle_func_8F4
+# command 2 makes a BoneDust above it once
+glabel CFPrisonUncle_seqCallback
 /* 08F4 */ lui    $gp, 0x0
 /* 08F8 */ ori    $gp, $gp, 0x0
 /* 08FC */ nop
@@ -744,7 +745,8 @@ glabel CFPrisonUncle_func_8F4
 /* 09F0 */ jr     $ra
 /* 09F4 */ nop
 
-glabel CFPrisonUncle_func_9F8
+# sets the turn of its first joint to 0
+glabel CFPrisonUncle_resetHead
 /* 09F8 */ lui    $gp, 0x0
 /* 09FC */ ori    $gp, $gp, 0x0
 /* 0A00 */ nop
@@ -763,7 +765,8 @@ glabel CFPrisonUncle_func_9F8
 /* 0A34 */ jr     $ra
 /* 0A38 */ nop
 
-glabel CFPrisonUncle_func_A3C
+# turns the head to an object
+glabel CFPrisonUncle_turnHead
 /* 0A3C */ lui    $gp, 0x0
 /* 0A40 */ ori    $gp, $gp, 0x0
 /* 0A44 */ nop

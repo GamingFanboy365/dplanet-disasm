@@ -12,16 +12,16 @@ dll_export foodbagGeneral_print  # 3
 dll_export foodbagGeneral_free  # 4
 dll_export foodbagGeneral_getModelFlags  # 5
 dll_export foodbagGeneral_getStateSize  # 6
-dll_export foodbagGeneral_func_590  # 7
-dll_export foodbagGeneral_func_5B4  # 8
-dll_export foodbagGeneral_func_5FC  # 9
-dll_export foodbagGeneral_func_83C  # 10
-dll_export foodbagGeneral_func_708  # 11
-dll_export foodbagGeneral_func_7E0  # 12
-dll_export foodbagGeneral_func_650  # 13
-dll_export foodbagGeneral_func_A0C  # 14
-dll_export foodbagGeneral_func_A1C  # 15
-dll_export foodbagGeneral_func_A74  # 16
+dll_export foodbagGeneral_hasBag  # 7
+dll_export foodbagGeneral_findNearest  # 8
+dll_export foodbagGeneral_removeThrown  # 9
+dll_export foodbagGeneral_updateSize  # 10
+dll_export foodbagGeneral_addFood  # 11
+dll_export foodbagGeneral_takeFood  # 12
+dll_export foodbagGeneral_setEatAtOnce  # 13
+dll_export foodbagGeneral_getSize  # 14
+dll_export foodbagGeneral_countFood  # 15
+dll_export foodbagGeneral_getMessageNo  # 16
 dll_header_end
 
 dll_got
@@ -30,10 +30,10 @@ got_import dllLoad, 0x14
 got_import bitTableGet, 0x18
 got_import bitTableSet, 0x1C
 got_import gDLL_hud, 0x20
-got_func   foodbagGeneral_func_83C, 0x24
-got_func   foodbagGeneral_func_650, 0x28
-got_func   foodbagGeneral_func_7E0, 0x2C
-got_func   foodbagGeneral_func_708, 0x30
+got_func   foodbagGeneral_updateSize, 0x24
+got_func   foodbagGeneral_setEatAtOnce, 0x28
+got_func   foodbagGeneral_takeFood, 0x2C
+got_func   foodbagGeneral_addFood, 0x30
 got_import dllFree, 0x34
 got_import objGetPlayer, 0x38
 got_import gDLL_amsfx, 0x3C
@@ -41,14 +41,14 @@ dll_gp_relocs
     .word foodbagGeneral_setup
     .word foodbagGeneral_control
     .word foodbagGeneral_free
-    .word foodbagGeneral_func_5B4
-    .word foodbagGeneral_func_5FC
-    .word foodbagGeneral_func_650
-    .word foodbagGeneral_func_708
-    .word foodbagGeneral_func_7E0
-    .word foodbagGeneral_func_83C
-    .word foodbagGeneral_func_890
-    .word foodbagGeneral_func_A74
+    .word foodbagGeneral_findNearest
+    .word foodbagGeneral_removeThrown
+    .word foodbagGeneral_setEatAtOnce
+    .word foodbagGeneral_addFood
+    .word foodbagGeneral_takeFood
+    .word foodbagGeneral_updateSize
+    .word foodbagGeneral_eat
+    .word foodbagGeneral_getMessageNo
 dll_data_relocs
 dll_got_end
 
@@ -254,7 +254,7 @@ glabel foodbagGeneral_control
 /* 02D8 */ nop
 /* 02DC */ lw     $gp, 0x28($sp)
 /* 02E0 */ lw     $a0, 0x40($sp)
-/* 02E4 */ lw     $t9, GOT_foodbagGeneral_func_83C($gp)
+/* 02E4 */ lw     $t9, GOT_foodbagGeneral_updateSize($gp)
 /* 02E8 */ jalr   $t9
 /* 02EC */ nop
 /* 02F0 */ addiu  $at, $zero, -0x1
@@ -263,7 +263,7 @@ glabel foodbagGeneral_control
 /* 02FC */ addiu  $at, $zero, 0x383
 /* 0300 */ bnel   $s1, $at, .L328
 /* 0304 */ addiu  $at, $zero, 0x384
-/* 0308 */ lw     $t9, GOT_foodbagGeneral_func_650($gp)
+/* 0308 */ lw     $t9, GOT_foodbagGeneral_setEatAtOnce($gp)
 /* 030C */ lw     $a0, 0x40($sp)
 /* 0310 */ or     $a1, $zero, $zero
 /* 0314 */ jalr   $t9
@@ -274,7 +274,7 @@ glabel foodbagGeneral_control
 .L328:
 /* 0328 */ bne    $s1, $at, .L34C
 /* 032C */ nop
-/* 0330 */ lw     $t9, GOT_foodbagGeneral_func_650($gp)
+/* 0330 */ lw     $t9, GOT_foodbagGeneral_setEatAtOnce($gp)
 /* 0334 */ lw     $a0, 0x40($sp)
 /* 0338 */ addiu  $a1, $zero, 0x1
 /* 033C */ jalr   $t9
@@ -333,12 +333,12 @@ glabel foodbagGeneral_control
 /* 0404 */ lw     $t9, GOT_text($gp)
 /* 0408 */ or     $a0, $s2, $zero
 /* 040C */ or     $a1, $s0, $zero
-/* 0410 */ addiu  $t9, $t9, %lo(foodbagGeneral_func_890)
+/* 0410 */ addiu  $t9, $t9, %lo(foodbagGeneral_eat)
 /* 0414 */ jalr   $t9
 /* 0418 */ nop
 /* 041C */ beqz   $v0, .L4A0
 /* 0420 */ lw     $gp, 0x28($sp)
-/* 0424 */ lw     $t9, GOT_foodbagGeneral_func_7E0($gp)
+/* 0424 */ lw     $t9, GOT_foodbagGeneral_takeFood($gp)
 /* 0428 */ sll    $a1, $s1, 16
 /* 042C */ sra    $t0, $a1, 16
 /* 0430 */ or     $a1, $t0, $zero
@@ -358,7 +358,7 @@ glabel foodbagGeneral_control
 /* 0464 */ nop
 /* 0468 */ beqz   $v0, .L4A0
 /* 046C */ lw     $gp, 0x28($sp)
-/* 0470 */ lw     $t9, GOT_foodbagGeneral_func_7E0($gp)
+/* 0470 */ lw     $t9, GOT_foodbagGeneral_takeFood($gp)
 /* 0474 */ sll    $a1, $s1, 16
 /* 0478 */ sra    $t2, $a1, 16
 /* 047C */ or     $a1, $t2, $zero
@@ -384,7 +384,7 @@ glabel foodbagGeneral_control
 /* 04C0 */ lw     $gp, 0x28($sp)
 /* 04C4 */ beqz   $v0, .L4E4
 /* 04C8 */ andi   $a2, $v0, 0xFFFF
-/* 04CC */ lw     $t9, GOT_foodbagGeneral_func_708($gp)
+/* 04CC */ lw     $t9, GOT_foodbagGeneral_addFood($gp)
 /* 04D0 */ lw     $a0, 0x40($sp)
 /* 04D4 */ or     $a1, $a2, $zero
 /* 04D8 */ jalr   $t9
@@ -450,8 +450,9 @@ glabel foodbagGeneral_getStateSize
 /* 0588 */ jr     $ra
 /* 058C */ nop
 
+# has the player any food bag?
 # export 7
-glabel foodbagGeneral_func_590
+glabel foodbagGeneral_hasBag
 /* 0590 */ lw     $v0, 0xB8($a0)
 /* 0594 */ lhu    $t6, 0xA($v0)
 /* 0598 */ or     $v0, $zero, $zero
@@ -463,8 +464,9 @@ glabel foodbagGeneral_func_590
 /* 05AC */ jr     $ra
 /* 05B0 */ nop
 
+# passes on to foodbagFindNearest with its list of thrown food
 # export 8
-glabel foodbagGeneral_func_5B4
+glabel foodbagGeneral_findNearest
 /* 05B4 */ lui    $gp, 0x0
 /* 05B8 */ ori    $gp, $gp, 0x0
 /* 05BC */ nop
@@ -484,8 +486,9 @@ glabel foodbagGeneral_func_5B4
 /* 05F4 */ jr     $ra
 /* 05F8 */ nop
 
+# passes on to foodbagRemoveThrown
 # export 9
-glabel foodbagGeneral_func_5FC
+glabel foodbagGeneral_removeThrown
 /* 05FC */ lui    $gp, 0x0
 /* 0600 */ ori    $gp, $gp, 0x0
 /* 0604 */ nop
@@ -508,8 +511,9 @@ glabel foodbagGeneral_func_5FC
 /* 0648 */ jr     $ra
 /* 064C */ nop
 
+# switches the bits 0x383/0x384 (eat food at once or store it); returns the old mode
 # export 13
-glabel foodbagGeneral_func_650
+glabel foodbagGeneral_setEatAtOnce
 /* 0650 */ lui    $gp, 0x0
 /* 0654 */ ori    $gp, $gp, 0x0
 /* 0658 */ nop
@@ -559,8 +563,9 @@ glabel foodbagGeneral_func_650
 /* 0700 */ jr     $ra
 /* 0704 */ nop
 
+# eats it if wanted and hungry or if there is no bag or no room, else stores it
 # export 11
-glabel foodbagGeneral_func_708
+glabel foodbagGeneral_addFood
 /* 0708 */ lui    $gp, 0x0
 /* 070C */ ori    $gp, $gp, 0x0
 /* 0710 */ nop
@@ -589,7 +594,7 @@ glabel foodbagGeneral_func_708
 /* 0764 */ lw     $t9, GOT_text($gp)
 /* 0768 */ or     $a0, $s0, $zero
 /* 076C */ lw     $a1, 0x24($sp)
-/* 0770 */ addiu  $t9, $t9, %lo(foodbagGeneral_func_890)
+/* 0770 */ addiu  $t9, $t9, %lo(foodbagGeneral_eat)
 /* 0774 */ jalr   $t9
 /* 0778 */ nop
 /* 077C */ b      .L7CC
@@ -609,7 +614,7 @@ glabel foodbagGeneral_func_708
 /* 07B0 */ lw     $t9, GOT_text($gp)
 /* 07B4 */ or     $a0, $s0, $zero
 /* 07B8 */ lw     $a1, 0x24($sp)
-/* 07BC */ addiu  $t9, $t9, %lo(foodbagGeneral_func_890)
+/* 07BC */ addiu  $t9, $t9, %lo(foodbagGeneral_eat)
 /* 07C0 */ jalr   $t9
 /* 07C4 */ nop
 /* 07C8 */ lw     $gp, 0x18($sp)
@@ -620,8 +625,9 @@ glabel foodbagGeneral_func_708
 /* 07D8 */ jr     $ra
 /* 07DC */ nop
 
+# takes the food of a game bit out of the bag
 # export 12
-glabel foodbagGeneral_func_7E0
+glabel foodbagGeneral_takeFood
 /* 07E0 */ lui    $gp, 0x0
 /* 07E4 */ ori    $gp, $gp, 0x0
 /* 07E8 */ nop
@@ -646,8 +652,9 @@ glabel foodbagGeneral_func_7E0
 /* 0834 */ jr     $ra
 /* 0838 */ nop
 
+# asks for the size of the bags found
 # export 10
-glabel foodbagGeneral_func_83C
+glabel foodbagGeneral_updateSize
 /* 083C */ lui    $gp, 0x0
 /* 0840 */ ori    $gp, $gp, 0x0
 /* 0844 */ nop
@@ -670,7 +677,8 @@ glabel foodbagGeneral_func_83C
 /* 0888 */ jr     $ra
 /* 088C */ addiu  $sp, $sp, 0x28
 
-glabel foodbagGeneral_func_890
+# adds the life of a food to the player's, up to the maximum, with a sound
+glabel foodbagGeneral_eat
 /* 0890 */ lui    $gp, 0x0
 /* 0894 */ ori    $gp, $gp, 0x0
 /* 0898 */ nop
@@ -771,15 +779,17 @@ glabel foodbagGeneral_func_890
 /* 0A04 */ jr     $ra
 /* 0A08 */ nop
 
+# returns the number of places in the bag
 # export 14
-glabel foodbagGeneral_func_A0C
+glabel foodbagGeneral_getSize
 /* 0A0C */ lw     $v1, 0xB8($a0)
 /* 0A10 */ lhu    $v0, 0xA($v1)
 /* 0A14 */ jr     $ra
 /* 0A18 */ nop
 
+# number of places taken up to the first empty one
 # export 15
-glabel foodbagGeneral_func_A1C
+glabel foodbagGeneral_countFood
 /* 0A1C */ lw     $v0, 0xB8($a0)
 /* 0A20 */ or     $v1, $zero, $zero
 /* 0A24 */ lw     $a1, 0xC($v0)
@@ -806,8 +816,9 @@ glabel foodbagGeneral_func_A1C
 /* 0A6C */ jr     $ra
 /* 0A70 */ nop
 
+# number 0x444 to 0x447 for the bit of a food, from a table; same kind as the first-pick-up number
 # export 16
-glabel foodbagGeneral_func_A74
+glabel foodbagGeneral_getMessageNo
 /* 0A74 */ lui    $gp, 0x0
 /* 0A78 */ ori    $gp, $gp, 0x0
 /* 0A7C */ nop

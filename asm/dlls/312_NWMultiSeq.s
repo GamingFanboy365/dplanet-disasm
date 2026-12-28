@@ -26,7 +26,7 @@ dll_gp_relocs
     .word NWMultiSeq_control
     .word NWMultiSeq_print
     .word NWMultiSeq_free
-    .word NWMultiSeq_func_3FC
+    .word NWMultiSeq_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -61,7 +61,7 @@ glabel NWMultiSeq_setup
 /* 0050 */ lw     $t9, GOT_text($gp)
 /* 0054 */ lhu    $t0, 0xB0($a0)
 /* 0058 */ lbu    $t7, 0x38($t6)
-/* 005C */ addiu  $t9, $t9, %lo(NWMultiSeq_func_3FC)
+/* 005C */ addiu  $t9, $t9, %lo(NWMultiSeq_seqCallback)
 /* 0060 */ ori    $t1, $t0, 0x6000
 /* 0064 */ sll    $t8, $t7, 8
 /* 0068 */ sh     $t8, 0x0($a0)
@@ -328,7 +328,8 @@ glabel NWMultiSeq_getStateSize
 /* 03F4 */ jr     $ra
 /* 03F8 */ nop
 
-glabel NWMultiSeq_func_3FC
+# stops the running sequence as soon as the bit of the next one is set
+glabel NWMultiSeq_seqCallback
 /* 03FC */ lui    $gp, 0x0
 /* 0400 */ ori    $gp, $gp, 0x0
 /* 0404 */ nop

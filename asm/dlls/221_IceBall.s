@@ -36,9 +36,9 @@ dll_gp_relocs
     .word IceBall_control
     .word IceBall_print
     .word IceBall_free
-    .word IceBall_func_398
-    .word IceBall_func_620
-    .word IceBall_func_77C
+    .word IceBall_hitTarget
+    .word IceBall_hitGround
+    .word IceBall_objectExists
 dll_data_relocs
 dll_got_end
 
@@ -204,7 +204,7 @@ glabel IceBall_control
 .L248:
 /* 0248 */ lw     $t9, GOT_text($gp)
 /* 024C */ or     $a0, $s0, $zero
-/* 0250 */ addiu  $t9, $t9, %lo(IceBall_func_398)
+/* 0250 */ addiu  $t9, $t9, %lo(IceBall_hitTarget)
 /* 0254 */ jalr   $t9
 /* 0258 */ nop
 /* 025C */ lw     $v1, 0x54($s0)
@@ -222,7 +222,7 @@ glabel IceBall_control
 /* 0288 */ lw     $ra, 0x1C($sp)
 /* 028C */ lw     $t9, GOT_text($gp)
 /* 0290 */ or     $a0, $s0, $zero
-/* 0294 */ addiu  $t9, $t9, %lo(IceBall_func_620)
+/* 0294 */ addiu  $t9, $t9, %lo(IceBall_hitGround)
 /* 0298 */ jalr   $t9
 /* 029C */ nop
 /* 02A0 */ lw     $v1, 0x54($s0)
@@ -306,7 +306,8 @@ glabel IceBall_getStateSize
 /* 0390 */ jr     $ra
 /* 0394 */ nop
 
-glabel IceBall_func_398
+# hit the player or helper: shake, sound, splinters, order 0x80 to its owner if he still exists
+glabel IceBall_hitTarget
 /* 0398 */ lui    $gp, 0x0
 /* 039C */ ori    $gp, $gp, 0x0
 /* 03A0 */ nop
@@ -350,7 +351,7 @@ glabel IceBall_func_398
 /* 0438 */ beql   $a0, $zero, .L47C
 /* 043C */ or     $s0, $zero, $zero
 /* 0440 */ lw     $t9, GOT_text($gp)
-/* 0444 */ addiu  $t9, $t9, %lo(IceBall_func_77C)
+/* 0444 */ addiu  $t9, $t9, %lo(IceBall_objectExists)
 /* 0448 */ jalr   $t9
 /* 044C */ nop
 /* 0450 */ beqz   $v0, .L478
@@ -394,7 +395,7 @@ glabel IceBall_func_398
 /* 04D8 */ beql   $a0, $zero, .L51C
 /* 04DC */ or     $s0, $zero, $zero
 /* 04E0 */ lw     $t9, GOT_text($gp)
-/* 04E4 */ addiu  $t9, $t9, %lo(IceBall_func_77C)
+/* 04E4 */ addiu  $t9, $t9, %lo(IceBall_objectExists)
 /* 04E8 */ jalr   $t9
 /* 04EC */ nop
 /* 04F0 */ beqz   $v0, .L518
@@ -438,7 +439,7 @@ glabel IceBall_func_398
 /* 0578 */ beql   $a0, $zero, .L5C0
 /* 057C */ or     $s0, $zero, $zero
 /* 0580 */ lw     $t9, GOT_text($gp)
-/* 0584 */ addiu  $t9, $t9, %lo(IceBall_func_77C)
+/* 0584 */ addiu  $t9, $t9, %lo(IceBall_objectExists)
 /* 0588 */ jalr   $t9
 /* 058C */ nop
 /* 0590 */ beqz   $v0, .L5BC
@@ -482,7 +483,8 @@ glabel IceBall_func_398
 /* 0618 */ jr     $ra
 /* 061C */ addiu  $sp, $sp, 0x40
 
-glabel IceBall_func_620
+# hit the scenery: splinters, sound, shake
+glabel IceBall_hitGround
 /* 0620 */ lui    $gp, 0x0
 /* 0624 */ ori    $gp, $gp, 0x0
 /* 0628 */ nop
@@ -576,7 +578,8 @@ glabel IceBall_func_620
 /* 0774 */ jr     $ra
 /* 0778 */ addiu  $sp, $sp, 0x40
 
-glabel IceBall_func_77C
+# looks an object pointer up in the object list
+glabel IceBall_objectExists
 /* 077C */ lui    $gp, 0x0
 /* 0780 */ ori    $gp, $gp, 0x0
 /* 0784 */ nop

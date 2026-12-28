@@ -24,7 +24,7 @@ dll_gp_relocs
     .word CCnewseqobject_setup
     .word CCnewseqobject_control
     .word CCnewseqobject_free
-    .word CCnewseqobject_func_394
+    .word CCnewseqobject_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -55,7 +55,7 @@ glabel CCnewseqobject_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lw     $v1, 0xB8($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(CCnewseqobject_func_394)
+/* 004C */ addiu  $t8, $t8, %lo(CCnewseqobject_seqCallback)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ lh     $t9, 0x20($a1)
@@ -296,7 +296,8 @@ glabel CCnewseqobject_getStateSize
 /* 038C */ jr     $ra
 /* 0390 */ nop
 
-glabel CCnewseqobject_func_394
+# event 0 clears a bit, event 1 sets one; marks the sequence as played
+glabel CCnewseqobject_seqCallback
 /* 0394 */ lui    $gp, 0x0
 /* 0398 */ ori    $gp, $gp, 0x0
 /* 039C */ nop

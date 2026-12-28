@@ -12,9 +12,9 @@ dll_export LanternFireFly_print  # 3
 dll_export LanternFireFly_free  # 4
 dll_export LanternFireFly_getModelFlags  # 5
 dll_export LanternFireFly_getStateSize  # 6
-dll_export LanternFireFly_func_BE0  # 7
-dll_export LanternFireFly_func_C3C  # 8
-dll_export LanternFireFly_func_E54  # 9
+dll_export LanternFireFly_setTarget  # 7
+dll_export LanternFireFly_release  # 8
+dll_export LanternFireFly_setCentre  # 9
 dll_header_end
 
 dll_got
@@ -33,7 +33,7 @@ got_import gDLL_partfx, 0x3C
 got_import D_8008C950, 0x40
 got_import bitTableDecrement, 0x44
 got_import objDelete, 0x48
-got_func   LanternFireFly_func_E54, 0x4C
+got_func   LanternFireFly_setCentre, 0x4C
 got_import sinCosF_A, 0x50
 got_import gDLL_newlfx, 0x54
 got_import objDrawModel, 0x58
@@ -41,16 +41,16 @@ got_import objRemoveFromGroup, 0x5C
 got_import gDLL_expgfx, 0x60
 got_import vec3fRotate, 0x64
 got_import objSetCarrier, 0x68
-got_func   LanternFireFly_func_BE0, 0x6C
+got_func   LanternFireFly_setTarget, 0x6C
 got_import bitTableIncrement, 0x70
 dll_gp_relocs
     .word LanternFireFly_setup
     .word LanternFireFly_control
     .word LanternFireFly_print
     .word LanternFireFly_free
-    .word LanternFireFly_func_984
-    .word LanternFireFly_func_AB0
-    .word LanternFireFly_func_C3C
+    .word LanternFireFly_shiftPath
+    .word LanternFireFly_pickTarget
+    .word LanternFireFly_release
 dll_data_relocs
 dll_got_end
 
@@ -213,14 +213,14 @@ glabel LanternFireFly_control
 .L240:
 /* 0240 */ lw     $t9, GOT_text($gp)
 /* 0244 */ or     $a0, $s2, $zero
-/* 0248 */ addiu  $t9, $t9, %lo(LanternFireFly_func_AB0)
+/* 0248 */ addiu  $t9, $t9, %lo(LanternFireFly_pickTarget)
 /* 024C */ jalr   $t9
 /* 0250 */ nop
 /* 0254 */ lw     $gp, 0x30($sp)
 .L258:
 /* 0258 */ lw     $t9, GOT_text($gp)
 /* 025C */ or     $a0, $s2, $zero
-/* 0260 */ addiu  $t9, $t9, %lo(LanternFireFly_func_984)
+/* 0260 */ addiu  $t9, $t9, %lo(LanternFireFly_shiftPath)
 /* 0264 */ jalr   $t9
 /* 0268 */ nop
 /* 026C */ lw     $gp, 0x30($sp)
@@ -571,7 +571,7 @@ glabel LanternFireFly_control
 /* 0784 */ lui    $at, 0x4208
 /* 0788 */ mtc1   $at, $f10
 /* 078C */ lwc1   $f4, 0x1C($t1)
-/* 0790 */ lw     $t9, GOT_LanternFireFly_func_E54($gp)
+/* 0790 */ lw     $t9, GOT_LanternFireFly_setCentre($gp)
 /* 0794 */ or     $a0, $s2, $zero
 /* 0798 */ add.s  $f6, $f4, $f10
 /* 079C */ lw     $a1, 0x18($t1)
@@ -716,7 +716,8 @@ glabel LanternFireFly_getStateSize
 /* 097C */ jr     $ra
 /* 0980 */ nop
 
-glabel LanternFireFly_func_984
+# moves its spline points on by one, takes the new target and picks the speed
+glabel LanternFireFly_shiftPath
 /* 0984 */ lui    $gp, 0x0
 /* 0988 */ ori    $gp, $gp, 0x0
 /* 098C */ nop
@@ -795,7 +796,8 @@ glabel LanternFireFly_func_984
 /* 0AA8 */ jr     $ra
 /* 0AAC */ nop
 
-glabel LanternFireFly_func_AB0
+# random next point around its centre
+glabel LanternFireFly_pickTarget
 /* 0AB0 */ lui    $gp, 0x0
 /* 0AB4 */ ori    $gp, $gp, 0x0
 /* 0AB8 */ nop
@@ -875,8 +877,9 @@ glabel LanternFireFly_func_AB0
 /* 0BD8 */ jr     $ra
 /* 0BDC */ nop
 
+# sets a given world point as next target
 # export 7
-glabel LanternFireFly_func_BE0
+glabel LanternFireFly_setTarget
 /* 0BE0 */ lw     $v0, 0xB8($a0)
 /* 0BE4 */ lwc1   $f4, 0x0($a1)
 /* 0BE8 */ lwc1   $f10, 0x4($a1)
@@ -901,8 +904,9 @@ glabel LanternFireFly_func_BE0
 /* 0C34 */ jr     $ra
 /* 0C38 */ nop
 
+# lets it fly around the player: sound, life time, counts bit 0x698 up
 # export 8
-glabel LanternFireFly_func_C3C
+glabel LanternFireFly_release
 /* 0C3C */ lui    $gp, 0x0
 /* 0C40 */ ori    $gp, $gp, 0x0
 /* 0C44 */ nop
@@ -951,7 +955,7 @@ glabel LanternFireFly_func_C3C
 /* 0CF0 */ mtc1   $at, $f16
 /* 0CF4 */ add.s  $f8, $f4, $f6
 /* 0CF8 */ swc1   $f18, 0x40($sp)
-/* 0CFC */ lw     $t9, GOT_LanternFireFly_func_E54($gp)
+/* 0CFC */ lw     $t9, GOT_LanternFireFly_setCentre($gp)
 /* 0D00 */ or     $a0, $s0, $zero
 /* 0D04 */ swc1   $f8, 0x3C($sp)
 /* 0D08 */ lwc1   $f10, 0x1C($v0)
@@ -964,43 +968,43 @@ glabel LanternFireFly_func_C3C
 /* 0D24 */ lw     $gp, 0x30($sp)
 /* 0D28 */ or     $a0, $s0, $zero
 /* 0D2C */ addiu  $a1, $sp, 0x38
-/* 0D30 */ lw     $t9, GOT_LanternFireFly_func_BE0($gp)
+/* 0D30 */ lw     $t9, GOT_LanternFireFly_setTarget($gp)
 /* 0D34 */ jalr   $t9
 /* 0D38 */ nop
 /* 0D3C */ lw     $gp, 0x30($sp)
 /* 0D40 */ or     $a0, $s0, $zero
 /* 0D44 */ lw     $t9, GOT_text($gp)
-/* 0D48 */ addiu  $t9, $t9, %lo(LanternFireFly_func_984)
+/* 0D48 */ addiu  $t9, $t9, %lo(LanternFireFly_shiftPath)
 /* 0D4C */ jalr   $t9
 /* 0D50 */ nop
 /* 0D54 */ lw     $gp, 0x30($sp)
 /* 0D58 */ or     $a0, $s0, $zero
 /* 0D5C */ lw     $t9, GOT_text($gp)
-/* 0D60 */ addiu  $t9, $t9, %lo(LanternFireFly_func_984)
+/* 0D60 */ addiu  $t9, $t9, %lo(LanternFireFly_shiftPath)
 /* 0D64 */ jalr   $t9
 /* 0D68 */ nop
 /* 0D6C */ lw     $gp, 0x30($sp)
 /* 0D70 */ or     $a0, $s0, $zero
 /* 0D74 */ lw     $t9, GOT_text($gp)
-/* 0D78 */ addiu  $t9, $t9, %lo(LanternFireFly_func_984)
+/* 0D78 */ addiu  $t9, $t9, %lo(LanternFireFly_shiftPath)
 /* 0D7C */ jalr   $t9
 /* 0D80 */ nop
 /* 0D84 */ lw     $gp, 0x30($sp)
 /* 0D88 */ or     $a0, $s0, $zero
 /* 0D8C */ lw     $t9, GOT_text($gp)
-/* 0D90 */ addiu  $t9, $t9, %lo(LanternFireFly_func_984)
+/* 0D90 */ addiu  $t9, $t9, %lo(LanternFireFly_shiftPath)
 /* 0D94 */ jalr   $t9
 /* 0D98 */ nop
 /* 0D9C */ lw     $gp, 0x30($sp)
 /* 0DA0 */ or     $a0, $s0, $zero
 /* 0DA4 */ lw     $t9, GOT_text($gp)
-/* 0DA8 */ addiu  $t9, $t9, %lo(LanternFireFly_func_984)
+/* 0DA8 */ addiu  $t9, $t9, %lo(LanternFireFly_shiftPath)
 /* 0DAC */ jalr   $t9
 /* 0DB0 */ nop
 /* 0DB4 */ lw     $gp, 0x30($sp)
 /* 0DB8 */ or     $a0, $s0, $zero
 /* 0DBC */ lw     $t9, GOT_text($gp)
-/* 0DC0 */ addiu  $t9, $t9, %lo(LanternFireFly_func_984)
+/* 0DC0 */ addiu  $t9, $t9, %lo(LanternFireFly_shiftPath)
 /* 0DC4 */ jalr   $t9
 /* 0DC8 */ nop
 /* 0DCC */ lbu    $t9, 0x74($s1)
@@ -1039,8 +1043,9 @@ glabel LanternFireFly_func_C3C
 /* 0E4C */ jr     $ra
 /* 0E50 */ addiu  $sp, $sp, 0x50
 
+# point it flies around
 # export 9
-glabel LanternFireFly_func_E54
+glabel LanternFireFly_setCentre
 /* 0E54 */ mtc1   $a1, $f12
 /* 0E58 */ mtc1   $a2, $f14
 /* 0E5C */ sw     $a3, 0xC($sp)

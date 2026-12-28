@@ -43,7 +43,7 @@ glabel dll365_setup
 /* 0028 */ sw     $a2, 0x8($sp)
 /* 002C */ lw     $t6, GOT_text($gp)
 /* 0030 */ sh     $zero, 0x0($a0)
-/* 0034 */ addiu  $t6, $t6, %lo(dll365_func_E4)
+/* 0034 */ addiu  $t6, $t6, %lo(dll365_seqCallback)
 /* 0038 */ sw     $t6, 0xBC($a0)
 /* 003C */ jr     $ra
 /* 0040 */ nop
@@ -107,7 +107,8 @@ glabel dll365_getStateSize
 /* 00DC */ jr     $ra
 /* 00E0 */ nop
 
-glabel dll365_func_E4
+# only clears one field of the sequence data
+glabel dll365_seqCallback
 /* 00E4 */ sw     $a0, 0x0($sp)
 /* 00E8 */ sw     $a1, 0x4($sp)
 /* 00EC */ sw     $a3, 0xC($sp)

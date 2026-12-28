@@ -12,14 +12,14 @@ dll_export SkeetlaWall_print  # 3
 dll_export SkeetlaWall_free  # 4
 dll_export SkeetlaWall_getModelFlags  # 5
 dll_export SkeetlaWall_getStateSize  # 6
-dll_export SkeetlaWall_func_10C  # 7
+dll_export SkeetlaWall_getBox  # 7
 dll_header_end
 
 dll_got
 got_import objDrawModel, 0x10
 dll_gp_relocs
     .word SkeetlaWall_print
-    .word SkeetlaWall_func_10C
+    .word SkeetlaWall_getBox
 dll_data_relocs
 dll_got_end
 
@@ -118,8 +118,9 @@ glabel SkeetlaWall_getStateSize
 /* 0104 */ jr     $ra
 /* 0108 */ nop
 
+# gives its position plus and minus six byte extents and a mask of the edges that may be crossed
 # export 7
-glabel SkeetlaWall_func_10C
+glabel SkeetlaWall_getBox
 /* 010C */ lui    $gp, 0x0
 /* 0110 */ ori    $gp, $gp, 0x0
 /* 0114 */ nop

@@ -12,8 +12,8 @@ dll_export WaterBaddie_print  # 3
 dll_export WaterBaddie_free  # 4
 dll_export WaterBaddie_getModelFlags  # 5
 dll_export WaterBaddie_getStateSize  # 6
-dll_export WaterBaddie_func_9B0  # 7
-dll_export WaterBaddie_func_9C0  # 8
+dll_export WaterBaddie_getMoveState  # 7
+dll_export WaterBaddie_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -44,32 +44,33 @@ got_import bitTableSet, 0x6C
 got_import curveMoveAdvance, 0x70
 got_import gDLL_curves, 0x74
 dll_gp_relocs
-    .word WaterBaddie_func_0
+    .word WaterBaddie_initStates
     .word WaterBaddie_ctor
     .word WaterBaddie_setup
     .word WaterBaddie_control
     .word WaterBaddie_update
     .word WaterBaddie_print
     .word WaterBaddie_free
-    .word WaterBaddie_func_9D0
-    .word WaterBaddie_func_C6C
-    .word WaterBaddie_func_1088
-    .word WaterBaddie_func_1238
-    .word WaterBaddie_func_13DC
-    .word WaterBaddie_func_16FC
-    .word WaterBaddie_func_1C48
-    .word WaterBaddie_func_1CA4
-    .word WaterBaddie_func_1D04
-    .word WaterBaddie_func_1D8C
-    .word WaterBaddie_func_1E50
-    .word WaterBaddie_func_1F70
-    .word WaterBaddie_func_203C
+    .word WaterBaddie_seqCallback
+    .word WaterBaddie_updateCommon
+    .word WaterBaddie_updateFight
+    .word WaterBaddie_updatePatrol
+    .word WaterBaddie_floatOnWater
+    .word WaterBaddie_waterEffects
+    .word WaterBaddie_moveStateFaceEnemy
+    .word WaterBaddie_moveStateSwim
+    .word WaterBaddie_moveStatePushed
+    .word WaterBaddie_stateHurt
+    .word WaterBaddie_stateDie
+    .word WaterBaddie_stateDead
+    .word WaterBaddie_statePatrol
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel WaterBaddie_func_0
+# fills the tables of 3 move states and 5 logic states
+glabel WaterBaddie_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -85,14 +86,14 @@ glabel WaterBaddie_func_0
 /* 0030 */ lw     $t1, GOT_text($gp)
 /* 0034 */ lw     $t2, GOT_text($gp)
 /* 0038 */ lw     $t3, GOT_text($gp)
-/* 003C */ addiu  $t6, $t6, %lo(WaterBaddie_func_1C48)
-/* 0040 */ addiu  $t7, $t7, %lo(WaterBaddie_func_1CA4)
-/* 0044 */ addiu  $t8, $t8, %lo(WaterBaddie_func_1D04)
-/* 0048 */ addiu  $t9, $t9, %lo(WaterBaddie_func_1D8C)
-/* 004C */ addiu  $t0, $t0, %lo(WaterBaddie_func_1E50)
-/* 0050 */ addiu  $t1, $t1, %lo(WaterBaddie_func_1F70)
-/* 0054 */ addiu  $t2, $t2, %lo(WaterBaddie_func_203C)
-/* 0058 */ addiu  $t3, $t3, %lo(WaterBaddie_func_247C)
+/* 003C */ addiu  $t6, $t6, %lo(WaterBaddie_moveStateFaceEnemy)
+/* 0040 */ addiu  $t7, $t7, %lo(WaterBaddie_moveStateSwim)
+/* 0044 */ addiu  $t8, $t8, %lo(WaterBaddie_moveStatePushed)
+/* 0048 */ addiu  $t9, $t9, %lo(WaterBaddie_stateHurt)
+/* 004C */ addiu  $t0, $t0, %lo(WaterBaddie_stateDie)
+/* 0050 */ addiu  $t1, $t1, %lo(WaterBaddie_stateDead)
+/* 0054 */ addiu  $t2, $t2, %lo(WaterBaddie_statePatrol)
+/* 0058 */ addiu  $t3, $t3, %lo(WaterBaddie_stateToPatrol)
 /* 005C */ sw     $t6, 0x0($v0)
 /* 0060 */ sw     $t7, 0x4($v0)
 /* 0064 */ sw     $t8, 0x8($v0)
@@ -113,7 +114,7 @@ glabel WaterBaddie_ctor
 /* 0098 */ sw     $gp, 0x18($sp)
 /* 009C */ sw     $a0, 0x20($sp)
 /* 00A0 */ lw     $t9, GOT_text($gp)
-/* 00A4 */ addiu  $t9, $t9, %lo(WaterBaddie_func_0)
+/* 00A4 */ addiu  $t9, $t9, %lo(WaterBaddie_initStates)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x18($sp)
@@ -172,7 +173,7 @@ glabel WaterBaddie_setup
 /* 0168 */ or     $a2, $zero, $zero
 /* 016C */ lw     $t7, GOT_text($gp)
 /* 0170 */ lw     $t8, GOT_gDLL_objfsa($gp)
-/* 0174 */ addiu  $t7, $t7, %lo(WaterBaddie_func_9D0)
+/* 0174 */ addiu  $t7, $t7, %lo(WaterBaddie_seqCallback)
 /* 0178 */ sw     $t7, 0xBC($s0)
 /* 017C */ lw     $t8, 0x0($t8)
 /* 0180 */ lw     $a1, 0x64($sp)
@@ -468,7 +469,7 @@ glabel WaterBaddie_control
 /* 05BC */ lw     $t9, GOT_text($gp)
 /* 05C0 */ or     $a0, $s1, $zero
 /* 05C4 */ or     $a1, $s0, $zero
-/* 05C8 */ addiu  $t9, $t9, %lo(WaterBaddie_func_C6C)
+/* 05C8 */ addiu  $t9, $t9, %lo(WaterBaddie_updateCommon)
 /* 05CC */ jalr   $t9
 /* 05D0 */ or     $a2, $s0, $zero
 /* 05D4 */ lw     $t0, 0x2C8($s0)
@@ -482,7 +483,7 @@ glabel WaterBaddie_control
 /* 05F4 */ lw     $t9, GOT_text($gp)
 /* 05F8 */ or     $a1, $zero, $zero
 /* 05FC */ or     $a2, $s0, $zero
-/* 0600 */ addiu  $t9, $t9, %lo(WaterBaddie_func_1088)
+/* 0600 */ addiu  $t9, $t9, %lo(WaterBaddie_updateFight)
 /* 0604 */ jalr   $t9
 /* 0608 */ or     $a3, $s0, $zero
 /* 060C */ b      .L630
@@ -491,7 +492,7 @@ glabel WaterBaddie_control
 /* 0614 */ lw     $t9, GOT_text($gp)
 /* 0618 */ or     $a0, $s1, $zero
 /* 061C */ or     $a1, $s0, $zero
-/* 0620 */ addiu  $t9, $t9, %lo(WaterBaddie_func_1238)
+/* 0620 */ addiu  $t9, $t9, %lo(WaterBaddie_updatePatrol)
 /* 0624 */ jalr   $t9
 /* 0628 */ or     $a2, $s0, $zero
 /* 062C */ lw     $gp, 0x38($sp)
@@ -744,21 +745,24 @@ glabel WaterBaddie_getStateSize
 /* 09A8 */ jr     $ra
 /* 09AC */ nop
 
+# returns the number of the move state
 # export 7
-glabel WaterBaddie_func_9B0
+glabel WaterBaddie_getMoveState
 /* 09B0 */ lw     $v1, 0xB8($a0)
 /* 09B4 */ lh     $v0, 0x26C($v1)
 /* 09B8 */ jr     $ra
 /* 09BC */ nop
 
+# does nothing; orders from outside go here in other enemies
 # export 8
-glabel WaterBaddie_func_9C0
+glabel WaterBaddie_emptyExport8
 /* 09C0 */ sw     $a0, 0x0($sp)
 /* 09C4 */ sw     $a1, 0x4($sp)
 /* 09C8 */ jr     $ra
 /* 09CC */ nop
 
-glabel WaterBaddie_func_9D0
+# at 0xBC of the object: runs in sequences, looks for a target, walks to its place
+glabel WaterBaddie_seqCallback
 /* 09D0 */ lui    $gp, 0x0
 /* 09D4 */ ori    $gp, $gp, 0x0
 /* 09D8 */ nop
@@ -801,7 +805,7 @@ glabel WaterBaddie_func_9D0
 /* 0A64 */ lw     $t9, GOT_text($gp)
 /* 0A68 */ or     $a0, $s1, $zero
 /* 0A6C */ or     $a1, $s0, $zero
-/* 0A70 */ addiu  $t9, $t9, %lo(WaterBaddie_func_C6C)
+/* 0A70 */ addiu  $t9, $t9, %lo(WaterBaddie_updateCommon)
 /* 0A74 */ jalr   $t9
 /* 0A78 */ or     $a2, $s0, $zero
 /* 0A7C */ lh     $a0, 0x3A0($s0)
@@ -840,7 +844,7 @@ glabel WaterBaddie_func_9D0
 /* 0AF8 */ lw     $t9, GOT_text($gp)
 /* 0AFC */ sh     $zero, 0x7A($a1)
 /* 0B00 */ or     $a0, $s1, $zero
-/* 0B04 */ addiu  $t9, $t9, %lo(WaterBaddie_func_1088)
+/* 0B04 */ addiu  $t9, $t9, %lo(WaterBaddie_updateFight)
 /* 0B08 */ or     $a2, $s0, $zero
 /* 0B0C */ jalr   $t9
 /* 0B10 */ or     $a3, $s0, $zero
@@ -911,7 +915,7 @@ glabel WaterBaddie_func_9D0
 /* 0C04 */ or     $a1, $s0, $zero
 /* 0C08 */ sh     $t7, 0x7A($v0)
 /* 0C0C */ lh     $t8, 0x7A($v0)
-/* 0C10 */ addiu  $t9, $t9, %lo(WaterBaddie_func_1238)
+/* 0C10 */ addiu  $t9, $t9, %lo(WaterBaddie_updatePatrol)
 /* 0C14 */ or     $a2, $s0, $zero
 /* 0C18 */ andi   $t0, $t8, 0xFFBF
 /* 0C1C */ jalr   $t9
@@ -939,7 +943,8 @@ glabel WaterBaddie_func_9D0
 /* 0C64 */ jr     $ra
 /* 0C68 */ addiu  $sp, $sp, 0x38
 
-glabel WaterBaddie_func_C6C
+# every frame: distance, blinking, floating, water effects, messages, hits with particles
+glabel WaterBaddie_updateCommon
 /* 0C6C */ lui    $gp, 0x0
 /* 0C70 */ ori    $gp, $gp, 0x0
 /* 0C74 */ nop
@@ -1019,7 +1024,7 @@ glabel WaterBaddie_func_C6C
 /* 0D94 */ or     $a1, $s0, $zero
 /* 0D98 */ lw     $t9, GOT_text($gp)
 /* 0D9C */ or     $a2, $s1, $zero
-/* 0DA0 */ addiu  $t9, $t9, %lo(WaterBaddie_func_13DC)
+/* 0DA0 */ addiu  $t9, $t9, %lo(WaterBaddie_floatOnWater)
 /* 0DA4 */ jalr   $t9
 /* 0DA8 */ nop
 /* 0DAC */ lw     $gp, 0x40($sp)
@@ -1027,7 +1032,7 @@ glabel WaterBaddie_func_C6C
 /* 0DB4 */ or     $a1, $s0, $zero
 /* 0DB8 */ lw     $t9, GOT_text($gp)
 /* 0DBC */ or     $a2, $s1, $zero
-/* 0DC0 */ addiu  $t9, $t9, %lo(WaterBaddie_func_16FC)
+/* 0DC0 */ addiu  $t9, $t9, %lo(WaterBaddie_waterEffects)
 /* 0DC4 */ jalr   $t9
 /* 0DC8 */ nop
 /* 0DCC */ lbu    $t7, 0x3B0($s0)
@@ -1210,7 +1215,8 @@ glabel WaterBaddie_func_C6C
 /* 1080 */ jr     $ra
 /* 1084 */ addiu  $sp, $sp, 0x78
 
-glabel WaterBaddie_func_1088
+# with a target: drops it if lost, runs the state machines
+glabel WaterBaddie_updateFight
 /* 1088 */ lui    $gp, 0x0
 /* 108C */ ori    $gp, $gp, 0x0
 /* 1090 */ nop
@@ -1324,7 +1330,8 @@ glabel WaterBaddie_func_1088
 /* 1230 */ jr     $ra
 /* 1234 */ addiu  $sp, $sp, 0x38
 
-glabel WaterBaddie_func_1238
+# without a target: patrol state 3 if it has a curve, looks for a target
+glabel WaterBaddie_updatePatrol
 /* 1238 */ lui    $gp, 0x0
 /* 123C */ ori    $gp, $gp, 0x0
 /* 1240 */ nop
@@ -1435,7 +1442,8 @@ glabel WaterBaddie_func_1238
 /* 13D4 */ jr     $ra
 /* 13D8 */ addiu  $sp, $sp, 0x48
 
-glabel WaterBaddie_func_13DC
+# bobs around the water height, leans in turns, tilts when it rises or sinks
+glabel WaterBaddie_floatOnWater
 /* 13DC */ lui    $gp, 0x0
 /* 13E0 */ ori    $gp, $gp, 0x0
 /* 13E4 */ nop
@@ -1650,7 +1658,8 @@ glabel WaterBaddie_func_13DC
 /* 16F4 */ jr     $ra
 /* 16F8 */ addiu  $sp, $sp, 0x28
 
-glabel WaterBaddie_func_16FC
+# wake while swimming, rings and splash sounds when it bobs, only near the surface
+glabel WaterBaddie_waterEffects
 /* 16FC */ lui    $gp, 0x0
 /* 1700 */ ori    $gp, $gp, 0x0
 /* 1704 */ nop
@@ -2012,7 +2021,8 @@ glabel WaterBaddie_func_16FC
 /* 1C40 */ jr     $ra
 /* 1C44 */ addiu  $sp, $sp, 0x78
 
-glabel WaterBaddie_func_1C48
+# move state 0: no side speed, turns to the enemy
+glabel WaterBaddie_moveStateFaceEnemy
 /* 1C48 */ lui    $gp, 0x0
 /* 1C4C */ ori    $gp, $gp, 0x0
 /* 1C50 */ nop
@@ -2037,7 +2047,8 @@ glabel WaterBaddie_func_1C48
 /* 1C9C */ jr     $ra
 /* 1CA0 */ nop
 
-glabel WaterBaddie_func_1CA4
+# move state 1: turn and speed from the stick
+glabel WaterBaddie_moveStateSwim
 /* 1CA4 */ lui    $gp, 0x0
 /* 1CA8 */ ori    $gp, $gp, 0x0
 /* 1CAC */ nop
@@ -2063,7 +2074,8 @@ glabel WaterBaddie_func_1CA4
 /* 1CFC */ jr     $ra
 /* 1D00 */ nop
 
-glabel WaterBaddie_func_1D04
+# move state 2: once gets a push of 4 up or down
+glabel WaterBaddie_moveStatePushed
 /* 1D04 */ lui    $gp, 0x0
 /* 1D08 */ ori    $gp, $gp, 0x0
 /* 1D0C */ nop
@@ -2102,7 +2114,8 @@ glabel WaterBaddie_func_1D04
 /* 1D84 */ jr     $ra
 /* 1D88 */ nop
 
-glabel WaterBaddie_func_1D8C
+# state 0: move state 2 for 200 ticks, then state 4; no life left: state 1
+glabel WaterBaddie_stateHurt
 /* 1D8C */ lui    $gp, 0x0
 /* 1D90 */ ori    $gp, $gp, 0x0
 /* 1D94 */ nop
@@ -2157,7 +2170,8 @@ glabel WaterBaddie_func_1D8C
 /* 1E48 */ jr     $ra
 /* 1E4C */ nop
 
-glabel WaterBaddie_func_1E50
+# state 1: tells the player, sounds, fades; then state 2
+glabel WaterBaddie_stateDie
 /* 1E50 */ lui    $gp, 0x0
 /* 1E54 */ ori    $gp, $gp, 0x0
 /* 1E58 */ nop
@@ -2232,7 +2246,8 @@ glabel WaterBaddie_func_1E50
 /* 1F68 */ jr     $ra
 /* 1F6C */ nop
 
-glabel WaterBaddie_func_1F70
+# state 2: sets its game bits and drops the item
+glabel WaterBaddie_stateDead
 /* 1F70 */ lui    $gp, 0x0
 /* 1F74 */ ori    $gp, $gp, 0x0
 /* 1F78 */ nop
@@ -2288,7 +2303,8 @@ glabel WaterBaddie_func_1F70
 /* 2034 */ jr     $ra
 /* 2038 */ nop
 
-glabel WaterBaddie_func_203C
+# state 3: swims along its curve, dives slightly at times with a sound
+glabel WaterBaddie_statePatrol
 /* 203C */ lui    $gp, 0x0
 /* 2040 */ ori    $gp, $gp, 0x0
 /* 2044 */ nop
@@ -2578,7 +2594,8 @@ glabel WaterBaddie_func_203C
 /* 2474 */ jr     $ra
 /* 2478 */ addiu  $sp, $sp, 0x48
 
-glabel WaterBaddie_func_247C
+# state 4: goes to state 3 at once
+glabel WaterBaddie_stateToPatrol
 /* 247C */ sw     $a0, 0x0($sp)
 /* 2480 */ sw     $a1, 0x4($sp)
 /* 2484 */ sw     $a2, 0x8($sp)

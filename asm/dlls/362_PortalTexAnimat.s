@@ -166,7 +166,7 @@ glabel PortalTexAnimat_control
 /* 01C8 */ lw     $t9, GOT_text($gp)
 /* 01CC */ lbu    $t6, 0x1C($s1)
 /* 01D0 */ or     $a0, $s0, $zero
-/* 01D4 */ addiu  $t9, $t9, %lo(PortalTexAnimat_func_310)
+/* 01D4 */ addiu  $t9, $t9, %lo(PortalTexAnimat_apply)
 /* 01D8 */ or     $a1, $s1, $zero
 /* 01DC */ or     $a2, $s2, $zero
 /* 01E0 */ jalr   $t9
@@ -177,7 +177,7 @@ glabel PortalTexAnimat_control
 /* 01F4 */ lw     $t9, GOT_text($gp)
 /* 01F8 */ xori   $t8, $t7, 0x1
 /* 01FC */ sh     $t8, 0x30($s2)
-/* 0200 */ addiu  $t9, $t9, %lo(PortalTexAnimat_func_310)
+/* 0200 */ addiu  $t9, $t9, %lo(PortalTexAnimat_apply)
 /* 0204 */ or     $a1, $s1, $zero
 /* 0208 */ jalr   $t9
 /* 020C */ or     $a2, $s2, $zero
@@ -232,7 +232,7 @@ glabel PortalTexAnimat_control
 /* 02C0 */ or     $a0, $s0, $zero
 /* 02C4 */ subu   $t3, $t2, $v0
 /* 02C8 */ mtc1   $t3, $f4
-/* 02CC */ addiu  $t9, $t9, %lo(PortalTexAnimat_func_310)
+/* 02CC */ addiu  $t9, $t9, %lo(PortalTexAnimat_apply)
 /* 02D0 */ or     $a1, $s1, $zero
 /* 02D4 */ cvt.s.w $f6, $f4
 /* 02D8 */ or     $a2, $s2, $zero
@@ -252,7 +252,8 @@ glabel PortalTexAnimat_control
 /* 0308 */ jr     $ra
 /* 030C */ addiu  $sp, $sp, 0x28
 
-glabel PortalTexAnimat_func_310
+# writes the opacity to all vertices of its shapes; hides them at 0
+glabel PortalTexAnimat_apply
 /* 0310 */ addiu  $sp, $sp, -0x8
 /* 0314 */ sw     $s0, 0x4($sp)
 /* 0318 */ or     $s0, $a1, $zero

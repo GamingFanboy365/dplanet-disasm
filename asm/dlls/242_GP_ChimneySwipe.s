@@ -31,28 +31,29 @@ got_import objDelete, 0x40
 got_import objGetPlayer, 0x44
 got_import objSendMessage, 0x48
 dll_gp_relocs
-    .word GP_ChimneySwipe_func_0
+    .word GP_ChimneySwipe_initStates
     .word GP_ChimneySwipe_ctor
-    .word GP_ChimneySwipe_func_80
+    .word GP_ChimneySwipe_seqCallback
     .word GP_ChimneySwipe_setup
-    .word GP_ChimneySwipe_func_2EC
+    .word GP_ChimneySwipe_handleMessages
     .word GP_ChimneySwipe_control
     .word GP_ChimneySwipe_print
     .word GP_ChimneySwipe_free
-    .word GP_ChimneySwipe_func_6A4
+    .word GP_ChimneySwipe_stateIdle
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel GP_ChimneySwipe_func_0
+# fills in the one movement state and the logic state
+glabel GP_ChimneySwipe_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
 /* 000C */ lw     $t6, GOT_text($gp)
 /* 0010 */ lw     $at, GOT_bss($gp)
 /* 0014 */ lw     $t7, GOT_text($gp)
-/* 0018 */ addiu  $t6, $t6, %lo(GP_ChimneySwipe_func_6A4)
+/* 0018 */ addiu  $t6, $t6, %lo(GP_ChimneySwipe_stateIdle)
 /* 001C */ sw     $t6, %lo(bss_0)($at)
 /* 0020 */ lw     $at, GOT_bss($gp)
 /* 0024 */ addiu  $t7, $t7, %lo(GP_ChimneySwipe_func_760)
@@ -69,7 +70,7 @@ glabel GP_ChimneySwipe_ctor
 /* 0048 */ sw     $gp, 0x18($sp)
 /* 004C */ sw     $a0, 0x20($sp)
 /* 0050 */ lw     $t9, GOT_text($gp)
-/* 0054 */ addiu  $t9, $t9, %lo(GP_ChimneySwipe_func_0)
+/* 0054 */ addiu  $t9, $t9, %lo(GP_ChimneySwipe_initStates)
 /* 0058 */ jalr   $t9
 /* 005C */ nop
 /* 0060 */ lw     $gp, 0x18($sp)
@@ -83,7 +84,8 @@ glabel GP_ChimneySwipe_dtor
 /* 0078 */ jr     $ra
 /* 007C */ nop
 
-glabel GP_ChimneySwipe_func_80
+# sequence callback: event 1 holds the sequence until the timer is finished; clears bit 0x8F6
+glabel GP_ChimneySwipe_seqCallback
 /* 0080 */ lui    $gp, 0x0
 /* 0084 */ ori    $gp, $gp, 0x0
 /* 0088 */ nop
@@ -214,7 +216,7 @@ glabel GP_ChimneySwipe_setup
 /* 0244 */ lw     $t3, GOT_text($gp)
 /* 0248 */ addiu  $a2, $zero, 0x0
 /* 024C */ or     $a3, $zero, $zero
-/* 0250 */ addiu  $t3, $t3, %lo(GP_ChimneySwipe_func_80)
+/* 0250 */ addiu  $t3, $t3, %lo(GP_ChimneySwipe_seqCallback)
 /* 0254 */ sw     $t3, 0xBC($s1)
 /* 0258 */ lw     $t9, GOT_objSetAnim($gp)
 /* 025C */ jalr   $t9
@@ -254,7 +256,8 @@ glabel GP_ChimneySwipe_setup
 /* 02E4 */ jr     $ra
 /* 02E8 */ addiu  $sp, $sp, 0x48
 
-glabel GP_ChimneySwipe_func_2EC
+# messages 0x80/0x81 from a trigger cylinder: something inside yes/no
+glabel GP_ChimneySwipe_handleMessages
 /* 02EC */ lui    $gp, 0x0
 /* 02F0 */ ori    $gp, $gp, 0x0
 /* 02F4 */ nop
@@ -380,7 +383,7 @@ glabel GP_ChimneySwipe_control
 /* 04B4 */ lw     $t9, GOT_text($gp)
 /* 04B8 */ or     $a0, $s1, $zero
 /* 04BC */ lw     $a1, 0x38($sp)
-/* 04C0 */ addiu  $t9, $t9, %lo(GP_ChimneySwipe_func_2EC)
+/* 04C0 */ addiu  $t9, $t9, %lo(GP_ChimneySwipe_handleMessages)
 /* 04C4 */ jalr   $t9
 /* 04C8 */ nop
 /* 04CC */ lw     $gp, 0x30($sp)
@@ -521,7 +524,8 @@ glabel GP_ChimneySwipe_getStateSize
 /* 069C */ jr     $ra
 /* 06A0 */ nop
 
-glabel GP_ChimneySwipe_func_6A4
+# passes bit 0x8F6 on to 0x7EB; sends the player message 0x60004 while the trigger is active
+glabel GP_ChimneySwipe_stateIdle
 /* 06A4 */ lui    $gp, 0x0
 /* 06A8 */ ori    $gp, $gp, 0x0
 /* 06AC */ nop

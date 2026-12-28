@@ -41,10 +41,10 @@ dll_gp_relocs
     .word WG_Triffid_control
     .word WG_Triffid_print
     .word WG_Triffid_free
-    .word WG_Triffid_func_7E8
-    .word WG_Triffid_func_90C
-    .word WG_Triffid_func_A50
-    .word WG_Triffid_func_B54
+    .word WG_Triffid_stateWaitTarget
+    .word WG_Triffid_stateAttack
+    .word WG_Triffid_stateDying
+    .word WG_Triffid_stateDead
 dll_data_relocs
 dll_got_end
 
@@ -62,10 +62,10 @@ glabel WG_Triffid_func_0
 /* 0020 */ lw     $t9, GOT_text($gp)
 /* 0024 */ lw     $t0, GOT_text($gp)
 /* 0028 */ lw     $at, GOT_bss($gp)
-/* 002C */ addiu  $t6, $t6, %lo(WG_Triffid_func_7E8)
-/* 0030 */ addiu  $t7, $t7, %lo(WG_Triffid_func_90C)
-/* 0034 */ addiu  $t8, $t8, %lo(WG_Triffid_func_A50)
-/* 0038 */ addiu  $t9, $t9, %lo(WG_Triffid_func_B54)
+/* 002C */ addiu  $t6, $t6, %lo(WG_Triffid_stateWaitTarget)
+/* 0030 */ addiu  $t7, $t7, %lo(WG_Triffid_stateAttack)
+/* 0034 */ addiu  $t8, $t8, %lo(WG_Triffid_stateDying)
+/* 0038 */ addiu  $t9, $t9, %lo(WG_Triffid_stateDead)
 /* 003C */ sw     $t6, 0x0($v0)
 /* 0040 */ sw     $t7, 0x4($v0)
 /* 0044 */ sw     $t8, 0x8($v0)
@@ -598,7 +598,8 @@ glabel WG_Triffid_getStateSize
 /* 07E0 */ jr     $ra
 /* 07E4 */ nop
 
-glabel WG_Triffid_func_7E8
+# state 0: idle until it has a target
+glabel WG_Triffid_stateWaitTarget
 /* 07E8 */ lui    $gp, 0x0
 /* 07EC */ ori    $gp, $gp, 0x0
 /* 07F0 */ nop
@@ -675,7 +676,8 @@ glabel WG_Triffid_func_7E8
 /* 0904 */ jr     $ra
 /* 0908 */ addiu  $sp, $sp, 0x28
 
-glabel WG_Triffid_func_90C
+# state 1: plays its animation once with the hit area on, then state 0
+glabel WG_Triffid_stateAttack
 /* 090C */ lui    $gp, 0x0
 /* 0910 */ ori    $gp, $gp, 0x0
 /* 0914 */ nop
@@ -760,7 +762,8 @@ glabel WG_Triffid_func_90C
 /* 0A48 */ jr     $ra
 /* 0A4C */ addiu  $sp, $sp, 0x28
 
-glabel WG_Triffid_func_A50
+# state 2: death animation without hits, then state 3
+glabel WG_Triffid_stateDying
 /* 0A50 */ lui    $gp, 0x0
 /* 0A54 */ ori    $gp, $gp, 0x0
 /* 0A58 */ nop
@@ -829,7 +832,8 @@ glabel WG_Triffid_func_A50
 /* 0B4C */ jr     $ra
 /* 0B50 */ nop
 
-glabel WG_Triffid_func_B54
+# state 3: drops its item, fades out and deletes itself
+glabel WG_Triffid_stateDead
 /* 0B54 */ lui    $gp, 0x0
 /* 0B58 */ ori    $gp, $gp, 0x0
 /* 0B5C */ nop

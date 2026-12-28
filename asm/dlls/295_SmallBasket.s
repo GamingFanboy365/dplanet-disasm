@@ -51,10 +51,10 @@ dll_gp_relocs
     .word SmallBasket_control
     .word SmallBasket_print
     .word SmallBasket_free
-    .word SmallBasket_func_DC0
-    .word SmallBasket_func_E78
-    .word SmallBasket_func_1104
-    .word SmallBasket_func_2024
+    .word SmallBasket_checkPickUp
+    .word SmallBasket_collideThrown
+    .word SmallBasket_dropContents
+    .word SmallBasket_checkBroken
 dll_data_relocs
 dll_got_end
 
@@ -240,7 +240,7 @@ glabel SmallBasket_control
 /* 0288 */ or     $a2, $s1, $zero
 /* 028C */ ori    $t0, $t8, 0x8
 /* 0290 */ sb     $t0, 0xAF($s0)
-/* 0294 */ addiu  $t9, $t9, %lo(SmallBasket_func_1104)
+/* 0294 */ addiu  $t9, $t9, %lo(SmallBasket_dropContents)
 /* 0298 */ jalr   $t9
 /* 029C */ lw     $a1, 0x6C($sp)
 /* 02A0 */ mtc1   $zero, $f6
@@ -346,7 +346,7 @@ glabel SmallBasket_control
 /* 0418 */ lw     $t9, GOT_text($gp)
 /* 041C */ or     $a0, $s0, $zero
 /* 0420 */ lw     $a1, 0x6C($sp)
-/* 0424 */ addiu  $t9, $t9, %lo(SmallBasket_func_DC0)
+/* 0424 */ addiu  $t9, $t9, %lo(SmallBasket_checkPickUp)
 /* 0428 */ jalr   $t9
 /* 042C */ or     $a2, $s1, $zero
 /* 0430 */ lw     $gp, 0x30($sp)
@@ -605,7 +605,7 @@ glabel SmallBasket_control
 /* 07F8 */ lw     $t9, GOT_text($gp)
 /* 07FC */ mul.s  $f10, $f6, $f8
 /* 0800 */ or     $a0, $s0, $zero
-/* 0804 */ addiu  $t9, $t9, %lo(SmallBasket_func_E78)
+/* 0804 */ addiu  $t9, $t9, %lo(SmallBasket_collideThrown)
 /* 0808 */ add.s  $f18, $f16, $f10
 /* 080C */ lwc1   $f16, 0x10($s0)
 /* 0810 */ swc1   $f18, 0xC($s0)
@@ -665,7 +665,7 @@ glabel SmallBasket_control
 /* 08E8 */ or     $a0, $s0, $zero
 /* 08EC */ ori    $t8, $t7, 0x8
 /* 08F0 */ sb     $t8, 0xAF($s0)
-/* 08F4 */ addiu  $t9, $t9, %lo(SmallBasket_func_1104)
+/* 08F4 */ addiu  $t9, $t9, %lo(SmallBasket_dropContents)
 /* 08F8 */ lw     $a1, 0x6C($sp)
 /* 08FC */ jalr   $t9
 /* 0900 */ or     $a2, $s1, $zero
@@ -757,7 +757,7 @@ glabel SmallBasket_control
 /* 0A4C */ lw     $t9, GOT_text($gp)
 /* 0A50 */ or     $a0, $s0, $zero
 /* 0A54 */ lw     $a1, 0x6C($sp)
-/* 0A58 */ addiu  $t9, $t9, %lo(SmallBasket_func_2024)
+/* 0A58 */ addiu  $t9, $t9, %lo(SmallBasket_checkBroken)
 /* 0A5C */ jalr   $t9
 /* 0A60 */ or     $a2, $s1, $zero
 /* 0A64 */ lw     $gp, 0x30($sp)
@@ -1005,7 +1005,8 @@ glabel SmallBasket_getStateSize
 /* 0DB8 */ jr     $ra
 /* 0DBC */ nop
 
-glabel SmallBasket_func_DC0
+# A pressed at it: hides the button from others, hits off, returns 1
+glabel SmallBasket_checkPickUp
 /* 0DC0 */ lui    $gp, 0x0
 /* 0DC4 */ ori    $gp, $gp, 0x0
 /* 0DC8 */ nop
@@ -1054,7 +1055,8 @@ glabel SmallBasket_func_DC0
 /* 0E70 */ jr     $ra
 /* 0E74 */ nop
 
-glabel SmallBasket_func_E78
+# sphere test from the last place; stops at the wall and returns 1
+glabel SmallBasket_collideThrown
 /* 0E78 */ lui    $gp, 0x0
 /* 0E7C */ ori    $gp, $gp, 0x0
 /* 0E80 */ nop
@@ -1227,7 +1229,8 @@ glabel SmallBasket_func_E78
 /* 10FC */ jr     $ra
 /* 1100 */ nop
 
-glabel SmallBasket_func_1104
+# creates what is inside: scorpion, scarabs or food; type 7 decides by the player's life
+glabel SmallBasket_dropContents
 /* 1104 */ lui    $gp, 0x0
 /* 1108 */ ori    $gp, $gp, 0x0
 /* 110C */ nop
@@ -2242,7 +2245,8 @@ glabel SmallBasket_func_1104
 /* 201C */ jr     $ra
 /* 2020 */ addiu  $sp, $sp, 0xC8
 
-glabel SmallBasket_func_2024
+# on a hit: pieces, sound, drops the contents, away for 50 ticks
+glabel SmallBasket_checkBroken
 /* 2024 */ lui    $gp, 0x0
 /* 2028 */ ori    $gp, $gp, 0x0
 /* 202C */ nop
@@ -2307,7 +2311,7 @@ glabel SmallBasket_func_2024
 /* 2114 */ lw     $t9, GOT_text($gp)
 /* 2118 */ sb     $zero, 0x23($s1)
 /* 211C */ lw     $a1, 0x3C($sp)
-/* 2120 */ addiu  $t9, $t9, %lo(SmallBasket_func_1104)
+/* 2120 */ addiu  $t9, $t9, %lo(SmallBasket_dropContents)
 /* 2124 */ or     $a0, $s0, $zero
 /* 2128 */ jalr   $t9
 /* 212C */ or     $a2, $s1, $zero

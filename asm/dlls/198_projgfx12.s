@@ -5,13 +5,13 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx12_ctor
 dll_dtor   projgfx12_dtor
-dll_export projgfx12_func_18  # 0
+dll_export projgfx12_createRisingSpiral  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_projgfx, 0x10
 dll_gp_relocs
-    .word projgfx12_func_18
+    .word projgfx12_createRisingSpiral
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel projgfx12_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# as projgfx09, but tied to the object and with texture 0x89
 # export 0
-glabel projgfx12_func_18
+glabel projgfx12_createRisingSpiral
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

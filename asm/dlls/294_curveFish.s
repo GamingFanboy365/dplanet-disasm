@@ -32,10 +32,10 @@ got_import objDrawModel, 0x44
 got_import bitTableSet, 0x48
 dll_gp_relocs
     .word curveFish_setup
-    .word curveFish_func_6C
+    .word curveFish_startCurve
     .word curveFish_control
     .word curveFish_print
-    .word curveFish_func_968
+    .word curveFish_caught
 dll_data_relocs
 dll_got_end
 
@@ -66,7 +66,7 @@ glabel curveFish_setup
 /* 0040 */ lw     $v0, 0xB8($a0)
 /* 0044 */ ori    $t7, $t6, 0x6000
 /* 0048 */ sh     $t7, 0xB0($a0)
-/* 004C */ addiu  $t9, $t9, %lo(curveFish_func_6C)
+/* 004C */ addiu  $t9, $t9, %lo(curveFish_startCurve)
 /* 0050 */ jalr   $t9
 /* 0054 */ sb     $zero, 0x10D($v0)
 /* 0058 */ lw     $gp, 0x18($sp)
@@ -75,7 +75,8 @@ glabel curveFish_setup
 /* 0064 */ jr     $ra
 /* 0068 */ nop
 
-glabel curveFish_func_6C
+# finds the water height, starts on its curve and reads speeds and size from the placement
+glabel curveFish_startCurve
 /* 006C */ lui    $gp, 0x0
 /* 0070 */ ori    $gp, $gp, 0x0
 /* 0074 */ nop
@@ -240,7 +241,7 @@ glabel curveFish_control
 /* 02CC */ lw     $t9, GOT_text($gp)
 /* 02D0 */ or     $a0, $s1, $zero
 /* 02D4 */ sw     $v0, 0x3C($sp)
-/* 02D8 */ addiu  $t9, $t9, %lo(curveFish_func_6C)
+/* 02D8 */ addiu  $t9, $t9, %lo(curveFish_startCurve)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x20($sp)
@@ -297,7 +298,7 @@ glabel curveFish_control
 /* 039C */ nop
 /* 03A0 */ lw     $t9, GOT_text($gp)
 /* 03A4 */ or     $a0, $s1, $zero
-/* 03A8 */ addiu  $t9, $t9, %lo(curveFish_func_968)
+/* 03A8 */ addiu  $t9, $t9, %lo(curveFish_caught)
 /* 03AC */ jalr   $t9
 /* 03B0 */ nop
 /* 03B4 */ b      .L8B4
@@ -705,7 +706,8 @@ glabel curveFish_getStateSize
 /* 0960 */ jr     $ra
 /* 0964 */ nop
 
-glabel curveFish_func_968
+# hit by the net: gives a fish (or sets bit 0x2B7 for object 0x280) and hides it
+glabel curveFish_caught
 /* 0968 */ lui    $gp, 0x0
 /* 096C */ ori    $gp, $gp, 0x0
 /* 0970 */ nop

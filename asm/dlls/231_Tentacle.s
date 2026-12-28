@@ -55,31 +55,32 @@ got_import objHitsOn, 0xA0
 got_import objSetAttack, 0xA4
 got_import hitAddExtraObject, 0xA8
 dll_gp_relocs
-    .word Tentacle_func_0
+    .word Tentacle_initStates
     .word Tentacle_ctor
     .word Tentacle_dtor
     .word Tentacle_setup
-    .word Tentacle_func_3F8
-    .word Tentacle_func_49C
-    .word Tentacle_func_788
-    .word Tentacle_func_B60
-    .word Tentacle_func_C8C
-    .word Tentacle_func_1314
+    .word Tentacle_easeAngle
+    .word Tentacle_poseIdle
+    .word Tentacle_poseAttack
+    .word Tentacle_blendPose
+    .word Tentacle_updateArms
+    .word Tentacle_touchPlayer
     .word Tentacle_control
-    .word Tentacle_func_1B28
-    .word Tentacle_func_2300
+    .word Tentacle_drawSegment
+    .word Tentacle_drawArms
     .word Tentacle_print
     .word Tentacle_free
-    .word Tentacle_func_2724
-    .word Tentacle_func_27C8
-    .word Tentacle_func_280C
-    .word Tentacle_func_2868
+    .word Tentacle_moveStateActive
+    .word Tentacle_stateStart
+    .word Tentacle_stateWait
+    .word Tentacle_stateAttack
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel Tentacle_func_0
+# fills the tables of 1 move state and 3 logic states
+glabel Tentacle_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -90,11 +91,11 @@ glabel Tentacle_func_0
 /* 001C */ lw     $t7, GOT_text($gp)
 /* 0020 */ lw     $t8, GOT_text($gp)
 /* 0024 */ lw     $t9, GOT_text($gp)
-/* 0028 */ addiu  $t6, $t6, %lo(Tentacle_func_2724)
+/* 0028 */ addiu  $t6, $t6, %lo(Tentacle_moveStateActive)
 /* 002C */ sw     $t6, %lo(bss_0)($at)
-/* 0030 */ addiu  $t7, $t7, %lo(Tentacle_func_27C8)
-/* 0034 */ addiu  $t8, $t8, %lo(Tentacle_func_280C)
-/* 0038 */ addiu  $t9, $t9, %lo(Tentacle_func_2868)
+/* 0030 */ addiu  $t7, $t7, %lo(Tentacle_stateStart)
+/* 0034 */ addiu  $t8, $t8, %lo(Tentacle_stateWait)
+/* 0038 */ addiu  $t9, $t9, %lo(Tentacle_stateAttack)
 /* 003C */ sw     $t7, 0x0($v0)
 /* 0040 */ sw     $t8, 0x4($v0)
 /* 0044 */ sw     $t9, 0x8($v0)
@@ -110,7 +111,7 @@ glabel Tentacle_ctor
 /* 0064 */ sw     $gp, 0x18($sp)
 /* 0068 */ sw     $a0, 0x20($sp)
 /* 006C */ lw     $t9, GOT_text($gp)
-/* 0070 */ addiu  $t9, $t9, %lo(Tentacle_func_0)
+/* 0070 */ addiu  $t9, $t9, %lo(Tentacle_initStates)
 /* 0074 */ jalr   $t9
 /* 0078 */ nop
 /* 007C */ lw     $gp, 0x18($sp)
@@ -349,7 +350,8 @@ glabel Tentacle_setup
 /* 03F0 */ jr     $ra
 /* 03F4 */ addiu  $sp, $sp, 0x58
 
-glabel Tentacle_func_3F8
+# angle between two angles on a cosine curve
+glabel Tentacle_easeAngle
 /* 03F8 */ lui    $gp, 0x0
 /* 03FC */ ori    $gp, $gp, 0x0
 /* 0400 */ nop
@@ -392,7 +394,8 @@ glabel Tentacle_func_3F8
 /* 0494 */ jr     $ra
 /* 0498 */ addiu  $sp, $sp, 0x28
 
-glabel Tentacle_func_49C
+# places the 15 points of one arm: slow swaying
+glabel Tentacle_poseIdle
 /* 049C */ lui    $gp, 0x0
 /* 04A0 */ ori    $gp, $gp, 0x0
 /* 04A4 */ nop
@@ -457,7 +460,7 @@ glabel Tentacle_func_49C
 /* 0584 */ lw     $t9, GOT_text($gp)
 /* 0588 */ lh     $a0, 0x470($s1)
 /* 058C */ lh     $a1, 0x472($s1)
-/* 0590 */ addiu  $t9, $t9, %lo(Tentacle_func_3F8)
+/* 0590 */ addiu  $t9, $t9, %lo(Tentacle_easeAngle)
 /* 0594 */ jalr   $t9
 /* 0598 */ andi   $a2, $v0, 0xFFFF
 /* 059C */ trunc.w.s $f4, $f0
@@ -584,7 +587,8 @@ glabel Tentacle_func_49C
 /* 0780 */ jr     $ra
 /* 0784 */ addiu  $sp, $sp, 0xB8
 
-glabel Tentacle_func_788
+# as poseIdle, but the arm nearest to the player lashes at him
+glabel Tentacle_poseAttack
 /* 0788 */ lui    $gp, 0x0
 /* 078C */ ori    $gp, $gp, 0x0
 /* 0790 */ nop
@@ -651,7 +655,7 @@ glabel Tentacle_func_788
 /* 0878 */ lw     $t9, GOT_text($gp)
 /* 087C */ lh     $a0, 0x470($s2)
 /* 0880 */ lh     $a1, 0x472($s2)
-/* 0884 */ addiu  $t9, $t9, %lo(Tentacle_func_3F8)
+/* 0884 */ addiu  $t9, $t9, %lo(Tentacle_easeAngle)
 /* 0888 */ jalr   $t9
 /* 088C */ andi   $a2, $s0, 0xFFFF
 /* 0890 */ trunc.w.s $f4, $f0
@@ -837,7 +841,8 @@ glabel Tentacle_func_788
 /* 0B58 */ jr     $ra
 /* 0B5C */ addiu  $sp, $sp, 0xB8
 
-glabel Tentacle_func_B60
+# mixes two poses of an arm
+glabel Tentacle_blendPose
 /* 0B60 */ lui    $gp, 0x0
 /* 0B64 */ ori    $gp, $gp, 0x0
 /* 0B68 */ nop
@@ -916,7 +921,8 @@ glabel Tentacle_func_B60
 /* 0C84 */ jr     $ra
 /* 0C88 */ nop
 
-glabel Tentacle_func_C8C
+# every frame: picks the arm nearest to the player, poses the three arms, writes their hit spheres
+glabel Tentacle_updateArms
 /* 0C8C */ lui    $gp, 0x0
 /* 0C90 */ ori    $gp, $gp, 0x0
 /* 0C94 */ nop
@@ -981,7 +987,7 @@ glabel Tentacle_func_C8C
 /* 0D7C */ lw     $t9, GOT_text($gp)
 /* 0D80 */ lh     $a0, 0x470($s1)
 /* 0D84 */ lh     $a1, 0x472($s1)
-/* 0D88 */ addiu  $t9, $t9, %lo(Tentacle_func_3F8)
+/* 0D88 */ addiu  $t9, $t9, %lo(Tentacle_easeAngle)
 /* 0D8C */ jalr   $t9
 /* 0D90 */ andi   $a2, $v1, 0xFFFF
 /* 0D94 */ trunc.w.s $f16, $f0
@@ -1125,7 +1131,7 @@ glabel Tentacle_func_C8C
 /* 0F8C */ lw     $t9, GOT_text($gp)
 /* 0F90 */ or     $a0, $s3, $zero
 /* 0F94 */ or     $a1, $s2, $zero
-/* 0F98 */ addiu  $t9, $t9, %lo(Tentacle_func_49C)
+/* 0F98 */ addiu  $t9, $t9, %lo(Tentacle_poseIdle)
 /* 0F9C */ jalr   $t9
 /* 0FA0 */ nop
 /* 0FA4 */ b      .L10B8
@@ -1134,7 +1140,7 @@ glabel Tentacle_func_C8C
 /* 0FAC */ lw     $t9, GOT_text($gp)
 /* 0FB0 */ or     $a0, $s3, $zero
 /* 0FB4 */ or     $a1, $s2, $zero
-/* 0FB8 */ addiu  $t9, $t9, %lo(Tentacle_func_788)
+/* 0FB8 */ addiu  $t9, $t9, %lo(Tentacle_poseAttack)
 /* 0FBC */ jalr   $t9
 /* 0FC0 */ nop
 /* 0FC4 */ b      .L10B8
@@ -1143,7 +1149,7 @@ glabel Tentacle_func_C8C
 /* 0FCC */ lw     $t9, GOT_text($gp)
 /* 0FD0 */ or     $a0, $s3, $zero
 /* 0FD4 */ or     $a1, $s2, $zero
-/* 0FD8 */ addiu  $t9, $t9, %lo(Tentacle_func_788)
+/* 0FD8 */ addiu  $t9, $t9, %lo(Tentacle_poseAttack)
 /* 0FDC */ jalr   $t9
 /* 0FE0 */ nop
 /* 0FE4 */ lw     $gp, 0x30($sp)
@@ -1157,7 +1163,7 @@ glabel Tentacle_func_C8C
 /* 1004 */ or     $a0, $s3, $zero
 /* 1008 */ or     $a1, $s2, $zero
 /* 100C */ lw     $t9, GOT_text($gp)
-/* 1010 */ addiu  $t9, $t9, %lo(Tentacle_func_49C)
+/* 1010 */ addiu  $t9, $t9, %lo(Tentacle_poseIdle)
 /* 1014 */ jalr   $t9
 /* 1018 */ nop
 /* 101C */ lw     $gp, 0x30($sp)
@@ -1165,7 +1171,7 @@ glabel Tentacle_func_C8C
 /* 1024 */ or     $a1, $s2, $zero
 /* 1028 */ lw     $t9, GOT_text($gp)
 /* 102C */ lw     $a2, 0x468($s1)
-/* 1030 */ addiu  $t9, $t9, %lo(Tentacle_func_B60)
+/* 1030 */ addiu  $t9, $t9, %lo(Tentacle_blendPose)
 /* 1034 */ jalr   $t9
 /* 1038 */ nop
 /* 103C */ b      .L10B8
@@ -1174,7 +1180,7 @@ glabel Tentacle_func_C8C
 /* 1044 */ lw     $t9, GOT_text($gp)
 /* 1048 */ or     $a0, $s3, $zero
 /* 104C */ or     $a1, $s2, $zero
-/* 1050 */ addiu  $t9, $t9, %lo(Tentacle_func_49C)
+/* 1050 */ addiu  $t9, $t9, %lo(Tentacle_poseIdle)
 /* 1054 */ jalr   $t9
 /* 1058 */ nop
 /* 105C */ lw     $gp, 0x30($sp)
@@ -1188,7 +1194,7 @@ glabel Tentacle_func_C8C
 /* 107C */ or     $a0, $s3, $zero
 /* 1080 */ or     $a1, $s2, $zero
 /* 1084 */ lw     $t9, GOT_text($gp)
-/* 1088 */ addiu  $t9, $t9, %lo(Tentacle_func_788)
+/* 1088 */ addiu  $t9, $t9, %lo(Tentacle_poseAttack)
 /* 108C */ jalr   $t9
 /* 1090 */ nop
 /* 1094 */ lw     $gp, 0x30($sp)
@@ -1196,7 +1202,7 @@ glabel Tentacle_func_C8C
 /* 109C */ or     $a1, $s2, $zero
 /* 10A0 */ lw     $t9, GOT_text($gp)
 /* 10A4 */ lw     $a2, 0x468($s1)
-/* 10A8 */ addiu  $t9, $t9, %lo(Tentacle_func_B60)
+/* 10A8 */ addiu  $t9, $t9, %lo(Tentacle_blendPose)
 /* 10AC */ jalr   $t9
 /* 10B0 */ nop
 /* 10B4 */ lw     $gp, 0x30($sp)
@@ -1357,7 +1363,8 @@ glabel Tentacle_func_C8C
 /* 130C */ jr     $ra
 /* 1310 */ addiu  $sp, $sp, 0x38
 
-glabel Tentacle_func_1314
+# contact callback for the player: sends him message 0x60004
+glabel Tentacle_touchPlayer
 /* 1314 */ lui    $gp, 0x0
 /* 1318 */ ori    $gp, $gp, 0x0
 /* 131C */ nop
@@ -1460,7 +1467,7 @@ glabel Tentacle_control
 /* 1490 */ or     $a0, $s0, $zero
 /* 1494 */ lw     $a1, 0x74($sp)
 /* 1498 */ jalr   $t9
-/* 149C */ addiu  $a2, $a2, %lo(Tentacle_func_1314)
+/* 149C */ addiu  $a2, $a2, %lo(Tentacle_touchPlayer)
 /* 14A0 */ beqz   $v0, .L14B8
 /* 14A4 */ lw     $gp, 0x38($sp)
 /* 14A8 */ lw     $t3, 0x7C($sp)
@@ -1596,7 +1603,7 @@ glabel Tentacle_control
 /* 1688 */ lw     $gp, 0x38($sp)
 /* 168C */ or     $a0, $s0, $zero
 /* 1690 */ lw     $t9, GOT_text($gp)
-/* 1694 */ addiu  $t9, $t9, %lo(Tentacle_func_C8C)
+/* 1694 */ addiu  $t9, $t9, %lo(Tentacle_updateArms)
 /* 1698 */ jalr   $t9
 /* 169C */ nop
 /* 16A0 */ lbu    $t5, 0x3B4($s1)
@@ -1903,7 +1910,8 @@ glabel Tentacle_update
 /* 1B20 */ jr     $ra
 /* 1B24 */ nop
 
-glabel Tentacle_func_1B28
+# one segment of an arm as a flat textured strip facing the camera
+glabel Tentacle_drawSegment
 /* 1B28 */ lui    $gp, 0x0
 /* 1B2C */ ori    $gp, $gp, 0x0
 /* 1B30 */ nop
@@ -2425,7 +2433,8 @@ glabel Tentacle_func_1B28
 /* 22F8 */ jr     $ra
 /* 22FC */ addiu  $sp, $sp, 0xA0
 
-glabel Tentacle_func_2300
+# sorts the segments of the three arms by depth and draws them
+glabel Tentacle_drawArms
 /* 2300 */ lui    $gp, 0x0
 /* 2304 */ ori    $gp, $gp, 0x0
 /* 2308 */ nop
@@ -2577,7 +2586,7 @@ glabel Tentacle_func_2300
 /* 252C */ sw     $v1, 0x14($sp)
 /* 2530 */ sll    $t5, $v0, 8
 /* 2534 */ addu   $t6, $t4, $t5
-/* 2538 */ addiu  $t9, $t9, %lo(Tentacle_func_1B28)
+/* 2538 */ addiu  $t9, $t9, %lo(Tentacle_drawSegment)
 /* 253C */ addu   $a1, $t6, $t7
 /* 2540 */ or     $a2, $s7, $zero
 /* 2544 */ lw     $a3, 0x98($sp)
@@ -2648,7 +2657,7 @@ glabel Tentacle_print
 /* 2630 */ lw     $t9, GOT_text($gp)
 /* 2634 */ lw     $a1, 0x2C($sp)
 /* 2638 */ lw     $a2, 0x30($sp)
-/* 263C */ addiu  $t9, $t9, %lo(Tentacle_func_2300)
+/* 263C */ addiu  $t9, $t9, %lo(Tentacle_drawArms)
 /* 2640 */ jalr   $t9
 /* 2644 */ lw     $a3, 0x34($sp)
 /* 2648 */ lw     $gp, 0x20($sp)
@@ -2719,7 +2728,8 @@ glabel Tentacle_getStateSize
 /* 271C */ jr     $ra
 /* 2720 */ nop
 
-glabel Tentacle_func_2724
+# only move state: attack kind 10 all the time
+glabel Tentacle_moveStateActive
 /* 2724 */ lui    $gp, 0x0
 /* 2728 */ ori    $gp, $gp, 0x0
 /* 272C */ nop
@@ -2763,7 +2773,8 @@ glabel Tentacle_func_2724
 /* 27C0 */ jr     $ra
 /* 27C4 */ nop
 
-glabel Tentacle_func_27C8
+# state 0: goes to state 1 as soon as there is a target
+glabel Tentacle_stateStart
 /* 27C8 */ lui    $gp, 0x0
 /* 27CC */ ori    $gp, $gp, 0x0
 /* 27D0 */ nop
@@ -2783,7 +2794,8 @@ glabel Tentacle_func_27C8
 /* 2804 */ jr     $ra
 /* 2808 */ nop
 
-glabel Tentacle_func_280C
+# state 1: target closer than its range: state 2
+glabel Tentacle_stateWait
 /* 280C */ lui    $gp, 0x0
 /* 2810 */ ori    $gp, $gp, 0x0
 /* 2814 */ nop
@@ -2810,7 +2822,8 @@ glabel Tentacle_func_280C
 /* 2860 */ jr     $ra
 /* 2864 */ nop
 
-glabel Tentacle_func_2868
+# state 2: arms lash (see updateArms) until the target is out of range again
+glabel Tentacle_stateAttack
 /* 2868 */ lui    $gp, 0x0
 /* 286C */ ori    $gp, $gp, 0x0
 /* 2870 */ nop

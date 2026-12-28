@@ -12,7 +12,7 @@ dll_export CFGuardian_print  # 3
 dll_export CFGuardian_free  # 4
 dll_export CFGuardian_getModelFlags  # 5
 dll_export CFGuardian_getStateSize  # 6
-dll_export CFGuardian_func_2778  # 7
+dll_export CFGuardian_isIdle  # 7
 dll_header_end
 
 dll_got
@@ -67,16 +67,16 @@ dll_gp_relocs
     .word CFGuardian_control
     .word CFGuardian_print
     .word CFGuardian_free
-    .word CFGuardian_func_4D0
-    .word CFGuardian_func_678
-    .word CFGuardian_func_1B8C
-    .word CFGuardian_func_1D84
-    .word CFGuardian_func_2020
-    .word CFGuardian_func_2104
-    .word CFGuardian_func_2348
-    .word CFGuardian_func_25AC
-    .word CFGuardian_func_2638
-    .word CFGuardian_func_2790
+    .word CFGuardian_seqCallback
+    .word CFGuardian_updateState
+    .word CFGuardian_createDust
+    .word CFGuardian_updateDust
+    .word CFGuardian_findRoutePoint
+    .word CFGuardian_moveTo
+    .word CFGuardian_walkRoute
+    .word CFGuardian_startRoute
+    .word CFGuardian_advanceRoute
+    .word CFGuardian_playAnimSounds
 dll_data_relocs
 dll_got_end
 
@@ -147,7 +147,7 @@ glabel CFGuardian_setup
 /* 00E0 */ addiu  $t3, $zero, 0x1
 /* 00E4 */ swc1   $f4, 0xC($s1)
 /* 00E8 */ lwc1   $f6, 0xC($v1)
-/* 00EC */ addiu  $t4, $t4, %lo(CFGuardian_func_4D0)
+/* 00EC */ addiu  $t4, $t4, %lo(CFGuardian_seqCallback)
 /* 00F0 */ mtc1   $zero, $f10
 /* 00F4 */ swc1   $f6, 0x10($s1)
 /* 00F8 */ lwc1   $f8, 0x10($v1)
@@ -288,7 +288,7 @@ glabel CFGuardian_control
 /* 02FC */ sw     $ra, 0x1C($sp)
 /* 0300 */ sw     $gp, 0x18($sp)
 /* 0304 */ lw     $t9, GOT_text($gp)
-/* 0308 */ addiu  $t9, $t9, %lo(CFGuardian_func_678)
+/* 0308 */ addiu  $t9, $t9, %lo(CFGuardian_updateState)
 /* 030C */ jalr   $t9
 /* 0310 */ nop
 /* 0314 */ lw     $gp, 0x18($sp)
@@ -423,7 +423,8 @@ glabel CFGuardian_getStateSize
 /* 04C8 */ jr     $ra
 /* 04CC */ nop
 
-glabel CFGuardian_func_4D0
+# turns the neck to the player; command 2 makes six bone dusts, 3 ends the sequence
+glabel CFGuardian_seqCallback
 /* 04D0 */ lui    $gp, 0x0
 /* 04D4 */ ori    $gp, $gp, 0x0
 /* 04D8 */ nop
@@ -502,7 +503,7 @@ glabel CFGuardian_func_4D0
 /* 05F0 */ lw     $t9, GOT_text($gp)
 /* 05F4 */ or     $a0, $s0, $zero
 /* 05F8 */ addiu  $a1, $s2, 0x50C
-/* 05FC */ addiu  $t9, $t9, %lo(CFGuardian_func_1B8C)
+/* 05FC */ addiu  $t9, $t9, %lo(CFGuardian_createDust)
 /* 0600 */ jalr   $t9
 /* 0604 */ addiu  $a2, $s2, 0x524
 /* 0608 */ lbu    $t5, 0x9D($s1)
@@ -521,7 +522,7 @@ glabel CFGuardian_func_4D0
 /* 0634 */ lw     $t9, GOT_text($gp)
 /* 0638 */ addiu  $t0, $zero, 0x6
 /* 063C */ sw     $t0, 0x14($sp)
-/* 0640 */ addiu  $t9, $t9, %lo(CFGuardian_func_1D84)
+/* 0640 */ addiu  $t9, $t9, %lo(CFGuardian_updateDust)
 /* 0644 */ or     $a0, $s0, $zero
 /* 0648 */ addiu  $a2, $zero, 0x500
 /* 064C */ or     $a3, $zero, $zero
@@ -537,7 +538,8 @@ glabel CFGuardian_func_4D0
 /* 0670 */ jr     $ra
 /* 0674 */ addiu  $sp, $sp, 0x50
 
-glabel CFGuardian_func_678
+# states 0 to 14: walks its ways, rides the wind lift, talks and takes item 0x2E8
+glabel CFGuardian_updateState
 /* 0678 */ lui    $gp, 0x0
 /* 067C */ ori    $gp, $gp, 0x0
 /* 0680 */ nop
@@ -645,7 +647,7 @@ glabel CFGuardian_func_678
 /* 07FC */ ori    $t5, $t4, 0x2
 /* 0800 */ sb     $t5, 0x912($s1)
 /* 0804 */ addiu  $t6, $s1, 0x67C
-/* 0808 */ addiu  $t9, $t9, %lo(CFGuardian_func_2348)
+/* 0808 */ addiu  $t9, $t9, %lo(CFGuardian_walkRoute)
 /* 080C */ sw     $t6, 0x10($sp)
 /* 0810 */ ori    $a2, $a2, 0x3333
 /* 0814 */ jalr   $t9
@@ -792,14 +794,14 @@ glabel CFGuardian_func_678
 /* 0A34 */ lw     $t9, GOT_text($gp)
 /* 0A38 */ or     $a2, $zero, $zero
 /* 0A3C */ addiu  $a3, $zero, 0x2
-/* 0A40 */ addiu  $t9, $t9, %lo(CFGuardian_func_2020)
+/* 0A40 */ addiu  $t9, $t9, %lo(CFGuardian_findRoutePoint)
 /* 0A44 */ jalr   $t9
 /* 0A48 */ nop
 /* 0A4C */ lw     $gp, 0x28($sp)
 /* 0A50 */ or     $a0, $v0, $zero
 /* 0A54 */ addiu  $a1, $s1, 0x8E0
 /* 0A58 */ lw     $t9, GOT_text($gp)
-/* 0A5C */ addiu  $t9, $t9, %lo(CFGuardian_func_1FF0)
+/* 0A5C */ addiu  $t9, $t9, %lo(CFGuardian_poseFromPoint)
 /* 0A60 */ jalr   $t9
 /* 0A64 */ nop
 /* 0A68 */ lwc1   $f2, 0x8F0($s1)
@@ -1057,7 +1059,7 @@ glabel CFGuardian_func_678
 /* 0E30 */ ori    $t6, $t5, 0x2
 /* 0E34 */ sb     $t6, 0x912($s1)
 /* 0E38 */ addiu  $t7, $s1, 0x67C
-/* 0E3C */ addiu  $t9, $t9, %lo(CFGuardian_func_2348)
+/* 0E3C */ addiu  $t9, $t9, %lo(CFGuardian_walkRoute)
 /* 0E40 */ mfc1   $a2, $f2
 /* 0E44 */ sw     $t7, 0x10($sp)
 /* 0E48 */ jalr   $t9
@@ -1218,7 +1220,7 @@ glabel CFGuardian_func_678
 /* 1094 */ lw     $t9, GOT_text($gp)
 /* 1098 */ addiu  $a1, $s1, 0x8E0
 /* 109C */ lui    $a2, 0x3F00
-/* 10A0 */ addiu  $t9, $t9, %lo(CFGuardian_func_2104)
+/* 10A0 */ addiu  $t9, $t9, %lo(CFGuardian_moveTo)
 /* 10A4 */ jalr   $t9
 /* 10A8 */ addiu  $a3, $s1, 0x67C
 /* 10AC */ beqz   $v0, .L10DC
@@ -1383,7 +1385,7 @@ glabel CFGuardian_func_678
 /* 1304 */ lw     $t9, GOT_text($gp)
 /* 1308 */ addiu  $a1, $s1, 0x8E0
 /* 130C */ lui    $a2, 0x3F00
-/* 1310 */ addiu  $t9, $t9, %lo(CFGuardian_func_2104)
+/* 1310 */ addiu  $t9, $t9, %lo(CFGuardian_moveTo)
 /* 1314 */ jalr   $t9
 /* 1318 */ addiu  $a3, $s1, 0x67C
 /* 131C */ beqz   $v0, .L134C
@@ -1431,7 +1433,7 @@ glabel CFGuardian_func_678
 /* 13B8 */ ori    $t5, $t8, 0x2
 /* 13BC */ sb     $t5, 0x912($s1)
 /* 13C0 */ addiu  $t0, $s1, 0x67C
-/* 13C4 */ addiu  $t9, $t9, %lo(CFGuardian_func_2348)
+/* 13C4 */ addiu  $t9, $t9, %lo(CFGuardian_walkRoute)
 /* 13C8 */ sw     $t0, 0x10($sp)
 /* 13CC */ ori    $a2, $a2, 0x999A
 /* 13D0 */ jalr   $t9
@@ -1688,7 +1690,7 @@ glabel CFGuardian_func_678
 /* 1780 */ lw     $t9, GOT_text($gp)
 /* 1784 */ lw     $a0, GOT_data($gp)
 /* 1788 */ lw     $a2, GOT_data($gp)
-/* 178C */ addiu  $t9, $t9, %lo(CFGuardian_func_2700)
+/* 178C */ addiu  $t9, $t9, %lo(CFGuardian_lookUp)
 /* 1790 */ lbu    $a1, 0x8F8($s1)
 /* 1794 */ lb     $a3, 0x911($s1)
 /* 1798 */ addiu  $a0, $a0, %lo(data_5C)
@@ -1719,7 +1721,7 @@ glabel CFGuardian_func_678
 /* 17F8 */ lw     $t9, GOT_text($gp)
 /* 17FC */ lw     $a0, GOT_data($gp)
 /* 1800 */ lw     $a2, GOT_data($gp)
-/* 1804 */ addiu  $t9, $t9, %lo(CFGuardian_func_2700)
+/* 1804 */ addiu  $t9, $t9, %lo(CFGuardian_lookUp)
 /* 1808 */ lbu    $a1, 0x8F8($s1)
 /* 180C */ lb     $a3, 0x911($s1)
 /* 1810 */ addiu  $a0, $a0, %lo(data_5C)
@@ -1829,7 +1831,7 @@ glabel CFGuardian_func_678
 /* 19A0 */ lw     $t9, GOT_text($gp)
 /* 19A4 */ lw     $a0, GOT_data($gp)
 /* 19A8 */ lw     $a2, GOT_data($gp)
-/* 19AC */ addiu  $t9, $t9, %lo(CFGuardian_func_2700)
+/* 19AC */ addiu  $t9, $t9, %lo(CFGuardian_lookUp)
 /* 19B0 */ addiu  $a0, $a0, %lo(data_168)
 /* 19B4 */ jalr   $t9
 /* 19B8 */ lw     $a2, %lo(data_184)($a2)
@@ -1872,7 +1874,7 @@ glabel CFGuardian_func_678
 /* 1A44 */ lw     $t9, GOT_text($gp)
 /* 1A48 */ lw     $a2, GOT_data($gp)
 /* 1A4C */ or     $a0, $s0, $zero
-/* 1A50 */ addiu  $t9, $t9, %lo(CFGuardian_func_2790)
+/* 1A50 */ addiu  $t9, $t9, %lo(CFGuardian_playAnimSounds)
 /* 1A54 */ addiu  $a1, $sp, 0x50
 /* 1A58 */ jalr   $t9
 /* 1A5C */ addiu  $a2, $a2, %lo(data_0)
@@ -1918,7 +1920,7 @@ glabel CFGuardian_func_678
 /* 1AF8 */ lw     $t9, GOT_text($gp)
 /* 1AFC */ or     $a0, $s0, $zero
 /* 1B00 */ addiu  $a1, $s1, 0x50C
-/* 1B04 */ addiu  $t9, $t9, %lo(CFGuardian_func_1D84)
+/* 1B04 */ addiu  $t9, $t9, %lo(CFGuardian_updateDust)
 /* 1B08 */ addiu  $a2, $zero, 0x500
 /* 1B0C */ or     $a3, $zero, $zero
 /* 1B10 */ jalr   $t9
@@ -1954,7 +1956,8 @@ glabel CFGuardian_func_678
 /* 1B84 */ jr     $ra
 /* 1B88 */ addiu  $sp, $sp, 0x98
 
-glabel CFGuardian_func_1B8C
+# creates six BoneDust objects around it
+glabel CFGuardian_createDust
 /* 1B8C */ lui    $gp, 0x0
 /* 1B90 */ ori    $gp, $gp, 0x0
 /* 1B94 */ nop
@@ -2084,7 +2087,8 @@ glabel CFGuardian_func_1B8C
 /* 1D7C */ jr     $ra
 /* 1D80 */ addiu  $sp, $sp, 0xB8
 
-glabel CFGuardian_func_1D84
+# circles the dust objects around it and deletes the finished ones
+glabel CFGuardian_updateDust
 /* 1D84 */ lui    $gp, 0x0
 /* 1D88 */ ori    $gp, $gp, 0x0
 /* 1D8C */ nop
@@ -2247,7 +2251,8 @@ glabel CFGuardian_func_1D84
 /* 1FE8 */ jr     $ra
 /* 1FEC */ addiu  $sp, $sp, 0xB8
 
-glabel CFGuardian_func_1FF0
+# copies place and direction of a route point
+glabel CFGuardian_poseFromPoint
 /* 1FF0 */ lwc1   $f4, 0x8($a0)
 /* 1FF4 */ or     $v0, $a1, $zero
 /* 1FF8 */ swc1   $f4, 0xC($a1)
@@ -2261,7 +2266,8 @@ glabel CFGuardian_func_1FF0
 /* 2018 */ jr     $ra
 /* 201C */ nop
 
-glabel CFGuardian_func_2020
+# nearest route point of a kind and way
+glabel CFGuardian_findRoutePoint
 /* 2020 */ lui    $gp, 0x0
 /* 2024 */ ori    $gp, $gp, 0x0
 /* 2028 */ nop
@@ -2324,7 +2330,8 @@ glabel CFGuardian_func_2020
 /* 20FC */ jr     $ra
 /* 2100 */ nop
 
-glabel CFGuardian_func_2104
+# moves straight to a point and turns; true when there
+glabel CFGuardian_moveTo
 /* 2104 */ lui    $gp, 0x0
 /* 2108 */ ori    $gp, $gp, 0x0
 /* 210C */ nop
@@ -2477,7 +2484,8 @@ glabel CFGuardian_func_2104
 /* 2340 */ jr     $ra
 /* 2344 */ addiu  $sp, $sp, 0x50
 
-glabel CFGuardian_func_2348
+# walks to the start of a way and along it; true at the end
+glabel CFGuardian_walkRoute
 /* 2348 */ lui    $gp, 0x0
 /* 234C */ ori    $gp, $gp, 0x0
 /* 2350 */ nop
@@ -2504,7 +2512,7 @@ glabel CFGuardian_func_2348
 /* 23A0 */ lw     $t9, GOT_text($gp)
 /* 23A4 */ lbu    $a1, 0x6F($sp)
 /* 23A8 */ or     $a2, $zero, $zero
-/* 23AC */ addiu  $t9, $t9, %lo(CFGuardian_func_2020)
+/* 23AC */ addiu  $t9, $t9, %lo(CFGuardian_findRoutePoint)
 /* 23B0 */ addiu  $a3, $zero, 0x2
 /* 23B4 */ jalr   $t9
 /* 23B8 */ sw     $a1, 0x30($sp)
@@ -2512,7 +2520,7 @@ glabel CFGuardian_func_2348
 /* 23C0 */ or     $a0, $v0, $zero
 /* 23C4 */ addiu  $a1, $sp, 0x38
 /* 23C8 */ lw     $t9, GOT_text($gp)
-/* 23CC */ addiu  $t9, $t9, %lo(CFGuardian_func_1FF0)
+/* 23CC */ addiu  $t9, $t9, %lo(CFGuardian_poseFromPoint)
 /* 23D0 */ jalr   $t9
 /* 23D4 */ nop
 /* 23D8 */ lw     $gp, 0x20($sp)
@@ -2521,7 +2529,7 @@ glabel CFGuardian_func_2348
 /* 23E4 */ lw     $t9, GOT_text($gp)
 /* 23E8 */ lw     $a2, 0x68($sp)
 /* 23EC */ lw     $a3, 0x70($sp)
-/* 23F0 */ addiu  $t9, $t9, %lo(CFGuardian_func_2104)
+/* 23F0 */ addiu  $t9, $t9, %lo(CFGuardian_moveTo)
 /* 23F4 */ jalr   $t9
 /* 23F8 */ nop
 /* 23FC */ beqz   $v0, .L24A4
@@ -2529,7 +2537,7 @@ glabel CFGuardian_func_2348
 /* 2404 */ lw     $t9, GOT_text($gp)
 /* 2408 */ lui    $at, 0x4348
 /* 240C */ mtc1   $at, $f6
-/* 2410 */ addiu  $t9, $t9, %lo(CFGuardian_func_25AC)
+/* 2410 */ addiu  $t9, $t9, %lo(CFGuardian_startRoute)
 /* 2414 */ or     $a0, $s0, $zero
 /* 2418 */ lw     $a1, 0x64($sp)
 /* 241C */ addiu  $a2, $zero, 0x2
@@ -2544,7 +2552,7 @@ glabel CFGuardian_func_2348
 /* 243C */ lw     $t9, GOT_text($gp)
 /* 2440 */ or     $a0, $s0, $zero
 /* 2444 */ lw     $a1, 0x64($sp)
-/* 2448 */ addiu  $t9, $t9, %lo(CFGuardian_func_2638)
+/* 2448 */ addiu  $t9, $t9, %lo(CFGuardian_advanceRoute)
 /* 244C */ jalr   $t9
 /* 2450 */ lw     $a2, 0x68($sp)
 /* 2454 */ lw     $gp, 0x20($sp)
@@ -2641,7 +2649,8 @@ glabel CFGuardian_func_2348
 /* 25A4 */ jr     $ra
 /* 25A8 */ nop
 
-glabel CFGuardian_func_25AC
+# starts moving along a way
+glabel CFGuardian_startRoute
 /* 25AC */ lui    $gp, 0x0
 /* 25B0 */ ori    $gp, $gp, 0x0
 /* 25B4 */ nop
@@ -2680,7 +2689,8 @@ glabel CFGuardian_func_25AC
 /* 2630 */ jr     $ra
 /* 2634 */ nop
 
-glabel CFGuardian_func_2638
+# one step along the way; true at the end
+glabel CFGuardian_advanceRoute
 /* 2638 */ lui    $gp, 0x0
 /* 263C */ ori    $gp, $gp, 0x0
 /* 2640 */ nop
@@ -2730,15 +2740,18 @@ glabel CFGuardian_func_2638
 /* 26E8 */ jr     $ra
 /* 26EC */ addiu  $sp, $sp, 0x28
 
-glabel CFGuardian_func_26F0
+# does nothing
+glabel CFGuardian_empty26F0
 /* 26F0 */ jr     $ra
 /* 26F4 */ nop
 
-glabel CFGuardian_func_26F8
+# does nothing
+glabel CFGuardian_empty26F8
 /* 26F8 */ jr     $ra
 /* 26FC */ nop
 
-glabel CFGuardian_func_2700
+# value from a table of threes by key and column, or -1
+glabel CFGuardian_lookUp
 /* 2700 */ blez   $a2, .L2740
 /* 2704 */ or     $v1, $zero, $zero
 /* 2708 */ lw     $t6, 0x0($a0)
@@ -2771,12 +2784,14 @@ glabel CFGuardian_func_2700
 /* 2768 */ jr     $ra
 /* 276C */ nop
 
-glabel CFGuardian_func_2770
+# does nothing
+glabel CFGuardian_empty2770
 /* 2770 */ jr     $ra
 /* 2774 */ nop
 
+# is it not walking a way now?
 # export 7
-glabel CFGuardian_func_2778
+glabel CFGuardian_isIdle
 /* 2778 */ lw     $v1, 0xB8($a0)
 /* 277C */ lbu    $v0, 0x912($v1)
 /* 2780 */ andi   $t6, $v0, 0x2
@@ -2784,7 +2799,8 @@ glabel CFGuardian_func_2778
 /* 2788 */ jr     $ra
 /* 278C */ nop
 
-glabel CFGuardian_func_2790
+# sounds for the events of the animation; returns the step number
+glabel CFGuardian_playAnimSounds
 /* 2790 */ lui    $gp, 0x0
 /* 2794 */ ori    $gp, $gp, 0x0
 /* 2798 */ nop

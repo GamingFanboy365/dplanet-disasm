@@ -12,8 +12,8 @@ dll_export ClubSharpClaw_print  # 3
 dll_export ClubSharpClaw_free  # 4
 dll_export ClubSharpClaw_getModelFlags  # 5
 dll_export ClubSharpClaw_getStateSize  # 6
-dll_export ClubSharpClaw_func_A30  # 7
-dll_export ClubSharpClaw_func_A40  # 8
+dll_export ClubSharpClaw_getState  # 7
+dll_export ClubSharpClaw_receiveOrder  # 8
 dll_header_end
 
 dll_got
@@ -58,65 +58,66 @@ got_import bitTableSet, 0xA4
 got_import bcopy, 0xA8
 got_import voxPathUpdate, 0xAC
 dll_gp_relocs
-    .word ClubSharpClaw_func_0
+    .word ClubSharpClaw_initStates
     .word ClubSharpClaw_ctor
     .word ClubSharpClaw_setup
     .word ClubSharpClaw_control
     .word ClubSharpClaw_update
     .word ClubSharpClaw_print
     .word ClubSharpClaw_free
-    .word ClubSharpClaw_func_A88
-    .word ClubSharpClaw_func_E88
-    .word ClubSharpClaw_func_14C0
-    .word ClubSharpClaw_func_17A0
-    .word ClubSharpClaw_func_18EC
-    .word ClubSharpClaw_func_1E2C
-    .word ClubSharpClaw_func_2044
-    .word ClubSharpClaw_func_2534
-    .word ClubSharpClaw_func_267C
-    .word ClubSharpClaw_func_27C4
-    .word ClubSharpClaw_func_298C
-    .word ClubSharpClaw_func_2B54
-    .word ClubSharpClaw_func_2D54
-    .word ClubSharpClaw_func_2EA8
-    .word ClubSharpClaw_func_2F98
-    .word ClubSharpClaw_func_3090
-    .word ClubSharpClaw_func_3178
-    .word ClubSharpClaw_func_3260
-    .word ClubSharpClaw_func_330C
-    .word ClubSharpClaw_func_33B8
-    .word ClubSharpClaw_func_34A0
-    .word ClubSharpClaw_func_3588
-    .word ClubSharpClaw_func_36C4
-    .word ClubSharpClaw_func_3800
-    .word ClubSharpClaw_func_393C
-    .word ClubSharpClaw_func_3A24
-    .word ClubSharpClaw_func_3B84
-    .word ClubSharpClaw_func_3CE8
-    .word ClubSharpClaw_func_3E4C
-    .word ClubSharpClaw_func_3F1C
-    .word ClubSharpClaw_func_3F4C
-    .word ClubSharpClaw_func_4008
-    .word ClubSharpClaw_func_40C4
-    .word ClubSharpClaw_func_424C
-    .word ClubSharpClaw_func_433C
-    .word ClubSharpClaw_func_4408
-    .word ClubSharpClaw_func_4494
-    .word ClubSharpClaw_func_4574
-    .word ClubSharpClaw_func_4600
-    .word ClubSharpClaw_func_4710
-    .word ClubSharpClaw_func_4858
-    .word ClubSharpClaw_func_48CC
-    .word ClubSharpClaw_func_49E4
-    .word ClubSharpClaw_func_4A5C
-    .word ClubSharpClaw_func_4CA4
-    .word ClubSharpClaw_func_5398
+    .word ClubSharpClaw_seqCallback
+    .word ClubSharpClaw_updateCommon
+    .word ClubSharpClaw_updateFight
+    .word ClubSharpClaw_lookForTarget
+    .word ClubSharpClaw_updatePatrol
+    .word ClubSharpClaw_playFootsteps
+    .word ClubSharpClaw_hitEffect
+    .word ClubSharpClaw_orderOthers
+    .word ClubSharpClaw_orderOne
+    .word ClubSharpClaw_moveStateIdle
+    .word ClubSharpClaw_moveStateWalk
+    .word ClubSharpClaw_moveStateWaitTurn
+    .word ClubSharpClaw_moveStateReady
+    .word ClubSharpClaw_moveStateJumpForward
+    .word ClubSharpClaw_moveStateJumpBack
+    .word ClubSharpClaw_moveStateStepRight
+    .word ClubSharpClaw_moveStateStepLeft
+    .word ClubSharpClaw_moveStateTurnBackRight
+    .word ClubSharpClaw_moveStateTurnBackLeft
+    .word ClubSharpClaw_moveStateTurnLeft
+    .word ClubSharpClaw_moveStateTurnRight
+    .word ClubSharpClaw_moveStateNoticeTaunt
+    .word ClubSharpClaw_moveStateUnseenTaunt
+    .word ClubSharpClaw_moveStateWaitTaunt
+    .word ClubSharpClaw_moveStateBlock
+    .word ClubSharpClaw_moveStateHeavyAttack
+    .word ClubSharpClaw_moveStateAttackA
+    .word ClubSharpClaw_moveStateAttackB
+    .word ClubSharpClaw_moveStateHurt
+    .word ClubSharpClaw_moveStateFrozen
+    .word ClubSharpClaw_moveStateKnockedDown
+    .word ClubSharpClaw_moveStateGetUp
+    .word ClubSharpClaw_moveStateDie
+    .word ClubSharpClaw_moveStateAppear
+    .word ClubSharpClaw_stateNotice
+    .word ClubSharpClaw_stateAppear
+    .word ClubSharpClaw_stateStartFight
+    .word ClubSharpClaw_stateCheckRange
+    .word ClubSharpClaw_stateEnterFight
+    .word ClubSharpClaw_stateHurt
+    .word ClubSharpClaw_stateRetreat
+    .word ClubSharpClaw_stateDie
+    .word ClubSharpClaw_stateDead
+    .word ClubSharpClaw_stateChase
+    .word ClubSharpClaw_stateFight
+    .word ClubSharpClaw_stateDistracted
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel ClubSharpClaw_func_0
+# fills the two tables: 25 move states (animation) and 14 logic states (decisions)
+glabel ClubSharpClaw_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -133,15 +134,15 @@ glabel ClubSharpClaw_func_0
 /* 0034 */ lw     $t2, GOT_text($gp)
 /* 0038 */ lw     $t3, GOT_text($gp)
 /* 003C */ lw     $t4, GOT_text($gp)
-/* 0040 */ addiu  $t6, $t6, %lo(ClubSharpClaw_func_27C4)
-/* 0044 */ addiu  $t7, $t7, %lo(ClubSharpClaw_func_298C)
-/* 0048 */ addiu  $t8, $t8, %lo(ClubSharpClaw_func_2B54)
-/* 004C */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_2D54)
-/* 0050 */ addiu  $t0, $t0, %lo(ClubSharpClaw_func_2EA8)
-/* 0054 */ addiu  $t1, $t1, %lo(ClubSharpClaw_func_2F98)
-/* 0058 */ addiu  $t2, $t2, %lo(ClubSharpClaw_func_3090)
-/* 005C */ addiu  $t3, $t3, %lo(ClubSharpClaw_func_3178)
-/* 0060 */ addiu  $t4, $t4, %lo(ClubSharpClaw_func_3260)
+/* 0040 */ addiu  $t6, $t6, %lo(ClubSharpClaw_moveStateIdle)
+/* 0044 */ addiu  $t7, $t7, %lo(ClubSharpClaw_moveStateWalk)
+/* 0048 */ addiu  $t8, $t8, %lo(ClubSharpClaw_moveStateWaitTurn)
+/* 004C */ addiu  $t9, $t9, %lo(ClubSharpClaw_moveStateReady)
+/* 0050 */ addiu  $t0, $t0, %lo(ClubSharpClaw_moveStateJumpForward)
+/* 0054 */ addiu  $t1, $t1, %lo(ClubSharpClaw_moveStateJumpBack)
+/* 0058 */ addiu  $t2, $t2, %lo(ClubSharpClaw_moveStateStepRight)
+/* 005C */ addiu  $t3, $t3, %lo(ClubSharpClaw_moveStateStepLeft)
+/* 0060 */ addiu  $t4, $t4, %lo(ClubSharpClaw_moveStateTurnBackRight)
 /* 0064 */ sw     $t6, 0x0($v0)
 /* 0068 */ sw     $t7, 0x4($v0)
 /* 006C */ sw     $t8, 0x8($v0)
@@ -161,16 +162,16 @@ glabel ClubSharpClaw_func_0
 /* 00A4 */ lw     $t2, GOT_text($gp)
 /* 00A8 */ lw     $t3, GOT_text($gp)
 /* 00AC */ lw     $t4, GOT_text($gp)
-/* 00B0 */ addiu  $t5, $t5, %lo(ClubSharpClaw_func_330C)
-/* 00B4 */ addiu  $t6, $t6, %lo(ClubSharpClaw_func_33B8)
-/* 00B8 */ addiu  $t7, $t7, %lo(ClubSharpClaw_func_34A0)
-/* 00BC */ addiu  $t8, $t8, %lo(ClubSharpClaw_func_3588)
-/* 00C0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_36C4)
-/* 00C4 */ addiu  $t0, $t0, %lo(ClubSharpClaw_func_3800)
-/* 00C8 */ addiu  $t1, $t1, %lo(ClubSharpClaw_func_393C)
-/* 00CC */ addiu  $t2, $t2, %lo(ClubSharpClaw_func_3A24)
-/* 00D0 */ addiu  $t3, $t3, %lo(ClubSharpClaw_func_3B84)
-/* 00D4 */ addiu  $t4, $t4, %lo(ClubSharpClaw_func_3CE8)
+/* 00B0 */ addiu  $t5, $t5, %lo(ClubSharpClaw_moveStateTurnBackLeft)
+/* 00B4 */ addiu  $t6, $t6, %lo(ClubSharpClaw_moveStateTurnLeft)
+/* 00B8 */ addiu  $t7, $t7, %lo(ClubSharpClaw_moveStateTurnRight)
+/* 00BC */ addiu  $t8, $t8, %lo(ClubSharpClaw_moveStateNoticeTaunt)
+/* 00C0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_moveStateUnseenTaunt)
+/* 00C4 */ addiu  $t0, $t0, %lo(ClubSharpClaw_moveStateWaitTaunt)
+/* 00C8 */ addiu  $t1, $t1, %lo(ClubSharpClaw_moveStateBlock)
+/* 00CC */ addiu  $t2, $t2, %lo(ClubSharpClaw_moveStateHeavyAttack)
+/* 00D0 */ addiu  $t3, $t3, %lo(ClubSharpClaw_moveStateAttackA)
+/* 00D4 */ addiu  $t4, $t4, %lo(ClubSharpClaw_moveStateAttackB)
 /* 00D8 */ sw     $t5, 0x24($v0)
 /* 00DC */ sw     $t6, 0x28($v0)
 /* 00E0 */ sw     $t7, 0x2C($v0)
@@ -191,16 +192,16 @@ glabel ClubSharpClaw_func_0
 /* 011C */ lw     $t2, GOT_text($gp)
 /* 0120 */ lw     $t3, GOT_text($gp)
 /* 0124 */ lw     $t4, GOT_text($gp)
-/* 0128 */ addiu  $t5, $t5, %lo(ClubSharpClaw_func_3E4C)
-/* 012C */ addiu  $t6, $t6, %lo(ClubSharpClaw_func_3F1C)
-/* 0130 */ addiu  $t7, $t7, %lo(ClubSharpClaw_func_3F4C)
-/* 0134 */ addiu  $t8, $t8, %lo(ClubSharpClaw_func_4008)
-/* 0138 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_40C4)
-/* 013C */ addiu  $t0, $t0, %lo(ClubSharpClaw_func_424C)
-/* 0140 */ addiu  $t1, $t1, %lo(ClubSharpClaw_func_433C)
-/* 0144 */ addiu  $t2, $t2, %lo(ClubSharpClaw_func_4408)
-/* 0148 */ addiu  $t3, $t3, %lo(ClubSharpClaw_func_447C)
-/* 014C */ addiu  $t4, $t4, %lo(ClubSharpClaw_func_4494)
+/* 0128 */ addiu  $t5, $t5, %lo(ClubSharpClaw_moveStateHurt)
+/* 012C */ addiu  $t6, $t6, %lo(ClubSharpClaw_moveStateFrozen)
+/* 0130 */ addiu  $t7, $t7, %lo(ClubSharpClaw_moveStateKnockedDown)
+/* 0134 */ addiu  $t8, $t8, %lo(ClubSharpClaw_moveStateGetUp)
+/* 0138 */ addiu  $t9, $t9, %lo(ClubSharpClaw_moveStateDie)
+/* 013C */ addiu  $t0, $t0, %lo(ClubSharpClaw_moveStateAppear)
+/* 0140 */ addiu  $t1, $t1, %lo(ClubSharpClaw_stateNotice)
+/* 0144 */ addiu  $t2, $t2, %lo(ClubSharpClaw_stateAppear)
+/* 0148 */ addiu  $t3, $t3, %lo(ClubSharpClaw_statePatrol)
+/* 014C */ addiu  $t4, $t4, %lo(ClubSharpClaw_stateStartFight)
 /* 0150 */ sw     $t5, 0x4C($v0)
 /* 0154 */ sw     $t6, 0x50($v0)
 /* 0158 */ sw     $t7, 0x54($v0)
@@ -221,16 +222,16 @@ glabel ClubSharpClaw_func_0
 /* 0194 */ lw     $t2, GOT_text($gp)
 /* 0198 */ lw     $t3, GOT_text($gp)
 /* 019C */ lw     $t4, GOT_text($gp)
-/* 01A0 */ addiu  $t5, $t5, %lo(ClubSharpClaw_func_4574)
-/* 01A4 */ addiu  $t6, $t6, %lo(ClubSharpClaw_func_4600)
-/* 01A8 */ addiu  $t7, $t7, %lo(ClubSharpClaw_func_46F8)
-/* 01AC */ addiu  $t8, $t8, %lo(ClubSharpClaw_func_4710)
-/* 01B0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_4858)
-/* 01B4 */ addiu  $t0, $t0, %lo(ClubSharpClaw_func_48CC)
-/* 01B8 */ addiu  $t1, $t1, %lo(ClubSharpClaw_func_49E4)
-/* 01BC */ addiu  $t2, $t2, %lo(ClubSharpClaw_func_4A5C)
-/* 01C0 */ addiu  $t3, $t3, %lo(ClubSharpClaw_func_4CA4)
-/* 01C4 */ addiu  $t4, $t4, %lo(ClubSharpClaw_func_5398)
+/* 01A0 */ addiu  $t5, $t5, %lo(ClubSharpClaw_stateCheckRange)
+/* 01A4 */ addiu  $t6, $t6, %lo(ClubSharpClaw_stateEnterFight)
+/* 01A8 */ addiu  $t7, $t7, %lo(ClubSharpClaw_stateToCheckRange)
+/* 01AC */ addiu  $t8, $t8, %lo(ClubSharpClaw_stateHurt)
+/* 01B0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_stateRetreat)
+/* 01B4 */ addiu  $t0, $t0, %lo(ClubSharpClaw_stateDie)
+/* 01B8 */ addiu  $t1, $t1, %lo(ClubSharpClaw_stateDead)
+/* 01BC */ addiu  $t2, $t2, %lo(ClubSharpClaw_stateChase)
+/* 01C0 */ addiu  $t3, $t3, %lo(ClubSharpClaw_stateFight)
+/* 01C4 */ addiu  $t4, $t4, %lo(ClubSharpClaw_stateDistracted)
 /* 01C8 */ sw     $t5, 0x10($v1)
 /* 01CC */ sw     $t6, 0x14($v1)
 /* 01D0 */ sw     $t7, 0x18($v1)
@@ -253,7 +254,7 @@ glabel ClubSharpClaw_ctor
 /* 020C */ sw     $gp, 0x18($sp)
 /* 0210 */ sw     $a0, 0x20($sp)
 /* 0214 */ lw     $t9, GOT_text($gp)
-/* 0218 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_0)
+/* 0218 */ addiu  $t9, $t9, %lo(ClubSharpClaw_initStates)
 /* 021C */ jalr   $t9
 /* 0220 */ nop
 /* 0224 */ lw     $gp, 0x18($sp)
@@ -310,7 +311,7 @@ glabel ClubSharpClaw_setup
 /* 02D4 */ addiu  $t5, $zero, 0x96
 /* 02D8 */ lw     $t4, GOT_text($gp)
 /* 02DC */ addiu  $a1, $zero, 0x3F
-/* 02E0 */ addiu  $t4, $t4, %lo(ClubSharpClaw_func_A88)
+/* 02E0 */ addiu  $t4, $t4, %lo(ClubSharpClaw_seqCallback)
 /* 02E4 */ sw     $t4, 0xBC($a0)
 /* 02E8 */ lw     $v0, 0x3F4($s0)
 /* 02EC */ sh     $zero, 0x26C($s0)
@@ -483,7 +484,7 @@ glabel ClubSharpClaw_control
 /* 0564 */ lw     $t9, GOT_text($gp)
 /* 0568 */ or     $a0, $s1, $zero
 /* 056C */ or     $a1, $s0, $zero
-/* 0570 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_E88)
+/* 0570 */ addiu  $t9, $t9, %lo(ClubSharpClaw_updateCommon)
 /* 0574 */ jalr   $t9
 /* 0578 */ or     $a2, $s0, $zero
 /* 057C */ lbu    $t7, 0x3B4($s0)
@@ -494,7 +495,7 @@ glabel ClubSharpClaw_control
 /* 0590 */ lw     $t9, GOT_text($gp)
 /* 0594 */ or     $a1, $zero, $zero
 /* 0598 */ or     $a2, $s0, $zero
-/* 059C */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_14C0)
+/* 059C */ addiu  $t9, $t9, %lo(ClubSharpClaw_updateFight)
 /* 05A0 */ jalr   $t9
 /* 05A4 */ or     $a3, $s0, $zero
 /* 05A8 */ b      .L5CC
@@ -503,7 +504,7 @@ glabel ClubSharpClaw_control
 /* 05B0 */ lw     $t9, GOT_text($gp)
 /* 05B4 */ or     $a0, $s1, $zero
 /* 05B8 */ or     $a1, $s0, $zero
-/* 05BC */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_18EC)
+/* 05BC */ addiu  $t9, $t9, %lo(ClubSharpClaw_updatePatrol)
 /* 05C0 */ jalr   $t9
 /* 05C4 */ or     $a2, $s0, $zero
 /* 05C8 */ lw     $gp, 0x38($sp)
@@ -820,15 +821,17 @@ glabel ClubSharpClaw_getStateSize
 /* 0A28 */ jr     $ra
 /* 0A2C */ nop
 
+# returns the number of the logic state
 # export 7
-glabel ClubSharpClaw_func_A30
+glabel ClubSharpClaw_getState
 /* 0A30 */ lw     $v1, 0xB8($a0)
 /* 0A34 */ lh     $v0, 0x268($v1)
 /* 0A38 */ jr     $ra
 /* 0A3C */ nop
 
+# order from another SharpClaw: 1 = wait, 2 = own turn; stored in 0xA of the extra record
 # export 8
-glabel ClubSharpClaw_func_A40
+glabel ClubSharpClaw_receiveOrder
 /* 0A40 */ sw     $a1, 0x4($sp)
 /* 0A44 */ andi   $t6, $a1, 0xFF
 /* 0A48 */ or     $a1, $t6, $zero
@@ -850,7 +853,8 @@ glabel ClubSharpClaw_func_A40
 /* 0A80 */ jr     $ra
 /* 0A84 */ nop
 
-glabel ClubSharpClaw_func_A88
+# at 0xBC of the object: runs in sequences, reads events 1-3, looks for a target, walks to its place
+glabel ClubSharpClaw_seqCallback
 /* 0A88 */ lui    $gp, 0x0
 /* 0A8C */ ori    $gp, $gp, 0x0
 /* 0A90 */ nop
@@ -921,7 +925,7 @@ glabel ClubSharpClaw_func_A88
 /* 0B80 */ lw     $t9, GOT_text($gp)
 /* 0B84 */ sb     $s3, 0x3B9($s2)
 /* 0B88 */ or     $a1, $s2, $zero
-/* 0B8C */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_E88)
+/* 0B8C */ addiu  $t9, $t9, %lo(ClubSharpClaw_updateCommon)
 /* 0B90 */ jalr   $t9
 /* 0B94 */ or     $a2, $s2, $zero
 /* 0B98 */ lbu    $v1, 0x98($s1)
@@ -983,7 +987,7 @@ glabel ClubSharpClaw_func_A88
 /* 0C64 */ lw     $t9, GOT_text($gp)
 /* 0C68 */ or     $a0, $s4, $zero
 /* 0C6C */ or     $a1, $s2, $zero
-/* 0C70 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_E88)
+/* 0C70 */ addiu  $t9, $t9, %lo(ClubSharpClaw_updateCommon)
 /* 0C74 */ jalr   $t9
 /* 0C78 */ or     $a2, $s2, $zero
 /* 0C7C */ lh     $a0, 0x3A0($s2)
@@ -1020,7 +1024,7 @@ glabel ClubSharpClaw_func_A88
 /* 0CF0 */ lw     $t9, GOT_text($gp)
 /* 0CF4 */ sh     $zero, 0x7A($s1)
 /* 0CF8 */ or     $a0, $s4, $zero
-/* 0CFC */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_14C0)
+/* 0CFC */ addiu  $t9, $t9, %lo(ClubSharpClaw_updateFight)
 /* 0D00 */ or     $a1, $s1, $zero
 /* 0D04 */ jalr   $t9
 /* 0D08 */ or     $a3, $s2, $zero
@@ -1083,7 +1087,7 @@ glabel ClubSharpClaw_func_A88
 /* 0DE0 */ lw     $t9, GOT_text($gp)
 /* 0DE4 */ or     $a0, $s4, $zero
 /* 0DE8 */ or     $a1, $s2, $zero
-/* 0DEC */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_17A0)
+/* 0DEC */ addiu  $t9, $t9, %lo(ClubSharpClaw_lookForTarget)
 /* 0DF0 */ jalr   $t9
 /* 0DF4 */ or     $a2, $s2, $zero
 /* 0DF8 */ lw     $gp, 0x30($sp)
@@ -1095,7 +1099,7 @@ glabel ClubSharpClaw_func_A88
 /* 0E0C */ lw     $t9, GOT_text($gp)
 /* 0E10 */ or     $a2, $s2, $zero
 /* 0E14 */ andi   $t6, $t5, 0xFFBF
-/* 0E18 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_17A0)
+/* 0E18 */ addiu  $t9, $t9, %lo(ClubSharpClaw_lookForTarget)
 /* 0E1C */ jalr   $t9
 /* 0E20 */ sh     $t6, 0x7A($s1)
 /* 0E24 */ lw     $gp, 0x30($sp)
@@ -1127,7 +1131,8 @@ glabel ClubSharpClaw_func_A88
 /* 0E80 */ jr     $ra
 /* 0E84 */ addiu  $sp, $sp, 0x40
 
-glabel ClubSharpClaw_func_E88
+# every frame: angle to player, messages, footsteps, blinking, takes hits, blocks and counts them
+glabel ClubSharpClaw_updateCommon
 /* 0E88 */ lui    $gp, 0x0
 /* 0E8C */ ori    $gp, $gp, 0x0
 /* 0E90 */ nop
@@ -1213,7 +1218,7 @@ glabel ClubSharpClaw_func_E88
 /* 0FC4 */ or     $a1, $s0, $zero
 /* 0FC8 */ lw     $t9, GOT_text($gp)
 /* 0FCC */ lw     $a2, 0x58($sp)
-/* 0FD0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_1E2C)
+/* 0FD0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_playFootsteps)
 /* 0FD4 */ jalr   $t9
 /* 0FD8 */ nop
 /* 0FDC */ lw     $gp, 0x30($sp)
@@ -1336,7 +1341,7 @@ glabel ClubSharpClaw_func_E88
 /* 1194 */ lw     $t9, GOT_text($gp)
 /* 1198 */ lw     $a1, GOT_bss($gp)
 /* 119C */ lw     $a0, 0x50($sp)
-/* 11A0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_2044)
+/* 11A0 */ addiu  $t9, $t9, %lo(ClubSharpClaw_hitEffect)
 /* 11A4 */ or     $a2, $zero, $zero
 /* 11A8 */ sw     $v0, 0x48($sp)
 /* 11AC */ jalr   $t9
@@ -1366,7 +1371,7 @@ glabel ClubSharpClaw_func_E88
 /* 1208 */ lw     $t9, GOT_text($gp)
 /* 120C */ lw     $a1, GOT_bss($gp)
 /* 1210 */ lw     $a0, 0x50($sp)
-/* 1214 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_2044)
+/* 1214 */ addiu  $t9, $t9, %lo(ClubSharpClaw_hitEffect)
 /* 1218 */ addiu  $a2, $zero, 0x1
 /* 121C */ sw     $v0, 0x48($sp)
 /* 1220 */ jalr   $t9
@@ -1410,7 +1415,7 @@ glabel ClubSharpClaw_func_E88
 /* 12B0 */ lw     $t9, GOT_text($gp)
 /* 12B4 */ lw     $a1, GOT_bss($gp)
 /* 12B8 */ lw     $a0, 0x50($sp)
-/* 12BC */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_2044)
+/* 12BC */ addiu  $t9, $t9, %lo(ClubSharpClaw_hitEffect)
 /* 12C0 */ addiu  $a2, $zero, 0x1
 /* 12C4 */ sw     $v0, 0x48($sp)
 /* 12C8 */ jalr   $t9
@@ -1447,7 +1452,7 @@ glabel ClubSharpClaw_func_E88
 /* 1340 */ lw     $t9, GOT_text($gp)
 /* 1344 */ lw     $a1, GOT_bss($gp)
 /* 1348 */ lw     $a0, 0x50($sp)
-/* 134C */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_2044)
+/* 134C */ addiu  $t9, $t9, %lo(ClubSharpClaw_hitEffect)
 /* 1350 */ or     $a2, $zero, $zero
 /* 1354 */ sw     $v0, 0x48($sp)
 /* 1358 */ jalr   $t9
@@ -1519,7 +1524,7 @@ glabel ClubSharpClaw_func_E88
 /* 144C */ addiu  $t1, $zero, 0x1
 /* 1450 */ sh     $t8, 0x268($t0)
 /* 1454 */ sb     $t1, 0x273($t0)
-/* 1458 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_267C)
+/* 1458 */ addiu  $t9, $t9, %lo(ClubSharpClaw_orderOne)
 /* 145C */ lw     $a1, 0x50($sp)
 /* 1460 */ jalr   $t9
 /* 1464 */ addiu  $a0, $zero, 0x2
@@ -1533,7 +1538,7 @@ glabel ClubSharpClaw_func_E88
 /* 1480 */ lw     $t9, GOT_text($gp)
 /* 1484 */ addiu  $a0, $zero, 0x2
 /* 1488 */ lw     $a1, 0x50($sp)
-/* 148C */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_267C)
+/* 148C */ addiu  $t9, $t9, %lo(ClubSharpClaw_orderOne)
 /* 1490 */ jalr   $t9
 /* 1494 */ nop
 /* 1498 */ beqz   $v0, .L14AC
@@ -1549,7 +1554,8 @@ glabel ClubSharpClaw_func_E88
 /* 14B8 */ jr     $ra
 /* 14BC */ nop
 
-glabel ClubSharpClaw_func_14C0
+# while it has a target: head to it, gives up when lost, runs the state machines
+glabel ClubSharpClaw_updateFight
 /* 14C0 */ lui    $gp, 0x0
 /* 14C4 */ ori    $gp, $gp, 0x0
 /* 14C8 */ nop
@@ -1745,7 +1751,8 @@ glabel ClubSharpClaw_func_14C0
 /* 1798 */ jr     $ra
 /* 179C */ addiu  $sp, $sp, 0x48
 
-glabel ClubSharpClaw_func_17A0
+# used in sequences: if a target is found, sets it and starts the fight
+glabel ClubSharpClaw_lookForTarget
 /* 17A0 */ lui    $gp, 0x0
 /* 17A4 */ ori    $gp, $gp, 0x0
 /* 17A8 */ nop
@@ -1833,7 +1840,8 @@ glabel ClubSharpClaw_func_17A0
 /* 18E4 */ jr     $ra
 /* 18E8 */ nop
 
-glabel ClubSharpClaw_func_18EC
+# no fight: walks its curve or stands, and looks for a target
+glabel ClubSharpClaw_updatePatrol
 /* 18EC */ lui    $gp, 0x0
 /* 18F0 */ ori    $gp, $gp, 0x0
 /* 18F4 */ nop
@@ -2189,7 +2197,8 @@ glabel ClubSharpClaw_func_18EC
 /* 1E24 */ jr     $ra
 /* 1E28 */ addiu  $sp, $sp, 0x60
 
-glabel ClubSharpClaw_func_1E2C
+# animation events 1 and 2: step sound by the ground's material, with random pitch
+glabel ClubSharpClaw_playFootsteps
 /* 1E2C */ lui    $gp, 0x0
 /* 1E30 */ ori    $gp, $gp, 0x0
 /* 1E34 */ nop
@@ -2333,7 +2342,8 @@ glabel ClubSharpClaw_func_1E2C
 /* 203C */ jr     $ra
 /* 2040 */ nop
 
-glabel ClubSharpClaw_func_2044
+# particles and sounds of a hit; another set, with DLL 0x1002, for a blocked one
+glabel ClubSharpClaw_hitEffect
 /* 2044 */ lui    $gp, 0x0
 /* 2048 */ ori    $gp, $gp, 0x0
 /* 204C */ nop
@@ -2656,7 +2666,8 @@ glabel ClubSharpClaw_func_2044
 /* 252C */ jr     $ra
 /* 2530 */ addiu  $sp, $sp, 0x78
 
-glabel ClubSharpClaw_func_2534
+# sends an order to all other objects of 8 kinds that are in the fight state 12
+glabel ClubSharpClaw_orderOthers
 /* 2534 */ lui    $gp, 0x0
 /* 2538 */ ori    $gp, $gp, 0x0
 /* 253C */ nop
@@ -2746,7 +2757,8 @@ glabel ClubSharpClaw_func_2534
 /* 2674 */ jr     $ra
 /* 2678 */ addiu  $sp, $sp, 0x50
 
-glabel ClubSharpClaw_func_267C
+# sends an order to the first other one in fight state 12; returns 1 if there was one
+glabel ClubSharpClaw_orderOne
 /* 267C */ lui    $gp, 0x0
 /* 2680 */ ori    $gp, $gp, 0x0
 /* 2684 */ nop
@@ -2836,7 +2848,8 @@ glabel ClubSharpClaw_func_267C
 /* 27BC */ jr     $ra
 /* 27C0 */ addiu  $sp, $sp, 0x48
 
-glabel ClubSharpClaw_func_27C4
+# move state 0: stands, sometimes one of four other idle animations; ends when the stick is pushed
+glabel ClubSharpClaw_moveStateIdle
 /* 27C4 */ lui    $gp, 0x0
 /* 27C8 */ ori    $gp, $gp, 0x0
 /* 27CC */ nop
@@ -2961,7 +2974,8 @@ glabel ClubSharpClaw_func_27C4
 /* 2984 */ jr     $ra
 /* 2988 */ addiu  $sp, $sp, 0x28
 
-glabel ClubSharpClaw_func_298C
+# move state 1: turns and walks by the stick, three animations by speed, other set on patrol
+glabel ClubSharpClaw_moveStateWalk
 /* 298C */ lui    $gp, 0x0
 /* 2990 */ ori    $gp, $gp, 0x0
 /* 2994 */ nop
@@ -3090,7 +3104,8 @@ glabel ClubSharpClaw_func_298C
 /* 2B4C */ jr     $ra
 /* 2B50 */ nop
 
-glabel ClubSharpClaw_func_2B54
+# move state 2: stands facing the enemy, backs off within 80; 1 of 5 times there gives the wait order and attacks
+glabel ClubSharpClaw_moveStateWaitTurn
 /* 2B54 */ lui    $gp, 0x0
 /* 2B58 */ ori    $gp, $gp, 0x0
 /* 2B5C */ nop
@@ -3129,7 +3144,7 @@ glabel ClubSharpClaw_func_2B54
 /* 2BDC */ lw     $t9, GOT_text($gp)
 /* 2BE0 */ addiu  $a0, $zero, 0x1
 /* 2BE4 */ or     $a1, $s1, $zero
-/* 2BE8 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_2534)
+/* 2BE8 */ addiu  $t9, $t9, %lo(ClubSharpClaw_orderOthers)
 /* 2BEC */ jalr   $t9
 /* 2BF0 */ nop
 /* 2BF4 */ lw     $t8, 0x2C($sp)
@@ -3229,7 +3244,8 @@ glabel ClubSharpClaw_func_2B54
 /* 2D4C */ jr     $ra
 /* 2D50 */ addiu  $sp, $sp, 0x30
 
-glabel ClubSharpClaw_func_2D54
+# move state 3: ready stance towards the enemy, ends at once when he is very near
+glabel ClubSharpClaw_moveStateReady
 /* 2D54 */ lui    $gp, 0x0
 /* 2D58 */ ori    $gp, $gp, 0x0
 /* 2D5C */ nop
@@ -3318,7 +3334,8 @@ glabel ClubSharpClaw_func_2D54
 /* 2EA0 */ jr     $ra
 /* 2EA4 */ addiu  $sp, $sp, 0x38
 
-glabel ClubSharpClaw_func_2EA8
+# move state 4: animation 0x102 with speed 1 forward and a sound
+glabel ClubSharpClaw_moveStateJumpForward
 /* 2EA8 */ lui    $gp, 0x0
 /* 2EAC */ ori    $gp, $gp, 0x0
 /* 2EB0 */ nop
@@ -3381,7 +3398,8 @@ glabel ClubSharpClaw_func_2EA8
 /* 2F90 */ jr     $ra
 /* 2F94 */ nop
 
-glabel ClubSharpClaw_func_2F98
+# move state 5: animation 0x103 with speed -1 and a sound
+glabel ClubSharpClaw_moveStateJumpBack
 /* 2F98 */ lui    $gp, 0x0
 /* 2F9C */ ori    $gp, $gp, 0x0
 /* 2FA0 */ nop
@@ -3446,7 +3464,8 @@ glabel ClubSharpClaw_func_2F98
 /* 3088 */ jr     $ra
 /* 308C */ nop
 
-glabel ClubSharpClaw_func_3090
+# move state 6: sideways, chosen when the side at angle -90 is free
+glabel ClubSharpClaw_moveStateStepRight
 /* 3090 */ lui    $gp, 0x0
 /* 3094 */ ori    $gp, $gp, 0x0
 /* 3098 */ nop
@@ -3507,7 +3526,8 @@ glabel ClubSharpClaw_func_3090
 /* 3170 */ jr     $ra
 /* 3174 */ nop
 
-glabel ClubSharpClaw_func_3178
+# move state 7: sideways, chosen when the side at angle +90 is free
+glabel ClubSharpClaw_moveStateStepLeft
 /* 3178 */ lui    $gp, 0x0
 /* 317C */ ori    $gp, $gp, 0x0
 /* 3180 */ nop
@@ -3568,7 +3588,8 @@ glabel ClubSharpClaw_func_3178
 /* 3258 */ jr     $ra
 /* 325C */ nop
 
-glabel ClubSharpClaw_func_3260
+# move state 8: turns by -0x4000, chosen when the player is behind on that side
+glabel ClubSharpClaw_moveStateTurnBackRight
 /* 3260 */ lui    $gp, 0x0
 /* 3264 */ ori    $gp, $gp, 0x0
 /* 3268 */ nop
@@ -3614,7 +3635,8 @@ glabel ClubSharpClaw_func_3260
 /* 3304 */ jr     $ra
 /* 3308 */ nop
 
-glabel ClubSharpClaw_func_330C
+# move state 9: turns by +0x4000, chosen when the player is behind on that side
+glabel ClubSharpClaw_moveStateTurnBackLeft
 /* 330C */ lui    $gp, 0x0
 /* 3310 */ ori    $gp, $gp, 0x0
 /* 3314 */ nop
@@ -3660,7 +3682,8 @@ glabel ClubSharpClaw_func_330C
 /* 33B0 */ jr     $ra
 /* 33B4 */ nop
 
-glabel ClubSharpClaw_func_33B8
+# move state 10: animation 0x12C, turns to the enemy who is at +45 to +90 degrees
+glabel ClubSharpClaw_moveStateTurnLeft
 /* 33B8 */ lui    $gp, 0x0
 /* 33BC */ ori    $gp, $gp, 0x0
 /* 33C0 */ nop
@@ -3721,7 +3744,8 @@ glabel ClubSharpClaw_func_33B8
 /* 3498 */ jr     $ra
 /* 349C */ nop
 
-glabel ClubSharpClaw_func_34A0
+# move state 11: animation 0x12F, turns to the enemy who is at -90 to -45 degrees
+glabel ClubSharpClaw_moveStateTurnRight
 /* 34A0 */ lui    $gp, 0x0
 /* 34A4 */ ori    $gp, $gp, 0x0
 /* 34A8 */ nop
@@ -3782,7 +3806,8 @@ glabel ClubSharpClaw_func_34A0
 /* 3580 */ jr     $ra
 /* 3584 */ nop
 
-glabel ClubSharpClaw_func_3588
+# move state 12: animation 0x12D with voice at the start of a fight
+glabel ClubSharpClaw_moveStateNoticeTaunt
 /* 3588 */ lui    $gp, 0x0
 /* 358C */ ori    $gp, $gp, 0x0
 /* 3590 */ nop
@@ -3865,7 +3890,8 @@ glabel ClubSharpClaw_func_3588
 /* 36BC */ jr     $ra
 /* 36C0 */ addiu  $sp, $sp, 0x40
 
-glabel ClubSharpClaw_func_36C4
+# move state 13: animation 0x123 with voice, when the camera is not locked on it
+glabel ClubSharpClaw_moveStateUnseenTaunt
 /* 36C4 */ lui    $gp, 0x0
 /* 36C8 */ ori    $gp, $gp, 0x0
 /* 36CC */ nop
@@ -3948,7 +3974,8 @@ glabel ClubSharpClaw_func_36C4
 /* 37F8 */ jr     $ra
 /* 37FC */ addiu  $sp, $sp, 0x40
 
-glabel ClubSharpClaw_func_3800
+# move state 14: animation 0x12E with voice, after seven moves without the camera locked on it
+glabel ClubSharpClaw_moveStateWaitTaunt
 /* 3800 */ lui    $gp, 0x0
 /* 3804 */ ori    $gp, $gp, 0x0
 /* 3808 */ nop
@@ -4031,7 +4058,8 @@ glabel ClubSharpClaw_func_3800
 /* 3934 */ jr     $ra
 /* 3938 */ addiu  $sp, $sp, 0x40
 
-glabel ClubSharpClaw_func_393C
+# move state 15: animation 0x124; hits from the front do no damage in this state
+glabel ClubSharpClaw_moveStateBlock
 /* 393C */ lui    $gp, 0x0
 /* 3940 */ ori    $gp, $gp, 0x0
 /* 3944 */ nop
@@ -4092,7 +4120,8 @@ glabel ClubSharpClaw_func_393C
 /* 3A1C */ jr     $ra
 /* 3A20 */ nop
 
-glabel ClubSharpClaw_func_3A24
+# move state 16: attack kind 11, animation 0x106, the slowest of three
+glabel ClubSharpClaw_moveStateHeavyAttack
 /* 3A24 */ lui    $gp, 0x0
 /* 3A28 */ ori    $gp, $gp, 0x0
 /* 3A2C */ nop
@@ -4183,7 +4212,8 @@ glabel ClubSharpClaw_func_3A24
 /* 3B7C */ jr     $ra
 /* 3B80 */ addiu  $sp, $sp, 0x30
 
-glabel ClubSharpClaw_func_3B84
+# move state 17: attack kind 10, animation 0x107
+glabel ClubSharpClaw_moveStateAttackA
 /* 3B84 */ lui    $gp, 0x0
 /* 3B88 */ ori    $gp, $gp, 0x0
 /* 3B8C */ nop
@@ -4275,7 +4305,8 @@ glabel ClubSharpClaw_func_3B84
 /* 3CE0 */ jr     $ra
 /* 3CE4 */ addiu  $sp, $sp, 0x30
 
-glabel ClubSharpClaw_func_3CE8
+# move state 18: attack kind 10, animation 0x108
+glabel ClubSharpClaw_moveStateAttackB
 /* 3CE8 */ lui    $gp, 0x0
 /* 3CEC */ ori    $gp, $gp, 0x0
 /* 3CF0 */ nop
@@ -4367,7 +4398,8 @@ glabel ClubSharpClaw_func_3CE8
 /* 3E44 */ jr     $ra
 /* 3E48 */ addiu  $sp, $sp, 0x30
 
-glabel ClubSharpClaw_func_3E4C
+# move state 19: animation by the part that was hit
+glabel ClubSharpClaw_moveStateHurt
 /* 3E4C */ lui    $gp, 0x0
 /* 3E50 */ ori    $gp, $gp, 0x0
 /* 3E54 */ nop
@@ -4422,7 +4454,8 @@ glabel ClubSharpClaw_func_3E4C
 /* 3F14 */ jr     $ra
 /* 3F18 */ nop
 
-glabel ClubSharpClaw_func_3F1C
+# move state 20: all speeds and the animation speed 0
+glabel ClubSharpClaw_moveStateFrozen
 /* 3F1C */ lui    $gp, 0x0
 /* 3F20 */ ori    $gp, $gp, 0x0
 /* 3F24 */ nop
@@ -4436,7 +4469,8 @@ glabel ClubSharpClaw_func_3F1C
 /* 3F44 */ jr     $ra
 /* 3F48 */ nop
 
-glabel ClubSharpClaw_func_3F4C
+# move state 21: animation 0x12A; state 7 follows it with getting up
+glabel ClubSharpClaw_moveStateKnockedDown
 /* 3F4C */ lui    $gp, 0x0
 /* 3F50 */ ori    $gp, $gp, 0x0
 /* 3F54 */ nop
@@ -4486,7 +4520,8 @@ glabel ClubSharpClaw_func_3F4C
 /* 4000 */ jr     $ra
 /* 4004 */ nop
 
-glabel ClubSharpClaw_func_4008
+# move state 22: animation 0x12B after being knocked down
+glabel ClubSharpClaw_moveStateGetUp
 /* 4008 */ lui    $gp, 0x0
 /* 400C */ ori    $gp, $gp, 0x0
 /* 4010 */ nop
@@ -4536,7 +4571,8 @@ glabel ClubSharpClaw_func_4008
 /* 40BC */ jr     $ra
 /* 40C0 */ nop
 
-glabel ClubSharpClaw_func_40C4
+# move state 23: animation 0x101, two sounds, drops the item at 30%
+glabel ClubSharpClaw_moveStateDie
 /* 40C4 */ lui    $gp, 0x0
 /* 40C8 */ ori    $gp, $gp, 0x0
 /* 40CC */ nop
@@ -4639,7 +4675,8 @@ glabel ClubSharpClaw_func_40C4
 /* 4244 */ jr     $ra
 /* 4248 */ addiu  $sp, $sp, 0x40
 
-glabel ClubSharpClaw_func_424C
+# move state 24: comes back with sound, particle flag 0x100 and full visibility
+glabel ClubSharpClaw_moveStateAppear
 /* 424C */ lui    $gp, 0x0
 /* 4250 */ ori    $gp, $gp, 0x0
 /* 4254 */ nop
@@ -4703,7 +4740,8 @@ glabel ClubSharpClaw_func_424C
 /* 4334 */ jr     $ra
 /* 4338 */ addiu  $sp, $sp, 0x38
 
-glabel ClubSharpClaw_func_433C
+# state 0: turns to the target, after 4 ticks goes to state 3
+glabel ClubSharpClaw_stateNotice
 /* 433C */ lui    $gp, 0x0
 /* 4340 */ ori    $gp, $gp, 0x0
 /* 4344 */ nop
@@ -4758,7 +4796,8 @@ glabel ClubSharpClaw_func_433C
 /* 4400 */ jr     $ra
 /* 4404 */ nop
 
-glabel ClubSharpClaw_func_4408
+# state 1: runs move state 24, then state 0
+glabel ClubSharpClaw_stateAppear
 /* 4408 */ lui    $gp, 0x0
 /* 440C */ ori    $gp, $gp, 0x0
 /* 4410 */ nop
@@ -4791,7 +4830,8 @@ glabel ClubSharpClaw_func_4408
 /* 4474 */ jr     $ra
 /* 4478 */ addiu  $sp, $sp, 0x20
 
-glabel ClubSharpClaw_func_447C
+# state 2: empty, the work is done by updatePatrol
+glabel ClubSharpClaw_statePatrol
 /* 447C */ sw     $a0, 0x0($sp)
 /* 4480 */ sw     $a1, 0x4($sp)
 /* 4484 */ sw     $a2, 0x8($sp)
@@ -4799,7 +4839,8 @@ glabel ClubSharpClaw_func_447C
 /* 448C */ jr     $ra
 /* 4490 */ nop
 
-glabel ClubSharpClaw_func_4494
+# state 3: taunt or voice by placement flags 1 and 2, then state 4
+glabel ClubSharpClaw_stateStartFight
 /* 4494 */ lui    $gp, 0x0
 /* 4498 */ ori    $gp, $gp, 0x0
 /* 449C */ nop
@@ -4862,7 +4903,8 @@ glabel ClubSharpClaw_func_4494
 /* 456C */ jr     $ra
 /* 4570 */ nop
 
-glabel ClubSharpClaw_func_4574
+# state 4: enemy within 0.55 of the range: state 5, else chase in state 11
+glabel ClubSharpClaw_stateCheckRange
 /* 4574 */ lui    $gp, 0x0
 /* 4578 */ ori    $gp, $gp, 0x0
 /* 457C */ nop
@@ -4901,7 +4943,8 @@ glabel ClubSharpClaw_func_4574
 /* 45F8 */ jr     $ra
 /* 45FC */ nop
 
-glabel ClubSharpClaw_func_4600
+# state 5: a taunt if the camera is not locked on it, then fight state 12
+glabel ClubSharpClaw_stateEnterFight
 /* 4600 */ lui    $gp, 0x0
 /* 4604 */ ori    $gp, $gp, 0x0
 /* 4608 */ nop
@@ -4969,7 +5012,8 @@ glabel ClubSharpClaw_func_4600
 /* 46F0 */ jr     $ra
 /* 46F4 */ nop
 
-glabel ClubSharpClaw_func_46F8
+# state 6: goes to state 4 at once
+glabel ClubSharpClaw_stateToCheckRange
 /* 46F8 */ sw     $a0, 0x0($sp)
 /* 46FC */ sw     $a1, 0x4($sp)
 /* 4700 */ sw     $a2, 0x8($sp)
@@ -4977,7 +5021,8 @@ glabel ClubSharpClaw_func_46F8
 /* 4708 */ jr     $ra
 /* 470C */ nop
 
-glabel ClubSharpClaw_func_4710
+# state 7: waits out hit or freezing, then retreat 8, fight 12 or death 9
+glabel ClubSharpClaw_stateHurt
 /* 4710 */ lui    $gp, 0x0
 /* 4714 */ ori    $gp, $gp, 0x0
 /* 4718 */ nop
@@ -5068,7 +5113,8 @@ glabel ClubSharpClaw_func_4710
 /* 4850 */ jr     $ra
 /* 4854 */ nop
 
-glabel ClubSharpClaw_func_4858
+# state 8: jumps back, then fight state 12
+glabel ClubSharpClaw_stateRetreat
 /* 4858 */ lui    $gp, 0x0
 /* 485C */ ori    $gp, $gp, 0x0
 /* 4860 */ nop
@@ -5102,7 +5148,8 @@ glabel ClubSharpClaw_func_4858
 /* 48C4 */ jr     $ra
 /* 48C8 */ nop
 
-glabel ClubSharpClaw_func_48CC
+# state 9: runs move state 23, tells the player, then state 10
+glabel ClubSharpClaw_stateDie
 /* 48CC */ lui    $gp, 0x0
 /* 48D0 */ ori    $gp, $gp, 0x0
 /* 48D4 */ nop
@@ -5177,7 +5224,8 @@ glabel ClubSharpClaw_func_48CC
 /* 49DC */ jr     $ra
 /* 49E0 */ nop
 
-glabel ClubSharpClaw_func_49E4
+# state 10: sets its game bits, does nothing more
+glabel ClubSharpClaw_stateDead
 /* 49E4 */ lui    $gp, 0x0
 /* 49E8 */ ori    $gp, $gp, 0x0
 /* 49EC */ nop
@@ -5210,7 +5258,8 @@ glabel ClubSharpClaw_func_49E4
 /* 4A54 */ jr     $ra
 /* 4A58 */ nop
 
-glabel ClubSharpClaw_func_4A5C
+# state 11: walks to the enemy by a voxel path; near him state 5
+glabel ClubSharpClaw_stateChase
 /* 4A5C */ lui    $gp, 0x0
 /* 4A60 */ ori    $gp, $gp, 0x0
 /* 4A64 */ nop
@@ -5365,7 +5414,8 @@ glabel ClubSharpClaw_func_4A5C
 /* 4C9C */ jr     $ra
 /* 4CA0 */ addiu  $sp, $sp, 0x40
 
-glabel ClubSharpClaw_func_4CA4
+# state 12: picks turns, steps, jumps and attacks by angle, distance and free sides
+glabel ClubSharpClaw_stateFight
 /* 4CA4 */ lui    $gp, 0x0
 /* 4CA8 */ ori    $gp, $gp, 0x0
 /* 4CAC */ nop
@@ -5416,7 +5466,7 @@ glabel ClubSharpClaw_func_4CA4
 /* 4D54 */ lw     $t9, GOT_text($gp)
 /* 4D58 */ sw     $v0, 0x34($sp)
 /* 4D5C */ sw     $a3, 0x3C($sp)
-/* 4D60 */ addiu  $t9, $t9, %lo(ClubSharpClaw_func_2534)
+/* 4D60 */ addiu  $t9, $t9, %lo(ClubSharpClaw_orderOthers)
 /* 4D64 */ jalr   $t9
 /* 4D68 */ sw     $t0, 0x30($sp)
 /* 4D6C */ lw     $gp, 0x18($sp)
@@ -5851,7 +5901,8 @@ glabel ClubSharpClaw_func_4CA4
 /* 5390 */ jr     $ra
 /* 5394 */ nop
 
-glabel ClubSharpClaw_func_5398
+# state 13: follows Tricky or Kyte until the player attacks it
+glabel ClubSharpClaw_stateDistracted
 /* 5398 */ lui    $gp, 0x0
 /* 539C */ ori    $gp, $gp, 0x0
 /* 53A0 */ nop

@@ -35,8 +35,8 @@ dll_gp_relocs
     .word CFCageDoor_setup
     .word CFCageDoor_control
     .word CFCageDoor_print
-    .word CFCageDoor_func_39C
-    .word CFCageDoor_func_1034
+    .word CFCageDoor_seqCallback
+    .word CFCageDoor_toggleSideBit
 dll_data_relocs
 dll_got_end
 
@@ -81,7 +81,7 @@ glabel CFCageDoor_setup
 /* 0078 */ ori    $t0, $t9, 0x8
 /* 007C */ sll    $t7, $t6, 8
 /* 0080 */ ori    $t2, $t1, 0x6000
-/* 0084 */ addiu  $t8, $t8, %lo(CFCageDoor_func_39C)
+/* 0084 */ addiu  $t8, $t8, %lo(CFCageDoor_seqCallback)
 /* 0088 */ sh     $t7, 0x0($s0)
 /* 008C */ sw     $t8, 0xBC($s0)
 /* 0090 */ sb     $t0, 0xAF($s0)
@@ -308,7 +308,8 @@ glabel CFCageDoor_getStateSize
 /* 0394 */ jr     $ra
 /* 0398 */ nop
 
-glabel CFCageDoor_func_39C
+# decides by its type (bit, player near, in front, object near) if it opens, plays door events
+glabel CFCageDoor_seqCallback
 /* 039C */ lui    $gp, 0x0
 /* 03A0 */ ori    $gp, $gp, 0x0
 /* 03A4 */ nop
@@ -920,7 +921,7 @@ glabel CFCageDoor_func_39C
 /* 0C68 */ lw     $t9, GOT_text($gp)
 /* 0C6C */ lw     $a0, 0xA0($sp)
 /* 0C70 */ or     $a1, $s4, $zero
-/* 0C74 */ addiu  $t9, $t9, %lo(CFCageDoor_func_1034)
+/* 0C74 */ addiu  $t9, $t9, %lo(CFCageDoor_toggleSideBit)
 /* 0C78 */ jalr   $t9
 /* 0C7C */ sw     $a2, 0x50($sp)
 /* 0C80 */ mtc1   $zero, $f16
@@ -1044,7 +1045,7 @@ glabel CFCageDoor_func_39C
 /* 0E2C */ lw     $t9, GOT_text($gp)
 /* 0E30 */ lw     $a0, 0xA0($sp)
 /* 0E34 */ or     $a1, $s4, $zero
-/* 0E38 */ addiu  $t9, $t9, %lo(CFCageDoor_func_1034)
+/* 0E38 */ addiu  $t9, $t9, %lo(CFCageDoor_toggleSideBit)
 /* 0E3C */ jalr   $t9
 /* 0E40 */ sw     $a2, 0x50($sp)
 /* 0E44 */ lh     $v0, 0x46($s2)
@@ -1187,7 +1188,8 @@ glabel CFCageDoor_func_39C
 /* 102C */ jr     $ra
 /* 1030 */ addiu  $sp, $sp, 0xA8
 
-glabel CFCageDoor_func_1034
+# flips a bit for the side of the door the camera is on
+glabel CFCageDoor_toggleSideBit
 /* 1034 */ lui    $gp, 0x0
 /* 1038 */ ori    $gp, $gp, 0x0
 /* 103C */ nop

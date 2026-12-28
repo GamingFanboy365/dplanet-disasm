@@ -29,9 +29,9 @@ dll_gp_relocs
     .word MMP_Bridge_setup
     .word MMP_Bridge_control
     .word MMP_Bridge_print
-    .word MMP_Bridge_func_6E0
-    .word MMP_Bridge_func_7FC
-    .word MMP_Bridge_func_95C
+    .word MMP_Bridge_seqCallback
+    .word MMP_Bridge_scrollTextures
+    .word MMP_Bridge_waveVertices
 dll_data_relocs
 dll_got_end
 
@@ -80,7 +80,7 @@ glabel MMP_Bridge_setup
 /* 0084 */ lw     $t8, GOT_text($gp)
 /* 0088 */ lw     $t9, 0x7C($s1)
 /* 008C */ sll    $t5, $v0, 2
-/* 0090 */ addiu  $t8, $t8, %lo(MMP_Bridge_func_6E0)
+/* 0090 */ addiu  $t8, $t8, %lo(MMP_Bridge_seqCallback)
 /* 0094 */ sw     $t8, 0xBC($s1)
 /* 0098 */ addu   $t6, $t9, $t5
 /* 009C */ lw     $v1, 0x0($t6)
@@ -294,7 +294,7 @@ glabel MMP_Bridge_control
 /* 0374 */ lw     $t9, GOT_text($gp)
 /* 0378 */ lw     $a1, 0xB8($a0)
 /* 037C */ lw     $t4, 0x4C($a0)
-/* 0380 */ addiu  $t9, $t9, %lo(MMP_Bridge_func_7FC)
+/* 0380 */ addiu  $t9, $t9, %lo(MMP_Bridge_scrollTextures)
 /* 0384 */ sw     $a0, 0x28($sp)
 /* 0388 */ sw     $a1, 0x24($sp)
 /* 038C */ jalr   $t9
@@ -463,7 +463,7 @@ glabel MMP_Bridge_control
 /* 05E4 */ lw     $t9, GOT_text($gp)
 /* 05E8 */ lw     $a0, 0x28($sp)
 /* 05EC */ or     $a1, $a2, $zero
-/* 05F0 */ addiu  $t9, $t9, %lo(MMP_Bridge_func_95C)
+/* 05F0 */ addiu  $t9, $t9, %lo(MMP_Bridge_waveVertices)
 /* 05F4 */ jalr   $t9
 /* 05F8 */ nop
 /* 05FC */ lw     $gp, 0x18($sp)
@@ -541,7 +541,8 @@ glabel MMP_Bridge_getStateSize
 /* 06D8 */ jr     $ra
 /* 06DC */ nop
 
-glabel MMP_Bridge_func_6E0
+# event 1 starts the bridge anew with its waiting time, then runs control
+glabel MMP_Bridge_seqCallback
 /* 06E0 */ lui    $gp, 0x0
 /* 06E4 */ ori    $gp, $gp, 0x0
 /* 06E8 */ nop
@@ -619,7 +620,8 @@ glabel MMP_Bridge_func_6E0
 /* 07F4 */ jr     $ra
 /* 07F8 */ nop
 
-glabel MMP_Bridge_func_7FC
+# moves the textures of 20 parts and the two wave phases
+glabel MMP_Bridge_scrollTextures
 /* 07FC */ lui    $gp, 0x0
 /* 0800 */ ori    $gp, $gp, 0x0
 /* 0804 */ nop
@@ -716,7 +718,8 @@ glabel MMP_Bridge_func_7FC
 /* 0954 */ jr     $ra
 /* 0958 */ addiu  $sp, $sp, 0x28
 
-glabel MMP_Bridge_func_95C
+# bends the edges by a sine wave and fades the segments in one after the other
+glabel MMP_Bridge_waveVertices
 /* 095C */ lui    $gp, 0x0
 /* 0960 */ ori    $gp, $gp, 0x0
 /* 0964 */ nop

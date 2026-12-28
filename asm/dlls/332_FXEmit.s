@@ -31,8 +31,8 @@ dll_gp_relocs
     .word FXEmit_setup
     .word FXEmit_control
     .word FXEmit_free
-    .word FXEmit_func_6C0
-    .word FXEmit_func_8E8
+    .word FXEmit_seqCallback
+    .word FXEmit_emit
 dll_data_relocs
 dll_got_end
 
@@ -63,7 +63,7 @@ glabel FXEmit_setup
 /* 0040 */ lw     $t6, GOT_text($gp)
 /* 0044 */ sh     $zero, 0x0($a2)
 /* 0048 */ lw     $v1, 0xB8($a2)
-/* 004C */ addiu  $t6, $t6, %lo(FXEmit_func_6C0)
+/* 004C */ addiu  $t6, $t6, %lo(FXEmit_seqCallback)
 /* 0050 */ sw     $t6, 0xBC($a2)
 /* 0054 */ lb     $t7, 0x18($a3)
 /* 0058 */ lw     $at, GOT_ro($gp)
@@ -431,7 +431,7 @@ glabel FXEmit_control
 /* 05A4 */ lw     $t9, GOT_text($gp)
 /* 05A8 */ or     $a0, $s0, $zero
 /* 05AC */ sw     $v1, 0x4C($sp)
-/* 05B0 */ addiu  $t9, $t9, %lo(FXEmit_func_8E8)
+/* 05B0 */ addiu  $t9, $t9, %lo(FXEmit_emit)
 /* 05B4 */ jalr   $t9
 /* 05B8 */ nop
 /* 05BC */ lw     $gp, 0x28($sp)
@@ -519,7 +519,8 @@ glabel FXEmit_getStateSize
 /* 06B8 */ jr     $ra
 /* 06BC */ nop
 
-glabel FXEmit_func_6C0
+# event 1 one burst, event 2 on or off; turns and emits while on
+glabel FXEmit_seqCallback
 /* 06C0 */ lui    $gp, 0x0
 /* 06C4 */ ori    $gp, $gp, 0x0
 /* 06C8 */ nop
@@ -552,7 +553,7 @@ glabel FXEmit_func_6C0
 /* 0730 */ nop
 /* 0734 */ lw     $t9, GOT_text($gp)
 /* 0738 */ or     $a0, $s4, $zero
-/* 073C */ addiu  $t9, $t9, %lo(FXEmit_func_8E8)
+/* 073C */ addiu  $t9, $t9, %lo(FXEmit_emit)
 /* 0740 */ jalr   $t9
 /* 0744 */ nop
 /* 0748 */ lw     $gp, 0x30($sp)
@@ -653,7 +654,7 @@ glabel FXEmit_func_6C0
 .L8A4:
 /* 08A4 */ lw     $t9, GOT_text($gp)
 /* 08A8 */ or     $a0, $s4, $zero
-/* 08AC */ addiu  $t9, $t9, %lo(FXEmit_func_8E8)
+/* 08AC */ addiu  $t9, $t9, %lo(FXEmit_emit)
 /* 08B0 */ jalr   $t9
 /* 08B4 */ nop
 /* 08B8 */ lw     $gp, 0x30($sp)
@@ -670,7 +671,8 @@ glabel FXEmit_func_6C0
 /* 08E0 */ jr     $ra
 /* 08E4 */ addiu  $sp, $sp, 0x40
 
-glabel FXEmit_func_8E8
+# starts its particle, modgfx or projgfx effect with the flags of the placement
+glabel FXEmit_emit
 /* 08E8 */ lui    $gp, 0x0
 /* 08EC */ ori    $gp, $gp, 0x0
 /* 08F0 */ nop

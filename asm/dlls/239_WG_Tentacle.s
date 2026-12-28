@@ -43,7 +43,7 @@ dll_gp_relocs
     .word WG_Tentacle_print
     .word WG_Tentacle_free
     .word WG_Tentacle_func_830
-    .word WG_Tentacle_func_954
+    .word WG_Tentacle_stateAttack
     .word WG_Tentacle_func_AD0
     .word WG_Tentacle_func_BD4
 dll_data_relocs
@@ -64,7 +64,7 @@ glabel WG_Tentacle_func_0
 /* 0024 */ lw     $t0, GOT_text($gp)
 /* 0028 */ lw     $at, GOT_bss($gp)
 /* 002C */ addiu  $t6, $t6, %lo(WG_Tentacle_func_830)
-/* 0030 */ addiu  $t7, $t7, %lo(WG_Tentacle_func_954)
+/* 0030 */ addiu  $t7, $t7, %lo(WG_Tentacle_stateAttack)
 /* 0034 */ addiu  $t8, $t8, %lo(WG_Tentacle_func_AD0)
 /* 0038 */ addiu  $t9, $t9, %lo(WG_Tentacle_func_BD4)
 /* 003C */ sw     $t6, 0x0($v0)
@@ -694,7 +694,8 @@ glabel WG_Tentacle_func_830
 /* 094C */ jr     $ra
 /* 0950 */ addiu  $sp, $sp, 0x28
 
-glabel WG_Tentacle_func_954
+# state 1: sound 0xB04 and one animation with the hit area on, then state 0
+glabel WG_Tentacle_stateAttack
 /* 0954 */ lui    $gp, 0x0
 /* 0958 */ ori    $gp, $gp, 0x0
 /* 095C */ nop

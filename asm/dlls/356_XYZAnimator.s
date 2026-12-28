@@ -32,11 +32,11 @@ got_import D_80092A74, 0x44
 got_import sqrtf, 0x48
 dll_gp_relocs
     .word XYZAnimator_control
-    .word XYZAnimator_func_1174
+    .word XYZAnimator_apply
     .word XYZAnimator_print
     .word XYZAnimator_free
-    .word XYZAnimator_func_17EC
-    .word XYZAnimator_func_1A04
+    .word XYZAnimator_measure
+    .word XYZAnimator_saveShapes
 dll_data_relocs
 dll_got_end
 
@@ -219,7 +219,7 @@ glabel XYZAnimator_control
 /* 0278 */ lw     $a0, 0x30($sp)
 /* 027C */ lw     $t9, GOT_text($gp)
 /* 0280 */ or     $a1, $s0, $zero
-/* 0284 */ addiu  $t9, $t9, %lo(XYZAnimator_func_17EC)
+/* 0284 */ addiu  $t9, $t9, %lo(XYZAnimator_measure)
 /* 0288 */ jalr   $t9
 /* 028C */ nop
 /* 0290 */ lw     $gp, 0x18($sp)
@@ -294,7 +294,7 @@ glabel XYZAnimator_control
 /* 03A0 */ lw     $a0, 0x30($sp)
 /* 03A4 */ lw     $t9, GOT_text($gp)
 /* 03A8 */ or     $a1, $s0, $zero
-/* 03AC */ addiu  $t9, $t9, %lo(XYZAnimator_func_1A04)
+/* 03AC */ addiu  $t9, $t9, %lo(XYZAnimator_saveShapes)
 /* 03B0 */ jalr   $t9
 /* 03B4 */ nop
 /* 03B8 */ lw     $a3, 0x2C($sp)
@@ -307,7 +307,7 @@ glabel XYZAnimator_control
 /* 03D4 */ lw     $t9, GOT_text($gp)
 /* 03D8 */ or     $a1, $a3, $zero
 /* 03DC */ lw     $a2, 0x24($sp)
-/* 03E0 */ addiu  $t9, $t9, %lo(XYZAnimator_func_1174)
+/* 03E0 */ addiu  $t9, $t9, %lo(XYZAnimator_apply)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ sw     $a3, 0x2C($sp)
 /* 03EC */ lw     $gp, 0x18($sp)
@@ -316,7 +316,7 @@ glabel XYZAnimator_control
 /* 03F8 */ lw     $t9, GOT_text($gp)
 /* 03FC */ lh     $t2, 0x30($a2)
 /* 0400 */ or     $a0, $s0, $zero
-/* 0404 */ addiu  $t9, $t9, %lo(XYZAnimator_func_1174)
+/* 0404 */ addiu  $t9, $t9, %lo(XYZAnimator_apply)
 /* 0408 */ xori   $t3, $t2, 0x1
 /* 040C */ jalr   $t9
 /* 0410 */ sh     $t3, 0x30($a2)
@@ -1216,7 +1216,7 @@ glabel XYZAnimator_control
 /* 1144 */ lw     $t9, GOT_text($gp)
 /* 1148 */ or     $a0, $s0, $zero
 /* 114C */ or     $a1, $a3, $zero
-/* 1150 */ addiu  $t9, $t9, %lo(XYZAnimator_func_1174)
+/* 1150 */ addiu  $t9, $t9, %lo(XYZAnimator_apply)
 /* 1154 */ jalr   $t9
 /* 1158 */ lw     $a2, 0x24($sp)
 /* 115C */ lw     $gp, 0x18($sp)
@@ -1228,7 +1228,8 @@ glabel XYZAnimator_control
 /* 116C */ jr     $ra
 /* 1170 */ nop
 
-glabel XYZAnimator_func_1174
+# moves the vertices and bounds of its shapes, evenly or by distance
+glabel XYZAnimator_apply
 /* 1174 */ lui    $gp, 0x0
 /* 1178 */ ori    $gp, $gp, 0x0
 /* 117C */ nop
@@ -1589,7 +1590,7 @@ glabel XYZAnimator_free
 /* 16B8 */ lw     $t9, GOT_text($gp)
 /* 16BC */ or     $a0, $s0, $zero
 /* 16C0 */ lw     $a1, 0x24($sp)
-/* 16C4 */ addiu  $t9, $t9, %lo(XYZAnimator_func_1174)
+/* 16C4 */ addiu  $t9, $t9, %lo(XYZAnimator_apply)
 /* 16C8 */ jalr   $t9
 /* 16CC */ nop
 /* 16D0 */ lw     $gp, 0x18($sp)
@@ -1680,7 +1681,8 @@ glabel XYZAnimator_getStateSize
 /* 17E4 */ jr     $ra
 /* 17E8 */ nop
 
-glabel XYZAnimator_func_17EC
+# stores the distance of each vertex of its shapes
+glabel XYZAnimator_measure
 /* 17EC */ lui    $gp, 0x0
 /* 17F0 */ ori    $gp, $gp, 0x0
 /* 17F4 */ nop
@@ -1821,7 +1823,8 @@ glabel XYZAnimator_func_17EC
 /* 19FC */ jr     $ra
 /* 1A00 */ addiu  $sp, $sp, 0x50
 
-glabel XYZAnimator_func_1A04
+# keeps the first positions and bounds of its shapes
+glabel XYZAnimator_saveShapes
 /* 1A04 */ lui    $gp, 0x0
 /* 1A08 */ ori    $gp, $gp, 0x0
 /* 1A0C */ nop

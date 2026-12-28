@@ -5,14 +5,14 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx10_ctor
 dll_dtor   projgfx10_dtor
-dll_export projgfx10_func_18  # 0
+dll_export projgfx10_createBeamToPlayer  # 0
 dll_header_end
 
 dll_got
 got_import objGetPlayer, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx10_func_18
+    .word projgfx10_createBeamToPlayer
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx10_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# ribbon that arches from the object to the player
 # export 0
-glabel projgfx10_func_18
+glabel projgfx10_createBeamToPlayer
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

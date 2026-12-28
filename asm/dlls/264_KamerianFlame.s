@@ -34,7 +34,7 @@ got_import camSetShake, 0x4C
 got_import func_800013D0, 0x50
 dll_gp_relocs
     .word KamerianFlame_setup
-    .word KamerianFlame_func_118
+    .word KamerianFlame_emitTrail
     .word KamerianFlame_control
     .word KamerianFlame_update
     .word KamerianFlame_free
@@ -122,7 +122,8 @@ glabel KamerianFlame_setup
 /* 0110 */ jr     $ra
 /* 0114 */ nop
 
-glabel KamerianFlame_func_118
+# particle 0x680 at three places along the way of the last frame
+glabel KamerianFlame_emitTrail
 /* 0118 */ lui    $gp, 0x0
 /* 011C */ ori    $gp, $gp, 0x0
 /* 0120 */ nop
@@ -377,7 +378,7 @@ glabel KamerianFlame_control
 .L4E8:
 /* 04E8 */ lw     $t9, GOT_text($gp)
 /* 04EC */ or     $a0, $s1, $zero
-/* 04F0 */ addiu  $t9, $t9, %lo(KamerianFlame_func_118)
+/* 04F0 */ addiu  $t9, $t9, %lo(KamerianFlame_emitTrail)
 /* 04F4 */ jalr   $t9
 /* 04F8 */ nop
 /* 04FC */ lw     $gp, 0x28($sp)

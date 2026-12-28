@@ -12,7 +12,7 @@ dll_export foodbag_print  # 3
 dll_export foodbag_free  # 4
 dll_export foodbag_getModelFlags  # 5
 dll_export foodbag_getStateSize  # 6
-dll_export foodbag_func_884  # 7
+dll_export foodbag_getField1  # 7
 dll_header_end
 
 dll_got
@@ -650,8 +650,9 @@ glabel foodbag_getStateSize
 /* 087C */ jr     $ra
 /* 0880 */ nop
 
+# returns byte 1 of its state
 # export 7
-glabel foodbag_func_884
+glabel foodbag_getField1
 /* 0884 */ sw     $a1, 0x4($sp)
 /* 0888 */ lw     $v1, 0xB8($a0)
 /* 088C */ lbu    $v0, 0x1($v1)

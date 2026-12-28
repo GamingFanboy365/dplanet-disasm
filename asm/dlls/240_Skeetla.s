@@ -58,24 +58,24 @@ got_import bitTableSet, 0xAC
 dll_gp_relocs
     .word Skeetla_func_0
     .word Skeetla_ctor
-    .word Skeetla_func_B4
+    .word Skeetla_contactCallback
     .word Skeetla_setup
     .word Skeetla_control
-    .word Skeetla_func_97C
+    .word Skeetla_makeWallMatrix
     .word Skeetla_print
     .word Skeetla_free
-    .word Skeetla_func_D08
-    .word Skeetla_func_F04
-    .word Skeetla_func_11F4
-    .word Skeetla_func_13C0
-    .word Skeetla_func_18D8
-    .word Skeetla_func_21C8
-    .word Skeetla_func_235C
-    .word Skeetla_func_23E8
-    .word Skeetla_func_2594
-    .word Skeetla_func_2A10
-    .word Skeetla_func_2C38
-    .word Skeetla_func_2F1C
+    .word Skeetla_planeFromPoints
+    .word Skeetla_steerTo
+    .word Skeetla_attachToSurface
+    .word Skeetla_crawlOnTrack
+    .word Skeetla_crawlInBox
+    .word Skeetla_fall
+    .word Skeetla_move
+    .word Skeetla_stateCrawl
+    .word Skeetla_stateChase
+    .word Skeetla_stateBounceOff
+    .word Skeetla_stateDying
+    .word Skeetla_stateDead
 dll_data_relocs
 dll_got_end
 
@@ -94,17 +94,17 @@ glabel Skeetla_func_0
 /* 0024 */ lw     $t0, GOT_text($gp)
 /* 0028 */ lw     $t1, GOT_text($gp)
 /* 002C */ lw     $at, GOT_bss($gp)
-/* 0030 */ addiu  $t6, $t6, %lo(Skeetla_func_23E8)
-/* 0034 */ addiu  $t7, $t7, %lo(Skeetla_func_2594)
-/* 0038 */ addiu  $t8, $t8, %lo(Skeetla_func_2A10)
-/* 003C */ addiu  $t9, $t9, %lo(Skeetla_func_2C38)
-/* 0040 */ addiu  $t0, $t0, %lo(Skeetla_func_2F1C)
+/* 0030 */ addiu  $t6, $t6, %lo(Skeetla_stateCrawl)
+/* 0034 */ addiu  $t7, $t7, %lo(Skeetla_stateChase)
+/* 0038 */ addiu  $t8, $t8, %lo(Skeetla_stateBounceOff)
+/* 003C */ addiu  $t9, $t9, %lo(Skeetla_stateDying)
+/* 0040 */ addiu  $t0, $t0, %lo(Skeetla_stateDead)
 /* 0044 */ sw     $t6, 0x0($v0)
 /* 0048 */ sw     $t7, 0x4($v0)
 /* 004C */ sw     $t8, 0x8($v0)
 /* 0050 */ sw     $t9, 0xC($v0)
 /* 0054 */ sw     $t0, 0x10($v0)
-/* 0058 */ addiu  $t1, $t1, %lo(Skeetla_func_2FE8)
+/* 0058 */ addiu  $t1, $t1, %lo(Skeetla_logicIdle)
 /* 005C */ sw     $t1, %lo(bss_14)($at)
 /* 0060 */ jr     $ra
 /* 0064 */ nop
@@ -132,7 +132,8 @@ glabel Skeetla_dtor
 /* 00AC */ jr     $ra
 /* 00B0 */ nop
 
-glabel Skeetla_func_B4
+# contact callback with the player: switches to state 2 (bounce back)
+glabel Skeetla_contactCallback
 /* 00B4 */ lui    $gp, 0x0
 /* 00B8 */ ori    $gp, $gp, 0x0
 /* 00BC */ nop
@@ -378,7 +379,7 @@ glabel Skeetla_control
 /* 044C */ lw     $a2, GOT_text($gp)
 /* 0450 */ lw     $a1, 0xBC($sp)
 /* 0454 */ jalr   $t9
-/* 0458 */ addiu  $a2, $a2, %lo(Skeetla_func_B4)
+/* 0458 */ addiu  $a2, $a2, %lo(Skeetla_contactCallback)
 /* 045C */ beqz   $v0, .L470
 /* 0460 */ lw     $gp, 0x38($sp)
 /* 0464 */ lbu    $t6, 0x92($s2)
@@ -722,7 +723,8 @@ glabel Skeetla_update
 /* 0974 */ jr     $ra
 /* 0978 */ nop
 
-glabel Skeetla_func_97C
+# builds the rotation for drawing from its speed and the normal of the surface it sits on
+glabel Skeetla_makeWallMatrix
 /* 097C */ lui    $gp, 0x0
 /* 0980 */ ori    $gp, $gp, 0x0
 /* 0984 */ nop
@@ -832,7 +834,7 @@ glabel Skeetla_print
 /* 0B18 */ lw     $t9, GOT_text($gp)
 /* 0B1C */ addiu  $a1, $s0, 0x24
 /* 0B20 */ addiu  $a2, $v1, 0x7C
-/* 0B24 */ addiu  $t9, $t9, %lo(Skeetla_func_97C)
+/* 0B24 */ addiu  $t9, $t9, %lo(Skeetla_makeWallMatrix)
 /* 0B28 */ jalr   $t9
 /* 0B2C */ sw     $v1, 0x78($sp)
 /* 0B30 */ lw     $gp, 0x20($sp)
@@ -968,7 +970,8 @@ glabel Skeetla_getStateSize
 /* 0D00 */ jr     $ra
 /* 0D04 */ nop
 
-glabel Skeetla_func_D08
+# normalised normal and distance of the plane through three points
+glabel Skeetla_planeFromPoints
 /* 0D08 */ lui    $gp, 0x0
 /* 0D0C */ ori    $gp, $gp, 0x0
 /* 0D10 */ nop
@@ -1098,7 +1101,8 @@ glabel Skeetla_func_D08
 /* 0EFC */ jr     $ra
 /* 0F00 */ addiu  $sp, $sp, 0x58
 
-glabel Skeetla_func_F04
+# turns its speed towards a point by a factor and keeps it in the plane it crawls on
+glabel Skeetla_steerTo
 /* 0F04 */ lui    $gp, 0x0
 /* 0F08 */ ori    $gp, $gp, 0x0
 /* 0F0C */ nop
@@ -1296,7 +1300,8 @@ glabel Skeetla_func_F04
 /* 11EC */ jr     $ra
 /* 11F0 */ addiu  $sp, $sp, 0x40
 
-glabel Skeetla_func_11F4
+# takes over a new surface normal, turns the speed along the edge and moves onto the surface
+glabel Skeetla_attachToSurface
 /* 11F4 */ lui    $gp, 0x0
 /* 11F8 */ ori    $gp, $gp, 0x0
 /* 11FC */ nop
@@ -1317,7 +1322,7 @@ glabel Skeetla_func_11F4
 /* 1238 */ lw     $t9, GOT_text($gp)
 /* 123C */ mul.s  $f8, $f6, $f0
 /* 1240 */ addiu  $t6, $sp, 0x44
-/* 1244 */ addiu  $t9, $t9, %lo(Skeetla_func_D08)
+/* 1244 */ addiu  $t9, $t9, %lo(Skeetla_planeFromPoints)
 /* 1248 */ add.s  $f10, $f4, $f8
 /* 124C */ swc1   $f10, 0x6C($sp)
 /* 1250 */ lwc1   $f18, 0x80($s1)
@@ -1413,7 +1418,8 @@ glabel Skeetla_func_11F4
 /* 13B8 */ jr     $ra
 /* 13BC */ addiu  $sp, $sp, 0x78
 
-glabel Skeetla_func_13C0
+# moves along the track geometry round inner and outer edges; falls if there is no surface
+glabel Skeetla_crawlOnTrack
 /* 13C0 */ lui    $gp, 0x0
 /* 13C4 */ ori    $gp, $gp, 0x0
 /* 13C8 */ nop
@@ -1554,7 +1560,7 @@ glabel Skeetla_func_13C0
 /* 15E0 */ lw     $t9, GOT_text($gp)
 /* 15E4 */ or     $a1, $s4, $zero
 /* 15E8 */ or     $a2, $s2, $zero
-/* 15EC */ addiu  $t9, $t9, %lo(Skeetla_func_11F4)
+/* 15EC */ addiu  $t9, $t9, %lo(Skeetla_attachToSurface)
 /* 15F0 */ jalr   $t9
 /* 15F4 */ or     $a3, $s3, $zero
 /* 15F8 */ b      .L161C
@@ -1646,7 +1652,7 @@ glabel Skeetla_func_13C0
 /* 173C */ lw     $t9, GOT_text($gp)
 /* 1740 */ or     $a1, $s4, $zero
 /* 1744 */ or     $a2, $s2, $zero
-/* 1748 */ addiu  $t9, $t9, %lo(Skeetla_func_11F4)
+/* 1748 */ addiu  $t9, $t9, %lo(Skeetla_attachToSurface)
 /* 174C */ jalr   $t9
 /* 1750 */ or     $a3, $s3, $zero
 /* 1754 */ b      .L189C
@@ -1713,7 +1719,7 @@ glabel Skeetla_func_13C0
 /* 1840 */ lw     $t9, GOT_text($gp)
 /* 1844 */ or     $a0, $s0, $zero
 /* 1848 */ or     $a1, $s4, $zero
-/* 184C */ addiu  $t9, $t9, %lo(Skeetla_func_11F4)
+/* 184C */ addiu  $t9, $t9, %lo(Skeetla_attachToSurface)
 /* 1850 */ or     $a2, $s2, $zero
 /* 1854 */ jalr   $t9
 /* 1858 */ or     $a3, $s3, $zero
@@ -1751,7 +1757,8 @@ glabel Skeetla_func_13C0
 /* 18D0 */ jr     $ra
 /* 18D4 */ addiu  $sp, $sp, 0x128
 
-glabel Skeetla_func_18D8
+# moves on the six faces of its wall box, changes face at an allowed edge and sets the angles
+glabel Skeetla_crawlInBox
 /* 18D8 */ lui    $gp, 0x0
 /* 18DC */ ori    $gp, $gp, 0x0
 /* 18E0 */ nop
@@ -2383,7 +2390,8 @@ glabel Skeetla_func_18D8
 /* 21C0 */ jr     $ra
 /* 21C4 */ nop
 
-glabel Skeetla_func_21C8
+# gravity and drag until a sphere test hits the track, then attaches there
+glabel Skeetla_fall
 /* 21C8 */ lui    $gp, 0x0
 /* 21CC */ ori    $gp, $gp, 0x0
 /* 21D0 */ nop
@@ -2466,7 +2474,7 @@ glabel Skeetla_func_21C8
 /* 2304 */ lw     $t9, GOT_text($gp)
 /* 2308 */ or     $a0, $s0, $zero
 /* 230C */ lbu    $t0, 0x92($a1)
-/* 2310 */ addiu  $t9, $t9, %lo(Skeetla_func_11F4)
+/* 2310 */ addiu  $t9, $t9, %lo(Skeetla_attachToSurface)
 /* 2314 */ addiu  $a2, $sp, 0x5C
 /* 2318 */ andi   $t1, $t0, 0xFFFB
 /* 231C */ addiu  $a3, $sp, 0x2C
@@ -2488,7 +2496,8 @@ glabel Skeetla_func_21C8
 /* 2354 */ jr     $ra
 /* 2358 */ nop
 
-glabel Skeetla_func_235C
+# chooses box crawling, track crawling or falling
+glabel Skeetla_move
 /* 235C */ lui    $gp, 0x0
 /* 2360 */ ori    $gp, $gp, 0x0
 /* 2364 */ nop
@@ -2504,21 +2513,21 @@ glabel Skeetla_func_235C
 /* 238C */ bgez   $t9, .L23AC
 /* 2390 */ nop
 /* 2394 */ lw     $t9, GOT_text($gp)
-/* 2398 */ addiu  $t9, $t9, %lo(Skeetla_func_21C8)
+/* 2398 */ addiu  $t9, $t9, %lo(Skeetla_fall)
 /* 239C */ jalr   $t9
 /* 23A0 */ nop
 /* 23A4 */ b      .L23D8
 /* 23A8 */ lw     $gp, 0x18($sp)
 .L23AC:
 /* 23AC */ lw     $t9, GOT_text($gp)
-/* 23B0 */ addiu  $t9, $t9, %lo(Skeetla_func_13C0)
+/* 23B0 */ addiu  $t9, $t9, %lo(Skeetla_crawlOnTrack)
 /* 23B4 */ jalr   $t9
 /* 23B8 */ nop
 /* 23BC */ b      .L23D8
 /* 23C0 */ lw     $gp, 0x18($sp)
 .L23C4:
 /* 23C4 */ lw     $t9, GOT_text($gp)
-/* 23C8 */ addiu  $t9, $t9, %lo(Skeetla_func_18D8)
+/* 23C8 */ addiu  $t9, $t9, %lo(Skeetla_crawlInBox)
 /* 23CC */ jalr   $t9
 /* 23D0 */ nop
 /* 23D4 */ lw     $gp, 0x18($sp)
@@ -2528,7 +2537,8 @@ glabel Skeetla_func_235C
 /* 23E0 */ jr     $ra
 /* 23E4 */ nop
 
-glabel Skeetla_func_23E8
+# state 0: starts at speed 2.6 along its angle and crawls on without a target
+glabel Skeetla_stateCrawl
 /* 23E8 */ lui    $gp, 0x0
 /* 23EC */ ori    $gp, $gp, 0x0
 /* 23F0 */ nop
@@ -2626,7 +2636,7 @@ glabel Skeetla_func_23E8
 /* 255C */ lw     $t9, GOT_text($gp)
 /* 2560 */ or     $a0, $s0, $zero
 /* 2564 */ or     $a1, $s1, $zero
-/* 2568 */ addiu  $t9, $t9, %lo(Skeetla_func_235C)
+/* 2568 */ addiu  $t9, $t9, %lo(Skeetla_move)
 /* 256C */ jalr   $t9
 /* 2570 */ nop
 /* 2574 */ lw     $gp, 0x20($sp)
@@ -2639,7 +2649,8 @@ glabel Skeetla_func_23E8
 /* 258C */ jr     $ra
 /* 2590 */ addiu  $sp, $sp, 0x28
 
-glabel Skeetla_func_2594
+# state 1: heads for the player if inside its box, else for random points; flees if bit 0x698 is set
+glabel Skeetla_stateChase
 /* 2594 */ lui    $gp, 0x0
 /* 2598 */ ori    $gp, $gp, 0x0
 /* 259C */ nop
@@ -2918,7 +2929,7 @@ glabel Skeetla_func_2594
 /* 29B4 */ lw     $t9, GOT_text($gp)
 /* 29B8 */ lwc1   $f6, 0x34($sp)
 /* 29BC */ or     $a0, $s1, $zero
-/* 29C0 */ addiu  $t9, $t9, %lo(Skeetla_func_F04)
+/* 29C0 */ addiu  $t9, $t9, %lo(Skeetla_steerTo)
 /* 29C4 */ lw     $a1, 0x40($sp)
 /* 29C8 */ lw     $a2, 0x3C($sp)
 /* 29CC */ lw     $a3, 0x38($sp)
@@ -2928,7 +2939,7 @@ glabel Skeetla_func_2594
 /* 29DC */ or     $a0, $s1, $zero
 /* 29E0 */ or     $a1, $s0, $zero
 /* 29E4 */ lw     $t9, GOT_text($gp)
-/* 29E8 */ addiu  $t9, $t9, %lo(Skeetla_func_235C)
+/* 29E8 */ addiu  $t9, $t9, %lo(Skeetla_move)
 /* 29EC */ jalr   $t9
 /* 29F0 */ nop
 /* 29F4 */ lw     $gp, 0x28($sp)
@@ -2939,7 +2950,8 @@ glabel Skeetla_func_2594
 /* 2A08 */ jr     $ra
 /* 2A0C */ addiu  $sp, $sp, 0x50
 
-glabel Skeetla_func_2A10
+# state 2: hits off, speed 4.2 away from the player for 60 ticks, then state 1
+glabel Skeetla_stateBounceOff
 /* 2A10 */ lui    $gp, 0x0
 /* 2A14 */ ori    $gp, $gp, 0x0
 /* 2A18 */ nop
@@ -3055,7 +3067,7 @@ glabel Skeetla_func_2A10
 /* 2BB8 */ lw     $t9, GOT_text($gp)
 /* 2BBC */ lwc1   $f6, 0x2C($sp)
 /* 2BC0 */ lw     $a1, 0x38($sp)
-/* 2BC4 */ addiu  $t9, $t9, %lo(Skeetla_func_F04)
+/* 2BC4 */ addiu  $t9, $t9, %lo(Skeetla_steerTo)
 /* 2BC8 */ lw     $a2, 0x34($sp)
 /* 2BCC */ lw     $a3, 0x30($sp)
 /* 2BD0 */ sw     $a0, 0x48($sp)
@@ -3065,7 +3077,7 @@ glabel Skeetla_func_2A10
 /* 2BE0 */ lw     $a0, 0x48($sp)
 /* 2BE4 */ or     $a1, $s0, $zero
 /* 2BE8 */ lw     $t9, GOT_text($gp)
-/* 2BEC */ addiu  $t9, $t9, %lo(Skeetla_func_235C)
+/* 2BEC */ addiu  $t9, $t9, %lo(Skeetla_move)
 /* 2BF0 */ jalr   $t9
 /* 2BF4 */ nop
 /* 2BF8 */ lw     $gp, 0x20($sp)
@@ -3087,7 +3099,8 @@ glabel Skeetla_func_2A10
 /* 2C30 */ jr     $ra
 /* 2C34 */ nop
 
-glabel Skeetla_func_2C38
+# state 3: thrown back, bounces off the box walls and fades with the animation, then deletes itself
+glabel Skeetla_stateDying
 /* 2C38 */ lui    $gp, 0x0
 /* 2C3C */ ori    $gp, $gp, 0x0
 /* 2C40 */ nop
@@ -3283,7 +3296,8 @@ glabel Skeetla_func_2C38
 /* 2F14 */ jr     $ra
 /* 2F18 */ nop
 
-glabel Skeetla_func_2F1C
+# state 4: drops its item, particles, sets its bit
+glabel Skeetla_stateDead
 /* 2F1C */ lui    $gp, 0x0
 /* 2F20 */ ori    $gp, $gp, 0x0
 /* 2F24 */ nop
@@ -3337,7 +3351,8 @@ glabel Skeetla_func_2F1C
 /* 2FE0 */ jr     $ra
 /* 2FE4 */ nop
 
-glabel Skeetla_func_2FE8
+# only state of the logic machine; does nothing
+glabel Skeetla_logicIdle
 /* 2FE8 */ sw     $a0, 0x0($sp)
 /* 2FEC */ sw     $a1, 0x4($sp)
 /* 2FF0 */ sw     $a2, 0x8($sp)

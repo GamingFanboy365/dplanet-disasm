@@ -12,9 +12,9 @@ dll_export WallAnimator_print  # 3
 dll_export WallAnimator_free  # 4
 dll_export WallAnimator_getModelFlags  # 5
 dll_export WallAnimator_getStateSize  # 6
-dll_export WallAnimator_func_B54  # 7
-dll_export WallAnimator_func_C20  # 8
-dll_export WallAnimator_func_C3C  # 9
+dll_export WallAnimator_dig  # 7
+dll_export WallAnimator_isDug  # 8
+dll_export WallAnimator_getType  # 9
 dll_header_end
 
 dll_got
@@ -43,8 +43,8 @@ dll_gp_relocs
     .word WallAnimator_control
     .word WallAnimator_print
     .word WallAnimator_free
-    .word WallAnimator_func_7F4
-    .word WallAnimator_func_B54
+    .word WallAnimator_measure
+    .word WallAnimator_dig
 dll_data_relocs
 dll_got_end
 
@@ -149,7 +149,7 @@ glabel WallAnimator_setup
 /* 015C */ or     $a0, $s2, $zero
 /* 0160 */ lw     $t9, GOT_text($gp)
 /* 0164 */ or     $a1, $s0, $zero
-/* 0168 */ addiu  $t9, $t9, %lo(WallAnimator_func_7F4)
+/* 0168 */ addiu  $t9, $t9, %lo(WallAnimator_measure)
 /* 016C */ jalr   $t9
 /* 0170 */ nop
 /* 0174 */ lw     $gp, 0x20($sp)
@@ -608,7 +608,8 @@ glabel WallAnimator_getStateSize
 /* 07EC */ jr     $ra
 /* 07F0 */ nop
 
-glabel WallAnimator_func_7F4
+# finds the nearest vertex and stores the weight of the others around it
+glabel WallAnimator_measure
 /* 07F4 */ lui    $gp, 0x0
 /* 07F8 */ ori    $gp, $gp, 0x0
 /* 07FC */ nop
@@ -837,8 +838,9 @@ glabel WallAnimator_func_7F4
 /* 0B4C */ jr     $ra
 /* 0B50 */ addiu  $sp, $sp, 0x70
 
+# digger in reach: 60 of 3000 further, returns the part done
 # export 7
-glabel WallAnimator_func_B54
+glabel WallAnimator_dig
 /* 0B54 */ lui    $gp, 0x0
 /* 0B58 */ ori    $gp, $gp, 0x0
 /* 0B5C */ nop
@@ -894,8 +896,9 @@ glabel WallAnimator_func_B54
 /* 0C18 */ jr     $ra
 /* 0C1C */ nop
 
+# is the wall dug through (3000)?
 # export 8
-glabel WallAnimator_func_C20
+glabel WallAnimator_isDug
 /* 0C20 */ lw     $v1, 0xB8($a0)
 /* 0C24 */ lw     $v0, 0x20($v1)
 /* 0C28 */ slti   $t6, $v0, 0xBB8
@@ -904,8 +907,9 @@ glabel WallAnimator_func_C20
 /* 0C34 */ jr     $ra
 /* 0C38 */ nop
 
+# returns a byte from the placement
 # export 9
-glabel WallAnimator_func_C3C
+glabel WallAnimator_getType
 /* 0C3C */ lw     $v1, 0xB8($a0)
 /* 0C40 */ lbu    $v0, 0x2E($v1)
 /* 0C44 */ jr     $ra

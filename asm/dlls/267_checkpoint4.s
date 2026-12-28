@@ -12,7 +12,7 @@ dll_export checkpoint4_print  # 3
 dll_export checkpoint4_free  # 4
 dll_export checkpoint4_getModelFlags  # 5
 dll_export checkpoint4_getStateSize  # 6
-dll_export checkpoint4_func_278  # 7
+dll_export checkpoint4_emptyExport7  # 7
 dll_header_end
 
 dll_got
@@ -214,8 +214,9 @@ glabel checkpoint4_getStateSize
 /* 0270 */ jr     $ra
 /* 0274 */ nop
 
+# does nothing
 # export 7
-glabel checkpoint4_func_278
+glabel checkpoint4_emptyExport7
 /* 0278 */ sw     $a0, 0x0($sp)
 /* 027C */ jr     $ra
 /* 0280 */ nop

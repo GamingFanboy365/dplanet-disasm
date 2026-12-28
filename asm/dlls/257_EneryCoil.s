@@ -12,7 +12,7 @@ dll_export EneryCoil_print  # 3
 dll_export EneryCoil_free  # 4
 dll_export EneryCoil_getModelFlags  # 5
 dll_export EneryCoil_getStateSize  # 6
-dll_export EneryCoil_func_11C8  # 7
+dll_export EneryCoil_isRaised  # 7
 dll_header_end
 
 dll_got
@@ -35,7 +35,7 @@ dll_gp_relocs
     .word EneryCoil_control
     .word EneryCoil_print
     .word EneryCoil_free
-    .word EneryCoil_func_1144
+    .word EneryCoil_clampHeight
 dll_data_relocs
 dll_got_end
 
@@ -179,7 +179,7 @@ glabel EneryCoil_control
 /* 01E4 */ lw     $t9, GOT_text($gp)
 /* 01E8 */ or     $a0, $s3, $zero
 /* 01EC */ or     $a1, $s5, $zero
-/* 01F0 */ addiu  $t9, $t9, %lo(EneryCoil_func_1144)
+/* 01F0 */ addiu  $t9, $t9, %lo(EneryCoil_clampHeight)
 /* 01F4 */ mul.s  $f4, $f16, $f18
 /* 01F8 */ add.s  $f6, $f8, $f4
 /* 01FC */ swc1   $f6, 0x10($s4)
@@ -295,7 +295,7 @@ glabel EneryCoil_control
 /* 039C */ lw     $t9, GOT_text($gp)
 /* 03A0 */ or     $a0, $s3, $zero
 /* 03A4 */ or     $a1, $s5, $zero
-/* 03A8 */ addiu  $t9, $t9, %lo(EneryCoil_func_1144)
+/* 03A8 */ addiu  $t9, $t9, %lo(EneryCoil_clampHeight)
 /* 03AC */ mul.s  $f6, $f18, $f4
 /* 03B0 */ sub.s  $f16, $f10, $f6
 /* 03B4 */ swc1   $f16, 0x10($s4)
@@ -1244,7 +1244,8 @@ glabel EneryCoil_getStateSize
 /* 113C */ jr     $ra
 /* 1140 */ nop
 
-glabel EneryCoil_func_1144
+# keeps it between its lowest and highest place and stops its speed there
+glabel EneryCoil_clampHeight
 /* 1144 */ lui    $gp, 0x0
 /* 1148 */ ori    $gp, $gp, 0x0
 /* 114C */ nop
@@ -1282,8 +1283,9 @@ glabel EneryCoil_func_1144
 /* 11C0 */ jr     $ra
 /* 11C4 */ nop
 
+# is it fully up and active (state 3)?
 # export 7
-glabel EneryCoil_func_11C8
+glabel EneryCoil_isRaised
 /* 11C8 */ lw     $v1, 0xB8($a0)
 /* 11CC */ lbu    $v0, 0x8($v1)
 /* 11D0 */ xori   $t6, $v0, 0x3

@@ -12,7 +12,7 @@ dll_export TumbleWeedBush_print  # 3
 dll_export TumbleWeedBush_free  # 4
 dll_export TumbleWeedBush_getModelFlags  # 5
 dll_export TumbleWeedBush_getStateSize  # 6
-dll_export TumbleWeedBush_func_5DC  # 7
+dll_export TumbleWeedBush_forgetTumbleweed  # 7
 dll_header_end
 
 dll_got
@@ -33,7 +33,7 @@ dll_gp_relocs
     .word TumbleWeedBush_setup
     .word TumbleWeedBush_control
     .word TumbleWeedBush_print
-    .word TumbleWeedBush_func_620
+    .word TumbleWeedBush_growTumbleweed
 dll_data_relocs
 dll_got_end
 
@@ -342,7 +342,7 @@ glabel TumbleWeedBush_control
 /* 044C */ lbu    $t2, 0x50($s2)
 /* 0450 */ lw     $t9, GOT_text($gp)
 /* 0454 */ or     $a0, $s3, $zero
-/* 0458 */ addiu  $t9, $t9, %lo(TumbleWeedBush_func_620)
+/* 0458 */ addiu  $t9, $t9, %lo(TumbleWeedBush_growTumbleweed)
 /* 045C */ jalr   $t9
 /* 0460 */ nop
 /* 0464 */ addiu  $s0, $zero, -0x1
@@ -351,7 +351,7 @@ glabel TumbleWeedBush_control
 .L470:
 /* 0470 */ lw     $t9, GOT_text($gp)
 /* 0474 */ or     $a0, $s3, $zero
-/* 0478 */ addiu  $t9, $t9, %lo(TumbleWeedBush_func_620)
+/* 0478 */ addiu  $t9, $t9, %lo(TumbleWeedBush_growTumbleweed)
 /* 047C */ jalr   $t9
 /* 0480 */ nop
 /* 0484 */ bne    $v0, $s0, .L470
@@ -463,8 +463,9 @@ glabel TumbleWeedBush_getStateSize
 /* 05D4 */ jr     $ra
 /* 05D8 */ nop
 
+# clears the entry of a tumbleweed in its list of 3 or 4
 # export 7
-glabel TumbleWeedBush_func_5DC
+glabel TumbleWeedBush_forgetTumbleweed
 /* 05DC */ lw     $v0, 0xB8($a0)
 /* 05E0 */ or     $v1, $zero, $zero
 /* 05E4 */ lbu    $a2, 0x50($v0)
@@ -486,7 +487,8 @@ glabel TumbleWeedBush_func_5DC
 /* 0618 */ jr     $ra
 /* 061C */ nop
 
-glabel TumbleWeedBush_func_620
+# creates a tumbleweed at a free place of the bush if there are less than 7; kind 1 only at night
+glabel TumbleWeedBush_growTumbleweed
 /* 0620 */ lui    $gp, 0x0
 /* 0624 */ ori    $gp, $gp, 0x0
 /* 0628 */ nop

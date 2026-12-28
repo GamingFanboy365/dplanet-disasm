@@ -67,21 +67,21 @@ dll_gp_relocs
     .word Trigger_setup
     .word Trigger_control
     .word Trigger_free
-    .word Trigger_func_9B4
-    .word Trigger_func_1764
-    .word Trigger_func_17FC
-    .word Trigger_func_1868
-    .word Trigger_func_1920
-    .word Trigger_func_19C0
-    .word Trigger_func_1AFC
-    .word Trigger_func_1D18
-    .word Trigger_func_1EE0
-    .word Trigger_func_23A8
-    .word Trigger_func_2630
-    .word Trigger_func_273C
-    .word Trigger_func_2884
-    .word Trigger_func_29C0
-    .word Trigger_func_2B20
+    .word Trigger_runCommands
+    .word Trigger_changeBit
+    .word Trigger_toggleBitOfValue
+    .word Trigger_loadTextures
+    .word Trigger_freeTextures
+    .word Trigger_initPoint
+    .word Trigger_updatePoint
+    .word Trigger_updateCylinder
+    .word Trigger_initPlane
+    .word Trigger_updatePlane
+    .word Trigger_updateArea
+    .word Trigger_isInArea
+    .word Trigger_toLocal
+    .word Trigger_runLinked
+    .word Trigger_updateCurve
 dll_data_relocs
 dll_got_end
 
@@ -156,7 +156,7 @@ glabel Trigger_setup
 /* 00E4 */ lw     $t9, GOT_text($gp)
 /* 00E8 */ or     $a0, $s0, $zero
 /* 00EC */ or     $a1, $s1, $zero
-/* 00F0 */ addiu  $t9, $t9, %lo(Trigger_func_19C0)
+/* 00F0 */ addiu  $t9, $t9, %lo(Trigger_initPoint)
 /* 00F4 */ jalr   $t9
 /* 00F8 */ nop
 /* 00FC */ b      .L1A8
@@ -165,7 +165,7 @@ glabel Trigger_setup
 /* 0104 */ lw     $t9, GOT_text($gp)
 /* 0108 */ lh     $t7, 0x48($s1)
 /* 010C */ or     $a0, $s0, $zero
-/* 0110 */ addiu  $t9, $t9, %lo(Trigger_func_1EE0)
+/* 0110 */ addiu  $t9, $t9, %lo(Trigger_initPlane)
 /* 0114 */ or     $a1, $s1, $zero
 /* 0118 */ jalr   $t9
 /* 011C */ sh     $t7, 0x5A($s2)
@@ -175,7 +175,7 @@ glabel Trigger_setup
 /* 0128 */ lw     $t9, GOT_text($gp)
 /* 012C */ or     $a0, $s0, $zero
 /* 0130 */ or     $a1, $s1, $zero
-/* 0134 */ addiu  $t9, $t9, %lo(Trigger_func_1CE8)
+/* 0134 */ addiu  $t9, $t9, %lo(Trigger_initCylinder)
 /* 0138 */ jalr   $t9
 /* 013C */ nop
 /* 0140 */ b      .L1A8
@@ -184,7 +184,7 @@ glabel Trigger_setup
 /* 0148 */ lw     $t9, GOT_text($gp)
 /* 014C */ or     $a0, $s0, $zero
 /* 0150 */ or     $a1, $s1, $zero
-/* 0154 */ addiu  $t9, $t9, %lo(Trigger_func_260C)
+/* 0154 */ addiu  $t9, $t9, %lo(Trigger_initArea)
 /* 0158 */ jalr   $t9
 /* 015C */ nop
 /* 0160 */ b      .L1A8
@@ -203,7 +203,7 @@ glabel Trigger_setup
 /* 018C */ lw     $t9, GOT_text($gp)
 /* 0190 */ or     $a0, $s0, $zero
 /* 0194 */ or     $a1, $s1, $zero
-/* 0198 */ addiu  $t9, $t9, %lo(Trigger_func_2B10)
+/* 0198 */ addiu  $t9, $t9, %lo(Trigger_emptyInitCurve)
 /* 019C */ jalr   $t9
 /* 01A0 */ nop
 /* 01A4 */ lw     $gp, 0x20($sp)
@@ -325,7 +325,7 @@ glabel Trigger_control
 /* 0348 */ lw     $t9, GOT_text($gp)
 /* 034C */ addiu  $a2, $zero, 0x1
 /* 0350 */ or     $a3, $zero, $zero
-/* 0354 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 0354 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 0358 */ jalr   $t9
 /* 035C */ sw     $t0, 0x54($sp)
 /* 0360 */ lw     $t0, 0x54($sp)
@@ -503,7 +503,7 @@ glabel Trigger_control
 /* 05BC */ lw     $ra, 0x1C($sp)
 /* 05C0 */ lw     $t9, GOT_text($gp)
 /* 05C4 */ lw     $a0, 0x58($sp)
-/* 05C8 */ addiu  $t9, $t9, %lo(Trigger_func_1AFC)
+/* 05C8 */ addiu  $t9, $t9, %lo(Trigger_updatePoint)
 /* 05CC */ jalr   $t9
 /* 05D0 */ nop
 /* 05D4 */ b      .L7C4
@@ -513,7 +513,7 @@ glabel Trigger_control
 /* 05E0 */ lw     $ra, 0x1C($sp)
 /* 05E4 */ lw     $t9, GOT_text($gp)
 /* 05E8 */ lw     $a0, 0x58($sp)
-/* 05EC */ addiu  $t9, $t9, %lo(Trigger_func_1D18)
+/* 05EC */ addiu  $t9, $t9, %lo(Trigger_updateCylinder)
 /* 05F0 */ jalr   $t9
 /* 05F4 */ nop
 /* 05F8 */ b      .L7C4
@@ -541,7 +541,7 @@ glabel Trigger_control
 /* 0648 */ lw     $ra, 0x1C($sp)
 /* 064C */ lw     $t9, GOT_text($gp)
 /* 0650 */ lw     $a0, 0x58($sp)
-/* 0654 */ addiu  $t9, $t9, %lo(Trigger_func_23A8)
+/* 0654 */ addiu  $t9, $t9, %lo(Trigger_updatePlane)
 /* 0658 */ jalr   $t9
 /* 065C */ nop
 /* 0660 */ b      .L7C4
@@ -560,7 +560,7 @@ glabel Trigger_control
 /* 0690 */ lw     $t9, GOT_text($gp)
 /* 0694 */ or     $a1, $zero, $zero
 /* 0698 */ addiu  $a2, $zero, 0x1
-/* 069C */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 069C */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 06A0 */ jalr   $t9
 /* 06A4 */ or     $a3, $zero, $zero
 /* 06A8 */ b      .L7C4
@@ -570,7 +570,7 @@ glabel Trigger_control
 /* 06B4 */ lw     $ra, 0x1C($sp)
 /* 06B8 */ lw     $t9, GOT_text($gp)
 /* 06BC */ lw     $a0, 0x58($sp)
-/* 06C0 */ addiu  $t9, $t9, %lo(Trigger_func_2630)
+/* 06C0 */ addiu  $t9, $t9, %lo(Trigger_updateArea)
 /* 06C4 */ jalr   $t9
 /* 06C8 */ nop
 /* 06CC */ b      .L7C4
@@ -579,7 +579,7 @@ glabel Trigger_control
 /* 06D4 */ lw     $t9, GOT_text($gp)
 /* 06D8 */ lw     $a0, 0x58($sp)
 /* 06DC */ lw     $a1, 0x4C($sp)
-/* 06E0 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 06E0 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 06E4 */ addiu  $a2, $zero, 0x1
 /* 06E8 */ jalr   $t9
 /* 06EC */ or     $a3, $zero, $zero
@@ -628,7 +628,7 @@ glabel Trigger_control
 /* 0784 */ lw     $t9, GOT_text($gp)
 /* 0788 */ lw     $a1, 0x4C($sp)
 /* 078C */ addiu  $a2, $zero, 0x1
-/* 0790 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 0790 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 0794 */ jalr   $t9
 /* 0798 */ or     $a3, $zero, $zero
 /* 079C */ b      .L7C4
@@ -638,7 +638,7 @@ glabel Trigger_control
 /* 07A8 */ lw     $ra, 0x1C($sp)
 /* 07AC */ lw     $t9, GOT_text($gp)
 /* 07B0 */ lw     $a0, 0x58($sp)
-/* 07B4 */ addiu  $t9, $t9, %lo(Trigger_func_2B20)
+/* 07B4 */ addiu  $t9, $t9, %lo(Trigger_updateCurve)
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x18($sp)
@@ -790,7 +790,8 @@ glabel Trigger_getStateSize
 /* 09AC */ jr     $ra
 /* 09B0 */ nop
 
-glabel Trigger_func_9B4
+# runs up to eight commands by enter (1), leave (-1), inside (2) or outside (-2) and their flags
+glabel Trigger_runCommands
 /* 09B4 */ lui    $gp, 0x0
 /* 09B8 */ ori    $gp, $gp, 0x0
 /* 09BC */ nop
@@ -1324,7 +1325,7 @@ glabel Trigger_func_9B4
 /* 1154 */ or     $a0, $t5, $t6
 /* 1158 */ andi   $t7, $a0, 0xFFFF
 /* 115C */ sra    $t8, $a2, 24
-/* 1160 */ addiu  $t9, $t9, %lo(Trigger_func_29C0)
+/* 1160 */ addiu  $t9, $t9, %lo(Trigger_runLinked)
 /* 1164 */ or     $a2, $t8, $zero
 /* 1168 */ or     $a0, $t7, $zero
 /* 116C */ lw     $a1, 0x7C($sp)
@@ -1348,7 +1349,7 @@ glabel Trigger_func_9B4
 /* 11AC */ lw     $t9, GOT_text($gp)
 /* 11B0 */ lbu    $a0, 0x2($s0)
 /* 11B4 */ lbu    $a1, 0x3($s0)
-/* 11B8 */ addiu  $t9, $t9, %lo(Trigger_func_1754)
+/* 11B8 */ addiu  $t9, $t9, %lo(Trigger_emptyCommand15)
 /* 11BC */ jalr   $t9
 /* 11C0 */ nop
 /* 11C4 */ b      .L16D8
@@ -1360,7 +1361,7 @@ glabel Trigger_func_9B4
 /* 11D8 */ sll    $t1, $t2, 8
 /* 11DC */ or     $a0, $t0, $t1
 /* 11E0 */ andi   $t3, $a0, 0xFFFF
-/* 11E4 */ addiu  $t9, $t9, %lo(Trigger_func_1764)
+/* 11E4 */ addiu  $t9, $t9, %lo(Trigger_changeBit)
 /* 11E8 */ jalr   $t9
 /* 11EC */ or     $a0, $t3, $zero
 /* 11F0 */ b      .L16D8
@@ -1373,7 +1374,7 @@ glabel Trigger_func_9B4
 /* 1208 */ lw     $t9, GOT_text($gp)
 /* 120C */ andi   $t6, $a0, 0xFFFF
 /* 1210 */ or     $a0, $t6, $zero
-/* 1214 */ addiu  $t9, $t9, %lo(Trigger_func_17FC)
+/* 1214 */ addiu  $t9, $t9, %lo(Trigger_toggleBitOfValue)
 /* 1218 */ jalr   $t9
 /* 121C */ nop
 /* 1220 */ b      .L16D8
@@ -1436,7 +1437,7 @@ glabel Trigger_func_9B4
 /* 12F4 */ sll    $t2, $t8, 8
 /* 12F8 */ or     $a0, $t6, $t2
 /* 12FC */ andi   $t7, $a0, 0xFFFF
-/* 1300 */ addiu  $t9, $t9, %lo(Trigger_func_1868)
+/* 1300 */ addiu  $t9, $t9, %lo(Trigger_loadTextures)
 /* 1304 */ jalr   $t9
 /* 1308 */ or     $a0, $t7, $zero
 /* 130C */ b      .L16D8
@@ -1448,7 +1449,7 @@ glabel Trigger_func_9B4
 /* 1320 */ sll    $t4, $t1, 8
 /* 1324 */ or     $a0, $t0, $t4
 /* 1328 */ andi   $t3, $a0, 0xFFFF
-/* 132C */ addiu  $t9, $t9, %lo(Trigger_func_1920)
+/* 132C */ addiu  $t9, $t9, %lo(Trigger_freeTextures)
 /* 1330 */ jalr   $t9
 /* 1334 */ or     $a0, $t3, $zero
 /* 1338 */ b      .L16D8
@@ -1740,13 +1741,15 @@ glabel Trigger_func_9B4
 /* 174C */ jr     $ra
 /* 1750 */ addiu  $sp, $sp, 0x78
 
-glabel Trigger_func_1754
+# command 15 does nothing
+glabel Trigger_emptyCommand15
 /* 1754 */ sw     $a0, 0x0($sp)
 /* 1758 */ sw     $a1, 0x4($sp)
 /* 175C */ jr     $ra
 /* 1760 */ nop
 
-glabel Trigger_func_1764
+# command 18: clears, sets or inverts a game bit
+glabel Trigger_changeBit
 /* 1764 */ lui    $gp, 0x0
 /* 1768 */ ori    $gp, $gp, 0x0
 /* 176C */ nop
@@ -1789,7 +1792,8 @@ glabel Trigger_func_1764
 /* 17F4 */ jr     $ra
 /* 17F8 */ nop
 
-glabel Trigger_func_17FC
+# command 33: flips one binary digit of a game bit's value
+glabel Trigger_toggleBitOfValue
 /* 17FC */ lui    $gp, 0x0
 /* 1800 */ ori    $gp, $gp, 0x0
 /* 1804 */ nop
@@ -1818,7 +1822,8 @@ glabel Trigger_func_17FC
 /* 1860 */ jr     $ra
 /* 1864 */ nop
 
-glabel Trigger_func_1868
+# command 21: queues the textures of a list that are not loaded yet
+glabel Trigger_loadTextures
 /* 1868 */ lui    $gp, 0x0
 /* 186C */ ori    $gp, $gp, 0x0
 /* 1870 */ nop
@@ -1869,7 +1874,8 @@ glabel Trigger_func_1868
 /* 1918 */ jr     $ra
 /* 191C */ addiu  $sp, $sp, 0x38
 
-glabel Trigger_func_1920
+# command 22: frees the loaded textures of a list
+glabel Trigger_freeTextures
 /* 1920 */ lui    $gp, 0x0
 /* 1924 */ ori    $gp, $gp, 0x0
 /* 1928 */ nop
@@ -1914,7 +1920,8 @@ glabel Trigger_func_1920
 /* 19B8 */ jr     $ra
 /* 19BC */ addiu  $sp, $sp, 0x28
 
-glabel Trigger_func_19C0
+# TriggerPoint: radius, and a model to show it
+glabel Trigger_initPoint
 /* 19C0 */ lui    $gp, 0x0
 /* 19C4 */ ori    $gp, $gp, 0x0
 /* 19C8 */ nop
@@ -1997,7 +2004,8 @@ glabel Trigger_func_19C0
 /* 1AF4 */ jr     $ra
 /* 1AF8 */ addiu  $sp, $sp, 0x48
 
-glabel Trigger_func_1AFC
+# TriggerPoint: target within the radius of the point or of a curve, now and last frame
+glabel Trigger_updatePoint
 /* 1AFC */ lui    $gp, 0x0
 /* 1B00 */ ori    $gp, $gp, 0x0
 /* 1B04 */ nop
@@ -2119,7 +2127,7 @@ glabel Trigger_func_1AFC
 /* 1CB8 */ lw     $t9, GOT_text($gp)
 /* 1CBC */ mfc1   $a3, $f10
 /* 1CC0 */ or     $a0, $s0, $zero
-/* 1CC4 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 1CC4 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 1CC8 */ jalr   $t9
 /* 1CCC */ lw     $a1, 0x6C($sp)
 /* 1CD0 */ lw     $gp, 0x30($sp)
@@ -2129,7 +2137,8 @@ glabel Trigger_func_1AFC
 /* 1CE0 */ jr     $ra
 /* 1CE4 */ addiu  $sp, $sp, 0x68
 
-glabel Trigger_func_1CE8
+# TriggerCylinder: square of the radius
+glabel Trigger_initCylinder
 /* 1CE8 */ lbu    $t6, 0x3A($a1)
 /* 1CEC */ lw     $v0, 0xB8($a0)
 /* 1CF0 */ sll    $t7, $t6, 1
@@ -2143,7 +2152,8 @@ glabel Trigger_func_1CE8
 /* 1D10 */ jr     $ra
 /* 1D14 */ nop
 
-glabel Trigger_func_1D18
+# TriggerCylinder: distance on the ground and height, now and last frame
+glabel Trigger_updateCylinder
 /* 1D18 */ lui    $gp, 0x0
 /* 1D1C */ ori    $gp, $gp, 0x0
 /* 1D20 */ nop
@@ -2257,7 +2267,7 @@ glabel Trigger_func_1D18
 /* 1EB4 */ trunc.w.s $f10, $f12
 /* 1EB8 */ lw     $t9, GOT_text($gp)
 /* 1EBC */ mfc1   $a3, $f10
-/* 1EC0 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 1EC0 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 1EC4 */ jalr   $t9
 /* 1EC8 */ nop
 /* 1ECC */ lw     $gp, 0x18($sp)
@@ -2266,7 +2276,8 @@ glabel Trigger_func_1D18
 /* 1ED8 */ jr     $ra
 /* 1EDC */ nop
 
-glabel Trigger_func_1EE0
+# TriggerPlane: plane and bounding box from angles and size
+glabel Trigger_initPlane
 /* 1EE0 */ lui    $gp, 0x0
 /* 1EE4 */ ori    $gp, $gp, 0x0
 /* 1EE8 */ nop
@@ -2588,7 +2599,8 @@ glabel Trigger_func_1EE0
 /* 23A0 */ jr     $ra
 /* 23A4 */ addiu  $sp, $sp, 0xD0
 
-glabel Trigger_func_23A8
+# TriggerPlane: side of the plane now and last frame; crossing must lie in the box
+glabel Trigger_updatePlane
 /* 23A8 */ lui    $gp, 0x0
 /* 23AC */ ori    $gp, $gp, 0x0
 /* 23B0 */ nop
@@ -2738,7 +2750,7 @@ glabel Trigger_func_23A8
 /* 25E0 */ trunc.w.s $f10, $f8
 /* 25E4 */ lw     $t9, GOT_text($gp)
 /* 25E8 */ mfc1   $a3, $f10
-/* 25EC */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 25EC */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 25F0 */ jalr   $t9
 /* 25F4 */ nop
 /* 25F8 */ lw     $gp, 0x18($sp)
@@ -2749,7 +2761,8 @@ glabel Trigger_func_23A8
 /* 2604 */ jr     $ra
 /* 2608 */ nop
 
-glabel Trigger_func_260C
+# TriggerArea: two angles from the placement
+glabel Trigger_initArea
 /* 260C */ lbu    $t6, 0x3D($a1)
 /* 2610 */ sll    $t7, $t6, 8
 /* 2614 */ sh     $t7, 0x0($a0)
@@ -2760,7 +2773,8 @@ glabel Trigger_func_260C
 /* 2628 */ jr     $ra
 /* 262C */ nop
 
-glabel Trigger_func_2630
+# TriggerArea: target inside the box now and last frame
+glabel Trigger_updateArea
 /* 2630 */ lui    $gp, 0x0
 /* 2634 */ ori    $gp, $gp, 0x0
 /* 2638 */ nop
@@ -2771,7 +2785,7 @@ glabel Trigger_func_2630
 /* 264C */ lw     $t9, GOT_text($gp)
 /* 2650 */ lw     $v1, 0xB8($a0)
 /* 2654 */ sw     $a0, 0x28($sp)
-/* 2658 */ addiu  $t9, $t9, %lo(Trigger_func_273C)
+/* 2658 */ addiu  $t9, $t9, %lo(Trigger_isInArea)
 /* 265C */ addiu  $a1, $v1, 0x2C
 /* 2660 */ jalr   $t9
 /* 2664 */ sw     $v1, 0x24($sp)
@@ -2781,7 +2795,7 @@ glabel Trigger_func_2630
 /* 2674 */ lw     $t9, GOT_text($gp)
 /* 2678 */ sw     $v0, 0x20($sp)
 /* 267C */ addiu  $a1, $v1, 0x20
-/* 2680 */ addiu  $t9, $t9, %lo(Trigger_func_273C)
+/* 2680 */ addiu  $t9, $t9, %lo(Trigger_isInArea)
 /* 2684 */ jalr   $t9
 /* 2688 */ nop
 /* 268C */ lw     $t6, 0x20($sp)
@@ -2794,7 +2808,7 @@ glabel Trigger_func_2630
 /* 26A8 */ lw     $t9, GOT_text($gp)
 /* 26AC */ lw     $a1, 0x2C($sp)
 /* 26B0 */ addiu  $a2, $zero, 0x1
-/* 26B4 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 26B4 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 26B8 */ jalr   $t9
 /* 26BC */ or     $a3, $zero, $zero
 /* 26C0 */ b      .L272C
@@ -2803,7 +2817,7 @@ glabel Trigger_func_2630
 /* 26C8 */ lw     $t9, GOT_text($gp)
 /* 26CC */ lw     $a1, 0x2C($sp)
 /* 26D0 */ addiu  $a2, $zero, 0x2
-/* 26D4 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 26D4 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 26D8 */ jalr   $t9
 /* 26DC */ or     $a3, $zero, $zero
 /* 26E0 */ b      .L272C
@@ -2814,7 +2828,7 @@ glabel Trigger_func_2630
 /* 26F0 */ lw     $t9, GOT_text($gp)
 /* 26F4 */ lw     $a1, 0x2C($sp)
 /* 26F8 */ addiu  $a2, $zero, -0x1
-/* 26FC */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 26FC */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 2700 */ jalr   $t9
 /* 2704 */ or     $a3, $zero, $zero
 /* 2708 */ b      .L272C
@@ -2823,7 +2837,7 @@ glabel Trigger_func_2630
 /* 2710 */ lw     $t9, GOT_text($gp)
 /* 2714 */ lw     $a1, 0x2C($sp)
 /* 2718 */ addiu  $a2, $zero, -0x2
-/* 271C */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 271C */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 2720 */ jalr   $t9
 /* 2724 */ or     $a3, $zero, $zero
 /* 2728 */ lw     $gp, 0x18($sp)
@@ -2833,7 +2847,8 @@ glabel Trigger_func_2630
 /* 2734 */ jr     $ra
 /* 2738 */ nop
 
-glabel Trigger_func_273C
+# is a point inside the turned box?
+glabel Trigger_isInArea
 /* 273C */ lui    $gp, 0x0
 /* 2740 */ ori    $gp, $gp, 0x0
 /* 2744 */ nop
@@ -2846,7 +2861,7 @@ glabel Trigger_func_273C
 /* 2760 */ lw     $t9, GOT_text($gp)
 /* 2764 */ lwc1   $f4, 0x0($t6)
 /* 2768 */ addiu  $a1, $sp, 0x2C
-/* 276C */ addiu  $t9, $t9, %lo(Trigger_func_2884)
+/* 276C */ addiu  $t9, $t9, %lo(Trigger_toLocal)
 /* 2770 */ swc1   $f4, 0x2C($sp)
 /* 2774 */ lwc1   $f6, 0x4($t6)
 /* 2778 */ addiu  $a2, $sp, 0x28
@@ -2921,7 +2936,8 @@ glabel Trigger_func_273C
 /* 287C */ jr     $ra
 /* 2880 */ addiu  $sp, $sp, 0x30
 
-glabel Trigger_func_2884
+# turns a world point into the axes of the trigger
+glabel Trigger_toLocal
 /* 2884 */ lui    $gp, 0x0
 /* 2888 */ ori    $gp, $gp, 0x0
 /* 288C */ nop
@@ -3002,7 +3018,8 @@ glabel Trigger_func_2884
 /* 29B8 */ jr     $ra
 /* 29BC */ addiu  $sp, $sp, 0x30
 
-glabel Trigger_func_29C0
+# command 12: runs the commands of all triggers with a given number
+glabel Trigger_runLinked
 /* 29C0 */ lui    $gp, 0x0
 /* 29C4 */ ori    $gp, $gp, 0x0
 /* 29C8 */ nop
@@ -3072,7 +3089,7 @@ glabel Trigger_func_29C0
 /* 2AB8 */ lw     $t9, GOT_text($gp)
 /* 2ABC */ sra    $t4, $a2, 24
 /* 2AC0 */ or     $a2, $t4, $zero
-/* 2AC4 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 2AC4 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 2AC8 */ jalr   $t9
 /* 2ACC */ or     $a3, $s4, $zero
 /* 2AD0 */ lw     $gp, 0x30($sp)
@@ -3095,13 +3112,15 @@ glabel Trigger_func_29C0
 /* 2B08 */ jr     $ra
 /* 2B0C */ addiu  $sp, $sp, 0x50
 
-glabel Trigger_func_2B10
+# TriggerCurve needs no start values
+glabel Trigger_emptyInitCurve
 /* 2B10 */ sw     $a0, 0x0($sp)
 /* 2B14 */ sw     $a1, 0x4($sp)
 /* 2B18 */ jr     $ra
 /* 2B1C */ nop
 
-glabel Trigger_func_2B20
+# TriggerCurve: target inside the closed curve now and last frame
+glabel Trigger_updateCurve
 /* 2B20 */ lui    $gp, 0x0
 /* 2B24 */ ori    $gp, $gp, 0x0
 /* 2B28 */ nop
@@ -3170,7 +3189,7 @@ glabel Trigger_func_2B20
 /* 2C24 */ lw     $t9, GOT_text($gp)
 /* 2C28 */ or     $a0, $s0, $zero
 /* 2C2C */ trunc.w.s $f6, $f4
-/* 2C30 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 2C30 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 2C34 */ lw     $a1, 0x4C($sp)
 /* 2C38 */ addiu  $a2, $zero, 0x1
 /* 2C3C */ mfc1   $a3, $f6
@@ -3184,7 +3203,7 @@ glabel Trigger_func_2B20
 /* 2C58 */ or     $a0, $s0, $zero
 /* 2C5C */ lw     $a1, 0x4C($sp)
 /* 2C60 */ mfc1   $a3, $f10
-/* 2C64 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 2C64 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 2C68 */ jalr   $t9
 /* 2C6C */ addiu  $a2, $zero, 0x2
 /* 2C70 */ b      .L2CD4
@@ -3196,7 +3215,7 @@ glabel Trigger_func_2B20
 /* 2C84 */ lw     $t9, GOT_text($gp)
 /* 2C88 */ or     $a0, $s0, $zero
 /* 2C8C */ trunc.w.s $f18, $f16
-/* 2C90 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 2C90 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 2C94 */ lw     $a1, 0x4C($sp)
 /* 2C98 */ addiu  $a2, $zero, -0x1
 /* 2C9C */ mfc1   $a3, $f18
@@ -3210,7 +3229,7 @@ glabel Trigger_func_2B20
 /* 2CB8 */ or     $a0, $s0, $zero
 /* 2CBC */ lw     $a1, 0x4C($sp)
 /* 2CC0 */ mfc1   $a3, $f6
-/* 2CC4 */ addiu  $t9, $t9, %lo(Trigger_func_9B4)
+/* 2CC4 */ addiu  $t9, $t9, %lo(Trigger_runCommands)
 /* 2CC8 */ jalr   $t9
 /* 2CCC */ addiu  $a2, $zero, -0x2
 /* 2CD0 */ lw     $gp, 0x20($sp)

@@ -5,14 +5,14 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx19_ctor
 dll_dtor   projgfx19_dtor
-dll_export projgfx19_func_18  # 0
+dll_export projgfx19_createCoilBolt  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx19_func_18
+    .word projgfx19_createCoilBolt
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx19_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# type 0 from 35 units above the object to arg6, types 1-4 from the four corners; used by EneryCoil
 # export 0
-glabel projgfx19_func_18
+glabel projgfx19_createCoilBolt
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

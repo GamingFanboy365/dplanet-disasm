@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx77_ctor
 dll_dtor   modgfx77_dtor
-dll_export modgfx77_func_18  # 0
+dll_export modgfx77_createDragonBreath  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx77_func_18
+    .word modgfx77_createDragonBreath
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx77_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# effect that VFPDragBreath plays: 8 points, sound A7E, light 48/49, sound A7F, particles 3A0, fade
 # export 0
-glabel modgfx77_func_18
+glabel modgfx77_createDragonBreath
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

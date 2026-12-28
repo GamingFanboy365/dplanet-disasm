@@ -5,14 +5,14 @@
 dll_header 1, 1, 1
 dll_ctor   projgfx01_ctor
 dll_dtor   projgfx01_dtor
-dll_export projgfx01_func_18  # 0
+dll_export projgfx01_createThreeBolts  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_projgfx, 0x10
 got_import mathRnd, 0x14
 dll_gp_relocs
-    .word projgfx01_func_18
+    .word projgfx01_createThreeBolts
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx01_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# three ribbons with random bends from the trail point of arg6 to the point arg2
 # export 0
-glabel projgfx01_func_18
+glabel projgfx01_createThreeBolts
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

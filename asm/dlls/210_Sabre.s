@@ -12,79 +12,79 @@ dll_export Sabre_print  # 3
 dll_export Sabre_free  # 4
 dll_export Sabre_getModelFlags  # 5
 dll_export Sabre_getStateSize  # 6
-dll_export Sabre_func_1CC4C  # 7
-dll_export Sabre_func_1D1F0  # 8
-dll_export Sabre_func_1D210  # 9
-dll_export Sabre_func_1D288  # 10
-dll_export Sabre_func_1D2A8  # 11
-dll_export Sabre_func_1CEB4  # 12
-dll_export Sabre_func_1CE0C  # 13
-dll_export Sabre_func_1CEFC  # 14
-dll_export Sabre_func_1CE48  # 15
-dll_export Sabre_func_1CFA4  # 16
-dll_export Sabre_func_1CE8C  # 17
-dll_export Sabre_func_1D04C  # 18
-dll_export Sabre_func_1D07C  # 19
-dll_export Sabre_func_1D128  # 20
-dll_export Sabre_func_1D13C  # 21
-dll_export Sabre_func_1CD04  # 22
-dll_export Sabre_func_1CD3C  # 23
-dll_export Sabre_func_1CD6C  # 24
-dll_export Sabre_func_1CDAC  # 25
-dll_export Sabre_func_1CDE4  # 26
-dll_export Sabre_func_1CDF8  # 27
-dll_export Sabre_func_1D154  # 28
-dll_export Sabre_func_1D178  # 29
-dll_export Sabre_func_1D198  # 30
-dll_export Sabre_func_1D1B0  # 31
-dll_export Sabre_func_1D1C0  # 32
-dll_export Sabre_func_1D4E0  # 33
-dll_export Sabre_func_1D598  # 34
-dll_export Sabre_func_1D588  # 35
-dll_export Sabre_func_1D368  # 36
-dll_export Sabre_func_1D380  # 37
-dll_export Sabre_func_1D390  # 38
-dll_export Sabre_func_1D3A4  # 39
-dll_export Sabre_func_1D40C  # 40
-dll_export Sabre_func_1D438  # 41
-dll_export Sabre_func_1D5B0  # 42
-dll_export Sabre_func_1D5C0  # 43
-dll_export Sabre_func_1D4C8  # 44
-dll_export Sabre_func_4114  # 45
-dll_export Sabre_func_413C  # 46
-dll_export Sabre_func_1D5E8  # 47
-dll_export Sabre_func_4198  # 48
-dll_export Sabre_func_41CC  # 49
-dll_export Sabre_func_1CCB0  # 50
-dll_export Sabre_func_1CCC0  # 51
-dll_export Sabre_func_1D754  # 52
-dll_export Sabre_func_1D768  # 53
-dll_export Sabre_func_1D778  # 54
-dll_export Sabre_func_1D798  # 55
-dll_export Sabre_func_1D788  # 56
-dll_export Sabre_func_1D7C4  # 57
-dll_export Sabre_func_1D668  # 58
-dll_export Sabre_func_1D680  # 59
-dll_export Sabre_func_1D620  # 60
-dll_export Sabre_func_1D638  # 61
-dll_export Sabre_func_1CFF4  # 62
-dll_export Sabre_func_3F64  # 63
-dll_export Sabre_func_4038  # 64
-dll_export Sabre_func_43EC  # 65
-dll_export Sabre_func_44A4  # 66
-dll_export Sabre_func_4634  # 67
-dll_export Sabre_func_1CC94  # 68
-dll_export Sabre_func_1CC5C  # 69
-dll_export Sabre_func_1CFCC  # 70
-dll_export Sabre_func_1D6E0  # 71
-dll_export Sabre_func_1D7D4  # 72
-dll_export Sabre_func_1D7F0  # 73
-dll_export Sabre_func_1D820  # 74
-dll_export Sabre_func_1D85C  # 75
-dll_export Sabre_func_1D8B8  # 76
-dll_export Sabre_func_1D880  # 77
-dll_export Sabre_func_1D1D0  # 78
-dll_export Sabre_func_1D1E0  # 79
+dll_export Sabre_getMount  # 7
+dll_export Sabre_getHeldItem  # 8
+dll_export Sabre_setHeldItem  # 9
+dll_export Sabre_getCarriedObject  # 10
+dll_export Sabre_setCarriedObject  # 11
+dll_export Sabre_setMagic  # 12
+dll_export Sabre_setMaxMagic  # 13
+dll_export Sabre_addMagic  # 14
+dll_export Sabre_addMaxMagic  # 15
+dll_export Sabre_getMagic  # 16
+dll_export Sabre_getMaxMagic  # 17
+dll_export Sabre_setScarabs  # 18
+dll_export Sabre_addScarabs  # 19
+dll_export Sabre_getScarabs  # 20
+dll_export Sabre_takeScarabGain  # 21
+dll_export Sabre_setHealth  # 22
+dll_export Sabre_setMaxHealth  # 23
+dll_export Sabre_addHealth  # 24
+dll_export Sabre_addMaxHealth  # 25
+dll_export Sabre_getHealth  # 26
+dll_export Sabre_getMaxHealth  # 27
+dll_export Sabre_takeOutWeapon  # 28
+dll_export Sabre_putAwayWeapon  # 29
+dll_export Sabre_isTakingOutWeapon  # 30
+dll_export Sabre_setWeaponWish  # 31
+dll_export Sabre_getWeaponWish  # 32
+dll_export Sabre_setHidden  # 33
+dll_export Sabre_isHidden  # 34
+dll_export Sabre_returnOneExport35  # 35
+dll_export Sabre_getSlowMotion  # 36
+dll_export Sabre_setSlowMotion  # 37
+dll_export Sabre_testSpiritBits  # 38
+dll_export Sabre_setSpiritBits  # 39
+dll_export Sabre_ownsSpell  # 40
+dll_export Sabre_setSpellOwned  # 41
+dll_export Sabre_getJumpPhase  # 42
+dll_export Sabre_isInWater  # 43
+dll_export Sabre_isBlinking  # 44
+dll_export Sabre_getRope  # 45
+dll_export Sabre_isAwayFromLedges  # 46
+dll_export Sabre_isShoving  # 47
+dll_export Sabre_getCarriedObjectId  # 48
+dll_export Sabre_canPutDown  # 49
+dll_export Sabre_getSpell  # 50
+dll_export Sabre_setSpell  # 51
+dll_export Sabre_clearField854  # 52
+dll_export Sabre_getTarget  # 53
+dll_export Sabre_getLookRecord  # 54
+dll_export Sabre_getFootsteps  # 55
+dll_export Sabre_getForwardSpeed  # 56
+dll_export Sabre_getCollision  # 57
+dll_export Sabre_setLiftSpeed  # 58
+dll_export Sabre_setPull  # 59
+dll_export Sabre_isOnGround  # 60
+dll_export Sabre_setFightLock  # 61
+dll_export Sabre_getAimAngles  # 62
+dll_export Sabre_createWeapon  # 63
+dll_export Sabre_createSidekick  # 64
+dll_export Sabre_teleport  # 65
+dll_export Sabre_query  # 66
+dll_export Sabre_command  # 67
+dll_export Sabre_skipCarrierUpdate  # 68
+dll_export Sabre_ignorePad  # 69
+dll_export Sabre_getGroundType  # 70
+dll_export Sabre_setPose  # 71
+dll_export Sabre_setJointEffect  # 72
+dll_export Sabre_setPush  # 73
+dll_export Sabre_getOfferedItem  # 74
+dll_export Sabre_answerOffer  # 75
+dll_export Sabre_startSweep  # 76
+dll_export Sabre_getAimScreenPoint  # 77
+dll_export Sabre_getField864  # 78
+dll_export Sabre_getLedgeDistance  # 79
 dll_header_end
 
 dll_got
@@ -105,7 +105,7 @@ got_import objLoadWeaponData, 0x44
 got_import bitTableGet, 0x48
 got_import func_8000F44C, 0x4C
 got_import joyGetButtons, 0x50
-got_func   Sabre_func_1D07C, 0x54
+got_func   Sabre_addScarabs, 0x54
 got_import D_8008C958, 0x58
 got_import D_8008C950, 0x5C
 got_import trackFindBlock, 0x60
@@ -128,7 +128,7 @@ got_import objAddHit, 0xA0
 got_import objFindNearestInGroup, 0xA4
 got_import mathRnd, 0xA8
 got_import hitTrackGetHeights, 0xAC
-got_func   Sabre_func_1CD6C, 0xB0
+got_func   Sabre_addHealth, 0xB0
 got_import func_80048498, 0xB4
 got_import bitTableSet, 0xB8
 got_import objMove, 0xBC
@@ -156,7 +156,7 @@ got_import objGetAttachPoint, 0x110
 got_import objDrawAttached, 0x114
 got_import shadowRender, 0x118
 got_import gDLL_modgfx, 0x11C
-got_func   Sabre_func_1CEFC, 0x120
+got_func   Sabre_addMagic, 0x120
 got_import gDLL_partpoints, 0x124
 got_import gDLL_newday, 0x128
 got_import gDLL_waterfx, 0x12C
@@ -183,10 +183,10 @@ got_import jointEaseYawAt, 0x17C
 got_import jointEasePitch, 0x180
 got_import objGetGroup, 0x184
 got_import gDLL_animseq, 0x188
-got_func   Sabre_func_1D4E0, 0x18C
+got_func   Sabre_setHidden, 0x18C
 got_import gDLL_subtitles, 0x190
-got_func   Sabre_func_1D8B8, 0x194
-got_func   Sabre_func_1D2A8, 0x198
+got_func   Sabre_startSweep, 0x194
+got_func   Sabre_setCarriedObject, 0x198
 got_import menuRequest, 0x19C
 got_import objSendMessageToAll, 0x1A0
 got_import func_8004D880, 0x1A4
@@ -216,7 +216,7 @@ got_import func_8002681C, 0x200
 got_import joyMaskButtons, 0x204
 got_import objSetAnimProgress, 0x208
 got_import func_80025CD4, 0x20C
-got_func   Sabre_func_4634, 0x210
+got_func   Sabre_command, 0x210
 got_import shadowSetPosition, 0x214
 got_import func_80024E2C, 0x218
 got_import vec3fRotate, 0x21C
@@ -230,162 +230,163 @@ got_import gDLL_expgfx, 0x238
 got_import viGetSize, 0x23C
 got_import vec3fNormalise, 0x240
 dll_gp_relocs
-    .word Sabre_func_0
+    .word Sabre_initStateTable
     .word Sabre_ctor
     .word Sabre_setup
     .word Sabre_control
-    .word Sabre_func_11A0
-    .word Sabre_func_1BC0
-    .word Sabre_func_1CA8
-    .word Sabre_func_1DDC
-    .word Sabre_func_2534
+    .word Sabre_updateStep
+    .word Sabre_updateWeaponModel
+    .word Sabre_updateTarget
+    .word Sabre_handleMessages
+    .word Sabre_handleHits
     .word Sabre_update
     .word Sabre_print
-    .word Sabre_func_363C
-    .word Sabre_func_3B40
+    .word Sabre_drawEffects
+    .word Sabre_drawSweepVolume
     .word Sabre_free
-    .word Sabre_func_3F64
-    .word Sabre_func_4038
-    .word Sabre_func_41F4
-    .word Sabre_func_43EC
-    .word Sabre_func_44A4
-    .word Sabre_func_4634
-    .word Sabre_func_47B8
-    .word Sabre_func_4910
-    .word Sabre_func_60A8
-    .word Sabre_func_618C
-    .word Sabre_func_63F0
-    .word Sabre_func_64B4
-    .word Sabre_func_692C
-    .word Sabre_func_6DD8
-    .word Sabre_func_7180
-    .word Sabre_func_7260
-    .word Sabre_func_7300
-    .word Sabre_func_75B0
-    .word Sabre_func_77DC
-    .word Sabre_func_78A8
-    .word Sabre_func_7AAC
-    .word Sabre_func_7BC4
-    .word Sabre_func_7CF8
-    .word Sabre_func_7DA0
-    .word Sabre_func_7E6C
-    .word Sabre_func_8AE0
-    .word Sabre_func_8EA4
-    .word Sabre_func_90A0
-    .word Sabre_func_955C
-    .word Sabre_func_98CC
-    .word Sabre_func_9E00
-    .word Sabre_func_9F1C
-    .word Sabre_func_A024
-    .word Sabre_func_A058
-    .word Sabre_func_A3FC
-    .word Sabre_func_A8CC
-    .word Sabre_func_AA80
-    .word Sabre_func_AE34
-    .word Sabre_func_B4E0
-    .word Sabre_func_B73C
-    .word Sabre_func_B864
-    .word Sabre_func_BA38
-    .word Sabre_func_C1F4
-    .word Sabre_func_C264
-    .word Sabre_func_C3D0
-    .word Sabre_func_CAA8
-    .word Sabre_func_CC24
-    .word Sabre_func_D3E4
-    .word Sabre_func_D480
-    .word Sabre_func_D510
-    .word Sabre_func_D5F0
-    .word Sabre_func_D788
-    .word Sabre_func_DC10
-    .word Sabre_func_E14C
-    .word Sabre_func_EB1C
-    .word Sabre_func_EFB4
-    .word Sabre_func_F00C
-    .word Sabre_func_F690
-    .word Sabre_func_1034C
-    .word Sabre_func_10898
-    .word Sabre_func_10A0C
-    .word Sabre_func_10E94
-    .word Sabre_func_11C60
-    .word Sabre_func_1209C
-    .word Sabre_func_12514
-    .word Sabre_func_125BC
-    .word Sabre_func_128F4
-    .word Sabre_func_12BF0
-    .word Sabre_func_13524
-    .word Sabre_func_13D08
-    .word Sabre_func_1426C
-    .word Sabre_func_142C4
-    .word Sabre_func_146D8
-    .word Sabre_func_14B70
-    .word Sabre_func_14BE8
-    .word Sabre_func_151A0
-    .word Sabre_func_15744
-    .word Sabre_func_158E0
-    .word Sabre_func_16220
-    .word Sabre_func_164DC
-    .word Sabre_func_1660C
-    .word Sabre_func_16648
-    .word Sabre_func_16EB4
-    .word Sabre_func_178A0
-    .word Sabre_func_178EC
-    .word Sabre_func_17A88
-    .word Sabre_func_17B5C
-    .word Sabre_func_17C14
-    .word Sabre_func_17DA8
-    .word Sabre_func_17EF0
-    .word Sabre_func_17F90
-    .word Sabre_func_180D4
-    .word Sabre_func_18630
-    .word Sabre_func_18DB0
-    .word Sabre_func_18EAC
-    .word Sabre_func_1A9D4
-    .word Sabre_func_1AAD8
-    .word Sabre_func_1AC3C
-    .word Sabre_func_1ADA4
-    .word Sabre_func_1AFF8
-    .word Sabre_func_1B0A8
-    .word Sabre_func_1B1E8
-    .word Sabre_func_1B414
-    .word Sabre_func_1B640
-    .word Sabre_func_1B878
-    .word Sabre_func_1BAE8
-    .word Sabre_func_1BC2C
-    .word Sabre_func_1BEBC
-    .word Sabre_func_1BFAC
-    .word Sabre_func_1C07C
-    .word Sabre_func_1C230
-    .word Sabre_func_1C460
-    .word Sabre_func_1C564
-    .word Sabre_func_1C620
-    .word Sabre_func_1C9D8
-    .word Sabre_func_1CA44
-    .word Sabre_func_1CB3C
-    .word Sabre_func_1CCC0
-    .word Sabre_func_1CEFC
-    .word Sabre_func_1CFF4
-    .word Sabre_func_1D07C
-    .word Sabre_func_1D210
-    .word Sabre_func_1D2A8
-    .word Sabre_func_1D3A4
-    .word Sabre_func_1D438
-    .word Sabre_func_1D4E0
-    .word Sabre_func_1D680
-    .word Sabre_func_1D7F0
-    .word Sabre_func_1D820
-    .word Sabre_func_1D85C
-    .word Sabre_func_1D8B8
-    .word Sabre_func_1D8EC
-    .word Sabre_func_1DAB0
-    .word Sabre_func_1DB6C
-    .word Sabre_func_1DC48
-    .word Sabre_func_1DD94
+    .word Sabre_createWeapon
+    .word Sabre_createSidekick
+    .word Sabre_emitBreath
+    .word Sabre_teleport
+    .word Sabre_query
+    .word Sabre_command
+    .word Sabre_checkPutDownRoom
+    .word Sabre_seqCallback
+    .word Sabre_seqEndCallback
+    .word Sabre_runStates
+    .word Sabre_scaleTime
+    .word Sabre_updateWeaponKrystal
+    .word Sabre_updateWeaponSabre
+    .word Sabre_useSpell
+    .word Sabre_updateFace
+    .word Sabre_resetCollision
+    .word Sabre_measureLedgeUp
+    .word Sabre_measureLedgeDown
+    .word Sabre_measurePushBlock
+    .word Sabre_measureLadder
+    .word Sabre_measureClimbWall
+    .word Sabre_measureRope
+    .word Sabre_getStickDirection
+    .word Sabre_getMoveDirection
+    .word Sabre_findAction
+    .word Sabre_blendAnimToDistance
+    .word Sabre_followMount
+    .word Sabre_fireProjball
+    .word Sabre_throwGrenade
+    .word Sabre_fireIcebeam
+    .word Sabre_emitSweepParticles
+    .word Sabre_gameOver
+    .word Sabre_stopMoving
+    .word Sabre_measureAnims
+    .word Sabre_stateStand
+    .word Sabre_stateIdleAnim
+    .word Sabre_stateTurn
+    .word Sabre_stateRun
+    .word Sabre_statePickUp
+    .word Sabre_statePutDown
+    .word Sabre_stateDropMoving
+    .word Sabre_checkActions
+    .word Sabre_checkFall
+    .word Sabre_stateHop
+    .word Sabre_stateJump
+    .word Sabre_stateFallInPit
+    .word Sabre_stateFall
+    .word Sabre_stateFallDead
+    .word Sabre_stateWaitRestart
+    .word Sabre_easeStickSpeed
+    .word Sabre_stateCatchLedge
+    .word Sabre_stateClimbDown
+    .word Sabre_stateClimbUp
+    .word Sabre_stateHang
+    .word Sabre_stateDropFromLedge
+    .word Sabre_holdStill
+    .word Sabre_stateLadderMount
+    .word Sabre_stateLadderClimb
+    .word Sabre_stateLadderSlide
+    .word Sabre_stateCatchWall
+    .word Sabre_stateWallMount
+    .word Sabre_stateWallClimb
+    .word Sabre_stateWallTopOut
+    .word Sabre_stateWallStepOff
+    .word Sabre_endClimb
+    .word Sabre_stateSplash
+    .word Sabre_addWaterCurrent
+    .word Sabre_stateTreadWater
+    .word Sabre_stateSwim
+    .word Sabre_stateMount
+    .word Sabre_stateWaitGamebit
+    .word Sabre_stateRide
+    .word Sabre_stateRideLog
+    .word Sabre_endRide
+    .word Sabre_stateDismount
+    .word Sabre_stateFollowCurve
+    .word Sabre_stateShoveBlock
+    .word Sabre_statePushBlock
+    .word Sabre_stateCollectFirst
+    .word Sabre_stateCollect
+    .word Sabre_endCollect
+    .word Sabre_stateRopeGrab
+    .word Sabre_stateRopeMove
+    .word Sabre_stateRopeLetGo
+    .word Sabre_stateThrowBall
+    .word Sabre_stateHurtBack
+    .word Sabre_stateHurtStill
+    .word Sabre_stateKnockedDown
+    .word Sabre_stateKnockedOver
+    .word Sabre_stateDie
+    .word Sabre_stateFightStand
+    .word Sabre_stateFightWalk
+    .word Sabre_stateAttack
+    .word Sabre_endAttack
+    .word Sabre_stateAimSpell
+    .word Sabre_getAimPoint
+    .word Sabre_endAimSpell
+    .word Sabre_startFightAttack
+    .word Sabre_startFreeAttack
+    .word Sabre_startDodge
+    .word Sabre_stateDodgeStill
+    .word Sabre_stateDodgeLeft
+    .word Sabre_stateDodgeRight
+    .word Sabre_stateDodgeForward
+    .word Sabre_stateDodgeBack
+    .word Sabre_stateTargetStand
+    .word Sabre_stateTargetWalk
+    .word Sabre_stateRideCloudrunner
+    .word Sabre_stateAnimE
+    .word Sabre_stateLifted
+    .word Sabre_statePulled
+    .word Sabre_stateFightPause
+    .word Sabre_stateFightReset
+    .word Sabre_stateThrownBack
+    .word Sabre_stateThrownDead
+    .word Sabre_stateHurt
+    .word Sabre_stateHurtStrong
+    .word Sabre_setSpell
+    .word Sabre_addMagic
+    .word Sabre_getAimAngles
+    .word Sabre_addScarabs
+    .word Sabre_setHeldItem
+    .word Sabre_setCarriedObject
+    .word Sabre_setSpiritBits
+    .word Sabre_setSpellOwned
+    .word Sabre_setHidden
+    .word Sabre_setPull
+    .word Sabre_setPush
+    .word Sabre_getOfferedItem
+    .word Sabre_answerOffer
+    .word Sabre_startSweep
+    .word Sabre_fadeModelTextures
+    .word Sabre_releaseFirefly
+    .word Sabre_placeSeqBeforeObject
+    .word Sabre_createIceblasts
+    .word Sabre_createLight
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel Sabre_func_0
+# called by the constructor: fills the table of 81 state functions and the one of the second machine
+glabel Sabre_initStateTable
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -394,9 +395,9 @@ glabel Sabre_func_0
 /* 0014 */ lw     $t6, GOT_page1($gp)
 /* 0018 */ lw     $t7, GOT_page1($gp)
 /* 001C */ lw     $t8, GOT_page1($gp)
-/* 0020 */ addiu  $t6, $t6, %lo(Sabre_func_A3E4)
+/* 0020 */ addiu  $t6, $t6, %lo(Sabre_stateStart)
 /* 0024 */ sw     $t6, 0x0($v0)
-/* 0028 */ addiu  $t7, $t7, %lo(Sabre_func_A3FC)
+/* 0028 */ addiu  $t7, $t7, %lo(Sabre_stateStand)
 /* 002C */ lw     $t9, GOT_page1($gp)
 /* 0030 */ lw     $t0, GOT_page1($gp)
 /* 0034 */ lw     $t1, GOT_page1($gp)
@@ -407,15 +408,15 @@ glabel Sabre_func_0
 /* 0048 */ lw     $t6, GOT_page1($gp)
 /* 004C */ sw     $t7, 0x4($v0)
 /* 0050 */ lw     $t7, GOT_page1($gp)
-/* 0054 */ addiu  $t8, $t8, %lo(Sabre_func_A8CC)
-/* 0058 */ addiu  $t9, $t9, %lo(Sabre_func_AA80)
-/* 005C */ addiu  $t0, $t0, %lo(Sabre_func_AE34)
-/* 0060 */ addiu  $t1, $t1, %lo(Sabre_func_B4E0)
-/* 0064 */ addiu  $t2, $t2, %lo(Sabre_func_B73C)
-/* 0068 */ addiu  $t3, $t3, %lo(Sabre_func_B864)
-/* 006C */ addiu  $t4, $t4, %lo(Sabre_func_BA38)
-/* 0070 */ addiu  $t5, $t5, %lo(Sabre_func_C1F4)
-/* 0074 */ addiu  $t6, $t6, %lo(Sabre_func_C264)
+/* 0054 */ addiu  $t8, $t8, %lo(Sabre_stateIdleAnim)
+/* 0058 */ addiu  $t9, $t9, %lo(Sabre_stateTurn)
+/* 005C */ addiu  $t0, $t0, %lo(Sabre_stateRun)
+/* 0060 */ addiu  $t1, $t1, %lo(Sabre_statePickUp)
+/* 0064 */ addiu  $t2, $t2, %lo(Sabre_statePutDown)
+/* 0068 */ addiu  $t3, $t3, %lo(Sabre_stateDropMoving)
+/* 006C */ addiu  $t4, $t4, %lo(Sabre_checkActions)
+/* 0070 */ addiu  $t5, $t5, %lo(Sabre_checkFall)
+/* 0074 */ addiu  $t6, $t6, %lo(Sabre_stateHop)
 /* 0078 */ sw     $t8, 0x8($v0)
 /* 007C */ sw     $t9, 0xC($v0)
 /* 0080 */ sw     $t0, 0x10($v0)
@@ -425,7 +426,7 @@ glabel Sabre_func_0
 /* 0090 */ sw     $t4, 0x20($v0)
 /* 0094 */ sw     $t5, 0x24($v0)
 /* 0098 */ sw     $t6, 0x28($v0)
-/* 009C */ addiu  $t7, $t7, %lo(Sabre_func_C3D0)
+/* 009C */ addiu  $t7, $t7, %lo(Sabre_stateJump)
 /* 00A0 */ lw     $t8, GOT_page1($gp)
 /* 00A4 */ lw     $t9, GOT_page1($gp)
 /* 00A8 */ lw     $t0, GOT_page1($gp)
@@ -437,15 +438,15 @@ glabel Sabre_func_0
 /* 00C0 */ lw     $t6, GOT_page1($gp)
 /* 00C4 */ sw     $t7, 0x2C($v0)
 /* 00C8 */ lw     $t7, GOT_page1($gp)
-/* 00CC */ addiu  $t8, $t8, %lo(Sabre_func_CAA8)
-/* 00D0 */ addiu  $t9, $t9, %lo(Sabre_func_CC24)
-/* 00D4 */ addiu  $t0, $t0, %lo(Sabre_func_D3E4)
-/* 00D8 */ addiu  $t1, $t1, %lo(Sabre_func_D480)
-/* 00DC */ addiu  $t2, $t2, %lo(Sabre_func_D5F0)
-/* 00E0 */ addiu  $t3, $t3, %lo(Sabre_func_D788)
-/* 00E4 */ addiu  $t4, $t4, %lo(Sabre_func_DC10)
-/* 00E8 */ addiu  $t5, $t5, %lo(Sabre_func_E14C)
-/* 00EC */ addiu  $t6, $t6, %lo(Sabre_func_EB1C)
+/* 00CC */ addiu  $t8, $t8, %lo(Sabre_stateFallInPit)
+/* 00D0 */ addiu  $t9, $t9, %lo(Sabre_stateFall)
+/* 00D4 */ addiu  $t0, $t0, %lo(Sabre_stateFallDead)
+/* 00D8 */ addiu  $t1, $t1, %lo(Sabre_stateWaitRestart)
+/* 00DC */ addiu  $t2, $t2, %lo(Sabre_stateCatchLedge)
+/* 00E0 */ addiu  $t3, $t3, %lo(Sabre_stateClimbDown)
+/* 00E4 */ addiu  $t4, $t4, %lo(Sabre_stateClimbUp)
+/* 00E8 */ addiu  $t5, $t5, %lo(Sabre_stateHang)
+/* 00EC */ addiu  $t6, $t6, %lo(Sabre_stateDropFromLedge)
 /* 00F0 */ sw     $t8, 0x30($v0)
 /* 00F4 */ sw     $t9, 0x34($v0)
 /* 00F8 */ sw     $t0, 0x38($v0)
@@ -455,7 +456,7 @@ glabel Sabre_func_0
 /* 0108 */ sw     $t4, 0x48($v0)
 /* 010C */ sw     $t5, 0x4C($v0)
 /* 0110 */ sw     $t6, 0x50($v0)
-/* 0114 */ addiu  $t7, $t7, %lo(Sabre_func_EF9C)
+/* 0114 */ addiu  $t7, $t7, %lo(Sabre_emptyState21)
 /* 0118 */ lw     $t8, GOT_page1($gp)
 /* 011C */ lw     $t9, GOT_page1($gp)
 /* 0120 */ lw     $t0, GOT_page1($gp)
@@ -467,15 +468,15 @@ glabel Sabre_func_0
 /* 0138 */ lw     $t6, GOT_page1($gp)
 /* 013C */ sw     $t7, 0x54($v0)
 /* 0140 */ lw     $t7, GOT_page1($gp)
-/* 0144 */ addiu  $t8, $t8, %lo(Sabre_func_EFB4)
-/* 0148 */ addiu  $t9, $t9, %lo(Sabre_func_F00C)
-/* 014C */ addiu  $t0, $t0, %lo(Sabre_func_F690)
-/* 0150 */ addiu  $t1, $t1, %lo(Sabre_func_1034C)
-/* 0154 */ addiu  $t2, $t2, %lo(Sabre_func_10898)
-/* 0158 */ addiu  $t3, $t3, %lo(Sabre_func_10A0C)
-/* 015C */ addiu  $t4, $t4, %lo(Sabre_func_10E94)
-/* 0160 */ addiu  $t5, $t5, %lo(Sabre_func_11C60)
-/* 0164 */ addiu  $t6, $t6, %lo(Sabre_func_1209C)
+/* 0144 */ addiu  $t8, $t8, %lo(Sabre_holdStill)
+/* 0148 */ addiu  $t9, $t9, %lo(Sabre_stateLadderMount)
+/* 014C */ addiu  $t0, $t0, %lo(Sabre_stateLadderClimb)
+/* 0150 */ addiu  $t1, $t1, %lo(Sabre_stateLadderSlide)
+/* 0154 */ addiu  $t2, $t2, %lo(Sabre_stateCatchWall)
+/* 0158 */ addiu  $t3, $t3, %lo(Sabre_stateWallMount)
+/* 015C */ addiu  $t4, $t4, %lo(Sabre_stateWallClimb)
+/* 0160 */ addiu  $t5, $t5, %lo(Sabre_stateWallTopOut)
+/* 0164 */ addiu  $t6, $t6, %lo(Sabre_stateWallStepOff)
 /* 0168 */ sw     $t8, 0x58($v0)
 /* 016C */ sw     $t9, 0x5C($v0)
 /* 0170 */ sw     $t0, 0x60($v0)
@@ -485,7 +486,7 @@ glabel Sabre_func_0
 /* 0180 */ sw     $t4, 0x70($v0)
 /* 0184 */ sw     $t5, 0x74($v0)
 /* 0188 */ sw     $t6, 0x78($v0)
-/* 018C */ addiu  $t7, $t7, %lo(Sabre_func_125BC)
+/* 018C */ addiu  $t7, $t7, %lo(Sabre_stateSplash)
 /* 0190 */ lw     $t8, GOT_page1($gp)
 /* 0194 */ lw     $t9, GOT_page1($gp)
 /* 0198 */ lw     $t0, GOT_page1($gp)
@@ -497,15 +498,15 @@ glabel Sabre_func_0
 /* 01B0 */ lw     $t6, GOT_page1($gp)
 /* 01B4 */ sw     $t7, 0x7C($v0)
 /* 01B8 */ lw     $t7, GOT_page1($gp)
-/* 01BC */ addiu  $t8, $t8, %lo(Sabre_func_12BF0)
-/* 01C0 */ addiu  $t9, $t9, %lo(Sabre_func_13524)
-/* 01C4 */ addiu  $t0, $t0, %lo(Sabre_func_13D08)
-/* 01C8 */ addiu  $t1, $t1, %lo(Sabre_func_1426C)
-/* 01CC */ addiu  $t2, $t2, %lo(Sabre_func_142C4)
-/* 01D0 */ addiu  $t3, $t3, %lo(Sabre_func_146D8)
-/* 01D4 */ addiu  $t4, $t4, %lo(Sabre_func_14BE8)
-/* 01D8 */ addiu  $t5, $t5, %lo(Sabre_func_151A0)
-/* 01DC */ addiu  $t6, $t6, %lo(Sabre_func_15744)
+/* 01BC */ addiu  $t8, $t8, %lo(Sabre_stateTreadWater)
+/* 01C0 */ addiu  $t9, $t9, %lo(Sabre_stateSwim)
+/* 01C4 */ addiu  $t0, $t0, %lo(Sabre_stateMount)
+/* 01C8 */ addiu  $t1, $t1, %lo(Sabre_stateWaitGamebit)
+/* 01CC */ addiu  $t2, $t2, %lo(Sabre_stateRide)
+/* 01D0 */ addiu  $t3, $t3, %lo(Sabre_stateRideLog)
+/* 01D4 */ addiu  $t4, $t4, %lo(Sabre_stateDismount)
+/* 01D8 */ addiu  $t5, $t5, %lo(Sabre_stateFollowCurve)
+/* 01DC */ addiu  $t6, $t6, %lo(Sabre_stateShoveBlock)
 /* 01E0 */ sw     $t8, 0x80($v0)
 /* 01E4 */ sw     $t9, 0x84($v0)
 /* 01E8 */ sw     $t0, 0x88($v0)
@@ -515,7 +516,7 @@ glabel Sabre_func_0
 /* 01F8 */ sw     $t4, 0x98($v0)
 /* 01FC */ sw     $t5, 0x9C($v0)
 /* 0200 */ sw     $t6, 0xA0($v0)
-/* 0204 */ addiu  $t7, $t7, %lo(Sabre_func_158E0)
+/* 0204 */ addiu  $t7, $t7, %lo(Sabre_statePushBlock)
 /* 0208 */ lw     $t8, GOT_page1($gp)
 /* 020C */ lw     $t9, GOT_page1($gp)
 /* 0210 */ lw     $t0, GOT_page1($gp)
@@ -527,15 +528,15 @@ glabel Sabre_func_0
 /* 0228 */ lw     $t6, GOT_page1($gp)
 /* 022C */ sw     $t7, 0xA4($v0)
 /* 0230 */ lw     $t7, GOT_page1($gp)
-/* 0234 */ addiu  $t8, $t8, %lo(Sabre_func_16220)
-/* 0238 */ addiu  $t9, $t9, %lo(Sabre_func_164DC)
-/* 023C */ addiu  $t0, $t0, %lo(Sabre_func_16648)
-/* 0240 */ addiu  $t1, $t1, %lo(Sabre_func_16EB4)
-/* 0244 */ addiu  $t2, $t2, %lo(Sabre_func_178A0)
-/* 0248 */ addiu  $t3, $t3, %lo(Sabre_func_178EC)
-/* 024C */ addiu  $t4, $t4, %lo(Sabre_func_17A88)
-/* 0250 */ addiu  $t5, $t5, %lo(Sabre_func_17B5C)
-/* 0254 */ addiu  $t6, $t6, %lo(Sabre_func_17C14)
+/* 0234 */ addiu  $t8, $t8, %lo(Sabre_stateCollectFirst)
+/* 0238 */ addiu  $t9, $t9, %lo(Sabre_stateCollect)
+/* 023C */ addiu  $t0, $t0, %lo(Sabre_stateRopeGrab)
+/* 0240 */ addiu  $t1, $t1, %lo(Sabre_stateRopeMove)
+/* 0244 */ addiu  $t2, $t2, %lo(Sabre_stateRopeLetGo)
+/* 0248 */ addiu  $t3, $t3, %lo(Sabre_stateThrowBall)
+/* 024C */ addiu  $t4, $t4, %lo(Sabre_stateHurtBack)
+/* 0250 */ addiu  $t5, $t5, %lo(Sabre_stateHurtStill)
+/* 0254 */ addiu  $t6, $t6, %lo(Sabre_stateKnockedDown)
 /* 0258 */ sw     $t8, 0xA8($v0)
 /* 025C */ sw     $t9, 0xAC($v0)
 /* 0260 */ sw     $t0, 0xB0($v0)
@@ -545,7 +546,7 @@ glabel Sabre_func_0
 /* 0270 */ sw     $t4, 0xC0($v0)
 /* 0274 */ sw     $t5, 0xC4($v0)
 /* 0278 */ sw     $t6, 0xC8($v0)
-/* 027C */ addiu  $t7, $t7, %lo(Sabre_func_17DA8)
+/* 027C */ addiu  $t7, $t7, %lo(Sabre_stateKnockedOver)
 /* 0280 */ lw     $t8, GOT_page1($gp)
 /* 0284 */ lw     $t9, GOT_page1($gp)
 /* 0288 */ lw     $t0, GOT_page2($gp)
@@ -557,15 +558,15 @@ glabel Sabre_func_0
 /* 02A0 */ lw     $t6, GOT_page2($gp)
 /* 02A4 */ sw     $t7, 0xCC($v0)
 /* 02A8 */ lw     $t7, GOT_page2($gp)
-/* 02AC */ addiu  $t8, $t8, %lo(Sabre_func_17EF0)
-/* 02B0 */ addiu  $t9, $t9, %lo(Sabre_func_17F90)
-/* 02B4 */ addiu  $t0, $t0, %lo(Sabre_func_180D4)
-/* 02B8 */ addiu  $t1, $t1, %lo(Sabre_func_18630)
-/* 02BC */ addiu  $t2, $t2, %lo(Sabre_func_18E10)
-/* 02C0 */ addiu  $t3, $t3, %lo(Sabre_func_18E80)
-/* 02C4 */ addiu  $t4, $t4, %lo(Sabre_func_18EAC)
-/* 02C8 */ addiu  $t5, $t5, %lo(Sabre_func_1AC3C)
-/* 02CC */ addiu  $t6, $t6, %lo(Sabre_func_1ADA4)
+/* 02AC */ addiu  $t8, $t8, %lo(Sabre_stateDie)
+/* 02B0 */ addiu  $t9, $t9, %lo(Sabre_stateFightStand)
+/* 02B4 */ addiu  $t0, $t0, %lo(Sabre_stateFightWalk)
+/* 02B8 */ addiu  $t1, $t1, %lo(Sabre_stateAttack)
+/* 02BC */ addiu  $t2, $t2, %lo(Sabre_checkFightButtons)
+/* 02C0 */ addiu  $t3, $t3, %lo(Sabre_checkAttackButton)
+/* 02C4 */ addiu  $t4, $t4, %lo(Sabre_stateAimSpell)
+/* 02C8 */ addiu  $t5, $t5, %lo(Sabre_startFightAttack)
+/* 02CC */ addiu  $t6, $t6, %lo(Sabre_startFreeAttack)
 /* 02D0 */ sw     $t8, 0xD0($v0)
 /* 02D4 */ sw     $t9, 0xD4($v0)
 /* 02D8 */ sw     $t0, 0xD8($v0)
@@ -575,7 +576,7 @@ glabel Sabre_func_0
 /* 02E8 */ sw     $t4, 0xE8($v0)
 /* 02EC */ sw     $t5, 0xEC($v0)
 /* 02F0 */ sw     $t6, 0xF0($v0)
-/* 02F4 */ addiu  $t7, $t7, %lo(Sabre_func_1AFF8)
+/* 02F4 */ addiu  $t7, $t7, %lo(Sabre_startDodge)
 /* 02F8 */ lw     $t8, GOT_page2($gp)
 /* 02FC */ lw     $t9, GOT_page2($gp)
 /* 0300 */ lw     $t0, GOT_page2($gp)
@@ -587,15 +588,15 @@ glabel Sabre_func_0
 /* 0318 */ lw     $t6, GOT_page2($gp)
 /* 031C */ sw     $t7, 0xF4($v0)
 /* 0320 */ lw     $t7, GOT_page2($gp)
-/* 0324 */ addiu  $t8, $t8, %lo(Sabre_func_1B0A8)
-/* 0328 */ addiu  $t9, $t9, %lo(Sabre_func_1B1E8)
-/* 032C */ addiu  $t0, $t0, %lo(Sabre_func_1B414)
-/* 0330 */ addiu  $t1, $t1, %lo(Sabre_func_1B640)
-/* 0334 */ addiu  $t2, $t2, %lo(Sabre_func_1B878)
-/* 0338 */ addiu  $t3, $t3, %lo(Sabre_func_1BAE8)
-/* 033C */ addiu  $t4, $t4, %lo(Sabre_func_1BC14)
-/* 0340 */ addiu  $t5, $t5, %lo(Sabre_func_1BC2C)
-/* 0344 */ addiu  $t6, $t6, %lo(Sabre_func_1BEBC)
+/* 0324 */ addiu  $t8, $t8, %lo(Sabre_stateDodgeStill)
+/* 0328 */ addiu  $t9, $t9, %lo(Sabre_stateDodgeLeft)
+/* 032C */ addiu  $t0, $t0, %lo(Sabre_stateDodgeRight)
+/* 0330 */ addiu  $t1, $t1, %lo(Sabre_stateDodgeForward)
+/* 0334 */ addiu  $t2, $t2, %lo(Sabre_stateDodgeBack)
+/* 0338 */ addiu  $t3, $t3, %lo(Sabre_stateTargetStand)
+/* 033C */ addiu  $t4, $t4, %lo(Sabre_emptyStateHidden)
+/* 0340 */ addiu  $t5, $t5, %lo(Sabre_stateTargetWalk)
+/* 0344 */ addiu  $t6, $t6, %lo(Sabre_stateRideCloudrunner)
 /* 0348 */ sw     $t8, 0xF8($v0)
 /* 034C */ sw     $t9, 0xFC($v0)
 /* 0350 */ sw     $t0, 0x100($v0)
@@ -605,7 +606,7 @@ glabel Sabre_func_0
 /* 0360 */ sw     $t4, 0x110($v0)
 /* 0364 */ sw     $t5, 0x114($v0)
 /* 0368 */ sw     $t6, 0x118($v0)
-/* 036C */ addiu  $t7, $t7, %lo(Sabre_func_1BFAC)
+/* 036C */ addiu  $t7, $t7, %lo(Sabre_stateAnimE)
 /* 0370 */ lw     $t8, GOT_page2($gp)
 /* 0374 */ lw     $t9, GOT_page2($gp)
 /* 0378 */ lw     $t0, GOT_page2($gp)
@@ -618,15 +619,15 @@ glabel Sabre_func_0
 /* 0394 */ sw     $t7, 0x11C($v0)
 /* 0398 */ lw     $t7, GOT_page2($gp)
 /* 039C */ lw     $at, GOT_bss($gp)
-/* 03A0 */ addiu  $t8, $t8, %lo(Sabre_func_1C02C)
-/* 03A4 */ addiu  $t9, $t9, %lo(Sabre_func_1C07C)
-/* 03A8 */ addiu  $t0, $t0, %lo(Sabre_func_1C230)
-/* 03AC */ addiu  $t1, $t1, %lo(Sabre_func_1C460)
-/* 03B0 */ addiu  $t2, $t2, %lo(Sabre_func_1C564)
-/* 03B4 */ addiu  $t3, $t3, %lo(Sabre_func_1C620)
-/* 03B8 */ addiu  $t4, $t4, %lo(Sabre_func_1C9D8)
-/* 03BC */ addiu  $t5, $t5, %lo(Sabre_func_1CA44)
-/* 03C0 */ addiu  $t6, $t6, %lo(Sabre_func_1CB3C)
+/* 03A0 */ addiu  $t8, $t8, %lo(Sabre_stateWaitAnim)
+/* 03A4 */ addiu  $t9, $t9, %lo(Sabre_stateLifted)
+/* 03A8 */ addiu  $t0, $t0, %lo(Sabre_statePulled)
+/* 03AC */ addiu  $t1, $t1, %lo(Sabre_stateFightPause)
+/* 03B0 */ addiu  $t2, $t2, %lo(Sabre_stateFightReset)
+/* 03B4 */ addiu  $t3, $t3, %lo(Sabre_stateThrownBack)
+/* 03B8 */ addiu  $t4, $t4, %lo(Sabre_stateThrownDead)
+/* 03BC */ addiu  $t5, $t5, %lo(Sabre_stateHurt)
+/* 03C0 */ addiu  $t6, $t6, %lo(Sabre_stateHurtStrong)
 /* 03C4 */ sw     $t8, 0x120($v0)
 /* 03C8 */ sw     $t9, 0x124($v0)
 /* 03CC */ sw     $t0, 0x128($v0)
@@ -636,7 +637,7 @@ glabel Sabre_func_0
 /* 03DC */ sw     $t4, 0x138($v0)
 /* 03E0 */ sw     $t5, 0x13C($v0)
 /* 03E4 */ sw     $t6, 0x140($v0)
-/* 03E8 */ addiu  $t7, $t7, %lo(Sabre_func_1CC34)
+/* 03E8 */ addiu  $t7, $t7, %lo(Sabre_emptyLogicState)
 /* 03EC */ sw     $t7, %lo(bss_19C)($at)
 /* 03F0 */ jr     $ra
 /* 03F4 */ nop
@@ -650,7 +651,7 @@ glabel Sabre_ctor
 /* 040C */ sw     $gp, 0x18($sp)
 /* 0410 */ sw     $a0, 0x20($sp)
 /* 0414 */ lw     $t9, GOT_text($gp)
-/* 0418 */ addiu  $t9, $t9, %lo(Sabre_func_0)
+/* 0418 */ addiu  $t9, $t9, %lo(Sabre_initStateTable)
 /* 041C */ jalr   $t9
 /* 0420 */ nop
 /* 0424 */ lw     $gp, 0x18($sp)
@@ -706,7 +707,7 @@ glabel Sabre_setup
 /* 04D8 */ lw     $t6, GOT_text($gp)
 /* 04DC */ lw     $at, GOT_bss($gp)
 /* 04E0 */ lw     $s0, GOT_gDLL_gameplay($gp)
-/* 04E4 */ addiu  $t6, $t6, %lo(Sabre_func_4910)
+/* 04E4 */ addiu  $t6, $t6, %lo(Sabre_seqCallback)
 /* 04E8 */ sw     $t6, 0xBC($s3)
 /* 04EC */ sw     $zero, %lo(bss_1A4)($at)
 /* 04F0 */ lw     $t7, 0x0($s0)
@@ -819,7 +820,7 @@ glabel Sabre_setup
 /* 0694 */ lw     $t9, GOT_text($gp)
 /* 0698 */ or     $a0, $s3, $zero
 /* 069C */ or     $a1, $s2, $zero
-/* 06A0 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 06A0 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 06A4 */ jalr   $t9
 /* 06A8 */ nop
 /* 06AC */ lw     $gp, 0x30($sp)
@@ -896,7 +897,7 @@ glabel Sabre_setup
 /* 07C4 */ lw     $t6, GOT_text($gp)
 /* 07C8 */ addiu  $t4, $t4, %lo(data_2F8)
 /* 07CC */ addiu  $t5, $t5, %lo(data_490)
-/* 07D0 */ addiu  $t6, $t6, %lo(Sabre_func_692C)
+/* 07D0 */ addiu  $t6, $t6, %lo(Sabre_updateWeaponSabre)
 /* 07D4 */ sw     $t4, 0x3B4($s2)
 /* 07D8 */ sw     $t5, 0x3B8($s2)
 /* 07DC */ sw     $t6, 0x3BC($s2)
@@ -908,7 +909,7 @@ glabel Sabre_setup
 /* 07F0 */ lw     $t0, GOT_text($gp)
 /* 07F4 */ addiu  $t8, $t8, %lo(data_190)
 /* 07F8 */ addiu  $t9, $t9, %lo(data_460)
-/* 07FC */ addiu  $t0, $t0, %lo(Sabre_func_64B4)
+/* 07FC */ addiu  $t0, $t0, %lo(Sabre_updateWeaponKrystal)
 /* 0800 */ sw     $t8, 0x3B4($s2)
 /* 0804 */ sw     $t9, 0x3B8($s2)
 /* 0808 */ sw     $t0, 0x3BC($s2)
@@ -973,7 +974,7 @@ glabel Sabre_setup
 /* 08E0 */ addiu  $s0, $s0, 0x2
 /* 08E4 */ lw     $t9, GOT_page1($gp)
 /* 08E8 */ or     $a0, $s3, $zero
-/* 08EC */ addiu  $t9, $t9, %lo(Sabre_func_A058)
+/* 08EC */ addiu  $t9, $t9, %lo(Sabre_measureAnims)
 /* 08F0 */ jalr   $t9
 /* 08F4 */ nop
 /* 08F8 */ lw     $gp, 0x30($sp)
@@ -984,7 +985,7 @@ glabel Sabre_setup
 /* 090C */ lw     $s1, 0x24($sp)
 /* 0910 */ sh     $t1, %lo(bss_220)($at)
 /* 0914 */ lw     $at, GOT_bss($gp)
-/* 0918 */ addiu  $t2, $t2, %lo(Sabre_func_90A0)
+/* 0918 */ addiu  $t2, $t2, %lo(Sabre_fireProjball)
 /* 091C */ lw     $ra, 0x34($sp)
 /* 0920 */ sw     $t2, %lo(bss_224)($at)
 /* 0924 */ lw     $s2, 0x28($sp)
@@ -1033,7 +1034,7 @@ glabel Sabre_control
 /* 09C4 */ andi   $t1, $v0, 0x800
 /* 09C8 */ beqz   $t1, .L9E8
 /* 09CC */ lw     $gp, 0x30($sp)
-/* 09D0 */ lw     $t9, GOT_Sabre_func_1D07C($gp)
+/* 09D0 */ lw     $t9, GOT_Sabre_addScarabs($gp)
 /* 09D4 */ or     $a0, $s2, $zero
 /* 09D8 */ addiu  $a1, $zero, 0x1
 /* 09DC */ jalr   $t9
@@ -1057,7 +1058,7 @@ glabel Sabre_control
 /* 0A1C */ lw     $t9, GOT_text($gp)
 /* 0A20 */ mfc1   $a1, $f0
 /* 0A24 */ or     $a0, $s1, $zero
-/* 0A28 */ addiu  $t9, $t9, %lo(Sabre_func_63F0)
+/* 0A28 */ addiu  $t9, $t9, %lo(Sabre_scaleTime)
 /* 0A2C */ jalr   $t9
 /* 0A30 */ nop
 /* 0A34 */ lw     $gp, 0x30($sp)
@@ -1101,7 +1102,7 @@ glabel Sabre_control
 /* 0AC4 */ lw     $t9, GOT_text($gp)
 /* 0AC8 */ or     $a2, $s1, $zero
 /* 0ACC */ addiu  $s0, $s0, %lo(bss_20C)
-/* 0AD0 */ addiu  $t9, $t9, %lo(Sabre_func_1DDC)
+/* 0AD0 */ addiu  $t9, $t9, %lo(Sabre_handleMessages)
 /* 0AD4 */ jalr   $t9
 /* 0AD8 */ sw     $v0, 0x0($s0)
 /* 0ADC */ lw     $gp, 0x30($sp)
@@ -1109,7 +1110,7 @@ glabel Sabre_control
 /* 0AE4 */ or     $a1, $s1, $zero
 /* 0AE8 */ lw     $t9, GOT_text($gp)
 /* 0AEC */ or     $a2, $s1, $zero
-/* 0AF0 */ addiu  $t9, $t9, %lo(Sabre_func_1CA8)
+/* 0AF0 */ addiu  $t9, $t9, %lo(Sabre_updateTarget)
 /* 0AF4 */ jalr   $t9
 /* 0AF8 */ nop
 /* 0AFC */ lw     $v1, 0x30($s2)
@@ -1234,7 +1235,7 @@ glabel Sabre_control
 /* 0CB4 */ lw     $t9, GOT_text($gp)
 /* 0CB8 */ lw     $at, GOT_bss($gp)
 /* 0CBC */ mfc1   $a2, $f0
-/* 0CC0 */ addiu  $t9, $t9, %lo(Sabre_func_11A0)
+/* 0CC0 */ addiu  $t9, $t9, %lo(Sabre_updateStep)
 /* 0CC4 */ or     $a0, $s2, $zero
 /* 0CC8 */ or     $a1, $s1, $zero
 /* 0CCC */ jalr   $t9
@@ -1270,7 +1271,7 @@ glabel Sabre_control
 /* 0D40 */ lw     $t9, GOT_text($gp)
 /* 0D44 */ lw     $at, GOT_bss($gp)
 /* 0D48 */ lw     $a2, GOT_bss($gp)
-/* 0D4C */ addiu  $t9, $t9, %lo(Sabre_func_11A0)
+/* 0D4C */ addiu  $t9, $t9, %lo(Sabre_updateStep)
 /* 0D50 */ or     $a0, $s2, $zero
 /* 0D54 */ or     $a1, $s1, $zero
 /* 0D58 */ sb     $zero, %lo(bss_1AA)($at)
@@ -1320,7 +1321,7 @@ glabel Sabre_control
 /* 0DF8 */ lw     $t9, GOT_text($gp)
 /* 0DFC */ lw     $a2, GOT_D_8008C958($gp)
 /* 0E00 */ or     $a0, $s2, $zero
-/* 0E04 */ addiu  $t9, $t9, %lo(Sabre_func_7180)
+/* 0E04 */ addiu  $t9, $t9, %lo(Sabre_updateFace)
 /* 0E08 */ or     $a1, $s1, $zero
 /* 0E0C */ jalr   $t9
 /* 0E10 */ lw     $a2, 0x0($a2)
@@ -1349,7 +1350,7 @@ glabel Sabre_control
 /* 0E68 */ beql   $t5, $zero, .LE88
 /* 0E6C */ lw     $v0, 0xC8($s2)
 /* 0E70 */ lw     $t9, GOT_page2($gp)
-/* 0E74 */ addiu  $t9, $t9, %lo(Sabre_func_1DE64)
+/* 0E74 */ addiu  $t9, $t9, %lo(Sabre_emptyFadeEnd)
 /* 0E78 */ jalr   $t9
 /* 0E7C */ nop
 /* 0E80 */ lw     $gp, 0x30($sp)
@@ -1511,7 +1512,7 @@ glabel Sabre_control
 /* 10C4 */ lw     $t9, GOT_text($gp)
 /* 10C8 */ or     $a0, $s2, $zero
 /* 10CC */ or     $a1, $s1, $zero
-/* 10D0 */ addiu  $t9, $t9, %lo(Sabre_func_2534)
+/* 10D0 */ addiu  $t9, $t9, %lo(Sabre_handleHits)
 /* 10D4 */ jalr   $t9
 /* 10D8 */ or     $a2, $s1, $zero
 /* 10DC */ lw     $gp, 0x30($sp)
@@ -1553,7 +1554,7 @@ glabel Sabre_control
 /* 116C */ lw     $t9, GOT_text($gp)
 /* 1170 */ or     $a0, $s2, $zero
 /* 1174 */ or     $a1, $s1, $zero
-/* 1178 */ addiu  $t9, $t9, %lo(Sabre_func_47B8)
+/* 1178 */ addiu  $t9, $t9, %lo(Sabre_checkPutDownRoom)
 /* 117C */ jalr   $t9
 /* 1180 */ nop
 /* 1184 */ lw     $gp, 0x30($sp)
@@ -1566,7 +1567,8 @@ glabel Sabre_control
 /* 1198 */ jr     $ra
 /* 119C */ addiu  $sp, $sp, 0x88
 
-glabel Sabre_func_11A0
+# one time step: pads, state machine, damage by the kind of ground, speed limits, movement
+glabel Sabre_updateStep
 /* 11A0 */ lui    $gp, 0x0
 /* 11A4 */ ori    $gp, $gp, 0x0
 /* 11A8 */ nop
@@ -1684,7 +1686,7 @@ glabel Sabre_func_11A0
 /* 1350 */ and    $t7, $t6, $at
 /* 1354 */ sw     $t7, 0x350($s0)
 /* 1358 */ lwc1   $f8, 0xD8($sp)
-/* 135C */ addiu  $t9, $t9, %lo(Sabre_func_618C)
+/* 135C */ addiu  $t9, $t9, %lo(Sabre_runStates)
 /* 1360 */ or     $a0, $s1, $zero
 /* 1364 */ trunc.w.s $f10, $f8
 /* 1368 */ mfc1   $a3, $f8
@@ -2053,7 +2055,7 @@ glabel Sabre_func_11A0
 /* 18BC */ nop
 /* 18C0 */ bc1f   .L1974
 /* 18C4 */ nop
-/* 18C8 */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* 18C8 */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* 18CC */ or     $a0, $s1, $zero
 /* 18D0 */ addiu  $a1, $zero, -0x1
 /* 18D4 */ jalr   $t9
@@ -2251,7 +2253,7 @@ glabel Sabre_func_11A0
 /* 1B90 */ or     $a0, $s1, $zero
 /* 1B94 */ or     $a1, $s0, $zero
 /* 1B98 */ lw     $t9, GOT_text($gp)
-/* 1B9C */ addiu  $t9, $t9, %lo(Sabre_func_1BC0)
+/* 1B9C */ addiu  $t9, $t9, %lo(Sabre_updateWeaponModel)
 /* 1BA0 */ jalr   $t9
 /* 1BA4 */ nop
 /* 1BA8 */ lw     $gp, 0x30($sp)
@@ -2261,7 +2263,8 @@ glabel Sabre_func_11A0
 /* 1BB8 */ jr     $ra
 /* 1BBC */ addiu  $sp, $sp, 0xD0
 
-glabel Sabre_func_1BC0
+# attaches the weapon to hand or back by its state and changes its model
+glabel Sabre_updateWeaponModel
 /* 1BC0 */ lui    $gp, 0x0
 /* 1BC4 */ ori    $gp, $gp, 0x0
 /* 1BC8 */ nop
@@ -2327,7 +2330,8 @@ glabel Sabre_func_1BC0
 /* 1CA0 */ jr     $ra
 /* 1CA4 */ nop
 
-glabel Sabre_func_1CA8
+# takes over the object the camera is locked on, or the nearest enemy when the fight lock is set
+glabel Sabre_updateTarget
 /* 1CA8 */ lui    $gp, 0x0
 /* 1CAC */ ori    $gp, $gp, 0x0
 /* 1CB0 */ nop
@@ -2412,7 +2416,8 @@ glabel Sabre_func_1CA8
 /* 1DD4 */ jr     $ra
 /* 1DD8 */ nop
 
-glabel Sabre_func_1DDC
+# messages: use a spell, target gone, thrown back, item collected, object to lift
+glabel Sabre_handleMessages
 /* 1DDC */ lui    $gp, 0x0
 /* 1DE0 */ ori    $gp, $gp, 0x0
 /* 1DE4 */ nop
@@ -2489,7 +2494,7 @@ glabel Sabre_func_1DDC
 /* 1EF8 */ lw     $t9, GOT_text($gp)
 /* 1EFC */ or     $a0, $s0, $zero
 /* 1F00 */ or     $a1, $s2, $zero
-/* 1F04 */ addiu  $t9, $t9, %lo(Sabre_func_24FC)
+/* 1F04 */ addiu  $t9, $t9, %lo(Sabre_canAim)
 /* 1F08 */ jalr   $t9
 /* 1F0C */ nop
 /* 1F10 */ beqz   $v0, .L1FB4
@@ -2553,7 +2558,7 @@ glabel Sabre_func_1DDC
 /* 1FF0 */ lw     $t9, GOT_text($gp)
 /* 1FF4 */ or     $a0, $s0, $zero
 /* 1FF8 */ or     $a1, $s1, $zero
-/* 1FFC */ addiu  $t9, $t9, %lo(Sabre_func_6DD8)
+/* 1FFC */ addiu  $t9, $t9, %lo(Sabre_useSpell)
 /* 2000 */ jalr   $t9
 /* 2004 */ lw     $a2, 0x88($sp)
 /* 2008 */ b      .L24A8
@@ -2608,7 +2613,7 @@ glabel Sabre_func_1DDC
 /* 20C0 */ lw     $gp, 0x60($sp)
 /* 20C4 */ lw     $a1, 0x88($sp)
 /* 20C8 */ or     $a0, $s0, $zero
-/* 20CC */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* 20CC */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* 20D0 */ negu   $a1, $a1
 /* 20D4 */ jalr   $t9
 /* 20D8 */ nop
@@ -2657,7 +2662,7 @@ glabel Sabre_func_1DDC
 /* 217C */ lw     $gp, 0x60($sp)
 /* 2180 */ lw     $a1, 0x88($sp)
 /* 2184 */ or     $a0, $s0, $zero
-/* 2188 */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* 2188 */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* 218C */ negu   $a1, $a1
 /* 2190 */ jalr   $t9
 /* 2194 */ nop
@@ -2728,7 +2733,7 @@ glabel Sabre_func_1DDC
 /* 2290 */ lw     $gp, 0x60($sp)
 /* 2294 */ lw     $a1, 0x88($sp)
 /* 2298 */ or     $a0, $s0, $zero
-/* 229C */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* 229C */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* 22A0 */ negu   $a1, $a1
 /* 22A4 */ jalr   $t9
 /* 22A8 */ nop
@@ -2891,7 +2896,8 @@ glabel Sabre_func_1DDC
 /* 24F4 */ jr     $ra
 /* 24F8 */ addiu  $sp, $sp, 0x90
 
-glabel Sabre_func_24FC
+# true in the states stand, turn and run
+glabel Sabre_canAim
 /* 24FC */ sw     $a0, 0x0($sp)
 /* 2500 */ lh     $v1, 0x26C($a1)
 /* 2504 */ xori   $v0, $v1, 0x1
@@ -2908,7 +2914,8 @@ glabel Sabre_func_24FC
 /* 252C */ jr     $ra
 /* 2530 */ nop
 
-glabel Sabre_func_2534
+# reaction to a hit by its type: state, sound, sparks when invulnerable, health
+glabel Sabre_handleHits
 /* 2534 */ lui    $gp, 0x0
 /* 2538 */ ori    $gp, $gp, 0x0
 /* 253C */ nop
@@ -3077,7 +3084,7 @@ glabel Sabre_func_2534
 /* 2794 */ lw     $t9, GOT_page1($gp)
 /* 2798 */ or     $a0, $s0, $zero
 /* 279C */ or     $a1, $t4, $zero
-/* 27A0 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 27A0 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 27A4 */ jalr   $t9
 /* 27A8 */ nop
 /* 27AC */ lw     $gp, 0x28($sp)
@@ -3103,7 +3110,7 @@ glabel Sabre_func_2534
 /* 27FC */ mul.s  $f10, $f0, $f6
 /* 2800 */ or     $a0, $s0, $zero
 /* 2804 */ lw     $t9, GOT_text($gp)
-/* 2808 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 2808 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 280C */ add.s  $f8, $f4, $f10
 /* 2810 */ swc1   $f8, 0x14($s0)
 /* 2814 */ jalr   $t9
@@ -3133,7 +3140,7 @@ glabel Sabre_func_2534
 /* 2870 */ lw     $gp, 0x28($sp)
 /* 2874 */ or     $a0, $s0, $zero
 /* 2878 */ addiu  $a1, $zero, 0x1
-/* 287C */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* 287C */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* 2880 */ sw     $zero, 0x7C($sp)
 /* 2884 */ jalr   $t9
 /* 2888 */ nop
@@ -3370,7 +3377,7 @@ glabel Sabre_func_2534
 /* 2C0C */ nop
 /* 2C10 */ lw     $gp, 0x28($sp)
 .L2C14:
-/* 2C14 */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* 2C14 */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* 2C18 */ lw     $v1, 0x7C($sp)
 /* 2C1C */ or     $a0, $s0, $zero
 /* 2C20 */ jalr   $t9
@@ -3521,7 +3528,7 @@ glabel Sabre_update
 /* 2E34 */ lw     $t9, GOT_page1($gp)
 /* 2E38 */ sw     $zero, 0x18($sp)
 /* 2E3C */ sw     $zero, 0x14($sp)
-/* 2E40 */ addiu  $t9, $t9, %lo(Sabre_func_8EA4)
+/* 2E40 */ addiu  $t9, $t9, %lo(Sabre_followMount)
 /* 2E44 */ sw     $zero, 0x10($sp)
 /* 2E48 */ or     $a0, $s0, $zero
 /* 2E4C */ or     $a1, $s1, $zero
@@ -3728,7 +3735,7 @@ glabel Sabre_print
 /* 3128 */ lw     $t7, 0x98($sp)
 /* 312C */ lw     $t6, 0x9C($sp)
 /* 3130 */ lw     $t8, 0xA0($sp)
-/* 3134 */ addiu  $t9, $t9, %lo(Sabre_func_8EA4)
+/* 3134 */ addiu  $t9, $t9, %lo(Sabre_followMount)
 /* 3138 */ sw     $t7, 0x10($sp)
 /* 313C */ sw     $t6, 0x14($sp)
 /* 3140 */ jalr   $t9
@@ -3743,7 +3750,7 @@ glabel Sabre_print
 /* 315C */ lw     $t9, GOT_text($gp)
 /* 3160 */ lw     $t1, 0xA0($sp)
 /* 3164 */ or     $a0, $s1, $zero
-/* 3168 */ addiu  $t9, $t9, %lo(Sabre_func_3B40)
+/* 3168 */ addiu  $t9, $t9, %lo(Sabre_drawSweepVolume)
 /* 316C */ lw     $a1, 0x94($sp)
 /* 3170 */ lw     $a2, 0x98($sp)
 /* 3174 */ lw     $a3, 0x9C($sp)
@@ -3883,7 +3890,7 @@ glabel Sabre_print
 /* 3364 */ lw     $t9, GOT_text($gp)
 /* 3368 */ lw     $t6, 0x9C($sp)
 /* 336C */ lw     $a3, 0x98($sp)
-/* 3370 */ addiu  $t9, $t9, %lo(Sabre_func_363C)
+/* 3370 */ addiu  $t9, $t9, %lo(Sabre_drawEffects)
 /* 3374 */ jalr   $t9
 /* 3378 */ sw     $t6, 0x10($sp)
 /* 337C */ lw     $gp, 0x40($sp)
@@ -4070,7 +4077,8 @@ glabel Sabre_print
 /* 3634 */ jr     $ra
 /* 3638 */ addiu  $sp, $sp, 0x90
 
-glabel Sabre_func_363C
+# effects when drawn: breath, spell drain of magic, model fade, splashes
+glabel Sabre_drawEffects
 /* 363C */ lui    $gp, 0x0
 /* 3640 */ ori    $gp, $gp, 0x0
 /* 3644 */ nop
@@ -4118,7 +4126,7 @@ glabel Sabre_func_363C
 /* 36EC */ andi   $t6, $t5, 0x1000
 /* 36F0 */ bnel   $t6, $zero, .L3718
 /* 36F4 */ lb     $v0, 0x8BF($s3)
-/* 36F8 */ lw     $t9, GOT_Sabre_func_1CEFC($gp)
+/* 36F8 */ lw     $t9, GOT_Sabre_addMagic($gp)
 /* 36FC */ or     $a0, $s2, $zero
 /* 3700 */ addiu  $a1, $zero, -0x1
 /* 3704 */ jalr   $t9
@@ -4148,7 +4156,7 @@ glabel Sabre_func_363C
 /* 3758 */ lw     $t9, GOT_page2($gp)
 /* 375C */ lw     $a2, GOT_D_8008C950($gp)
 /* 3760 */ or     $a1, $s3, $zero
-/* 3764 */ addiu  $t9, $t9, %lo(Sabre_func_1D8EC)
+/* 3764 */ addiu  $t9, $t9, %lo(Sabre_fadeModelTextures)
 /* 3768 */ jalr   $t9
 /* 376C */ lbu    $a2, 0x0($a2)
 /* 3770 */ lw     $gp, 0x38($sp)
@@ -4181,7 +4189,7 @@ glabel Sabre_func_363C
 /* 37D4 */ andi   $t6, $t5, 0x1000
 /* 37D8 */ bnel   $t6, $zero, .L3800
 /* 37DC */ lh     $a1, 0x886($s3)
-/* 37E0 */ lw     $t9, GOT_Sabre_func_1CEFC($gp)
+/* 37E0 */ lw     $t9, GOT_Sabre_addMagic($gp)
 /* 37E4 */ or     $a0, $s2, $zero
 /* 37E8 */ addiu  $a1, $zero, -0x1
 /* 37EC */ jalr   $t9
@@ -4209,7 +4217,7 @@ glabel Sabre_func_363C
 /* 383C */ lbu    $t1, 0x8BA($s3)
 /* 3840 */ lw     $t9, GOT_page1($gp)
 /* 3844 */ or     $a0, $s2, $zero
-/* 3848 */ addiu  $t9, $t9, %lo(Sabre_func_9E00)
+/* 3848 */ addiu  $t9, $t9, %lo(Sabre_emitSweepParticles)
 /* 384C */ jalr   $t9
 /* 3850 */ nop
 /* 3854 */ lw     $gp, 0x38($sp)
@@ -4239,7 +4247,7 @@ glabel Sabre_func_363C
 /* 38AC */ lw     $t9, GOT_text($gp)
 /* 38B0 */ or     $a0, $s2, $zero
 /* 38B4 */ or     $a1, $s3, $zero
-/* 38B8 */ addiu  $t9, $t9, %lo(Sabre_func_41F4)
+/* 38B8 */ addiu  $t9, $t9, %lo(Sabre_emitBreath)
 /* 38BC */ jalr   $t9
 /* 38C0 */ nop
 /* 38C4 */ lw     $gp, 0x38($sp)
@@ -4408,7 +4416,8 @@ glabel Sabre_func_363C
 /* 3B38 */ jr     $ra
 /* 3B3C */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_3B40
+# draws a red see-through body whose lower edge sinks from 40 units height with the sweep effect
+glabel Sabre_drawSweepVolume
 /* 3B40 */ lui    $gp, 0x0
 /* 3B44 */ ori    $gp, $gp, 0x0
 /* 3B48 */ nop
@@ -4696,8 +4705,9 @@ glabel Sabre_getStateSize
 /* 3F5C */ jr     $ra
 /* 3F60 */ nop
 
+# export: makes the weapon object as child and shows its first animation if there is none
 # export 63
-glabel Sabre_func_3F64
+glabel Sabre_createWeapon
 /* 3F64 */ lui    $gp, 0x0
 /* 3F68 */ ori    $gp, $gp, 0x0
 /* 3F6C */ nop
@@ -4753,8 +4763,9 @@ glabel Sabre_func_3F64
 /* 4030 */ jr     $ra
 /* 4034 */ nop
 
+# export: calls up sidekick number arg2 and remembers it in game bits 0x2DA
 # export 64
-glabel Sabre_func_4038
+glabel Sabre_createSidekick
 /* 4038 */ lui    $gp, 0x0
 /* 403C */ ori    $gp, $gp, 0x0
 /* 4040 */ nop
@@ -4812,8 +4823,9 @@ glabel Sabre_func_4038
 /* 410C */ jr     $ra
 /* 4110 */ nop
 
+# export: the rope object, if a rope is what was found in reach
 # export 45
-glabel Sabre_func_4114
+glabel Sabre_getRope
 /* 4114 */ lw     $v1, 0xB8($a0)
 /* 4118 */ addiu  $at, $zero, 0x7
 /* 411C */ or     $v0, $zero, $zero
@@ -4826,8 +4838,9 @@ glabel Sabre_func_4114
 /* 4134 */ jr     $ra
 /* 4138 */ nop
 
+# export: 1 if what was found in reach is no ledge, drop or gap (codes 4, 5, 9, 10, 17)
 # export 46
-glabel Sabre_func_413C
+glabel Sabre_isAwayFromLedges
 /* 413C */ lw     $v0, 0xB8($a0)
 /* 4140 */ lb     $a1, 0x8B5($v0)
 /* 4144 */ xori   $v1, $a1, 0x5
@@ -4853,8 +4866,9 @@ glabel Sabre_func_413C
 /* 4190 */ jr     $ra
 /* 4194 */ nop
 
+# export: object number of the thing carried while flag 0x10000 is set
 # export 48
-glabel Sabre_func_4198
+glabel Sabre_getCarriedObjectId
 /* 4198 */ lw     $v0, 0xB8($a0)
 /* 419C */ lw     $t6, 0x350($v0)
 /* 41A0 */ sll    $t7, $t6, 15
@@ -4870,8 +4884,9 @@ glabel Sabre_func_4198
 /* 41C4 */ jr     $ra
 /* 41C8 */ nop
 
+# export: 1 if the place in front of the hero is free for the thing carried
 # export 49
-glabel Sabre_func_41CC
+glabel Sabre_canPutDown
 /* 41CC */ lw     $v1, 0xB8($a0)
 /* 41D0 */ lui    $at, 0x10
 /* 41D4 */ lw     $a1, 0x350($v1)
@@ -4883,7 +4898,8 @@ glabel Sabre_func_41CC
 /* 41EC */ jr     $ra
 /* 41F0 */ nop
 
-glabel Sabre_func_41F4
+# particle C9 at attach point 8 while the count 8A6 lasts; the count comes back at intervals
+glabel Sabre_emitBreath
 /* 41F4 */ lui    $gp, 0x0
 /* 41F8 */ ori    $gp, $gp, 0x0
 /* 41FC */ nop
@@ -5013,8 +5029,9 @@ glabel Sabre_func_41F4
 /* 43E4 */ jr     $ra
 /* 43E8 */ nop
 
+# export: sets all copies of the position, resets collision, state stand
 # export 65
-glabel Sabre_func_43EC
+glabel Sabre_teleport
 /* 43EC */ lui    $gp, 0x0
 /* 43F0 */ ori    $gp, $gp, 0x0
 /* 43F4 */ nop
@@ -5037,7 +5054,7 @@ glabel Sabre_func_43EC
 /* 4438 */ lw     $a1, 0xB8($a0)
 /* 443C */ swc1   $f4, 0x94($a0)
 /* 4440 */ lwc1   $f6, 0x34($sp)
-/* 4444 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 4444 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 4448 */ swc1   $f6, 0x88($a0)
 /* 444C */ lwc1   $f8, 0x34($sp)
 /* 4450 */ swc1   $f8, 0x20($a0)
@@ -5062,8 +5079,9 @@ glabel Sabre_func_43EC
 /* 449C */ jr     $ra
 /* 44A0 */ nop
 
+# export: answers a question by number: can be attacked, gait, spell, food bags, mount ...
 # export 66
-glabel Sabre_func_44A4
+glabel Sabre_query
 /* 44A4 */ lui    $gp, 0x0
 /* 44A8 */ ori    $gp, $gp, 0x0
 /* 44AC */ nop
@@ -5185,8 +5203,9 @@ glabel Sabre_func_44A4
 /* 462C */ jr     $ra
 /* 4630 */ nop
 
+# export: carries out a command by number: volume entered, state change, restart, flags
 # export 67
-glabel Sabre_func_4634
+glabel Sabre_command
 /* 4634 */ lui    $gp, 0x0
 /* 4638 */ ori    $gp, $gp, 0x0
 /* 463C */ nop
@@ -5294,7 +5313,8 @@ glabel Sabre_func_4634
 /* 47B0 */ jr     $ra
 /* 47B4 */ nop
 
-glabel Sabre_func_47B8
+# tests a sphere 15 units in front and sets the flag for no room
+glabel Sabre_checkPutDownRoom
 /* 47B8 */ lui    $gp, 0x0
 /* 47BC */ ori    $gp, $gp, 0x0
 /* 47C0 */ nop
@@ -5384,7 +5404,8 @@ glabel Sabre_func_47B8
 /* 4908 */ jr     $ra
 /* 490C */ nop
 
-glabel Sabre_func_4910
+# callback of animseq while a cutscene plays: walks to the start place and carries out its commands
+glabel Sabre_seqCallback
 /* 4910 */ lui    $gp, 0x0
 /* 4914 */ ori    $gp, $gp, 0x0
 /* 4918 */ nop
@@ -5413,13 +5434,13 @@ glabel Sabre_func_4910
 /* 4974 */ lw     $fp, 0xB8($t7)
 /* 4978 */ lw     $s1, 0x4C($s0)
 /* 497C */ sw     $zero, 0xC8($sp)
-/* 4980 */ addiu  $t8, $t8, %lo(Sabre_func_60A8)
+/* 4980 */ addiu  $t8, $t8, %lo(Sabre_seqEndCallback)
 /* 4984 */ sw     $t8, 0xF4($t9)
 /* 4988 */ mtc1   $zero, $f4
 /* 498C */ lw     $t9, GOT_text($gp)
 /* 4990 */ lw     $a1, GOT_D_8008C958($gp)
 /* 4994 */ swc1   $f4, 0x818($fp)
-/* 4998 */ addiu  $t9, $t9, %lo(Sabre_func_63F0)
+/* 4998 */ addiu  $t9, $t9, %lo(Sabre_scaleTime)
 /* 499C */ or     $a0, $fp, $zero
 /* 49A0 */ jalr   $t9
 /* 49A4 */ lw     $a1, 0x0($a1)
@@ -6633,7 +6654,7 @@ glabel Sabre_func_4910
 /* 5B4C */ addiu  $a1, $zero, 0x1
 /* 5B50 */ andi   $t3, $t7, 0xFFFC
 /* 5B54 */ sh     $t3, 0x7A($t0)
-/* 5B58 */ lw     $t9, GOT_Sabre_func_1D4E0($gp)
+/* 5B58 */ lw     $t9, GOT_Sabre_setHidden($gp)
 /* 5B5C */ lw     $a0, 0xD8($sp)
 /* 5B60 */ jalr   $t9
 /* 5B64 */ nop
@@ -6649,7 +6670,7 @@ glabel Sabre_func_4910
 /* 5B88 */ lh     $t2, 0x7C($t0)
 /* 5B8C */ or     $a1, $zero, $zero
 /* 5B90 */ sh     $t2, 0x7A($t0)
-/* 5B94 */ lw     $t9, GOT_Sabre_func_1D4E0($gp)
+/* 5B94 */ lw     $t9, GOT_Sabre_setHidden($gp)
 /* 5B98 */ lw     $a0, 0xD8($sp)
 /* 5B9C */ jalr   $t9
 /* 5BA0 */ nop
@@ -6720,7 +6741,7 @@ glabel Sabre_func_4910
 /* 5C98 */ lui    $a1, 0x41E8
 /* 5C9C */ lw     $t9, GOT_page2($gp)
 /* 5CA0 */ lw     $a0, 0xC4($t1)
-/* 5CA4 */ addiu  $t9, $t9, %lo(Sabre_func_1DB6C)
+/* 5CA4 */ addiu  $t9, $t9, %lo(Sabre_placeSeqBeforeObject)
 /* 5CA8 */ jalr   $t9
 /* 5CAC */ nop
 /* 5CB0 */ lw     $gp, 0x3C($sp)
@@ -6790,7 +6811,7 @@ glabel Sabre_func_4910
 /* 5D9C */ b      .L5F04
 /* 5DA0 */ lbu    $v1, 0x98($t0)
 .L5DA4:
-/* 5DA4 */ lw     $t9, GOT_Sabre_func_1D8B8($gp)
+/* 5DA4 */ lw     $t9, GOT_Sabre_startSweep($gp)
 /* 5DA8 */ lw     $a0, 0xD8($sp)
 /* 5DAC */ jalr   $t9
 /* 5DB0 */ nop
@@ -6832,7 +6853,7 @@ glabel Sabre_func_4910
 /* 5E34 */ b      .L5F04
 /* 5E38 */ lbu    $v1, 0x98($t0)
 .L5E3C:
-/* 5E3C */ lw     $t9, GOT_Sabre_func_1D2A8($gp)
+/* 5E3C */ lw     $t9, GOT_Sabre_setCarriedObject($gp)
 /* 5E40 */ lw     $a0, 0xD8($sp)
 /* 5E44 */ or     $a1, $zero, $zero
 /* 5E48 */ jalr   $t9
@@ -6882,7 +6903,7 @@ glabel Sabre_func_4910
 /* 5EE0 */ lw     $t9, GOT_page1($gp)
 /* 5EE4 */ lw     $a0, 0xD8($sp)
 /* 5EE8 */ addiu  $a1, $zero, 0x1
-/* 5EEC */ addiu  $t9, $t9, %lo(Sabre_func_9F1C)
+/* 5EEC */ addiu  $t9, $t9, %lo(Sabre_gameOver)
 /* 5EF0 */ jalr   $t9
 /* 5EF4 */ nop
 /* 5EF8 */ lw     $t0, 0xE0($sp)
@@ -6986,7 +7007,7 @@ glabel Sabre_func_4910
 /* 6058 */ lw     $a0, 0xD8($sp)
 /* 605C */ or     $a1, $fp, $zero
 /* 6060 */ lw     $t9, GOT_text($gp)
-/* 6064 */ addiu  $t9, $t9, %lo(Sabre_func_1BC0)
+/* 6064 */ addiu  $t9, $t9, %lo(Sabre_updateWeaponModel)
 /* 6068 */ jalr   $t9
 /* 606C */ nop
 /* 6070 */ lw     $gp, 0x3C($sp)
@@ -7005,7 +7026,8 @@ glabel Sabre_func_4910
 /* 60A0 */ jr     $ra
 /* 60A4 */ addiu  $sp, $sp, 0xD8
 
-glabel Sabre_func_60A8
+# end of a cutscene: hits on, collision reset, shaking subtitles off, first model
+glabel Sabre_seqEndCallback
 /* 60A8 */ lui    $gp, 0x0
 /* 60AC */ ori    $gp, $gp, 0x0
 /* 60B0 */ nop
@@ -7031,7 +7053,7 @@ glabel Sabre_func_60A8
 /* 6100 */ lw     $t9, GOT_text($gp)
 /* 6104 */ swc1   $f4, 0x28($s0)
 /* 6108 */ lw     $a1, 0x24($sp)
-/* 610C */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 610C */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 6110 */ jalr   $t9
 /* 6114 */ nop
 /* 6118 */ lw     $gp, 0x18($sp)
@@ -7065,7 +7087,8 @@ glabel Sabre_func_60A8
 /* 6184 */ jr     $ra
 /* 6188 */ nop
 
-glabel Sabre_func_618C
+# hands the pad to objfsaUpdate, runs a pending restart and drops over a ledge when one is found
+glabel Sabre_runStates
 /* 618C */ lui    $gp, 0x0
 /* 6190 */ ori    $gp, $gp, 0x0
 /* 6194 */ nop
@@ -7169,7 +7192,7 @@ glabel Sabre_func_618C
 /* 6308 */ lw     $t9, GOT_text($gp)
 /* 630C */ lwc1   $f16, 0x7C($sp)
 /* 6310 */ or     $a0, $s1, $zero
-/* 6314 */ addiu  $t9, $t9, %lo(Sabre_func_7E6C)
+/* 6314 */ addiu  $t9, $t9, %lo(Sabre_findAction)
 /* 6318 */ or     $a1, $s0, $zero
 /* 631C */ or     $a2, $s0, $zero
 /* 6320 */ addiu  $a3, $sp, 0x34
@@ -7226,7 +7249,8 @@ glabel Sabre_func_618C
 /* 63E8 */ jr     $ra
 /* 63EC */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_63F0
+# slow motion: eases the time factor down to a value or back to 1 and scales the frame time
+glabel Sabre_scaleTime
 /* 63F0 */ lui    $gp, 0x0
 /* 63F4 */ ori    $gp, $gp, 0x0
 /* 63F8 */ nop
@@ -7282,7 +7306,8 @@ glabel Sabre_func_63F0
 /* 64AC */ jr     $ra
 /* 64B0 */ nop
 
-glabel Sabre_func_64B4
+# Krystal: draws the weapon or puts it away with a second animation and tells the weapon to fold
+glabel Sabre_updateWeaponKrystal
 /* 64B4 */ lui    $gp, 0x0
 /* 64B8 */ ori    $gp, $gp, 0x0
 /* 64BC */ nop
@@ -7594,7 +7619,8 @@ glabel Sabre_func_64B4
 /* 6924 */ jr     $ra
 /* 6928 */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_692C
+# the same for Sabre, with sounds for the sword
+glabel Sabre_updateWeaponSabre
 /* 692C */ lui    $gp, 0x0
 /* 6930 */ ori    $gp, $gp, 0x0
 /* 6934 */ nop
@@ -7918,7 +7944,8 @@ glabel Sabre_func_692C
 /* 6DD0 */ jr     $ra
 /* 6DD4 */ addiu  $sp, $sp, 0x60
 
-glabel Sabre_func_6DD8
+# turns the spell of a game bit on or off, or sets the function that fires it
+glabel Sabre_useSpell
 /* 6DD8 */ lui    $gp, 0x0
 /* 6DDC */ ori    $gp, $gp, 0x0
 /* 6DE0 */ nop
@@ -7957,7 +7984,7 @@ glabel Sabre_func_6DD8
 /* 6E64 */ lw     $t9, GOT_page1($gp)
 /* 6E68 */ sh     $v0, %lo(bss_220)($at)
 /* 6E6C */ lw     $at, GOT_bss($gp)
-/* 6E70 */ addiu  $t9, $t9, %lo(Sabre_func_955C)
+/* 6E70 */ addiu  $t9, $t9, %lo(Sabre_throwGrenade)
 /* 6E74 */ b      .L7164
 /* 6E78 */ sw     $t9, %lo(bss_224)($at)
 .L6E7C:
@@ -7965,7 +7992,7 @@ glabel Sabre_func_6DD8
 /* 6E80 */ lw     $t0, GOT_page1($gp)
 /* 6E84 */ sh     $v0, %lo(bss_220)($at)
 /* 6E88 */ lw     $at, GOT_bss($gp)
-/* 6E8C */ addiu  $t0, $t0, %lo(Sabre_func_90A0)
+/* 6E8C */ addiu  $t0, $t0, %lo(Sabre_fireProjball)
 /* 6E90 */ b      .L7164
 /* 6E94 */ sw     $t0, %lo(bss_224)($at)
 .L6E98:
@@ -7977,7 +8004,7 @@ glabel Sabre_func_6DD8
 /* 6EAC */ lw     $t9, GOT_page2($gp)
 /* 6EB0 */ lw     $a0, GOT_data($gp)
 /* 6EB4 */ addiu  $t3, $zero, -0x1
-/* 6EB8 */ addiu  $t9, $t9, %lo(Sabre_func_1DE64)
+/* 6EB8 */ addiu  $t9, $t9, %lo(Sabre_emptyFadeEnd)
 /* 6EBC */ sb     $t3, 0x8BF($t1)
 /* 6EC0 */ addiu  $s1, $zero, -0x1
 /* 6EC4 */ jalr   $t9
@@ -7988,7 +8015,7 @@ glabel Sabre_func_6DD8
 /* 6ED4 */ lw     $t9, GOT_page2($gp)
 /* 6ED8 */ lw     $a1, GOT_data($gp)
 /* 6EDC */ sb     $t4, 0x8BF($t5)
-/* 6EE0 */ addiu  $t9, $t9, %lo(Sabre_func_1DE50)
+/* 6EE0 */ addiu  $t9, $t9, %lo(Sabre_emptyFadeStart)
 /* 6EE4 */ addiu  $a2, $zero, 0x1
 /* 6EE8 */ jalr   $t9
 /* 6EEC */ addiu  $a1, $a1, %lo(data_38)
@@ -8042,7 +8069,7 @@ glabel Sabre_func_6DD8
 /* 6F9C */ lw     $t1, GOT_page1($gp)
 /* 6FA0 */ sh     $v0, %lo(bss_220)($at)
 /* 6FA4 */ lw     $at, GOT_bss($gp)
-/* 6FA8 */ addiu  $t1, $t1, %lo(Sabre_func_98CC)
+/* 6FA8 */ addiu  $t1, $t1, %lo(Sabre_fireIcebeam)
 /* 6FAC */ b      .L7164
 /* 6FB0 */ sw     $t1, %lo(bss_224)($at)
 .L6FB4:
@@ -8167,7 +8194,8 @@ glabel Sabre_func_6DD8
 /* 7178 */ jr     $ra
 /* 717C */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_7180
+# head movement and blinking; eyes closed when the health is 0
+glabel Sabre_updateFace
 /* 7180 */ lui    $gp, 0x0
 /* 7184 */ ori    $gp, $gp, 0x0
 /* 7188 */ nop
@@ -8229,7 +8257,8 @@ glabel Sabre_func_7180
 /* 7258 */ jr     $ra
 /* 725C */ nop
 
-glabel Sabre_func_7260
+# takes the present position as the old one for all collision checks
+glabel Sabre_resetCollision
 /* 7260 */ lui    $gp, 0x0
 /* 7264 */ ori    $gp, $gp, 0x0
 /* 7268 */ nop
@@ -8271,7 +8300,8 @@ glabel Sabre_func_7260
 /* 72F8 */ jr     $ra
 /* 72FC */ addiu  $sp, $sp, 0x20
 
-glabel Sabre_func_7300
+# distance and height of a ledge above; answers grab (32-64 high) or step up (up to 32)
+glabel Sabre_measureLedgeUp
 /* 7300 */ lui    $gp, 0x0
 /* 7304 */ ori    $gp, $gp, 0x0
 /* 7308 */ nop
@@ -8452,7 +8482,8 @@ glabel Sabre_func_7300
 /* 75A8 */ jr     $ra
 /* 75AC */ addiu  $sp, $sp, 0x28
 
-glabel Sabre_func_75B0
+# depth of a drop ahead; answers jump when running, else climb down
+glabel Sabre_measureLedgeDown
 /* 75B0 */ lui    $gp, 0x0
 /* 75B4 */ ori    $gp, $gp, 0x0
 /* 75B8 */ nop
@@ -8601,7 +8632,8 @@ glabel Sabre_func_75B0
 /* 77D4 */ jr     $ra
 /* 77D8 */ addiu  $sp, $sp, 0x18
 
-glabel Sabre_func_77DC
+# keeps side and contact point of a block to push, relative to the block
+glabel Sabre_measurePushBlock
 /* 77DC */ lui    $gp, 0x0
 /* 77E0 */ ori    $gp, $gp, 0x0
 /* 77E4 */ nop
@@ -8656,7 +8688,8 @@ glabel Sabre_func_77DC
 /* 78A0 */ jr     $ra
 /* 78A4 */ addiu  $sp, $sp, 0x38
 
-glabel Sabre_func_78A8
+# number of rungs, spacing and plane of a ladder
+glabel Sabre_measureLadder
 /* 78A8 */ lui    $gp, 0x0
 /* 78AC */ ori    $gp, $gp, 0x0
 /* 78B0 */ nop
@@ -8791,7 +8824,8 @@ glabel Sabre_func_78A8
 /* 7AA4 */ jr     $ra
 /* 7AA8 */ nop
 
-glabel Sabre_func_7AAC
+# plane, limits and surface of a wall that can be climbed
+glabel Sabre_measureClimbWall
 /* 7AAC */ lui    $gp, 0x0
 /* 7AB0 */ ori    $gp, $gp, 0x0
 /* 7AB4 */ nop
@@ -8853,7 +8887,8 @@ glabel Sabre_func_7AAC
 /* 7B90 */ jr     $ra
 /* 7B94 */ nop
 
-glabel Sabre_func_7B98
+# keeps the plane of the line where the way along a curve begins
+glabel Sabre_keepLinePlane
 /* 7B98 */ sw     $a0, 0x0($sp)
 /* 7B9C */ lwc1   $f4, 0x1C($a1)
 /* 7BA0 */ swc1   $f4, 0x0($a2)
@@ -8866,7 +8901,8 @@ glabel Sabre_func_7B98
 /* 7BBC */ jr     $ra
 /* 7BC0 */ nop
 
-glabel Sabre_func_7BC4
+# place on the rope above, height difference and direction to it
+glabel Sabre_measureRope
 /* 7BC4 */ lui    $gp, 0x0
 /* 7BC8 */ ori    $gp, $gp, 0x0
 /* 7BCC */ nop
@@ -8948,7 +8984,8 @@ glabel Sabre_func_7BC4
 /* 7CF0 */ jr     $ra
 /* 7CF4 */ nop
 
-glabel Sabre_func_7CF8
+# direction in the world in which the stick points
+glabel Sabre_getStickDirection
 /* 7CF8 */ lui    $gp, 0x0
 /* 7CFC */ ori    $gp, $gp, 0x0
 /* 7D00 */ nop
@@ -8992,7 +9029,8 @@ glabel Sabre_func_7CF8
 /* 7D98 */ jr     $ra
 /* 7D9C */ nop
 
-glabel Sabre_func_7DA0
+# direction of the speed, or of the view when standing
+glabel Sabre_getMoveDirection
 /* 7DA0 */ lui    $gp, 0x0
 /* 7DA4 */ ori    $gp, $gp, 0x0
 /* 7DA8 */ nop
@@ -9047,7 +9085,8 @@ glabel Sabre_func_7DA0
 /* 7E64 */ jr     $ra
 /* 7E68 */ nop
 
-glabel Sabre_func_7E6C
+# looks for lines, mounts and ropes ahead and returns the code of the possible action
+glabel Sabre_findAction
 /* 7E6C */ lui    $gp, 0x0
 /* 7E70 */ ori    $gp, $gp, 0x0
 /* 7E74 */ nop
@@ -9099,7 +9138,7 @@ glabel Sabre_func_7E6C
 /* 7F2C */ lhu    $at, 0x1C($t8)
 /* 7F30 */ sh     $at, 0x1C($t9)
 /* 7F34 */ lw     $t9, GOT_text($gp)
-/* 7F38 */ addiu  $t9, $t9, %lo(Sabre_func_7CF8)
+/* 7F38 */ addiu  $t9, $t9, %lo(Sabre_getStickDirection)
 /* 7F3C */ jalr   $t9
 /* 7F40 */ nop
 /* 7F44 */ lw     $gp, 0x50($sp)
@@ -9107,7 +9146,7 @@ glabel Sabre_func_7E6C
 /* 7F4C */ or     $a1, $s4, $zero
 /* 7F50 */ lw     $t9, GOT_text($gp)
 /* 7F54 */ addiu  $a2, $sp, 0x158
-/* 7F58 */ addiu  $t9, $t9, %lo(Sabre_func_7DA0)
+/* 7F58 */ addiu  $t9, $t9, %lo(Sabre_getMoveDirection)
 /* 7F5C */ jalr   $t9
 /* 7F60 */ nop
 /* 7F64 */ lui    $at, 0x4248
@@ -9541,7 +9580,7 @@ glabel Sabre_func_7E6C
 /* 859C */ lw     $t9, GOT_text($gp)
 /* 85A0 */ sw     $s6, 0x10($sp)
 /* 85A4 */ swc1   $f0, 0x14($sp)
-/* 85A8 */ addiu  $t9, $t9, %lo(Sabre_func_7300)
+/* 85A8 */ addiu  $t9, $t9, %lo(Sabre_measureLedgeUp)
 /* 85AC */ jalr   $t9
 /* 85B0 */ swc1   $f0, 0xCC($sp)
 /* 85B4 */ addiu  $at, $zero, 0x2
@@ -9579,7 +9618,7 @@ glabel Sabre_func_7E6C
 /* 8624 */ lw     $t9, GOT_text($gp)
 /* 8628 */ or     $a1, $s5, $zero
 /* 862C */ addiu  $a2, $s3, 0x680
-/* 8630 */ addiu  $t9, $t9, %lo(Sabre_func_77DC)
+/* 8630 */ addiu  $t9, $t9, %lo(Sabre_measurePushBlock)
 /* 8634 */ jalr   $t9
 /* 8638 */ or     $a3, $s6, $zero
 /* 863C */ beqz   $v0, .L88D0
@@ -9601,7 +9640,7 @@ glabel Sabre_func_7E6C
 /* 8678 */ lw     $t9, GOT_text($gp)
 /* 867C */ or     $a0, $s1, $zero
 /* 8680 */ or     $a1, $s5, $zero
-/* 8684 */ addiu  $t9, $t9, %lo(Sabre_func_77DC)
+/* 8684 */ addiu  $t9, $t9, %lo(Sabre_measurePushBlock)
 /* 8688 */ addiu  $a2, $s3, 0x680
 /* 868C */ jalr   $t9
 /* 8690 */ or     $a3, $s6, $zero
@@ -9621,7 +9660,7 @@ glabel Sabre_func_7E6C
 /* 86C4 */ lw     $t9, GOT_text($gp)
 /* 86C8 */ xori   $t5, $s2, 0x3
 /* 86CC */ sltiu  $t5, $t5, 0x1
-/* 86D0 */ addiu  $t9, $t9, %lo(Sabre_func_78A8)
+/* 86D0 */ addiu  $t9, $t9, %lo(Sabre_measureLadder)
 /* 86D4 */ jalr   $t9
 /* 86D8 */ sw     $t5, 0x10($sp)
 /* 86DC */ beqz   $v0, .L88D0
@@ -9642,7 +9681,7 @@ glabel Sabre_func_7E6C
 /* 8714 */ lw     $t9, GOT_text($gp)
 /* 8718 */ sltiu  $t6, $t6, 0x1
 /* 871C */ sw     $t6, 0x14($sp)
-/* 8720 */ addiu  $t9, $t9, %lo(Sabre_func_7AAC)
+/* 8720 */ addiu  $t9, $t9, %lo(Sabre_measureClimbWall)
 /* 8724 */ jalr   $t9
 /* 8728 */ sw     $t7, 0x10($sp)
 /* 872C */ beqz   $v0, .L88D0
@@ -9662,7 +9701,7 @@ glabel Sabre_func_7E6C
 /* 8760 */ lw     $t9, GOT_text($gp)
 /* 8764 */ lwc1   $f6, 0x180($sp)
 /* 8768 */ swc1   $f0, 0x10($sp)
-/* 876C */ addiu  $t9, $t9, %lo(Sabre_func_75B0)
+/* 876C */ addiu  $t9, $t9, %lo(Sabre_measureLedgeDown)
 /* 8770 */ jalr   $t9
 /* 8774 */ swc1   $f6, 0x14($sp)
 /* 8778 */ addiu  $at, $zero, 0x4
@@ -9691,7 +9730,7 @@ glabel Sabre_func_7E6C
 /* 87C8 */ lw     $t9, GOT_text($gp)
 /* 87CC */ addiu  $a3, $s3, 0x490
 /* 87D0 */ sw     $s6, 0x10($sp)
-/* 87D4 */ addiu  $t9, $t9, %lo(Sabre_func_7300)
+/* 87D4 */ addiu  $t9, $t9, %lo(Sabre_measureLedgeUp)
 /* 87D8 */ jalr   $t9
 /* 87DC */ swc1   $f0, 0x14($sp)
 /* 87E0 */ addiu  $at, $zero, 0x2
@@ -9744,7 +9783,7 @@ glabel Sabre_func_7E6C
 /* 8888 */ lw     $t9, GOT_text($gp)
 /* 888C */ or     $a0, $s1, $zero
 /* 8890 */ or     $a1, $s5, $zero
-/* 8894 */ addiu  $t9, $t9, %lo(Sabre_func_7B98)
+/* 8894 */ addiu  $t9, $t9, %lo(Sabre_keepLinePlane)
 /* 8898 */ jalr   $t9
 /* 889C */ addiu  $a2, $s3, 0x4D8
 /* 88A0 */ lw     $gp, 0x50($sp)
@@ -9906,7 +9945,8 @@ glabel Sabre_func_7E6C
 /* 8AD8 */ jr     $ra
 /* 8ADC */ addiu  $sp, $sp, 0x170
 
-glabel Sabre_func_8AE0
+# blends two animations so that their root movement fits a measured distance
+glabel Sabre_blendAnimToDistance
 /* 8AE0 */ lui    $gp, 0x0
 /* 8AE4 */ ori    $gp, $gp, 0x0
 /* 8AE8 */ nop
@@ -10166,7 +10206,8 @@ glabel Sabre_func_8AE0
 /* 8E9C */ jr     $ra
 /* 8EA0 */ nop
 
-glabel Sabre_func_8EA4
+# puts the rider at the seat of the mount, copies angles and speed
+glabel Sabre_followMount
 /* 8EA4 */ lui    $gp, 0x0
 /* 8EA8 */ ori    $gp, $gp, 0x0
 /* 8EAC */ nop
@@ -10272,7 +10313,7 @@ glabel Sabre_func_8EA4
 /* 902C */ swc1   $f10, 0x10($s0)
 /* 9030 */ lwc1   $f16, 0x3C($sp)
 /* 9034 */ lwc1   $f4, 0x10($s0)
-/* 9038 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 9038 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 903C */ swc1   $f16, 0x14($s0)
 /* 9040 */ lh     $t5, 0x0($s1)
 /* 9044 */ lwc1   $f6, 0x14($s0)
@@ -10299,7 +10340,8 @@ glabel Sabre_func_8EA4
 /* 9098 */ jr     $ra
 /* 909C */ addiu  $sp, $sp, 0x48
 
-glabel Sabre_func_90A0
+# spell 0x2D: creates a projball flying to the target or to the aim point
+glabel Sabre_fireProjball
 /* 90A0 */ lui    $gp, 0x0
 /* 90A4 */ ori    $gp, $gp, 0x0
 /* 90A8 */ nop
@@ -10611,7 +10653,8 @@ glabel Sabre_func_90A0
 /* 9554 */ jr     $ra
 /* 9558 */ addiu  $sp, $sp, 0x140
 
-glabel Sabre_func_955C
+# spell 0x777: creates a grenade, speed by the charge of the weapon
+glabel Sabre_throwGrenade
 /* 955C */ lui    $gp, 0x0
 /* 9560 */ ori    $gp, $gp, 0x0
 /* 9564 */ nop
@@ -10839,7 +10882,8 @@ glabel Sabre_func_955C
 /* 98C4 */ jr     $ra
 /* 98C8 */ addiu  $sp, $sp, 0x100
 
-glabel Sabre_func_98CC
+# spell 0x5CE: creates an icebeam with effects 0x1043 and 0x1044; never reached, iceblast objects are used
+glabel Sabre_fireIcebeam
 /* 98CC */ lui    $gp, 0x0
 /* 98D0 */ ori    $gp, $gp, 0x0
 /* 98D4 */ nop
@@ -11181,7 +11225,8 @@ glabel Sabre_func_98CC
 /* 9DF8 */ jr     $ra
 /* 9DFC */ addiu  $sp, $sp, 0x110
 
-glabel Sabre_func_9E00
+# particles at the height of the sweep effect; ends the effect
+glabel Sabre_emitSweepParticles
 /* 9E00 */ lui    $gp, 0x0
 /* 9E04 */ ori    $gp, $gp, 0x0
 /* 9E08 */ nop
@@ -11257,7 +11302,8 @@ glabel Sabre_func_9E00
 /* 9F14 */ jr     $ra
 /* 9F18 */ nop
 
-glabel Sabre_func_9F1C
+# goes to the restart point if there is one, else opens menu 9
+glabel Sabre_gameOver
 /* 9F1C */ lui    $gp, 0x0
 /* 9F20 */ ori    $gp, $gp, 0x0
 /* 9F24 */ nop
@@ -11325,12 +11371,14 @@ glabel Sabre_func_9F1C
 /* A010 */ jr     $ra
 /* A014 */ nop
 
-glabel Sabre_func_A018
+# returns 1, the state stand; used after hits
+glabel Sabre_getDefaultState
 /* A018 */ addiu  $v0, $zero, 0x1
 /* A01C */ jr     $ra
 /* A020 */ nop
 
-glabel Sabre_func_A024
+# sets all speeds to 0
+glabel Sabre_stopMoving
 /* A024 */ lui    $gp, 0x0
 /* A028 */ ori    $gp, $gp, 0x0
 /* A02C */ nop
@@ -11345,7 +11393,8 @@ glabel Sabre_func_A024
 /* A050 */ jr     $ra
 /* A054 */ nop
 
-glabel Sabre_func_A058
+# setup: measures root offsets of the climbing animations
+glabel Sabre_measureAnims
 /* A058 */ lui    $gp, 0x0
 /* A05C */ ori    $gp, $gp, 0x0
 /* A060 */ nop
@@ -11577,7 +11626,8 @@ glabel Sabre_func_A058
 /* A3DC */ jr     $ra
 /* A3E0 */ addiu  $sp, $sp, 0x88
 
-glabel Sabre_func_A3E4
+# state 0: goes to stand
+glabel Sabre_stateStart
 /* A3E4 */ sw     $a0, 0x0($sp)
 /* A3E8 */ sw     $a1, 0x4($sp)
 /* A3EC */ sw     $a2, 0x8($sp)
@@ -11585,7 +11635,8 @@ glabel Sabre_func_A3E4
 /* A3F4 */ jr     $ra
 /* A3F8 */ nop
 
-glabel Sabre_func_A3FC
+# state 1: stands, checks all actions; also the check for LSFS/MPFS outside the ROM
+glabel Sabre_stateStand
 /* A3FC */ lui    $gp, 0x0
 /* A400 */ ori    $gp, $gp, 0x0
 /* A404 */ nop
@@ -11622,7 +11673,7 @@ glabel Sabre_func_A3FC
 /* A480 */ lw     $t9, GOT_page1($gp)
 /* A484 */ or     $a1, $s0, $zero
 /* A488 */ lw     $a2, 0x58($sp)
-/* A48C */ addiu  $t9, $t9, %lo(Sabre_func_BA38)
+/* A48C */ addiu  $t9, $t9, %lo(Sabre_checkActions)
 /* A490 */ jalr   $t9
 /* A494 */ sw     $t0, 0x4C($sp)
 /* A498 */ lw     $gp, 0x18($sp)
@@ -11634,7 +11685,7 @@ glabel Sabre_func_A3FC
 /* A4AC */ lw     $t9, GOT_page1($gp)
 /* A4B0 */ lw     $a0, 0x50($sp)
 /* A4B4 */ or     $a1, $s0, $zero
-/* A4B8 */ addiu  $t9, $t9, %lo(Sabre_func_C1F4)
+/* A4B8 */ addiu  $t9, $t9, %lo(Sabre_checkFall)
 /* A4BC */ lw     $a2, 0x58($sp)
 /* A4C0 */ jalr   $t9
 /* A4C4 */ sw     $t0, 0x4C($sp)
@@ -11916,7 +11967,8 @@ glabel Sabre_func_A3FC
 /* A8C4 */ jr     $ra
 /* A8C8 */ nop
 
-glabel Sabre_func_A8CC
+# state 2: plays an idle animation once, any stick input ends it
+glabel Sabre_stateIdleAnim
 /* A8CC */ lui    $gp, 0x0
 /* A8D0 */ ori    $gp, $gp, 0x0
 /* A8D4 */ nop
@@ -11933,7 +11985,7 @@ glabel Sabre_func_A8CC
 /* A900 */ lw     $t9, GOT_page1($gp)
 /* A904 */ or     $a1, $s0, $zero
 /* A908 */ lw     $a2, 0x30($sp)
-/* A90C */ addiu  $t9, $t9, %lo(Sabre_func_BA38)
+/* A90C */ addiu  $t9, $t9, %lo(Sabre_checkActions)
 /* A910 */ jalr   $t9
 /* A914 */ sw     $a0, 0x28($sp)
 /* A918 */ beqz   $v0, .LA928
@@ -11944,7 +11996,7 @@ glabel Sabre_func_A8CC
 /* A928 */ lw     $t9, GOT_page1($gp)
 /* A92C */ lw     $a0, 0x28($sp)
 /* A930 */ or     $a1, $s0, $zero
-/* A934 */ addiu  $t9, $t9, %lo(Sabre_func_C1F4)
+/* A934 */ addiu  $t9, $t9, %lo(Sabre_checkFall)
 /* A938 */ jalr   $t9
 /* A93C */ lw     $a2, 0x30($sp)
 /* A940 */ beqz   $v0, .LA950
@@ -12036,7 +12088,8 @@ glabel Sabre_func_A8CC
 /* AA78 */ jr     $ra
 /* AA7C */ nop
 
-glabel Sabre_func_AA80
+# state 3: turns on the spot with animations for left and right
+glabel Sabre_stateTurn
 /* AA80 */ lui    $gp, 0x0
 /* AA84 */ ori    $gp, $gp, 0x0
 /* AA88 */ nop
@@ -12057,7 +12110,7 @@ glabel Sabre_func_AA80
 /* AAC4 */ lw     $t9, GOT_page1($gp)
 /* AAC8 */ or     $a0, $t6, $zero
 /* AACC */ or     $a1, $s0, $zero
-/* AAD0 */ addiu  $t9, $t9, %lo(Sabre_func_BA38)
+/* AAD0 */ addiu  $t9, $t9, %lo(Sabre_checkActions)
 /* AAD4 */ jalr   $t9
 /* AAD8 */ lw     $a2, 0x30($sp)
 /* AADC */ beqz   $v0, .LAAEC
@@ -12068,7 +12121,7 @@ glabel Sabre_func_AA80
 /* AAEC */ lw     $t9, GOT_page1($gp)
 /* AAF0 */ lw     $a0, 0x28($sp)
 /* AAF4 */ or     $a1, $s0, $zero
-/* AAF8 */ addiu  $t9, $t9, %lo(Sabre_func_C1F4)
+/* AAF8 */ addiu  $t9, $t9, %lo(Sabre_checkFall)
 /* AAFC */ jalr   $t9
 /* AB00 */ lw     $a2, 0x30($sp)
 /* AB04 */ beqz   $v0, .LAB14
@@ -12293,7 +12346,8 @@ glabel Sabre_func_AA80
 /* AE2C */ jr     $ra
 /* AE30 */ nop
 
-glabel Sabre_func_AE34
+# state 4: walk to run by speed; after 180 frames at full speed it gets faster
+glabel Sabre_stateRun
 /* AE34 */ lui    $gp, 0x0
 /* AE38 */ ori    $gp, $gp, 0x0
 /* AE3C */ nop
@@ -12313,7 +12367,7 @@ glabel Sabre_func_AE34
 /* AE74 */ lw     $t7, GOT_page1($gp)
 /* AE78 */ lwc1   $f4, %lo(ro_724)($at)
 /* AE7C */ sh     $zero, 0x888($v1)
-/* AE80 */ addiu  $t7, $t7, %lo(Sabre_func_B4C8)
+/* AE80 */ addiu  $t7, $t7, %lo(Sabre_endRun)
 /* AE84 */ swc1   $f4, 0x3C8($v1)
 /* AE88 */ sw     $t7, 0x2FC($s0)
 /* AE8C */ lw     $t8, 0x868($v1)
@@ -12365,7 +12419,7 @@ glabel Sabre_func_AE34
 /* AF34 */ lw     $t9, GOT_page1($gp)
 /* AF38 */ lw     $a2, 0x50($sp)
 /* AF3C */ sw     $v1, 0x24($sp)
-/* AF40 */ addiu  $t9, $t9, %lo(Sabre_func_BA38)
+/* AF40 */ addiu  $t9, $t9, %lo(Sabre_checkActions)
 /* AF44 */ jalr   $t9
 /* AF48 */ sw     $a3, 0x48($sp)
 /* AF4C */ lw     $gp, 0x18($sp)
@@ -12377,7 +12431,7 @@ glabel Sabre_func_AE34
 /* AF60 */ lw     $t9, GOT_page1($gp)
 /* AF64 */ lw     $a0, 0x48($sp)
 /* AF68 */ or     $a1, $s0, $zero
-/* AF6C */ addiu  $t9, $t9, %lo(Sabre_func_C1F4)
+/* AF6C */ addiu  $t9, $t9, %lo(Sabre_checkFall)
 /* AF70 */ lw     $a2, 0x50($sp)
 /* AF74 */ jalr   $t9
 /* AF78 */ sw     $v1, 0x24($sp)
@@ -12755,7 +12809,8 @@ glabel Sabre_func_AE34
 /* B4C0 */ jr     $ra
 /* B4C4 */ nop
 
-glabel Sabre_func_B4C8
+# end of state run: footstep sounds back to the run set
+glabel Sabre_endRun
 /* B4C8 */ sw     $a1, 0x4($sp)
 /* B4CC */ lw     $v0, 0xB8($a0)
 /* B4D0 */ lw     $t6, 0x894($v0)
@@ -12763,7 +12818,8 @@ glabel Sabre_func_B4C8
 /* B4D8 */ jr     $ra
 /* B4DC */ nop
 
-glabel Sabre_func_B4E0
+# state 5: turns to an object and lifts it
+glabel Sabre_statePickUp
 /* B4E0 */ lui    $gp, 0x0
 /* B4E4 */ ori    $gp, $gp, 0x0
 /* B4E8 */ nop
@@ -12922,7 +12978,8 @@ glabel Sabre_func_B4E0
 /* B734 */ jr     $ra
 /* B738 */ nop
 
-glabel Sabre_func_B73C
+# state 6: sets the carried object down when standing
+glabel Sabre_statePutDown
 /* B73C */ lui    $gp, 0x0
 /* B740 */ ori    $gp, $gp, 0x0
 /* B744 */ nop
@@ -13002,7 +13059,8 @@ glabel Sabre_func_B73C
 /* B85C */ jr     $ra
 /* B860 */ nop
 
-glabel Sabre_func_B864
+# state 7: lets go of the carried object out of the movement
+glabel Sabre_stateDropMoving
 /* B864 */ lui    $gp, 0x0
 /* B868 */ ori    $gp, $gp, 0x0
 /* B86C */ nop
@@ -13127,7 +13185,8 @@ glabel Sabre_func_B864
 /* BA30 */ jr     $ra
 /* BA34 */ addiu  $sp, $sp, 0x38
 
-glabel Sabre_func_BA38
+# state 8 and helper of stand, turn, run: item use, action found ahead, spells, attack
+glabel Sabre_checkActions
 /* BA38 */ lui    $gp, 0x0
 /* BA3C */ ori    $gp, $gp, 0x0
 /* BA40 */ nop
@@ -13242,7 +13301,7 @@ glabel Sabre_func_BA38
 /* BBDC */ lw     $t9, GOT_text($gp)
 /* BBE0 */ lwc1   $f16, 0xD0($sp)
 /* BBE4 */ addiu  $a3, $sp, 0x90
-/* BBE8 */ addiu  $t9, $t9, %lo(Sabre_func_7E6C)
+/* BBE8 */ addiu  $t9, $t9, %lo(Sabre_findAction)
 /* BBEC */ jalr   $t9
 /* BBF0 */ swc1   $f16, 0x10($sp)
 /* BBF4 */ sll    $v1, $v0, 24
@@ -13346,7 +13405,7 @@ glabel Sabre_func_BA38
 /* BD3C */ lw     $t9, GOT_text($gp)
 /* BD40 */ lw     $at, GOT_bss($gp)
 /* BD44 */ lw     $a0, 0xC8($sp)
-/* BD48 */ addiu  $t9, $t9, %lo(Sabre_func_7BC4)
+/* BD48 */ addiu  $t9, $t9, %lo(Sabre_measureRope)
 /* BD4C */ addiu  $a2, $sp, 0x90
 /* BD50 */ addiu  $a3, $a1, 0x6B0
 /* BD54 */ jalr   $t9
@@ -13488,7 +13547,7 @@ glabel Sabre_func_BA38
 /* BF58 */ lw     $t9, GOT_page2($gp)
 /* BF5C */ lw     $a0, 0xC8($sp)
 /* BF60 */ sb     $a3, 0x8E($sp)
-/* BF64 */ addiu  $t9, $t9, %lo(Sabre_func_1DAB0)
+/* BF64 */ addiu  $t9, $t9, %lo(Sabre_releaseFirefly)
 /* BF68 */ jalr   $t9
 /* BF6C */ nop
 /* BF70 */ lw     $gp, 0x28($sp)
@@ -13634,7 +13693,7 @@ glabel Sabre_func_BA38
 /* C188 */ lw     $t9, GOT_page2($gp)
 /* C18C */ lw     $a0, 0xC8($sp)
 /* C190 */ lw     $a2, 0xD0($sp)
-/* C194 */ addiu  $t9, $t9, %lo(Sabre_func_18E80)
+/* C194 */ addiu  $t9, $t9, %lo(Sabre_checkAttackButton)
 /* C198 */ jalr   $t9
 /* C19C */ nop
 /* C1A0 */ beqz   $v0, .LC1E0
@@ -13663,7 +13722,8 @@ glabel Sabre_func_BA38
 /* C1EC */ jr     $ra
 /* C1F0 */ nop
 
-glabel Sabre_func_C1F4
+# state 9 and helper: fall when the ground is over 20 units below for 3 frames
+glabel Sabre_checkFall
 /* C1F4 */ lui    $gp, 0x0
 /* C1F8 */ ori    $gp, $gp, 0x0
 /* C1FC */ nop
@@ -13695,7 +13755,8 @@ glabel Sabre_func_C1F4
 /* C25C */ jr     $ra
 /* C260 */ nop
 
-glabel Sabre_func_C264
+# state 10: small jump, up 2.6 and forward 0.72, animation 0x426
+glabel Sabre_stateHop
 /* C264 */ lui    $gp, 0x0
 /* C268 */ ori    $gp, $gp, 0x0
 /* C26C */ nop
@@ -13713,7 +13774,7 @@ glabel Sabre_func_C264
 /* C29C */ lui    $at, 0x20
 /* C2A0 */ mfc1   $a1, $f12
 /* C2A4 */ or     $t7, $t6, $at
-/* C2A8 */ addiu  $t9, $t9, %lo(Sabre_func_D510)
+/* C2A8 */ addiu  $t9, $t9, %lo(Sabre_easeStickSpeed)
 /* C2AC */ sw     $t7, 0x0($s0)
 /* C2B0 */ or     $a0, $s0, $zero
 /* C2B4 */ jalr   $t9
@@ -13793,7 +13854,8 @@ glabel Sabre_func_C264
 /* C3C8 */ jr     $ra
 /* C3CC */ addiu  $sp, $sp, 0x28
 
-glabel Sabre_func_C3D0
+# state 11: long jump over a gap, can end at a ledge or a climbing wall
+glabel Sabre_stateJump
 /* C3D0 */ lui    $gp, 0x0
 /* C3D4 */ ori    $gp, $gp, 0x0
 /* C3D8 */ nop
@@ -13820,7 +13882,7 @@ glabel Sabre_func_C3D0
 /* C428 */ lw     $t9, GOT_text($gp)
 /* C42C */ lwc1   $f4, 0xB8($sp)
 /* C430 */ lw     $a1, 0xAC($sp)
-/* C434 */ addiu  $t9, $t9, %lo(Sabre_func_7E6C)
+/* C434 */ addiu  $t9, $t9, %lo(Sabre_findAction)
 /* C438 */ jalr   $t9
 /* C43C */ swc1   $f4, 0x10($sp)
 /* C440 */ addiu  $at, $zero, 0x11
@@ -13862,7 +13924,7 @@ glabel Sabre_func_C3D0
 /* C4C4 */ lui    $at, 0x20
 /* C4C8 */ sb     $t0, 0x8B8($v0)
 /* C4CC */ lw     $t1, 0x0($s0)
-/* C4D0 */ addiu  $t9, $t9, %lo(Sabre_func_D510)
+/* C4D0 */ addiu  $t9, $t9, %lo(Sabre_easeStickSpeed)
 /* C4D4 */ or     $a0, $s0, $zero
 /* C4D8 */ or     $t2, $t1, $at
 /* C4DC */ sw     $t2, 0x0($s0)
@@ -14252,7 +14314,8 @@ glabel Sabre_func_C3D0
 /* CAA0 */ jr     $ra
 /* CAA4 */ addiu  $sp, $sp, 0xB0
 
-glabel Sabre_func_CAA8
+# state 12: falls into a death volume, restart after 31 frames
+glabel Sabre_stateFallInPit
 /* CAA8 */ lui    $gp, 0x0
 /* CAAC */ ori    $gp, $gp, 0x0
 /* CAB0 */ nop
@@ -14338,7 +14401,7 @@ glabel Sabre_func_CAA8
 /* CBE8 */ slti   $at, $t5, 0x1F
 /* CBEC */ bnel   $at, $zero, .LCC10
 /* CBF0 */ or     $v0, $zero, $zero
-/* CBF4 */ lw     $t9, GOT_Sabre_func_4634($gp)
+/* CBF4 */ lw     $t9, GOT_Sabre_command($gp)
 /* CBF8 */ or     $a0, $s1, $zero
 /* CBFC */ addiu  $a1, $zero, 0x9
 /* CC00 */ jalr   $t9
@@ -14352,7 +14415,8 @@ glabel Sabre_func_CAA8
 /* CC1C */ jr     $ra
 /* CC20 */ addiu  $sp, $sp, 0x38
 
-glabel Sabre_func_CC24
+# state 13: fall and landing; costs 4 or 8 health when it was long
+glabel Sabre_stateFall
 /* CC24 */ lui    $gp, 0x0
 /* CC28 */ ori    $gp, $gp, 0x0
 /* CC2C */ nop
@@ -14420,7 +14484,7 @@ glabel Sabre_func_CC24
 /* CD14 */ addiu  $at, $zero, 0x8
 /* CD18 */ bne    $t6, $at, .LCD40
 /* CD1C */ nop
-/* CD20 */ lw     $t9, GOT_Sabre_func_4634($gp)
+/* CD20 */ lw     $t9, GOT_Sabre_command($gp)
 /* CD24 */ or     $a0, $s1, $zero
 /* CD28 */ addiu  $a1, $zero, 0x9
 /* CD2C */ jalr   $t9
@@ -14659,7 +14723,7 @@ glabel Sabre_func_CC24
 /* D0A0 */ addiu  $at, $zero, 0x8
 /* D0A4 */ bne    $t3, $at, .LD0CC
 /* D0A8 */ nop
-/* D0AC */ lw     $t9, GOT_Sabre_func_4634($gp)
+/* D0AC */ lw     $t9, GOT_Sabre_command($gp)
 /* D0B0 */ or     $a0, $s1, $zero
 /* D0B4 */ addiu  $a1, $zero, 0x9
 /* D0B8 */ jalr   $t9
@@ -14692,7 +14756,7 @@ glabel Sabre_func_CC24
 /* D120 */ lw     $gp, 0x30($sp)
 /* D124 */ or     $a0, $s1, $zero
 /* D128 */ addiu  $a1, $zero, -0x4
-/* D12C */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* D12C */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* D130 */ jalr   $t9
 /* D134 */ nop
 /* D138 */ lw     $gp, 0x30($sp)
@@ -14721,7 +14785,7 @@ glabel Sabre_func_CC24
 /* D18C */ addiu  $at, $zero, 0x8
 /* D190 */ bne    $t6, $at, .LD1B8
 /* D194 */ nop
-/* D198 */ lw     $t9, GOT_Sabre_func_4634($gp)
+/* D198 */ lw     $t9, GOT_Sabre_command($gp)
 /* D19C */ or     $a0, $s1, $zero
 /* D1A0 */ addiu  $a1, $zero, 0x9
 /* D1A4 */ jalr   $t9
@@ -14754,7 +14818,7 @@ glabel Sabre_func_CC24
 /* D20C */ lw     $gp, 0x30($sp)
 /* D210 */ or     $a0, $s1, $zero
 /* D214 */ addiu  $a1, $zero, -0x8
-/* D218 */ lw     $t9, GOT_Sabre_func_1CD6C($gp)
+/* D218 */ lw     $t9, GOT_Sabre_addHealth($gp)
 /* D21C */ jalr   $t9
 /* D220 */ nop
 /* D224 */ lw     $gp, 0x30($sp)
@@ -14763,7 +14827,7 @@ glabel Sabre_func_CC24
 /* D22C */ slti   $at, $t0, 0x3D
 /* D230 */ bnez   $at, .LD250
 /* D234 */ nop
-/* D238 */ lw     $t9, GOT_Sabre_func_4634($gp)
+/* D238 */ lw     $t9, GOT_Sabre_command($gp)
 /* D23C */ or     $a0, $s1, $zero
 /* D240 */ addiu  $a1, $zero, 0x9
 /* D244 */ jalr   $t9
@@ -14807,7 +14871,7 @@ glabel Sabre_func_CC24
 /* D2D0 */ lw     $t9, GOT_page1($gp)
 /* D2D4 */ or     $a0, $s1, $zero
 /* D2D8 */ addiu  $a1, $zero, 0x1
-/* D2DC */ addiu  $t9, $t9, %lo(Sabre_func_9F1C)
+/* D2DC */ addiu  $t9, $t9, %lo(Sabre_gameOver)
 /* D2E0 */ jalr   $t9
 /* D2E4 */ nop
 /* D2E8 */ lw     $gp, 0x30($sp)
@@ -14879,7 +14943,8 @@ glabel Sabre_func_CC24
 /* D3DC */ jr     $ra
 /* D3E0 */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_D3E4
+# state 14: lies dead after a fall; gets up when health is above 0
+glabel Sabre_stateFallDead
 /* D3E4 */ lui    $gp, 0x0
 /* D3E8 */ ori    $gp, $gp, 0x0
 /* D3EC */ nop
@@ -14923,7 +14988,8 @@ glabel Sabre_func_D3E4
 /* D478 */ jr     $ra
 /* D47C */ nop
 
-glabel Sabre_func_D480
+# state 15: stands still while the restart fade runs
+glabel Sabre_stateWaitRestart
 /* D480 */ lui    $gp, 0x0
 /* D484 */ ori    $gp, $gp, 0x0
 /* D488 */ nop
@@ -14947,7 +15013,7 @@ glabel Sabre_func_D480
 .LD4D0:
 /* D4D0 */ lw     $t9, GOT_page1($gp)
 /* D4D4 */ sw     $a1, 0x24($sp)
-/* D4D8 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* D4D8 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* D4DC */ jalr   $t9
 /* D4E0 */ nop
 /* D4E4 */ lw     $a1, 0x24($sp)
@@ -14963,7 +15029,8 @@ glabel Sabre_func_D480
 /* D508 */ jr     $ra
 /* D50C */ nop
 
-glabel Sabre_func_D510
+# brings the wanted speed towards the strength of the stick
+glabel Sabre_easeStickSpeed
 /* D510 */ lui    $gp, 0x0
 /* D514 */ ori    $gp, $gp, 0x0
 /* D518 */ nop
@@ -15025,7 +15092,8 @@ glabel Sabre_func_D510
 /* D5E8 */ jr     $ra
 /* D5EC */ nop
 
-glabel Sabre_func_D5F0
+# state 16: catches a ledge at the end of a jump, then hangs
+glabel Sabre_stateCatchLedge
 /* D5F0 */ lui    $gp, 0x0
 /* D5F4 */ ori    $gp, $gp, 0x0
 /* D5F8 */ nop
@@ -15047,7 +15115,7 @@ glabel Sabre_func_D5F0
 /* D634 */ lw     $t9, GOT_page1($gp)
 /* D638 */ mfc1   $a2, $f12
 /* D63C */ or     $a1, $s1, $zero
-/* D640 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* D640 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* D644 */ jalr   $t9
 /* D648 */ sw     $v1, 0x2C($sp)
 /* D64C */ lw     $gp, 0x20($sp)
@@ -15135,7 +15203,8 @@ glabel Sabre_func_D5F0
 /* D780 */ jr     $ra
 /* D784 */ addiu  $sp, $sp, 0x30
 
-glabel Sabre_func_D788
+# state 17: climbs backwards over an edge until it hangs
+glabel Sabre_stateClimbDown
 /* D788 */ lui    $gp, 0x0
 /* D78C */ ori    $gp, $gp, 0x0
 /* D790 */ nop
@@ -15176,7 +15245,7 @@ glabel Sabre_func_D788
 /* D818 */ lw     $t9, GOT_page1($gp)
 /* D81C */ or     $a0, $s1, $zero
 /* D820 */ or     $a1, $s2, $zero
-/* D824 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* D824 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* D828 */ jalr   $t9
 /* D82C */ lw     $a2, 0x68($sp)
 /* D830 */ beqz   $v0, .LD840
@@ -15441,7 +15510,8 @@ glabel Sabre_func_D788
 /* DC08 */ jr     $ra
 /* DC0C */ addiu  $sp, $sp, 0x60
 
-glabel Sabre_func_DC10
+# state 18: climbs a step up to 32 units, or out of water, animation by height
+glabel Sabre_stateClimbUp
 /* DC10 */ lui    $gp, 0x0
 /* DC14 */ ori    $gp, $gp, 0x0
 /* DC18 */ nop
@@ -15464,7 +15534,7 @@ glabel Sabre_func_DC10
 /* DC58 */ lw     $t9, GOT_page1($gp)
 /* DC5C */ or     $a0, $s0, $zero
 /* DC60 */ or     $a1, $s2, $zero
-/* DC64 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* DC64 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* DC68 */ jalr   $t9
 /* DC6C */ lw     $a2, 0x78($sp)
 /* DC70 */ lw     $gp, 0x38($sp)
@@ -15544,7 +15614,7 @@ glabel Sabre_func_DC10
 /* DD88 */ lw     $t9, GOT_text($gp)
 /* DD8C */ or     $a0, $s0, $zero
 /* DD90 */ or     $a1, $s1, $zero
-/* DD94 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* DD94 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* DD98 */ jalr   $t9
 /* DD9C */ nop
 /* DDA0 */ lw     $gp, 0x38($sp)
@@ -15646,7 +15716,7 @@ glabel Sabre_func_DC10
 /* DF00 */ lw     $t9, GOT_page1($gp)
 /* DF04 */ sll    $t7, $t6, 1
 /* DF08 */ addu   $v1, $t7, $t8
-/* DF0C */ addiu  $t9, $t9, %lo(Sabre_func_8AE0)
+/* DF0C */ addiu  $t9, $t9, %lo(Sabre_blendAnimToDistance)
 /* DF10 */ lh     $a1, 0x0($v1)
 /* DF14 */ lh     $a2, 0x4($v1)
 /* DF18 */ sw     $a3, 0x44($sp)
@@ -15671,7 +15741,7 @@ glabel Sabre_func_DC10
 /* DF64 */ addu   $v1, $t4, $t5
 /* DF68 */ addiu  $t6, $zero, 0x2
 /* DF6C */ addiu  $t7, $zero, 0x34
-/* DF70 */ addiu  $t9, $t9, %lo(Sabre_func_8AE0)
+/* DF70 */ addiu  $t9, $t9, %lo(Sabre_blendAnimToDistance)
 /* DF74 */ sw     $t7, 0x20($sp)
 /* DF78 */ sw     $t6, 0x1C($sp)
 /* DF7C */ lh     $a1, 0x0($v1)
@@ -15696,7 +15766,7 @@ glabel Sabre_func_DC10
 /* DFC8 */ addu   $v1, $t1, $t2
 /* DFCC */ addiu  $t4, $zero, 0x2
 /* DFD0 */ addiu  $t5, $zero, 0x1A
-/* DFD4 */ addiu  $t9, $t9, %lo(Sabre_func_8AE0)
+/* DFD4 */ addiu  $t9, $t9, %lo(Sabre_blendAnimToDistance)
 /* DFD8 */ sw     $t5, 0x20($sp)
 /* DFDC */ sw     $t4, 0x1C($sp)
 /* DFE0 */ lh     $a1, 0x4($v1)
@@ -15718,7 +15788,7 @@ glabel Sabre_func_DC10
 /* E020 */ or     $a0, $s0, $zero
 /* E024 */ swc1   $f6, 0xC($s0)
 /* E028 */ lwc1   $f8, 0x4C4($s1)
-/* E02C */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* E02C */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* E030 */ or     $a1, $s1, $zero
 /* E034 */ jalr   $t9
 /* E038 */ swc1   $f8, 0x14($s0)
@@ -15794,7 +15864,8 @@ glabel Sabre_func_DC10
 /* E144 */ jr     $ra
 /* E148 */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_E14C
+# state 19: jumps to a ledge 32-64 high, hangs, pulls up or lets go by the stick
+glabel Sabre_stateHang
 /* E14C */ lui    $gp, 0x0
 /* E150 */ ori    $gp, $gp, 0x0
 /* E154 */ nop
@@ -15827,7 +15898,7 @@ glabel Sabre_func_E14C
 /* E1BC */ lw     $t9, GOT_page1($gp)
 /* E1C0 */ or     $a0, $s1, $zero
 /* E1C4 */ or     $a1, $s2, $zero
-/* E1C8 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* E1C8 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* E1CC */ jalr   $t9
 /* E1D0 */ lw     $a2, 0xA8($sp)
 /* E1D4 */ lw     $gp, 0x30($sp)
@@ -16280,7 +16351,7 @@ glabel Sabre_func_E14C
 /* E888 */ or     $a0, $s1, $zero
 /* E88C */ or     $a1, $s0, $zero
 /* E890 */ lw     $t9, GOT_text($gp)
-/* E894 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* E894 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* E898 */ jalr   $t9
 /* E89C */ nop
 /* E8A0 */ lw     $gp, 0x30($sp)
@@ -16439,7 +16510,7 @@ glabel Sabre_func_E14C
 /* EAE4 */ lw     $t9, GOT_text($gp)
 /* EAE8 */ or     $a0, $s1, $zero
 /* EAEC */ or     $a1, $s0, $zero
-/* EAF0 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* EAF0 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* EAF4 */ jalr   $t9
 /* EAF8 */ nop
 /* EAFC */ lw     $gp, 0x30($sp)
@@ -16453,7 +16524,8 @@ glabel Sabre_func_E14C
 /* EB14 */ jr     $ra
 /* EB18 */ addiu  $sp, $sp, 0xA0
 
-glabel Sabre_func_EB1C
+# state 20: lets go of a ledge, falls and lands
+glabel Sabre_stateDropFromLedge
 /* EB1C */ lui    $gp, 0x0
 /* EB20 */ ori    $gp, $gp, 0x0
 /* EB24 */ nop
@@ -16474,7 +16546,7 @@ glabel Sabre_func_EB1C
 /* EB60 */ lw     $t8, GOT_page1($gp)
 /* EB64 */ lw     $at, GOT_bss($gp)
 /* EB68 */ sh     $t7, 0x270($s2)
-/* EB6C */ addiu  $t8, $t8, %lo(Sabre_func_EF8C)
+/* EB6C */ addiu  $t8, $t8, %lo(Sabre_emptyEndCallback)
 /* EB70 */ sw     $t8, 0x2FC($s2)
 /* EB74 */ sh     $t9, %lo(bss_200)($at)
 /* EB78 */ lb     $t1, 0xAD($s0)
@@ -16488,7 +16560,7 @@ glabel Sabre_func_EB1C
 /* EB94 */ lw     $t9, GOT_page1($gp)
 /* EB98 */ or     $a0, $s0, $zero
 /* EB9C */ or     $a1, $s2, $zero
-/* EBA0 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* EBA0 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* EBA4 */ jalr   $t9
 /* EBA8 */ lw     $a2, 0x90($sp)
 /* EBAC */ beqz   $v0, .LEBBC
@@ -16499,7 +16571,7 @@ glabel Sabre_func_EB1C
 /* EBBC */ lw     $t9, GOT_page1($gp)
 /* EBC0 */ or     $a0, $s0, $zero
 /* EBC4 */ or     $a1, $s2, $zero
-/* EBC8 */ addiu  $t9, $t9, %lo(Sabre_func_C1F4)
+/* EBC8 */ addiu  $t9, $t9, %lo(Sabre_checkFall)
 /* EBCC */ jalr   $t9
 /* EBD0 */ lw     $a2, 0x90($sp)
 /* EBD4 */ beqz   $v0, .LEBE4
@@ -16740,7 +16812,7 @@ glabel Sabre_func_EB1C
 /* EF54 */ lw     $t9, GOT_text($gp)
 /* EF58 */ or     $a0, $s0, $zero
 /* EF5C */ or     $a1, $s1, $zero
-/* EF60 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* EF60 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* EF64 */ jalr   $t9
 /* EF68 */ nop
 /* EF6C */ lw     $gp, 0x30($sp)
@@ -16754,13 +16826,15 @@ glabel Sabre_func_EB1C
 /* EF84 */ jr     $ra
 /* EF88 */ addiu  $sp, $sp, 0x88
 
-glabel Sabre_func_EF8C
+# end function of state 20, empty
+glabel Sabre_emptyEndCallback
 /* EF8C */ sw     $a0, 0x0($sp)
 /* EF90 */ sw     $a1, 0x4($sp)
 /* EF94 */ jr     $ra
 /* EF98 */ nop
 
-glabel Sabre_func_EF9C
+# state 21: returns 0
+glabel Sabre_emptyState21
 /* EF9C */ sw     $a0, 0x0($sp)
 /* EFA0 */ sw     $a1, 0x4($sp)
 /* EFA4 */ sw     $a2, 0x8($sp)
@@ -16768,7 +16842,8 @@ glabel Sabre_func_EF9C
 /* EFAC */ jr     $ra
 /* EFB0 */ nop
 
-glabel Sabre_func_EFB4
+# state 22 and helper: no speed, no gravity, no carrier change while an animation moves the hero
+glabel Sabre_holdStill
 /* EFB4 */ lui    $gp, 0x0
 /* EFB8 */ ori    $gp, $gp, 0x0
 /* EFBC */ nop
@@ -16792,7 +16867,8 @@ glabel Sabre_func_EFB4
 /* F004 */ jr     $ra
 /* F008 */ nop
 
-glabel Sabre_func_F00C
+# state 23: gets on a ladder from above or below, animation fitted to the rungs
+glabel Sabre_stateLadderMount
 /* F00C */ lui    $gp, 0x0
 /* F010 */ ori    $gp, $gp, 0x0
 /* F014 */ nop
@@ -16809,7 +16885,7 @@ glabel Sabre_func_F00C
 /* F040 */ lw     $t9, GOT_page1($gp)
 /* F044 */ or     $a0, $s0, $zero
 /* F048 */ or     $a1, $s2, $zero
-/* F04C */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* F04C */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* F050 */ jalr   $t9
 /* F054 */ lw     $a2, 0xB8($sp)
 /* F058 */ beqz   $v0, .LF068
@@ -16889,7 +16965,7 @@ glabel Sabre_func_F00C
 /* F16C */ lw     $t6, GOT_page1($gp)
 /* F170 */ sb     $t4, 0x8A9($s1)
 /* F174 */ addiu  $t5, $zero, 0x17
-/* F178 */ addiu  $t6, $t6, %lo(Sabre_func_12514)
+/* F178 */ addiu  $t6, $t6, %lo(Sabre_endClimb)
 /* F17C */ swc1   $f16, 0x278($s2)
 /* F180 */ swc1   $f16, 0x27C($s2)
 /* F184 */ sh     $t5, 0x270($s2)
@@ -16979,7 +17055,7 @@ glabel Sabre_func_F00C
 /* F2B8 */ lw     $t9, GOT_page1($gp)
 /* F2BC */ sw     $a3, 0x48($sp)
 /* F2C0 */ sw     $v1, 0x4C($sp)
-/* F2C4 */ addiu  $t9, $t9, %lo(Sabre_func_8AE0)
+/* F2C4 */ addiu  $t9, $t9, %lo(Sabre_blendAnimToDistance)
 /* F2C8 */ sw     $t5, 0x20($sp)
 /* F2CC */ sw     $t4, 0x1C($sp)
 /* F2D0 */ jalr   $t9
@@ -17004,7 +17080,7 @@ glabel Sabre_func_F00C
 /* F318 */ lw     $t9, GOT_page1($gp)
 /* F31C */ sw     $t1, 0x44($sp)
 /* F320 */ sw     $v1, 0x4C($sp)
-/* F324 */ addiu  $t9, $t9, %lo(Sabre_func_8AE0)
+/* F324 */ addiu  $t9, $t9, %lo(Sabre_blendAnimToDistance)
 /* F328 */ sw     $t0, 0x20($sp)
 /* F32C */ sw     $zero, 0x1C($sp)
 /* F330 */ jalr   $t9
@@ -17020,7 +17096,7 @@ glabel Sabre_func_F00C
 /* F358 */ swc1   $f10, 0x14($sp)
 /* F35C */ lwc1   $f4, 0x298($s2)
 /* F360 */ addiu  $t7, $zero, 0x1A
-/* F364 */ addiu  $t9, $t9, %lo(Sabre_func_8AE0)
+/* F364 */ addiu  $t9, $t9, %lo(Sabre_blendAnimToDistance)
 /* F368 */ sw     $t7, 0x20($sp)
 /* F36C */ sw     $zero, 0x1C($sp)
 /* F370 */ or     $a0, $s0, $zero
@@ -17217,7 +17293,7 @@ glabel Sabre_func_F00C
 /* F658 */ or     $a0, $s0, $zero
 /* F65C */ lw     $a1, 0xB8($s0)
 /* F660 */ lw     $t9, GOT_text($gp)
-/* F664 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* F664 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* F668 */ jalr   $t9
 /* F66C */ nop
 /* F670 */ lw     $gp, 0x38($sp)
@@ -17231,7 +17307,8 @@ glabel Sabre_func_F00C
 /* F688 */ jr     $ra
 /* F68C */ addiu  $sp, $sp, 0xB0
 
-glabel Sabre_func_F690
+# state 24: climbs a ladder rung by rung, off at top and bottom, A slides down
+glabel Sabre_stateLadderClimb
 /* F690 */ lui    $gp, 0x0
 /* F694 */ ori    $gp, $gp, 0x0
 /* F698 */ nop
@@ -17272,13 +17349,13 @@ glabel Sabre_func_F690
 /* F718 */ lw     $t5, GOT_page1($gp)
 /* F71C */ addiu  $t4, $zero, 0xD
 /* F720 */ sh     $t4, 0x270($a1)
-/* F724 */ addiu  $t5, $t5, %lo(Sabre_func_12514)
+/* F724 */ addiu  $t5, $t5, %lo(Sabre_endClimb)
 /* F728 */ sw     $t5, 0x2FC($a1)
 .LF72C:
 /* F72C */ lw     $t9, GOT_page1($gp)
 /* F730 */ mfc1   $a2, $f12
 /* F734 */ or     $a0, $s1, $zero
-/* F738 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* F738 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* F73C */ jalr   $t9
 /* F740 */ sw     $a1, 0xA4($sp)
 /* F744 */ lw     $gp, 0x30($sp)
@@ -17514,7 +17591,7 @@ glabel Sabre_func_F690
 /* FAAC */ or     $a0, $s1, $zero
 /* FAB0 */ or     $a1, $s0, $zero
 /* FAB4 */ lw     $t9, GOT_text($gp)
-/* FAB8 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* FAB8 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* FABC */ jalr   $t9
 /* FAC0 */ nop
 /* FAC4 */ lw     $gp, 0x30($sp)
@@ -18091,7 +18168,7 @@ glabel Sabre_func_F690
 /* 10318 */ or     $a0, $s1, $zero
 /* 1031C */ or     $a1, $s0, $zero
 /* 10320 */ lw     $t9, GOT_text($gp)
-/* 10324 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 10324 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 10328 */ jalr   $t9
 /* 1032C */ nop
 /* 10330 */ lw     $gp, 0x30($sp)
@@ -18104,7 +18181,8 @@ glabel Sabre_func_F690
 /* 10344 */ jr     $ra
 /* 10348 */ addiu  $sp, $sp, 0xA0
 
-glabel Sabre_func_1034C
+# state 25: slides down a ladder and brakes before the ground
+glabel Sabre_stateLadderSlide
 /* 1034C */ lui    $gp, 0x0
 /* 10350 */ ori    $gp, $gp, 0x0
 /* 10354 */ nop
@@ -18135,7 +18213,7 @@ glabel Sabre_func_1034C
 /* 103B8 */ lw     $at, GOT_ro($gp)
 /* 103BC */ lw     $t9, GOT_text($gp)
 /* 103C0 */ lwc1   $f4, %lo(ro_9C4)($at)
-/* 103C4 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 103C4 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 103C8 */ swc1   $f4, 0x298($s1)
 /* 103CC */ lwc1   $f6, 0x10($s0)
 /* 103D0 */ lwc1   $f8, 0x7F0($s2)
@@ -18282,7 +18360,7 @@ glabel Sabre_func_1034C
 /* 105EC */ lw     $at, GOT_ro($gp)
 /* 105F0 */ lw     $t9, GOT_text($gp)
 /* 105F4 */ lwc1   $f8, %lo(ro_9D0)($at)
-/* 105F8 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 105F8 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 105FC */ swc1   $f8, 0x298($s1)
 /* 10600 */ lwc1   $f4, 0x10($s0)
 /* 10604 */ lwc1   $f10, 0x3D4($s2)
@@ -18379,7 +18457,7 @@ glabel Sabre_func_1034C
 /* 10758 */ or     $a0, $s0, $zero
 /* 1075C */ or     $a1, $s2, $zero
 /* 10760 */ lw     $t9, GOT_text($gp)
-/* 10764 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 10764 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 10768 */ jalr   $t9
 /* 1076C */ nop
 /* 10770 */ lw     $gp, 0x30($sp)
@@ -18464,7 +18542,8 @@ glabel Sabre_func_1034C
 /* 10890 */ jr     $ra
 /* 10894 */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_10898
+# state 26: catches a climbing wall at the end of a jump
+glabel Sabre_stateCatchWall
 /* 10898 */ lui    $gp, 0x0
 /* 1089C */ ori    $gp, $gp, 0x0
 /* 108A0 */ nop
@@ -18481,7 +18560,7 @@ glabel Sabre_func_10898
 /* 108CC */ lw     $t9, GOT_page1($gp)
 /* 108D0 */ mfc1   $a2, $f12
 /* 108D4 */ or     $a0, $s0, $zero
-/* 108D8 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 108D8 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 108DC */ jalr   $t9
 /* 108E0 */ or     $a1, $s2, $zero
 /* 108E4 */ beqz   $v0, .L108F4
@@ -18498,7 +18577,7 @@ glabel Sabre_func_10898
 /* 1090C */ lw     $t7, GOT_page1($gp)
 /* 10910 */ addiu  $t8, $zero, 0xD
 /* 10914 */ sh     $t8, 0x270($s2)
-/* 10918 */ addiu  $t7, $t7, %lo(Sabre_func_12514)
+/* 10918 */ addiu  $t7, $t7, %lo(Sabre_endClimb)
 /* 1091C */ sw     $t7, 0x2FC($s2)
 /* 10920 */ lh     $t9, 0xA0($s0)
 .L10924:
@@ -18564,7 +18643,8 @@ glabel Sabre_func_10898
 /* 10A04 */ jr     $ra
 /* 10A08 */ addiu  $sp, $sp, 0x48
 
-glabel Sabre_func_10A0C
+# state 27: gets on a climbing wall
+glabel Sabre_stateWallMount
 /* 10A0C */ lui    $gp, 0x0
 /* 10A10 */ ori    $gp, $gp, 0x0
 /* 10A14 */ nop
@@ -18581,7 +18661,7 @@ glabel Sabre_func_10A0C
 /* 10A40 */ lw     $t9, GOT_page1($gp)
 /* 10A44 */ mfc1   $a2, $f12
 /* 10A48 */ or     $a0, $s1, $zero
-/* 10A4C */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 10A4C */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 10A50 */ jalr   $t9
 /* 10A54 */ or     $a1, $s2, $zero
 /* 10A58 */ beqz   $v0, .L10A68
@@ -18598,7 +18678,7 @@ glabel Sabre_func_10A0C
 /* 10A80 */ lw     $t8, GOT_page1($gp)
 /* 10A84 */ sh     $t7, 0x270($s2)
 /* 10A88 */ addiu  $t9, $zero, 0x1
-/* 10A8C */ addiu  $t8, $t8, %lo(Sabre_func_12514)
+/* 10A8C */ addiu  $t8, $t8, %lo(Sabre_endClimb)
 /* 10A90 */ sw     $t8, 0x2FC($s2)
 /* 10A94 */ sb     $t9, 0x8A9($s0)
 /* 10A98 */ lb     $t0, 0x431($s0)
@@ -18755,7 +18835,7 @@ glabel Sabre_func_10A0C
 /* 10CD0 */ lw     $t9, GOT_page1($gp)
 /* 10CD4 */ lh     $a1, 0x0($v0)
 /* 10CD8 */ lh     $a2, 0x2($v0)
-/* 10CDC */ addiu  $t9, $t9, %lo(Sabre_func_8AE0)
+/* 10CDC */ addiu  $t9, $t9, %lo(Sabre_blendAnimToDistance)
 /* 10CE0 */ sw     $v1, 0x20($sp)
 /* 10CE4 */ sw     $t3, 0x1C($sp)
 /* 10CE8 */ swc1   $f0, 0x18($sp)
@@ -18856,7 +18936,7 @@ glabel Sabre_func_10A0C
 /* 10E5C */ or     $a0, $s1, $zero
 /* 10E60 */ lw     $a1, 0xB8($s1)
 /* 10E64 */ lw     $t9, GOT_text($gp)
-/* 10E68 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 10E68 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 10E6C */ jalr   $t9
 /* 10E70 */ nop
 /* 10E74 */ lw     $gp, 0x38($sp)
@@ -18870,7 +18950,8 @@ glabel Sabre_func_10A0C
 /* 10E8C */ jr     $ra
 /* 10E90 */ addiu  $sp, $sp, 0x90
 
-glabel Sabre_func_10E94
+# state 28: climbs a wall in 8 directions, tests that wall is there at 4 points
+glabel Sabre_stateWallClimb
 /* 10E94 */ lui    $gp, 0x0
 /* 10E98 */ ori    $gp, $gp, 0x0
 /* 10E9C */ nop
@@ -18889,7 +18970,7 @@ glabel Sabre_func_10E94
 /* 10ED0 */ lw     $t9, GOT_page1($gp)
 /* 10ED4 */ addiu  $t8, $zero, 0xD
 /* 10ED8 */ sh     $t7, %lo(bss_200)($at)
-/* 10EDC */ addiu  $t9, $t9, %lo(Sabre_func_12514)
+/* 10EDC */ addiu  $t9, $t9, %lo(Sabre_endClimb)
 /* 10EE0 */ sh     $t8, 0x270($a1)
 /* 10EE4 */ sw     $t9, 0x2FC($a1)
 /* 10EE8 */ lui    $at, 0x41C8
@@ -18914,7 +18995,7 @@ glabel Sabre_func_10E94
 /* 10F2C */ lw     $t9, GOT_page1($gp)
 /* 10F30 */ mfc1   $a2, $f12
 /* 10F34 */ or     $a0, $s1, $zero
-/* 10F38 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 10F38 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 10F3C */ jalr   $t9
 /* 10F40 */ sw     $a1, 0x12C($sp)
 /* 10F44 */ beqz   $v0, .L10F54
@@ -19821,7 +19902,7 @@ glabel Sabre_func_10E94
 /* 11C2C */ or     $a0, $s1, $zero
 /* 11C30 */ lw     $a1, 0xB8($s1)
 /* 11C34 */ lw     $t9, GOT_text($gp)
-/* 11C38 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 11C38 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 11C3C */ jalr   $t9
 /* 11C40 */ nop
 /* 11C44 */ lw     $gp, 0x38($sp)
@@ -19834,7 +19915,8 @@ glabel Sabre_func_10E94
 /* 11C58 */ jr     $ra
 /* 11C5C */ addiu  $sp, $sp, 0x128
 
-glabel Sabre_func_11C60
+# state 29: climbs over the top of the wall
+glabel Sabre_stateWallTopOut
 /* 11C60 */ lui    $gp, 0x0
 /* 11C64 */ ori    $gp, $gp, 0x0
 /* 11C68 */ nop
@@ -19988,7 +20070,7 @@ glabel Sabre_func_11C60
 /* 11EB4 */ lwc1   $f8, 0x434($s1)
 /* 11EB8 */ lw     $t9, GOT_page1($gp)
 /* 11EBC */ addiu  $t7, $zero, 0x1D
-/* 11EC0 */ addiu  $t9, $t9, %lo(Sabre_func_12514)
+/* 11EC0 */ addiu  $t9, $t9, %lo(Sabre_endClimb)
 /* 11EC4 */ swc1   $f16, 0x44C($s1)
 /* 11EC8 */ lwc1   $f18, 0x68($sp)
 /* 11ECC */ mul.s  $f6, $f18, $f4
@@ -20001,7 +20083,7 @@ glabel Sabre_func_11C60
 /* 11EE4 */ lw     $t9, GOT_page1($gp)
 /* 11EE8 */ or     $a0, $s0, $zero
 /* 11EEC */ lw     $a1, 0x74($sp)
-/* 11EF0 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 11EF0 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 11EF4 */ jalr   $t9
 /* 11EF8 */ lw     $a2, 0x78($sp)
 /* 11EFC */ beqz   $v0, .L11F0C
@@ -20047,7 +20129,7 @@ glabel Sabre_func_11C60
 /* 11F98 */ or     $a0, $s0, $zero
 /* 11F9C */ or     $a1, $s1, $zero
 /* 11FA0 */ lw     $t9, GOT_text($gp)
-/* 11FA4 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 11FA4 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 11FA8 */ jalr   $t9
 /* 11FAC */ nop
 /* 11FB0 */ lw     $gp, 0x30($sp)
@@ -20100,7 +20182,7 @@ glabel Sabre_func_11C60
 /* 12068 */ or     $a0, $s0, $zero
 /* 1206C */ or     $a1, $s1, $zero
 /* 12070 */ lw     $t9, GOT_text($gp)
-/* 12074 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 12074 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 12078 */ jalr   $t9
 /* 1207C */ nop
 /* 12080 */ lw     $gp, 0x30($sp)
@@ -20113,7 +20195,8 @@ glabel Sabre_func_11C60
 /* 12094 */ jr     $ra
 /* 12098 */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_1209C
+# state 30: steps off the wall at the bottom
+glabel Sabre_stateWallStepOff
 /* 1209C */ lui    $gp, 0x0
 /* 120A0 */ ori    $gp, $gp, 0x0
 /* 120A4 */ nop
@@ -20284,7 +20367,7 @@ glabel Sabre_func_1209C
 /* 1232C */ lwc1   $f16, 0x438($s1)
 /* 12330 */ lw     $t7, GOT_page1($gp)
 /* 12334 */ addiu  $t6, $zero, 0x1E
-/* 12338 */ addiu  $t7, $t7, %lo(Sabre_func_12514)
+/* 12338 */ addiu  $t7, $t7, %lo(Sabre_endClimb)
 /* 1233C */ swc1   $f4, 0x44C($s1)
 /* 12340 */ lwc1   $f6, 0x68($sp)
 /* 12344 */ mul.s  $f10, $f6, $f8
@@ -20296,7 +20379,7 @@ glabel Sabre_func_1209C
 /* 12358 */ lw     $t9, GOT_page1($gp)
 /* 1235C */ or     $a0, $s0, $zero
 /* 12360 */ or     $a1, $s2, $zero
-/* 12364 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 12364 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 12368 */ jalr   $t9
 /* 1236C */ lw     $a2, 0x78($sp)
 /* 12370 */ beqz   $v0, .L12380
@@ -20342,7 +20425,7 @@ glabel Sabre_func_1209C
 /* 1240C */ or     $a0, $s0, $zero
 /* 12410 */ or     $a1, $s1, $zero
 /* 12414 */ lw     $t9, GOT_text($gp)
-/* 12418 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 12418 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 1241C */ jalr   $t9
 /* 12420 */ nop
 /* 12424 */ lw     $gp, 0x30($sp)
@@ -20395,7 +20478,7 @@ glabel Sabre_func_1209C
 /* 124DC */ or     $a0, $s0, $zero
 /* 124E0 */ or     $a1, $s1, $zero
 /* 124E4 */ lw     $t9, GOT_text($gp)
-/* 124E8 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 124E8 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 124EC */ jalr   $t9
 /* 124F0 */ nop
 /* 124F4 */ lw     $gp, 0x30($sp)
@@ -20409,7 +20492,8 @@ glabel Sabre_func_1209C
 /* 1250C */ jr     $ra
 /* 12510 */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_12514
+# end function of the climbing states: normal camera after a hit
+glabel Sabre_endClimb
 /* 12514 */ lui    $gp, 0x0
 /* 12518 */ ori    $gp, $gp, 0x0
 /* 1251C */ nop
@@ -20455,7 +20539,8 @@ glabel Sabre_func_12514
 /* 125B4 */ jr     $ra
 /* 125B8 */ nop
 
-glabel Sabre_func_125BC
+# state 31: falls into water: three splashes and rings, particles, comes up again
+glabel Sabre_stateSplash
 /* 125BC */ lui    $gp, 0x0
 /* 125C0 */ ori    $gp, $gp, 0x0
 /* 125C4 */ nop
@@ -20672,7 +20757,8 @@ glabel Sabre_func_125BC
 /* 128EC */ jr     $ra
 /* 128F0 */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_128F4
+# adds the push of the current objects in group 0x16 near the hero
+glabel Sabre_addWaterCurrent
 /* 128F4 */ lui    $gp, 0x0
 /* 128F8 */ ori    $gp, $gp, 0x0
 /* 128FC */ nop
@@ -20872,7 +20958,8 @@ glabel Sabre_func_128F4
 /* 12BE8 */ jr     $ra
 /* 12BEC */ addiu  $sp, $sp, 0xA8
 
-glabel Sabre_func_12BF0
+# state 32: floats upright; cutscene 11 after 120 frames in dangerous water
+glabel Sabre_stateTreadWater
 /* 12BF0 */ lui    $gp, 0x0
 /* 12BF4 */ ori    $gp, $gp, 0x0
 /* 12BF8 */ nop
@@ -21387,7 +21474,7 @@ glabel Sabre_func_12BF0
 /* 13394 */ lw     $t9, GOT_page1($gp)
 /* 13398 */ addiu  $a0, $s2, 0x24
 /* 1339C */ addiu  $a1, $s2, 0x2C
-/* 133A0 */ addiu  $t9, $t9, %lo(Sabre_func_128F4)
+/* 133A0 */ addiu  $t9, $t9, %lo(Sabre_addWaterCurrent)
 /* 133A4 */ lw     $a2, 0xD8($sp)
 /* 133A8 */ jalr   $t9
 /* 133AC */ or     $a3, $s2, $zero
@@ -21491,7 +21578,8 @@ glabel Sabre_func_12BF0
 /* 1351C */ jr     $ra
 /* 13520 */ addiu  $sp, $sp, 0xD0
 
-glabel Sabre_func_13524
+# state 33: swims with the stick, rings at hands and feet, can climb out
+glabel Sabre_stateSwim
 /* 13524 */ lui    $gp, 0x0
 /* 13528 */ ori    $gp, $gp, 0x0
 /* 1352C */ nop
@@ -21540,7 +21628,7 @@ glabel Sabre_func_13524
 /* 135D0 */ lw     $t9, GOT_text($gp)
 /* 135D4 */ addiu  $t0, $zero, 0x400
 /* 135D8 */ sw     $t0, 0x14($sp)
-/* 135DC */ addiu  $t9, $t9, %lo(Sabre_func_7E6C)
+/* 135DC */ addiu  $t9, $t9, %lo(Sabre_findAction)
 /* 135E0 */ jalr   $t9
 /* 135E4 */ swc1   $f8, 0x10($sp)
 /* 135E8 */ addiu  $at, $zero, 0x5
@@ -21775,7 +21863,7 @@ glabel Sabre_func_13524
 /* 13944 */ lw     $t9, GOT_page1($gp)
 /* 13948 */ lw     $a2, 0x140($sp)
 /* 1394C */ or     $a3, $s0, $zero
-/* 13950 */ addiu  $t9, $t9, %lo(Sabre_func_128F4)
+/* 13950 */ addiu  $t9, $t9, %lo(Sabre_addWaterCurrent)
 /* 13954 */ jalr   $t9
 /* 13958 */ swc1   $f12, 0x120($sp)
 /* 1395C */ lw     $gp, 0x5C($sp)
@@ -22021,7 +22109,8 @@ glabel Sabre_func_13524
 /* 13D00 */ jr     $ra
 /* 13D04 */ addiu  $sp, $sp, 0x138
 
-glabel Sabre_func_13D08
+# state 34: gets on a bike, EarthWarrior, CloudRunner or log; camera by the kind
+glabel Sabre_stateMount
 /* 13D08 */ lui    $gp, 0x0
 /* 13D0C */ ori    $gp, $gp, 0x0
 /* 13D10 */ nop
@@ -22039,7 +22128,7 @@ glabel Sabre_func_13D08
 /* 13D40 */ lw     $t9, GOT_page1($gp)
 /* 13D44 */ mfc1   $a2, $f12
 /* 13D48 */ or     $a0, $s1, $zero
-/* 13D4C */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 13D4C */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 13D50 */ jalr   $t9
 /* 13D54 */ lw     $a1, 0x94($sp)
 /* 13D58 */ beqz   $v0, .L13D68
@@ -22382,7 +22471,8 @@ glabel Sabre_func_13D08
 /* 14264 */ jr     $ra
 /* 14268 */ addiu  $sp, $sp, 0x90
 
-glabel Sabre_func_1426C
+# state 35: does nothing until game bit 0x2D0 is set
+glabel Sabre_stateWaitGamebit
 /* 1426C */ lui    $gp, 0x0
 /* 14270 */ ori    $gp, $gp, 0x0
 /* 14274 */ nop
@@ -22408,7 +22498,8 @@ glabel Sabre_func_1426C
 /* 142BC */ jr     $ra
 /* 142C0 */ nop
 
-glabel Sabre_func_142C4
+# state 36: rides, leans by the values of the mount
+glabel Sabre_stateRide
 /* 142C4 */ lui    $gp, 0x0
 /* 142C8 */ ori    $gp, $gp, 0x0
 /* 142CC */ nop
@@ -22433,7 +22524,7 @@ glabel Sabre_func_142C4
 /* 14318 */ lw     $t8, GOT_page1($gp)
 /* 1431C */ sb     $zero, 0x25B($v0)
 /* 14320 */ or     $a0, $s1, $zero
-/* 14324 */ addiu  $t8, $t8, %lo(Sabre_func_14B70)
+/* 14324 */ addiu  $t8, $t8, %lo(Sabre_endRide)
 /* 14328 */ sw     $t8, 0x2FC($v0)
 /* 1432C */ lw     $t9, GOT_func_800267A4($gp)
 /* 14330 */ jalr   $t9
@@ -22685,7 +22776,8 @@ glabel Sabre_func_142C4
 /* 146D0 */ jr     $ra
 /* 146D4 */ addiu  $sp, $sp, 0x50
 
-glabel Sabre_func_146D8
+# state 37: rides the log BWLog with paddle animations and sounds
+glabel Sabre_stateRideLog
 /* 146D8 */ lui    $gp, 0x0
 /* 146DC */ ori    $gp, $gp, 0x0
 /* 146E0 */ nop
@@ -22708,7 +22800,7 @@ glabel Sabre_func_146D8
 /* 14724 */ lw     $t8, 0xB8($a0)
 /* 14728 */ lw     $t0, GOT_page1($gp)
 /* 1472C */ sw     $t8, 0x64($sp)
-/* 14730 */ addiu  $t0, $t0, %lo(Sabre_func_14B70)
+/* 14730 */ addiu  $t0, $t0, %lo(Sabre_endRide)
 /* 14734 */ sb     $zero, 0x25B($v0)
 /* 14738 */ sw     $t0, 0x2FC($v0)
 /* 1473C */ lw     $t9, GOT_func_800267A4($gp)
@@ -23000,7 +23092,8 @@ glabel Sabre_func_146D8
 /* 14B68 */ jr     $ra
 /* 14B6C */ nop
 
-glabel Sabre_func_14B70
+# end function of the riding states: shadow and joints back to normal
+glabel Sabre_endRide
 /* 14B70 */ lui    $gp, 0x0
 /* 14B74 */ ori    $gp, $gp, 0x0
 /* 14B78 */ nop
@@ -23033,7 +23126,8 @@ glabel Sabre_func_14B70
 /* 14BE0 */ jr     $ra
 /* 14BE4 */ nop
 
-glabel Sabre_func_14BE8
+# state 38: gets off to the left or right and frees the mount
+glabel Sabre_stateDismount
 /* 14BE8 */ lui    $gp, 0x0
 /* 14BEC */ ori    $gp, $gp, 0x0
 /* 14BF0 */ nop
@@ -23056,7 +23150,7 @@ glabel Sabre_func_14BE8
 /* 14C30 */ lw     $t9, GOT_page1($gp)
 /* 14C34 */ mfc1   $a2, $f12
 /* 14C38 */ or     $a0, $s0, $zero
-/* 14C3C */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 14C3C */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 14C40 */ jalr   $t9
 /* 14C44 */ sw     $a1, 0xAC($sp)
 /* 14C48 */ beqz   $v0, .L14C58
@@ -23394,7 +23488,7 @@ glabel Sabre_func_14BE8
 /* 1514C */ or     $a0, $s0, $zero
 /* 15150 */ or     $a1, $s1, $zero
 /* 15154 */ lw     $t9, GOT_text($gp)
-/* 15158 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 15158 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 1515C */ jalr   $t9
 /* 15160 */ nop
 /* 15164 */ lw     $gp, 0x30($sp)
@@ -23415,7 +23509,8 @@ glabel Sabre_func_14BE8
 /* 15198 */ jr     $ra
 /* 1519C */ addiu  $sp, $sp, 0xA8
 
-glabel Sabre_func_151A0
+# state 39: moves with the stick along a curve of type 0x1F with entry and exit animation
+glabel Sabre_stateFollowCurve
 /* 151A0 */ lui    $gp, 0x0
 /* 151A4 */ ori    $gp, $gp, 0x0
 /* 151A8 */ nop
@@ -23438,7 +23533,7 @@ glabel Sabre_func_151A0
 /* 151E8 */ lw     $t9, GOT_page1($gp)
 /* 151EC */ mfc1   $a2, $f12
 /* 151F0 */ or     $a1, $s1, $zero
-/* 151F4 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 151F4 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 151F8 */ jalr   $t9
 /* 151FC */ swc1   $f12, 0x70($sp)
 /* 15200 */ lw     $gp, 0x30($sp)
@@ -23794,7 +23889,8 @@ glabel Sabre_func_151A0
 /* 1573C */ jr     $ra
 /* 15740 */ addiu  $sp, $sp, 0x68
 
-glabel Sabre_func_15744
+# state 40: one shove with voice, side of the block kept for WCPushBlock
+glabel Sabre_stateShoveBlock
 /* 15744 */ lui    $gp, 0x0
 /* 15748 */ ori    $gp, $gp, 0x0
 /* 1574C */ nop
@@ -23814,7 +23910,7 @@ glabel Sabre_func_15744
 /* 15780 */ lw     $t9, GOT_page1($gp)
 /* 15784 */ or     $a1, $s0, $zero
 /* 15788 */ sw     $v1, 0x34($sp)
-/* 1578C */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 1578C */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 15790 */ jalr   $t9
 /* 15794 */ sw     $a0, 0x38($sp)
 /* 15798 */ lb     $t8, 0x272($s0)
@@ -23908,7 +24004,8 @@ glabel Sabre_func_15744
 /* 158D8 */ jr     $ra
 /* 158DC */ addiu  $sp, $sp, 0x38
 
-glabel Sabre_func_158E0
+# state 41: holds a block with A, pushes and pulls it by the stick
+glabel Sabre_statePushBlock
 /* 158E0 */ lui    $gp, 0x0
 /* 158E4 */ ori    $gp, $gp, 0x0
 /* 158E8 */ nop
@@ -23962,7 +24059,7 @@ glabel Sabre_func_158E0
 /* 159A4 */ lw     $t1, GOT_page1($gp)
 /* 159A8 */ lwc1   $f12, 0x78($sp)
 /* 159AC */ ori    $t0, $t8, 0x4000
-/* 159B0 */ addiu  $t1, $t1, %lo(Sabre_func_16204)
+/* 159B0 */ addiu  $t1, $t1, %lo(Sabre_endPushBlock)
 /* 159B4 */ sw     $t0, 0x0($s0)
 /* 159B8 */ sw     $t1, 0x2FC($s0)
 /* 159BC */ swc1   $f4, 0x278($s0)
@@ -24262,7 +24359,7 @@ glabel Sabre_func_158E0
 /* 15E04 */ lw     $t9, GOT_text($gp)
 /* 15E08 */ or     $a0, $s1, $zero
 /* 15E0C */ or     $a1, $s2, $zero
-/* 15E10 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 15E10 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 15E14 */ add.s  $f6, $f10, $f4
 /* 15E18 */ swc1   $f6, 0xC($s1)
 /* 15E1C */ lwc1   $f16, 0x688($s2)
@@ -24366,7 +24463,7 @@ glabel Sabre_func_158E0
 /* 15F8C */ lw     $t9, GOT_text($gp)
 /* 15F90 */ or     $a0, $s1, $zero
 /* 15F94 */ or     $a1, $s2, $zero
-/* 15F98 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 15F98 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 15F9C */ add.s  $f10, $f6, $f18
 /* 15FA0 */ swc1   $f10, 0xC($s1)
 /* 15FA4 */ lwc1   $f16, 0x688($s2)
@@ -24429,7 +24526,7 @@ glabel Sabre_func_158E0
 /* 1607C */ lw     $t9, GOT_text($gp)
 /* 16080 */ lwc1   $f0, %lo(ro_BE4)($at)
 /* 16084 */ or     $a0, $s1, $zero
-/* 16088 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 16088 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 1608C */ mul.s  $f4, $f16, $f0
 /* 16090 */ or     $a1, $s2, $zero
 /* 16094 */ add.s  $f8, $f10, $f4
@@ -24449,7 +24546,7 @@ glabel Sabre_func_158E0
 /* 160C8 */ lw     $t9, GOT_text($gp)
 /* 160CC */ or     $a0, $s1, $zero
 /* 160D0 */ mul.s  $f18, $f8, $f0
-/* 160D4 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 160D4 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 160D8 */ or     $a1, $s2, $zero
 /* 160DC */ add.s  $f6, $f4, $f18
 /* 160E0 */ swc1   $f6, 0xC($s1)
@@ -24493,7 +24590,7 @@ glabel Sabre_func_158E0
 /* 1616C */ lw     $t9, GOT_text($gp)
 /* 16170 */ lwc1   $f18, 0xC($t4)
 /* 16174 */ or     $a0, $s1, $zero
-/* 16178 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 16178 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 1617C */ add.s  $f10, $f18, $f6
 /* 16180 */ or     $a1, $s2, $zero
 /* 16184 */ swc1   $f10, 0xC($s1)
@@ -24534,7 +24631,8 @@ glabel Sabre_func_158E0
 /* 161FC */ jr     $ra
 /* 16200 */ addiu  $sp, $sp, 0x70
 
-glabel Sabre_func_16204
+# end function of state 41: clears flag 0x4000
+glabel Sabre_endPushBlock
 /* 16204 */ sw     $a0, 0x0($sp)
 /* 16208 */ lw     $t6, 0x0($a1)
 /* 1620C */ addiu  $at, $zero, -0x4001
@@ -24543,7 +24641,8 @@ glabel Sabre_func_16204
 /* 16218 */ jr     $ra
 /* 1621C */ nop
 
-glabel Sabre_func_16220
+# state 42: new item: shrinks it, fades out and plays a cutscene
+glabel Sabre_stateCollectFirst
 /* 16220 */ lui    $gp, 0x0
 /* 16224 */ ori    $gp, $gp, 0x0
 /* 16228 */ nop
@@ -24566,7 +24665,7 @@ glabel Sabre_func_16220
 /* 1626C */ lw     $t6, GOT_page1($gp)
 /* 16270 */ addiu  $t7, $zero, 0x1
 /* 16274 */ swc1   $f2, 0x27C($v1)
-/* 16278 */ addiu  $t6, $t6, %lo(Sabre_func_1660C)
+/* 16278 */ addiu  $t6, $t6, %lo(Sabre_endCollect)
 /* 1627C */ sw     $t6, 0x2FC($v1)
 /* 16280 */ sb     $t7, 0x8A9($s0)
 /* 16284 */ lh     $t8, 0xA0($s1)
@@ -24729,7 +24828,8 @@ glabel Sabre_func_16220
 /* 164D4 */ jr     $ra
 /* 164D8 */ addiu  $sp, $sp, 0x28
 
-glabel Sabre_func_164DC
+# state 43: item owned before: shrinks it to nothing
+glabel Sabre_stateCollect
 /* 164DC */ lui    $gp, 0x0
 /* 164E0 */ ori    $gp, $gp, 0x0
 /* 164E4 */ nop
@@ -24742,7 +24842,7 @@ glabel Sabre_func_164DC
 /* 16500 */ lw     $t6, GOT_page1($gp)
 /* 16504 */ mtc1   $zero, $f4
 /* 16508 */ lw     $v1, 0xB8($s0)
-/* 1650C */ addiu  $t6, $t6, %lo(Sabre_func_1660C)
+/* 1650C */ addiu  $t6, $t6, %lo(Sabre_endCollect)
 /* 16510 */ sw     $t6, 0x2FC($a1)
 /* 16514 */ swc1   $f4, 0x27C($a1)
 /* 16518 */ lw     $t9, GOT_func_800267A4($gp)
@@ -24811,7 +24911,8 @@ glabel Sabre_func_164DC
 /* 16604 */ jr     $ra
 /* 16608 */ nop
 
-glabel Sabre_func_1660C
+# end function of the collecting states: hits on again
+glabel Sabre_endCollect
 /* 1660C */ lui    $gp, 0x0
 /* 16610 */ ori    $gp, $gp, 0x0
 /* 16614 */ nop
@@ -24828,7 +24929,8 @@ glabel Sabre_func_1660C
 /* 16640 */ jr     $ra
 /* 16644 */ nop
 
-glabel Sabre_func_16648
+# state 44: jumps up to a rope and hangs; stick up goes on, down lets go
+glabel Sabre_stateRopeGrab
 /* 16648 */ lui    $gp, 0x0
 /* 1664C */ ori    $gp, $gp, 0x0
 /* 16650 */ nop
@@ -24852,7 +24954,7 @@ glabel Sabre_func_16648
 /* 16698 */ lw     $t9, GOT_page1($gp)
 /* 1669C */ mfc1   $a2, $f12
 /* 166A0 */ or     $a1, $s2, $zero
-/* 166A4 */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 166A4 */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 166A8 */ jalr   $t9
 /* 166AC */ swc1   $f12, 0x98($sp)
 /* 166B0 */ lw     $gp, 0x30($sp)
@@ -25172,7 +25274,7 @@ glabel Sabre_func_16648
 /* 16B70 */ or     $a0, $s0, $zero
 /* 16B74 */ or     $a1, $s1, $zero
 /* 16B78 */ lw     $t9, GOT_text($gp)
-/* 16B7C */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 16B7C */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 16B80 */ jalr   $t9
 /* 16B84 */ nop
 /* 16B88 */ lw     $gp, 0x30($sp)
@@ -25221,7 +25323,7 @@ glabel Sabre_func_16648
 /* 16C30 */ or     $a0, $s0, $zero
 /* 16C34 */ or     $a1, $s1, $zero
 /* 16C38 */ lw     $t9, GOT_text($gp)
-/* 16C3C */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 16C3C */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 16C40 */ jalr   $t9
 /* 16C44 */ nop
 /* 16C48 */ lw     $gp, 0x30($sp)
@@ -25283,7 +25385,7 @@ glabel Sabre_func_16648
 /* 16D1C */ or     $a0, $s0, $zero
 /* 16D20 */ or     $a1, $s1, $zero
 /* 16D24 */ lw     $t9, GOT_text($gp)
-/* 16D28 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 16D28 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 16D2C */ jalr   $t9
 /* 16D30 */ nop
 /* 16D34 */ lw     $gp, 0x30($sp)
@@ -25378,7 +25480,7 @@ glabel Sabre_func_16648
 /* 16E7C */ lw     $t9, GOT_text($gp)
 /* 16E80 */ or     $a0, $s0, $zero
 /* 16E84 */ or     $a1, $s1, $zero
-/* 16E88 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 16E88 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 16E8C */ jalr   $t9
 /* 16E90 */ nop
 /* 16E94 */ lw     $gp, 0x30($sp)
@@ -25392,7 +25494,8 @@ glabel Sabre_func_16648
 /* 16EAC */ jr     $ra
 /* 16EB0 */ addiu  $sp, $sp, 0x90
 
-glabel Sabre_func_16EB4
+# state 45: moves hand over hand along a rope, turns round, A lets go
+glabel Sabre_stateRopeMove
 /* 16EB4 */ lui    $gp, 0x0
 /* 16EB8 */ ori    $gp, $gp, 0x0
 /* 16EBC */ nop
@@ -25430,7 +25533,7 @@ glabel Sabre_func_16EB4
 /* 16F30 */ lw     $t9, GOT_page1($gp)
 /* 16F34 */ mfc1   $a2, $f12
 /* 16F38 */ or     $a0, $s1, $zero
-/* 16F3C */ addiu  $t9, $t9, %lo(Sabre_func_EFB4)
+/* 16F3C */ addiu  $t9, $t9, %lo(Sabre_holdStill)
 /* 16F40 */ jalr   $t9
 /* 16F44 */ sw     $a1, 0x9C($sp)
 /* 16F48 */ lw     $gp, 0x30($sp)
@@ -26054,7 +26157,7 @@ glabel Sabre_func_16EB4
 /* 1786C */ lw     $t9, GOT_text($gp)
 /* 17870 */ or     $a0, $s1, $zero
 /* 17874 */ lw     $a1, 0xB8($s1)
-/* 17878 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 17878 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 1787C */ jalr   $t9
 /* 17880 */ nop
 /* 17884 */ lw     $gp, 0x30($sp)
@@ -26067,7 +26170,8 @@ glabel Sabre_func_16EB4
 /* 17898 */ jr     $ra
 /* 1789C */ addiu  $sp, $sp, 0x98
 
-glabel Sabre_func_178A0
+# state 46: resets collision, then falls
+glabel Sabre_stateRopeLetGo
 /* 178A0 */ lui    $gp, 0x0
 /* 178A4 */ ori    $gp, $gp, 0x0
 /* 178A8 */ nop
@@ -26078,7 +26182,7 @@ glabel Sabre_func_178A0
 /* 178BC */ sw     $a2, 0x28($sp)
 /* 178C0 */ lw     $t9, GOT_text($gp)
 /* 178C4 */ lw     $a1, 0xB8($a0)
-/* 178C8 */ addiu  $t9, $t9, %lo(Sabre_func_7260)
+/* 178C8 */ addiu  $t9, $t9, %lo(Sabre_resetCollision)
 /* 178CC */ jalr   $t9
 /* 178D0 */ nop
 /* 178D4 */ lw     $gp, 0x18($sp)
@@ -26088,7 +26192,8 @@ glabel Sabre_func_178A0
 /* 178E4 */ jr     $ra
 /* 178E8 */ nop
 
-glabel Sabre_func_178EC
+# state 47: throws the SidekickBall forward
+glabel Sabre_stateThrowBall
 /* 178EC */ lui    $gp, 0x0
 /* 178F0 */ ori    $gp, $gp, 0x0
 /* 178F4 */ nop
@@ -26196,7 +26301,8 @@ glabel Sabre_func_178EC
 /* 17A80 */ jr     $ra
 /* 17A84 */ addiu  $sp, $sp, 0x48
 
-glabel Sabre_func_17A88
+# state 48: hit type 5: animation 0x88 with its own movement
+glabel Sabre_stateHurtBack
 /* 17A88 */ lui    $gp, 0x0
 /* 17A8C */ ori    $gp, $gp, 0x0
 /* 17A90 */ nop
@@ -26240,7 +26346,7 @@ glabel Sabre_func_17A88
 /* 17B24 */ beqz   $t0, .L17B48
 /* 17B28 */ nop
 /* 17B2C */ lw     $t9, GOT_page1($gp)
-/* 17B30 */ addiu  $t9, $t9, %lo(Sabre_func_A018)
+/* 17B30 */ addiu  $t9, $t9, %lo(Sabre_getDefaultState)
 /* 17B34 */ jalr   $t9
 /* 17B38 */ nop
 /* 17B3C */ lw     $gp, 0x18($sp)
@@ -26253,7 +26359,8 @@ glabel Sabre_func_17A88
 /* 17B54 */ jr     $ra
 /* 17B58 */ nop
 
-glabel Sabre_func_17B5C
+# state 49: hit type 21: animation 0x42F on the spot
+glabel Sabre_stateHurtStill
 /* 17B5C */ lui    $gp, 0x0
 /* 17B60 */ ori    $gp, $gp, 0x0
 /* 17B64 */ nop
@@ -26267,7 +26374,7 @@ glabel Sabre_func_17B5C
 /* 17B84 */ lw     $t9, GOT_page1($gp)
 /* 17B88 */ lw     $a0, 0x20($sp)
 /* 17B8C */ or     $a1, $s0, $zero
-/* 17B90 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 17B90 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 17B94 */ jalr   $t9
 /* 17B98 */ nop
 /* 17B9C */ lb     $t7, 0x272($s0)
@@ -26290,7 +26397,7 @@ glabel Sabre_func_17B5C
 /* 17BDC */ beqz   $t8, .L17C00
 /* 17BE0 */ swc1   $f4, 0x298($s0)
 /* 17BE4 */ lw     $t9, GOT_page1($gp)
-/* 17BE8 */ addiu  $t9, $t9, %lo(Sabre_func_A018)
+/* 17BE8 */ addiu  $t9, $t9, %lo(Sabre_getDefaultState)
 /* 17BEC */ jalr   $t9
 /* 17BF0 */ nop
 /* 17BF4 */ lw     $gp, 0x18($sp)
@@ -26303,7 +26410,8 @@ glabel Sabre_func_17B5C
 /* 17C0C */ jr     $ra
 /* 17C10 */ nop
 
-glabel Sabre_func_17C14
+# state 50: hit type 4: turned to the attacker, falls down and gets up, or dies
+glabel Sabre_stateKnockedDown
 /* 17C14 */ lui    $gp, 0x0
 /* 17C18 */ ori    $gp, $gp, 0x0
 /* 17C1C */ nop
@@ -26386,7 +26494,7 @@ glabel Sabre_func_17C14
 /* 17D40 */ beqz   $t4, .L17D64
 /* 17D44 */ nop
 /* 17D48 */ lw     $t9, GOT_page1($gp)
-/* 17D4C */ addiu  $t9, $t9, %lo(Sabre_func_A018)
+/* 17D4C */ addiu  $t9, $t9, %lo(Sabre_getDefaultState)
 /* 17D50 */ jalr   $t9
 /* 17D54 */ nop
 /* 17D58 */ lw     $gp, 0x20($sp)
@@ -26412,7 +26520,8 @@ glabel Sabre_func_17C14
 /* 17DA0 */ jr     $ra
 /* 17DA4 */ addiu  $sp, $sp, 0x38
 
-glabel Sabre_func_17DA8
+# state 51: hit type 23: as knocked down with animations 0x44C and 0x44D
+glabel Sabre_stateKnockedOver
 /* 17DA8 */ lui    $gp, 0x0
 /* 17DAC */ ori    $gp, $gp, 0x0
 /* 17DB0 */ nop
@@ -26477,7 +26586,7 @@ glabel Sabre_func_17DA8
 /* 17E8C */ beqz   $t1, .L17EB0
 /* 17E90 */ nop
 /* 17E94 */ lw     $t9, GOT_page1($gp)
-/* 17E98 */ addiu  $t9, $t9, %lo(Sabre_func_A018)
+/* 17E98 */ addiu  $t9, $t9, %lo(Sabre_getDefaultState)
 /* 17E9C */ jalr   $t9
 /* 17EA0 */ nop
 /* 17EA4 */ lw     $gp, 0x18($sp)
@@ -26502,7 +26611,8 @@ glabel Sabre_func_17DA8
 /* 17EE8 */ jr     $ra
 /* 17EEC */ nop
 
-glabel Sabre_func_17EF0
+# state 52: game over and cutscene 8
+glabel Sabre_stateDie
 /* 17EF0 */ lui    $gp, 0x0
 /* 17EF4 */ ori    $gp, $gp, 0x0
 /* 17EF8 */ nop
@@ -26518,7 +26628,7 @@ glabel Sabre_func_17EF0
 /* 17F20 */ lw     $t9, GOT_page1($gp)
 /* 17F24 */ lw     $a0, 0x20($sp)
 /* 17F28 */ or     $a1, $zero, $zero
-/* 17F2C */ addiu  $t9, $t9, %lo(Sabre_func_9F1C)
+/* 17F2C */ addiu  $t9, $t9, %lo(Sabre_gameOver)
 /* 17F30 */ jalr   $t9
 /* 17F34 */ sw     $a3, 0x24($sp)
 /* 17F38 */ lw     $gp, 0x18($sp)
@@ -26545,7 +26655,8 @@ glabel Sabre_func_17EF0
 /* 17F88 */ jr     $ra
 /* 17F8C */ nop
 
-glabel Sabre_func_17F90
+# state 53: stands turned to the enemy
+glabel Sabre_stateFightStand
 /* 17F90 */ lui    $gp, 0x0
 /* 17F94 */ ori    $gp, $gp, 0x0
 /* 17F98 */ nop
@@ -26570,7 +26681,7 @@ glabel Sabre_func_17F90
 /* 17FE4 */ or     $a0, $s1, $zero
 /* 17FE8 */ or     $a1, $s0, $zero
 /* 17FEC */ lw     $t9, GOT_page1($gp)
-/* 17FF0 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 17FF0 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 17FF4 */ jalr   $t9
 /* 17FF8 */ nop
 /* 17FFC */ lw     $gp, 0x20($sp)
@@ -26616,7 +26727,7 @@ glabel Sabre_func_17F90
 /* 18094 */ lw     $t9, GOT_page2($gp)
 /* 18098 */ or     $a0, $s1, $zero
 /* 1809C */ or     $a1, $s0, $zero
-/* 180A0 */ addiu  $t9, $t9, %lo(Sabre_func_18E10)
+/* 180A0 */ addiu  $t9, $t9, %lo(Sabre_checkFightButtons)
 /* 180A4 */ jalr   $t9
 /* 180A8 */ lw     $a2, 0x30($sp)
 /* 180AC */ beqz   $v0, .L180BC
@@ -26633,7 +26744,8 @@ glabel Sabre_func_17F90
 /* 180CC */ jr     $ra
 /* 180D0 */ addiu  $sp, $sp, 0x28
 
-glabel Sabre_func_180D4
+# state 54: walks and side-steps turned to the enemy
+glabel Sabre_stateFightWalk
 /* 180D4 */ lui    $gp, 0x0
 /* 180D8 */ ori    $gp, $gp, 0x0
 /* 180DC */ nop
@@ -26985,7 +27097,7 @@ glabel Sabre_func_180D4
 /* 185F0 */ lw     $t9, GOT_page2($gp)
 /* 185F4 */ or     $a0, $s0, $zero
 /* 185F8 */ or     $a1, $s1, $zero
-/* 185FC */ addiu  $t9, $t9, %lo(Sabre_func_18E10)
+/* 185FC */ addiu  $t9, $t9, %lo(Sabre_checkFightButtons)
 /* 18600 */ jalr   $t9
 /* 18604 */ lw     $a2, 0x60($sp)
 /* 18608 */ beqz   $v0, .L18618
@@ -27002,7 +27114,8 @@ glabel Sabre_func_180D4
 /* 18628 */ jr     $ra
 /* 1862C */ addiu  $sp, $sp, 0x58
 
-glabel Sabre_func_18630
+# state 55: one attack of the weapon table; A in time goes on to the next of the combination
+glabel Sabre_stateAttack
 /* 18630 */ lui    $gp, 0x0
 /* 18634 */ ori    $gp, $gp, 0x0
 /* 18638 */ nop
@@ -27227,7 +27340,7 @@ glabel Sabre_func_18630
 /* 18978 */ and    $t2, $t1, $at
 /* 1897C */ sw     $t2, 0x350($v1)
 /* 18980 */ lw     $t4, 0x54($s1)
-/* 18984 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 18984 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 18988 */ or     $a0, $s1, $zero
 /* 1898C */ sb     $zero, 0x61($t4)
 /* 18990 */ sw     $v1, 0x3C($sp)
@@ -27237,7 +27350,7 @@ glabel Sabre_func_18630
 /* 189A0 */ lw     $v1, 0x3C($sp)
 /* 189A4 */ addiu  $t0, $zero, 0x3C
 /* 189A8 */ lw     $t6, GOT_page2($gp)
-/* 189AC */ addiu  $t6, $t6, %lo(Sabre_func_18DB0)
+/* 189AC */ addiu  $t6, $t6, %lo(Sabre_endAttack)
 /* 189B0 */ sw     $t6, 0x2FC($s0)
 .L189B4:
 /* 189B4 */ lbu    $t3, 0x47($sp)
@@ -27509,7 +27622,8 @@ glabel Sabre_func_18630
 /* 18DA8 */ jr     $ra
 /* 18DAC */ addiu  $sp, $sp, 0x48
 
-glabel Sabre_func_18DB0
+# end function of state attack: trail of the weapon off
+glabel Sabre_endAttack
 /* 18DB0 */ lui    $gp, 0x0
 /* 18DB4 */ ori    $gp, $gp, 0x0
 /* 18DB8 */ nop
@@ -27536,7 +27650,8 @@ glabel Sabre_func_18DB0
 /* 18E08 */ jr     $ra
 /* 18E0C */ nop
 
-glabel Sabre_func_18E10
+# state 56 and helper: A attack, B dodge, stand when there is no enemy
+glabel Sabre_checkFightButtons
 /* 18E10 */ sw     $a2, 0x8($sp)
 /* 18E14 */ addiu  $a2, $zero, 0x1
 /* 18E18 */ lbu    $t6, 0x33D($a1)
@@ -27571,7 +27686,8 @@ glabel Sabre_func_18E10
 /* 18E78 */ jr     $ra
 /* 18E7C */ nop
 
-glabel Sabre_func_18E80
+# state 57 and helper: A starts a free attack
+glabel Sabre_checkAttackButton
 /* 18E80 */ sw     $a0, 0x0($sp)
 /* 18E84 */ sw     $a2, 0x8($sp)
 /* 18E88 */ lw     $t6, 0x310($a1)
@@ -27585,7 +27701,8 @@ glabel Sabre_func_18E80
 /* 18EA4 */ jr     $ra
 /* 18EA8 */ nop
 
-glabel Sabre_func_18EAC
+# state 58: aims, charges the weapon while A is held and fires the spell; magic 1, 3 or 9
+glabel Sabre_stateAimSpell
 /* 18EAC */ lui    $gp, 0x0
 /* 18EB0 */ ori    $gp, $gp, 0x0
 /* 18EB4 */ nop
@@ -27616,7 +27733,7 @@ glabel Sabre_func_18EAC
 /* 18F18 */ or     $a1, $s1, $zero
 /* 18F1C */ lw     $t9, GOT_text($gp)
 /* 18F20 */ lw     $a2, GOT_bss($gp)
-/* 18F24 */ addiu  $t9, $t9, %lo(Sabre_func_6DD8)
+/* 18F24 */ addiu  $t9, $t9, %lo(Sabre_useSpell)
 /* 18F28 */ jalr   $t9
 /* 18F2C */ lh     $a2, %lo(bss_220)($a2)
 /* 18F30 */ lw     $gp, 0x30($sp)
@@ -27667,8 +27784,8 @@ glabel Sabre_func_18EAC
 /* 18FD4 */ lw     $t5, GOT_page2($gp)
 /* 18FD8 */ lw     $t9, GOT_page1($gp)
 /* 18FDC */ or     $a0, $s0, $zero
-/* 18FE0 */ addiu  $t5, $t5, %lo(Sabre_func_1AAD8)
-/* 18FE4 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 18FE0 */ addiu  $t5, $t5, %lo(Sabre_endAimSpell)
+/* 18FE4 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 18FE8 */ jalr   $t9
 /* 18FEC */ sw     $t5, 0x2FC($a1)
 /* 18FF0 */ lw     $gp, 0x30($sp)
@@ -27722,7 +27839,7 @@ glabel Sabre_func_18EAC
 /* 190A8 */ or     $a1, $s1, $zero
 /* 190AC */ lw     $t9, GOT_text($gp)
 /* 190B0 */ addiu  $a2, $zero, 0x2D
-/* 190B4 */ addiu  $t9, $t9, %lo(Sabre_func_6DD8)
+/* 190B4 */ addiu  $t9, $t9, %lo(Sabre_useSpell)
 /* 190B8 */ jalr   $t9
 /* 190BC */ nop
 /* 190C0 */ lw     $gp, 0x30($sp)
@@ -27819,7 +27936,7 @@ glabel Sabre_func_18EAC
 /* 19214 */ or     $a1, $s1, $zero
 /* 19218 */ lw     $t9, GOT_text($gp)
 /* 1921C */ addiu  $a2, $zero, 0x2D
-/* 19220 */ addiu  $t9, $t9, %lo(Sabre_func_6DD8)
+/* 19220 */ addiu  $t9, $t9, %lo(Sabre_useSpell)
 /* 19224 */ jalr   $t9
 /* 19228 */ nop
 /* 1922C */ lw     $gp, 0x30($sp)
@@ -28578,7 +28695,7 @@ glabel Sabre_func_18EAC
 /* 19D44 */ nop
 /* 19D48 */ lw     $t9, GOT_page2($gp)
 /* 19D4C */ or     $a0, $s0, $zero
-/* 19D50 */ addiu  $t9, $t9, %lo(Sabre_func_1DC48)
+/* 19D50 */ addiu  $t9, $t9, %lo(Sabre_createIceblasts)
 /* 19D54 */ jalr   $t9
 /* 19D58 */ nop
 /* 19D5C */ lw     $gp, 0x30($sp)
@@ -28590,7 +28707,7 @@ glabel Sabre_func_18EAC
 /* 19D70 */ lw     $t9, GOT_page2($gp)
 /* 19D74 */ or     $a0, $s0, $zero
 /* 19D78 */ addiu  $a1, $zero, 0x249
-/* 19D7C */ addiu  $t9, $t9, %lo(Sabre_func_1DD94)
+/* 19D7C */ addiu  $t9, $t9, %lo(Sabre_createLight)
 /* 19D80 */ jalr   $t9
 /* 19D84 */ nop
 /* 19D88 */ lw     $gp, 0x30($sp)
@@ -28882,7 +28999,7 @@ glabel Sabre_func_18EAC
 /* 1A1BC */ addiu  $a3, $s1, 0x814
 /* 1A1C0 */ swc1   $f10, 0x10($sp)
 /* 1A1C4 */ lwc1   $f4, 0x830($s1)
-/* 1A1C8 */ addiu  $t9, $t9, %lo(Sabre_func_1A9D4)
+/* 1A1C8 */ addiu  $t9, $t9, %lo(Sabre_getAimPoint)
 /* 1A1CC */ jalr   $t9
 /* 1A1D0 */ swc1   $f4, 0x14($sp)
 /* 1A1D4 */ beqz   $v0, .L1A1E8
@@ -28978,7 +29095,7 @@ glabel Sabre_func_18EAC
 /* 1A324 */ sw     $t5, 0x98($sp)
 /* 1A328 */ sw     $t7, 0x98($sp)
 .L1A32C:
-/* 1A32C */ lw     $t9, GOT_Sabre_func_1CEFC($gp)
+/* 1A32C */ lw     $t9, GOT_Sabre_addMagic($gp)
 /* 1A330 */ lw     $a1, 0x98($sp)
 /* 1A334 */ or     $a0, $s0, $zero
 /* 1A338 */ jalr   $t9
@@ -29195,7 +29312,7 @@ glabel Sabre_func_18EAC
 /* 1A650 */ addiu  $a3, $s1, 0x814
 /* 1A654 */ swc1   $f10, 0x10($sp)
 /* 1A658 */ lwc1   $f4, 0x830($s1)
-/* 1A65C */ addiu  $t9, $t9, %lo(Sabre_func_1A9D4)
+/* 1A65C */ addiu  $t9, $t9, %lo(Sabre_getAimPoint)
 /* 1A660 */ jalr   $t9
 /* 1A664 */ swc1   $f4, 0x14($sp)
 /* 1A668 */ beqz   $v0, .L1A67C
@@ -29434,7 +29551,8 @@ glabel Sabre_func_18EAC
 /* 1A9CC */ jr     $ra
 /* 1A9D0 */ addiu  $sp, $sp, 0xA0
 
-glabel Sabre_func_1A9D4
+# point on the screen from the two aiming values
+glabel Sabre_getAimPoint
 /* 1A9D4 */ lui    $gp, 0x0
 /* 1A9D8 */ ori    $gp, $gp, 0x0
 /* 1A9DC */ nop
@@ -29503,7 +29621,8 @@ glabel Sabre_func_1A9D4
 /* 1AAD0 */ jr     $ra
 /* 1AAD4 */ nop
 
-glabel Sabre_func_1AAD8
+# end function of state 58: sounds, camera, iceblast objects and joint back
+glabel Sabre_endAimSpell
 /* 1AAD8 */ lui    $gp, 0x0
 /* 1AADC */ ori    $gp, $gp, 0x0
 /* 1AAE0 */ nop
@@ -29598,7 +29717,8 @@ glabel Sabre_func_1AAD8
 /* 1AC34 */ jr     $ra
 /* 1AC38 */ addiu  $sp, $sp, 0x38
 
-glabel Sabre_func_1AC3C
+# state 59: picks the first attack by the stick, spell if one is chosen
+glabel Sabre_startFightAttack
 /* 1AC3C */ lui    $gp, 0x0
 /* 1AC40 */ ori    $gp, $gp, 0x0
 /* 1AC44 */ nop
@@ -29695,7 +29815,8 @@ glabel Sabre_func_1AC3C
 /* 1AD9C */ jr     $ra
 /* 1ADA0 */ nop
 
-glabel Sabre_func_1ADA4
+# state 60: picks an attack without target, by the kind of a near object of group 0x3F
+glabel Sabre_startFreeAttack
 /* 1ADA4 */ lui    $gp, 0x0
 /* 1ADA8 */ ori    $gp, $gp, 0x0
 /* 1ADAC */ nop
@@ -29856,7 +29977,8 @@ glabel Sabre_func_1ADA4
 /* 1AFF0 */ jr     $ra
 /* 1AFF4 */ addiu  $sp, $sp, 0x58
 
-glabel Sabre_func_1AFF8
+# state 61: picks dodge left, right, back, the forward attack or the stand-still one by the stick
+glabel Sabre_startDodge
 /* 1AFF8 */ lui    $gp, 0x0
 /* 1AFFC */ ori    $gp, $gp, 0x0
 /* 1B000 */ nop
@@ -29906,7 +30028,8 @@ glabel Sabre_func_1AFF8
 /* 1B0A0 */ jr     $ra
 /* 1B0A4 */ nop
 
-glabel Sabre_func_1B0A8
+# state 62: B without stick, animation 0xF8; probably a guard
+glabel Sabre_stateDodgeStill
 /* 1B0A8 */ lui    $gp, 0x0
 /* 1B0AC */ ori    $gp, $gp, 0x0
 /* 1B0B0 */ nop
@@ -29933,7 +30056,7 @@ glabel Sabre_func_1B0A8
 /* 1B104 */ lw     $at, GOT_ro($gp)
 /* 1B108 */ lw     $t9, GOT_page1($gp)
 /* 1B10C */ lwc1   $f4, %lo(ro_DC0)($at)
-/* 1B110 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 1B110 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 1B114 */ jalr   $t9
 /* 1B118 */ swc1   $f4, 0x298($s0)
 /* 1B11C */ lw     $gp, 0x20($sp)
@@ -29992,7 +30115,8 @@ glabel Sabre_func_1B0A8
 /* 1B1E0 */ jr     $ra
 /* 1B1E4 */ addiu  $sp, $sp, 0x28
 
-glabel Sabre_func_1B1E8
+# state 63: dodge for stick left, invulnerable
+glabel Sabre_stateDodgeLeft
 /* 1B1E8 */ lui    $gp, 0x0
 /* 1B1EC */ ori    $gp, $gp, 0x0
 /* 1B1F0 */ nop
@@ -30014,7 +30138,7 @@ glabel Sabre_func_1B1E8
 /* 1B230 */ or     $a0, $s1, $zero
 /* 1B234 */ ori    $t0, $t9, 0x800
 /* 1B238 */ sw     $t0, 0x350($t6)
-/* 1B23C */ addiu  $t1, $t1, %lo(Sabre_func_1BAC8)
+/* 1B23C */ addiu  $t1, $t1, %lo(Sabre_endDodge)
 /* 1B240 */ sw     $t1, 0x2FC($s0)
 /* 1B244 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B248 */ addiu  $a1, $zero, 0x94
@@ -30027,7 +30151,7 @@ glabel Sabre_func_1B1E8
 /* 1B264 */ lw     $at, GOT_ro($gp)
 /* 1B268 */ lw     $t9, GOT_page1($gp)
 /* 1B26C */ lwc1   $f4, %lo(ro_DC8)($at)
-/* 1B270 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 1B270 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 1B274 */ sb     $zero, 0x34A($s0)
 /* 1B278 */ jalr   $t9
 /* 1B27C */ swc1   $f4, 0x298($s0)
@@ -30139,7 +30263,8 @@ glabel Sabre_func_1B1E8
 /* 1B40C */ jr     $ra
 /* 1B410 */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_1B414
+# state 64: dodge for stick right, invulnerable
+glabel Sabre_stateDodgeRight
 /* 1B414 */ lui    $gp, 0x0
 /* 1B418 */ ori    $gp, $gp, 0x0
 /* 1B41C */ nop
@@ -30161,7 +30286,7 @@ glabel Sabre_func_1B414
 /* 1B45C */ or     $a0, $s1, $zero
 /* 1B460 */ ori    $t0, $t9, 0x800
 /* 1B464 */ sw     $t0, 0x350($t6)
-/* 1B468 */ addiu  $t1, $t1, %lo(Sabre_func_1BAC8)
+/* 1B468 */ addiu  $t1, $t1, %lo(Sabre_endDodge)
 /* 1B46C */ sw     $t1, 0x2FC($s0)
 /* 1B470 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B474 */ addiu  $a1, $zero, 0x95
@@ -30174,7 +30299,7 @@ glabel Sabre_func_1B414
 /* 1B490 */ lw     $at, GOT_ro($gp)
 /* 1B494 */ lw     $t9, GOT_page1($gp)
 /* 1B498 */ lwc1   $f4, %lo(ro_DD4)($at)
-/* 1B49C */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 1B49C */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 1B4A0 */ sb     $zero, 0x34A($s0)
 /* 1B4A4 */ jalr   $t9
 /* 1B4A8 */ swc1   $f4, 0x298($s0)
@@ -30286,7 +30411,8 @@ glabel Sabre_func_1B414
 /* 1B638 */ jr     $ra
 /* 1B63C */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_1B640
+# state 65: dodge with animation 0x96, that of the forward attack; no state leads here
+glabel Sabre_stateDodgeForward
 /* 1B640 */ lui    $gp, 0x0
 /* 1B644 */ ori    $gp, $gp, 0x0
 /* 1B648 */ nop
@@ -30315,7 +30441,7 @@ glabel Sabre_func_1B640
 /* 1B6A4 */ lw     $at, GOT_ro($gp)
 /* 1B6A8 */ lw     $t9, GOT_page1($gp)
 /* 1B6AC */ lwc1   $f4, %lo(ro_DE0)($at)
-/* 1B6B0 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 1B6B0 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 1B6B4 */ jalr   $t9
 /* 1B6B8 */ swc1   $f4, 0x298($s0)
 /* 1B6BC */ lw     $gp, 0x30($sp)
@@ -30436,7 +30562,8 @@ glabel Sabre_func_1B640
 /* 1B870 */ jr     $ra
 /* 1B874 */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_1B878
+# state 66: dodge for stick back, invulnerable
+glabel Sabre_stateDodgeBack
 /* 1B878 */ lui    $gp, 0x0
 /* 1B87C */ ori    $gp, $gp, 0x0
 /* 1B880 */ nop
@@ -30458,7 +30585,7 @@ glabel Sabre_func_1B878
 /* 1B8C0 */ or     $a0, $s1, $zero
 /* 1B8C4 */ ori    $t0, $t9, 0x800
 /* 1B8C8 */ sw     $t0, 0x350($t6)
-/* 1B8CC */ addiu  $t1, $t1, %lo(Sabre_func_1BAC8)
+/* 1B8CC */ addiu  $t1, $t1, %lo(Sabre_endDodge)
 /* 1B8D0 */ sw     $t1, 0x2FC($s0)
 /* 1B8D4 */ lw     $t9, GOT_objSetAnim($gp)
 /* 1B8D8 */ addiu  $a1, $zero, 0x97
@@ -30471,7 +30598,7 @@ glabel Sabre_func_1B878
 /* 1B8F4 */ lw     $at, GOT_ro($gp)
 /* 1B8F8 */ lw     $t9, GOT_page1($gp)
 /* 1B8FC */ lwc1   $f4, %lo(ro_DF0)($at)
-/* 1B900 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 1B900 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 1B904 */ jalr   $t9
 /* 1B908 */ swc1   $f4, 0x298($s0)
 /* 1B90C */ lw     $gp, 0x30($sp)
@@ -30592,7 +30719,8 @@ glabel Sabre_func_1B878
 /* 1BAC0 */ jr     $ra
 /* 1BAC4 */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_1BAC8
+# end function of the dodges: invulnerable flag off
+glabel Sabre_endDodge
 /* 1BAC8 */ sw     $a1, 0x4($sp)
 /* 1BACC */ lw     $v0, 0xB8($a0)
 /* 1BAD0 */ addiu  $at, $zero, -0x801
@@ -30602,7 +30730,8 @@ glabel Sabre_func_1BAC8
 /* 1BAE0 */ jr     $ra
 /* 1BAE4 */ nop
 
-glabel Sabre_func_1BAE8
+# state 67: stands turned to a target that is no enemy
+glabel Sabre_stateTargetStand
 /* 1BAE8 */ lui    $gp, 0x0
 /* 1BAEC */ ori    $gp, $gp, 0x0
 /* 1BAF0 */ nop
@@ -30632,7 +30761,7 @@ glabel Sabre_func_1BAE8
 /* 1BB4C */ lw     $a0, 0x20($sp)
 /* 1BB50 */ or     $a1, $s0, $zero
 /* 1BB54 */ lw     $t9, GOT_page1($gp)
-/* 1BB58 */ addiu  $t9, $t9, %lo(Sabre_func_A024)
+/* 1BB58 */ addiu  $t9, $t9, %lo(Sabre_stopMoving)
 /* 1BB5C */ jalr   $t9
 /* 1BB60 */ nop
 /* 1BB64 */ lw     $gp, 0x18($sp)
@@ -30682,7 +30811,8 @@ glabel Sabre_func_1BAE8
 /* 1BC0C */ jr     $ra
 /* 1BC10 */ nop
 
-glabel Sabre_func_1BC14
+# state 68: returns 0; set while the hero is hidden
+glabel Sabre_emptyStateHidden
 /* 1BC14 */ sw     $a0, 0x0($sp)
 /* 1BC18 */ sw     $a1, 0x4($sp)
 /* 1BC1C */ sw     $a2, 0x8($sp)
@@ -30690,7 +30820,8 @@ glabel Sabre_func_1BC14
 /* 1BC24 */ jr     $ra
 /* 1BC28 */ nop
 
-glabel Sabre_func_1BC2C
+# state 69: walks turned to a target that is no enemy
+glabel Sabre_stateTargetWalk
 /* 1BC2C */ lui    $gp, 0x0
 /* 1BC30 */ ori    $gp, $gp, 0x0
 /* 1BC34 */ nop
@@ -30867,7 +30998,8 @@ glabel Sabre_func_1BC2C
 /* 1BEB4 */ jr     $ra
 /* 1BEB8 */ nop
 
-glabel Sabre_func_1BEBC
+# state 70: rider animation 0x300 set by SB_Cloudrunner, buttons blocked
+glabel Sabre_stateRideCloudrunner
 /* 1BEBC */ lui    $gp, 0x0
 /* 1BEC0 */ ori    $gp, $gp, 0x0
 /* 1BEC4 */ nop
@@ -30883,7 +31015,7 @@ glabel Sabre_func_1BEBC
 /* 1BEEC */ lw     $v0, 0x64($t7)
 /* 1BEF0 */ lw     $t0, GOT_page2($gp)
 /* 1BEF4 */ lw     $t8, 0x30($v0)
-/* 1BEF8 */ addiu  $t0, $t0, %lo(Sabre_func_1BF8C)
+/* 1BEF8 */ addiu  $t0, $t0, %lo(Sabre_endRideCloudrunner)
 /* 1BEFC */ ori    $t9, $t8, 0x1000
 /* 1BF00 */ sw     $t9, 0x30($v0)
 /* 1BF04 */ sw     $t0, 0x2FC($a1)
@@ -30923,7 +31055,8 @@ glabel Sabre_func_1BEBC
 /* 1BF84 */ jr     $ra
 /* 1BF88 */ addiu  $sp, $sp, 0x20
 
-glabel Sabre_func_1BF8C
+# end function of state 70: shadow back
+glabel Sabre_endRideCloudrunner
 /* 1BF8C */ sw     $a1, 0x4($sp)
 /* 1BF90 */ lw     $v0, 0x64($a0)
 /* 1BF94 */ addiu  $at, $zero, -0x1001
@@ -30933,7 +31066,8 @@ glabel Sabre_func_1BF8C
 /* 1BFA4 */ jr     $ra
 /* 1BFA8 */ nop
 
-glabel Sabre_func_1BFAC
+# state 71: plays animation 0xE once, then state 72; only by command 6, which nothing sends
+glabel Sabre_stateAnimE
 /* 1BFAC */ lui    $gp, 0x0
 /* 1BFB0 */ ori    $gp, $gp, 0x0
 /* 1BFB4 */ nop
@@ -30969,7 +31103,8 @@ glabel Sabre_func_1BFAC
 /* 1C024 */ jr     $ra
 /* 1C028 */ addiu  $sp, $sp, 0x20
 
-glabel Sabre_func_1C02C
+# state 72: waits at least 31 frames and for the end of the animation
+glabel Sabre_stateWaitAnim
 /* 1C02C */ sw     $a0, 0x0($sp)
 /* 1C030 */ sw     $a2, 0x8($sp)
 /* 1C034 */ lb     $t6, 0x272($a1)
@@ -30993,7 +31128,8 @@ glabel Sabre_func_1C02C
 /* 1C074 */ jr     $ra
 /* 1C078 */ nop
 
-glabel Sabre_func_1C07C
+# state 73: carried up with a given speed, as by CFWindLift
+glabel Sabre_stateLifted
 /* 1C07C */ lui    $gp, 0x0
 /* 1C080 */ ori    $gp, $gp, 0x0
 /* 1C084 */ nop
@@ -31109,7 +31245,8 @@ glabel Sabre_func_1C07C
 /* 1C228 */ jr     $ra
 /* 1C22C */ addiu  $sp, $sp, 0x38
 
-glabel Sabre_func_1C230
+# state 74: drawn through the air to an object
+glabel Sabre_statePulled
 /* 1C230 */ lui    $gp, 0x0
 /* 1C234 */ ori    $gp, $gp, 0x0
 /* 1C238 */ nop
@@ -31257,7 +31394,8 @@ glabel Sabre_func_1C230
 /* 1C458 */ jr     $ra
 /* 1C45C */ addiu  $sp, $sp, 0x48
 
-glabel Sabre_func_1C460
+# state 75: short pause after a dodge, new input ends it
+glabel Sabre_stateFightPause
 /* 1C460 */ lui    $gp, 0x0
 /* 1C464 */ ori    $gp, $gp, 0x0
 /* 1C468 */ nop
@@ -31296,7 +31434,7 @@ glabel Sabre_func_1C460
 /* 1C4E8 */ lw     $t9, GOT_page2($gp)
 /* 1C4EC */ lw     $a0, 0x20($sp)
 /* 1C4F0 */ or     $a1, $s0, $zero
-/* 1C4F4 */ addiu  $t9, $t9, %lo(Sabre_func_18E10)
+/* 1C4F4 */ addiu  $t9, $t9, %lo(Sabre_checkFightButtons)
 /* 1C4F8 */ jalr   $t9
 /* 1C4FC */ lw     $a2, 0x28($sp)
 /* 1C500 */ beqz   $v0, .L1C510
@@ -31328,7 +31466,8 @@ glabel Sabre_func_1C460
 /* 1C55C */ jr     $ra
 /* 1C560 */ nop
 
-glabel Sabre_func_1C564
+# state 76: fight pose, speed 0, then fight stand
+glabel Sabre_stateFightReset
 /* 1C564 */ lui    $gp, 0x0
 /* 1C568 */ ori    $gp, $gp, 0x0
 /* 1C56C */ nop
@@ -31378,7 +31517,8 @@ glabel Sabre_func_1C564
 /* 1C618 */ jr     $ra
 /* 1C61C */ nop
 
-glabel Sabre_func_1C620
+# state 77: flies back, lands, gets up or dies
+glabel Sabre_stateThrownBack
 /* 1C620 */ lui    $gp, 0x0
 /* 1C624 */ ori    $gp, $gp, 0x0
 /* 1C628 */ nop
@@ -31583,7 +31723,7 @@ glabel Sabre_func_1C620
 /* 1C920 */ lw     $t9, GOT_page1($gp)
 /* 1C924 */ or     $a0, $s0, $zero
 /* 1C928 */ or     $a1, $zero, $zero
-/* 1C92C */ addiu  $t9, $t9, %lo(Sabre_func_9F1C)
+/* 1C92C */ addiu  $t9, $t9, %lo(Sabre_gameOver)
 /* 1C930 */ jalr   $t9
 /* 1C934 */ nop
 /* 1C938 */ lw     $gp, 0x28($sp)
@@ -31633,7 +31773,8 @@ glabel Sabre_func_1C620
 /* 1C9D0 */ jr     $ra
 /* 1C9D4 */ nop
 
-glabel Sabre_func_1C9D8
+# state 78: lies dead after being thrown back; up again when health is above 0
+glabel Sabre_stateThrownDead
 /* 1C9D8 */ lui    $gp, 0x0
 /* 1C9DC */ ori    $gp, $gp, 0x0
 /* 1C9E0 */ nop
@@ -31663,7 +31804,8 @@ glabel Sabre_func_1C9D8
 /* 1CA3C */ jr     $ra
 /* 1CA40 */ nop
 
-glabel Sabre_func_1CA44
+# state 79: usual reaction to a hit, animation 0xA2
+glabel Sabre_stateHurt
 /* 1CA44 */ lui    $gp, 0x0
 /* 1CA48 */ ori    $gp, $gp, 0x0
 /* 1CA4C */ nop
@@ -31717,7 +31859,7 @@ glabel Sabre_func_1CA44
 /* 1CB08 */ addiu  $v0, $zero, 0x35
 .L1CB0C:
 /* 1CB0C */ lw     $t9, GOT_page1($gp)
-/* 1CB10 */ addiu  $t9, $t9, %lo(Sabre_func_A018)
+/* 1CB10 */ addiu  $t9, $t9, %lo(Sabre_getDefaultState)
 /* 1CB14 */ jalr   $t9
 /* 1CB18 */ nop
 /* 1CB1C */ lw     $gp, 0x18($sp)
@@ -31730,7 +31872,8 @@ glabel Sabre_func_1CA44
 /* 1CB34 */ jr     $ra
 /* 1CB38 */ nop
 
-glabel Sabre_func_1CB3C
+# state 80: reaction to hit types 10 and 12, animation 0xA3
+glabel Sabre_stateHurtStrong
 /* 1CB3C */ lui    $gp, 0x0
 /* 1CB40 */ ori    $gp, $gp, 0x0
 /* 1CB44 */ nop
@@ -31784,7 +31927,7 @@ glabel Sabre_func_1CB3C
 /* 1CC00 */ addiu  $v0, $zero, 0x35
 .L1CC04:
 /* 1CC04 */ lw     $t9, GOT_page1($gp)
-/* 1CC08 */ addiu  $t9, $t9, %lo(Sabre_func_A018)
+/* 1CC08 */ addiu  $t9, $t9, %lo(Sabre_getDefaultState)
 /* 1CC0C */ jalr   $t9
 /* 1CC10 */ nop
 /* 1CC14 */ lw     $gp, 0x18($sp)
@@ -31797,7 +31940,8 @@ glabel Sabre_func_1CB3C
 /* 1CC2C */ jr     $ra
 /* 1CC30 */ nop
 
-glabel Sabre_func_1CC34
+# only state of the second machine: returns 0
+glabel Sabre_emptyLogicState
 /* 1CC34 */ sw     $a0, 0x0($sp)
 /* 1CC38 */ sw     $a1, 0x4($sp)
 /* 1CC3C */ sw     $a2, 0x8($sp)
@@ -31805,15 +31949,17 @@ glabel Sabre_func_1CC34
 /* 1CC44 */ jr     $ra
 /* 1CC48 */ nop
 
+# export: the thing ridden
 # export 7
-glabel Sabre_func_1CC4C
+glabel Sabre_getMount
 /* 1CC4C */ lw     $v1, 0xB8($a0)
 /* 1CC50 */ lw     $v0, 0x858($v1)
 /* 1CC54 */ jr     $ra
 /* 1CC58 */ nop
 
+# export: flag 0x200000: the hero does not read the pad
 # export 69
-glabel Sabre_func_1CC5C
+glabel Sabre_ignorePad
 /* 1CC5C */ beqz   $a1, .L1CC78
 /* 1CC60 */ lw     $v0, 0xB8($a0)
 /* 1CC64 */ lw     $t6, 0x350($v0)
@@ -31830,8 +31976,9 @@ glabel Sabre_func_1CC5C
 /* 1CC8C */ jr     $ra
 /* 1CC90 */ nop
 
+# export: no change of the carrier in this frame
 # export 68
-glabel Sabre_func_1CC94
+glabel Sabre_skipCarrierUpdate
 /* 1CC94 */ lw     $v0, 0xB8($a0)
 /* 1CC98 */ addiu  $at, $zero, -0x3
 /* 1CC9C */ lw     $t6, 0x350($v0)
@@ -31840,15 +31987,17 @@ glabel Sabre_func_1CC94
 /* 1CCA8 */ jr     $ra
 /* 1CCAC */ nop
 
+# export: game bit number of the spell in use, or -1
 # export 50
-glabel Sabre_func_1CCB0
+glabel Sabre_getSpell
 /* 1CCB0 */ lw     $v1, 0xB8($a0)
 /* 1CCB4 */ lh     $v0, 0x87C($v1)
 /* 1CCB8 */ jr     $ra
 /* 1CCBC */ nop
 
+# export: calls useSpell
 # export 51
-glabel Sabre_func_1CCC0
+glabel Sabre_setSpell
 /* 1CCC0 */ lui    $gp, 0x0
 /* 1CCC4 */ ori    $gp, $gp, 0x0
 /* 1CCC8 */ nop
@@ -31858,7 +32007,7 @@ glabel Sabre_func_1CCC0
 /* 1CCD8 */ or     $a2, $a1, $zero
 /* 1CCDC */ lw     $t9, GOT_text($gp)
 /* 1CCE0 */ lw     $a1, 0xB8($a0)
-/* 1CCE4 */ addiu  $t9, $t9, %lo(Sabre_func_6DD8)
+/* 1CCE4 */ addiu  $t9, $t9, %lo(Sabre_useSpell)
 /* 1CCE8 */ jalr   $t9
 /* 1CCEC */ nop
 /* 1CCF0 */ lw     $gp, 0x18($sp)
@@ -31867,8 +32016,9 @@ glabel Sabre_func_1CCC0
 /* 1CCFC */ jr     $ra
 /* 1CD00 */ nop
 
+# export: health, 0 to maximum
 # export 22
-glabel Sabre_func_1CD04
+glabel Sabre_setHealth
 /* 1CD04 */ bgez   $a1, .L1CD18
 /* 1CD08 */ lw     $v0, 0xB8($a0)
 /* 1CD0C */ or     $a1, $zero, $zero
@@ -31887,8 +32037,9 @@ glabel Sabre_func_1CD04
 /* 1CD34 */ jr     $ra
 /* 1CD38 */ nop
 
+# export: maximum of health, at most 80
 # export 23
-glabel Sabre_func_1CD3C
+glabel Sabre_setMaxHealth
 /* 1CD3C */ bgez   $a1, .L1CD4C
 /* 1CD40 */ lw     $v0, 0xB8($a0)
 /* 1CD44 */ b      .L1CD5C
@@ -31905,8 +32056,9 @@ glabel Sabre_func_1CD3C
 /* 1CD64 */ jr     $ra
 /* 1CD68 */ nop
 
+# export: adds to health within 0 and maximum
 # export 24
-glabel Sabre_func_1CD6C
+glabel Sabre_addHealth
 /* 1CD6C */ lw     $v0, 0xB8($a0)
 /* 1CD70 */ lw     $a2, 0x34C($v0)
 /* 1CD74 */ lb     $v1, 0x1($a2)
@@ -31927,8 +32079,9 @@ glabel Sabre_func_1CD6C
 /* 1CDA4 */ jr     $ra
 /* 1CDA8 */ nop
 
+# export: adds to the maximum of health, at most 80
 # export 25
-glabel Sabre_func_1CDAC
+glabel Sabre_addMaxHealth
 /* 1CDAC */ lw     $v0, 0xB8($a0)
 /* 1CDB0 */ lw     $a2, 0x34C($v0)
 /* 1CDB4 */ lb     $v1, 0x2($a2)
@@ -31947,24 +32100,27 @@ glabel Sabre_func_1CDAC
 /* 1CDDC */ jr     $ra
 /* 1CDE0 */ nop
 
+# export: health
 # export 26
-glabel Sabre_func_1CDE4
+glabel Sabre_getHealth
 /* 1CDE4 */ lw     $v1, 0xB8($a0)
 /* 1CDE8 */ lw     $t6, 0x34C($v1)
 /* 1CDEC */ lb     $v0, 0x1($t6)
 /* 1CDF0 */ jr     $ra
 /* 1CDF4 */ nop
 
+# export: maximum of health
 # export 27
-glabel Sabre_func_1CDF8
+glabel Sabre_getMaxHealth
 /* 1CDF8 */ lw     $v1, 0xB8($a0)
 /* 1CDFC */ lw     $t6, 0x34C($v1)
 /* 1CE00 */ lb     $v0, 0x2($t6)
 /* 1CE04 */ jr     $ra
 /* 1CE08 */ nop
 
+# export: maximum of magic, at most 100; only with a spell owned
 # export 13
-glabel Sabre_func_1CE0C
+glabel Sabre_setMaxMagic
 /* 1CE0C */ lw     $v0, 0xB8($a0)
 /* 1CE10 */ lbu    $t6, 0x8BB($v0)
 /* 1CE14 */ beqz   $t6, .L1CE40
@@ -31985,8 +32141,9 @@ glabel Sabre_func_1CE0C
 /* 1CE40 */ jr     $ra
 /* 1CE44 */ nop
 
+# export: adds to the maximum of magic, at most 100
 # export 15
-glabel Sabre_func_1CE48
+glabel Sabre_addMaxMagic
 /* 1CE48 */ lw     $v0, 0xB8($a0)
 /* 1CE4C */ lbu    $t6, 0x8BB($v0)
 /* 1CE50 */ beqz   $t6, .L1CE84
@@ -32008,8 +32165,9 @@ glabel Sabre_func_1CE48
 /* 1CE84 */ jr     $ra
 /* 1CE88 */ nop
 
+# export: maximum of magic, 0 without spells
 # export 17
-glabel Sabre_func_1CE8C
+glabel Sabre_getMaxMagic
 /* 1CE8C */ lw     $v1, 0xB8($a0)
 /* 1CE90 */ lbu    $t6, 0x8BB($v1)
 /* 1CE94 */ bnel   $t6, $zero, .L1CEA8
@@ -32022,8 +32180,9 @@ glabel Sabre_func_1CE8C
 /* 1CEAC */ jr     $ra
 /* 1CEB0 */ nop
 
+# export: magic, 0 to maximum
 # export 12
-glabel Sabre_func_1CEB4
+glabel Sabre_setMagic
 /* 1CEB4 */ lw     $v0, 0xB8($a0)
 /* 1CEB8 */ lbu    $t6, 0x8BB($v0)
 /* 1CEBC */ beqz   $t6, .L1CEF4
@@ -32046,8 +32205,9 @@ glabel Sabre_func_1CEB4
 /* 1CEF4 */ jr     $ra
 /* 1CEF8 */ nop
 
+# export: adds to magic within 0 and maximum, sound for a gain
 # export 14
-glabel Sabre_func_1CEFC
+glabel Sabre_addMagic
 /* 1CEFC */ lui    $gp, 0x0
 /* 1CF00 */ ori    $gp, $gp, 0x0
 /* 1CF04 */ nop
@@ -32095,8 +32255,9 @@ glabel Sabre_func_1CEFC
 /* 1CF9C */ jr     $ra
 /* 1CFA0 */ nop
 
+# export: magic, 0 without spells
 # export 16
-glabel Sabre_func_1CFA4
+glabel Sabre_getMagic
 /* 1CFA4 */ lw     $v1, 0xB8($a0)
 /* 1CFA8 */ lbu    $t6, 0x8BB($v1)
 /* 1CFAC */ bnel   $t6, $zero, .L1CFC0
@@ -32109,8 +32270,9 @@ glabel Sabre_func_1CFA4
 /* 1CFC4 */ jr     $ra
 /* 1CFC8 */ nop
 
+# export: kind of ground underfoot, or -1 in the air
 # export 70
-glabel Sabre_func_1CFCC
+glabel Sabre_getGroundType
 /* 1CFCC */ lw     $v1, 0xB8($a0)
 /* 1CFD0 */ addiu  $v0, $zero, -0x1
 /* 1CFD4 */ lb     $t6, 0x260($v1)
@@ -32123,8 +32285,9 @@ glabel Sabre_func_1CFCC
 /* 1CFEC */ jr     $ra
 /* 1CFF0 */ nop
 
+# export: the two aiming values as angles
 # export 62
-glabel Sabre_func_1CFF4
+glabel Sabre_getAimAngles
 /* 1CFF4 */ lui    $gp, 0x0
 /* 1CFF8 */ ori    $gp, $gp, 0x0
 /* 1CFFC */ nop
@@ -32148,8 +32311,9 @@ glabel Sabre_func_1CFF4
 /* 1D044 */ jr     $ra
 /* 1D048 */ nop
 
+# export: number of scarabs, 0 to 999
 # export 18
-glabel Sabre_func_1D04C
+glabel Sabre_setScarabs
 /* 1D04C */ bgez   $a1, .L1D05C
 /* 1D050 */ lw     $v0, 0xB8($a0)
 /* 1D054 */ b      .L1D06C
@@ -32166,8 +32330,9 @@ glabel Sabre_func_1D04C
 /* 1D074 */ jr     $ra
 /* 1D078 */ nop
 
+# export: adds scarabs up to 999 and keeps the count in game bits; D-pad up does this too
 # export 19
-glabel Sabre_func_1D07C
+glabel Sabre_addScarabs
 /* 1D07C */ lui    $gp, 0x0
 /* 1D080 */ ori    $gp, $gp, 0x0
 /* 1D084 */ nop
@@ -32218,16 +32383,18 @@ glabel Sabre_func_1D07C
 /* 1D120 */ jr     $ra
 /* 1D124 */ nop
 
+# export: number of scarabs
 # export 20
-glabel Sabre_func_1D128
+glabel Sabre_getScarabs
 /* 1D128 */ lw     $v1, 0xB8($a0)
 /* 1D12C */ lw     $t6, 0x34C($v1)
 /* 1D130 */ lhu    $v0, 0x8($t6)
 /* 1D134 */ jr     $ra
 /* 1D138 */ nop
 
+# export: the last gain, then clears it (for the HUD)
 # export 21
-glabel Sabre_func_1D13C
+glabel Sabre_takeScarabGain
 /* 1D13C */ lw     $v1, 0xB8($a0)
 /* 1D140 */ lw     $a2, 0x34C($v1)
 /* 1D144 */ lb     $v0, 0xA($a2)
@@ -32235,8 +32402,9 @@ glabel Sabre_func_1D13C
 /* 1D14C */ jr     $ra
 /* 1D150 */ nop
 
+# export: asks for the weapon, at once or with animation
 # export 28
-glabel Sabre_func_1D154
+glabel Sabre_takeOutWeapon
 /* 1D154 */ beqz   $a1, .L1D168
 /* 1D158 */ lw     $v0, 0xB8($a0)
 /* 1D15C */ addiu  $t6, $zero, 0x4
@@ -32248,8 +32416,9 @@ glabel Sabre_func_1D154
 /* 1D170 */ jr     $ra
 /* 1D174 */ nop
 
+# export: asks to put the weapon away, at once or with animation
 # export 29
-glabel Sabre_func_1D178
+glabel Sabre_putAwayWeapon
 /* 1D178 */ beqz   $a1, .L1D18C
 /* 1D17C */ lw     $v0, 0xB8($a0)
 /* 1D180 */ addiu  $t6, $zero, 0x1
@@ -32260,8 +32429,9 @@ glabel Sabre_func_1D178
 /* 1D190 */ jr     $ra
 /* 1D194 */ nop
 
+# export: true if the wish is 2, weapon out with animation
 # export 30
-glabel Sabre_func_1D198
+glabel Sabre_isTakingOutWeapon
 /* 1D198 */ lw     $v1, 0xB8($a0)
 /* 1D19C */ lbu    $v0, 0x8A9($v1)
 /* 1D1A0 */ xori   $t6, $v0, 0x2
@@ -32269,36 +32439,41 @@ glabel Sabre_func_1D198
 /* 1D1A8 */ jr     $ra
 /* 1D1AC */ nop
 
+# export: sets the wish for the weapon (0, 1 away; 2, 4 out)
 # export 31
-glabel Sabre_func_1D1B0
+glabel Sabre_setWeaponWish
 /* 1D1B0 */ lw     $v0, 0xB8($a0)
 /* 1D1B4 */ sb     $a1, 0x8A9($v0)
 /* 1D1B8 */ jr     $ra
 /* 1D1BC */ nop
 
+# export: the wish for the weapon
 # export 32
-glabel Sabre_func_1D1C0
+glabel Sabre_getWeaponWish
 /* 1D1C0 */ lw     $v1, 0xB8($a0)
 /* 1D1C4 */ lbu    $v0, 0x8A9($v1)
 /* 1D1C8 */ jr     $ra
 /* 1D1CC */ nop
 
+# export: field 0x864, which this DLL never sets
 # export 78
-glabel Sabre_func_1D1D0
+glabel Sabre_getField864
 /* 1D1D0 */ lw     $v1, 0xB8($a0)
 /* 1D1D4 */ lw     $v0, 0x864($v1)
 /* 1D1D8 */ jr     $ra
 /* 1D1DC */ nop
 
+# export: distance to the drop ahead, 100000 if none
 # export 79
-glabel Sabre_func_1D1E0
+glabel Sabre_getLedgeDistance
 /* 1D1E0 */ lw     $v0, 0xB8($a0)
 /* 1D1E4 */ lwc1   $f0, 0x7FC($v0)
 /* 1D1E8 */ jr     $ra
 /* 1D1EC */ nop
 
+# export: gives the item being collected or held, true if there is one
 # export 8
-glabel Sabre_func_1D1F0
+glabel Sabre_getHeldItem
 /* 1D1F0 */ lw     $v1, 0xB8($a0)
 /* 1D1F4 */ lw     $t6, 0x708($v1)
 /* 1D1F8 */ sw     $t6, 0x0($a1)
@@ -32308,8 +32483,9 @@ glabel Sabre_func_1D1F0
 /* 1D208 */ jr     $ra
 /* 1D20C */ nop
 
+# export: sets the item held, blocks HUD buttons and puts the weapon away
 # export 9
-glabel Sabre_func_1D210
+glabel Sabre_setHeldItem
 /* 1D210 */ lui    $gp, 0x0
 /* 1D214 */ ori    $gp, $gp, 0x0
 /* 1D218 */ nop
@@ -32342,8 +32518,9 @@ glabel Sabre_func_1D210
 /* 1D280 */ jr     $ra
 /* 1D284 */ nop
 
+# export: gives the object carried, true if there is one
 # export 10
-glabel Sabre_func_1D288
+glabel Sabre_getCarriedObject
 /* 1D288 */ lw     $v1, 0xB8($a0)
 /* 1D28C */ lw     $t6, 0x868($v1)
 /* 1D290 */ sw     $t6, 0x0($a1)
@@ -32353,8 +32530,9 @@ glabel Sabre_func_1D288
 /* 1D2A0 */ jr     $ra
 /* 1D2A4 */ nop
 
+# export: picks up the object, or lets go with 0
 # export 11
-glabel Sabre_func_1D2A8
+glabel Sabre_setCarriedObject
 /* 1D2A8 */ lui    $gp, 0x0
 /* 1D2AC */ ori    $gp, $gp, 0x0
 /* 1D2B0 */ nop
@@ -32407,8 +32585,9 @@ glabel Sabre_func_1D2A8
 /* 1D360 */ jr     $ra
 /* 1D364 */ nop
 
+# export: time factor and mode of the slow motion
 # export 36
-glabel Sabre_func_1D368
+glabel Sabre_getSlowMotion
 /* 1D368 */ lw     $v1, 0xB8($a0)
 /* 1D36C */ lwc1   $f4, 0x800($v1)
 /* 1D370 */ swc1   $f4, 0x0($a1)
@@ -32416,23 +32595,26 @@ glabel Sabre_func_1D368
 /* 1D378 */ jr     $ra
 /* 1D37C */ nop
 
+# export: mode of the slow motion, as used by the magic bridges
 # export 37
-glabel Sabre_func_1D380
+glabel Sabre_setSlowMotion
 /* 1D380 */ lw     $v0, 0xB8($a0)
 /* 1D384 */ sb     $a1, 0x8B7($v0)
 /* 1D388 */ jr     $ra
 /* 1D38C */ nop
 
+# export: tests the flags saved in bits 0x489, while one is set the body gives off particles
 # export 38
-glabel Sabre_func_1D390
+glabel Sabre_testSpiritBits
 /* 1D390 */ lw     $v1, 0xB8($a0)
 /* 1D394 */ lbu    $t6, 0x8BA($v1)
 /* 1D398 */ and    $v0, $t6, $a1
 /* 1D39C */ jr     $ra
 /* 1D3A0 */ nop
 
+# export: sets or clears these flags; shrines set them, WL_seqpoint clears them
 # export 39
-glabel Sabre_func_1D3A4
+glabel Sabre_setSpiritBits
 /* 1D3A4 */ lui    $gp, 0x0
 /* 1D3A8 */ ori    $gp, $gp, 0x0
 /* 1D3AC */ nop
@@ -32462,8 +32644,9 @@ glabel Sabre_func_1D3A4
 /* 1D404 */ jr     $ra
 /* 1D408 */ nop
 
+# export: is spell number 0-7 owned
 # export 40
-glabel Sabre_func_1D40C
+glabel Sabre_ownsSpell
 /* 1D40C */ sltiu  $at, $a1, 0x8
 /* 1D410 */ bnez   $at, .L1D420
 /* 1D414 */ lw     $v1, 0xB8($a0)
@@ -32477,8 +32660,9 @@ glabel Sabre_func_1D40C
 /* 1D430 */ jr     $ra
 /* 1D434 */ nop
 
+# export: sets whether a spell is owned, with its game bit
 # export 41
-glabel Sabre_func_1D438
+glabel Sabre_setSpellOwned
 /* 1D438 */ lui    $gp, 0x0
 /* 1D43C */ ori    $gp, $gp, 0x0
 /* 1D440 */ nop
@@ -32519,8 +32703,9 @@ glabel Sabre_func_1D438
 /* 1D4C0 */ jr     $ra
 /* 1D4C4 */ nop
 
+# export: true while the eyelids move down (blink field of the look record is 1)
 # export 44
-glabel Sabre_func_1D4C8
+glabel Sabre_isBlinking
 /* 1D4C8 */ lw     $v1, 0xB8($a0)
 /* 1D4CC */ lb     $v0, 0x372($v1)
 /* 1D4D0 */ xori   $t6, $v0, 0x1
@@ -32528,8 +32713,9 @@ glabel Sabre_func_1D4C8
 /* 1D4D8 */ jr     $ra
 /* 1D4DC */ nop
 
+# export: state 68 and not drawn, or back to stand
 # export 33
-glabel Sabre_func_1D4E0
+glabel Sabre_setHidden
 /* 1D4E0 */ lui    $gp, 0x0
 /* 1D4E4 */ ori    $gp, $gp, 0x0
 /* 1D4E8 */ nop
@@ -32575,15 +32761,17 @@ glabel Sabre_func_1D4E0
 /* 1D580 */ jr     $ra
 /* 1D584 */ nop
 
+# export: returns 1
 # export 35
-glabel Sabre_func_1D588
+glabel Sabre_returnOneExport35
 /* 1D588 */ sw     $a0, 0x0($sp)
 /* 1D58C */ addiu  $v0, $zero, 0x1
 /* 1D590 */ jr     $ra
 /* 1D594 */ nop
 
+# export: true while hidden
 # export 34
-glabel Sabre_func_1D598
+glabel Sabre_isHidden
 /* 1D598 */ lw     $v1, 0xB8($a0)
 /* 1D59C */ lw     $v0, 0x350($v1)
 /* 1D5A0 */ andi   $t6, $v0, 0x1
@@ -32591,15 +32779,17 @@ glabel Sabre_func_1D598
 /* 1D5A8 */ jr     $ra
 /* 1D5AC */ nop
 
+# export: 1 jump, 2 fall, 3 landing, else 0
 # export 42
-glabel Sabre_func_1D5B0
+glabel Sabre_getJumpPhase
 /* 1D5B0 */ lw     $v1, 0xB8($a0)
 /* 1D5B4 */ lbu    $v0, 0x8B8($v1)
 /* 1D5B8 */ jr     $ra
 /* 1D5BC */ nop
 
+# export: true in the states 32 and 33
 # export 43
-glabel Sabre_func_1D5C0
+glabel Sabre_isInWater
 /* 1D5C0 */ lw     $v1, 0xB8($a0)
 /* 1D5C4 */ lh     $a1, 0x26C($v1)
 /* 1D5C8 */ xori   $v0, $a1, 0x20
@@ -32612,8 +32802,9 @@ glabel Sabre_func_1D5C0
 /* 1D5E0 */ jr     $ra
 /* 1D5E4 */ nop
 
+# export: true while this block gets a shove, gives the side
 # export 47
-glabel Sabre_func_1D5E8
+glabel Sabre_isShoving
 /* 1D5E8 */ lw     $v1, 0xB8($a0)
 /* 1D5EC */ lb     $t6, 0x6AE($v1)
 /* 1D5F0 */ sb     $t6, 0x0($a2)
@@ -32630,8 +32821,9 @@ glabel Sabre_func_1D5E8
 /* 1D618 */ jr     $ra
 /* 1D61C */ nop
 
+# export: ground contact flag
 # export 60
-glabel Sabre_func_1D620
+glabel Sabre_isOnGround
 /* 1D620 */ lw     $v1, 0xB8($a0)
 /* 1D624 */ lb     $v0, 0x260($v1)
 /* 1D628 */ andi   $t6, $v0, 0x10
@@ -32639,8 +32831,9 @@ glabel Sabre_func_1D620
 /* 1D630 */ jr     $ra
 /* 1D634 */ nop
 
+# export: fight stance towards the nearest enemy without lock-on; used by DIM_Boss
 # export 61
-glabel Sabre_func_1D638
+glabel Sabre_setFightLock
 /* 1D638 */ beqz   $a1, .L1D650
 /* 1D63C */ lw     $v0, 0xB8($a0)
 /* 1D640 */ lw     $t6, 0x350($v0)
@@ -32655,8 +32848,9 @@ glabel Sabre_func_1D638
 /* 1D660 */ jr     $ra
 /* 1D664 */ nop
 
+# export: speed up or down for state 73
 # export 58
-glabel Sabre_func_1D668
+glabel Sabre_setLiftSpeed
 /* 1D668 */ mtc1   $a1, $f12
 /* 1D66C */ nop
 /* 1D670 */ lw     $v0, 0xB8($a0)
@@ -32664,8 +32858,9 @@ glabel Sabre_func_1D668
 /* 1D678 */ jr     $ra
 /* 1D67C */ nop
 
+# export: object that pulls the hero (state 74) with two values, or off
 # export 59
-glabel Sabre_func_1D680
+glabel Sabre_setPull
 /* 1D680 */ lui    $gp, 0x0
 /* 1D684 */ ori    $gp, $gp, 0x0
 /* 1D688 */ nop
@@ -32692,8 +32887,9 @@ glabel Sabre_func_1D680
 /* 1D6D8 */ jr     $ra
 /* 1D6DC */ nop
 
+# export: sets position and angles from outside, not drawn by the normal pass meanwhile
 # export 71
-glabel Sabre_func_1D6E0
+glabel Sabre_setPose
 /* 1D6E0 */ sw     $a3, 0xC($sp)
 /* 1D6E4 */ lw     $v0, 0xB8($a0)
 /* 1D6E8 */ addiu  $at, $zero, -0x4001
@@ -32726,37 +32922,42 @@ glabel Sabre_func_1D6E0
 /* 1D74C */ jr     $ra
 /* 1D750 */ nop
 
+# export: sets field 0x854 to 0
 # export 52
-glabel Sabre_func_1D754
+glabel Sabre_clearField854
 /* 1D754 */ lw     $v1, 0xB8($a0)
 /* 1D758 */ or     $v0, $zero, $zero
 /* 1D75C */ sw     $zero, 0x854($v1)
 /* 1D760 */ jr     $ra
 /* 1D764 */ nop
 
+# export: the target object
 # export 53
-glabel Sabre_func_1D768
+glabel Sabre_getTarget
 /* 1D768 */ lw     $v1, 0xB8($a0)
 /* 1D76C */ lw     $v0, 0x2C8($v1)
 /* 1D770 */ jr     $ra
 /* 1D774 */ nop
 
+# export: record of head and eyes
 # export 54
-glabel Sabre_func_1D778
+glabel Sabre_getLookRecord
 /* 1D778 */ lw     $v1, 0xB8($a0)
 /* 1D77C */ addiu  $v0, $v1, 0x354
 /* 1D780 */ jr     $ra
 /* 1D784 */ nop
 
+# export: forward speed
 # export 56
-glabel Sabre_func_1D788
+glabel Sabre_getForwardSpeed
 /* 1D788 */ lw     $v0, 0xB8($a0)
 /* 1D78C */ lwc1   $f0, 0x278($v0)
 /* 1D790 */ jr     $ra
 /* 1D794 */ nop
 
+# export: footstep sounds, volume and the foot positions
 # export 55
-glabel Sabre_func_1D798
+glabel Sabre_getFootsteps
 /* 1D798 */ sw     $a1, 0x4($sp)
 /* 1D79C */ lw     $v0, 0xB8($a0)
 /* 1D7A0 */ addiu  $t6, $zero, 0x7F
@@ -32769,15 +32970,17 @@ glabel Sabre_func_1D798
 /* 1D7BC */ jr     $ra
 /* 1D7C0 */ nop
 
+# export: collision record
 # export 57
-glabel Sabre_func_1D7C4
+glabel Sabre_getCollision
 /* 1D7C4 */ lw     $v1, 0xB8($a0)
 /* 1D7C8 */ addiu  $v0, $v1, 0x4
 /* 1D7CC */ jr     $ra
 /* 1D7D0 */ nop
 
+# export: particle effect to start at the joints in the next draw
 # export 72
-glabel Sabre_func_1D7D4
+glabel Sabre_setJointEffect
 /* 1D7D4 */ sw     $a1, 0x4($sp)
 /* 1D7D8 */ sll    $t6, $a1, 16
 /* 1D7DC */ sra    $a1, $t6, 16
@@ -32786,8 +32989,9 @@ glabel Sabre_func_1D7D4
 /* 1D7E8 */ jr     $ra
 /* 1D7EC */ nop
 
+# export: extra forward and side speed for the next frame
 # export 73
-glabel Sabre_func_1D7F0
+glabel Sabre_setPush
 /* 1D7F0 */ lui    $gp, 0x0
 /* 1D7F4 */ ori    $gp, $gp, 0x0
 /* 1D7F8 */ nop
@@ -32801,8 +33005,9 @@ glabel Sabre_func_1D7F0
 /* 1D818 */ jr     $ra
 /* 1D81C */ nop
 
+# export: number of the item shown to a character, or -1
 # export 74
-glabel Sabre_func_1D820
+glabel Sabre_getOfferedItem
 /* 1D820 */ lui    $gp, 0x0
 /* 1D824 */ ori    $gp, $gp, 0x0
 /* 1D828 */ nop
@@ -32820,8 +33025,9 @@ glabel Sabre_func_1D820
 /* 1D854 */ jr     $ra
 /* 1D858 */ nop
 
+# export: answer of the character: 1 taken, 2 refused
 # export 75
-glabel Sabre_func_1D85C
+glabel Sabre_answerOffer
 /* 1D85C */ lui    $gp, 0x0
 /* 1D860 */ ori    $gp, $gp, 0x0
 /* 1D864 */ nop
@@ -32832,8 +33038,9 @@ glabel Sabre_func_1D85C
 /* 1D878 */ jr     $ra
 /* 1D87C */ nop
 
+# export: aiming point on the screen while aiming
 # export 77
-glabel Sabre_func_1D880
+glabel Sabre_getAimScreenPoint
 /* 1D880 */ lw     $v1, 0xB8($a0)
 /* 1D884 */ or     $v0, $zero, $zero
 /* 1D888 */ lw     $t6, 0x350($v1)
@@ -32850,8 +33057,9 @@ glabel Sabre_func_1D880
 /* 1D8B0 */ jr     $ra
 /* 1D8B4 */ nop
 
+# export: starts the sweep effect (drawSweepVolume and its particles)
 # export 76
-glabel Sabre_func_1D8B8
+glabel Sabre_startSweep
 /* 1D8B8 */ lui    $gp, 0x0
 /* 1D8BC */ ori    $gp, $gp, 0x0
 /* 1D8C0 */ nop
@@ -32866,7 +33074,8 @@ glabel Sabre_func_1D8B8
 /* 1D8E4 */ jr     $ra
 /* 1D8E8 */ nop
 
-glabel Sabre_func_1D8EC
+# runs nine textures of the third model one after another up or down
+glabel Sabre_fadeModelTextures
 /* 1D8EC */ lui    $gp, 0x0
 /* 1D8F0 */ ori    $gp, $gp, 0x0
 /* 1D8F4 */ nop
@@ -32991,7 +33200,8 @@ glabel Sabre_func_1D8EC
 /* 1DAA8 */ jr     $ra
 /* 1DAAC */ addiu  $sp, $sp, 0x40
 
-glabel Sabre_func_1DAB0
+# creates a FireFlyLantern 15 units above; used for the items 0x13D and 0x5D6
+glabel Sabre_releaseFirefly
 /* 1DAB0 */ lui    $gp, 0x0
 /* 1DAB4 */ ori    $gp, $gp, 0x0
 /* 1DAB8 */ nop
@@ -33040,7 +33250,8 @@ glabel Sabre_func_1DAB0
 /* 1DB64 */ jr     $ra
 /* 1DB68 */ nop
 
-glabel Sabre_func_1DB6C
+# shifts the cutscene so that the hero stands in front of the character
+glabel Sabre_placeSeqBeforeObject
 /* 1DB6C */ lui    $gp, 0x0
 /* 1DB70 */ ori    $gp, $gp, 0x0
 /* 1DB74 */ nop
@@ -33098,7 +33309,8 @@ glabel Sabre_func_1DB6C
 /* 1DC40 */ jr     $ra
 /* 1DC44 */ nop
 
-glabel Sabre_func_1DC48
+# creates up to three iceblast objects
+glabel Sabre_createIceblasts
 /* 1DC48 */ lui    $gp, 0x0
 /* 1DC4C */ ori    $gp, $gp, 0x0
 /* 1DC50 */ nop
@@ -33187,7 +33399,8 @@ glabel Sabre_func_1DC48
 /* 1DD8C */ jr     $ra
 /* 1DD90 */ addiu  $sp, $sp, 0x48
 
-glabel Sabre_func_1DD94
+# creates an LFXEmitter with a light number at the hero
+glabel Sabre_createLight
 /* 1DD94 */ lui    $gp, 0x0
 /* 1DD98 */ ori    $gp, $gp, 0x0
 /* 1DD9C */ nop
@@ -33236,14 +33449,16 @@ glabel Sabre_func_1DD94
 /* 1DE48 */ jr     $ra
 /* 1DE4C */ nop
 
-glabel Sabre_func_1DE50
+# empty; called when the model-changing spell starts
+glabel Sabre_emptyFadeStart
 /* 1DE50 */ sw     $a0, 0x0($sp)
 /* 1DE54 */ sw     $a1, 0x4($sp)
 /* 1DE58 */ sw     $a2, 0x8($sp)
 /* 1DE5C */ jr     $ra
 /* 1DE60 */ nop
 
-glabel Sabre_func_1DE64
+# empty; called when that spell ends
+glabel Sabre_emptyFadeEnd
 /* 1DE64 */ sw     $a0, 0x0($sp)
 /* 1DE68 */ jr     $ra
 /* 1DE6C */ nop

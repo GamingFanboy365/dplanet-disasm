@@ -47,30 +47,30 @@ dll_gp_relocs
     .word SabreBaddie_update
     .word SabreBaddie_print
     .word SabreBaddie_free
-    .word SabreBaddie_func_5C8
-    .word SabreBaddie_func_864
-    .word SabreBaddie_func_A84
-    .word SabreBaddie_func_C10
-    .word SabreBaddie_func_D08
-    .word SabreBaddie_func_DB4
-    .word SabreBaddie_func_F38
-    .word SabreBaddie_func_10EC
-    .word SabreBaddie_func_11A4
-    .word SabreBaddie_func_1264
-    .word SabreBaddie_func_134C
-    .word SabreBaddie_func_1434
-    .word SabreBaddie_func_151C
-    .word SabreBaddie_func_1604
-    .word SabreBaddie_func_1878
-    .word SabreBaddie_func_1AEC
-    .word SabreBaddie_func_1D60
-    .word SabreBaddie_func_1E60
-    .word SabreBaddie_func_1F38
-    .word SabreBaddie_func_2028
-    .word SabreBaddie_func_209C
+    .word SabreBaddie_seqCallback
+    .word SabreBaddie_updateCommon
+    .word SabreBaddie_updateFight
+    .word SabreBaddie_lookForTarget
+    .word SabreBaddie_moveStateStand
+    .word SabreBaddie_moveStateWalk
+    .word SabreBaddie_moveStateReady
+    .word SabreBaddie_moveStateJumpForward
+    .word SabreBaddie_moveStateJumpBack
+    .word SabreBaddie_moveStateStepRight
+    .word SabreBaddie_moveStateStepLeft
+    .word SabreBaddie_moveStateTurnLeft
+    .word SabreBaddie_moveStateTurnRight
+    .word SabreBaddie_moveStateAttackA
+    .word SabreBaddie_moveStateAttackB
+    .word SabreBaddie_moveStateAttackC
+    .word SabreBaddie_moveStateHurt
+    .word SabreBaddie_moveStateDie
+    .word SabreBaddie_stateHurt
+    .word SabreBaddie_stateRetreat
+    .word SabreBaddie_stateDie
     .word SabreBaddie_func_2190
-    .word SabreBaddie_func_21F8
-    .word SabreBaddie_func_2404
+    .word SabreBaddie_stateChase
+    .word SabreBaddie_stateFight
 dll_data_relocs
 dll_got_end
 
@@ -87,8 +87,8 @@ glabel SabreBaddie_func_0
 /* 001C */ lw     $t6, GOT_text($gp)
 /* 0020 */ lw     $t7, GOT_text($gp)
 /* 0024 */ lw     $t8, GOT_text($gp)
-/* 0028 */ addiu  $t6, $t6, %lo(SabreBaddie_func_D08)
-/* 002C */ addiu  $t7, $t7, %lo(SabreBaddie_func_DB4)
+/* 0028 */ addiu  $t6, $t6, %lo(SabreBaddie_moveStateStand)
+/* 002C */ addiu  $t7, $t7, %lo(SabreBaddie_moveStateWalk)
 /* 0030 */ sw     $t6, 0x0($v0)
 /* 0034 */ sw     $t7, 0x4($v0)
 /* 0038 */ lw     $t9, GOT_text($gp)
@@ -100,16 +100,16 @@ glabel SabreBaddie_func_0
 /* 0050 */ lw     $t5, GOT_text($gp)
 /* 0054 */ lw     $t6, GOT_text($gp)
 /* 0058 */ lw     $t7, GOT_text($gp)
-/* 005C */ addiu  $t8, $t8, %lo(SabreBaddie_func_F38)
-/* 0060 */ addiu  $t9, $t9, %lo(SabreBaddie_func_10EC)
-/* 0064 */ addiu  $t0, $t0, %lo(SabreBaddie_func_11A4)
-/* 0068 */ addiu  $t1, $t1, %lo(SabreBaddie_func_1264)
-/* 006C */ addiu  $t2, $t2, %lo(SabreBaddie_func_134C)
-/* 0070 */ addiu  $t3, $t3, %lo(SabreBaddie_func_1434)
-/* 0074 */ addiu  $t4, $t4, %lo(SabreBaddie_func_151C)
-/* 0078 */ addiu  $t5, $t5, %lo(SabreBaddie_func_1604)
-/* 007C */ addiu  $t6, $t6, %lo(SabreBaddie_func_1878)
-/* 0080 */ addiu  $t7, $t7, %lo(SabreBaddie_func_1AEC)
+/* 005C */ addiu  $t8, $t8, %lo(SabreBaddie_moveStateReady)
+/* 0060 */ addiu  $t9, $t9, %lo(SabreBaddie_moveStateJumpForward)
+/* 0064 */ addiu  $t0, $t0, %lo(SabreBaddie_moveStateJumpBack)
+/* 0068 */ addiu  $t1, $t1, %lo(SabreBaddie_moveStateStepRight)
+/* 006C */ addiu  $t2, $t2, %lo(SabreBaddie_moveStateStepLeft)
+/* 0070 */ addiu  $t3, $t3, %lo(SabreBaddie_moveStateTurnLeft)
+/* 0074 */ addiu  $t4, $t4, %lo(SabreBaddie_moveStateTurnRight)
+/* 0078 */ addiu  $t5, $t5, %lo(SabreBaddie_moveStateAttackA)
+/* 007C */ addiu  $t6, $t6, %lo(SabreBaddie_moveStateAttackB)
+/* 0080 */ addiu  $t7, $t7, %lo(SabreBaddie_moveStateAttackC)
 /* 0084 */ sw     $t8, 0x8($v0)
 /* 0088 */ sw     $t9, 0xC($v0)
 /* 008C */ sw     $t0, 0x10($v0)
@@ -130,16 +130,16 @@ glabel SabreBaddie_func_0
 /* 00C8 */ lw     $t5, GOT_text($gp)
 /* 00CC */ lw     $t6, GOT_text($gp)
 /* 00D0 */ lw     $t7, GOT_text($gp)
-/* 00D4 */ addiu  $t8, $t8, %lo(SabreBaddie_func_1D60)
-/* 00D8 */ addiu  $t9, $t9, %lo(SabreBaddie_func_1E60)
-/* 00DC */ addiu  $t0, $t0, %lo(SabreBaddie_func_1F20)
-/* 00E0 */ addiu  $t1, $t1, %lo(SabreBaddie_func_1F38)
-/* 00E4 */ addiu  $t2, $t2, %lo(SabreBaddie_func_2010)
-/* 00E8 */ addiu  $t3, $t3, %lo(SabreBaddie_func_2028)
-/* 00EC */ addiu  $t4, $t4, %lo(SabreBaddie_func_209C)
+/* 00D4 */ addiu  $t8, $t8, %lo(SabreBaddie_moveStateHurt)
+/* 00D8 */ addiu  $t9, $t9, %lo(SabreBaddie_moveStateDie)
+/* 00DC */ addiu  $t0, $t0, %lo(SabreBaddie_stateStart)
+/* 00E0 */ addiu  $t1, $t1, %lo(SabreBaddie_stateHurt)
+/* 00E4 */ addiu  $t2, $t2, %lo(SabreBaddie_stateBeaten)
+/* 00E8 */ addiu  $t3, $t3, %lo(SabreBaddie_stateRetreat)
+/* 00EC */ addiu  $t4, $t4, %lo(SabreBaddie_stateDie)
 /* 00F0 */ addiu  $t5, $t5, %lo(SabreBaddie_func_2190)
-/* 00F4 */ addiu  $t6, $t6, %lo(SabreBaddie_func_21F8)
-/* 00F8 */ addiu  $t7, $t7, %lo(SabreBaddie_func_2404)
+/* 00F4 */ addiu  $t6, $t6, %lo(SabreBaddie_stateChase)
+/* 00F8 */ addiu  $t7, $t7, %lo(SabreBaddie_stateFight)
 /* 00FC */ sw     $t8, 0x30($v0)
 /* 0100 */ sw     $t9, 0x34($v0)
 /* 0104 */ sw     $t0, 0x0($v1)
@@ -221,7 +221,7 @@ glabel SabreBaddie_setup
 /* 0210 */ lw     $t4, GOT_text($gp)
 /* 0214 */ lw     $t5, GOT_gDLL_objfsa($gp)
 /* 0218 */ or     $a2, $zero, $zero
-/* 021C */ addiu  $t4, $t4, %lo(SabreBaddie_func_5C8)
+/* 021C */ addiu  $t4, $t4, %lo(SabreBaddie_seqCallback)
 /* 0220 */ sw     $t4, 0xBC($s1)
 /* 0224 */ lw     $t5, 0x0($t5)
 /* 0228 */ lw     $t6, 0x0($t5)
@@ -337,7 +337,7 @@ glabel SabreBaddie_control
 /* 03C8 */ lw     $t9, GOT_text($gp)
 /* 03CC */ or     $a0, $s1, $zero
 /* 03D0 */ or     $a1, $s0, $zero
-/* 03D4 */ addiu  $t9, $t9, %lo(SabreBaddie_func_864)
+/* 03D4 */ addiu  $t9, $t9, %lo(SabreBaddie_updateCommon)
 /* 03D8 */ jalr   $t9
 /* 03DC */ or     $a2, $s0, $zero
 /* 03E0 */ lw     $t2, 0x2C8($s0)
@@ -352,7 +352,7 @@ glabel SabreBaddie_control
 /* 0400 */ lw     $t9, GOT_text($gp)
 /* 0404 */ or     $a1, $zero, $zero
 /* 0408 */ or     $a2, $s0, $zero
-/* 040C */ addiu  $t9, $t9, %lo(SabreBaddie_func_A84)
+/* 040C */ addiu  $t9, $t9, %lo(SabreBaddie_updateFight)
 /* 0410 */ jalr   $t9
 /* 0414 */ or     $a3, $s0, $zero
 /* 0418 */ b      .L43C
@@ -361,7 +361,7 @@ glabel SabreBaddie_control
 /* 0420 */ lw     $t9, GOT_text($gp)
 /* 0424 */ or     $a0, $s1, $zero
 /* 0428 */ or     $a1, $s0, $zero
-/* 042C */ addiu  $t9, $t9, %lo(SabreBaddie_func_C10)
+/* 042C */ addiu  $t9, $t9, %lo(SabreBaddie_lookForTarget)
 /* 0430 */ jalr   $t9
 /* 0434 */ or     $a2, $s0, $zero
 /* 0438 */ lw     $gp, 0x38($sp)
@@ -484,7 +484,8 @@ glabel SabreBaddie_getStateSize
 /* 05C0 */ jr     $ra
 /* 05C4 */ nop
 
-glabel SabreBaddie_func_5C8
+# at 0xBC of the object: runs in sequences, fights or walks to its place
+glabel SabreBaddie_seqCallback
 /* 05C8 */ lui    $gp, 0x0
 /* 05CC */ ori    $gp, $gp, 0x0
 /* 05D0 */ nop
@@ -527,7 +528,7 @@ glabel SabreBaddie_func_5C8
 /* 065C */ lw     $t9, GOT_text($gp)
 /* 0660 */ or     $a0, $s1, $zero
 /* 0664 */ or     $a1, $s0, $zero
-/* 0668 */ addiu  $t9, $t9, %lo(SabreBaddie_func_864)
+/* 0668 */ addiu  $t9, $t9, %lo(SabreBaddie_updateCommon)
 /* 066C */ jalr   $t9
 /* 0670 */ or     $a2, $s0, $zero
 /* 0674 */ lh     $a0, 0x3A0($s0)
@@ -566,7 +567,7 @@ glabel SabreBaddie_func_5C8
 /* 06F0 */ lw     $t9, GOT_text($gp)
 /* 06F4 */ sh     $zero, 0x7A($a1)
 /* 06F8 */ or     $a0, $s1, $zero
-/* 06FC */ addiu  $t9, $t9, %lo(SabreBaddie_func_A84)
+/* 06FC */ addiu  $t9, $t9, %lo(SabreBaddie_updateFight)
 /* 0700 */ or     $a2, $s0, $zero
 /* 0704 */ jalr   $t9
 /* 0708 */ or     $a3, $s0, $zero
@@ -637,7 +638,7 @@ glabel SabreBaddie_func_5C8
 /* 07FC */ or     $a1, $s0, $zero
 /* 0800 */ sh     $t7, 0x7A($v0)
 /* 0804 */ lh     $t8, 0x7A($v0)
-/* 0808 */ addiu  $t9, $t9, %lo(SabreBaddie_func_C10)
+/* 0808 */ addiu  $t9, $t9, %lo(SabreBaddie_lookForTarget)
 /* 080C */ or     $a2, $s0, $zero
 /* 0810 */ andi   $t0, $t8, 0xFFBF
 /* 0814 */ jalr   $t9
@@ -665,7 +666,8 @@ glabel SabreBaddie_func_5C8
 /* 085C */ jr     $ra
 /* 0860 */ addiu  $sp, $sp, 0x38
 
-glabel SabreBaddie_func_864
+# every frame: distance, blinking, music, held sword, messages, hits
+glabel SabreBaddie_updateCommon
 /* 0864 */ lui    $gp, 0x0
 /* 0868 */ ori    $gp, $gp, 0x0
 /* 086C */ nop
@@ -807,7 +809,8 @@ glabel SabreBaddie_func_864
 /* 0A7C */ jr     $ra
 /* 0A80 */ addiu  $sp, $sp, 0x58
 
-glabel SabreBaddie_func_A84
+# with a target: drops it if lost, runs the state machines
+glabel SabreBaddie_updateFight
 /* 0A84 */ lui    $gp, 0x0
 /* 0A88 */ ori    $gp, $gp, 0x0
 /* 0A8C */ nop
@@ -910,7 +913,8 @@ glabel SabreBaddie_func_A84
 /* 0C08 */ jr     $ra
 /* 0C0C */ addiu  $sp, $sp, 0x38
 
-glabel SabreBaddie_func_C10
+# without a target: takes one in range and starts the fight, unless flag 2 is set
+glabel SabreBaddie_lookForTarget
 /* 0C10 */ lui    $gp, 0x0
 /* 0C14 */ ori    $gp, $gp, 0x0
 /* 0C18 */ nop
@@ -977,7 +981,8 @@ glabel SabreBaddie_func_C10
 /* 0D00 */ jr     $ra
 /* 0D04 */ nop
 
-glabel SabreBaddie_func_D08
+# move state 0: animation 0x89, turns to the enemy
+glabel SabreBaddie_moveStateStand
 /* 0D08 */ lui    $gp, 0x0
 /* 0D0C */ ori    $gp, $gp, 0x0
 /* 0D10 */ nop
@@ -1023,7 +1028,8 @@ glabel SabreBaddie_func_D08
 /* 0DAC */ jr     $ra
 /* 0DB0 */ addiu  $sp, $sp, 0x20
 
-glabel SabreBaddie_func_DB4
+# move state 1: turn and speed from the stick, three animations by speed
+glabel SabreBaddie_moveStateWalk
 /* 0DB4 */ lui    $gp, 0x0
 /* 0DB8 */ ori    $gp, $gp, 0x0
 /* 0DBC */ nop
@@ -1132,7 +1138,8 @@ glabel SabreBaddie_func_DB4
 /* 0F30 */ jr     $ra
 /* 0F34 */ nop
 
-glabel SabreBaddie_func_F38
+# move state 2: ready stance towards the enemy, ends at once when he is within 26
+glabel SabreBaddie_moveStateReady
 /* 0F38 */ lui    $gp, 0x0
 /* 0F3C */ ori    $gp, $gp, 0x0
 /* 0F40 */ nop
@@ -1245,7 +1252,8 @@ glabel SabreBaddie_func_F38
 /* 10E4 */ jr     $ra
 /* 10E8 */ addiu  $sp, $sp, 0x40
 
-glabel SabreBaddie_func_10EC
+# move state 3: animation 0x90 with speed 1
+glabel SabreBaddie_moveStateJumpForward
 /* 10EC */ lui    $gp, 0x0
 /* 10F0 */ ori    $gp, $gp, 0x0
 /* 10F4 */ nop
@@ -1294,7 +1302,8 @@ glabel SabreBaddie_func_10EC
 /* 119C */ jr     $ra
 /* 11A0 */ nop
 
-glabel SabreBaddie_func_11A4
+# move state 4: animation 0x91 with speed -1
+glabel SabreBaddie_moveStateJumpBack
 /* 11A4 */ lui    $gp, 0x0
 /* 11A8 */ ori    $gp, $gp, 0x0
 /* 11AC */ nop
@@ -1345,7 +1354,8 @@ glabel SabreBaddie_func_11A4
 /* 125C */ jr     $ra
 /* 1260 */ nop
 
-glabel SabreBaddie_func_1264
+# move state 5: sideways, chosen when the side at angle -90 is free
+glabel SabreBaddie_moveStateStepRight
 /* 1264 */ lui    $gp, 0x0
 /* 1268 */ ori    $gp, $gp, 0x0
 /* 126C */ nop
@@ -1406,7 +1416,8 @@ glabel SabreBaddie_func_1264
 /* 1344 */ jr     $ra
 /* 1348 */ nop
 
-glabel SabreBaddie_func_134C
+# move state 6: sideways, chosen when the side at angle +90 is free
+glabel SabreBaddie_moveStateStepLeft
 /* 134C */ lui    $gp, 0x0
 /* 1350 */ ori    $gp, $gp, 0x0
 /* 1354 */ nop
@@ -1467,7 +1478,8 @@ glabel SabreBaddie_func_134C
 /* 142C */ jr     $ra
 /* 1430 */ nop
 
-glabel SabreBaddie_func_1434
+# move state 7: turns to the enemy who is on the side of angle +
+glabel SabreBaddie_moveStateTurnLeft
 /* 1434 */ lui    $gp, 0x0
 /* 1438 */ ori    $gp, $gp, 0x0
 /* 143C */ nop
@@ -1528,7 +1540,8 @@ glabel SabreBaddie_func_1434
 /* 1514 */ jr     $ra
 /* 1518 */ nop
 
-glabel SabreBaddie_func_151C
+# move state 8: turns to the enemy who is on the side of angle -
+glabel SabreBaddie_moveStateTurnRight
 /* 151C */ lui    $gp, 0x0
 /* 1520 */ ori    $gp, $gp, 0x0
 /* 1524 */ nop
@@ -1589,7 +1602,8 @@ glabel SabreBaddie_func_151C
 /* 15FC */ jr     $ra
 /* 1600 */ nop
 
-glabel SabreBaddie_func_1604
+# move state 9: attack kind 11, animation 0x9E, two sounds at times from a table
+glabel SabreBaddie_moveStateAttackA
 /* 1604 */ lui    $gp, 0x0
 /* 1608 */ ori    $gp, $gp, 0x0
 /* 160C */ nop
@@ -1754,7 +1768,8 @@ glabel SabreBaddie_func_1604
 /* 1870 */ jr     $ra
 /* 1874 */ addiu  $sp, $sp, 0x40
 
-glabel SabreBaddie_func_1878
+# move state 10: attack kind 11, animation 0x9A, two sounds at times from a table
+glabel SabreBaddie_moveStateAttackB
 /* 1878 */ lui    $gp, 0x0
 /* 187C */ ori    $gp, $gp, 0x0
 /* 1880 */ nop
@@ -1919,7 +1934,8 @@ glabel SabreBaddie_func_1878
 /* 1AE4 */ jr     $ra
 /* 1AE8 */ addiu  $sp, $sp, 0x40
 
-glabel SabreBaddie_func_1AEC
+# move state 11: attack kind 11, animation 0x9B, two sounds at times from a table
+glabel SabreBaddie_moveStateAttackC
 /* 1AEC */ lui    $gp, 0x0
 /* 1AF0 */ ori    $gp, $gp, 0x0
 /* 1AF4 */ nop
@@ -2084,7 +2100,8 @@ glabel SabreBaddie_func_1AEC
 /* 1D58 */ jr     $ra
 /* 1D5C */ addiu  $sp, $sp, 0x40
 
-glabel SabreBaddie_func_1D60
+# move state 12: animation 0xA2 with sound 0x66B
+glabel SabreBaddie_moveStateHurt
 /* 1D60 */ lui    $gp, 0x0
 /* 1D64 */ ori    $gp, $gp, 0x0
 /* 1D68 */ nop
@@ -2152,7 +2169,8 @@ glabel SabreBaddie_func_1D60
 /* 1E58 */ jr     $ra
 /* 1E5C */ nop
 
-glabel SabreBaddie_func_1E60
+# move state 13: animation 0x8B, sets its game bits
+glabel SabreBaddie_moveStateDie
 /* 1E60 */ lui    $gp, 0x0
 /* 1E64 */ ori    $gp, $gp, 0x0
 /* 1E68 */ nop
@@ -2203,7 +2221,8 @@ glabel SabreBaddie_func_1E60
 /* 1F18 */ jr     $ra
 /* 1F1C */ nop
 
-glabel SabreBaddie_func_1F20
+# state 0: goes to state 6 at once
+glabel SabreBaddie_stateStart
 /* 1F20 */ sw     $a0, 0x0($sp)
 /* 1F24 */ sw     $a1, 0x4($sp)
 /* 1F28 */ sw     $a2, 0x8($sp)
@@ -2211,7 +2230,8 @@ glabel SabreBaddie_func_1F20
 /* 1F30 */ jr     $ra
 /* 1F34 */ nop
 
-glabel SabreBaddie_func_1F38
+# state 1: life under 5: bit 0x391, life 1, state 2; else retreat 3 or fight 7
+glabel SabreBaddie_stateHurt
 /* 1F38 */ lui    $gp, 0x0
 /* 1F3C */ ori    $gp, $gp, 0x0
 /* 1F40 */ nop
@@ -2271,7 +2291,8 @@ glabel SabreBaddie_func_1F38
 /* 2008 */ jr     $ra
 /* 200C */ nop
 
-glabel SabreBaddie_func_2010
+# state 2: does nothing; entered when its life fell below 5
+glabel SabreBaddie_stateBeaten
 /* 2010 */ sw     $a0, 0x0($sp)
 /* 2014 */ sw     $a1, 0x4($sp)
 /* 2018 */ sw     $a2, 0x8($sp)
@@ -2279,7 +2300,8 @@ glabel SabreBaddie_func_2010
 /* 2020 */ jr     $ra
 /* 2024 */ nop
 
-glabel SabreBaddie_func_2028
+# state 3: jumps back, then fight state 7
+glabel SabreBaddie_stateRetreat
 /* 2028 */ lui    $gp, 0x0
 /* 202C */ ori    $gp, $gp, 0x0
 /* 2030 */ nop
@@ -2313,7 +2335,8 @@ glabel SabreBaddie_func_2028
 /* 2094 */ jr     $ra
 /* 2098 */ nop
 
-glabel SabreBaddie_func_209C
+# state 4: runs move state 13; when nearly invisible tells the player, then state 5
+glabel SabreBaddie_stateDie
 /* 209C */ lui    $gp, 0x0
 /* 20A0 */ ori    $gp, $gp, 0x0
 /* 20A4 */ nop
@@ -2408,7 +2431,8 @@ glabel SabreBaddie_func_2190
 /* 21F0 */ jr     $ra
 /* 21F4 */ nop
 
-glabel SabreBaddie_func_21F8
+# state 6: follows the enemy by a voxel path; in range fight state 7
+glabel SabreBaddie_stateChase
 /* 21F8 */ lui    $gp, 0x0
 /* 21FC */ ori    $gp, $gp, 0x0
 /* 2200 */ nop
@@ -2547,7 +2571,8 @@ glabel SabreBaddie_func_21F8
 /* 23FC */ jr     $ra
 /* 2400 */ addiu  $sp, $sp, 0x40
 
-glabel SabreBaddie_func_2404
+# state 7: picks steps, jumps, turns and three attacks by angle, distance and free sides
+glabel SabreBaddie_stateFight
 /* 2404 */ lui    $gp, 0x0
 /* 2408 */ ori    $gp, $gp, 0x0
 /* 240C */ nop

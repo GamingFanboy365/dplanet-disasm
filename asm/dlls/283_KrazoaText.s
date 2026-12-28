@@ -12,7 +12,7 @@ dll_export KrazoaText_print  # 3
 dll_export KrazoaText_free  # 4
 dll_export KrazoaText_getModelFlags  # 5
 dll_export KrazoaText_getStateSize  # 6
-dll_export KrazoaText_func_438  # 7
+dll_export KrazoaText_draw  # 7
 dll_header_end
 
 dll_got
@@ -33,9 +33,9 @@ dll_gp_relocs
     .word KrazoaText_control
     .word KrazoaText_print
     .word KrazoaText_free
-    .word KrazoaText_func_438
-    .word KrazoaText_func_564
-    .word KrazoaText_func_61C
+    .word KrazoaText_draw
+    .word KrazoaText_loadLetters
+    .word KrazoaText_freeLetters
 dll_data_relocs
 dll_got_end
 
@@ -70,7 +70,7 @@ glabel KrazoaText_setup
 /* 0050 */ lw     $a0, 0x20($sp)
 /* 0054 */ lw     $t9, GOT_text($gp)
 /* 0058 */ lw     $a1, 0xB8($a0)
-/* 005C */ addiu  $t9, $t9, %lo(KrazoaText_func_61C)
+/* 005C */ addiu  $t9, $t9, %lo(KrazoaText_freeLetters)
 /* 0060 */ jalr   $t9
 /* 0064 */ nop
 /* 0068 */ lw     $a0, 0x20($sp)
@@ -222,7 +222,7 @@ glabel KrazoaText_control
 /* 0284 */ lw     $t9, GOT_text($gp)
 /* 0288 */ or     $a0, $s0, $zero
 /* 028C */ or     $a1, $s1, $zero
-/* 0290 */ addiu  $t9, $t9, %lo(KrazoaText_func_564)
+/* 0290 */ addiu  $t9, $t9, %lo(KrazoaText_loadLetters)
 /* 0294 */ jalr   $t9
 /* 0298 */ nop
 /* 029C */ b      .L2C0
@@ -231,7 +231,7 @@ glabel KrazoaText_control
 /* 02A4 */ lw     $t9, GOT_text($gp)
 /* 02A8 */ or     $a0, $s0, $zero
 /* 02AC */ or     $a1, $s1, $zero
-/* 02B0 */ addiu  $t9, $t9, %lo(KrazoaText_func_61C)
+/* 02B0 */ addiu  $t9, $t9, %lo(KrazoaText_freeLetters)
 /* 02B4 */ jalr   $t9
 /* 02B8 */ nop
 /* 02BC */ lw     $gp, 0x30($sp)
@@ -314,7 +314,7 @@ glabel KrazoaText_free
 /* 03BC */ sw     $a1, 0x2C($sp)
 /* 03C0 */ lw     $t9, GOT_text($gp)
 /* 03C4 */ lw     $a1, 0xB8($a0)
-/* 03C8 */ addiu  $t9, $t9, %lo(KrazoaText_func_61C)
+/* 03C8 */ addiu  $t9, $t9, %lo(KrazoaText_freeLetters)
 /* 03CC */ jalr   $t9
 /* 03D0 */ sw     $a1, 0x24($sp)
 /* 03D4 */ lw     $a1, 0x24($sp)
@@ -350,8 +350,9 @@ glabel KrazoaText_getStateSize
 /* 0430 */ jr     $ra
 /* 0434 */ nop
 
+# draws the word centred, 18 pixels per letter
 # export 7
-glabel KrazoaText_func_438
+glabel KrazoaText_draw
 /* 0438 */ lui    $gp, 0x0
 /* 043C */ ori    $gp, $gp, 0x0
 /* 0440 */ nop
@@ -434,7 +435,8 @@ glabel KrazoaText_func_438
 /* 055C */ jr     $ra
 /* 0560 */ addiu  $sp, $sp, 0x40
 
-glabel KrazoaText_func_564
+# loads a texture for each letter A to Z of the word
+glabel KrazoaText_loadLetters
 /* 0564 */ lui    $gp, 0x0
 /* 0568 */ ori    $gp, $gp, 0x0
 /* 056C */ nop
@@ -487,7 +489,8 @@ glabel KrazoaText_func_564
 /* 0614 */ jr     $ra
 /* 0618 */ addiu  $sp, $sp, 0x28
 
-glabel KrazoaText_func_61C
+# frees the letter textures
+glabel KrazoaText_freeLetters
 /* 061C */ lui    $gp, 0x0
 /* 0620 */ ori    $gp, $gp, 0x0
 /* 0624 */ nop

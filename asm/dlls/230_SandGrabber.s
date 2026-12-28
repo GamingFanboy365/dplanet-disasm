@@ -44,14 +44,14 @@ got_import D_8008C950, 0x74
 dll_gp_relocs
     .word SandGrabber_ctor
     .word SandGrabber_setup
-    .word SandGrabber_func_1BC
+    .word SandGrabber_touchPlayer
     .word SandGrabber_control
     .word SandGrabber_print
     .word SandGrabber_free
-    .word SandGrabber_func_A1C
-    .word SandGrabber_func_BFC
-    .word SandGrabber_func_E70
-    .word SandGrabber_func_FB0
+    .word SandGrabber_moveStateHide
+    .word SandGrabber_moveStateGrab
+    .word SandGrabber_moveStateDie
+    .word SandGrabber_moveStateFadeOut
 dll_data_relocs
 dll_got_end
 
@@ -70,15 +70,15 @@ glabel SandGrabber_ctor
 /* 0024 */ lw     $t9, GOT_text($gp)
 /* 0028 */ lw     $t0, GOT_text($gp)
 /* 002C */ lw     $at, GOT_bss($gp)
-/* 0030 */ addiu  $t6, $t6, %lo(SandGrabber_func_A1C)
-/* 0034 */ addiu  $t7, $t7, %lo(SandGrabber_func_BFC)
-/* 0038 */ addiu  $t8, $t8, %lo(SandGrabber_func_E70)
-/* 003C */ addiu  $t9, $t9, %lo(SandGrabber_func_FB0)
+/* 0030 */ addiu  $t6, $t6, %lo(SandGrabber_moveStateHide)
+/* 0034 */ addiu  $t7, $t7, %lo(SandGrabber_moveStateGrab)
+/* 0038 */ addiu  $t8, $t8, %lo(SandGrabber_moveStateDie)
+/* 003C */ addiu  $t9, $t9, %lo(SandGrabber_moveStateFadeOut)
 /* 0040 */ sw     $t6, 0x0($v0)
 /* 0044 */ sw     $t7, 0x4($v0)
 /* 0048 */ sw     $t8, 0x8($v0)
 /* 004C */ sw     $t9, 0xC($v0)
-/* 0050 */ addiu  $t0, $t0, %lo(SandGrabber_func_10F4)
+/* 0050 */ addiu  $t0, $t0, %lo(SandGrabber_emptyState)
 /* 0054 */ sw     $t0, %lo(bss_10)($at)
 /* 0058 */ jr     $ra
 /* 005C */ nop
@@ -177,7 +177,8 @@ glabel SandGrabber_setup
 /* 01B4 */ jr     $ra
 /* 01B8 */ addiu  $sp, $sp, 0x38
 
-glabel SandGrabber_func_1BC
+# contact callback for the player: message 0x60004 (damage 1) and a sound
+glabel SandGrabber_touchPlayer
 /* 01BC */ lui    $gp, 0x0
 /* 01C0 */ ori    $gp, $gp, 0x0
 /* 01C4 */ nop
@@ -292,7 +293,7 @@ glabel SandGrabber_control
 /* 0368 */ lw     $t9, GOT_objAddContactCallback($gp)
 /* 036C */ lw     $a2, GOT_text($gp)
 /* 0370 */ jalr   $t9
-/* 0374 */ addiu  $a2, $a2, %lo(SandGrabber_func_1BC)
+/* 0374 */ addiu  $a2, $a2, %lo(SandGrabber_touchPlayer)
 /* 0378 */ beqz   $v0, .L390
 /* 037C */ lw     $gp, 0x40($sp)
 /* 0380 */ lw     $v0, 0xA0($sp)
@@ -752,7 +753,8 @@ glabel SandGrabber_getStateSize
 /* 0A14 */ jr     $ra
 /* 0A18 */ nop
 
-glabel SandGrabber_func_A1C
+# move state 0: undrawn; turns to the nearest object in range and grabs for it (state 1)
+glabel SandGrabber_moveStateHide
 /* 0A1C */ lui    $gp, 0x0
 /* 0A20 */ ori    $gp, $gp, 0x0
 /* 0A24 */ nop
@@ -879,7 +881,8 @@ glabel SandGrabber_func_A1C
 /* 0BF4 */ jr     $ra
 /* 0BF8 */ addiu  $sp, $sp, 0x38
 
-glabel SandGrabber_func_BFC
+# move state 1: animation 2 or 3 by distance with attack; calls export 23 of a caught helper
+glabel SandGrabber_moveStateGrab
 /* 0BFC */ lui    $gp, 0x0
 /* 0C00 */ ori    $gp, $gp, 0x0
 /* 0C04 */ nop
@@ -1043,7 +1046,8 @@ glabel SandGrabber_func_BFC
 /* 0E68 */ jr     $ra
 /* 0E6C */ addiu  $sp, $sp, 0x40
 
-glabel SandGrabber_func_E70
+# move state 2: animation 1 with sound, then move state 3
+glabel SandGrabber_moveStateDie
 /* 0E70 */ lui    $gp, 0x0
 /* 0E74 */ ori    $gp, $gp, 0x0
 /* 0E78 */ nop
@@ -1127,7 +1131,8 @@ glabel SandGrabber_func_E70
 /* 0FA8 */ jr     $ra
 /* 0FAC */ addiu  $sp, $sp, 0x38
 
-glabel SandGrabber_func_FB0
+# move state 3: tells all others, drops the item, particles, fades and deletes itself
+glabel SandGrabber_moveStateFadeOut
 /* 0FB0 */ lui    $gp, 0x0
 /* 0FB4 */ ori    $gp, $gp, 0x0
 /* 0FB8 */ nop
@@ -1214,7 +1219,8 @@ glabel SandGrabber_func_FB0
 /* 10EC */ jr     $ra
 /* 10F0 */ nop
 
-glabel SandGrabber_func_10F4
+# returns 0; stands as a state in the logic table
+glabel SandGrabber_emptyState
 /* 10F4 */ sw     $a0, 0x0($sp)
 /* 10F8 */ sw     $a1, 0x4($sp)
 /* 10FC */ sw     $a2, 0x8($sp)

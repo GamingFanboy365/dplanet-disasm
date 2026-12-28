@@ -12,10 +12,10 @@ dll_export DIMPushBlock_print  # 3
 dll_export DIMPushBlock_free  # 4
 dll_export DIMPushBlock_getModelFlags  # 5
 dll_export DIMPushBlock_getStateSize  # 6
-dll_export DIMPushBlock_func_1190  # 7
-dll_export DIMPushBlock_func_176C  # 8
-dll_export DIMPushBlock_func_1814  # 9
-dll_export DIMPushBlock_func_1834  # 10
+dll_export DIMPushBlock_push  # 7
+dll_export DIMPushBlock_isInReach  # 8
+dll_export DIMPushBlock_setFlagBit  # 9
+dll_export DIMPushBlock_isAtWall  # 10
 dll_header_end
 
 dll_got
@@ -62,17 +62,17 @@ dll_gp_relocs
     .word DIMPushBlock_update
     .word DIMPushBlock_print
     .word DIMPushBlock_free
-    .word DIMPushBlock_func_1190
-    .word DIMPushBlock_func_176C
-    .word DIMPushBlock_func_184C
-    .word DIMPushBlock_func_18C8
-    .word DIMPushBlock_func_1A24
-    .word DIMPushBlock_func_1D18
-    .word DIMPushBlock_func_2020
-    .word DIMPushBlock_func_20A0
-    .word DIMPushBlock_func_225C
-    .word DIMPushBlock_func_27C8
-    .word DIMPushBlock_func_2A74
+    .word DIMPushBlock_push
+    .word DIMPushBlock_isInReach
+    .word DIMPushBlock_getAnimStep
+    .word DIMPushBlock_handleMessages
+    .word DIMPushBlock_seqCallback
+    .word DIMPushBlock_collideCorners
+    .word DIMPushBlock_makeMatrix
+    .word DIMPushBlock_initShrineColumn
+    .word DIMPushBlock_updateShrineColumn
+    .word DIMPushBlock_updateSlidingBlock
+    .word DIMPushBlock_checkSplash
 dll_data_relocs
 dll_got_end
 
@@ -126,7 +126,7 @@ glabel DIMPushBlock_setup
 /* 009C */ lw     $t9, GOT_text($gp)
 /* 00A0 */ lw     $v1, 0x6C($sp)
 /* 00A4 */ sll    $t7, $t6, 2
-/* 00A8 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_1A24)
+/* 00A8 */ addiu  $t9, $t9, %lo(DIMPushBlock_seqCallback)
 /* 00AC */ sw     $t9, 0xBC($s5)
 /* 00B0 */ addu   $t8, $t5, $t7
 /* 00B4 */ lw     $v0, 0x0($t8)
@@ -430,7 +430,7 @@ glabel DIMPushBlock_setup
 /* 0504 */ lw     $t9, GOT_text($gp)
 /* 0508 */ or     $a0, $s5, $zero
 /* 050C */ or     $a1, $s1, $zero
-/* 0510 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_20A0)
+/* 0510 */ addiu  $t9, $t9, %lo(DIMPushBlock_initShrineColumn)
 /* 0514 */ jalr   $t9
 /* 0518 */ nop
 /* 051C */ b      .L570
@@ -439,7 +439,7 @@ glabel DIMPushBlock_setup
 /* 0524 */ lw     $t9, GOT_text($gp)
 /* 0528 */ or     $a0, $s5, $zero
 /* 052C */ or     $a1, $s1, $zero
-/* 0530 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_20A0)
+/* 0530 */ addiu  $t9, $t9, %lo(DIMPushBlock_initShrineColumn)
 /* 0534 */ jalr   $t9
 /* 0538 */ nop
 /* 053C */ b      .L570
@@ -582,7 +582,7 @@ glabel DIMPushBlock_control
 /* 072C */ lw     $t9, GOT_text($gp)
 /* 0730 */ or     $a0, $s0, $zero
 /* 0734 */ or     $a1, $s1, $zero
-/* 0738 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_225C)
+/* 0738 */ addiu  $t9, $t9, %lo(DIMPushBlock_updateShrineColumn)
 /* 073C */ jalr   $t9
 /* 0740 */ nop
 /* 0744 */ beqz   $v0, .L844
@@ -593,7 +593,7 @@ glabel DIMPushBlock_control
 /* 0754 */ lw     $t9, GOT_text($gp)
 /* 0758 */ or     $a0, $s0, $zero
 /* 075C */ or     $a1, $s1, $zero
-/* 0760 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_225C)
+/* 0760 */ addiu  $t9, $t9, %lo(DIMPushBlock_updateShrineColumn)
 /* 0764 */ jalr   $t9
 /* 0768 */ nop
 /* 076C */ beqz   $v0, .L844
@@ -642,7 +642,7 @@ glabel DIMPushBlock_control
 /* 0808 */ lw     $t9, GOT_text($gp)
 /* 080C */ or     $a0, $s0, $zero
 /* 0810 */ or     $a1, $s1, $zero
-/* 0814 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_27C8)
+/* 0814 */ addiu  $t9, $t9, %lo(DIMPushBlock_updateSlidingBlock)
 /* 0818 */ jalr   $t9
 /* 081C */ nop
 /* 0820 */ b      .L844
@@ -651,7 +651,7 @@ glabel DIMPushBlock_control
 /* 0828 */ lw     $t9, GOT_text($gp)
 /* 082C */ or     $a0, $s0, $zero
 /* 0830 */ or     $a1, $s1, $zero
-/* 0834 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_2A74)
+/* 0834 */ addiu  $t9, $t9, %lo(DIMPushBlock_checkSplash)
 /* 0838 */ jalr   $t9
 /* 083C */ nop
 /* 0840 */ lw     $gp, 0x28($sp)
@@ -1311,8 +1311,9 @@ glabel DIMPushBlock_getStateSize
 /* 1188 */ jr     $ra
 /* 118C */ nop
 
+# moves with the pusher's animation, keeps corners out of walls, tells the pusher how far it is off
 # export 7
-glabel DIMPushBlock_func_1190
+glabel DIMPushBlock_push
 /* 1190 */ lui    $gp, 0x0
 /* 1194 */ ori    $gp, $gp, 0x0
 /* 1198 */ nop
@@ -1453,7 +1454,7 @@ glabel DIMPushBlock_func_1190
 /* 1394 */ lw     $t9, GOT_text($gp)
 /* 1398 */ or     $a0, $s5, $zero
 /* 139C */ swc1   $f18, 0x8($s5)
-/* 13A0 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_184C)
+/* 13A0 */ addiu  $t9, $t9, %lo(DIMPushBlock_getAnimStep)
 /* 13A4 */ lw     $a2, 0x138($sp)
 /* 13A8 */ or     $a1, $s6, $zero
 /* 13AC */ jalr   $t9
@@ -1569,7 +1570,7 @@ glabel DIMPushBlock_func_1190
 /* 1558 */ lw     $t9, GOT_text($gp)
 /* 155C */ or     $a0, $s5, $zero
 /* 1560 */ or     $a1, $s6, $zero
-/* 1564 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_1D18)
+/* 1564 */ addiu  $t9, $t9, %lo(DIMPushBlock_collideCorners)
 /* 1568 */ jalr   $t9
 /* 156C */ nop
 /* 1570 */ lw     $gp, 0x40($sp)
@@ -1709,8 +1710,9 @@ glabel DIMPushBlock_func_1190
 /* 1764 */ jr     $ra
 /* 1768 */ addiu  $sp, $sp, 0x140
 
+# is an object within the reach of the block?
 # export 8
-glabel DIMPushBlock_func_176C
+glabel DIMPushBlock_isInReach
 /* 176C */ lui    $gp, 0x0
 /* 1770 */ ori    $gp, $gp, 0x0
 /* 1774 */ nop
@@ -1755,8 +1757,9 @@ glabel DIMPushBlock_func_176C
 /* 180C */ jr     $ra
 /* 1810 */ addiu  $sp, $sp, 0x38
 
+# sets bit n of a mask; nothing else in the DLL reads it
 # export 9
-glabel DIMPushBlock_func_1814
+glabel DIMPushBlock_setFlagBit
 /* 1814 */ lw     $v0, 0xB8($a0)
 /* 1818 */ addiu  $t7, $zero, 0x1
 /* 181C */ sllv   $t8, $t7, $a1
@@ -1766,8 +1769,9 @@ glabel DIMPushBlock_func_1814
 /* 182C */ jr     $ra
 /* 1830 */ nop
 
+# has a corner touched the target wall (flag 1)?
 # export 10
-glabel DIMPushBlock_func_1834
+glabel DIMPushBlock_isAtWall
 /* 1834 */ lw     $v1, 0xB8($a0)
 /* 1838 */ lhu    $v0, 0xD4($v1)
 /* 183C */ andi   $t6, $v0, 0x1
@@ -1775,7 +1779,8 @@ glabel DIMPushBlock_func_1834
 /* 1844 */ jr     $ra
 /* 1848 */ nop
 
-glabel DIMPushBlock_func_184C
+# advances the animation and gives back the way it moves
+glabel DIMPushBlock_getAnimStep
 /* 184C */ lui    $gp, 0x0
 /* 1850 */ ori    $gp, $gp, 0x0
 /* 1854 */ nop
@@ -1810,7 +1815,8 @@ glabel DIMPushBlock_func_184C
 /* 18C0 */ jr     $ra
 /* 18C4 */ nop
 
-glabel DIMPushBlock_func_18C8
+# 0xE deletes it, 0xF0003 sets an object, 0x40001 sets a value of the shrine columns
+glabel DIMPushBlock_handleMessages
 /* 18C8 */ lui    $gp, 0x0
 /* 18CC */ ori    $gp, $gp, 0x0
 /* 18D0 */ nop
@@ -1905,7 +1911,8 @@ glabel DIMPushBlock_func_18C8
 /* 1A1C */ jr     $ra
 /* 1A20 */ addiu  $sp, $sp, 0x58
 
-glabel DIMPushBlock_func_1A24
+# blends from the sequence place to its own; shrine column: pushed off by object 0x26 on it
+glabel DIMPushBlock_seqCallback
 /* 1A24 */ lui    $gp, 0x0
 /* 1A28 */ ori    $gp, $gp, 0x0
 /* 1A2C */ nop
@@ -2110,7 +2117,8 @@ glabel DIMPushBlock_func_1A24
 /* 1D10 */ jr     $ra
 /* 1D14 */ nop
 
-glabel DIMPushBlock_func_1D18
+# tests the four corners against hit lines, moves the block out and sets its bit at the target
+glabel DIMPushBlock_collideCorners
 /* 1D18 */ lui    $gp, 0x0
 /* 1D1C */ ori    $gp, $gp, 0x0
 /* 1D20 */ nop
@@ -2161,7 +2169,7 @@ glabel DIMPushBlock_func_1D18
 /* 1DCC */ lw     $t9, GOT_text($gp)
 /* 1DD0 */ or     $a0, $s2, $zero
 /* 1DD4 */ addiu  $a1, $sp, 0x140
-/* 1DD8 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_2020)
+/* 1DD8 */ addiu  $t9, $t9, %lo(DIMPushBlock_makeMatrix)
 /* 1DDC */ jalr   $t9
 /* 1DE0 */ nop
 /* 1DE4 */ lw     $gp, 0x54($sp)
@@ -2313,7 +2321,8 @@ glabel DIMPushBlock_func_1D18
 /* 2018 */ jr     $ra
 /* 201C */ addiu  $sp, $sp, 0x188
 
-glabel DIMPushBlock_func_2020
+# matrix from its angles and position
+glabel DIMPushBlock_makeMatrix
 /* 2020 */ lui    $gp, 0x0
 /* 2024 */ ori    $gp, $gp, 0x0
 /* 2028 */ nop
@@ -2347,7 +2356,8 @@ glabel DIMPushBlock_func_2020
 /* 2098 */ jr     $ra
 /* 209C */ nop
 
-glabel DIMPushBlock_func_20A0
+# NWSH_colpush: start values of the glow; clears its bit
+glabel DIMPushBlock_initShrineColumn
 /* 20A0 */ lui    $gp, 0x0
 /* 20A4 */ ori    $gp, $gp, 0x0
 /* 20A8 */ nop
@@ -2466,7 +2476,8 @@ glabel DIMPushBlock_func_20A0
 /* 2254 */ jr     $ra
 /* 2258 */ nop
 
-glabel DIMPushBlock_func_225C
+# NWSH_colpush: glows brighter near its goal, then sets its bit, bursts, shrinks and sinks
+glabel DIMPushBlock_updateShrineColumn
 /* 225C */ lui    $gp, 0x0
 /* 2260 */ ori    $gp, $gp, 0x0
 /* 2264 */ nop
@@ -2480,7 +2491,7 @@ glabel DIMPushBlock_func_225C
 /* 2284 */ lw     $t9, GOT_text($gp)
 /* 2288 */ sb     $zero, 0x57($sp)
 /* 228C */ lwc1   $f4, %lo(ro_58)($at)
-/* 2290 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_18C8)
+/* 2290 */ addiu  $t9, $t9, %lo(DIMPushBlock_handleMessages)
 /* 2294 */ or     $a0, $s0, $zero
 /* 2298 */ or     $a1, $zero, $zero
 /* 229C */ sw     $a3, 0x64($sp)
@@ -2837,7 +2848,8 @@ glabel DIMPushBlock_func_225C
 /* 27C0 */ jr     $ra
 /* 27C4 */ nop
 
-glabel DIMPushBlock_func_27C8
+# VFP_Block2: slides on by itself until x -15870, stops while an object of the player (export 66, no. 10) exists
+glabel DIMPushBlock_updateSlidingBlock
 /* 27C8 */ lui    $gp, 0x0
 /* 27CC */ ori    $gp, $gp, 0x0
 /* 27D0 */ nop
@@ -2961,7 +2973,7 @@ glabel DIMPushBlock_func_27C8
 /* 2994 */ or     $a0, $s1, $zero
 /* 2998 */ or     $a1, $s0, $zero
 /* 299C */ lw     $t9, GOT_text($gp)
-/* 29A0 */ addiu  $t9, $t9, %lo(DIMPushBlock_func_1D18)
+/* 29A0 */ addiu  $t9, $t9, %lo(DIMPushBlock_collideCorners)
 /* 29A4 */ jalr   $t9
 /* 29A8 */ nop
 /* 29AC */ lw     $gp, 0x30($sp)
@@ -3016,7 +3028,8 @@ glabel DIMPushBlock_func_27C8
 /* 2A6C */ jr     $ra
 /* 2A70 */ addiu  $sp, $sp, 0x68
 
-glabel DIMPushBlock_func_2A74
+# DIM2IceBlock: on first contact with water plays a sound and sets bit 0x272
+glabel DIMPushBlock_checkSplash
 /* 2A74 */ lui    $gp, 0x0
 /* 2A78 */ ori    $gp, $gp, 0x0
 /* 2A7C */ nop

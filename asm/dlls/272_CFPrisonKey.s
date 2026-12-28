@@ -12,13 +12,13 @@ dll_export CFPrisonKey_print  # 3
 dll_export CFPrisonKey_free  # 4
 dll_export CFPrisonKey_getModelFlags  # 5
 dll_export CFPrisonKey_getStateSize  # 6
-dll_export CFPrisonKey_func_1780  # 7
-dll_export CFPrisonKey_func_178C  # 8
-dll_export CFPrisonKey_func_179C  # 9
-dll_export CFPrisonKey_func_1824  # 10
-dll_export CFPrisonKey_func_1804  # 11
-dll_export CFPrisonKey_func_1814  # 12
-dll_export CFPrisonKey_func_1854  # 13
+dll_export CFPrisonKey_isCollected  # 7
+dll_export CFPrisonKey_setPaused  # 8
+dll_export CFPrisonKey_getHitZone  # 9
+dll_export CFPrisonKey_throw  # 10
+dll_export CFPrisonKey_setHidden  # 11
+dll_export CFPrisonKey_isHidden  # 12
+dll_export CFPrisonKey_setPosition  # 13
 dll_header_end
 
 dll_got
@@ -45,7 +45,7 @@ got_import objDrawModel, 0x5C
 got_import objRemoveFromGroup, 0x60
 got_import sinCosF_A, 0x64
 got_import sinCosF_B, 0x68
-got_func   CFPrisonKey_func_1824, 0x6C
+got_func   CFPrisonKey_throw, 0x6C
 got_import func_8004D974, 0x70
 got_import shadowGetStrength, 0x74
 got_import mathRnd, 0x78
@@ -61,12 +61,12 @@ dll_gp_relocs
     .word CFPrisonKey_control
     .word CFPrisonKey_print
     .word CFPrisonKey_free
-    .word CFPrisonKey_func_B24
-    .word CFPrisonKey_func_BF8
-    .word CFPrisonKey_func_10C8
-    .word CFPrisonKey_func_1304
-    .word CFPrisonKey_func_179C
-    .word CFPrisonKey_func_1854
+    .word CFPrisonKey_seqCallback
+    .word CFPrisonKey_animate
+    .word CFPrisonKey_bounce
+    .word CFPrisonKey_collect
+    .word CFPrisonKey_getHitZone
+    .word CFPrisonKey_setPosition
 dll_data_relocs
 dll_got_end
 
@@ -118,7 +118,7 @@ glabel CFPrisonKey_setup
 /* 0094 */ sll    $t9, $t8, 8
 /* 0098 */ sh     $t9, 0x2($s0)
 /* 009C */ lbu    $t0, 0x23($s2)
-/* 00A0 */ addiu  $t3, $t3, %lo(CFPrisonKey_func_B24)
+/* 00A0 */ addiu  $t3, $t3, %lo(CFPrisonKey_seqCallback)
 /* 00A4 */ ori    $t6, $t5, 0x2000
 /* 00A8 */ sll    $t1, $t0, 8
 /* 00AC */ sh     $t1, 0x4($s0)
@@ -482,7 +482,7 @@ glabel CFPrisonKey_control
 /* 05F4 */ lw     $t9, GOT_text($gp)
 /* 05F8 */ lui    $at, 0x4334
 /* 05FC */ mtc1   $at, $f8
-/* 0600 */ addiu  $t9, $t9, %lo(CFPrisonKey_func_1304)
+/* 0600 */ addiu  $t9, $t9, %lo(CFPrisonKey_collect)
 /* 0604 */ jalr   $t9
 /* 0608 */ swc1   $f8, 0xC($s1)
 /* 060C */ lw     $gp, 0x28($sp)
@@ -545,7 +545,7 @@ glabel CFPrisonKey_control
 /* 06DC */ lw     $t9, GOT_text($gp)
 /* 06E0 */ or     $a0, $s0, $zero
 /* 06E4 */ andi   $t8, $t7, 0xFFF7
-/* 06E8 */ addiu  $t9, $t9, %lo(CFPrisonKey_func_BF8)
+/* 06E8 */ addiu  $t9, $t9, %lo(CFPrisonKey_animate)
 /* 06EC */ jalr   $t9
 /* 06F0 */ sb     $t8, 0xAF($s0)
 /* 06F4 */ lbu    $t0, 0x21($s1)
@@ -554,7 +554,7 @@ glabel CFPrisonKey_control
 /* 0700 */ nop
 /* 0704 */ lw     $t9, GOT_text($gp)
 /* 0708 */ or     $a0, $s0, $zero
-/* 070C */ addiu  $t9, $t9, %lo(CFPrisonKey_func_10C8)
+/* 070C */ addiu  $t9, $t9, %lo(CFPrisonKey_bounce)
 /* 0710 */ jalr   $t9
 /* 0714 */ nop
 /* 0718 */ lw     $gp, 0x28($sp)
@@ -673,7 +673,7 @@ glabel CFPrisonKey_control
 /* 08CC */ lw     $t9, GOT_text($gp)
 /* 08D0 */ lui    $at, 0x4334
 /* 08D4 */ mtc1   $at, $f16
-/* 08D8 */ addiu  $t9, $t9, %lo(CFPrisonKey_func_1304)
+/* 08D8 */ addiu  $t9, $t9, %lo(CFPrisonKey_collect)
 /* 08DC */ or     $a0, $s0, $zero
 /* 08E0 */ jalr   $t9
 /* 08E4 */ swc1   $f16, 0xC($s1)
@@ -685,7 +685,7 @@ glabel CFPrisonKey_control
 /* 08F4 */ lw     $t9, GOT_text($gp)
 /* 08F8 */ or     $a0, $s0, $zero
 /* 08FC */ ori    $t7, $t6, 0x1
-/* 0900 */ addiu  $t9, $t9, %lo(CFPrisonKey_func_1304)
+/* 0900 */ addiu  $t9, $t9, %lo(CFPrisonKey_collect)
 /* 0904 */ jalr   $t9
 /* 0908 */ sb     $t7, 0x3B($s1)
 /* 090C */ b      .L978
@@ -847,7 +847,8 @@ glabel CFPrisonKey_getStateSize
 /* 0B1C */ jr     $ra
 /* 0B20 */ nop
 
-glabel CFPrisonKey_func_B24
+# sequence command 1: throws the item out in a fixed direction
+glabel CFPrisonKey_seqCallback
 /* 0B24 */ lui    $gp, 0x0
 /* 0B28 */ ori    $gp, $gp, 0x0
 /* 0B2C */ nop
@@ -878,7 +879,7 @@ glabel CFPrisonKey_func_B24
 /* 0B90 */ lw     $gp, 0x18($sp)
 /* 0B94 */ lw     $a0, 0x28($sp)
 /* 0B98 */ mul.s  $f6, $f4, $f2
-/* 0B9C */ lw     $t9, GOT_CFPrisonKey_func_1824($gp)
+/* 0B9C */ lw     $t9, GOT_CFPrisonKey_throw($gp)
 /* 0BA0 */ lui    $a2, 0x4000
 /* 0BA4 */ mul.s  $f8, $f0, $f2
 /* 0BA8 */ mfc1   $a1, $f6
@@ -888,7 +889,7 @@ glabel CFPrisonKey_func_B24
 /* 0BB8 */ lw     $gp, 0x18($sp)
 /* 0BBC */ lw     $a0, 0x28($sp)
 /* 0BC0 */ lui    $a1, 0x4080
-/* 0BC4 */ lw     $t9, GOT_CFPrisonKey_func_1824($gp)
+/* 0BC4 */ lw     $t9, GOT_CFPrisonKey_throw($gp)
 /* 0BC8 */ lui    $a2, 0x4000
 /* 0BCC */ addiu  $a3, $zero, 0x0
 /* 0BD0 */ jalr   $t9
@@ -903,7 +904,8 @@ glabel CFPrisonKey_func_B24
 /* 0BF0 */ jr     $ra
 /* 0BF4 */ nop
 
-glabel CFPrisonKey_func_BF8
+# idle animation by type: spin, bob, rattle, sparkles, shadow
+glabel CFPrisonKey_animate
 /* 0BF8 */ lui    $gp, 0x0
 /* 0BFC */ ori    $gp, $gp, 0x0
 /* 0C00 */ nop
@@ -1229,7 +1231,8 @@ glabel CFPrisonKey_func_BF8
 /* 10C0 */ jr     $ra
 /* 10C4 */ nop
 
-glabel CFPrisonKey_func_10C8
+# flight and bouncing on the ground until it has come to rest
+glabel CFPrisonKey_bounce
 /* 10C8 */ lui    $gp, 0x0
 /* 10CC */ ori    $gp, $gp, 0x0
 /* 10D0 */ nop
@@ -1380,7 +1383,8 @@ glabel CFPrisonKey_func_10C8
 /* 12FC */ jr     $ra
 /* 1300 */ nop
 
-glabel CFPrisonKey_func_1304
+# sets its bits and gives the item to player or sidekick by the kind in the definition
+glabel CFPrisonKey_collect
 /* 1304 */ lui    $gp, 0x0
 /* 1308 */ ori    $gp, $gp, 0x0
 /* 130C */ nop
@@ -1687,21 +1691,24 @@ glabel CFPrisonKey_func_1304
 /* 1778 */ jr     $ra
 /* 177C */ nop
 
+# returns the collected flag
 # export 7
-glabel CFPrisonKey_func_1780
+glabel CFPrisonKey_isCollected
 /* 1780 */ lw     $v0, 0xDC($a0)
 /* 1784 */ jr     $ra
 /* 1788 */ nop
 
+# stops its control while set
 # export 8
-glabel CFPrisonKey_func_178C
+glabel CFPrisonKey_setPaused
 /* 178C */ lw     $v0, 0xB8($a0)
 /* 1790 */ sb     $a1, 0x13($v0)
 /* 1794 */ jr     $ra
 /* 1798 */ nop
 
+# hit zone it lies in, looked up once
 # export 9
-glabel CFPrisonKey_func_179C
+glabel CFPrisonKey_getHitZone
 /* 179C */ lui    $gp, 0x0
 /* 17A0 */ ori    $gp, $gp, 0x0
 /* 17A4 */ nop
@@ -1730,22 +1737,25 @@ glabel CFPrisonKey_func_179C
 /* 17FC */ jr     $ra
 /* 1800 */ nop
 
+# hides it: neither drawn nor controlled
 # export 11
-glabel CFPrisonKey_func_1804
+glabel CFPrisonKey_setHidden
 /* 1804 */ lw     $v0, 0xB8($a0)
 /* 1808 */ sb     $a1, 0x22($v0)
 /* 180C */ jr     $ra
 /* 1810 */ nop
 
+# returns the hidden flag
 # export 12
-glabel CFPrisonKey_func_1814
+glabel CFPrisonKey_isHidden
 /* 1814 */ lw     $v1, 0xB8($a0)
 /* 1818 */ lbu    $v0, 0x22($v1)
 /* 181C */ jr     $ra
 /* 1820 */ nop
 
+# gives it a speed and up to 8 bounces
 # export 10
-glabel CFPrisonKey_func_1824
+glabel CFPrisonKey_throw
 /* 1824 */ mtc1   $a1, $f12
 /* 1828 */ mtc1   $a2, $f14
 /* 182C */ sw     $a3, 0xC($sp)
@@ -1759,8 +1769,9 @@ glabel CFPrisonKey_func_1824
 /* 184C */ jr     $ra
 /* 1850 */ nop
 
+# moves it and saves the place in the map data
 # export 13
-glabel CFPrisonKey_func_1854
+glabel CFPrisonKey_setPosition
 /* 1854 */ lui    $gp, 0x0
 /* 1858 */ ori    $gp, $gp, 0x0
 /* 185C */ nop

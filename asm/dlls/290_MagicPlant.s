@@ -52,13 +52,13 @@ dll_gp_relocs
     .word MagicPlant_control
     .word MagicPlant_print
     .word MagicPlant_free
-    .word MagicPlant_func_5F8
-    .word MagicPlant_func_6CC
-    .word MagicPlant_func_7E8
-    .word MagicPlant_func_C00
-    .word MagicPlant_func_E04
-    .word MagicPlant_func_ED8
-    .word MagicPlant_func_F94
+    .word MagicPlant_createDust
+    .word MagicPlant_updateGrowing
+    .word MagicPlant_updateRipe
+    .word MagicPlant_updateRelease
+    .word MagicPlant_updateWither
+    .word MagicPlant_updateReturn
+    .word MagicPlant_getGrowth
 dll_data_relocs
 dll_got_end
 
@@ -111,7 +111,7 @@ glabel MagicPlant_setup
 /* 0098 */ lw     $gp, 0x20($sp)
 /* 009C */ lw     $t9, GOT_text($gp)
 /* 00A0 */ lw     $a0, 0x2C($sp)
-/* 00A4 */ addiu  $t9, $t9, %lo(MagicPlant_func_F94)
+/* 00A4 */ addiu  $t9, $t9, %lo(MagicPlant_getGrowth)
 /* 00A8 */ jalr   $t9
 /* 00AC */ nop
 /* 00B0 */ lw     $gp, 0x20($sp)
@@ -222,7 +222,7 @@ glabel MagicPlant_control
 /* 0230 */ lw     $t9, GOT_text($gp)
 /* 0234 */ or     $a0, $s0, $zero
 /* 0238 */ or     $a2, $s1, $zero
-/* 023C */ addiu  $t9, $t9, %lo(MagicPlant_func_6CC)
+/* 023C */ addiu  $t9, $t9, %lo(MagicPlant_updateGrowing)
 /* 0240 */ jalr   $t9
 /* 0244 */ nop
 /* 0248 */ b      .L2CC
@@ -231,7 +231,7 @@ glabel MagicPlant_control
 /* 0250 */ lw     $t9, GOT_text($gp)
 /* 0254 */ or     $a0, $s0, $zero
 /* 0258 */ or     $a2, $s1, $zero
-/* 025C */ addiu  $t9, $t9, %lo(MagicPlant_func_7E8)
+/* 025C */ addiu  $t9, $t9, %lo(MagicPlant_updateRipe)
 /* 0260 */ jalr   $t9
 /* 0264 */ nop
 /* 0268 */ b      .L2CC
@@ -240,7 +240,7 @@ glabel MagicPlant_control
 /* 0270 */ lw     $t9, GOT_text($gp)
 /* 0274 */ or     $a0, $s0, $zero
 /* 0278 */ or     $a2, $s1, $zero
-/* 027C */ addiu  $t9, $t9, %lo(MagicPlant_func_C00)
+/* 027C */ addiu  $t9, $t9, %lo(MagicPlant_updateRelease)
 /* 0280 */ jalr   $t9
 /* 0284 */ nop
 /* 0288 */ b      .L2CC
@@ -249,7 +249,7 @@ glabel MagicPlant_control
 /* 0290 */ lw     $t9, GOT_text($gp)
 /* 0294 */ or     $a0, $s0, $zero
 /* 0298 */ or     $a2, $s1, $zero
-/* 029C */ addiu  $t9, $t9, %lo(MagicPlant_func_E04)
+/* 029C */ addiu  $t9, $t9, %lo(MagicPlant_updateWither)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ b      .L2CC
@@ -258,7 +258,7 @@ glabel MagicPlant_control
 /* 02B0 */ lw     $t9, GOT_text($gp)
 /* 02B4 */ or     $a0, $s0, $zero
 /* 02B8 */ or     $a2, $s1, $zero
-/* 02BC */ addiu  $t9, $t9, %lo(MagicPlant_func_ED8)
+/* 02BC */ addiu  $t9, $t9, %lo(MagicPlant_updateReturn)
 /* 02C0 */ jalr   $t9
 /* 02C4 */ nop
 /* 02C8 */ lw     $gp, 0x20($sp)
@@ -486,7 +486,8 @@ glabel MagicPlant_getStateSize
 /* 05F0 */ jr     $ra
 /* 05F4 */ nop
 
-glabel MagicPlant_func_5F8
+# creates the MagicDust object it holds
+glabel MagicPlant_createDust
 /* 05F8 */ lui    $gp, 0x0
 /* 05FC */ ori    $gp, $gp, 0x0
 /* 0600 */ nop
@@ -541,7 +542,8 @@ glabel MagicPlant_func_5F8
 /* 06C4 */ jr     $ra
 /* 06C8 */ addiu  $sp, $sp, 0x38
 
-glabel MagicPlant_func_6CC
+# state 0: grows with its timer; when done makes the dust and goes to state 1
+glabel MagicPlant_updateGrowing
 /* 06CC */ lui    $gp, 0x0
 /* 06D0 */ ori    $gp, $gp, 0x0
 /* 06D4 */ nop
@@ -570,7 +572,7 @@ glabel MagicPlant_func_6CC
 /* 0730 */ sll    $t1, $t0, 1
 /* 0734 */ addiu  $t2, $t2, %lo(data_0)
 /* 0738 */ addu   $t3, $t1, $t2
-/* 073C */ addiu  $t9, $t9, %lo(MagicPlant_func_5F8)
+/* 073C */ addiu  $t9, $t9, %lo(MagicPlant_createDust)
 /* 0740 */ lh     $a1, 0x0($t3)
 /* 0744 */ jalr   $t9
 /* 0748 */ lw     $a0, 0x20($sp)
@@ -588,7 +590,7 @@ glabel MagicPlant_func_6CC
 .L778:
 /* 0778 */ lw     $t9, GOT_text($gp)
 /* 077C */ or     $a0, $a3, $zero
-/* 0780 */ addiu  $t9, $t9, %lo(MagicPlant_func_F94)
+/* 0780 */ addiu  $t9, $t9, %lo(MagicPlant_getGrowth)
 /* 0784 */ jalr   $t9
 /* 0788 */ nop
 /* 078C */ lw     $gp, 0x18($sp)
@@ -617,7 +619,8 @@ glabel MagicPlant_func_6CC
 /* 07E0 */ jr     $ra
 /* 07E4 */ nop
 
-glabel MagicPlant_func_7E8
+# state 1: waits for a hit, then sound, sparks and state 4; hums when the player is near
+glabel MagicPlant_updateRipe
 /* 07E8 */ lui    $gp, 0x0
 /* 07EC */ ori    $gp, $gp, 0x0
 /* 07F0 */ nop
@@ -891,7 +894,8 @@ glabel MagicPlant_func_7E8
 /* 0BF8 */ jr     $ra
 /* 0BFC */ addiu  $sp, $sp, 0x88
 
-glabel MagicPlant_func_C00
+# state 4: throws the dust out late in the animation, then state 2
+glabel MagicPlant_updateRelease
 /* 0C00 */ lui    $gp, 0x0
 /* 0C04 */ ori    $gp, $gp, 0x0
 /* 0C08 */ nop
@@ -1025,7 +1029,8 @@ glabel MagicPlant_func_C00
 /* 0DFC */ jr     $ra
 /* 0E00 */ addiu  $sp, $sp, 0x48
 
-glabel MagicPlant_func_E04
+# state 2: fades out after its animation, then state 3
+glabel MagicPlant_updateWither
 /* 0E04 */ lui    $gp, 0x0
 /* 0E08 */ ori    $gp, $gp, 0x0
 /* 0E0C */ nop
@@ -1082,7 +1087,8 @@ glabel MagicPlant_func_E04
 /* 0ED0 */ jr     $ra
 /* 0ED4 */ addiu  $sp, $sp, 0x28
 
-glabel MagicPlant_func_ED8
+# state 3: fades in again and starts the timer for growing
+glabel MagicPlant_updateReturn
 /* 0ED8 */ lui    $gp, 0x0
 /* 0EDC */ ori    $gp, $gp, 0x0
 /* 0EE0 */ nop
@@ -1133,7 +1139,8 @@ glabel MagicPlant_func_ED8
 /* 0F8C */ jr     $ra
 /* 0F90 */ addiu  $sp, $sp, 0x28
 
-glabel MagicPlant_func_F94
+# part of the growing time that has passed, 0 to 1
+glabel MagicPlant_getGrowth
 /* 0F94 */ lui    $gp, 0x0
 /* 0F98 */ ori    $gp, $gp, 0x0
 /* 0F9C */ nop

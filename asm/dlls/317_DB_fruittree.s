@@ -12,7 +12,7 @@ dll_export DB_fruittree_print  # 3
 dll_export DB_fruittree_free  # 4
 dll_export DB_fruittree_getModelFlags  # 5
 dll_export DB_fruittree_getStateSize  # 6
-dll_export DB_fruittree_func_914  # 7
+dll_export DB_fruittree_removeFruit  # 7
 dll_header_end
 
 dll_got
@@ -33,7 +33,7 @@ dll_gp_relocs
     .word DB_fruittree_control
     .word DB_fruittree_print
     .word DB_fruittree_free
-    .word DB_fruittree_func_954
+    .word DB_fruittree_createFruit
 dll_data_relocs
 dll_got_end
 
@@ -265,7 +265,7 @@ glabel DB_fruittree_control
 /* 0328 */ sll    $a2, $s0, 24
 /* 032C */ sra    $t5, $a2, 24
 /* 0330 */ andi   $t4, $a1, 0xFFFF
-/* 0334 */ addiu  $t9, $t9, %lo(DB_fruittree_func_954)
+/* 0334 */ addiu  $t9, $t9, %lo(DB_fruittree_createFruit)
 /* 0338 */ or     $a1, $t4, $zero
 /* 033C */ or     $a2, $t5, $zero
 /* 0340 */ jalr   $t9
@@ -277,7 +277,7 @@ glabel DB_fruittree_control
 /* 0354 */ lw     $t9, GOT_text($gp)
 /* 0358 */ sll    $a2, $s0, 24
 /* 035C */ sra    $t6, $a2, 24
-/* 0360 */ addiu  $t9, $t9, %lo(DB_fruittree_func_954)
+/* 0360 */ addiu  $t9, $t9, %lo(DB_fruittree_createFruit)
 /* 0364 */ or     $a2, $t6, $zero
 /* 0368 */ jalr   $t9
 /* 036C */ andi   $a1, $v0, 0xFFFF
@@ -321,7 +321,7 @@ glabel DB_fruittree_control
 /* 03EC */ multu  $s0, $t9
 /* 03F0 */ lw     $t9, GOT_text($gp)
 /* 03F4 */ addiu  $a2, $zero, -0x1
-/* 03F8 */ addiu  $t9, $t9, %lo(DB_fruittree_func_954)
+/* 03F8 */ addiu  $t9, $t9, %lo(DB_fruittree_createFruit)
 /* 03FC */ mflo   $a1
 /* 0400 */ andi   $t0, $a1, 0xFFFF
 /* 0404 */ jalr   $t9
@@ -426,7 +426,7 @@ glabel DB_fruittree_control
 /* 0574 */ lw     $t9, GOT_text($gp)
 /* 0578 */ sub.s  $f4, $f0, $f2
 /* 057C */ addiu  $a2, $zero, -0x1
-/* 0580 */ addiu  $t9, $t9, %lo(DB_fruittree_func_954)
+/* 0580 */ addiu  $t9, $t9, %lo(DB_fruittree_createFruit)
 /* 0584 */ jalr   $t9
 /* 0588 */ swc1   $f4, 0x0($s2)
 /* 058C */ lw     $gp, 0x38($sp)
@@ -687,8 +687,9 @@ glabel DB_fruittree_getStateSize
 /* 090C */ jr     $ra
 /* 0910 */ nop
 
+# a fruit tells the tree that it is gone
 # export 7
-glabel DB_fruittree_func_914
+glabel DB_fruittree_removeFruit
 /* 0914 */ lw     $v0, 0xB8($a0)
 /* 0918 */ or     $v1, $zero, $zero
 /* 091C */ lw     $t6, 0x4($v0)
@@ -708,7 +709,8 @@ glabel DB_fruittree_func_914
 /* 094C */ jr     $ra
 /* 0950 */ nop
 
-glabel DB_fruittree_func_954
+# makes a fruit of a given age at a place of the tree or a random free one
+glabel DB_fruittree_createFruit
 /* 0954 */ lui    $gp, 0x0
 /* 0958 */ ori    $gp, $gp, 0x0
 /* 095C */ nop

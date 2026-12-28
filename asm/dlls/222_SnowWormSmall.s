@@ -12,8 +12,8 @@ dll_export SnowWormSmall_print  # 3
 dll_export SnowWormSmall_free  # 4
 dll_export SnowWormSmall_getModelFlags  # 5
 dll_export SnowWormSmall_getStateSize  # 6
-dll_export SnowWormSmall_func_7B0  # 7
-dll_export SnowWormSmall_func_7C4  # 8
+dll_export SnowWormSmall_getMoveState  # 7
+dll_export SnowWormSmall_receiveOrder  # 8
 dll_header_end
 
 dll_got
@@ -45,38 +45,39 @@ got_import objSetAttack, 0x70
 got_import hitAddExtraObject, 0x74
 got_import objSendMessageToAll, 0x78
 dll_gp_relocs
-    .word SnowWormSmall_func_0
+    .word SnowWormSmall_initStates
     .word SnowWormSmall_ctor
     .word SnowWormSmall_setup
     .word SnowWormSmall_control
     .word SnowWormSmall_print
     .word SnowWormSmall_free
-    .word SnowWormSmall_func_7C4
-    .word SnowWormSmall_func_8B8
-    .word SnowWormSmall_func_BF8
-    .word SnowWormSmall_func_D0C
-    .word SnowWormSmall_func_F50
-    .word SnowWormSmall_func_106C
-    .word SnowWormSmall_func_11E4
-    .word SnowWormSmall_func_132C
-    .word SnowWormSmall_func_13F8
-    .word SnowWormSmall_func_164C
-    .word SnowWormSmall_func_17DC
-    .word SnowWormSmall_func_1A1C
-    .word SnowWormSmall_func_1B04
-    .word SnowWormSmall_func_1C80
+    .word SnowWormSmall_receiveOrder
+    .word SnowWormSmall_updateCommon
+    .word SnowWormSmall_updateFight
+    .word SnowWormSmall_lookForTarget
+    .word SnowWormSmall_doEffects
+    .word SnowWormSmall_createSpit
+    .word SnowWormSmall_countOthers
+    .word SnowWormSmall_wakeOthers
+    .word SnowWormSmall_moveStateRise
+    .word SnowWormSmall_moveStateWithdraw
+    .word SnowWormSmall_moveStateBite
+    .word SnowWormSmall_moveStateWait
+    .word SnowWormSmall_moveStateSpit
+    .word SnowWormSmall_moveStateHurt
     .word SnowWormSmall_func_1E80
-    .word SnowWormSmall_func_20A4
-    .word SnowWormSmall_func_2170
-    .word SnowWormSmall_func_227C
-    .word SnowWormSmall_func_2318
-    .word SnowWormSmall_func_2390
+    .word SnowWormSmall_stateRise
+    .word SnowWormSmall_stateDie
+    .word SnowWormSmall_stateDead
+    .word SnowWormSmall_stateWithdraw
+    .word SnowWormSmall_stateFight
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel SnowWormSmall_func_0
+# fills the tables of 7 move states and 6 logic states
+glabel SnowWormSmall_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -87,9 +88,9 @@ glabel SnowWormSmall_func_0
 /* 001C */ lw     $t6, GOT_text($gp)
 /* 0020 */ lw     $t7, GOT_text($gp)
 /* 0024 */ lw     $t8, GOT_text($gp)
-/* 0028 */ addiu  $t6, $t6, %lo(SnowWormSmall_func_13F8)
-/* 002C */ addiu  $t7, $t7, %lo(SnowWormSmall_func_164C)
-/* 0030 */ addiu  $t8, $t8, %lo(SnowWormSmall_func_17DC)
+/* 0028 */ addiu  $t6, $t6, %lo(SnowWormSmall_moveStateRise)
+/* 002C */ addiu  $t7, $t7, %lo(SnowWormSmall_moveStateWithdraw)
+/* 0030 */ addiu  $t8, $t8, %lo(SnowWormSmall_moveStateBite)
 /* 0034 */ sw     $t6, 0x0($v0)
 /* 0038 */ sw     $t7, 0x4($v0)
 /* 003C */ sw     $t8, 0x8($v0)
@@ -103,16 +104,16 @@ glabel SnowWormSmall_func_0
 /* 005C */ lw     $t6, GOT_text($gp)
 /* 0060 */ lw     $t7, GOT_text($gp)
 /* 0064 */ lw     $t8, GOT_text($gp)
-/* 0068 */ addiu  $t9, $t9, %lo(SnowWormSmall_func_1A1C)
-/* 006C */ addiu  $t0, $t0, %lo(SnowWormSmall_func_1B04)
-/* 0070 */ addiu  $t1, $t1, %lo(SnowWormSmall_func_1C80)
+/* 0068 */ addiu  $t9, $t9, %lo(SnowWormSmall_moveStateWait)
+/* 006C */ addiu  $t0, $t0, %lo(SnowWormSmall_moveStateSpit)
+/* 0070 */ addiu  $t1, $t1, %lo(SnowWormSmall_moveStateHurt)
 /* 0074 */ addiu  $t2, $t2, %lo(SnowWormSmall_func_1E80)
-/* 0078 */ addiu  $t3, $t3, %lo(SnowWormSmall_func_20A4)
-/* 007C */ addiu  $t4, $t4, %lo(SnowWormSmall_func_2134)
-/* 0080 */ addiu  $t5, $t5, %lo(SnowWormSmall_func_2170)
-/* 0084 */ addiu  $t6, $t6, %lo(SnowWormSmall_func_227C)
-/* 0088 */ addiu  $t7, $t7, %lo(SnowWormSmall_func_2318)
-/* 008C */ addiu  $t8, $t8, %lo(SnowWormSmall_func_2390)
+/* 0078 */ addiu  $t3, $t3, %lo(SnowWormSmall_stateRise)
+/* 007C */ addiu  $t4, $t4, %lo(SnowWormSmall_stateHurt)
+/* 0080 */ addiu  $t5, $t5, %lo(SnowWormSmall_stateDie)
+/* 0084 */ addiu  $t6, $t6, %lo(SnowWormSmall_stateDead)
+/* 0088 */ addiu  $t7, $t7, %lo(SnowWormSmall_stateWithdraw)
+/* 008C */ addiu  $t8, $t8, %lo(SnowWormSmall_stateFight)
 /* 0090 */ sw     $t9, 0xC($v0)
 /* 0094 */ sw     $t0, 0x10($v0)
 /* 0098 */ sw     $t1, 0x14($v0)
@@ -135,7 +136,7 @@ glabel SnowWormSmall_ctor
 /* 00D4 */ sw     $gp, 0x18($sp)
 /* 00D8 */ sw     $a0, 0x20($sp)
 /* 00DC */ lw     $t9, GOT_text($gp)
-/* 00E0 */ addiu  $t9, $t9, %lo(SnowWormSmall_func_0)
+/* 00E0 */ addiu  $t9, $t9, %lo(SnowWormSmall_initStates)
 /* 00E4 */ jalr   $t9
 /* 00E8 */ nop
 /* 00EC */ lw     $gp, 0x18($sp)
@@ -377,7 +378,7 @@ glabel SnowWormSmall_control
 /* 0460 */ lw     $t9, GOT_text($gp)
 /* 0464 */ or     $a0, $s0, $zero
 /* 0468 */ or     $a1, $s1, $zero
-/* 046C */ addiu  $t9, $t9, %lo(SnowWormSmall_func_8B8)
+/* 046C */ addiu  $t9, $t9, %lo(SnowWormSmall_updateCommon)
 /* 0470 */ jalr   $t9
 /* 0474 */ or     $a2, $s1, $zero
 /* 0478 */ lh     $t4, 0x3B6($s1)
@@ -387,7 +388,7 @@ glabel SnowWormSmall_control
 /* 0488 */ lw     $t9, GOT_text($gp)
 /* 048C */ or     $a0, $s0, $zero
 /* 0490 */ or     $a1, $s1, $zero
-/* 0494 */ addiu  $t9, $t9, %lo(SnowWormSmall_func_D0C)
+/* 0494 */ addiu  $t9, $t9, %lo(SnowWormSmall_lookForTarget)
 /* 0498 */ jalr   $t9
 /* 049C */ or     $a2, $s1, $zero
 /* 04A0 */ b      .L4C4
@@ -396,7 +397,7 @@ glabel SnowWormSmall_control
 /* 04A8 */ lw     $t9, GOT_text($gp)
 /* 04AC */ or     $a0, $s0, $zero
 /* 04B0 */ or     $a1, $s1, $zero
-/* 04B4 */ addiu  $t9, $t9, %lo(SnowWormSmall_func_BF8)
+/* 04B4 */ addiu  $t9, $t9, %lo(SnowWormSmall_updateFight)
 /* 04B8 */ jalr   $t9
 /* 04BC */ or     $a2, $s1, $zero
 /* 04C0 */ lw     $gp, 0x30($sp)
@@ -614,16 +615,18 @@ glabel SnowWormSmall_getStateSize
 /* 07A8 */ jr     $ra
 /* 07AC */ nop
 
+# returns the number of the move state
 # export 7
-glabel SnowWormSmall_func_7B0
+glabel SnowWormSmall_getMoveState
 /* 07B0 */ sw     $a1, 0x4($sp)
 /* 07B4 */ lw     $v1, 0xB8($a0)
 /* 07B8 */ lh     $v0, 0x26C($v1)
 /* 07BC */ jr     $ra
 /* 07C0 */ nop
 
+# 0x80 = its spit hit: sound and back into the ground; 0x81 = may come out (clears flag 4)
 # export 8
-glabel SnowWormSmall_func_7C4
+glabel SnowWormSmall_receiveOrder
 /* 07C4 */ lui    $gp, 0x0
 /* 07C8 */ ori    $gp, $gp, 0x0
 /* 07CC */ nop
@@ -690,7 +693,8 @@ glabel SnowWormSmall_func_7C4
 /* 08B0 */ jr     $ra
 /* 08B4 */ nop
 
-glabel SnowWormSmall_func_8B8
+# every frame: distance, music, messages, hits with particles
+glabel SnowWormSmall_updateCommon
 /* 08B8 */ lui    $gp, 0x0
 /* 08BC */ ori    $gp, $gp, 0x0
 /* 08C0 */ nop
@@ -905,7 +909,8 @@ glabel SnowWormSmall_func_8B8
 /* 0BF0 */ jr     $ra
 /* 0BF4 */ addiu  $sp, $sp, 0x78
 
-glabel SnowWormSmall_func_BF8
+# out of the ground: effects, stays in place, turns to the enemy, runs the state machines
+glabel SnowWormSmall_updateFight
 /* 0BF8 */ lui    $gp, 0x0
 /* 0BFC */ ori    $gp, $gp, 0x0
 /* 0C00 */ nop
@@ -919,7 +924,7 @@ glabel SnowWormSmall_func_BF8
 /* 0C20 */ lw     $t9, GOT_text($gp)
 /* 0C24 */ or     $a0, $s0, $zero
 /* 0C28 */ lw     $a1, 0x2C($sp)
-/* 0C2C */ addiu  $t9, $t9, %lo(SnowWormSmall_func_F50)
+/* 0C2C */ addiu  $t9, $t9, %lo(SnowWormSmall_doEffects)
 /* 0C30 */ jalr   $t9
 /* 0C34 */ nop
 /* 0C38 */ lw     $gp, 0x20($sp)
@@ -976,7 +981,8 @@ glabel SnowWormSmall_func_BF8
 /* 0D04 */ jr     $ra
 /* 0D08 */ addiu  $sp, $sp, 0x28
 
-glabel SnowWormSmall_func_D0C
+# hidden: comes out if it finds a target; else a quiet noise now and then if the player is within 400
+glabel SnowWormSmall_lookForTarget
 /* 0D0C */ lui    $gp, 0x0
 /* 0D10 */ ori    $gp, $gp, 0x0
 /* 0D14 */ nop
@@ -1129,7 +1135,8 @@ glabel SnowWormSmall_func_D0C
 /* 0F48 */ jr     $ra
 /* 0F4C */ addiu  $sp, $sp, 0x58
 
-glabel SnowWormSmall_func_F50
+# carries out the effect bits: spit, snow particles, burst of particles
+glabel SnowWormSmall_doEffects
 /* 0F50 */ lui    $gp, 0x0
 /* 0F54 */ ori    $gp, $gp, 0x0
 /* 0F58 */ nop
@@ -1149,7 +1156,7 @@ glabel SnowWormSmall_func_F50
 /* 0F90 */ andi   $t7, $v0, 0x2
 /* 0F94 */ lw     $t9, GOT_text($gp)
 /* 0F98 */ or     $a0, $s2, $zero
-/* 0F9C */ addiu  $t9, $t9, %lo(SnowWormSmall_func_106C)
+/* 0F9C */ addiu  $t9, $t9, %lo(SnowWormSmall_createSpit)
 /* 0FA0 */ jalr   $t9
 /* 0FA4 */ nop
 /* 0FA8 */ lw     $gp, 0x30($sp)
@@ -1206,7 +1213,8 @@ glabel SnowWormSmall_func_F50
 /* 1064 */ jr     $ra
 /* 1068 */ addiu  $sp, $sp, 0x38
 
-glabel SnowWormSmall_func_106C
+# creates object 0x30A flying in an arc to the target, time by distance; allows for PAL (50 frames)
+glabel SnowWormSmall_createSpit
 /* 106C */ lui    $gp, 0x0
 /* 1070 */ ori    $gp, $gp, 0x0
 /* 1074 */ nop
@@ -1306,7 +1314,8 @@ glabel SnowWormSmall_func_106C
 /* 11DC */ jr     $ra
 /* 11E0 */ addiu  $sp, $sp, 0x30
 
-glabel SnowWormSmall_func_11E4
+# other objects 0x306: how many, highest move state, how many spit (state 4)
+glabel SnowWormSmall_countOthers
 /* 11E4 */ lui    $gp, 0x0
 /* 11E8 */ ori    $gp, $gp, 0x0
 /* 11EC */ nop
@@ -1394,7 +1403,8 @@ glabel SnowWormSmall_func_11E4
 /* 1324 */ jr     $ra
 /* 1328 */ addiu  $sp, $sp, 0x50
 
-glabel SnowWormSmall_func_132C
+# sends order 0x81 to all other objects 0x306
+glabel SnowWormSmall_wakeOthers
 /* 132C */ lui    $gp, 0x0
 /* 1330 */ ori    $gp, $gp, 0x0
 /* 1334 */ nop
@@ -1450,7 +1460,8 @@ glabel SnowWormSmall_func_132C
 /* 13F0 */ jr     $ra
 /* 13F4 */ addiu  $sp, $sp, 0x38
 
-glabel SnowWormSmall_func_13F8
+# move state 0: animation 11, comes out with snow particles, becomes visible and can be hit
+glabel SnowWormSmall_moveStateRise
 /* 13F8 */ lui    $gp, 0x0
 /* 13FC */ ori    $gp, $gp, 0x0
 /* 1400 */ nop
@@ -1608,7 +1619,8 @@ glabel SnowWormSmall_func_13F8
 /* 1644 */ jr     $ra
 /* 1648 */ addiu  $sp, $sp, 0x40
 
-glabel SnowWormSmall_func_164C
+# move state 1: animation 14, goes into the ground, forgets the target
+glabel SnowWormSmall_moveStateWithdraw
 /* 164C */ lui    $gp, 0x0
 /* 1650 */ ori    $gp, $gp, 0x0
 /* 1654 */ nop
@@ -1714,7 +1726,8 @@ glabel SnowWormSmall_func_164C
 /* 17D4 */ jr     $ra
 /* 17D8 */ addiu  $sp, $sp, 0x38
 
-glabel SnowWormSmall_func_17DC
+# move state 2: attack with animation 6 or 7; wakes the others
+glabel SnowWormSmall_moveStateBite
 /* 17DC */ lui    $gp, 0x0
 /* 17E0 */ ori    $gp, $gp, 0x0
 /* 17E4 */ nop
@@ -1760,7 +1773,7 @@ glabel SnowWormSmall_func_17DC
 /* 1880 */ mtc1   $zero, $f8
 /* 1884 */ lw     $t9, GOT_text($gp)
 /* 1888 */ or     $a0, $s0, $zero
-/* 188C */ addiu  $t9, $t9, %lo(SnowWormSmall_func_132C)
+/* 188C */ addiu  $t9, $t9, %lo(SnowWormSmall_wakeOthers)
 /* 1890 */ jalr   $t9
 /* 1894 */ nop
 /* 1898 */ lw     $gp, 0x28($sp)
@@ -1866,7 +1879,8 @@ glabel SnowWormSmall_func_17DC
 /* 1A14 */ jr     $ra
 /* 1A18 */ addiu  $sp, $sp, 0x38
 
-glabel SnowWormSmall_func_1A1C
+# move state 3: animation 5, stands
+glabel SnowWormSmall_moveStateWait
 /* 1A1C */ lui    $gp, 0x0
 /* 1A20 */ ori    $gp, $gp, 0x0
 /* 1A24 */ nop
@@ -1928,7 +1942,8 @@ glabel SnowWormSmall_func_1A1C
 /* 1AFC */ jr     $ra
 /* 1B00 */ addiu  $sp, $sp, 0x28
 
-glabel SnowWormSmall_func_1B04
+# move state 4: animation 10; its event lets a spit object go; wakes the others
+glabel SnowWormSmall_moveStateSpit
 /* 1B04 */ lui    $gp, 0x0
 /* 1B08 */ ori    $gp, $gp, 0x0
 /* 1B0C */ nop
@@ -1974,7 +1989,7 @@ glabel SnowWormSmall_func_1B04
 /* 1BA8 */ nop
 /* 1BAC */ lw     $t9, GOT_text($gp)
 /* 1BB0 */ or     $a0, $s0, $zero
-/* 1BB4 */ addiu  $t9, $t9, %lo(SnowWormSmall_func_132C)
+/* 1BB4 */ addiu  $t9, $t9, %lo(SnowWormSmall_wakeOthers)
 /* 1BB8 */ jalr   $t9
 /* 1BBC */ nop
 /* 1BC0 */ lw     $gp, 0x30($sp)
@@ -2029,7 +2044,8 @@ glabel SnowWormSmall_func_1B04
 /* 1C78 */ jr     $ra
 /* 1C7C */ addiu  $sp, $sp, 0x40
 
-glabel SnowWormSmall_func_1C80
+# move state 5: animation 0 with hit and voice sounds; wakes the others
+glabel SnowWormSmall_moveStateHurt
 /* 1C80 */ lui    $gp, 0x0
 /* 1C84 */ ori    $gp, $gp, 0x0
 /* 1C88 */ nop
@@ -2057,7 +2073,7 @@ glabel SnowWormSmall_func_1C80
 /* 1CDC */ nop
 /* 1CE0 */ lw     $t9, GOT_text($gp)
 /* 1CE4 */ lw     $a0, 0x30($sp)
-/* 1CE8 */ addiu  $t9, $t9, %lo(SnowWormSmall_func_132C)
+/* 1CE8 */ addiu  $t9, $t9, %lo(SnowWormSmall_wakeOthers)
 /* 1CEC */ jalr   $t9
 /* 1CF0 */ nop
 /* 1CF4 */ lw     $gp, 0x28($sp)
@@ -2305,7 +2321,8 @@ glabel SnowWormSmall_func_1E80
 /* 209C */ jr     $ra
 /* 20A0 */ addiu  $sp, $sp, 0x40
 
-glabel SnowWormSmall_func_20A4
+# state 0: runs move state 0, then fight state 5
+glabel SnowWormSmall_stateRise
 /* 20A4 */ lui    $gp, 0x0
 /* 20A8 */ ori    $gp, $gp, 0x0
 /* 20AC */ nop
@@ -2345,7 +2362,8 @@ glabel SnowWormSmall_func_20A4
 /* 212C */ jr     $ra
 /* 2130 */ nop
 
-glabel SnowWormSmall_func_2134
+# state 1: no life left: state 2; else after the animation fight state 5
+glabel SnowWormSmall_stateHurt
 /* 2134 */ sw     $a0, 0x0($sp)
 /* 2138 */ sw     $a2, 0x8($sp)
 /* 213C */ lb     $t6, 0x348($a1)
@@ -2364,7 +2382,8 @@ glabel SnowWormSmall_func_2134
 /* 2168 */ jr     $ra
 /* 216C */ nop
 
-glabel SnowWormSmall_func_2170
+# state 2: runs move state 6, tells all others, then state 3
+glabel SnowWormSmall_stateDie
 /* 2170 */ lui    $gp, 0x0
 /* 2174 */ ori    $gp, $gp, 0x0
 /* 2178 */ nop
@@ -2437,7 +2456,8 @@ glabel SnowWormSmall_func_2170
 /* 2274 */ jr     $ra
 /* 2278 */ nop
 
-glabel SnowWormSmall_func_227C
+# state 3: sets its game bits
+glabel SnowWormSmall_stateDead
 /* 227C */ lui    $gp, 0x0
 /* 2280 */ ori    $gp, $gp, 0x0
 /* 2284 */ nop
@@ -2480,7 +2500,8 @@ glabel SnowWormSmall_func_227C
 /* 2310 */ jr     $ra
 /* 2314 */ nop
 
-glabel SnowWormSmall_func_2318
+# state 4: starts move state 1, back into the ground
+glabel SnowWormSmall_stateWithdraw
 /* 2318 */ lui    $gp, 0x0
 /* 231C */ ori    $gp, $gp, 0x0
 /* 2320 */ nop
@@ -2513,7 +2534,8 @@ glabel SnowWormSmall_func_2318
 /* 2388 */ jr     $ra
 /* 238C */ nop
 
-glabel SnowWormSmall_func_2390
+# state 5: target lost: state 4; else spits, bites or waits by chance and by what the others do
+glabel SnowWormSmall_stateFight
 /* 2390 */ lui    $gp, 0x0
 /* 2394 */ ori    $gp, $gp, 0x0
 /* 2398 */ nop
@@ -2567,7 +2589,7 @@ glabel SnowWormSmall_func_2390
 /* 244C */ lw     $t9, GOT_text($gp)
 /* 2450 */ or     $a0, $s0, $zero
 /* 2454 */ addiu  $a1, $sp, 0x30
-/* 2458 */ addiu  $t9, $t9, %lo(SnowWormSmall_func_11E4)
+/* 2458 */ addiu  $t9, $t9, %lo(SnowWormSmall_countOthers)
 /* 245C */ addiu  $a2, $sp, 0x2C
 /* 2460 */ addiu  $a3, $sp, 0x28
 /* 2464 */ jalr   $t9

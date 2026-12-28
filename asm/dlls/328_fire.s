@@ -32,8 +32,8 @@ dll_gp_relocs
     .word fire_control
     .word fire_print
     .word fire_free
-    .word fire_func_3AC
-    .word fire_func_87C
+    .word fire_handleMessages
+    .word fire_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -66,7 +66,7 @@ glabel fire_setup
 /* 0048 */ lw     $t7, GOT_text($gp)
 /* 004C */ or     $a0, $s0, $zero
 /* 0050 */ sw     $t6, 0x28($sp)
-/* 0054 */ addiu  $t7, $t7, %lo(fire_func_87C)
+/* 0054 */ addiu  $t7, $t7, %lo(fire_seqCallback)
 /* 0058 */ sw     $t7, 0xBC($s0)
 /* 005C */ lw     $t9, GOT_objAllocMessages($gp)
 /* 0060 */ sw     $a2, 0x34($sp)
@@ -164,7 +164,7 @@ glabel fire_control
 /* 01B8 */ lw     $t9, GOT_text($gp)
 /* 01BC */ lw     $t6, 0x4C($a0)
 /* 01C0 */ sw     $a0, 0x28($sp)
-/* 01C4 */ addiu  $t9, $t9, %lo(fire_func_3AC)
+/* 01C4 */ addiu  $t9, $t9, %lo(fire_handleMessages)
 /* 01C8 */ jalr   $t9
 /* 01CC */ sw     $t6, 0x24($sp)
 /* 01D0 */ lw     $t7, 0x24($sp)
@@ -309,7 +309,8 @@ glabel fire_getStateSize
 /* 03A4 */ jr     $ra
 /* 03A8 */ nop
 
-glabel fire_func_3AC
+# 0x50001 lights it, 0x50002 adds sparks and sound, 0x50003 puts it out, 0x60001/2 change the hit area
+glabel fire_handleMessages
 /* 03AC */ lui    $gp, 0x0
 /* 03B0 */ ori    $gp, $gp, 0x0
 /* 03B4 */ nop
@@ -632,7 +633,8 @@ glabel fire_func_3AC
 /* 0874 */ jr     $ra
 /* 0878 */ addiu  $sp, $sp, 0x90
 
-glabel fire_func_87C
+# handles messages; type 0 loses its hit area when its bit was already set
+glabel fire_seqCallback
 /* 087C */ lui    $gp, 0x0
 /* 0880 */ ori    $gp, $gp, 0x0
 /* 0884 */ nop
@@ -645,7 +647,7 @@ glabel fire_func_87C
 /* 08A0 */ lw     $t9, GOT_text($gp)
 /* 08A4 */ sw     $t6, 0x24($sp)
 /* 08A8 */ lw     $t7, 0x4C($a0)
-/* 08AC */ addiu  $t9, $t9, %lo(fire_func_3AC)
+/* 08AC */ addiu  $t9, $t9, %lo(fire_handleMessages)
 /* 08B0 */ sw     $a0, 0x28($sp)
 /* 08B4 */ jalr   $t9
 /* 08B8 */ sw     $t7, 0x20($sp)

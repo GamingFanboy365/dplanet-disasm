@@ -44,7 +44,7 @@ dll_gp_relocs
     .word PinPonBaddie_control
     .word PinPonBaddie_print
     .word PinPonBaddie_free
-    .word PinPonBaddie_func_A5C
+    .word PinPonBaddie_move
 dll_data_relocs
 dll_got_end
 
@@ -584,7 +584,7 @@ glabel PinPonBaddie_control
 /* 07D8 */ lw     $t9, GOT_text($gp)
 /* 07DC */ or     $a0, $s1, $zero
 /* 07E0 */ or     $a1, $s0, $zero
-/* 07E4 */ addiu  $t9, $t9, %lo(PinPonBaddie_func_A5C)
+/* 07E4 */ addiu  $t9, $t9, %lo(PinPonBaddie_move)
 /* 07E8 */ jalr   $t9
 /* 07EC */ nop
 /* 07F0 */ lw     $gp, 0x30($sp)
@@ -764,7 +764,8 @@ glabel PinPonBaddie_getStateSize
 /* 0A54 */ jr     $ra
 /* 0A58 */ nop
 
-glabel PinPonBaddie_func_A5C
+# follows its curve, or flies to the player (60 above) or back; bobs, speed limit 0.5, faces the player
+glabel PinPonBaddie_move
 /* 0A5C */ lui    $gp, 0x0
 /* 0A60 */ ori    $gp, $gp, 0x0
 /* 0A64 */ nop

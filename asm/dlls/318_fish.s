@@ -36,16 +36,16 @@ got_import bitTableSet, 0x54
 got_import func_800267A4, 0x58
 dll_gp_relocs
     .word fish_setup
-    .word fish_func_84
+    .word fish_startSwim
     .word fish_control
     .word fish_print
-    .word fish_func_F74
-    .word fish_func_10BC
-    .word fish_func_11C8
-    .word fish_func_1880
-    .word fish_func_1978
-    .word fish_func_1EF4
-    .word fish_func_2150
+    .word fish_canJump
+    .word fish_swimRandom
+    .word fish_swim
+    .word fish_avoidWall
+    .word fish_updateJump
+    .word fish_updateDive
+    .word fish_caught
 dll_data_relocs
 dll_got_end
 
@@ -80,7 +80,7 @@ glabel fish_setup
 /* 004C */ lw     $t9, GOT_text($gp)
 /* 0050 */ sb     $zero, 0x7C($v0)
 /* 0054 */ sw     $a0, 0x20($sp)
-/* 0058 */ addiu  $t9, $t9, %lo(fish_func_84)
+/* 0058 */ addiu  $t9, $t9, %lo(fish_startSwim)
 /* 005C */ jalr   $t9
 /* 0060 */ nop
 /* 0064 */ lw     $a0, 0x20($sp)
@@ -92,7 +92,8 @@ glabel fish_setup
 /* 007C */ jr     $ra
 /* 0080 */ addiu  $sp, $sp, 0x20
 
-glabel fish_func_84
+# finds the water surface; works out speeds and the arcs of the jump from the placement
+glabel fish_startSwim
 /* 0084 */ lui    $gp, 0x0
 /* 0088 */ ori    $gp, $gp, 0x0
 /* 008C */ nop
@@ -502,7 +503,7 @@ glabel fish_control
 /* 0680 */ lw     $t9, GOT_text($gp)
 /* 0684 */ or     $a0, $s0, $zero
 /* 0688 */ sw     $v1, 0x40($sp)
-/* 068C */ addiu  $t9, $t9, %lo(fish_func_84)
+/* 068C */ addiu  $t9, $t9, %lo(fish_startSwim)
 /* 0690 */ jalr   $t9
 /* 0694 */ nop
 /* 0698 */ lw     $gp, 0x28($sp)
@@ -563,7 +564,7 @@ glabel fish_control
 /* 0760 */ nop
 /* 0764 */ lw     $t9, GOT_text($gp)
 /* 0768 */ or     $a0, $s0, $zero
-/* 076C */ addiu  $t9, $t9, %lo(fish_func_2150)
+/* 076C */ addiu  $t9, $t9, %lo(fish_caught)
 /* 0770 */ jalr   $t9
 /* 0774 */ nop
 /* 0778 */ b      .LE94
@@ -635,7 +636,7 @@ glabel fish_control
 /* 086C */ lw     $t9, GOT_text($gp)
 /* 0870 */ or     $a0, $s0, $zero
 /* 0874 */ div.s  $f10, $f6, $f12
-/* 0878 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 0878 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 087C */ or     $a1, $zero, $zero
 /* 0880 */ or     $a2, $zero, $zero
 /* 0884 */ mul.s  $f4, $f10, $f8
@@ -656,7 +657,7 @@ glabel fish_control
 /* 08BC */ lw     $t9, GOT_text($gp)
 /* 08C0 */ sb     $t0, 0x18($s1)
 /* 08C4 */ sub.s  $f10, $f6, $f12
-/* 08C8 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 08C8 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 08CC */ or     $a2, $zero, $zero
 /* 08D0 */ jalr   $t9
 /* 08D4 */ swc1   $f10, 0x4($s1)
@@ -681,7 +682,7 @@ glabel fish_control
 /* 0918 */ lwc1   $f10, 0xC($v1)
 /* 091C */ lw     $t9, GOT_text($gp)
 /* 0920 */ or     $a0, $s0, $zero
-/* 0924 */ addiu  $t9, $t9, %lo(fish_func_10BC)
+/* 0924 */ addiu  $t9, $t9, %lo(fish_swimRandom)
 /* 0928 */ jalr   $t9
 /* 092C */ nop
 /* 0930 */ b      .LE74
@@ -704,7 +705,7 @@ glabel fish_control
 /* 096C */ lw     $t9, GOT_text($gp)
 /* 0970 */ sub.s  $f10, $f8, $f4
 /* 0974 */ or     $a2, $zero, $zero
-/* 0978 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 0978 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 097C */ jalr   $t9
 /* 0980 */ swc1   $f10, 0x4($s1)
 /* 0984 */ lw     $gp, 0x28($sp)
@@ -745,7 +746,7 @@ glabel fish_control
 /* 0A08 */ lw     $t9, GOT_text($gp)
 /* 0A0C */ or     $a0, $s0, $zero
 /* 0A10 */ sub.s  $f4, $f8, $f2
-/* 0A14 */ addiu  $t9, $t9, %lo(fish_func_10BC)
+/* 0A14 */ addiu  $t9, $t9, %lo(fish_swimRandom)
 /* 0A18 */ mul.s  $f10, $f4, $f0
 /* 0A1C */ div.s  $f18, $f10, $f12
 /* 0A20 */ add.s  $f6, $f2, $f18
@@ -771,7 +772,7 @@ glabel fish_control
 /* 0A68 */ lw     $t9, GOT_text($gp)
 /* 0A6C */ sub.s  $f8, $f4, $f18
 /* 0A70 */ or     $a2, $zero, $zero
-/* 0A74 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 0A74 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 0A78 */ jalr   $t9
 /* 0A7C */ swc1   $f8, 0x4($s1)
 /* 0A80 */ lw     $gp, 0x28($sp)
@@ -808,7 +809,7 @@ glabel fish_control
 /* 0AF4 */ lw     $t9, GOT_text($gp)
 /* 0AF8 */ or     $a0, $s0, $zero
 /* 0AFC */ sw     $v1, 0x40($sp)
-/* 0B00 */ addiu  $t9, $t9, %lo(fish_func_F74)
+/* 0B00 */ addiu  $t9, $t9, %lo(fish_canJump)
 /* 0B04 */ jalr   $t9
 /* 0B08 */ nop
 /* 0B0C */ lw     $gp, 0x28($sp)
@@ -844,7 +845,7 @@ glabel fish_control
 /* 0B84 */ lw     $gp, 0x28($sp)
 /* 0B88 */ or     $a0, $s0, $zero
 /* 0B8C */ lw     $t9, GOT_text($gp)
-/* 0B90 */ addiu  $t9, $t9, %lo(fish_func_1EF4)
+/* 0B90 */ addiu  $t9, $t9, %lo(fish_updateDive)
 /* 0B94 */ jalr   $t9
 /* 0B98 */ nop
 /* 0B9C */ lw     $gp, 0x28($sp)
@@ -854,7 +855,7 @@ glabel fish_control
 /* 0BA8 */ lw     $t9, GOT_text($gp)
 /* 0BAC */ or     $a0, $s0, $zero
 /* 0BB0 */ or     $a1, $zero, $zero
-/* 0BB4 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 0BB4 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 0BB8 */ or     $a2, $zero, $zero
 /* 0BBC */ jalr   $t9
 /* 0BC0 */ sw     $v1, 0x40($sp)
@@ -865,7 +866,7 @@ glabel fish_control
 /* 0BD0 */ lw     $t9, GOT_text($gp)
 /* 0BD4 */ or     $a0, $s0, $zero
 /* 0BD8 */ sw     $v1, 0x40($sp)
-/* 0BDC */ addiu  $t9, $t9, %lo(fish_func_10BC)
+/* 0BDC */ addiu  $t9, $t9, %lo(fish_swimRandom)
 /* 0BE0 */ jalr   $t9
 /* 0BE4 */ nop
 /* 0BE8 */ lw     $gp, 0x28($sp)
@@ -941,7 +942,7 @@ glabel fish_control
 .LCF4:
 /* 0CF4 */ lw     $t9, GOT_text($gp)
 /* 0CF8 */ or     $a0, $s0, $zero
-/* 0CFC */ addiu  $t9, $t9, %lo(fish_func_1EF4)
+/* 0CFC */ addiu  $t9, $t9, %lo(fish_updateDive)
 /* 0D00 */ jalr   $t9
 /* 0D04 */ nop
 /* 0D08 */ bnez   $v0, .LE74
@@ -951,7 +952,7 @@ glabel fish_control
 /* 0D18 */ or     $a0, $s0, $zero
 /* 0D1C */ swc1   $f10, 0x58($s1)
 /* 0D20 */ lwc1   $f4, 0x10($s0)
-/* 0D24 */ addiu  $t9, $t9, %lo(fish_func_1978)
+/* 0D24 */ addiu  $t9, $t9, %lo(fish_updateJump)
 /* 0D28 */ swc1   $f4, 0x5C($s1)
 /* 0D2C */ lwc1   $f8, 0x14($s0)
 /* 0D30 */ jalr   $t9
@@ -961,7 +962,7 @@ glabel fish_control
 .LD40:
 /* 0D40 */ lw     $t9, GOT_text($gp)
 /* 0D44 */ or     $a0, $s0, $zero
-/* 0D48 */ addiu  $t9, $t9, %lo(fish_func_1978)
+/* 0D48 */ addiu  $t9, $t9, %lo(fish_updateJump)
 /* 0D4C */ jalr   $t9
 /* 0D50 */ nop
 /* 0D54 */ bnez   $v0, .LE74
@@ -969,7 +970,7 @@ glabel fish_control
 /* 0D5C */ lw     $t9, GOT_text($gp)
 /* 0D60 */ or     $a0, $s0, $zero
 /* 0D64 */ or     $a1, $zero, $zero
-/* 0D68 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 0D68 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 0D6C */ jalr   $t9
 /* 0D70 */ or     $a2, $zero, $zero
 /* 0D74 */ b      .LE74
@@ -996,7 +997,7 @@ glabel fish_control
 /* 0DC0 */ lw     $t9, GOT_text($gp)
 /* 0DC4 */ or     $a0, $s0, $zero
 /* 0DC8 */ sub.s  $f4, $f2, $f10
-/* 0DCC */ addiu  $t9, $t9, %lo(fish_func_10BC)
+/* 0DCC */ addiu  $t9, $t9, %lo(fish_swimRandom)
 /* 0DD0 */ mul.s  $f8, $f4, $f0
 /* 0DD4 */ div.s  $f6, $f8, $f12
 /* 0DD8 */ sub.s  $f18, $f2, $f6
@@ -1022,7 +1023,7 @@ glabel fish_control
 /* 0E20 */ lw     $t9, GOT_text($gp)
 /* 0E24 */ sub.s  $f10, $f4, $f6
 /* 0E28 */ or     $a2, $zero, $zero
-/* 0E2C */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 0E2C */ addiu  $t9, $t9, %lo(fish_swim)
 /* 0E30 */ jalr   $t9
 /* 0E34 */ swc1   $f10, 0x4($s1)
 /* 0E38 */ lw     $gp, 0x28($sp)
@@ -1123,7 +1124,8 @@ glabel fish_getStateSize
 /* 0F6C */ jr     $ra
 /* 0F70 */ nop
 
-glabel fish_func_F74
+# is it at full speed with no wall in the way of its jump?
+glabel fish_canJump
 /* 0F74 */ lui    $gp, 0x0
 /* 0F78 */ ori    $gp, $gp, 0x0
 /* 0F7C */ nop
@@ -1210,7 +1212,8 @@ glabel fish_func_F74
 /* 10B4 */ jr     $ra
 /* 10B8 */ nop
 
-glabel fish_func_10BC
+# now and then a random turn or loss of speed
+glabel fish_swimRandom
 /* 10BC */ lui    $gp, 0x0
 /* 10C0 */ ori    $gp, $gp, 0x0
 /* 10C4 */ nop
@@ -1246,7 +1249,7 @@ glabel fish_func_10BC
 /* 113C */ lh     $a1, 0x26($sp)
 /* 1140 */ lw     $t9, GOT_text($gp)
 /* 1144 */ andi   $a2, $v0, 0xFF
-/* 1148 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 1148 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 114C */ jalr   $t9
 /* 1150 */ nop
 /* 1154 */ b      .L11B8
@@ -1263,7 +1266,7 @@ glabel fish_func_10BC
 /* 117C */ lw     $t9, GOT_text($gp)
 /* 1180 */ or     $a1, $t7, $zero
 /* 1184 */ lw     $a0, 0x30($sp)
-/* 1188 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 1188 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 118C */ jalr   $t9
 /* 1190 */ or     $a2, $zero, $zero
 /* 1194 */ b      .L11B8
@@ -1272,7 +1275,7 @@ glabel fish_func_10BC
 /* 119C */ lw     $t9, GOT_text($gp)
 /* 11A0 */ or     $a0, $a3, $zero
 /* 11A4 */ or     $a1, $zero, $zero
-/* 11A8 */ addiu  $t9, $t9, %lo(fish_func_11C8)
+/* 11A8 */ addiu  $t9, $t9, %lo(fish_swim)
 /* 11AC */ jalr   $t9
 /* 11B0 */ or     $a2, $zero, $zero
 /* 11B4 */ lw     $gp, 0x18($sp)
@@ -1282,7 +1285,8 @@ glabel fish_func_10BC
 /* 11C0 */ jr     $ra
 /* 11C4 */ nop
 
-glabel fish_func_11C8
+# turns, brakes or speeds up, moves on and turns away at walls
+glabel fish_swim
 /* 11C8 */ lui    $gp, 0x0
 /* 11CC */ ori    $gp, $gp, 0x0
 /* 11D0 */ nop
@@ -1671,7 +1675,7 @@ glabel fish_func_11C8
 /* 1788 */ lw     $t9, GOT_text($gp)
 /* 178C */ or     $a0, $s0, $zero
 /* 1790 */ addiu  $a1, $sp, 0x44
-/* 1794 */ addiu  $t9, $t9, %lo(fish_func_1880)
+/* 1794 */ addiu  $t9, $t9, %lo(fish_avoidWall)
 /* 1798 */ addiu  $a2, $sp, 0x5C
 /* 179C */ jalr   $t9
 /* 17A0 */ sw     $v1, 0x64($sp)
@@ -1735,7 +1739,8 @@ glabel fish_func_11C8
 /* 1878 */ jr     $ra
 /* 187C */ nop
 
-glabel fish_func_1880
+# side to turn to, taken from the place of the wall ahead
+glabel fish_avoidWall
 /* 1880 */ lui    $gp, 0x0
 /* 1884 */ ori    $gp, $gp, 0x0
 /* 1888 */ nop
@@ -1802,7 +1807,8 @@ glabel fish_func_1880
 /* 1970 */ jr     $ra
 /* 1974 */ nop
 
-glabel fish_func_1978
+# state 6: arc through the air, splash and rings where it leaves and enters the water
+glabel fish_updateJump
 /* 1978 */ lui    $gp, 0x0
 /* 197C */ ori    $gp, $gp, 0x0
 /* 1980 */ nop
@@ -2164,7 +2170,8 @@ glabel fish_func_1978
 /* 1EEC */ jr     $ra
 /* 1EF0 */ addiu  $sp, $sp, 0x80
 
-glabel fish_func_1EF4
+# state 5: dips down and comes up as run-up for the jump
+glabel fish_updateDive
 /* 1EF4 */ lui    $gp, 0x0
 /* 1EF8 */ ori    $gp, $gp, 0x0
 /* 1EFC */ nop
@@ -2323,7 +2330,8 @@ glabel fish_func_1EF4
 /* 2148 */ jr     $ra
 /* 214C */ addiu  $sp, $sp, 0x48
 
-glabel fish_func_2150
+# hit by the net: gives a fish (or sets bit 0x2B7 for object 0x280) and starts anew
+glabel fish_caught
 /* 2150 */ lui    $gp, 0x0
 /* 2154 */ ori    $gp, $gp, 0x0
 /* 2158 */ nop

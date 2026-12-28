@@ -12,8 +12,8 @@ dll_export FlameThrowerSpe_print  # 3
 dll_export FlameThrowerSpe_free  # 4
 dll_export FlameThrowerSpe_getModelFlags  # 5
 dll_export FlameThrowerSpe_getStateSize  # 6
-dll_export FlameThrowerSpe_func_B58  # 7
-dll_export FlameThrowerSpe_func_B8C  # 8
+dll_export FlameThrowerSpe_setPose  # 7
+dll_export FlameThrowerSpe_setOn  # 8
 dll_export FlameThrowerSpe_func_B9C  # 9
 dll_header_end
 
@@ -825,8 +825,9 @@ glabel FlameThrowerSpe_getStateSize
 /* 0B50 */ jr     $ra
 /* 0B54 */ nop
 
+# sets position and two angles
 # export 7
-glabel FlameThrowerSpe_func_B58
+glabel FlameThrowerSpe_setPose
 /* 0B58 */ mtc1   $a1, $f12
 /* 0B5C */ mtc1   $a2, $f14
 /* 0B60 */ sw     $a3, 0xC($sp)
@@ -841,8 +842,9 @@ glabel FlameThrowerSpe_func_B58
 /* 0B84 */ jr     $ra
 /* 0B88 */ nop
 
+# switches the flame on or off
 # export 8
-glabel FlameThrowerSpe_func_B8C
+glabel FlameThrowerSpe_setOn
 /* 0B8C */ lw     $v0, 0xB8($a0)
 /* 0B90 */ sb     $a1, 0x44($v0)
 /* 0B94 */ jr     $ra

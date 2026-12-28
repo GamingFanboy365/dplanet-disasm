@@ -5,13 +5,13 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx20_ctor
 dll_dtor   projgfx20_dtor
-dll_export projgfx20_func_18  # 0
+dll_export projgfx20_createLongBeam  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_projgfx, 0x10
 dll_gp_relocs
-    .word projgfx20_func_18
+    .word projgfx20_createLongBeam
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel projgfx20_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# straight ribbon 530 units along x
 # export 0
-glabel projgfx20_func_18
+glabel projgfx20_createLongBeam
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

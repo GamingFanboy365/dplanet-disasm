@@ -12,8 +12,8 @@ dll_export curve_print  # 3
 dll_export curve_free  # 4
 dll_export curve_getModelFlags  # 5
 dll_export curve_getStateSize  # 6
-dll_export curve_func_164  # 7
-dll_export curve_func_170  # 8
+dll_export curve_emptyExport7  # 7
+dll_export curve_getUnusedNumber  # 8
 dll_header_end
 
 dll_got
@@ -22,7 +22,7 @@ dll_gp_relocs
     .word curve_ctor
     .word curve_setup
     .word curve_print
-    .word curve_func_170
+    .word curve_getUnusedNumber
 dll_data_relocs
 dll_got_end
 
@@ -147,14 +147,16 @@ glabel curve_getStateSize
 /* 015C */ jr     $ra
 /* 0160 */ nop
 
+# does nothing
 # export 7
-glabel curve_func_164
+glabel curve_emptyExport7
 /* 0164 */ sw     $a0, 0x0($sp)
 /* 0168 */ jr     $ra
 /* 016C */ nop
 
+# returns a value that is -1 from the constructor on and never changes
 # export 8
-glabel curve_func_170
+glabel curve_getUnusedNumber
 /* 0170 */ lui    $gp, 0x0
 /* 0174 */ ori    $gp, $gp, 0x0
 /* 0178 */ nop

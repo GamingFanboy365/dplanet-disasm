@@ -35,7 +35,7 @@ dll_gp_relocs
     .word SwarmBaddie_setup
     .word SwarmBaddie_control
     .word SwarmBaddie_free
-    .word SwarmBaddie_func_6C8
+    .word SwarmBaddie_move
 dll_data_relocs
 dll_got_end
 
@@ -419,7 +419,7 @@ glabel SwarmBaddie_control
 /* 0580 */ lw     $t9, GOT_text($gp)
 /* 0584 */ or     $a0, $s1, $zero
 /* 0588 */ or     $a1, $s0, $zero
-/* 058C */ addiu  $t9, $t9, %lo(SwarmBaddie_func_6C8)
+/* 058C */ addiu  $t9, $t9, %lo(SwarmBaddie_move)
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
 /* 0598 */ lw     $gp, 0x30($sp)
@@ -517,7 +517,8 @@ glabel SwarmBaddie_getStateSize
 /* 06C0 */ jr     $ra
 /* 06C4 */ nop
 
-glabel SwarmBaddie_func_6C8
+# follows its curve or flies to the player (30 above); speed limit 0.8, wobbles
+glabel SwarmBaddie_move
 /* 06C8 */ lui    $gp, 0x0
 /* 06CC */ ori    $gp, $gp, 0x0
 /* 06D0 */ nop

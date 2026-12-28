@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   modgfx79_ctor
 dll_dtor   modgfx79_dtor
-dll_export modgfx79_func_18  # 0
+dll_export modgfx79_createLightFlash  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_modgfx, 0x10
 dll_gp_relocs
-    .word modgfx79_func_18
+    .word modgfx79_createLightFlash
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel modgfx79_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# 8-point shape scaled with the object, switches an environment light by object number on and off, loops till ended
 # export 0
-glabel modgfx79_func_18
+glabel modgfx79_createLightFlash
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

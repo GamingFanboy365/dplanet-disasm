@@ -19,7 +19,7 @@ got_import D_8008C950, 0x10
 dll_gp_relocs
     .word CFScalesGalleon_setup
     .word CFScalesGalleon_control
-    .word CFScalesGalleon_func_16C
+    .word CFScalesGalleon_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -52,7 +52,7 @@ glabel CFScalesGalleon_setup
 /* 0048 */ addiu  $t2, $zero, 0xFF
 /* 004C */ sw     $at, 0x0($t6)
 /* 0050 */ lhu    $at, 0x4($t7)
-/* 0054 */ addiu  $t3, $t3, %lo(CFScalesGalleon_func_16C)
+/* 0054 */ addiu  $t3, $t3, %lo(CFScalesGalleon_seqCallback)
 /* 0058 */ sh     $at, 0x4($t6)
 /* 005C */ lw     $v0, 0xB8($a0)
 /* 0060 */ sw     $t1, 0x4($v0)
@@ -145,7 +145,8 @@ glabel CFScalesGalleon_getStateSize
 /* 0164 */ jr     $ra
 /* 0168 */ nop
 
-glabel CFScalesGalleon_func_16C
+# shows it at the first event and counts its timer down
+glabel CFScalesGalleon_seqCallback
 /* 016C */ lui    $gp, 0x0
 /* 0170 */ ori    $gp, $gp, 0x0
 /* 0174 */ nop

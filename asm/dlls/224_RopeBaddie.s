@@ -34,43 +34,44 @@ got_import func_800267A4, 0x4C
 got_import objDelete, 0x50
 got_import bitTableSet, 0x54
 dll_gp_relocs
-    .word RopeBaddie_func_0
+    .word RopeBaddie_initStates
     .word RopeBaddie_ctor
     .word RopeBaddie_setup
     .word RopeBaddie_control
     .word RopeBaddie_update
     .word RopeBaddie_print
     .word RopeBaddie_free
-    .word RopeBaddie_func_694
-    .word RopeBaddie_func_794
-    .word RopeBaddie_func_830
-    .word RopeBaddie_func_8CC
-    .word RopeBaddie_func_AE4
-    .word RopeBaddie_func_C10
-    .word RopeBaddie_func_D48
-    .word RopeBaddie_func_DAC
-    .word RopeBaddie_func_E08
-    .word RopeBaddie_func_EA0
-    .word RopeBaddie_func_10C4
-    .word RopeBaddie_func_1218
-    .word RopeBaddie_func_1514
-    .word RopeBaddie_func_15D0
-    .word RopeBaddie_func_168C
-    .word RopeBaddie_func_1768
-    .word RopeBaddie_func_1974
-    .word RopeBaddie_func_1AA4
-    .word RopeBaddie_func_1BAC
-    .word RopeBaddie_func_1CBC
-    .word RopeBaddie_func_1E10
-    .word RopeBaddie_func_1E84
-    .word RopeBaddie_func_219C
-    .word RopeBaddie_func_2264
+    .word RopeBaddie_updateCommon
+    .word RopeBaddie_checkTargetLost
+    .word RopeBaddie_lookForTarget
+    .word RopeBaddie_findRope
+    .word RopeBaddie_attachToRope
+    .word RopeBaddie_getRopeSlope
+    .word RopeBaddie_clampToRope
+    .word RopeBaddie_playHurtSound
+    .word RopeBaddie_playStepSound
+    .word RopeBaddie_moveStatePatrol
+    .word RopeBaddie_moveStateApproach
+    .word RopeBaddie_moveStateTurn
+    .word RopeBaddie_moveStateAfterTurn
+    .word RopeBaddie_moveStateToWait
+    .word RopeBaddie_moveStateWait
+    .word RopeBaddie_moveStateAttack
+    .word RopeBaddie_moveStateHurt
+    .word RopeBaddie_moveStateDie
+    .word RopeBaddie_moveStateAppear
+    .word RopeBaddie_statePatrol
+    .word RopeBaddie_stateAppear
+    .word RopeBaddie_stateFight
+    .word RopeBaddie_stateDie
+    .word RopeBaddie_stateDead
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel RopeBaddie_func_0
+# fills the tables of 10 move states and 6 logic states
+glabel RopeBaddie_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -84,12 +85,12 @@ glabel RopeBaddie_func_0
 /* 0028 */ lw     $t9, GOT_text($gp)
 /* 002C */ lw     $t0, GOT_text($gp)
 /* 0030 */ lw     $t1, GOT_text($gp)
-/* 0034 */ addiu  $t6, $t6, %lo(RopeBaddie_func_EA0)
-/* 0038 */ addiu  $t7, $t7, %lo(RopeBaddie_func_10C4)
-/* 003C */ addiu  $t8, $t8, %lo(RopeBaddie_func_1218)
-/* 0040 */ addiu  $t9, $t9, %lo(RopeBaddie_func_1514)
-/* 0044 */ addiu  $t0, $t0, %lo(RopeBaddie_func_15D0)
-/* 0048 */ addiu  $t1, $t1, %lo(RopeBaddie_func_168C)
+/* 0034 */ addiu  $t6, $t6, %lo(RopeBaddie_moveStatePatrol)
+/* 0038 */ addiu  $t7, $t7, %lo(RopeBaddie_moveStateApproach)
+/* 003C */ addiu  $t8, $t8, %lo(RopeBaddie_moveStateTurn)
+/* 0040 */ addiu  $t9, $t9, %lo(RopeBaddie_moveStateAfterTurn)
+/* 0044 */ addiu  $t0, $t0, %lo(RopeBaddie_moveStateToWait)
+/* 0048 */ addiu  $t1, $t1, %lo(RopeBaddie_moveStateWait)
 /* 004C */ sw     $t6, 0x0($v0)
 /* 0050 */ sw     $t7, 0x4($v0)
 /* 0054 */ sw     $t8, 0x8($v0)
@@ -106,16 +107,16 @@ glabel RopeBaddie_func_0
 /* 0080 */ lw     $t9, GOT_text($gp)
 /* 0084 */ lw     $t0, GOT_text($gp)
 /* 0088 */ lw     $t1, GOT_text($gp)
-/* 008C */ addiu  $t2, $t2, %lo(RopeBaddie_func_1768)
-/* 0090 */ addiu  $t3, $t3, %lo(RopeBaddie_func_1974)
-/* 0094 */ addiu  $t4, $t4, %lo(RopeBaddie_func_1AA4)
-/* 0098 */ addiu  $t5, $t5, %lo(RopeBaddie_func_1BAC)
-/* 009C */ addiu  $t6, $t6, %lo(RopeBaddie_func_1CBC)
-/* 00A0 */ addiu  $t7, $t7, %lo(RopeBaddie_func_1E10)
-/* 00A4 */ addiu  $t8, $t8, %lo(RopeBaddie_func_1E84)
-/* 00A8 */ addiu  $t9, $t9, %lo(RopeBaddie_func_2174)
-/* 00AC */ addiu  $t0, $t0, %lo(RopeBaddie_func_219C)
-/* 00B0 */ addiu  $t1, $t1, %lo(RopeBaddie_func_2264)
+/* 008C */ addiu  $t2, $t2, %lo(RopeBaddie_moveStateAttack)
+/* 0090 */ addiu  $t3, $t3, %lo(RopeBaddie_moveStateHurt)
+/* 0094 */ addiu  $t4, $t4, %lo(RopeBaddie_moveStateDie)
+/* 0098 */ addiu  $t5, $t5, %lo(RopeBaddie_moveStateAppear)
+/* 009C */ addiu  $t6, $t6, %lo(RopeBaddie_statePatrol)
+/* 00A0 */ addiu  $t7, $t7, %lo(RopeBaddie_stateAppear)
+/* 00A4 */ addiu  $t8, $t8, %lo(RopeBaddie_stateFight)
+/* 00A8 */ addiu  $t9, $t9, %lo(RopeBaddie_stateHurt)
+/* 00AC */ addiu  $t0, $t0, %lo(RopeBaddie_stateDie)
+/* 00B0 */ addiu  $t1, $t1, %lo(RopeBaddie_stateDead)
 /* 00B4 */ sw     $t2, 0x18($v0)
 /* 00B8 */ sw     $t3, 0x1C($v0)
 /* 00BC */ sw     $t4, 0x20($v0)
@@ -138,7 +139,7 @@ glabel RopeBaddie_ctor
 /* 00F8 */ sw     $gp, 0x18($sp)
 /* 00FC */ sw     $a0, 0x20($sp)
 /* 0100 */ lw     $t9, GOT_text($gp)
-/* 0104 */ addiu  $t9, $t9, %lo(RopeBaddie_func_0)
+/* 0104 */ addiu  $t9, $t9, %lo(RopeBaddie_initStates)
 /* 0108 */ jalr   $t9
 /* 010C */ nop
 /* 0110 */ lw     $gp, 0x18($sp)
@@ -297,7 +298,7 @@ glabel RopeBaddie_control
 /* 034C */ or     $a1, $s0, $zero
 /* 0350 */ lw     $t9, GOT_text($gp)
 /* 0354 */ or     $a2, $s0, $zero
-/* 0358 */ addiu  $t9, $t9, %lo(RopeBaddie_func_694)
+/* 0358 */ addiu  $t9, $t9, %lo(RopeBaddie_updateCommon)
 /* 035C */ jalr   $t9
 /* 0360 */ nop
 /* 0364 */ lw     $t4, 0x2C8($s0)
@@ -312,7 +313,7 @@ glabel RopeBaddie_control
 /* 0384 */ lw     $t9, GOT_text($gp)
 /* 0388 */ or     $a1, $zero, $zero
 /* 038C */ or     $a2, $s0, $zero
-/* 0390 */ addiu  $t9, $t9, %lo(RopeBaddie_func_794)
+/* 0390 */ addiu  $t9, $t9, %lo(RopeBaddie_checkTargetLost)
 /* 0394 */ jalr   $t9
 /* 0398 */ or     $a3, $s0, $zero
 /* 039C */ b      .L3DC
@@ -321,7 +322,7 @@ glabel RopeBaddie_control
 /* 03A4 */ lw     $t9, GOT_text($gp)
 /* 03A8 */ or     $a0, $s1, $zero
 /* 03AC */ or     $a1, $s0, $zero
-/* 03B0 */ addiu  $t9, $t9, %lo(RopeBaddie_func_830)
+/* 03B0 */ addiu  $t9, $t9, %lo(RopeBaddie_lookForTarget)
 /* 03B4 */ jalr   $t9
 /* 03B8 */ or     $a2, $s0, $zero
 /* 03BC */ b      .L3DC
@@ -329,7 +330,7 @@ glabel RopeBaddie_control
 .L3C4:
 /* 03C4 */ lw     $t9, GOT_text($gp)
 /* 03C8 */ or     $a0, $s1, $zero
-/* 03CC */ addiu  $t9, $t9, %lo(RopeBaddie_func_8CC)
+/* 03CC */ addiu  $t9, $t9, %lo(RopeBaddie_findRope)
 /* 03D0 */ jalr   $t9
 /* 03D4 */ nop
 /* 03D8 */ lw     $gp, 0x30($sp)
@@ -529,7 +530,8 @@ glabel RopeBaddie_getStateSize
 /* 068C */ jr     $ra
 /* 0690 */ nop
 
-glabel RopeBaddie_func_694
+# messages and hits; hit type 15 makes the player its target
+glabel RopeBaddie_updateCommon
 /* 0694 */ lui    $gp, 0x0
 /* 0698 */ ori    $gp, $gp, 0x0
 /* 069C */ nop
@@ -596,7 +598,8 @@ glabel RopeBaddie_func_694
 /* 078C */ jr     $ra
 /* 0790 */ nop
 
-glabel RopeBaddie_func_794
+# with a target: hits on, forgets the target if it is lost
+glabel RopeBaddie_checkTargetLost
 /* 0794 */ lui    $gp, 0x0
 /* 0798 */ ori    $gp, $gp, 0x0
 /* 079C */ nop
@@ -639,7 +642,8 @@ glabel RopeBaddie_func_794
 /* 0828 */ jr     $ra
 /* 082C */ nop
 
-glabel RopeBaddie_func_830
+# without a target: hits off, takes a target in range
+glabel RopeBaddie_lookForTarget
 /* 0830 */ lui    $gp, 0x0
 /* 0834 */ ori    $gp, $gp, 0x0
 /* 0838 */ nop
@@ -682,7 +686,8 @@ glabel RopeBaddie_func_830
 /* 08C4 */ jr     $ra
 /* 08C8 */ nop
 
-glabel RopeBaddie_func_8CC
+# takes the nearest rope (group 0x19) within 200, gets on it and picks a place to walk to
+glabel RopeBaddie_findRope
 /* 08CC */ lui    $gp, 0x0
 /* 08D0 */ ori    $gp, $gp, 0x0
 /* 08D4 */ nop
@@ -762,7 +767,7 @@ glabel RopeBaddie_func_8CC
 /* 09EC */ lw     $t9, GOT_text($gp)
 /* 09F0 */ lwc1   $f18, 0x40($s1)
 /* 09F4 */ sw     $v0, 0x38($s1)
-/* 09F8 */ addiu  $t9, $t9, %lo(RopeBaddie_func_AE4)
+/* 09F8 */ addiu  $t9, $t9, %lo(RopeBaddie_attachToRope)
 /* 09FC */ jalr   $t9
 /* 0A00 */ swc1   $f18, 0x48($s1)
 /* 0A04 */ lb     $v1, 0x45($s1)
@@ -825,7 +830,8 @@ glabel RopeBaddie_func_8CC
 /* 0ADC */ jr     $ra
 /* 0AE0 */ addiu  $sp, $sp, 0x70
 
-glabel RopeBaddie_func_AE4
+# reads ends, height and direction of the rope and which way the enemy faces
+glabel RopeBaddie_attachToRope
 /* 0AE4 */ lui    $gp, 0x0
 /* 0AE8 */ ori    $gp, $gp, 0x0
 /* 0AEC */ nop
@@ -905,7 +911,8 @@ glabel RopeBaddie_func_AE4
 /* 0C08 */ jr     $ra
 /* 0C0C */ nop
 
-glabel RopeBaddie_func_C10
+# slope of the rope at its place, from two points close by; sign by its direction
+glabel RopeBaddie_getRopeSlope
 /* 0C10 */ lui    $gp, 0x0
 /* 0C14 */ ori    $gp, $gp, 0x0
 /* 0C18 */ nop
@@ -985,7 +992,8 @@ glabel RopeBaddie_func_C10
 /* 0D40 */ jr     $ra
 /* 0D44 */ addiu  $sp, $sp, 0x48
 
-glabel RopeBaddie_func_D48
+# keeps its place on the rope between 0.3 and 6.7; returns 1 at an end
+glabel RopeBaddie_clampToRope
 /* 0D48 */ lui    $gp, 0x0
 /* 0D4C */ ori    $gp, $gp, 0x0
 /* 0D50 */ nop
@@ -1014,7 +1022,8 @@ glabel RopeBaddie_func_D48
 /* 0DA4 */ jr     $ra
 /* 0DA8 */ nop
 
-glabel RopeBaddie_func_DAC
+# plays sound 0x482
+glabel RopeBaddie_playHurtSound
 /* 0DAC */ lui    $gp, 0x0
 /* 0DB0 */ ori    $gp, $gp, 0x0
 /* 0DB4 */ nop
@@ -1039,7 +1048,8 @@ glabel RopeBaddie_func_DAC
 /* 0E00 */ jr     $ra
 /* 0E04 */ nop
 
-glabel RopeBaddie_func_E08
+# animation event 0: plays sound 0x768
+glabel RopeBaddie_playStepSound
 /* 0E08 */ lui    $gp, 0x0
 /* 0E0C */ ori    $gp, $gp, 0x0
 /* 0E10 */ nop
@@ -1082,7 +1092,8 @@ glabel RopeBaddie_func_E84
 /* 0E98 */ jr     $ra
 /* 0E9C */ nop
 
-glabel RopeBaddie_func_EA0
+# move state 0: walks to its goal on the rope, then turns; turns sooner to a far target behind it
+glabel RopeBaddie_moveStatePatrol
 /* 0EA0 */ lui    $gp, 0x0
 /* 0EA4 */ ori    $gp, $gp, 0x0
 /* 0EA8 */ nop
@@ -1141,7 +1152,7 @@ glabel RopeBaddie_func_EA0
 /* 0F78 */ lw     $gp, 0x28($sp)
 /* 0F7C */ or     $a0, $s0, $zero
 /* 0F80 */ lw     $t9, GOT_text($gp)
-/* 0F84 */ addiu  $t9, $t9, %lo(RopeBaddie_func_D48)
+/* 0F84 */ addiu  $t9, $t9, %lo(RopeBaddie_clampToRope)
 /* 0F88 */ jalr   $t9
 /* 0F8C */ nop
 /* 0F90 */ lw     $gp, 0x28($sp)
@@ -1207,13 +1218,13 @@ glabel RopeBaddie_func_EA0
 /* 1070 */ lw     $t9, GOT_text($gp)
 /* 1074 */ or     $a0, $s2, $zero
 /* 1078 */ or     $a1, $s1, $zero
-/* 107C */ addiu  $t9, $t9, %lo(RopeBaddie_func_E08)
+/* 107C */ addiu  $t9, $t9, %lo(RopeBaddie_playStepSound)
 /* 1080 */ jalr   $t9
 /* 1084 */ nop
 /* 1088 */ lw     $gp, 0x28($sp)
 /* 108C */ or     $a0, $s0, $zero
 /* 1090 */ lw     $t9, GOT_text($gp)
-/* 1094 */ addiu  $t9, $t9, %lo(RopeBaddie_func_C10)
+/* 1094 */ addiu  $t9, $t9, %lo(RopeBaddie_getRopeSlope)
 /* 1098 */ jalr   $t9
 /* 109C */ nop
 /* 10A0 */ lw     $gp, 0x28($sp)
@@ -1227,7 +1238,8 @@ glabel RopeBaddie_func_EA0
 /* 10BC */ jr     $ra
 /* 10C0 */ addiu  $sp, $sp, 0x48
 
-glabel RopeBaddie_func_10C4
+# move state 1: walks to or away from the enemy; at the rope's end it attacks
+glabel RopeBaddie_moveStateApproach
 /* 10C4 */ lui    $gp, 0x0
 /* 10C8 */ ori    $gp, $gp, 0x0
 /* 10CC */ nop
@@ -1267,7 +1279,7 @@ glabel RopeBaddie_func_10C4
 /* 1150 */ or     $a0, $s2, $zero
 /* 1154 */ or     $a1, $s1, $zero
 /* 1158 */ lw     $t9, GOT_text($gp)
-/* 115C */ addiu  $t9, $t9, %lo(RopeBaddie_func_E08)
+/* 115C */ addiu  $t9, $t9, %lo(RopeBaddie_playStepSound)
 /* 1160 */ jalr   $t9
 /* 1164 */ nop
 /* 1168 */ lb     $t0, 0x45($s0)
@@ -1293,7 +1305,7 @@ glabel RopeBaddie_func_10C4
 /* 11B8 */ lw     $gp, 0x20($sp)
 /* 11BC */ or     $a0, $s0, $zero
 /* 11C0 */ lw     $t9, GOT_text($gp)
-/* 11C4 */ addiu  $t9, $t9, %lo(RopeBaddie_func_D48)
+/* 11C4 */ addiu  $t9, $t9, %lo(RopeBaddie_clampToRope)
 /* 11C8 */ jalr   $t9
 /* 11CC */ nop
 /* 11D0 */ beqz   $v0, .L11E0
@@ -1303,7 +1315,7 @@ glabel RopeBaddie_func_10C4
 .L11E0:
 /* 11E0 */ lw     $t9, GOT_text($gp)
 /* 11E4 */ or     $a0, $s0, $zero
-/* 11E8 */ addiu  $t9, $t9, %lo(RopeBaddie_func_C10)
+/* 11E8 */ addiu  $t9, $t9, %lo(RopeBaddie_getRopeSlope)
 /* 11EC */ jalr   $t9
 /* 11F0 */ nop
 /* 11F4 */ lw     $gp, 0x20($sp)
@@ -1317,7 +1329,8 @@ glabel RopeBaddie_func_10C4
 /* 1210 */ jr     $ra
 /* 1214 */ addiu  $sp, $sp, 0x28
 
-glabel RopeBaddie_func_1218
+# move state 2: turns round on the rope and picks the next goal, nearer to the enemy
+glabel RopeBaddie_moveStateTurn
 /* 1218 */ lui    $gp, 0x0
 /* 121C */ ori    $gp, $gp, 0x0
 /* 1220 */ nop
@@ -1376,13 +1389,13 @@ glabel RopeBaddie_func_1218
 /* 12F0 */ lw     $gp, 0x28($sp)
 /* 12F4 */ or     $a0, $s0, $zero
 /* 12F8 */ lw     $t9, GOT_text($gp)
-/* 12FC */ addiu  $t9, $t9, %lo(RopeBaddie_func_D48)
+/* 12FC */ addiu  $t9, $t9, %lo(RopeBaddie_clampToRope)
 /* 1300 */ jalr   $t9
 /* 1304 */ nop
 /* 1308 */ lw     $gp, 0x28($sp)
 /* 130C */ or     $a0, $s0, $zero
 /* 1310 */ lw     $t9, GOT_text($gp)
-/* 1314 */ addiu  $t9, $t9, %lo(RopeBaddie_func_C10)
+/* 1314 */ addiu  $t9, $t9, %lo(RopeBaddie_getRopeSlope)
 /* 1318 */ jalr   $t9
 /* 131C */ nop
 /* 1320 */ lwc1   $f0, 0x98($s2)
@@ -1520,7 +1533,8 @@ glabel RopeBaddie_func_1218
 /* 150C */ jr     $ra
 /* 1510 */ addiu  $sp, $sp, 0x50
 
-glabel RopeBaddie_func_1514
+# move state 3: animation 2 after turning, then move state 0
+glabel RopeBaddie_moveStateAfterTurn
 /* 1514 */ lui    $gp, 0x0
 /* 1518 */ ori    $gp, $gp, 0x0
 /* 151C */ nop
@@ -1552,7 +1566,7 @@ glabel RopeBaddie_func_1514
 /* 1580 */ lw     $t1, 0x2C($sp)
 /* 1584 */ lw     $t9, GOT_text($gp)
 /* 1588 */ lwc1   $f4, %lo(ro_1C)($at)
-/* 158C */ addiu  $t9, $t9, %lo(RopeBaddie_func_C10)
+/* 158C */ addiu  $t9, $t9, %lo(RopeBaddie_getRopeSlope)
 /* 1590 */ swc1   $f4, 0x298($t1)
 /* 1594 */ jalr   $t9
 /* 1598 */ lw     $a0, 0x20($sp)
@@ -1571,7 +1585,8 @@ glabel RopeBaddie_func_1514
 /* 15C8 */ jr     $ra
 /* 15CC */ addiu  $sp, $sp, 0x28
 
-glabel RopeBaddie_func_15D0
+# move state 4: animation 5 after an attack, then move state 5
+glabel RopeBaddie_moveStateToWait
 /* 15D0 */ lui    $gp, 0x0
 /* 15D4 */ ori    $gp, $gp, 0x0
 /* 15D8 */ nop
@@ -1603,7 +1618,7 @@ glabel RopeBaddie_func_15D0
 /* 163C */ lw     $t1, 0x2C($sp)
 /* 1640 */ lw     $t9, GOT_text($gp)
 /* 1644 */ lwc1   $f4, %lo(ro_20)($at)
-/* 1648 */ addiu  $t9, $t9, %lo(RopeBaddie_func_C10)
+/* 1648 */ addiu  $t9, $t9, %lo(RopeBaddie_getRopeSlope)
 /* 164C */ swc1   $f4, 0x298($t1)
 /* 1650 */ jalr   $t9
 /* 1654 */ lw     $a0, 0x20($sp)
@@ -1622,7 +1637,8 @@ glabel RopeBaddie_func_15D0
 /* 1684 */ jr     $ra
 /* 1688 */ addiu  $sp, $sp, 0x28
 
-glabel RopeBaddie_func_168C
+# move state 5: animation 6 with a sound between attacks
+glabel RopeBaddie_moveStateWait
 /* 168C */ lui    $gp, 0x0
 /* 1690 */ ori    $gp, $gp, 0x0
 /* 1694 */ nop
@@ -1669,7 +1685,7 @@ glabel RopeBaddie_func_168C
 /* 1734 */ lw     $gp, 0x20($sp)
 /* 1738 */ lw     $a0, 0x28($sp)
 /* 173C */ lw     $t9, GOT_text($gp)
-/* 1740 */ addiu  $t9, $t9, %lo(RopeBaddie_func_C10)
+/* 1740 */ addiu  $t9, $t9, %lo(RopeBaddie_getRopeSlope)
 /* 1744 */ jalr   $t9
 /* 1748 */ nop
 /* 174C */ lw     $t5, 0x30($sp)
@@ -1680,7 +1696,8 @@ glabel RopeBaddie_func_168C
 /* 1760 */ jr     $ra
 /* 1764 */ addiu  $sp, $sp, 0x30
 
-glabel RopeBaddie_func_1768
+# move state 6: attack kind 9 with animation 1 or 4, then move state 4
+glabel RopeBaddie_moveStateAttack
 /* 1768 */ lui    $gp, 0x0
 /* 176C */ ori    $gp, $gp, 0x0
 /* 1770 */ nop
@@ -1792,13 +1809,13 @@ glabel RopeBaddie_func_1768
 /* 1910 */ lw     $gp, 0x28($sp)
 /* 1914 */ or     $a0, $s2, $zero
 /* 1918 */ lw     $t9, GOT_text($gp)
-/* 191C */ addiu  $t9, $t9, %lo(RopeBaddie_func_D48)
+/* 191C */ addiu  $t9, $t9, %lo(RopeBaddie_clampToRope)
 /* 1920 */ jalr   $t9
 /* 1924 */ nop
 /* 1928 */ lw     $gp, 0x28($sp)
 /* 192C */ or     $a0, $s2, $zero
 /* 1930 */ lw     $t9, GOT_text($gp)
-/* 1934 */ addiu  $t9, $t9, %lo(RopeBaddie_func_C10)
+/* 1934 */ addiu  $t9, $t9, %lo(RopeBaddie_getRopeSlope)
 /* 1938 */ jalr   $t9
 /* 193C */ nop
 /* 1940 */ lw     $gp, 0x28($sp)
@@ -1816,7 +1833,8 @@ glabel RopeBaddie_func_1768
 /* 196C */ jr     $ra
 /* 1970 */ addiu  $sp, $sp, 0x30
 
-glabel RopeBaddie_func_1974
+# move state 7: animation 7 with sound, lines up with the rope, then move state 0
+glabel RopeBaddie_moveStateHurt
 /* 1974 */ lui    $gp, 0x0
 /* 1978 */ ori    $gp, $gp, 0x0
 /* 197C */ nop
@@ -1847,7 +1865,7 @@ glabel RopeBaddie_func_1974
 /* 19DC */ nop
 /* 19E0 */ lw     $t9, GOT_text($gp)
 /* 19E4 */ sw     $a0, 0x30($sp)
-/* 19E8 */ addiu  $t9, $t9, %lo(RopeBaddie_func_DAC)
+/* 19E8 */ addiu  $t9, $t9, %lo(RopeBaddie_playHurtSound)
 /* 19EC */ jalr   $t9
 /* 19F0 */ nop
 /* 19F4 */ lw     $gp, 0x18($sp)
@@ -1902,7 +1920,8 @@ glabel RopeBaddie_func_1974
 /* 1A9C */ jr     $ra
 /* 1AA0 */ nop
 
-glabel RopeBaddie_func_1AA4
+# move state 8: animation 8; its event drops the item
+glabel RopeBaddie_moveStateDie
 /* 1AA4 */ lui    $gp, 0x0
 /* 1AA8 */ ori    $gp, $gp, 0x0
 /* 1AAC */ nop
@@ -1972,7 +1991,8 @@ glabel RopeBaddie_func_1AA4
 /* 1BA4 */ jr     $ra
 /* 1BA8 */ nop
 
-glabel RopeBaddie_func_1BAC
+# move state 9: comes back with sound, particle flag 0x100 and full visibility
+glabel RopeBaddie_moveStateAppear
 /* 1BAC */ lui    $gp, 0x0
 /* 1BB0 */ ori    $gp, $gp, 0x0
 /* 1BB4 */ nop
@@ -2045,7 +2065,8 @@ glabel RopeBaddie_func_1BAC
 /* 1CB4 */ jr     $ra
 /* 1CB8 */ addiu  $sp, $sp, 0x38
 
-glabel RopeBaddie_func_1CBC
+# state 0: when the enemy is on the same rope: turns to him, then fight state 2
+glabel RopeBaddie_statePatrol
 /* 1CBC */ lui    $gp, 0x0
 /* 1CC0 */ ori    $gp, $gp, 0x0
 /* 1CC4 */ nop
@@ -2136,7 +2157,8 @@ glabel RopeBaddie_func_1CBC
 /* 1E08 */ jr     $ra
 /* 1E0C */ nop
 
-glabel RopeBaddie_func_1E10
+# state 1: runs move state 9, then state 0
+glabel RopeBaddie_stateAppear
 /* 1E10 */ lui    $gp, 0x0
 /* 1E14 */ ori    $gp, $gp, 0x0
 /* 1E18 */ nop
@@ -2169,7 +2191,8 @@ glabel RopeBaddie_func_1E10
 /* 1E7C */ jr     $ra
 /* 1E80 */ addiu  $sp, $sp, 0x20
 
-glabel RopeBaddie_func_1E84
+# state 2: keeps 45 away from the enemy and attacks there; back to state 0 if he leaves the rope
+glabel RopeBaddie_stateFight
 /* 1E84 */ lui    $gp, 0x0
 /* 1E88 */ ori    $gp, $gp, 0x0
 /* 1E8C */ nop
@@ -2374,7 +2397,8 @@ glabel RopeBaddie_func_1E84
 /* 216C */ jr     $ra
 /* 2170 */ nop
 
-glabel RopeBaddie_func_2174
+# state 3: no life left: state 4, else state 0
+glabel RopeBaddie_stateHurt
 /* 2174 */ sw     $a0, 0x0($sp)
 /* 2178 */ sw     $a2, 0x8($sp)
 /* 217C */ lb     $t6, 0x348($a1)
@@ -2387,7 +2411,8 @@ glabel RopeBaddie_func_2174
 /* 2194 */ jr     $ra
 /* 2198 */ nop
 
-glabel RopeBaddie_func_219C
+# state 4: runs move state 8 until invisible, then state 5
+glabel RopeBaddie_stateDie
 /* 219C */ lui    $gp, 0x0
 /* 21A0 */ ori    $gp, $gp, 0x0
 /* 21A4 */ nop
@@ -2442,7 +2467,8 @@ glabel RopeBaddie_func_219C
 /* 225C */ jr     $ra
 /* 2260 */ nop
 
-glabel RopeBaddie_func_2264
+# state 5: sets its game bits
+glabel RopeBaddie_stateDead
 /* 2264 */ lui    $gp, 0x0
 /* 2268 */ ori    $gp, $gp, 0x0
 /* 226C */ nop

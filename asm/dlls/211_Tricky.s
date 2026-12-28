@@ -12,26 +12,26 @@ dll_export Tricky_print  # 3
 dll_export Tricky_free  # 4
 dll_export Tricky_getModelFlags  # 5
 dll_export Tricky_getStateSize  # 6
-dll_export Tricky_func_1064  # 7
-dll_export Tricky_func_1074  # 8
-dll_export Tricky_func_108C  # 9
-dll_export Tricky_func_109C  # 10
-dll_export Tricky_func_10B4  # 11
-dll_export Tricky_func_10C4  # 12
-dll_export Tricky_func_10D4  # 13
-dll_export Tricky_func_1248  # 14
-dll_export Tricky_func_1270  # 15
-dll_export Tricky_func_1284  # 16
-dll_export Tricky_func_1298  # 17
-dll_export Tricky_func_12B4  # 18
-dll_export Tricky_func_12C8  # 19
-dll_export Tricky_func_12D8  # 20
-dll_export Tricky_func_12F0  # 21
-dll_export Tricky_func_1398  # 22
-dll_export Tricky_func_1578  # 23
-dll_export Tricky_func_14E8  # 24
-dll_export Tricky_func_1550  # 25
-dll_export Tricky_func_1230  # 26
+dll_export Tricky_returnZeroExport7  # 7
+dll_export Tricky_emptyExport8  # 8
+dll_export Tricky_emptyExport9  # 9
+dll_export Tricky_emptyExport10  # 10
+dll_export Tricky_getSpeed  # 11
+dll_export Tricky_returnZeroExport12  # 12
+dll_export Tricky_getCommands  # 13
+dll_export Tricky_offerCommand  # 14
+dll_export Tricky_getFood  # 15
+dll_export Tricky_getFlameEnergy  # 16
+dll_export Tricky_getFoodAndFlameEnergy  # 17
+dll_export Tricky_setFlameEnergy  # 18
+dll_export Tricky_returnOneExport19  # 19
+dll_export Tricky_emptyExport20  # 20
+dll_export Tricky_setDistract  # 21
+dll_export Tricky_waitAtObject  # 22
+dll_export Tricky_callBack  # 23
+dll_export Tricky_isDistracting  # 24
+dll_export Tricky_isGuarding  # 25
+dll_export Tricky_getCommand  # 26
 dll_header_end
 
 dll_got
@@ -112,66 +112,66 @@ dll_gp_relocs
     .word Tricky_control
     .word Tricky_print
     .word Tricky_free
-    .word Tricky_func_10D4
-    .word Tricky_func_12F0
-    .word Tricky_func_1398
-    .word Tricky_func_1408
-    .word Tricky_func_1578
-    .word Tricky_func_1624
-    .word Tricky_func_183C
-    .word Tricky_func_18C4
-    .word Tricky_func_1F3C
-    .word Tricky_func_23B8
-    .word Tricky_func_2938
-    .word Tricky_func_2B50
-    .word Tricky_func_2C64
-    .word Tricky_func_3188
-    .word Tricky_func_3570
-    .word Tricky_func_3664
-    .word Tricky_func_3A78
-    .word Tricky_func_3C1C
-    .word Tricky_func_3CAC
-    .word Tricky_func_4340
-    .word Tricky_func_43AC
-    .word Tricky_func_4418
-    .word Tricky_func_47E8
-    .word Tricky_func_4974
-    .word Tricky_func_4C94
-    .word Tricky_func_4F3C
-    .word Tricky_func_507C
-    .word Tricky_func_514C
-    .word Tricky_func_52B8
-    .word Tricky_func_53E4
-    .word Tricky_func_7188
-    .word Tricky_func_726C
-    .word Tricky_func_74C4
-    .word Tricky_func_7794
-    .word Tricky_func_7A7C
-    .word Tricky_func_7BAC
-    .word Tricky_func_7DB8
-    .word Tricky_func_7EFC
-    .word Tricky_func_8114
-    .word Tricky_func_81D8
-    .word Tricky_func_82B8
-    .word Tricky_func_8308
-    .word Tricky_func_83BC
-    .word Tricky_func_8470
-    .word Tricky_func_871C
-    .word Tricky_func_87E4
-    .word Tricky_func_885C
-    .word Tricky_func_8974
-    .word Tricky_func_8A94
-    .word Tricky_func_8B5C
-    .word Tricky_func_8BEC
-    .word Tricky_func_8ED0
-    .word Tricky_func_8F18
-    .word Tricky_func_8F84
-    .word Tricky_func_9050
-    .word Tricky_func_9200
-    .word Tricky_func_940C
-    .word Tricky_func_94BC
-    .word Tricky_func_95E0
-    .word Tricky_func_9668
+    .word Tricky_getCommands
+    .word Tricky_setDistract
+    .word Tricky_waitAtObject
+    .word Tricky_startDistract
+    .word Tricky_callBack
+    .word Tricky_seqCallback
+    .word Tricky_stateStart
+    .word Tricky_stateFollow
+    .word Tricky_stateDigGround
+    .word Tricky_stateDigWall
+    .word Tricky_stateDistractStand
+    .word Tricky_stateDistractSequence
+    .word Tricky_stateDistractRun
+    .word Tricky_stateWarp
+    .word Tricky_updateFlame
+    .word Tricky_stateFlame
+    .word Tricky_findEnemyToGuard
+    .word Tricky_isEnemyLeft
+    .word Tricky_stateGuard
+    .word Tricky_stateFind
+    .word Tricky_stateWait
+    .word Tricky_stateFetchBall
+    .word Tricky_stateCircle
+    .word Tricky_stateGrowlAtEnemy
+    .word Tricky_stateGrowlAtSandGrabber
+    .word Tricky_walkStraight
+    .word Tricky_startJump
+    .word Tricky_startClimbUp
+    .word Tricky_startClimbDown
+    .word Tricky_moveToTarget
+    .word Tricky_storeJointPositions
+    .word Tricky_emitDigParticles
+    .word Tricky_drawWarpTube
+    .word Tricky_findRouteStarts
+    .word Tricky_getNextRoutePoint
+    .word Tricky_chooseRouteStart
+    .word Tricky_getSearchedPoint
+    .word Tricky_getNeighbourPoint
+    .word Tricky_checkPointBits
+    .word Tricky_getTargetSpeed
+    .word Tricky_resetToFollow
+    .word Tricky_setAnim
+    .word Tricky_stand
+    .word Tricky_stepTowards
+    .word Tricky_turnAlongPoint
+    .word Tricky_turnToMovement
+    .word Tricky_turnToTarget
+    .word Tricky_advanceCurve
+    .word Tricky_finishCurve
+    .word Tricky_playSequence
+    .word Tricky_updateCollision
+    .word Tricky_speedUp
+    .word Tricky_takeCommandTarget
+    .word Tricky_getDirection
+    .word Tricky_startFlame
+    .word Tricky_drawFlame
+    .word Tricky_endFlame
+    .word Tricky_findEnemyNear
+    .word Tricky_playVoice
+    .word Tricky_isSwimming
 dll_data_relocs
 dll_got_end
 
@@ -192,14 +192,14 @@ glabel Tricky_ctor
 /* 002C */ lw     $t1, GOT_text($gp)
 /* 0030 */ lw     $t2, GOT_text($gp)
 /* 0034 */ lw     $t3, GOT_text($gp)
-/* 0038 */ addiu  $t6, $t6, %lo(Tricky_func_183C)
-/* 003C */ addiu  $t7, $t7, %lo(Tricky_func_18C4)
-/* 0040 */ addiu  $t8, $t8, %lo(Tricky_func_1F3C)
-/* 0044 */ addiu  $t9, $t9, %lo(Tricky_func_23B8)
-/* 0048 */ addiu  $t0, $t0, %lo(Tricky_func_2928)
-/* 004C */ addiu  $t1, $t1, %lo(Tricky_func_2938)
-/* 0050 */ addiu  $t2, $t2, %lo(Tricky_func_2B50)
-/* 0054 */ addiu  $t3, $t3, %lo(Tricky_func_2C64)
+/* 0038 */ addiu  $t6, $t6, %lo(Tricky_stateStart)
+/* 003C */ addiu  $t7, $t7, %lo(Tricky_stateFollow)
+/* 0040 */ addiu  $t8, $t8, %lo(Tricky_stateDigGround)
+/* 0044 */ addiu  $t9, $t9, %lo(Tricky_stateDigWall)
+/* 0048 */ addiu  $t0, $t0, %lo(Tricky_emptyState4)
+/* 004C */ addiu  $t1, $t1, %lo(Tricky_stateDistractStand)
+/* 0050 */ addiu  $t2, $t2, %lo(Tricky_stateDistractSequence)
+/* 0054 */ addiu  $t3, $t3, %lo(Tricky_stateDistractRun)
 /* 0058 */ sw     $t6, 0x0($v0)
 /* 005C */ sw     $t7, 0x4($v0)
 /* 0060 */ sw     $t8, 0x8($v0)
@@ -218,16 +218,16 @@ glabel Tricky_ctor
 /* 0094 */ lw     $t1, GOT_text($gp)
 /* 0098 */ lw     $t2, GOT_text($gp)
 /* 009C */ lw     $t3, GOT_text($gp)
-/* 00A0 */ addiu  $t4, $t4, %lo(Tricky_func_3188)
-/* 00A4 */ addiu  $t5, $t5, %lo(Tricky_func_3560)
-/* 00A8 */ addiu  $t6, $t6, %lo(Tricky_func_3664)
-/* 00AC */ addiu  $t7, $t7, %lo(Tricky_func_3CAC)
-/* 00B0 */ addiu  $t8, $t8, %lo(Tricky_func_4340)
-/* 00B4 */ addiu  $t9, $t9, %lo(Tricky_func_43AC)
-/* 00B8 */ addiu  $t0, $t0, %lo(Tricky_func_4418)
-/* 00BC */ addiu  $t1, $t1, %lo(Tricky_func_47E8)
-/* 00C0 */ addiu  $t2, $t2, %lo(Tricky_func_4974)
-/* 00C4 */ addiu  $t3, $t3, %lo(Tricky_func_4C94)
+/* 00A0 */ addiu  $t4, $t4, %lo(Tricky_stateWarp)
+/* 00A4 */ addiu  $t5, $t5, %lo(Tricky_emptyState9)
+/* 00A8 */ addiu  $t6, $t6, %lo(Tricky_stateFlame)
+/* 00AC */ addiu  $t7, $t7, %lo(Tricky_stateGuard)
+/* 00B0 */ addiu  $t8, $t8, %lo(Tricky_stateFind)
+/* 00B4 */ addiu  $t9, $t9, %lo(Tricky_stateWait)
+/* 00B8 */ addiu  $t0, $t0, %lo(Tricky_stateFetchBall)
+/* 00BC */ addiu  $t1, $t1, %lo(Tricky_stateCircle)
+/* 00C0 */ addiu  $t2, $t2, %lo(Tricky_stateGrowlAtEnemy)
+/* 00C4 */ addiu  $t3, $t3, %lo(Tricky_stateGrowlAtSandGrabber)
 /* 00C8 */ sw     $t4, 0x20($v0)
 /* 00CC */ sw     $t5, 0x24($v0)
 /* 00D0 */ sw     $t6, 0x28($v0)
@@ -287,7 +287,7 @@ glabel Tricky_setup
 /* 0190 */ lw     $t8, GOT_text($gp)
 /* 0194 */ lw     $a0, 0x70($sp)
 /* 0198 */ addiu  $a1, $zero, 0x1
-/* 019C */ addiu  $t8, $t8, %lo(Tricky_func_1624)
+/* 019C */ addiu  $t8, $t8, %lo(Tricky_seqCallback)
 /* 01A0 */ sw     $t8, 0xBC($a0)
 /* 01A4 */ lw     $t9, GOT_objAddToGroup($gp)
 /* 01A8 */ jalr   $t9
@@ -529,7 +529,7 @@ glabel Tricky_control
 /* 0530 */ lw     $gp, 0x30($sp)
 /* 0534 */ or     $a0, $s0, $zero
 /* 0538 */ lw     $t9, GOT_page1($gp)
-/* 053C */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 053C */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 0540 */ jalr   $t9
 /* 0544 */ nop
 /* 0548 */ mtc1   $zero, $f4
@@ -551,7 +551,7 @@ glabel Tricky_control
 /* 0580 */ nop
 /* 0584 */ lw     $t9, GOT_page1($gp)
 /* 0588 */ or     $a0, $s0, $zero
-/* 058C */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 058C */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 0590 */ jalr   $t9
 /* 0594 */ nop
 /* 0598 */ lw     $gp, 0x30($sp)
@@ -612,7 +612,7 @@ glabel Tricky_control
 .L65C:
 /* 065C */ lw     $t9, GOT_page1($gp)
 /* 0660 */ or     $a0, $s0, $zero
-/* 0664 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 0664 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 0668 */ jalr   $t9
 /* 066C */ nop
 /* 0670 */ lui    $at, 0x4416
@@ -624,7 +624,7 @@ glabel Tricky_control
 /* 0684 */ lw     $t9, GOT_page1($gp)
 /* 0688 */ addiu  $t6, $zero, 0x1
 /* 068C */ sb     $t6, 0x1D($s0)
-/* 0690 */ addiu  $t9, $t9, %lo(Tricky_func_8F18)
+/* 0690 */ addiu  $t9, $t9, %lo(Tricky_takeCommandTarget)
 /* 0694 */ jalr   $t9
 /* 0698 */ or     $a0, $s0, $zero
 /* 069C */ lw     $gp, 0x30($sp)
@@ -702,7 +702,7 @@ glabel Tricky_control
 .L7A4:
 /* 07A4 */ lw     $t9, GOT_page1($gp)
 /* 07A8 */ or     $a0, $s0, $zero
-/* 07AC */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 07AC */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 07B0 */ jalr   $t9
 /* 07B4 */ nop
 /* 07B8 */ b      .LAC4
@@ -731,7 +731,7 @@ glabel Tricky_control
 /* 0810 */ or     $a1, $v0, $zero
 /* 0814 */ lw     $t9, GOT_text($gp)
 /* 0818 */ or     $a0, $s1, $zero
-/* 081C */ addiu  $t9, $t9, %lo(Tricky_func_1408)
+/* 081C */ addiu  $t9, $t9, %lo(Tricky_startDistract)
 /* 0820 */ jalr   $t9
 /* 0824 */ nop
 /* 0828 */ b      .LAC4
@@ -740,7 +740,7 @@ glabel Tricky_control
 /* 0830 */ lw     $t9, GOT_text($gp)
 /* 0834 */ or     $a0, $s1, $zero
 /* 0838 */ lw     $a1, 0x4C($sp)
-/* 083C */ addiu  $t9, $t9, %lo(Tricky_func_1408)
+/* 083C */ addiu  $t9, $t9, %lo(Tricky_startDistract)
 /* 0840 */ jalr   $t9
 /* 0844 */ nop
 /* 0848 */ b      .LAC4
@@ -749,7 +749,7 @@ glabel Tricky_control
 /* 0850 */ lw     $t9, GOT_page1($gp)
 /* 0854 */ addiu  $t0, $zero, 0x3
 /* 0858 */ sb     $t0, 0x1D($s0)
-/* 085C */ addiu  $t9, $t9, %lo(Tricky_func_8F18)
+/* 085C */ addiu  $t9, $t9, %lo(Tricky_takeCommandTarget)
 /* 0860 */ jalr   $t9
 /* 0864 */ or     $a0, $s0, $zero
 /* 0868 */ lw     $t1, 0x28($s0)
@@ -776,7 +776,7 @@ glabel Tricky_control
 /* 08AC */ lw     $t9, GOT_page1($gp)
 /* 08B0 */ addiu  $t5, $zero, 0x4
 /* 08B4 */ sb     $t5, 0x1D($s0)
-/* 08B8 */ addiu  $t9, $t9, %lo(Tricky_func_8F18)
+/* 08B8 */ addiu  $t9, $t9, %lo(Tricky_takeCommandTarget)
 /* 08BC */ jalr   $t9
 /* 08C0 */ or     $a0, $s0, $zero
 /* 08C4 */ lw     $a0, 0x28($s0)
@@ -831,7 +831,7 @@ glabel Tricky_control
 .L974:
 /* 0974 */ lw     $t9, GOT_page1($gp)
 /* 0978 */ or     $a0, $s0, $zero
-/* 097C */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 097C */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 0980 */ jalr   $t9
 /* 0984 */ nop
 /* 0988 */ b      .LAC4
@@ -868,7 +868,7 @@ glabel Tricky_control
 /* 0A00 */ or     $a0, $s0, $zero
 /* 0A04 */ lw     $t9, GOT_page1($gp)
 /* 0A08 */ addiu  $a1, $v0, 0x18
-/* 0A0C */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 0A0C */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 0A10 */ jalr   $t9
 /* 0A14 */ nop
 /* 0A18 */ lw     $gp, 0x30($sp)
@@ -890,7 +890,7 @@ glabel Tricky_control
 /* 0A54 */ mtc1   $at, $f0
 /* 0A58 */ lw     $t9, GOT_page1($gp)
 /* 0A5C */ swc1   $f0, 0x84($sp)
-/* 0A60 */ addiu  $t9, $t9, %lo(Tricky_func_94BC)
+/* 0A60 */ addiu  $t9, $t9, %lo(Tricky_findEnemyNear)
 /* 0A64 */ mfc1   $a1, $f0
 /* 0A68 */ jalr   $t9
 /* 0A6C */ lw     $a0, 0x8($s0)
@@ -1058,13 +1058,13 @@ glabel Tricky_control
 /* 0CD4 */ lw     $gp, 0x30($sp)
 /* 0CD8 */ or     $a0, $s1, $zero
 /* 0CDC */ lw     $t9, GOT_page1($gp)
-/* 0CE0 */ addiu  $t9, $t9, %lo(Tricky_func_81A8)
+/* 0CE0 */ addiu  $t9, $t9, %lo(Tricky_rememberTarget)
 /* 0CE4 */ jalr   $t9
 /* 0CE8 */ nop
 /* 0CEC */ lw     $gp, 0x30($sp)
 /* 0CF0 */ or     $a0, $s1, $zero
 /* 0CF4 */ lw     $t9, GOT_page1($gp)
-/* 0CF8 */ addiu  $t9, $t9, %lo(Tricky_func_8BEC)
+/* 0CF8 */ addiu  $t9, $t9, %lo(Tricky_updateCollision)
 /* 0CFC */ jalr   $t9
 /* 0D00 */ nop
 /* 0D04 */ lw     $gp, 0x30($sp)
@@ -1109,7 +1109,7 @@ glabel Tricky_print
 /* 0D88 */ lw     $gp, 0x20($sp)
 /* 0D8C */ lw     $a0, 0x28($sp)
 /* 0D90 */ lw     $t9, GOT_text($gp)
-/* 0D94 */ addiu  $t9, $t9, %lo(Tricky_func_7188)
+/* 0D94 */ addiu  $t9, $t9, %lo(Tricky_storeJointPositions)
 /* 0D98 */ jalr   $t9
 /* 0D9C */ nop
 /* 0DA0 */ lw     $t8, 0x4C($s0)
@@ -1131,7 +1131,7 @@ glabel Tricky_print
 .LDE0:
 /* 0DE0 */ lw     $t9, GOT_text($gp)
 /* 0DE4 */ lw     $a0, 0x28($sp)
-/* 0DE8 */ addiu  $t9, $t9, %lo(Tricky_func_726C)
+/* 0DE8 */ addiu  $t9, $t9, %lo(Tricky_emitDigParticles)
 /* 0DEC */ jalr   $t9
 /* 0DF0 */ nop
 /* 0DF4 */ lw     $gp, 0x20($sp)
@@ -1144,7 +1144,7 @@ glabel Tricky_print
 /* 0E0C */ addiu  $at, $zero, 0xE
 /* 0E10 */ lw     $t9, GOT_text($gp)
 /* 0E14 */ lw     $a0, 0x28($sp)
-/* 0E18 */ addiu  $t9, $t9, %lo(Tricky_func_726C)
+/* 0E18 */ addiu  $t9, $t9, %lo(Tricky_emitDigParticles)
 /* 0E1C */ jalr   $t9
 /* 0E20 */ nop
 /* 0E24 */ lw     $gp, 0x20($sp)
@@ -1162,7 +1162,7 @@ glabel Tricky_print
 /* 0E4C */ lw     $t9, GOT_text($gp)
 /* 0E50 */ lw     $t1, 0x38($sp)
 /* 0E54 */ lw     $a0, 0x28($sp)
-/* 0E58 */ addiu  $t9, $t9, %lo(Tricky_func_74C4)
+/* 0E58 */ addiu  $t9, $t9, %lo(Tricky_drawWarpTube)
 /* 0E5C */ lw     $a3, 0x34($sp)
 /* 0E60 */ jalr   $t9
 /* 0E64 */ sw     $t1, 0x10($sp)
@@ -1208,7 +1208,7 @@ glabel Tricky_print
 /* 0EF0 */ lw     $t9, GOT_page1($gp)
 /* 0EF4 */ lw     $a0, 0x28($sp)
 /* 0EF8 */ or     $a1, $s0, $zero
-/* 0EFC */ addiu  $t9, $t9, %lo(Tricky_func_9200)
+/* 0EFC */ addiu  $t9, $t9, %lo(Tricky_drawFlame)
 /* 0F00 */ jalr   $t9
 /* 0F04 */ nop
 /* 0F08 */ lw     $gp, 0x20($sp)
@@ -1284,7 +1284,7 @@ glabel Tricky_free
 /* 1010 */ lw     $t9, GOT_page1($gp)
 /* 1014 */ or     $a0, $s1, $zero
 /* 1018 */ or     $a1, $s0, $zero
-/* 101C */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 101C */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 1020 */ jalr   $t9
 /* 1024 */ nop
 /* 1028 */ lw     $gp, 0x20($sp)
@@ -1310,15 +1310,17 @@ glabel Tricky_getStateSize
 /* 105C */ jr     $ra
 /* 1060 */ nop
 
+# returns 0
 # export 7
-glabel Tricky_func_1064
+glabel Tricky_returnZeroExport7
 /* 1064 */ sw     $a0, 0x0($sp)
 /* 1068 */ or     $v0, $zero, $zero
 /* 106C */ jr     $ra
 /* 1070 */ nop
 
+# empty
 # export 8
-glabel Tricky_func_1074
+glabel Tricky_emptyExport8
 /* 1074 */ sw     $a0, 0x0($sp)
 /* 1078 */ sw     $a1, 0x4($sp)
 /* 107C */ sw     $a2, 0x8($sp)
@@ -1326,15 +1328,17 @@ glabel Tricky_func_1074
 /* 1084 */ jr     $ra
 /* 1088 */ nop
 
+# empty
 # export 9
-glabel Tricky_func_108C
+glabel Tricky_emptyExport9
 /* 108C */ sw     $a0, 0x0($sp)
 /* 1090 */ sw     $a1, 0x4($sp)
 /* 1094 */ jr     $ra
 /* 1098 */ nop
 
+# empty
 # export 10
-glabel Tricky_func_109C
+glabel Tricky_emptyExport10
 /* 109C */ sw     $a0, 0x0($sp)
 /* 10A0 */ sw     $a1, 0x4($sp)
 /* 10A4 */ sw     $a2, 0x8($sp)
@@ -1342,22 +1346,25 @@ glabel Tricky_func_109C
 /* 10AC */ jr     $ra
 /* 10B0 */ nop
 
+# export: walking speed; read by expgfxUpdate
 # export 11
-glabel Tricky_func_10B4
+glabel Tricky_getSpeed
 /* 10B4 */ lw     $v0, 0xB8($a0)
 /* 10B8 */ lwc1   $f0, 0x20($v0)
 /* 10BC */ jr     $ra
 /* 10C0 */ nop
 
+# returns 0
 # export 12
-glabel Tricky_func_10C4
+glabel Tricky_returnZeroExport12
 /* 10C4 */ sw     $a0, 0x0($sp)
 /* 10C8 */ or     $v0, $zero, $zero
 /* 10CC */ jr     $ra
 /* 10D0 */ nop
 
+# export: bits of the commands possible now, by game bits and offers of objects; -1 without Tricky
 # export 13
-glabel Tricky_func_10D4
+glabel Tricky_getCommands
 /* 10D4 */ lui    $gp, 0x0
 /* 10D8 */ ori    $gp, $gp, 0x0
 /* 10DC */ nop
@@ -1455,8 +1462,9 @@ glabel Tricky_func_10D4
 /* 1228 */ jr     $ra
 /* 122C */ nop
 
+# export: number of the command he carries out, shown by the HUD
 # export 26
-glabel Tricky_func_1230
+glabel Tricky_getCommand
 /* 1230 */ lw     $v1, 0xB8($a0)
 /* 1234 */ addiu  $v0, $zero, 0x1
 /* 1238 */ lbu    $t6, 0x1D($v1)
@@ -1464,8 +1472,9 @@ glabel Tricky_func_1230
 /* 1240 */ jr     $ra
 /* 1244 */ nop
 
+# export: an object near the hero makes command 0-5 possible for this frame
 # export 14
-glabel Tricky_func_1248
+glabel Tricky_offerCommand
 /* 1248 */ slti   $at, $a1, 0x6
 /* 124C */ beqz   $at, .L1268
 /* 1250 */ lw     $v0, 0xB8($a0)
@@ -1478,24 +1487,27 @@ glabel Tricky_func_1248
 /* 1268 */ jr     $ra
 /* 126C */ nop
 
+# export: byte 0 of the helper record: food, 2 more per meal, used up by digging
 # export 15
-glabel Tricky_func_1270
+glabel Tricky_getFood
 /* 1270 */ lw     $v1, 0xB8($a0)
 /* 1274 */ lw     $t6, 0x4($v1)
 /* 1278 */ lbu    $v0, 0x0($t6)
 /* 127C */ jr     $ra
 /* 1280 */ nop
 
+# export: byte 1 of the helper record, one less for each flame
 # export 16
-glabel Tricky_func_1284
+glabel Tricky_getFlameEnergy
 /* 1284 */ lw     $v1, 0xB8($a0)
 /* 1288 */ lw     $t6, 0x4($v1)
 /* 128C */ lbu    $v0, 0x1($t6)
 /* 1290 */ jr     $ra
 /* 1294 */ nop
 
+# export: sum of the first two bytes of the helper record
 # export 17
-glabel Tricky_func_1298
+glabel Tricky_getFoodAndFlameEnergy
 /* 1298 */ lw     $v1, 0xB8($a0)
 /* 129C */ lw     $a1, 0x4($v1)
 /* 12A0 */ lbu    $t6, 0x0($a1)
@@ -1504,23 +1516,26 @@ glabel Tricky_func_1298
 /* 12AC */ jr     $ra
 /* 12B0 */ nop
 
+# export: sets byte 1 of the helper record
 # export 18
-glabel Tricky_func_12B4
+glabel Tricky_setFlameEnergy
 /* 12B4 */ lw     $v0, 0xB8($a0)
 /* 12B8 */ lw     $t6, 0x4($v0)
 /* 12BC */ sb     $a1, 0x1($t6)
 /* 12C0 */ jr     $ra
 /* 12C4 */ nop
 
+# returns 1
 # export 19
-glabel Tricky_func_12C8
+glabel Tricky_returnOneExport19
 /* 12C8 */ sw     $a0, 0x0($sp)
 /* 12CC */ addiu  $v0, $zero, 0x1
 /* 12D0 */ jr     $ra
 /* 12D4 */ nop
 
+# empty
 # export 20
-glabel Tricky_func_12D8
+glabel Tricky_emptyExport20
 /* 12D8 */ sw     $a0, 0x0($sp)
 /* 12DC */ sw     $a1, 0x4($sp)
 /* 12E0 */ sw     $a2, 0x8($sp)
@@ -1528,8 +1543,9 @@ glabel Tricky_func_12D8
 /* 12E8 */ jr     $ra
 /* 12EC */ nop
 
+# export: starts distracting the given object, or ends it; used by enemies and cannons
 # export 21
-glabel Tricky_func_12F0
+glabel Tricky_setDistract
 /* 12F0 */ lui    $gp, 0x0
 /* 12F4 */ ori    $gp, $gp, 0x0
 /* 12F8 */ nop
@@ -1544,7 +1560,7 @@ glabel Tricky_func_12F0
 /* 131C */ lw     $ra, 0x1C($sp)
 /* 1320 */ lw     $t9, GOT_text($gp)
 /* 1324 */ or     $a1, $a2, $zero
-/* 1328 */ addiu  $t9, $t9, %lo(Tricky_func_1408)
+/* 1328 */ addiu  $t9, $t9, %lo(Tricky_startDistract)
 /* 132C */ jalr   $t9
 /* 1330 */ nop
 /* 1334 */ b      .L1388
@@ -1566,7 +1582,7 @@ glabel Tricky_func_12F0
 .L1370:
 /* 1370 */ lw     $t9, GOT_page1($gp)
 /* 1374 */ or     $a0, $a3, $zero
-/* 1378 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 1378 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 137C */ jalr   $t9
 /* 1380 */ nop
 /* 1384 */ lw     $gp, 0x18($sp)
@@ -1577,8 +1593,9 @@ glabel Tricky_func_12F0
 /* 1390 */ jr     $ra
 /* 1394 */ nop
 
+# export: goes to an object and waits there (state 13)
 # export 22
-glabel Tricky_func_1398
+glabel Tricky_waitAtObject
 /* 1398 */ lui    $gp, 0x0
 /* 139C */ ori    $gp, $gp, 0x0
 /* 13A0 */ nop
@@ -1595,7 +1612,7 @@ glabel Tricky_func_1398
 /* 13CC */ lw     $t9, GOT_page1($gp)
 /* 13D0 */ sw     $a3, 0x28($a2)
 /* 13D4 */ sw     $a2, 0x24($sp)
-/* 13D8 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 13D8 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 13DC */ jalr   $t9
 /* 13E0 */ addiu  $a1, $a3, 0x18
 /* 13E4 */ lw     $a2, 0x24($sp)
@@ -1609,7 +1626,8 @@ glabel Tricky_func_1398
 /* 1400 */ jr     $ra
 /* 1404 */ nop
 
-glabel Tricky_func_1408
+# looks for a route point of kind 3 near the object and picks state 5, 6 or 7 by it
+glabel Tricky_startDistract
 /* 1408 */ lui    $gp, 0x0
 /* 140C */ ori    $gp, $gp, 0x0
 /* 1410 */ nop
@@ -1657,7 +1675,7 @@ glabel Tricky_func_1408
 /* 14B0 */ lw     $t9, GOT_page1($gp)
 /* 14B4 */ lw     $a1, 0x5E8($a3)
 /* 14B8 */ sw     $t5, 0x28($a3)
-/* 14BC */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 14BC */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 14C0 */ sw     $a3, 0x24($sp)
 /* 14C4 */ jalr   $t9
 /* 14C8 */ addiu  $a1, $a1, 0x8
@@ -1670,8 +1688,9 @@ glabel Tricky_func_1408
 /* 14E0 */ jr     $ra
 /* 14E4 */ nop
 
+# export: true when he has reached the place in the states 5 to 7
 # export 24
-glabel Tricky_func_14E8
+glabel Tricky_isDistracting
 /* 14E8 */ lw     $v0, 0xB8($a0)
 /* 14EC */ addiu  $at, $zero, 0x5
 /* 14F0 */ lbu    $v1, 0x18($v0)
@@ -1702,8 +1721,9 @@ glabel Tricky_func_14E8
 /* 1548 */ jr     $ra
 /* 154C */ nop
 
+# export: true in state 11; used by TrickyGuard
 # export 25
-glabel Tricky_func_1550
+glabel Tricky_isGuarding
 /* 1550 */ lw     $v0, 0xB8($a0)
 /* 1554 */ addiu  $at, $zero, 0xB
 /* 1558 */ lbu    $t6, 0x18($v0)
@@ -1716,8 +1736,9 @@ glabel Tricky_func_1550
 /* 1570 */ jr     $ra
 /* 1574 */ nop
 
+# export: ends the command and returns to the hero
 # export 23
-glabel Tricky_func_1578
+glabel Tricky_callBack
 /* 1578 */ lui    $gp, 0x0
 /* 157C */ ori    $gp, $gp, 0x0
 /* 1580 */ nop
@@ -1732,7 +1753,7 @@ glabel Tricky_func_1578
 /* 15A4 */ lw     $t9, GOT_page1($gp)
 /* 15A8 */ or     $a0, $a1, $zero
 /* 15AC */ sw     $a1, 0x24($sp)
-/* 15B0 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 15B0 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 15B4 */ jalr   $t9
 /* 15B8 */ nop
 /* 15BC */ lui    $at, 0x4416
@@ -1765,7 +1786,8 @@ glabel Tricky_func_1578
 /* 161C */ jr     $ra
 /* 1620 */ nop
 
-glabel Tricky_func_1624
+# runs while animseq controls him: flame on and off, call button ends states 5 and 6
+glabel Tricky_seqCallback
 /* 1624 */ lui    $gp, 0x0
 /* 1628 */ ori    $gp, $gp, 0x0
 /* 162C */ nop
@@ -1790,7 +1812,7 @@ glabel Tricky_func_1624
 /* 1678 */ lw     $t9, GOT_page1($gp)
 /* 167C */ or     $a0, $s3, $zero
 /* 1680 */ or     $a1, $s1, $zero
-/* 1684 */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 1684 */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 1688 */ jalr   $t9
 /* 168C */ nop
 /* 1690 */ lw     $gp, 0x38($sp)
@@ -1860,7 +1882,7 @@ glabel Tricky_func_1624
 /* 1774 */ lw     $t9, GOT_page1($gp)
 /* 1778 */ or     $a0, $s3, $zero
 /* 177C */ or     $a1, $s1, $zero
-/* 1780 */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 1780 */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 1784 */ jalr   $t9
 /* 1788 */ nop
 /* 178C */ b      .L17B0
@@ -1869,7 +1891,7 @@ glabel Tricky_func_1624
 /* 1794 */ lw     $t9, GOT_page1($gp)
 /* 1798 */ or     $a0, $s3, $zero
 /* 179C */ or     $a1, $s1, $zero
-/* 17A0 */ addiu  $t9, $t9, %lo(Tricky_func_9050)
+/* 17A0 */ addiu  $t9, $t9, %lo(Tricky_startFlame)
 /* 17A4 */ jalr   $t9
 /* 17A8 */ nop
 /* 17AC */ lw     $gp, 0x38($sp)
@@ -1914,7 +1936,8 @@ glabel Tricky_func_1624
 /* 1834 */ jr     $ra
 /* 1838 */ addiu  $sp, $sp, 0x40
 
-glabel Tricky_func_183C
+# state 0: waits until he stands in a walk group, then follows
+glabel Tricky_stateStart
 /* 183C */ lui    $gp, 0x0
 /* 1840 */ ori    $gp, $gp, 0x0
 /* 1844 */ nop
@@ -1941,7 +1964,7 @@ glabel Tricky_func_183C
 /* 1898 */ lw     $gp, 0x18($sp)
 /* 189C */ lw     $a0, 0x24($sp)
 /* 18A0 */ lw     $t9, GOT_page1($gp)
-/* 18A4 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 18A4 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 18A8 */ jalr   $t9
 /* 18AC */ nop
 /* 18B0 */ lw     $gp, 0x18($sp)
@@ -1951,7 +1974,8 @@ glabel Tricky_func_183C
 /* 18BC */ jr     $ra
 /* 18C0 */ nop
 
-glabel Tricky_func_18C4
+# state 1: follows the hero, eats, whines when hungry; flames after long hitting with the sword
+glabel Tricky_stateFollow
 /* 18C4 */ lui    $gp, 0x0
 /* 18C8 */ ori    $gp, $gp, 0x0
 /* 18CC */ nop
@@ -1976,7 +2000,7 @@ glabel Tricky_func_18C4
 /* 1914 */ lw     $t9, GOT_page1($gp)
 /* 1918 */ lw     $a2, 0x8($s0)
 /* 191C */ or     $a0, $s0, $zero
-/* 1920 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 1920 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 1924 */ sw     $a2, 0x28($s0)
 /* 1928 */ jalr   $t9
 /* 192C */ addiu  $a1, $a2, 0x18
@@ -1995,7 +2019,7 @@ glabel Tricky_func_18C4
 /* 1960 */ lw     $t9, GOT_text($gp)
 /* 1964 */ or     $a0, $s1, $zero
 /* 1968 */ lui    $a1, 0x4248
-/* 196C */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 196C */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 1970 */ jalr   $t9
 /* 1974 */ or     $a2, $s0, $zero
 /* 1978 */ mtc1   $zero, $f18
@@ -2006,7 +2030,7 @@ glabel Tricky_func_18C4
 /* 1988 */ lw     $t9, GOT_text($gp)
 /* 198C */ or     $a0, $s1, $zero
 /* 1990 */ lui    $a1, 0x41C8
-/* 1994 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 1994 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 1998 */ jalr   $t9
 /* 199C */ or     $a2, $s0, $zero
 /* 19A0 */ lw     $gp, 0x20($sp)
@@ -2018,7 +2042,7 @@ glabel Tricky_func_18C4
 /* 19B4 */ lw     $t9, GOT_page1($gp)
 /* 19B8 */ or     $a0, $s1, $zero
 /* 19BC */ or     $a1, $s0, $zero
-/* 19C0 */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 19C0 */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 19C4 */ jalr   $t9
 /* 19C8 */ nop
 /* 19CC */ lw     $t7, 0x334($s0)
@@ -2044,7 +2068,7 @@ glabel Tricky_func_18C4
 /* 1A1C */ lw     $t9, GOT_page1($gp)
 /* 1A20 */ sll    $t0, $t0, 1
 /* 1A24 */ addiu  $t1, $t1, %lo(data_0)
-/* 1A28 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 1A28 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 1A2C */ addu   $a2, $t0, $t1
 /* 1A30 */ or     $a0, $s1, $zero
 /* 1A34 */ jalr   $t9
@@ -2092,7 +2116,7 @@ glabel Tricky_func_18C4
 /* 1AD4 */ lw     $t9, GOT_page1($gp)
 /* 1AD8 */ sll    $t7, $t7, 1
 /* 1ADC */ addiu  $t8, $t8, %lo(data_0)
-/* 1AE0 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 1AE0 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 1AE4 */ addu   $a2, $t7, $t8
 /* 1AE8 */ or     $a0, $s1, $zero
 /* 1AEC */ jalr   $t9
@@ -2173,7 +2197,7 @@ glabel Tricky_func_18C4
 /* 1C0C */ lw     $t9, GOT_page1($gp)
 /* 1C10 */ lbu    $t0, 0x0($v0)
 /* 1C14 */ addiu  $a1, $zero, 0x2
-/* 1C18 */ addiu  $t9, $t9, %lo(Tricky_func_8B5C)
+/* 1C18 */ addiu  $t9, $t9, %lo(Tricky_playSequence)
 /* 1C1C */ addiu  $t1, $t0, 0x2
 /* 1C20 */ jalr   $t9
 /* 1C24 */ sb     $t1, 0x0($v0)
@@ -2208,7 +2232,7 @@ glabel Tricky_func_18C4
 /* 1C90 */ or     $a0, $s1, $zero
 /* 1C94 */ or     $a1, $s0, $zero
 /* 1C98 */ lw     $t9, GOT_page1($gp)
-/* 1C9C */ addiu  $t9, $t9, %lo(Tricky_func_8B5C)
+/* 1C9C */ addiu  $t9, $t9, %lo(Tricky_playSequence)
 /* 1CA0 */ jalr   $t9
 /* 1CA4 */ nop
 /* 1CA8 */ b      .L1F28
@@ -2238,7 +2262,7 @@ glabel Tricky_func_18C4
 /* 1D00 */ lw     $t9, GOT_page1($gp)
 /* 1D04 */ or     $a0, $s1, $zero
 /* 1D08 */ or     $a1, $s0, $zero
-/* 1D0C */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 1D0C */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 1D10 */ jalr   $t9
 /* 1D14 */ nop
 /* 1D18 */ b      .L1F28
@@ -2246,7 +2270,7 @@ glabel Tricky_func_18C4
 .L1D20:
 /* 1D20 */ lw     $t9, GOT_page1($gp)
 /* 1D24 */ or     $a0, $s1, $zero
-/* 1D28 */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 1D28 */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 1D2C */ jalr   $t9
 /* 1D30 */ nop
 /* 1D34 */ lw     $gp, 0x20($sp)
@@ -2269,7 +2293,7 @@ glabel Tricky_func_18C4
 /* 1D78 */ lw     $t9, GOT_page1($gp)
 /* 1D7C */ sll    $t0, $t0, 1
 /* 1D80 */ addiu  $t1, $t1, %lo(data_0)
-/* 1D84 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 1D84 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 1D88 */ addu   $a2, $t0, $t1
 /* 1D8C */ or     $a0, $s1, $zero
 /* 1D90 */ jalr   $t9
@@ -2323,7 +2347,7 @@ glabel Tricky_func_18C4
 /* 1E44 */ lw     $t9, GOT_page1($gp)
 /* 1E48 */ or     $a0, $s1, $zero
 /* 1E4C */ or     $a1, $s0, $zero
-/* 1E50 */ addiu  $t9, $t9, %lo(Tricky_func_9050)
+/* 1E50 */ addiu  $t9, $t9, %lo(Tricky_startFlame)
 /* 1E54 */ jalr   $t9
 /* 1E58 */ nop
 /* 1E5C */ b      .L1F28
@@ -2338,7 +2362,7 @@ glabel Tricky_func_18C4
 /* 1E7C */ lw     $t9, GOT_page1($gp)
 /* 1E80 */ or     $a0, $s1, $zero
 /* 1E84 */ or     $a1, $s0, $zero
-/* 1E88 */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 1E88 */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 1E8C */ jalr   $t9
 /* 1E90 */ nop
 /* 1E94 */ lui    $at, 0x4396
@@ -2362,7 +2386,7 @@ glabel Tricky_func_18C4
 /* 1EDC */ addu   $a2, $t8, $t9
 /* 1EE0 */ lw     $t9, GOT_page1($gp)
 /* 1EE4 */ or     $a1, $s0, $zero
-/* 1EE8 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 1EE8 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 1EEC */ jalr   $t9
 /* 1EF0 */ nop
 /* 1EF4 */ lw     $t1, 0x4C($s0)
@@ -2386,7 +2410,8 @@ glabel Tricky_func_18C4
 /* 1F34 */ jr     $ra
 /* 1F38 */ addiu  $sp, $sp, 0x30
 
-glabel Tricky_func_1F3C
+# state 2: digs at a GroundAnimator; needs enough digs before (byte 2 of the record) and food
+glabel Tricky_stateDigGround
 /* 1F3C */ lui    $gp, 0x0
 /* 1F40 */ ori    $gp, $gp, 0x0
 /* 1F44 */ nop
@@ -2449,7 +2474,7 @@ glabel Tricky_func_1F3C
 /* 201C */ lw     $t9, GOT_page1($gp)
 /* 2020 */ or     $a0, $s0, $zero
 /* 2024 */ addiu  $a1, $v1, 0x8
-/* 2028 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 2028 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 202C */ jalr   $t9
 /* 2030 */ nop
 /* 2034 */ lw     $gp, 0x28($sp)
@@ -2460,7 +2485,7 @@ glabel Tricky_func_1F3C
 /* 2040 */ lw     $t9, GOT_text($gp)
 /* 2044 */ lw     $a0, 0x40($sp)
 /* 2048 */ lui    $a1, 0x40A0
-/* 204C */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 204C */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 2050 */ jalr   $t9
 /* 2054 */ or     $a2, $s0, $zero
 /* 2058 */ bnez   $v0, .L23A4
@@ -2502,7 +2527,7 @@ glabel Tricky_func_1F3C
 /* 20E8 */ lw     $t9, GOT_page1($gp)
 /* 20EC */ lw     $a0, 0x28($s0)
 /* 20F0 */ addiu  $a1, $v1, 0x8
-/* 20F4 */ addiu  $t9, $t9, %lo(Tricky_func_8F84)
+/* 20F4 */ addiu  $t9, $t9, %lo(Tricky_getDirection)
 /* 20F8 */ jalr   $t9
 /* 20FC */ addiu  $a2, $s0, 0x30
 /* 2100 */ b      .L23A4
@@ -2512,7 +2537,7 @@ glabel Tricky_func_1F3C
 /* 210C */ lwc1   $f18, 0x5E4($s0)
 /* 2110 */ lw     $t9, GOT_page1($gp)
 /* 2114 */ lwc1   $f4, 0x0($at)
-/* 2118 */ addiu  $t9, $t9, %lo(Tricky_func_87E4)
+/* 2118 */ addiu  $t9, $t9, %lo(Tricky_turnToMovement)
 /* 211C */ add.s  $f6, $f18, $f4
 /* 2120 */ swc1   $f6, 0x5E4($s0)
 /* 2124 */ jalr   $t9
@@ -2543,7 +2568,7 @@ glabel Tricky_func_1F3C
 /* 2188 */ or     $a1, $s0, $zero
 /* 218C */ lw     $t9, GOT_page1($gp)
 /* 2190 */ lw     $a2, GOT_data($gp)
-/* 2194 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 2194 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 2198 */ jalr   $t9
 /* 219C */ addiu  $a2, $a2, %lo(data_4+2)
 /* 21A0 */ lw     $gp, 0x28($sp)
@@ -2557,7 +2582,7 @@ glabel Tricky_func_1F3C
 /* 21C0 */ lw     $gp, 0x28($sp)
 /* 21C4 */ or     $a0, $s0, $zero
 /* 21C8 */ lw     $t9, GOT_page1($gp)
-/* 21CC */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 21CC */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 21D0 */ jalr   $t9
 /* 21D4 */ nop
 /* 21D8 */ b      .L23A4
@@ -2582,7 +2607,7 @@ glabel Tricky_func_1F3C
 /* 2220 */ or     $a1, $s0, $zero
 /* 2224 */ lw     $t9, GOT_page1($gp)
 /* 2228 */ lw     $a2, GOT_data($gp)
-/* 222C */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 222C */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 2230 */ jalr   $t9
 /* 2234 */ addiu  $a2, $a2, %lo(data_0)
 /* 2238 */ lw     $gp, 0x28($sp)
@@ -2596,7 +2621,7 @@ glabel Tricky_func_1F3C
 /* 2258 */ lw     $gp, 0x28($sp)
 /* 225C */ or     $a0, $s0, $zero
 /* 2260 */ lw     $t9, GOT_page1($gp)
-/* 2264 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 2264 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 2268 */ jalr   $t9
 /* 226C */ nop
 /* 2270 */ b      .L23A4
@@ -2612,7 +2637,7 @@ glabel Tricky_func_1F3C
 /* 2294 */ lw     $t9, GOT_page1($gp)
 /* 2298 */ lw     $a0, 0x28($s0)
 /* 229C */ addiu  $a1, $v1, 0x8
-/* 22A0 */ addiu  $t9, $t9, %lo(Tricky_func_8F84)
+/* 22A0 */ addiu  $t9, $t9, %lo(Tricky_getDirection)
 /* 22A4 */ jalr   $t9
 /* 22A8 */ addiu  $a2, $s0, 0x30
 /* 22AC */ b      .L23A4
@@ -2634,7 +2659,7 @@ glabel Tricky_func_1F3C
 /* 22E8 */ lw     $a0, 0x40($sp)
 /* 22EC */ lw     $gp, 0x28($sp)
 /* 22F0 */ lw     $t9, GOT_page1($gp)
-/* 22F4 */ addiu  $t9, $t9, %lo(Tricky_func_87E4)
+/* 22F4 */ addiu  $t9, $t9, %lo(Tricky_turnToMovement)
 /* 22F8 */ mul.s  $f10, $f4, $f8
 /* 22FC */ sub.s  $f18, $f16, $f10
 /* 2300 */ swc1   $f18, 0xC($a0)
@@ -2674,7 +2699,7 @@ glabel Tricky_func_1F3C
 /* 2388 */ lw     $gp, 0x28($sp)
 /* 238C */ or     $a0, $s0, $zero
 /* 2390 */ lw     $t9, GOT_page1($gp)
-/* 2394 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 2394 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 2398 */ jalr   $t9
 /* 239C */ nop
 /* 23A0 */ lw     $gp, 0x28($sp)
@@ -2686,7 +2711,8 @@ glabel Tricky_func_1F3C
 /* 23B0 */ jr     $ra
 /* 23B4 */ nop
 
-glabel Tricky_func_23B8
+# state 3: digs through a WallAnimator and walks out on the other side
+glabel Tricky_stateDigWall
 /* 23B8 */ lui    $gp, 0x0
 /* 23BC */ ori    $gp, $gp, 0x0
 /* 23C0 */ nop
@@ -2753,7 +2779,7 @@ glabel Tricky_func_23B8
 /* 24AC */ lw     $t9, GOT_page1($gp)
 /* 24B0 */ lw     $a1, 0x5EC($s0)
 /* 24B4 */ or     $a0, $s0, $zero
-/* 24B8 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 24B8 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 24BC */ jalr   $t9
 /* 24C0 */ addiu  $a1, $a1, 0x8
 /* 24C4 */ lw     $gp, 0x28($sp)
@@ -2763,7 +2789,7 @@ glabel Tricky_func_23B8
 /* 24D0 */ lw     $t9, GOT_text($gp)
 /* 24D4 */ lw     $a0, 0x40($sp)
 /* 24D8 */ lui    $a1, 0x40A0
-/* 24DC */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 24DC */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 24E0 */ jalr   $t9
 /* 24E4 */ or     $a2, $s0, $zero
 /* 24E8 */ lw     $gp, 0x28($sp)
@@ -2790,7 +2816,7 @@ glabel Tricky_func_23B8
 /* 2538 */ lw     $t9, GOT_text($gp)
 /* 253C */ lw     $a3, 0x5E4($s0)
 /* 2540 */ lw     $a0, 0x40($sp)
-/* 2544 */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 2544 */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 2548 */ lui    $a1, 0x4020
 /* 254C */ or     $a2, $s0, $zero
 /* 2550 */ jalr   $t9
@@ -2809,7 +2835,7 @@ glabel Tricky_func_23B8
 /* 2584 */ lw     $t9, GOT_page1($gp)
 /* 2588 */ addiu  $a1, $a1, 0x8
 /* 258C */ lwc1   $f4, 0x0($at)
-/* 2590 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 2590 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 2594 */ div.s  $f6, $f0, $f4
 /* 2598 */ swc1   $f6, 0x20($s0)
 /* 259C */ jalr   $t9
@@ -2891,7 +2917,7 @@ glabel Tricky_func_23B8
 /* 26C0 */ lw     $gp, 0x28($sp)
 /* 26C4 */ lw     $t9, GOT_page1($gp)
 /* 26C8 */ add.s  $f4, $f16, $f18
-/* 26CC */ addiu  $t9, $t9, %lo(Tricky_func_87E4)
+/* 26CC */ addiu  $t9, $t9, %lo(Tricky_turnToMovement)
 /* 26D0 */ swc1   $f4, 0xC($a0)
 /* 26D4 */ lwc1   $f6, 0x34($s0)
 /* 26D8 */ lw     $t5, 0x5E4($s0)
@@ -2952,7 +2978,7 @@ glabel Tricky_func_23B8
 /* 27A4 */ lw     $t9, GOT_text($gp)
 /* 27A8 */ lw     $a3, 0x5E8($s0)
 /* 27AC */ lw     $a0, 0x40($sp)
-/* 27B0 */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 27B0 */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 27B4 */ lui    $a1, 0x4020
 /* 27B8 */ or     $a2, $s0, $zero
 /* 27BC */ jalr   $t9
@@ -2994,7 +3020,7 @@ glabel Tricky_func_23B8
 /* 283C */ lw     $t9, GOT_text($gp)
 /* 2840 */ lw     $a3, 0x5E8($s0)
 /* 2844 */ lw     $a0, 0x40($sp)
-/* 2848 */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 2848 */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 284C */ lui    $a1, 0x4020
 /* 2850 */ or     $a2, $s0, $zero
 /* 2854 */ jalr   $t9
@@ -3004,7 +3030,7 @@ glabel Tricky_func_23B8
 /* 2864 */ lw     $t9, GOT_page1($gp)
 /* 2868 */ lw     $a0, 0x40($sp)
 /* 286C */ or     $a1, $s0, $zero
-/* 2870 */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 2870 */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 2874 */ jalr   $t9
 /* 2878 */ nop
 /* 287C */ lw     $t4, 0x4C($s0)
@@ -3042,7 +3068,7 @@ glabel Tricky_func_23B8
 /* 28F8 */ lw     $ra, 0x2C($sp)
 /* 28FC */ lw     $t9, GOT_page1($gp)
 /* 2900 */ or     $a0, $s0, $zero
-/* 2904 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 2904 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 2908 */ jalr   $t9
 /* 290C */ nop
 /* 2910 */ lw     $gp, 0x28($sp)
@@ -3054,13 +3080,15 @@ glabel Tricky_func_23B8
 /* 2920 */ jr     $ra
 /* 2924 */ nop
 
-glabel Tricky_func_2928
+# state 4, never set
+glabel Tricky_emptyState4
 /* 2928 */ sw     $a0, 0x0($sp)
 /* 292C */ sw     $a1, 0x4($sp)
 /* 2930 */ jr     $ra
 /* 2934 */ nop
 
-glabel Tricky_func_2938
+# state 5: leaves the walk group to stand at the point, until called back
+glabel Tricky_stateDistractStand
 /* 2938 */ lui    $gp, 0x0
 /* 293C */ ori    $gp, $gp, 0x0
 /* 2940 */ nop
@@ -3095,7 +3123,7 @@ glabel Tricky_func_2938
 /* 29B0 */ or     $a0, $s0, $zero
 /* 29B4 */ lw     $t9, GOT_page1($gp)
 /* 29B8 */ addiu  $a1, $v0, 0x8
-/* 29BC */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 29BC */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 29C0 */ jalr   $t9
 /* 29C4 */ nop
 /* 29C8 */ lw     $gp, 0x18($sp)
@@ -3123,7 +3151,7 @@ glabel Tricky_func_2938
 /* 2A18 */ lw     $t9, GOT_text($gp)
 /* 2A1C */ lw     $a0, 0x20($sp)
 /* 2A20 */ lui    $a1, 0x40A0
-/* 2A24 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 2A24 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 2A28 */ jalr   $t9
 /* 2A2C */ or     $a2, $s0, $zero
 /* 2A30 */ b      .L2B3C
@@ -3132,7 +3160,7 @@ glabel Tricky_func_2938
 /* 2A38 */ lw     $t9, GOT_text($gp)
 /* 2A3C */ lw     $a3, 0x5E8($s0)
 /* 2A40 */ lw     $a0, 0x20($sp)
-/* 2A44 */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 2A44 */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 2A48 */ lui    $a1, 0x4020
 /* 2A4C */ or     $a2, $s0, $zero
 /* 2A50 */ jalr   $t9
@@ -3174,7 +3202,7 @@ glabel Tricky_func_2938
 /* 2AD4 */ lw     $t9, GOT_text($gp)
 /* 2AD8 */ lw     $a3, 0x5EC($s0)
 /* 2ADC */ lw     $a0, 0x20($sp)
-/* 2AE0 */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 2AE0 */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 2AE4 */ lui    $a1, 0x4020
 /* 2AE8 */ or     $a2, $s0, $zero
 /* 2AEC */ jalr   $t9
@@ -3193,7 +3221,7 @@ glabel Tricky_func_2938
 /* 2B20 */ lw     $gp, 0x18($sp)
 /* 2B24 */ lw     $t9, GOT_page1($gp)
 /* 2B28 */ or     $a0, $s0, $zero
-/* 2B2C */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 2B2C */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 2B30 */ jalr   $t9
 /* 2B34 */ nop
 /* 2B38 */ lw     $gp, 0x18($sp)
@@ -3205,7 +3233,8 @@ glabel Tricky_func_2938
 /* 2B48 */ jr     $ra
 /* 2B4C */ nop
 
-glabel Tricky_func_2B50
+# state 6: goes to the point and plays sequence 4 there
+glabel Tricky_stateDistractSequence
 /* 2B50 */ lui    $gp, 0x0
 /* 2B54 */ ori    $gp, $gp, 0x0
 /* 2B58 */ nop
@@ -3231,7 +3260,7 @@ glabel Tricky_func_2B50
 /* 2BA4 */ lw     $t9, GOT_page1($gp)
 /* 2BA8 */ lw     $a1, 0x5E8($s0)
 /* 2BAC */ or     $a0, $s0, $zero
-/* 2BB0 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 2BB0 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 2BB4 */ jalr   $t9
 /* 2BB8 */ addiu  $a1, $a1, 0x8
 /* 2BBC */ lw     $gp, 0x18($sp)
@@ -3241,7 +3270,7 @@ glabel Tricky_func_2B50
 /* 2BC8 */ lw     $t9, GOT_text($gp)
 /* 2BCC */ lw     $a0, 0x20($sp)
 /* 2BD0 */ lui    $a1, 0x40A0
-/* 2BD4 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 2BD4 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 2BD8 */ jalr   $t9
 /* 2BDC */ or     $a2, $s0, $zero
 /* 2BE0 */ bnez   $v0, .L2C50
@@ -3270,7 +3299,7 @@ glabel Tricky_func_2B50
 .L2C38:
 /* 2C38 */ lw     $t9, GOT_page1($gp)
 /* 2C3C */ or     $a0, $s0, $zero
-/* 2C40 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 2C40 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 2C44 */ jalr   $t9
 /* 2C48 */ nop
 /* 2C4C */ lw     $gp, 0x18($sp)
@@ -3282,7 +3311,8 @@ glabel Tricky_func_2B50
 /* 2C5C */ jr     $ra
 /* 2C60 */ nop
 
-glabel Tricky_func_2C64
+# state 7: runs round a circle of route points with voices, until called back
+glabel Tricky_stateDistractRun
 /* 2C64 */ lui    $gp, 0x0
 /* 2C68 */ ori    $gp, $gp, 0x0
 /* 2C6C */ nop
@@ -3364,7 +3394,7 @@ glabel Tricky_func_2C64
 /* 2D94 */ lw     $at, GOT_ro($gp)
 /* 2D98 */ lwc1   $f12, 0x20($s0)
 /* 2D9C */ addiu  $t4, $s0, 0x3C8
-/* 2DA0 */ addiu  $t9, $t9, %lo(Tricky_func_8ED0)
+/* 2DA0 */ addiu  $t9, $t9, %lo(Tricky_speedUp)
 /* 2DA4 */ sw     $t4, 0x24($sp)
 /* 2DA8 */ addiu  $a2, $s0, 0x20
 /* 2DAC */ jalr   $t9
@@ -3374,14 +3404,14 @@ glabel Tricky_func_2C64
 /* 2DBC */ lw     $a0, 0x48($sp)
 /* 2DC0 */ lw     $t9, GOT_page1($gp)
 /* 2DC4 */ lw     $a2, 0x20($s0)
-/* 2DC8 */ addiu  $t9, $t9, %lo(Tricky_func_8974)
+/* 2DC8 */ addiu  $t9, $t9, %lo(Tricky_advanceCurve)
 /* 2DCC */ jalr   $t9
 /* 2DD0 */ nop
 /* 2DD4 */ lw     $gp, 0x18($sp)
 /* 2DD8 */ lw     $a0, 0x48($sp)
 /* 2DDC */ addiu  $a1, $s0, 0x430
 /* 2DE0 */ lw     $t9, GOT_page1($gp)
-/* 2DE4 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 2DE4 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 2DE8 */ jalr   $t9
 /* 2DEC */ nop
 /* 2DF0 */ lh     $t5, 0x5E4($s0)
@@ -3401,7 +3431,7 @@ glabel Tricky_func_2C64
 /* 2E28 */ lw     $gp, 0x18($sp)
 /* 2E2C */ lw     $t9, GOT_page1($gp)
 /* 2E30 */ or     $a0, $s0, $zero
-/* 2E34 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 2E34 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 2E38 */ jalr   $t9
 /* 2E3C */ nop
 /* 2E40 */ lw     $gp, 0x18($sp)
@@ -3438,7 +3468,7 @@ glabel Tricky_func_2C64
 /* 2EB8 */ lw     $t9, GOT_page1($gp)
 /* 2EBC */ sll    $t8, $t8, 1
 /* 2EC0 */ addiu  $t0, $t0, %lo(data_0)
-/* 2EC4 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 2EC4 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 2EC8 */ addu   $a2, $t8, $t0
 /* 2ECC */ lw     $a0, 0x48($sp)
 /* 2ED0 */ jalr   $t9
@@ -3449,7 +3479,7 @@ glabel Tricky_func_2C64
 /* 2EE0 */ lw     $t9, GOT_text($gp)
 /* 2EE4 */ lw     $a0, 0x48($sp)
 /* 2EE8 */ lui    $a1, 0x40A0
-/* 2EEC */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 2EEC */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 2EF0 */ jalr   $t9
 /* 2EF4 */ or     $a2, $s0, $zero
 /* 2EF8 */ lw     $gp, 0x18($sp)
@@ -3623,7 +3653,8 @@ glabel Tricky_func_2C64
 /* 3180 */ jr     $ra
 /* 3184 */ nop
 
-glabel Tricky_func_3188
+# state 8: goes to a TrickyWarp, sinks away and rises at the place of its record
+glabel Tricky_stateWarp
 /* 3188 */ lui    $gp, 0x0
 /* 318C */ ori    $gp, $gp, 0x0
 /* 3190 */ nop
@@ -3709,7 +3740,7 @@ glabel Tricky_func_3188
 /* 32C8 */ nop
 /* 32CC */ lw     $t9, GOT_page1($gp)
 /* 32D0 */ or     $a0, $s0, $zero
-/* 32D4 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 32D4 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 32D8 */ jalr   $t9
 /* 32DC */ nop
 /* 32E0 */ lw     $gp, 0x30($sp)
@@ -3761,7 +3792,7 @@ glabel Tricky_func_3188
 /* 3390 */ lw     $t9, GOT_text($gp)
 /* 3394 */ or     $a0, $s1, $zero
 /* 3398 */ lui    $a1, 0x40A0
-/* 339C */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 339C */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 33A0 */ jalr   $t9
 /* 33A4 */ or     $a2, $s0, $zero
 /* 33A8 */ bnez   $v0, .L354C
@@ -3775,7 +3806,7 @@ glabel Tricky_func_3188
 /* 33C8 */ lw     $t9, GOT_page1($gp)
 /* 33CC */ lwc1   $f18, %lo(ro_9A4)($at)
 /* 33D0 */ or     $a0, $s1, $zero
-/* 33D4 */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 33D4 */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 33D8 */ swc1   $f18, 0x5EC($s0)
 /* 33DC */ or     $a1, $s0, $zero
 /* 33E0 */ jalr   $t9
@@ -3810,7 +3841,7 @@ glabel Tricky_func_3188
 /* 3454 */ or     $a0, $s0, $zero
 /* 3458 */ addiu  $a1, $v0, 0x8
 /* 345C */ lw     $t9, GOT_page1($gp)
-/* 3460 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 3460 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 3464 */ jalr   $t9
 /* 3468 */ nop
 /* 346C */ lw     $gp, 0x30($sp)
@@ -3879,13 +3910,15 @@ glabel Tricky_func_3188
 /* 3558 */ jr     $ra
 /* 355C */ addiu  $sp, $sp, 0x40
 
-glabel Tricky_func_3560
+# state 9, never set
+glabel Tricky_emptyState9
 /* 3560 */ sw     $a0, 0x0($sp)
 /* 3564 */ sw     $a1, 0x4($sp)
 /* 3568 */ jr     $ra
 /* 356C */ nop
 
-glabel Tricky_func_3570
+# flame on at a quarter of the animation, asks the target if it burns, off at 80 percent
+glabel Tricky_updateFlame
 /* 3570 */ lui    $gp, 0x0
 /* 3574 */ ori    $gp, $gp, 0x0
 /* 3578 */ nop
@@ -3908,7 +3941,7 @@ glabel Tricky_func_3570
 /* 35BC */ lw     $t9, GOT_page1($gp)
 /* 35C0 */ or     $a0, $a3, $zero
 /* 35C4 */ or     $a1, $a2, $zero
-/* 35C8 */ addiu  $t9, $t9, %lo(Tricky_func_9050)
+/* 35C8 */ addiu  $t9, $t9, %lo(Tricky_startFlame)
 /* 35CC */ jalr   $t9
 /* 35D0 */ nop
 /* 35D4 */ b      .L3650
@@ -3938,7 +3971,7 @@ glabel Tricky_func_3570
 /* 362C */ lw     $t9, GOT_page1($gp)
 /* 3630 */ or     $a0, $a3, $zero
 /* 3634 */ or     $a1, $a2, $zero
-/* 3638 */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 3638 */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 363C */ jalr   $t9
 /* 3640 */ nop
 /* 3644 */ lw     $gp, 0x18($sp)
@@ -3952,7 +3985,8 @@ glabel Tricky_func_3570
 /* 365C */ jr     $ra
 /* 3660 */ nop
 
-glabel Tricky_func_3664
+# state 10: goes to an object that burns or melts and breathes fire at it
+glabel Tricky_stateFlame
 /* 3664 */ lui    $gp, 0x0
 /* 3668 */ ori    $gp, $gp, 0x0
 /* 366C */ nop
@@ -3993,7 +4027,7 @@ glabel Tricky_func_3664
 /* 36F4 */ lw     $t9, GOT_page1($gp)
 /* 36F8 */ or     $a0, $s0, $zero
 /* 36FC */ addiu  $a1, $v0, 0x8
-/* 3700 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 3700 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 3704 */ jalr   $t9
 /* 3708 */ nop
 /* 370C */ lw     $gp, 0x20($sp)
@@ -4014,7 +4048,7 @@ glabel Tricky_func_3664
 /* 3744 */ or     $a0, $s0, $zero
 /* 3748 */ lw     $t9, GOT_page1($gp)
 /* 374C */ addiu  $a1, $v0, 0x8
-/* 3750 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 3750 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 3754 */ jalr   $t9
 /* 3758 */ nop
 /* 375C */ lw     $gp, 0x20($sp)
@@ -4024,7 +4058,7 @@ glabel Tricky_func_3664
 /* 3768 */ lw     $t9, GOT_text($gp)
 /* 376C */ or     $a0, $s1, $zero
 /* 3770 */ lui    $a1, 0x40A0
-/* 3774 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 3774 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 3778 */ jalr   $t9
 /* 377C */ or     $a2, $s0, $zero
 /* 3780 */ b      .L3A64
@@ -4033,7 +4067,7 @@ glabel Tricky_func_3664
 /* 3788 */ lw     $t9, GOT_text($gp)
 /* 378C */ or     $a0, $s1, $zero
 /* 3790 */ lui    $a1, 0x40A0
-/* 3794 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 3794 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 3798 */ jalr   $t9
 /* 379C */ or     $a2, $s0, $zero
 /* 37A0 */ lw     $gp, 0x20($sp)
@@ -4059,7 +4093,7 @@ glabel Tricky_func_3664
 /* 37EC */ lw     $t9, GOT_text($gp)
 /* 37F0 */ lw     $a3, 0x5F4($s0)
 /* 37F4 */ or     $a0, $s1, $zero
-/* 37F8 */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 37F8 */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 37FC */ lui    $a1, 0x4020
 /* 3800 */ or     $a2, $s0, $zero
 /* 3804 */ jalr   $t9
@@ -4085,7 +4119,7 @@ glabel Tricky_func_3664
 /* 3850 */ lw     $t9, GOT_text($gp)
 /* 3854 */ lw     $a3, 0x5F4($s0)
 /* 3858 */ or     $a0, $s1, $zero
-/* 385C */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 385C */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 3860 */ lui    $a1, 0x4020
 /* 3864 */ or     $a2, $s0, $zero
 /* 3868 */ jalr   $t9
@@ -4108,14 +4142,14 @@ glabel Tricky_func_3664
 /* 38A8 */ lw     $t9, GOT_page1($gp)
 /* 38AC */ or     $a0, $s1, $zero
 /* 38B0 */ lw     $a1, 0x5F4($s0)
-/* 38B4 */ addiu  $t9, $t9, %lo(Tricky_func_871C)
+/* 38B4 */ addiu  $t9, $t9, %lo(Tricky_turnAlongPoint)
 /* 38B8 */ jalr   $t9
 /* 38BC */ nop
 /* 38C0 */ lw     $gp, 0x20($sp)
 /* 38C4 */ or     $a0, $s1, $zero
 /* 38C8 */ or     $a1, $s0, $zero
 /* 38CC */ lw     $t9, GOT_text($gp)
-/* 38D0 */ addiu  $t9, $t9, %lo(Tricky_func_3570)
+/* 38D0 */ addiu  $t9, $t9, %lo(Tricky_updateFlame)
 /* 38D4 */ jalr   $t9
 /* 38D8 */ nop
 /* 38DC */ bnez   $v0, .L3A64
@@ -4130,7 +4164,7 @@ glabel Tricky_func_3664
 /* 38FC */ lw     $t9, GOT_text($gp)
 /* 3900 */ or     $a0, $s1, $zero
 /* 3904 */ lui    $a1, 0x40A0
-/* 3908 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 3908 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 390C */ jalr   $t9
 /* 3910 */ or     $a2, $s0, $zero
 /* 3914 */ bnez   $v0, .L3A64
@@ -4163,21 +4197,21 @@ glabel Tricky_func_3664
 .L3980:
 /* 3980 */ lw     $t9, GOT_page1($gp)
 /* 3984 */ or     $a0, $s1, $zero
-/* 3988 */ addiu  $t9, $t9, %lo(Tricky_func_87E4)
+/* 3988 */ addiu  $t9, $t9, %lo(Tricky_turnToMovement)
 /* 398C */ jalr   $t9
 /* 3990 */ nop
 /* 3994 */ lw     $gp, 0x20($sp)
 /* 3998 */ or     $a0, $s1, $zero
 /* 399C */ or     $a1, $s0, $zero
 /* 39A0 */ lw     $t9, GOT_text($gp)
-/* 39A4 */ addiu  $t9, $t9, %lo(Tricky_func_3570)
+/* 39A4 */ addiu  $t9, $t9, %lo(Tricky_updateFlame)
 /* 39A8 */ jalr   $t9
 /* 39AC */ nop
 /* 39B0 */ bnez   $v0, .L3A64
 /* 39B4 */ lw     $gp, 0x20($sp)
 /* 39B8 */ lw     $t9, GOT_page1($gp)
 /* 39BC */ or     $a0, $s0, $zero
-/* 39C0 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 39C0 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 39C4 */ jalr   $t9
 /* 39C8 */ nop
 /* 39CC */ b      .L3A64
@@ -4199,7 +4233,7 @@ glabel Tricky_func_3664
 /* 3A08 */ lw     $t9, GOT_text($gp)
 /* 3A0C */ lw     $a3, 0x5F8($s0)
 /* 3A10 */ or     $a2, $s0, $zero
-/* 3A14 */ addiu  $t9, $t9, %lo(Tricky_func_4F3C)
+/* 3A14 */ addiu  $t9, $t9, %lo(Tricky_walkStraight)
 /* 3A18 */ jalr   $t9
 /* 3A1C */ addiu  $a3, $a3, 0x8
 /* 3A20 */ lw     $gp, 0x20($sp)
@@ -4215,7 +4249,7 @@ glabel Tricky_func_3664
 /* 3A48 */ lw     $gp, 0x20($sp)
 /* 3A4C */ lw     $t9, GOT_page1($gp)
 /* 3A50 */ or     $a0, $s0, $zero
-/* 3A54 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 3A54 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 3A58 */ jalr   $t9
 /* 3A5C */ nop
 /* 3A60 */ lw     $gp, 0x20($sp)
@@ -4227,7 +4261,8 @@ glabel Tricky_func_3664
 /* 3A70 */ jr     $ra
 /* 3A74 */ addiu  $sp, $sp, 0x28
 
-glabel Tricky_func_3A78
+# enemy in the guarded walk group that is nearest to the guard place
+glabel Tricky_findEnemyToGuard
 /* 3A78 */ lui    $gp, 0x0
 /* 3A7C */ ori    $gp, $gp, 0x0
 /* 3A80 */ nop
@@ -4318,7 +4353,7 @@ glabel Tricky_func_3A78
 /* 3BC0 */ lw     $t9, GOT_page1($gp)
 /* 3BC4 */ sw     $s2, 0x604($s4)
 /* 3BC8 */ or     $a0, $s4, $zero
-/* 3BCC */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 3BCC */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 3BD0 */ jalr   $t9
 /* 3BD4 */ addiu  $a1, $s2, 0x18
 /* 3BD8 */ lw     $gp, 0x40($sp)
@@ -4340,7 +4375,8 @@ glabel Tricky_func_3A78
 /* 3C14 */ jr     $ra
 /* 3C18 */ addiu  $sp, $sp, 0x68
 
-glabel Tricky_func_3C1C
+# is the object still in the group of enemies?
+glabel Tricky_isEnemyLeft
 /* 3C1C */ lui    $gp, 0x0
 /* 3C20 */ ori    $gp, $gp, 0x0
 /* 3C24 */ nop
@@ -4382,7 +4418,8 @@ glabel Tricky_func_3C1C
 /* 3CA4 */ jr     $ra
 /* 3CA8 */ nop
 
-glabel Tricky_func_3CAC
+# state 11: guards a place: goes to enemies in it, growls or flames, comes back
+glabel Tricky_stateGuard
 /* 3CAC */ lui    $gp, 0x0
 /* 3CB0 */ ori    $gp, $gp, 0x0
 /* 3CB4 */ nop
@@ -4449,7 +4486,7 @@ glabel Tricky_func_3CAC
 /* 3DA0 */ lw     $t9, GOT_text($gp)
 /* 3DA4 */ lw     $a0, 0x20($sp)
 /* 3DA8 */ lui    $a1, 0x40A0
-/* 3DAC */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 3DAC */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 3DB0 */ jalr   $t9
 /* 3DB4 */ or     $a2, $s0, $zero
 /* 3DB8 */ lw     $gp, 0x18($sp)
@@ -4473,7 +4510,7 @@ glabel Tricky_func_3CAC
 /* 3DFC */ lw     $t9, GOT_text($gp)
 /* 3E00 */ lw     $a0, 0x20($sp)
 /* 3E04 */ lui    $a1, 0x40A0
-/* 3E08 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 3E08 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 3E0C */ jalr   $t9
 /* 3E10 */ or     $a2, $s0, $zero
 /* 3E14 */ bnez   $v0, .L3E44
@@ -4481,7 +4518,7 @@ glabel Tricky_func_3CAC
 /* 3E1C */ lw     $t9, GOT_page1($gp)
 /* 3E20 */ or     $a0, $s0, $zero
 /* 3E24 */ addiu  $a1, $s0, 0x5F4
-/* 3E28 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 3E28 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 3E2C */ jalr   $t9
 /* 3E30 */ nop
 /* 3E34 */ lw     $gp, 0x18($sp)
@@ -4491,7 +4528,7 @@ glabel Tricky_func_3CAC
 .L3E44:
 /* 3E44 */ lw     $t9, GOT_text($gp)
 /* 3E48 */ or     $a0, $s0, $zero
-/* 3E4C */ addiu  $t9, $t9, %lo(Tricky_func_3A78)
+/* 3E4C */ addiu  $t9, $t9, %lo(Tricky_findEnemyToGuard)
 /* 3E50 */ jalr   $t9
 /* 3E54 */ nop
 /* 3E58 */ b      .L432C
@@ -4500,7 +4537,7 @@ glabel Tricky_func_3CAC
 /* 3E60 */ lw     $t9, GOT_text($gp)
 /* 3E64 */ lw     $a0, 0x20($sp)
 /* 3E68 */ lui    $a1, 0x40A0
-/* 3E6C */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 3E6C */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 3E70 */ jalr   $t9
 /* 3E74 */ or     $a2, $s0, $zero
 /* 3E78 */ bnez   $v0, .L3E9C
@@ -4508,14 +4545,14 @@ glabel Tricky_func_3CAC
 /* 3E80 */ lw     $t9, GOT_page1($gp)
 /* 3E84 */ lw     $a0, 0x20($sp)
 /* 3E88 */ or     $a1, $s0, $zero
-/* 3E8C */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 3E8C */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 3E90 */ jalr   $t9
 /* 3E94 */ nop
 /* 3E98 */ lw     $gp, 0x18($sp)
 .L3E9C:
 /* 3E9C */ lw     $t9, GOT_text($gp)
 /* 3EA0 */ or     $a0, $s0, $zero
-/* 3EA4 */ addiu  $t9, $t9, %lo(Tricky_func_3A78)
+/* 3EA4 */ addiu  $t9, $t9, %lo(Tricky_findEnemyToGuard)
 /* 3EA8 */ jalr   $t9
 /* 3EAC */ nop
 /* 3EB0 */ b      .L432C
@@ -4524,7 +4561,7 @@ glabel Tricky_func_3CAC
 /* 3EB8 */ lw     $t9, GOT_text($gp)
 /* 3EBC */ lw     $a0, 0x20($sp)
 /* 3EC0 */ lui    $a1, 0x4170
-/* 3EC4 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 3EC4 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 3EC8 */ jalr   $t9
 /* 3ECC */ or     $a2, $s0, $zero
 /* 3ED0 */ bnez   $v0, .L3F98
@@ -4543,7 +4580,7 @@ glabel Tricky_func_3CAC
 /* 3F04 */ lw     $t9, GOT_page1($gp)
 /* 3F08 */ lw     $a0, 0x20($sp)
 /* 3F0C */ or     $a1, $s0, $zero
-/* 3F10 */ addiu  $t9, $t9, %lo(Tricky_func_9050)
+/* 3F10 */ addiu  $t9, $t9, %lo(Tricky_startFlame)
 /* 3F14 */ jalr   $t9
 /* 3F18 */ nop
 /* 3F1C */ lw     $v0, 0x4($s0)
@@ -4594,7 +4631,7 @@ glabel Tricky_func_3CAC
 /* 3FC8 */ lw     $t9, GOT_page1($gp)
 /* 3FCC */ lw     $a1, 0x28($s0)
 /* 3FD0 */ or     $a0, $s0, $zero
-/* 3FD4 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 3FD4 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 3FD8 */ jalr   $t9
 /* 3FDC */ addiu  $a1, $a1, 0x18
 /* 3FE0 */ lw     $gp, 0x18($sp)
@@ -4613,7 +4650,7 @@ glabel Tricky_func_3CAC
 /* 4010 */ lw     $t9, GOT_page1($gp)
 /* 4014 */ or     $a0, $t2, $zero
 /* 4018 */ or     $a1, $s0, $zero
-/* 401C */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 401C */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 4020 */ jalr   $t9
 /* 4024 */ nop
 /* 4028 */ lw     $gp, 0x18($sp)
@@ -4622,7 +4659,7 @@ glabel Tricky_func_3CAC
 /* 4034 */ lw     $t9, GOT_text($gp)
 /* 4038 */ and    $t4, $t3, $at
 /* 403C */ sw     $t4, 0x4C($s0)
-/* 4040 */ addiu  $t9, $t9, %lo(Tricky_func_3A78)
+/* 4040 */ addiu  $t9, $t9, %lo(Tricky_findEnemyToGuard)
 /* 4044 */ jalr   $t9
 /* 4048 */ or     $a0, $s0, $zero
 /* 404C */ bnez   $v0, .L432C
@@ -4630,7 +4667,7 @@ glabel Tricky_func_3CAC
 /* 4054 */ lw     $t9, GOT_page1($gp)
 /* 4058 */ lw     $a1, 0x28($s0)
 /* 405C */ or     $a0, $s0, $zero
-/* 4060 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 4060 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 4064 */ jalr   $t9
 /* 4068 */ addiu  $a1, $a1, 0x18
 /* 406C */ lw     $gp, 0x18($sp)
@@ -4640,14 +4677,14 @@ glabel Tricky_func_3CAC
 .L407C:
 /* 407C */ lw     $t9, GOT_text($gp)
 /* 4080 */ lw     $a0, 0x604($s0)
-/* 4084 */ addiu  $t9, $t9, %lo(Tricky_func_3C1C)
+/* 4084 */ addiu  $t9, $t9, %lo(Tricky_isEnemyLeft)
 /* 4088 */ jalr   $t9
 /* 408C */ nop
 /* 4090 */ beqz   $v0, .L432C
 /* 4094 */ lw     $gp, 0x18($sp)
 /* 4098 */ lw     $t9, GOT_page1($gp)
 /* 409C */ lw     $a0, 0x20($sp)
-/* 40A0 */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 40A0 */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 40A4 */ jalr   $t9
 /* 40A8 */ nop
 /* 40AC */ b      .L432C
@@ -4685,7 +4722,7 @@ glabel Tricky_func_3CAC
 /* 4128 */ lw     $t9, GOT_page1($gp)
 /* 412C */ sll    $t7, $t7, 1
 /* 4130 */ addiu  $t8, $t8, %lo(data_0)
-/* 4134 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 4134 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 4138 */ addu   $a2, $t7, $t8
 /* 413C */ lw     $a0, 0x20($sp)
 /* 4140 */ jalr   $t9
@@ -4697,14 +4734,14 @@ glabel Tricky_func_3CAC
 .L4158:
 /* 4158 */ lw     $t9, GOT_text($gp)
 /* 415C */ lw     $a0, 0x604($s0)
-/* 4160 */ addiu  $t9, $t9, %lo(Tricky_func_3C1C)
+/* 4160 */ addiu  $t9, $t9, %lo(Tricky_isEnemyLeft)
 /* 4164 */ jalr   $t9
 /* 4168 */ nop
 /* 416C */ beqz   $v0, .L432C
 /* 4170 */ lw     $gp, 0x18($sp)
 /* 4174 */ lw     $t9, GOT_page1($gp)
 /* 4178 */ lw     $a0, 0x20($sp)
-/* 417C */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 417C */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 4180 */ jalr   $t9
 /* 4184 */ nop
 /* 4188 */ b      .L432C
@@ -4729,7 +4766,7 @@ glabel Tricky_func_3CAC
 /* 41D0 */ lw     $t9, GOT_page1($gp)
 /* 41D4 */ sll    $t0, $t0, 1
 /* 41D8 */ addiu  $t1, $t1, %lo(data_0)
-/* 41DC */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 41DC */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 41E0 */ addu   $a2, $t0, $t1
 /* 41E4 */ lw     $a0, 0x20($sp)
 /* 41E8 */ jalr   $t9
@@ -4763,7 +4800,7 @@ glabel Tricky_func_3CAC
 .L4254:
 /* 4254 */ lw     $t9, GOT_text($gp)
 /* 4258 */ lw     $a0, 0x604($s0)
-/* 425C */ addiu  $t9, $t9, %lo(Tricky_func_3C1C)
+/* 425C */ addiu  $t9, $t9, %lo(Tricky_isEnemyLeft)
 /* 4260 */ jalr   $t9
 /* 4264 */ nop
 /* 4268 */ bnez   $v0, .L42A4
@@ -4785,7 +4822,7 @@ glabel Tricky_func_3CAC
 .L42A4:
 /* 42A4 */ lw     $t9, GOT_page1($gp)
 /* 42A8 */ lw     $a0, 0x20($sp)
-/* 42AC */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 42AC */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 42B0 */ jalr   $t9
 /* 42B4 */ nop
 /* 42B8 */ b      .L432C
@@ -4804,7 +4841,7 @@ glabel Tricky_func_3CAC
 /* 42E8 */ lw     $t9, GOT_text($gp)
 /* 42EC */ or     $a0, $s0, $zero
 /* 42F0 */ and    $t5, $t4, $at
-/* 42F4 */ addiu  $t9, $t9, %lo(Tricky_func_3A78)
+/* 42F4 */ addiu  $t9, $t9, %lo(Tricky_findEnemyToGuard)
 /* 42F8 */ jalr   $t9
 /* 42FC */ sw     $t5, 0x4C($s0)
 /* 4300 */ bnez   $v0, .L432C
@@ -4812,7 +4849,7 @@ glabel Tricky_func_3CAC
 /* 4308 */ lw     $t9, GOT_page1($gp)
 /* 430C */ lw     $a1, 0x28($s0)
 /* 4310 */ or     $a0, $s0, $zero
-/* 4314 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 4314 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 4318 */ jalr   $t9
 /* 431C */ addiu  $a1, $a1, 0x18
 /* 4320 */ lw     $gp, 0x18($sp)
@@ -4826,7 +4863,8 @@ glabel Tricky_func_3CAC
 /* 4338 */ jr     $ra
 /* 433C */ nop
 
-glabel Tricky_func_4340
+# state 12: goes within 15 units of a mushroom or tumbleweed and stands
+glabel Tricky_stateFind
 /* 4340 */ lui    $gp, 0x0
 /* 4344 */ ori    $gp, $gp, 0x0
 /* 4348 */ nop
@@ -4838,7 +4876,7 @@ glabel Tricky_func_4340
 /* 4360 */ lw     $t9, GOT_text($gp)
 /* 4364 */ lw     $a0, 0x20($sp)
 /* 4368 */ lui    $a1, 0x4170
-/* 436C */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 436C */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 4370 */ jalr   $t9
 /* 4374 */ lw     $a2, 0x24($sp)
 /* 4378 */ bnez   $v0, .L439C
@@ -4846,7 +4884,7 @@ glabel Tricky_func_4340
 /* 4380 */ lw     $t9, GOT_page1($gp)
 /* 4384 */ lw     $a0, 0x20($sp)
 /* 4388 */ lw     $a1, 0x24($sp)
-/* 438C */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 438C */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 4390 */ jalr   $t9
 /* 4394 */ nop
 /* 4398 */ lw     $gp, 0x18($sp)
@@ -4856,7 +4894,8 @@ glabel Tricky_func_4340
 /* 43A4 */ jr     $ra
 /* 43A8 */ nop
 
-glabel Tricky_func_43AC
+# state 13: goes to a pressure pad and waits on it
+glabel Tricky_stateWait
 /* 43AC */ lui    $gp, 0x0
 /* 43B0 */ ori    $gp, $gp, 0x0
 /* 43B4 */ nop
@@ -4868,7 +4907,7 @@ glabel Tricky_func_43AC
 /* 43CC */ lw     $t9, GOT_text($gp)
 /* 43D0 */ lw     $a0, 0x20($sp)
 /* 43D4 */ lui    $a1, 0x40A0
-/* 43D8 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 43D8 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 43DC */ jalr   $t9
 /* 43E0 */ lw     $a2, 0x24($sp)
 /* 43E4 */ bnez   $v0, .L4408
@@ -4876,7 +4915,7 @@ glabel Tricky_func_43AC
 /* 43EC */ lw     $t9, GOT_page1($gp)
 /* 43F0 */ lw     $a0, 0x20($sp)
 /* 43F4 */ lw     $a1, 0x24($sp)
-/* 43F8 */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 43F8 */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 43FC */ jalr   $t9
 /* 4400 */ nop
 /* 4404 */ lw     $gp, 0x18($sp)
@@ -4886,7 +4925,8 @@ glabel Tricky_func_43AC
 /* 4410 */ jr     $ra
 /* 4414 */ nop
 
-glabel Tricky_func_4418
+# state 14: runs after the SidekickBall, brings it to the hero and throws it back
+glabel Tricky_stateFetchBall
 /* 4418 */ lui    $gp, 0x0
 /* 441C */ ori    $gp, $gp, 0x0
 /* 4420 */ nop
@@ -4930,7 +4970,7 @@ glabel Tricky_func_4418
 /* 44B0 */ lw     $t9, GOT_text($gp)
 /* 44B4 */ or     $a0, $s2, $zero
 /* 44B8 */ lui    $a1, 0x4150
-/* 44BC */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 44BC */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 44C0 */ jalr   $t9
 /* 44C4 */ or     $a2, $s1, $zero
 /* 44C8 */ bnez   $v0, .L47D0
@@ -4964,7 +5004,7 @@ glabel Tricky_func_4418
 /* 4534 */ lw     $t9, GOT_text($gp)
 /* 4538 */ or     $a0, $s2, $zero
 /* 453C */ lui    $a1, 0x41C8
-/* 4540 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 4540 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 4544 */ jalr   $t9
 /* 4548 */ or     $a2, $s1, $zero
 /* 454C */ bnez   $v0, .L47D0
@@ -4978,7 +5018,7 @@ glabel Tricky_func_4418
 /* 456C */ lw     $t9, GOT_page1($gp)
 /* 4570 */ or     $a0, $s2, $zero
 /* 4574 */ or     $a1, $s1, $zero
-/* 4578 */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 4578 */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 457C */ jalr   $t9
 /* 4580 */ nop
 /* 4584 */ lw     $gp, 0x28($sp)
@@ -5004,7 +5044,7 @@ glabel Tricky_func_4418
 /* 45D0 */ lw     $t9, GOT_page1($gp)
 /* 45D4 */ or     $a0, $s2, $zero
 /* 45D8 */ addiu  $a1, $zero, 0x10
-/* 45DC */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 45DC */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 45E0 */ jalr   $t9
 /* 45E4 */ nop
 /* 45E8 */ lw     $gp, 0x28($sp)
@@ -5079,7 +5119,7 @@ glabel Tricky_func_4418
 /* 46F4 */ lw     $ra, 0x2C($sp)
 /* 46F8 */ lw     $t9, GOT_page1($gp)
 /* 46FC */ or     $a0, $s1, $zero
-/* 4700 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 4700 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 4704 */ jalr   $t9
 /* 4708 */ nop
 /* 470C */ b      .L47D0
@@ -5106,7 +5146,7 @@ glabel Tricky_func_4418
 /* 4758 */ lw     $t9, GOT_page1($gp)
 /* 475C */ lw     $v0, 0x8($s1)
 /* 4760 */ or     $a0, $s1, $zero
-/* 4764 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 4764 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 4768 */ sw     $v0, 0x28($s1)
 /* 476C */ jalr   $t9
 /* 4770 */ addiu  $a1, $v0, 0x18
@@ -5117,7 +5157,7 @@ glabel Tricky_func_4418
 /* 4780 */ lw     $t9, GOT_text($gp)
 /* 4784 */ or     $a0, $s2, $zero
 /* 4788 */ lui    $a1, 0x4248
-/* 478C */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 478C */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 4790 */ jalr   $t9
 /* 4794 */ or     $a2, $s1, $zero
 /* 4798 */ bnez   $v0, .L47D0
@@ -5143,7 +5183,8 @@ glabel Tricky_func_4418
 /* 47E0 */ jr     $ra
 /* 47E4 */ addiu  $sp, $sp, 0x38
 
-glabel Tricky_func_47E8
+# state 15: walks round an object at 50 units, never set
+glabel Tricky_stateCircle
 /* 47E8 */ lui    $gp, 0x0
 /* 47EC */ ori    $gp, $gp, 0x0
 /* 47F0 */ nop
@@ -5238,7 +5279,7 @@ glabel Tricky_func_47E8
 /* 493C */ lw     $t9, GOT_text($gp)
 /* 4940 */ lui    $a1, 0x40A0
 /* 4944 */ or     $a2, $s0, $zero
-/* 4948 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 4948 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 494C */ sub.s  $f4, $f10, $f16
 /* 4950 */ swc1   $f4, 0x5F4($s0)
 /* 4954 */ jalr   $t9
@@ -5250,7 +5291,8 @@ glabel Tricky_func_47E8
 /* 496C */ jr     $ra
 /* 4970 */ nop
 
-glabel Tricky_func_4974
+# state 16: an enemy within 150 units of the hero: goes to it, growls, flames by command
+glabel Tricky_stateGrowlAtEnemy
 /* 4974 */ lui    $gp, 0x0
 /* 4978 */ ori    $gp, $gp, 0x0
 /* 497C */ nop
@@ -5263,7 +5305,7 @@ glabel Tricky_func_4974
 /* 4998 */ lw     $t9, GOT_page1($gp)
 /* 499C */ lw     $a0, 0x8($s0)
 /* 49A0 */ lui    $a1, 0x4316
-/* 49A4 */ addiu  $t9, $t9, %lo(Tricky_func_94BC)
+/* 49A4 */ addiu  $t9, $t9, %lo(Tricky_findEnemyNear)
 /* 49A8 */ jalr   $t9
 /* 49AC */ nop
 /* 49B0 */ lw     $gp, 0x18($sp)
@@ -5272,7 +5314,7 @@ glabel Tricky_func_4974
 /* 49BC */ lw     $t9, GOT_page1($gp)
 /* 49C0 */ or     $a0, $s0, $zero
 /* 49C4 */ addiu  $a1, $v0, 0xC
-/* 49C8 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 49C8 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 49CC */ jalr   $t9
 /* 49D0 */ nop
 /* 49D4 */ b      .L4A04
@@ -5284,7 +5326,7 @@ glabel Tricky_func_4974
 /* 49E8 */ lbu    $v0, 0x1A($s0)
 /* 49EC */ lw     $t9, GOT_page1($gp)
 /* 49F0 */ or     $a0, $s0, $zero
-/* 49F4 */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 49F4 */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 49F8 */ jalr   $t9
 /* 49FC */ nop
 /* 4A00 */ lw     $gp, 0x18($sp)
@@ -5306,7 +5348,7 @@ glabel Tricky_func_4974
 /* 4A34 */ lw     $t9, GOT_text($gp)
 /* 4A38 */ lw     $a0, 0x20($sp)
 /* 4A3C */ lui    $a1, 0x4248
-/* 4A40 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 4A40 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 4A44 */ jalr   $t9
 /* 4A48 */ or     $a2, $s0, $zero
 /* 4A4C */ bnez   $v0, .L4C80
@@ -5317,7 +5359,7 @@ glabel Tricky_func_4974
 /* 4A60 */ sb     $t8, 0x1A($s0)
 /* 4A64 */ sw     $zero, 0x5F8($s0)
 /* 4A68 */ swc1   $f4, 0x5F4($s0)
-/* 4A6C */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 4A6C */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 4A70 */ lw     $a0, 0x20($sp)
 /* 4A74 */ jalr   $t9
 /* 4A78 */ or     $a1, $s0, $zero
@@ -5326,7 +5368,7 @@ glabel Tricky_func_4974
 .L4A84:
 /* 4A84 */ lw     $t9, GOT_page1($gp)
 /* 4A88 */ lw     $a0, 0x20($sp)
-/* 4A8C */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 4A8C */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 4A90 */ jalr   $t9
 /* 4A94 */ nop
 /* 4A98 */ lw     $gp, 0x18($sp)
@@ -5382,7 +5424,7 @@ glabel Tricky_func_4974
 /* 4B58 */ lw     $t9, GOT_page1($gp)
 /* 4B5C */ lw     $a2, GOT_data($gp)
 /* 4B60 */ mul.s  $f16, $f8, $f10
-/* 4B64 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 4B64 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 4B68 */ addiu  $a2, $a2, %lo(data_24)
 /* 4B6C */ swc1   $f16, 0x5F4($s0)
 /* 4B70 */ jalr   $t9
@@ -5393,7 +5435,7 @@ glabel Tricky_func_4974
 /* 4B80 */ lw     $t9, GOT_text($gp)
 /* 4B84 */ lw     $a0, 0x20($sp)
 /* 4B88 */ lui    $a1, 0x41C8
-/* 4B8C */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 4B8C */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 4B90 */ jalr   $t9
 /* 4B94 */ or     $a2, $s0, $zero
 /* 4B98 */ bnez   $v0, .L4C80
@@ -5401,7 +5443,7 @@ glabel Tricky_func_4974
 /* 4BA0 */ lw     $t9, GOT_page1($gp)
 /* 4BA4 */ lw     $a0, 0x20($sp)
 /* 4BA8 */ or     $a1, $s0, $zero
-/* 4BAC */ addiu  $t9, $t9, %lo(Tricky_func_9050)
+/* 4BAC */ addiu  $t9, $t9, %lo(Tricky_startFlame)
 /* 4BB0 */ jalr   $t9
 /* 4BB4 */ nop
 /* 4BB8 */ lw     $v0, 0x4($s0)
@@ -5437,7 +5479,7 @@ glabel Tricky_func_4974
 /* 4C2C */ lw     $t0, 0x28($s0)
 /* 4C30 */ lw     $t9, GOT_page1($gp)
 /* 4C34 */ or     $a1, $s0, $zero
-/* 4C38 */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 4C38 */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 4C3C */ jalr   $t9
 /* 4C40 */ nop
 /* 4C44 */ lw     $t8, 0x4C($s0)
@@ -5452,7 +5494,7 @@ glabel Tricky_func_4974
 /* 4C64 */ beql   $t0, $zero, .L4C84
 /* 4C68 */ lw     $ra, 0x1C($sp)
 /* 4C6C */ lw     $t9, GOT_page1($gp)
-/* 4C70 */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 4C70 */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 4C74 */ jalr   $t9
 /* 4C78 */ nop
 /* 4C7C */ lw     $gp, 0x18($sp)
@@ -5464,7 +5506,8 @@ glabel Tricky_func_4974
 /* 4C8C */ jr     $ra
 /* 4C90 */ nop
 
-glabel Tricky_func_4C94
+# state 17: growls at a SandGrabber, flames by command, then follows again
+glabel Tricky_stateGrowlAtSandGrabber
 /* 4C94 */ lui    $gp, 0x0
 /* 4C98 */ ori    $gp, $gp, 0x0
 /* 4C9C */ nop
@@ -5491,7 +5534,7 @@ glabel Tricky_func_4C94
 /* 4CEC */ lw     $t9, GOT_text($gp)
 /* 4CF0 */ or     $a0, $s1, $zero
 /* 4CF4 */ lui    $a1, 0x4248
-/* 4CF8 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 4CF8 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 4CFC */ jalr   $t9
 /* 4D00 */ or     $a2, $s0, $zero
 /* 4D04 */ bnez   $v0, .L4F28
@@ -5508,7 +5551,7 @@ glabel Tricky_func_4C94
 /* 4D30 */ lw     $t9, GOT_page1($gp)
 /* 4D34 */ sll    $t6, $t6, 1
 /* 4D38 */ addiu  $t7, $t7, %lo(data_0)
-/* 4D3C */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 4D3C */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 4D40 */ addu   $a2, $t6, $t7
 /* 4D44 */ or     $a0, $s1, $zero
 /* 4D48 */ jalr   $t9
@@ -5539,7 +5582,7 @@ glabel Tricky_func_4C94
 .L4DA8:
 /* 4DA8 */ lw     $t9, GOT_page1($gp)
 /* 4DAC */ or     $a0, $s1, $zero
-/* 4DB0 */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 4DB0 */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 4DB4 */ jalr   $t9
 /* 4DB8 */ nop
 /* 4DBC */ lw     $gp, 0x20($sp)
@@ -5562,7 +5605,7 @@ glabel Tricky_func_4C94
 /* 4E00 */ lw     $t9, GOT_page1($gp)
 /* 4E04 */ sll    $t3, $t3, 1
 /* 4E08 */ addiu  $t4, $t4, %lo(data_0)
-/* 4E0C */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 4E0C */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 4E10 */ addu   $a2, $t3, $t4
 /* 4E14 */ or     $a0, $s1, $zero
 /* 4E18 */ jalr   $t9
@@ -5573,7 +5616,7 @@ glabel Tricky_func_4C94
 /* 4E28 */ lw     $t9, GOT_text($gp)
 /* 4E2C */ or     $a0, $s1, $zero
 /* 4E30 */ lui    $a1, 0x41C8
-/* 4E34 */ addiu  $t9, $t9, %lo(Tricky_func_53E4)
+/* 4E34 */ addiu  $t9, $t9, %lo(Tricky_moveToTarget)
 /* 4E38 */ jalr   $t9
 /* 4E3C */ or     $a2, $s0, $zero
 /* 4E40 */ bnez   $v0, .L4F28
@@ -5581,7 +5624,7 @@ glabel Tricky_func_4C94
 /* 4E48 */ lw     $t9, GOT_page1($gp)
 /* 4E4C */ or     $a0, $s1, $zero
 /* 4E50 */ or     $a1, $s0, $zero
-/* 4E54 */ addiu  $t9, $t9, %lo(Tricky_func_9050)
+/* 4E54 */ addiu  $t9, $t9, %lo(Tricky_startFlame)
 /* 4E58 */ jalr   $t9
 /* 4E5C */ nop
 /* 4E60 */ lw     $v0, 0x4($s0)
@@ -5618,13 +5661,13 @@ glabel Tricky_func_4C94
 /* 4ED8 */ lw     $t9, GOT_page1($gp)
 /* 4EDC */ or     $a0, $s1, $zero
 /* 4EE0 */ or     $a1, $s0, $zero
-/* 4EE4 */ addiu  $t9, $t9, %lo(Tricky_func_940C)
+/* 4EE4 */ addiu  $t9, $t9, %lo(Tricky_endFlame)
 /* 4EE8 */ jalr   $t9
 /* 4EEC */ nop
 /* 4EF0 */ lw     $gp, 0x20($sp)
 /* 4EF4 */ or     $a0, $s0, $zero
 /* 4EF8 */ lw     $t9, GOT_page1($gp)
-/* 4EFC */ addiu  $t9, $t9, %lo(Tricky_func_82B8)
+/* 4EFC */ addiu  $t9, $t9, %lo(Tricky_resetToFollow)
 /* 4F00 */ jalr   $t9
 /* 4F04 */ nop
 /* 4F08 */ b      .L4F28
@@ -5632,7 +5675,7 @@ glabel Tricky_func_4C94
 .L4F10:
 /* 4F10 */ lw     $t9, GOT_page1($gp)
 /* 4F14 */ or     $a0, $s1, $zero
-/* 4F18 */ addiu  $t9, $t9, %lo(Tricky_func_885C)
+/* 4F18 */ addiu  $t9, $t9, %lo(Tricky_turnToTarget)
 /* 4F1C */ jalr   $t9
 /* 4F20 */ nop
 /* 4F24 */ lw     $gp, 0x20($sp)
@@ -5644,7 +5687,8 @@ glabel Tricky_func_4C94
 /* 4F34 */ jr     $ra
 /* 4F38 */ addiu  $sp, $sp, 0x28
 
-glabel Tricky_func_4F3C
+# walks to a point without route search; returns 0 when there
+glabel Tricky_walkStraight
 /* 4F3C */ lui    $gp, 0x0
 /* 4F40 */ ori    $gp, $gp, 0x0
 /* 4F44 */ nop
@@ -5689,7 +5733,7 @@ glabel Tricky_func_4F3C
 /* 4FE0 */ lw     $t9, GOT_page1($gp)
 /* 4FE4 */ mtc1   $at, $f14
 /* 4FE8 */ mov.s  $f12, $f18
-/* 4FEC */ addiu  $t9, $t9, %lo(Tricky_func_8ED0)
+/* 4FEC */ addiu  $t9, $t9, %lo(Tricky_speedUp)
 /* 4FF0 */ sw     $a0, 0x38($sp)
 /* 4FF4 */ jalr   $t9
 /* 4FF8 */ sw     $a3, 0x44($sp)
@@ -5718,7 +5762,7 @@ glabel Tricky_func_4F3C
 .L5050:
 /* 5050 */ lw     $t9, GOT_page1($gp)
 /* 5054 */ or     $a1, $a3, $zero
-/* 5058 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 5058 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 505C */ jalr   $t9
 /* 5060 */ nop
 /* 5064 */ lw     $gp, 0x18($sp)
@@ -5729,7 +5773,8 @@ glabel Tricky_func_4F3C
 /* 5074 */ jr     $ra
 /* 5078 */ nop
 
-glabel Tricky_func_507C
+# animation 15h towards the next route point, speed 1.5, voice
+glabel Tricky_startJump
 /* 507C */ lui    $gp, 0x0
 /* 5080 */ ori    $gp, $gp, 0x0
 /* 5084 */ nop
@@ -5742,7 +5787,7 @@ glabel Tricky_func_507C
 /* 50A0 */ lw     $t9, GOT_page1($gp)
 /* 50A4 */ lw     $a1, 0x468($s0)
 /* 50A8 */ lw     $a0, 0x20($sp)
-/* 50AC */ addiu  $t9, $t9, %lo(Tricky_func_8F84)
+/* 50AC */ addiu  $t9, $t9, %lo(Tricky_getDirection)
 /* 50B0 */ addiu  $a2, $s0, 0x30
 /* 50B4 */ jalr   $t9
 /* 50B8 */ addiu  $a1, $a1, 0x8
@@ -5771,7 +5816,7 @@ glabel Tricky_func_507C
 /* 5114 */ lw     $t9, GOT_page1($gp)
 /* 5118 */ sll    $t7, $t7, 1
 /* 511C */ addiu  $t8, $t8, %lo(data_0)
-/* 5120 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 5120 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 5124 */ addu   $a2, $t7, $t8
 /* 5128 */ lw     $a0, 0x20($sp)
 /* 512C */ jalr   $t9
@@ -5783,7 +5828,8 @@ glabel Tricky_func_507C
 /* 5144 */ jr     $ra
 /* 5148 */ nop
 
-glabel Tricky_func_514C
+# animation 17h or 18h, movement scaled to the height of the next route point
+glabel Tricky_startClimbUp
 /* 514C */ lui    $gp, 0x0
 /* 5150 */ ori    $gp, $gp, 0x0
 /* 5154 */ nop
@@ -5797,7 +5843,7 @@ glabel Tricky_func_514C
 /* 5174 */ lw     $t9, GOT_page1($gp)
 /* 5178 */ lw     $a1, 0x468($s0)
 /* 517C */ or     $a0, $s1, $zero
-/* 5180 */ addiu  $t9, $t9, %lo(Tricky_func_8F84)
+/* 5180 */ addiu  $t9, $t9, %lo(Tricky_getDirection)
 /* 5184 */ addiu  $a2, $s0, 0x30
 /* 5188 */ jalr   $t9
 /* 518C */ addiu  $a1, $a1, 0x8
@@ -5850,7 +5896,7 @@ glabel Tricky_func_514C
 /* 5240 */ lw     $t9, GOT_page1($gp)
 /* 5244 */ or     $a0, $s1, $zero
 /* 5248 */ addiu  $a1, $s0, 0x3C8
-/* 524C */ addiu  $t9, $t9, %lo(Tricky_func_8A94)
+/* 524C */ addiu  $t9, $t9, %lo(Tricky_finishCurve)
 /* 5250 */ jalr   $t9
 /* 5254 */ nop
 /* 5258 */ lw     $gp, 0x20($sp)
@@ -5866,7 +5912,7 @@ glabel Tricky_func_514C
 /* 5280 */ lw     $t9, GOT_page1($gp)
 /* 5284 */ sll    $t0, $t0, 1
 /* 5288 */ addiu  $t1, $t1, %lo(data_0)
-/* 528C */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 528C */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 5290 */ addu   $a2, $t0, $t1
 /* 5294 */ or     $a0, $s1, $zero
 /* 5298 */ jalr   $t9
@@ -5878,7 +5924,8 @@ glabel Tricky_func_514C
 /* 52B0 */ jr     $ra
 /* 52B4 */ addiu  $sp, $sp, 0x28
 
-glabel Tricky_func_52B8
+# animation 19h, movement scaled to the depth of the next route point
+glabel Tricky_startClimbDown
 /* 52B8 */ lui    $gp, 0x0
 /* 52BC */ ori    $gp, $gp, 0x0
 /* 52C0 */ nop
@@ -5892,7 +5939,7 @@ glabel Tricky_func_52B8
 /* 52E0 */ lw     $t9, GOT_page1($gp)
 /* 52E4 */ lw     $a1, 0x468($s0)
 /* 52E8 */ or     $a0, $s1, $zero
-/* 52EC */ addiu  $t9, $t9, %lo(Tricky_func_8F84)
+/* 52EC */ addiu  $t9, $t9, %lo(Tricky_getDirection)
 /* 52F0 */ addiu  $a2, $s0, 0x30
 /* 52F4 */ jalr   $t9
 /* 52F8 */ addiu  $a1, $a1, 0x8
@@ -5927,7 +5974,7 @@ glabel Tricky_func_52B8
 /* 536C */ sb     $t9, 0x19($s0)
 /* 5370 */ lw     $t9, GOT_page1($gp)
 /* 5374 */ swc1   $f4, 0x38($s0)
-/* 5378 */ addiu  $t9, $t9, %lo(Tricky_func_8A94)
+/* 5378 */ addiu  $t9, $t9, %lo(Tricky_finishCurve)
 /* 537C */ jalr   $t9
 /* 5380 */ nop
 /* 5384 */ lw     $gp, 0x20($sp)
@@ -5943,7 +5990,7 @@ glabel Tricky_func_52B8
 /* 53AC */ lw     $t9, GOT_page1($gp)
 /* 53B0 */ sll    $t0, $t0, 1
 /* 53B4 */ addiu  $t1, $t1, %lo(data_0)
-/* 53B8 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 53B8 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 53BC */ addu   $a2, $t0, $t1
 /* 53C0 */ or     $a0, $s1, $zero
 /* 53C4 */ jalr   $t9
@@ -5955,7 +6002,8 @@ glabel Tricky_func_52B8
 /* 53DC */ jr     $ra
 /* 53E0 */ addiu  $sp, $sp, 0x28
 
-glabel Tricky_func_53E4
+# walks by walk groups and route points, jumps and climbs; 0 arrived, 1 on the way, 2 no way
+glabel Tricky_moveToTarget
 /* 53E4 */ lui    $gp, 0x0
 /* 53E8 */ ori    $gp, $gp, 0x0
 /* 53EC */ nop
@@ -6078,7 +6126,7 @@ glabel Tricky_func_53E4
 /* 55AC */ lw     $t9, GOT_page1($gp)
 /* 55B0 */ lui    $at, 0x3FC0
 /* 55B4 */ mtc1   $at, $f14
-/* 55B8 */ addiu  $t9, $t9, %lo(Tricky_func_8ED0)
+/* 55B8 */ addiu  $t9, $t9, %lo(Tricky_speedUp)
 /* 55BC */ jalr   $t9
 /* 55C0 */ addiu  $a2, $s0, 0x20
 /* 55C4 */ lw     $gp, 0x28($sp)
@@ -6093,7 +6141,7 @@ glabel Tricky_func_53E4
 /* 55E4 */ lw     $t2, 0xBC($sp)
 /* 55E8 */ lw     $t9, GOT_page1($gp)
 /* 55EC */ or     $a0, $s2, $zero
-/* 55F0 */ addiu  $t9, $t9, %lo(Tricky_func_81D8)
+/* 55F0 */ addiu  $t9, $t9, %lo(Tricky_getTargetSpeed)
 /* 55F4 */ jalr   $t9
 /* 55F8 */ nop
 /* 55FC */ lwc1   $f8, 0x20($s0)
@@ -6614,7 +6662,7 @@ glabel Tricky_func_53E4
 /* 5D3C */ lw     $t9, GOT_page1($gp)
 /* 5D40 */ or     $a0, $s2, $zero
 /* 5D44 */ or     $a1, $s1, $zero
-/* 5D48 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 5D48 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 5D4C */ jalr   $t9
 /* 5D50 */ nop
 /* 5D54 */ lw     $gp, 0x28($sp)
@@ -6631,7 +6679,7 @@ glabel Tricky_func_53E4
 /* 5D7C */ lw     $t9, GOT_page1($gp)
 /* 5D80 */ or     $a0, $s2, $zero
 /* 5D84 */ or     $a1, $s1, $zero
-/* 5D88 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 5D88 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 5D8C */ jalr   $t9
 /* 5D90 */ nop
 /* 5D94 */ lw     $gp, 0x28($sp)
@@ -6651,7 +6699,7 @@ glabel Tricky_func_53E4
 /* 5DC4 */ lw     $t9, GOT_page1($gp)
 /* 5DC8 */ addu   $a1, $s0, $t6
 /* 5DCC */ addiu  $a1, $a1, 0x74
-/* 5DD0 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 5DD0 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 5DD4 */ jalr   $t9
 /* 5DD8 */ or     $a0, $s2, $zero
 /* 5DDC */ lw     $gp, 0x28($sp)
@@ -6669,7 +6717,7 @@ glabel Tricky_func_53E4
 /* 5E04 */ lw     $t9, GOT_page1($gp)
 /* 5E08 */ or     $a0, $s2, $zero
 /* 5E0C */ addiu  $a1, $s0, 0xC0
-/* 5E10 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 5E10 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 5E14 */ jalr   $t9
 /* 5E18 */ nop
 /* 5E1C */ lw     $gp, 0x28($sp)
@@ -6686,7 +6734,7 @@ glabel Tricky_func_53E4
 /* 5E44 */ lw     $t9, GOT_page1($gp)
 /* 5E48 */ or     $a0, $s2, $zero
 /* 5E4C */ addiu  $a1, $s0, 0xA8
-/* 5E50 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 5E50 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 5E54 */ jalr   $t9
 /* 5E58 */ nop
 /* 5E5C */ lw     $gp, 0x28($sp)
@@ -6695,7 +6743,7 @@ glabel Tricky_func_53E4
 .L5E68:
 /* 5E68 */ lw     $t9, GOT_page1($gp)
 /* 5E6C */ addiu  $a0, $s0, 0xCC
-/* 5E70 */ addiu  $t9, $t9, %lo(Tricky_func_9668)
+/* 5E70 */ addiu  $t9, $t9, %lo(Tricky_isSwimming)
 /* 5E74 */ jalr   $t9
 /* 5E78 */ nop
 /* 5E7C */ bnez   $v0, .L60FC
@@ -6902,7 +6950,7 @@ glabel Tricky_func_53E4
 /* 6158 */ lw     $t9, GOT_text($gp)
 /* 615C */ lw     $s1, 0x3C0($s0)
 /* 6160 */ sw     $a3, 0x448($s0)
-/* 6164 */ addiu  $t9, $t9, %lo(Tricky_func_7A7C)
+/* 6164 */ addiu  $t9, $t9, %lo(Tricky_getNextRoutePoint)
 /* 6168 */ lw     $a2, 0xB8($sp)
 /* 616C */ jalr   $t9
 /* 6170 */ or     $a1, $s1, $zero
@@ -6912,7 +6960,7 @@ glabel Tricky_func_53E4
 /* 6180 */ lw     $t9, GOT_text($gp)
 /* 6184 */ or     $a0, $s0, $zero
 /* 6188 */ or     $a1, $v0, $zero
-/* 618C */ addiu  $t9, $t9, %lo(Tricky_func_7A7C)
+/* 618C */ addiu  $t9, $t9, %lo(Tricky_getNextRoutePoint)
 /* 6190 */ jalr   $t9
 /* 6194 */ lw     $a2, 0xB8($sp)
 /* 6198 */ lw     $gp, 0x28($sp)
@@ -6939,14 +6987,14 @@ glabel Tricky_func_53E4
 /* 61EC */ lw     $a1, 0x34($sp)
 /* 61F0 */ lw     $t9, GOT_page1($gp)
 /* 61F4 */ lw     $a2, 0x20($s0)
-/* 61F8 */ addiu  $t9, $t9, %lo(Tricky_func_8974)
+/* 61F8 */ addiu  $t9, $t9, %lo(Tricky_advanceCurve)
 /* 61FC */ jalr   $t9
 /* 6200 */ nop
 /* 6204 */ lw     $gp, 0x28($sp)
 /* 6208 */ or     $a0, $s2, $zero
 /* 620C */ addiu  $a1, $s0, 0x430
 /* 6210 */ lw     $t9, GOT_page1($gp)
-/* 6214 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 6214 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 6218 */ jalr   $t9
 /* 621C */ nop
 /* 6220 */ lb     $t5, 0x1A($s1)
@@ -6966,7 +7014,7 @@ glabel Tricky_func_53E4
 /* 6254 */ lw     $t9, GOT_text($gp)
 /* 6258 */ or     $a0, $s2, $zero
 /* 625C */ or     $a1, $s0, $zero
-/* 6260 */ addiu  $t9, $t9, %lo(Tricky_func_507C)
+/* 6260 */ addiu  $t9, $t9, %lo(Tricky_startJump)
 /* 6264 */ jalr   $t9
 /* 6268 */ nop
 /* 626C */ b      .L62E8
@@ -6975,7 +7023,7 @@ glabel Tricky_func_53E4
 /* 6274 */ lw     $t9, GOT_text($gp)
 /* 6278 */ or     $a0, $s2, $zero
 /* 627C */ or     $a1, $s0, $zero
-/* 6280 */ addiu  $t9, $t9, %lo(Tricky_func_514C)
+/* 6280 */ addiu  $t9, $t9, %lo(Tricky_startClimbUp)
 /* 6284 */ jalr   $t9
 /* 6288 */ nop
 /* 628C */ b      .L62E8
@@ -6984,7 +7032,7 @@ glabel Tricky_func_53E4
 /* 6294 */ lw     $t9, GOT_text($gp)
 /* 6298 */ or     $a0, $s2, $zero
 /* 629C */ or     $a1, $s0, $zero
-/* 62A0 */ addiu  $t9, $t9, %lo(Tricky_func_52B8)
+/* 62A0 */ addiu  $t9, $t9, %lo(Tricky_startClimbDown)
 /* 62A4 */ jalr   $t9
 /* 62A8 */ nop
 /* 62AC */ b      .L62E8
@@ -7002,7 +7050,7 @@ glabel Tricky_func_53E4
 /* 62CC */ lw     $t9, GOT_page1($gp)
 /* 62D0 */ lw     $a1, 0x3C0($s0)
 /* 62D4 */ or     $a0, $s2, $zero
-/* 62D8 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 62D8 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 62DC */ jalr   $t9
 /* 62E0 */ addiu  $a1, $a1, 0x8
 /* 62E4 */ lw     $gp, 0x28($sp)
@@ -7013,7 +7061,7 @@ glabel Tricky_func_53E4
 /* 62F0 */ lw     $t9, GOT_text($gp)
 /* 62F4 */ addiu  $s1, $sp, 0xA8
 /* 62F8 */ or     $a1, $s1, $zero
-/* 62FC */ addiu  $t9, $t9, %lo(Tricky_func_7794)
+/* 62FC */ addiu  $t9, $t9, %lo(Tricky_findRouteStarts)
 /* 6300 */ or     $a0, $s2, $zero
 /* 6304 */ lh     $a2, 0xC2($sp)
 /* 6308 */ jalr   $t9
@@ -7024,7 +7072,7 @@ glabel Tricky_func_53E4
 /* 631C */ lw     $t9, GOT_text($gp)
 /* 6320 */ or     $a2, $s1, $zero
 /* 6324 */ lw     $a3, 0xB8($sp)
-/* 6328 */ addiu  $t9, $t9, %lo(Tricky_func_7BAC)
+/* 6328 */ addiu  $t9, $t9, %lo(Tricky_chooseRouteStart)
 /* 632C */ jalr   $t9
 /* 6330 */ nop
 /* 6334 */ addiu  $at, $zero, -0x1
@@ -7043,7 +7091,7 @@ glabel Tricky_func_53E4
 /* 6364 */ lw     $t9, GOT_page1($gp)
 /* 6368 */ addu   $t7, $t5, $t6
 /* 636C */ lw     $t4, 0x0($t7)
-/* 6370 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 6370 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 6374 */ or     $a0, $s2, $zero
 /* 6378 */ sw     $t4, 0x3C0($s0)
 /* 637C */ jalr   $t9
@@ -7263,7 +7311,7 @@ glabel Tricky_func_53E4
 /* 6694 */ lw     $t9, GOT_text($gp)
 /* 6698 */ or     $a0, $s0, $zero
 /* 669C */ lw     $a1, 0x46C($s0)
-/* 66A0 */ addiu  $t9, $t9, %lo(Tricky_func_7A7C)
+/* 66A0 */ addiu  $t9, $t9, %lo(Tricky_getNextRoutePoint)
 /* 66A4 */ lw     $a2, 0xB8($sp)
 /* 66A8 */ jalr   $t9
 /* 66AC */ andi   $a3, $v0, 0xFF
@@ -7329,7 +7377,7 @@ glabel Tricky_func_53E4
 /* 6784 */ lw     $t9, GOT_text($gp)
 /* 6788 */ lw     $a1, 0x468($s0)
 /* 678C */ lw     $a2, 0xB8($sp)
-/* 6790 */ addiu  $t9, $t9, %lo(Tricky_func_7A7C)
+/* 6790 */ addiu  $t9, $t9, %lo(Tricky_getNextRoutePoint)
 /* 6794 */ jalr   $t9
 /* 6798 */ andi   $a3, $v0, 0xFF
 /* 679C */ lw     $t6, 0x46C($s0)
@@ -7349,14 +7397,14 @@ glabel Tricky_func_53E4
 /* 67D0 */ lw     $t9, GOT_page1($gp)
 /* 67D4 */ or     $a0, $s2, $zero
 /* 67D8 */ lw     $a1, 0x34($sp)
-/* 67DC */ addiu  $t9, $t9, %lo(Tricky_func_8974)
+/* 67DC */ addiu  $t9, $t9, %lo(Tricky_advanceCurve)
 /* 67E0 */ jalr   $t9
 /* 67E4 */ lw     $a2, 0x20($s0)
 /* 67E8 */ lw     $gp, 0x28($sp)
 /* 67EC */ or     $a0, $s2, $zero
 /* 67F0 */ addiu  $a1, $s0, 0x430
 /* 67F4 */ lw     $t9, GOT_page1($gp)
-/* 67F8 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 67F8 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 67FC */ jalr   $t9
 /* 6800 */ nop
 /* 6804 */ lw     $t8, 0x468($s0)
@@ -7388,7 +7436,7 @@ glabel Tricky_func_53E4
 /* 6858 */ lw     $t9, GOT_page1($gp)
 /* 685C */ lui    $at, 0x3FC0
 /* 6860 */ mtc1   $at, $f14
-/* 6864 */ addiu  $t9, $t9, %lo(Tricky_func_8ED0)
+/* 6864 */ addiu  $t9, $t9, %lo(Tricky_speedUp)
 /* 6868 */ lwc1   $f12, 0x84($sp)
 /* 686C */ jalr   $t9
 /* 6870 */ addiu  $a2, $s0, 0x20
@@ -7398,14 +7446,14 @@ glabel Tricky_func_53E4
 /* 6880 */ lw     $t9, GOT_page1($gp)
 /* 6884 */ sw     $a1, 0x34($sp)
 /* 6888 */ or     $a0, $s2, $zero
-/* 688C */ addiu  $t9, $t9, %lo(Tricky_func_8974)
+/* 688C */ addiu  $t9, $t9, %lo(Tricky_advanceCurve)
 /* 6890 */ jalr   $t9
 /* 6894 */ nop
 /* 6898 */ lw     $gp, 0x28($sp)
 /* 689C */ or     $a0, $s2, $zero
 /* 68A0 */ addiu  $a1, $s0, 0x430
 /* 68A4 */ lw     $t9, GOT_page1($gp)
-/* 68A8 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 68A8 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 68AC */ jalr   $t9
 /* 68B0 */ nop
 /* 68B4 */ lw     $v0, 0x448($s0)
@@ -7425,7 +7473,7 @@ glabel Tricky_func_53E4
 /* 68E4 */ lw     $t9, GOT_text($gp)
 /* 68E8 */ or     $a0, $s0, $zero
 /* 68EC */ lw     $a1, 0x46C($s0)
-/* 68F0 */ addiu  $t9, $t9, %lo(Tricky_func_7A7C)
+/* 68F0 */ addiu  $t9, $t9, %lo(Tricky_getNextRoutePoint)
 /* 68F4 */ lw     $a2, 0xB8($sp)
 /* 68F8 */ jalr   $t9
 /* 68FC */ andi   $a3, $v0, 0xFF
@@ -7442,7 +7490,7 @@ glabel Tricky_func_53E4
 /* 6928 */ or     $a0, $s2, $zero
 /* 692C */ or     $a1, $s0, $zero
 /* 6930 */ lw     $t9, GOT_text($gp)
-/* 6934 */ addiu  $t9, $t9, %lo(Tricky_func_507C)
+/* 6934 */ addiu  $t9, $t9, %lo(Tricky_startJump)
 /* 6938 */ jalr   $t9
 /* 693C */ nop
 /* 6940 */ lw     $gp, 0x28($sp)
@@ -7453,14 +7501,14 @@ glabel Tricky_func_53E4
 /* 694C */ lw     $t9, GOT_page1($gp)
 /* 6950 */ lw     $at, GOT_ro($gp)
 /* 6954 */ lwc1   $f12, 0x84($sp)
-/* 6958 */ addiu  $t9, $t9, %lo(Tricky_func_8ED0)
+/* 6958 */ addiu  $t9, $t9, %lo(Tricky_speedUp)
 /* 695C */ addiu  $a2, $s0, 0x20
 /* 6960 */ jalr   $t9
 /* 6964 */ lwc1   $f14, %lo(ro_B04)($at)
 /* 6968 */ lw     $gp, 0x28($sp)
 /* 696C */ or     $a0, $s2, $zero
 /* 6970 */ lw     $t9, GOT_page1($gp)
-/* 6974 */ addiu  $t9, $t9, %lo(Tricky_func_87E4)
+/* 6974 */ addiu  $t9, $t9, %lo(Tricky_turnToMovement)
 /* 6978 */ jalr   $t9
 /* 697C */ nop
 /* 6980 */ lui    $at, 0x3F00
@@ -7595,7 +7643,7 @@ glabel Tricky_func_53E4
 /* 6B7C */ lw     $t9, GOT_page1($gp)
 /* 6B80 */ addiu  $a1, $s0, 0x3C8
 /* 6B84 */ lwc1   $f4, %lo(ro_B10)($at)
-/* 6B88 */ addiu  $t9, $t9, %lo(Tricky_func_8A94)
+/* 6B88 */ addiu  $t9, $t9, %lo(Tricky_finishCurve)
 /* 6B8C */ sb     $t3, 0x19($s0)
 /* 6B90 */ jalr   $t9
 /* 6B94 */ swc1   $f4, 0x20($s0)
@@ -7760,7 +7808,7 @@ glabel Tricky_func_53E4
 /* 6DEC */ lw     $t9, GOT_page1($gp)
 /* 6DF0 */ lui    $at, 0x3FC0
 /* 6DF4 */ mtc1   $at, $f14
-/* 6DF8 */ addiu  $t9, $t9, %lo(Tricky_func_8ED0)
+/* 6DF8 */ addiu  $t9, $t9, %lo(Tricky_speedUp)
 /* 6DFC */ lwc1   $f12, 0x84($sp)
 /* 6E00 */ jalr   $t9
 /* 6E04 */ addiu  $a2, $s0, 0x20
@@ -7770,14 +7818,14 @@ glabel Tricky_func_53E4
 /* 6E14 */ lw     $t9, GOT_page1($gp)
 /* 6E18 */ sw     $a1, 0x34($sp)
 /* 6E1C */ or     $a0, $s2, $zero
-/* 6E20 */ addiu  $t9, $t9, %lo(Tricky_func_8974)
+/* 6E20 */ addiu  $t9, $t9, %lo(Tricky_advanceCurve)
 /* 6E24 */ jalr   $t9
 /* 6E28 */ nop
 /* 6E2C */ lw     $gp, 0x28($sp)
 /* 6E30 */ or     $a0, $s2, $zero
 /* 6E34 */ addiu  $a1, $s0, 0x430
 /* 6E38 */ lw     $t9, GOT_page1($gp)
-/* 6E3C */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 6E3C */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 6E40 */ jalr   $t9
 /* 6E44 */ nop
 /* 6E48 */ lw     $v0, 0x448($s0)
@@ -7797,7 +7845,7 @@ glabel Tricky_func_53E4
 /* 6E78 */ lw     $t9, GOT_text($gp)
 /* 6E7C */ or     $a0, $s0, $zero
 /* 6E80 */ lw     $a1, 0x46C($s0)
-/* 6E84 */ addiu  $t9, $t9, %lo(Tricky_func_7A7C)
+/* 6E84 */ addiu  $t9, $t9, %lo(Tricky_getNextRoutePoint)
 /* 6E88 */ lw     $a2, 0xB8($sp)
 /* 6E8C */ jalr   $t9
 /* 6E90 */ andi   $a3, $v0, 0xFF
@@ -7814,7 +7862,7 @@ glabel Tricky_func_53E4
 /* 6EBC */ or     $a0, $s2, $zero
 /* 6EC0 */ or     $a1, $s0, $zero
 /* 6EC4 */ lw     $t9, GOT_text($gp)
-/* 6EC8 */ addiu  $t9, $t9, %lo(Tricky_func_514C)
+/* 6EC8 */ addiu  $t9, $t9, %lo(Tricky_startClimbUp)
 /* 6ECC */ jalr   $t9
 /* 6ED0 */ nop
 /* 6ED4 */ lw     $gp, 0x28($sp)
@@ -7825,14 +7873,14 @@ glabel Tricky_func_53E4
 /* 6EE0 */ lw     $t9, GOT_page1($gp)
 /* 6EE4 */ sb     $zero, 0x323($s0)
 /* 6EE8 */ or     $a0, $s2, $zero
-/* 6EEC */ addiu  $t9, $t9, %lo(Tricky_func_8974)
+/* 6EEC */ addiu  $t9, $t9, %lo(Tricky_advanceCurve)
 /* 6EF0 */ addiu  $a1, $s0, 0x3C8
 /* 6EF4 */ jalr   $t9
 /* 6EF8 */ lw     $a2, 0x20($s0)
 /* 6EFC */ lw     $gp, 0x28($sp)
 /* 6F00 */ or     $a0, $s2, $zero
 /* 6F04 */ lw     $t9, GOT_page1($gp)
-/* 6F08 */ addiu  $t9, $t9, %lo(Tricky_func_87E4)
+/* 6F08 */ addiu  $t9, $t9, %lo(Tricky_turnToMovement)
 /* 6F0C */ jalr   $t9
 /* 6F10 */ nop
 /* 6F14 */ lw     $gp, 0x28($sp)
@@ -7848,7 +7896,7 @@ glabel Tricky_func_53E4
 /* 6F3C */ lw     $t9, GOT_page1($gp)
 /* 6F40 */ mtc1   $at, $f8
 /* 6F44 */ addiu  $a1, $s0, 0x430
-/* 6F48 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 6F48 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 6F4C */ jalr   $t9
 /* 6F50 */ swc1   $f8, 0x20($s0)
 /* 6F54 */ lw     $gp, 0x28($sp)
@@ -7861,7 +7909,7 @@ glabel Tricky_func_53E4
 /* 6F68 */ lw     $t9, GOT_page1($gp)
 /* 6F6C */ lui    $at, 0x3FC0
 /* 6F70 */ mtc1   $at, $f14
-/* 6F74 */ addiu  $t9, $t9, %lo(Tricky_func_8ED0)
+/* 6F74 */ addiu  $t9, $t9, %lo(Tricky_speedUp)
 /* 6F78 */ lwc1   $f12, 0x84($sp)
 /* 6F7C */ jalr   $t9
 /* 6F80 */ addiu  $a2, $s0, 0x20
@@ -7871,14 +7919,14 @@ glabel Tricky_func_53E4
 /* 6F90 */ lw     $t9, GOT_page1($gp)
 /* 6F94 */ sw     $a1, 0x34($sp)
 /* 6F98 */ or     $a0, $s2, $zero
-/* 6F9C */ addiu  $t9, $t9, %lo(Tricky_func_8974)
+/* 6F9C */ addiu  $t9, $t9, %lo(Tricky_advanceCurve)
 /* 6FA0 */ jalr   $t9
 /* 6FA4 */ nop
 /* 6FA8 */ lw     $gp, 0x28($sp)
 /* 6FAC */ or     $a0, $s2, $zero
 /* 6FB0 */ addiu  $a1, $s0, 0x430
 /* 6FB4 */ lw     $t9, GOT_page1($gp)
-/* 6FB8 */ addiu  $t9, $t9, %lo(Tricky_func_8470)
+/* 6FB8 */ addiu  $t9, $t9, %lo(Tricky_stepTowards)
 /* 6FBC */ jalr   $t9
 /* 6FC0 */ nop
 /* 6FC4 */ lw     $v0, 0x448($s0)
@@ -7898,7 +7946,7 @@ glabel Tricky_func_53E4
 /* 6FF4 */ lw     $t9, GOT_text($gp)
 /* 6FF8 */ or     $a0, $s0, $zero
 /* 6FFC */ lw     $a1, 0x46C($s0)
-/* 7000 */ addiu  $t9, $t9, %lo(Tricky_func_7A7C)
+/* 7000 */ addiu  $t9, $t9, %lo(Tricky_getNextRoutePoint)
 /* 7004 */ lw     $a2, 0xB8($sp)
 /* 7008 */ jalr   $t9
 /* 700C */ andi   $a3, $v0, 0xFF
@@ -7915,7 +7963,7 @@ glabel Tricky_func_53E4
 /* 7038 */ or     $a0, $s2, $zero
 /* 703C */ or     $a1, $s0, $zero
 /* 7040 */ lw     $t9, GOT_text($gp)
-/* 7044 */ addiu  $t9, $t9, %lo(Tricky_func_52B8)
+/* 7044 */ addiu  $t9, $t9, %lo(Tricky_startClimbDown)
 /* 7048 */ jalr   $t9
 /* 704C */ nop
 /* 7050 */ lw     $gp, 0x28($sp)
@@ -7943,7 +7991,7 @@ glabel Tricky_func_53E4
 /* 70A0 */ addiu  $at, $zero, -0x101
 /* 70A4 */ sw     $t6, 0x4C($s0)
 /* 70A8 */ and    $t4, $t6, $at
-/* 70AC */ addiu  $t9, $t9, %lo(Tricky_func_8F84)
+/* 70AC */ addiu  $t9, $t9, %lo(Tricky_getDirection)
 /* 70B0 */ sw     $t4, 0x4C($s0)
 /* 70B4 */ jalr   $t9
 /* 70B8 */ swc1   $f4, 0x20($s0)
@@ -8005,7 +8053,8 @@ glabel Tricky_func_53E4
 /* 7180 */ jr     $ra
 /* 7184 */ addiu  $sp, $sp, 0xC8
 
-glabel Tricky_func_7188
+# positions of the attach points 1 to 4 and of the mouth (5)
+glabel Tricky_storeJointPositions
 /* 7188 */ lui    $gp, 0x0
 /* 718C */ ori    $gp, $gp, 0x0
 /* 7190 */ nop
@@ -8065,7 +8114,8 @@ glabel Tricky_func_7188
 /* 7264 */ jr     $ra
 /* 7268 */ addiu  $sp, $sp, 0x48
 
-glabel Tricky_func_726C
+# particles CA and CB at the two front feet
+glabel Tricky_emitDigParticles
 /* 726C */ lui    $gp, 0x0
 /* 7270 */ ori    $gp, $gp, 0x0
 /* 7274 */ nop
@@ -8223,7 +8273,8 @@ glabel Tricky_func_726C
 /* 74BC */ jr     $ra
 /* 74C0 */ nop
 
-glabel Tricky_func_74C4
+# red see-through tube and particle 1B6 while he warps
+glabel Tricky_drawWarpTube
 /* 74C4 */ lui    $gp, 0x0
 /* 74C8 */ ori    $gp, $gp, 0x0
 /* 74CC */ nop
@@ -8409,7 +8460,8 @@ glabel Tricky_func_74C4
 /* 778C */ jr     $ra
 /* 7790 */ addiu  $sp, $sp, 0x70
 
-glabel Tricky_func_7794
+# the four nearest route points that belong to the given walk group
+glabel Tricky_findRouteStarts
 /* 7794 */ lui    $gp, 0x0
 /* 7798 */ ori    $gp, $gp, 0x0
 /* 779C */ nop
@@ -8611,7 +8663,8 @@ glabel Tricky_func_7794
 /* 7A74 */ jr     $ra
 /* 7A78 */ addiu  $sp, $sp, 0x90
 
-glabel Tricky_func_7A7C
+# next point on the way to the walk group of the target; keeps the last answer
+glabel Tricky_getNextRoutePoint
 /* 7A7C */ lui    $gp, 0x0
 /* 7A80 */ ori    $gp, $gp, 0x0
 /* 7A84 */ nop
@@ -8638,7 +8691,7 @@ glabel Tricky_func_7A7C
 /* 7AD8 */ nop
 /* 7ADC */ lw     $t9, GOT_page1($gp)
 /* 7AE0 */ lw     $a0, 0x4D4($s0)
-/* 7AE4 */ addiu  $t9, $t9, %lo(Tricky_func_8114)
+/* 7AE4 */ addiu  $t9, $t9, %lo(Tricky_checkPointBits)
 /* 7AE8 */ jalr   $t9
 /* 7AEC */ nop
 /* 7AF0 */ lw     $gp, 0x20($sp)
@@ -8649,7 +8702,7 @@ glabel Tricky_func_7A7C
 /* 7B00 */ lw     $t9, GOT_text($gp)
 /* 7B04 */ lbu    $a3, 0x3F($sp)
 /* 7B08 */ or     $a1, $s1, $zero
-/* 7B0C */ addiu  $t9, $t9, %lo(Tricky_func_7EFC)
+/* 7B0C */ addiu  $t9, $t9, %lo(Tricky_getNeighbourPoint)
 /* 7B10 */ lw     $a2, 0x38($sp)
 /* 7B14 */ jalr   $t9
 /* 7B18 */ sw     $a3, 0x28($sp)
@@ -8659,7 +8712,7 @@ glabel Tricky_func_7A7C
 /* 7B28 */ lw     $t9, GOT_text($gp)
 /* 7B2C */ or     $a0, $s0, $zero
 /* 7B30 */ or     $a1, $s1, $zero
-/* 7B34 */ addiu  $t9, $t9, %lo(Tricky_func_7DB8)
+/* 7B34 */ addiu  $t9, $t9, %lo(Tricky_getSearchedPoint)
 /* 7B38 */ jalr   $t9
 /* 7B3C */ lw     $a2, 0x38($sp)
 /* 7B40 */ lw     $gp, 0x20($sp)
@@ -8668,7 +8721,7 @@ glabel Tricky_func_7A7C
 /* 7B4C */ lw     $t9, GOT_text($gp)
 /* 7B50 */ or     $a0, $s0, $zero
 /* 7B54 */ or     $a1, $s1, $zero
-/* 7B58 */ addiu  $t9, $t9, %lo(Tricky_func_7EFC)
+/* 7B58 */ addiu  $t9, $t9, %lo(Tricky_getNeighbourPoint)
 /* 7B5C */ or     $a2, $zero, $zero
 /* 7B60 */ jalr   $t9
 /* 7B64 */ lw     $a3, 0x28($sp)
@@ -8692,7 +8745,8 @@ glabel Tricky_func_7A7C
 /* 7BA4 */ jr     $ra
 /* 7BA8 */ addiu  $sp, $sp, 0x30
 
-glabel Tricky_func_7BAC
+# searches a route from all four points in turns; number of the first that reaches the target
+glabel Tricky_chooseRouteStart
 /* 7BAC */ lui    $gp, 0x0
 /* 7BB0 */ ori    $gp, $gp, 0x0
 /* 7BB4 */ nop
@@ -8838,7 +8892,8 @@ glabel Tricky_func_7BAC
 /* 7DB0 */ jr     $ra
 /* 7DB4 */ addiu  $sp, $sp, 0x60
 
-glabel Tricky_func_7DB8
+# next point out of a complete route search
+glabel Tricky_getSearchedPoint
 /* 7DB8 */ lui    $gp, 0x0
 /* 7DBC */ ori    $gp, $gp, 0x0
 /* 7DC0 */ nop
@@ -8876,7 +8931,7 @@ glabel Tricky_func_7DB8
 .L7E3C:
 /* 7E3C */ lw     $t9, GOT_page1($gp)
 /* 7E40 */ lw     $a0, 0x5CC($s1)
-/* 7E44 */ addiu  $t9, $t9, %lo(Tricky_func_8114)
+/* 7E44 */ addiu  $t9, $t9, %lo(Tricky_checkPointBits)
 /* 7E48 */ jalr   $t9
 /* 7E4C */ nop
 /* 7E50 */ lw     $gp, 0x28($sp)
@@ -8927,7 +8982,8 @@ glabel Tricky_func_7DB8
 /* 7EF4 */ jr     $ra
 /* 7EF8 */ addiu  $sp, $sp, 0x30
 
-glabel Tricky_func_7EFC
+# linked point in the wanted walk group, the nearest to the hero of several
+glabel Tricky_getNeighbourPoint
 /* 7EFC */ lui    $gp, 0x0
 /* 7F00 */ ori    $gp, $gp, 0x0
 /* 7F04 */ nop
@@ -9074,7 +9130,8 @@ glabel Tricky_func_7EFC
 /* 810C */ jr     $ra
 /* 8110 */ addiu  $sp, $sp, 0x78
 
-glabel Tricky_func_8114
+# returns the route point if its two game bits allow it, else 0
+glabel Tricky_checkPointBits
 /* 8114 */ lui    $gp, 0x0
 /* 8118 */ ori    $gp, $gp, 0x0
 /* 811C */ nop
@@ -9117,7 +9174,8 @@ glabel Tricky_func_8114
 /* 81A0 */ jr     $ra
 /* 81A4 */ nop
 
-glabel Tricky_func_81A8
+# keeps the target place of this frame
+glabel Tricky_rememberTarget
 /* 81A8 */ lw     $v0, 0xB8($a0)
 /* 81AC */ lw     $v1, 0x2C($v0)
 /* 81B0 */ beqz   $v1, .L81D0
@@ -9132,7 +9190,8 @@ glabel Tricky_func_81A8
 /* 81D0 */ jr     $ra
 /* 81D4 */ nop
 
-glabel Tricky_func_81D8
+# how fast the target moves away, from the place of the last frame
+glabel Tricky_getTargetSpeed
 /* 81D8 */ lui    $gp, 0x0
 /* 81DC */ ori    $gp, $gp, 0x0
 /* 81E0 */ nop
@@ -9192,7 +9251,8 @@ glabel Tricky_func_81D8
 /* 82B0 */ jr     $ra
 /* 82B4 */ nop
 
-glabel Tricky_func_82B8
+# state 1, no command
+glabel Tricky_resetToFollow
 /* 82B8 */ lui    $gp, 0x0
 /* 82BC */ ori    $gp, $gp, 0x0
 /* 82C0 */ nop
@@ -9214,7 +9274,8 @@ glabel Tricky_func_82B8
 /* 8300 */ jr     $ra
 /* 8304 */ nop
 
-glabel Tricky_func_8308
+# changes the animation; between the running ones at most every 20 frames
+glabel Tricky_setAnim
 /* 8308 */ lui    $gp, 0x0
 /* 830C */ ori    $gp, $gp, 0x0
 /* 8310 */ nop
@@ -9265,7 +9326,8 @@ glabel Tricky_func_8308
 /* 83B4 */ jr     $ra
 /* 83B8 */ nop
 
-glabel Tricky_func_83BC
+# standing animation, in deep water the swimming one
+glabel Tricky_stand
 /* 83BC */ lui    $gp, 0x0
 /* 83C0 */ ori    $gp, $gp, 0x0
 /* 83C4 */ nop
@@ -9276,7 +9338,7 @@ glabel Tricky_func_83BC
 /* 83D8 */ sw     $a1, 0x24($sp)
 /* 83DC */ lw     $t9, GOT_page1($gp)
 /* 83E0 */ lw     $a0, 0x24($sp)
-/* 83E4 */ addiu  $t9, $t9, %lo(Tricky_func_9668)
+/* 83E4 */ addiu  $t9, $t9, %lo(Tricky_isSwimming)
 /* 83E8 */ jalr   $t9
 /* 83EC */ addiu  $a0, $a0, 0xCC
 /* 83F0 */ beqz   $v0, .L8434
@@ -9284,7 +9346,7 @@ glabel Tricky_func_83BC
 /* 83F8 */ lw     $t9, GOT_page1($gp)
 /* 83FC */ lw     $a0, 0x20($sp)
 /* 8400 */ addiu  $a1, $zero, 0x8
-/* 8404 */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 8404 */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 8408 */ jalr   $t9
 /* 840C */ nop
 /* 8410 */ lw     $v0, 0x24($sp)
@@ -9300,7 +9362,7 @@ glabel Tricky_func_83BC
 /* 8434 */ lw     $t9, GOT_page1($gp)
 /* 8438 */ lw     $a0, 0x20($sp)
 /* 843C */ or     $a1, $zero, $zero
-/* 8440 */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 8440 */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 8444 */ jalr   $t9
 /* 8448 */ nop
 /* 844C */ lw     $gp, 0x18($sp)
@@ -9314,7 +9376,8 @@ glabel Tricky_func_83BC
 /* 8468 */ jr     $ra
 /* 846C */ nop
 
-glabel Tricky_func_8470
+# one step to a point, animation by speed, swims in deep water
+glabel Tricky_stepTowards
 /* 8470 */ lui    $gp, 0x0
 /* 8474 */ ori    $gp, $gp, 0x0
 /* 8478 */ nop
@@ -9328,7 +9391,7 @@ glabel Tricky_func_8470
 /* 8498 */ or     $a0, $s0, $zero
 /* 849C */ lwc1   $f4, 0x20($v0)
 /* 84A0 */ addiu  $a2, $v0, 0x30
-/* 84A4 */ addiu  $t9, $t9, %lo(Tricky_func_8F84)
+/* 84A4 */ addiu  $t9, $t9, %lo(Tricky_getDirection)
 /* 84A8 */ sw     $a2, 0x20($sp)
 /* 84AC */ sw     $v0, 0x30($sp)
 /* 84B0 */ jalr   $t9
@@ -9344,7 +9407,7 @@ glabel Tricky_func_8470
 /* 84D8 */ lw     $t9, GOT_page1($gp)
 /* 84DC */ lh     $t6, 0x0($s0)
 /* 84E0 */ or     $a0, $s0, $zero
-/* 84E4 */ addiu  $t9, $t9, %lo(Tricky_func_87E4)
+/* 84E4 */ addiu  $t9, $t9, %lo(Tricky_turnToMovement)
 /* 84E8 */ jalr   $t9
 /* 84EC */ sh     $t6, 0x2E($sp)
 /* 84F0 */ lh     $t8, 0x0($s0)
@@ -9359,7 +9422,7 @@ glabel Tricky_func_8470
 /* 8510 */ lw     $a0, 0x30($sp)
 /* 8514 */ lw     $t9, GOT_page1($gp)
 /* 8518 */ addiu  $a0, $a0, 0xCC
-/* 851C */ addiu  $t9, $t9, %lo(Tricky_func_9668)
+/* 851C */ addiu  $t9, $t9, %lo(Tricky_isSwimming)
 /* 8520 */ jalr   $t9
 /* 8524 */ sw     $a0, 0x24($sp)
 /* 8528 */ beqz   $v0, .L855C
@@ -9367,7 +9430,7 @@ glabel Tricky_func_8470
 /* 8530 */ lw     $t9, GOT_page1($gp)
 /* 8534 */ or     $a0, $s0, $zero
 /* 8538 */ addiu  $a1, $zero, 0x7
-/* 853C */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 853C */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 8540 */ jalr   $t9
 /* 8544 */ nop
 /* 8548 */ lw     $t0, 0x24($sp)
@@ -9387,7 +9450,7 @@ glabel Tricky_func_8470
 /* 857C */ lw     $t9, GOT_page1($gp)
 /* 8580 */ or     $a0, $s0, $zero
 /* 8584 */ addiu  $a1, $zero, 0x5
-/* 8588 */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 8588 */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 858C */ jalr   $t9
 /* 8590 */ nop
 /* 8594 */ b      .L8628
@@ -9402,7 +9465,7 @@ glabel Tricky_func_8470
 /* 85B4 */ lw     $t9, GOT_page1($gp)
 /* 85B8 */ or     $a0, $s0, $zero
 /* 85BC */ addiu  $a1, $zero, 0x4
-/* 85C0 */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 85C0 */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 85C4 */ jalr   $t9
 /* 85C8 */ nop
 /* 85CC */ b      .L8628
@@ -9417,7 +9480,7 @@ glabel Tricky_func_8470
 /* 85EC */ lw     $t9, GOT_page1($gp)
 /* 85F0 */ or     $a0, $s0, $zero
 /* 85F4 */ addiu  $a1, $zero, 0x2
-/* 85F8 */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 85F8 */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 85FC */ jalr   $t9
 /* 8600 */ nop
 /* 8604 */ b      .L8628
@@ -9426,7 +9489,7 @@ glabel Tricky_func_8470
 /* 860C */ lw     $t9, GOT_page1($gp)
 /* 8610 */ or     $a0, $s0, $zero
 /* 8614 */ addiu  $a1, $zero, 0x1
-/* 8618 */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 8618 */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 861C */ jalr   $t9
 /* 8620 */ nop
 /* 8624 */ lw     $gp, 0x18($sp)
@@ -9461,7 +9524,7 @@ glabel Tricky_func_8470
 /* 8690 */ lw     $t9, GOT_page1($gp)
 /* 8694 */ addiu  $a0, $a0, 0xCC
 /* 8698 */ sw     $a0, 0x24($sp)
-/* 869C */ addiu  $t9, $t9, %lo(Tricky_func_9668)
+/* 869C */ addiu  $t9, $t9, %lo(Tricky_isSwimming)
 /* 86A0 */ jalr   $t9
 /* 86A4 */ nop
 /* 86A8 */ beqz   $v0, .L86DC
@@ -9469,7 +9532,7 @@ glabel Tricky_func_8470
 /* 86B0 */ lw     $t9, GOT_page1($gp)
 /* 86B4 */ or     $a0, $s0, $zero
 /* 86B8 */ addiu  $a1, $zero, 0x7
-/* 86BC */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 86BC */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 86C0 */ jalr   $t9
 /* 86C4 */ nop
 /* 86C8 */ lw     $t1, 0x24($sp)
@@ -9481,7 +9544,7 @@ glabel Tricky_func_8470
 /* 86DC */ lw     $t9, GOT_page1($gp)
 /* 86E0 */ or     $a0, $s0, $zero
 /* 86E4 */ or     $a1, $zero, $zero
-/* 86E8 */ addiu  $t9, $t9, %lo(Tricky_func_8308)
+/* 86E8 */ addiu  $t9, $t9, %lo(Tricky_setAnim)
 /* 86EC */ jalr   $t9
 /* 86F0 */ nop
 /* 86F4 */ lw     $gp, 0x18($sp)
@@ -9496,7 +9559,8 @@ glabel Tricky_func_8470
 /* 8714 */ jr     $ra
 /* 8718 */ nop
 
-glabel Tricky_func_871C
+# turns along the direction of a route point, whichever way is nearer
+glabel Tricky_turnAlongPoint
 /* 871C */ lui    $gp, 0x0
 /* 8720 */ ori    $gp, $gp, 0x0
 /* 8724 */ nop
@@ -9544,7 +9608,7 @@ glabel Tricky_func_871C
 /* 87BC */ sra    $a1, $t8, 16
 .L87C0:
 /* 87C0 */ lw     $t9, GOT_page1($gp)
-/* 87C4 */ addiu  $t9, $t9, %lo(Tricky_func_88F4)
+/* 87C4 */ addiu  $t9, $t9, %lo(Tricky_turnToAngle)
 /* 87C8 */ jalr   $t9
 /* 87CC */ nop
 /* 87D0 */ lw     $gp, 0x18($sp)
@@ -9553,7 +9617,8 @@ glabel Tricky_func_871C
 /* 87DC */ jr     $ra
 /* 87E0 */ nop
 
-glabel Tricky_func_87E4
+# turns to the direction of the movement
+glabel Tricky_turnToMovement
 /* 87E4 */ lui    $gp, 0x0
 /* 87E8 */ ori    $gp, $gp, 0x0
 /* 87EC */ nop
@@ -9576,7 +9641,7 @@ glabel Tricky_func_87E4
 /* 8830 */ lw     $t9, GOT_page1($gp)
 /* 8834 */ or     $a1, $t7, $zero
 /* 8838 */ lw     $a0, 0x20($sp)
-/* 883C */ addiu  $t9, $t9, %lo(Tricky_func_88F4)
+/* 883C */ addiu  $t9, $t9, %lo(Tricky_turnToAngle)
 /* 8840 */ jalr   $t9
 /* 8844 */ nop
 /* 8848 */ lw     $gp, 0x18($sp)
@@ -9585,7 +9650,8 @@ glabel Tricky_func_87E4
 /* 8854 */ jr     $ra
 /* 8858 */ nop
 
-glabel Tricky_func_885C
+# turns to the target place
+glabel Tricky_turnToTarget
 /* 885C */ lui    $gp, 0x0
 /* 8860 */ ori    $gp, $gp, 0x0
 /* 8864 */ nop
@@ -9616,7 +9682,7 @@ glabel Tricky_func_885C
 /* 88C8 */ lw     $t9, GOT_page1($gp)
 /* 88CC */ or     $a1, $t8, $zero
 /* 88D0 */ lw     $a0, 0x30($sp)
-/* 88D4 */ addiu  $t9, $t9, %lo(Tricky_func_88F4)
+/* 88D4 */ addiu  $t9, $t9, %lo(Tricky_turnToAngle)
 /* 88D8 */ jalr   $t9
 /* 88DC */ nop
 /* 88E0 */ lw     $gp, 0x18($sp)
@@ -9625,7 +9691,8 @@ glabel Tricky_func_885C
 /* 88EC */ jr     $ra
 /* 88F0 */ nop
 
-glabel Tricky_func_88F4
+# turns by at most 1000h per call
+glabel Tricky_turnToAngle
 /* 88F4 */ sw     $a1, 0x4($sp)
 /* 88F8 */ sll    $t6, $a1, 16
 /* 88FC */ sra    $a1, $t6, 16
@@ -9663,7 +9730,8 @@ glabel Tricky_func_88F4
 /* 896C */ jr     $ra
 /* 8970 */ nop
 
-glabel Tricky_func_8974
+# moves the point on the curve on until it is far enough ahead
+glabel Tricky_advanceCurve
 /* 8974 */ lui    $gp, 0x0
 /* 8978 */ ori    $gp, $gp, 0x0
 /* 897C */ nop
@@ -9740,7 +9808,8 @@ glabel Tricky_func_8974
 /* 8A8C */ jr     $ra
 /* 8A90 */ addiu  $sp, $sp, 0x40
 
-glabel Tricky_func_8A94
+# moves the point on the curve to the end of the piece
+glabel Tricky_finishCurve
 /* 8A94 */ lui    $gp, 0x0
 /* 8A98 */ ori    $gp, $gp, 0x0
 /* 8A9C */ nop
@@ -9796,7 +9865,8 @@ glabel Tricky_func_8A94
 /* 8B54 */ jr     $ra
 /* 8B58 */ addiu  $sp, $sp, 0x28
 
-glabel Tricky_func_8B5C
+# stands and plays one of his sequences
+glabel Tricky_playSequence
 /* 8B5C */ lui    $gp, 0x0
 /* 8B60 */ ori    $gp, $gp, 0x0
 /* 8B64 */ nop
@@ -9815,7 +9885,7 @@ glabel Tricky_func_8B5C
 /* 8B98 */ sw     $t9, 0x4C($a1)
 /* 8B9C */ lw     $t9, GOT_page1($gp)
 /* 8BA0 */ sw     $a3, 0x20($sp)
-/* 8BA4 */ addiu  $t9, $t9, %lo(Tricky_func_83BC)
+/* 8BA4 */ addiu  $t9, $t9, %lo(Tricky_stand)
 /* 8BA8 */ jalr   $t9
 /* 8BAC */ nop
 /* 8BB0 */ lw     $gp, 0x18($sp)
@@ -9834,7 +9904,8 @@ glabel Tricky_func_8B5C
 /* 8BE4 */ jr     $ra
 /* 8BE8 */ nop
 
-glabel Tricky_func_8BEC
+# falling, hits, collision; walks through an object that blocks him for 20 frames
+glabel Tricky_updateCollision
 /* 8BEC */ lui    $gp, 0x0
 /* 8BF0 */ ori    $gp, $gp, 0x0
 /* 8BF4 */ nop
@@ -10032,7 +10103,8 @@ glabel Tricky_func_8BEC
 /* 8EC8 */ jr     $ra
 /* 8ECC */ addiu  $sp, $sp, 0x40
 
-glabel Tricky_func_8ED0
+# speed plus 0.02 per frame up to a limit
+glabel Tricky_speedUp
 /* 8ED0 */ lui    $gp, 0x0
 /* 8ED4 */ ori    $gp, $gp, 0x0
 /* 8ED8 */ nop
@@ -10053,7 +10125,8 @@ glabel Tricky_func_8ED0
 /* 8F10 */ jr     $ra
 /* 8F14 */ nop
 
-glabel Tricky_func_8F18
+# target: the object of group 33h nearest to the hero
+glabel Tricky_takeCommandTarget
 /* 8F18 */ lui    $gp, 0x0
 /* 8F1C */ ori    $gp, $gp, 0x0
 /* 8F20 */ nop
@@ -10072,7 +10145,7 @@ glabel Tricky_func_8F18
 /* 8F54 */ addiu  $a1, $v0, 0x18
 /* 8F58 */ lw     $t9, GOT_page1($gp)
 /* 8F5C */ sw     $v0, 0x28($a0)
-/* 8F60 */ addiu  $t9, $t9, %lo(Tricky_func_9024)
+/* 8F60 */ addiu  $t9, $t9, %lo(Tricky_setTargetPlace)
 /* 8F64 */ jalr   $t9
 /* 8F68 */ nop
 /* 8F6C */ lw     $t7, 0x20($sp)
@@ -10082,7 +10155,8 @@ glabel Tricky_func_8F18
 /* 8F7C */ jr     $ra
 /* 8F80 */ addiu  $sp, $sp, 0x20
 
-glabel Tricky_func_8F84
+# direction from an object to a point on the ground plane
+glabel Tricky_getDirection
 /* 8F84 */ lui    $gp, 0x0
 /* 8F88 */ ori    $gp, $gp, 0x0
 /* 8F8C */ nop
@@ -10125,7 +10199,8 @@ glabel Tricky_func_8F84
 /* 901C */ jr     $ra
 /* 9020 */ nop
 
-glabel Tricky_func_9024
+# sets the place to go to
+glabel Tricky_setTargetPlace
 /* 9024 */ lw     $t6, 0x2C($a0)
 /* 9028 */ addiu  $at, $zero, -0x401
 /* 902C */ beq    $a1, $t6, .L9048
@@ -10139,7 +10214,8 @@ glabel Tricky_func_9024
 /* 9048 */ jr     $ra
 /* 904C */ nop
 
-glabel Tricky_func_9050
+# loads a modgfx DLL, creates three flameblast objects and an FXEmit
+glabel Tricky_startFlame
 /* 9050 */ lui    $gp, 0x0
 /* 9054 */ ori    $gp, $gp, 0x0
 /* 9058 */ nop
@@ -10250,7 +10326,8 @@ glabel Tricky_func_9050
 /* 91F8 */ jr     $ra
 /* 91FC */ addiu  $sp, $sp, 0x40
 
-glabel Tricky_func_9200
+# flame particles at the mouth; at the end voice and 20 particles 533
+glabel Tricky_drawFlame
 /* 9200 */ lui    $gp, 0x0
 /* 9204 */ ori    $gp, $gp, 0x0
 /* 9208 */ nop
@@ -10344,7 +10421,7 @@ glabel Tricky_func_9200
 /* 9364 */ lw     $t9, GOT_page1($gp)
 /* 9368 */ lw     $a2, GOT_data($gp)
 /* 936C */ or     $a1, $s4, $zero
-/* 9370 */ addiu  $t9, $t9, %lo(Tricky_func_95E0)
+/* 9370 */ addiu  $t9, $t9, %lo(Tricky_playVoice)
 /* 9374 */ jalr   $t9
 /* 9378 */ addiu  $a2, $a2, %lo(data_C)
 /* 937C */ addiu  $v0, $zero, 0x14
@@ -10388,7 +10465,8 @@ glabel Tricky_func_9200
 /* 9404 */ jr     $ra
 /* 9408 */ addiu  $sp, $sp, 0x58
 
-glabel Tricky_func_940C
+# deletes the flame objects again
+glabel Tricky_endFlame
 /* 940C */ lui    $gp, 0x0
 /* 9410 */ ori    $gp, $gp, 0x0
 /* 9414 */ nop
@@ -10435,7 +10513,8 @@ glabel Tricky_func_940C
 /* 94B4 */ jr     $ra
 /* 94B8 */ addiu  $sp, $sp, 0x28
 
-glabel Tricky_func_94BC
+# nearest living enemy within a distance that is no command target itself
+glabel Tricky_findEnemyNear
 /* 94BC */ lui    $gp, 0x0
 /* 94C0 */ ori    $gp, $gp, 0x0
 /* 94C4 */ nop
@@ -10514,7 +10593,8 @@ glabel Tricky_func_94BC
 /* 95D8 */ jr     $ra
 /* 95DC */ addiu  $sp, $sp, 0x58
 
-glabel Tricky_func_95E0
+# sound with movement of the jaw
+glabel Tricky_playVoice
 /* 95E0 */ lui    $gp, 0x0
 /* 95E4 */ ori    $gp, $gp, 0x0
 /* 95E8 */ nop
@@ -10552,7 +10632,8 @@ glabel Tricky_func_95E0
 /* 9660 */ jr     $ra
 /* 9664 */ nop
 
-glabel Tricky_func_9668
+# is the water deeper than 5 units?
+glabel Tricky_isSwimming
 /* 9668 */ lui    $gp, 0x0
 /* 966C */ ori    $gp, $gp, 0x0
 /* 9670 */ nop

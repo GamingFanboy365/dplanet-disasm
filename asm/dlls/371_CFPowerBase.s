@@ -28,7 +28,7 @@ dll_gp_relocs
     .word CFPowerBase_setup
     .word CFPowerBase_control
     .word CFPowerBase_print
-    .word CFPowerBase_func_380
+    .word CFPowerBase_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -97,7 +97,7 @@ glabel CFPowerBase_setup
 /* 00C8 */ lw     $t1, GOT_text($gp)
 /* 00CC */ or     $a0, $s0, $zero
 /* 00D0 */ addiu  $a1, $zero, 0x2
-/* 00D4 */ addiu  $t1, $t1, %lo(CFPowerBase_func_380)
+/* 00D4 */ addiu  $t1, $t1, %lo(CFPowerBase_seqCallback)
 /* 00D8 */ sw     $t1, 0xBC($s0)
 /* 00DC */ lw     $t9, GOT_objAllocMessages($gp)
 /* 00E0 */ jalr   $t9
@@ -300,7 +300,8 @@ glabel CFPowerBase_getStateSize
 /* 0378 */ jr     $ra
 /* 037C */ nop
 
-glabel CFPowerBase_func_380
+# answers the main crystal's question for its number once its sequence is far enough
+glabel CFPowerBase_seqCallback
 /* 0380 */ lui    $gp, 0x0
 /* 0384 */ ori    $gp, $gp, 0x0
 /* 0388 */ nop

@@ -31,7 +31,7 @@ dll_gp_relocs
     .word LunaimarSpit_setup
     .word LunaimarSpit_control
     .word LunaimarSpit_free
-    .word LunaimarSpit_func_5AC
+    .word LunaimarSpit_burst
 dll_data_relocs
 dll_got_end
 
@@ -313,7 +313,7 @@ glabel LunaimarSpit_control
 .L3F8:
 /* 03F8 */ lw     $t9, GOT_text($gp)
 /* 03FC */ or     $a0, $s0, $zero
-/* 0400 */ addiu  $t9, $t9, %lo(LunaimarSpit_func_5AC)
+/* 0400 */ addiu  $t9, $t9, %lo(LunaimarSpit_burst)
 /* 0404 */ jalr   $t9
 /* 0408 */ nop
 /* 040C */ b      .L4F8
@@ -324,7 +324,7 @@ glabel LunaimarSpit_control
 /* 041C */ nop
 /* 0420 */ lw     $t9, GOT_text($gp)
 /* 0424 */ or     $a0, $s0, $zero
-/* 0428 */ addiu  $t9, $t9, %lo(LunaimarSpit_func_5AC)
+/* 0428 */ addiu  $t9, $t9, %lo(LunaimarSpit_burst)
 /* 042C */ jalr   $t9
 /* 0430 */ nop
 /* 0434 */ b      .L4F8
@@ -441,7 +441,8 @@ glabel LunaimarSpit_getStateSize
 /* 05A4 */ jr     $ra
 /* 05A8 */ nop
 
-glabel LunaimarSpit_func_5AC
+# on a hit: invisible, no more damage, 25 particles, sound, gone after 120 ticks
+glabel LunaimarSpit_burst
 /* 05AC */ lui    $gp, 0x0
 /* 05B0 */ ori    $gp, $gp, 0x0
 /* 05B4 */ nop

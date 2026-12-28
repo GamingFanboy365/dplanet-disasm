@@ -30,7 +30,7 @@ dll_gp_relocs
     .word WCTemplePressur_control
     .word WCTemplePressur_print
     .word WCTemplePressur_free
-    .word WCTemplePressur_func_718
+    .word WCTemplePressur_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -123,7 +123,7 @@ glabel WCTemplePressur_setup
 /* 0128 */ bne    $v1, $a0, .L114
 /* 012C */ addiu  $v0, $v0, 0x10
 /* 0130 */ lw     $t6, GOT_text($gp)
-/* 0134 */ addiu  $t6, $t6, %lo(WCTemplePressur_func_718)
+/* 0134 */ addiu  $t6, $t6, %lo(WCTemplePressur_seqCallback)
 /* 0138 */ sw     $t6, 0xBC($a2)
 /* 013C */ lw     $ra, 0x1C($sp)
 /* 0140 */ jr     $ra
@@ -189,7 +189,7 @@ glabel WCTemplePressur_control
 /* 0214 */ lw     $t9, GOT_text($gp)
 /* 0218 */ or     $a0, $s0, $zero
 /* 021C */ sw     $v0, 0x38($sp)
-/* 0220 */ addiu  $t9, $t9, %lo(WCTemplePressur_func_628)
+/* 0220 */ addiu  $t9, $t9, %lo(WCTemplePressur_addObject)
 /* 0224 */ jalr   $t9
 /* 0228 */ sw     $a2, 0x44($sp)
 /* 022C */ lw     $v1, 0x58($s0)
@@ -205,7 +205,7 @@ glabel WCTemplePressur_control
 .L250:
 /* 0250 */ lw     $t9, GOT_text($gp)
 /* 0254 */ or     $a0, $s0, $zero
-/* 0258 */ addiu  $t9, $t9, %lo(WCTemplePressur_func_694)
+/* 0258 */ addiu  $t9, $t9, %lo(WCTemplePressur_isPressed)
 /* 025C */ jalr   $t9
 /* 0260 */ nop
 /* 0264 */ beqz   $v0, .L278
@@ -478,7 +478,8 @@ glabel WCTemplePressur_getStateSize
 /* 0620 */ jr     $ra
 /* 0624 */ nop
 
-glabel WCTemplePressur_func_628
+# remembers an object standing on the plate and its place
+glabel WCTemplePressur_addObject
 /* 0628 */ lw     $v0, 0xB8($a0)
 /* 062C */ or     $v1, $zero, $zero
 /* 0630 */ lw     $t6, 0x8($v0)
@@ -509,7 +510,8 @@ glabel WCTemplePressur_func_628
 /* 068C */ jr     $ra
 /* 0690 */ nop
 
-glabel WCTemplePressur_func_694
+# does a remembered object still stand in its place? forgets the others
+glabel WCTemplePressur_isPressed
 /* 0694 */ lw     $v0, 0xB8($a0)
 /* 0698 */ or     $v1, $zero, $zero
 /* 069C */ or     $a1, $zero, $zero
@@ -547,7 +549,8 @@ glabel WCTemplePressur_func_694
 /* 0710 */ jr     $ra
 /* 0714 */ nop
 
-glabel WCTemplePressur_func_718
+# command 1 updates the remembered places, command 2 resets place and bit
+glabel WCTemplePressur_seqCallback
 /* 0718 */ lui    $gp, 0x0
 /* 071C */ ori    $gp, $gp, 0x0
 /* 0720 */ nop

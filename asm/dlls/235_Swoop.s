@@ -59,26 +59,26 @@ dll_gp_relocs
     .word Swoop_func_0
     .word Swoop_ctor
     .word Swoop_setup
-    .word Swoop_func_230
-    .word Swoop_func_344
+    .word Swoop_handleMessages
+    .word Swoop_hitEffect
     .word Swoop_control
     .word Swoop_update
-    .word Swoop_func_840
-    .word Swoop_func_9AC
-    .word Swoop_func_B9C
+    .word Swoop_drawPathPiece
+    .word Swoop_curveLength
+    .word Swoop_drawPath
     .word Swoop_print
     .word Swoop_free
-    .word Swoop_func_129C
-    .word Swoop_func_1714
-    .word Swoop_func_17F0
-    .word Swoop_func_1BE0
-    .word Swoop_func_1CC0
-    .word Swoop_func_1E74
-    .word Swoop_func_2058
-    .word Swoop_func_2880
-    .word Swoop_func_2A94
-    .word Swoop_func_2BC4
-    .word Swoop_func_2CFC
+    .word Swoop_flyAlongCurve
+    .word Swoop_isMovingAway
+    .word Swoop_flyToPoint
+    .word Swoop_drift
+    .word Swoop_moveStateFlyRound
+    .word Swoop_moveStateAttackPlayer
+    .word Swoop_moveStateAttackHighTop
+    .word Swoop_moveStateCarryPlayer
+    .word Swoop_moveStateLetGo
+    .word Swoop_moveStateDie
+    .word Swoop_moveStateDead
 dll_data_relocs
 dll_got_end
 
@@ -99,13 +99,13 @@ glabel Swoop_func_0
 /* 002C */ lw     $t2, GOT_text($gp)
 /* 0030 */ lw     $t3, GOT_text($gp)
 /* 0034 */ lw     $at, GOT_bss($gp)
-/* 0038 */ addiu  $t6, $t6, %lo(Swoop_func_1CC0)
-/* 003C */ addiu  $t7, $t7, %lo(Swoop_func_1E74)
-/* 0040 */ addiu  $t8, $t8, %lo(Swoop_func_2880)
-/* 0044 */ addiu  $t9, $t9, %lo(Swoop_func_2A94)
-/* 0048 */ addiu  $t0, $t0, %lo(Swoop_func_2BC4)
-/* 004C */ addiu  $t1, $t1, %lo(Swoop_func_2CFC)
-/* 0050 */ addiu  $t2, $t2, %lo(Swoop_func_2058)
+/* 0038 */ addiu  $t6, $t6, %lo(Swoop_moveStateFlyRound)
+/* 003C */ addiu  $t7, $t7, %lo(Swoop_moveStateAttackPlayer)
+/* 0040 */ addiu  $t8, $t8, %lo(Swoop_moveStateCarryPlayer)
+/* 0044 */ addiu  $t9, $t9, %lo(Swoop_moveStateLetGo)
+/* 0048 */ addiu  $t0, $t0, %lo(Swoop_moveStateDie)
+/* 004C */ addiu  $t1, $t1, %lo(Swoop_moveStateDead)
+/* 0050 */ addiu  $t2, $t2, %lo(Swoop_moveStateAttackHighTop)
 /* 0054 */ sw     $t6, 0x0($v0)
 /* 0058 */ sw     $t7, 0x4($v0)
 /* 005C */ sw     $t8, 0x8($v0)
@@ -235,7 +235,8 @@ glabel Swoop_setup
 /* 0228 */ jr     $ra
 /* 022C */ addiu  $sp, $sp, 0x48
 
-glabel Swoop_func_230
+# messages of a trigger (object 0x230): 0x80 allows the attack on the player, 0x81 ends it
+glabel Swoop_handleMessages
 /* 0230 */ lui    $gp, 0x0
 /* 0234 */ ori    $gp, $gp, 0x0
 /* 0238 */ nop
@@ -311,7 +312,8 @@ glabel Swoop_func_230
 /* 033C */ jr     $ra
 /* 0340 */ addiu  $sp, $sp, 0x50
 
-glabel Swoop_func_344
+# particles 0x323 and 0x324 at the hit point, kind chosen by the player's export 19 (0 to 3)
+glabel Swoop_hitEffect
 /* 0344 */ lui    $gp, 0x0
 /* 0348 */ ori    $gp, $gp, 0x0
 /* 034C */ nop
@@ -507,7 +509,7 @@ glabel Swoop_control
 /* 061C */ lw     $t9, GOT_text($gp)
 /* 0620 */ or     $a0, $s0, $zero
 /* 0624 */ or     $a1, $s2, $zero
-/* 0628 */ addiu  $t9, $t9, %lo(Swoop_func_230)
+/* 0628 */ addiu  $t9, $t9, %lo(Swoop_handleMessages)
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ lb     $t5, 0x348($s1)
@@ -546,7 +548,7 @@ glabel Swoop_control
 /* 06B8 */ addiu  $a1, $sp, 0x4C
 /* 06BC */ lw     $t9, GOT_text($gp)
 /* 06C0 */ or     $a2, $s0, $zero
-/* 06C4 */ addiu  $t9, $t9, %lo(Swoop_func_344)
+/* 06C4 */ addiu  $t9, $t9, %lo(Swoop_hitEffect)
 /* 06C8 */ jalr   $t9
 /* 06CC */ nop
 /* 06D0 */ b      .L728
@@ -650,7 +652,8 @@ glabel Swoop_update
 /* 0838 */ jr     $ra
 /* 083C */ nop
 
-glabel Swoop_func_840
+# draws one yellow strip, 10 high, between two points
+glabel Swoop_drawPathPiece
 /* 0840 */ lui    $gp, 0x0
 /* 0844 */ ori    $gp, $gp, 0x0
 /* 0848 */ nop
@@ -744,7 +747,8 @@ glabel Swoop_func_840
 /* 09A4 */ jr     $ra
 /* 09A8 */ addiu  $sp, $sp, 0x48
 
-glabel Swoop_func_9AC
+# length of a curve piece with 4 control points, measured in arg4 steps
+glabel Swoop_curveLength
 /* 09AC */ lui    $gp, 0x0
 /* 09B0 */ ori    $gp, $gp, 0x0
 /* 09B4 */ nop
@@ -872,7 +876,8 @@ glabel Swoop_func_9AC
 /* 0B94 */ jr     $ra
 /* 0B98 */ addiu  $sp, $sp, 0xA0
 
-glabel Swoop_func_B9C
+# draws a cross at the start and the curve piece in 2 to 16 strips, more when the camera is near
+glabel Swoop_drawPath
 /* 0B9C */ lui    $gp, 0x0
 /* 0BA0 */ ori    $gp, $gp, 0x0
 /* 0BA4 */ nop
@@ -958,7 +963,7 @@ glabel Swoop_func_B9C
 /* 0CE4 */ addiu  $s2, $sp, 0xD0
 /* 0CE8 */ mfc1   $a2, $f8
 /* 0CEC */ mfc1   $a3, $f2
-/* 0CF0 */ addiu  $t9, $t9, %lo(Swoop_func_840)
+/* 0CF0 */ addiu  $t9, $t9, %lo(Swoop_drawPathPiece)
 /* 0CF4 */ or     $a1, $s2, $zero
 /* 0CF8 */ swc1   $f10, 0x14($sp)
 /* 0CFC */ or     $a0, $s1, $zero
@@ -975,7 +980,7 @@ glabel Swoop_func_B9C
 /* 0D28 */ mfc1   $a2, $f0
 /* 0D2C */ mfc1   $a3, $f2
 /* 0D30 */ add.s  $f18, $f12, $f22
-/* 0D34 */ addiu  $t9, $t9, %lo(Swoop_func_840)
+/* 0D34 */ addiu  $t9, $t9, %lo(Swoop_drawPathPiece)
 /* 0D38 */ swc1   $f16, 0x10($sp)
 /* 0D3C */ or     $a0, $s1, $zero
 /* 0D40 */ swc1   $f18, 0x1C($sp)
@@ -1062,7 +1067,7 @@ glabel Swoop_func_B9C
 /* 0E78 */ lw     $t9, GOT_text($gp)
 /* 0E7C */ mfc1   $a3, $f30
 /* 0E80 */ mov.s  $f26, $f0
-/* 0E84 */ addiu  $t9, $t9, %lo(Swoop_func_840)
+/* 0E84 */ addiu  $t9, $t9, %lo(Swoop_drawPathPiece)
 /* 0E88 */ or     $a0, $s1, $zero
 /* 0E8C */ or     $a1, $s2, $zero
 /* 0E90 */ swc1   $f20, 0x14($sp)
@@ -1177,7 +1182,7 @@ glabel Swoop_print
 /* 1030 */ or     $a0, $s2, $zero
 /* 1034 */ lwc1   $f6, 0x4($v0)
 /* 1038 */ lw     $a3, 0x0($v0)
-/* 103C */ addiu  $t9, $t9, %lo(Swoop_func_B9C)
+/* 103C */ addiu  $t9, $t9, %lo(Swoop_drawPath)
 /* 1040 */ swc1   $f6, 0x10($sp)
 /* 1044 */ lwc1   $f8, 0x8($v0)
 /* 1048 */ or     $a1, $s3, $zero
@@ -1341,7 +1346,8 @@ glabel Swoop_getStateSize
 /* 1294 */ jr     $ra
 /* 1298 */ nop
 
-glabel Swoop_func_129C
+# follows the placed curve with banking; faster when going down
+glabel Swoop_flyAlongCurve
 /* 129C */ lui    $gp, 0x0
 /* 12A0 */ ori    $gp, $gp, 0x0
 /* 12A4 */ nop
@@ -1640,7 +1646,8 @@ glabel Swoop_func_129C
 /* 170C */ jr     $ra
 /* 1710 */ addiu  $sp, $sp, 0x60
 
-glabel Swoop_func_1714
+# keeps the distance of its claws to the target point; 1 if it got longer
+glabel Swoop_isMovingAway
 /* 1714 */ lui    $gp, 0x0
 /* 1718 */ ori    $gp, $gp, 0x0
 /* 171C */ nop
@@ -1699,7 +1706,8 @@ glabel Swoop_func_1714
 /* 17E8 */ jr     $ra
 /* 17EC */ nop
 
-glabel Swoop_func_17F0
+# steers to a point, speeds up to 17; missed after it was within 350: state 0
+glabel Swoop_flyToPoint
 /* 17F0 */ lui    $gp, 0x0
 /* 17F4 */ ori    $gp, $gp, 0x0
 /* 17F8 */ nop
@@ -1947,7 +1955,7 @@ glabel Swoop_func_17F0
 /* 1BA0 */ lw     $a1, 0x54($sp)
 /* 1BA4 */ lw     $t9, GOT_text($gp)
 /* 1BA8 */ or     $a2, $s0, $zero
-/* 1BAC */ addiu  $t9, $t9, %lo(Swoop_func_1714)
+/* 1BAC */ addiu  $t9, $t9, %lo(Swoop_isMovingAway)
 /* 1BB0 */ jalr   $t9
 /* 1BB4 */ nop
 /* 1BB8 */ beqz   $v0, .L1BC8
@@ -1963,7 +1971,8 @@ glabel Swoop_func_17F0
 /* 1BD8 */ jr     $ra
 /* 1BDC */ addiu  $sp, $sp, 0x50
 
-glabel Swoop_func_1BE0
+# dead: slows down sideways, vertical speed plus 0.1 a frame
+glabel Swoop_drift
 /* 1BE0 */ lui    $gp, 0x0
 /* 1BE4 */ ori    $gp, $gp, 0x0
 /* 1BE8 */ nop
@@ -2022,7 +2031,8 @@ glabel Swoop_func_1BE0
 /* 1CB8 */ jr     $ra
 /* 1CBC */ nop
 
-glabel Swoop_func_1CC0
+# move state 0: follows its curve; after a wait attacks the player (1, once by bit 0x779) or object 0x484 (6)
+glabel Swoop_moveStateFlyRound
 /* 1CC0 */ lui    $gp, 0x0
 /* 1CC4 */ ori    $gp, $gp, 0x0
 /* 1CC8 */ nop
@@ -2040,7 +2050,7 @@ glabel Swoop_func_1CC0
 /* 1CF8 */ or     $a0, $s1, $zero
 /* 1CFC */ lw     $s0, 0x3F4($a1)
 /* 1D00 */ sb     $zero, 0x341($s2)
-/* 1D04 */ addiu  $t9, $t9, %lo(Swoop_func_129C)
+/* 1D04 */ addiu  $t9, $t9, %lo(Swoop_flyAlongCurve)
 /* 1D08 */ sb     $zero, 0x8B($s0)
 /* 1D0C */ addiu  $a3, $zero, 0x1
 /* 1D10 */ sw     $a1, 0x2C($sp)
@@ -2139,7 +2149,8 @@ glabel Swoop_func_1CC0
 /* 1E6C */ jr     $ra
 /* 1E70 */ addiu  $sp, $sp, 0x30
 
-glabel Swoop_func_1E74
+# move state 1: flies at the player; closer than 20: state 2; not allowed any more: state 0
+glabel Swoop_moveStateAttackPlayer
 /* 1E74 */ lui    $gp, 0x0
 /* 1E78 */ ori    $gp, $gp, 0x0
 /* 1E7C */ nop
@@ -2205,7 +2216,7 @@ glabel Swoop_func_1E74
 /* 1F68 */ lw     $t9, GOT_text($gp)
 /* 1F6C */ or     $a0, $s1, $zero
 /* 1F70 */ lwc1   $f8, 0x18($v0)
-/* 1F74 */ addiu  $t9, $t9, %lo(Swoop_func_17F0)
+/* 1F74 */ addiu  $t9, $t9, %lo(Swoop_flyToPoint)
 /* 1F78 */ or     $a2, $s0, $zero
 /* 1F7C */ swc1   $f8, 0x24($s0)
 /* 1F80 */ lwc1   $f10, 0x1C($v0)
@@ -2265,7 +2276,8 @@ glabel Swoop_func_1E74
 /* 2050 */ jr     $ra
 /* 2054 */ addiu  $sp, $sp, 0x30
 
-glabel Swoop_func_2058
+# move state 6: dives on a computed curve to object 0x484, hits it, flies off to state 0
+glabel Swoop_moveStateAttackHighTop
 /* 2058 */ lui    $gp, 0x0
 /* 205C */ ori    $gp, $gp, 0x0
 /* 2060 */ nop
@@ -2659,7 +2671,7 @@ glabel Swoop_func_2058
 /* 2624 */ lw     $t9, GOT_text($gp)
 /* 2628 */ lwc1   $f8, 0x0($at)
 /* 262C */ addiu  $t3, $zero, 0x8
-/* 2630 */ addiu  $t9, $t9, %lo(Swoop_func_9AC)
+/* 2630 */ addiu  $t9, $t9, %lo(Swoop_curveLength)
 /* 2634 */ mul.s  $f22, $f6, $f8
 /* 2638 */ sw     $t3, 0x10($sp)
 /* 263C */ lw     $a0, 0xA8($sp)
@@ -2814,7 +2826,8 @@ glabel Swoop_func_2058
 /* 2878 */ jr     $ra
 /* 287C */ addiu  $sp, $sp, 0xC8
 
-glabel Swoop_func_2880
+# move state 2: holds the player at its claws along the curve until the time is up, then state 3
+glabel Swoop_moveStateCarryPlayer
 /* 2880 */ lui    $gp, 0x0
 /* 2884 */ ori    $gp, $gp, 0x0
 /* 2888 */ nop
@@ -2877,7 +2890,7 @@ glabel Swoop_func_2880
 /* 2964 */ lw     $t9, GOT_text($gp)
 /* 2968 */ or     $a0, $s1, $zero
 /* 296C */ lw     $a1, 0x2C($sp)
-/* 2970 */ addiu  $t9, $t9, %lo(Swoop_func_129C)
+/* 2970 */ addiu  $t9, $t9, %lo(Swoop_flyAlongCurve)
 /* 2974 */ or     $a2, $s0, $zero
 /* 2978 */ jalr   $t9
 /* 297C */ or     $a3, $zero, $zero
@@ -2955,7 +2968,8 @@ glabel Swoop_func_2880
 /* 2A8C */ jr     $ra
 /* 2A90 */ addiu  $sp, $sp, 0x30
 
-glabel Swoop_func_2A94
+# move state 3: frees the player (export 33 with 0), then state 0
+glabel Swoop_moveStateLetGo
 /* 2A94 */ lui    $gp, 0x0
 /* 2A98 */ ori    $gp, $gp, 0x0
 /* 2A9C */ nop
@@ -3003,7 +3017,7 @@ glabel Swoop_func_2A94
 /* 2B40 */ lw     $t9, GOT_text($gp)
 /* 2B44 */ lw     $a0, 0x28($sp)
 /* 2B48 */ lw     $a1, 0x24($sp)
-/* 2B4C */ addiu  $t9, $t9, %lo(Swoop_func_129C)
+/* 2B4C */ addiu  $t9, $t9, %lo(Swoop_flyAlongCurve)
 /* 2B50 */ or     $a2, $s0, $zero
 /* 2B54 */ jalr   $t9
 /* 2B58 */ or     $a3, $zero, $zero
@@ -3035,7 +3049,8 @@ glabel Swoop_func_2A94
 /* 2BBC */ jr     $ra
 /* 2BC0 */ nop
 
-glabel Swoop_func_2BC4
+# move state 4: life 0; animation 3, then state 5
+glabel Swoop_moveStateDie
 /* 2BC4 */ lui    $gp, 0x0
 /* 2BC8 */ ori    $gp, $gp, 0x0
 /* 2BCC */ nop
@@ -3079,7 +3094,7 @@ glabel Swoop_func_2BC4
 /* 2C60 */ lw     $t9, GOT_text($gp)
 /* 2C64 */ or     $a0, $s1, $zero
 /* 2C68 */ lw     $a1, 0x2C($sp)
-/* 2C6C */ addiu  $t9, $t9, %lo(Swoop_func_1BE0)
+/* 2C6C */ addiu  $t9, $t9, %lo(Swoop_drift)
 /* 2C70 */ or     $a2, $s0, $zero
 /* 2C74 */ jalr   $t9
 /* 2C78 */ or     $a3, $zero, $zero
@@ -3118,7 +3133,8 @@ glabel Swoop_func_2BC4
 /* 2CF4 */ jr     $ra
 /* 2CF8 */ addiu  $sp, $sp, 0x30
 
-glabel Swoop_func_2CFC
+# move state 5: drops the item, particles, message to all, fades out
+glabel Swoop_moveStateDead
 /* 2CFC */ lui    $gp, 0x0
 /* 2D00 */ ori    $gp, $gp, 0x0
 /* 2D04 */ nop
@@ -3188,7 +3204,7 @@ glabel Swoop_func_2CFC
 /* 2DFC */ lw     $t9, GOT_text($gp)
 /* 2E00 */ or     $a0, $s0, $zero
 /* 2E04 */ or     $a1, $s1, $zero
-/* 2E08 */ addiu  $t9, $t9, %lo(Swoop_func_1BE0)
+/* 2E08 */ addiu  $t9, $t9, %lo(Swoop_drift)
 /* 2E0C */ or     $a2, $s2, $zero
 /* 2E10 */ jalr   $t9
 /* 2E14 */ or     $a3, $zero, $zero

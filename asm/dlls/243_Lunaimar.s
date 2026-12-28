@@ -12,8 +12,8 @@ dll_export Lunaimar_print  # 3
 dll_export Lunaimar_free  # 4
 dll_export Lunaimar_getModelFlags  # 5
 dll_export Lunaimar_getStateSize  # 6
-dll_export Lunaimar_func_6D8  # 7
-dll_export Lunaimar_func_6EC  # 8
+dll_export Lunaimar_getMoveState  # 7
+dll_export Lunaimar_emptyExport8  # 8
 dll_header_end
 
 dll_got
@@ -43,35 +43,36 @@ got_import objSetAttack, 0x68
 got_import hitAddExtraObject, 0x6C
 got_import objDelete, 0x70
 dll_gp_relocs
-    .word Lunaimar_func_0
+    .word Lunaimar_initStates
     .word Lunaimar_ctor
     .word Lunaimar_setup
     .word Lunaimar_control
     .word Lunaimar_print
     .word Lunaimar_free
-    .word Lunaimar_func_700
-    .word Lunaimar_func_C44
-    .word Lunaimar_func_EEC
-    .word Lunaimar_func_11C0
-    .word Lunaimar_func_1484
-    .word Lunaimar_func_1614
-    .word Lunaimar_func_1780
-    .word Lunaimar_func_18F0
-    .word Lunaimar_func_19F8
-    .word Lunaimar_func_1B40
-    .word Lunaimar_func_1C48
-    .word Lunaimar_func_1D58
+    .word Lunaimar_handleHits
+    .word Lunaimar_updateActive
+    .word Lunaimar_updateHidden
+    .word Lunaimar_handleAnimEvents
+    .word Lunaimar_spit
+    .word Lunaimar_showShield
+    .word Lunaimar_stateAppear
+    .word Lunaimar_stateHide
+    .word Lunaimar_stateIdle
+    .word Lunaimar_stateAttack
+    .word Lunaimar_stateHurt
+    .word Lunaimar_stateDying
     .word Lunaimar_func_1F54
-    .word Lunaimar_func_2020
+    .word Lunaimar_logicDying
     .word Lunaimar_func_20EC
-    .word Lunaimar_func_2170
-    .word Lunaimar_func_21CC
+    .word Lunaimar_logicHide
+    .word Lunaimar_logicFight
 dll_data_relocs
 dll_got_end
 
 dll_text
 
-glabel Lunaimar_func_0
+# fills the tables of the six movement and six logic states
+glabel Lunaimar_initStates
 /* 0000 */ lui    $gp, 0x0
 /* 0004 */ ori    $gp, $gp, 0x0
 /* 0008 */ nop
@@ -82,8 +83,8 @@ glabel Lunaimar_func_0
 /* 001C */ lw     $t6, GOT_text($gp)
 /* 0020 */ lw     $t7, GOT_text($gp)
 /* 0024 */ lw     $t8, GOT_text($gp)
-/* 0028 */ addiu  $t6, $t6, %lo(Lunaimar_func_1780)
-/* 002C */ addiu  $t7, $t7, %lo(Lunaimar_func_18F0)
+/* 0028 */ addiu  $t6, $t6, %lo(Lunaimar_stateAppear)
+/* 002C */ addiu  $t7, $t7, %lo(Lunaimar_stateHide)
 /* 0030 */ sw     $t6, 0x0($v0)
 /* 0034 */ sw     $t7, 0x4($v0)
 /* 0038 */ lw     $t9, GOT_text($gp)
@@ -95,16 +96,16 @@ glabel Lunaimar_func_0
 /* 0050 */ lw     $t5, GOT_text($gp)
 /* 0054 */ lw     $t6, GOT_text($gp)
 /* 0058 */ lw     $t7, GOT_text($gp)
-/* 005C */ addiu  $t8, $t8, %lo(Lunaimar_func_19F8)
-/* 0060 */ addiu  $t9, $t9, %lo(Lunaimar_func_1B40)
-/* 0064 */ addiu  $t0, $t0, %lo(Lunaimar_func_1C48)
-/* 0068 */ addiu  $t1, $t1, %lo(Lunaimar_func_1D58)
+/* 005C */ addiu  $t8, $t8, %lo(Lunaimar_stateIdle)
+/* 0060 */ addiu  $t9, $t9, %lo(Lunaimar_stateAttack)
+/* 0064 */ addiu  $t0, $t0, %lo(Lunaimar_stateHurt)
+/* 0068 */ addiu  $t1, $t1, %lo(Lunaimar_stateDying)
 /* 006C */ addiu  $t2, $t2, %lo(Lunaimar_func_1F54)
 /* 0070 */ addiu  $t3, $t3, %lo(Lunaimar_func_1FE4)
-/* 0074 */ addiu  $t4, $t4, %lo(Lunaimar_func_2020)
+/* 0074 */ addiu  $t4, $t4, %lo(Lunaimar_logicDying)
 /* 0078 */ addiu  $t5, $t5, %lo(Lunaimar_func_20EC)
-/* 007C */ addiu  $t6, $t6, %lo(Lunaimar_func_2170)
-/* 0080 */ addiu  $t7, $t7, %lo(Lunaimar_func_21CC)
+/* 007C */ addiu  $t6, $t6, %lo(Lunaimar_logicHide)
+/* 0080 */ addiu  $t7, $t7, %lo(Lunaimar_logicFight)
 /* 0084 */ sw     $t8, 0x8($v0)
 /* 0088 */ sw     $t9, 0xC($v0)
 /* 008C */ sw     $t0, 0x10($v0)
@@ -127,7 +128,7 @@ glabel Lunaimar_ctor
 /* 00C8 */ sw     $gp, 0x18($sp)
 /* 00CC */ sw     $a0, 0x20($sp)
 /* 00D0 */ lw     $t9, GOT_text($gp)
-/* 00D4 */ addiu  $t9, $t9, %lo(Lunaimar_func_0)
+/* 00D4 */ addiu  $t9, $t9, %lo(Lunaimar_initStates)
 /* 00D8 */ jalr   $t9
 /* 00DC */ nop
 /* 00E0 */ lw     $gp, 0x18($sp)
@@ -333,7 +334,7 @@ glabel Lunaimar_control
 /* 03D4 */ lw     $t9, GOT_text($gp)
 /* 03D8 */ or     $a0, $s1, $zero
 /* 03DC */ or     $a1, $s0, $zero
-/* 03E0 */ addiu  $t9, $t9, %lo(Lunaimar_func_700)
+/* 03E0 */ addiu  $t9, $t9, %lo(Lunaimar_handleHits)
 /* 03E4 */ jalr   $t9
 /* 03E8 */ or     $a2, $s0, $zero
 /* 03EC */ lh     $t2, 0x3B6($s0)
@@ -343,7 +344,7 @@ glabel Lunaimar_control
 /* 03FC */ lw     $t9, GOT_text($gp)
 /* 0400 */ or     $a0, $s1, $zero
 /* 0404 */ or     $a1, $s0, $zero
-/* 0408 */ addiu  $t9, $t9, %lo(Lunaimar_func_EEC)
+/* 0408 */ addiu  $t9, $t9, %lo(Lunaimar_updateHidden)
 /* 040C */ jalr   $t9
 /* 0410 */ or     $a2, $s0, $zero
 /* 0414 */ b      .L438
@@ -352,7 +353,7 @@ glabel Lunaimar_control
 /* 041C */ lw     $t9, GOT_text($gp)
 /* 0420 */ or     $a0, $s1, $zero
 /* 0424 */ or     $a1, $s0, $zero
-/* 0428 */ addiu  $t9, $t9, %lo(Lunaimar_func_C44)
+/* 0428 */ addiu  $t9, $t9, %lo(Lunaimar_updateActive)
 /* 042C */ jalr   $t9
 /* 0430 */ or     $a2, $s0, $zero
 /* 0434 */ lw     $gp, 0x30($sp)
@@ -549,23 +550,26 @@ glabel Lunaimar_getStateSize
 /* 06D0 */ jr     $ra
 /* 06D4 */ nop
 
+# returns the number of the movement state
 # export 7
-glabel Lunaimar_func_6D8
+glabel Lunaimar_getMoveState
 /* 06D8 */ sw     $a1, 0x4($sp)
 /* 06DC */ lw     $v1, 0xB8($a0)
 /* 06E0 */ lh     $v0, 0x26C($v1)
 /* 06E4 */ jr     $ra
 /* 06E8 */ nop
 
+# does nothing
 # export 8
-glabel Lunaimar_func_6EC
+glabel Lunaimar_emptyExport8
 /* 06EC */ sw     $a0, 0x0($sp)
 /* 06F0 */ sw     $a1, 0x4($sp)
 /* 06F4 */ sw     $a2, 0x8($sp)
 /* 06F8 */ jr     $ra
 /* 06FC */ nop
 
-glabel Lunaimar_func_700
+# messages, damage by the side it was hit from, blood particles, fading of the shield object
+glabel Lunaimar_handleHits
 /* 0700 */ lui    $gp, 0x0
 /* 0704 */ ori    $gp, $gp, 0x0
 /* 0708 */ nop
@@ -827,7 +831,7 @@ glabel Lunaimar_func_700
 /* 0AF0 */ lw     $t9, GOT_text($gp)
 /* 0AF4 */ or     $a0, $s3, $zero
 /* 0AF8 */ or     $a1, $s5, $zero
-/* 0AFC */ addiu  $t9, $t9, %lo(Lunaimar_func_1614)
+/* 0AFC */ addiu  $t9, $t9, %lo(Lunaimar_showShield)
 /* 0B00 */ jalr   $t9
 /* 0B04 */ nop
 /* 0B08 */ lw     $gp, 0x48($sp)
@@ -918,7 +922,8 @@ glabel Lunaimar_func_700
 /* 0C3C */ jr     $ra
 /* 0C40 */ addiu  $sp, $sp, 0x90
 
-glabel Lunaimar_func_C44
+# while visible: picks player or sidekick as target, turns to it, runs the state machines
+glabel Lunaimar_updateActive
 /* 0C44 */ lui    $gp, 0x0
 /* 0C48 */ ori    $gp, $gp, 0x0
 /* 0C4C */ nop
@@ -1038,7 +1043,7 @@ glabel Lunaimar_func_C44
 /* 0DFC */ lw     $t9, GOT_text($gp)
 /* 0E00 */ or     $a0, $s0, $zero
 /* 0E04 */ or     $a1, $s2, $zero
-/* 0E08 */ addiu  $t9, $t9, %lo(Lunaimar_func_11C0)
+/* 0E08 */ addiu  $t9, $t9, %lo(Lunaimar_handleAnimEvents)
 /* 0E0C */ jalr   $t9
 /* 0E10 */ or     $a2, $s3, $zero
 /* 0E14 */ lw     $gp, 0x30($sp)
@@ -1096,7 +1101,8 @@ glabel Lunaimar_func_C44
 /* 0EE4 */ jr     $ra
 /* 0EE8 */ addiu  $sp, $sp, 0x58
 
-glabel Lunaimar_func_EEC
+# while hidden: random noises and particles; appears when it finds a target
+glabel Lunaimar_updateHidden
 /* 0EEC */ lui    $gp, 0x0
 /* 0EF0 */ ori    $gp, $gp, 0x0
 /* 0EF4 */ nop
@@ -1284,7 +1290,8 @@ glabel Lunaimar_func_EEC
 /* 11B8 */ jr     $ra
 /* 11BC */ addiu  $sp, $sp, 0x40
 
-glabel Lunaimar_func_11C0
+# animation events: sounds, particles, spitting
+glabel Lunaimar_handleAnimEvents
 /* 11C0 */ lui    $gp, 0x0
 /* 11C4 */ ori    $gp, $gp, 0x0
 /* 11C8 */ nop
@@ -1397,7 +1404,7 @@ glabel Lunaimar_func_11C0
 /* 1364 */ lw     $t9, GOT_text($gp)
 /* 1368 */ sw     $t0, 0x308($s3)
 /* 136C */ lw     $a1, 0x4C($sp)
-/* 1370 */ addiu  $t9, $t9, %lo(Lunaimar_func_1484)
+/* 1370 */ addiu  $t9, $t9, %lo(Lunaimar_spit)
 /* 1374 */ jalr   $t9
 /* 1378 */ or     $a0, $s2, $zero
 /* 137C */ lw     $gp, 0x38($sp)
@@ -1409,7 +1416,7 @@ glabel Lunaimar_func_11C0
 /* 1390 */ lw     $t9, GOT_text($gp)
 /* 1394 */ and    $t2, $s0, $at
 /* 1398 */ sw     $t2, 0x308($s3)
-/* 139C */ addiu  $t9, $t9, %lo(Lunaimar_func_1484)
+/* 139C */ addiu  $t9, $t9, %lo(Lunaimar_spit)
 /* 13A0 */ lw     $a1, 0x4C($sp)
 /* 13A4 */ jalr   $t9
 /* 13A8 */ or     $a0, $s2, $zero
@@ -1472,7 +1479,8 @@ glabel Lunaimar_func_11C0
 /* 147C */ jr     $ra
 /* 1480 */ addiu  $sp, $sp, 0x48
 
-glabel Lunaimar_func_1484
+# creates a LunaimarSpit that flies to the target
+glabel Lunaimar_spit
 /* 1484 */ lui    $gp, 0x0
 /* 1488 */ ori    $gp, $gp, 0x0
 /* 148C */ nop
@@ -1576,7 +1584,8 @@ glabel Lunaimar_func_1484
 /* 160C */ jr     $ra
 /* 1610 */ nop
 
-glabel Lunaimar_func_1614
+# hit from a guarded side: sound, particles, creates its LunaimarShield object at full opacity
+glabel Lunaimar_showShield
 /* 1614 */ lui    $gp, 0x0
 /* 1618 */ ori    $gp, $gp, 0x0
 /* 161C */ nop
@@ -1671,7 +1680,8 @@ glabel Lunaimar_func_1614
 /* 1778 */ jr     $ra
 /* 177C */ addiu  $sp, $sp, 0x38
 
-glabel Lunaimar_func_1780
+# state 0: animation 4, hits on, sets its bit; visible from then on
+glabel Lunaimar_stateAppear
 /* 1780 */ lui    $gp, 0x0
 /* 1784 */ ori    $gp, $gp, 0x0
 /* 1788 */ nop
@@ -1769,7 +1779,8 @@ glabel Lunaimar_func_1780
 /* 18E8 */ jr     $ra
 /* 18EC */ addiu  $sp, $sp, 0x30
 
-glabel Lunaimar_func_18F0
+# state 1: animation 5 with hits off, then clears target and bit and is hidden
+glabel Lunaimar_stateHide
 /* 18F0 */ lui    $gp, 0x0
 /* 18F4 */ ori    $gp, $gp, 0x0
 /* 18F8 */ nop
@@ -1840,7 +1851,8 @@ glabel Lunaimar_func_18F0
 /* 19F0 */ jr     $ra
 /* 19F4 */ nop
 
-glabel Lunaimar_func_19F8
+# state 2: one of five random animations with hits on, between attacks
+glabel Lunaimar_stateIdle
 /* 19F8 */ lui    $gp, 0x0
 /* 19FC */ ori    $gp, $gp, 0x0
 /* 1A00 */ nop
@@ -1926,7 +1938,8 @@ glabel Lunaimar_func_19F8
 /* 1B38 */ jr     $ra
 /* 1B3C */ nop
 
-glabel Lunaimar_func_1B40
+# state 3: attack animation 6 or 7
+glabel Lunaimar_stateAttack
 /* 1B40 */ lui    $gp, 0x0
 /* 1B44 */ ori    $gp, $gp, 0x0
 /* 1B48 */ nop
@@ -1995,7 +2008,8 @@ glabel Lunaimar_func_1B40
 /* 1C40 */ jr     $ra
 /* 1C44 */ addiu  $sp, $sp, 0x28
 
-glabel Lunaimar_func_1C48
+# state 4: animation 3 with two sounds
+glabel Lunaimar_stateHurt
 /* 1C48 */ lui    $gp, 0x0
 /* 1C4C */ ori    $gp, $gp, 0x0
 /* 1C50 */ nop
@@ -2067,7 +2081,8 @@ glabel Lunaimar_func_1C48
 /* 1D50 */ jr     $ra
 /* 1D54 */ nop
 
-glabel Lunaimar_func_1D58
+# state 5: animation 5 with death sounds; drops its item
+glabel Lunaimar_stateDying
 /* 1D58 */ lui    $gp, 0x0
 /* 1D5C */ ori    $gp, $gp, 0x0
 /* 1D60 */ nop
@@ -2258,7 +2273,8 @@ glabel Lunaimar_func_1FE4
 /* 2018 */ jr     $ra
 /* 201C */ nop
 
-glabel Lunaimar_func_2020
+# logic 2: starts state 5 with hits off; deletes itself afterwards if it has no placement
+glabel Lunaimar_logicDying
 /* 2020 */ lui    $gp, 0x0
 /* 2024 */ ori    $gp, $gp, 0x0
 /* 2028 */ nop
@@ -2351,7 +2367,8 @@ glabel Lunaimar_func_20EC
 /* 2168 */ jr     $ra
 /* 216C */ nop
 
-glabel Lunaimar_func_2170
+# logic 4: starts state 1
+glabel Lunaimar_logicHide
 /* 2170 */ lui    $gp, 0x0
 /* 2174 */ ori    $gp, $gp, 0x0
 /* 2178 */ nop
@@ -2377,7 +2394,8 @@ glabel Lunaimar_func_2170
 /* 21C4 */ jr     $ra
 /* 21C8 */ nop
 
-glabel Lunaimar_func_21CC
+# logic 5: back to hiding if the target is lost, else idle or, by a percentage of the placement, attack
+glabel Lunaimar_logicFight
 /* 21CC */ lui    $gp, 0x0
 /* 21D0 */ ori    $gp, $gp, 0x0
 /* 21D4 */ nop

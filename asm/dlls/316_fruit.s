@@ -12,9 +12,9 @@ dll_export fruit_print  # 3
 dll_export fruit_free  # 4
 dll_export fruit_getModelFlags  # 5
 dll_export fruit_getStateSize  # 6
-dll_export fruit_func_10D0  # 7
-dll_export fruit_func_193C  # 8
-dll_export fruit_func_10E0  # 9
+dll_export fruit_clearTree  # 7
+dll_export fruit_setPosition  # 8
+dll_export fruit_getState  # 9
 dll_header_end
 
 dll_got
@@ -47,23 +47,23 @@ got_import gDLL_partfx, 0x74
 dll_gp_relocs
     .word fruit_setup
     .word fruit_control
-    .word fruit_func_B4C
-    .word fruit_func_C94
-    .word fruit_func_DB0
-    .word fruit_func_E44
-    .word fruit_func_EB8
+    .word fruit_fallToWater
+    .word fruit_fallToGround
+    .word fruit_landFirst
+    .word fruit_landAgain
+    .word fruit_solveFallTime
     .word fruit_print
     .word fruit_free
-    .word fruit_func_10F0
-    .word fruit_func_1244
-    .word fruit_func_12D4
-    .word fruit_func_151C
-    .word fruit_func_157C
-    .word fruit_func_16A0
-    .word fruit_func_1740
-    .word fruit_func_18C8
-    .word fruit_func_1A0C
-    .word fruit_func_1A84
+    .word fruit_checkPickUp
+    .word fruit_collect
+    .word fruit_startFall
+    .word fruit_growBud
+    .word fruit_grow
+    .word fruit_setRipe
+    .word fruit_updateShadow
+    .word fruit_remove
+    .word fruit_knockOffBud
+    .word fruit_dropPetals
 dll_data_relocs
 dll_got_end
 
@@ -267,7 +267,7 @@ glabel fruit_setup
 /* 02CC */ lw     $t9, GOT_text($gp)
 /* 02D0 */ or     $a0, $s1, $zero
 /* 02D4 */ sw     $a2, 0x44($sp)
-/* 02D8 */ addiu  $t9, $t9, %lo(fruit_func_1568)
+/* 02D8 */ addiu  $t9, $t9, %lo(fruit_setFullSize)
 /* 02DC */ jalr   $t9
 /* 02E0 */ nop
 /* 02E4 */ lw     $gp, 0x28($sp)
@@ -288,7 +288,7 @@ glabel fruit_setup
 /* 0318 */ lw     $t9, GOT_text($gp)
 /* 031C */ or     $a0, $s1, $zero
 /* 0320 */ sw     $a2, 0x44($sp)
-/* 0324 */ addiu  $t9, $t9, %lo(fruit_func_16A0)
+/* 0324 */ addiu  $t9, $t9, %lo(fruit_setRipe)
 /* 0328 */ jalr   $t9
 /* 032C */ nop
 /* 0330 */ lw     $gp, 0x28($sp)
@@ -391,7 +391,7 @@ glabel fruit_control
 /* 0494 */ or     $a1, $v0, $zero
 /* 0498 */ lw     $t9, GOT_text($gp)
 /* 049C */ or     $a2, $s0, $zero
-/* 04A0 */ addiu  $t9, $t9, %lo(fruit_func_1244)
+/* 04A0 */ addiu  $t9, $t9, %lo(fruit_collect)
 /* 04A4 */ jalr   $t9
 /* 04A8 */ nop
 /* 04AC */ lbu    $t9, 0x56($s0)
@@ -419,7 +419,7 @@ glabel fruit_control
 /* 04F8 */ lw     $t4, 0x50($sp)
 /* 04FC */ lw     $t9, GOT_text($gp)
 /* 0500 */ or     $a0, $s1, $zero
-/* 0504 */ addiu  $t9, $t9, %lo(fruit_func_18C8)
+/* 0504 */ addiu  $t9, $t9, %lo(fruit_remove)
 /* 0508 */ jalr   $t9
 /* 050C */ nop
 /* 0510 */ b      .LB38
@@ -432,7 +432,7 @@ glabel fruit_control
 /* 0528 */ lw     $t9, GOT_text($gp)
 /* 052C */ or     $a0, $s1, $zero
 /* 0530 */ lw     $a1, 0x64($s1)
-/* 0534 */ addiu  $t9, $t9, %lo(fruit_func_1740)
+/* 0534 */ addiu  $t9, $t9, %lo(fruit_updateShadow)
 /* 0538 */ jalr   $t9
 /* 053C */ or     $a2, $s0, $zero
 /* 0540 */ lw     $gp, 0x20($sp)
@@ -483,7 +483,7 @@ glabel fruit_control
 .L5EC:
 /* 05EC */ lw     $t9, GOT_text($gp)
 /* 05F0 */ or     $a0, $s1, $zero
-/* 05F4 */ addiu  $t9, $t9, %lo(fruit_func_1A0C)
+/* 05F4 */ addiu  $t9, $t9, %lo(fruit_knockOffBud)
 /* 05F8 */ jalr   $t9
 /* 05FC */ nop
 /* 0600 */ b      .LB38
@@ -498,7 +498,7 @@ glabel fruit_control
 /* 061C */ nop
 /* 0620 */ lw     $t9, GOT_text($gp)
 /* 0624 */ or     $a0, $s1, $zero
-/* 0628 */ addiu  $t9, $t9, %lo(fruit_func_1568)
+/* 0628 */ addiu  $t9, $t9, %lo(fruit_setFullSize)
 /* 062C */ jalr   $t9
 /* 0630 */ nop
 /* 0634 */ lw     $gp, 0x20($sp)
@@ -508,7 +508,7 @@ glabel fruit_control
 .L644:
 /* 0644 */ lw     $t9, GOT_text($gp)
 /* 0648 */ or     $a0, $s1, $zero
-/* 064C */ addiu  $t9, $t9, %lo(fruit_func_151C)
+/* 064C */ addiu  $t9, $t9, %lo(fruit_growBud)
 /* 0650 */ jalr   $t9
 /* 0654 */ nop
 /* 0658 */ b      .LB38
@@ -535,7 +535,7 @@ glabel fruit_control
 .L6A8:
 /* 06A8 */ lw     $t9, GOT_text($gp)
 /* 06AC */ or     $a0, $s1, $zero
-/* 06B0 */ addiu  $t9, $t9, %lo(fruit_func_1A0C)
+/* 06B0 */ addiu  $t9, $t9, %lo(fruit_knockOffBud)
 /* 06B4 */ jalr   $t9
 /* 06B8 */ nop
 /* 06BC */ b      .LB38
@@ -550,7 +550,7 @@ glabel fruit_control
 /* 06D8 */ nop
 /* 06DC */ lw     $t9, GOT_text($gp)
 /* 06E0 */ or     $a0, $s1, $zero
-/* 06E4 */ addiu  $t9, $t9, %lo(fruit_func_1A84)
+/* 06E4 */ addiu  $t9, $t9, %lo(fruit_dropPetals)
 /* 06E8 */ jalr   $t9
 /* 06EC */ nop
 /* 06F0 */ lw     $gp, 0x20($sp)
@@ -596,7 +596,7 @@ glabel fruit_control
 /* 0784 */ nop
 /* 0788 */ lw     $t9, GOT_text($gp)
 /* 078C */ or     $a0, $s1, $zero
-/* 0790 */ addiu  $t9, $t9, %lo(fruit_func_16A0)
+/* 0790 */ addiu  $t9, $t9, %lo(fruit_setRipe)
 /* 0794 */ jalr   $t9
 /* 0798 */ nop
 /* 079C */ lw     $gp, 0x20($sp)
@@ -606,7 +606,7 @@ glabel fruit_control
 .L7AC:
 /* 07AC */ lw     $t9, GOT_text($gp)
 /* 07B0 */ or     $a0, $s1, $zero
-/* 07B4 */ addiu  $t9, $t9, %lo(fruit_func_157C)
+/* 07B4 */ addiu  $t9, $t9, %lo(fruit_grow)
 /* 07B8 */ jalr   $t9
 /* 07BC */ nop
 /* 07C0 */ lw     $gp, 0x20($sp)
@@ -633,7 +633,7 @@ glabel fruit_control
 /* 080C */ lw     $t9, GOT_text($gp)
 /* 0810 */ or     $a0, $s1, $zero
 /* 0814 */ addiu  $a1, $zero, 0x1
-/* 0818 */ addiu  $t9, $t9, %lo(fruit_func_12D4)
+/* 0818 */ addiu  $t9, $t9, %lo(fruit_startFall)
 /* 081C */ jalr   $t9
 /* 0820 */ nop
 /* 0824 */ b      .LB38
@@ -649,7 +649,7 @@ glabel fruit_control
 /* 0848 */ lw     $t9, GOT_text($gp)
 /* 084C */ or     $a0, $s1, $zero
 /* 0850 */ or     $a1, $zero, $zero
-/* 0854 */ addiu  $t9, $t9, %lo(fruit_func_12D4)
+/* 0854 */ addiu  $t9, $t9, %lo(fruit_startFall)
 /* 0858 */ jalr   $t9
 /* 085C */ nop
 /* 0860 */ b      .LB38
@@ -676,7 +676,7 @@ glabel fruit_control
 /* 08AC */ lw     $t9, GOT_text($gp)
 /* 08B0 */ or     $a0, $s1, $zero
 /* 08B4 */ addiu  $a1, $zero, 0x2
-/* 08B8 */ addiu  $t9, $t9, %lo(fruit_func_12D4)
+/* 08B8 */ addiu  $t9, $t9, %lo(fruit_startFall)
 /* 08BC */ jalr   $t9
 /* 08C0 */ nop
 /* 08C4 */ b      .LB38
@@ -716,7 +716,7 @@ glabel fruit_control
 /* 0940 */ lw     $t9, GOT_text($gp)
 /* 0944 */ mfc1   $a2, $f2
 /* 0948 */ or     $a0, $s1, $zero
-/* 094C */ addiu  $t9, $t9, %lo(fruit_func_B4C)
+/* 094C */ addiu  $t9, $t9, %lo(fruit_fallToWater)
 /* 0950 */ jalr   $t9
 /* 0954 */ sw     $v1, 0x38($sp)
 /* 0958 */ lw     $gp, 0x20($sp)
@@ -727,7 +727,7 @@ glabel fruit_control
 /* 0968 */ lw     $t9, GOT_text($gp)
 /* 096C */ mfc1   $a2, $f2
 /* 0970 */ or     $a1, $s0, $zero
-/* 0974 */ addiu  $t9, $t9, %lo(fruit_func_C94)
+/* 0974 */ addiu  $t9, $t9, %lo(fruit_fallToGround)
 /* 0978 */ jalr   $t9
 /* 097C */ sw     $v1, 0x38($sp)
 /* 0980 */ lw     $gp, 0x20($sp)
@@ -794,7 +794,7 @@ glabel fruit_control
 /* 0A64 */ or     $a0, $s1, $zero
 /* 0A68 */ mul.s  $f8, $f18, $f4
 /* 0A6C */ lw     $t9, GOT_text($gp)
-/* 0A70 */ addiu  $t9, $t9, %lo(fruit_func_10F0)
+/* 0A70 */ addiu  $t9, $t9, %lo(fruit_checkPickUp)
 /* 0A74 */ trunc.w.s $f6, $f8
 /* 0A78 */ mfc1   $t8, $f6
 /* 0A7C */ jalr   $t9
@@ -812,7 +812,7 @@ glabel fruit_control
 /* 0AA8 */ lw     $ra, 0x24($sp)
 /* 0AAC */ lw     $t9, GOT_text($gp)
 /* 0AB0 */ or     $a0, $s1, $zero
-/* 0AB4 */ addiu  $t9, $t9, %lo(fruit_func_18C8)
+/* 0AB4 */ addiu  $t9, $t9, %lo(fruit_remove)
 /* 0AB8 */ jalr   $t9
 /* 0ABC */ nop
 /* 0AC0 */ b      .LB38
@@ -827,7 +827,7 @@ glabel fruit_control
 /* 0AE0 */ mtc1   $at, $f10
 /* 0AE4 */ lw     $t9, GOT_text($gp)
 /* 0AE8 */ or     $a0, $s1, $zero
-/* 0AEC */ addiu  $t9, $t9, %lo(fruit_func_18C8)
+/* 0AEC */ addiu  $t9, $t9, %lo(fruit_remove)
 /* 0AF0 */ jalr   $t9
 /* 0AF4 */ nop
 /* 0AF8 */ b      .LB38
@@ -837,7 +837,7 @@ glabel fruit_control
 /* 0B04 */ lw     $t9, GOT_text($gp)
 /* 0B08 */ addiu  $t2, $zero, 0xFF
 /* 0B0C */ mul.s  $f18, $f0, $f10
-/* 0B10 */ addiu  $t9, $t9, %lo(fruit_func_10F0)
+/* 0B10 */ addiu  $t9, $t9, %lo(fruit_checkPickUp)
 /* 0B14 */ or     $a0, $s1, $zero
 /* 0B18 */ div.s  $f4, $f18, $f2
 /* 0B1C */ trunc.w.s $f8, $f4
@@ -855,7 +855,8 @@ glabel fruit_control
 /* 0B44 */ jr     $ra
 /* 0B48 */ addiu  $sp, $sp, 0x58
 
-glabel fruit_func_B4C
+# falls until the water, splashes, then bobs up and down
+glabel fruit_fallToWater
 /* 0B4C */ lui    $gp, 0x0
 /* 0B50 */ ori    $gp, $gp, 0x0
 /* 0B54 */ nop
@@ -881,7 +882,7 @@ glabel fruit_func_B4C
 /* 0BA4 */ lw     $t9, GOT_text($gp)
 /* 0BA8 */ sw     $a0, 0x20($sp)
 /* 0BAC */ sw     $a1, 0x24($sp)
-/* 0BB0 */ addiu  $t9, $t9, %lo(fruit_func_DB0)
+/* 0BB0 */ addiu  $t9, $t9, %lo(fruit_landFirst)
 /* 0BB4 */ jalr   $t9
 /* 0BB8 */ nop
 /* 0BBC */ lw     $a1, 0x24($sp)
@@ -922,7 +923,7 @@ glabel fruit_func_B4C
 /* 0C40 */ swc1   $f12, 0x10($a0)
 /* 0C44 */ lw     $t9, GOT_text($gp)
 /* 0C48 */ sw     $a1, 0x24($sp)
-/* 0C4C */ addiu  $t9, $t9, %lo(fruit_func_E44)
+/* 0C4C */ addiu  $t9, $t9, %lo(fruit_landAgain)
 /* 0C50 */ jalr   $t9
 /* 0C54 */ nop
 /* 0C58 */ lw     $gp, 0x18($sp)
@@ -942,7 +943,8 @@ glabel fruit_func_B4C
 /* 0C8C */ jr     $ra
 /* 0C90 */ nop
 
-glabel fruit_func_C94
+# falls to the ground, bounces with two thirds of the speed, comes to rest
+glabel fruit_fallToGround
 /* 0C94 */ lui    $gp, 0x0
 /* 0C98 */ ori    $gp, $gp, 0x0
 /* 0C9C */ nop
@@ -973,7 +975,7 @@ glabel fruit_func_C94
 /* 0D00 */ nop
 /* 0D04 */ lw     $t9, GOT_text($gp)
 /* 0D08 */ sw     $a1, 0x24($sp)
-/* 0D0C */ addiu  $t9, $t9, %lo(fruit_func_DB0)
+/* 0D0C */ addiu  $t9, $t9, %lo(fruit_landFirst)
 /* 0D10 */ jalr   $t9
 /* 0D14 */ nop
 /* 0D18 */ lw     $a1, 0x24($sp)
@@ -998,7 +1000,7 @@ glabel fruit_func_C94
 .LD60:
 /* 0D60 */ lw     $t9, GOT_text($gp)
 /* 0D64 */ sw     $a1, 0x24($sp)
-/* 0D68 */ addiu  $t9, $t9, %lo(fruit_func_E44)
+/* 0D68 */ addiu  $t9, $t9, %lo(fruit_landAgain)
 /* 0D6C */ jalr   $t9
 /* 0D70 */ nop
 /* 0D74 */ lw     $gp, 0x18($sp)
@@ -1019,7 +1021,8 @@ glabel fruit_func_C94
 /* 0DA8 */ jr     $ra
 /* 0DAC */ nop
 
-glabel fruit_func_DB0
+# first contact: new start height and angles for the next arc
+glabel fruit_landFirst
 /* 0DB0 */ lui    $gp, 0x0
 /* 0DB4 */ ori    $gp, $gp, 0x0
 /* 0DB8 */ nop
@@ -1030,7 +1033,7 @@ glabel fruit_func_DB0
 /* 0DCC */ lwc1   $f12, 0x30($a1)
 /* 0DD0 */ lwc1   $f14, 0x44($a1)
 /* 0DD4 */ lw     $a2, 0x40($a1)
-/* 0DD8 */ addiu  $t9, $t9, %lo(fruit_func_EB8)
+/* 0DD8 */ addiu  $t9, $t9, %lo(fruit_solveFallTime)
 /* 0DDC */ sw     $a1, 0x24($sp)
 /* 0DE0 */ jalr   $t9
 /* 0DE4 */ sw     $a0, 0x20($sp)
@@ -1058,7 +1061,8 @@ glabel fruit_func_DB0
 /* 0E3C */ jr     $ra
 /* 0E40 */ addiu  $sp, $sp, 0x20
 
-glabel fruit_func_E44
+# later contact: new start of the arc
+glabel fruit_landAgain
 /* 0E44 */ lui    $gp, 0x0
 /* 0E48 */ ori    $gp, $gp, 0x0
 /* 0E4C */ nop
@@ -1072,7 +1076,7 @@ glabel fruit_func_E44
 /* 0E6C */ lwc1   $f12, 0x30($a1)
 /* 0E70 */ add.s  $f8, $f4, $f6
 /* 0E74 */ lwc1   $f14, 0x44($a1)
-/* 0E78 */ addiu  $t9, $t9, %lo(fruit_func_EB8)
+/* 0E78 */ addiu  $t9, $t9, %lo(fruit_solveFallTime)
 /* 0E7C */ sw     $a1, 0x24($sp)
 /* 0E80 */ mfc1   $a2, $f8
 /* 0E84 */ jalr   $t9
@@ -1089,7 +1093,8 @@ glabel fruit_func_E44
 /* 0EB0 */ jr     $ra
 /* 0EB4 */ addiu  $sp, $sp, 0x20
 
-glabel fruit_func_EB8
+# root of the quadratic: time at which a drop is reached
+glabel fruit_solveFallTime
 /* 0EB8 */ lui    $gp, 0x0
 /* 0EBC */ ori    $gp, $gp, 0x0
 /* 0EC0 */ nop
@@ -1246,21 +1251,24 @@ glabel fruit_getStateSize
 /* 10C8 */ jr     $ra
 /* 10CC */ nop
 
+# forgets the tree it hangs on
 # export 7
-glabel fruit_func_10D0
+glabel fruit_clearTree
 /* 10D0 */ lw     $v0, 0xB8($a0)
 /* 10D4 */ sw     $zero, 0x0($v0)
 /* 10D8 */ jr     $ra
 /* 10DC */ nop
 
+# returns the state 0 to 6
 # export 9
-glabel fruit_func_10E0
+glabel fruit_getState
 /* 10E0 */ lw     $v1, 0xB8($a0)
 /* 10E4 */ lbu    $v0, 0x3A($v1)
 /* 10E8 */ jr     $ra
 /* 10EC */ nop
 
-glabel fruit_func_10F0
+# player within 15 (30 with height): collects it, the first time with a message
+glabel fruit_checkPickUp
 /* 10F0 */ lui    $gp, 0x0
 /* 10F4 */ ori    $gp, $gp, 0x0
 /* 10F8 */ nop
@@ -1339,7 +1347,7 @@ glabel fruit_func_10F0
 /* 1218 */ lw     $t9, GOT_text($gp)
 /* 121C */ lw     $a0, 0x30($sp)
 /* 1220 */ lw     $a1, 0x28($sp)
-/* 1224 */ addiu  $t9, $t9, %lo(fruit_func_1244)
+/* 1224 */ addiu  $t9, $t9, %lo(fruit_collect)
 /* 1228 */ jalr   $t9
 /* 122C */ lw     $a2, 0x2C($sp)
 /* 1230 */ lw     $gp, 0x18($sp)
@@ -1350,7 +1358,8 @@ glabel fruit_func_10F0
 /* 123C */ jr     $ra
 /* 1240 */ nop
 
-glabel fruit_func_1244
+# gives the food kind to the player's food bag and removes the fruit
+glabel fruit_collect
 /* 1244 */ lui    $gp, 0x0
 /* 1248 */ ori    $gp, $gp, 0x0
 /* 124C */ nop
@@ -1379,7 +1388,7 @@ glabel fruit_func_1244
 /* 12A8 */ lw     $gp, 0x18($sp)
 /* 12AC */ lw     $a0, 0x20($sp)
 /* 12B0 */ lw     $t9, GOT_text($gp)
-/* 12B4 */ addiu  $t9, $t9, %lo(fruit_func_18C8)
+/* 12B4 */ addiu  $t9, $t9, %lo(fruit_remove)
 /* 12B8 */ jalr   $t9
 /* 12BC */ nop
 /* 12C0 */ lw     $gp, 0x18($sp)
@@ -1388,7 +1397,8 @@ glabel fruit_func_1244
 /* 12CC */ jr     $ra
 /* 12D0 */ nop
 
-glabel fruit_func_12D4
+# state 4: food kind by ripeness, leaves the tree, finds the ground, rustling sound
+glabel fruit_startFall
 /* 12D4 */ lui    $gp, 0x0
 /* 12D8 */ ori    $gp, $gp, 0x0
 /* 12DC */ nop
@@ -1401,7 +1411,7 @@ glabel fruit_func_12D4
 /* 12F8 */ lw     $t9, GOT_text($gp)
 /* 12FC */ lw     $t6, 0x4C($s1)
 /* 1300 */ lw     $s0, 0xB8($s1)
-/* 1304 */ addiu  $t9, $t9, %lo(fruit_func_1980)
+/* 1304 */ addiu  $t9, $t9, %lo(fruit_getFoodKind)
 /* 1308 */ or     $a0, $s1, $zero
 /* 130C */ jalr   $t9
 /* 1310 */ sw     $t6, 0x38($sp)
@@ -1460,7 +1470,7 @@ glabel fruit_func_12D4
 /* 13E0 */ lw     $gp, 0x30($sp)
 /* 13E4 */ lw     $t9, GOT_text($gp)
 /* 13E8 */ or     $a0, $s1, $zero
-/* 13EC */ addiu  $t9, $t9, %lo(fruit_func_18C8)
+/* 13EC */ addiu  $t9, $t9, %lo(fruit_remove)
 /* 13F0 */ jalr   $t9
 /* 13F4 */ nop
 /* 13F8 */ b      .L1508
@@ -1507,7 +1517,7 @@ glabel fruit_func_12D4
 /* 1488 */ lwc1   $f18, 0x10($s1)
 /* 148C */ lw     $t9, GOT_text($gp)
 /* 1490 */ or     $a0, $s1, $zero
-/* 1494 */ addiu  $t9, $t9, %lo(fruit_func_18C8)
+/* 1494 */ addiu  $t9, $t9, %lo(fruit_remove)
 /* 1498 */ jalr   $t9
 /* 149C */ nop
 /* 14A0 */ b      .L1508
@@ -1544,7 +1554,8 @@ glabel fruit_func_12D4
 /* 1514 */ jr     $ra
 /* 1518 */ addiu  $sp, $sp, 0x40
 
-glabel fruit_func_151C
+# scale by its age while it is a bud
+glabel fruit_growBud
 /* 151C */ lui    $gp, 0x0
 /* 1520 */ ori    $gp, $gp, 0x0
 /* 1524 */ nop
@@ -1565,14 +1576,16 @@ glabel fruit_func_151C
 /* 1560 */ jr     $ra
 /* 1564 */ nop
 
-glabel fruit_func_1568
+# scale of the definition
+glabel fruit_setFullSize
 /* 1568 */ lw     $t6, 0x50($a0)
 /* 156C */ lwc1   $f4, 0x4($t6)
 /* 1570 */ swc1   $f4, 0x8($a0)
 /* 1574 */ jr     $ra
 /* 1578 */ nop
 
-glabel fruit_func_157C
+# size and colour of the growing fruit by its age
+glabel fruit_grow
 /* 157C */ lui    $gp, 0x0
 /* 1580 */ ori    $gp, $gp, 0x0
 /* 1584 */ nop
@@ -1647,7 +1660,8 @@ glabel fruit_func_157C
 /* 1698 */ jr     $ra
 /* 169C */ nop
 
-glabel fruit_func_16A0
+# full size and ripe texture
+glabel fruit_setRipe
 /* 16A0 */ lui    $gp, 0x0
 /* 16A4 */ ori    $gp, $gp, 0x0
 /* 16A8 */ nop
@@ -1689,7 +1703,8 @@ glabel fruit_func_16A0
 /* 1738 */ jr     $ra
 /* 173C */ nop
 
-glabel fruit_func_1740
+# strength of the shadow by height above ground and state
+glabel fruit_updateShadow
 /* 1740 */ lui    $gp, 0x0
 /* 1744 */ ori    $gp, $gp, 0x0
 /* 1748 */ nop
@@ -1799,7 +1814,8 @@ glabel fruit_func_1740
 /* 18C0 */ jr     $ra
 /* 18C4 */ nop
 
-glabel fruit_func_18C8
+# deletes it if created by code, else hides it without hits
+glabel fruit_remove
 /* 18C8 */ lui    $gp, 0x0
 /* 18CC */ ori    $gp, $gp, 0x0
 /* 18D0 */ nop
@@ -1832,8 +1848,9 @@ glabel fruit_func_18C8
 /* 1934 */ jr     $ra
 /* 1938 */ nop
 
+# moves it as long as it hangs on the tree
 # export 8
-glabel fruit_func_193C
+glabel fruit_setPosition
 /* 193C */ lw     $v0, 0xB8($a0)
 /* 1940 */ addiu  $at, $zero, 0x4
 /* 1944 */ lbu    $v1, 0x3A($v0)
@@ -1853,7 +1870,8 @@ glabel fruit_func_193C
 /* 1978 */ jr     $ra
 /* 197C */ nop
 
-glabel fruit_func_1980
+# food bit for unripe, ripe or old; other bits for object 0x210
+glabel fruit_getFoodKind
 /* 1980 */ lh     $t6, 0x46($a0)
 /* 1984 */ addiu  $at, $zero, 0x210
 /* 1988 */ bne    $t6, $at, .L19C8
@@ -1898,7 +1916,8 @@ glabel fruit_func_1980
 /* 1A04 */ jr     $ra
 /* 1A08 */ nop
 
-glabel fruit_func_1A0C
+# state 5: hit as bud or blossom; bursts and is gone
+glabel fruit_knockOffBud
 /* 1A0C */ lui    $gp, 0x0
 /* 1A10 */ ori    $gp, $gp, 0x0
 /* 1A14 */ nop
@@ -1908,7 +1927,7 @@ glabel fruit_func_1A0C
 /* 1A24 */ lw     $t9, GOT_text($gp)
 /* 1A28 */ lw     $v0, 0xB8($a0)
 /* 1A2C */ sw     $a0, 0x28($sp)
-/* 1A30 */ addiu  $t9, $t9, %lo(fruit_func_1A84)
+/* 1A30 */ addiu  $t9, $t9, %lo(fruit_dropPetals)
 /* 1A34 */ jalr   $t9
 /* 1A38 */ sw     $v0, 0x24($sp)
 /* 1A3C */ lw     $gp, 0x18($sp)
@@ -1930,7 +1949,8 @@ glabel fruit_func_1A0C
 /* 1A7C */ jr     $ra
 /* 1A80 */ addiu  $sp, $sp, 0x28
 
-glabel fruit_func_1A84
+# eight particles 0x55A
+glabel fruit_dropPetals
 /* 1A84 */ lui    $gp, 0x0
 /* 1A88 */ ori    $gp, $gp, 0x0
 /* 1A8C */ nop

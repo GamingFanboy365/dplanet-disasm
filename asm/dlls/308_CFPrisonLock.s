@@ -30,7 +30,7 @@ dll_gp_relocs
     .word CFPrisonLock_update
     .word CFPrisonLock_print
     .word CFPrisonLock_free
-    .word CFPrisonLock_func_4C8
+    .word CFPrisonLock_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -64,7 +64,7 @@ glabel CFPrisonLock_setup
 /* 004C */ sll    $t7, $t6, 8
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ lbu    $t8, 0x19($a3)
-/* 0058 */ addiu  $t2, $t2, %lo(CFPrisonLock_func_4C8)
+/* 0058 */ addiu  $t2, $t2, %lo(CFPrisonLock_seqCallback)
 /* 005C */ sll    $t9, $t8, 8
 /* 0060 */ sh     $t9, 0x2($a2)
 /* 0064 */ lbu    $t0, 0x1A($a3)
@@ -388,7 +388,8 @@ glabel CFPrisonLock_getStateSize
 /* 04C0 */ jr     $ra
 /* 04C4 */ nop
 
-glabel CFPrisonLock_func_4C8
+# command 1 sets its bit, command 2 jumps to a frame of the sequence
+glabel CFPrisonLock_seqCallback
 /* 04C8 */ lui    $gp, 0x0
 /* 04CC */ ori    $gp, $gp, 0x0
 /* 04D0 */ nop

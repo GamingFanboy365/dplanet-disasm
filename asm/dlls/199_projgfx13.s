@@ -5,7 +5,7 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx13_ctor
 dll_dtor   projgfx13_dtor
-dll_export projgfx13_func_18  # 0
+dll_export projgfx13_createCageLightning  # 0
 dll_header_end
 
 dll_got
@@ -13,7 +13,7 @@ got_import mathRnd, 0x10
 got_import gDLL_projgfx, 0x14
 got_import gDLL_newclouds, 0x18
 dll_gp_relocs
-    .word projgfx13_func_18
+    .word projgfx13_createCageLightning
 dll_data_relocs
 dll_got_end
 
@@ -29,8 +29,9 @@ glabel projgfx13_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# bolt from 325 units above to the object, random start, flash of the sky; used by SB_KyteCage
 # export 0
-glabel projgfx13_func_18
+glabel projgfx13_createCageLightning
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

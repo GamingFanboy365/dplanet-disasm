@@ -33,7 +33,7 @@ dll_gp_relocs
     .word PortalSpellDoor_control
     .word PortalSpellDoor_print
     .word PortalSpellDoor_free
-    .word PortalSpellDoor_func_4D4
+    .word PortalSpellDoor_createAnim
 dll_data_relocs
 dll_got_end
 
@@ -264,7 +264,7 @@ glabel PortalSpellDoor_control
 /* 032C */ lw     $t9, GOT_text($gp)
 /* 0330 */ or     $a0, $s1, $zero
 /* 0334 */ mul.s  $f8, $f4, $f6
-/* 0338 */ addiu  $t9, $t9, %lo(PortalSpellDoor_func_4D4)
+/* 0338 */ addiu  $t9, $t9, %lo(PortalSpellDoor_createAnim)
 /* 033C */ jalr   $t9
 /* 0340 */ swc1   $f8, 0x4($v0)
 /* 0344 */ lw     $gp, 0x20($sp)
@@ -387,7 +387,8 @@ glabel PortalSpellDoor_getStateSize
 /* 04CC */ jr     $ra
 /* 04D0 */ nop
 
-glabel PortalSpellDoor_func_4D4
+# creates the PortalDoorAnim object (0x479) at the door
+glabel PortalSpellDoor_createAnim
 /* 04D4 */ lui    $gp, 0x0
 /* 04D8 */ ori    $gp, $gp, 0x0
 /* 04DC */ nop

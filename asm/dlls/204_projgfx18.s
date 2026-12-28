@@ -5,14 +5,14 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx18_ctor
 dll_dtor   projgfx18_dtor
-dll_export projgfx18_func_18  # 0
+dll_export projgfx18_createRoomBolt  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx18_func_18
+    .word projgfx18_createRoomBolt
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx18_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# type 0 from a fixed place in the world, types 1-4 from the four corners to the object; used by WMinroom
 # export 0
-glabel projgfx18_func_18
+glabel projgfx18_createRoomBolt
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

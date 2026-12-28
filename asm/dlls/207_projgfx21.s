@@ -5,13 +5,13 @@
 dll_header 1, 1, 0
 dll_ctor   projgfx21_ctor
 dll_dtor   projgfx21_dtor
-dll_export projgfx21_func_18  # 0
+dll_export projgfx21_createShortBeam  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_projgfx, 0x10
 dll_gp_relocs
-    .word projgfx21_func_18
+    .word projgfx21_createShortBeam
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel projgfx21_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# straight ribbon from 130 units on x back to the object
 # export 0
-glabel projgfx21_func_18
+glabel projgfx21_createShortBeam
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

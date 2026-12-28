@@ -85,7 +85,7 @@ glabel dll335_setup
 /* 007C */ addiu  $t2, $zero, 0x96
 /* 0080 */ swc1   $f4, 0xC($v0)
 /* 0084 */ lbu    $t8, 0x18($a1)
-/* 0088 */ addiu  $t3, $t3, %lo(dll335_func_B48)
+/* 0088 */ addiu  $t3, $t3, %lo(dll335_emptySeqCallback)
 /* 008C */ sw     $zero, 0xDC($a0)
 /* 0090 */ sll    $t9, $t8, 8
 /* 0094 */ mtc1   $t9, $f6
@@ -827,7 +827,8 @@ glabel dll335_getStateSize
 /* 0B40 */ jr     $ra
 /* 0B44 */ nop
 
-glabel dll335_func_B48
+# sequence callback that does nothing
+glabel dll335_emptySeqCallback
 /* 0B48 */ sw     $a0, 0x0($sp)
 /* 0B4C */ sw     $a1, 0x4($sp)
 /* 0B50 */ sw     $a2, 0x8($sp)

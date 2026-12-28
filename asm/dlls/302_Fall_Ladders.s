@@ -25,7 +25,7 @@ dll_gp_relocs
     .word Fall_Ladders_setup
     .word Fall_Ladders_control
     .word Fall_Ladders_free
-    .word Fall_Ladders_func_344
+    .word Fall_Ladders_checkBits
 dll_data_relocs
 dll_got_end
 
@@ -58,7 +58,7 @@ glabel Fall_Ladders_setup
 /* 0048 */ sll    $t7, $t6, 8
 /* 004C */ sh     $t7, 0x0($a0)
 /* 0050 */ lh     $t8, 0x20($a2)
-/* 0054 */ addiu  $t3, $t3, %lo(Fall_Ladders_func_42C)
+/* 0054 */ addiu  $t3, $t3, %lo(Fall_Ladders_emptySeqCallback)
 /* 0058 */ sh     $t8, 0x6($v0)
 /* 005C */ lh     $t9, 0x1E($a2)
 /* 0060 */ sh     $t9, 0x4($v0)
@@ -104,7 +104,7 @@ glabel Fall_Ladders_control
 /* 00F4 */ lw     $v1, 0xB8($s0)
 /* 00F8 */ lw     $t9, GOT_text($gp)
 /* 00FC */ or     $a0, $s0, $zero
-/* 0100 */ addiu  $t9, $t9, %lo(Fall_Ladders_func_344)
+/* 0100 */ addiu  $t9, $t9, %lo(Fall_Ladders_checkBits)
 /* 0104 */ jalr   $t9
 /* 0108 */ nop
 /* 010C */ b      .L2A0
@@ -272,7 +272,8 @@ glabel Fall_Ladders_getStateSize
 /* 033C */ jr     $ra
 /* 0340 */ nop
 
-glabel Fall_Ladders_func_344
+# plays sequence 0 or 1 when its two bits differ
+glabel Fall_Ladders_checkBits
 /* 0344 */ lui    $gp, 0x0
 /* 0348 */ ori    $gp, $gp, 0x0
 /* 034C */ nop
@@ -334,7 +335,8 @@ glabel Fall_Ladders_func_344
 /* 0424 */ jr     $ra
 /* 0428 */ nop
 
-glabel Fall_Ladders_func_42C
+# sequence callback that does nothing
+glabel Fall_Ladders_emptySeqCallback
 /* 042C */ sw     $a0, 0x0($sp)
 /* 0430 */ sw     $a1, 0x4($sp)
 /* 0434 */ sw     $a2, 0x8($sp)

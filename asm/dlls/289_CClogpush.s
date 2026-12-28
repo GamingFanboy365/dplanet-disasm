@@ -152,7 +152,7 @@ glabel CClogpush_control
 /* 019C */ lw     $t9, GOT_text($gp)
 /* 01A0 */ lw     $a1, 0x4($s0)
 /* 01A4 */ sw     $t0, 0x30($sp)
-/* 01A8 */ addiu  $t9, $t9, %lo(CClogpush_func_4E0)
+/* 01A8 */ addiu  $t9, $t9, %lo(CClogpush_disablePrompt)
 /* 01AC */ jalr   $t9
 /* 01B0 */ sw     $a3, 0x38($sp)
 /* 01B4 */ lw     $gp, 0x18($sp)
@@ -191,7 +191,7 @@ glabel CClogpush_control
 /* 0234 */ lw     $t9, GOT_text($gp)
 /* 0238 */ or     $a0, $a3, $zero
 /* 023C */ lw     $a1, 0x4($s0)
-/* 0240 */ addiu  $t9, $t9, %lo(CClogpush_func_4E0)
+/* 0240 */ addiu  $t9, $t9, %lo(CClogpush_disablePrompt)
 /* 0244 */ jalr   $t9
 /* 0248 */ nop
 /* 024C */ lw     $gp, 0x18($sp)
@@ -215,7 +215,7 @@ glabel CClogpush_control
 /* 0290 */ lw     $t9, GOT_text($gp)
 /* 0294 */ or     $a0, $a3, $zero
 /* 0298 */ lw     $a1, 0x4($s0)
-/* 029C */ addiu  $t9, $t9, %lo(CClogpush_func_4E0)
+/* 029C */ addiu  $t9, $t9, %lo(CClogpush_disablePrompt)
 /* 02A0 */ jalr   $t9
 /* 02A4 */ nop
 /* 02A8 */ lw     $gp, 0x18($sp)
@@ -388,7 +388,8 @@ glabel CClogpush_getStateSize
 /* 04D8 */ jr     $ra
 /* 04DC */ nop
 
-glabel CClogpush_func_4E0
+# flags of both objects so that it cannot be used
+glabel CClogpush_disablePrompt
 /* 04E0 */ lbu    $t6, 0xAF($a1)
 /* 04E4 */ andi   $t7, $t6, 0xFFDF
 /* 04E8 */ sb     $t7, 0xAF($a1)

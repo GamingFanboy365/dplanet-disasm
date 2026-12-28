@@ -12,9 +12,9 @@ dll_export WaveAnimator_print  # 3
 dll_export WaveAnimator_free  # 4
 dll_export WaveAnimator_getModelFlags  # 5
 dll_export WaveAnimator_getStateSize  # 6
-dll_export WaveAnimator_func_1268  # 7
-dll_export WaveAnimator_func_128C  # 8
-dll_export WaveAnimator_func_12A8  # 9
+dll_export WaveAnimator_calmTo  # 7
+dll_export WaveAnimator_fadeTexture  # 8
+dll_export WaveAnimator_fadeColour  # 9
 dll_header_end
 
 dll_got
@@ -38,7 +38,7 @@ dll_gp_relocs
     .word WaveAnimator_update
     .word WaveAnimator_print
     .word WaveAnimator_free
-    .word WaveAnimator_func_C98
+    .word WaveAnimator_buildTables
 dll_data_relocs
 dll_got_end
 
@@ -100,7 +100,7 @@ glabel WaveAnimator_setup
 /* 00BC */ lw     $t9, GOT_text($gp)
 /* 00C0 */ or     $a0, $a2, $zero
 /* 00C4 */ sw     $a3, 0x20($sp)
-/* 00C8 */ addiu  $t9, $t9, %lo(WaveAnimator_func_C98)
+/* 00C8 */ addiu  $t9, $t9, %lo(WaveAnimator_buildTables)
 /* 00CC */ jalr   $t9
 /* 00D0 */ nop
 /* 00D4 */ lw     $gp, 0x18($sp)
@@ -932,7 +932,8 @@ glabel WaveAnimator_getStateSize
 /* 0C90 */ jr     $ra
 /* 0C94 */ nop
 
-glabel WaveAnimator_func_C98
+# shared tables of wave height, colour by height and index for the grid
+glabel WaveAnimator_buildTables
 /* 0C98 */ lui    $gp, 0x0
 /* 0C9C */ ori    $gp, $gp, 0x0
 /* 0CA0 */ nop
@@ -1331,8 +1332,9 @@ glabel WaveAnimator_func_C98
 /* 1260 */ jr     $ra
 /* 1264 */ addiu  $sp, $sp, 0x70
 
+# the waves sink slowly to a given part of their height
 # export 7
-glabel WaveAnimator_func_1268
+glabel WaveAnimator_calmTo
 /* 1268 */ mtc1   $a1, $f12
 /* 126C */ nop
 /* 1270 */ lw     $v0, 0xB8($a0)
@@ -1343,8 +1345,9 @@ glabel WaveAnimator_func_1268
 /* 1284 */ jr     $ra
 /* 1288 */ nop
 
+# flag 2: the second texture fades in as the waves sink
 # export 8
-glabel WaveAnimator_func_128C
+glabel WaveAnimator_fadeTexture
 /* 128C */ sw     $a1, 0x4($sp)
 /* 1290 */ lw     $v0, 0xB8($a0)
 /* 1294 */ lbu    $t6, 0x34($v0)
@@ -1353,8 +1356,9 @@ glabel WaveAnimator_func_128C
 /* 12A0 */ jr     $ra
 /* 12A4 */ nop
 
+# flag 4: the colour changes as the waves sink; the three values given are never read
 # export 9
-glabel WaveAnimator_func_12A8
+glabel WaveAnimator_fadeColour
 /* 12A8 */ lw     $v0, 0xB8($a0)
 /* 12AC */ lbu    $t6, 0x34($v0)
 /* 12B0 */ sb     $a1, 0x36($v0)

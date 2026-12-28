@@ -24,7 +24,7 @@ dll_gp_relocs
     .word CFPerch_control
     .word CFPerch_print
     .word CFPerch_free
-    .word CFPerch_func_19C
+    .word CFPerch_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -50,7 +50,7 @@ glabel CFPerch_setup
 /* 002C */ lw     $t7, GOT_text($gp)
 /* 0030 */ addiu  $t6, $zero, 0x1
 /* 0034 */ sw     $t6, 0xDC($a0)
-/* 0038 */ addiu  $t7, $t7, %lo(CFPerch_func_19C)
+/* 0038 */ addiu  $t7, $t7, %lo(CFPerch_seqCallback)
 /* 003C */ sw     $t7, 0xBC($a0)
 /* 0040 */ jr     $ra
 /* 0044 */ nop
@@ -161,7 +161,8 @@ glabel CFPerch_getStateSize
 /* 0194 */ jr     $ra
 /* 0198 */ nop
 
-glabel CFPerch_func_19C
+# ends the sequence when bit 0x4D is set
+glabel CFPerch_seqCallback
 /* 019C */ lui    $gp, 0x0
 /* 01A0 */ ori    $gp, $gp, 0x0
 /* 01A4 */ nop

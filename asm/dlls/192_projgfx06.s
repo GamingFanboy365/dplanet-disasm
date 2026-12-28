@@ -5,14 +5,14 @@
 dll_header 1, 1, 1
 dll_ctor   projgfx06_ctor
 dll_dtor   projgfx06_dtor
-dll_export projgfx06_func_18  # 0
+dll_export projgfx06_createCloudBolt  # 0
 dll_header_end
 
 dll_got
 got_import mathRnd, 0x10
 got_import gDLL_projgfx, 0x14
 dll_gp_relocs
-    .word projgfx06_func_18
+    .word projgfx06_createCloudBolt
 dll_data_relocs
 dll_got_end
 
@@ -28,8 +28,9 @@ glabel projgfx06_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# lightning of newclouds: type 1 from 390 units down, type 2 a branch from the same start, type 0 from 100 down
 # export 0
-glabel projgfx06_func_18
+glabel projgfx06_createCloudBolt
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

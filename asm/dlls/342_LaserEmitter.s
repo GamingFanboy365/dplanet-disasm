@@ -30,7 +30,7 @@ dll_gp_relocs
     .word LaserEmitter_control
     .word LaserEmitter_free
     .word LaserEmitter_func_540
-    .word LaserEmitter_func_5E8
+    .word LaserEmitter_emit
 dll_data_relocs
 dll_got_end
 
@@ -179,7 +179,7 @@ glabel LaserEmitter_control
 /* 0200 */ lw     $t9, GOT_text($gp)
 /* 0204 */ sb     $zero, 0xE($s1)
 /* 0208 */ sh     $t2, 0xA($s1)
-/* 020C */ addiu  $t9, $t9, %lo(LaserEmitter_func_5E8)
+/* 020C */ addiu  $t9, $t9, %lo(LaserEmitter_emit)
 /* 0210 */ jalr   $t9
 /* 0214 */ or     $a0, $s0, $zero
 /* 0218 */ lh     $t3, 0x6($s1)
@@ -433,7 +433,7 @@ glabel LaserEmitter_func_540
 /* 0594 */ addiu  $s0, $s0, 0x1
 /* 0598 */ lw     $t9, GOT_text($gp)
 /* 059C */ or     $a0, $s2, $zero
-/* 05A0 */ addiu  $t9, $t9, %lo(LaserEmitter_func_5E8)
+/* 05A0 */ addiu  $t9, $t9, %lo(LaserEmitter_emit)
 /* 05A4 */ jalr   $t9
 /* 05A8 */ nop
 /* 05AC */ lw     $gp, 0x28($sp)
@@ -454,7 +454,8 @@ glabel LaserEmitter_func_540
 /* 05E0 */ jr     $ra
 /* 05E4 */ addiu  $sp, $sp, 0x30
 
-glabel LaserEmitter_func_5E8
+# loads its modgfx effect (number + 0x1000), starts it once and frees it
+glabel LaserEmitter_emit
 /* 05E8 */ lui    $gp, 0x0
 /* 05EC */ ori    $gp, $gp, 0x0
 /* 05F0 */ nop

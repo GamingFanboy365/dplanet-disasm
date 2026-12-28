@@ -25,7 +25,7 @@ dll_gp_relocs
     .word CFWindSwitch_setup
     .word CFWindSwitch_control
     .word CFWindSwitch_print
-    .word CFWindSwitch_func_38C
+    .word CFWindSwitch_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -56,7 +56,7 @@ glabel CFWindSwitch_setup
 /* 0040 */ lw     $t8, GOT_text($gp)
 /* 0044 */ lw     $t9, 0xB8($a2)
 /* 0048 */ sll    $t7, $t6, 8
-/* 004C */ addiu  $t8, $t8, %lo(CFWindSwitch_func_38C)
+/* 004C */ addiu  $t8, $t8, %lo(CFWindSwitch_seqCallback)
 /* 0050 */ sh     $t7, 0x0($a2)
 /* 0054 */ sw     $t8, 0xBC($a2)
 /* 0058 */ sw     $t9, 0x24($sp)
@@ -294,7 +294,8 @@ glabel CFWindSwitch_getStateSize
 /* 0384 */ jr     $ra
 /* 0388 */ nop
 
-glabel CFWindSwitch_func_38C
+# command 1 turns the bit of the switch over
+glabel CFWindSwitch_seqCallback
 /* 038C */ lui    $gp, 0x0
 /* 0390 */ ori    $gp, $gp, 0x0
 /* 0394 */ nop

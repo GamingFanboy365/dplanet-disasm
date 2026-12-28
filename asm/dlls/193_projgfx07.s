@@ -5,13 +5,13 @@
 dll_header 1, 1, 1
 dll_ctor   projgfx07_ctor
 dll_dtor   projgfx07_dtor
-dll_export projgfx07_func_18  # 0
+dll_export projgfx07_createLaserShot  # 0
 dll_header_end
 
 dll_got
 got_import gDLL_projgfx, 0x10
 dll_gp_relocs
-    .word projgfx07_func_18
+    .word projgfx07_createLaserShot
 dll_data_relocs
 dll_got_end
 
@@ -27,8 +27,9 @@ glabel projgfx07_dtor
 /* 0010 */ jr     $ra
 /* 0014 */ nop
 
+# straight ribbon from point arg2 to point arg6 with particles; fired by the robots
 # export 0
-glabel projgfx07_func_18
+glabel projgfx07_createLaserShot
 /* 0018 */ lui    $gp, 0x0
 /* 001C */ ori    $gp, $gp, 0x0
 /* 0020 */ nop

@@ -38,7 +38,7 @@ dll_gp_relocs
     .word projball_control
     .word projball_update
     .word projball_free
-    .word projball_func_9F0
+    .word projball_homeOnTarget
 dll_data_relocs
 dll_got_end
 
@@ -449,7 +449,7 @@ glabel projball_control
 /* 05E0 */ lw     $t9, GOT_text($gp)
 /* 05E4 */ or     $a0, $s0, $zero
 /* 05E8 */ or     $a1, $s1, $zero
-/* 05EC */ addiu  $t9, $t9, %lo(projball_func_9F0)
+/* 05EC */ addiu  $t9, $t9, %lo(projball_homeOnTarget)
 /* 05F0 */ jalr   $t9
 /* 05F4 */ lw     $a2, 0x68($sp)
 /* 05F8 */ lw     $gp, 0x30($sp)
@@ -730,7 +730,8 @@ glabel projball_getStateSize
 /* 09E8 */ jr     $ra
 /* 09EC */ nop
 
-glabel projball_func_9F0
+# turns its flight direction a limited step towards the target point; speed stays 5
+glabel projball_homeOnTarget
 /* 09F0 */ lui    $gp, 0x0
 /* 09F4 */ ori    $gp, $gp, 0x0
 /* 09F8 */ nop

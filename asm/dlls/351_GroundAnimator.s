@@ -12,9 +12,9 @@ dll_export GroundAnimator_print  # 3
 dll_export GroundAnimator_free  # 4
 dll_export GroundAnimator_getModelFlags  # 5
 dll_export GroundAnimator_getStateSize  # 6
-dll_export GroundAnimator_func_C90  # 7
-dll_export GroundAnimator_func_DFC  # 8
-dll_export GroundAnimator_func_E38  # 9
+dll_export GroundAnimator_dig  # 7
+dll_export GroundAnimator_isDug  # 8
+dll_export GroundAnimator_getType  # 9
 dll_header_end
 
 dll_got
@@ -44,8 +44,8 @@ dll_gp_relocs
     .word GroundAnimator_setup
     .word GroundAnimator_control
     .word GroundAnimator_free
-    .word GroundAnimator_func_A28
-    .word GroundAnimator_func_C90
+    .word GroundAnimator_measure
+    .word GroundAnimator_dig
 dll_data_relocs
 dll_got_end
 
@@ -322,7 +322,7 @@ glabel GroundAnimator_control
 /* 03E0 */ lw     $t9, GOT_text($gp)
 /* 03E4 */ lw     $a0, 0xA0($sp)
 /* 03E8 */ or     $a1, $s0, $zero
-/* 03EC */ addiu  $t9, $t9, %lo(GroundAnimator_func_A28)
+/* 03EC */ addiu  $t9, $t9, %lo(GroundAnimator_measure)
 /* 03F0 */ jalr   $t9
 /* 03F4 */ nop
 /* 03F8 */ lw     $gp, 0x38($sp)
@@ -765,7 +765,8 @@ glabel GroundAnimator_getStateSize
 /* 0A20 */ jr     $ra
 /* 0A24 */ nop
 
-glabel GroundAnimator_func_A28
+# stores the weight of each vertex by its distance from the middle
+glabel GroundAnimator_measure
 /* 0A28 */ lui    $gp, 0x0
 /* 0A2C */ ori    $gp, $gp, 0x0
 /* 0A30 */ nop
@@ -929,8 +930,9 @@ glabel GroundAnimator_func_A28
 /* 0C88 */ jr     $ra
 /* 0C8C */ addiu  $sp, $sp, 0x70
 
+# digger in reach: deepens the hole by 35, returns the depth; -1 if too far away
 # export 7
-glabel GroundAnimator_func_C90
+glabel GroundAnimator_dig
 /* 0C90 */ lui    $gp, 0x0
 /* 0C94 */ ori    $gp, $gp, 0x0
 /* 0C98 */ nop
@@ -1029,8 +1031,9 @@ glabel GroundAnimator_func_C90
 /* 0DF4 */ jr     $ra
 /* 0DF8 */ nop
 
+# has the hole its full depth?
 # export 8
-glabel GroundAnimator_func_DFC
+glabel GroundAnimator_isDug
 /* 0DFC */ lw     $a1, 0x4C($a0)
 /* 0E00 */ lw     $v1, 0xB8($a0)
 /* 0E04 */ lbu    $t7, 0x20($a1)
@@ -1047,8 +1050,9 @@ glabel GroundAnimator_func_DFC
 /* 0E30 */ jr     $ra
 /* 0E34 */ nop
 
+# returns a byte from the placement
 # export 9
-glabel GroundAnimator_func_E38
+glabel GroundAnimator_getType
 /* 0E38 */ lw     $v1, 0xB8($a0)
 /* 0E3C */ lbu    $v0, 0x24($v1)
 /* 0E40 */ jr     $ra

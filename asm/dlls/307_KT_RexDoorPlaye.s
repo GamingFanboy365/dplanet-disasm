@@ -28,8 +28,8 @@ dll_gp_relocs
     .word KT_RexDoorPlaye_setup
     .word KT_RexDoorPlaye_control
     .word KT_RexDoorPlaye_print
-    .word KT_RexDoorPlaye_func_33C
-    .word KT_RexDoorPlaye_func_6E4
+    .word KT_RexDoorPlaye_seqCallback
+    .word KT_RexDoorPlaye_toggleSideBit
 dll_data_relocs
 dll_got_end
 
@@ -65,7 +65,7 @@ glabel KT_RexDoorPlaye_setup
 /* 0054 */ sb     $t6, 0xD($s1)
 /* 0058 */ lbu    $t7, 0x1F($s2)
 /* 005C */ lhu    $t0, 0xB0($s0)
-/* 0060 */ addiu  $t9, $t9, %lo(KT_RexDoorPlaye_func_33C)
+/* 0060 */ addiu  $t9, $t9, %lo(KT_RexDoorPlaye_seqCallback)
 /* 0064 */ sll    $t8, $t7, 8
 /* 0068 */ ori    $t1, $t0, 0x2000
 /* 006C */ sh     $t8, 0x0($s0)
@@ -276,7 +276,8 @@ glabel KT_RexDoorPlaye_getStateSize
 /* 0334 */ jr     $ra
 /* 0338 */ nop
 
-glabel KT_RexDoorPlaye_func_33C
+# door sequence: waits for one or two bits, opens, shuts when the bit is cleared
+glabel KT_RexDoorPlaye_seqCallback
 /* 033C */ lui    $gp, 0x0
 /* 0340 */ ori    $gp, $gp, 0x0
 /* 0344 */ nop
@@ -418,7 +419,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0538 */ lw     $t9, GOT_text($gp)
 /* 053C */ or     $a0, $s2, $zero
 /* 0540 */ or     $a1, $s3, $zero
-/* 0544 */ addiu  $t9, $t9, %lo(KT_RexDoorPlaye_func_6E4)
+/* 0544 */ addiu  $t9, $t9, %lo(KT_RexDoorPlaye_toggleSideBit)
 /* 0548 */ jalr   $t9
 /* 054C */ nop
 /* 0550 */ lw     $gp, 0x40($sp)
@@ -492,7 +493,7 @@ glabel KT_RexDoorPlaye_func_33C
 /* 0644 */ lw     $t9, GOT_text($gp)
 /* 0648 */ or     $a0, $s2, $zero
 /* 064C */ or     $a1, $s3, $zero
-/* 0650 */ addiu  $t9, $t9, %lo(KT_RexDoorPlaye_func_6E4)
+/* 0650 */ addiu  $t9, $t9, %lo(KT_RexDoorPlaye_toggleSideBit)
 /* 0654 */ jalr   $t9
 /* 0658 */ nop
 /* 065C */ lw     $gp, 0x40($sp)
@@ -534,7 +535,8 @@ glabel KT_RexDoorPlaye_func_33C
 /* 06DC */ jr     $ra
 /* 06E0 */ addiu  $sp, $sp, 0x58
 
-glabel KT_RexDoorPlaye_func_6E4
+# flips a bit for the side of the door the camera is on
+glabel KT_RexDoorPlaye_toggleSideBit
 /* 06E4 */ lui    $gp, 0x0
 /* 06E8 */ ori    $gp, $gp, 0x0
 /* 06EC */ nop

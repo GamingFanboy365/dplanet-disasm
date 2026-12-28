@@ -28,7 +28,7 @@ got_import bitTableSet, 0x34
 dll_gp_relocs
     .word SC_warppoint_setup
     .word SC_warppoint_control
-    .word SC_warppoint_func_89C
+    .word SC_warppoint_seqCallback
 dll_data_relocs
 dll_got_end
 
@@ -53,7 +53,7 @@ glabel SC_warppoint_setup
 /* 0028 */ lw     $t6, GOT_text($gp)
 /* 002C */ lw     $v0, 0xB8($a0)
 /* 0030 */ addiu  $t9, $zero, 0x1E
-/* 0034 */ addiu  $t6, $t6, %lo(SC_warppoint_func_89C)
+/* 0034 */ addiu  $t6, $t6, %lo(SC_warppoint_seqCallback)
 /* 0038 */ sw     $t6, 0xBC($a0)
 /* 003C */ lbu    $t7, 0x18($a1)
 /* 0040 */ addiu  $t5, $zero, 0x1
@@ -629,7 +629,8 @@ glabel SC_warppoint_getStateSize
 /* 0894 */ jr     $ra
 /* 0898 */ nop
 
-glabel SC_warppoint_func_89C
+# sequence command 1: warps to its target
+glabel SC_warppoint_seqCallback
 /* 089C */ lui    $gp, 0x0
 /* 08A0 */ ori    $gp, $gp, 0x0
 /* 08A4 */ nop
