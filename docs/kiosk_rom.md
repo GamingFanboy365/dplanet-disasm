@@ -305,8 +305,10 @@ With `tools/emulator.py`, always next to the unchanged ROM:
 | Options menu | runs | runs | runs |
 | Most memory used in a map, of 4,014,080 bytes | 3,065,008 | 3,004,820 | 3,012,692 |
 
-The crashes come with the jump, which sets a position without the usual way in. They are not caused by the new data, since the
-unchanged ROM has them too. The memory in use at one moment differs by at most about 80,000 bytes between the builds.
+The jumps start inside a new game, not on the game select screen, whose pictures would fill the heap. The four crashes are not a lack of memory:
+in every one the main heap still had more than 970,000 bytes free. They read from invalid addresses: in the control code of an object (15), at the same
+place in the core (24 and 25) and while an object is set up (44). The jump skips the usual way into a map, which probably causes them. The new data does
+not, since the unchanged ROM has them too. The memory in use at one moment differs by at most about 80,000 bytes between the builds.
 
 The build `converted` was tested less: the same 48 maps, with the same result as `disc`, and playing in Willow Grove (37), which is made only of converted pieces, and in
 SwapStone Hollow (7). The heroes stand and walk on the converted ground. The pictures look the same but for slight tints in dark places.
