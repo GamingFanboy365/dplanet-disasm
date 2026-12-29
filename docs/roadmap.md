@@ -81,7 +81,8 @@ It is in [`gamecube/`](../gamecube/README.md).
   Eight crashes and other serious faults of the original game were found this way and repaired for both consoles.
 * [ ] Files in formats of the GameCube. Now the port converts textures while it runs; doing this when the disc is built would save time and memory.
 * [ ] Playing in the emulator, from the title to the credits.
-* [ ] A real GameCube. The program starts there and shows its messages; the game itself has not run there yet.
+* [x] The start as a player expects it: black, logos, title screen with the logo of the game, game select; START skips the opening scene.
+* [ ] A real GameCube. The game runs there and was tried up to the options and the first scene. Longer play is still to be tested.
   What was measured: [hardware check](gamecube_hardware.md). The port was compared with the checklist of a second project, which had
   run on a console. That changed how the depth buffer is cleared, the start code, the limits for waiting and the texture memory.
 

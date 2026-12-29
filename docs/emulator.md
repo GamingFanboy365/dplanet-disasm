@@ -118,7 +118,7 @@ The three that crash call a DLL that no longer exists
 | 1 s | "EXPANSION PAK - DETECTED", Dolby, Miles and MPEG notices |
 | 6 s | Nintendo 64 logo |
 | 14 s | Rareware logo |
-| 24 s | GAME SELECT |
+| 24 s | GAME SELECT; in the [fixed version](fixed_version.md) the title screen, and START leads on |
 
 ## White surfaces
 

@@ -42,8 +42,8 @@ void os_notice(const char *text);       /* over the picture of the game; any thr
 void os_warning(const char *text, int seconds);     /* the same while the game goes on, two or three lines */
 void os_draw_warning(void *fb, u32 width);          /* for the graphics: puts it on a finished picture */
 void os_message(const char *text);      /* returns when A is pressed; before the game runs */
-void os_message_only(const char *text);
-void os_start_bar(int n);               /* 1 to 8 */
+void os_message_later(const char *text);    /* seen only if the step takes long */
+void os_start_step(int n);              /* 2 to 8, 0 when there is a picture: shows where the start stops */
 void os_leave(void);                    /* back to the loader, or a reset */
 
 /* The data of the game: 74 files (config/files.txt) on the disc or in our image of it on an SD card (os_file.c). Blocks of
@@ -61,6 +61,9 @@ int file_sd_found(void);
 int file_on_disc(void);
 int file_slot_has_sd(int slot);                     /* never use such a slot as a memory card */
 int file_read(void *to, u32 at, u32 size);          /* multiples of FILE_BLOCK; 0: error */
+int file_start_count(void);                         /* blocks in START.bin, the ones the game needs first; 0 without it */
+int file_start_part(void);                          /* so many of them come before the first picture */
+int file_start_read(void *to, u32 first, u32 n, u32 *at);   /* at: the address of each, 0: do not use it; 0: error */
 int file_again(void);                              /* after an error; 0: it is no use */
 int file_load_save(void *to, u32 size, int newer);  /* newer: the file that was not finished */
 int file_save_step(const u8 *from, u32 size);

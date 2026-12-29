@@ -163,6 +163,7 @@ void gfx_swap(u32 a)
     int i = find(a);
     if (i < 0) return;
     showing = i;
+    os_start_step(0);
     VIDEO_SetNextFramebuffer(fb[i].xfb);
 }
 

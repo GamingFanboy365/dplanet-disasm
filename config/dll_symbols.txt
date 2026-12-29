@@ -633,10 +633,10 @@
 59:text:148 minimapDraw # Finds the map piece at the player and draws it with marks for player and helper.
 60:text:2F0 menuStartupUpdate # Per frame: times, fades and the change to the next screen.
 60:text:504 menuStartupDraw # Draws the first screens.
-61:text:164 menuLogoUpdate # Per frame: waits 621 frames, then goes to menu 5.
+61:text:164 menuLogoUpdate # Per frame: waits 621 frames, then goes to menu 5 (fixed version: to the title page, menu 4).
 61:text:2D8 menuLogoDraw # Draws the moving pictures of this screen.
 62:text:31C menuStartpageUpdate # Per frame: language list and start button.
-62:text:76C menuStartpageDraw # Draws the list.
+62:text:76C menuStartpageDraw # Draws the list, and once mainNewGameStagesDone the logo of the game (texture 0xC5).
 62:text:8AC menuStartpageFree # Frees texture, list and text.
 63:text:220 menuGameselectUpdate # Per frame: reads the list and calls the function of the open page.
 63:text:5A8 menuGameselectDraw # Draws the open page.

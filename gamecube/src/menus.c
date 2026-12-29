@@ -1,35 +1,19 @@
 /* Changes to the menus.
 
-   The page CONTROL of the options (DLL 65) shows the controller with labels. tools/controls.py draws another picture and
-   changes the texts; here the texts get their places, in the numbers of its list and of its lines.
+   The page CONTROL of the options (DLL 65) shows the controller; tools/controls.py draws it, with the labels.
 
    The chosen line of all lists (DLL 74) went from tan to gold and back, which is hard to see on brown paper. */
 #include <gccore.h>
 #include "recomp.h"
 
-extern u32 gp_65, gp_74;
-extern const u32 data_65, bss_74;
+extern u32 gp_74;
+extern const u32 bss_74;
 extern F(d065_menuOptionsOpenMain);
-extern F(d065_menuOptionsOpenLayout_game);
+extern F(d065_menuOptionsOpenLayout);
 extern F(d074_picmenuDraw_game);
 extern F(g_fontSetWindowTextColour);
 extern F(g_fontSetWindowFont);
 extern F(g_fontAddText);
-
-static const s16 places[27][2] = {
-    { 478, 212 }, { 478, 296 }, { 384, 385 }, { 40, 52 }, { 285, 336 }, { 14, 122 }, { 340, 52 },   /* A, B, C stick, L, Start, stick, R */
-    { 478, 108 }, { 478, 160 }, { 96, 385 }, { 478, 56 },                                          /* Y, X, control pad, Z */
-    { 96, 405 }, { 480, 180 }, { 480, 76 }, { 480, 128 }, { 480, 232 }, { 480, 248 }, { 480, 264 },  /* Head Cam to Attack */
-    { 480, 316 }, { 480, 332 }, { 480, 348 }, { 384, 405 }, { 40, 72 }, { 14, 142 }, { 14, 158 }, { 285, 356 }, { 340, 72 },
-};
-
-F(d065_menuOptionsOpenLayout)
-{
-    u32 at = gp_65 + data_65 + 0x7A0;
-    if (L32(at) == 0x01D600C4)          /* the first place of the Nintendo 64 */
-        for (int i = 0; i < 27; i++) S16(at + 4 * i, places[i][0]), S16(at + 4 * i + 2, places[i][1]);
-    return d065_menuOptionsOpenLayout_game(a0, a1, a2, a3, sp, F12, F14);
-}
 
 /* CONTROL in the list of pages leads to that page at once (0), and the page back to the list (1). In between was a page with
    VIEW LAYOUT and the way the L button works: tap, hold or, as it is set from the start, both. */

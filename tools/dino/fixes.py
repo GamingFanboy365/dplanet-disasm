@@ -6,7 +6,8 @@ A fix file is assembly with a few directives:
     # Where: ...  # Bug: ...  # Now: ...  # Seen: ...     (docs/bugs.md is made from these)
     @dll 235 1520-1538      replace the instructions from 0x1520 up to, not including, 0x1538
     @core 800145AC-800145FC the same for the core, by address; the length may not change
-    @dll 235 append         new code at the end of the text of a DLL
+    @dll 235 append         new code at the end of the text of a DLL; a line "got_import name" there lets the DLL use
+                            one more function or variable of the core, as GOT_name($gp)
 
 For the version with the newer files of the E3 2002 disc (tools/fix_rom.py --disc) the @dll parts are carried over
 by themselves. Where Rare changed the place, these stand for all @dll parts the fix has in that DLL:
@@ -99,7 +100,11 @@ def apply(text, parts, pattern, name, fixed_length=False):
     for _, start, end, new in sorted(parts, key=lambda p: -1 if p[1] is None else p[1], reverse=True):
         if start is None:
             i = next(i for i, x in enumerate(lines) if x.strip() in ("dll_rodata", "dll_data", "dll_bss", "dll_end"))
-            lines[i:i] = new
+            wanted = [x.split()[1] for x in new if x.split()[:1] == ["got_import"]]
+            lines[i:i] = [x for x in new if x.split()[:1] != ["got_import"]]
+            slots = [int(m[1], 16) for m in (re.match(r"got_\w+ .*, 0x([0-9A-F]+)", x) for x in lines) if m]
+            at = lines.index("dll_gp_relocs")
+            lines[at:at] = [f"got_import {x}, 0x{max(slots, default=0xC) + 4 * k:X}" for k, x in enumerate(wanted, 1)]
             continue
         where = f"{name} {start:X}-{end:X}"
         if fixed_length:

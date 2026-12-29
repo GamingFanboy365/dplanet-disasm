@@ -342,6 +342,40 @@ static int wrong_file(const u8 *data, u32 at, u32 size)
     return -1;
 }
 
+/* ---- START.bin ----
+   Copies of the blocks that the game needs first (tools/mkiso.py), in one piece. Its first block has a mark, the number of blocks,
+   how many of them come before the first picture, and for each the number of its file and its place there in blocks. A copy is only
+   used if it has the checksum of the block in the file itself, so with exchanged files this file does no harm. */
+static struct { u32 mark, count, first; struct { u16 file, block; } of[(FILE_BLOCK - 12) / 4]; } start_list ATTRIBUTE_ALIGN(32);
+static u32 start_pos;
+
+static void find_start(void)
+{
+    const u32 *f = find_file("START.bin");
+    start_pos = 0;
+    if (!f || (f[1] & 3) || f[2] < FILE_BLOCK || f[1] > length || f[2] > length - f[1]) return;
+    if (!image_read(&start_list, f[1], sizeof start_list) || start_list.mark != 0x53545254 || start_list.first > start_list.count
+        || start_list.count > f[2] / FILE_BLOCK - 1 || start_list.count > sizeof start_list.of / 4) return;
+    start_pos = f[1] + FILE_BLOCK;
+    if (f[1] + f[2] > wanted) wanted = f[1] + f[2];
+    SYS_Report("file: %u blocks for the start\n", (unsigned)start_list.count);
+}
+
+int file_start_count(void) { return start_pos ? start_list.count : 0; }
+int file_start_part(void) { return start_pos ? start_list.first : 0; }
+
+int file_start_read(void *to, u32 first, u32 n, u32 *at)
+{
+    if (!image_read(to, start_pos + first * FILE_BLOCK, n * FILE_BLOCK)) return 0;
+    for (u32 i = 0; i < n; i++) {
+        u32 file = start_list.of[first + i].file, in = start_list.of[first + i].block * FILE_BLOCK;
+        at[i] = 0;
+        if (file >= FILES || in >= files[file].size || !files[file].sums) continue;
+        if (wrong_file((const u8 *)to + i * FILE_BLOCK, files[file].at + in, FILE_BLOCK) < 0) at[i] = files[file].at + in;
+    }
+    return 1;
+}
+
 static const char *file_name(int file)
 {
     const char *name = game_file_names;
@@ -384,6 +418,7 @@ static const char *find_files(void)
     }
     space += FILE_BLOCK;                /* the sound reads a little too far */
     find_sums();
+    find_start();
     return NULL;
 }
 

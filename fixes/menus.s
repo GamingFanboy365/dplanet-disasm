@@ -1,3 +1,90 @@
+# Fix: The title screen comes after the logos
+# Where: DLL 61 `menuLogoUpdate` 0x1B0
+# Bug: After the logos came the game select screen, with nothing but the files. The title screen (DLL 62) has a page with
+#   PRESS START that it only shows when the logos were the screen before it, but nothing led there.
+# Now: The logos lead to the title screen, in the way the game select screen does: low resolution, and the place of a new
+#   game is loaded as its background. START leads to the game select screen.
+# Seen: game
+@dll 61 1B0-1F4
+    lw     $t7, GOT_bss($gp)
+    lb     $t0, %lo(bss_2)($t7)
+    beqz   $t0, .L1F4                   # still showing
+    lb     $v1, %lo(bss_1)($t7)         # frames until the end of the fade
+    slti   $at, $v1, 0xD
+    beqz   $at, .L268
+    addiu  $at, $zero, 0x1
+    bne    $t0, $at, .Llogo_wait
+    addiu  $t0, $zero, 0x2              # it is black: once
+    sb     $t0, %lo(bss_2)($t7)
+    lw     $t9, GOT_mainGetScheduler($gp)
+    jalr   $t9
+    nop
+    lw     $gp, 0x18($sp)
+    addiu  $a0, $zero, 0x1
+    or     $a1, $v0, $zero
+    lw     $t9, GOT_viInit($gp)
+    jalr   $t9
+    or     $a2, $zero, $zero
+    lw     $gp, 0x18($sp)
+    lw     $t9, GOT_trackSetDepthBuffer($gp)
+    jalr   $t9
+    addiu  $a0, $zero, 0x1
+    lw     $gp, 0x18($sp)
+    lw     $t9, GOT_trackSetSky($gp)
+    jalr   $t9
+    addiu  $a0, $zero, 0x1
+    lw     $gp, 0x18($sp)
+    b      .L268
+    nop
+.Llogo_wait:
+    bgtz   $v1, .L268
+    addiu  $a0, $zero, 0x44F
+    lw     $t9, GOT_bitTableSet($gp)
+    jalr   $t9
+    or     $a1, $zero, $zero
+    lw     $gp, 0x18($sp)
+    lw     $t9, GOT_mainResetNewGameStage($gp)
+    jalr   $t9
+    nop
+    lw     $gp, 0x18($sp)
+    lui    $at, 0x4642                  # the same place as from the game select screen
+    ori    $at, $at, 0xA466
+    mtc1   $at, $f12
+    lui    $at, 0xC4B8
+    ori    $at, $at, 0x5C00
+    mtc1   $at, $f14
+    lui    $a2, 0xC5D1
+    ori    $a2, $a2, 0x132F
+    lw     $t9, GOT_mainStartNewGame($gp)
+    jalr   $t9
+    addiu  $a3, $zero, 0x1
+    lw     $gp, 0x18($sp)
+    lw     $t9, GOT_menuRequest($gp)
+    jalr   $t9
+    addiu  $a0, $zero, 0x4
+    lw     $gp, 0x18($sp)
+    b      .L268
+    nop
+@dll 61 append
+got_import viInit
+got_import mainGetScheduler
+got_import trackSetDepthBuffer
+got_import trackSetSky
+got_import mainResetNewGameStage
+got_import mainStartNewGame
+
+# Fix: The title screen shows the logo of the game from the start
+# Where: DLL 62 `menuStartpageDraw` 0x844
+# Bug: The title screen loads the logo (texture 0xC5) but only draws it once the scenes behind it have been through all five
+#   places, which takes minutes. It was also 6 pixels right of the middle.
+# Now: The logo is there at once, in the middle and a little higher, so that it hides less of the scene.
+# Seen: game
+@dll 62 844-848
+    nop
+@dll 62 860-868
+    addiu  $a2, $zero, 0x2C
+    addiu  $a3, $zero, 0x28
+
 # Fix: B on the game select screen goes to the title screen
 # Where: DLL 63 `menuGameselectSlotsChosen` 0x1CB4
 # Bug: The screen says B-CANCEL, and the way from there to the title screen (START, OPTIONS, language) is

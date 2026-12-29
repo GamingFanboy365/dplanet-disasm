@@ -37,7 +37,8 @@ One console with one card and one adapter was measured. Others can differ.
     rectangle at the far end of the depth range.
 16. **Do not trust the library's start code.** It hung once. Leave caches alone that are already on, and see below.
 17. **Give every wait an end**: disc, card, sound memory, graphics chip, second cache.
-18. **Show how far the start came**, with a bar for every step, written to the video hardware directly.
+18. **Show how far the start came**, with a bar for every step, written to the video hardware directly. Show it only when a step hangs:
+    a timer can draw the bars after 20 seconds. Players take bars at every start for a fault.
 19. **Give every texture unit its own part of the texture memory** (`GX_SetTexRegionCallback`). The library hands out eight parts
     in turn, so that two textures of one triangle can get the same one. If that does harm is not known.
 20. **Send settings that never change again for every picture**, so that one lost command cannot spoil the rest.
@@ -47,6 +48,9 @@ One console with one card and one adapter was measured. Others can differ.
 23. **Put pictures into the saved game.** The console's memory card screen shows only those, not the banner of the disc. Keep them in a
     block without saved games. (second project)
 24. **Never have only one copy of a save.** Write two in turn, each with a number and a checksum. (second project)
+25. **Put what the start needs in one piece on the disc.** The drive takes about 0.1 s to find a place. 85 small reads took this port 6.7 s in
+    Dolphin with the real speed of the drive, 2 MB in one go about 1 s.
+26. **Look at small text on a tube TV**, or make it at least 16 lines high. Letters of 11 lines could not be read there. (seen on a console)
 
 ## Processor and memory
 

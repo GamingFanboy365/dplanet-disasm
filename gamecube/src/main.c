@@ -77,7 +77,7 @@ int main(void)
        right behind the program, so what is free up to the game's memory (for os_rom.c) starts here, not at the end of
        the program. */
     u32 lo = (u32)SYS_GetArena1Lo();
-    os_start_bar(2);
+    os_start_step(2);
     free_low = lo;
     if (lo < N64_RAM_END) SYS_SetArena1Lo((void *)N64_RAM_END);
     else SYS_Report("main: the heap was used too early: %x\n", (unsigned)lo);
@@ -93,21 +93,19 @@ int main(void)
     memset((void *)N64(0x800A3D70), 0, 0x30600);
 
     SYS_Report("Dinosaur Planet for the GameCube\n");
-    os_start_bar(3);
+    os_start_step(3);
     os_init();
-    os_start_bar(4);
+    os_start_step(4);
     os_vi_init();
-    os_message_only("  Looking for the game file on the SD card and the disc ...");
+    os_message_later("  Looking for the game file on the SD card and the disc ...");
     find_file();
-    os_start_bar(5);
+    os_start_step(5);
     gfx_init();
-    VIDEO_SetBlack(FALSE);              /* gfx_init shows an empty picture, so that the bars can be seen */
-    VIDEO_Flush();
-    os_start_bar(6);
+    os_start_step(6);
     save_init();
-    os_start_bar(7);
+    os_start_step(7);
     rom_init();
-    os_start_bar(8);
+    os_start_step(8);
 
     g_mainproc(0, 0, 0, 0, N64(0x800A3D70) + 0x100, 0, 0);
 

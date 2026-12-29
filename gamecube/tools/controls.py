@@ -458,16 +458,61 @@ def new_models(files):
 # ---- the page VIEW LAYOUT: a sketch of the controller on the game's paper
 
 LINE = (250, 202, 128)
-# Places of the texts of the page: src/menus.c puts them there. Here the lines from the labels to the buttons.
-POINTERS = [((472, 66), (430, 140)), ((472, 118), (401, 152)), ((472, 170), (445, 179)), ((472, 222), (413, 196)), ((472, 306), (377, 212)),
-            ((400, 92), (411, 122)), ((138, 90), (207, 122)), ((114, 158), (214, 188)), ((176, 378), (259, 254)), ((311, 330), (311, 195)),
-            ((404, 378), (367, 283))]
+# The texts are part of the picture, because the game's own small ones cannot be read on a tube TV: name of the button and what it
+# does, upper left corner, start of the line to the button, and the button in the numbers of the sketch.
+LABELS = [
+    ("L BUTTON", ["Lock on"], (50, 46), (142, 70), (290, 110)),
+    ("CONTROL STICK", ["Move", "Aim"], (46, 116), (110, 150), (325, 410)),
+    ("CONTROL PAD", ["Look around"], (96, 366), (162, 361), (535, 700)),
+    ("START", ["Pause"], (284, 330), (307, 325), (768, 425)),
+    ("R BUTTON", ["Status"], (318, 46), (374, 82), (1240, 118)),
+    ("C STICK", ["Camera"], (434, 366), (448, 361), (1030, 745)),
+    ("Z BUTTON", ["Sidekick"], (496, 48), (488, 66), (1290, 160)),
+    ("Y BUTTON", ["Spells"], (496, 98), (488, 116), (1190, 256)),
+    ("X BUTTON", ["Objects"], (496, 148), (488, 166), (1385, 390)),
+    ("A BUTTON", ["Action", "Attack"], (496, 198), (488, 218), (1240, 425)),
+    ("B BUTTON", ["Cancel", "Dodge"], (496, 268), (488, 290), (1060, 510))]
 
 
-def sketch(p):
+def letters(files, font=3):
+    """The bold font of the game's subtitles -> function(text, x, y, height, page width) -> how much of each pixel of
+    a page it covers. The letters are very narrow, so they get wider and further apart than they are."""
+    d = files["FONTS.bin"][4 + 0x8C0 * font:][:0x8C0]
+    assets = Assets({n: files[n] for n in ("TEX0.bin", "TEX0.tab")})
+    old, numbers, sheets = list(assets.textures("TEX0")), struct.unpack_from(">64h", d, 0x40), {}
+
+    def write(text, x, y, tall, width):
+        out, wide = {}, tall * 1.25
+        for c in text:
+            t, advance, dx, dy, u, v, w, h = struct.unpack_from(">2B2b4B", d, 0x1C0 + 8 * (ord(c) - 32))
+            if c == " " or t == 0xFF:
+                x += struct.unpack_from(">H", d, 0x24)[0] * wide * 1.4
+                continue
+            if t not in sheets:
+                sheets[t] = media.texture_rgba(assets.texture(old[numbers[t]][0]))
+            sheet_w, _, rgba = sheets[t]
+
+            def dot(i, j):
+                return rgba[4 * ((v + j) * sheet_w + u + i) + 3] / 255 if 0 <= i < w and 0 <= j < h else 0.0
+            left, top = x + dx * wide, y + dy * tall
+            for py in range(int(top) - 1, int(top + h * tall) + 2):
+                for px in range(int(left) - 1, int(left + w * wide) + 2):
+                    a, b = (px + 0.5 - left) / wide - 0.5, (py + 0.5 - top) / tall - 0.5
+                    i, j = math.floor(a), math.floor(b)
+                    a, b = a - i, b - j
+                    k = (dot(i, j) * (1 - a) + dot(i + 1, j) * a) * (1 - b) + (dot(i, j + 1) * (1 - a) + dot(i + 1, j + 1) * a) * b
+                    k = min(1.0, max(0.0, (k - 0.5) * tall * 1.4 + 0.5))      # sharp edges again
+                    if k > 0:
+                        out[py * width + px] = max(out.get(py * width + px, 0), k)
+            x += advance * wide + 1.5
+        return out
+    return write
+
+
+def sketch(p, write):
 
     def at(points):
-        return [(310 + (x - 768) * 0.21, 228 + (y - 600) * 0.21) for x, y in points]
+        return [(311 + (x - 768) * 0.185, 215 + (y - 600) * 0.185) for x, y in points]
     disc = [(1200 + 255 * math.sin(math.radians(a)), 422 - 255 * math.cos(math.radians(a))) for a in range(-10, 150, 15)]
     right = [(765, 57), (870, 62), (970, 76), (1080, 108), *disc[1:], (1262, 690), (1213, 742), (1180, 815), (1118, 880), (1000, 915),
              (893, 882), (833, 805), (820, 730), (848, 645), (900, 588), (940, 527), (860, 502), (765, 497)]
@@ -546,9 +591,16 @@ def sketch(p):
         p.fill(letter(name, *at([(x, y)])[0], 0.85, 1.5), LINE)
     p.fill(letter("C", *at([(1005, 735)])[0], 0.9, 1.6), LINE)
     p.fill(letter("Z", *at([(1258, 150)])[0], 0.5, 1.2), LINE)
-    for a, b in POINTERS:
-        p.fill(stroke([a, b], 4.6), (30, 16, 4), 0.6)
-        p.fill(stroke([a, b], 2.8), (255, 208, 144))
+    for name, does, (x, y), start, button_ in LABELS:
+        ends = [start, *at([button_])]
+        p.fill(stroke(ends, 4.6), (30, 16, 4), 0.6)
+        p.fill(stroke(ends, 2.8), (255, 208, 144))
+    for name, does, (x, y), start, button_ in LABELS:
+        for text, down, scale, colour in ((name, 0, 0.92, (255, 176, 72)), *((t, 17 + 20 * k, 1.15, (255, 244, 214)) for k, t in enumerate(does))):
+            cover = write(text, x, y + down, scale, p.w)
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (1, 1), (2, 2)):
+                p.paint({i + dy * p.w + dx: v for i, v in cover.items()}, (16, 8, 2), 0.8)
+            p.paint(cover, colour)
     return p
 
 
@@ -621,7 +673,7 @@ def textures(files):
         new[number] = [face(p, book)]
     book.clear(0, 25)
     new[554] = [book.moved(5, 2)]               # src/hud.c knows where the round base of each picture is
-    new[710] = [sketch(original(708))]          # 708: the same paper, empty
+    new[710] = [sketch(original(708), letters(files))]          # 708: the same paper, empty
     for number, words in ((713, True), (711, False)):
         p = logo(*assets.texture(old[number][0])[1:3], words)
         new[number], new[number + 1] = [p], [glow(p, number + 1)]
@@ -652,7 +704,6 @@ def new_textures(files):
     return bytes(out), struct.pack(f">{len(table)}I", *starts, *table[count:])
 
 
-LAYOUT = ["A BUTTON", "B BUTTON", "C STICK", "L BUTTON", "START", "CONTROL STICK", "R BUTTON", "Y BUTTON", "X BUTTON", "CONTROL PAD", "Z BUTTON"]
 RULES = [(re.compile(a), b) for a, b in (
     (r"\bLEFT C BUTTON\b", "Y BUTTON"), (r"\bRIGHT C BUTTON\b", "X BUTTON"), (r"\bZ (BUTTON|LOCK|TRIGGER)\b", r"L \1"),
     (r"\b(BOUTON|BOTON|PULSANTE) Z\b", r"\1 L"), (r"\bjoystick\b", "Control Stick"))]
@@ -663,8 +714,8 @@ def new_text(number, lines):
         return ["" if "EXPANSION" in x else x for x in lines]
     if number == 243:
         return [""] * len(lines)
-    if number == 501 and len(lines) == 27:      # the page VIEW LAYOUT
-        return LAYOUT + lines[len(LAYOUT):]
+    if number == 501 and len(lines) == 27:      # the page VIEW LAYOUT: they are in the picture
+        return [""] * len(lines)
     out = []
     for x in lines:
         for rule, by in RULES:

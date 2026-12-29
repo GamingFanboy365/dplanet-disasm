@@ -17,7 +17,7 @@ The GameCube port is a fan project in this repository, not something Rare made. 
 | Your own ROM and disc
 |}
 
-Each is one disc image. It holds no ROM: the 74 files of the game are normal files of the GameCube disc, with the names their later versions have on the ''Star Fox Adventures'' discs, so single files can be exchanged. The repository holds neither the game nor the images; everyone builds their own. Even the banner in a loader's menu is made from the logo in the ROM.
+Each is one disc image. It holds no ROM: the 74 files of the game are normal files of the GameCube disc, with the names their later versions have on the ''Star Fox Adventures'' discs, so single files can be exchanged. The repository holds neither the game nor the images; everyone builds their own. It starts with a black screen, the logos and the [[Menus and Cheats|title screen]]. Even the banner in a loader's menu is made from the logo in the ROM.
 
 == How it works ==
 
@@ -41,6 +41,9 @@ The game's code is not rewritten. A tool translates each function from the Ninte
 |-
 | Control Pad up
 | Look around
+|-
+| START, twice
+| Skip a scene, such as the opening of a new game
 |}
 
 Pictures and texts show the buttons of the GameCube. While R is held, X, Y and Z stand in a row at the top right, each below the picture of what it opens. The screen about the Expansion Pak is gone.
@@ -71,7 +74,7 @@ Pictures and texts show the buttons of the GameCube. While R is held, X, Y and Z
 | Music, effects and speech, compared with the original in the first scenes
 |-
 | A real GameCube
-| The program starts; the game itself has not been seen there yet
+| The game runs; tried up to the options and the first scene
 |-
 | From start to end
 | Not played through yet

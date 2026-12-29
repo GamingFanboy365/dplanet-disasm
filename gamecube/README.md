@@ -78,6 +78,7 @@ the disc, as the *Star Fox Adventures* discs do with the later versions of the s
 | `opening.bnr` | The banner, see below |
 | `BUILD.id` | 32 bytes, the same as in the program: they show that program and disc belong together |
 | `SUMS.bin` | A checksum for each 8 KiB of the 74 files, see below |
+| `START.bin` | Copies of the pieces that the game needs first, see [the start](#the-start) |
 | `AUDIO.tab` ... `ENVFXACT.bin` | The 74 files, with the names of [`config/files.txt`](../config/files.txt) and the contents of the ROM ([file formats](../docs/file_formats.md)). Changed for the controls: `TEX0`, `GAMETEXT` and `MODELS`, each with its `.tab` |
 
 What stays behind is what only the cartridge needs: its header and start code, the Nintendo 64 program, the file table, remains of an older build
@@ -128,17 +129,23 @@ A file from an older version of the port gets them with the next save.
 | Y | Left C | Spells |
 | Z | Down C | Commands for Tricky or Kyte |
 | Control Pad up | Up C | Look around |
-| Control Pad left | L | Skips the few scenes that allow it |
+| START, twice | L | Skips a scene that allows it, see below; Control Pad left does it at once |
 | C Stick | - | Turns the camera around the hero, raises and lowers it |
 
 **Camera.** On the Nintendo 64 the player can only put the camera behind the hero or look through the hero's eyes. The C Stick is new
 (`src/camera.c`): it moves the place of the normal camera before the game's own code runs, so walls and ceilings still stop it. It does
 nothing while the camera is locked or a scene is shown.
 
+**Skipping scenes.** Rare built this in: L on the Nintendo 64 ends a scene, if the scene has a mark for it. 29 of the 866 scenes have the mark, among them the
+opening of a new game. Nothing tells the player. In the port START shows "Start - Skip cutscene" at the top of the picture. The words fade after five
+seconds, and START brings them back. START while they are there skips the scene, and the game goes on where it would have ended (`src/skip.c`). In a
+scene without the mark START does what it always did.
+
 **Pictures and texts.** `tools/controls.py` changes them while the disc is built, from the files of your ROM:
 
 * The buttons in texts and menus are those of the GameCube, and texts name them ("LEFT C BUTTON" is now "Y BUTTON").
-* The page CONTROL of the options shows a sketch of a GameCube controller. It opens at once. On the Nintendo 64 there is a page
+* The page CONTROL of the options shows a sketch of a GameCube controller. Its words are part of the picture, in the large letters of the
+  subtitles, because the small ones of the original cannot be read on a tube TV. The page opens at once. On the Nintendo 64 there is a page
   before it with VIEW LAYOUT and the choice between tapping and holding Z. The port keeps the setting of the fixed version, where both work.
 * The first screen no longer speaks of the Expansion Pak, and its picture is gone. Nothing else in the game asks for a pak.
 * The logo screen shows the GameCube logo. The model of the Nintendo 64 logo is a GameCube cube. No map shows it, see
@@ -197,24 +204,34 @@ If the image is missing, the screen says where the program looked. A tries again
 If the card has a bad contact or is taken out, the game waits and goes on when the card is back. If a game cannot be saved, a
 line at the top of the picture says so.
 
-While the program starts, coloured bars appear from top to bottom. If it stops there, the last bar says where:
+## The start
 
-| Bar | Colour | What comes next |
+The screen stays black until the first picture of the game. In Dolphin, which can imitate the speed of the disc drive, that took about eight seconds at first, because the
+game picks about 270 small pieces out of 40 files, and the drive needs a tenth of a second to find each place. Now `START.bin` on the disc holds copies of these
+pieces in one go, and the first picture comes after three seconds. `tools/start_blocks.py` made the list of them (`start_blocks.txt`) from a run
+of each edition. The pieces for the title screen are read while the logos are shown. Each copy is used only if it matches the
+checksum of the file it stands for, so files can still be exchanged.
+
+After the logos comes the title screen, and START leads to the game select screen, as in the [fixed version](../docs/fixed_version.md).
+
+**If it hangs.** Nothing is shown when all goes well. If a step takes more than 20 seconds, coloured bars appear from top to bottom, and the last one says
+where it stopped. While the game file is looked for there is a text instead, after three seconds.
+
+| Bar | Colour | What it was doing |
 |---|---|---|
-| 1 | red | the library starts |
-| 2 | green | the game's memory is filled |
-| 3, 4 | blue, yellow | threads and video start |
-| (text) | | the game file is looked for |
-| 5 | pink | the graphics chip starts |
-| 6 | light blue | the memory card is read |
-| 7 | white | the first files of the game are read |
-| 8 | grey | the game starts and draws over the bars |
+| 1, 2 | red, green | filling the game's memory |
+| 3 | blue | starting threads and video |
+| (text) | | looking for the game file |
+| 4, 5 | yellow, pink | starting the graphics chip |
+| 6 | light blue | reading the memory card |
+| 7 | white | reading the first files of the game |
+| 8 | grey | the game starts, but shows no picture |
 
-**State on a real GameCube:** the program starts and shows its messages. The first version did not find the SD card in slot B,
-because it asked before the slot was ready. This is corrected, but **the corrected version has not been tried on a console yet**,
-and nobody has seen the game itself run there. Dolphin has no SD adapter in a memory card slot, so the reading was tested with a
-simulated card: with old and new addressing, with read errors, taken out for six seconds, and with the files of `dino.gcm` shuffled and at odd places.
-No loader has started the image yet; how Swiss does it was read in its source.
+If the screen stays black for longer than that, the program did not get as far as its own code.
+
+**State on a real GameCube:** the disc image runs there. On 29 December 2026 it was started on a console with a tube TV and used up to the
+options and the first scene. What came back from that test is in this version: no bars at the start, the title screen, larger words on the page CONTROL and a way to skip the
+first scene. Longer play, the speed in large maps and the sound on a console are still to be tested.
 
 ## Made for the console, not for the emulator
 
@@ -247,6 +264,9 @@ menu. Known differences and open points:
 * Not tried yet: two of the screen effects (12 and 14), PAL and progressive scan.
 * The game reads the depth of the picture to see if the sun or a lamp is hidden. In Dolphin this needs the setting
   `EFBAccessEnable=True` in the section `Hacks` of the graphics settings.
+* The pause menu shows the darkened picture of the game behind it. The port reads that picture from memory, where a console always puts it. Dolphin leaves it on the
+  graphics card unless `XFBToTextureEnable=False` stands in the section `Hacks` of its graphics settings ("Store XFB Copies to Texture Only" in the menu), and
+  then the background is purple.
 * If the graphics chip hangs, the port waits one second, reports it and starts the chip again. This was tested by
   stopping the chip on purpose.
 

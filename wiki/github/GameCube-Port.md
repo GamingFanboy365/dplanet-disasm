@@ -14,7 +14,7 @@ console, see [Star Fox Adventures Connection](Star-Fox-Adventures-Connection.md)
 
 Each is one disc image. It holds no ROM: the 74 files of the game are normal files of the GameCube disc, with
 the names their later versions have on the *Star Fox Adventures* discs, so single files can be exchanged. The repository holds neither the game nor the images; everyone builds their own.
-Even the banner in a loader's menu is made from the logo in the ROM.
+It starts with a black screen, the logos and the [title screen](Menus-and-Cheats.md). Even the banner in a loader's menu is made from the logo in the ROM.
 
 ## How it works
 
@@ -30,6 +30,7 @@ talks to the console is new: graphics, sound, controllers, saved games and readi
 | X, Y, Z | Items, spells, commands for [Tricky](Tricky.md) or [Kyte](Kyte.md) (the C buttons) |
 | C Stick | Turns, raises and lowers the camera; new in the port |
 | Control Pad up | Look around |
+| START, twice | Skip a scene, such as the opening of a new game |
 
 Pictures and texts show the buttons of the GameCube. While R is held, X, Y and Z stand in a row at the top right, each below
 the picture of what it opens. The screen about the Expansion Pak is gone.
@@ -44,7 +45,7 @@ the picture of what it opens. The screen about the Expansion Pak is gone.
 | Saved games | On a memory card, with the logo as banner and icon, or on an SD card; each edition has its own file; tried in the emulator |
 | Damaged copies | Found by checksums while the game loads; the screen names the file |
 | Sound | Music, effects and speech, compared with the original in the first scenes |
-| A real GameCube | The program starts; the game itself has not been seen there yet |
+| A real GameCube | The game runs; tried up to the options and the first scene |
 | From start to end | Not played through yet |
 
 Details are in the [port's own page](../../gamecube/README.md), and what a real console does differently from an

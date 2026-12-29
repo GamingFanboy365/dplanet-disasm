@@ -6,7 +6,8 @@ closes the gaps in the story, so that the game **should be possible to complete*
 What a player notices most:
 
 * **The story goes on to the credits.** [Ten breaks](story.md) are closed, from key items that crashed the game to an ending that was never started.
-* **Title screen, options and language.** B on the game select screen leads there; before, nothing did. Settings are saved and loaded.
+* **Title screen, options and language.** The title screen with the logo of the game comes after the logos, and B on the game select screen leads back to it; before, nothing led
+  there. Settings are saved and loaded.
 * **Crashes are gone** in the Walled City, Moon Mountain Pass, CloudRunner Fortress, Drakor's arena, after a jetbike race, when A is pressed on arrival, and when
   a saved game with Tricky is loaded in Diamond Bay.
 * **Sabre is the hero again.**
@@ -311,6 +312,20 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Bug:** These two places calculate with 64-bit numbers and put the upper half into an odd register. The game runs with 32 separate registers, so the number becomes 0: the speed of the leap is compared with 0 and not with 0.25, and the lamps do not turn against the camera by 1.5 times its angle.
 * **Now:** 32-bit numbers.
 * **Tested:** in the code only
+
+### The title screen comes after the logos
+
+* **Where:** DLL 61 `menuLogoUpdate` 0x1B0
+* **Bug:** After the logos came the game select screen, with nothing but the files. The title screen (DLL 62) has a page with PRESS START that it only shows when the logos were the screen before it, but nothing led there.
+* **Now:** The logos lead to the title screen, in the way the game select screen does: low resolution, and the place of a new game is loaded as its background. START leads to the game select screen.
+* **Tested:** in the game
+
+### The title screen shows the logo of the game from the start
+
+* **Where:** DLL 62 `menuStartpageDraw` 0x844
+* **Bug:** The title screen loads the logo (texture 0xC5) but only draws it once the scenes behind it have been through all five places, which takes minutes. It was also 6 pixels right of the middle.
+* **Now:** The logo is there at once, in the middle and a little higher, so that it hides less of the scene.
+* **Tested:** in the game
 
 ### B on the game select screen goes to the title screen
 

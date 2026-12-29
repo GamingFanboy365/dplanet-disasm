@@ -5,7 +5,7 @@ The disc has the 74 files of the ROM under their names in config/files.txt, not 
 the place of one of them, or adds one: TEX1.bin=my_textures.bin. controls.py changes the pictures and texts
 that show the Nintendo 64 controller. Every file starts at a multiple of 8 KiB, the block size of
 src/os_rom.c, so that neighbours can be read in one go. SUMS.bin has their checksums, by which
-the game finds a damaged copy. --e3 is for the ROM with the files of the E3 2002 disc: another id and
+the game finds a damaged copy. START.bin has copies of the blocks that the game needs first (start_blocks.py). --e3 is for the ROM with the files of the E3 2002 disc: another id and
 name, so that loaders keep the two apart. --garbage makes a disc for tests that fills the memory with
 random numbers first, because emulators start with zeros and the console does not. --full adds the
 empty rest of the disc; loaders and the emulator Dolphin do not need it."""
@@ -56,6 +56,25 @@ def build_id(rom):
 
 
 BLOCK = 0x2000
+
+
+def start(files, e3):
+    """START.bin for src/os_file.c: the blocks of start_blocks.txt in one piece"""
+    names = [name for name, _ in file_names()]
+    parts, part = {}, None
+    for line in (HERE / "start_blocks.txt").read_text().splitlines():
+        if line.startswith("["):
+            part = parts.setdefault(line.strip("[]"), [])
+        elif line and not line.startswith("#"):
+            name, *ranges = line.split()
+            for r in ranges:
+                a, _, b = r.partition("-")
+                part += [(names.index(name), k) for k in range(int(a), int(b or a) + 1) if k * BLOCK < len(files[name])]
+    first, rest = (parts[("e3 " if e3 else "") + x] for x in ("first picture", "title screen"))
+    blocks = first + rest
+    head = struct.pack(">4s2I", b"STRT", len(blocks), len(first)) + b"".join(struct.pack(">2H", *b) for b in blocks)
+    assert len(head) <= BLOCK
+    return head.ljust(BLOCK, b"\0") + b"".join(files[names[f]][k * BLOCK:(k + 1) * BLOCK].ljust(BLOCK, b"\0") for f, k in blocks)
 
 
 def sums(files):
@@ -146,7 +165,7 @@ def build(out, dol, rom=None, changes=(), garbage=False, full=False, e3=False):
         files = {"opening.bnr": banner(logo(files), title, version), "BUILD.id": build_id(rom)} | files | controls.port(files)
     files |= {name: Path(path).read_bytes() for name, path in changes}
     if rom:
-        files["SUMS.bin"] = sums(files)
+        files = {"START.bin": start(files, e3), "SUMS.bin": sums(files)} | files
     files = list(files.items())
     names, entries = bytearray(), []
     dol_at = 0x10000

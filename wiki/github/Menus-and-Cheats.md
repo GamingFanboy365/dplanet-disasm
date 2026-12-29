@@ -5,6 +5,7 @@ Each menu is a DLL (code overlay). The words come from the game texts.
 | DLL | Menu | Texts |
 |---:|---|---|
 | 60 | First screen: Expansion Pak check, sound credits | 242, 243 |
+| 61 | Logos of Nintendo 64 and Rare | - |
 | 62 | Language list and PRESS START | 238 |
 | 63 | Game select: new, copy, erase, play time | 236 |
 | 64 | Name entry: A to Z, `.`, `!` and END | 237 |
@@ -21,10 +22,23 @@ The language list has English, French, German, Spanish, Italian and Japanese. In
 the data, texts 236 to 239 are translated into the four other European languages,
 and text 501 only into German. Japanese is empty.
 
-The screen with START, OPTIONS and the language cannot be reached in the ROM. The
-game select screen says B-CANCEL and the way back is complete, but nothing ever
-starts it. The settings are also never loaded after a start. The
-[fixed version](../../docs/fixed_version.md) repairs both.
+## Title screen
+
+The title screen (DLL 62) cannot be reached in the ROM. It has two pages: PRESS START, and then START, OPTIONS and the language. Behind them
+the game plays scenes from five places.
+
+* PRESS START is only used when the logos were the screen before it. So Rare meant it to follow the logos, but they lead to the
+  game select screen.
+* The game select screen says B-CANCEL and the way back is complete, but nothing ever starts it.
+* The logo of the game is loaded at once but only drawn after all five scenes, which takes minutes.
+* The settings are never loaded after a start.
+
+The [fixed version](../../docs/fixed_version.md) repairs all four: logos, title screen with the logo at the top, game select.
+
+## Skipping scenes
+
+The L button ends a scene, if the scene has a mark for it. 29 of the 866 scenes have one, such as the opening of a new game with Krystal on
+the CloudRunner. The game never says so. The [GameCube port](GameCube-Port.md) shows "Start - Skip cutscene" when START is pressed.
 
 ## Options
 

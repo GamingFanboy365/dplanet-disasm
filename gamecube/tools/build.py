@@ -43,7 +43,7 @@ def environment():
 EXPORTS = {"d074_picmenuDraw": 2 + 3}     # name: place in the list of exports, which starts with two of its own
 
 # DLL: {function of the core: the one of src/ that this DLL calls instead}
-INSTEAD = {1: {"g_texDrawRectWhole": "hud_drawWhole", "g_texDrawRects": "hud_drawRects"}}
+INSTEAD = {1: {"g_texDrawRectWhole": "hud_drawWhole", "g_texDrawRects": "hud_drawRects"}, 3: {"g_joyGetPressed": "skip_pressed"}}
 
 
 def natives():

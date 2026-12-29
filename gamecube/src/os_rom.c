@@ -100,6 +100,18 @@ static void set_reader(void)
     KThreadSetPrio(reader, prio < KPRIO_DISC ? KPRIO_DISC : prio);
 }
 
+/* For tools/start_blocks.py: each block that the game uses, once, with the number of the picture */
+static void note_blocks(u32 at, u32 size)
+{
+#ifdef OS_BLOCKS
+    static u8 noted[BLOCKS];
+    for (u32 b = at >> SHIFT; size && b <= (at + size - 1) >> SHIFT; b++)
+        if (!noted[b]) noted[b] = 1, SYS_Report("block %u %u\n", (unsigned)gfx_count, (unsigned)b);
+#else
+    (void)at; (void)size;
+#endif
+}
+
 void rom_read(void *to, u32 at, u32 size)
 {
     u8 *p = to;
@@ -108,6 +120,7 @@ void rom_read(void *to, u32 at, u32 size)
         memset(to, 0, size);
         return;
     }
+    note_blocks(at, size);
     int missed = 0;
     while (size) {
         u32 n = piece(at, size);
@@ -139,6 +152,7 @@ void rom_read(void *to, u32 at, u32 size)
 int rom_read_cached(void *to, u32 at, u32 size)
 {
     if (at < FILE_BLOCK || at >= file_space() || size > file_space() - at) return 0;
+    note_blocks(at, size);
     for (u32 b = at >> SHIFT; b <= (at + size - 1) >> SHIFT; b++)
         if (slot_of[b] == NONE) {
             u32 irq = PPCIrqLockByMsr();
@@ -175,6 +189,47 @@ static u32 free_slot(void)
     return best;
 }
 
+static void store_block(u32 b, const u8 *from)
+{
+    if (slot_of[b] != NONE) return;
+    u32 slot = free_slot(), irq = PPCIrqLockByMsr();
+    if (slots[slot].block != NONE) slot_of[slots[slot].block] = NONE;
+    slots[slot].block = NONE;
+    slots[slot].used = ++uses;
+    PPCIrqUnlockByMsr(irq);
+    if (slot >= IN_ARAM) memcpy(ram(slot), from, BLOCK);
+    else {
+        DCFlushRange((void *)from, BLOCK);
+        for (u32 i = 0; i < BLOCK; i += PIECE) {
+            irq = PPCIrqLockByMsr();
+            aram_copy(AR_MRAMTOARAM, (void *)(from + i), aram(slot) + i, PIECE);
+            PPCIrqUnlockByMsr(irq);
+        }
+    }
+    irq = PPCIrqLockByMsr();
+    slots[slot].block = b;
+    slot_of[b] = slot;
+    PPCIrqUnlockByMsr(irq);
+}
+
+/* START.bin on the disc has copies of the blocks that the game needs first, from many files, in one piece: reading them one by one
+   takes the disc drive several seconds. Up to the first picture they are read before the game starts, the rest while
+   the logos are shown. Whatever is missing or wrong there comes from the files themselves. */
+static u32 start_next, start_count;
+static void load_start(void)
+{
+    u32 at[PER_READ], n = start_count - start_next;
+    if (n > PER_READ) n = PER_READ;
+    if (!file_start_read(staging, start_next, n, at)) {
+        start_next = start_count;
+        return;
+    }
+    start_next += n;
+    rom_disc_reads++;
+    for (u32 i = 0; i < n; i++)
+        if (at[i]) store_block(at[i] >> SHIFT, staging + (i << SHIFT));
+}
+
 static void load_blocks(u32 first, u32 n)
 {
     for (int tries = 0; !file_read(staging, first << SHIFT, n << SHIFT); tries++) {
@@ -184,28 +239,7 @@ static void load_blocks(u32 first, u32 n)
         KThreadSleepMs(300);
     }
     rom_disc_reads++;
-    for (u32 b = first; b < first + n; b++) {
-        u8 *from = staging + ((b - first) << SHIFT);
-        if (slot_of[b] != NONE) continue;
-        u32 slot = free_slot(), irq = PPCIrqLockByMsr();
-        if (slots[slot].block != NONE) slot_of[slots[slot].block] = NONE;
-        slots[slot].block = NONE;
-        slots[slot].used = ++uses;
-        PPCIrqUnlockByMsr(irq);
-        if (slot >= IN_ARAM) memcpy(ram(slot), from, BLOCK);
-        else {
-            DCFlushRange(from, BLOCK);
-            for (u32 i = 0; i < BLOCK; i += PIECE) {
-                irq = PPCIrqLockByMsr();
-                aram_copy(AR_MRAMTOARAM, from + i, aram(slot) + i, PIECE);
-                PPCIrqUnlockByMsr(irq);
-            }
-        }
-        irq = PPCIrqLockByMsr();
-        slots[slot].block = b;
-        slot_of[b] = slot;
-        PPCIrqUnlockByMsr(irq);
-    }
+    for (u32 i = 0; i < n; i++) store_block(first + i, staging + (i << SHIFT));
 }
 
 /* How many blocks from "first" on are missing, up to "last" */
@@ -276,6 +310,10 @@ static sptr reader_thread(void *arg)
             if (n) load_blocks(b, n);
             continue;
         }
+        if (start_next < start_count) {
+            load_start();
+            continue;
+        }
         if (save_from) {
             save_result = file_save_step(save_from, save_size);
             if (save_result != 1) {
@@ -313,6 +351,8 @@ void rom_init(void)
     for (int i = 0; i < SLOTS; i++) slots[i].block = NONE;
     if (!AR_CheckInit()) AR_Init(NULL, 0);
     ahead = file_on_disc() ? 8 : 1;
+    start_count = file_start_count();
+    while (start_next < start_count && start_next < file_start_part()) load_start();
     reader = os_thread(reader_thread, 0, 0x8000, KPRIO_DISC);
 }
 

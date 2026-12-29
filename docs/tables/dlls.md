@@ -67,7 +67,7 @@ All 796 code overlays. The format is described in [dll_format.md](../dll_format.
 | 59 | `minimap` | draws the map piece at the player; item 0x57D switches it |
 | 60 | `menu_startup` | first screen: Expansion Pak check, credits of the sound system: texts 242, 243 |
 | 61 | `menu_logo` | menu 3: fades the Rareware logo with the word RAREWARE, then a glow (textures 0x2D4-0x2D7); then menu 5 |
-| 62 | `menu_startpage` | language list and PRESS START: text 238 |
+| 62 | `menu_startpage` | title page: PRESS START if the logos came before it, then START, OPTIONS, language: text 238; logo 0xC5 |
 | 63 | `menu_gameselect` | save slots, copy, erase, play time: text 236 |
 | 64 | `menu_charselect` | letters for a player name: text 237 |
 | 65 | `menu_options` | options, cheats, cinema: texts 239, 501-503 |
