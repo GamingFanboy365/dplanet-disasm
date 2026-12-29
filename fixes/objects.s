@@ -355,3 +355,25 @@
     nop
     mov.s  $f10, $f22
 .Ldrag_ok:
+
+# Fix: The totem poles of SwapStone Circle look for their level control
+# Where: DLL 521 `SC_totempole_control` 0xC4
+# Bug: A pole looks for the object that controls the level once and keeps its address. That object belongs to another
+#   part of the map, and when it leaves the memory first, the pole calls a function through what is left at the old address:
+#   the game crashes. If there is no such object at all, the pole reads from address 0.
+# Now: The pole looks each time, and does nothing while there is none.
+# Seen: game
+@dll 521 C4-EC
+    lw     $t9, GOT_text($gp)
+    or     $a0, $s1, $zero
+    addiu  $t9, $t9, %lo(SC_totempole_findLevelControl)
+    jalr   $t9
+    nop
+    lw     $gp, 0x30($sp)
+    beqz   $v0, .Lpole_end
+    sw     $v0, 0xC($s0)
+    nop
+    nop
+@dll 521 3C8-3CC
+.Lpole_end:
+    lw     $ra, 0x34($sp)

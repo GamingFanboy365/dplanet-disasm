@@ -17,7 +17,7 @@ The GameCube port is a fan project in this repository, not something Rare made. 
 | Your own ROM and disc
 |}
 
-Each is one disc image. The repository holds neither the game nor the images; everyone builds their own. Even the banner in a loader's menu is made from the logo in the ROM.
+Each is one disc image. It holds no ROM: the 74 files of the game are normal files of the GameCube disc, with the names their later versions have on the ''Star Fox Adventures'' discs, so single files can be exchanged. The repository holds neither the game nor the images; everyone builds their own. Even the banner in a loader's menu is made from the logo in the ROM.
 
 == How it works ==
 

@@ -15,7 +15,7 @@ The game's own code is translated, not rewritten.
 | Memory | The 8 MB of the Nintendo 64 lie at `0x80800000`-`0x81000000`. Both processors are big-endian, so data needs no conversion. The core is linked 8 MB higher than in the ROM, so every address in the game is a real address on the GameCube |
 | Function pointers | The first word of each original function holds the address of the translated one (`tools/build.py` and `src/game.c` write it) |
 | DLLs | Their data is still loaded and freed as on the Nintendo 64; their code is part of the program (`src/game.c`) |
-| Game data | The ROM file is used as it is, the same one that runs on a Nintendo 64. A checksum notices a ROM that does not belong to the program |
+| Game data | The 74 files of the ROM are files of the GameCube disc, see [the disc](#the-disc). Their contents are not changed, so textures and sounds are still in Nintendo 64 formats |
 | Operating system | `src/os*.c`, `src/main.c`: threads, messages, timers, controllers, reading the game data |
 | Saves | `src/save.c` |
 | Graphics | `src/gfx*.c` reads the game's display lists and draws them with the GameCube's graphics chip |
@@ -53,18 +53,48 @@ There are two editions, as on the Nintendo 64:
 | Made from | your ROM | your ROM and your image of the disc |
 | Disc image | `build/gamecube/dino.gcm` | `build/gamecube_e3/dino_e3.gcm` |
 | Program alone | `build/gamecube/dino.dol` | `build/gamecube_e3/dino_e3.dol` |
-| ROM inside | `build/fixed/dino.z64` | `build/fixed_disc/dino.z64` |
+| Game files from | `build/fixed/dino.z64` | `build/fixed_disc/dino.z64` |
 | Name in a loader | Dinosaur Planet | Dinosaur Planet (E3 2002) |
 | Disc id | `DPLE01` | `DPEE01` |
 
 What differs between the two is in [fixed version](../docs/fixed_version.md#with-the-newer-files-of-the-e3-2002-disc). Each command
-also builds the ROM it needs. An image is one file with the program and the game, about 70 MB. **It contains your ROM's data:
+also builds the ROM it needs. An image is one file with the program and the game, about 67 MB. **It contains the data of your ROM:
 do not share it.**
 
-Both can lie on the same SD card: a program accepts only the ROM it was built from, and passes over the other image. They use
+Both can lie on the same SD card: a program accepts only the image that was made with it, and passes over the other one. They use
 the same file for saved games. Whether a game that was started in one goes on well in the other has not been tried.
 
 In Dolphin, open the image like any other game.
+
+### The disc
+
+The image holds no Nintendo 64 ROM. `tools/mkiso.py` takes the 74 files out of it and stores them as normal files in the first folder of
+the disc, as the *Star Fox Adventures* discs do with the later versions of the same files:
+
+| On the disc | What it is |
+|---|---|
+| Main program | The game's code in translated form, and the port |
+| `opening.bnr` | The banner, see below |
+| `BUILD.id` | 32 bytes, the same as in the program: they show that program and disc belong together |
+| `AUDIO.tab` ... `ENVFXACT.bin` | The 74 files, with the names of [`config/files.txt`](../config/files.txt) and the contents of the ROM ([file formats](../docs/file_formats.md)) |
+
+What stays behind is what only the cartridge needs: its header and start code, the Nintendo 64 program, the file table, remains of an older build
+and 5 MB of empty space.
+
+The original knows its files by number and adds up addresses in the cartridge. The port answers with the disc's own list of files
+(`src/os_file.c`): it finds each file by name, wherever it lies and however long it is, and gives it an address of its own
+for the game's calculations. So **files can be exchanged**, also for longer ones (all together up to 128 MB):
+
+* When building, name the file behind the ROM:
+
+  ```bash
+  python3 gamecube/tools/mkiso.py my.gcm build/gamecube/dino.dol build/fixed/dino.z64 TEX1.bin=my_textures.bin
+  ```
+
+* Or with a tool for GameCube discs. The order and the places of the files do not matter, as long as each begins at a multiple of 4.
+
+A `.bin` and its `.tab` belong together. `DLLS.bin` cannot be exchanged alone, because its code is part of the program: the
+game stops with a message when it loads a module that differs.
 
 ### The banner
 
@@ -88,15 +118,15 @@ in the folder `dinosaur_planet`.
 **With a loader that starts only programs:**
 
 1. Copy the program (`dino.dol` or `dino_e3.dol`) to the card, where your loader finds it.
-2. Copy the image or **the ROM of the same edition** to the first folder of the card or to the folder `dinosaur_planet`. Another file name is fine. A program and a ROM of different builds do not work
-   together; the program then says so.
+2. Copy **the image that was made with it** to the first folder of the card or to the folder `dinosaur_planet`. Another file name is fine, as long as it
+   ends in `.gcm` or `.iso`. The ROM (`.z64`) is of no use here. If the image does not fit, the program says why.
 3. Start the program.
 
 The adapter can be in memory card slot B, slot A or serial port 2; they are tried in this order, and then the disc drive.
 Saves go to a normal memory card in slot A. Without one they go to `dinosaur_planet/save.bin` on the SD card. A slot with an SD
 card is never treated as a memory card.
 
-If the ROM is missing, the screen says where the program looked. A tries again, the reset button leaves the program.
+If the image is missing, the screen says where the program looked. A tries again, the reset button leaves the program.
 
 If the card has a bad contact or is taken out, the game waits and goes on when the card is back. If a game cannot be saved, a
 line at the top of the picture says so.
@@ -117,7 +147,7 @@ While the program starts, coloured bars appear from top to bottom. If it stops t
 **State on a real GameCube:** the program starts and shows its messages. The first version did not find the SD card in slot B,
 because it asked before the slot was ready. This is corrected, but **the corrected version has not been tried on a console yet**,
 and nobody has seen the game itself run there. Dolphin has no SD adapter in a memory card slot, so the reading was tested with a
-simulated card: with old and new addressing, with read errors, taken out for six seconds, and with the game inside `dino.gcm`.
+simulated card: with old and new addressing, with read errors, taken out for six seconds, and with the files of `dino.gcm` shuffled and at odd places.
 No loader has started the image yet; how Swiss does it was read in its source.
 
 ## Made for the console, not for the emulator
@@ -136,7 +166,7 @@ So the port is tested in strict mode, too: `CPUCore=0` (the interpreter) and `Ac
 Dolphin's settings. For the third line there is a test disc that fills the memory with random numbers before the program starts:
 
 ```bash
-python3 gamecube/tools/mkiso.py --garbage test.gcm build/gamecube/dino.dol dino.z64=build/fixed/dino.z64
+python3 gamecube/tools/mkiso.py --garbage test.gcm build/gamecube/dino.dol build/fixed/dino.z64
 ```
 
 What no emulator shows is the real speed of the processor's memory and of an SD adapter.
@@ -181,7 +211,7 @@ A test build starts the game in each of the 53 maps (2 to 54), once as Sabre and
 the stick at random for about 40 seconds in Dolphin. A log shows crashes, a hanging graphics chip, gaps in the sound and objects in impossible places. Each
 edition was played this way, and once more from other places in the larger maps.
 
-These runs found seven crashes and other serious faults **of the original game**. They are repaired in the fixed version for both
+These runs found eight crashes and other serious faults **of the original game**. They are repaired in the fixed version for both
 consoles; [its list](../docs/fixed_version.md) has the details:
 
 | Where | What happened |
@@ -191,6 +221,7 @@ consoles; [its list](../docs/fixed_version.md) has the details:
 | River logs | Falling into the water too fast threw the log and its rider out of the world |
 | Tricky, with two maps loaded | Some of his walking areas have the same numbers in both, and the game then looked for the ends of a passage for ever |
 | Tricky, when the player is suddenly far away | He went on to a point of his way that was no longer in memory, and his place became no number at all |
+| SwapStone Circle | The totem poles went on calling an object that had left the memory |
 | Dragon Rock, ground floor | The shadows of many creatures ran over the drawing commands behind them |
 | Dragon Rock, ground floor | The sounds of many creatures ran over the program of the health display |
 

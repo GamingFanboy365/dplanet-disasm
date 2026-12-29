@@ -12,7 +12,8 @@ console, see [Star Fox Adventures Connection](Star-Fox-Adventures-Connection.md)
 | Fixed version | Bug fixes, the complete story, Sabre as the hero | Your own ROM |
 | Fixed version with files of E3 2002 | The same, with newer code, sounds and texts from a later disc | Your own ROM and disc |
 
-Each is one disc image. The repository holds neither the game nor the images; everyone builds their own.
+Each is one disc image. It holds no ROM: the 74 files of the game are normal files of the GameCube disc, with
+the names their later versions have on the *Star Fox Adventures* discs, so single files can be exchanged. The repository holds neither the game nor the images; everyone builds their own.
 Even the banner in a loader's menu is made from the logo in the ROM.
 
 ## How it works

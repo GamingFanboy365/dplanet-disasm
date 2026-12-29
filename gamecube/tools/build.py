@@ -4,7 +4,8 @@
     make fixed && python3 gamecube/tools/build.py [--e3] [--rom ROM] [--jobs N] [--core-only]
 
 The ROM is build/fixed/dino.z64. --e3 makes the version with the newer files of the E3 2002 disc from
-build/fixed_disc/dino.z64: build/gamecube_e3/dino_e3.dol and dino_e3.gcm. Needs devkitPPC with libogc ($DEVKITPRO).
+build/fixed_disc/dino.z64: build/gamecube_e3/dino_e3.dol and dino_e3.gcm. The disc has the 74 files of the ROM
+as files of its own. Needs devkitPPC with libogc ($DEVKITPRO).
 $DINO_GC_OUT is another folder for the results."""
 import argparse
 import hashlib
@@ -23,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import mkiso  # noqa: E402
 from game import BASE, OUT, ROOT, SHIFT, TEXT_END, Core, CoreUnit, DllDisassembler, DllUnit, load_dlls, translate  # noqa: E402
 from dino import dll  # noqa: E402
-from dino.rom import FileSystem  # noqa: E402
+from dino.rom import FileSystem, file_names  # noqa: E402
 
 GC = ROOT / "gamecube"
 HEAD = "/* translated from the game: do not edit */\n#include \"recomp.h\"\n"
@@ -176,9 +177,10 @@ def main():
     (OUT / "core.bin").write_bytes(core.image)
     (OUT / "image.s").write_text(f'.section .rodata\n.balign 32\n.globl n64_core, n64_core_end\n'
                                  f'n64_core: .incbin "{OUT}/core.bin"\nn64_core_end: .balign 4\n'
-                                 # the header of the ROM has checksums of the core and the file table
-                                 f'.globl game_rom_id_at, game_rom_id\ngame_rom_id_at: .long 0x10\n'
-                                 f'game_rom_id: .long {", ".join(map(str, struct.unpack_from(">4I", rom, 0x10)))}\n')
+                                 # for os_file.c: the files on the disc, and what BUILD.id there must hold
+                                 f'.globl game_file_names, game_build_id\n'
+                                 f'game_build_id: .byte {", ".join(map(str, mkiso.build_id(rom)))}\n'
+                                 f'game_file_names: {"".join(f""".asciz "{n}"; """ for n, _ in file_names())}\n')
     cc = env["DEVKITPPC"] + "/bin/powerpc-eabi-"
     subprocess.run([cc + "as", "-o", OUT / "image.o", OUT / "image.s"], check=True)
     subprocess.run([cc + "as", "-mgekko", "-mregnames", "-o", OUT / "start.o", GC / "asm/start.s"], check=True)
@@ -209,7 +211,7 @@ def main():
     subprocess.run([env["DEVKITPRO"] + "/tools/bin/elf2dol", str(elf), str(dol)], check=True)
     print(subprocess.run([cc + "size", str(elf)], capture_output=True, text=True).stdout)
     if dlls and not args.no_iso:
-        mkiso.build(OUT / f"{name}.gcm", dol, [("dino.z64", args.rom)], e3=E3)
+        mkiso.build(OUT / f"{name}.gcm", dol, rom, e3=E3)
         print(f"{OUT}/{name}.gcm")
 
 

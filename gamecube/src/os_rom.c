@@ -1,4 +1,4 @@
-/* The ROM: 64 MB in a file, of which the blocks used last stay in the 16 MB of ARAM and in the memory between our
+/* The files of the game, 62 MB, of which the blocks used last stay in the 16 MB of ARAM and in the memory between our
    program and the game's (3 MB). A thread of its own reads the file. While there is nothing else to do it fills the
    rest of the cache with what the game needs again and again. */
 #include <gccore.h>
@@ -9,7 +9,7 @@
 
 #define SHIFT 13
 #define BLOCK (1u << SHIFT)
-#define BLOCKS (FILE_ROM_SIZE >> SHIFT)
+#define BLOCKS (FILE_SPACE_MAX >> SHIFT)
 #define ARAM_START 0x4000u          /* the first 16 KB of ARAM belong to the system */
 #define IN_ARAM ((0x1000000u - ARAM_START) >> SHIFT)
 #define SLOTS (IN_ARAM + 512)
@@ -41,7 +41,7 @@ static const u8 *save_from;
 static u32 save_size;
 static int save_result;
 
-/* File numbers of the ROM (config/files.txt) that are read ahead, in this order */
+/* The numbers of the files (config/files.txt) that are read ahead, in this order */
 static const u8 early[] = { 70, 1, 47, 52, 65, 66, 71, 72, 53, 54, 3 };
 static u32 early_file, early_block, early_end;
 static u32 last_request;
@@ -103,7 +103,7 @@ static void set_reader(void)
 void rom_read(void *to, u32 at, u32 size)
 {
     u8 *p = to;
-    if (at >= FILE_ROM_SIZE || size > FILE_ROM_SIZE - at) {
+    if (at < FILE_BLOCK || at >= file_space() || size > file_space() - at) {
         SYS_Report("rom: %x + %x is outside\n", (unsigned)at, (unsigned)size);
         memset(to, 0, size);
         return;
@@ -138,7 +138,7 @@ void rom_read(void *to, u32 at, u32 size)
 
 int rom_read_cached(void *to, u32 at, u32 size)
 {
-    if (at >= FILE_ROM_SIZE || size > FILE_ROM_SIZE - at) return 0;
+    if (at < FILE_BLOCK || at >= file_space() || size > file_space() - at) return 0;
     for (u32 b = at >> SHIFT; b <= (at + size - 1) >> SHIFT; b++)
         if (slot_of[b] == NONE) {
             u32 irq = PPCIrqLockByMsr();
@@ -212,7 +212,7 @@ static void load_blocks(u32 first, u32 n)
 static u32 missing_run(u32 first, u32 last)
 {
     u32 n = 0;
-    while (n < PER_READ && first + n <= last && first + n < BLOCKS && slot_of[first + n] == NONE) n++;
+    while (n < PER_READ && first + n <= last && first + n < file_space() >> SHIFT && slot_of[first + n] == NONE) n++;
     return n;
 }
 
@@ -230,11 +230,9 @@ static u32 early_next(void)
             early_block++;
         }
         if (early_file == sizeof early) return NONE;
-        u32 span[2], at = 0xA4970 + 4 + 4 * early[early_file];
-        if (!copy_piece((u8 *)span, at, 8)) return at >> SHIFT;     /* the file table first */
-        early_file++;
-        early_block = (0xA4AA0 + span[0]) >> SHIFT;
-        early_end = (0xA4AA0 + span[1] + BLOCK - 1) >> SHIFT;
+        u32 file = early[early_file++];
+        early_block = file_address(file) >> SHIFT;
+        early_end = (file_address(file) + file_size(file) + BLOCK - 1) >> SHIFT;
     }
 }
 
@@ -263,7 +261,7 @@ static int serve_request(void)
     if (n < ahead) n = missing_run(first, first + ahead - 1);       /* files are read from front to back */
     load_blocks(first, n);
     irq = PPCIrqLockByMsr();
-    if (hint_in == hint_out && first + n < BLOCKS) hints[hint_in++ & 15] = first + n;   /* what follows, without hurry */
+    if (hint_in == hint_out && first + n < file_space() >> SHIFT) hints[hint_in++ & 15] = first + n;   /* what follows, without hurry */
     PPCIrqUnlockByMsr(irq);
     return 1;
 }
@@ -324,7 +322,33 @@ extern F(g_osSendMesg);
 STUB(g_osCreatePiManager)
 STUB(g_osEPiLinkHandle)
 
-/* from the cartridge, any size: the original waits for pieces of 20 KB */
+/* ---- Files: the table comes from the disc, not from the ROM ---- */
+extern F(g_mmAlloc);
+
+STUB(g_fsInit)
+F(g_romFileAddress) { return a0 < FILES ? file_address(a0) + a1 : 0; }
+F(g_romFileSize) { return a0 < FILES ? file_size(a0) : 0; }
+F(g_romLoadFileTo)
+{
+    if (a0 >= FILES) return 0;
+    rom_read((void *)a1, file_address(a0), file_size(a0));
+    return file_size(a0);
+}
+F(g_romLoadFile)
+{
+    u32 to = a0 < FILES ? g_mmAlloc(file_size(a0), 0x7F7F7FFF, 0, 0, sp - 0x28, 0, 0) : 0;
+    if (to) rom_read((void *)to, file_address(a0), file_size(a0));
+    return to;
+}
+/* file, where to, from where in the file, size */
+F(g_romReadFilePart)
+{
+    if (a0 >= FILES || !a3) return 0;
+    if ((s32)a3 > 0) rom_read((void *)a1, file_address(a0) + a2, a3);
+    return a3;
+}
+
+/* by address, any size: the original waits for pieces of 20 KB */
 F(g_fsReadRom)
 {
     if ((s32)a2 > 0) rom_read((void *)a1, a0, a2);

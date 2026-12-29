@@ -63,11 +63,10 @@ static void find_file(void)
         snprintf(text, sizeof text,
             "%s%s\n%s\n"
             "  Copy the disc image (dino.gcm, 70 MB) to an SD card (FAT32),\n"
-            "  into its first folder or the folder dinosaur_planet. The fixed\n"
-            "  ROM of the game (dino.z64, 64 MB) is good, too.\n"
+            "  into its first folder or the folder dinosaur_planet.\n"
             "  The adapter can be in slot B, slot A or serial port 2.\n\n"
             "  A: try again     Reset button: leave\n",
-            *file_others ? "  These ROM files do not belong to this program:\n" : "  The game file is missing.\n", file_others, file_seen);
+            *file_others ? "  These disc images do not fit:\n" : "  The game file is missing.\n", file_others, file_seen);
         os_message(text);
     }
 }

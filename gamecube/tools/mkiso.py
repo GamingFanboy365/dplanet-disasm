@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Make a bootable GameCube disc image: mkiso.py [--e3] [--garbage] [--full] OUT.gcm PROGRAM.dol [NAME=FILE ...]
+"""Make a bootable GameCube disc image: mkiso.py [--e3] [--garbage] [--full] OUT.gcm PROGRAM.dol [ROM.z64] [NAME=FILE ...]
 
-Files are 32 KiB aligned, in the order given. --e3 is for the ROM with the files of the E3 2002 disc: another id and
+The disc has the 74 files of the ROM under their names in config/files.txt, not the ROM itself. NAME=FILE puts another file in
+the place of one of them, or adds one: TEX1.bin=my_textures.bin. Every file starts at a multiple of 8 KiB, the block size of
+src/os_rom.c, so that neighbours can be read in one go. --e3 is for the ROM with the files of the E3 2002 disc: another id and
 name, so that loaders keep the two apart. --garbage makes a disc for tests that fills the memory with
 random numbers first, because emulators start with zeros and the console does not. --full adds the
 empty rest of the disc; loaders and the emulator Dolphin do not need it."""
+import hashlib
 import itertools
 import os
 import struct
@@ -17,6 +20,8 @@ HERE = Path(__file__).resolve().parent.parent
 TITLES = {False: (b"DPLE01", b"Dinosaur Planet", b"fixed version"),        # os_file.c knows these ids, too
           True: (b"DPEE01", b"Dinosaur Planet (E3 2002)", b"fixed version with files of 2002")}
 DISC_SIZE = 1459978240
+sys.path.insert(0, str(HERE.parent / "tools"))
+from dino.rom import FileSystem, file_names  # noqa: E402
 
 
 def align(x, n):
@@ -35,15 +40,22 @@ def apploader(table, garbage):
     return code[:-12] + table
 
 
-def logo(rom):
+def files_of(rom):
+    fs = FileSystem(rom)
+    return {name: fs.read(i) for i, (name, _) in enumerate(file_names())}
+
+
+def build_id(rom):
+    """BUILD.id: a program and a disc of different builds do not fit together. Changed files do not change it."""
+    return hashlib.sha256(rom).digest()
+
+
+def logo(files):
     """The logo of the title screen (texture 705 of TEX0) -> rows of (r, g, b, a), without its empty and nearly empty edges: then the
     part one can see is exactly in the middle of the banner"""
-    sys.path.insert(0, str(HERE.parent / "tools"))
     from dino import media
     from dino.assets import Assets
-    from dino.rom import FileSystem, file_names
-    fs = FileSystem(rom)
-    assets = Assets({n: fs.read(i) for i, (n, _) in enumerate(file_names()) if n.startswith("TEX0")})
+    assets = Assets({n: files[n] for n in ("TEX0.bin", "TEX0.tab")})
     raw = next(itertools.islice(assets.textures("TEX0"), 705, None))[0]
     w, h, data = media.texture_rgba(assets.texture(raw))
     rows = [[tuple(data[4 * (y * w + x):4 * (y * w + x) + 4]) for x in range(w)] for y in range(h)]
@@ -75,20 +87,23 @@ def banner(picture, title, version):
     return b"BNR1".ljust(0x20, b"\0") + image + b"".join(t.ljust(n, b"\0") for t, n in texts)
 
 
-def build(out, dol, files, garbage=False, full=False, e3=False):
+def build(out, dol, rom=None, changes=(), garbage=False, full=False, e3=False):
     game_id, title, version = TITLES[e3]
     program = Path(dol).read_bytes()
-    files = [(name, Path(path).read_bytes()) for name, path in files]
-    files = [("opening.bnr", banner(logo(data), title, version)) for name, data in files if name == "dino.z64"] + files
+    files = {}
+    if rom:
+        files = files_of(rom)
+        files = {"opening.bnr": banner(logo(files), title, version), "BUILD.id": build_id(rom)} | files
+    files = list((files | {name: Path(path).read_bytes() for name, path in changes}).items())
     names, entries = bytearray(), []
     dol_at = 0x10000
     fst_at = align(dol_at + len(program), 0x800)
     size = 12 * (len(files) + 1) + sum(len(n) + 1 for n, _ in files)
-    pos = align(fst_at + size, 0x8000)
+    pos = align(fst_at + size, 0x2000)
     for name, data in files:
         entries.append((len(names), pos, len(data)))
         names += name.encode() + b"\0"
-        pos = align(pos + entries[-1][2], 0x8000)
+        pos = align(pos + entries[-1][2], 0x2000)
     fst = struct.pack(">3I", 0x01000000, 0, len(files) + 1) + b"".join(struct.pack(">3I", *e) for e in entries) + names
     offsets, addresses, sizes = (struct.unpack_from(">18I", program, a) for a in (0, 0x48, 0x90))
     entry = struct.unpack_from(">I", program, 0xE0)[0]
@@ -124,4 +139,6 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a not in ("--garbage", "--full", "--e3")]
     if len(args) < 2:
         raise SystemExit(__doc__)
-    build(args[0], args[1], [a.split("=", 1) for a in args[2:]], garbage, full, e3)
+    roms = [a for a in args[2:] if "=" not in a]
+    build(args[0], args[1], Path(roms[0]).read_bytes() if roms else None, [a.split("=", 1) for a in args[2:] if "=" in a],
+          garbage, full, e3)

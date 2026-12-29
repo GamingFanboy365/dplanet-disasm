@@ -20,23 +20,23 @@ void game_break(void)
 /* A DLL that does not belong to this program: the ROM file is another version. os.c shows the text. */
 extern void os_fatal(const char *text) __attribute__((weak));
 
-static void wrong_rom(u32 num)
+static void wrong_file(u32 num)
 {
     SYS_Report("DLL %u is not the one this program was made from\n", (unsigned)num);
-    if (os_fatal) os_fatal("This ROM file does not belong to this program.");
+    if (os_fatal) os_fatal("DLLS.bin does not belong to this program.");
     for (;;) ;
 }
 
 /* Relocates a DLL (docs/dll_format.md). The code is part of our program, so only the pointers to it are set: each
    function in the image gets the address of the translated one as its first word. dll_code has the places
-   (tools/build.py), and a checksum of the words that were there, to notice a wrong ROM.
+   (tools/build.py), and a checksum of the words that were there, to notice a wrong file.
    The code finds its data through gp_<number>; a DLL is never in memory twice. */
 static void relocate(u32 num, u32 image)
 {
     const DllCode *d = &dll_code[num];
     u32 code = image + L32(image), list = L32(image + 8), tab = L32(N64(0x800A7D20)), w, sum = 0;
     for (u32 i = 0; i < d->count; i++) sum = sum * 31 + L32(code + d->code[2 * i]);
-    if (sum != d->sum) wrong_rom(num);
+    if (sum != d->sum) wrong_file(num);
     for (u32 i = 0; i < d->count; i++) S32(code + d->code[2 * i], d->code[2 * i + 1]);
     S32(image + 0x10, L32(image + 0x10) + code);
     S32(image + 0x14, L32(image + 0x14) + code);
@@ -56,7 +56,7 @@ static void relocate(u32 num, u32 image)
 extern F(g_mmAlloc);
 extern F(g_romReadFilePart);
 
-/* number, where to store the size: reads a DLL from the ROM, returns its address */
+/* number, where to store the size: reads a DLL, returns its address */
 F(g_dllReadImage)
 {
     u32 num = a0 & 0xFFFF, entry = L32(N64(0x800A7D18)) + 8 * (num + 1);    /* gDllsTab */

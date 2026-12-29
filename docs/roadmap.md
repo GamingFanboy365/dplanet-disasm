@@ -72,10 +72,12 @@ It is in [`gamecube/`](../gamecube/README.md).
   A test runs both versions side by side: the memory is the same after each frame in all 53 maps that were tried.
 * [x] It runs in the emulator Dolphin from the logos over the menus into the opening scene, with controller, pause menu and saving.
 * [x] Two editions: the fixed version, and the same with the newer files of the E3 2002 disc.
-* [x] Each is one file, a `.gcm` image, and reads the game from there, on an SD card (tested with a simulated card) or from a disc.
+* [x] The game's 74 files are files of the GameCube disc; there is no Nintendo 64 ROM inside any more. Single files can be exchanged.
+* [x] Each edition is one file, a `.gcm` image, and reads the game from there, on an SD card (tested with a simulated card) or from a disc.
 * [x] Sound: music, effects and speech, compared with the Nintendo 64. Later maps have not been listened to.
 * [x] All 53 maps, played in the emulator as Sabre and as Krystal by a program that presses buttons at random.
-  Seven crashes and other serious faults of the original game were found this way and repaired for both consoles.
+  Eight crashes and other serious faults of the original game were found this way and repaired for both consoles.
+* [ ] Files in formats of the GameCube. Now the port converts textures while it runs; doing this when the disc is built would save time and memory.
 * [ ] Playing in the emulator, from the title to the credits.
 * [ ] A real GameCube. The program starts there and shows its messages; the game itself has not run there yet.
   What was measured: [hardware check](gamecube_hardware.md). The port was compared with the checklist of a second project, which had

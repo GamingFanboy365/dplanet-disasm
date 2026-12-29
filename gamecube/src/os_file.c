@@ -1,6 +1,6 @@
-/* Where the game file (the ROM image, 64 MB) comes from: an SD card in a memory card slot or at serial port 2, or the
-   disc. On a card it can also lie in our own disc image (.gcm): a loader that starts such an image from a card redirects only
-   the disc functions of Nintendo's library, so we read the image ourselves. Until the reading thread of os_rom.c runs, the main thread calls these functions, after that only that thread. */
+/* Where the files of the game come from: the disc, or our own disc image (.gcm) on an SD card in a memory card slot or at
+   serial port 2. A loader that starts such an image from a card redirects only the disc functions of Nintendo's library, so
+   we read the image ourselves. Until the reading thread of os_rom.c runs, the main thread calls these functions, after that only that thread. */
 #include <gccore.h>
 #include <dirent.h>
 #include <fat.h>
@@ -22,9 +22,9 @@
 #define CARD_SAVE FOLDER "/save.bin"
 #define CARD_NEW FOLDER "/save.new"
 
-/* 16 bytes of the header of the ROM this program was made from */
-extern const u8 game_rom_id[16] __attribute__((weak));
-extern const u32 game_rom_id_at __attribute__((weak));
+/* From tools/build.py: the names of the files, one behind the other, and what BUILD.id on the disc has to hold */
+extern const char game_file_names[];
+extern const u8 game_build_id[32];
 
 static struct {
     const DISC_INTERFACE *io;
@@ -42,10 +42,7 @@ static struct {
 static int source = -1;         /* number in sd[], or DISC */
 #define DISC 100
 static int handle = -1;
-static s64 on_disc;
-static u32 inside;              /* where the ROM begins in the file on the card: not 0 in a disc image */
-static u32 swap;                /* bytes to exchange: 0 (.z64), 1 (.v64), 3 (little endian) */
-char file_others[512];          /* names of ROM files that do not fit */
+char file_others[512];          /* disc images that do not fit, and why */
 char file_seen[400];            /* what was found in each place, for the screen */
 
 /* ---- Starting a card ----
@@ -152,15 +149,22 @@ static bool proxy_inserted(void) { return real->isInserted(); }
 static bool proxy_clear(void) { return real->clearStatus(); }
 
 static char file_path[512];
+static u32 length, wanted;      /* of the image; up to the end of the last file we need */
+static u32 known;               /* so far the places are written down */
 static void find_parts(void)
 {
+    u32 end = (wanted + 511) & ~511u;
+    if (end > length) end = length & ~511u;
     num_parts = mapped = 0;
     mapping = 1;
-    int ok = lseek(handle, inside, SEEK_SET) == inside;
-    for (u32 done = 0; ok && done < FILE_ROM_SIZE; done += sizeof target)
-        ok = read(handle, target, sizeof target) == sizeof target;
+    int ok = lseek(handle, 0, SEEK_SET) == 0;
+    for (u32 done = 0, n; ok && done < end; done += n) {
+        n = end - done < sizeof target ? end - done : sizeof target;
+        ok = read(handle, target, n) == n;
+    }
     mapping = 0;
-    if (!ok || mapped != FILE_ROM_SIZE / 512) num_parts = 0;
+    known = end;
+    if (!ok || mapped != end / 512) num_parts = 0;
     SYS_Report("file: in %d parts\n", num_parts);
 }
 
@@ -174,12 +178,42 @@ static int read_parts(u8 *to, u32 at, u32 size)
         else hi = mid;
     }
     for (; n; lo++) {
-        u32 skip = sector - parts[lo].in_file, run = (lo + 1 < num_parts ? parts[lo + 1].in_file : FILE_ROM_SIZE / 512) - sector;
+        u32 skip = sector - parts[lo].in_file, run = (lo + 1 < num_parts ? parts[lo + 1].in_file : known / 512) - sector;
         if (run > n) run = n;
         if (!read_card(parts[lo].on_card + skip, run, to)) return 0;
         sector += run;
         n -= run;
         to += run * 512;
+    }
+    return 1;
+}
+
+/* From the image on the card, any place and size */
+static int read_image(u8 *to, u32 at, u32 size)
+{
+    if (num_parts > 0 && at + size <= known) {
+        if (!((at | size) & 511)) return read_parts(to, at, size);
+        while (size) {
+            u32 skip = at & 511, n = sizeof target - skip < size ? sizeof target - skip : size;
+            if (!read_parts(target, at - skip, (skip + n + 511) & ~511u)) return 0;
+            memcpy(to, target + skip, n);
+            to += n;
+            at += n;
+            size -= n;
+        }
+        return 1;
+    }
+    if (lseek(handle, at, SEEK_SET) != at) return 0;
+    while (size) {
+        int n = read(handle, to, size);
+        if (n <= 0) {
+            if (at < length) return 0;
+            memset(to, 0, size);        /* an image may stop at its last byte */
+            return 1;
+        }
+        to += n;
+        at += n;
+        size -= n;
     }
     return 1;
 }
@@ -219,30 +253,67 @@ int file_slot_has_sd(int slot)
     return 0;
 }
 
-static int right_file(void)
+/* ---- The files ---- */
+static struct { u32 at, size, pos; } files[FILES];      /* address for the game, size, place in the image */
+static u32 space;
+static int dvd_read(void *to, u32 at, u32 size);
+
+/* at: multiple of 4, size and "to": multiples of 32 */
+static int image_read(void *to, u32 at, u32 size)
 {
-    static u8 head[64] ATTRIBUTE_ALIGN(32);
-    swap = 0;
-    if (!file_read(head, 0, 64)) return 0;
-    u32 first = L32(head);
-    swap = first == 0x37804012 ? 1 : first == 0x40123780 ? 3 : 0;
-    if (swap && !file_read(head, 0, 64)) return 0;
-    return L32(head) == 0x80371240 && (!&game_rom_id_at || !memcmp(head + game_rom_id_at, game_rom_id, 16));
+    if (source == DISC) return dvd_read(to, at, size);
+    return source >= 0 && read_image(to, at, size);
 }
 
 static u8 list[0x2000] ATTRIBUTE_ALIGN(32);     /* start of a disc, then its list of files */
 
-/* The place of the ROM on a disc whose list of files is in "list"; 0: not there */
-static u32 rom_in_list(u32 size)
+static const u32 *find_file(const char *name)
 {
     const u32 *fst = (const u32 *)list;
     const char *names = (const char *)(fst + 3 * fst[2]);
-    if (fst[2] > size / 12) return 0;
     for (u32 i = 1; i < fst[2]; i++)
-        if (!(fst[3 * i] >> 24) && !strcmp(names + (fst[3 * i] & 0xFFFFFF), "dino.z64"))
-            return fst[3 * i + 2] >= FILE_ROM_SIZE ? fst[3 * i + 1] : 0;
-    return 0;
+        if (!(fst[3 * i] >> 24) && !strcasecmp(names + (fst[3 * i] & 0xFFFFFF), name)) return fst + 3 * i;
+    return NULL;
 }
+
+/* Fills the table from the list of files of the disc or the image. Returns what is wrong: "" for another game, NULL if
+   everything is there. The files may lie in any order and have any size, so a disc with changed files is good, too. */
+static const char *find_files(void)
+{
+    static char text[64];
+    static u8 id[32] ATTRIBUTE_ALIGN(32);
+    if (!image_read(list, 0, 0x440)) return "cannot be read";
+    if (!IS_OURS(list)) return "";
+    u32 at = L32(list + 0x424), size = L32(list + 0x428);
+    if (size < 24 || size >= sizeof list || !image_read(list, at, (size + 31) & ~31u)) return "the list of files cannot be read";
+    list[size] = 0;
+    if (L32(list + 8) > size / 12) return "the list of files is broken";
+    const u32 *f = find_file("BUILD.id");
+    if (f && f[2] >= sizeof id && !(f[1] & 3) && !image_read(id, f[1], sizeof id)) return "cannot be read";
+    if (!f || f[2] < sizeof id || memcmp(id, game_build_id, sizeof id)) return "for another program";
+    const char *name = game_file_names;
+    space = FILE_BLOCK;                 /* no file has the address 0 */
+    wanted = 0;
+    for (int i = 0; i < FILES; i++, name += strlen(name) + 1) {
+        f = find_file(name);
+        if (!f || (f[1] & 3) || f[1] > length || f[2] > length - f[1]) {
+            snprintf(text, sizeof text, "%s is missing", name);
+            return text;
+        }
+        if (f[2] > FILE_SPACE_MAX - 2 * FILE_BLOCK - space) return "too large";
+        files[i].at = space;
+        files[i].pos = f[1];
+        files[i].size = f[2];
+        if (f[2] && f[1] + f[2] > wanted) wanted = f[1] + f[2];
+        space += (f[2] + FILE_BLOCK - 1) & -FILE_BLOCK;
+    }
+    space += FILE_BLOCK;                /* the sound reads a little too far */
+    return NULL;
+}
+
+u32 file_address(u32 file) { return files[file].at; }
+u32 file_size(u32 file) { return files[file].size; }
+u32 file_space(void) { return space; }
 
 static int has_ending(const char *path, const char *a, const char *b)
 {
@@ -250,6 +321,12 @@ static int has_ending(const char *path, const char *a, const char *b)
     return dot && (!strcasecmp(dot, a) || !strcasecmp(dot, b));
 }
 #define IS_IMAGE(path) has_ending(path, ".gcm", ".iso")
+
+static void does_not_fit(const char *path, const char *why)
+{
+    u32 have = strlen(file_others);
+    if (*why && !strstr(file_others, path)) snprintf(file_others + have, sizeof file_others - have, "    %s: %s\n", path, why);
+}
 
 static int try_file(int i, const char *path)
 {
@@ -259,42 +336,31 @@ static int try_file(int i, const char *path)
     source = i;
     real = sd[i].io;
     num_parts = 0;
-    inside = swap = 0;
-    int ours = 1, good = !fstat(handle, &st);
-    if (good && IS_IMAGE(path)) {
-        ours = st.st_size > FILE_ROM_SIZE && file_read(list, 0, 0x440) && IS_OURS(list);
-        u32 at = L32(list + 0x424), size = L32(list + 0x428);
-        good = ours && size <= sizeof list && file_read(list, at, (size + 31) & ~31u) && (inside = rom_in_list(size)) && !(inside & 511);
-    }
-    good = good && st.st_size >= inside + FILE_ROM_SIZE && right_file();
-    SYS_Report("file: %s %s\n", path, good ? "is used" : "does not fit");
-    if (good) {
+    length = fstat(handle, &st) ? 0 : st.st_size;
+    const char *why = find_files();
+    SYS_Report("file: %s %s %s\n", path, why ? "does not fit" : "is used", why ? why : "");
+    if (!why) {
         snprintf(file_path, sizeof file_path, "%s", path);
         find_parts();
         return 1;
     }
     close(handle);
     handle = source = -1;
-    u32 have = strlen(file_others);
-    if (ours && !strstr(file_others, path)) snprintf(file_others + have, sizeof file_others - have, "    %s\n", path);
+    does_not_fit(path, why);
     return 0;
 }
 
-/* First the file with our name, then all that look like a ROM */
 static int try_folder(int i, const char *folder, int len)
 {
     char path[512];
     if (len > 200) return 0;
-    snprintf(path, sizeof path, "%s:%.*s/dino.z64", sd[i].name, len, folder);
-    if (try_file(i, path)) return 1;
     snprintf(path, sizeof path, "%s:%.*s/", sd[i].name, len, folder);
     DIR *dir = opendir(path);
     if (!dir) return 0;
     int found = 0;
     struct dirent *e;
     while (!found && (e = readdir(dir))) {
-        if (e->d_name[0] == '.' || !strcasecmp(e->d_name, "dino.z64")) continue;
-        if (!has_ending(e->d_name, ".z64", ".n64") && !has_ending(e->d_name, ".v64", ".v64") && !IS_IMAGE(e->d_name)) continue;
+        if (e->d_name[0] == '.' || !IS_IMAGE(e->d_name)) continue;
         snprintf(path, sizeof path, "%s:%.*s/%s", sd[i].name, len, folder, e->d_name);
         found = try_file(i, path);
     }
@@ -302,7 +368,7 @@ static int try_folder(int i, const char *folder, int len)
     return found;
 }
 
-/* The loader may tell where the program lies: in the disc image with that name, or the file can be next to it. */
+/* The loader may tell where the program lies: in the image with that name, or the image can be next to it. */
 static int try_sd(int i)
 {
     if (!mount(i)) return 0;
@@ -325,6 +391,7 @@ static dvdcmdblk dvd;
 static vs32 dvd_result;         /* 0 while a command runs, then 1 or -1. The state in the block is not enough: starting the
                                    drive is a chain of commands with the same block. */
 static u8 dvd_used;
+static int dvd_ms;              /* how long a read may take; 0 in the game */
 
 static void dvd_done(s32 result, dvdcmdblk *block)
 {
@@ -354,11 +421,11 @@ static int dvd_start(int ms)
     return dvd_wait(ms);        /* it may still try since the last time */
 }
 
-static int dvd_read(void *to, s64 at, u32 size, int ms)
+static int dvd_read(void *to, u32 at, u32 size)
 {
     DCInvalidateRange(to, size);
     dvd_result = 0;
-    if (DVD_ReadAbsAsyncPrio(&dvd, to, size, at, dvd_done, 2)) return dvd_wait(ms);
+    if (DVD_ReadAbsAsyncPrio(&dvd, to, size, at, dvd_done, 2)) return dvd_wait(dvd_ms);
     dvd_result = -1;
     return 0;
 }
@@ -366,23 +433,24 @@ static int dvd_read(void *to, s64 at, u32 size, int ms)
 /* Reads the list of files of the disc: what the loader left in memory may belong to another one. */
 static int try_disc(void)
 {
-    if (!dvd_start(15000) || !dvd_read(list, 0, 0x440, 10000)) {
+    const char *why = NULL;
+    if (dvd_start(15000)) {
+        source = DISC;
+        length = 0x7FFFFFFF;
+        dvd_ms = 10000;
+        why = find_files();
+        dvd_ms = 0;
+        if (!why) return 1;
+        source = -1;
+    }
+    if (!dvd_result || dvd_result < 0)
         seen("Disc", dvd_result || DVD_GetCmdBlockStatus(&dvd) != DVD_STATE_WRONG_DISK ? "none, or it cannot be read"
                      : "changed, please start the program again");
-        return 0;
+    else if (!*why) seen("Disc", "another one");
+    else {
+        seen("Disc", "without the right files");
+        does_not_fit("the disc", why);
     }
-    if (!IS_OURS(list)) {
-        seen("Disc", "another one");
-        return 0;
-    }
-    u32 at = L32(list + 0x424), size = L32(list + 0x428);
-    if (size <= sizeof list && dvd_read(list, at, (size + 31) & ~31u, 10000) && (on_disc = rom_in_list(size))) {
-        source = DISC;
-        if (right_file()) return 1;
-        source = -1;
-        strcat(file_others, "    dino.z64 on the disc\n");
-    }
-    seen("Disc", "without the right file");
     return 0;
 }
 
@@ -403,26 +471,34 @@ int file_sd_found(void)
 
 int file_on_disc(void) { return source == DISC; }
 
-/* ---- Reading: addresses and sizes are multiples of 32 ---- */
+/* ---- Reading ----
+   Addresses and sizes are multiples of FILE_BLOCK, and one read can go over several files. Our own images have them one
+   behind the other as in the game's addresses; then the drive does not have to search. Behind the end of a file are zeros. */
 int file_read(void *to, u32 at, u32 size)
 {
-    if (source == DISC) {
-        if (!dvd_read(to, on_disc + at, size, 0)) return 0;
-    } else if (source >= 0 && num_parts > 0 && !(at & 511) && !(size & 511)) {
-        if (!read_parts(to, at, size)) return 0;
-    } else {
-        if (source < 0 || lseek(handle, inside + at, SEEK_SET) != inside + at) return 0;
-        for (u32 done = 0; done < size;) {
-            int n = read(handle, (u8 *)to + done, size - done);
-            if (n <= 0) return 0;
-            done += n;
+    u32 end = at + size, base = (u32)to - at;
+    if (source == -1 || at < files[0].at || end > space) return 0;
+    while (at < end) {
+        int first = 0, hi = FILES;
+        while (hi - first > 1) {
+            int mid = (first + hi) / 2;
+            if (files[mid].at <= at) first = mid;
+            else hi = mid;
         }
+        u32 shift = files[first].pos - files[first].at, last = at;
+        int next = first;
+        for (; next < FILES && files[next].at < end && (!files[next].size || files[next].pos - files[next].at == shift); next++)
+            if (files[next].size && files[next].at + files[next].size > last) last = files[next].at + files[next].size;
+        u32 stop = next < FILES && files[next].at < end ? files[next].at : end;
+        if (last > stop) last = stop;
+        if (last > at && !image_read((void *)(base + at), at + shift, (last - at + 31) & ~31u)) return 0;
+        for (int i = first; i < next; i++) {
+            u32 a = files[i].at + files[i].size, b = i + 1 < next ? files[i + 1].at : stop;
+            if (a < at) a = at;
+            if (a < b) memset((void *)(base + a), 0, b - a);
+        }
+        at = stop;
     }
-    u32 *p = to;
-    if (swap == 1)
-        for (u32 i = 0; i < size / 4; i++) p[i] = (p[i] & 0x00FF00FF) << 8 | (p[i] >> 8 & 0x00FF00FF);
-    if (swap == 3)
-        for (u32 i = 0; i < size / 4; i++) p[i] = __builtin_bswap32(p[i]);
     return 1;
 }
 

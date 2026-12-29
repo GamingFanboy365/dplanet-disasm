@@ -46,15 +46,21 @@ void os_message_only(const char *text);
 void os_start_bar(int n);               /* 1 to 8 */
 void os_leave(void);                    /* back to the loader, or a reset */
 
-/* The ROM: a file on an SD card or the disc (os_file.c), blocks of it in ARAM (all 16 MB belong to this cache)
-   and behind our program (os_rom.c). */
-#define FILE_ROM_SIZE 0x4000000
+/* The data of the game: 74 files (config/files.txt) on the disc or in our image of it on an SD card (os_file.c). Blocks of
+   them stay in ARAM (all 16 MB belong to this cache) and behind our program (os_rom.c). The game knows the files by number
+   and calculates with addresses as in the cartridge, so the files get addresses one behind the other, each from a new block on. */
+#define FILES 74
+#define FILE_BLOCK 0x2000u
+#define FILE_SPACE_MAX 0x8000000u                   /* 128 MB; the game's files have 62 */
+u32 file_address(u32 file);
+u32 file_size(u32 file);
+u32 file_space(void);                               /* the first address behind all files */
 int file_find(void);                                /* 1: found; can be called again */
-extern char file_others[], file_seen[];             /* for the screen: ROM files that do not fit, what is where */
+extern char file_others[], file_seen[];             /* for the screen: images that do not fit, what is where */
 int file_sd_found(void);
 int file_on_disc(void);
 int file_slot_has_sd(int slot);                     /* never use such a slot as a memory card */
-int file_read(void *to, u32 at, u32 size);          /* multiples of 32; 0: error */
+int file_read(void *to, u32 at, u32 size);          /* multiples of FILE_BLOCK; 0: error */
 int file_again(void);                              /* after an error; 0: it is no use */
 int file_load_save(void *to, u32 size, int newer);  /* newer: the file that was not finished */
 int file_save_step(const u8 *from, u32 size);

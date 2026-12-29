@@ -470,6 +470,13 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Now:** The water can stop a log, but not turn it round. Below that speed nothing changes.
 * **Tested:** in the game, only `BWLog`; `DFlog` uses the same formula
 
+### The totem poles of SwapStone Circle look for their level control
+
+* **Where:** DLL 521 `SC_totempole_control` 0xC4
+* **Bug:** A pole looks for the object that controls the level once and keeps its address. That object belongs to another part of the map, and when it leaves the memory first, the pole calls a function through what is left at the old address: the game crashes. If there is no such object at all, the pole reads from address 0.
+* **Now:** The pole looks each time, and does nothing while there is none.
+* **Tested:** in the game
+
 ### No free scarabs on the D-pad
 
 * **Where:** DLL 210 `Sabre_control` 0x9B4
