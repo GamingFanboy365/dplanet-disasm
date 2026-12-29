@@ -77,6 +77,7 @@ void rdp_sync_aux(u32 lo, u32 hi);      /* small pictures drawn in this list are
 int gfx_frame(u32 colour_buffer, int width);    /* the list draws into this frame buffer; 1 if the size is another than before */
 int gfx_wait(void);                     /* until GX has done all of its work; 0 if it hangs */
 int gfx_pace(void);                     /* after every 48 KB of commands; 0 if GX hangs */
+void gfx_start_picture(void);
 void gfx_finish(void);                  /* copies it for the TV and waits until GX is done */
 
 /* ---- Textures (gfx_tex.c) ---- */

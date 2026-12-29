@@ -181,11 +181,13 @@ def main():
                                  f'game_rom_id: .long {", ".join(map(str, struct.unpack_from(">4I", rom, 0x10)))}\n')
     cc = env["DEVKITPPC"] + "/bin/powerpc-eabi-"
     subprocess.run([cc + "as", "-o", OUT / "image.o", OUT / "image.s"], check=True)
+    subprocess.run([cc + "as", "-mgekko", "-mregnames", "-o", OUT / "start.o", GC / "asm/start.s"], check=True)
     elf = OUT / "dino.elf"
     script = (Path(env["DEVKITPPC"]) / "powerpc-eabi/lib/gcn.ld").read_text()
     (OUT / "gcn.ld").write_text(script)
     cmd = [cc + "gcc", "-DGEKKO", "-mogc", "-mcpu=750", "-meabi", "-mhard-float", f"-Wl,-Map,{OUT}/dino.map",
-           "-Wl,--no-warn-rwx-segments", "-Wl,--no-gc-sections", "-o", str(elf), *map(str, objects), str(OUT / "image.o"), *env["GCLIBS"].split()]
+           "-Wl,--no-warn-rwx-segments", "-Wl,--no-gc-sections", "-Wl,--wrap=PPCEarlyInit",
+           "-Wl,--wrap=__CheckARGV", "-o", str(elf), *map(str, objects), str(OUT / "image.o"), str(OUT / "start.o"), *env["GCLIBS"].split()]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(r.stderr[:6000])

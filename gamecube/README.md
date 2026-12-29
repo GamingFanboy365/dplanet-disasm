@@ -101,6 +101,19 @@ If the ROM is missing, the screen says where the program looked. A tries again, 
 If the card has a bad contact or is taken out, the game waits and goes on when the card is back. If a game cannot be saved, a
 line at the top of the picture says so.
 
+While the program starts, coloured bars appear from top to bottom. If it stops there, the last bar says where:
+
+| Bar | Colour | What comes next |
+|---|---|---|
+| 1 | red | the library starts |
+| 2 | green | the game's memory is filled |
+| 3, 4 | blue, yellow | threads and video start |
+| (text) | | the game file is looked for |
+| 5 | pink | the graphics chip starts |
+| 6 | light blue | the memory card is read |
+| 7 | white | the first files of the game are read |
+| 8 | grey | the game starts and draws over the bars |
+
 **State on a real GameCube:** the program starts and shows its messages. The first version did not find the SD card in slot B,
 because it asked before the slot was ready. This is corrected, but **the corrected version has not been tried on a console yet**,
 and nobody has seen the game itself run there. Dolphin has no SD adapter in a memory card slot, so the reading was tested with a

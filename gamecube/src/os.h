@@ -42,6 +42,8 @@ void os_notice(const char *text);       /* over the picture of the game; any thr
 void os_warning(const char *text, int seconds);     /* the same while the game goes on, two or three lines */
 void os_draw_warning(void *fb, u32 width);          /* for the graphics: puts it on a finished picture */
 void os_message(const char *text);      /* returns when A is pressed; before the game runs */
+void os_message_only(const char *text);
+void os_start_bar(int n);               /* 1 to 8 */
 void os_leave(void);                    /* back to the loader, or a reset */
 
 /* The ROM: a file on an SD card or the disc (os_file.c), blocks of it in ARAM (all 16 MB belong to this cache)

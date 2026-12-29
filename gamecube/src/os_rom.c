@@ -4,6 +4,7 @@
 #include <gccore.h>
 #include <ogc/aram.h>
 #include <string.h>
+#include <ogc/lwp_watchdog.h>
 #include "os.h"
 
 #define SHIFT 13
@@ -52,7 +53,11 @@ static u8 *ram(u32 slot) { return RAM_SLOTS + ((slot - IN_ARAM) << SHIFT); }
 static void aram_copy(u32 dir, void *mem, u32 at, u32 size)
 {
     AR_StartDMA(dir, (u32)mem, at, size);
-    while (AR_GetDMAStatus()) ;
+    for (u64 start = gettime(); AR_GetDMAStatus();)
+        if (gettime() - start > PPCMsToTicks(1000)) {
+            SYS_Report("rom: the sound memory does not answer\n");
+            __builtin_trap();           /* the crash screen, instead of a picture that stands still for ever */
+        }
 }
 
 /* A piece out of one block; 0 if the block is not there */

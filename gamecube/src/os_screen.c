@@ -13,6 +13,46 @@ __attribute__((weak)) void audio_out_stop(void) {}
 /* The game does not run (any more), so the picture can lie in its memory. */
 #define PICTURE N64(0x80700000)
 
+/* ---- Bars while the program starts ----
+   One more for every step, written to the video hardware without the library. If the start stops somewhere, a photo of the
+   TV shows where: after 1 the library starts, after 2 the game's memory is filled, after 3 our part of the system starts, after
+   4 the game file is looked for (then there is text), after 5 GX starts, after 6 the memory card is read, after 7 the
+   game's first files are read, after 8 the game starts, which wipes them away. */
+#define VI ((vu16 *)0xCC002000)
+
+void os_start_bar(int n)
+{
+    static const u32 colours[8] = { 0x4C554CFF, 0x952B9515, 0x1DFF1D6B, 0xE100E194, 0x69D469EA, 0xB2ABB200, 0xEB80EB80, 0x80808080 };
+    vu32 *fb = MEM_K0_TO_K1(PICTURE);
+    if (!(VI[1] & 1)) return;                   /* no picture yet */
+    if (n == 1) {                               /* the loader's picture may lie where our program is now */
+        u32 at = PICTURE & 0x3FFFFFF, top = (VI[14] & 0xFF) << 16 | VI[15], bottom = (VI[18] & 0xFF) << 16 | VI[19];
+        if (VI[14] & 0x1000) top <<= 5;
+        if (VI[18] & 0x1000) bottom <<= 5;
+        u32 line = bottom - top;                /* the second field starts one line later */
+        if (line > 0x1000) line = 0;
+        DCInvalidateRange((void *)PICTURE, 0xC0000);
+        for (int i = 0; i < 0xC0000 / 4; i++) fb[i] = 0x10801080;
+        VI[14] = at >> 16; VI[15] = at & 0xFFFF;
+        VI[18] = (at + line) >> 16; VI[19] = (at + line) & 0xFFFF;
+    } else if (n > 4) {
+        fb = VIDEO_GetNextFramebuffer();
+        if (!fb) return;
+        fb = (vu32 *)((u32)fb | 0xC0000000);    /* 0x80... or already 0xC0... */
+    }
+    fb += (40 + 24 * n) * 320;
+    for (int i = 0; i < 12 * 320; i++) fb[i] = colours[n - 1];
+}
+
+/* The start code calls this first, when the processor is ready and before the variables are cleared. */
+void __real___CheckARGV(void);
+void __wrap___CheckARGV(void);
+void __wrap___CheckARGV(void)
+{
+    os_start_bar(1);
+    __real___CheckARGV();
+}
+
 static void show(const char *text)
 {
     GXRModeObj *mode = VIDEO_GetPreferredMode(NULL);
@@ -36,6 +76,8 @@ void os_leave(void)
     VIDEO_WaitVSync();
     exit(0);
 }
+
+void os_message_only(const char *text) { show(text); }
 
 void os_message(const char *text)
 {

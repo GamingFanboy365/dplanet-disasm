@@ -442,15 +442,24 @@ static void load_view(int rect)
 
 static struct { u32 addr; int w, h, siz, on; } aux;     /* the small picture being drawn now */
 
-static void load_scissor(void)
+static int scissor(int *to)
 {
     int k = (int)G.scale, max_w = aux.on ? aux.w : EFB_W, max_h = aux.on ? aux.h : EFB_H;
     int x0 = G.sc[0] * k >> 2, y0 = G.sc[1] * k >> 2, x1 = (G.om0 >> 21 & 1 ? (G.sc[2] | 3) + 1 : G.sc[2]) * k >> 2, y1 = G.sc[3] * k >> 2;     /* fill and copy: with the last column */
     if (x1 > max_w) x1 = max_w;
     if (y1 > max_h) y1 = max_h;
+    int some = x1 > x0 && y1 > y0;
     if (x1 <= x0) x0 = 0, x1 = 1;
     if (y1 <= y0) y0 = EFB_H + 8, y1 = y0 + 1;          /* nothing: a line that is not shown */
-    GX_SetScissor(x0, y0, x1 - x0, y1 - y0);
+    to[0] = x0; to[1] = y0; to[2] = x1; to[3] = y1;
+    return some;
+}
+
+static void load_scissor(void)
+{
+    int s[4];
+    scissor(s);
+    GX_SetScissor(s[0], s[1], s[2] - s[0], s[3] - s[1]);
 }
 
 void rdp_setup(int rect)
@@ -494,8 +503,8 @@ static void quad(int x0, int y0, int x1, int y1, u32 c, const s16 *st)
 
 static const s16 no_st[8];
 
-/* one colour, no combiner. what: 1 colour, 2 depth */
-static void plain_rect(int x0, int y0, int x1, int y1, u32 c, f32 z, int what)
+/* one colour, no combiner, no depth */
+static void plain_rect(int x0, int y0, int x1, int y1, u32 c)
 {
     rdp_setup(1);
     GX_SetNumTevStages(1);
@@ -505,14 +514,33 @@ static void plain_rect(int x0, int y0, int x1, int y1, u32 c, f32 z, int what)
     GX_SetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
     GX_SetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GX_SetZCompLoc(GX_TRUE);
-    GX_SetZMode(what & 2 ? GX_TRUE : GX_FALSE, GX_ALWAYS, what & 2 ? GX_TRUE : GX_FALSE);
-    GX_SetColorUpdate(what & 1);
+    GX_SetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GX_SetFog(GX_FOG_NONE, 0, 1, 0, 1, colour(0));
-    if (what & 2) GX_SetViewport(0, 0, 640, 528, z, z);
     quad(x0, y0, x1, y1, c, no_st);
+    now = NULL;
+    G.dirty |= D_PROGRAM;
+}
+
+/* Depth is never cleared by drawing: a rectangle at the far end of the depth range did nothing on a real console, while
+   Dolphin draws it. The chip clears what it copies, so we copy the place (in pixels of GX), as small as it can be, to a
+   picture nobody looks at. Colours are only cleared (to black) if "both" is set. */
+static u8 nowhere[(EFB_W / 2) * (EFB_H / 2) / 2] ATTRIBUTE_ALIGN(32);
+
+static void clear_depth(int x0, int y0, int x1, int y1, u32 z24, int both)
+{
+    x0 &= ~1; y0 &= ~1; x1 = (x1 + 1) & ~1; y1 = (y1 + 1) & ~1;     /* only even numbers are allowed */
+    if (x1 <= x0 || y1 <= y0) return;
+    GX_SetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
+    GX_SetColorUpdate(both);
+    GX_SetCopyFilter(GX_FALSE, NULL, GX_FALSE, NULL);
+    GX_SetCopyClear((GXColor){ 0, 0, 0, 255 }, z24);
+    GX_SetTexCopySrc(x0, y0, x1 - x0, y1 - y0);
+    GX_SetTexCopyDst((x1 - x0) / 2, (y1 - y0) / 2, GX_CTF_R4, GX_TRUE);
+    GX_CopyTex(nowhere, GX_TRUE);
+    GX_PixModeSync();
     GX_SetColorUpdate(GX_TRUE);
     now = NULL;
-    G.dirty |= D_PROGRAM | D_VIEW;
+    G.dirty |= D_PROGRAM;
 }
 
 static u32 from_5551(u32 c)
@@ -537,9 +565,13 @@ void rdp_fill_rect(u32 w0, u32 w1)
     if (type == 3) {
         /* The depth buffer is cleared as a picture. In 640 x 480 it shares its memory with one of the frame buffers, but there
            nobody clears a frame buffer with this value. */
-        if (G.cimg == G.zimg && (G.fill & 0xFFFF) >= 0xFF00) plain_rect(x0, y0, x1, y1, 0, depth_18((G.fill & 0xFFFF) >> 2) * (1.0f / 0x3FFFF), 2);
-        else if (G.cimg == G.zimg && G.cimg_w <= 320) plain_rect(x0, y0, x1, y1, 0, depth_18((G.fill & 0xFFFF) >> 2) * (1.0f / 0x3FFFF), 2);
-        else plain_rect(x0, y0, x1, y1, G.cimg_siz == 1 ? (G.fill >> 24) * 0x01010101 : from_5551(G.fill & 0xFFFF), 0, 1);
+        if (G.cimg == G.zimg && ((G.fill & 0xFFFF) >= 0xFF00 || G.cimg_w <= 320)) {
+            int s[4], k = (int)G.scale;
+            if (!scissor(s)) return;
+            x0 = x0 * k >> 2; y0 = y0 * k >> 2; x1 = (x1 * k + 3) >> 2; y1 = (y1 * k + 3) >> 2;
+            clear_depth(x0 > s[0] ? x0 : s[0], y0 > s[1] ? y0 : s[1], x1 < s[2] ? x1 : s[2], y1 < s[3] ? y1 : s[3],
+                        (u32)((u64)depth_18((G.fill & 0xFFFF) >> 2) * 0xFFFFFF / 0x3FFFF), 0);
+        } else plain_rect(x0, y0, x1, y1, G.cimg_siz == 1 ? (G.fill >> 24) * 0x01010101 : from_5551(G.fill & 0xFFFF));
         return;
     }
     rdp_setup(1);
@@ -590,36 +622,22 @@ static void aux_start(void)
     G.dirty = D_ALL;
 }
 
-static void aux_stop(void)
+/* Fills the top left corner, w x h pixels, with saved colours and depths (pictures of AUX_MAX x AUX_MAX) */
+static void put_back(GXTexObj *c, GXTexObj *z, int w, int h)
 {
-    if (done_n == AUX_N) rdp_sync_aux(0, 0xFFFFFFFF);
-    int fmt = aux.siz == 1 ? GX_CTF_R8 : GX_TF_RGB5A3;
-    GX_SetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
-    copy_out(done[done_n].data, AUX_MAX, AUX_MAX, fmt, GX_FALSE);
-    GX_PixModeSync();
-    done[done_n].addr = aux.addr; done[done_n].w = aux.w; done[done_n].h = aux.h; done[done_n].siz = aux.siz;
-    done_n++;
-    aux.on = 0;
-
-    /* colour and depth back */
-    GXTexObj c, z;
-    GX_InitTexObj(&c, save_c, AUX_MAX, AUX_MAX, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GX_InitTexObj(&z, save_z, AUX_MAX, AUX_MAX, GX_TF_Z24X8, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GX_InitTexObjLOD(&c, GX_NEAR, GX_NEAR, 0, 0, 0, GX_DISABLE, GX_DISABLE, GX_ANISO_1);
-    GX_InitTexObjLOD(&z, GX_NEAR, GX_NEAR, 0, 0, 0, GX_DISABLE, GX_DISABLE, GX_ANISO_1);
-    GX_InvalidateTexAll();
-    G.scale = 1;
     G.dirty = D_ALL;
     now = NULL;
     u32 om0 = G.om0, om1 = G.om1;
+    f32 scale = G.scale;
+    G.scale = 1;
     G.om0 = 0x300000; G.om1 = 0;
     load_program();
     load_view(1);
     mode_2d = 1;
-    GX_SetScissor(0, 0, AUX_MAX, AUX_MAX);
+    GX_SetScissor(0, 0, w, h);
     GX_SetCullMode(GX_CULL_NONE);
-    GX_LoadTexObj(&c, GX_TEXMAP0);
-    GX_LoadTexObj(&z, GX_TEXMAP1);
+    GX_LoadTexObj(c, GX_TEXMAP0);
+    GX_LoadTexObj(z, GX_TEXMAP1);
     static Mtx m;
     memset(m, 0, sizeof m);
     m[0][0] = m[1][1] = 1.0f / (32 * AUX_MAX);
@@ -641,12 +659,52 @@ static void aux_stop(void)
     GX_SetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
     GX_SetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     const s16 st[8] = { 0, 0, AUX_MAX * 32, 0, AUX_MAX * 32, AUX_MAX * 32, 0, AUX_MAX * 32 };
-    quad(0, 0, AUX_MAX * 4, AUX_MAX * 4, 0, st);
+    quad(0, 0, w * 4, h * 4, 0, st);
     GX_SetZTexture(GX_ZT_DISABLE, GX_TF_Z24X8, 0);
     tex_forget();
     G.om0 = om0; G.om1 = om1;
+    G.scale = scale;
     now = NULL;
     G.dirty = D_ALL;
+}
+
+#ifdef GFX_NOISE
+/* For tests: every picture starts with random depths, as the memory of GX may have them on a console. It must look the same. */
+static void noise(void)
+{
+    static u32 dots[AUX_MAX * AUX_MAX] ATTRIBUTE_ALIGN(32);
+    static u32 seed = 1;
+    GXTexObj z;
+    for (int i = 0; i < AUX_MAX * AUX_MAX; i++) dots[i] = seed = seed * 1103515245 + 12345;
+    DCFlushRange(dots, sizeof dots);
+    GX_InitTexObj(&z, dots, AUX_MAX, AUX_MAX, GX_TF_Z24X8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GX_InitTexObjLOD(&z, GX_NEAR, GX_NEAR, 0, 0, 0, GX_DISABLE, GX_DISABLE, GX_ANISO_1);
+    GX_InvalidateTexAll();
+    GX_SetColorUpdate(GX_FALSE);
+    put_back(&z, &z, EFB_W, EFB_H);
+    GX_SetColorUpdate(GX_TRUE);
+}
+#endif
+
+static void aux_stop(void)
+{
+    if (done_n == AUX_N) rdp_sync_aux(0, 0xFFFFFFFF);
+    int fmt = aux.siz == 1 ? GX_CTF_R8 : GX_TF_RGB5A3;
+    GX_SetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
+    copy_out(done[done_n].data, AUX_MAX, AUX_MAX, fmt, GX_FALSE);
+    GX_PixModeSync();
+    done[done_n].addr = aux.addr; done[done_n].w = aux.w; done[done_n].h = aux.h; done[done_n].siz = aux.siz;
+    done_n++;
+    aux.on = 0;
+
+    /* colour and depth back */
+    GXTexObj c, z;
+    GX_InitTexObj(&c, save_c, AUX_MAX, AUX_MAX, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GX_InitTexObj(&z, save_z, AUX_MAX, AUX_MAX, GX_TF_Z24X8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GX_InitTexObjLOD(&c, GX_NEAR, GX_NEAR, 0, 0, 0, GX_DISABLE, GX_DISABLE, GX_ANISO_1);
+    GX_InitTexObjLOD(&z, GX_NEAR, GX_NEAR, 0, 0, 0, GX_DISABLE, GX_DISABLE, GX_ANISO_1);
+    GX_InvalidateTexAll();
+    put_back(&c, &z, AUX_MAX, AUX_MAX);
 }
 
 /* From the 32-byte blocks of GX to lines in the N64's RAM. The CPU of the game reads them after the list is done. */
@@ -701,17 +759,12 @@ void rdp_target(u32 addr, int fmt, int siz, int width)
         aux.w = width > AUX_MAX ? AUX_MAX : width;
         aux.h = aux.w;                  /* the game only has square ones */
         aux_start();
-    } else if (addr != G.zimg || width > 320) {
+        return;
+    }
+    if (G.scale != EFB_W / width) { G.scale = EFB_W / width; G.dirty |= D_VIEW | D_SCISSOR; }     /* the depth buffer, too */
+    if (addr != G.zimg || width > 320) {
         int other = gfx_frame(addr, width);
-        if (G.scale != EFB_W / width) { G.scale = EFB_W / width; G.dirty |= D_VIEW | D_SCISSOR; }
-        if (other) {                    /* the game does not draw every line, so nothing old may be left */
-            u16 sc[4] = { G.sc[0], G.sc[1], G.sc[2], G.sc[3] };
-            G.sc[0] = G.sc[1] = 0; G.sc[2] = width * 4; G.sc[3] = width * 3;
-            G.dirty |= D_SCISSOR;
-            plain_rect(0, 0, width * 4, width * 3, 0, 1, 3);
-            memcpy(G.sc, sc, sizeof sc);
-            G.dirty |= D_SCISSOR;
-        }
+        if (other) clear_depth(0, 0, EFB_W, EFB_H, GX_MAX_Z24, 1);  /* the game does not draw every line, so nothing old may be left */
     }
 }
 
@@ -725,6 +778,7 @@ void rdp_init(void)
     for (int i = 0; i < 1024; i++) ramp[i] = (i >> 5) * 8 + (i & 7);    /* 256 x 4 in blocks of 8 x 4 */
     DCFlushRange(ramp, sizeof ramp);
     GX_InitTexObj(&ramp_obj, ramp, 256, 4, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    DCInvalidateRange(nowhere, sizeof nowhere);
     save_c = memalign(32, AUX_MAX * AUX_MAX * 4);
     save_z = memalign(32, AUX_MAX * AUX_MAX * 4);
     /* GX writes these. Old data of the CPU's cache must not land on top of it later. */
@@ -740,6 +794,7 @@ void rdp_init(void)
 void rdp_begin(void)
 {
     static Mtx unit;
+    gfx_start_picture();
     GX_ClearVtxDesc();
     GX_SetVtxDesc(GX_VA_PTNMTXIDX, GX_DIRECT);
     GX_SetVtxDesc(GX_VA_TEX2MTXIDX, GX_DIRECT);     /* the same as the first one, for the fog texture */
@@ -771,6 +826,9 @@ void rdp_begin(void)
     G.cimg_w = 0;
     G.prim = G.env = G.fog = G.blend = 0;
     G.dirty = D_ALL;
+#ifdef GFX_NOISE
+    noise();
+#endif
 }
 
 void rdp_end(void)

@@ -8,6 +8,9 @@ while [Dinosaur Planet was ported](../gamecube/README.md). Each line says where 
 * **Dolphin**: measured in the emulator [Dolphin](https://dolphin-emu.org/)
 * **loader**: read in the source of [Swiss](https://github.com/emukidid/swiss-gc)
 * **simulated**: seen with a simulated SD card below the real driver of the library
+* **second project**: seen on a real console by another port of the same author, and taken over from its checklist
+* **manual**: from the manual of a close relative of the GameCube's processor, the
+  [IBM 750CX](https://datasheets.chipdb.org/IBM/PowerPC/750/750cx_um3-17-05.pdf), as quoted in that checklist
 
 One console with one card and one adapter was measured. Others can differ.
 
@@ -30,6 +33,15 @@ One console with one card and one adapter was measured. Others can differ.
 12. **Expect a foreign disc in the drive**, such as the one of the loader.
 13. **Do not count on the disc functions when a loader starts your image from a card.** Open the image on the card yourself.
 14. **Say on the screen what is wrong**, slot by slot. A console has no log, and a photo of the TV may be all you get.
+15. **Clear the depth buffer with the chip's own clear** (`GX_CopyTex` or `GX_CopyDisp` with clear on), never by drawing a
+    rectangle at the far end of the depth range.
+16. **Do not trust the library's start code.** It hung once. Leave caches alone that are already on, and see below.
+17. **Give every wait an end**: disc, card, sound memory, graphics chip, second cache.
+18. **Show how far the start came**, with a bar for every step, written to the video hardware directly.
+19. **Give every texture unit its own part of the texture memory** (`GX_SetTexRegionCallback`). The library hands out eight parts
+    in turn, so that two textures of one triangle can get the same one. If that does harm is not known.
+20. **Send settings that never change again for every picture**, so that one lost command cannot spoil the rest.
+21. **Do not trust the command line.** A loader passed 18 zero bytes instead of a path. (second project)
 
 ## Processor and memory
 
@@ -57,7 +69,40 @@ One console with one card and one adapter was measured. Others can differ.
 | Sound memory (ARAM, 16 MB), writing and reading | 64, 67 MB/s; 2 KB take 32 us |
 | Filling pixels | 625 million per second |
 
+### Start of the program
+
+A program of the second project hung on the console with the start code of libogc and ran with its own. Which detail made the
+difference is not known. This port did start on a console with the library's code, but that is no proof that it always does. What
+`gamecube/asm/start.s` does differently:
+
+* It switches the power management (`DPM` in `HID0`) off before the second cache is reset. (manual)
+* A cache that is on stays on with what it holds. The library switches the data cache off without saving it.
+* It empties the instruction cache while that is on, because the bits for it do nothing on a cache that is off. (manual)
+* It touches the second cache only if it is off, and does not wait for it for ever. The library's loop has no end.
+* It gives every float register a number.
+
+The port exchanges the library's function with the linker option `--wrap=PPCEarlyInit`. It also draws the first bar before
+the library starts, with `--wrap=__CheckARGV`: the first function that is called when the processor is ready.
+
+A loader's picture can lie where your program is now. So give the video hardware a picture of your own before you draw a bar.
+
 ## Picture and sound
+
+### The depth buffer was not cleared
+
+A rectangle at the far end of the depth range clears the depth buffer in Dolphin. On the console of the second project the old
+depths stayed: models and textures were missing, the picture was black with noisy stripes. This port cleared its depth in a similar
+way until then. Now the chip does it:
+
+* `GX_CopyTex` with clear on, from the place that is to be cleared, into a small picture that nobody looks at.
+* Places and sizes must be even numbers.
+* With `GX_SetColorUpdate(GX_FALSE)` the colours stay. This works in Dolphin and **is not confirmed on a console**. If it is wrong
+  there, the menus of this game, which only draw what has changed, would show black areas.
+
+To find such mistakes without a console, fill the depth buffer with random numbers before every picture (`GFX_NOISE` in
+`gamecube/src/gfx_rdp.c`). The picture must stay right. This found a second mistake at once: after a small picture had been drawn
+into a corner, only a quarter of the depth buffer would have been cleared. For comparison, the picture without any clearing
+had no landscape and no figures, only specks.
 
 | What | Result | From |
 |---|---|---|
@@ -136,6 +181,9 @@ lost. The game then hangs with a black screen. Keep a "done" mark in the request
 
 * **Strict Dolphin:** `CPUCore=0` (interpreter) and `AccurateCPUCache=True` in the section `Core` show alignment and cache mistakes.
 * **Random memory:** `gamecube/tools/mkiso.py --garbage` makes a disc that fills the memory with random numbers first.
+* **Random depths:** see "The depth buffer was not cleared".
+* **A loader of your own:** a small program that switches the picture on, puts its picture where the real program will be, fills
+  the memory with random numbers, passes 18 zero bytes as the command line, copies the program and jumps to it.
 * **Simulated card:** Dolphin has no SD adapter in a memory card slot. The linker option `--wrap` can put a simulated one below the
   library's driver. Let it do these: answer late, use byte addressing, be busy at the start, give a wrong checksum every 300
   blocks, and disappear for some seconds, both while the file is opened and in the game.

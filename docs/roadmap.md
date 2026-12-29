@@ -78,7 +78,8 @@ It is in [`gamecube/`](../gamecube/README.md).
   Seven crashes and other serious faults of the original game were found this way and repaired for both consoles.
 * [ ] Playing in the emulator, from the title to the credits.
 * [ ] A real GameCube. The program starts there and shows its messages; the game itself has not run there yet.
-  What was measured: [hardware check](gamecube_hardware.md).
+  What was measured: [hardware check](gamecube_hardware.md). The port was compared with the checklist of a second project, which had
+  run on a console. That changed how the depth buffer is cleared, the start code, the limits for waiting and the texture memory.
 
 **Rules**
 

@@ -23,16 +23,33 @@ static void on_late(KTickTask *t) { (void)t; gx_late = 1; KThrQueueUnblockAllByV
 static void *fifo;
 static u16 token;                      /* parts of lists given to GX */
 
-static void start_gx(void)
+/* Each of our three textures (two of the game, one for fog) has its own part of the texture memory. The library hands out
+   eight parts in turn, so that both textures of a triangle can end up in the same one. */
+static GXTexRegion *region(GXTexObj *o, u8 map)
 {
-    GX_Init(fifo, FIFO_SIZE);
-    GX_SetDrawDoneCallback(on_done);
+    static GXTexRegion r[8];
+    (void)o;
+    GX_InitTexCacheRegion(&r[map & 7], GX_FALSE, (map & 7) << 16, GX_TEXCACHE_32K, 0x80000 + ((map & 7) << 16), GX_TEXCACHE_32K);
+    return &r[map & 7];
+}
+
+/* What never changes, but is sent again for every picture, so that a lost command cannot spoil all that follow */
+void gfx_start_picture(void)
+{
     GX_SetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
     GX_SetDispCopySrc(0, 0, EFB_W, EFB_H);
     GX_SetDispCopyDst(mode->fbWidth, mode->xfbHeight);
     GX_SetDispCopyYScale(GX_GetYScaleFactor(EFB_H, mode->xfbHeight));
     GX_SetFieldMode(mode->field_rendering, mode->viHeight == 2 * mode->xfbHeight ? GX_ENABLE : GX_DISABLE);
     GX_SetDispCopyGamma(GX_GM_1_0);
+}
+
+static void start_gx(void)
+{
+    GX_Init(fifo, FIFO_SIZE);
+    GX_SetTexRegionCallback(region);
+    GX_SetDrawDoneCallback(on_done);
+    gfx_start_picture();
     token = 0;
     GX_SetDrawSync(0);
 }
