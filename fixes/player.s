@@ -90,3 +90,64 @@
 .Lplayer_has_weapon:
     lui    $at, 0x4080
     mtc1   $at, $f2
+
+# Fix: Tricky forgets a way whose points are gone
+# Where: DLL 211 `Tricky_moveToTarget` 0x5410
+# Bug: On a longer way Tricky keeps the address of the route point he is walking to. The points belong to a map and
+#   leave the memory with it. When the player is far away by then, Tricky goes on to whatever lies at the old address: his
+#   place becomes no number at all, faces are looked for in wrong places of the memory and it is written over.
+# Now: Before every step the points are looked up by their number. When one is gone, he looks for a new way.
+# Seen: game
+@dll 211 5410-5414
+    sw     $a1, 0xCC($sp)
+    lbu    $t0, 0x19($s0)
+    slti   $at, $t0, 0x6
+    bnez   $at, .Lpoints_answer
+    nop
+    addiu  $at, $zero, 0x6
+    bne    $t0, $at, .Lpoints_check
+    addiu  $s1, $s0, 0x46C
+    addiu  $s1, $s0, 0x3C0
+.Lpoints_check:
+    lw     $v1, 0x0($s1)
+    beqz   $v1, .Lpoints_next
+    nop
+    lw     $t6, GOT_gDLL_curves($gp)
+    lw     $a0, 0x14($v1)
+    lw     $t6, 0x0($t6)
+    lw     $t7, 0x0($t6)
+    lw     $t9, 0x1C($t7)
+    jalr   $t9
+    nop
+    lw     $gp, 0x28($sp)
+    lw     $v1, 0x0($s1)
+    bne    $v0, $v1, .Lpoints_lost
+    nop
+.Lpoints_next:
+    addiu  $t0, $s0, 0x46C
+    bne    $s1, $t0, .Lpoints_answer
+    nop
+    b      .Lpoints_check
+    addiu  $s1, $s0, 0x468
+.Lpoints_lost:
+    # 5: look for a way
+    addiu  $t0, $zero, 0x5
+    sb     $t0, 0x19($s0)
+.Lpoints_answer:
+    # the last answer of Tricky_getNextRoutePoint
+    lw     $v1, 0x4D4($s0)
+    beqz   $v1, .Lpoints_done
+    nop
+    lw     $t6, GOT_gDLL_curves($gp)
+    lw     $a0, 0x14($v1)
+    lw     $t6, 0x0($t6)
+    lw     $t7, 0x0($t6)
+    lw     $t9, 0x1C($t7)
+    jalr   $t9
+    nop
+    lw     $gp, 0x28($sp)
+    lw     $v1, 0x4D4($s0)
+    beq    $v0, $v1, .Lpoints_done
+    nop
+    sw     $zero, 0x4D0($s0)
+.Lpoints_done:

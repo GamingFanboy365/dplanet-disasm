@@ -176,6 +176,20 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Now:** The pair raises the priority of the thread that is inside above that of the others that use the heap, and sets it back. Interrupts and sound go on.
 * **Tested:** in the code only
 
+### Unpacking: one thread at a time
+
+* **Where:** core `rzipUncompress` 0x8003A4B4
+* **Bug:** The unpacker keeps its places in the packed and the unpacked data in global variables, and both the main thread and the loading thread use it. When one interrupts the other in the middle of a file, the rest of that file becomes garbage.
+* **Now:** The guard of the heap (see above) holds for the unpacker too.
+* **Tested:** in the code only
+
+### A scene goes on without an actor that has no memory
+
+* **Where:** DLL 3 `animseqPlay` 0x8C18, 0x8DE0
+* **Bug:** A scene makes its actors when it starts. When the memory is full there is no actor, but his state was written all the same, at address 0. No map was seen to fill the memory in normal play; a test that kept the picture of the game select screen in memory did it.
+* **Now:** The actor is left out.
+* **Tested:** in the code only
+
 ### The list of memory to be freed later can no longer run over
 
 * **Where:** core `mmFreeQueue` 0x800175D4
@@ -449,6 +463,13 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Now:** Until it has been drawn, the place of the vehicle itself is used.
 * **Tested:** in the game
 
+### The river logs no longer shoot out of the world
+
+* **Where:** DLL 793 `BWLog_floatEnd` 0x147C and 0x1548, DLL 417 `DFlog_updateMotion` 0x14E8
+* **Bug:** Water slows a log down by the square of its speed. Above a certain speed this takes away more than twice the speed, so the log turns round and is faster than before, and so on. A log that lies on the bank never stops falling as far as its speed is concerned, although the ground holds it. When the current pulls it back into the water, its height goes from -1,606 to -7 x 10^25 within three pictures and is then no number at all. The log and its rider are gone.
+* **Now:** The water can stop a log, but not turn it round. Below that speed nothing changes.
+* **Tested:** in the game, only `BWLog`; `DFlog` uses the same formula
+
 ### No free scarabs on the D-pad
 
 * **Where:** DLL 210 `Sabre_control` 0x9B4
@@ -489,6 +510,13 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Where:** DLL 210 `Sabre_control` 0x9E8
 * **Bug:** The weapon of a new player was made at the end of his first frame, after his actions of that frame. When A started an attack in that very frame, `Sabre_stateAttack` read the weapon from address 0x44: a crash.
 * **Now:** The weapon is made before the first action.
+* **Tested:** in the game
+
+### Tricky forgets a way whose points are gone
+
+* **Where:** DLL 211 `Tricky_moveToTarget` 0x5410
+* **Bug:** On a longer way Tricky keeps the address of the route point he is walking to. The points belong to a map and leave the memory with it. When the player is far away by then, Tricky goes on to whatever lies at the old address: his place becomes no number at all, faces are looked for in wrong places of the memory and it is written over.
+* **Now:** Before every step the points are looked up by their number. When one is gone, he looks for a new way.
 * **Tested:** in the game
 
 ### Sabre no longer falls out of the world after the first boss

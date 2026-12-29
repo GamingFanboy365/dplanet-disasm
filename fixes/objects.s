@@ -315,3 +315,43 @@
     sw     $t0, 0x0($a1)
     sw     $t1, 0x0($a2)
     sw     $t2, 0x0($a3)
+
+# Fix: The river logs no longer shoot out of the world
+# Where: DLL 793 `BWLog_floatEnd` 0x147C and 0x1548, DLL 417 `DFlog_updateMotion` 0x14E8
+# Bug: Water slows a log down by the square of its speed. Above a certain speed this takes away more than twice the
+#   speed, so the log turns round and is faster than before, and so on. A log that lies on the bank never
+#   stops falling as far as its speed is concerned, although the ground holds it. When the current pulls it back into
+#   the water, its height goes from -1,606 to -7 x 10^25 within three pictures and is then no number at all. The log and
+#   its rider are gone.
+# Now: The water can stop a log, but not turn it round. Below that speed nothing changes.
+# Seen: game, only `BWLog`; `DFlog` uses the same formula
+@dll 793 147C-1480
+    sub.s  $f10, $f0, $f4
+    mul.s  $f6, $f10, $f0
+    nop
+    c.lt.s $f6, $f16
+    nop
+    bc1f   .Ldrag_ok1
+    nop
+    mov.s  $f10, $f16
+.Ldrag_ok1:
+@dll 793 1548-154C
+    sub.s  $f6, $f0, $f8
+    mul.s  $f10, $f6, $f0
+    nop
+    c.lt.s $f10, $f16
+    nop
+    bc1f   .Ldrag_ok2
+    nop
+    mov.s  $f6, $f16
+.Ldrag_ok2:
+@dll 417 14E8-14EC
+    sub.s  $f10, $f0, $f6
+    mul.s  $f8, $f10, $f0
+    nop
+    c.lt.s $f8, $f22
+    nop
+    bc1f   .Ldrag_ok
+    nop
+    mov.s  $f10, $f22
+.Ldrag_ok:

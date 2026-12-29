@@ -74,8 +74,11 @@ static void find_file(void)
 
 int main(void)
 {
-    /* The game's 8 MB lie between our program and the heap. */
+    /* The game's 8 MB lie between our program and the heap. Before main the library has already taken memory for itself
+       right behind the program, so what is free up to the game's memory (for os_rom.c) starts here, not at the end of
+       the program. */
     u32 lo = (u32)SYS_GetArena1Lo();
+    free_low = lo;
     if (lo < N64_RAM_END) SYS_SetArena1Lo((void *)N64_RAM_END);
     else SYS_Report("main: the heap was used too early: %x\n", (unsigned)lo);
     libogc_panic = PPCExcptCurPanicFn;

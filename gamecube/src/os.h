@@ -15,6 +15,7 @@
 #define STUB(name) F(name) { return 0; }
 
 void os_init(void);
+extern u32 free_low;
 KThread *os_thread(KThreadFn fn, void *arg, u32 stack, int prio);   /* started at once */
 
 /* With -DOS_TRACE the game prints where it is, with the time used per picture. */

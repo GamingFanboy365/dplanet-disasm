@@ -173,6 +173,75 @@
     lw     $a0, 0x38($sp)
     or     $v0, $zero, $zero
 
+# Fix: Unpacking: one thread at a time
+# Where: core `rzipUncompress` 0x8003A4B4
+# Bug: The unpacker keeps its places in the packed and the unpacked data in global variables, and both the main thread
+#   and the loading thread use it. When one interrupts the other in the middle of a file, the rest of that file becomes
+#   garbage.
+# Now: The guard of the heap (see above) holds for the unpacker too.
+# Seen: code
+@core 8003A4B4-8003A534
+    addiu  $sp, $sp, -0x20
+    sw     $ra, 0x1C($sp)
+    sw     $s0, 0x18($sp)
+    sw     $a0, 0x20($sp)
+    jal    0x80014E70
+    sw     $a1, 0x24($sp)
+    sw     $v0, 0x14($sp)
+    lw     $t6, 0x20($sp)
+    lw     $s0, 0x24($sp)
+    addiu  $t7, $t6, 0x5
+    lui    $at, %hi(0x800918B8)
+    sw     $t7, %lo(0x800918B8)($at)
+    lui    $at, %hi(0x800918BC)
+    sw     $s0, %lo(0x800918BC)($at)
+    lui    $at, %hi(0x800B4934)
+    sw     $zero, %lo(0x800B4934)($at)
+    lui    $at, %hi(0x800B4930)
+    sw     $zero, %lo(0x800B4930)($at)
+.Lunpack_next:
+    jal    rzipInflateBlock
+    nop
+    bnez   $v0, .Lunpack_next
+    nop
+    jal    0x80014E9C
+    lw     $a0, 0x14($sp)
+    or     $v0, $s0, $zero
+    lw     $ra, 0x1C($sp)
+    lw     $s0, 0x18($sp)
+    jr     $ra
+    addiu  $sp, $sp, 0x20
+
+# Fix: A scene goes on without an actor that has no memory
+# Where: DLL 3 `animseqPlay` 0x8C18, 0x8DE0
+# Bug: A scene makes its actors when it starts. When the memory is full there is no actor, but his state was written all
+#   the same, at address 0. No map was seen to fill the memory in normal play; a test that kept the picture of the
+#   game select screen in memory did it.
+# Now: The actor is left out.
+# Seen: code
+@dll 3 8C18-8C1C
+    beqz   $v0, .L8F50
+    or     $a0, $v0, $zero
+@dll 3 8DE0-8DF4
+    lw     $gp, 0x30($sp)
+    lwc1   $f2, 0x5C($sp)
+    lwc1   $f12, 0x54($sp)
+    lwc1   $f14, 0x58($sp)
+    beqz   $v0, .L8F50
+    nop
+    lw     $a0, 0xB8($v0)
+@disc 3 8C08-8C0C
+    beqz   $v0, .L8F40
+    or     $a0, $v0, $zero
+@disc 3 8DD0-8DE4
+    lw     $gp, 0x30($sp)
+    lwc1   $f2, 0x5C($sp)
+    lwc1   $f12, 0x54($sp)
+    lwc1   $f14, 0x58($sp)
+    beqz   $v0, .L8F40
+    nop
+    lw     $a0, 0xB8($v0)
+
 # Fix: The list of memory to be freed later can no longer run over
 # Where: core `mmFreeQueue` 0x800175D4
 # Bug: The list has room for 420 blocks and nobody checked it. The next blocks overwrite the counter of the list

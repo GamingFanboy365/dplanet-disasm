@@ -165,21 +165,28 @@ port follows Dolphin. No map after the first one has been listened to.
 ## Playing all maps
 
 A test build starts the game in each of the 53 maps (2 to 54), once as Sabre and once as Krystal, and presses buttons and moves
-the stick at random for about 40 seconds in Dolphin. A log shows crashes, a hanging graphics chip and gaps in the sound. Each
+the stick at random for about 40 seconds in Dolphin. A log shows crashes, a hanging graphics chip, gaps in the sound and objects in impossible places. Each
 edition was played this way, and once more from other places in the larger maps.
 
-These runs found five crashes and freezes. **All five are bugs of the original game**, so they are repaired in the fixed version for both
+These runs found seven crashes and other serious faults **of the original game**. They are repaired in the fixed version for both
 consoles; [its list](../docs/fixed_version.md) has the details:
 
 | Where | What happened |
 |---|---|
 | Snow bikes and animals to ride | Getting on while the vehicle was out of sight moved the hero to the middle of the world |
 | The name screen, after playing for a while | A picture that found no room in memory was used anyway |
+| River logs | Falling into the water too fast threw the log and its rider out of the world |
 | Tricky, with two maps loaded | Some of his walking areas have the same numbers in both, and the game then looked for the ends of a passage for ever |
+| Tricky, when the player is suddenly far away | He went on to a point of his way that was no longer in memory, and his place became no number at all |
 | Dragon Rock, ground floor | The shadows of many creatures ran over the drawing commands behind them |
 | Dragon Rock, ground floor | The sounds of many creatures ran over the program of the health display |
 
-The port's own mistakes were in the picture: the brightness of ground and clouds that reach out of the screen, the edges of
+The port had one serious mistake of its own: its store of game data began right behind the program, where the library already kept
+its own data, such as the timer of the disc drive. Both wrote over each other, and now and then a piece of landscape was read wrong
+and crashed the game later. The store now begins behind the library's data
+(see the [hardware check](../docs/gamecube_hardware.md#processor-and-memory)).
+
+The other mistakes of the port were in the picture: the brightness of ground and clouds that reach out of the screen, the edges of
 leaves, and small pictures on distant screens, which were hidden.
 
 A player that presses buttons at random does not solve puzzles. The story has **not** been played from start to end on the port.

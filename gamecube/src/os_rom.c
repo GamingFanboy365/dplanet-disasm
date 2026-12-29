@@ -20,8 +20,8 @@
 static u16 slot_of[BLOCKS];
 static struct { u16 block; u32 used; } slots[SLOTS];
 static u32 num_slots;
-extern u8 __bss_end[];
-#define RAM_SLOTS ((u8 *)(((u32)__bss_end + 31) & ~31u))
+u32 free_low;                       /* main: the first byte that neither the program nor the library uses */
+#define RAM_SLOTS ((u8 *)((free_low + 31) & ~31u))
 static u32 uses;
 static u8 staging[BLOCK * PER_READ] ATTRIBUTE_ALIGN(32);
 static u8 bounce[PIECE + 32] ATTRIBUTE_ALIGN(32);
@@ -304,7 +304,8 @@ void rom_field(void)
 void rom_init(void)
 {
     memset(slot_of, 0xFF, sizeof slot_of);
-    num_slots = IN_ARAM + ((N64_RAM - (u32)RAM_SLOTS) >> SHIFT);
+    num_slots = IN_ARAM;
+    if (free_low && (u32)RAM_SLOTS < N64_RAM) num_slots += (N64_RAM - (u32)RAM_SLOTS) >> SHIFT;
     if (num_slots > SLOTS) num_slots = SLOTS;
     for (int i = 0; i < SLOTS; i++) slots[i].block = NONE;
     if (!AR_CheckInit()) AR_Init(NULL, 0);

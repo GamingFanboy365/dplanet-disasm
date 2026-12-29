@@ -17,17 +17,19 @@ One console with one card and one adapter was measured. Others can differ.
    cached memory and flush it.
 2. **Never load or store a float at an address that is not a multiple of 4.** Integers may lie anywhere.
 3. **Fill your memory yourself.** Nothing is 0 at the start except the variables the start code clears.
-4. **Flush before a device reads memory, invalidate before a device writes it**, and give such buffers whole cache lines
+4. **Do not use the memory right behind your program** (`__bss_end`) as if it were free. libogc takes memory there before `main`
+   starts. Ask `SYS_GetArena1Lo()` at the start of `main`.
+5. **Flush before a device reads memory, invalidate before a device writes it**, and give such buffers whole cache lines
    (32 bytes, aligned).
-5. **Wait for the memory card slots.** For the first 300 ms the library answers "nothing there" although a card is in.
-6. **Expect a card that is in the middle of something.** The loader before you, or an error, can leave it so.
-7. **Expect every read to fail once**, and start the card again. Test this on purpose.
-8. **Read SD cards with the processor, not with DMA.**
-9. **Support both kinds of SD addressing**: old cards up to 2 GB count bytes, newer ones count sectors of 512 bytes.
-10. **Do not count on 32000 or 48000 Hz.** Let the fill level of your sound buffer correct the speed.
-11. **Expect a foreign disc in the drive**, such as the one of the loader.
-12. **Do not count on the disc functions when a loader starts your image from a card.** Open the image on the card yourself.
-13. **Say on the screen what is wrong**, slot by slot. A console has no log, and a photo of the TV may be all you get.
+6. **Wait for the memory card slots.** For the first 300 ms the library answers "nothing there" although a card is in.
+7. **Expect a card that is in the middle of something.** The loader before you, or an error, can leave it so.
+8. **Expect every read to fail once**, and start the card again. Test this on purpose.
+9. **Read SD cards with the processor, not with DMA.**
+10. **Support both kinds of SD addressing**: old cards up to 2 GB count bytes, newer ones count sectors of 512 bytes.
+11. **Do not count on 32000 or 48000 Hz.** Let the fill level of your sound buffer correct the speed.
+12. **Expect a foreign disc in the drive**, such as the one of the loader.
+13. **Do not count on the disc functions when a loader starts your image from a card.** Open the image on the card yourself.
+14. **Say on the screen what is wrong**, slot by slot. A console has no log, and a photo of the TV may be all you get.
 
 ## Processor and memory
 
@@ -44,6 +46,7 @@ One console with one card and one adapter was measured. Others can differ.
 | Memory at the start | not empty | console |
 | Memory at the start in Dolphin | always 0 | Dolphin |
 | Data in the cache while a device reads or writes the memory | real: without flush or invalidate the data is wrong. Dolphin shows it only with `AccurateCPUCache` | console, Dolphin |
+| Memory between `__bss_end` and `SYS_GetArena1Lo()` | in use: the library keeps its timers and other data there. Writing there broke data now and then, long before anything crashed | Dolphin |
 | "Not a number" converted to an integer | `80000000` | console |
 
 | Speed | Measured on the console |
