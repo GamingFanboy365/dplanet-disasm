@@ -74,6 +74,8 @@ It is in [`gamecube/`](../gamecube/README.md).
 * [x] Two editions: the fixed version, and the same with the newer files of the E3 2002 disc.
 * [x] Each is one file, a `.gcm` image, and reads the game from there, on an SD card (tested with a simulated card) or from a disc.
 * [x] Sound: music, effects and speech, compared with the Nintendo 64. Later maps have not been listened to.
+* [x] All 53 maps, played in the emulator as Sabre and as Krystal by a program that presses buttons at random.
+  Five crashes and freezes of the original game were found this way and repaired for both consoles.
 * [ ] Playing in the emulator, from the title to the credits.
 * [ ] A real GameCube. The program starts there and shows its messages; the game itself has not run there yet.
   What was measured: [hardware check](gamecube_hardware.md).

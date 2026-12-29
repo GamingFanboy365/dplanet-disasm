@@ -27,6 +27,7 @@ talks to the console is new: graphics, sound, controllers, saved games and readi
 |---|---|
 | Game code | The same memory as the original after each frame, in 53 maps |
 | Logos, menus, opening scene | Run in the emulator Dolphin |
+| All 53 maps | Played in Dolphin by a program that presses buttons at random, as Sabre and as Krystal |
 | Saved games | On a memory card or an SD card; tried in the emulator |
 | Sound | Music, effects and speech, compared with the original in the first scenes |
 | A real GameCube | The program starts; the game itself has not been seen there yet |

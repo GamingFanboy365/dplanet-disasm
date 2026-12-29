@@ -162,6 +162,28 @@ for memory.
 Open points: **left and right may be swapped on a console**, because the library's example and Dolphin contradict each other and the
 port follows Dolphin. No map after the first one has been listened to.
 
+## Playing all maps
+
+A test build starts the game in each of the 53 maps (2 to 54), once as Sabre and once as Krystal, and presses buttons and moves
+the stick at random for about 40 seconds in Dolphin. A log shows crashes, a hanging graphics chip and gaps in the sound. Each
+edition was played this way, and once more from other places in the larger maps.
+
+These runs found five crashes and freezes. **All five are bugs of the original game**, so they are repaired in the fixed version for both
+consoles; [its list](../docs/fixed_version.md) has the details:
+
+| Where | What happened |
+|---|---|
+| Snow bikes and animals to ride | Getting on while the vehicle was out of sight moved the hero to the middle of the world |
+| The name screen, after playing for a while | A picture that found no room in memory was used anyway |
+| Tricky, with two maps loaded | Some of his walking areas have the same numbers in both, and the game then looked for the ends of a passage for ever |
+| Dragon Rock, ground floor | The shadows of many creatures ran over the drawing commands behind them |
+| Dragon Rock, ground floor | The sounds of many creatures ran over the program of the health display |
+
+The port's own mistakes were in the picture: the brightness of ground and clouds that reach out of the screen, the edges of
+leaves, and small pictures on distant screens, which were hidden.
+
+A player that presses buttons at random does not solve puzzles. The story has **not** been played from start to end on the port.
+
 ## Checking the translation
 
 `tools/difftest.py` runs the original code and the translated code on the same copy of the Nintendo 64's memory, one as a

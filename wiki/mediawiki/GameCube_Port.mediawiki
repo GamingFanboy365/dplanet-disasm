@@ -36,6 +36,9 @@ The game's code is not rewritten. A tool translates each function from the Ninte
 | Logos, menus, opening scene
 | Run in the emulator Dolphin
 |-
+| All 53 maps
+| Played in Dolphin by a program that presses buttons at random, as Sabre and as Krystal
+|-
 | Saved games
 | On a memory card or an SD card; tried in the emulator
 |-

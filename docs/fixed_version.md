@@ -190,6 +190,20 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Now:** When a picture finds no room, the game waits for the graphics chip, frees at once what is waiting to be freed and tries again.
 * **Tested:** in the game
 
+### Enough room for the shadows of many objects
+
+* **Where:** core `shadowInit` 0x8004D484
+* **Bug:** Drawn shadows use six buffers in one piece of memory. It is 0x8020 bytes long, but the last buffer starts at 0x76C0 and may hold 0x1900 bytes, so 0x8FC0 are needed. With more than 150 shadow corners on the screen, in every other picture, the rest is written over the drawing commands of the simple shadows. The graphics chip then gets corners for commands: it can hang or draw into any place in memory. Seen on the ground floor of Dragon Rock with a crowd of creatures.
+* **Now:** The piece is as long as its buffers.
+* **Tested:** in the game
+
+### Enough room for the sound commands of a crowd
+
+* **Where:** core `amInit` 0x80011940
+* **Bug:** For every picture the game writes a list of commands for sound. Each of the two buffers has room for 2,048 commands, and nothing checks this. 32 sounds at once and the music need more: 2,063 were counted on the ground floor of Dragon Rock. The rest is written over whatever lies behind, there the program of the health display, and the game crashes in the next picture.
+* **Now:** Room for 4,096 commands. The most seen were 2,158, with 59 voices; the game plays at most 72.
+* **Tested:** in the game
+
 ### The mist on two-layer ground is drawn the plain way
 
 * **Where:** core `trackDrawList` 0x800435B0

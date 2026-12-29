@@ -418,6 +418,10 @@ static void load_textures(int rect)
     }
 }
 
+/* A decal (a picture on a wall, a shadow) is drawn this much in front of the surface it lies on. With 0.00012 it also covered
+   what stands just before the surface, as the pictures of distant screens. */
+#define DECAL_BIAS 0.00004f
+
 static void load_view(int rect)
 {
     int prim_z = G.om1 & 4;
@@ -429,7 +433,7 @@ static void load_view(int rect)
         GX_SetViewport(0, 0, 640, 528, pz, pz);
     } else {
         f32 s = G.scale, n = G.vp[5] - G.vp[2], f = G.vp[5] + G.vp[2];
-        if (now->decal) { n = n > 0.00012f ? n - 0.00012f : 0; f -= 0.00012f; }   /* a little in front of what it lies on */
+        if (now->decal) { n = n > DECAL_BIAS ? n - DECAL_BIAS : 0; f -= DECAL_BIAS; }
         if (prim_z) n = f = pz;
         GX_LoadProjectionMtx(G.proj, G.proj_type);
         GX_SetViewport((G.vp[3] - G.vp[0]) * s, (G.vp[4] - G.vp[1]) * s, 2 * G.vp[0] * s, 2 * G.vp[1] * s, n, f);
