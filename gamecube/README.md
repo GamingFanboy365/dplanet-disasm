@@ -62,8 +62,8 @@ What differs between the two is in [fixed version](../docs/fixed_version.md#with
 also builds the ROM it needs. An image is one file with the program and the game, about 67 MB. **It contains the data of your ROM:
 do not share it.**
 
-Both can lie on the same SD card: a program accepts only the image that was made with it, and passes over the other one. They use
-the same file for saved games. Whether a game that was started in one goes on well in the other has not been tried.
+Both can lie on the same SD card: a program accepts only the image that was made with it, and passes over the other one. **Each has
+its own file for saved games** ([where](#playing-from-an-sd-card)), because the newer edition has a few more game bits. Up to 29 December 2026 both used the one of the fixed version.
 
 In Dolphin, open the image like any other game.
 
@@ -183,8 +183,14 @@ in the folder `dinosaur_planet`.
 3. Start the program.
 
 The adapter can be in memory card slot B, slot A or serial port 2; they are tried in this order, and then the disc drive.
-Saves go to a normal memory card in slot A. Without one they go to `dinosaur_planet/save.bin` on the SD card. A slot with an SD
-card is never treated as a memory card.
+Saves go to a normal memory card in slot A, or to the folder `dinosaur_planet` of the SD card if there is none. A slot with an SD
+card is never treated as a memory card. Each edition has a file of 9 blocks:
+
+| | Fixed version | With the files of the E3 2002 disc |
+|---|---|---|
+| Memory card | `DinosaurPlanet`, code `DPLE` | `DinosaurPlanetE3`, code `DPEE` |
+| Name on the memory card screen | Dinosaur Planet | Dinosaur Planet (E3 2002) |
+| SD card | `save.bin` | `save_e3.bin` |
 
 If the image is missing, the screen says where the program looked. A tries again, the reset button leaves the program.
 

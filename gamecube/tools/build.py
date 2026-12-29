@@ -200,6 +200,10 @@ def main():
     with open(OUT / "image.s", "a") as f:       # for save.c
         (OUT / "save.pic").write_bytes(mkiso.save_pictures(mkiso.logo(mkiso.files_of(rom))))
         f.write(f'.balign 32\n.globl save_pictures\nsave_pictures: .incbin "{OUT}/save.pic"\n')
+        game_id, title, _ = mkiso.TITLES[E3]    # each edition has a file of its own
+        for symbol, text in (("save_id", game_id[:4].decode()), ("save_title", title.decode()),
+                             ("save_card_name", "DinosaurPlanetE3" if E3 else "DinosaurPlanet"), ("save_sd_name", "save_e3" if E3 else "save")):
+            f.write(f'.globl {symbol}\n{symbol}: .asciz "{text}"\n')
     cc = env["DEVKITPPC"] + "/bin/powerpc-eabi-"
     subprocess.run([cc + "as", "-o", OUT / "image.o", OUT / "image.s"], check=True)
     subprocess.run([cc + "as", "-mgekko", "-mregnames", "-o", OUT / "start.o", GC / "asm/start.s"], check=True)

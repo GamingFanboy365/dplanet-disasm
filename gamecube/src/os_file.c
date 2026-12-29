@@ -21,12 +21,12 @@
 
 #define FOLDER "/dinosaur_planet"
 #define IS_OURS(disc) (!memcmp(disc, "DPLE01", 6) || !memcmp(disc, "DPEE01", 6))    /* see tools/mkiso.py */
-#define CARD_SAVE FOLDER "/save.bin"
-#define CARD_NEW FOLDER "/save.new"
+#define SAVE_PATH "%s:" FOLDER "/%s.%s"         /* volume, save_sd_name, "bin" or while it is written "new" */
 
 /* From tools/build.py: the names of the files, one behind the other, and what BUILD.id on the disc has to hold */
 extern const char game_file_names[];
 extern const u8 game_build_id[32];
+extern const char save_sd_name[];               /* each edition has a file of its own */
 
 static struct {
     const DISC_INTERFACE *io;
@@ -634,7 +634,7 @@ int file_load_save(void *to, u32 size, int newer)
     char path[64];
     int i = save_volume();
     if (i < 0) return 0;
-    snprintf(path, sizeof path, "%s:%s", sd[i].name, newer ? CARD_NEW : CARD_SAVE);
+    snprintf(path, sizeof path, SAVE_PATH, sd[i].name, save_sd_name, newer ? "new" : "bin");
     int h = open(path, O_RDONLY);
     if (h < 0) return 0;
     int ok = read(h, to, size) == size;
@@ -651,7 +651,7 @@ int file_save_step(const u8 *from, u32 size)
     char to[64], old[64];
     int i = save_volume();
     if (i < 0) return -1;
-    snprintf(to, sizeof to, "%s:" CARD_NEW, sd[i].name);
+    snprintf(to, sizeof to, SAVE_PATH, sd[i].name, save_sd_name, "new");
     if (h < 0) {
         snprintf(old, sizeof old, "%s:" FOLDER, sd[i].name);
         mkdir(old, 0777);
@@ -672,7 +672,7 @@ int file_save_step(const u8 *from, u32 size)
     int bad = close(h);
     h = -1;
     if (bad) return -1;
-    snprintf(old, sizeof old, "%s:" CARD_SAVE, sd[i].name);
+    snprintf(old, sizeof old, SAVE_PATH, sd[i].name, save_sd_name, "bin");
     unlink(old);
     return rename(to, old) ? -1 : 0;
 }

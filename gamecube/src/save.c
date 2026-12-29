@@ -1,16 +1,18 @@
 /* The save chip: 128 KB of flash memory in 8 sectors of 16 KB. The game talks to it with commands, erases a sector and
    writes pages of 128 bytes; it uses at most the first 8 KB of a sector. These are kept in one file, on a memory card or
-   the SD card. Without any card the game can save too, but only until the console is switched off. */
+   the SD card. Without any card the game can save too, but only until the console is switched off.
+   Each of the two editions has a file of its own, because their games differ a little. */
 #include <gccore.h>
 #include <malloc.h>
 #include <string.h>
 #include "os.h"
 
+extern const char save_id[], save_title[], save_card_name[];     /* of this edition, from tools/build.py */
+
 #define SECTORS 8
 #define SECTOR 0x4000u
 #define KEPT 0x2000u        /* also the size of a block of the card */
 #define PAGE 128u
-#define FILE_NAME "DinosaurPlanet"
 
 static u8 image[SECTORS * KEPT] ATTRIBUTE_ALIGN(32);
 static u8 page[PAGE];
@@ -132,13 +134,13 @@ static int card_transfer(int slot, u32 bits, int write)
 {
     card_file f;
     if (!mount(slot)) return 0;
-    s32 r = CARD_Open(slot, FILE_NAME, &f);
+    s32 r = CARD_Open(slot, save_card_name, &f);
     if (r == CARD_ERROR_READY && f.len != sizeof file) {
         CARD_Close(&f);
         r = CARD_ERROR_BROKEN;
     }
     if (r == CARD_ERROR_NOFILE && write) {
-        r = CARD_Create(slot, FILE_NAME, sizeof file, &f);
+        r = CARD_Create(slot, save_card_name, sizeof file, &f);
         bits = (1 << SECTORS) - 1;
     }
     if (r == CARD_ERROR_READY) {
@@ -172,7 +174,7 @@ void save_init(void)
 {
     int best = -1;
     memset(image, 0xFF, sizeof image);
-    CARD_Init("DPLE", "01");
+    CARD_Init(save_id, "01");
     for (int from = 0; from < 4; from++) {
         if (!(from < 2 ? card_transfer(from, (1 << SECTORS) - 1, 0) : file_load_save(file, sizeof file, from - 2))) continue;
         u32 was = number;
@@ -198,7 +200,7 @@ static void save(void)
     memcpy(file + KEPT, image, sizeof image);
     PPCIrqUnlockByMsr(irq);
     memset(file, 0, KEPT);
-    strcpy(HEADER->title, "Dinosaur Planet");
+    strcpy(HEADER->title, save_title);
     strcpy(HEADER->comment, "Saved games");
     memcpy(file + PICTURES, save_pictures, PICTURES_SIZE);
     number++;

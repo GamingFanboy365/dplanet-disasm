@@ -62,7 +62,7 @@ Pictures and texts show the buttons of the GameCube. While R is held, X, Y and Z
 | Played in Dolphin by a program that presses buttons at random, as Sabre and as Krystal
 |-
 | Saved games
-| On a memory card, with the logo as banner and icon, or on an SD card; tried in the emulator
+| On a memory card, with the logo as banner and icon, or on an SD card; each edition has its own file; tried in the emulator
 |-
 | Damaged copies
 | Found by checksums while the game loads; the screen names the file
