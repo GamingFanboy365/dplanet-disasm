@@ -227,3 +227,30 @@
     lw     $gp, 0x18($sp)
 .Lhud_no_bar:
     lw     $ra, 0x1C($sp)
+
+# Fix: No crash when START is pressed on an empty slot of the pages ERASE and COPY
+# Where: core `mainRunFrame` 0x80013E34, new code in `mainLinkUnused` 0x80014558
+# Bug: The list of the menu ignores START on a grey entry, and then the general code takes it: it pauses a game that
+#   does not run. The background of the pause menu is copied to a place that is not set yet (address 0),
+#   and the console stops.
+# Now: No pause in the menus 2 to 7 (first screen, logos, title, game select, name, options).
+# Seen: game
+@core 80013E34-80013E38
+    jal    mainLinkUnused
+@core 80014558-80014598
+    lui    $v1, %hi(0x800A7D84)     # number of the open menu
+    lw     $v1, %lo(0x800A7D84)($v1)
+    lui    $v0, %hi(0x8008C940)     # set by mainBlockPause
+    lb     $v0, %lo(0x8008C940)($v0)
+    addiu  $v1, $v1, -0x2
+    sltiu  $v1, $v1, 0x6
+    jr     $ra
+    or     $v0, $v0, $v1
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop

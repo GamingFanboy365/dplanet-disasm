@@ -307,6 +307,13 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Now:** Without a bar nothing happens.
 * **Tested:** in the game
 
+### No crash when START is pressed on an empty slot of the pages ERASE and COPY
+
+* **Where:** core `mainRunFrame` 0x80013E34, new code in `mainLinkUnused` 0x80014558
+* **Bug:** The list of the menu ignores START on a grey entry, and then the general code takes it: it pauses a game that does not run. The background of the pause menu is copied to a place that is not set yet (address 0), and the console stops.
+* **Now:** No pause in the menus 2 to 7 (first screen, logos, title, game select, name, options).
+* **Tested:** in the game
+
 ### Pressure plates go back to their place
 
 * **Where:** DLL 287 `WCTemplePressur_seqCallback` 0x7CC; DLL 781 `WCPressureSwitc_seqCallback` 0x780
