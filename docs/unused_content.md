@@ -382,6 +382,12 @@ editor. The models are in use by definitions, but not meant for players.
 | 1014 | "RE START POINT" | | |
 | 1015, 1016 | "WAVE ANIM", "ALPHA ANIM" | | |
 
+### An effect in the middle of nowhere
+
+One of the invisible effect emitters (`FXEmit`) of CloudRunner Fortress, map 12, has foreign data in its place in the object list (`MAPS.bin` 0x4304C): where its third coordinate, its number and
+its settings should be, there are the bytes `66886688 67776777 6688A4A4 6688A4A4`. So the game puts it 3 x 10^23 units away. Nothing of it can be seen or heard, and nothing goes wrong.
+What the bytes belonged to is not known.
+
 ### Files
 
 * `CACHEFON.bin`, `CACHEFON2.bin` and `VOXOBJ.bin` are empty (0 bytes).

@@ -285,6 +285,9 @@ consoles; [its list](../docs/fixed_version.md) has the details:
 | Dragon Rock, ground floor | The shadows of many creatures ran over the drawing commands behind them |
 | Dragon Rock, ground floor | The sounds of many creatures ran over the program of the health display |
 
+After the new [controls](#controls) both editions were played this way again: 212 runs of about 30 seconds without a crash. One object was in an impossible place, and
+that is so in the original's own data ([an effect in the middle of nowhere](../docs/unused_content.md#an-effect-in-the-middle-of-nowhere)).
+
 The port had one serious mistake of its own: its store of game data began right behind the program, where the library already kept
 its own data, such as the timer of the disc drive. Both wrote over each other, and now and then a piece of landscape was read wrong
 and crashed the game later. The store now begins behind the library's data
