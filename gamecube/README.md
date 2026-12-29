@@ -224,6 +224,7 @@ anything of ours runs, and then 4.5 MB of game. Three things make this shorter:
 
 From the start of our program to the first picture it took 6.9 seconds before and 3.4 seconds now (4.2 with a card that fails at 32 MHz). This was measured in Dolphin with a simulated
 card that is as slow as [the one measured on a console](../docs/gamecube_hardware.md#sd-card-in-a-memory-card-slot). The time of the loader comes on top, and was not measured.
+On a real console the black screen is much shorter than before, too (seen, not timed).
 
 After the logos comes the title screen, and START leads to the game select screen, as in the [fixed version](../docs/fixed_version.md).
 
@@ -245,7 +246,7 @@ If the screen stays black for longer than that, the program did not get as far a
 **State on a real GameCube:** the disc image runs there. On 29 December 2026 it was started on a console with a tube TV and used up to the
 options and the first scene. Saving works there, too. What came back from that test is in this version: no bars at the start, the title screen, larger words on the page CONTROL and a way to skip the
 first scene. Later the same day a fight on the galleon showed that [swings with the staff were lost](../docs/fixed_version.md#hits-count-on-a-ship-and-on-other-things-that-move);
-that was a fault of the original game and is repaired in the N64 version as well. Longer play, the speed in large maps and the sound on a console are still to be tested.
+that was a fault of the original game and is repaired in the N64 version as well. The repaired version was played on the console: the hits count. Longer play, the speed in large maps and the sound on a console are still to be tested.
 
 ## Made for the console, not for the emulator
 

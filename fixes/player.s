@@ -181,7 +181,7 @@ glabel Tricky_checkWay
 #   weapon seems to come from about 28,000 units away. The way from there leads through the ship: the swing counts as
 #   one that has hit a wall, and is lost. On the galleon most swings at the SharpClaw of the deck went that way.
 # Now: The origin is only taken off when the hero does not stand on a carrier.
-# Seen: game, on the galleon of the GameCube version
+# Seen: game, on the galleon of the GameCube version, also on a real console
 @core 800297D4-80029878
     bnezl      $s2, .Lswept_joint
      lw        $v0, 0x258($sp)
