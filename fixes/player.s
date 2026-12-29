@@ -172,3 +172,57 @@ glabel Tricky_checkWay
     lw     $s1, 0x18($sp)
     jr     $ra
     addiu  $sp, $sp, 0x28
+
+# Fix: Hits count on a ship and on other things that move
+# Where: core `hitCheckAttackSwept` 0x800297D4
+# Bug: Between two pictures the game works out where a swung weapon was, so that a fast swing cannot pass through
+#   somebody. It takes the origin of the map off the hero's place. On a ship or another carrier that place is already
+#   counted from the carrier, not from the map (`objGetMatrix` makes the difference, this function does not), so the
+#   weapon seems to come from about 28,000 units away. The way from there leads through the ship: the swing counts as
+#   one that has hit a wall, and is lost. On the galleon most swings at the SharpClaw of the deck went that way.
+# Now: The origin is only taken off when the hero does not stand on a carrier.
+# Seen: game, on the galleon of the GameCube version
+@core 800297D4-80029878
+    bnezl      $s2, .Lswept_joint
+     lw        $v0, 0x258($sp)
+    addiu      $v0, $zero, -0x1
+.Lswept_joint:
+    lw         $a0, 0x20($s1)
+    lbu        $a1, 0x6F($s1)
+    lw         $a2, 0x28($s1)
+    lbu        $a3, 0x6E($s1)
+    sw         $v0, 0x14($sp)
+    jal        animSelectJoints
+     sw        $s0, 0x10($sp)
+    mtc1       $s4, $f8
+    lwc1       $f16, 0x2A4($sp)
+    cvt.s.w    $f10, $f8
+    lwc1       $f8, 0x288($sp)
+    div.s      $f0, $f10, $f16
+    lwc1       $f18, 0x10($s3)
+    mul.s      $f10, $f0, $f8
+    lwc1       $f4, 0x284($sp)
+    add.s      $f6, $f18, $f10
+    lwc1       $f18, 0x14($s3)
+    mul.s      $f8, $f0, $f4
+    lwc1       $f16, 0x280($sp)
+    add.s      $f4, $f18, $f8
+    lwc1       $f10, 0x18($s3)
+    mul.s      $f8, $f0, $f16
+    lw         $t9, 0x30($s7)
+    add.s      $f10, $f10, $f8
+    lui        $at, %hi(D_80092A70)
+    bnez       $t9, .Lswept_carried
+     swc1      $f4, 0x1C8($sp)
+    lwc1       $f4, %lo(D_80092A70)($at)
+    lwc1       $f16, %lo(D_80092A74)($at)
+    sub.s      $f6, $f6, $f4
+    sub.s      $f10, $f10, $f16
+.Lswept_carried:
+    swc1       $f6, 0x1C4($sp)
+    swc1       $f10, 0x1CC($sp)
+    addiu      $t7, $sp, 0x106
+    addiu      $t8, $zero, -0x1
+    or         $a0, $s6, $zero
+    addiu      $a1, $sp, 0x194
+    addiu      $a2, $sp, 0x1DC

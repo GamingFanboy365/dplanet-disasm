@@ -22,6 +22,7 @@ if E3:
     os.environ.setdefault("DINO_GC_OUT", str(Path(__file__).resolve().parents[2] / "build/gamecube_e3"))   # game.py reads it
 sys.path.insert(0, str(Path(__file__).parent))
 import mkiso  # noqa: E402
+import pack  # noqa: E402
 from game import BASE, OUT, ROOT, SHIFT, TEXT_END, Core, CoreUnit, DllDisassembler, DllUnit, load_dlls, translate  # noqa: E402
 from dino import dll  # noqa: E402
 from dino.rom import FileSystem, file_names  # noqa: E402
@@ -232,6 +233,7 @@ def main():
     name = "dino_e3" if E3 else "dino"
     dol = OUT / f"{name}.dol"
     subprocess.run([env["DEVKITPRO"] + "/tools/bin/elf2dol", str(elf), str(dol)], check=True)
+    dol.write_bytes(pack.pack(dol.read_bytes()))
     print(subprocess.run([cc + "size", str(elf)], capture_output=True, text=True).stdout)
     if dlls and not args.no_iso:
         mkiso.build(OUT / f"{name}.gcm", dol, rom, e3=E3)

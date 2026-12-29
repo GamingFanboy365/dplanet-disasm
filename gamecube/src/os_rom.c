@@ -353,7 +353,7 @@ void rom_init(void)
     ahead = file_on_disc() ? 8 : 1;
     start_count = file_start_count();
     while (start_next < start_count && start_next < file_start_part()) load_start();
-    reader = os_thread(reader_thread, 0, 0x8000, KPRIO_DISC);
+    reader = os_thread(reader_thread, 0, 0x8000, KPRIO_IDLE);    /* set_reader raises it as long as somebody waits */
 }
 
 /* ---- The functions of the game ---- */

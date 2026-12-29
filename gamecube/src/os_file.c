@@ -80,6 +80,11 @@ static void calm(int channel)
 
 static int channel_of(const DISC_INTERFACE *io) { return io == &__io_gcsda ? 0 : io == &__io_gcsdb ? 1 : 2; }
 
+/* The library reads with 16 MHz. The console and the card it was measured with also do 32 MHz, which is 1.7 times as fast
+   (docs/gamecube_hardware.md). The driver checks each sector, so a card that is too slow for it shows as an error; after
+   two of them it is 16 MHz for good. Writing was not measured, so it stays at 16 MHz. */
+static u8 slow_card[3];
+
 /* 0 when the card is ready, or an error of the driver; id: what is there */
 static s32 start(const DISC_INTERFACE *io, u32 *id)
 {
@@ -93,6 +98,7 @@ static s32 start(const DISC_INTERFACE *io, u32 *id)
         else error = sdgecko_preIO(channel);
         if (error) io->shutdown();
     }
+    if (!error && slow_card[channel] < 2) sdgecko_setSpeed(channel, EXI_SPEED32MHZ);
     return error;
 }
 
@@ -122,6 +128,7 @@ static bool read_card(sec_t sector, sec_t n, void *to)
     for (int i = 0; i < 3; i++)
         if (real->readSectors(sector, n, to)) return 1;
         else {
+            if (slow_card[channel_of(real)] < 2) slow_card[channel_of(real)]++;
             bool ok = again();
 #ifdef OS_TRACE
             SYS_Report("file: sector %x+%x cannot be read, the card is started again: %d\n", (unsigned)sector, (unsigned)n, ok);
@@ -145,7 +152,19 @@ static bool proxy_read(sec_t sector, sec_t n, void *to)
     mapped += n;
     return 1;
 }
-static bool proxy_write(sec_t sector, sec_t n, const void *from) { return real->writeSectors(sector, n, from) || (again() && real->writeSectors(sector, n, from)); }
+static bool proxy_write(sec_t sector, sec_t n, const void *from)
+{
+    int channel = channel_of(real);
+    u32 speed = sdgecko_getSpeed(channel);
+    sdgecko_setSpeed(channel, EXI_SPEED16MHZ);
+    bool ok = real->writeSectors(sector, n, from);
+    if (!ok && again()) {
+        sdgecko_setSpeed(channel, EXI_SPEED16MHZ);
+        ok = real->writeSectors(sector, n, from);
+    }
+    sdgecko_setSpeed(channel, speed);
+    return ok;
+}
 static bool proxy_start(void) { return 1; }
 static bool proxy_inserted(void) { return real->isInserted(); }
 static bool proxy_clear(void) { return real->clearStatus(); }

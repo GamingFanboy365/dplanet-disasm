@@ -544,6 +544,13 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Now:** Before every step the points are looked up by their number. When one is gone, he looks for a new way.
 * **Tested:** in the game
 
+### Hits count on a ship and on other things that move
+
+* **Where:** core `hitCheckAttackSwept` 0x800297D4
+* **Bug:** Between two pictures the game works out where a swung weapon was, so that a fast swing cannot pass through somebody. It takes the origin of the map off the hero's place. On a ship or another carrier that place is already counted from the carrier, not from the map (`objGetMatrix` makes the difference, this function does not), so the weapon seems to come from about 28,000 units away. The way from there leads through the ship: the swing counts as one that has hit a wall, and is lost. On the galleon most swings at the SharpClaw of the deck went that way.
+* **Now:** The origin is only taken off when the hero does not stand on a carrier.
+* **Tested:** in the game, on the galleon of the GameCube version
+
 ### Sabre no longer falls out of the world after the first boss
 
 * **Where:** DLL 325 `Trigger_updatePlane` 0x25E0

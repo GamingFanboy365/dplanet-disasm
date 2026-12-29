@@ -212,6 +212,19 @@ pieces in one go, and the first picture comes after three seconds. `tools/start_
 of each edition. The pieces for the title screen are read while the logos are shown. Each copy is used only if it matches the
 checksum of the file it stands for, so files can still be exchanged.
 
+**Why it is not instant.** Knowing where everything lies saves the searching, but the bytes still have to come through. An SD card in a memory card slot is connected
+by a single data line, and the console read about 1.3 MB per second from it with the library's driver. Until the first picture that was 5.6 MB of program, read by the loader before
+anything of ours runs, and then 4.5 MB of game. Three things make this shorter:
+
+| | Before | Now |
+|---|---|---|
+| Program that the loader has to read | 5.6 MB | 2.8 MB: it is packed and unpacks itself in 0.3 seconds (`asm/unpack.s`, `asm/unpack.c`, `tools/pack.py`) |
+| Data before the first picture | 4.5 MB | 2.8 MB: the rest of `START.bin` is read while the logos are shown |
+| Clock of the card (`src/os_file.c`) | 16 MHz | 32 MHz for reading. After two read errors it goes back to 16 MHz, and saving always uses 16 MHz |
+
+From the start of our program to the first picture it took 6.9 seconds before and 3.4 seconds now (4.2 with a card that fails at 32 MHz). This was measured in Dolphin with a simulated
+card that is as slow as [the one measured on a console](../docs/gamecube_hardware.md#sd-card-in-a-memory-card-slot). The time of the loader comes on top, and was not measured.
+
 After the logos comes the title screen, and START leads to the game select screen, as in the [fixed version](../docs/fixed_version.md).
 
 **If it hangs.** Nothing is shown when all goes well. If a step takes more than 20 seconds, coloured bars appear from top to bottom, and the last one says
@@ -230,8 +243,9 @@ where it stopped. While the game file is looked for there is a text instead, aft
 If the screen stays black for longer than that, the program did not get as far as its own code.
 
 **State on a real GameCube:** the disc image runs there. On 29 December 2026 it was started on a console with a tube TV and used up to the
-options and the first scene. What came back from that test is in this version: no bars at the start, the title screen, larger words on the page CONTROL and a way to skip the
-first scene. Longer play, the speed in large maps and the sound on a console are still to be tested.
+options and the first scene. Saving works there, too. What came back from that test is in this version: no bars at the start, the title screen, larger words on the page CONTROL and a way to skip the
+first scene. Later the same day a fight on the galleon showed that [swings with the staff were lost](../docs/fixed_version.md#hits-count-on-a-ship-and-on-other-things-that-move);
+that was a fault of the original game and is repaired in the N64 version as well. Longer play, the speed in large maps and the sound on a console are still to be tested.
 
 ## Made for the console, not for the emulator
 

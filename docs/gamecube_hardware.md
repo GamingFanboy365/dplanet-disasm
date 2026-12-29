@@ -50,7 +50,10 @@ One console with one card and one adapter was measured. Others can differ.
 24. **Never have only one copy of a save.** Write two in turn, each with a number and a checksum. (second project)
 25. **Put what the start needs in one piece on the disc.** The drive takes about 0.1 s to find a place. 85 small reads took this port 6.7 s in
     Dolphin with the real speed of the drive, 2 MB in one go about 1 s.
-26. **Look at small text on a tube TV**, or make it at least 16 lines high. Letters of 11 lines could not be read there. (seen on a console)
+26. **Pack your program** if it is large and people start it from an SD card. The loader reads all of it before your first line runs. "Deflate" halves this
+    port's 5.6 MB, and unpacking takes 0.3 s. Empty the instruction cache for the unpacked part before you jump there.
+27. **Read SD cards at 32 MHz, with a way back.** Check the checksum of every sector, and go back to 16 MHz after a few errors.
+28. **Look at small text on a tube TV**, or make it at least 16 lines high. Letters of 11 lines could not be read there. (seen on a console)
 
 ## Processor and memory
 
@@ -142,6 +145,7 @@ The card reports 1882 MB and byte addressing.
 | The library's driver | 1259 KB/s | console |
 | Own driver, processor moves the data, 16 MHz | 1341 KB/s; 512 bytes in 1.7 ms, 4 KB in 4.3 ms, 32 KB in 25 ms | console |
 | The same at 32 MHz | 2183 KB/s; 1.6 ms, 3.1 ms, 16 ms | console |
+| The library's driver after `sdgecko_setSpeed(channel, EXI_SPEED32MHZ)` | works, and falls back to 16 MHz when sectors arrive damaged; not yet seen on a console | simulated |
 | Own driver with DMA, 16 and 32 MHz | read errors | console |
 | Id of the slot with an SD card | `FFFFFFFF` | console |
 
@@ -153,7 +157,7 @@ The first test of this port on the console ended with this message. The cause, f
 * `sdgecko_initIO` ignores this result, compares the id it never got with `FFFFFFFF`, and reports "no card".
 
 So a program that asks early and only once finds nothing. The cure is to call `EXI_ProbeEx` until it does not return 0,
-for at most a second, and only then `startup()`. The corrected version still has to be confirmed on the console.
+for at most a second, and only then `startup()`. The corrected version found the card on the console: the game started from it.
 
 ### After an error
 
