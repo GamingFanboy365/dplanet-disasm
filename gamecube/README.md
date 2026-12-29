@@ -15,9 +15,10 @@ The game's own code is translated, not rewritten.
 | Memory | The 8 MB of the Nintendo 64 lie at `0x80800000`-`0x81000000`. Both processors are big-endian, so data needs no conversion. The core is linked 8 MB higher than in the ROM, so every address in the game is a real address on the GameCube |
 | Function pointers | The first word of each original function holds the address of the translated one (`tools/build.py` and `src/game.c` write it) |
 | DLLs | Their data is still loaded and freed as on the Nintendo 64; their code is part of the program (`src/game.c`) |
-| Game data | The 74 files of the ROM are files of the GameCube disc, see [the disc](#the-disc). Their contents are not changed, so textures and sounds are still in Nintendo 64 formats |
+| Game data | The 74 files of the ROM are files of the GameCube disc, see [the disc](#the-disc). Textures and sounds are still in Nintendo 64 formats. Only the pictures and texts that show the controller are changed, see [controls](#controls) |
 | Operating system | `src/os*.c`, `src/main.c`: threads, messages, timers, controllers, reading the game data |
 | Saves | `src/save.c` |
+| Controls | `src/os_pad.c`, `src/camera.c`, `src/hud.c`, `src/menus.c` and `tools/controls.py` |
 | Graphics | `src/gfx*.c` reads the game's display lists and draws them with the GameCube's graphics chip |
 | Sound | `src/audio*.c` does the work of the Nintendo 64's signal processor |
 
@@ -77,7 +78,7 @@ the disc, as the *Star Fox Adventures* discs do with the later versions of the s
 | `opening.bnr` | The banner, see below |
 | `BUILD.id` | 32 bytes, the same as in the program: they show that program and disc belong together |
 | `SUMS.bin` | A checksum for each 8 KiB of the 74 files, see below |
-| `AUDIO.tab` ... `ENVFXACT.bin` | The 74 files, with the names of [`config/files.txt`](../config/files.txt) and the contents of the ROM ([file formats](../docs/file_formats.md)) |
+| `AUDIO.tab` ... `ENVFXACT.bin` | The 74 files, with the names of [`config/files.txt`](../config/files.txt) and the contents of the ROM ([file formats](../docs/file_formats.md)). Changed for the controls: `TEX0`, `GAMETEXT` and `MODELS`, each with its `.tab` |
 
 What stays behind is what only the cartridge needs: its header and start code, the Nintendo 64 program, the file table, remains of an older build
 and 5 MB of empty space.
@@ -116,6 +117,54 @@ so the repository holds no picture of the game:
 The console's memory card screen does not show this file but **pictures inside the saved game**. The same tool makes them: the banner again, and
 an icon of 32 x 32 pixels with 256 colours. `src/save.c` puts them into the first block of the file, which holds no saved game.
 A file from an older version of the port gets them with the next save.
+
+## Controls
+
+| GameCube | Nintendo 64 | In the game |
+|---|---|---|
+| Control Stick, A, B, START, R | the same | the same |
+| L | Z | Lock the camera, aim |
+| X | Right C | Items |
+| Y | Left C | Spells |
+| Z | Down C | Commands for Tricky or Kyte |
+| Control Pad up | Up C | Look around |
+| Control Pad left | L | Skips the few scenes that allow it |
+| C Stick | - | Turns the camera around the hero, raises and lowers it |
+
+**Camera.** On the Nintendo 64 the player can only put the camera behind the hero or look through the hero's eyes. The C Stick is new
+(`src/camera.c`): it moves the place of the normal camera before the game's own code runs, so walls and ceilings still stop it. It does
+nothing while the camera is locked or a scene is shown.
+
+**Pictures and texts.** `tools/controls.py` changes them while the disc is built, from the files of your ROM:
+
+* The buttons in texts and menus are those of the GameCube, and texts name them ("LEFT C BUTTON" is now "Y BUTTON").
+* The page CONTROL of the options shows a sketch of a GameCube controller. It opens at once. On the Nintendo 64 there is a page
+  before it with VIEW LAYOUT and the choice between tapping and holding Z. The port keeps the setting of the fixed version, where both work.
+* The first screen no longer speaks of the Expansion Pak, and its picture is gone. Nothing else in the game asks for a pak.
+* The logo screen shows the GameCube logo. The model of the Nintendo 64 logo is a GameCube cube. No map shows it, see
+  [unused content](../docs/unused_content.md).
+
+**Item buttons.** While R is held, the game shows what the C buttons do. In the port X, Y and Z stand in a row at the top right, each in the
+middle below its picture (`src/hud.c`). A picture appears once there is something to choose. For Tricky that is after his first lesson in the
+SnowHorn Wastes (game bit `0x4E4`), for Kyte game bit `0x3CB`.
+
+**Lists.** The chosen line went from tan to gold and back, which is hard to see on brown paper. Now it is light blue with a navy edge
+(`src/menus.c`).
+
+To look at all changed pictures:
+
+```bash
+python3 gamecube/tools/controls.py build/fixed/dino.z64 build/controls
+```
+
+**Where the logos come from.** The buttons and the controller are drawn by the tool. The two logos in `art/` are from Wikimedia
+Commons: the [symbol](https://commons.wikimedia.org/wiki/File:Nintendo_GameCube_symbol_logo.svg), which its uploader released under CC0, and the
+[name](https://commons.wikimedia.org/wiki/File:Nintendo_GameCube_Official_Logo.svg), which counts there as too simple for copyright. Both are
+still trademarks of Nintendo. This project has no connection to Nintendo.
+
+**A trap for changed files.** The game unpacks a file in the memory it was read into: the packed data lies at the end, and the unpacked data grows
+towards it. If useless bytes follow the packed data, the end is overwritten before it is read. The first cube model had 1,000 zeros behind it and
+crashed every map with a warp point. `controls.py` now checks this for every file it packs.
 
 ## Playing from an SD card
 

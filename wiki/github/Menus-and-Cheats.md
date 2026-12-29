@@ -44,13 +44,17 @@ Text 501 names the functions for the layout screen: action, select, attack, canc
 jump and avoid while locked, camera, magic spells, sidekick, objects, head cam,
 lock, pause and an info display. From the tutorial texts:
 
-| Button | Use | Text |
-|---|---|---:|
-| Left C | Spell menu | 589 |
-| Right C | Object menu | 591 |
-| Z | Tap or hold to lock the camera; ready spell | 583, 589 |
-| A | Attack, speak, use, grab | 583, 594, 595 |
-| B | Dodge while locked; cancel a spell | 583, 589 |
+| Button | In the [GameCube port](GameCube-Port.md) | Use | Text |
+|---|---|---|---:|
+| Left C | Y | Spell menu | 589 |
+| Right C | X | Object menu | 591 |
+| Down C | Z | Commands for the sidekick | - |
+| Up C | Control Pad up | Look around | - |
+| Z | L | Tap or hold to lock the camera; ready spell | 583, 589 |
+| A | A | Attack, speak, use, grab | 583, 594, 595 |
+| B | B | Dodge while locked; cancel a spell | 583, 589 |
+
+In the port the page CONTROL opens the layout screen at once.
 
 ## Cheats and cinema
 
@@ -61,7 +65,7 @@ How players were to unlock them is not known. The replay disks of the
 [Swap Store](Swap-Store.md) sound like a way to unlock scenes, but this is a guess.
 
 BIG HEAD is unlocked from the start. On a blank line of the cheats page the right C button
-unlocks the cheat, which appears when the page is opened again. The game does not say so.
+(X in the GameCube port) unlocks the cheat, which appears when the page is opened again. The game does not say so.
 CINEMA is in the list of the options menu, but choosing it does nothing: the page is
 missing.
 

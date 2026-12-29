@@ -22,6 +22,18 @@ The game's code is not rewritten. A tool translates each function from the Ninte
 compiler makes GameCube code from it. The game still sees the 8 MB of memory it was made for. Only what
 talks to the console is new: graphics, sound, controllers, saved games and reading the data.
 
+## Controls
+
+| GameCube | Use |
+|---|---|
+| L | Lock the camera (Z on the Nintendo 64) |
+| X, Y, Z | Items, spells, commands for [Tricky](Tricky.md) or [Kyte](Kyte.md) (the C buttons) |
+| C Stick | Turns, raises and lowers the camera; new in the port |
+| Control Pad up | Look around |
+
+Pictures and texts show the buttons of the GameCube. While R is held, X, Y and Z stand in a row at the top right, each below
+the picture of what it opens. The screen about the Expansion Pak is gone.
+
 ## State
 
 | Part | State |

@@ -40,6 +40,12 @@ def environment():
     return env
 
 
+EXPORTS = {"d074_picmenuDraw": 2 + 3}     # name: place in the list of exports, which starts with two of its own
+
+# DLL: {function of the core: the one of src/ that this DLL calls instead}
+INSTEAD = {1: {"g_texDrawRectWhole": "hud_drawWhole", "g_texDrawRects": "hud_drawRects"}}
+
+
 def natives():
     """Functions of the core (g_...) and of the DLLs (d084_...) that src/ has versions of its own of"""
     names = set()
@@ -89,9 +95,15 @@ def translate_all(rom, native, only_core):
         info = infos.get(d.num)
         dis = DllDisassembler(d, syms, imports, names.get(d.num) if info else None, info.name.split("_")[0] if info else None)
         u = DllUnit(d, dis, core, imports)
+        for name, number in EXPORTS.items():        # some DLLs of the E3 disc have them at other places
+            if name.startswith(u.prefix):
+                u.names[d.exports[number]] = name
         done, failed = translate(u, [a for a, _ in dis.funcs])
         text = HEAD + '#include "core.h"\n' + f"u32 gp_{d.num};\n#define GP gp_{d.num}\n"
+        data = u.ro_at() + len(d.rodata) - len(d.code)
+        text += f"const u32 data_{d.num} = {data}, bss_{d.num} = {data + len(d.data)};\t/* from there, for src/ */\n"
         text += "".join(f"u32 {n}{SIG}" for n in u.names.values())
+        text += "".join(f"u32 {new}{SIG}#define {old} {new}\n" for old, new in INSTEAD.get(d.num, {}).items())
         ours = native & set(u.names.values())       # the game's own version stays under the name ..._game
         text += "".join(f"u32 {n}_game{SIG}" for n in ours)
         for a in sorted(set(done) | set(failed)):

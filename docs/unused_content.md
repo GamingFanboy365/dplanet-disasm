@@ -258,7 +258,7 @@ to 0x202 in `TEX0.bin`. No other DLL loads them.
 | 1132 `KrystalArms`, 1133 `SabreArms` | Models of arms only |
 | 1169 `Dynamite`, 1173 `IllusionSpell`, 1174 `FireSpell`, 1175 `EarthQuakSpell`, 1176 `WeaponUp` | Pickups that share DLL 272 with the keys |
 | 1238 `ExplodingWall` | Uses model 586, a *Diddy Kong Racing* door |
-| 829 `Rarelogo`, 830 `N64logo` | The models are in use elsewhere: the N64 logo is the marker of `WarpPoint` and others |
+| 829 `Rarelogo`, 830 `N64logo` | The N64 logo is also the model of `WarpPoint` and others, but `WarpPoint` never draws it |
 
 <details><summary>All 186 objects</summary>
 
@@ -408,7 +408,7 @@ The models:
 |---|---|---|
 | 585-589 | Wooden doors with golden balloons, which open when you have enough balloons | Only 586 is named by an object, `ExplodingWall`, which is placed nowhere |
 | 590 | Yellow dinosaur, head and neck | No object |
-| 591 | Nintendo 64 logo | `N64logo` is placed nowhere, but the model stands in for `WarpPoint` and four other objects |
+| 591 | Nintendo 64 logo | `N64logo` is placed nowhere, but it is the model of `WarpPoint` and four other objects. The drawing function of `WarpPoint` (DLL 275) is empty, so it is not seen there |
 | 593 | Rare logo | `Rarelogo` is placed nowhere |
 | 592 | Two palm trees with a "PARTY" banner | No object |
 | 594 | The key of a world, 40 units higher | `PadlockKey`, which is placed nowhere |

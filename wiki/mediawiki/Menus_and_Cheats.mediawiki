@@ -75,35 +75,53 @@ Text 501 names the functions for the layout screen: action, select, attack, canc
 {| class="wikitable"
 |-
 ! Button
+! In the [[GameCube Port|GameCube port]]
 ! Use
 ! style="text-align:right" | Text
 |-
 | Left C
+| Y
 | Spell menu
 | style="text-align:right" | 589
 |-
 | Right C
+| X
 | Object menu
 | style="text-align:right" | 591
 |-
+| Down C
 | Z
+| Commands for the sidekick
+| style="text-align:right" | -
+|-
+| Up C
+| Control Pad up
+| Look around
+| style="text-align:right" | -
+|-
+| Z
+| L
 | Tap or hold to lock the camera; ready spell
 | style="text-align:right" | 583, 589
 |-
+| A
 | A
 | Attack, speak, use, grab
 | style="text-align:right" | 583, 594, 595
 |-
 | B
+| B
 | Dodge while locked; cancel a spell
 | style="text-align:right" | 583, 589
 |}
+
+In the port the page CONTROL opens the layout screen at once.
 
 == Cheats and cinema ==
 
 Text 502 has seven cheat names. Two are real: BIG HEAD and GIANT HEAD. The others are BLANK 1 to BLANK 5. Text 503 has CINEMA 1 to CINEMA 5. The game state DLL (29) keeps a flag for each cheat and cinema and prints "CHEAT OUT OF RANGE" for a wrong number. How players were to unlock them is not known. The replay disks of the [[Swap Store]] sound like a way to unlock scenes, but this is a guess.
 
-BIG HEAD is unlocked from the start. On a blank line of the cheats page the right C button unlocks the cheat, which appears when the page is opened again. The game does not say so. CINEMA is in the list of the options menu, but choosing it does nothing: the page is missing.
+BIG HEAD is unlocked from the start. On a blank line of the cheats page the right C button (X in the GameCube port) unlocks the cheat, which appears when the page is opened again. The game does not say so. CINEMA is in the list of the options menu, but choosing it does nothing: the page is missing.
 
 == Level select ==
 

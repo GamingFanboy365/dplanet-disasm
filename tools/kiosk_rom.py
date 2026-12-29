@@ -271,6 +271,10 @@ PLAYER, PLAYER_NEW, PLAYER_EXPORTS, PLAYER_CALLS = 210, 40, 84, 124
 # Object groups from 0x3E on have a number one higher: places in the code of these modules
 GROUPS_MOVED = {210: (110060,), 215: (732, 2460), 282: (84, 1940), 290: (96, 1448), 463: (60, 560), 464: (244, 400), 498: (64, 196),
                 499: (64, 180, 420, 608)}
+# The HUD (1) puts what stands at the right and at the bottom as far from there as the screen is larger than 320 x 240. It asks
+# for the size once, when it is loaded. With the core of the ROM that is during the logos, which are 640 wide, and so the item
+# buttons and the item list were outside of the picture. The ROM's HUD is made for 320 x 240, and so is this now: both distances are 0.
+HUD, HUD_OFFSETS = 1, {0xB0: (0xAC790000, 0xAC600000), 0xB4: (0xACA90000, 0xACA00000)}  # sw t9/t1 -> sw zero
 EFFECT_ID = 0x1052  # the id of new module 186; it gets number 797 here, the first free one
 
 
@@ -358,6 +362,9 @@ def translate(number, raw):
     for at in GROUPS_MOVED.get(number, ()):
         assert 0x3E <= words[at // 4] & 0xFFFF <= 0x41
         words[at // 4] -= 1
+    for at, (old, new) in HUD_OFFSETS.items() if number == HUD else ():
+        assert words[at // 4] == old
+        words[at // 4] = new
     words = [0x34040000 | 0x8000 + 797 - 209 if w == 0x24040000 | EFFECT_ID else w for w in words]
     struct.pack_into(f">{len(words)}I", raw, header, *words)
     if number == PLAYER:  # the ROM's order, then the new functions

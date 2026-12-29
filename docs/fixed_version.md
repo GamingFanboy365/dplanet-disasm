@@ -62,6 +62,9 @@ fix in the newer one and stops if the code there is different. What had to be de
 * **One newer module has a new bug.** `CFPrisonKey` (272) lost the line that reads the number of the item's bit, so the player would get whatever lay in memory for every
   key item. The rest of it is the same, so the ROM's module with its fix is used.
 * The [settings](#settings-are-loaded-when-the-game-starts) needed a version of their own.
+* **The newer HUD drew the item buttons, the item list and the picture of a found item outside of the screen.** It asks for the size of the screen only once, while the logos
+  are shown, which are 640 wide. `tools/kiosk_rom.py` [repairs this](kiosk_rom.md#the-code-modules-of-the-disc), so the builds of that tool have it too. Copies of this version built before
+  29 December 2026 still have the fault.
 
 **What Rare repaired besides**, seen while comparing: the ROM counts the second SpellStone as placed as soon as the player enters Golden Plains, probably a leftover of testing; the
 newer `GP_LevelControl` does not. It also starts the scene at the three shrine pillars there, which the ROM never starts.

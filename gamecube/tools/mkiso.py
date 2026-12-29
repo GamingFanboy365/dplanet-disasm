@@ -2,7 +2,8 @@
 """Make a bootable GameCube disc image: mkiso.py [--e3] [--garbage] [--full] OUT.gcm PROGRAM.dol [ROM.z64] [NAME=FILE ...]
 
 The disc has the 74 files of the ROM under their names in config/files.txt, not the ROM itself. NAME=FILE puts another file in
-the place of one of them, or adds one: TEX1.bin=my_textures.bin. Every file starts at a multiple of 8 KiB, the block size of
+the place of one of them, or adds one: TEX1.bin=my_textures.bin. controls.py changes the pictures and texts
+that show the Nintendo 64 controller. Every file starts at a multiple of 8 KiB, the block size of
 src/os_rom.c, so that neighbours can be read in one go. SUMS.bin has their checksums, by which
 the game finds a damaged copy. --e3 is for the ROM with the files of the E3 2002 disc: another id and
 name, so that loaders keep the two apart. --garbage makes a disc for tests that fills the memory with
@@ -25,6 +26,7 @@ TITLES = {False: (b"DPLE01", b"Dinosaur Planet", b"fixed version"),        # os_
 DISC_SIZE = 1459978240
 sys.path.insert(0, str(HERE.parent / "tools"))
 from dino.rom import FileSystem, file_names  # noqa: E402
+import controls  # noqa: E402
 
 
 def align(x, n):
@@ -141,7 +143,7 @@ def build(out, dol, rom=None, changes=(), garbage=False, full=False, e3=False):
     files = {}
     if rom:
         files = files_of(rom)
-        files = {"opening.bnr": banner(logo(files), title, version), "BUILD.id": build_id(rom)} | files
+        files = {"opening.bnr": banner(logo(files), title, version), "BUILD.id": build_id(rom)} | files | controls.port(files)
     files |= {name: Path(path).read_bytes() for name, path in changes}
     if rom:
         files["SUMS.bin"] = sums(files)

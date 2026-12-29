@@ -76,6 +76,7 @@ It is in [`gamecube/`](../gamecube/README.md).
 * [x] Checksums find a damaged copy while the game loads, and the saved game has pictures for the memory card screen.
 * [x] Each edition is one file, a `.gcm` image, and reads the game from there, on an SD card (tested with a simulated card) or from a disc.
 * [x] Sound: music, effects and speech, compared with the Nintendo 64. Later maps have not been listened to.
+* [x] Controls of the GameCube: its buttons in pictures and texts, items on X, Y and Z, and [the camera on the C Stick](../gamecube/README.md#controls).
 * [x] All 53 maps, played in the emulator as Sabre and as Krystal by a program that presses buttons at random.
   Eight crashes and other serious faults of the original game were found this way and repaired for both consoles.
 * [ ] Files in formats of the GameCube. Now the port converts textures while it runs; doing this when the disc is built would save time and memory.
