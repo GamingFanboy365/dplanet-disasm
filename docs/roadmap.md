@@ -73,7 +73,7 @@ It is in [`gamecube/`](../gamecube/README.md).
 * [x] It runs in the emulator Dolphin from the logos over the menus into the opening scene, with controller, pause menu and saving.
 * [x] Two editions: the fixed version, and the same with the newer files of the E3 2002 disc.
 * [x] Each is one file, a `.gcm` image, and reads the game from there, on an SD card (tested with a simulated card) or from a disc.
-* [ ] Sound is written, but the comparison with the Nintendo 64 is not finished.
+* [x] Sound: music, effects and speech, compared with the Nintendo 64. Later maps have not been listened to.
 * [ ] Playing in the emulator, from the title to the credits.
 * [ ] A real GameCube. The program starts there and shows its messages; the game itself has not run there yet.
   What was measured: [hardware check](gamecube_hardware.md).

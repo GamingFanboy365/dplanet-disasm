@@ -40,7 +40,7 @@ The game's code is not rewritten. A tool translates each function from the Ninte
 | On a memory card or an SD card; tried in the emulator
 |-
 | Sound
-| Written; the comparison with the original is not finished
+| Music, effects and speech, compared with the original in the first scenes
 |-
 | A real GameCube
 | The program starts; the game itself has not been seen there yet

@@ -141,6 +141,27 @@ menu. Known differences and open points:
 * If the graphics chip hangs, the port waits one second, reports it and starts the chip again. This was tested by
   stopping the chip on purpose.
 
+## The sound
+
+The Nintendo 64's signal processor turns lists of simple commands into sound: `src/audio.c` does that work on the GameCube's main
+processor. `src/audio_out.c` converts the result from the game's 22,018 Hz to the console's rate, and `src/audio_dma.c` reads the samples.
+
+It was compared with recordings from the emulator [ares](https://ares-emu.net/), which runs the original's own program for that chip:
+
+| What | Result |
+|---|---|
+| Commands | An exact version of `audio.c` gave the same bytes in four recordings (about 2,450 lists). The faster version in use gives the same on samples of them; in 60,000 random commands it differs in 58, only where numbers overflow |
+| Speech, two lines | The same in all blocks that were logged (159 and 123) |
+| Title screen, 30 seconds | Loudness within 1 %, each range of pitch within about 0.3 dB |
+| Pitch of the output | A tone of 1,000 Hz comes out at 1,000.06 Hz |
+| Gaps | None in the game runs, including the loading of the first map |
+
+A list usually takes 1 to 3.5 ms in Dolphin, 30 times a second. A console will need longer, because Dolphin does not count the time
+for memory.
+
+Open points: **left and right may be swapped on a console**, because the library's example and Dolphin contradict each other and the
+port follows Dolphin. No map after the first one has been listened to.
+
 ## Checking the translation
 
 `tools/difftest.py` runs the original code and the translated code on the same copy of the Nintendo 64's memory, one as a
