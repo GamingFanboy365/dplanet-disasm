@@ -11,7 +11,7 @@ The game's own code is translated, not rewritten.
 
 | Part | What happens to it |
 |---|---|
-| Core and the 796 DLLs | `tools/recomp.py` turns every MIPS function into a C function; devkitPPC compiles them for the GameCube |
+| Core and the 796 DLLs (800 with the files of the disc) | `tools/recomp.py` turns every MIPS function into a C function; devkitPPC compiles them for the GameCube |
 | Memory | The 8 MB of the Nintendo 64 lie at `0x80800000`-`0x81000000`. Both processors are big-endian, so data needs no conversion. The core is linked 8 MB higher than in the ROM, so every address in the game is a real address on the GameCube |
 | Function pointers | The first word of each original function holds the address of the translated one (`tools/build.py` and `src/game.c` write it) |
 | DLLs | Their data is still loaded and freed as on the Nintendo 64; their code is part of the program (`src/game.c`) |
@@ -45,22 +45,52 @@ export DEVKITPRO=/opt/devkitpro
 make gamecube
 ```
 
-This makes the fixed ROM and then `build/gamecube/dino.iso`. For the version with the newer files of the E3 2002 disc,
-build `make fixed-disc DISC=disc.iso` first, and then:
+There are two editions, as on the Nintendo 64:
 
-```bash
-python3 gamecube/tools/build.py --rom build/fixed_disc/dino.z64
-```
+| | Fixed version | With the newer files of the E3 2002 disc |
+|---|---|---|
+| Command | `make gamecube` | `make gamecube-disc DISC=disc.iso` |
+| Made from | your ROM | your ROM and your image of the disc |
+| Disc image | `build/gamecube/dino.gcm` | `build/gamecube_e3/dino_e3.gcm` |
+| Program alone | `build/gamecube/dino.dol` | `build/gamecube_e3/dino_e3.dol` |
+| ROM inside | `build/fixed/dino.z64` | `build/fixed_disc/dino.z64` |
+| Name in a loader | Dinosaur Planet | Dinosaur Planet (E3 2002) |
+| Disc id | `DPLE01` | `DPEE01` |
 
-The disc image contains your ROM's data. Do not share it.
+What differs between the two is in [fixed version](../docs/fixed_version.md#with-the-newer-files-of-the-e3-2002-disc). Each command
+also builds the ROM it needs. An image is one file with the program and the game, about 70 MB. **It contains your ROM's data:
+do not share it.**
+
+Both can lie on the same SD card: a program accepts only the ROM it was built from, and passes over the other image. They use
+the same file for saved games. Whether a game that was started in one goes on well in the other has not been tried.
+
+In Dolphin, open the image like any other game.
+
+### The banner
+
+Loaders and Dolphin show a picture of 96 x 32 pixels, `opening.bnr`. `tools/mkiso.py` makes it from **the logo in your own ROM**,
+so the repository holds no picture of the game:
+
+1. It unpacks texture 705 of `TEX0.bin`, the logo of the title screen (see [file formats](../docs/file_formats.md)).
+2. It cuts off the empty and nearly empty edges and shrinks the logo to 80 x 30 pixels. Each pixel is the average of 16 points.
+3. It puts the logo in the middle of a blue gradient: 8 pixels are free on the left and right, 1 at the top and bottom.
+4. It stores the picture in the GameCube's format RGB5A3, in tiles of 4 x 4 pixels, and adds the name of the edition.
 
 ## Playing from an SD card
 
-1. Copy `build/gamecube/dino.dol` to a FAT32 card, where your loader finds it.
-2. Copy **the ROM it was built from** (`build/fixed/dino.z64` or `build/fixed_disc/dino.z64`) to the first folder of the card
-   or to the folder `dinosaur_planet`. Another file name is fine. A program and a ROM of different builds do not work
+**With a loader that starts disc images**, such as [Swiss](https://github.com/emukidid/swiss-gc): copy `dino.gcm` or `dino_e3.gcm` to a FAT32
+card and start it. Nothing else is needed.
+
+Such a loader redirects only the disc functions of Nintendo's own library to the card. This program uses another library, so it
+opens its own image on the card by itself: first under the path the loader gives it, then in the first folder of each card and
+in the folder `dinosaur_planet`.
+
+**With a loader that starts only programs:**
+
+1. Copy the program (`dino.dol` or `dino_e3.dol`) to the card, where your loader finds it.
+2. Copy the image or **the ROM of the same edition** to the first folder of the card or to the folder `dinosaur_planet`. Another file name is fine. A program and a ROM of different builds do not work
    together; the program then says so.
-3. Start `dino.dol`.
+3. Start the program.
 
 The adapter can be in memory card slot B, slot A or serial port 2; they are tried in this order, and then the disc drive.
 Saves go to a normal memory card in slot A. Without one they go to `dinosaur_planet/save.bin` on the SD card. A slot with an SD
@@ -68,25 +98,32 @@ card is never treated as a memory card.
 
 If the ROM is missing, the screen says where the program looked. A tries again, the reset button leaves the program.
 
-**Nobody has tried this on a real GameCube yet.** Dolphin has no SD adapter in a memory card slot, so the reading was
-tested with a card image and a driver of our own.
+If the card has a bad contact or is taken out, the game waits and goes on when the card is back. If a game cannot be saved, a
+line at the top of the picture says so.
+
+**State on a real GameCube:** the program starts and shows its messages. The first version did not find the SD card in slot B,
+because it asked before the slot was ready. This is corrected, but **the corrected version has not been tried on a console yet**,
+and nobody has seen the game itself run there. Dolphin has no SD adapter in a memory card slot, so the reading was tested with a
+simulated card: with old and new addressing, with read errors, taken out for six seconds, and with the game inside `dino.gcm`.
+No loader has started the image yet; how Swiss does it was read in its source.
 
 ## Made for the console, not for the emulator
 
 [Dolphin](https://dolphin-emu.org/) forgives mistakes that stop a real GameCube. Both columns for Dolphin were measured with
-small test programs; the last one is what we expect and has not been tested on a console yet:
+small test programs. What was measured on a console is in the [hardware check](../docs/gamecube_hardware.md):
 
 | Mistake | Dolphin as usual | Dolphin in strict mode | Console |
 |---|---|---|---|
-| Float or `lmw`/`stmw` access at an address that is not a multiple of 4 | works | stops | stops |
-| A device reads or writes memory that is still in the processor's cache | works | wrong data | wrong data |
-| Memory that was never written | always 0 | always 0 | anything |
+| Float access at an address that is not a multiple of 4 | works | stops | stops (measured) |
+| `lmw`/`stmw` at such an address | works | stops | stops (expected) |
+| A device reads or writes memory that is still in the processor's cache | works | wrong data | wrong data (expected) |
+| Memory that was never written | always 0 | always 0 | anything (measured) |
 
 So the port is tested in strict mode, too: `CPUCore=0` (the interpreter) and `AccurateCPUCache=True` in the section `Core` of
 Dolphin's settings. For the third line there is a test disc that fills the memory with random numbers before the program starts:
 
 ```bash
-python3 gamecube/tools/mkiso.py --garbage test.iso build/gamecube/dino.dol dino.z64=build/fixed/dino.z64
+python3 gamecube/tools/mkiso.py --garbage test.gcm build/gamecube/dino.dol dino.z64=build/fixed/dino.z64
 ```
 
 What no emulator shows is the real speed of the processor's memory and of an SD adapter.

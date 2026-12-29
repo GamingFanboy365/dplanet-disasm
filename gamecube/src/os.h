@@ -38,6 +38,8 @@ int audio_task(u32 ostask);         /* in the scheduler's thread */
 /* A text on the screen instead of a picture (os_screen.c) */
 void os_fatal(const char *text) __attribute__((noreturn));  /* only the reset button helps; any thread */
 void os_notice(const char *text);       /* over the picture of the game; any thread */
+void os_warning(const char *text, int seconds);     /* the same while the game goes on, two or three lines */
+void os_draw_warning(void *fb, u32 width);          /* for the graphics: puts it on a finished picture */
 void os_message(const char *text);      /* returns when A is pressed; before the game runs */
 void os_leave(void);                    /* back to the loader, or a reset */
 

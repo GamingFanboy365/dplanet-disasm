@@ -3,6 +3,7 @@
 #include <ogc/lwp_watchdog.h>
 #include <tuxedo/tick.h>
 #include <tuxedo/thread.h>
+#include "os.h"
 #include "gfx_int.h"
 
 #define FIFO_SIZE 0x40000
@@ -137,6 +138,7 @@ void gfx_finish(void)
         GX_CopyDisp(fb[drawing].xfb, GX_FALSE);
     }
     gfx_wait();
+    if (drawing >= 0) os_draw_warning(fb[drawing].xfb, mode->fbWidth);
 }
 
 void gfx_swap(u32 a)

@@ -31,7 +31,7 @@ static u32 ahead;
 u32 rom_hits, rom_misses, rom_disc_reads, rom_waited;
 
 /* Somebody waits for the blocks first..last. Lies on the stack of the thread that waits. */
-typedef struct Request { struct Request *next; u16 first, last; int prio; } Request;
+typedef struct Request { struct Request *next; u16 first, last; int prio; vu8 done; } Request;
 static Request *requests;
 static KThread *reader;
 static KThrQueue work_queue, done_queue;
@@ -114,7 +114,7 @@ void rom_read(void *to, u32 at, u32 size)
         }
         missed = 1;
         u64 start = PPCGetTickCount();
-        Request r = { 0, at >> SHIFT, (at + size - 1) >> SHIFT, KThreadGetSelf()->prio };
+        Request r = { 0, at >> SHIFT, (at + size - 1) >> SHIFT, KThreadGetSelf()->prio, 0 };
         u32 irq = PPCIrqLockByMsr();
         Request **q = &requests;
         while (*q && (*q)->prio <= r.prio) q = &(*q)->next;
@@ -122,7 +122,8 @@ void rom_read(void *to, u32 at, u32 size)
         *q = &r;
         set_reader();
         KThrQueueUnblockOneByValue(&work_queue, 1);
-        KThrQueueBlock(&done_queue, (u32)&r);
+        /* the reader goes first, and with an SD card it can be finished before it gives the processor back */
+        while (!r.done) KThrQueueBlock(&done_queue, (u32)&r);
         PPCIrqUnlockByMsr(irq);
         rom_waited += (u32)(PPCGetTickCount() - start) / 40500;
     }
@@ -151,7 +152,7 @@ int rom_save_to_sd(const u8 *from, u32 size)
     save_from = from;
     save_size = size;
     KThrQueueUnblockOneByValue(&work_queue, 1);
-    KThrQueueBlock(&done_queue, 1);
+    while (save_from) KThrQueueBlock(&done_queue, 1);
     PPCIrqUnlockByMsr(irq);
     return !save_result;
 }
@@ -246,6 +247,7 @@ static int serve_request(void)
     u32 n = missing_run(first, last);
     if (!n) {
         requests = r->next;
+        r->done = 1;
         KThrQueueUnblockOneByValue(&done_queue, (u32)r);
         set_reader();
         PPCIrqUnlockByMsr(irq);

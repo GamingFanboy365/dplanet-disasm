@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Make a bootable GameCube disc image: mkiso.py [--garbage] OUT.iso PROGRAM.dol [NAME=FILE ...]
+"""Make a bootable GameCube disc image: mkiso.py [--e3] [--garbage] [--full] OUT.gcm PROGRAM.dol [NAME=FILE ...]
 
-Files are 32 KiB aligned, in the order given. --garbage makes a disc for tests that fills the memory with
-random numbers first, because emulators start with zeros and the console does not."""
+Files are 32 KiB aligned, in the order given. --e3 is for the ROM with the files of the E3 2002 disc: another id and
+name, so that loaders keep the two apart. --garbage makes a disc for tests that fills the memory with
+random numbers first, because emulators start with zeros and the console does not. --full adds the
+empty rest of the disc; loaders and the emulator Dolphin do not need it."""
+import itertools
 import os
 import struct
 import subprocess
@@ -11,7 +14,8 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-GAME_ID, TITLE = b"DPLE01", b"Dinosaur Planet"
+TITLES = {False: (b"DPLE01", b"Dinosaur Planet", b"fixed version"),        # os_file.c knows these ids, too
+          True: (b"DPEE01", b"Dinosaur Planet (E3 2002)", b"fixed version with files of 2002")}
 DISC_SIZE = 1459978240
 
 
@@ -31,15 +35,58 @@ def apploader(table, garbage):
     return code[:-12] + table
 
 
-def build(out, dol, files, garbage=False):
+def logo(rom):
+    """The logo of the title screen (texture 705 of TEX0) -> rows of (r, g, b, a), without its empty and nearly empty edges: then the
+    part one can see is exactly in the middle of the banner"""
+    sys.path.insert(0, str(HERE.parent / "tools"))
+    from dino import media
+    from dino.assets import Assets
+    from dino.rom import FileSystem, file_names
+    fs = FileSystem(rom)
+    assets = Assets({n: fs.read(i) for i, (n, _) in enumerate(file_names()) if n.startswith("TEX0")})
+    raw = next(itertools.islice(assets.textures("TEX0"), 705, None))[0]
+    w, h, data = media.texture_rgba(assets.texture(raw))
+    rows = [[tuple(data[4 * (y * w + x):4 * (y * w + x) + 4]) for x in range(w)] for y in range(h)]
+    ys = [y for y in range(h) if sum(p[3] > 64 for p in rows[y]) > 7]
+    xs = [x for x in range(w) if sum(row[x][3] > 64 for row in rows) > 5]
+    return [row[xs[0]:xs[-1] + 1] for row in rows[ys[0]:ys[-1] + 1]]
+
+
+def banner(picture, title, version):
+    """opening.bnr, which loaders show in their menus: 96 x 32 pixels (RGB5A3, tiles of 4 x 4) and texts"""
+    h, w = len(picture), len(picture[0])
+    scale = max(w / 94, h / 30)                 # source pixels for each pixel
+    wide, high = (2 * round(n / scale / 2) for n in (w, h))     # even, so that the edges on both sides are the same
+    left, top = (96 - wide) // 2, (32 - high) // 2
+
+    def pixel(x, y):
+        """the average of 4 x 4 points, on a blue gradient"""
+        total = [0, 0, 0]
+        for k in range(16):
+            u, v = (x + (k % 4 + 0.5) / 4 - left) * w / wide, (y + (k // 4 + 0.5) / 4 - top) * h / high
+            r, g, b, a = picture[int(v)][int(u)] if 0 <= u < w and 0 <= v < h else (0, 0, 0, 0)
+            for i, (c, back) in enumerate(((r, 70 - 2 * y), (g, 150 - 4 * y), (b, 235 - 4 * y))):
+                total[i] += (c * a + back * (255 - a)) / 255
+        r, g, b = (min(31, int(t / 16 / 8 + 0.5)) for t in total)
+        return 0x8000 | r << 10 | g << 5 | b
+
+    image = b"".join(struct.pack(">H", pixel(t % 24 * 4 + k % 4, t // 24 * 4 + k // 4)) for t in range(192) for k in range(16))
+    texts = ((title, 0x20), (b"", 0x20), (title, 0x40), (b"", 0x40), (b"The Nintendo 64 game of 2000 on the GameCube,\n" + version, 0x80))
+    return b"BNR1".ljust(0x20, b"\0") + image + b"".join(t.ljust(n, b"\0") for t, n in texts)
+
+
+def build(out, dol, files, garbage=False, full=False, e3=False):
+    game_id, title, version = TITLES[e3]
     program = Path(dol).read_bytes()
+    files = [(name, Path(path).read_bytes()) for name, path in files]
+    files = [("opening.bnr", banner(logo(data), title, version)) for name, data in files if name == "dino.z64"] + files
     names, entries = bytearray(), []
     dol_at = 0x10000
     fst_at = align(dol_at + len(program), 0x800)
     size = 12 * (len(files) + 1) + sum(len(n) + 1 for n, _ in files)
     pos = align(fst_at + size, 0x8000)
-    for name, path in files:
-        entries.append((len(names), pos, os.path.getsize(path)))
+    for name, data in files:
+        entries.append((len(names), pos, len(data)))
         names += name.encode() + b"\0"
         pos = align(pos + entries[-1][2], 0x8000)
     fst = struct.pack(">3I", 0x01000000, 0, len(files) + 1) + b"".join(struct.pack(">3I", *e) for e in entries) + names
@@ -51,10 +98,10 @@ def build(out, dol, files, garbage=False):
     table += struct.pack(">3I", fst_ram, align(len(fst), 32), fst_at) + bytes(12)
     loader = apploader(table, garbage)
     head = bytearray(0x440)
-    head[:6] = GAME_ID
+    head[:6] = game_id
     struct.pack_into(">I", head, 0x1C, 0xC2339F3D)
-    head[0x20:0x20 + len(TITLE)] = TITLE
-    struct.pack_into(">5I", head, 0x420, dol_at, fst_at, len(fst), len(fst), fst_ram)
+    head[0x20:0x20 + len(title)] = title
+    struct.pack_into(">7I", head, 0x420, dol_at, fst_at, len(fst), len(fst), fst_ram, entries[0][1], pos - entries[0][1])
     with open(out, "wb") as f:
         f.write(head)
         f.write(struct.pack(">II16xI", 0, 0x1800000, 1))    # memory size, region: USA
@@ -64,15 +111,17 @@ def build(out, dol, files, garbage=False):
         f.write(program)
         f.seek(fst_at)
         f.write(fst)
-        for (_, path), (_, at, _) in zip(files, entries):
+        for (_, data), (_, at, _) in zip(files, entries):
             f.seek(at)
-            f.write(Path(path).read_bytes())
-        f.truncate(DISC_SIZE)
+            f.write(data)
+        f.truncate(DISC_SIZE if full else pos)
 
 
 if __name__ == "__main__":
     garbage = "--garbage" in sys.argv
-    args = [a for a in sys.argv[1:] if a != "--garbage"]
+    full = "--full" in sys.argv
+    e3 = "--e3" in sys.argv
+    args = [a for a in sys.argv[1:] if a not in ("--garbage", "--full", "--e3")]
     if len(args) < 2:
         raise SystemExit(__doc__)
-    build(args[0], args[1], [a.split("=", 1) for a in args[2:]], garbage)
+    build(args[0], args[1], [a.split("=", 1) for a in args[2:]], garbage, full, e3)

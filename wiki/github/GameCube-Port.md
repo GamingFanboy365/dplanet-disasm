@@ -1,0 +1,36 @@
+# GameCube Port
+
+The GameCube port is a fan project in this repository, not something Rare made. It brings the
+[fixed version](../../docs/fixed_version.md) of *Dinosaur Planet* to the GameCube, with
+[Sabre](Sabre.md) as the hero. It is **work in progress**. For what the ROM itself has to do with that
+console, see [Star Fox Adventures Connection](Star-Fox-Adventures-Connection.md).
+
+## Editions
+
+| Edition | Contents | Needs |
+|---|---|---|
+| Fixed version | Bug fixes, the complete story, Sabre as the hero | Your own ROM |
+| Fixed version with files of E3 2002 | The same, with newer code, sounds and texts from a later disc | Your own ROM and disc |
+
+Each is one disc image. The repository holds neither the game nor the images; everyone builds their own.
+Even the banner in a loader's menu is made from the logo in the ROM.
+
+## How it works
+
+The game's code is not rewritten. A tool translates each function from the Nintendo 64's processor to C, and a
+compiler makes GameCube code from it. The game still sees the 8 MB of memory it was made for. Only what
+talks to the console is new: graphics, sound, controllers, saved games and reading the data.
+
+## State
+
+| Part | State |
+|---|---|
+| Game code | The same memory as the original after each frame, in 53 maps |
+| Logos, menus, opening scene | Run in the emulator Dolphin |
+| Saved games | On a memory card or an SD card; tried in the emulator |
+| Sound | Written; the comparison with the original is not finished |
+| A real GameCube | The program starts; the game itself has not been seen there yet |
+| From start to end | Not played through yet |
+
+Details are in the [port's own page](../../gamecube/README.md), and what a real console does differently from an
+emulator is in the [hardware check](../../docs/gamecube_hardware.md).

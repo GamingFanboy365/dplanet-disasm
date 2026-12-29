@@ -16,6 +16,7 @@ static u8 image[SECTORS * KEPT] ATTRIBUTE_ALIGN(32);
 static u8 page[PAGE];
 static u32 mode, status, erase;
 static vu32 dirty, changed;     /* bits of changed sectors; time of the last change */
+static u32 warned;              /* the change that the player was told is not saved */
 
 /* The chip is seen at two addresses: commands at +0x10000, status and data at +0 */
 void flash_command(u32 at, u32 value)
@@ -187,14 +188,23 @@ static void save(void)
     HEADER->magic = MAGIC;
     HEADER->number = number;
     HEADER->sum = checksum();
-    if (store(place, bits)) return;
+    if (store(place, bits)) goto saved;
     for (int to = 0; to < 3; to++)
         if (to != place && store(to, (1 << SECTORS) - 1)) {
             place = to;
-            return;
+            goto saved;
         }
-    SYS_Report("save: no place\n");
+    /* The game itself has said by now that it is saved */
+    if (warned != (changed | 1))
+        os_warning("NOT SAVED: no memory card or SD card can be written.\n"
+                   "Put a memory card in slot A. It is tried again every\n"
+                   "5 seconds.", 10);
+    warned = changed | 1;
     dirty |= (1 << SECTORS) - 1;        /* later, perhaps somebody puts in a card */
+    return;
+saved:
+    if (warned) os_warning("The game is saved now.", 4);
+    warned = 0;
 }
 
 void save_tick(void)

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the GameCube version: build/gamecube/dino.dol and dino.iso
+"""Build the GameCube version: build/gamecube/dino.dol and dino.gcm
 
-    make fixed && python3 gamecube/tools/build.py [--rom ROM] [--jobs N] [--core-only]
+    make fixed && python3 gamecube/tools/build.py [--e3] [--rom ROM] [--jobs N] [--core-only]
 
---rom is build/fixed/dino.z64 (default) or build/fixed_disc/dino.z64. Needs devkitPPC with libogc ($DEVKITPRO).
+The ROM is build/fixed/dino.z64. --e3 makes the version with the newer files of the E3 2002 disc from
+build/fixed_disc/dino.z64: build/gamecube_e3/dino_e3.dol and dino_e3.gcm. Needs devkitPPC with libogc ($DEVKITPRO).
 $DINO_GC_OUT is another folder for the results."""
 import argparse
 import hashlib
@@ -15,6 +16,9 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+E3 = "--e3" in sys.argv
+if E3:
+    os.environ.setdefault("DINO_GC_OUT", str(Path(__file__).resolve().parents[2] / "build/gamecube_e3"))   # game.py reads it
 sys.path.insert(0, str(Path(__file__).parent))
 import mkiso  # noqa: E402
 from game import BASE, OUT, ROOT, SHIFT, TEXT_END, Core, CoreUnit, DllDisassembler, DllUnit, load_dlls, translate  # noqa: E402
@@ -155,7 +159,8 @@ def native_addresses(elf_path, env):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--rom", type=Path, default=ROOT / "build/fixed/dino.z64")
+    p.add_argument("--rom", type=Path, default=ROOT / ("build/fixed_disc" if E3 else "build/fixed") / "dino.z64")
+    p.add_argument("--e3", action="store_true")
     p.add_argument("--jobs", type=int, default=os.cpu_count())
     p.add_argument("--core-only", action="store_true")
     p.add_argument("--no-iso", action="store_true")
@@ -197,12 +202,13 @@ def main():
     data = elf.read_bytes().replace(bytes(core.image), bytes(image))
     assert bytes(image) in data
     elf.write_bytes(data)
-    dol = OUT / "dino.dol"
+    name = "dino_e3" if E3 else "dino"
+    dol = OUT / f"{name}.dol"
     subprocess.run([env["DEVKITPRO"] + "/tools/bin/elf2dol", str(elf), str(dol)], check=True)
     print(subprocess.run([cc + "size", str(elf)], capture_output=True, text=True).stdout)
     if dlls and not args.no_iso:
-        mkiso.build(OUT / "dino.iso", dol, [("dino.z64", args.rom)])
-        print(f"{OUT}/dino.iso")
+        mkiso.build(OUT / f"{name}.gcm", dol, [("dino.z64", args.rom)], e3=E3)
+        print(f"{OUT}/{name}.gcm")
 
 
 if __name__ == "__main__":

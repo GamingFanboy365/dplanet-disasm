@@ -51,11 +51,8 @@ static inline f32 B2F(u32 u) { union { u32 u; f32 f; } x = { u }; return x.f; }
 
 /* -- the rest of the instruction set, for the translated code ------------------------------ */
 typedef union { f64 d; f32 f[2]; u32 w[2]; } FPR; /* a pair of float registers: f[1] is the even one */
-/* A float argument is passed as a double, so a double argument looks the same: f2.d if the callee wants a
-   double, f2.f[1] if it wants a float. The translator does not know which; callers set both kinds as "double". */
-#define SETARG(r, v) ((r).d = (v))
-#define GETRET(r) ((r).d = RET_F0)
-#define SETRET(r) (RET_F0 = (r).d)
+/* Between functions a number is passed by its value, as a double. In such a pair a double is d0.d and a float d0.f[1];
+   the translator finds out from the code which of them it is. */
 
 /* unaligned access: the left part of the word from address a on, the right part up to a */
 static inline u32 LWL(u32 a, u32 r) { u32 n = (a & 3) * 8, w = L32(a & ~3u); return n ? (w << n) | (r & ((1u << n) - 1)) : w; }

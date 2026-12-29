@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "os.h"
+#include "audio.h"
 #include <tuxedo/ppc/exception.h>
 
 extern F(g_mainproc);
@@ -25,11 +26,11 @@ static void panic(unsigned kind, PPCContext *c)
         sp = L32(sp);
     }
     SYS_Report("\n");
+    audio_out_stop();           /* or the last sound repeats for ever */
     libogc_panic(kind, c);
 }
 
 #ifdef OS_TRACE
-#include "audio.h"
 /* Every second: where the game is, and the time used per picture. All threads if there are no new pictures. */
 static void trace(void)
 {
@@ -61,8 +62,9 @@ static void find_file(void)
     while (!file_find()) {
         snprintf(text, sizeof text,
             "%s%s\n%s\n"
-            "  Copy the fixed ROM of the game (dino.z64, 64 MB) to an SD card\n"
-            "  (FAT32), into its first folder or the folder dinosaur_planet.\n"
+            "  Copy the disc image (dino.gcm, 70 MB) to an SD card (FAT32),\n"
+            "  into its first folder or the folder dinosaur_planet. The fixed\n"
+            "  ROM of the game (dino.z64, 64 MB) is good, too.\n"
             "  The adapter can be in slot B, slot A or serial port 2.\n\n"
             "  A: try again     Reset button: leave\n",
             *file_others ? "  These ROM files do not belong to this program:\n" : "  The game file is missing.\n", file_others, file_seen);

@@ -103,6 +103,7 @@ With `--check` the tool writes nothing and fails if a MediaWiki file is out of d
 | Diddy Kong Racing Heritage | [Markdown](github/Diddy-Kong-Racing-Heritage.md) | [markup](mediawiki/Diddy_Kong_Racing_Heritage.mediawiki) |
 | Unused Content | [Markdown](github/Unused-Content.md) | [markup](mediawiki/Unused_Content.mediawiki) |
 | Star Fox Adventures Connection | [Markdown](github/Star-Fox-Adventures-Connection.md) | [markup](mediawiki/Star_Fox_Adventures_Connection.mediawiki) |
+| GameCube Port | [Markdown](github/GameCube-Port.md) | [markup](mediawiki/GameCube_Port.mediawiki) |
 
 These pages are released under [CC0](../LICENSE), like the rest of the repository's own text.
 The game belongs to its owners.

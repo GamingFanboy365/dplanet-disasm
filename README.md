@@ -85,6 +85,7 @@ without building anything. See [extracting](docs/extracting.md).
 | `config/` | Names and descriptions. **Edit these, not `asm/`** |
 | `fixes/`, `patches/` | Bug fixes as source, and the finished BPS patch |
 | `docs/` | How the engine, the DLLs and the ROM work; unused content |
+| `gamecube/` | The GameCube port: a translator for the game's code, and the parts written for that console |
 | `wiki/` | Articles on the game, as GitHub Markdown and as MediaWiki markup |
 | `tools/` | Splitting, building, progress, documentation |
 | `include/` | Assembler macros |
@@ -102,6 +103,7 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [Extracting the assets](docs/extracting.md)
 * [Emulator](docs/emulator.md)
 * [Fixed version](docs/fixed_version.md): a patch with bug fixes and Sabre as the hero
+* [GameCube port](gamecube/README.md) of the fixed version, in progress: how it works, building, SD cards
 * [The story from start to end](docs/story.md): every step, where the original breaks, and what closes the gaps
 * [Unused content](docs/unused_content.md)
 * [Links to Star Fox Adventures](docs/kiosk_leftovers.md): what the E3 2002
@@ -109,7 +111,8 @@ something, add it to `config/core_symbols.txt`, `config/dll_symbols.txt` or
 * [A ROM with the data of that demo](docs/kiosk_rom.md): puts the demo's newer Nintendo 64 files into your ROM,
   also [together with the fixes](docs/fixed_version.md#with-the-newer-files-of-the-e3-2002-disc)
 * [Wiki](wiki/README.md)
-* [Roadmap](docs/roadmap.md): what is next, with a fixed N64 version and a GameCube port as later projects
+* [GameCube hardware check](docs/gamecube_hardware.md): what a real console does differently from an emulator
+* [Roadmap](docs/roadmap.md): what is next, for the fixed N64 version and the GameCube port
 
 ## Legal
 

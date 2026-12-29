@@ -63,6 +63,10 @@ fixed: build/dino.z64
 gamecube: fixed
 	$(PYTHON) gamecube/tools/build.py
 
+# The same from the ROM of fixed-disc: make gamecube-disc DISC=image.iso
+gamecube-disc: fixed-disc
+	$(PYTHON) gamecube/tools/build.py --e3
+
 run: build/dino.z64
 	$(PYTHON) tools/emulator.py
 
@@ -84,7 +88,7 @@ kiosk-rom:
 clean:
 	rm -rf build
 
-.PHONY: all setup extract assets split progress docs fixed fixed-disc gamecube run run-fixed test-boot kiosk-rom clean
+.PHONY: all setup extract assets split progress docs fixed fixed-disc gamecube gamecube-disc run run-fixed test-boot kiosk-rom clean
 .SECONDARY:
 
 check:

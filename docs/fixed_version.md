@@ -38,6 +38,8 @@ make fixed-disc DISC=disc.iso
 This writes `build/fixed_disc/dino.z64` and a patch of its own, `build/fixed_disc/dinosaur_planet_fixed_e3.bps`, for the same unmodified ROM. The patch is **not in
 this repository**, because it holds code and sounds of Rare's that are not in the ROM. The two patches cannot be put on top of each other: use one or the other.
 
+Both versions can also be built [for the GameCube](../gamecube/README.md#building).
+
 | From the disc | |
 |---|---|
 | Code modules | 87: 83 newer ones and 4 new ones. The other 713 are the ROM's, with the fixes |

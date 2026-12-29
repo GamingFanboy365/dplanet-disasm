@@ -67,6 +67,7 @@ It is not a finished game. The task list stops after four of the eight Krazoa sp
 * '''Tribes''': [[Tribes]], [[SharpClaw]], [[EarthWalker]], [[CloudRunner]], [[SnowHorn]], [[LightFoot]], [[ThornTail]], [[HighTop]]
 * '''Places''': the list is in [[Maps]]
 * '''Making of''': [[Development History]], [[Star Fox Adventures Connection]], [[Diddy Kong Racing Heritage]], [[Engine and DLLs]], [[Unused Content]]
+* '''Fan project''': [[GameCube Port]]
 
 == Sources ==
 

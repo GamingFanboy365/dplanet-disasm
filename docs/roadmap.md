@@ -71,15 +71,17 @@ It is in [`gamecube/`](../gamecube/README.md).
 * [x] The code: all of the game is translated from MIPS to C by a tool, and compiled for the PowerPC.
   A test runs both versions side by side: the memory is the same after each frame in all 53 maps that were tried.
 * [x] It runs in the emulator Dolphin from the logos over the menus into the opening scene, with controller, pause menu and saving.
-* [x] It reads the game from an SD card (tested with a card image) or a disc.
+* [x] Two editions: the fixed version, and the same with the newer files of the E3 2002 disc.
+* [x] Each is one file, a `.gcm` image, and reads the game from there, on an SD card (tested with a simulated card) or from a disc.
 * [ ] Sound is written, but the comparison with the Nintendo 64 is not finished.
 * [ ] Playing in the emulator, from the title to the credits.
-* [ ] A real GameCube.
+* [ ] A real GameCube. The program starts there and shows its messages; the game itself has not run there yet.
+  What was measured: [hardware check](gamecube_hardware.md).
 
 **Rules**
 
 * Every fix goes into the Nintendo 64 patch and the port alike. Fixes that only the port needs stay there.
 * The disassembly itself stays byte-matching. Everything of the port is in `gamecube/`.
 * No game data is distributed. Users supply their own ROM.
-* The newer files of the demo disc can be an option here as well, from the user's own disc, as on the Nintendo 64. No code or files of
+* The edition with the newer files of the demo disc needs the user's own disc, as on the Nintendo 64. No code or files of
   *Star Fox Adventures* go into the repository.

@@ -1,5 +1,6 @@
 /* Where the game file (the ROM image, 64 MB) comes from: an SD card in a memory card slot or at serial port 2, or the
-   disc. Until the reading thread of os_rom.c runs, the main thread calls these functions, after that only that thread. */
+   disc. On a card it can also lie in our own disc image (.gcm): a loader that starts such an image from a card redirects only
+   the disc functions of Nintendo's library, so we read the image ourselves. Until the reading thread of os_rom.c runs, the main thread calls these functions, after that only that thread. */
 #include <gccore.h>
 #include <dirent.h>
 #include <fat.h>
@@ -10,10 +11,14 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <ogc/dvd.h>
+#include <ogc/exi.h>
+#include <sdcard/card_cmn.h>
+#include <sdcard/card_io.h>
 #include <sdcard/gcsd.h>
 #include "os.h"
 
 #define FOLDER "/dinosaur_planet"
+#define IS_OURS(disc) (!memcmp(disc, "DPLE01", 6) || !memcmp(disc, "DPEE01", 6))    /* see tools/mkiso.py */
 #define CARD_SAVE FOLDER "/save.bin"
 #define CARD_NEW FOLDER "/save.new"
 
@@ -21,9 +26,6 @@
 extern const u8 game_rom_id[16] __attribute__((weak));
 extern const u32 game_rom_id_at __attribute__((weak));
 
-#ifdef OS_TEST_SD
-extern const DISC_INTERFACE test_sd;
-#endif
 static struct {
     const DISC_INTERFACE *io;
     const char *name;           /* of the volume */
@@ -31,9 +33,6 @@ static struct {
     u8 mounted;
     const char *where;
 } sd[] = {
-#ifdef OS_TEST_SD
-    { &test_sd, "test", 1, 0, "Test" },
-#endif
     { &__io_gcsdb, "sdb", 1, 0, "Slot B" },
     { &__io_gcsda, "sda", 0, 0, "Slot A" },
     { &__io_gcsd2, "sdc", -1, 0, "Serial port 2" },
@@ -44,9 +43,59 @@ static int source = -1;         /* number in sd[], or DISC */
 #define DISC 100
 static int handle = -1;
 static s64 on_disc;
+static u32 inside;              /* where the ROM begins in the file on the card: not 0 in a disc image */
 static u32 swap;                /* bytes to exchange: 0 (.z64), 1 (.v64), 3 (little endian) */
 char file_others[512];          /* names of ROM files that do not fit */
-char file_seen[256];            /* what was found in each place, for the screen */
+char file_seen[400];            /* what was found in each place, for the screen */
+
+/* ---- Starting a card ----
+   A slot counts as ready 0.3 s after the first look at it. The driver of the library does not wait: it asks once which
+   device is there, gets no answer and says that there is no card. So we wait, and ask first. */
+#define NOTHING 0               /* what a slot can hold; other numbers are the ids of devices */
+#define SD_ID 0xFFFFFFFF        /* an SD card does not know the question, and the line stays high */
+#define IS_MEMORY_CARD(id) ((id) && !((id) & 0xFFFF0003))
+
+static u32 device(int channel)
+{
+    u32 id = NOTHING;
+    s32 ready = 1;
+    if (channel < 2)
+        for (int ms = 0; !(ready = EXI_ProbeEx(channel)) && ms < 1000; ms += 10) KThreadSleepMs(10);
+    return ready == 1 && EXI_GetID(channel, EXI_DEVICE_0, &id) ? id : NOTHING;
+}
+
+/* A card in the middle of a transfer, left by an error or by the program before us, hears nothing but the command to stop. */
+static void calm(int channel)
+{
+    u8 stop[6] = { 0x4C, 0, 0, 0, 0, 0x61 }, in[32];
+    if (!EXI_LockSync(channel, EXI_DEVICE_0)) return;
+    if (EXI_Select(channel, EXI_DEVICE_0, EXI_SPEED16MHZ)) {
+        for (int i = 0; i < 20; i++) EXI_ImmEx(channel, in, sizeof in, EXI_READ);
+        EXI_ImmEx(channel, stop, sizeof stop, EXI_WRITE);
+        for (int i = 0; i < 20; i++) EXI_ImmEx(channel, in, sizeof in, EXI_READ);
+        EXI_Deselect(channel);
+    }
+    EXI_Unlock(channel);
+    EXI_ProbeReset();           /* the library keeps the first answer */
+}
+
+static int channel_of(const DISC_INTERFACE *io) { return io == &__io_gcsda ? 0 : io == &__io_gcsdb ? 1 : 2; }
+
+/* 0 when the card is ready, or an error of the driver; id: what is there */
+static s32 start(const DISC_INTERFACE *io, u32 *id)
+{
+    int channel = channel_of(io);
+    s32 error = CARDIO_ERROR_NOCARD;
+    for (int i = 0; i < 3 && error; i++) {
+        *id = device(channel);
+        if (*id == NOTHING || IS_MEMORY_CARD(*id)) break;
+        if (*id != SD_ID) calm(channel);
+        else if (io->startup()) error = io->isInserted() ? 0 : CARDIO_ERROR_IOERROR;
+        else error = sdgecko_preIO(channel);
+        if (error) io->shutdown();
+    }
+    return error;
+}
 
 /* ---- The places of the file on the card ----
    Finding a place in a file means to follow its chain of clusters from the start, which takes seconds on a card with
@@ -54,16 +103,39 @@ char file_seen[256];            /* what was found in each place, for the screen 
    Later we read these ourselves, whatever file system it is. */
 #define MAX_PARTS 4096
 static struct { u32 in_file, on_card; } parts[MAX_PARTS];   /* in sectors */
-static int num_parts;           /* 0: not known, -1: too many, then the slow way */
+static int num_parts;           /* 0: not known, -1: too many; then the slow way */
 static const DISC_INTERFACE *real;
 static u8 target[0x8000] ATTRIBUTE_ALIGN(32);
 static u32 mapped;
 static u8 mapping;
 
+/* After an error the card starts from the beginning. */
+static bool again(void)
+{
+    u32 id;
+    real->shutdown();
+    if (device(channel_of(real)) == SD_ID) calm(channel_of(real));
+    return !start(real, &id);
+}
+
+static bool read_card(sec_t sector, sec_t n, void *to)
+{
+    for (int i = 0; i < 3; i++)
+        if (real->readSectors(sector, n, to)) return 1;
+        else {
+            bool ok = again();
+#ifdef OS_TRACE
+            SYS_Report("file: sector %x+%x cannot be read, the card is started again: %d\n", (unsigned)sector, (unsigned)n, ok);
+#endif
+            if (!ok) break;
+        }
+    return 0;
+}
+
 static bool proxy_read(sec_t sector, sec_t n, void *to)
 {
     u8 *p = to;
-    if (!mapping || p < target || p >= target + sizeof target) return real->readSectors(sector, n, to);
+    if (!mapping || p < target || p >= target + sizeof target) return read_card(sector, n, to);
     if (num_parts >= 0 && (!num_parts || parts[num_parts - 1].on_card + (mapped - parts[num_parts - 1].in_file) != sector)) {
         if (num_parts == MAX_PARTS) num_parts = -1;
         else {
@@ -74,20 +146,21 @@ static bool proxy_read(sec_t sector, sec_t n, void *to)
     mapped += n;
     return 1;
 }
-static bool proxy_write(sec_t sector, sec_t n, const void *from) { return real->writeSectors(sector, n, from); }
+static bool proxy_write(sec_t sector, sec_t n, const void *from) { return real->writeSectors(sector, n, from) || (again() && real->writeSectors(sector, n, from)); }
 static bool proxy_start(void) { return 1; }
 static bool proxy_inserted(void) { return real->isInserted(); }
 static bool proxy_clear(void) { return real->clearStatus(); }
 
+static char file_path[512];
 static void find_parts(void)
 {
     num_parts = mapped = 0;
     mapping = 1;
-    int ok = !lseek(handle, 0, SEEK_SET);
+    int ok = lseek(handle, inside, SEEK_SET) == inside;
     for (u32 done = 0; ok && done < FILE_ROM_SIZE; done += sizeof target)
         ok = read(handle, target, sizeof target) == sizeof target;
     mapping = 0;
-    if (!ok || mapped != FILE_ROM_SIZE / 512) num_parts = -1;
+    if (!ok || mapped != FILE_ROM_SIZE / 512) num_parts = 0;
     SYS_Report("file: in %d parts\n", num_parts);
 }
 
@@ -103,7 +176,7 @@ static int read_parts(u8 *to, u32 at, u32 size)
     for (; n; lo++) {
         u32 skip = sector - parts[lo].in_file, run = (lo + 1 < num_parts ? parts[lo + 1].in_file : FILE_ROM_SIZE / 512) - sector;
         if (run > n) run = n;
-        if (!real->readSectors(parts[lo].on_card + skip, run, to)) return 0;
+        if (!read_card(parts[lo].on_card + skip, run, to)) return 0;
         sector += run;
         n -= run;
         to += run * 512;
@@ -122,8 +195,15 @@ static int mount(int i)
 {
     if (sd[i].mounted) return 1;
     real = sd[i].io;
-    if (!real->startup() || !real->isInserted()) {
-        seen(sd[i].where, "no SD card");
+    u32 id;
+    s32 error = start(real, &id);
+    if (error) {
+        char what[64];
+        if (IS_MEMORY_CARD(id)) strcpy(what, "a memory card");
+        else if (id == NOTHING || (id == SD_ID && sd[i].slot < 0)) strcpy(what, "empty");
+        else if (id == SD_ID) snprintf(what, sizeof what, "an SD card that does not answer (error %d)", (int)error);
+        else snprintf(what, sizeof what, "an unknown device (%08X)", (unsigned)id);
+        seen(sd[i].where, what);
         return 0;
     }
     proxy[i] = (DISC_INTERFACE){ real->ioType, real->features, proxy_start, proxy_inserted, proxy_read, proxy_write, proxy_clear, proxy_clear };
@@ -150,6 +230,27 @@ static int right_file(void)
     return L32(head) == 0x80371240 && (!&game_rom_id_at || !memcmp(head + game_rom_id_at, game_rom_id, 16));
 }
 
+static u8 list[0x2000] ATTRIBUTE_ALIGN(32);     /* start of a disc, then its list of files */
+
+/* The place of the ROM on a disc whose list of files is in "list"; 0: not there */
+static u32 rom_in_list(u32 size)
+{
+    const u32 *fst = (const u32 *)list;
+    const char *names = (const char *)(fst + 3 * fst[2]);
+    if (fst[2] > size / 12) return 0;
+    for (u32 i = 1; i < fst[2]; i++)
+        if (!(fst[3 * i] >> 24) && !strcmp(names + (fst[3 * i] & 0xFFFFFF), "dino.z64"))
+            return fst[3 * i + 2] >= FILE_ROM_SIZE ? fst[3 * i + 1] : 0;
+    return 0;
+}
+
+static int has_ending(const char *path, const char *a, const char *b)
+{
+    const char *dot = strrchr(path, '.');
+    return dot && (!strcasecmp(dot, a) || !strcasecmp(dot, b));
+}
+#define IS_IMAGE(path) has_ending(path, ".gcm", ".iso")
+
 static int try_file(int i, const char *path)
 {
     struct stat st;
@@ -158,16 +259,24 @@ static int try_file(int i, const char *path)
     source = i;
     real = sd[i].io;
     num_parts = 0;
-    int good = !fstat(handle, &st) && st.st_size >= FILE_ROM_SIZE && right_file();
+    inside = swap = 0;
+    int ours = 1, good = !fstat(handle, &st);
+    if (good && IS_IMAGE(path)) {
+        ours = st.st_size > FILE_ROM_SIZE && file_read(list, 0, 0x440) && IS_OURS(list);
+        u32 at = L32(list + 0x424), size = L32(list + 0x428);
+        good = ours && size <= sizeof list && file_read(list, at, (size + 31) & ~31u) && (inside = rom_in_list(size)) && !(inside & 511);
+    }
+    good = good && st.st_size >= inside + FILE_ROM_SIZE && right_file();
     SYS_Report("file: %s %s\n", path, good ? "is used" : "does not fit");
     if (good) {
+        snprintf(file_path, sizeof file_path, "%s", path);
         find_parts();
         return 1;
     }
     close(handle);
     handle = source = -1;
     u32 have = strlen(file_others);
-    if (!strstr(file_others, path)) snprintf(file_others + have, sizeof file_others - have, "    %s\n", path);
+    if (ours && !strstr(file_others, path)) snprintf(file_others + have, sizeof file_others - have, "    %s\n", path);
     return 0;
 }
 
@@ -184,9 +293,8 @@ static int try_folder(int i, const char *folder, int len)
     int found = 0;
     struct dirent *e;
     while (!found && (e = readdir(dir))) {
-        const char *dot = strrchr(e->d_name, '.');
-        if (!dot || e->d_name[0] == '.' || !strcasecmp(e->d_name, "dino.z64")) continue;
-        if (strcasecmp(dot, ".z64") && strcasecmp(dot, ".n64") && strcasecmp(dot, ".v64")) continue;
+        if (e->d_name[0] == '.' || !strcasecmp(e->d_name, "dino.z64")) continue;
+        if (!has_ending(e->d_name, ".z64", ".n64") && !has_ending(e->d_name, ".v64", ".v64") && !IS_IMAGE(e->d_name)) continue;
         snprintf(path, sizeof path, "%s:%.*s/%s", sd[i].name, len, folder, e->d_name);
         found = try_file(i, path);
     }
@@ -194,7 +302,7 @@ static int try_folder(int i, const char *folder, int len)
     return found;
 }
 
-/* The loader may tell where the program lies: the file can be next to it. */
+/* The loader may tell where the program lies: in the disc image with that name, or the file can be next to it. */
 static int try_sd(int i)
 {
     if (!mount(i)) return 0;
@@ -202,6 +310,11 @@ static int try_sd(int i)
     const char *me = __system_argv && __system_argv->argvMagic == ARGV_MAGIC && __system_argv->argc > 0 ? __system_argv->argv[0] : NULL;
     if (me && (me = strchr(me, ':'))) {
         const char *end = strrchr(++me, '/');
+        char path[512];
+        if (IS_IMAGE(me) && strlen(me) < 400) {
+            snprintf(path, sizeof path, "%s:%s", sd[i].name, me);
+            if (try_file(i, path)) return 1;
+        }
         if (end && end > me && try_folder(i, me, end - me)) return 1;
     }
     return try_folder(i, "", 0) || try_folder(i, FOLDER, sizeof FOLDER - 1);
@@ -253,28 +366,22 @@ static int dvd_read(void *to, s64 at, u32 size, int ms)
 /* Reads the list of files of the disc: what the loader left in memory may belong to another one. */
 static int try_disc(void)
 {
-    static u8 buf[0x2000] ATTRIBUTE_ALIGN(32);
-    if (!dvd_start(15000) || !dvd_read(buf, 0, 0x440, 10000)) {
+    if (!dvd_start(15000) || !dvd_read(list, 0, 0x440, 10000)) {
         seen("Disc", dvd_result || DVD_GetCmdBlockStatus(&dvd) != DVD_STATE_WRONG_DISK ? "none, or it cannot be read"
                      : "changed, please start the program again");
         return 0;
     }
-    if (memcmp(buf, "DPLE01", 6)) {
+    if (!IS_OURS(list)) {
         seen("Disc", "another one");
         return 0;
     }
-    u32 list = L32(buf + 0x424), size = L32(buf + 0x428);
-    if (size > sizeof buf || !dvd_read(buf, list, (size + 31) & ~31u, 10000)) return 0;
-    u32 *fst = (u32 *)buf;
-    const char *names = (const char *)(fst + 3 * fst[2]);
-    for (u32 i = 1; i < fst[2] && 12 * i < size; i++)
-        if (!(fst[3 * i] >> 24) && !strcmp(names + (fst[3 * i] & 0xFFFFFF), "dino.z64")) {
-            on_disc = fst[3 * i + 1];
-            source = DISC;
-            if (fst[3 * i + 2] >= FILE_ROM_SIZE && right_file()) return 1;
-            source = -1;
-            strcat(file_others, "    dino.z64 on the disc\n");
-        }
+    u32 at = L32(list + 0x424), size = L32(list + 0x428);
+    if (size <= sizeof list && dvd_read(list, at, (size + 31) & ~31u, 10000) && (on_disc = rom_in_list(size))) {
+        source = DISC;
+        if (right_file()) return 1;
+        source = -1;
+        strcat(file_others, "    dino.z64 on the disc\n");
+    }
     seen("Disc", "without the right file");
     return 0;
 }
@@ -304,7 +411,7 @@ int file_read(void *to, u32 at, u32 size)
     } else if (source >= 0 && num_parts > 0 && !(at & 511) && !(size & 511)) {
         if (!read_parts(to, at, size)) return 0;
     } else {
-        if (source < 0 || lseek(handle, at, SEEK_SET) != at) return 0;
+        if (source < 0 || lseek(handle, inside + at, SEEK_SET) != inside + at) return 0;
         for (u32 done = 0; done < size;) {
             int n = read(handle, (u8 *)to + done, size - done);
             if (n <= 0) return 0;
@@ -319,12 +426,18 @@ int file_read(void *to, u32 at, u32 size)
     return 1;
 }
 
-/* After an error: the SD card lost its contact perhaps. For the disc the library has tried everything already (and waited
-   while the cover was open), and after such an error it does not read any more: 0. */
+/* After an error. The SD card has been started again already (read_card), and somebody may put it back. For the disc the
+   library has tried everything (and waited while the cover was open), and after such an error it does not read any more: 0. */
 int file_again(void)
 {
     if (source == DISC) return 0;
-    if (source >= 0) sd[source].io->startup();
+    if (num_parts <= 0) {       /* the library never reads again from a file that had an error */
+        int h = open(file_path, O_RDONLY);
+        if (h < 0) return 1;
+        close(handle);
+        handle = h;
+        if (!num_parts) find_parts();
+    }
     return 1;
 }
 

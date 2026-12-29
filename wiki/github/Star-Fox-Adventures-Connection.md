@@ -16,6 +16,9 @@ The engine has four functions that recognise and read a GameCube controller, wit
 the analogue triggers and rumble. Nothing in the game calls them. Details are in
 [Unused content](../../docs/unused_content.md#gamecube-controller-code).
 
+This repository has a port of its own to that console, which has nothing to do with this code: see
+[GameCube Port](GameCube-Port.md).
+
 ## This game on a later disc
 
 A demo disc of *Star Fox Adventures* for shops, from 2002, uses the same file system and

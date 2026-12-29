@@ -199,7 +199,8 @@ class Unit:
         if self.double:
             pairs = sorted({r & ~1 for r in self.fused} | {0, 12, 14})
             o.append("FPR " + ", ".join(f"d{r} = {{0}}" for r in pairs) + ";")
-            o.append("SETARG(d12, F12); SETARG(d14, F14);")
+            for n in (12, 14):              # a number is passed by its value, but a pair has another place for each kind
+                o.append(f"d{n}.d = F{n};" if self.kind(start, n) else f"d{n}.f[1] = (f32)F{n};")
         else:
             regs = sorted(self.fused | {0, 12, 14})
             o.append("f32 " + ", ".join(f"f{r} = " + {12: "(f32)F12", 14: "(f32)F14"}.get(r, "0") for r in regs) + ";")
@@ -255,6 +256,7 @@ class Unit:
     def setf(self, n, expr):
         self.fresh_f.discard(n)
         self.ints.pop(n, None)
+        self.last_double[n] = False
         self.body.append(f"{self.f(n)} = {expr};")
 
     def fbits(self, n):
@@ -265,6 +267,7 @@ class Unit:
     def setfbits(self, n, expr):
         self.fresh_f.discard(n)
         self.fused.add(n)
+        self.last_double[n] = False
         if self.double:
             self.body.append(f"d{n & ~1}.w[{1 - (n & 1)}] = {expr};")
             return
@@ -277,6 +280,35 @@ class Unit:
         return f"{self.u(rs)} + {o}" if o > 0 else f"{self.u(rs)} - {-o}" if o else self.u(rs)
 
     # -- calls ---------------------------------------------------------------
+    def kind(self, pc, n):
+        """How the code from pc on uses the FPU register n first: True as a double, False as a float, None not at all"""
+        seen, work = set(), [pc]
+        while work:
+            pc = work.pop(0)
+            while pc not in seen:
+                seen.add(pc)
+                w = self.word(pc)
+                op, fn = w >> 26, w & 63
+                ctl = is_branch(w) or op in (2, 3) or not op and fn in (8, 9)
+                over = False
+                for q in [self.word(pc + 4), w] if ctl else [w]:
+                    qop, fmt, two = q >> 26, q >> 21 & 31, q & 63 < 4 or q & 63 >= 0x30
+                    if qop == 0x11 and fmt in (16, 17) and (q >> 11 & 31 == n or two and q >> 16 & 31 == n):
+                        return fmt == 17
+                    if qop in (0x39, 0x3D) and q >> 16 & 31 == n and q >> 21 & 31 != 29 or qop == 0x11 and fmt == 0 and q >> 11 & 31 == n:
+                        return qop == 0x3D
+                    over |= 100 + n in uses(q)[1]
+                if over or ctl and (op == 3 or not op):
+                    break                   # written, or a call or the end
+                if ctl:
+                    t = self.target(pc, w) if op == 2 else pc + 4 + 4 * s16(w)
+                    if t not in self.entries:
+                        work.append(t)
+                    if op == 2 or op == 4 and not w >> 16 & 0x3FF:
+                        break
+                pc += 8 if ctl else 4
+        return None
+
     def args(self):
         a = [self.u(n) for n in (4, 5, 6, 7, 29)]
         if self.double:
@@ -317,7 +349,7 @@ class Unit:
             self.quiet[name] = good
         return good
 
-    def after_call(self, target=""):
+    def after_call(self, target="", pc=None):
         self.known.clear()
         self.ints.clear()
         self.used.add(2)
@@ -330,16 +362,18 @@ class Unit:
             if own:
                 self.keeps_f0(own[0])
         if not self.quiet.get(target):
-            self.body.append("GETRET(d0);" if self.double else "f0 = (f32)RET_F0;")
+            if self.double:
+                self.last_double[0] = pc is not None and self.kind(pc + 8, 0) is True
+            self.body.append("d0.d = RET_F0;" if self.double and self.last_double[0] else f"{self.f(0)} = (f32)RET_F0;")
 
     def function_in(self, reg):
         name = self.known.get(reg)
         return name if isinstance(name, str) else None
 
-    def call(self, target):
+    def call(self, target, pc):
         """target: C expression of a function"""
         self.body.append(f"v0 = {'(s32)' if self.wide else ''}{target}({self.args()});")
-        self.after_call(target)
+        self.after_call(target, pc)
 
     def ret(self, value=None):
         self.used.add(2)
@@ -348,8 +382,7 @@ class Unit:
             self.used.add(3)
             self.body.append("RET_V1 = v1;")
         if self.wrote_f0:
-            self.body.append("SETRET(d0);" if self.double and self.last_double.get(0, True) else
-                             f"RET_F0 = {self.f(0)};")
+            self.body.append("RET_F0 = d0.d;" if self.double and self.last_double.get(0) else f"RET_F0 = {self.f(0)};")
         self.body.append("return v0;")
 
     def tail(self, target):
@@ -366,7 +399,7 @@ class Unit:
                 if rs:
                     raise Unsupported(f"conditional call at {pc:X}")
                 self.plain(pc + 4, self.word(pc + 4))
-                self.call(self.name(t))
+                self.call(self.name(t), pc)
                 return False
             if op in (4, 0x14):
                 c = "1" if rs == rt else f"{self.r(rs)} == {self.r(rt)}"
@@ -407,7 +440,7 @@ class Unit:
                 self.set(31, f"{pc + 8:#x}u")
                 o.append(f"goto L{t:X};")
                 return True
-            self.call(self.name(t))
+            self.call(self.name(t), pc)
             return False
         if op == 2:
             t = self.target(pc, w)
@@ -422,11 +455,11 @@ class Unit:
             delay = self.word(pc + 4)
             if known:
                 self.plain(pc + 4, delay)
-                self.call(known)
+                self.call(known, pc)
             else:
                 o.append(f"{{ u32 t_ = {self.u(rs)};")
                 self.plain(pc + 4, delay)
-                self.call("CALL(t_)")
+                self.call("CALL(t_)", pc)
                 o.append("}")
             return False
         if op == 0 and fn == 8:
