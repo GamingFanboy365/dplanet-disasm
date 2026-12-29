@@ -42,6 +42,11 @@ One console with one card and one adapter was measured. Others can differ.
     in turn, so that two textures of one triangle can get the same one. If that does harm is not known.
 20. **Send settings that never change again for every picture**, so that one lost command cannot spoil the rest.
 21. **Do not trust the command line.** A loader passed 18 zero bytes instead of a path. (second project)
+22. **Check data in pieces while it is loaded**, with a list of checksums made together with the disc image. Checking 64 MB at the start
+    took a second project 35 seconds on the console.
+23. **Put pictures into the saved game.** The console's memory card screen shows only those, not the banner of the disc. Keep them in a
+    block without saved games. (second project)
+24. **Never have only one copy of a save.** Write two in turn, each with a number and a checksum. (second project)
 
 ## Processor and memory
 
@@ -177,6 +182,16 @@ lost. The game then hangs with a black screen. Keep a "done" mark in the request
 * Give each edition of a program its own disc id and name, and let the program check that the data beside it is its own. Otherwise
   two images on one card get mixed up.
 
+## Saved games
+
+* The entry of a file on the memory card says where its pictures and texts are, and in which formats. libogc wants the pictures to begin in the
+  first 512 bytes of the file (`CARD_SetStatus`). (library)
+* A banner in RGB5A3 (6,144 bytes) and one icon with a palette (1,024 + 512 bytes) fit into one block of 8,192 bytes together with the texts. The
+  same icon in RGB5A3 has 2,048 bytes and would not.
+* `CARD_SetIconSpeed` of libogc starts from the wrong field, the formats of the icons. Set `icon_speed` directly. (library)
+* The original game already writes each of its saves to two places in turn, with a number and a checksum. The port keeps both, so a power cut
+  costs the newest save at most. The options have only one place.
+
 ## How to test without a console
 
 * **Strict Dolphin:** `CPUCore=0` (interpreter) and `AccurateCPUCache=True` in the section `Core` show alignment and cache mistakes.
@@ -184,6 +199,7 @@ lost. The game then hangs with a black screen. Keep a "done" mark in the request
 * **Random depths:** see "The depth buffer was not cleared".
 * **A loader of your own:** a small program that switches the picture on, puts its picture where the real program will be, fills
   the memory with random numbers, passes 18 zero bytes as the command line, copies the program and jumps to it.
+* **Damaged data:** change one byte in each block of a file in the image. The program has to notice it and say so.
 * **Simulated card:** Dolphin has no SD adapter in a memory card slot. The linker option `--wrap` can put a simulated one below the
   library's driver. Let it do these: answer late, use byte addressing, be busy at the start, give a wrong checksum every 300
   blocks, and disappear for some seconds, both while the file is opened and in the game.

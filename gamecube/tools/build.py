@@ -41,9 +41,10 @@ def environment():
 
 
 def natives():
+    """Functions of the core (g_...) and of the DLLs (d084_...) that src/ has versions of its own of"""
     names = set()
     for f in (GC / "src").glob("*.c"):
-        names |= set(re.findall(r"^\s*(?:STUB|F|FW)\((g_\w+)\)", f.read_text(), re.M))
+        names |= set(re.findall(r"^\s*(?:STUB|F|FW)\(((?:g|d\d{3})_\w+)\)", f.read_text(), re.M))
     return names
 
 
@@ -91,8 +92,11 @@ def translate_all(rom, native, only_core):
         done, failed = translate(u, [a for a, _ in dis.funcs])
         text = HEAD + '#include "core.h"\n' + f"u32 gp_{d.num};\n#define GP gp_{d.num}\n"
         text += "".join(f"u32 {n}{SIG}" for n in u.names.values())
+        ours = native & set(u.names.values())       # the game's own version stays under the name ..._game
+        text += "".join(f"u32 {n}_game{SIG}" for n in ours)
         for a in sorted(set(done) | set(failed)):
-            text += "\n" + (done.get(a) or f"F({u.names[a]}) {{ missing(\"{u.names[a]}: {failed[a]}\"); return 0; }}\n")
+            body = (done.get(a) or f"F({u.names[a]}) {{ missing(\"{u.names[a]}: {failed[a]}\"); return 0; }}\n")
+            text += "\n" + (body.replace(f"F({u.names[a]})", f"F({u.names[a]}_game)", 1) if u.names[a] in ours else body)
             if a in failed:
                 print(f"DLL {d.num}: {u.names[a]}: {failed[a]}")
         stem = f"dll_{d.num:03d}"
@@ -181,6 +185,9 @@ def main():
                                  f'.globl game_file_names, game_build_id\n'
                                  f'game_build_id: .byte {", ".join(map(str, mkiso.build_id(rom)))}\n'
                                  f'game_file_names: {"".join(f""".asciz "{n}"; """ for n, _ in file_names())}\n')
+    with open(OUT / "image.s", "a") as f:       # for save.c
+        (OUT / "save.pic").write_bytes(mkiso.save_pictures(mkiso.logo(mkiso.files_of(rom))))
+        f.write(f'.balign 32\n.globl save_pictures\nsave_pictures: .incbin "{OUT}/save.pic"\n')
     cc = env["DEVKITPPC"] + "/bin/powerpc-eabi-"
     subprocess.run([cc + "as", "-o", OUT / "image.o", OUT / "image.s"], check=True)
     subprocess.run([cc + "as", "-mgekko", "-mregnames", "-o", OUT / "start.o", GC / "asm/start.s"], check=True)

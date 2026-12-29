@@ -73,6 +73,7 @@ It is in [`gamecube/`](../gamecube/README.md).
 * [x] It runs in the emulator Dolphin from the logos over the menus into the opening scene, with controller, pause menu and saving.
 * [x] Two editions: the fixed version, and the same with the newer files of the E3 2002 disc.
 * [x] The game's 74 files are files of the GameCube disc; there is no Nintendo 64 ROM inside any more. Single files can be exchanged.
+* [x] Checksums find a damaged copy while the game loads, and the saved game has pictures for the memory card screen.
 * [x] Each edition is one file, a `.gcm` image, and reads the game from there, on an SD card (tested with a simulated card) or from a disc.
 * [x] Sound: music, effects and speech, compared with the Nintendo 64. Later maps have not been listened to.
 * [x] All 53 maps, played in the emulator as Sabre and as Krystal by a program that presses buttons at random.

@@ -40,7 +40,10 @@ The game's code is not rewritten. A tool translates each function from the Ninte
 | Played in Dolphin by a program that presses buttons at random, as Sabre and as Krystal
 |-
 | Saved games
-| On a memory card or an SD card; tried in the emulator
+| On a memory card, with the logo as banner and icon, or on an SD card; tried in the emulator
+|-
+| Damaged copies
+| Found by checksums while the game loads; the screen names the file
 |-
 | Sound
 | Music, effects and speech, compared with the original in the first scenes

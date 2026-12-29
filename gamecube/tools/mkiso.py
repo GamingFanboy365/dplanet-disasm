@@ -3,10 +3,12 @@
 
 The disc has the 74 files of the ROM under their names in config/files.txt, not the ROM itself. NAME=FILE puts another file in
 the place of one of them, or adds one: TEX1.bin=my_textures.bin. Every file starts at a multiple of 8 KiB, the block size of
-src/os_rom.c, so that neighbours can be read in one go. --e3 is for the ROM with the files of the E3 2002 disc: another id and
+src/os_rom.c, so that neighbours can be read in one go. SUMS.bin has their checksums, by which
+the game finds a damaged copy. --e3 is for the ROM with the files of the E3 2002 disc: another id and
 name, so that loaders keep the two apart. --garbage makes a disc for tests that fills the memory with
 random numbers first, because emulators start with zeros and the console does not. --full adds the
 empty rest of the disc; loaders and the emulator Dolphin do not need it."""
+import collections
 import hashlib
 import itertools
 import os
@@ -14,6 +16,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -50,6 +53,17 @@ def build_id(rom):
     return hashlib.sha256(rom).digest()
 
 
+BLOCK = 0x2000
+
+
+def sums(files):
+    """SUMS.bin: finds a damaged copy while the game loads. The block size, the number of files and their sizes, then the CRC-32 of
+    each block of each file"""
+    parts = [files[name] for name, _ in file_names()]
+    crc = [zlib.crc32(data[i:i + BLOCK]) for data in parts for i in range(0, len(data), BLOCK)]
+    return struct.pack(f">{2 + len(parts) + len(crc)}I", BLOCK, len(parts), *map(len, parts), *crc)
+
+
 def logo(files):
     """The logo of the title screen (texture 705 of TEX0) -> rows of (r, g, b, a), without its empty and nearly empty edges: then the
     part one can see is exactly in the middle of the banner"""
@@ -64,15 +78,15 @@ def logo(files):
     return [row[xs[0]:xs[-1] + 1] for row in rows[ys[0]:ys[-1] + 1]]
 
 
-def banner(picture, title, version):
-    """opening.bnr, which loaders show in their menus: 96 x 32 pixels (RGB5A3, tiles of 4 x 4) and texts"""
+def draw(picture, width, height):
+    """The logo in the middle of a blue gradient -> function (x, y) -> colour in the format RGB5A3"""
     h, w = len(picture), len(picture[0])
-    scale = max(w / 94, h / 30)                 # source pixels for each pixel
+    scale = max(w / (width - 2), h / (height - 2))      # source pixels for each pixel
     wide, high = (2 * round(n / scale / 2) for n in (w, h))     # even, so that the edges on both sides are the same
-    left, top = (96 - wide) // 2, (32 - high) // 2
+    left, top = (width - wide) // 2, (height - high) // 2
 
     def pixel(x, y):
-        """the average of 4 x 4 points, on a blue gradient"""
+        """the average of 4 x 4 points"""
         total = [0, 0, 0]
         for k in range(16):
             u, v = (x + (k % 4 + 0.5) / 4 - left) * w / wide, (y + (k // 4 + 0.5) / 4 - top) * h / high
@@ -81,10 +95,44 @@ def banner(picture, title, version):
                 total[i] += (c * a + back * (255 - a)) / 255
         r, g, b = (min(31, int(t / 16 / 8 + 0.5)) for t in total)
         return 0x8000 | r << 10 | g << 5 | b
+    return pixel
 
-    image = b"".join(struct.pack(">H", pixel(t % 24 * 4 + k % 4, t // 24 * 4 + k // 4)) for t in range(192) for k in range(16))
+
+def banner_image(picture):
+    """96 x 32 pixels in tiles of 4 x 4"""
+    pixel = draw(picture, 96, 32)
+    return b"".join(struct.pack(">H", pixel(t % 24 * 4 + k % 4, t // 24 * 4 + k // 4)) for t in range(192) for k in range(16))
+
+
+def save_pictures(picture):
+    """What the memory card screen of the console shows (src/save.c): the banner, then an icon of 32 x 32 pixels with a palette of
+    256 colours, in tiles of 8 x 4"""
+    pixel = draw(picture, 32, 32)
+    dots = [pixel(t % 4 * 8 + k % 8, t // 4 * 4 + k // 8) for t in range(32) for k in range(32)]
+    count = collections.Counter(dots)
+
+    def distance(a, b):
+        return sum(((a >> s & 31) - (b >> s & 31)) ** 2 for s in (0, 5, 10))
+    instead = {}
+    while len(count) > 256:                     # the rarest colour becomes the nearest other one
+        rare = min(count, key=lambda c: (count[c], c))
+        n = count.pop(rare)
+        instead[rare] = near = min(count, key=lambda c: (distance(c, rare), c))
+        count[near] += n
+    palette = sorted(count)
+    index = {c: i for i, c in enumerate(palette)}
+    for c in instead:
+        near = instead[c]
+        while near in instead:
+            near = instead[near]
+        index[c] = index[near]
+    return banner_image(picture) + bytes(index[c] for c in dots) + struct.pack(f">{len(palette)}H", *palette).ljust(512, b"\0")
+
+
+def banner(picture, title, version):
+    """opening.bnr, which loaders show in their menus: the picture and texts"""
     texts = ((title, 0x20), (b"", 0x20), (title, 0x40), (b"", 0x40), (b"The Nintendo 64 game of 2000 on the GameCube,\n" + version, 0x80))
-    return b"BNR1".ljust(0x20, b"\0") + image + b"".join(t.ljust(n, b"\0") for t, n in texts)
+    return b"BNR1".ljust(0x20, b"\0") + banner_image(picture) + b"".join(t.ljust(n, b"\0") for t, n in texts)
 
 
 def build(out, dol, rom=None, changes=(), garbage=False, full=False, e3=False):
@@ -94,7 +142,10 @@ def build(out, dol, rom=None, changes=(), garbage=False, full=False, e3=False):
     if rom:
         files = files_of(rom)
         files = {"opening.bnr": banner(logo(files), title, version), "BUILD.id": build_id(rom)} | files
-    files = list((files | {name: Path(path).read_bytes() for name, path in changes}).items())
+    files |= {name: Path(path).read_bytes() for name, path in changes}
+    if rom:
+        files["SUMS.bin"] = sums(files)
+    files = list(files.items())
     names, entries = bytearray(), []
     dol_at = 0x10000
     fst_at = align(dol_at + len(program), 0x800)

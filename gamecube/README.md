@@ -76,6 +76,7 @@ the disc, as the *Star Fox Adventures* discs do with the later versions of the s
 | Main program | The game's code in translated form, and the port |
 | `opening.bnr` | The banner, see below |
 | `BUILD.id` | 32 bytes, the same as in the program: they show that program and disc belong together |
+| `SUMS.bin` | A checksum for each 8 KiB of the 74 files, see below |
 | `AUDIO.tab` ... `ENVFXACT.bin` | The 74 files, with the names of [`config/files.txt`](../config/files.txt) and the contents of the ROM ([file formats](../docs/file_formats.md)) |
 
 What stays behind is what only the cartridge needs: its header and start code, the Nintendo 64 program, the file table, remains of an older build
@@ -92,9 +93,15 @@ for the game's calculations. So **files can be exchanged**, also for longer ones
   ```
 
 * Or with a tool for GameCube discs. The order and the places of the files do not matter, as long as each begins at a multiple of 4.
+  Such a tool does not renew `SUMS.bin`. If the new file has another size, the game leaves it unchecked. If it has the same size, the game takes it for damaged and says
+  so, but uses it. Without `SUMS.bin` on the disc nothing is checked.
 
 A `.bin` and its `.tab` belong together. `DLLS.bin` cannot be exchanged alone, because its code is part of the program: the
 game stops with a message when it loads a module that differs.
+
+**Damaged copies.** Checking all files at the start would take about half a minute from an SD card. So the game checks each block when it loads it. If the checksum is wrong,
+it reads the block again. If the same wrong data comes twice, the copy itself is damaged: a line at the top of the picture names the file and asks for a
+new copy, and the game goes on. The program itself, which the loader reads, is not checked.
 
 ### The banner
 
@@ -105,6 +112,10 @@ so the repository holds no picture of the game:
 2. It cuts off the empty and nearly empty edges and shrinks the logo to 80 x 30 pixels. Each pixel is the average of 16 points.
 3. It puts the logo in the middle of a blue gradient: 8 pixels are free on the left and right, 1 at the top and bottom.
 4. It stores the picture in the GameCube's format RGB5A3, in tiles of 4 x 4 pixels, and adds the name of the edition.
+
+The console's memory card screen does not show this file but **pictures inside the saved game**. The same tool makes them: the banner again, and
+an icon of 32 x 32 pixels with 256 colours. `src/save.c` puts them into the first block of the file, which holds no saved game.
+A file from an older version of the port gets them with the next save.
 
 ## Playing from an SD card
 

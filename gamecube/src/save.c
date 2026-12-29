@@ -73,11 +73,16 @@ void flash_dma(u32 at, u32 ram, u32 size, int write)
 }
 
 /* ---- The file ----
-   One block with a header, which is also what the card screen of the console shows, then the sectors. */
+   One block with a header, which is also what the memory card screen of the console shows (texts and pictures), then the
+   sectors. The block with the pictures holds no saved game, so they can change without a risk for the saves. */
 static u8 file[KEPT * (1 + SECTORS)] ATTRIBUTE_ALIGN(32);
 typedef struct { char title[32], comment[32]; u32 magic, number, sum; } Header;
 #define MAGIC 0x44504C31
 #define HEADER ((Header *)file)
+#define PICTURES 128u           /* where they begin; the library wants them in the first 512 bytes */
+#define PICTURES_SIZE (CARD_BANNER_W * CARD_BANNER_H * 2 + CARD_ICON_W * CARD_ICON_H + 512)
+_Static_assert(sizeof(Header) <= PICTURES && PICTURES + PICTURES_SIZE <= KEPT, "header");
+extern const u8 save_pictures[PICTURES_SIZE];   /* tools/mkiso.py makes them from the logo in the ROM */
 static u32 number;              /* counts the writes: the highest one is the latest file */
 
 static u32 checksum(void)
@@ -106,6 +111,22 @@ static int mount(int slot)
     return 0;
 }
 
+/* Tells the console where the texts and pictures are: once for a new file, or for one of an older version of the port. If it
+   fails, only they are missing, and the next save tries again. */
+static void describe(int slot, s32 number)
+{
+    card_stat st;
+    if (CARD_GetStatus(slot, number, &st) != CARD_ERROR_READY) return;
+    if (!st.comment_addr && st.icon_addr == PICTURES && st.banner_fmt == CARD_BANNER_RGB && st.icon_fmt == CARD_ICON_CI) return;
+    st.comment_addr = 0;
+    st.icon_addr = PICTURES;
+    st.banner_fmt = CARD_BANNER_RGB;
+    st.icon_fmt = CARD_ICON_CI;         /* one icon; the others have the format and the speed 0 */
+    st.icon_speed = CARD_SPEED_SLOW;
+    s32 r = CARD_SetStatus(slot, number, &st);
+    SYS_Report("save: pictures for the card screen (%d)\n", (int)r);
+}
+
 /* Reads or writes the whole file; when writing only the sectors in "bits" and the header last. */
 static int card_transfer(int slot, u32 bits, int write)
 {
@@ -119,12 +140,6 @@ static int card_transfer(int slot, u32 bits, int write)
     if (r == CARD_ERROR_NOFILE && write) {
         r = CARD_Create(slot, FILE_NAME, sizeof file, &f);
         bits = (1 << SECTORS) - 1;
-        card_stat st;
-        if (r == CARD_ERROR_READY && CARD_GetStatus(slot, f.filenum, &st) == CARD_ERROR_READY) {
-            st.comment_addr = 0;
-            st.icon_addr = -1;
-            CARD_SetStatus(slot, f.filenum, &st);
-        }
     }
     if (r == CARD_ERROR_READY) {
         for (int i = 1; i <= SECTORS + 1 && r == CARD_ERROR_READY; i++) {
@@ -132,6 +147,7 @@ static int card_transfer(int slot, u32 bits, int write)
             if (at && !(bits >> (i - 1) & 1)) continue;
             r = write ? CARD_Write(&f, file + at, KEPT, at) : CARD_Read(&f, file + at, KEPT, at);
         }
+        if (write && r == CARD_ERROR_READY) describe(slot, f.filenum);
         CARD_Close(&f);
     }
     CARD_Unmount(slot);
@@ -184,6 +200,7 @@ static void save(void)
     memset(file, 0, KEPT);
     strcpy(HEADER->title, "Dinosaur Planet");
     strcpy(HEADER->comment, "Saved games");
+    memcpy(file + PICTURES, save_pictures, PICTURES_SIZE);
     number++;
     HEADER->magic = MAGIC;
     HEADER->number = number;

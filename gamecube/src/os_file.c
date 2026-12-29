@@ -5,7 +5,9 @@
 #include <dirent.h>
 #include <fat.h>
 #include <fcntl.h>
+#include <malloc.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 #include <sys/stat.h>
@@ -254,7 +256,8 @@ int file_slot_has_sd(int slot)
 }
 
 /* ---- The files ---- */
-static struct { u32 at, size, pos; } files[FILES];      /* address for the game, size, place in the image */
+static struct { u32 at, size, pos; const u32 *sums; u8 told; } files[FILES];    /* address for the game, size, place in the image,
+                                   the right checksum of each block (or NULL), if the player knows that it is damaged */
 static u32 space;
 static int dvd_read(void *to, u32 at, u32 size);
 
@@ -274,6 +277,76 @@ static const u32 *find_file(const char *name)
     for (u32 i = 1; i < fst[2]; i++)
         if (!(fst[3 * i] >> 24) && !strcasecmp(names + (fst[3 * i] & 0xFFFFFF), name)) return fst + 3 * i;
     return NULL;
+}
+
+/* ---- Damaged copies ----
+   SUMS.bin on the disc (tools/mkiso.py) has the CRC-32 of each block of each file, checked when a block is loaded: checking all
+   at the start would take half a minute from an SD card. */
+static u32 crc_table[4][256];
+static void *sums;
+
+static u32 crc32(const void *data, u32 size)
+{
+    const u32 *w = data;
+    u32 c = 0xFFFFFFFF;
+    for (; size >= 4; size -= 4) {
+        c ^= __builtin_bswap32(*w++);
+        c = crc_table[3][c & 255] ^ crc_table[2][c >> 8 & 255] ^ crc_table[1][c >> 16 & 255] ^ crc_table[0][c >> 24];
+    }
+    for (const u8 *p = (const u8 *)w; size; size--) c = c >> 8 ^ crc_table[0][(c ^ *p++) & 255];
+    return ~c;
+}
+
+/* After the table of files. Without SUMS.bin nothing is checked, and neither is a file that somebody has exchanged for one of another
+   size. */
+static void find_sums(void)
+{
+    for (u32 i = 0; i < 256; i++) {
+        u32 c = i;
+        for (int k = 0; k < 8; k++) c = c >> 1 ^ (c & 1 ? 0xEDB88320 : 0);
+        crc_table[0][i] = c;
+    }
+    for (int t = 1; t < 4; t++)
+        for (u32 i = 0; i < 256; i++) crc_table[t][i] = crc_table[t - 1][i] >> 8 ^ crc_table[0][crc_table[t - 1][i] & 255];
+    free(sums);
+    sums = NULL;
+    const u32 *f = find_file("SUMS.bin");
+    u32 size = f ? f[2] : 0, checked = 0;
+    if (size >= 4 * (2 + FILES) && size <= 4 * (2 + FILES + FILE_SPACE_MAX / FILE_BLOCK) && !(f[1] & 3)) {
+        sums = memalign(32, (size + 31) & ~31u);
+        if (sums && image_read(sums, f[1], (size + 31) & ~31u)) {
+            const u32 *head = sums, *next = head + 2 + FILES, *end = head + size / 4;
+            if (head[0] == FILE_BLOCK && head[1] == FILES)
+                for (int i = 0; i < FILES; i++) {
+                    u32 n = head[2 + i] / FILE_BLOCK + (head[2 + i] % FILE_BLOCK != 0);
+                    if (n > end - next) break;
+                    if (head[2 + i] == files[i].size) files[i].sums = next, checked++;
+                    next += n;
+                }
+        }
+    }
+    SYS_Report("file: checksums for %u files\n", (unsigned)checked);
+}
+
+/* The file with the first wrong block, or -1. "at" and "size" are multiples of FILE_BLOCK. */
+static int wrong_file(const u8 *data, u32 at, u32 size)
+{
+    int i = 0;
+    for (u32 end = at + size; at < end; at += FILE_BLOCK, data += FILE_BLOCK) {
+        while (i + 1 < FILES && files[i + 1].at <= at) i++;
+        u32 in = at - files[i].at;
+        if (!files[i].sums || in >= files[i].size) continue;
+        u32 n = files[i].size - in < FILE_BLOCK ? files[i].size - in : FILE_BLOCK;
+        if (crc32(data, n) != files[i].sums[in / FILE_BLOCK]) return i;
+    }
+    return -1;
+}
+
+static const char *file_name(int file)
+{
+    const char *name = game_file_names;
+    while (file--) name += strlen(name) + 1;
+    return name;
 }
 
 /* Fills the table from the list of files of the disc or the image. Returns what is wrong: "" for another game, NULL if
@@ -304,10 +377,13 @@ static const char *find_files(void)
         files[i].at = space;
         files[i].pos = f[1];
         files[i].size = f[2];
+        files[i].sums = NULL;
+        files[i].told = 0;
         if (f[2] && f[1] + f[2] > wanted) wanted = f[1] + f[2];
         space += (f[2] + FILE_BLOCK - 1) & -FILE_BLOCK;
     }
     space += FILE_BLOCK;                /* the sound reads a little too far */
+    find_sums();
     return NULL;
 }
 
@@ -474,7 +550,7 @@ int file_on_disc(void) { return source == DISC; }
 /* ---- Reading ----
    Addresses and sizes are multiples of FILE_BLOCK, and one read can go over several files. Our own images have them one
    behind the other as in the game's addresses; then the drive does not have to search. Behind the end of a file are zeros. */
-int file_read(void *to, u32 at, u32 size)
+static int read_files(void *to, u32 at, u32 size)
 {
     u32 end = at + size, base = (u32)to - at;
     if (source == -1 || at < files[0].at || end > space) return 0;
@@ -500,6 +576,33 @@ int file_read(void *to, u32 at, u32 size)
         at = stop;
     }
     return 1;
+}
+
+/* The same with a look at the checksums. If they are wrong, it is read again. The same wrong data twice means that the copy itself is
+   damaged (or a file was exchanged for one of the same size): then the player is told, and the game goes on with it. */
+int file_read(void *to, u32 at, u32 size)
+{
+    u32 before = 0;
+    for (int tries = 0; tries < 4; tries++) {
+        if (!read_files(to, at, size)) return 0;
+        int bad = wrong_file(to, at, size);
+        if (bad < 0) return 1;
+        u32 now = crc32(to, size);
+        SYS_Report("file: wrong data in %s, read at %x\n", file_name(bad), (unsigned)at);
+        if (tries && now == before) {
+            if (!files[bad].told) {
+                char text[160];
+                files[bad].told = 1;
+                snprintf(text, sizeof text, "%s in this copy of the game is damaged.\n"
+                         "The game can look wrong or stop. Please copy the disc\nimage again.", file_name(bad));
+                os_warning(text, 20);
+            }
+            return 1;
+        }
+        before = now;
+        if (source != DISC) again();
+    }
+    return 0;
 }
 
 /* After an error. The SD card has been started again already (read_card), and somebody may put it back. For the disc the
