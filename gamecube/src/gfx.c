@@ -23,7 +23,9 @@ static struct {
     int sp;
     u8 mv_dirty, light_dirty;
     int slot;                           /* of the current matrix */
-    f32 row[SLOTS][2][4];               /* clip w and z of a vertex for each matrix in GX */
+    f32 row[SLOTS][4][4];               /* clip w, z, x and y of a vertex for each matrix in GX */
+    f32 clip_ratio;
+    u8 out[64] ATTRIBUTE_ALIGN(4);      /* behind which sides of the picture the loaded vertices are, 1 = near */
     u16 scale_s, scale_t;
     u8 num_lights;
     struct { s8 dir[3]; u8 col[3]; f32 l[3], c[3]; } light[10]; /* 0, 1: look-at x and y, then the lights, the last is ambient */
@@ -105,6 +107,8 @@ static void update_matrix(void)
         z[i] = a0 * p[0][2] + a1 * p[1][2] + a2 * p[2][2] + a3 * p[3][2];
         w[i] = a0 * p[0][3] + a1 * p[1][3] + a2 * p[2][3] + a3 * p[3][3];
         out[2][i] = persp ? -w[i] : -z[i] * ow;
+        R.row[R.slot][2][i] = out[0][i];
+        R.row[R.slot][3][i] = out[1][i];
         R.row[R.slot][0][i] = w[i];
         R.row[R.slot][1][i] = z[i];
     }
@@ -187,6 +191,16 @@ static void load_vertices(u32 w0, u32 w1)
         }
         if (lit) light_vertex(v, (const s8 *)p + 12);
     }
+    v -= n;
+    if (G.proj_type != GX_PERSPECTIVE) { memset(&R.out[at], 0, n); return; }
+    const f32 (*c)[4] = R.row[R.slot];
+    for (int i = 0; i < n; i++, v++) {
+        f32 x = v->x, y = v->y, z = v->z;
+        f32 cw = (x * c[0][0] + y * c[0][1] + z * c[0][2] + c[0][3]), cz = x * c[1][0] + y * c[1][1] + z * c[1][2] + c[1][3];
+        f32 cx = x * c[2][0] + y * c[2][1] + z * c[2][2] + c[2][3], cy = x * c[3][0] + y * c[3][1] + z * c[3][2] + c[3][3];
+        u32 o = (cz < -cw) | (cx < -cw) << 1 | (cx > cw) << 2 | (cy < -cw) << 3 | (cy > cw) << 4;
+        R.out[at + i] = o;
+    }
 }
 
 /* clip coordinates of a loaded vertex, for the few commands that ask for them */
@@ -228,6 +242,120 @@ static inline void send(const GfxVtx *v)
     *pipe = v->d[1];
 }
 
+/* Triangles that reach beyond the picture. The RSP cuts them off at the near plane and at `clip_ratio` times the size of the
+   picture, and the RDP draws the rest. GX would cut them too, but elsewhere, and that can be seen: colours run in a straight
+   line over the picture from corner to corner, without regard to the depth, so a corner in another place changes them. The
+   clouds over the camera came out much too bright. So triangles with more than one colour are cut here, in the way of the N64. */
+typedef struct { f32 x, y, z, w, c[4], s, t; } ClipVtx;
+
+static void clip_vertex(ClipVtx *d, const GfxVtx *v)
+{
+    const f32 (*m)[4] = R.row[R.vslot[v - R.v]];
+    f32 x = v->x, y = v->y, z = v->z;
+    d->w = x * m[0][0] + y * m[0][1] + z * m[0][2] + m[0][3];
+    d->z = x * m[1][0] + y * m[1][1] + z * m[1][2] + m[1][3];
+    d->x = x * m[2][0] + y * m[2][1] + z * m[2][2] + m[2][3];
+    d->y = x * m[3][0] + y * m[3][1] + z * m[3][2] + m[3][3];
+    for (int i = 0; i < 4; i++) d->c[i] = v->rgba >> (24 - 8 * i) & 0xFF;
+    d->s = v->s;
+    d->t = v->t;
+}
+
+/* Cuts a polygon at one side of the picture, `ratio` times as far out as the edge (plane 1 to 4), or at the near plane (0).
+   `flat` says how the colours of the new corners come about: in space, as the RSP does it, or along the line in the picture,
+   as they would come out there without the cut. */
+static int clip_polygon(ClipVtx *to, const ClipVtx *from, int n, int plane, f32 ratio, int flat)
+{
+    int m = 0;
+    f32 d[12], sign = plane & 1 ? 1 : -1;
+    for (int i = 0; i < n; i++)
+        d[i] = plane ? from[i].w * ratio + sign * (plane < 3 ? from[i].x : from[i].y) : from[i].w + from[i].z;
+    for (int i = 0; i < n; i++) {
+        int h = i ? i - 1 : n - 1;      /* from the last corner to the first, as the RSP goes: the order decides how the rest is divided */
+        const ClipVtx *p = &from[h], *q = &from[i];
+        if ((d[h] >= 0) == (d[i] >= 0)) { if (d[i] >= 0) to[m++] = *q; continue; }
+        f32 k = d[h] / (d[h] - d[i]), kc = k;
+        ClipVtx *v = &to[m++];
+        v->x = p->x + k * (q->x - p->x);
+        v->y = p->y + k * (q->y - p->y);
+        v->z = p->z + k * (q->z - p->z);
+        v->w = p->w + k * (q->w - p->w);
+        v->s = p->s + k * (q->s - p->s);
+        v->t = p->t + k * (q->t - p->t);
+        if (flat && v->w > 0) kc = k * q->w / v->w;
+        for (int c = 0; c < 4; c++) v->c[c] = p->c[c] + kc * (q->c[c] - p->c[c]);
+        if (d[i] >= 0) to[m++] = *q;
+    }
+    return m;
+}
+
+static void draw_clipped(const GfxVtx *a, const GfxVtx *b, const GfxVtx *c)
+{
+    ClipVtx whole[2][12], part[2][12];
+    int n = 3, side = 0;
+    clip_vertex(&whole[0][0], a);
+    clip_vertex(&whole[0][1], b);
+    clip_vertex(&whole[0][2], c);
+    for (int plane = 0; plane < 5 && n >= 3; plane++, side ^= 1) n = clip_polygon(whole[side ^ 1], whole[side], n, plane, R.clip_ratio, 0);
+    /* what is left is a fan of triangles around the last corner; of each one the part in the picture */
+    for (int k = 0; k + 2 < n; k++) {
+        int m = 3, s = 0;
+        part[0][0] = whole[side][n - 1];
+        part[0][1] = whole[side][k];
+        part[0][2] = whole[side][k + 1];
+        for (int plane = 1; plane < 5 && m >= 3; plane++, s ^= 1) m = clip_polygon(part[s ^ 1], part[s], m, plane, 1, 1);
+        if (m < 3) continue;
+        GX_Begin(GX_TRIANGLEFAN, GX_VTXFMT2, m);
+        for (int i = 0; i < m; i++) {
+            const ClipVtx *v = &part[s][i];
+            wgPipe->U16 = PNMTX_2D << 8 | PNMTX_2D;
+            wgPipe->F32 = v->x;
+            wgPipe->F32 = v->y;
+            wgPipe->F32 = -v->w;
+            for (int j = 0; j < 4; j++) wgPipe->U8 = to_u8(v->c[j] + 0.5f);
+            wgPipe->S16 = v->s;
+            wgPipe->S16 = v->t;
+        }
+    }
+}
+
+/* Draws a row of triangles of which some have to be clipped, in their order. */
+static void draw_mixed(const u32 *pc, const u32 *e)
+{
+#define I(k, s) (pc[k] >> (s) & 0x7E) >> 1
+    const GfxVtx *run[128][3];
+    int n = 0;
+    for (;; pc += 2) {
+        for (int k = 0; k < 2; k++) {
+            const GfxVtx *a = 0, *b = 0, *c = 0;
+            int cut = 0;
+            if (pc < e) {
+                if (k && pc[0] >> 24 == 5) continue;
+                u32 i = I(k, 16), j = I(k, 8), l = I(k, 0);
+                a = &R.v[i & 63]; b = &R.v[j & 63]; c = &R.v[l & 63];
+                if (R.out[i & 63] & R.out[j & 63] & R.out[l & 63]) continue;        /* nothing of it can be seen */
+                cut = (R.out[i & 63] | R.out[j & 63] | R.out[l & 63]) && G.geo & G_SMOOTH && (a->rgba != b->rgba || a->rgba != c->rgba);
+            }
+            if (n && (!a || cut || n == 128)) {
+                GX_Begin(GX_TRIANGLES, GX_VTXFMT0, n * 3);
+                for (int q = 0; q < n; q++) {
+                    if (G.geo & G_SMOOTH) { send(run[q][0]); send(run[q][1]); send(run[q][2]); }
+                    else {
+                        GfxVtx t[2] = { *run[q][1], *run[q][2] };
+                        t[0].rgba = t[1].rgba = run[q][0]->rgba;
+                        send(run[q][0]); send(&t[0]); send(&t[1]);
+                    }
+                }
+                n = 0;
+            }
+            if (!a) return;
+            if (cut) draw_clipped(a, b, c);
+            else { run[n][0] = a; run[n][1] = b; run[n][2] = c; n++; }
+        }
+    }
+#undef I
+}
+
 /* Draws all triangles from here on that follow each other without another command. */
 static const u32 *draw_triangles(const u32 *pc)
 {
@@ -244,6 +372,9 @@ static const u32 *draw_triangles(const u32 *pc)
     gfx_stats.triangles += n / 3;
     if ((G.geo & (G_CULL_FRONT | G_CULL_BACK)) == (G_CULL_FRONT | G_CULL_BACK)) return e;
     if (G.dirty) rdp_setup(0);
+    u32 cut = 0;
+    for (int i = 0; i < 16; i++) cut |= ((const u32 __attribute__((may_alias)) *)R.out)[i];
+    if (cut) { draw_mixed(pc, e); return e; }
     GX_Begin(GX_TRIANGLES, GX_VTXFMT0, n);
     const u8 *base = (const u8 *)R.v;
 #define V(w, s) ((const GfxVtx *)(base + (((w) >> (s) & 0x7E) << 3)))
@@ -272,6 +403,7 @@ static void move_word(u32 w0, u32 w1)
     u32 off = w0 & 0xFFFF;
     switch (w0 >> 16 & 0xFF) {
     case 0x02: R.num_lights = w1 / 24 > 7 ? 7 : w1 / 24; R.light_dirty = 1; break;
+    case 0x04: if (off == 4) R.clip_ratio = (s16)w1 > 0 ? (s16)w1 : 1; break;
     case 0x06: R.seg[off >> 2 & 15] = w1 & 0x00FFFFFF; break;
     case 0x08: G.fog_mul = (s16)(w1 >> 16); G.fog_off = (s16)w1; G.dirty |= D_FOG; break;
     case 0x0A: {
@@ -472,6 +604,8 @@ void gfx_run(u32 list)
     gfx_stats.frames = frames + 1;
     GX_SetCurrentGXThread();            /* the one that has to wait when the command buffer is full */
     memset(R.seg, 0, sizeof R.seg);
+    memset(R.out, 0, sizeof R.out);
+    R.clip_ratio = 2;
     memset(R.v, 0xFF, sizeof R.v);      /* no matrix of an old list is in use */
     R.sp = 0;
     R.mv_dirty = R.light_dirty = 1;

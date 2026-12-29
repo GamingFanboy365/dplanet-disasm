@@ -183,6 +183,13 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Now:** When the list is full the block is freed at once.
 * **Tested:** in the code only
 
+### A picture that finds no room is loaded again after a clean-up
+
+* **Where:** core `texLoad` 0x8003CD7C, new code in `animUnpackBits` 0x800204FC
+* **Bug:** Memory that is given back stays taken for two more frames, because the graphics chip may still read it. The background of the name screen needs 614 KB in one piece, and so does that of the game select screen before it. After playing for a while there is only one such piece. The second picture is then missing, and drawing a picture that is not there divides by zero: the console stops when a new game is started.
+* **Now:** When a picture finds no room, the game waits for the graphics chip, frees at once what is waiting to be freed and tries again.
+* **Tested:** in the game
+
 ### The mist on two-layer ground is drawn the plain way
 
 * **Where:** core `trackDrawList` 0x800435B0
@@ -412,6 +419,20 @@ setting game bits or by a warp; see [the story from start to end](story.md).
 * **Where:** core `hitLinesMove` 0x80059D88; DLL 782 `WCPushBlock_setup` 0x4C
 * **Bug:** A push block has two models and loads only the one it needs, but the collision always asked for the first. For the blocks that use the second one `hitLinesMove` read from address 0 when anything moved near them: the Walled City crashed while it was loaded.
 * **Now:** The block tells the collision which model it uses, and `hitLinesMove` passes over an object without a model, as `hitTrackCollect` does. (The crash was seen; the walls of a block with the second model only read.)
+* **Tested:** in the game
+
+### No endless loop when Tricky enters a map
+
+* **Where:** DLL 25 `walkgroupsBuild` 0xA38-0xB34, 0xBB0-0xCA8
+* **Bug:** Tricky's walking areas are numbered within a map, and maps that are far apart use the same numbers. With two of them loaded, such as Northern Wastes and Walled City after a fall out of the world, one replaces areas of the other. The ends of a passage are then moved, a twentieth of its length at a time, until they are in an area that is somewhere else. That never ends, and the console stops.
+* **Now:** An end moves twenty steps at most, which is the whole length of the passage.
+* **Tested:** in the game
+
+### Getting on a snow bike or an animal that is out of sight
+
+* **Where:** `getSeatPos` of DLL 711 `IMSnow` 0x1510, 712 `DIMSnowHorn1` 0x1274, 713 `DR_EarthWarrior` 0x19B8, 714 `DR_CloudRunner` 0x10E4 and 732 `CRSnow` 0x1990
+* **Bug:** The place of the rider is worked out while the bike or the animal is drawn. If the player gets on while the camera has not shown it yet, the place is still 0, 0, 0: the hero is moved to the middle of the world, the vehicle is unloaded because it is far away, and the game crashes.
+* **Now:** Until it has been drawn, the place of the vehicle itself is used.
 * **Tested:** in the game
 
 ### No free scarabs on the D-pad

@@ -134,8 +134,8 @@ The game's display lists were drawn with the port and with the emulator [ares](h
 Nintendo 64's graphics chip, and compared: title, menus, SwapStone Hollow, Diamond Bay, interiors, fog, water, the pause
 menu. Known differences and open points:
 
-* The floor of map 29 is darker than it should be, and clouds in some menus are brighter. The cause is not known.
-* Not tried yet: two of the screen effects (12 and 14), PAL, progressive scan, and most maps.
+* Thin edges of leaves and fences differ by a pixel, because the two chips smooth edges in different ways.
+* Not tried yet: two of the screen effects (12 and 14), PAL and progressive scan.
 * The game reads the depth of the picture to see if the sun or a lamp is hidden. In Dolphin this needs the setting
   `EFBAccessEnable=True` in the section `Hacks` of the graphics settings.
 * If the graphics chip hangs, the port waits one second, reports it and starts the chip again. This was tested by

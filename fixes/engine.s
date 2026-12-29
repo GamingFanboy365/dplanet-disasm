@@ -194,3 +194,44 @@
     sh     $t9, %lo(D_800B1798)($a1)
     jr     $ra
      sb    $t8, %lo(D_800B0A78+4)($v1)
+
+# Fix: A picture that finds no room is loaded again after a clean-up
+# Where: core `texLoad` 0x8003CD7C, new code in `animUnpackBits` 0x800204FC
+# Bug: Memory that is given back stays taken for two more frames, because the graphics chip may still read it. The
+#   background of the name screen needs 614 KB in one piece, and so does that of the game select screen before it.
+#   After playing for a while there is only one such piece. The second picture is then missing, and drawing a
+#   picture that is not there divides by zero: the console stops when a new game is started.
+# Now: When a picture finds no room, the game waits for the graphics chip, frees at once what is waiting to be freed
+#   and tries again.
+# Seen: game
+@core 8003CD7C-8003CDA8
+    addiu  $sp, $sp, -0x20
+    sw     $ra, 0x14($sp)
+    or     $a1, $a0, $zero
+    sw     $a1, 0x18($sp)
+    sw     $zero, 0x1C($sp)
+    jal    queueLoadTexture
+     addiu $a0, $sp, 0x1C
+    j      animUnpackBits
+     nop
+    nop
+    nop
+@core 800204FC-80020540
+    lw     $v0, 0x1C($sp)
+    bnez   $v0, .Ltex_done
+     nop
+    jal    rcpWaitGfxTask
+     nop
+    jal    mmFreeTimer
+     or    $a0, $zero, $zero
+    jal    mmFreeTimer
+     addiu $a0, $zero, 0x2
+    lw     $a1, 0x18($sp)
+    jal    queueLoadTexture
+     addiu $a0, $sp, 0x1C
+    lw     $v0, 0x1C($sp)
+.Ltex_done:
+    lw     $ra, 0x14($sp)
+    jr     $ra
+     addiu $sp, $sp, 0x20
+    nop

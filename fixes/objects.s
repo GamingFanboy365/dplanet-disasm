@@ -212,3 +212,106 @@
     sb     $t2, 0xA0($t1)
 .Lpush_no_hits:
     sb     $t0, 0x276($v0)
+
+# Fix: No endless loop when Tricky enters a map
+# Where: DLL 25 `walkgroupsBuild` 0xA38-0xB34, 0xBB0-0xCA8
+# Bug: Tricky's walking areas are numbered within a map, and maps that are far apart use the same numbers. With two of
+#   them loaded, such as Northern Wastes and Walled City after a fall out of the world, one replaces areas of the other.
+#   The ends of a passage are then moved, a twentieth of its length at a time, until they are in an area that is
+#   somewhere else. That never ends, and the console stops.
+# Now: An end moves twenty steps at most, which is the whole length of the passage.
+# Seen: game
+# $s4 and $s5 are free here. $gp need not be loaded again: the function called is in this DLL.
+# (No code at the end of the DLL: a jump back from there hides functions from the GameCube port's translator.)
+@dll 25 A38-A3C
+    addiu  $s4, $zero, 0x14
+@dll 25 AE4-AE8
+    addiu  $s4, $s4, -0x1
+@dll 25 AEC-AF0
+    slt    $s5, $zero, $s4
+@dll 25 B2C-B34
+    slt    $at, $v0, $s5
+    bnez   $at, .LA44
+@dll 25 BB0-BB4
+    addiu  $s4, $zero, 0x14
+@dll 25 C58-C5C
+    addiu  $s4, $s4, -0x1
+@dll 25 C60-C64
+    slt    $s5, $zero, $s4
+@dll 25 CA0-CA8
+    slt    $at, $v0, $s5
+    bnez   $at, .LBBC
+
+# Fix: Getting on a snow bike or an animal that is out of sight
+# Where: `getSeatPos` of DLL 711 `IMSnow` 0x1510, 712 `DIMSnowHorn1` 0x1274, 713 `DR_EarthWarrior` 0x19B8,
+#   714 `DR_CloudRunner` 0x10E4 and 732 `CRSnow` 0x1990
+# Bug: The place of the rider is worked out while the bike or the animal is drawn. If the player gets on while the camera
+#   has not shown it yet, the place is still 0, 0, 0: the hero is moved to the middle of the world, the
+#   vehicle is unloaded because it is far away, and the game crashes.
+# Now: Until it has been drawn, the place of the vehicle itself is used.
+# Seen: game
+@dll 711 1510-152C
+    lw     $v0, 0xB8($a0)
+    lw     $t0, 0x384($v0)
+    bnez   $t0, .Lseat_known
+    nop
+    addiu  $v0, $a0, -0x378
+.Lseat_known:
+    lw     $t0, 0x384($v0)
+    lw     $t1, 0x388($v0)
+    lw     $t2, 0x38C($v0)
+    sw     $t0, 0x0($a1)
+    sw     $t1, 0x0($a2)
+    sw     $t2, 0x0($a3)
+@dll 712 1274-1290
+    lw     $v0, 0xB8($a0)
+    lw     $t0, 0x860($v0)
+    bnez   $t0, .Lseat_known
+    nop
+    addiu  $v0, $a0, -0x854
+.Lseat_known:
+    lw     $t0, 0x860($v0)
+    lw     $t1, 0x864($v0)
+    lw     $t2, 0x868($v0)
+    sw     $t0, 0x0($a1)
+    sw     $t1, 0x0($a2)
+    sw     $t2, 0x0($a3)
+@dll 713 19B8-19D4
+    lw     $v0, 0xB8($a0)
+    lw     $t0, 0x9B4($v0)
+    bnez   $t0, .Lseat_known
+    nop
+    addiu  $v0, $a0, -0x9A8
+.Lseat_known:
+    lw     $t0, 0x9B4($v0)
+    lw     $t1, 0x9B8($v0)
+    lw     $t2, 0x9BC($v0)
+    sw     $t0, 0x0($a1)
+    sw     $t1, 0x0($a2)
+    sw     $t2, 0x0($a3)
+@dll 714 10E4-1100
+    lw     $v0, 0xB8($a0)
+    lw     $t0, 0x86C($v0)
+    bnez   $t0, .Lseat_known
+    nop
+    addiu  $v0, $a0, -0x860
+.Lseat_known:
+    lw     $t0, 0x86C($v0)
+    lw     $t1, 0x870($v0)
+    lw     $t2, 0x874($v0)
+    sw     $t0, 0x0($a1)
+    sw     $t1, 0x0($a2)
+    sw     $t2, 0x0($a3)
+@dll 732 1990-19AC
+    lw     $v0, 0xB8($a0)
+    lw     $t0, 0x388($v0)
+    bnez   $t0, .Lseat_known
+    nop
+    addiu  $v0, $a0, -0x37C
+.Lseat_known:
+    lw     $t0, 0x388($v0)
+    lw     $t1, 0x38C($v0)
+    lw     $t2, 0x390($v0)
+    sw     $t0, 0x0($a1)
+    sw     $t1, 0x0($a2)
+    sw     $t2, 0x0($a3)

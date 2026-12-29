@@ -278,7 +278,7 @@ static Program *compile(const u32 *key)
         p->decal = om1 & Z_CMP && zmode == 3;
     }
     if (om1 & 1 && !(om1 & 2)) p->alpha_test = 2;
-    else if (om1 & CVG_X_ALPHA) { p->alpha_test = 1; p->alpha_ref = om1 & ALPHA_CVG && !(om1 & FORCE_BL) ? 0x60 : 1; }
+    else if (om1 & CVG_X_ALPHA) { p->alpha_test = 1; p->alpha_ref = om1 & FORCE_BL ? 1 : om1 & ALPHA_CVG ? 0x60 : 0x20; }
     else if (p->blend == GX_BM_BLEND && p->src == GX_BL_SRCALPHA) { p->alpha_test = 1; p->alpha_ref = 1; }
     return p;
 }
@@ -742,8 +742,8 @@ void rdp_begin(void)
     GX_SetVtxDesc(GX_VA_POS, GX_DIRECT);
     GX_SetVtxDesc(GX_VA_CLR0, GX_DIRECT);
     GX_SetVtxDesc(GX_VA_TEX0, GX_DIRECT);
-    for (int i = 0; i < 2; i++) {
-        GX_SetVtxAttrFmt(GX_VTXFMT0 + i, GX_VA_POS, GX_POS_XYZ, GX_S16, i ? 2 : 0);
+    for (int i = 0; i < 3; i++) {       /* triangles, rectangles, triangles that the CPU has clipped */
+        GX_SetVtxAttrFmt(GX_VTXFMT0 + i, GX_VA_POS, GX_POS_XYZ, i == 2 ? GX_F32 : GX_S16, i == 1 ? 2 : 0);
         GX_SetVtxAttrFmt(GX_VTXFMT0 + i, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
         GX_SetVtxAttrFmt(GX_VTXFMT0 + i, GX_VA_TEX0, GX_TEX_ST, GX_S16, 0);
     }

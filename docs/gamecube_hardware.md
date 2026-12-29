@@ -62,6 +62,20 @@ One console with one card and one adapter was measured. Others can differ.
 | Copy from the graphics chip to memory | right colours | console |
 | Sound rates | 32028 and 48042 Hz | console |
 
+### Colours are blended differently
+
+The two consoles do not draw the same triangle in the same way. (seen by comparing the pictures of an N64 emulator and Dolphin)
+
+* The Nintendo 64 runs the colours in a straight line over the picture, from corner to corner, without regard to the depth.
+  The GameCube takes the depth into account.
+* So on the Nintendo 64 it matters *where* a triangle that reaches out of the picture is cut off: every new corner changes
+  the colours of what is left. Its signal processor cuts at the near plane and at a multiple of the picture's size
+  (the game sets 3), and the drawing chip leaves out the rest.
+* If the GameCube does the cutting, large ground and sky triangles come out too dark or too bright. The port therefore cuts triangles
+  of more than one colour itself, at the same places, and gives the graphics chip only what is in the picture.
+* Even the order counts. The colours agree when the edges are walked from the last corner to the first, the planes are
+  taken in the order near, left, right, bottom, top, and the rest is divided into triangles around the *last* corner.
+
 ## SD card in a memory card slot
 
 The card reports 1882 MB and byte addressing.
