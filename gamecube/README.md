@@ -13,9 +13,10 @@ The game's own code is translated, not rewritten.
 |---|---|
 | Core and the 796 DLLs | `tools/recomp.py` turns every MIPS function into a C function; devkitPPC compiles them for the GameCube |
 | Memory | The 8 MB of the Nintendo 64 lie at `0x80800000`-`0x81000000`. Both processors are big-endian, so data needs no conversion. The core is linked 8 MB higher than in the ROM, so every address in the game is a real address on the GameCube |
-| Function pointers | The first word of each original function holds the address of the translated one (`tools/build.py` writes it) |
+| Function pointers | The first word of each original function holds the address of the translated one (`tools/build.py` and `src/game.c` write it) |
 | DLLs | Their data is still loaded and freed as on the Nintendo 64; their code is part of the program (`src/game.c`) |
-| Operating system | `src/os*.c`, `src/main.c`: threads, messages, timers, controllers, reading the game data from disc |
+| Game data | The ROM file is used as it is, the same one that runs on a Nintendo 64. A checksum notices a ROM that does not belong to the program |
+| Operating system | `src/os*.c`, `src/main.c`: threads, messages, timers, controllers, reading the game data |
 | Saves | `src/save.c` |
 | Graphics | `src/gfx*.c` reads the game's display lists and draws them with the GameCube's graphics chip |
 | Sound | `src/audio*.c` does the work of the Nintendo 64's signal processor |
@@ -26,6 +27,10 @@ Some things the translator has to take care of:
   translated as a part of each function that calls them. Others count on `f0` surviving a call of `sins` or `coss`.
 * **Fixes in unused functions.** Some fixes put their code into functions nobody calls and jump back into the middle of
   another one. The translator follows such jumps.
+* **Addresses written as numbers.** The game's memory lies 8 MB higher than on the Nintendo 64. The linker moves all
+  addresses it knows. A few are plain numbers in the code (the frame buffers, for example), and so are those in the
+  fixes for DLLs. `tools/game.py` moves them, and the build stops if it finds one in the main program that it does not
+  know.
 * **`$ra` as a variable.** A few compiled functions use the register of the return address for something else.
 
 ## Building
@@ -48,6 +53,56 @@ python3 gamecube/tools/build.py --rom build/fixed_disc/dino.z64
 ```
 
 The disc image contains your ROM's data. Do not share it.
+
+## Playing from an SD card
+
+1. Copy `build/gamecube/dino.dol` to a FAT32 card, where your loader finds it.
+2. Copy **the ROM it was built from** (`build/fixed/dino.z64` or `build/fixed_disc/dino.z64`) to the first folder of the card
+   or to the folder `dinosaur_planet`. Another file name is fine. A program and a ROM of different builds do not work
+   together; the program then says so.
+3. Start `dino.dol`.
+
+The adapter can be in memory card slot B, slot A or serial port 2; they are tried in this order, and then the disc drive.
+Saves go to a normal memory card in slot A. Without one they go to `dinosaur_planet/save.bin` on the SD card. A slot with an SD
+card is never treated as a memory card.
+
+If the ROM is missing, the screen says where the program looked. A tries again, the reset button leaves the program.
+
+**Nobody has tried this on a real GameCube yet.** Dolphin has no SD adapter in a memory card slot, so the reading was
+tested with a card image and a driver of our own.
+
+## Made for the console, not for the emulator
+
+[Dolphin](https://dolphin-emu.org/) forgives mistakes that stop a real GameCube. Both columns for Dolphin were measured with
+small test programs; the last one is what we expect and has not been tested on a console yet:
+
+| Mistake | Dolphin as usual | Dolphin in strict mode | Console |
+|---|---|---|---|
+| Float or `lmw`/`stmw` access at an address that is not a multiple of 4 | works | stops | stops |
+| A device reads or writes memory that is still in the processor's cache | works | wrong data | wrong data |
+| Memory that was never written | always 0 | always 0 | anything |
+
+So the port is tested in strict mode, too: `CPUCore=0` (the interpreter) and `AccurateCPUCache=True` in the section `Core` of
+Dolphin's settings. For the third line there is a test disc that fills the memory with random numbers before the program starts:
+
+```bash
+python3 gamecube/tools/mkiso.py --garbage test.iso build/gamecube/dino.dol dino.z64=build/fixed/dino.z64
+```
+
+What no emulator shows is the real speed of the processor's memory and of an SD adapter.
+
+## The picture
+
+The game's display lists were drawn with the port and with the emulator [ares](https://ares-emu.net/), which imitates the
+Nintendo 64's graphics chip, and compared: title, menus, SwapStone Hollow, Diamond Bay, interiors, fog, water, the pause
+menu. Known differences and open points:
+
+* The floor of map 29 is darker than it should be, and clouds in some menus are brighter. The cause is not known.
+* Not tried yet: two of the screen effects (12 and 14), PAL, progressive scan, and most maps.
+* The game reads the depth of the picture to see if the sun or a lamp is hidden. In Dolphin this needs the setting
+  `EFBAccessEnable=True` in the section `Hacks` of the graphics settings.
+* If the graphics chip hangs, the port waits one second, reports it and starts the chip again. This was tested by
+  stopping the chip on purpose.
 
 ## Checking the translation
 

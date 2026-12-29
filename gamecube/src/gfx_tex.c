@@ -157,7 +157,7 @@ static void remove_entry(int at)
 }
 
 /* finds room for `size` bytes and an entry for it; order_at is the first entry behind the last one handed out */
-static Entry *new_entry(u32 size)
+static Entry *new_entry(u32 size, const Entry *keep)      /* keep: in use by the same triangles */
 {
     if (size > cache_size) return NULL;
     for (int pass = 0; pass < 2; pass++) {
@@ -171,17 +171,17 @@ static Entry *new_entry(u32 size)
                 if (wraps == 2) break;
                 /* no free entry: the first one that is not in use goes */
                 for (int i = 0; i < order_n; i++)
-                    if (pass || entries[order[i]].frame + 1 < frame) { remove_entry(i); break; }
+                    if ((pass && &entries[order[i]] != keep) || entries[order[i]].frame + 1 < frame) { remove_entry(i); break; }
                 continue;
             }
             Entry *o = &entries[order[order_at]];
             if ((u32)(o->data - cache) >= at + size && order_n < ENTRIES) goto found;
-            if (pass || o->frame + 1 < frame) remove_entry(order_at);
+            if ((pass && o != keep) || o->frame + 1 < frame) remove_entry(order_at);
             else { at = (u32)(o->data - cache) + o->size; order_at++; }
         }
         if (pass) break;
         /* everything is in use in this picture: let GX finish, then take the oldest */
-        GX_DrawDone();
+        gfx_wait();
         continue;
 found:
         for (int i = 0; i < ENTRIES; i++) {
@@ -435,7 +435,7 @@ int tex_bind(int map, int tile, int mips, int linear, f32 *inv_w, f32 *inv_h)
     int fresh = 0;
     if (!e) {
         int fmt = gx_format(t, ci);
-        e = new_entry(GX_GetTexBufferSize(k.w, k.h, fmt, k.mips != 0, k.mips + 1));
+        e = new_entry(GX_GetTexBufferSize(k.w, k.h, fmt, k.mips != 0, k.mips + 1), map ? bound[0] : NULL);
         if (!e) return 0;
         e->key = k;
         e->next = bucket[hash_key(&k)];

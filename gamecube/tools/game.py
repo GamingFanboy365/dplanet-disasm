@@ -25,11 +25,15 @@ TEXT_END = 0x80089750 + SHIFT
 CROSS = "mips-linux-gnu-"
 OUT = Path(os.environ.get("DINO_GC_OUT") or ROOT / "build/gamecube").resolve()
 LITERAL = re.compile(r"\b0x(800[0-9A-Fa-f]{5})\b")
-# "lui" with an address that is a plain number in the game: frame buffers, copy of the threads after a crash, end of the RAM
 # hand-written functions that pass values in registers of their own choice
 INNER = """animDecodeFrame animDecodeFramePair animBlendJoints animAnglesToQuat animDecodeRoot animUnpackBits
     mpegHuffmanCode mpegHuffmanGetBits""".split()
-FIXED_ADDRESSES = [0x8005D920, 0x8005D964, 0x8005D9AC, 0x800376B0, 0x800376B4, 0x8003771C, 0x80060484]
+# "lui" with an address that is a plain number in the game: frame buffers, copy of the threads after a crash, end of the
+# RAM, a table
+FIXED_ADDRESSES = [0x8005D920, 0x8005D964, 0x8005D994, 0x8005D9AC, 0x800376B0, 0x800376B4, 0x8003771C, 0x80060484, 0x800213AC]
+# These may stay: the program has its own version of the function (mmInit), or it is never called (__osRdbSend, where a
+# fix keeps a piece of the exception handler)
+NOT_MOVED = [0x80016954, 0x80016958, 0x80016990, 0x800169AC, 0x80082808, 0x80082818]
 
 
 def run(*cmd):
@@ -41,6 +45,41 @@ def run(*cmd):
 
 def moved(value):
     return value + SHIFT if 0x80000000 <= value < 0x80800000 else value
+
+
+def plain_addresses(code):
+    """Pairs of "lui" and an instruction that completes the address, for addresses in the game's 8 MB -> [(offset, address)]"""
+    words = struct.unpack(f">{len(code) // 4}I", code[:len(code) & ~3])
+    for i, w in enumerate(words):
+        if w >> 26 != 15 or not 0x8000 <= w & 0xFFFF < 0x8080:
+            continue
+        reg, high = w >> 16 & 31, (w & 0xFFFF) << 16
+        for x in words[i + 1:i + 14]:
+            op, low = x >> 26, x & 0xFFFF
+            if x >> 21 & 31 == reg and (op in (9, 13) or op >= 32 and op != 47):
+                yield 4 * i, high | low if op == 13 else high + low - (low >> 15 << 16)
+                break
+            if op == 15 and x >> 16 & 31 == reg or op == 0 and x >> 11 & 31 == reg:
+                break
+
+
+def move_plain_addresses(code):
+    code = bytearray(code)
+    for i, _ in plain_addresses(code):
+        struct.pack_into(">I", code, i, struct.unpack_from(">I", code, i)[0] + (SHIFT >> 16))
+    return bytes(code)
+
+
+def dlls_with_plain_addresses():
+    """The game's own DLLs have a table for addresses in the core. Fixes write them as numbers."""
+    found, num = set(), None
+    for p in sorted((ROOT / "fixes").glob("*.s")):
+        for line in p.read_text().splitlines():
+            if m := re.match(r"@(\w+)\s+(\w+)", line):
+                num = int(m[2]) if m[1] == "dll" else None
+            elif num is not None and re.search(r"\blui\b.*\b0x80(0[0-9A-Fa-f]|0[0-9A-Fa-f]{5})\b", line.split("#")[0]):
+                found.add(num)
+    return found
 
 
 def link_core():
@@ -83,6 +122,9 @@ class Core:
         for a in FIXED_ADDRESSES:
             i = a + SHIFT - BASE
             struct.pack_into(">I", self.image, i, struct.unpack_from(">I", self.image, i)[0] + (SHIFT >> 16))
+        for i, target in plain_addresses(bytes(self.image[:TEXT_END - BASE])):
+            if SHIFT and target >= BASE - SHIFT and BASE + i - SHIFT not in NOT_MOVED:
+                raise SystemExit(f"{BASE + i - SHIFT:08X}: the address {target:08X} was not moved")
         # pointers into the middle of a string, which the disassembly writes as numbers
         for i in range(TEXT_END - BASE, len(self.image) - 3, 4):
             w = struct.unpack_from(">I", self.image, i)[0]
@@ -93,7 +135,7 @@ class Core:
         for n, (value, size, kind) in self.symbols.items():
             if kind == 2 and BASE <= value < TEXT_END:
                 self.funcs.setdefault(value, "g_" + n)
-        self.names = names
+        self.names, self.plain_dlls = names, dlls_with_plain_addresses()
         # not functions, but places inside of one (hand-written code, code that a fix puts into an unused function)
         parts = re.findall(r"= (0x\w+);", (ROOT / "asm/core/undefined_funcs.ld").read_text())
         for a in [int(x, 16) + SHIFT for x in parts] + [self.symbols[n][0] for n in ("rdbPutString", "osMotorInit")]:
@@ -168,7 +210,8 @@ class DllUnit(Unit):
         for pc, off in dis.jumps.items():
             if off in dis.jtbls:
                 tables[pc] = f"{self.gp_text(len(d.code) and self.ro_at() + off - self.at)}", dis.jtbls[off]
-        super().__init__(d.code, 0, {a: self.fname(a) for a, _ in dis.funcs}, tables, None, "GP")
+        code = move_plain_addresses(d.code) if d.num in core.plain_dlls else d.code
+        super().__init__(code, 0, {a: self.fname(a) for a, _ in dis.funcs}, tables, None, "GP")
         # GOT entries by offset from $gp: (function name, value as C text). Everything is relative to the GOT's address.
         for slot, g in enumerate(d.got):
             if slot < 4 or not g >> 31:

@@ -1,5 +1,8 @@
 /* Pictures on the TV: video mode, the two frame buffers, and ways for the CPU to look into a picture and to change it. */
 #include <malloc.h>
+#include <ogc/lwp_watchdog.h>
+#include <tuxedo/tick.h>
+#include <tuxedo/thread.h>
 #include "gfx_int.h"
 
 #define FIFO_SIZE 0x40000
@@ -9,6 +12,70 @@ static GXRModeObj *mode;
 static struct { u32 addr; int width; void *xfb; } fb[2];    /* which picture of the game is in which frame buffer */
 static int drawing = -1, showing = -1;
 
+/* ---- Waiting for GX, but not for ever ---- */
+static KThrQueue wait_queue;
+static vu8 gx_done, gx_late;
+
+static void on_done(void) { gx_done = 1; KThrQueueUnblockAllByValue(&wait_queue, 1); }
+static void on_late(KTickTask *t) { (void)t; gx_late = 1; KThrQueueUnblockAllByValue(&wait_queue, 1); }
+
+static void *fifo;
+static u16 token;                      /* parts of lists given to GX */
+
+static void start_gx(void)
+{
+    GX_Init(fifo, FIFO_SIZE);
+    GX_SetDrawDoneCallback(on_done);
+    GX_SetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
+    GX_SetDispCopySrc(0, 0, EFB_W, EFB_H);
+    GX_SetDispCopyDst(mode->fbWidth, mode->xfbHeight);
+    GX_SetDispCopyYScale(GX_GetYScaleFactor(EFB_H, mode->xfbHeight));
+    GX_SetFieldMode(mode->field_rendering, mode->viHeight == 2 * mode->xfbHeight ? GX_ENABLE : GX_DISABLE);
+    GX_SetDispCopyGamma(GX_GM_1_0);
+    token = 0;
+    GX_SetDrawSync(0);
+}
+
+static void hang(void)
+{
+    static u32 hangs;
+    u8 over, under, read_idle, idle, brk;
+    GX_GetGPStatus(&over, &under, &read_idle, &idle, &brk);
+    SYS_Report("gfx: GX hangs (%u), picture %u, command %u: over %d under %d read idle %d idle %d break %d\n", (unsigned)++hangs,
+               (unsigned)gfx_stats.frames, (unsigned)gfx_stats.commands, over, under, read_idle, idle, brk);
+    GX_AbortFrame();
+    start_gx();                         /* the rest of this picture is lost, the next one starts anew */
+}
+
+int gfx_wait(void)
+{
+    static KTickTask timer;
+    gx_done = gx_late = 0;
+    GX_SetDrawDone();
+    KTickTaskStart(&timer, on_late, PPCMsToTicks(1000), 0);
+    u32 irq = PPCIrqLockByMsr();
+    while (!gx_done && !gx_late) KThrQueueBlock(&wait_queue, 1);
+    PPCIrqUnlockByMsr(irq);
+    KTickTaskStop(&timer);
+    if (gx_done) return 1;
+
+    hang();
+    return 0;
+}
+
+/* Keeps the CPU at most three parts of the list ahead of GX. The command buffer never gets full that way: the library would stop
+   this thread then, without a time limit. */
+int gfx_pace(void)
+{
+    u64 start = gettime();
+    GX_SetDrawSync(++token);
+    while ((s16)(token - 2 - GX_GetDrawSync()) > 0) {
+        if (gettime() - start > PPCMsToTicks(1000)) { hang(); return 0; }
+        KThreadSleepUs(100);
+    }
+    return 1;
+}
+
 void gfx_init(void)
 {
     /* VIDEO_Init has been called before. The game counts in fields of 1/60 s, so PAL sets get 60 Hz too. */
@@ -17,25 +84,23 @@ void gfx_init(void)
     for (int i = 0; i < 2; i++) {
         fb[i].xfb = SYS_AllocateFramebuffer(mode);
         fb[i].addr = 0xFFFFFFFF;
+        DCInvalidateRange(fb[i].xfb, EFB_W * EFB_H * 2);
         VIDEO_ClearFrameBuffer(mode, MEM_K0_TO_K1(fb[i].xfb), COLOR_BLACK);
     }
     VIDEO_Configure(mode);
     VIDEO_SetNextFramebuffer(fb[0].xfb);
     VIDEO_Flush();
 
-    void *fifo = memalign(32, FIFO_SIZE);
+    fifo = memalign(32, FIFO_SIZE);
     memset(fifo, 0, FIFO_SIZE);
-    GX_Init(fifo, FIFO_SIZE);
-    GX_SetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
-    GX_SetDispCopySrc(0, 0, EFB_W, EFB_H);
-    GX_SetDispCopyDst(mode->fbWidth, mode->xfbHeight);
-    GX_SetDispCopyYScale(GX_GetYScaleFactor(EFB_H, mode->xfbHeight));
-    GX_SetFieldMode(mode->field_rendering, mode->viHeight == 2 * mode->xfbHeight ? GX_ENABLE : GX_DISABLE);
-    GX_SetDispCopyGamma(GX_GM_1_0);
+    DCFlushRange(fifo, FIFO_SIZE);
+    start_gx();
+    /* The memory of GX holds anything after power on: one copy that clears it, to a picture that is not on the TV */
     GX_SetCopyClear((GXColor){ 0, 0, 0, 255 }, GX_MAX_Z24);
+    GX_SetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
     GX_SetColorUpdate(GX_TRUE);
-    GX_CopyDisp(fb[0].xfb, GX_TRUE);
-    GX_DrawDone();
+    GX_CopyDisp(fb[1].xfb, GX_TRUE);
+    gfx_wait();
 
     void *cache = memalign(32, CACHE_SIZE);
     if (!cache) SYS_Report("gfx: no memory for textures\n");
@@ -49,18 +114,17 @@ static int find(u32 a)
     return fb[0].addr == a ? 0 : fb[1].addr == a ? 1 : -1;
 }
 
-void gfx_frame(u32 a, int width)
+int gfx_frame(u32 a, int width)
 {
-    int i = find(a);
+    static int last_width;
+    int i = find(a), other = width != last_width;
     if (i < 0) {
         i = fb[0].addr == 0xFFFFFFFF ? 0 : showing == 0 ? 1 : 0;
         fb[i].addr = a & 0x7FFFFF;
     }
-    if (fb[i].width != width) {
-        fb[i].width = width;
-        VIDEO_ClearFrameBuffer(mode, MEM_K0_TO_K1(fb[i].xfb), COLOR_BLACK);
-    }
+    fb[i].width = last_width = width;
     drawing = i;
+    return other;
 }
 
 void gfx_finish(void)
@@ -72,7 +136,7 @@ void gfx_finish(void)
         /* the picture stays: the menus of the game only draw what has changed */
         GX_CopyDisp(fb[drawing].xfb, GX_FALSE);
     }
-    GX_DrawDone();
+    gfx_wait();
 }
 
 void gfx_swap(u32 a)
@@ -139,6 +203,18 @@ void gfx_from_ram(u32 a)
         if (k == 2) memcpy(q, p, EFB_W * 2);
     }
     DCFlushRange(fb[i].xfb, EFB_W * EFB_H * 2);
+}
+
+void gfx_mix(u32 to, u32 from)
+{
+    int i = find(to), j = find(from);
+    if (i < 0 || j < 0 || i == j) return;
+    u32 *p = fb[i].xfb;
+    const u32 *q = fb[j].xfb;
+    DCInvalidateRange(p, EFB_W * EFB_H * 2);
+    DCInvalidateRange(fb[j].xfb, EFB_W * EFB_H * 2);
+    for (int n = 0; n < EFB_W * EFB_H / 2; n++) p[n] = (p[n] & q[n]) + (((p[n] ^ q[n]) & 0xFEFEFEFE) >> 1);
+    DCFlushRange(p, EFB_W * EFB_H * 2);
 }
 
 u32 gfx_depth(int x, int y)

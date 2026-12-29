@@ -9,8 +9,8 @@
 #define OUT_RATE (54000000.0 / 1124)
 
 #define RING 8192           /* frames of 4 bytes, a power of 2 */
-#define BLOCK 128           /* frames per interrupt: 2.7 ms */
-#define LEAD 1024           /* frames kept in the ring besides what the N64 would have in store */
+#define BLOCK 256           /* frames per interrupt: 5.3 ms. A later interrupt would play a block twice. */
+#define LEAD 1280           /* frames kept in the ring besides what the N64 would have in store */
 #define FADE 64
 #define TAPS 16
 #define MAX_PHASES 48
@@ -23,7 +23,7 @@ static vu32 written, given;
 static vu8 dry = 1;                 /* nothing left: the next buffer starts with LEAD */
 static vu8 busy;                    /* a thread is writing behind "written" */
 static vu8 now_silent = 1, next_silent = 1;
-static u8 running;
+static u8 running, off;             /* off: stopped for good, buffers of the game are swallowed */
 static u32 fade;                    /* frames that are still to be faded in */
 
 static f32 weights[MAX_PHASES][TAPS] __attribute__((aligned(32)));
@@ -104,7 +104,8 @@ static void make_weights(void)
     phase = 0;
 }
 
-/* One frame of output: 16 frames of the game times 16 weights, left and right together.
+/* One frame of output: 16 frames of the game times 16 weights, both sides together. The GameCube wants the
+   right sample first.
    GQR6 is set to signed 16 bits by the caller; storing limits the values to that. */
 static inline void fir(u32 *out, const u32 *in, const f32 *w)
 {
@@ -120,7 +121,7 @@ static inline void fir(u32 *out, const u32 *in, const f32 *w)
         "ps_madds0 10,2,9,10\n psq_l 0,48(%1),0,6\n psq_l 8,48(%2),0,0\n ps_madds1 11,3,9,11\n"
         "psq_l 1,52(%1),0,6\n ps_madds0 10,0,8,10\n psq_l 2,56(%1),0,6\n psq_l 9,56(%2),0,0\n"
         "ps_madds1 11,1,8,11\n psq_l 3,60(%1),0,6\n ps_madds0 10,2,9,10\n psq_l 0,0(%3),0,0\n"
-        "ps_madds1 11,3,9,11\n ps_add 10,10,11\n ps_add 10,10,0\n ps_sub 10,10,0\n psq_st 10,0(%0),0,6\n"
+        "ps_madds1 11,3,9,11\n ps_add 10,10,11\n ps_add 10,10,0\n ps_sub 10,10,0\n ps_merge10 10,10,10\n psq_st 10,0(%0),0,6\n"
         :: "b"(out), "b"(in), "b"(w), "b"(round)
         : "fr0", "fr1", "fr2", "fr3", "fr8", "fr9", "fr10", "fr11", "memory");
 }
@@ -144,10 +145,24 @@ static u32 resample(u32 w, const u32 *in, u32 n)
     return w;
 }
 
+/* The DMA would go on through a reset and play whatever is in the memory then. */
+static s32 on_reset(s32 final)
+{
+    (void)final;
+    audio_out_stop();
+    return 1;
+}
+
 void audio_out_init(void)
 {
+    static sys_resetinfo reset = {{0, 0}, on_reset, 127};
+    static u8 known;
+    off = 0;
     if (running) return;
     running = 1;
+    now_silent = next_silent = 1;
+    if (!known) SYS_RegisterResetFunc(&reset);
+    known = 1;
     if (!game_rate) game_rate = 22018;
     make_weights();
     DCFlushRange(silence, sizeof silence);
@@ -160,6 +175,7 @@ void audio_out_init(void)
 
 void audio_out_stop(void)
 {
+    off = 1;
     if (!running) return;
     AUDIO_StopDMA();
     AUDIO_RegisterDMACallback(NULL);
@@ -188,6 +204,7 @@ static int submit(u32 buffer, u32 bytes)
 {
     u32 n = bytes / 4;
     const u32 *in = (const u32 *)K0(buffer);
+    if (off) return 1;
     audio_out_init();
     if (!n || n * phases / step + LEAD + 4 * BLOCK > RING - (written - given)) {
         audio_dropped += n != 0;

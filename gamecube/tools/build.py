@@ -93,13 +93,27 @@ def translate_all(rom, native, only_core):
         stem = f"dll_{d.num:03d}"
         write(c / f"{stem}.c", text)
         made[stem] = c / f"{stem}.c"
-        tables[d.num] = {a: n for a, n in u.names.items() if a in done or a in failed}
+        tables[d.num] = {a: n for a, n in u.names.items() if (a in done or a in failed) and a < len(d.code)}
         total += len(done)
-    write(c / "dlls.c", '#include <gctypes.h>\n' + "".join(f"extern u32 gp_{d.num};\n" for d in dlls) +
-          f"u32 *const dll_gp[{len(dlls) + 1}] = {{ 0,\n" + "".join(f"&gp_{d.num},\n" for d in dlls) + "};\n")
+    write(c / "dlls.c", dll_table(dlls, tables))
     made["dlls"] = c / "dlls.c"
     print(f"DLLs: {total} functions in {len(dlls)} modules")
     return core, made, tables, dlls
+
+
+def dll_table(dlls, tables):
+    """For src/game.c: where the functions of each DLL are, and a checksum of their first words"""
+    text = HEAD + '#include "core.h"\ntypedef struct { u32 *gp; const u32 *code; u32 count, sum; } DllCode;\n'
+    rows = []
+    for d in dlls:
+        code = sorted(tables[d.num].items())
+        total = 0
+        for a, _ in code:
+            total = (total * 31 + struct.unpack_from(">I", d.code, a)[0]) & 0xFFFFFFFF
+        text += f"extern u32 gp_{d.num};\n" + "".join(f"u32 {n}{SIG}" for _, n in code)
+        text += f"static const u32 code_{d.num}[] = {{ " + ", ".join(f"{a}, (u32){n}" for a, n in code) + " };\n"
+        rows.append(f"{{ &gp_{d.num}, code_{d.num}, {len(code)}, {total:#x}u }},\n")
+    return text + f"const DllCode dll_code[{len(dlls) + 1}] = {{ {{ 0, 0, 0, 0 }},\n" + "".join(rows) + "};\n"
 
 
 def compile_all(sources, env, jobs):
@@ -139,23 +153,6 @@ def native_addresses(elf_path, env):
     return {p[2]: int(p[0], 16) for p in (x.split() for x in out.splitlines()) if len(p) == 3}
 
 
-def patched_rom(rom, tables, dlls, imports_shift, native):
-    """The ROM with the addresses of the translated functions in the first word of each function of a DLL."""
-    out = bytearray(rom)
-    fs = FileSystem(rom)
-    at = {n: fs.span(n)[0] for n in ("DLLS.bin", "DLLSIMPORTTAB.bin")}
-    raw = fs.read("DLLSIMPORTTAB.bin")
-    for i in range(0, len(raw), 4):
-        struct.pack_into(">I", out, at["DLLSIMPORTTAB.bin"] + i, struct.unpack_from(">I", raw, i)[0] + imports_shift)
-    pos = at["DLLS.bin"]
-    for d in dlls:
-        for a, n in tables[d.num].items():
-            struct.pack_into(">I", out, pos + d.header_size + a, native[n])
-        struct.pack_into(">H", out, pos + 0xE, d.num)       # unused in the header: tells dllRelocate which one it is
-        pos += len(d.raw)
-    return out
-
-
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--rom", type=Path, default=ROOT / "build/fixed/dino.z64")
@@ -170,16 +167,20 @@ def main():
     for f in (GC / "src").glob("*.c"):
         made["src_" + f.stem] = f
     objects = compile_all(made, env, args.jobs)
-    # the core's data and the places of its functions, at their address in the game's RAM
+    # the core's data and the places of its functions; game_load_image() copies it into the game's RAM
     (OUT / "core.bin").write_bytes(core.image)
-    (OUT / "image.s").write_text(f'.section .n64core,"aw"\n.globl n64_core\nn64_core: .incbin "{OUT}/core.bin"\n')
+    (OUT / "image.s").write_text(f'.section .rodata\n.balign 32\n.globl n64_core, n64_core_end\n'
+                                 f'n64_core: .incbin "{OUT}/core.bin"\nn64_core_end: .balign 4\n'
+                                 # the header of the ROM has checksums of the core and the file table
+                                 f'.globl game_rom_id_at, game_rom_id\ngame_rom_id_at: .long 0x10\n'
+                                 f'game_rom_id: .long {", ".join(map(str, struct.unpack_from(">4I", rom, 0x10)))}\n')
     cc = env["DEVKITPPC"] + "/bin/powerpc-eabi-"
     subprocess.run([cc + "as", "-o", OUT / "image.o", OUT / "image.s"], check=True)
     elf = OUT / "dino.elf"
     script = (Path(env["DEVKITPPC"]) / "powerpc-eabi/lib/gcn.ld").read_text()
     (OUT / "gcn.ld").write_text(script)
     cmd = [cc + "gcc", "-DGEKKO", "-mogc", "-mcpu=750", "-meabi", "-mhard-float", f"-Wl,-Map,{OUT}/dino.map",
-           f"-Wl,--section-start,.n64core={BASE:#x}", "-Wl,--no-warn-rwx-segments", "-Wl,--no-gc-sections", "-o", str(elf), *map(str, objects), str(OUT / "image.o"), *env["GCLIBS"].split()]
+           "-Wl,--no-warn-rwx-segments", "-Wl,--no-gc-sections", "-o", str(elf), *map(str, objects), str(OUT / "image.o"), *env["GCLIBS"].split()]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(r.stderr[:6000])
@@ -200,8 +201,7 @@ def main():
     subprocess.run([env["DEVKITPRO"] + "/tools/bin/elf2dol", str(elf), str(dol)], check=True)
     print(subprocess.run([cc + "size", str(elf)], capture_output=True, text=True).stdout)
     if dlls and not args.no_iso:
-        (OUT / "dino.z64").write_bytes(patched_rom(rom, tables, dlls, SHIFT, addresses))
-        mkiso.build(OUT / "dino.iso", dol, [("dino.z64", OUT / "dino.z64")])
+        mkiso.build(OUT / "dino.iso", dol, [("dino.z64", args.rom)])
         print(f"{OUT}/dino.iso")
 
 

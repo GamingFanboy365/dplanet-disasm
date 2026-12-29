@@ -70,8 +70,9 @@ It is in [`gamecube/`](../gamecube/README.md).
 
 * [x] The code: all of the game is translated from MIPS to C by a tool, and compiled for the PowerPC.
   A test runs both versions side by side: the memory is the same after each frame in all 53 maps that were tried.
-* [x] It starts in the emulator Dolphin and shows the first title picture.
-* [ ] Graphics, sound, controller and saves are written, but not finished and tested.
+* [x] It runs in the emulator Dolphin from the logos over the menus into the opening scene, with controller, pause menu and saving.
+* [x] It reads the game from an SD card (tested with a card image) or a disc.
+* [ ] Sound is written, but the comparison with the Nintendo 64 is not finished.
 * [ ] Playing in the emulator, from the title to the credits.
 * [ ] A real GameCube.
 

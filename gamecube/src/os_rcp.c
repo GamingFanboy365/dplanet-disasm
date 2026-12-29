@@ -15,7 +15,9 @@ extern F(g_osRecvMesg);
 
 /* ---- Picture ---- */
 vu32 os_fields;
+#ifdef OS_TRACE
 u32 gfx_count;
+#endif
 static vu32 shown, next;    /* frame buffers, addresses of the game */
 static u32 queue, message, every, left;
 
@@ -40,7 +42,6 @@ void os_vi_init(void)
     VIDEO_SetBlack(TRUE);
     VIDEO_SetPostRetraceCallback(on_field);
     VIDEO_Flush();
-    gfx_init();
 }
 
 F(g_osCreateViManager) { return 0; }
@@ -97,7 +98,9 @@ static sptr gfx_thread(void *arg)
         while (!gfx.start) KThrQueueBlock(&gfx.wait, 1);
         gfx.start = 0;
         UNLOCK;
+#ifdef OS_TRACE
         gfx_count++;
+#endif
         gfx_run(K0(L32(gfx.task + 0x30)));
         irq_ = PPCIrqLockByMsr();
         if (gfx.yielded) gfx.done = 1;      /* told when the scheduler starts the task again */

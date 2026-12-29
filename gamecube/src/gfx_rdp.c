@@ -429,7 +429,7 @@ static void load_view(int rect)
         GX_SetViewport(0, 0, 640, 528, pz, pz);
     } else {
         f32 s = G.scale, n = G.vp[5] - G.vp[2], f = G.vp[5] + G.vp[2];
-        if (now->decal) { n -= 0.00012f; f -= 0.00012f; }   /* a little in front of what it lies on */
+        if (now->decal) { n = n > 0.00012f ? n - 0.00012f : 0; f -= 0.00012f; }   /* a little in front of what it lies on */
         if (prim_z) n = f = pz;
         GX_LoadProjectionMtx(G.proj, G.proj_type);
         GX_SetViewport((G.vp[3] - G.vp[0]) * s, (G.vp[4] - G.vp[1]) * s, 2 * G.vp[0] * s, 2 * G.vp[1] * s, n, f);
@@ -675,7 +675,7 @@ void rdp_sync_aux(u32 lo, u32 hi)
         if (a < hi && a + done[i].w * done[i].h * (done[i].siz == 1 ? 1 : 2) > lo) hit = 1;
     }
     if (!hit) return;
-    GX_DrawDone();
+    gfx_wait();
     for (int i = 0; i < done_n; i++) aux_to_ram(i);
     done_n = 0;
 }
@@ -698,8 +698,16 @@ void rdp_target(u32 addr, int fmt, int siz, int width)
         aux.h = aux.w;                  /* the game only has square ones */
         aux_start();
     } else if (addr != G.zimg || width > 320) {
-        gfx_frame(addr, width);
+        int other = gfx_frame(addr, width);
         if (G.scale != EFB_W / width) { G.scale = EFB_W / width; G.dirty |= D_VIEW | D_SCISSOR; }
+        if (other) {                    /* the game does not draw every line, so nothing old may be left */
+            u16 sc[4] = { G.sc[0], G.sc[1], G.sc[2], G.sc[3] };
+            G.sc[0] = G.sc[1] = 0; G.sc[2] = width * 4; G.sc[3] = width * 3;
+            G.dirty |= D_SCISSOR;
+            plain_rect(0, 0, width * 4, width * 3, 0, 1, 3);
+            memcpy(G.sc, sc, sizeof sc);
+            G.dirty |= D_SCISSOR;
+        }
     }
 }
 
@@ -715,7 +723,13 @@ void rdp_init(void)
     GX_InitTexObj(&ramp_obj, ramp, 256, 4, GX_TF_I8, GX_CLAMP, GX_CLAMP, GX_FALSE);
     save_c = memalign(32, AUX_MAX * AUX_MAX * 4);
     save_z = memalign(32, AUX_MAX * AUX_MAX * 4);
-    for (int i = 0; i < AUX_N; i++) done[i].data = memalign(32, AUX_MAX * AUX_MAX * 2);
+    /* GX writes these. Old data of the CPU's cache must not land on top of it later. */
+    DCInvalidateRange(save_c, AUX_MAX * AUX_MAX * 4);
+    DCInvalidateRange(save_z, AUX_MAX * AUX_MAX * 4);
+    for (int i = 0; i < AUX_N; i++) {
+        done[i].data = memalign(32, AUX_MAX * AUX_MAX * 2);
+        DCInvalidateRange(done[i].data, AUX_MAX * AUX_MAX * 2);
+    }
     G.scale = 2;
 }
 

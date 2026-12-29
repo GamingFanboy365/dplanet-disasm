@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Make a bootable GameCube disc image: mkiso.py OUT.iso PROGRAM.dol [NAME=FILE ...]
+"""Make a bootable GameCube disc image: mkiso.py [--garbage] OUT.iso PROGRAM.dol [NAME=FILE ...]
 
-Files are 32 KiB aligned, in the order given."""
+Files are 32 KiB aligned, in the order given. --garbage makes a disc for tests that fills the memory with
+random numbers first, because emulators start with zeros and the console does not."""
 import os
 import struct
 import subprocess
@@ -18,10 +19,10 @@ def align(x, n):
     return (x + n - 1) & -n
 
 
-def apploader(table):
+def apploader(table, garbage):
     cross = os.environ.get("DEVKITPPC", "/opt/devkitpro/devkitPPC") + "/bin/powerpc-eabi-"
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run([cross + "as", "-o", f"{d}/a.o", HERE / "asm/apploader.s"], check=True)
+        subprocess.run([cross + "as", "--defsym", f"GARBAGE={int(garbage)}", "-o", f"{d}/a.o", HERE / "asm/apploader.s"], check=True)
         subprocess.run([cross + "ld", "-Ttext", "0x81200000", "-o", f"{d}/a.elf", f"{d}/a.o"], check=True)
         subprocess.run([cross + "objcopy", "-O", "binary", "-j", ".text", f"{d}/a.elf", f"{d}/a.bin"], check=True)
         code = Path(f"{d}/a.bin").read_bytes()
@@ -30,7 +31,7 @@ def apploader(table):
     return code[:-12] + table
 
 
-def build(out, dol, files):
+def build(out, dol, files, garbage=False):
     program = Path(dol).read_bytes()
     names, entries = bytearray(), []
     dol_at = 0x10000
@@ -48,7 +49,7 @@ def build(out, dol, files):
     table = struct.pack(">3I", fst_ram, align(len(fst), 32), entry)
     table += b"".join(struct.pack(">3I", a, align(s, 32), dol_at + o) for o, a, s in zip(offsets, addresses, sizes) if s)
     table += struct.pack(">3I", fst_ram, align(len(fst), 32), fst_at) + bytes(12)
-    loader = apploader(table)
+    loader = apploader(table, garbage)
     head = bytearray(0x440)
     head[:6] = GAME_ID
     struct.pack_into(">I", head, 0x1C, 0xC2339F3D)
@@ -70,6 +71,8 @@ def build(out, dol, files):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
+    garbage = "--garbage" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--garbage"]
+    if len(args) < 2:
         raise SystemExit(__doc__)
-    build(sys.argv[1], sys.argv[2], [a.split("=", 1) for a in sys.argv[3:]])
+    build(args[0], args[1], [a.split("=", 1) for a in args[2:]], garbage)

@@ -1,6 +1,6 @@
 /* The save chip: 128 KB of flash memory in 8 sectors of 16 KB. The game talks to it with commands, erases a sector and
-   writes pages of 128 bytes; it uses at most the first 8 KB of a sector. These are kept in one file on a memory card.
-   Without a card the game can save too, but only until the console is switched off. */
+   writes pages of 128 bytes; it uses at most the first 8 KB of a sector. These are kept in one file, on a memory card or
+   the SD card. Without any card the game can save too, but only until the console is switched off. */
 #include <gccore.h>
 #include <malloc.h>
 #include <string.h>
@@ -11,7 +11,6 @@
 #define KEPT 0x2000u        /* also the size of a block of the card */
 #define PAGE 128u
 #define FILE_NAME "DinosaurPlanet"
-#define FILE_SIZE (KEPT * (1 + SECTORS))
 
 static u8 image[SECTORS * KEPT] ATTRIBUTE_ALIGN(32);
 static u8 page[PAGE];
@@ -72,93 +71,141 @@ void flash_dma(u32 at, u32 ram, u32 size, int write)
         S8(ram + i, at % SECTOR < KEPT ? image[at / SECTOR * KEPT + at % SECTOR] : 0xFF);
 }
 
-/* ---- Memory card ---- */
+/* ---- The file ----
+   One block with a header, which is also what the card screen of the console shows, then the sectors. */
+static u8 file[KEPT * (1 + SECTORS)] ATTRIBUTE_ALIGN(32);
+typedef struct { char title[32], comment[32]; u32 magic, number, sum; } Header;
+#define MAGIC 0x44504C31
+#define HEADER ((Header *)file)
+static u32 number;              /* counts the writes: the highest one is the latest file */
+
+static u32 checksum(void)
+{
+    u32 sum = number;
+    for (u32 i = KEPT; i < sizeof file; i += 4) sum = (sum << 1 | sum >> 31) + L32(file + i);
+    return sum;
+}
+
 static void *work;
 
 static int mount(int slot)
 {
-    s32 size, sector;
-    if (CARD_ProbeEx(slot, &size, &sector) == CARD_ERROR_NOCARD) return 0;
-    if (!work) work = memalign(32, CARD_WORKAREA_SIZE);
-    s32 r = CARD_Mount(slot, work, NULL);
-    if (r == CARD_ERROR_READY && CARD_GetSectorSize(slot, (u32 *)&sector) == CARD_ERROR_READY && sector == KEPT) return 1;
-    if (r != CARD_ERROR_NOCARD) SYS_Report("save: card %c cannot be used (%d)\n", 'A' + slot, (int)r);
-    CARD_Unmount(slot);
+    s32 size, sector, r = CARD_ERROR_BUSY;
+    if (file_slot_has_sd(slot)) return 0;
+    for (int i = 0; i < 20 && (r = CARD_ProbeEx(slot, &size, &sector)) == CARD_ERROR_BUSY; i++) KThreadSleepMs(50);
+    if (r == CARD_ERROR_NOCARD) return 0;
+    if (r == CARD_ERROR_READY) {
+        if (!work) work = memalign(32, CARD_WORKAREA_SIZE);
+        if (!work) return 0;
+        r = CARD_Mount(slot, work, NULL);
+        if (r == CARD_ERROR_READY && sector == KEPT) return 1;
+        CARD_Unmount(slot);
+    }
+    SYS_Report("save: card %c cannot be used (%d)\n", 'A' + slot, (int)r);
     return 0;
 }
 
-/* the first block of the file: what the card screen of the console shows */
-static void describe(int slot, card_file *file, u8 *block)
+/* Reads or writes the whole file; when writing only the sectors in "bits" and the header last. */
+static int card_transfer(int slot, u32 bits, int write)
 {
-    memset(block, 0, KEPT);
-    strcpy((char *)block, "Dinosaur Planet");
-    strcpy((char *)block + 32, "Saved games");
-    if (CARD_Write(file, block, KEPT, 0) != CARD_ERROR_READY) return;
-    card_stat st;
-    if (CARD_GetStatus(slot, file->filenum, &st) != CARD_ERROR_READY) return;
-    st.comment_addr = 0;
-    st.icon_addr = -1;
-    CARD_SetStatus(slot, file->filenum, &st);
-}
-
-/* Files of the saves on the card: read (write = 0) or write the sectors in "bits". 0 if there is no such card. */
-static int transfer(int slot, u32 bits, int write)
-{
-    card_file file;
-    int ok = 0;
+    card_file f;
     if (!mount(slot)) return 0;
-    u8 *block = memalign(32, KEPT);
-    s32 r = CARD_Open(slot, FILE_NAME, &file);
+    s32 r = CARD_Open(slot, FILE_NAME, &f);
+    if (r == CARD_ERROR_READY && f.len != sizeof file) {
+        CARD_Close(&f);
+        r = CARD_ERROR_BROKEN;
+    }
     if (r == CARD_ERROR_NOFILE && write) {
-        r = CARD_Create(slot, FILE_NAME, FILE_SIZE, &file);
-        if (r == CARD_ERROR_READY) {
-            describe(slot, &file, block);
-            bits = (1 << SECTORS) - 1;
+        r = CARD_Create(slot, FILE_NAME, sizeof file, &f);
+        bits = (1 << SECTORS) - 1;
+        card_stat st;
+        if (r == CARD_ERROR_READY && CARD_GetStatus(slot, f.filenum, &st) == CARD_ERROR_READY) {
+            st.comment_addr = 0;
+            st.icon_addr = -1;
+            CARD_SetStatus(slot, f.filenum, &st);
         }
     }
     if (r == CARD_ERROR_READY) {
-        ok = 1;
-        for (int i = 0; i < SECTORS && ok; i++) {
-            if (!(bits >> i & 1)) continue;
-            u32 at = KEPT * (1 + i);
-            if (write) memcpy(block, image + i * KEPT, KEPT);
-            r = write ? CARD_Write(&file, block, KEPT, at) : CARD_Read(&file, block, KEPT, at);
-            if (r != CARD_ERROR_READY) ok = 0;
-            else if (!write) memcpy(image + i * KEPT, block, KEPT);
+        for (int i = 1; i <= SECTORS + 1 && r == CARD_ERROR_READY; i++) {
+            u32 at = i % (SECTORS + 1) * KEPT;
+            if (at && !(bits >> (i - 1) & 1)) continue;
+            r = write ? CARD_Write(&f, file + at, KEPT, at) : CARD_Read(&f, file + at, KEPT, at);
         }
-        CARD_Close(&file);
+        CARD_Close(&f);
     }
-    if (r != CARD_ERROR_READY && r != CARD_ERROR_NOFILE) SYS_Report("save: card %c, error %d\n", 'A' + slot, (int)r);
     CARD_Unmount(slot);
-    free(block);
-    return ok;
+    if (r == CARD_ERROR_READY) return 1;
+    if (r != CARD_ERROR_NOFILE) SYS_Report("save: card %c, error %d\n", 'A' + slot, (int)r);
+    return 0;
 }
 
-static int card;                /* the slot that was used last */
+/* Places: 0 and 1 the memory cards, 2 the SD card (when reading also 3, a file that was not finished) */
+static int place;
+
+static const char *const names[] = { "memory card A", "memory card B", "SD card", "SD card, unfinished file" };
+
+static int store(int to, u32 bits)
+{
+    if (!(to < 2 ? card_transfer(to, bits, 1) : file_sd_found() && rom_save_to_sd(file, sizeof file))) return 0;
+    SYS_Report("save: number %u to %s\n", (unsigned)number, names[to]);
+    return 1;
+}
 
 void save_init(void)
 {
+    int best = -1;
     memset(image, 0xFF, sizeof image);
     CARD_Init("DPLE", "01");
-    for (int slot = 0; slot < 2; slot++)
-        if (transfer(slot, (1 << SECTORS) - 1, 0)) {
-            card = slot;
+    for (int from = 0; from < 4; from++) {
+        if (!(from < 2 ? card_transfer(from, (1 << SECTORS) - 1, 0) : file_load_save(file, sizeof file, from - 2))) continue;
+        u32 was = number;
+        number = HEADER->number;
+        int whole = HEADER->magic == MAGIC && HEADER->sum == checksum();
+        SYS_Report("save: %s, number %u%s\n", names[from], (unsigned)number, whole ? "" : ", damaged");
+        /* a damaged one is better than nothing: the game itself checks each of its saves */
+        if (best >= 0 && (!whole || (s32)(number - was) <= 0)) {
+            number = was;
+            continue;
+        }
+        if (!whole) number = 0;
+        best = from;
+        memcpy(image, file + KEPT, sizeof image);
+    }
+    place = best < 0 ? 0 : best > 2 ? 2 : best;
+}
+
+static void save(void)
+{
+    u32 irq = PPCIrqLockByMsr(), bits = dirty;
+    dirty = 0;
+    memcpy(file + KEPT, image, sizeof image);
+    PPCIrqUnlockByMsr(irq);
+    memset(file, 0, KEPT);
+    strcpy(HEADER->title, "Dinosaur Planet");
+    strcpy(HEADER->comment, "Saved games");
+    number++;
+    HEADER->magic = MAGIC;
+    HEADER->number = number;
+    HEADER->sum = checksum();
+    if (store(place, bits)) return;
+    for (int to = 0; to < 3; to++)
+        if (to != place && store(to, (1 << SECTORS) - 1)) {
+            place = to;
             return;
         }
+    SYS_Report("save: no place\n");
+    dirty |= (1 << SECTORS) - 1;        /* later, perhaps somebody puts in a card */
 }
 
 void save_tick(void)
 {
     static u32 tried;
     if (!dirty || os_fields - changed < 30 || (tried && os_fields - tried < 300)) return;
-    u32 bits = dirty;
-    dirty = 0;
-    tried = 0;
-    if (transfer(card, bits, 1)) return;
-    if (transfer(card ^ 1, (1 << SECTORS) - 1, 1)) {
-        card ^= 1;
-        return;
-    }
-    dirty |= bits;              /* later, perhaps somebody puts in a card */
-    tried = os_fields | 1;
+    save();
+    tried = dirty ? os_fields | 1 : 0;
+}
+
+void save_now(void)
+{
+    if (dirty) save();
 }

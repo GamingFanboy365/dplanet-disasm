@@ -13,6 +13,7 @@ void gfx_blank(int on);           /* osViBlack */
 /* For code of the game that looks into the picture with the CPU: */
 void gfx_to_ram(u32 colour_buffer);   /* writes the finished picture into the N64 frame buffer (RGBA16) */
 void gfx_from_ram(u32 colour_buffer); /* the other way: shows what the CPU changed there */
+void gfx_mix(u32 to, u32 from);         /* makes `to` the average of both */
 u32 gfx_depth(int x, int y);          /* depth at a place of the last picture, 18 bits like in the RDP; x, y in N64 pixels */
 
 typedef struct {

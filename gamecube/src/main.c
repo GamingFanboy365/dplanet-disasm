@@ -1,10 +1,12 @@
 /* Start of the program: brings up the console, puts the game's memory in order and starts its first thread. */
 #include <gccore.h>
+#include <stdio.h>
 #include <string.h>
 #include "os.h"
 #include <tuxedo/ppc/exception.h>
 
 extern F(g_mainproc);
+extern void game_load_image(void);
 
 /* A fault: a report with the functions that led there (addresses for addr2line), then libogc's screen */
 static PPCExcptPanicFn libogc_panic;
@@ -17,7 +19,6 @@ static void panic(unsigned kind, PPCContext *c)
         SYS_Report("r%-2d %08x %08x %08x %08x %08x %08x %08x %08x\n", i, (unsigned)c->gpr[i], (unsigned)c->gpr[i + 1], (unsigned)c->gpr[i + 2],
                    (unsigned)c->gpr[i + 3], (unsigned)c->gpr[i + 4], (unsigned)c->gpr[i + 5], (unsigned)c->gpr[i + 6], (unsigned)c->gpr[i + 7]);
     u32 sp = c->gpr[1];
-    SYS_Report("DBG %08x %08x %08x %08x\n", (unsigned)L32(0x808A7DB0), (unsigned)L32(0x808A7DB8), (unsigned)L32(0x808A7DBC), (unsigned)L32(0x808A7FA8));
     SYS_Report("stack:");
     for (int i = 0; i < 24 && sp > 0x80003000 && sp < 0x81800000 && !(sp & 3); i++) {
         SYS_Report(" %08x", (unsigned)L32(sp + 4));
@@ -27,8 +28,48 @@ static void panic(unsigned kind, PPCContext *c)
     libogc_panic(kind, c);
 }
 
-#define OS_TRACE
-extern u32 gfx_count;
+#ifdef OS_TRACE
+#include "audio.h"
+/* Every second: where the game is, and the time used per picture. All threads if there are no new pictures. */
+static void trace(void)
+{
+    static u32 last, pictures, waited, still;
+    static u64 ticks[4], sound;
+    if (os_fields - last < 60) return;
+    u32 fields = os_fields - last, n = gfx_count - pictures;
+    last = os_fields;
+    pictures = gfx_count;
+    u32 us[4], snd = (audio_ticks - sound) * 2 / 81;
+    sound = audio_ticks;
+    for (int i = 0; i < 4; i++) {
+        us[i] = (os_ticks[i] - ticks[i]) * 2 / 81 / (n ? n : 1);
+        ticks[i] = os_ticks[i];
+    }
+    if (n) snd /= n;
+    SYS_Report("f%u: %u pictures in %u fields; us for each: game %u sound %u drawing %u other %u idle %u; rom: %u hits %u misses %u disc reads, waited %u ms\n",
+               (unsigned)last, (unsigned)n, (unsigned)fields, (unsigned)(us[0] - snd), (unsigned)snd, (unsigned)us[1], (unsigned)us[2], (unsigned)us[3],
+               (unsigned)rom_hits, (unsigned)rom_misses, (unsigned)rom_disc_reads, (unsigned)(rom_waited - waited));
+    waited = rom_waited;
+    if (n) still = 0;
+    else if (++still % 10 == 3) os_report();
+}
+#endif
+
+static void find_file(void)
+{
+    static char text[1400];
+    while (!file_find()) {
+        snprintf(text, sizeof text,
+            "%s%s\n%s\n"
+            "  Copy the fixed ROM of the game (dino.z64, 64 MB) to an SD card\n"
+            "  (FAT32), into its first folder or the folder dinosaur_planet.\n"
+            "  The adapter can be in slot B, slot A or serial port 2.\n\n"
+            "  A: try again     Reset button: leave\n",
+            *file_others ? "  These ROM files do not belong to this program:\n" : "  The game file is missing.\n", file_others, file_seen);
+        os_message(text);
+    }
+}
+
 int main(void)
 {
     /* The game's 8 MB lie between our program and the heap. */
@@ -38,6 +79,7 @@ int main(void)
     libogc_panic = PPCExcptCurPanicFn;
     PPCExcptCurPanicFn = panic;
 
+    game_load_image();
     /* what the boot code of the cartridge leaves behind */
     memset((void *)N64_RAM, 0, 0x400);
     S32(N64(0x80000300), 1);            /* osTvType: NTSC */
@@ -48,23 +90,24 @@ int main(void)
     SYS_Report("Dinosaur Planet for the GameCube\n");
     os_init();
     os_vi_init();
-    rom_init();
+    find_file();
+    gfx_init();
     save_init();
+    rom_init();
 
     g_mainproc(0, 0, 0, 0, N64(0x800A3D70) + 0x100, 0, 0);
 
     /* The rest of this thread's life: the memory card and the reset button */
     KThreadSetPrio(KThreadGetSelf(), KPRIO_SAVE);
     for (;;) {
-        KThreadSleepMs(100);
+        KThreadSleepMs(50);
         save_tick();
 #ifdef OS_TRACE
-        static int tick;
-        if (++tick % 50 == 0) {
-            SYS_Report("\nfield %u, pictures %u, rom: %u hits %u misses %u disc reads\n", (unsigned)os_fields, (unsigned)gfx_count, (unsigned)rom_hits, (unsigned)rom_misses, (unsigned)rom_disc_reads);
-            os_report();
-        }
+        trace();
 #endif
-        if (SYS_ResetButtonDown()) SYS_ResetSystem(SYS_HOTRESET, 0, FALSE);
+        if (SYS_ResetButtonDown()) {
+            save_now();
+            os_leave();
+        }
     }
 }

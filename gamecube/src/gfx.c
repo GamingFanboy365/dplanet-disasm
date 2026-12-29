@@ -2,7 +2,6 @@
    GX transforms and clips. The CPU multiplies the matrices, works out light, fog and texture coordinates of the vertices,
    and hands over the triangles. */
 #include <math.h>
-#include <ogc/cast.h>
 #include <ogc/lwp_watchdog.h>
 #include "gfx_int.h"
 
@@ -36,8 +35,7 @@ static struct {
 
 static inline u32 seg_addr(u32 a) { return (R.seg[a >> 24 & 15] + a) & 0x00FFFFFF; }
 
-/* float to u8 with saturation, with a quantisation register that CAST_Init sets */
-static inline void store_u8(u8 *p, f32 v) { __asm__ __volatile__("psq_st %0,0(%1),1,2" : : "f"(v), "b"(p) : "memory"); }
+static inline u8 to_u8(f32 v) { s32 i = v; return i < 0 ? 0 : i > 255 ? 255 : i; }
 
 /* ---- Matrices ---- */
 
@@ -146,9 +144,9 @@ static void light_vertex(GfxVtx *v, const s8 *n)
         g += d * R.light[i].c[1];
         b += d * R.light[i].c[2];
     }
-    store_u8(&v->r, r);
-    store_u8(&v->g, g);
-    store_u8(&v->b, b);
+    v->r = to_u8(r);
+    v->g = to_u8(g);
+    v->b = to_u8(b);
     if (G.geo & G_TEXTURE_GEN) {
         f32 s = x * R.light[0].l[0] + y * R.light[0].l[1] + z * R.light[0].l[2];
         f32 t = x * R.light[1].l[0] + y * R.light[1].l[1] + z * R.light[1].l[2];
@@ -360,7 +358,7 @@ static void run(const u32 *pc)
 {
     const u32 *stack[32];
     int depth = 0;
-    u32 count = 0;
+    u32 count = 0, sent = 0;
     for (;;) {
         u32 w0 = pc[0], w1 = pc[1];
         pc += 2;
@@ -455,6 +453,12 @@ static void run(const u32 *pc)
         case 0xFE: G.zimg = seg_addr(w1); break;
         case 0xFF: rdp_target(seg_addr(w1), w0 >> 21 & 7, w0 >> 19 & 3, (w0 & 0xFFF) + 1); break;
         }
+        /* a triangle has 48 bytes, everything else has about 40 for each command */
+        if (gfx_stats.triangles * 48 + count * 40 - sent > 0xC000) {
+            sent = gfx_stats.triangles * 48 + count * 40;
+            gfx_stats.commands = count;
+            if (!gfx_pace()) break;
+        }
     }
 end:
     gfx_stats.commands = count;
@@ -466,7 +470,7 @@ void gfx_run(u32 list)
     u32 frames = gfx_stats.frames;
     memset(&gfx_stats, 0, sizeof gfx_stats);
     gfx_stats.frames = frames + 1;
-    CAST_Init();                        /* the threads of the game may use other conversions */
+    GX_SetCurrentGXThread();            /* the one that has to wait when the command buffer is full */
     memset(R.seg, 0, sizeof R.seg);
     memset(R.v, 0xFF, sizeof R.v);      /* no matrix of an old list is in use */
     R.sp = 0;
@@ -481,4 +485,14 @@ void gfx_run(u32 list)
     rdp_end();
     gfx_stats.us_cpu = ticks_to_microsecs(t1 - t0);
     gfx_stats.us_total = ticks_to_microsecs(gettime() - t0);
+#ifdef GFX_TRACE
+    static u32 n, cpu, all, most;
+    cpu += gfx_stats.us_cpu; all += gfx_stats.us_total;
+    if (gfx_stats.us_total > most) most = gfx_stats.us_total;
+    if (++n == 60) {
+        SYS_Report("gfx: list %u us, with GX %u, most %u; %u triangles, %u textures, %u decoded\n", (unsigned)(cpu / n), (unsigned)(all / n), (unsigned)most,
+                   (unsigned)gfx_stats.triangles, (unsigned)gfx_stats.textures, (unsigned)gfx_stats.decoded);
+        n = cpu = all = most = 0;
+    }
+#endif
 }

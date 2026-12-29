@@ -36,25 +36,16 @@ static int count;
 #define UNLOCK PPCIrqUnlockByMsr(irq_)
 #define GAME_THREAD(k) ((u32)(k)->user - N64_RAM < 0x800000u)
 
-/* the kernel is about to run another thread */
-static KThread *on_switch(KThread *next)
+#ifdef OS_TRACE
+u64 os_ticks[4];
+static void count_time(KThread *k)
 {
-    KThread *old = KThreadGetSelf();
-    if (GAME_THREAD(old) && T_STATE((u32)old->user) == RUNNING) T_STATE((u32)old->user) = RUNNABLE;
-    if (GAME_THREAD(next)) {
-        T_STATE((u32)next->user) = RUNNING;
-        L32(CURRENT) = (u32)next->user;
-    }
-    return next;
+    static u64 last;
+    u64 now = PPCGetTickCount();
+    os_ticks[GAME_THREAD(k) ? 0 : k->prio == KPRIO_GFX ? 1 : k->prio >= 0x7F ? 3 : 2] += now - last;
+    last = now;
 }
 
-void os_init(void)
-{
-    CAST_Init();
-    KThreadSetSwitchCallback(on_switch);
-}
-
-/* For tests: state, stack use and place of all threads */
 static KThread *own[8];
 static int own_count;
 
@@ -77,6 +68,28 @@ void os_report(void)
     }
     for (int i = 0; i < own_count; i++) report_stack(own[i]);
 }
+#endif
+
+/* the kernel is about to run another thread */
+static KThread *on_switch(KThread *next)
+{
+    KThread *old = KThreadGetSelf();
+#ifdef OS_TRACE
+    count_time(old);
+#endif
+    if (GAME_THREAD(old) && T_STATE((u32)old->user) == RUNNING) T_STATE((u32)old->user) = RUNNABLE;
+    if (GAME_THREAD(next)) {
+        T_STATE((u32)next->user) = RUNNING;
+        L32(CURRENT) = (u32)next->user;
+    }
+    return next;
+}
+
+void os_init(void)
+{
+    CAST_Init();
+    KThreadSetSwitchCallback(on_switch);
+}
 
 /* The kernel keeps the conversion registers of paired singles only over interrupts, not when a thread waits.
    So all threads start with the same ones, those of CAST_Init. */
@@ -91,7 +104,9 @@ KThread *os_thread(KThreadFn fn, void *arg, u32 stack, int prio)
     memset(k + 1, 0xA5, stack);
     KThreadPrepare(k, fn, arg, (u8 *)k + sizeof *k + stack, prio);
     set_conversions(k);
+#ifdef OS_TRACE
     if (own_count < 8) own[own_count++] = k;
+#endif
     KThreadResume(k);
     return k;
 }

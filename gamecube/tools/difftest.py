@@ -51,7 +51,7 @@ def build_test(rom, env):
     names.remove("osSendMesg")
     text += "".join(f"F(g_{n}) {{ __asm__ volatile(\"\" : \"+r\"(a0) :: \"memory\"); return a0; }}\n" for n in names)
     src.write_text(text)
-    native = {f"g_{n}" for n in names} | {"g_osSendMesg"} | {"g_dllRelocate"}
+    native = {f"g_{n}" for n in names} | {"g_osSendMesg"} | {"g_dllReadImage", "g_dllRelocate"}
     core, made, tables, dlls = build.translate_all(rom, native, False)
     game = (ROOT / "gamecube/src/game.c").read_text().replace("#include <gccore.h>", "extern void SYS_Report(const char *, ...);")
     (OUT / "game_test.c").write_text(game[:game.index("extern F(g_mmInitPool)")])
@@ -66,7 +66,6 @@ def build_test(rom, env):
         raise SystemExit(r.stderr[:4000])
     addresses = build.native_addresses(elf, env)
     subprocess.run([env["DEVKITPPC"] + "/bin/powerpc-eabi-objcopy", "-O", "binary", str(elf), str(OUT / "test.bin")], check=True)
-    (OUT / "test.z64").write_bytes(build.patched_rom(rom, tables, dlls, 0, addresses))
     import pickle
     (OUT / "test.pickle").write_bytes(pickle.dumps((tables, {d.num: (d.header_size, len(d.code)) for d in dlls}, addresses)))
 
@@ -214,7 +213,6 @@ def prepare(dump, tables, sizes, addresses):
     for num, image, code, _ in images(dump, sizes):
         for a, n in tables[num].items():
             struct.pack_into(">I", ram, code + a - RAM, addresses[n])
-        struct.pack_into(">H", ram, image - RAM + 0xE, num)
         got = struct.unpack_from(">I", ram, image - RAM + 8)[0]
         if got != 0xFFFFFFFF:
             gps.append((addresses[f"gp_{num}"], image + got))
@@ -240,7 +238,7 @@ def main():
         build_test(rom, build.environment())
     import pickle
     tables, sizes, addresses = pickle.loads((OUT / "test.pickle").read_bytes())
-    program, rom2 = (OUT / "test.bin").read_bytes(), (OUT / "test.z64").read_bytes()
+    program, rom2 = (OUT / "test.bin").read_bytes(), rom
     names = {a: s.name for a, s in core_symbols().items()}
     bad = 0
     for path in args.dumps:
