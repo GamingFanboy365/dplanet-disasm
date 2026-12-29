@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Assemble asm/dlls/*.s, link each one and pack DLLS.bin / DLLS.tab."""
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -18,6 +19,22 @@ BANKS = 0x67, 0xB9, 0, 0xD1
 INC = [ROOT / "include/dll.inc", ROOT / "include/imports.inc", ROOT / "tools/dll.ld"]
 
 
+def out_of_reach(src, out):
+    """Code that takes the address of a function from the wrong 64 KB page. The page stands in the code (GOT_text or
+    GOT_page1), so a fix that pushes a function over 0x8000 makes its callers jump somewhere else."""
+    r = subprocess.run([CROSS + "nm", out], capture_output=True, text=True, check=True)
+    place = {x[2]: int(x[0], 16) for x in map(str.split, r.stdout.splitlines()) if len(x) == 3 and x[1] in "tT"}
+    pages, bad = {}, []
+    for number, line in enumerate(src.read_text().splitlines(), 1):
+        if m := re.search(r"\blw +(\$\w+), GOT_(?:text|page(\w+))\(\$gp\)", line):
+            pages[m[1]] = int(m[2] or "0", 16)
+        elif m := re.search(r"%lo\((\w+)\)\((\$\w+)\)|(\$\w+), %lo\((\w+)\)", line):
+            name, reg = m[1] or m[4], m[2] or m[3]
+            if name in place and reg in pages and place[name] + 0x8000 >> 16 != pages[reg]:
+                bad.append(f"line {number}: {name} at 0x{place[name]:X} is out of reach")
+    return "\n".join(bad)
+
+
 def build(src, folder=ROOT / "build/dlls"):
     obj = folder / (src.stem + ".o")
     out = obj.with_suffix(".elf")
@@ -27,6 +44,9 @@ def build(src, folder=ROOT / "build/dlls"):
             if r.returncode:
                 out.unlink(missing_ok=True)
                 return src, None, 0, r.stderr
+        if error := out_of_reach(src, out):
+            out.unlink()
+            return src, None, 0, error
     sec = elf.sections(out.read_bytes())
     blob = b"".join(sec[n][1] for n in (".hdr", ".code", ".gotrel", ".ro", ".dat") if n in sec)
     blob += bytes(-len(blob) % 16)

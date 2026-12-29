@@ -79,8 +79,8 @@ class Twin:
             if 2 * some[best] > sum(some.values()):
                 self.names[s] = best
 
-    def port(self, part, where):
-        """The part of a fix for the disc's module."""
+    def port(self, part, where, added=()):
+        """The part of a fix for the disc's module. added: functions that the fixes put at the end of it"""
         number, start, end, lines = part
         if start is None:
             return part
@@ -96,6 +96,8 @@ class Twin:
 
         def other(m):
             name = m[0]
+            if any(name in (x, f"%lo({x})") for x in added):
+                return name
             if name in own or name not in known and name.startswith(".L"):
                 return name
             if name in self.names:
@@ -141,7 +143,8 @@ def modules(rom, disc, code_fixes, result, build, folder):
             prefix = info.name if info and info.name not in ("unk", "unused") else None
             text = dlldis.DllDisassembler(m, core, imports, None, prefix).emit("")
             twin = Twin(result[m.num - 1][0].read_text(), text)
-            some = [part if fix is None else twin.port(part, fix) for fix, part in parts[m.num]]
+            added = [x for _, part in parts[m.num] if part[1] is None for x in re.findall(r"^glabel (\w+)", "\n".join(part[3]), re.M)]
+            some = [part if fix is None else twin.port(part, fix, added) for fix, part in parts[m.num]]
             src = folder / f"{m.num:03d}_disc.s"
             src.write_text(fixes.apply(text, some, fixes.DLL_OP, src.stem))
             _, blob, bss, error = build(src, folder)

@@ -100,6 +100,22 @@
 # Seen: game
 @dll 211 5410-5414
     sw     $a1, 0xCC($sp)
+    lw     $t9, GOT_page1($gp)
+    addiu  $t9, $t9, %lo(Tricky_checkWay)
+    jalr   $t9
+    or     $a0, $s0, $zero
+    lw     $gp, 0x28($sp)
+# at the end, because 100 bytes more in the middle would push other functions over 0x8000, out of reach of their callers
+@dll 211 append
+
+# drops the way in Tricky's state when one of its points is no longer loaded
+glabel Tricky_checkWay
+    addiu  $sp, $sp, -0x28
+    sw     $ra, 0x1C($sp)
+    sw     $gp, 0x20($sp)
+    sw     $s0, 0x14($sp)
+    sw     $s1, 0x18($sp)
+    or     $s0, $a0, $zero
     lbu    $t0, 0x19($s0)
     slti   $at, $t0, 0x6
     bnez   $at, .Lpoints_answer
@@ -119,7 +135,7 @@
     lw     $t9, 0x1C($t7)
     jalr   $t9
     nop
-    lw     $gp, 0x28($sp)
+    lw     $gp, 0x20($sp)
     lw     $v1, 0x0($s1)
     bne    $v0, $v1, .Lpoints_lost
     nop
@@ -145,9 +161,14 @@
     lw     $t9, 0x1C($t7)
     jalr   $t9
     nop
-    lw     $gp, 0x28($sp)
+    lw     $gp, 0x20($sp)
     lw     $v1, 0x4D4($s0)
     beq    $v0, $v1, .Lpoints_done
     nop
     sw     $zero, 0x4D0($s0)
 .Lpoints_done:
+    lw     $ra, 0x1C($sp)
+    lw     $s0, 0x14($sp)
+    lw     $s1, 0x18($sp)
+    jr     $ra
+    addiu  $sp, $sp, 0x28
